@@ -43,7 +43,6 @@ class SettingsAboutActivity : BaseActivity() {
     private var html = ""
     private lateinit var textCard: ObjectCardText
     private val faqUrl = "https://gitlab.com/joshua.tee/wxl23/-/tree/master/doc/FAQ.md"
-    private val iOSUrl = "https://apps.apple.com/us/app/wxl23/id1171250052"
     private val releaseNotesUrl = "https://gitlab.com/joshua.tee/wx/-/tree/master/doc/ChangeLog_User.md"
     private lateinit var linearLayout: LinearLayout
 
