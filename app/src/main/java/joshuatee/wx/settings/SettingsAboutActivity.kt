@@ -22,8 +22,6 @@
 package joshuatee.wx.settings
 
 import android.annotation.SuppressLint
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.Menu
@@ -63,7 +61,7 @@ class SettingsAboutActivity : BaseActivity() {
 
         val faqButton = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
         faqButton.setTextColor(UIPreferences.textHighlightColor)
-        faqButton.text = "View FAQ (Outage notifications listed at top if any current)"
+        faqButton.text = "View FAQ (current app issues listed at top)"
         faqButton.setOnClickListener {
             ObjectIntent.showWeb(this, faqUrl)
         }
@@ -75,16 +73,16 @@ class SettingsAboutActivity : BaseActivity() {
             ObjectIntent.showWeb(this, releaseNotesUrl)
         }
 
-        val emailButton = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
-        emailButton.setTextColor(UIPreferences.textHighlightColor)
-        emailButton.text = "Email developer joshua.tee@gmail.com"
-        emailButton.setOnClickListener {
-            val intent = Intent(Intent.ACTION_SENDTO)
-            intent.data = Uri.parse("mailto:")
-            intent.putExtra(Intent.EXTRA_EMAIL, arrayOf("joshua.tee@gmail.com"))
-            intent.putExtra(Intent.EXTRA_SUBJECT, "wX version $version")
-            startActivity(Intent.createChooser(intent, "Send Email"))
-        }
+//        val emailButton = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
+//        emailButton.setTextColor(UIPreferences.textHighlightColor)
+//        emailButton.text = "Email developer joshua.tee@gmail.com"
+//        emailButton.setOnClickListener {
+//            val intent = Intent(Intent.ACTION_SENDTO)
+//            intent.data = Uri.parse("mailto:")
+//            intent.putExtra(Intent.EXTRA_EMAIL, arrayOf("joshua.tee@gmail.com"))
+//            intent.putExtra(Intent.EXTRA_SUBJECT, "wX version $version")
+//            startActivity(Intent.createChooser(intent, "Send Email"))
+//        }
 
 //        val iOSVersion = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
 //        iOSVersion.setTextColor(UIPreferences.textHighlightColor)

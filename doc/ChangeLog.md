@@ -29,7 +29,7 @@
 [[_TOC_]]
 
 ## 55595 2021_03_06
-*
+* [ADD] update about copyright and remove link to wxl23 ios version
 
 ## 55594 2021_03_06
 * NWS is deprecating this website on 3/22 (substitute NWS observation point, etc): https://www.wrh.noaa.gov/mesowest/timeseries.php?sid=KCAR
