@@ -86,12 +86,12 @@ class SettingsAboutActivity : BaseActivity() {
             startActivity(Intent.createChooser(intent, "Send Email"))
         }
 
-        val iOSVersion = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
-        iOSVersion.setTextColor(UIPreferences.textHighlightColor)
-        iOSVersion.text = "iOS port of wX is called wXL23"
-        iOSVersion.setOnClickListener {
-            ObjectIntent.showWeb(this, iOSUrl)
-        }
+//        val iOSVersion = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
+//        iOSVersion.setTextColor(UIPreferences.textHighlightColor)
+//        iOSVersion.text = "iOS port of wX is called wXL23"
+//        iOSVersion.setOnClickListener {
+//            ObjectIntent.showWeb(this, iOSUrl)
+//        }
 
         textCard = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
         val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", MyApplication.textSizeNormal, MyApplication.paddingSettings)
