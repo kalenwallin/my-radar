@@ -29,7 +29,9 @@
 [[_TOC_]]
 
 ## 55594 2021_03_05
-*
+* NWS is deprecating this website on 3/22 (substitute NWS observation point, etc): https://www.wrh.noaa.gov/mesowest/timeseries.php?sid=KCAR
+  in favor of: https://www.weather.gov/wrh/timeseries?site=KCAR
+  Thus updated the activity accessed through the "MISC" tab to reflect this
 
 ## 55593 2021_03_05
 * [FIX] GOES GLM (lightning) animation was not working
