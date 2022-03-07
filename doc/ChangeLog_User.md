@@ -4,6 +4,11 @@
 Service outages with NWS data will be posted in the [FAQ](https://gitlab.com/joshua.tee/wxl23/-/tree/master/doc/FAQ.md) as I become aware of them.
 FAQ can be accessed via Settings -> About
 
+## 55594 2021_03_07 (BETA)
+* NWS is deprecating this website on 3/22 (substitute NWS observation point, etc): https://www.wrh.noaa.gov/mesowest/timeseries.php?sid=KCAR
+  in favor of: https://www.weather.gov/wrh/timeseries?site=KCAR
+  Thus updated the activity accessed through the "MISC" tab to reflect this
+
 ## 55593 2021_03_05 (BETA)
 * [FIX] GOES GLM (lightning) animation was not working
 
