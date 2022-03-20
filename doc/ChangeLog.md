@@ -30,7 +30,10 @@
 ```
 [[_TOC_]]
 
-## 55595 2022_03_06
+## 55596 2022_03_20
+*
+
+## 55595 2022_03_20
 * [ADD] update about copyright and remove link to wxl23 ios version
 * [ADD] SPC Meso - new "layer" county boundaries. Turn in from submenu -> Layers (NOTE: the state line boundary provided for the Radar Mosaic does not quite match up with the county layer. This can be observed from the SPC Website as well)
 * [ADD] SPC Meso - new param: "Hodograph Map", access from "Wind Shear" submenu
