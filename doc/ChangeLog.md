@@ -26,6 +26,7 @@
 // TODO [ADD] user request for metar homescreen widget
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 // TODO [ADD] SPC Meso hodo
+// TODO [ADD] add retry in utilHourly
 ```
 [[_TOC_]]
 

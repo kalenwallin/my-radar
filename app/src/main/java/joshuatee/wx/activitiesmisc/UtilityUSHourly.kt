@@ -91,6 +91,7 @@ object UtilityUSHourly {
 
     fun get(locationNumber: Int): List<String> {
         if (UIPreferences.useNwsApiForHourly) {
+            // TODO FIXME
             return getString(locationNumber)
         }
         val data = UtilityHourlyOldApi.getHourlyString(locationNumber)
