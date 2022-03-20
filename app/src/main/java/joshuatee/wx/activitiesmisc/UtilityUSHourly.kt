@@ -91,7 +91,6 @@ object UtilityUSHourly {
 
     fun get(locationNumber: Int): List<String> {
         if (UIPreferences.useNwsApiForHourly) {
-            // TODO FIXME
             return getString(locationNumber)
         }
         val data = UtilityHourlyOldApi.getHourlyString(locationNumber)
@@ -99,7 +98,10 @@ object UtilityUSHourly {
     }
 
     private fun getString(locationNumber: Int): List<String> {
-        val html = UtilityDownloadNws.getHourlyData(Location.getLatLon(locationNumber))
+        var html = UtilityDownloadNws.getHourlyData(Location.getLatLon(locationNumber))
+        if (html.length < 300) {
+            html = UtilityDownloadNws.getHourlyData(Location.getLatLon(locationNumber))
+        }
         // val header = String.format("%-7s", "Time") + " " + String.format("%-5s", "Temp") + String.format("%-9s", "WindSpd") + String.format("%-8s", "WindDir") + MyApplication.newline
         val header = To.stringPadLeft("Time", 7) + " " +
                 To.stringPadLeft("Temp", 5) +
