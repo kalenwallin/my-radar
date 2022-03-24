@@ -201,4 +201,3 @@ class SettingsColorPaletteActivity : BaseActivity() {
         }
     }
 }
-

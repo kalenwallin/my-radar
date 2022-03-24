@@ -72,24 +72,6 @@ class SettingsAboutActivity : BaseActivity() {
             ObjectIntent.showWeb(this, releaseNotesUrl)
         }
 
-//        val emailButton = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
-//        emailButton.setTextColor(UIPreferences.textHighlightColor)
-//        emailButton.text = "Email developer joshua.tee@gmail.com"
-//        emailButton.setOnClickListener {
-//            val intent = Intent(Intent.ACTION_SENDTO)
-//            intent.data = Uri.parse("mailto:")
-//            intent.putExtra(Intent.EXTRA_EMAIL, arrayOf("joshua.tee@gmail.com"))
-//            intent.putExtra(Intent.EXTRA_SUBJECT, "wX version $version")
-//            startActivity(Intent.createChooser(intent, "Send Email"))
-//        }
-
-//        val iOSVersion = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
-//        iOSVersion.setTextColor(UIPreferences.textHighlightColor)
-//        iOSVersion.text = "iOS port of wX is called wXL23"
-//        iOSVersion.setOnClickListener {
-//            ObjectIntent.showWeb(this, iOSUrl)
-//        }
-
         textCard = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
         val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", MyApplication.textSizeNormal, MyApplication.paddingSettings)
         cardDeleteFiles.setOnClickListener {

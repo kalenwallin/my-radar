@@ -286,4 +286,3 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         }
     }
 } 
-

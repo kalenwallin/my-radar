@@ -91,4 +91,3 @@ class SettingsColorsActivity : BaseActivity() {
         objectSettingsColorLabels.forEach { it.refreshColor() }
     }
 }
-
