@@ -261,5 +261,3 @@ open class ObjectOglBuffers() {
         }
     }
 }
-
-
