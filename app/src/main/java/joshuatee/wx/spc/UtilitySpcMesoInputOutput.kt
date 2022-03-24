@@ -116,7 +116,3 @@ object UtilitySpcMesoInputOutput {
         return retArr
     }
 }
-
-
-
-
