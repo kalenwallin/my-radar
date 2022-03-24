@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 ## 55596 2022_03_24 (BETA)
 * [ADD] SPC Meso - new "layer" county boundaries. Turn on from submenu -> Layers (NOTE: the state line boundary provided for the Radar Mosaic does not quite match up with the county layer. This can be observed from the SPC Website as well)
-* [ADD] SPC Meso - new param: "Hodograph Map", access from "Wind Shear" submenu
+* [ADD] SPC Meso - new param: "Hodograph Map", access from "Wind Shear" submenu. Only usable on region specific sectors, not CONUS.
 * [ADD] The default hourly data provided (the new NWS API) does not reliably return results on the first download, added a retry mechanism.
 * [ADD] access to settings via hourly in case app won't load (can access via 4x4 blue widget -> hourly -> settings)
 
