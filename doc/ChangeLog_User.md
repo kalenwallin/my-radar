@@ -4,6 +4,12 @@
 Service outages with NWS data will be posted in the [FAQ](https://gitlab.com/joshua.tee/wxl23/-/tree/master/doc/FAQ.md) as I become aware of them.
 FAQ can be accessed via Settings -> About
 
+## 55596 2022_03_24 (BETA)
+* [ADD] SPC Meso - new "layer" county boundaries. Turn on from submenu -> Layers (NOTE: the state line boundary provided for the Radar Mosaic does not quite match up with the county layer. This can be observed from the SPC Website as well)
+* [ADD] SPC Meso - new param: "Hodograph Map", access from "Wind Shear" submenu
+* [ADD] The default hourly data provided (the new NWS API) does not reliably return results on the first download, added a retry mechanism.
+* [ADD] access to settings via hourly in case app won't load (can access via 4x4 blue widget -> hourly -> settings)
+
 ## 55594 2022_03_07 (BETA)
 * NWS is deprecating this website on 3/22 (substitute NWS observation point, etc): https://www.wrh.noaa.gov/mesowest/timeseries.php?sid=KCAR
   in favor of: https://www.weather.gov/wrh/timeseries?site=KCAR
