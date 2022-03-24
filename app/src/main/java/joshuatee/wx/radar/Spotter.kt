@@ -61,5 +61,3 @@ class Spotter internal constructor(
 
     override fun toString() = "$lastName, $firstName"
 }
-
-
