@@ -145,4 +145,3 @@ class HourlyActivity : BaseActivity() {
         graph.addSeries(series)
     }
 }
-
