@@ -86,7 +86,3 @@ object UtilityColorPalette {
         return text
     }
 }
-
-
-
-
