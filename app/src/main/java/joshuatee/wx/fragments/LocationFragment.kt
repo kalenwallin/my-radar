@@ -830,4 +830,3 @@ class LocationFragment : Fragment() {
             return mActivity
         }
 }
-
