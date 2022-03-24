@@ -25,12 +25,14 @@
 // TODO [FIX] usalerts filter is not sorted
 // TODO [ADD] user request for metar homescreen widget
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
-// TODO [ADD] SPC Meso hodo
-// TODO [ADD] add retry in utilHourly
 ```
 [[_TOC_]]
 
+## 55598 2022_03_24
+* [REF] whitespace cleanup particularly at bottom of file, not consistent
+
 ## 55597 2022_03_24
+* [REF] whitespace cleanup particularly at bottom of file, not consistent
 * coroutine update
 ```
 -    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2'
