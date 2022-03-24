@@ -143,4 +143,3 @@ object UtilityUSHourly {
         return content
     }
 }
-
