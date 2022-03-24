@@ -99,5 +99,3 @@ enum class PolygonType constructor(var color: Int, private val typeAsString: Str
         }
     }
 }
-
-

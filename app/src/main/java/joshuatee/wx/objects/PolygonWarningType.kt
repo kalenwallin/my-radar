@@ -32,5 +32,3 @@ enum class PolygonWarningType constructor(var productCode: String, var urlToken:
     DustStormWarning("DSW", "Dust%20Storm%20Warning", Color.rgb(255, 228, 196)),
     SpecialWeatherStatement("SPS", "Special%20Weather%20Statement", Color.rgb(255, 228, 181));
 }
-
-
