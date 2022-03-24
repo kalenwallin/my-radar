@@ -56,9 +56,7 @@ class ObjectDateTime {
             return objectDateTime
         }
 
-        fun getCurrentTimeInUTC(): LocalDateTime {
-            return LocalDateTime.now(ZoneOffset.UTC)
-        }
+        fun getCurrentTimeInUTC(): LocalDateTime = LocalDateTime.now(ZoneOffset.UTC)
 
         // is t1 greater then t2 by m minutes
         fun timeDifference(t1: LocalDateTime, t2: LocalDateTime, m: Int): Boolean {
