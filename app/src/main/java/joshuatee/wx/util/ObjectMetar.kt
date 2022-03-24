@@ -175,6 +175,3 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
 
  https://stackoverflow.com/questions/42803349/swift-3-0-convert-server-utc-time-to-local-time-and-visa-versa/42811162
  */
-
-
-

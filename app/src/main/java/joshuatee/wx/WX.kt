@@ -351,12 +351,8 @@ class WX : CommonActionBarFragment() {
                 }
             }
             KeyEvent.KEYCODE_I -> if (event.isCtrlPressed) openActivity(this, "WPCIMG")
-            KeyEvent.KEYCODE_Z -> {
-                if (event.isCtrlPressed) openActivity(this, "WPCTEXT")
-            }
-            KeyEvent.KEYCODE_SLASH -> {
-                if (event.isAltPressed) ObjectDialogue(this, Utility.showMainScreenShortCuts())
-            }
+            KeyEvent.KEYCODE_Z -> if (event.isCtrlPressed) openActivity(this, "WPCTEXT")
+            KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showMainScreenShortCuts())
             KeyEvent.KEYCODE_J -> {
                 if (event.isCtrlPressed) {
                     tabIndex += -1
@@ -384,6 +380,3 @@ class WX : CommonActionBarFragment() {
         return true
     }
 }
-
-
-

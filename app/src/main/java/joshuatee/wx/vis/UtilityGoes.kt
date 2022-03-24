@@ -235,4 +235,3 @@ object UtilityGoes {
         "hi" to "1200x1200"
     )
 }
-

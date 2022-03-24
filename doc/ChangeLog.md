@@ -31,7 +31,13 @@
 [[_TOC_]]
 
 ## 55597 2022_03_24
-*
+* coroutine update
+```
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.2'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.0'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.0'
+```
 
 ## 55596 2022_03_24
 * [ADD] access to settings via hourly in case app won't load (can access via 4x4 blue widget -> hourly -> settings)

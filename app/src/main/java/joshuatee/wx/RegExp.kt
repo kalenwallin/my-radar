@@ -112,4 +112,3 @@ object RegExp {
     val prePattern: Pattern = Pattern.compile("<pre.*?>(.*?)</pre>")
     val pre2Pattern: Pattern = Pattern.compile("<pre>(.*?)</pre>")
 }
-
