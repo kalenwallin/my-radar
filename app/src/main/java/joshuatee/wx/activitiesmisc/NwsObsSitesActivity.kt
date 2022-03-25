@@ -131,4 +131,4 @@ class NwsObsSitesActivity : BaseActivity() {
         }
         return true
     }
-} 
+}

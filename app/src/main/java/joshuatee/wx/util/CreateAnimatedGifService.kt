@@ -19,7 +19,6 @@
 
 */
 
-
 package joshuatee.wx.util
 
 import java.io.ByteArrayOutputStream
@@ -73,4 +72,4 @@ class CreateAnimatedGifService : IntentService("CreateAnimatedGifService") {
         sharingIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         startActivity(Intent.createChooser(sharingIntent, "Share via"))
     }
-} 
+}
