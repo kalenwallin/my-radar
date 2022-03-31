@@ -26,6 +26,8 @@
 // TODO [ADD] user request for metar homescreen widget
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
+//             https://www.weather.gov/media/notification/pdf2/pns22-09_ridge_ii_public_local_standard_radar_pages.pdf
+//             https://www.weather.gov/media/notification/pdf2/pns22-19_aviation_website_upgrade.pdf
 ```
 [[_TOC_]]
 
