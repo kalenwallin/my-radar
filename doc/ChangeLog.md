@@ -25,6 +25,7 @@
 // TODO [FIX] usalerts filter is not sorted
 // TODO [ADD] user request for metar homescreen widget
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
+// TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 ```
 [[_TOC_]]
 
