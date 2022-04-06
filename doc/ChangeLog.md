@@ -31,8 +31,8 @@
 ```
 [[_TOC_]]
 
-## 55599 2022_04_01
-*
+## 55599 2022_04_06
+* [FIX] more robustness for Hourly using old NWS API
 
 ## 55598 2022_04_01
 * [REF] whitespace cleanup particularly at bottom of file, not consistent
