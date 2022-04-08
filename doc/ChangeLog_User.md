@@ -6,6 +6,10 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55599 2022_04_08 (BETA)
+* [FIX] more robustness for Hourly using old NWS API
+* [ADD] Please see URL above for a new page about upcoming changes to certain parts of wX
+
 ## 55598 2022_04_02 (BETA)
 * [ADD] Nexrad Level2: in response to 56+ hr IT maintenance on 2022-04-19 to nomads NWS servers, change URL to backup
   - [https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr.pdf](https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr.pdf)
