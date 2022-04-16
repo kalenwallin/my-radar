@@ -39,9 +39,10 @@
 
 ## 55598 2022_04_01
 * [REF] whitespace cleanup particularly at bottom of file, not consistent
-* [ADD] Nexrad Level2: in response to 56+ hr maint on 2022-04-19 to nomands, change URL to backup
-  - [https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr.pdf](https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr.pdf)
+* [ADD] Nexrad Level2: in response to 24+ hr maint on 2022-04-19 to nomands, change URL to backup
+  - [https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr_aaa.pdf](https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr_aaa.pdf)
   - A [reminder](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/FAQ.md#why-is-level-2-radar-not-the-default) on Level 2 support within wX
+
 
 ## 55597 2022_03_24
 * [REF] whitespace cleanup particularly at bottom of file, not consistent
