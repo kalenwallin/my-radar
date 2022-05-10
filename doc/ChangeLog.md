@@ -31,8 +31,15 @@
 ```
 [[_TOC_]]
 
-## 55600 2022_04_06
-*
+## 55600 2022_05_10
+* In addition to Android Studio update (and the various updates it brings along), update the following:
+```
+-    implementation 'com.google.android.material:material:1.5.0'
++    implementation 'com.google.android.material:material:1.6.0'
+
+-    implementation 'androidx.media:media:1.5.0'
++    implementation 'androidx.media:media:1.6.0'
+```
 
 ## 55599 2022_04_06
 * [FIX] more robustness for Hourly using old NWS API
