@@ -31,7 +31,10 @@
 ```
 [[_TOC_]]
 
-## 55600 2022_05_10
+## 55600 2022_05_13
+* SPC Meso additions
+  - under Thermodynamics add "Skew-T Maps" skewt
+  - under "Winter Weather" add "Winter Skew-T Maps" skewt-winter
 * In addition to Android Studio update (and the various updates it brings along), update the following:
 ```
 -    implementation 'com.google.android.material:material:1.5.0'
