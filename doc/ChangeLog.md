@@ -31,8 +31,15 @@
 ```
 [[_TOC_]]
 
-## 55601 2022_05_13
-*
+## 55601 2022_06_03
+* software updates as follows
+```
+-    implementation 'com.google.android.material:material:1.6.0'
++    implementation 'com.google.android.material:material:1.6.1'
+
+-        classpath 'com.android.tools.build:gradle:7.2.0'
++        classpath 'com.android.tools.build:gradle:7.2.1'
+```
 
 ## 55600 2022_05_13
 * SPC Meso additions
