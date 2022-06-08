@@ -31,7 +31,8 @@
 ```
 [[_TOC_]]
 
-## 55601 2022_06_03
+## 55601 2022_06_08
+* [FIX] prevent nexrad radar from showing stale SWO data
 * software updates as follows
 ```
 -    implementation 'com.google.android.material:material:1.6.0'

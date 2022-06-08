@@ -68,30 +68,35 @@ internal object UtilitySwoDayOne {
                     data = data.replace(" :", ":")
                 }
                 val polygons = data.split(":").dropLastWhile { it.isEmpty() }
-                polygons.forEach { polygon ->
-                    val numbers = MyApplication.space.split(polygon)
-                    val x = numbers.filterIndexed { index: Int, _: String -> index and 1 == 0 }.map { it.toDoubleOrNull() ?: 0.0 }
-                    val y = numbers.filterIndexed { index: Int, _: String -> index and 1 != 0 }.map { (it.toDoubleOrNull() ?: 0.0) * -1.0 }
-                    if (x.isNotEmpty() && y.isNotEmpty()) {
-                        warningList.add(x[0])
-                        warningList.add(y[0])
-                        (1..x.size - 2).forEach { j ->
-                            if (x[j] < 99.0) {
-                                warningList.add(x[j])
-                                warningList.add(y[j])
-                                warningList.add(x[j])
-                                warningList.add(y[j])
-                            } else {
-                                warningList.add(x[j - 1])
-                                warningList.add(y[j - 1])
-                                warningList.add(x[j + 1])
-                                warningList.add(y[j + 1])
+                if (polygons.size > 1) {
+                    polygons.forEach { polygon ->
+                        val numbers = MyApplication.space.split(polygon)
+                        val x = numbers.filterIndexed { index: Int, _: String -> index and 1 == 0 }.map { it.toDoubleOrNull() ?: 0.0 }
+                        val y = numbers.filterIndexed { index: Int, _: String -> index and 1 != 0 }.map { (it.toDoubleOrNull() ?: 0.0) * -1.0 }
+                        if (x.isNotEmpty() && y.isNotEmpty()) {
+                            warningList.add(x[0])
+                            warningList.add(y[0])
+                            (1..x.size - 2).forEach { j ->
+                                if (x[j] < 99.0) {
+                                    warningList.add(x[j])
+                                    warningList.add(y[j])
+                                    warningList.add(x[j])
+                                    warningList.add(y[j])
+                                } else {
+                                    warningList.add(x[j - 1])
+                                    warningList.add(y[j - 1])
+                                    warningList.add(x[j + 1])
+                                    warningList.add(y[j + 1])
+                                }
                             }
+                            warningList.add(x.last())
+                            warningList.add(y[x.lastIndex])
                         }
-                        warningList.add(x.last())
-                        warningList.add(y[x.lastIndex])
+                        hashSwo[threatIndex] = warningList
                     }
-                    hashSwo[threatIndex] = warningList
+                } else {
+                    // zero out
+                    hashSwo[threatIndex] = listOf()
                 }
             }
         }
