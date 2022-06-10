@@ -32,7 +32,7 @@
 [[_TOC_]]
 
 ## 55602 2022_06_08
-* 
+* [FIX] prevent nexrad radar from showing stale SWO data (earlier fix was not good)
 
 ## 55601 2022_06_08
 * [FIX] prevent nexrad radar from showing stale SWO data

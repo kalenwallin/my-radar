@@ -68,7 +68,7 @@ internal object UtilitySwoDayOne {
                     data = data.replace(" :", ":")
                 }
                 val polygons = data.split(":").dropLastWhile { it.isEmpty() }
-                if (polygons.size > 1) {
+                if (polygons.isNotEmpty()) {
                     polygons.forEach { polygon ->
                         val numbers = MyApplication.space.split(polygon)
                         val x = numbers.filterIndexed { index: Int, _: String -> index and 1 == 0 }.map { it.toDoubleOrNull() ?: 0.0 }
