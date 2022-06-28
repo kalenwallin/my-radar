@@ -31,7 +31,8 @@
 ```
 [[_TOC_]]
 
-## 55603 2022_06_10
+## 55603 2022_06_28
+* [FIX] terminal radar TICH (Wichita, KS) was not properly coded (was TICT), it is now available for use
 
 ## 55602 2022_06_10
 * [FIX] prevent nexrad radar from showing stale SWO data (earlier fix was not good)
