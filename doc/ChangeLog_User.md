@@ -6,6 +6,13 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55603 2022_06_29
+* [FIX] terminal radar TICH (Wichita, KS) was not properly coded (was TICT), it is now available for use
+* [FIX] prevent nexrad radar from showing stale SWO data (earlier fix was not good)
+* [ADD] SPC Meso additions
+  - under Thermodynamics add "Skew-T Maps" skewt
+  - under "Winter Weather" add "Winter Skew-T Maps" skewt-winter
+
 ## 55599 2022_04_16
 * [FIX] more robustness for Hourly using old NWS API
 * [ADD] Please see URL above for a new page about upcoming changes to certain parts of wX
