@@ -39,6 +39,9 @@
 
 -    implementation "com.squareup.okhttp3:okhttp:4.9.3"
 +    implementation "com.squareup.okhttp3:okhttp:4.10.0"
+
+-    compileSdkVersion 31
++    compileSdkVersion 32
 ```
 ## 55603 2022_06_28
 * [FIX] terminal radar TICH (Wichita, KS) was not properly coded (was TICT), it is now available for use
