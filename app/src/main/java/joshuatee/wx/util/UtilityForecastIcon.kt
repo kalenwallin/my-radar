@@ -26,6 +26,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 
+import joshuatee.wx.ui.ForecastIcon
 import joshuatee.wx.ui.ObjectPaint
 import joshuatee.wx.ui.ObjectPaintStripe
 import joshuatee.wx.ui.UtilityTheme
@@ -40,27 +41,10 @@ object UtilityForecastIcon {
     fun getIcon(context: Context, url: String): Bitmap {
         // UtilityLog.d("wx", url)
         if (url == "NULL" || url == "") {
-            return Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888)
+//            return Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888)
+            return ForecastIcon.blankBitmap()
         }
-        var fileName = url.replace("?size=medium", "")
-        fileName = fileName.replace("?size=small", "")
-        fileName = fileName.replace("https://api.weather.gov/icons/land/", "")
-        fileName = fileName.replace("http://api.weather.gov/icons/land/", "")
-        fileName = fileName.replace("http://nids-wapiapp.bldr.ncep.noaa.gov:9000/icons/land/", "")
-        fileName = fileName.replace("day/", "")
-
-        // legacy add
-        fileName = fileName.replace("http://forecast.weather.gov/newimages/medium/", "")
-        fileName = fileName.replace("https://forecast.weather.gov/newimages/medium/", "")
-        fileName = fileName.replace(".png", "")
-        fileName = fileName.replace("http://forecast.weather.gov/DualImage.php?", "")
-        fileName = fileName.replace("https://forecast.weather.gov/DualImage.php?", "")
-        fileName = fileName.replace("&amp", "")
-        // legacy add end
-
-        if (fileName.contains("night")) {
-            fileName = fileName.replace("night/", "n").replace("/", "/n")
-        }
+        val fileName = getFilename(url)
         val fileId = UtilityNwsIcon.iconMap["$fileName.png"]
         return if (fileId == null || fileName.contains(",")) {
             parseBitmapString(context, fileName)
@@ -241,5 +225,28 @@ object UtilityForecastIcon {
             canvas.drawText("$number%", xText.toFloat(), yText.toFloat(), paint.paint)
         }
         return bitmap
+    }
+
+    private fun getFilename(url: String): String {
+        var fileName = url.replace("?size=medium", "")
+        fileName = fileName.replace("?size=small", "")
+        fileName = fileName.replace("https://api.weather.gov/icons/land/", "")
+        fileName = fileName.replace("http://api.weather.gov/icons/land/", "")
+        fileName = fileName.replace("http://nids-wapiapp.bldr.ncep.noaa.gov:9000/icons/land/", "")
+        fileName = fileName.replace("day/", "")
+
+        // legacy add
+        fileName = fileName.replace("http://forecast.weather.gov/newimages/medium/", "")
+        fileName = fileName.replace("https://forecast.weather.gov/newimages/medium/", "")
+        fileName = fileName.replace(".png", "")
+        fileName = fileName.replace("http://forecast.weather.gov/DualImage.php?", "")
+        fileName = fileName.replace("https://forecast.weather.gov/DualImage.php?", "")
+        fileName = fileName.replace("&amp", "")
+        // legacy add end
+
+        if (fileName.contains("night")) {
+            fileName = fileName.replace("night/", "n").replace("/", "/n")
+        }
+        return fileName
     }
 }
