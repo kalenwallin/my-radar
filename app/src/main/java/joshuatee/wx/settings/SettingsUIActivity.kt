@@ -97,183 +97,6 @@ class SettingsUIActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "Use navigation drawer on main screen",
-                        "NAV_DRAWER_MAIN_SCREEN",
-                        R.string.nav_drawer_main_screen_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Navigation drawer on main screen is on right side",
-                        "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
-                        R.string.nav_drawer_main_screen_on_right_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Icons evenly spaced",
-                        "UI_ICONS_EVENLY_SPACED",
-                        R.string.icons_spacing_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Fullscreen mode",
-                        "FULLSCREEN_MODE",
-                        R.string.fullscreen_mode_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Lock toolbars",
-                        "LOCK_TOOLBARS",
-                        R.string.lock_toolbars_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Simple mode (restarts app)",
-                        "SIMPLE_MODE",
-                        R.string.simple_mode_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Hide top toolbar (restarts app)",
-                        "HIDE_TOP_TOOLBAR",
-                        R.string.hide_top_toolbar_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Use fahrenheit in current conditions",
-                        "UNITS_F",
-                        R.string.units_f_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Use millibars",
-                        "UNITS_M",
-                        R.string.units_m_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Reduce size of tile images",
-                        "TILE_IMAGE_DOWNSIZE",
-                        R.string.tile_img_resize_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Use FAB in models",
-                        "FAB_IN_MODELS",
-                        R.string.fab_in_models_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "NWS Text, remove line breaks",
-                        "NWS_TEXT_REMOVELINEBREAKS",
-                        R.string.nws_text_removelinebreak_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Radar: transparent toolbars",
-                        "RADAR_TOOLBAR_TRANSPARENT",
-                        R.string.radar_toolbar_transparent_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Radar: transparent status bar",
-                        "RADAR_STATUSBAR_TRANSPARENT",
-                        R.string.radar_statusbar_transparent_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Radar: immersive mode",
-                        "RADAR_IMMERSIVE_MODE",
-                        R.string.radar_immersive_mode_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Record screen for sharing",
-                        "RECORD_SCREEN_SHARE",
-                        R.string.record_screen_share_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Prevent accidental exit",
-                        "PREF_PREVENT_ACCIDENTAL_EXIT",
-                        R.string.prevent_accidental_exit_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Show VR button on main screen",
-                        "VR_BUTTON",
-                        R.string.vr_button_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "WFO - remember location",
-                        "WFO_REMEMBER_LOCATION",
-                        R.string.wfo_remember
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Main screen radar button (requires restart)",
-                        "UI_MAIN_SCREEN_RADAR_FAB",
-                        R.string.mainscreen_radar_button
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Widgets: prevent opening app on tap",
-                        "UI_WIDGET_PREVENT_TAP",
-                        R.string.widget_prevent_tap
-                ).card
-        )
-//        linearLayout.addView(
-//                ObjectSettingsCheckBox(
-//                        this,
-//                        "Use the AWC Radar mosaic images instead of the main NWS images.",
-//                        "USE_AWC_RADAR_MOSAIC",
-//                        R.string.ui_awc_radar_mosaic
-//                ).card
-//        )
-
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
                         "Check for SPC MCD/Watches",
                         "CHECKSPC",
                         R.string.checkspc_switch_label
@@ -298,6 +121,70 @@ class SettingsUIActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
+                        "Dual-pane radar from main screen",
+                        "DUALPANE_RADAR_ICON",
+                        R.string.dualpane_radar_icon_tv
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Fahrenheit in current conditions",
+                        "UNITS_F",
+                        R.string.units_f_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Fullscreen mode",
+                        "FULLSCREEN_MODE",
+                        R.string.fullscreen_mode_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "GOES GLM for lightning (requires restart)",
+                        "LIGHTNING_USE_GOES",
+                        R.string.use_goes_for_lightning
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Hide top toolbar (restarts app)",
+                        "HIDE_TOP_TOOLBAR",
+                        R.string.hide_top_toolbar_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Icons evenly spaced",
+                        "UI_ICONS_EVENLY_SPACED",
+                        R.string.icons_spacing_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Lock toolbars",
+                        "LOCK_TOOLBARS",
+                        R.string.lock_toolbars_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Main screen radar button (requires restart)",
+                        "UI_MAIN_SCREEN_RADAR_FAB",
+                        R.string.mainscreen_radar_button
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
                         "Media control notification",
                         "MEDIA_CONTROL_NOTIF",
                         R.string.media_control_notif_tv
@@ -306,9 +193,97 @@ class SettingsUIActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "Dual-pane radar from main screen",
-                        "DUALPANE_RADAR_ICON",
-                        R.string.dualpane_radar_icon_tv
+                        "Millibars in current conditions",
+                        "UNITS_M",
+                        R.string.units_m_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Models: use FAB",
+                        "FAB_IN_MODELS",
+                        R.string.fab_in_models_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Navigation drawer on main screen",
+                        "NAV_DRAWER_MAIN_SCREEN",
+                        R.string.nav_drawer_main_screen_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Navigation drawer on main screen is on right side",
+                        "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
+                        R.string.nav_drawer_main_screen_on_right_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "NWS Text: remove line breaks",
+                        "NWS_TEXT_REMOVELINEBREAKS",
+                        R.string.nws_text_removelinebreak_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Prevent accidental exit",
+                        "PREF_PREVENT_ACCIDENTAL_EXIT",
+                        R.string.prevent_accidental_exit_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Simple mode (restarts app)",
+                        "SIMPLE_MODE",
+                        R.string.simple_mode_label
+                ).card
+        )
+//        linearLayout.addView(
+//                ObjectSettingsCheckBox(
+//                        this,
+//                        "Reduce size of tile images",
+//                        "TILE_IMAGE_DOWNSIZE",
+//                        R.string.tile_img_resize_label
+//                ).card
+//        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Radar: immersive mode",
+                        "RADAR_IMMERSIVE_MODE",
+                        R.string.radar_immersive_mode_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Radar: transparent status bar",
+                        "RADAR_STATUSBAR_TRANSPARENT",
+                        R.string.radar_statusbar_transparent_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Radar: transparent toolbars",
+                        "RADAR_TOOLBAR_TRANSPARENT",
+                        R.string.radar_toolbar_transparent_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Record screen for sharing",
+                        "RECORD_SCREEN_SHARE",
+                        R.string.record_screen_share_label
                 ).card
         )
         linearLayout.addView(
@@ -335,14 +310,45 @@ class SettingsUIActivity : BaseActivity() {
                         R.string.use_nws_api_hourly
                 ).card
         )
+//        linearLayout.addView(
+//                ObjectSettingsCheckBox(
+//                        this,
+//                        "Show VR button on main screen",
+//                        "VR_BUTTON",
+//                        R.string.vr_button_label
+//                ).card
+//        )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "Use GOES GLM for lightning, requires restart",
-                        "LIGHTNING_USE_GOES",
-                        R.string.use_goes_for_lightning
+                        "WFO: remember location",
+                        "WFO_REMEMBER_LOCATION",
+                        R.string.wfo_remember
                 ).card
         )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Widgets: prevent opening app on tap",
+                        "UI_WIDGET_PREVENT_TAP",
+                        R.string.widget_prevent_tap
+                ).card
+        )
+//        linearLayout.addView(
+//                ObjectSettingsCheckBox(
+//                        this,
+//                        "Use the AWC Radar mosaic images instead of the main NWS images.",
+//                        "USE_AWC_RADAR_MOSAIC",
+//                        R.string.ui_awc_radar_mosaic
+//                ).card
+//        )
+
+
+
+
+
+
+
 
         //
         // sliders
@@ -350,47 +356,12 @@ class SettingsUIActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
-                        "Refresh interval for location in minutes",
-                        "REFRESH_LOC_MIN",
-                        R.string.refresh_loc_min_np_label,
+                        "Animation - frames for toolbar icon",
+                        "UI_ANIM_ICON_FRAMES",
+                        R.string.np_anim_generic_label,
                         10,
-                        0,
-                        120
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Text to speech speed, requires app restart",
-                        "TTS_SPEED_PREF",
-                        R.string.tts_speed_np_label,
-                        10,
-                        1,
-                        20
-                ).card
-        )
-
-
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "UI elevation height",
-                        "ELEVATION_PREF",
-                        R.string.elevation_np_label,
-                        MyApplication.elevationPrefDefault,
-                        0,
-                        30
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "NWS icon size",
-                        "NWS_ICON_SIZE_PREF",
-                        R.string.nws_icon_size_np_label,
-                        UIPreferences.nwsIconSizeDefault,
-                        1,
-                        50
+                        2,
+                        40
                 ).card
         )
         linearLayout.addView(
@@ -407,28 +378,6 @@ class SettingsUIActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
-                        "Image tiles per row",
-                        "UI_TILES_PER_ROW",
-                        R.string.tiles_per_row_label,
-                        UIPreferences.tilesPerRowDefault,
-                        3,
-                        10
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Animation - frames for toolbar icon",
-                        "UI_ANIM_ICON_FRAMES",
-                        R.string.np_anim_generic_label,
-                        10,
-                        2,
-                        40
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
                         "Home screen text length",
                         "HOMESCREEN_TEXT_LENGTH_PREF",
                         R.string.homescreen_text_length_np_label,
@@ -440,12 +389,67 @@ class SettingsUIActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
+                        "Image tiles per row",
+                        "UI_TILES_PER_ROW",
+                        R.string.tiles_per_row_label,
+                        UIPreferences.tilesPerRowDefault,
+                        3,
+                        10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "NWS icon size",
+                        "NWS_ICON_SIZE_PREF",
+                        R.string.nws_icon_size_np_label,
+                        UIPreferences.nwsIconSizeDefault,
+                        1,
+                        50
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Refresh interval for location in minutes",
+                        "REFRESH_LOC_MIN",
+                        R.string.refresh_loc_min_np_label,
+                        10,
+                        0,
+                        120
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
                         "Text size",
                         "TEXTVIEW_FONT_SIZE",
                         R.string.textview_fontsize_np_label,
                         UIPreferences.normalTextSizeDefault,
                         12,
                         25
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Text to speech speed, requires app restart",
+                        "TTS_SPEED_PREF",
+                        R.string.tts_speed_np_label,
+                        10,
+                        1,
+                        20
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "UI elevation height",
+                        "ELEVATION_PREF",
+                        R.string.elevation_np_label,
+                        MyApplication.elevationPrefDefault,
+                        0,
+                        30
                 ).card
         )
     }

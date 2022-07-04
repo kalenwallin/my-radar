@@ -27,11 +27,12 @@ internal class TileAdapter(
     }
 
     override fun onBindViewHolder(holder: RecyclerViewHolders, position: Int) {
-        val bitmap = if (!MyApplication.tileDownsize) {
-            UtilityImg.loadBitmap(context, itemList[position].photo, false)
-        } else {
-            UtilityImg.loadBitmap(context, itemList[position].photo, true)
-        }
+//        val bitmap = if (!MyApplication.tileDownsize) {
+//            UtilityImg.loadBitmap(context, itemList[position].photo, false)
+//        } else {
+//            UtilityImg.loadBitmap(context, itemList[position].photo, true)
+//        }
+        val bitmap = UtilityImg.loadBitmap(context, itemList[position].photo, false)
         val layoutParams = holder.imageView.layoutParams
         layoutParams.width = MyApplication.dm.widthPixels / tilesPerRow
         layoutParams.height = layoutParams.width * bitmap.height / bitmap.width

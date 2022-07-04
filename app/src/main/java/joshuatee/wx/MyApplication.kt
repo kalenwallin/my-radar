@@ -191,7 +191,7 @@ class MyApplication : Application() {
         var telecineSwitchShowCountdown = false
         var telecineSwitchRecordingNotification = false
         var telecineSwitchShowTouches = false
-        var tileDownsize = false
+//        var tileDownsize = false
         var iconsEvenSpaced = false
         var simpleMode = false
         var checkspc = false
@@ -349,7 +349,7 @@ class MyApplication : Application() {
             telecineSwitchShowTouches = false
             vrButton = getInitialPreference("VR_BUTTON", "false")
             radarUseJni = getInitialPreference("RADAR_USE_JNI", "false")
-            tileDownsize = getInitialPreference("TILE_IMAGE_DOWNSIZE", "false")
+//            tileDownsize = getInitialPreference("TILE_IMAGE_DOWNSIZE", "false")
             iconsEvenSpaced = getInitialPreference("UI_ICONS_EVENLY_SPACED", "false")
             simpleMode = getInitialPreference("SIMPLE_MODE", "false")
             checkspc = getInitialPreference("CHECKSPC", "false")

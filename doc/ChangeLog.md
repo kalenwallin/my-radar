@@ -32,6 +32,10 @@
 [[_TOC_]]
 
 ## 55606 2022_07_04
+* [ADD] refine labels in Settings -> UI
+* [ADD] remove option "Reduce size of tile images" TILE_IMAGE_DOWNSIZE
+* [ADD] remove option "Show VR button on main screen" VR_BUTTON
+* [ADD] Settings -> UI alphabetize
 
 ## 55605 2022_07_04
 * [REF] UtilityNws -> UtilityForecastIcon, ForecastIcon
