@@ -1,0 +1,119 @@
+/*
+
+    Copyright 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020  joshua.tee@gmail.com
+
+    This file is part of wX.
+
+    wX is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    wX is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with wX.  If not, see <http://www.gnu.org/licenses/>.
+
+*/
+
+package joshuatee.wx.ui
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+
+class ForecastIcon {
+
+//    private var c: Canvas
+//    private var gc1: GraphicsContext
+//
+//    constructor(weatherCondition: String) {
+//        val surf1 = Image(GlobalVariables.imageDir + weatherCondition + ".png")
+//        c = Canvas(dimensionInterim, dimensionInterim)
+//        gc1 = c.graphicsContext2D
+//        gc1.drawImage(surf1, 0.0, 0.0, surf1.width, surf1.height)
+//    }
+//
+//    constructor(leftWeatherCondition: String, rightWeatherCondition: String) {
+//        val surf1 = Image(GlobalVariables.imageDir + leftWeatherCondition + ".png")
+//        val surf2 = Image(GlobalVariables.imageDir + rightWeatherCondition + ".png")
+//        c = Canvas(dimensionInterim, dimensionInterim)
+//        gc1 = c.graphicsContext2D
+//        gc1.drawImage(
+//                surf1,
+//                0.0,
+//                0.0,
+//                surf1.width / 2.0 - padding,
+//                surf1.height,
+//                0.0,
+//                0.0,
+//                surf1.width / 2.0 - padding,
+//                surf1.height
+//        )
+//        gc1.drawImage(
+//                surf2,
+//                surf1.width * 0.25,
+//                0.0,
+//                surf1.width / 2.0,
+//                surf1.height,
+//                dimensionInterim / 2.0,
+//                0.0,
+//                surf1.width / 2.0 - padding,
+//                surf1.height
+//        )
+//    }
+//
+//    fun drawLeftText(leftNumber: String) {
+//        if (leftNumber != "" && leftNumber != "0") {
+//            gc1.fill = barColor
+//            gc1.fillRect(0.0, dimensionInterim - rectSize, dimensionInterim / 2.0 - padding, rectSize)
+//            gc1.stroke = textColor
+//            gc1.strokeText("$leftNumber%", spaceFromEdge, dimensionInterim - spaceFromEdge)
+//        }
+//    }
+//
+//    fun drawRightText(rightNumber: String) {
+//        if (rightNumber != "" && rightNumber != "0") {
+//            gc1.fill = barColor
+//            gc1.fillRect(dimensionInterim / 2.0, dimensionInterim - rectSize, dimensionInterim, rectSize)
+//            gc1.stroke = textColor
+//            gc1.strokeText("$rightNumber%", dimensionInterim / 2.0 + padding, dimensionInterim - spaceFromEdge)
+//        }
+//    }
+//
+//    fun drawSingleText(number: String) {
+//        gc1.fill = barColor
+//        gc1.fillRect(0.0, dimensionInterim - rectSize, dimensionInterim, rectSize)
+//        if (number != "") {
+//            gc1.stroke = textColor
+//            gc1.strokeText("$number%", spaceFromEdge, dimensionInterim - spaceFromEdge)
+//        }
+//    }
+//
+//    fun get(): Image {
+//        return c.snapshot(SnapshotParameters(), WritableImage(dimensionInterim.toInt(), dimensionInterim.toInt()))
+//    }
+
+    companion object {
+
+        private const val dimensions = 86
+        private const val numHeight = 15
+
+//        private const val dimensionInterim = 86.0
+//        private const val rectSize = 20.0
+//        private const val spaceFromEdge = 5.0
+//        private const val padding = 2.0
+//        private val barColor = Color.rgb(233, 233, 233, 0.75)
+//        private val textColor = Color.rgb(38, 97, 139)
+
+        fun blankBitmap() : Bitmap {
+            return Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888)
+        }
+    }
+}
+
+
