@@ -204,27 +204,30 @@ object UtilityForecastIcon {
             weatherCondition = UtilityString.parse(iconString, "([a-z_]+)")
         }
         // legacy add end
+        val forecastIcon = ForecastIcon(context, weatherCondition)
+        forecastIcon.drawSingleText(number)
+        return forecastIcon.get()
 
-        val bitmap = Bitmap.createBitmap(dimensions, dimensions, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        canvas.drawColor(UtilityTheme.primaryColorFromSelectedTheme)
-        val fileName = UtilityNwsIcon.iconMap["$weatherCondition.png"] ?: return bitmap
-        val bitmap1 = UtilityImg.loadBitmap(context, fileName, false)
-        val bitmap2 = Bitmap.createBitmap(bitmap1, 0, 0, dimensions, dimensions)
-        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, Paint(Paint.FILTER_BITMAP_FLAG))
-        val paint = ObjectPaint()
-        val yText = 84
-        val xText = if (number == "100") {
-            50
-        } else {
-            58
-        }
-        val paintStripe = ObjectPaintStripe()
-        if (number != "" && number != "0") {
-            canvas.drawRect(0.0f, (dimensions - numHeight).toFloat(), dimensions.toFloat(), dimensions.toFloat(), paintStripe.paint)
-            canvas.drawText("$number%", xText.toFloat(), yText.toFloat(), paint.paint)
-        }
-        return bitmap
+//        val bitmap = Bitmap.createBitmap(dimensions, dimensions, Bitmap.Config.ARGB_8888)
+//        val canvas = Canvas(bitmap)
+//        canvas.drawColor(UtilityTheme.primaryColorFromSelectedTheme)
+//        val fileName = UtilityNwsIcon.iconMap["$weatherCondition.png"] ?: return bitmap
+//        val bitmap1 = UtilityImg.loadBitmap(context, fileName, false)
+//        val bitmap2 = Bitmap.createBitmap(bitmap1, 0, 0, dimensions, dimensions)
+//        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, Paint(Paint.FILTER_BITMAP_FLAG))
+//        val paint = ObjectPaint()
+//        val yText = 84
+//        val xText = if (number == "100") {
+//            50
+//        } else {
+//            58
+//        }
+//        val paintStripe = ObjectPaintStripe()
+//        if (number != "" && number != "0") {
+//            canvas.drawRect(0.0f, (dimensions - numHeight).toFloat(), dimensions.toFloat(), dimensions.toFloat(), paintStripe.paint)
+//            canvas.drawText("$number%", xText.toFloat(), yText.toFloat(), paint.paint)
+//        }
+//        return bitmap
     }
 
     private fun getFilename(url: String): String {

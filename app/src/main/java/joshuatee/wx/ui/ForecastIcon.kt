@@ -25,19 +25,34 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import joshuatee.wx.R
+import joshuatee.wx.util.UtilityForecastIcon
+import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityNwsIcon
 
 class ForecastIcon {
 
 //    private var c: Canvas
 //    private var gc1: GraphicsContext
-//
-//    constructor(weatherCondition: String) {
+
+        var bitmap: Bitmap
+        var canvas: Canvas
+
+    constructor(context: Context, weatherCondition: String) {
 //        val surf1 = Image(GlobalVariables.imageDir + weatherCondition + ".png")
 //        c = Canvas(dimensionInterim, dimensionInterim)
 //        gc1 = c.graphicsContext2D
 //        gc1.drawImage(surf1, 0.0, 0.0, surf1.width, surf1.height)
-//    }
-//
+
+        bitmap = Bitmap.createBitmap(dimensions, dimensions, Bitmap.Config.ARGB_8888)
+        canvas = Canvas(bitmap)
+        canvas.drawColor(UtilityTheme.primaryColorFromSelectedTheme)
+        val fileName = UtilityNwsIcon.iconMap["$weatherCondition.png"] ?: R.drawable.bkn
+        val bitmap1 = UtilityImg.loadBitmap(context, fileName, false)
+        val bitmap2 = Bitmap.createBitmap(bitmap1, 0, 0, dimensions, dimensions)
+        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, Paint(Paint.FILTER_BITMAP_FLAG))
+    }
+
 //    constructor(leftWeatherCondition: String, rightWeatherCondition: String) {
 //        val surf1 = Image(GlobalVariables.imageDir + leftWeatherCondition + ".png")
 //        val surf2 = Image(GlobalVariables.imageDir + rightWeatherCondition + ".png")
@@ -84,19 +99,32 @@ class ForecastIcon {
 //            gc1.strokeText("$rightNumber%", dimensionInterim / 2.0 + padding, dimensionInterim - spaceFromEdge)
 //        }
 //    }
-//
-//    fun drawSingleText(number: String) {
+
+    fun drawSingleText(number: String) {
 //        gc1.fill = barColor
 //        gc1.fillRect(0.0, dimensionInterim - rectSize, dimensionInterim, rectSize)
 //        if (number != "") {
 //            gc1.stroke = textColor
 //            gc1.strokeText("$number%", spaceFromEdge, dimensionInterim - spaceFromEdge)
 //        }
-//    }
-//
-//    fun get(): Image {
-//        return c.snapshot(SnapshotParameters(), WritableImage(dimensionInterim.toInt(), dimensionInterim.toInt()))
-//    }
+
+        val paint = ObjectPaint()
+        val yText = 84
+        val xText = if (number == "100") {
+            50
+        } else {
+            58
+        }
+        val paintStripe = ObjectPaintStripe()
+        if (number != "" && number != "0") {
+            canvas.drawRect(0.0f, (dimensions - numHeight).toFloat(), dimensions.toFloat(), dimensions.toFloat(), paintStripe.paint)
+            canvas.drawText("$number%", xText.toFloat(), yText.toFloat(), paint.paint)
+        }
+    }
+
+    fun get(): Bitmap {
+        return bitmap
+    }
 
     companion object {
 
