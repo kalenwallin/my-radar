@@ -197,6 +197,11 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
+      android:name=".radar.RadarMosaicNwsActivity"
+      android:label=""
+      android:parentActivityName="WX" >
+  </activity>
+  <activity
       android:name=".vis.GoesActivity"
       android:label=""
       android:parentActivityName="WX" >

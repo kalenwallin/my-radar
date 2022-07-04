@@ -34,7 +34,6 @@ import androidx.drawerlayout.widget.DrawerLayout
 import joshuatee.wx.R
 import joshuatee.wx.util.Utility
 
-
 class ObjectNavDrawer(activity: Activity, private var labels: List<String>) {
 
     val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)

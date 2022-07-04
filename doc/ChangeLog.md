@@ -28,10 +28,12 @@
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 //             https://www.weather.gov/media/notification/pdf2/pns22-09_ridge_ii_public_local_standard_radar_pages.pdf
 //             https://www.weather.gov/media/notification/pdf2/pns22-19_aviation_website_upgrade.pdf
+// [FIX] when animating in vis/mosaic, show stop button, etc
 ```
 [[_TOC_]]
 
 ## 55607 2022_07_04
+* [ADD] framework for new NWS Mosaic (to replace AWC later this year)
 
 ## 55606 2022_07_04
 * [ADD] refine labels in Settings -> UI

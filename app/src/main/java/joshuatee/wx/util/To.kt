@@ -29,6 +29,8 @@ object To {
 
     fun double(s: String) = s.toDoubleOrNull() ?: 0.0
 
+    fun string(i: Int) = i.toString()
+
     fun stringPadLeft(s: String, padAmount: Int) = String.format("%-" + padAmount.toString() + "s", s)
 
     fun stringPadLeftZeros(s: Int, padAmount: Int) = String.format("%0" + padAmount.toString() + "d", s)
