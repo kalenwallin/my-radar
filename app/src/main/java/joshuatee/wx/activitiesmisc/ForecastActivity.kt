@@ -33,11 +33,11 @@ import android.widget.ScrollView
 import java.util.Locale
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.fragments.UtilityNws
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.ObjectCurrentConditions
 import joshuatee.wx.util.ObjectHazards
 import joshuatee.wx.util.ObjectSevenDay
+import joshuatee.wx.util.UtilityForecastIcon
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityTimeSunMoon
 import joshuatee.wx.util.UtilityTime
@@ -108,7 +108,7 @@ class ForecastActivity : BaseActivity() {
     private fun downloadCc() {
         objectCurrentConditions = ObjectCurrentConditions(this@ForecastActivity, latLon)
         objectCurrentConditions.timeCheck()
-        bitmapForCurrentCondition = UtilityNws.getIcon(this@ForecastActivity, objectCurrentConditions.iconUrl)
+        bitmapForCurrentCondition = UtilityForecastIcon.getIcon(this@ForecastActivity, objectCurrentConditions.iconUrl)
     }
 
     private fun updateCc() {
@@ -132,7 +132,7 @@ class ForecastActivity : BaseActivity() {
 
     private fun download7Day() {
         objectSevenDay = ObjectSevenDay(latLon)
-        bitmaps = objectSevenDay.icons.map { UtilityNws.getIcon(this@ForecastActivity, it) }
+        bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(this@ForecastActivity, it) }
     }
 
     private fun update7Day() {

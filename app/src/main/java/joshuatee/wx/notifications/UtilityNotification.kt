@@ -39,7 +39,6 @@ import joshuatee.wx.audio.AudioServiceForward
 import joshuatee.wx.audio.AudioServiceToggleState
 import joshuatee.wx.activitiesmisc.TextScreenActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.fragments.UtilityNws
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.audio.VoiceCommandActivity
@@ -219,9 +218,9 @@ object UtilityNotification {
                         }
                     }
                     val bmc = if (Location.isUS(locNumInt)) {
-                        UtilityNws.getIcon(context, objCc.iconUrl)
+                        UtilityForecastIcon.getIcon(context, objCc.iconUrl)
                     } else {
-                        UtilityNws.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
+                        UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
                     }
                     val noti = createNotificationBigTextBigIcon(
                             context,

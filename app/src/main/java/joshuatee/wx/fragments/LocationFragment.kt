@@ -684,9 +684,9 @@ class LocationFragment : Fragment() {
             objectCurrentConditions.timeCheck()
             if (homescreenFavLocal.contains("TXT-CC2")) {
                 bitmapForCurrentConditions = if (Location.isUS) {
-                    UtilityNws.getIcon(activityReference, objectCurrentConditions.iconUrl)
+                    UtilityForecastIcon.getIcon(activityReference, objectCurrentConditions.iconUrl)
                 } else {
-                    UtilityNws.getIcon(activityReference, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
+                    UtilityForecastIcon.getIcon(activityReference, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
                 }
             }
         } catch (e: Exception) {
@@ -721,7 +721,7 @@ class LocationFragment : Fragment() {
         try {
             Utility.writePref(activityReference, "FCST", objectSevenDay.sevenDayLong)
             if (homescreenFavLocal.contains("TXT-7DAY")) {
-                bitmaps = objectSevenDay.icons.map { UtilityNws.getIcon(activityReference, it) }
+                bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(activityReference, it) }
             }
         } catch (e: Exception) {
             UtilityLog.handleException(e)

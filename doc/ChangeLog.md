@@ -31,8 +31,8 @@
 ```
 [[_TOC_]]
 
-## 55605 2022_07_01
-*
+## 55605 2022_07_04
+* [REF] UtilityNws -> UtilityForecastIcon, ForecastIcon
 
 ## 55604 2022_07_01
 * [REF] following upgrades in build.gradle

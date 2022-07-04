@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.fragments
+package joshuatee.wx.util
 
 import joshuatee.wx.R
 

@@ -30,9 +30,9 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UtilityWidget
 import joshuatee.wx.WX
-import joshuatee.wx.fragments.UtilityNws
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityForecastIcon
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityTimeSunMoon
 
@@ -49,7 +49,7 @@ class ObjectWidgetCC(context: Context) {
         val sevenDay = Utility.readPref(context, "7DAY_EXT_WIDGET", "No data")
         var bitmap = UtilityImg.getBlankBitmap()
         if (Location.isUS(widgetLocationNumberAsInteger)) {
-            bitmap = UtilityNws.getIcon(context, iconUrl)
+            bitmap = UtilityForecastIcon.getIcon(context, iconUrl)
         }
         val stringSeparator = " - "
         val currentConditionsList = currentConditionsString.split(stringSeparator).dropLastWhile { it.isEmpty() }

@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.fragments
+package joshuatee.wx.util
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -29,10 +29,8 @@ import android.graphics.Paint
 import joshuatee.wx.ui.ObjectPaint
 import joshuatee.wx.ui.ObjectPaintStripe
 import joshuatee.wx.ui.UtilityTheme
-import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.util.UtilityString
 
-object UtilityNws {
+object UtilityForecastIcon {
 
     // Given the raw icon URL from NWS, determine if bitmap is on disk or must be created
     // input examples

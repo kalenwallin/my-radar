@@ -25,7 +25,7 @@ import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 
 import joshuatee.wx.fragments.UtilityLocationFragment
-import joshuatee.wx.fragments.UtilityNws
+import joshuatee.wx.util.UtilityForecastIcon
 
 /**
  * This is the service that provides the factory to be bound to the collection service.
@@ -94,7 +94,7 @@ internal class StackRemoteViewsFactory(private val context: Context) : RemoteVie
         val icons = iconString.split("!")
         if (position < icons.size) {
             remoteViews.setImageViewUri(R.id.iv, Uri.parse(""))
-            remoteViews.setImageViewBitmap(R.id.iv, UtilityNws.getIcon(context, icons[position]))
+            remoteViews.setImageViewBitmap(R.id.iv, UtilityForecastIcon.getIcon(context, icons[position]))
         }
         val fillInIntent = Intent()
         val extras = Bundle()
