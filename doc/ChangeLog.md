@@ -31,6 +31,8 @@
 ```
 [[_TOC_]]
 
+## 55607 2022_07_04
+
 ## 55606 2022_07_04
 * [ADD] refine labels in Settings -> UI
 * [ADD] remove option "Reduce size of tile images" TILE_IMAGE_DOWNSIZE
