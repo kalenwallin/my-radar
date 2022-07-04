@@ -40,6 +40,7 @@ class ForecastIcon {
     var context: Context
     val paint = ObjectPaint()
     val paintStripe = ObjectPaintStripe()
+    val nullImage = R.drawable.white_box
 
     constructor(context: Context, weatherCondition: String) {
 //        val surf1 = Image(GlobalVariables.imageDir + weatherCondition + ".png")
@@ -50,7 +51,7 @@ class ForecastIcon {
         bitmap = Bitmap.createBitmap(dimensions, dimensions, Bitmap.Config.ARGB_8888)
         canvas = Canvas(bitmap)
         canvas.drawColor(UtilityTheme.primaryColorFromSelectedTheme)
-        val fileName = UtilityNwsIcon.iconMap["$weatherCondition.png"] ?: R.drawable.bkn
+        val fileName = UtilityNwsIcon.iconMap["$weatherCondition.png"] ?: nullImage
         val bitmap1 = UtilityImg.loadBitmap(context, fileName, false)
         val bitmap2 = Bitmap.createBitmap(bitmap1, 0, 0, dimensions, dimensions)
         canvas.drawBitmap(bitmap2, 0.0f, 0.0f, Paint(Paint.FILTER_BITMAP_FLAG))
@@ -72,8 +73,8 @@ class ForecastIcon {
         bitmap = Bitmap.createBitmap(dimensions, dimensions, Bitmap.Config.ARGB_8888)
         canvas = Canvas(bitmap)
         canvas.drawColor(UtilityTheme.primaryColorFromSelectedTheme)
-        val fileNameLeft = UtilityNwsIcon.iconMap["$leftWeatherCondition.png"] ?: R.drawable.bkn
-        val fileNameRight = UtilityNwsIcon.iconMap["$rightWeatherCondition.png"] ?: R.drawable.bkn
+        val fileNameLeft = UtilityNwsIcon.iconMap["$leftWeatherCondition.png"] ?: nullImage
+        val fileNameRight = UtilityNwsIcon.iconMap["$rightWeatherCondition.png"] ?: nullImage
 //        if (fileNameLeft == null || fileNameRight == null) {
 //            return bitmap
 //        }
