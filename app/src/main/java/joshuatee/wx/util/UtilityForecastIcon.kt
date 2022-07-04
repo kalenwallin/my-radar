@@ -29,7 +29,6 @@ import android.graphics.Paint
 import joshuatee.wx.ui.ForecastIcon
 import joshuatee.wx.ui.ObjectPaint
 import joshuatee.wx.ui.ObjectPaintStripe
-import joshuatee.wx.ui.UtilityTheme
 
 object UtilityForecastIcon {
 
