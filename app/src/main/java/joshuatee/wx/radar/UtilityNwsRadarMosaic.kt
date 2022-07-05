@@ -51,16 +51,15 @@ object UtilityNwsRadarMosaic {
     }
 
     fun getAnimation(context: Context, sector: String): AnimationDrawable {
-        val returnList = mutableListOf<String>()
+        val urls = mutableListOf<String>()
         var add = ""
         if (sector == "CONUS") {
             add = "-LARGE"
         }
         for (index in 9 downTo 0) {
-            // foreach (int i in range3(9, -1, -1)) {
-            returnList.add(baseUrl + sector + add + "_" + To.string(index) + ".gif")
+            urls.add(baseUrl + sector + add + "_" + To.string(index) + ".gif")
         }
-        val bitmaps = returnList.map { it.getImage() }
+        val bitmaps = urls.map { it.getImage() }
         return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
 

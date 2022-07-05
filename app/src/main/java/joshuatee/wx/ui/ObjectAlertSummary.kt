@@ -138,11 +138,11 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
             cardText.text = ("Filter: " + filter.replace("\\^".toRegex(), "") + " (" + i + ")")
         }
         if (firstRun) {
-            val filterArray1 = mapEvent.keys.toList()
+            val filterArray1 = mapEvent.keys.sorted().toList()
             val filterArray1Label = mutableListOf<String>()
             filterArray1.indices.forEach { filterArray1Label.add(filterArray1[it] + ": " + mapEvent[filterArray1[it]]) }
 
-            val filterArray2 = mapState.keys.toList()
+            val filterArray2 = mapState.keys.sorted().toList()
             val filterArray2Label = mutableListOf<String>()
             filterArray2.indices.forEach { filterArray2Label.add(filterArray2[it] + ": " + mapState[filterArray2[it]]) }
 

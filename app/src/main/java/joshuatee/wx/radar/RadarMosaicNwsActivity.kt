@@ -33,12 +33,13 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
-import joshuatee.wx.vis.GoesActivity
 
 class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     //
-    // Provides native interface to AWC radar mosaics along with animations
+    // Provides native interface to NWS radar mosaics along with animations
+    //   https://www.weather.gov/media/notification/pdf2/pns22-09_ridge_ii_public_local_standard_radar_pages.pdf
+    //   https://www.weather.gov/media/notification/pdf2/pns22-19_aviation_website_upgrade.pdf
     //
     // arg1: "widget" (optional) - if this arg is specified it will show mosaic for widget location
     //       "location" for current location
@@ -65,7 +66,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
-        activityArguments = intent.getStringArrayExtra(RadarMosaicNwsActivity.URL)!!
+        activityArguments = intent.getStringArrayExtra(URL)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
         img = ObjectTouchImageView(this, this, toolbar, toolbarBottom, R.id.iv, objectNavDrawer, "")
         img.setMaxZoom(8.0f)
@@ -84,8 +85,6 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun getContent() {
-//        product = productLocal
-//        toolbar.subtitle = objectNavDrawer.getLabel()
         title = objectNavDrawer.url
         FutureVoid(this, { bitmap = UtilityNwsRadarMosaic.get(objectNavDrawer.url) }, ::showImage)
     }

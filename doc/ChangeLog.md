@@ -22,12 +22,9 @@
 // TODO [FIX] review multipane data usage
 // TODO [FIX] snow squall warning enabled - no way to long press
 // TODO [FIX] settings label for C/F to indicate what it modifies
-// TODO [FIX] usalerts filter is not sorted
 // TODO [ADD] user request for metar homescreen widget
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
-//             https://www.weather.gov/media/notification/pdf2/pns22-09_ridge_ii_public_local_standard_radar_pages.pdf
-//             https://www.weather.gov/media/notification/pdf2/pns22-19_aviation_website_upgrade.pdf
 // [FIX] when animating in vis/mosaic, show stop button, etc
 ```
 [[_TOC_]]
@@ -35,6 +32,7 @@
 ## 55607 2022_07_05
 * [ADD] framework for new NWS Mosaic (to replace AWC later this year), main menu, widget, homescreen widget
 * [FIX] NHC notifications will now alert for ATL or EPAC depending on which is selected
+* [ADD] In the US Alert viewer, show warning types and states in sorted manner
 
 ## 55606 2022_07_04
 * [ADD] refine labels in Settings -> UI
