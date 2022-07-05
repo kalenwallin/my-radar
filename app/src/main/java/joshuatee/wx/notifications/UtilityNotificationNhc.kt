@@ -47,15 +47,41 @@ object UtilityNotificationNhc {
         var notifUrls = ""
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
         val storms = UtilityNhc.getHurricaneInfo()
-        if (epac || atl) {
+
+        if (epac) {
             storms.forEach {
-                if (!muteStr.contains(it.id)) {
-                    notifUrls += sendNotification(context, MyApplication.alertNotificationSoundNhcAtl, it)
-                } else {
-                    UtilityLog.d("wx", "blocking " + it.id)
+                if (it.id.startsWith("ep")) {
+                    if (!muteStr.contains(it.id)) {
+                        notifUrls += sendNotification(context, MyApplication.alertNotificationSoundNhcAtl, it)
+                    } else {
+                        UtilityLog.d("wx", "blocking " + it.id)
+                    }
                 }
             }
         }
+
+        if (atl) {
+            storms.forEach {
+                if (it.id.startsWith("al")) {
+                    if (!muteStr.contains(it.id)) {
+                        notifUrls += sendNotification(context, MyApplication.alertNotificationSoundNhcAtl, it)
+                    } else {
+                        UtilityLog.d("wx", "blocking " + it.id)
+                    }
+                }
+            }
+        }
+
+//        if (epac || atl) {
+//            storms.forEach {
+//                if (!muteStr.contains(it.id)) {
+//                    notifUrls += sendNotification(context, MyApplication.alertNotificationSoundNhcAtl, it)
+//                } else {
+//                    UtilityLog.d("wx", "blocking " + it.id)
+//                }
+//            }
+//        }
+
         return notifUrls
     }
 

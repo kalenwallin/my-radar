@@ -34,6 +34,7 @@
 
 ## 55607 2022_07_04
 * [ADD] framework for new NWS Mosaic (to replace AWC later this year)
+* [FIX] NHC notifications will now alert for ATL or EPAC depending on which is selected
 
 ## 55606 2022_07_04
 * [ADD] refine labels in Settings -> UI
