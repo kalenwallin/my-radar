@@ -32,8 +32,8 @@
 ```
 [[_TOC_]]
 
-## 55607 2022_07_04
-* [ADD] framework for new NWS Mosaic (to replace AWC later this year)
+## 55607 2022_07_05
+* [ADD] framework for new NWS Mosaic (to replace AWC later this year), main menu, widget, homescreen widget
 * [FIX] NHC notifications will now alert for ATL or EPAC depending on which is selected
 
 ## 55606 2022_07_04

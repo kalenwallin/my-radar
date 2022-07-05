@@ -35,6 +35,7 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.RegExp
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.radar.UtilityAwcRadarMosaic
+import joshuatee.wx.radar.UtilityNwsRadarMosaic
 import joshuatee.wx.vis.UtilityGoes
 
 object UtilityDownload {
@@ -50,6 +51,12 @@ object UtilityDownload {
             sector = Utility.readPref(context, prefTokenSector, sector)
             product = Utility.readPref(context, prefTokenProduct, product)
             UtilityAwcRadarMosaic.get(sector, product)
+
+//            val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
+//            var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
+//            sector = Utility.readPref(context, prefTokenSector, sector)
+//            UtilityNwsRadarMosaic.get(sector)
+
         } catch (e: Exception) {
             UtilityLog.handleException(e)
             UtilityImg.getBlankBitmap()
