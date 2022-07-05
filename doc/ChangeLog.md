@@ -30,6 +30,10 @@
 [[_TOC_]]
 
 ## 55608 2022_07_05
+* [REF] complete task "deprecate SettingsPlaylistAutodownloadActivity" by doing the following
+  - remove UtilityPlayListAutoDownload
+  - remove DownloadPlaylistService
+  - remove DownloadPlaylistService from manifest
 
 ## 55607 2022_07_05
 * [ADD] framework for new NWS Mosaic (to replace AWC later this year), main menu, widget, homescreen widget
