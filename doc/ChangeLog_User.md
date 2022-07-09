@@ -6,7 +6,15 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55603 2022_06_29
+## 55607 2022_07_09 (BETA)
+* [FIX] NHC notifications will now alert for ATL or EPAC depending on which is selected
+* [ADD] In the US Alert viewer, show warning types and states in sorted manner
+* [ADD] Settings -> UI alphabetize
+* [ADD] refine labels in Settings -> UI
+* [ADD] remove option "Reduce size of tile images" TILE_IMAGE_DOWNSIZE
+* [ADD] remove option "Show VR button on main screen" VR_BUTTON
+
+## 55603 2022_06_29 (BETA)
 * [FIX] terminal radar TICH (Wichita, KS) was not properly coded (was TICT), it is now available for use
 * [FIX] prevent nexrad radar from showing stale SWO data (earlier fix was not good)
 * [ADD] SPC Meso additions

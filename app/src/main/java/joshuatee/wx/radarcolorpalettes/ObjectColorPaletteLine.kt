@@ -40,12 +40,12 @@ class ObjectColorPaletteLine {
         blue = To.int(items[4])
     }
 
-    constructor(items: List<String>, fn: (List<String>) -> Int) {
-        dbz = fn(items)
-        red = To.int(items[2])
-        green = To.int(items[3])
-        blue = To.int(items[4])
-    }
+//    constructor(items: List<String>, fn: (List<String>) -> Int) {
+//        dbz = fn(items)
+//        red = To.int(items[2])
+//        green = To.int(items[3])
+//        blue = To.int(items[4])
+//    }
 
     constructor(dbz: Int, red: String, green: String, blue: String) {
         this.dbz = dbz
