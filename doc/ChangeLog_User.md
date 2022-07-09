@@ -14,6 +14,7 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 * [ADD] remove option "Reduce size of tile images" TILE_IMAGE_DOWNSIZE
 * [ADD] remove option "Show VR button on main screen" VR_BUTTON
 * [ADD] Target the latest version of Android (this is periodically required to be compliant with Google Play Store)
+* [ADD] Upgrade software component required by wX (okhttp)
 
 ## 55603 2022_06_29 (BETA)
 * [FIX] terminal radar TICH (Wichita, KS) was not properly coded (was TICT), it is now available for use
