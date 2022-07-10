@@ -135,8 +135,7 @@ object UtilityMath {
             val s7 = 1.22874 * 10.0.pow(-3.0) * t.pow(2.0) * r
             val s8 = 8.5282 * 10.0.pow(-4.0) * t * r.pow(2.0)
             val s9 = 1.99 * 10.0.pow(-6.0) * t.pow(2.0) * r.pow(2.0)
-            val res1 = (s1 + s2 + s3 - s4 - s5 - s6 + s7 + s8 - s9).roundToInt().toString()
-            res1
+            (s1 + s2 + s3 - s4 - s5 - s6 + s7 + s8 - s9).roundToInt().toString()
         } else {
             ""
         }
