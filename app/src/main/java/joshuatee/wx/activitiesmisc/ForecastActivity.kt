@@ -70,7 +70,7 @@ class ForecastActivity : BaseActivity() {
     private val hazardCards = mutableListOf<ObjectCardText>()
     private lateinit var scrollView: ScrollView
     private lateinit var linearLayout: LinearLayout
-    private var bitmapForCurrentCondition: Bitmap = UtilityImg.getBlankBitmap()
+    private var bitmapForCurrentCondition = UtilityImg.getBlankBitmap()
     private var bitmaps = listOf<Bitmap>()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

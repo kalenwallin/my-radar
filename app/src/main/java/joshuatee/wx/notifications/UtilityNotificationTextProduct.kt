@@ -36,7 +36,7 @@ import joshuatee.wx.util.UtilityDownload
 
 object UtilityNotificationTextProduct {
 
-    const val PREF_TOKEN: String = "NOTIF_TEXT_PROD"
+    const val PREF_TOKEN = "NOTIF_TEXT_PROD"
 
     fun toggle(context: Context, view: View, prodOriginal: String) {
         val prod = prodOriginal.uppercase(Locale.US)

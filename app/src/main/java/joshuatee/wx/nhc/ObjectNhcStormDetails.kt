@@ -42,7 +42,7 @@ class ObjectNhcStormDetails(
         var intensity: String,
         var status: String): Serializable {
 
-    var center: String = "$lat $lon"
+    var center = "$lat $lon"
     var dateTime = lastUpdate
     var movement = UtilityMath.convertWindDir(movementDir.toDoubleOrNull() ?: 0.0) + " at " + movementSpeed + " mph"
     var baseUrl: String
@@ -58,14 +58,10 @@ class ObjectNhcStormDetails(
         goesUrl = "https://cdn.star.nesdis.noaa.gov/FLOATER/data/" + id.uppercase(Locale.US) + "/GEOCOLOR/latest.jpg"
     }
 
-    fun forTopHeader(): String {
-        return "$movement, $pressure mb, $intensity mph"
-    }
+    fun forTopHeader() = "$movement, $pressure mb, $intensity mph"
 
-    fun summaryForNotification(): String {
-        return name + " " + classification + MyApplication.newline + center + MyApplication.newline +
+    fun summaryForNotification() = name + " " + classification + MyApplication.newline + center + MyApplication.newline +
                 movement + MyApplication.newline + pressure + " mb" + MyApplication.newline + intensity + " mph"
-    }
 }
 
 /*

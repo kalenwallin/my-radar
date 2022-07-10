@@ -39,10 +39,10 @@ import kotlin.math.*
 
 internal object UtilityWXOGLPerf {
 
-    private const val M_180_div_PI: Float = (180.0 / PI).toFloat()
-    private const val M_PI_div_4: Float = (PI / 4.0).toFloat()
-    private const val M_PI_div_360: Float = (PI / 360.0).toFloat()
-    private const val TWICE_PI: Float = (2.0f * PI).toFloat()
+    private const val M_180_div_PI = (180.0 / PI).toFloat()
+    private const val M_PI_div_4 = (PI / 4.0).toFloat()
+    private const val M_PI_div_360 = (PI / 360.0).toFloat()
+    private const val TWICE_PI = (2.0 * PI).toFloat()
 
     fun decode8BitAndGenRadials(context: Context, radarBuffers: ObjectOglRadarBuffers): Int {
         var totalBins = 0
@@ -103,6 +103,12 @@ internal object UtilityWXOGLPerf {
                 binStart = radarBuffers.binSize
                 if (radialNumber == 0) angle0 = angle
                 angleV = if (radialNumber < numberOfRadials - 1) angleNext else angle0
+
+                angleVCos = cos((angleV / M_180_div_PI).toDouble()).toFloat()
+                angleVSin = sin((angleV / M_180_div_PI).toDouble()).toFloat()
+                angleCos = cos((angle / M_180_div_PI).toDouble()).toFloat()
+                angleSin = sin((angle / M_180_div_PI).toDouble()).toFloat()
+
                 for (bin in 0 until numberOfRleHalfWords) {
                     try {
                         curLevel = (dataInputStream.readUnsignedByte() and 0xFF).toByte() // was dis2!!.readUnsignedByte().toInt()
@@ -113,8 +119,7 @@ internal object UtilityWXOGLPerf {
                     if (curLevel == level) {
                         levelCount += 1
                     } else {
-                        angleVCos = cos((angleV / M_180_div_PI).toDouble()).toFloat()
-                        angleVSin = sin((angleV / M_180_div_PI).toDouble()).toFloat()
+
                         radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
                         radialIndex += 4
                         radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVSin)
@@ -123,8 +128,7 @@ internal object UtilityWXOGLPerf {
                         radialIndex += 4
                         radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleVSin)
                         radialIndex += 4
-                        angleCos = cos((angle / M_180_div_PI).toDouble()).toFloat()
-                        angleSin = sin((angle / M_180_div_PI).toDouble()).toFloat()
+
                         radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleCos)
                         radialIndex += 4
                         radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleSin)
@@ -197,14 +201,16 @@ internal object UtilityWXOGLPerf {
             } else {
                 radialStart.getFloat(0)
             }
+            angleVCos = cos((angleV / M_180_div_PI).toDouble()).toFloat()
+            angleVSin = sin((angleV / M_180_div_PI).toDouble()).toFloat()
+            angleCos = cos((angle / M_180_div_PI).toDouble()).toFloat()
+            angleSin = sin((angle / M_180_div_PI).toDouble()).toFloat()
             for (bin in 0 until radarBuffers.numRangeBins) {
                 curLevel = binBuff.get(binIndex).toInt()
                 binIndex += 1
                 if (curLevel == level) {
                     levelCount += 1
                 } else {
-                    angleVCos = cos((angleV / M_180_div_PI).toDouble()).toFloat()
-                    angleVSin = sin((angleV / M_180_div_PI).toDouble()).toFloat()
                     radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
                     radialIndex += 4
                     radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVSin)
@@ -213,8 +219,7 @@ internal object UtilityWXOGLPerf {
                     radialIndex += 4
                     radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleVSin)
                     radialIndex += 4
-                    angleCos = cos((angle / M_180_div_PI).toDouble()).toFloat()
-                    angleSin = sin((angle / M_180_div_PI).toDouble()).toFloat()
+
                     radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleCos)
                     radialIndex += 4
                     radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleSin)
