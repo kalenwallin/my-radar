@@ -27,7 +27,6 @@ import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 internal object ColorPalettes {
 
     fun initialize(context: Context) {
-        val productCodes = listOf(30, 56, 134, 135, 159, 161, 163, 165)
         val cm94 = ObjectColorPalette(context, 94)
         MyApplication.colorMap[94] = cm94
         MyApplication.colorMap[94]!!.initialize()
@@ -45,7 +44,7 @@ internal object ColorPalettes {
         MyApplication.colorMap[172] = cm172
         MyApplication.colorMap[172]!!.initialize()
         MyApplication.colorMap[170] = cm172
-        productCodes.forEach {
+        listOf(30, 56, 134, 135, 159, 161, 163, 165).forEach {
             MyApplication.colorMap[it] = ObjectColorPalette(context, it)
             MyApplication.colorMap[it]!!.initialize()
         }
