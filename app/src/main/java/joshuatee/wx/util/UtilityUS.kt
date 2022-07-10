@@ -161,15 +161,15 @@ object UtilityUS {
     }
 
     private fun get7Day(raw_data: Array<String>): String {
-        val dayHash = Hashtable<String, String>()
-        dayHash["Sun"] = "Sat"
-        dayHash["Mon"] = "Sun"
-        dayHash["Tue"] = "Mon"
-        dayHash["Wed"] = "Tue"
-        dayHash["Thu"] = "Wed"
-        dayHash["Fri"] = "Thu"
-        dayHash["Sat"] = "Fri"
-
+        val dayHash = mapOf(
+            "Sun" to "Sat",
+            "Mon" to "Sun",
+            "Tue" to "Mon",
+            "Wed" to "Tue",
+            "Thu" to "Wed",
+            "Fri" to "Thu",
+            "Sat" to "Fri",
+        )
         val sb = StringBuilder(250)
         var k = 1
         val sumCnt: Int
