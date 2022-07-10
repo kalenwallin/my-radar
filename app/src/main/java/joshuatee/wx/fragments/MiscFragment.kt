@@ -36,6 +36,7 @@ import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.radar.AwcRadarMosaicActivity
+import joshuatee.wx.radar.RadarMosaicNwsActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.vis.GoesActivity
 import joshuatee.wx.radar.WXGLRadarActivity
@@ -104,13 +105,23 @@ class MiscFragment : Fragment() {
                     arrayOf(),
                     "nhc", "NHC"
             )
-            hm["nwsmosaic"] = TileObject(
-                    R.drawable.nws_sector,
-                    AwcRadarMosaicActivity::class.java,
-                    AwcRadarMosaicActivity.URL,
-                    arrayOf(""),
-                    "nwsmosaic", "NWS Radar Mosaics"
-            )
+            if (UIPreferences.useAwcMosaic) {
+                hm["nwsmosaic"] = TileObject(
+                        R.drawable.nws_sector,
+                        AwcRadarMosaicActivity::class.java,
+                        AwcRadarMosaicActivity.URL,
+                        arrayOf(""),
+                        "nwsmosaic", "NWS Radar Mosaics"
+                )
+            } else {
+                hm["nwsmosaic"] = TileObject(
+                        R.drawable.nws_sector,
+                        RadarMosaicNwsActivity::class.java,
+                        RadarMosaicNwsActivity.URL,
+                        arrayOf(""),
+                        "nwsmosaic", "NWS Radar Mosaics"
+                )
+            }
             hm["goes"] = TileObject(
                     R.drawable.goes,
                     GoesActivity::class.java,

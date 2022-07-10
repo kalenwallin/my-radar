@@ -44,19 +44,20 @@ object UtilityDownload {
 
     fun getRadarMosaic(context: Context): Bitmap {
         return try {
-            var product = "rad_rala"
-            val prefTokenSector = "AWCMOSAIC_SECTOR_LAST_USED"
-            val prefTokenProduct = "AWCMOSAIC_PRODUCT_LAST_USED"
-            var sector = "us"
-            sector = Utility.readPref(context, prefTokenSector, sector)
-            product = Utility.readPref(context, prefTokenProduct, product)
-            UtilityAwcRadarMosaic.get(sector, product)
-
-//            val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
-//            var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
-//            sector = Utility.readPref(context, prefTokenSector, sector)
-//            UtilityNwsRadarMosaic.get(sector)
-
+            if (UIPreferences.useAwcMosaic) {
+                var product = "rad_rala"
+                val prefTokenSector = "AWCMOSAIC_SECTOR_LAST_USED"
+                val prefTokenProduct = "AWCMOSAIC_PRODUCT_LAST_USED"
+                var sector = "us"
+                sector = Utility.readPref(context, prefTokenSector, sector)
+                product = Utility.readPref(context, prefTokenProduct, product)
+                UtilityAwcRadarMosaic.get(sector, product)
+            } else {
+                val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
+                var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
+                sector = Utility.readPref(context, prefTokenSector, sector)
+                UtilityNwsRadarMosaic.get(sector)
+            }
         } catch (e: Exception) {
             UtilityLog.handleException(e)
             UtilityImg.getBlankBitmap()

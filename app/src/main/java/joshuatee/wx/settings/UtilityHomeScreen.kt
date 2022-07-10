@@ -28,6 +28,7 @@ import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.radar.AwcRadarMosaicActivity
+import joshuatee.wx.radar.RadarMosaicNwsActivity
 import joshuatee.wx.radar.WXGLRadarActivityMultiPane
 import joshuatee.wx.spc.*
 import joshuatee.wx.vis.GoesActivity
@@ -140,9 +141,15 @@ internal object UtilityHomeScreen {
         MyApplication.HM_CLASS_ARGS["RAD_1KM"] = arrayOf("1km", "rad", "ONEK", "STATE_UPPER")
         MyApplication.HM_CLASS_ID["RAD_1KM"] = SpcSoundingsActivity.URL
 
-        MyApplication.HM_CLASS["RAD_2KM"] = AwcRadarMosaicActivity::class.java
-        MyApplication.HM_CLASS_ARGS["RAD_2KM"] = arrayOf("")
-        MyApplication.HM_CLASS_ID["RAD_2KM"] = AwcRadarMosaicActivity.URL
+        if (UIPreferences.useAwcMosaic) {
+            MyApplication.HM_CLASS["RAD_2KM"] = AwcRadarMosaicActivity::class.java
+            MyApplication.HM_CLASS_ARGS["RAD_2KM"] = arrayOf("")
+            MyApplication.HM_CLASS_ID["RAD_2KM"] = AwcRadarMosaicActivity.URL
+        } else {
+            MyApplication.HM_CLASS["RAD_2KM"] = RadarMosaicNwsActivity::class.java
+            MyApplication.HM_CLASS_ARGS["RAD_2KM"] = arrayOf("")
+            MyApplication.HM_CLASS_ID["RAD_2KM"] = RadarMosaicNwsActivity.URL
+        }
 
         listOf(
             "FMAP",
