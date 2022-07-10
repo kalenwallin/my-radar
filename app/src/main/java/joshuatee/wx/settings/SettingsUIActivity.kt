@@ -297,6 +297,14 @@ class SettingsUIActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
+                        "Use AWC Radar Mosaic",
+                        "USE_AWC_MOSAIC",
+                        R.string.use_awc_mosaic,
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
                         "Use new NWS API for 7 day",
                         "USE_NWS_API_SEVEN_DAY",
                         R.string.use_nws_api

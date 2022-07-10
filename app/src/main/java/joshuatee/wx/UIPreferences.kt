@@ -64,11 +64,13 @@ object UIPreferences {
     var useNwsApi = false
     var useNwsApiForHourly = true
     var lightningUseGoes = true
+    var useAwcMosaic = true
 
     fun initPreferences(context: Context) {
         useNwsApi = Utility.readPref(context, "USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
         useNwsApiForHourly = Utility.readPref("USE_NWS_API_HOURLY", "true").startsWith("t")
         lightningUseGoes = Utility.readPref("LIGHTNING_USE_GOES", "true").startsWith("t")
+        useAwcMosaic = Utility.readPref("USE_AWC_MOSAIC", "true").startsWith("t")
         navDrawerMainScreen = Utility.readPref(context, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
         navDrawerMainScreenOnRight = Utility.readPref(context, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
         if (UtilityUI.isTablet()) {

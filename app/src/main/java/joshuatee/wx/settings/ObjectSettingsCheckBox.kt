@@ -76,7 +76,8 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
                 "RADAR_TOOLBAR_TRANSPARENT",
                 "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
                 "USE_NWS_API_HOURLY",
-                "LIGHTNING_USE_GOES"
+                "LIGHTNING_USE_GOES",
+                "USE_AWC_MOSAIC",
         )
         checkBox.isChecked = Utility.readPref(context, pref, java.lang.Boolean.toString(truePrefs.contains(pref))) == "true"
              || ( pref.startsWith(UtilityNavDrawer.getPrefVar("")) && Utility.readPref(context, pref, "") != "false")
