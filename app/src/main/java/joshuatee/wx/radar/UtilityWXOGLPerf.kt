@@ -47,24 +47,26 @@ internal object UtilityWXOGLPerf {
     fun decode8BitAndGenRadials(context: Context, radarBuffers: ObjectOglRadarBuffers): Int {
         var totalBins = 0
         try {
-            val dis = UCARRandomAccessFile(UtilityIO.getFilePath(context, radarBuffers.fileName))
-            dis.bigEndian = true
-            // ADVANCE PAST WMO HEADER
-            while (dis.readShort().toInt() != -1) {
-                // while (dis.readUnsignedShort() != 16) {
-            }
-            dis.skipBytes(100)
-            val magic = ByteArray(3)
-            magic[0] = 'B'.code.toByte()
-            magic[1] = 'Z'.code.toByte()
-            magic[2] = 'h'.code.toByte()
-            val compression = Compression.getCompression(magic)
-            val compressedFileSize = dis.length() - dis.filePointer
-            val buf = ByteArray(compressedFileSize.toInt())
-            dis.read(buf)
-            dis.close()
-            val decompressedStream = compression.decompress(ByteArrayInputStream(buf))
-            val dataInputStream = DataInputStream(BufferedInputStream(decompressedStream))
+//            val dis = UCARRandomAccessFile(UtilityIO.getFilePath(context, radarBuffers.fileName))
+//            dis.bigEndian = true
+//            // ADVANCE PAST WMO HEADER
+//            while (dis.readShort().toInt() != -1) {
+//                // while (dis.readUnsignedShort() != 16) {
+//            }
+//            dis.skipBytes(100)
+//            val magic = ByteArray(3)
+//            magic[0] = 'B'.code.toByte()
+//            magic[1] = 'Z'.code.toByte()
+//            magic[2] = 'h'.code.toByte()
+//            val compression = Compression.getCompression(magic)
+//            val compressedFileSize = dis.length() - dis.filePointer
+//            val buf = ByteArray(compressedFileSize.toInt())
+//            dis.read(buf)
+//            dis.close()
+//            val decompressedStream = compression.decompress(ByteArrayInputStream(buf))
+//            val dataInputStream = DataInputStream(BufferedInputStream(decompressedStream))
+
+            val dataInputStream = UtilityIO.uncompress(context, radarBuffers.fileName)
             dataInputStream.skipBytes(30)
             var numberOfRleHalfWords: Int
             radarBuffers.colormap.redValues.put(0, Color.red(radarBuffers.bgColor).toByte())
@@ -119,7 +121,6 @@ internal object UtilityWXOGLPerf {
                     if (curLevel == level) {
                         levelCount += 1
                     } else {
-
                         radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
                         radialIndex += 4
                         radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVSin)

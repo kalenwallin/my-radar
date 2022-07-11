@@ -38,7 +38,7 @@ internal class SevereNotice(val type: PolygonType) {
     val bitmaps = mutableListOf<Bitmap>()
     var numbers = mutableListOf<String>()
     var pattern: Pattern = Pattern.compile("")
-    private var typeAsString = when (type) {
+    var typeAsString = when (type) {
         PolygonType.MCD -> "MCD"
         PolygonType.WATCH -> "WATCH"
         PolygonType.MPD -> "MPD"

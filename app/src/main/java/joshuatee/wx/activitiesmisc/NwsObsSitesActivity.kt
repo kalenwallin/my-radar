@@ -46,8 +46,6 @@ class NwsObsSitesActivity : BaseActivity() {
     //
 
     private val listIds = mutableListOf<String>()
-    private val listCity = mutableListOf<String>()
-    private val listSort = mutableListOf<String>()
     private var siteDisplay = false
     private var stateSelected = ""
     private lateinit var objectRecyclerView: ObjectRecyclerView
@@ -107,7 +105,9 @@ class NwsObsSitesActivity : BaseActivity() {
     private fun getContent() {
         val text = UtilityIO.readTextFileFromRaw(resources, R.raw.stations_us4)
         val lines = text.split("\n")
-        listOf(listCity, listIds, listSort).forEach { it.clear() }
+        val listSort = mutableListOf<String>()
+        val listCity = mutableListOf<String>()
+        listOf(listIds).forEach { it.clear() }
         listCity.add("..Back to state list")
         listIds.add("..Back to state list")
         lines.filterTo(listSort) { it.startsWith(stateSelected.uppercase(Locale.US)) }
