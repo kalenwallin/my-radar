@@ -208,8 +208,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (om.modelType == ModelType.NCEP) {
             om.run = om.rtd.mostRecentRun
             om.rtd.listRun = om.ncepRuns
-            //spRun.setSelection(om.rtd.mostRecentRun)
-            //if (om.model == "CFS" && 0 == ) UtilityModels.getContent(this@ModelsGenericActivity, om, listOf(""), uiDispatcher)
             miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
             (0 until om.times.size).forEach {
                 val items = MyApplication.space.split(om.times[it])[0]
