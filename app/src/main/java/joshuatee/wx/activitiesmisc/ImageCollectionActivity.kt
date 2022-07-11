@@ -54,7 +54,6 @@ class ImageCollectionActivity : VideoRecordActivity() {
     private lateinit var img: ObjectTouchImageView
     private lateinit var drw: ObjectNavDrawer
     private lateinit var imageCollection: ObjectImagesCollection
-    private lateinit var activityArguments: Array<String>
     private var animDrawable = AnimationDrawable()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -74,7 +73,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.imagecollection, iconsEvenlySpaced = true, bottomToolbar = false)
-        activityArguments = intent.getStringArrayExtra(TYPE)!!
+        val activityArguments = intent.getStringArrayExtra(TYPE)!!
         imageCollection = MyApplication.imageCollectionMap[activityArguments[0]]!!
         title = imageCollection.title
         drw = ObjectNavDrawer(this, imageCollection.labels, imageCollection.urls, ::getContent)
