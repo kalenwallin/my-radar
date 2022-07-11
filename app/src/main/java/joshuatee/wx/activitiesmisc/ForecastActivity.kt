@@ -57,7 +57,6 @@ class ForecastActivity : BaseActivity() {
 
     companion object { const val URL = "" }
 
-    private lateinit var activityArguments: Array<String>
     private var latLon = LatLon()
     private var objectCurrentConditions = ObjectCurrentConditions()
     private var objectHazards = ObjectHazards()
@@ -83,7 +82,7 @@ class ForecastActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         scrollView = findViewById(R.id.scrollView)
         linearLayout = findViewById(R.id.linearLayout)
-        activityArguments = intent.getStringArrayExtra(URL)!!
+        val activityArguments = intent.getStringArrayExtra(URL)!!
         latLon = LatLon(activityArguments[0], activityArguments[1])
         title = "Forecast for"
         toolbar.subtitle = latLon.latString + "," + latLon.lonString
