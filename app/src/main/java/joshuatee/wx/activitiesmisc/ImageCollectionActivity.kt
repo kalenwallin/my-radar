@@ -44,6 +44,10 @@ import joshuatee.wx.vis.UtilityGoesFullDisk
 
 class ImageCollectionActivity : VideoRecordActivity() {
 
+    //
+    // used for OPC, GOES Full Disk, other?
+    //
+
     companion object { const val TYPE = "" }
 
     private var bitmap = UtilityImg.getBlankBitmap()
