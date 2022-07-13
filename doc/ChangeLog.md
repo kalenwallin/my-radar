@@ -35,7 +35,7 @@
   - remove DownloadPlaylistService
   - remove DownloadPlaylistService from manifest
 * [ADD] Option to use new NWS Radar Mosaic (restart required). This is a temporary option as it appears likely the default mosaic will switch to NWS (away from AWC) later this year
-
+* [REF] move patterns in RegExp that are only used in one class back into those classes
 
 ## 55607 2022_07_05
 * [ADD] framework for new NWS Mosaic (to replace AWC later this year), main menu, widget, homescreen widget

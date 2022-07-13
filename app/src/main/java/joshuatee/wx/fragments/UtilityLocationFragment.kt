@@ -30,8 +30,37 @@ import joshuatee.wx.radar.WXGLRender
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.Utility
 import java.util.*
+import java.util.regex.Pattern
 
 object UtilityLocationFragment {
+
+    val nws7DayTemp1: Pattern = Pattern.compile("with a low around (-?[0-9]{1,3})\\.")
+    val nws7DayTemp2: Pattern = Pattern.compile("with a high near (-?[0-9]{1,3})\\.")
+    val nws7DayTemp3: Pattern = Pattern.compile("teady temperature around (-?[0-9]{1,3})\\.")
+    val nws7DayTemp4: Pattern = Pattern.compile("Low around (-?[0-9]{1,3})\\.")
+    val nws7DayTemp5: Pattern = Pattern.compile("High near (-?[0-9]{1,3})\\.")
+    val nws7DayTemp6: Pattern = Pattern.compile("emperature falling to around (-?[0-9]{1,3}) ")
+    val nws7DayTemp7: Pattern = Pattern.compile("emperature rising to around (-?[0-9]{1,3}) ")
+    val nws7DayTemp8: Pattern = Pattern.compile("emperature falling to near (-?[0-9]{1,3}) ")
+    val nws7DayTemp9: Pattern = Pattern.compile("emperature rising to near (-?[0-9]{1,3}) ")
+    val nws7DayTemp10: Pattern = Pattern.compile("High near (-?[0-9]{1,3}),")
+    val nws7DayTemp11: Pattern = Pattern.compile("Low around (-?[0-9]{1,3}),")
+    val sevenDayWind1: Pattern = Pattern.compile("wind ([0-9]*) to ([0-9]*) mph")
+    val sevenDayWind2: Pattern = Pattern.compile("wind around ([0-9]*) mph")
+    val sevenDayWind3: Pattern = Pattern.compile("with gusts as high as ([0-9]*) mph")
+    val sevenDayWind4: Pattern = Pattern.compile(" ([0-9]*) to ([0-9]*) mph after")
+    val sevenDayWind5: Pattern = Pattern.compile(" around ([0-9]*) mph after ")
+    val sevenDayWind6: Pattern = Pattern.compile(" ([0-9]*) to ([0-9]*) mph in ")
+    val sevenDayWind7: Pattern = Pattern.compile("around ([0-9]*) mph")
+    val sevenDayWind8: Pattern = Pattern.compile("Winds could gust as high as ([0-9]*) mph\\.")
+    val sevenDayWind9: Pattern = Pattern.compile(" ([0-9]*) to ([0-9]*) mph.")
+    val sevenDayWinddir1: Pattern = Pattern.compile("\\. (\\w+\\s?\\w*) wind ")
+    val sevenDayWinddir2: Pattern = Pattern.compile("wind becoming (.*?) [0-9]")
+    val sevenDayWinddir3: Pattern = Pattern.compile("wind becoming (\\w+\\s?\\w*) around")
+    val sevenDayWinddir4: Pattern = Pattern.compile("Breezy, with a[n]? (.*?) wind")
+    val sevenDayWinddir5: Pattern = Pattern.compile("Windy, with a[n]? (.*?) wind")
+    val sevenDayWinddir6: Pattern = Pattern.compile("Blustery, with a[n]? (.*?) wind")
+    val sevenDayWinddir7: Pattern = Pattern.compile("Light (.*?) wind")
 
     private val windDirectionMap = mapOf(
             "north" to "N",
@@ -55,24 +84,24 @@ object UtilityLocationFragment {
     fun extract7DayMetrics(chunk: String): String {
         val spacing = " "
         // wind 24 to 29 mph
-        val wind = chunk.parseMultiple(RegExp.sevenDayWind1, 2)
+        val wind = chunk.parseMultiple(sevenDayWind1, 2)
         // wind around 9 mph
-        val wind2 = chunk.parse(RegExp.sevenDayWind2)
+        val wind2 = chunk.parse(sevenDayWind2)
         // 5 to 10 mph after
-        val wind3 = chunk.parseMultiple(RegExp.sevenDayWind4, 2)
+        val wind3 = chunk.parseMultiple(sevenDayWind4, 2)
         // around 5 mph after
-        val wind4 = chunk.parse(RegExp.sevenDayWind5)
+        val wind4 = chunk.parse(sevenDayWind5)
         // 5 to 7 mph in
-        val wind5 = chunk.parseMultiple(RegExp.sevenDayWind6, 2)
+        val wind5 = chunk.parseMultiple(sevenDayWind6, 2)
         // around 6 mph.
-        val wind7 = chunk.parse(RegExp.sevenDayWind7)
+        val wind7 = chunk.parse(sevenDayWind7)
         // with gusts as high as 21 mph
-        var gust = chunk.parse(RegExp.sevenDayWind3)
+        var gust = chunk.parse(sevenDayWind3)
         // 5 to 7 mph.
-        val wind9 = chunk.parseMultiple(RegExp.sevenDayWind9, 2)
+        val wind9 = chunk.parseMultiple(sevenDayWind9, 2)
         // Winds could gusts as high as 21 mph.
         if (gust == "") {
-            gust = chunk.parse(RegExp.sevenDayWind8)
+            gust = chunk.parse(sevenDayWind8)
         }
         gust = if (gust != "") {
             " G $gust mph"
@@ -101,13 +130,13 @@ object UtilityLocationFragment {
     fun setNwsIconSize() = (MyApplication.dm.widthPixels * (MyApplication.nwsIconSize / 100.0f)).toInt()
 
     fun extractWindDirection(chunk: String): String {
-        val windDir1 = chunk.parseLastMatch(RegExp.sevenDayWinddir1)
-        val windDir2 = chunk.parseLastMatch(RegExp.sevenDayWinddir2)
-        val windDir3 = chunk.parseLastMatch(RegExp.sevenDayWinddir3)
-        val windDir4 = chunk.parseLastMatch(RegExp.sevenDayWinddir4)
-        val windDir5 = chunk.parseLastMatch(RegExp.sevenDayWinddir5)
-        val windDir6 = chunk.parseLastMatch(RegExp.sevenDayWinddir6)
-        val windDir7 = chunk.parseLastMatch(RegExp.sevenDayWinddir7)
+        val windDir1 = chunk.parseLastMatch(sevenDayWinddir1)
+        val windDir2 = chunk.parseLastMatch(sevenDayWinddir2)
+        val windDir3 = chunk.parseLastMatch(sevenDayWinddir3)
+        val windDir4 = chunk.parseLastMatch(sevenDayWinddir4)
+        val windDir5 = chunk.parseLastMatch(sevenDayWinddir5)
+        val windDir6 = chunk.parseLastMatch(sevenDayWinddir6)
+        val windDir7 = chunk.parseLastMatch(sevenDayWinddir7)
         var retStr = ""
         when {
             windDir4 != "" -> retStr = windDir4
@@ -132,17 +161,17 @@ object UtilityLocationFragment {
 
     fun extractTemperature(blob: String): String {
         val list = listOf(
-                RegExp.nws7DayTemp1,
-                RegExp.nws7DayTemp2,
-                RegExp.nws7DayTemp3,
-                RegExp.nws7DayTemp4,
-                RegExp.nws7DayTemp5,
-                RegExp.nws7DayTemp6,
-                RegExp.nws7DayTemp7,
-                RegExp.nws7DayTemp8,
-                RegExp.nws7DayTemp9,
-                RegExp.nws7DayTemp10,
-                RegExp.nws7DayTemp11
+                nws7DayTemp1,
+                nws7DayTemp2,
+                nws7DayTemp3,
+                nws7DayTemp4,
+                nws7DayTemp5,
+                nws7DayTemp6,
+                nws7DayTemp7,
+                nws7DayTemp8,
+                nws7DayTemp9,
+                nws7DayTemp10,
+                nws7DayTemp11
         )
         list.forEach {
             val temp = blob.parse(it)

@@ -29,9 +29,9 @@ import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityMath
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.RegExp
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
+import java.util.regex.Pattern
 
 internal object UtilityMetar {
 
@@ -44,6 +44,12 @@ internal object UtilityMetar {
     private var initializedObsMap = false
     private val obsLatLon = mutableMapOf<String, Array<String>>()
     val timer = DownloadTimer("METAR")
+
+    private val pattern1: Pattern = Pattern.compile(".*? (M?../M?..) .*?")
+    private val pattern2: Pattern = Pattern.compile(".*? A([0-9]{4})")
+    private val pattern3: Pattern = Pattern.compile("AUTO ([0-9].*?KT) .*?")
+    private val pattern4: Pattern = Pattern.compile("Z ([0-9].*?KT) .*?")
+    private val pattern5: Pattern = Pattern.compile("SM (.*?) M?[0-9]{2}/")
 
     fun getStateMetarArrayForWXOGL(context: Context, rid: String, paneNumber: Int) {
         if (timer.isRefreshNeeded(context) || rid != metarDataList[paneNumber].obsStateOld) {
@@ -75,14 +81,18 @@ internal object UtilityMetar {
                 var validWindGust = false
                 if ((z.startsWith("K") || z.startsWith("P")) && !z.contains("NIL")) {
                     val tmpArr2 = MyApplication.space.split(z)
-                    val tmpBlob = z.parse(RegExp.patternMetarWxogl1) // ".*? (M{0,1}../M{0,1}..) .*?"
+                    val tmpBlob = z.parse(pattern1)
                     val tdArr = MyApplication.slash.split(tmpBlob)
                     var timeBlob = ""
-                    if (tmpArr2.size > 1) timeBlob = tmpArr2[1]
-                    var pressureBlob = z.parse(RegExp.patternMetarWxogl2) // ".*? A([0-9]{4})"
-                    var windBlob = z.parse(RegExp.patternMetarWxogl3) // "AUTO ([0-9].*?KT) .*?"
-                    if (windBlob == "") windBlob = z.parse(RegExp.patternMetarWxogl4)
-                    val conditionsBlob = z.parse(RegExp.patternMetarWxogl5) // "SM (.*?) M{0,1}[0-9]{2}/"
+                    if (tmpArr2.size > 1) {
+                        timeBlob = tmpArr2[1]
+                    }
+                    var pressureBlob = z.parse(pattern2)
+                    var windBlob = z.parse(pattern3)
+                    if (windBlob == "") {
+                        windBlob = z.parse(pattern4)
+                    }
+                    val conditionsBlob = z.parse(pattern5)
                     var visBlob = z.parse(" ([0-9].*?SM) ")
                     val visBlobArr = MyApplication.space.split(visBlob)
                     val visBlobDisplay = visBlobArr.last()
