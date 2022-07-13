@@ -77,14 +77,18 @@ class ObjectSevenDay {
         return if (UIPreferences.useNwsApi) {
             val icons = html.parseColumn("\"icon\": \"(.*?)\",")
             var iconList = ""
-            icons.forEach { iconList += "$it!" }
+            icons.forEach {
+                iconList += "$it!"
+            }
             iconList
         } else {
             val forecastStringList = UtilityUS.getCurrentConditionsUS(html)
             val iconString = forecastStringList[0]
             val icons = UtilityString.parseColumn(iconString, "<icon-link>(.*?)</icon-link>")
             var iconList = ""
-            icons.forEach { iconList += "$it!" }
+            icons.forEach {
+                iconList += "$it!"
+            }
             iconList
         }
     }
