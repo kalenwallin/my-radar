@@ -25,8 +25,6 @@ import java.util.regex.Pattern
 
 object RegExp {
 
-    val utilnxanimPattern1: Pattern = Pattern.compile(">(sn.[0-9]{4})</a>")
-    val utilnxanimPattern2: Pattern = Pattern.compile(".*?([0-9]{2}-[A-Za-z]{3}-[0-9]{4} [0-9]{2}:[0-9]{2}).*?")
     val stiPattern1: Pattern = Pattern.compile("AZ/RAN(.*?)V")
     val stiPattern2: Pattern = Pattern.compile("MVT(.*?)V")
     val stiPattern3: Pattern = Pattern.compile("\\d+")
