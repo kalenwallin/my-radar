@@ -79,7 +79,9 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
             metarWeatherCondition
         }
         condition = condition.replace("; Lightning Observed", "")
-        if (condition == "Mist") condition = "Fog/Mist"
+        if (condition == "Mist") {
+            condition = "Fog/Mist"
+        }
         icon = decodeIconFromMetar(condition, obsClosest)
         condition = condition.replace(";", " and")
         val metarDataList = metarData.split(MyApplication.newline)
@@ -109,7 +111,9 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
     private fun capitalizeString(string: String): String {
         val tokens = string.split(" ")
         var newString = ""
-        tokens.forEach { word -> newString += word.replaceFirstChar { it.uppercase() } + " " }
+        tokens.forEach { word ->
+            newString += word.replaceFirstChar { it.uppercase() } + " "
+        }
         return newString.trimEnd()
     }
 
