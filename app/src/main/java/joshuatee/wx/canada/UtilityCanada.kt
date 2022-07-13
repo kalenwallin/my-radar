@@ -22,10 +22,8 @@
 package joshuatee.wx.canada
 
 import java.util.Locale
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.util.Utility
-
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.GlobalArrays
 import joshuatee.wx.radar.LatLon
@@ -245,7 +243,7 @@ object UtilityCanada {
     fun getLocationUrl(x: String, y: String): String {
         val prov = x.split(":").dropLastWhile { it.isEmpty() }
         val id = y.split(":").dropLastWhile { it.isEmpty() }
-        return if (prov.count() < 2 || id.count() < 1) {
+        return if (prov.count() < 2 || id.isEmpty()) {
             ""
         } else {
             MyApplication.canadaEcSitePrefix + "/city/pages/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_metric_e.html"

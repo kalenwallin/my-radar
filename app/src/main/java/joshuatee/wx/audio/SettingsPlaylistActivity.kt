@@ -131,7 +131,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private fun updateListNoInit() {
         MyApplication.playlistStr = ridFav
         val tempList = ridFav.split(":")
-        (1 until tempList.size).forEach { playListItems[it - 1] = getLongString(tempList[it]) }
+        (1 until tempList.size).forEach {
+            playListItems[it - 1] = getLongString(tempList[it])
+        }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {

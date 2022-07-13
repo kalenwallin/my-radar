@@ -27,17 +27,20 @@ import android.graphics.drawable.AnimationDrawable
 import java.util.Locale
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.MyApplication
-import joshuatee.wx.RegExp
 import joshuatee.wx.util.UtilityImgAnim
+import java.util.regex.Pattern
 
 internal object UtilityModelNcepInputOutput {
+
+    private val pattern1: Pattern = Pattern.compile("([0-9]{2}Z)")
+    private val pattern2: Pattern = Pattern.compile("var current_cycle_white . .([0-9 ]{11} UTC)")
 
     fun getRunTime(model: String, param: String, spinnerSectorCurrent: String): RunTimeData {
         val runData = RunTimeData()
         val runCompletionDataStr = StringBuilder(100)
         val url = "${MyApplication.nwsMagNcepWebsitePrefix}/model-guidance-model-parameter.php?group=Model%20Guidance&model=" + model.uppercase(Locale.US) + "&area=" + spinnerSectorCurrent + "&ps=area"
         val fullHtml = url.getHtml()
-        val html = fullHtml.parse(RegExp.ncepPattern2).replace("UTC", "Z").replace(" ", "")
+        val html = fullHtml.parse(pattern2).replace("UTC", "Z").replace(" ", "")
         runCompletionDataStr.append(html.replace("Z", " UTC"))
         if (runCompletionDataStr.length > 8) {
             runCompletionDataStr.insert(8, " ")
@@ -47,7 +50,7 @@ internal object UtilityModelNcepInputOutput {
                 runCompletionDataStr + "&cycle=" + runCompletionDataStr + "&param=" + param + "&ps=area"
         val timeCompleteHtml = timeCompleteUrl.replace(" ", "%20").getHtml()
         runData.imageCompleteStr = timeCompleteHtml.parseLastMatch("SubmitImageForm.(.*?).\"")
-        runData.mostRecentRun = html.parseLastMatch(RegExp.ncepPattern1)
+        runData.mostRecentRun = html.parseLastMatch(pattern1)
         return runData
     }
 
