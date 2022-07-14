@@ -36,6 +36,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.radar.WXGLNexrad
+import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.radarcolorpalettes.UtilityColorPalette
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCard
@@ -94,9 +95,9 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
             textToSave = textToSave.replace(",,".toRegex(), ",")
             palContent.setText(textToSave)
             Utility.writePref(context, "RADAR_COLOR_PAL_" + type + "_" + palTitle.text.toString(), textToSave)
-            if (!MyApplication.radarColorPaletteList[typeAsInt]!!.contains(palTitle.text.toString())) {
-                MyApplication.radarColorPaletteList[typeAsInt] = MyApplication.radarColorPaletteList[typeAsInt]!! + ":" + palTitle.text.toString()
-                Utility.writePref(context, "RADAR_COLOR_PALETTE_" + type + "_LIST", MyApplication.radarColorPaletteList[typeAsInt]!!)
+            if (!ObjectColorPalette.radarColorPaletteList[typeAsInt]!!.contains(palTitle.text.toString())) {
+                ObjectColorPalette.radarColorPaletteList[typeAsInt] = ObjectColorPalette.radarColorPaletteList[typeAsInt]!! + ":" + palTitle.text.toString()
+                Utility.writePref(context, "RADAR_COLOR_PALETTE_" + type + "_LIST", ObjectColorPalette.radarColorPaletteList[typeAsInt]!!)
             }
             toolbar.subtitle = "Last saved: $date"
         } else {

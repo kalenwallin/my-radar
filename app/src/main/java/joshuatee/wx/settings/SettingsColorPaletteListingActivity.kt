@@ -24,11 +24,11 @@ package joshuatee.wx.settings
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.widget.LinearLayout
-
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.WXGLNexrad
+import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCardText
 
@@ -45,7 +45,7 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
             val card = ObjectCardText(
                     this,
                     linearLayout,
-                    WXGLNexrad.productCodeStringToName[product] + ": " + MyApplication.radarColorPalette[product],
+                    WXGLNexrad.productCodeStringToName[product] + ": " + ObjectColorPalette.radarColorPalette[product],
                     MyApplication.textSizeNormal,
                     MyApplication.paddingSettings
             )
@@ -59,7 +59,7 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
     override fun onRestart() {
         cardColorPalettes.indices.forEach {
             val product = WXGLNexrad.productCodeStringToName[WXGLNexrad.colorPaletteProducts[it]] ?: "Reflectivity"
-            val label = product + ": " + MyApplication.radarColorPalette[WXGLNexrad.colorPaletteProducts[it]]
+            val label = product + ": " + ObjectColorPalette.radarColorPalette[WXGLNexrad.colorPaletteProducts[it]]
             cardColorPalettes[it].text = label
         }
         super.onRestart()

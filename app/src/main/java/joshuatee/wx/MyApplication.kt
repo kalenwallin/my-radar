@@ -196,8 +196,7 @@ class MyApplication : Application() {
         var spcMesoFav = ""
         var caRidFav = ""
         var nwsTextFav = ""
-        var radarColorPalette = mutableMapOf<Int, String>()
-        var radarColorPaletteList = mutableMapOf<Int, String>()
+
         var notifSoundUri = ""
         var homescreenFav = ""
         const val HOMESCREEN_FAV_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
@@ -275,7 +274,7 @@ class MyApplication : Application() {
             UIPreferences.initPreferences(context)
             RadarPreferences.radarGeometrySetColors()
             listOf(94, 99, 134, 135, 159, 161, 163, 165, 172).forEach {
-                radarColorPalette[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
+                ObjectColorPalette.radarColorPalette[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
             }
             cardCorners = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, preferences.getInt("CARD_CORNER_RADIUS", 0).toFloat(), dm)
             telecineVideoSizePercentage = preferencesTelecine.getInt("video-size", 100)
@@ -323,7 +322,9 @@ class MyApplication : Application() {
             caRidFav = getInitialPreferenceString("RID_CA_FAV", prefSeparator)
             nwsTextFav = getInitialPreferenceString("NWS_TEXT_FAV", prefSeparator)
             notifSoundUri = getInitialPreferenceString("NOTIF_SOUND_URI", "")
-            if (notifSoundUri == "") notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
+            if (notifSoundUri == "") {
+                notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
+            }
             spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")
             homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", HOMESCREEN_FAV_DEFAULT)
             locDisplayImg = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
@@ -352,7 +353,7 @@ class MyApplication : Application() {
             playlistStr = getInitialPreferenceString("PLAYLIST", "")
             notifTextProdStr = getInitialPreferenceString(UtilityNotificationTextProduct.PREF_TOKEN, "")
             WXGLNexrad.colorPaletteProducts.forEach {
-                radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
+                ObjectColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
             }
             wxoglZoom = preferences.getFloat("WXOGL_ZOOM", wxoglSize.toFloat() / 10.0f)
             wxoglRid = getInitialPreferenceString("WXOGL_RID", "")

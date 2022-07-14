@@ -23,8 +23,6 @@ package joshuatee.wx.radarcolorpalettes
 
 import android.content.Context
 
-import joshuatee.wx.MyApplication
-
 object UtilityColorPaletteGeneric {
 
     private fun generate(context: Context, colorMapProductCode: Int, code: String) {
@@ -171,7 +169,7 @@ object UtilityColorPaletteGeneric {
     fun loadColorMap(context: Context, product: Int) {
         // This is the entrance method to load a colormap called at various spots
         // http://www.usawx.com/grradarexamples.htm
-        var code = MyApplication.radarColorPalette[product] ?: ""
+        var code = ObjectColorPalette.radarColorPalette[product] ?: ""
         if (code == "COD") {
             code =  "CODENH"
         }

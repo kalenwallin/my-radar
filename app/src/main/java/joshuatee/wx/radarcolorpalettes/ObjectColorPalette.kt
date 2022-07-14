@@ -25,13 +25,14 @@ import android.content.Context
 import android.graphics.Color
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-
 import joshuatee.wx.util.UtilityLog
 
 class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
 
     companion object {
         val colorMap = mutableMapOf<Int, ObjectColorPalette>()
+        val radarColorPalette = mutableMapOf<Int, String>()
+        val radarColorPaletteList = mutableMapOf<Int, String>()
     }
 
     var redValues: ByteBuffer = ByteBuffer.allocateDirect(16)

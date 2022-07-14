@@ -22,7 +22,6 @@
 package joshuatee.wx.radarcolorpalettes
 
 import android.content.Context
-import joshuatee.wx.MyApplication
 
 internal object UtilityColorPalette165 {
 
@@ -53,6 +52,6 @@ internal object UtilityColorPalette165 {
     }
 
     fun loadColorMap(context: Context) {
-        generate(context, MyApplication.radarColorPalette[radarColorPaletteCode]!!)
+        generate(context, ObjectColorPalette.radarColorPalette[radarColorPaletteCode]!!)
     }
 }
