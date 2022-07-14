@@ -30,11 +30,11 @@ import android.widget.CompoundButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import joshuatee.wx.Extensions.setPadding
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.GeographyType
+import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.ui.ObjectCard
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.ui.ObjectDialogue
@@ -121,10 +121,10 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
                 "RADAR_STATE_HIRES", "RADAR_COUNTY_HIRES", "RADAR_HW_ENH_EXT", "RADAR_CAMX_BORDERS", "WXOGL_SPOTTERS", "WXOGL_SPOTTERS_LABEL" -> {
                     MyApplication.initPreferences(context)
                     when (pref) {
-                        "RADAR_STATE_HIRES" -> MyApplication.initRadarGeometryByType(context, GeographyType.STATE_LINES)
-                        "RADAR_COUNTY_HIRES" -> MyApplication.initRadarGeometryByType(context, GeographyType.COUNTY_LINES)
-                        "RADAR_HW_ENH_EXT" -> MyApplication.initRadarGeometryByType(context, GeographyType.HIGHWAYS_EXTENDED)
-                        "RADAR_CAMX_BORDERS" -> MyApplication.initRadarGeometryByType(context, GeographyType.STATE_LINES)
+                        "RADAR_STATE_HIRES" -> RadarGeometry.initRadarGeometryByType(context, GeographyType.STATE_LINES)
+                        "RADAR_COUNTY_HIRES" -> RadarGeometry.initRadarGeometryByType(context, GeographyType.COUNTY_LINES)
+                        "RADAR_HW_ENH_EXT" -> RadarGeometry.initRadarGeometryByType(context, GeographyType.HIGHWAYS_EXTENDED)
+                        "RADAR_CAMX_BORDERS" -> RadarGeometry.initRadarGeometryByType(context, GeographyType.STATE_LINES)
                     }
                     GeographyType.refresh()
                 }
