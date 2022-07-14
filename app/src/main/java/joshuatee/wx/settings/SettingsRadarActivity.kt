@@ -62,7 +62,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.cod_warnings_default_label
                 ).card
         )
-        MyApplication.radarWarningPolygons.forEach {
+        RadarPreferences.radarWarningPolygons.forEach {
             linearLayout.addView(
                     ObjectSettingsCheckBox(
                             this,
@@ -593,7 +593,7 @@ class SettingsRadarActivity : BaseActivity() {
         }
         GeographyType.refresh()
         PolygonType.refresh()
-        MyApplication.initGenericRadarWarnings(this)
+        RadarPreferences.initGenericRadarWarnings(this)
         super.onPause()
     }
 

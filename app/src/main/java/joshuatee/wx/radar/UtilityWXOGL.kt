@@ -34,6 +34,7 @@ import joshuatee.wx.Extensions.*
 
 //import joshuatee.wx.RegExp
 import joshuatee.wx.objects.ObjectWarning
+import joshuatee.wx.settings.RadarPreferences
 
 object UtilityWXOGL {
 
@@ -122,7 +123,7 @@ object UtilityWXOGL {
 
     fun showTextProducts(latLon: LatLon): String {
         var html = MyApplication.severeDashboardTor.value + MyApplication.severeDashboardTst.value + MyApplication.severeDashboardFfw.value
-        MyApplication.radarWarningPolygons.forEach {
+        RadarPreferences.radarWarningPolygons.forEach {
             if (it.isEnabled) html += it.storage.value
         }
         val warnings = ObjectWarning.parseJson(html)

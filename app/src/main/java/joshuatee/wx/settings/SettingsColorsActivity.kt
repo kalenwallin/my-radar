@@ -70,7 +70,7 @@ class SettingsColorsActivity : BaseActivity() {
             "NWS Forecast Icon Bottom color" to "NWS_ICON_BOTTOM_COLOR",
             "Nexrad Radar Background color" to "NEXRAD_RADAR_BACKGROUND_COLOR"
         )
-        MyApplication.radarWarningPolygons.forEach { mapColorToPref[it.name + " color"] = it.prefTokenColor }
+        RadarPreferences.radarWarningPolygons.forEach { mapColorToPref[it.name + " color"] = it.prefTokenColor }
         objectSettingsColorLabels = mapColorToPref.keys.sorted().map { ObjectSettingsColorLabel(this, it, mapColorToPref[it]!!) }
         objectSettingsColorLabels.forEach { linearLayout.addView(it.card) }
     }

@@ -35,9 +35,7 @@ import java.util.regex.Pattern
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.objects.GeographyType
-import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
@@ -411,22 +409,12 @@ class MyApplication : Application() {
             GeographyType.refresh()
         }
 
-        var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
         const val animationIntervalDefault = 8
 
         private fun initRadarGeometryAll(context: Context) {
-            initGenericRadarWarnings(context)
+            RadarPreferences.initGenericRadarWarnings(context)
             GeographyType.values().forEach {
                 RadarGeometry.initRadarGeometryByType(context, it)
-            }
-        }
-
-        fun initGenericRadarWarnings(context: Context) {
-            // FIXME don't need both, prefer top one shared with iOS
-            ObjectPolygonWarning.load(context)
-            radarWarningPolygons.clear()
-            PolygonWarningType.values().forEach {
-                radarWarningPolygons.add(ObjectPolygonWarning(context, it))
             }
         }
 

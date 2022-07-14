@@ -21,8 +21,11 @@
 
 package joshuatee.wx.settings
 
+import android.content.Context
 import android.graphics.Color
 import joshuatee.wx.MyApplication
+import joshuatee.wx.objects.ObjectPolygonWarning
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.*
 import joshuatee.wx.radar.UtilityDownloadMcd
 import joshuatee.wx.radar.UtilityDownloadMpd
@@ -111,6 +114,8 @@ object RadarPreferences {
     var radarColorObsWindbarbs = 0
     var radarColorCountyLabels = 0
 
+    var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
+
     fun initRadarPreferences() {
         radarShowWpcFronts = getInitialPreference("RADAR_SHOW_WPC_FRONTS", "false")
         MyApplication.radarLocationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
@@ -188,6 +193,15 @@ object RadarPreferences {
         radarColorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
         radarColorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
         radarColorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
+    }
+
+    fun initGenericRadarWarnings(context: Context) {
+        // FIXME don't need both, prefer top one shared with iOS
+        ObjectPolygonWarning.load(context)
+        radarWarningPolygons.clear()
+        PolygonWarningType.values().forEach {
+            radarWarningPolygons.add(ObjectPolygonWarning(context, it))
+        }
     }
 
     private fun resetTimerOnRadarPolygons() {

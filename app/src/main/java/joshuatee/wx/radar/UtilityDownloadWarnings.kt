@@ -26,6 +26,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityDownloadNws
 
 internal object UtilityDownloadWarnings {
@@ -45,7 +46,7 @@ internal object UtilityDownloadWarnings {
             if (PolygonType.TST.pref) {
                 getPolygonVtec(context)
             }
-            MyApplication.radarWarningPolygons.forEach {
+            RadarPreferences.radarWarningPolygons.forEach {
                 if (it.isEnabled) {
                     it.storage.valueSet(context, getVtecByType(it.type))
                 } else {

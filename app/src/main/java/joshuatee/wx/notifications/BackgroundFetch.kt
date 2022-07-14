@@ -40,6 +40,7 @@ import joshuatee.wx.radar.UtilityDownloadMcd
 import joshuatee.wx.radar.UtilityDownloadMpd
 import joshuatee.wx.radar.UtilityDownloadWarnings
 import joshuatee.wx.radar.UtilityDownloadWatch
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
 
@@ -61,7 +62,7 @@ class BackgroundFetch(val context: Context) {
             val requestID = UtilityTime.currentTimeMillis().toInt()
             notificationUrls += UtilityNotification.send(context, it.toString(), requestID + 1)
         }
-        MyApplication.radarWarningPolygons.forEach {
+        RadarPreferences.radarWarningPolygons.forEach {
             if (it.isEnabled) {
                 it.storage.valueSet(context, UtilityDownloadWarnings.getVtecByType(it.type))
             } else {
