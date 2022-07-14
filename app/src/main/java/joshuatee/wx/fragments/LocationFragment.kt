@@ -47,6 +47,7 @@ import joshuatee.wx.UIPreferences
 import joshuatee.wx.notifications.UtilityNotificationTools
 import joshuatee.wx.objects.*
 import joshuatee.wx.radar.*
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.*
 import kotlinx.coroutines.*
 
@@ -381,7 +382,7 @@ class LocationFragment : Fragment() {
             }
         }
         // recent adds Jan 2020
-        if (MyApplication.radarWarnings && activityReferenceWithNull != null) {
+        if (RadarPreferences.radarWarnings && activityReferenceWithNull != null) {
             withContext(Dispatchers.IO) { UtilityDownloadWarnings.get(activityReference) }
             if (!wxglRenders[idx].product.startsWith("2")) {
                 UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
@@ -435,7 +436,7 @@ class LocationFragment : Fragment() {
                 objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
             }
         }
-        if (MyApplication.wxoglCenterOnLocation) {
+        if (RadarPreferences.wxoglCenterOnLocation) {
             wxglSurfaceViews[idx].resetView()
         }
     }

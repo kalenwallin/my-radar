@@ -176,8 +176,8 @@ class SettingsRadarActivity : BaseActivity() {
         )
         linearLayout.addView(gpsSw.card)
         gpsSw.setOnCheckedChangeListener { compoundButton, _ ->
-            MyApplication.locationDotFollowsGps = compoundButton.isChecked
-            if (MyApplication.locationDotFollowsGps != Utility.readPref(
+            RadarPreferences.locationDotFollowsGps = compoundButton.isChecked
+            if (RadarPreferences.locationDotFollowsGps != Utility.readPref(
                             this,
                             "LOCDOT_FOLLOWS_GPS",
                             "false"
@@ -344,7 +344,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Warning line size",
                         "RADAR_WARN_LINESIZE",
                         R.string.warn_linesize_np_label,
-                        MyApplication.radarWarnLineSizeDefault,
+                        RadarPreferences.radarWarnLineSizeDefault,
                         1,
                         10
                 ).card
@@ -355,7 +355,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "MCD/MPD/Watch line size",
                         "RADAR_WATMCD_LINESIZE",
                         R.string.watmcd_linesize_np,
-                        MyApplication.radarWatchMcdLineSizeDefault,
+                        RadarPreferences.radarWatchMcdLineSizeDefault,
                         1,
                         10
                 ).card
@@ -465,7 +465,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Location marker size",
                         "RADAR_LOCDOT_SIZE",
                         R.string.locdot_size_np,
-                        MyApplication.radarLocationDotSizeDefault,
+                        RadarPreferences.radarLocationDotSizeDefault,
                         1,
                         50
                 ).card
@@ -520,7 +520,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Storm spotter size",
                         "RADAR_SPOTTER_SIZE",
                         R.string.spotter_size_label,
-                        MyApplication.radarSpotterSizeDefault,
+                        RadarPreferences.radarSpotterSizeDefault,
                         1,
                         50
                 ).card
@@ -531,7 +531,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Aviation dot size",
                         "RADAR_AVIATION_SIZE",
                         R.string.aviation_size_label,
-                        MyApplication.radarAviationSizeDefault,
+                        RadarPreferences.radarAviationSizeDefault,
                         1,
                         50
                 ).card
@@ -542,7 +542,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Text size",
                         "RADAR_TEXT_SIZE",
                         R.string.text_size_label,
-                        (MyApplication.radarTextSizeDefault * 10).toInt(),
+                        (RadarPreferences.radarTextSizeDefault * 10).toInt(),
                         4,
                         40
                 ).card

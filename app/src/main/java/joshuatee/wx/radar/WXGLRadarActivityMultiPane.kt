@@ -48,6 +48,7 @@ import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.SettingsRadarActivity
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
@@ -312,7 +313,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglRenders[it].rid = Utility.readPref(this, prefPrefix + "_RID", initialRadarSite)
             }
         }
-        if (MyApplication.dualpaneshareposn) {
+        if (RadarPreferences.dualpaneshareposn) {
                 (1 until numberOfPanes).forEach { wxglRenders[it].rid = wxglRenders[0].rid }
         }
         val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
@@ -334,7 +335,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 Utility.readPref(this, prefPrefix + xPref, 0.0f),
                 Utility.readPref(this, prefPrefix + yPref, 0.0f)
         )
-        if (MyApplication.dualpaneshareposn) {
+        if (RadarPreferences.dualpaneshareposn) {
             (1 until numberOfPanes).forEach {
                 wxglSurfaceViews[it].scaleFactor = wxglSurfaceViews[0].scaleFactor
                 wxglRenders[it].setViewInitial(
@@ -367,7 +368,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     // TODO method for ContextCompat
     private fun checkForAutoRefresh() {
-        if (MyApplication.wxoglRadarAutoRefresh || MyApplication.locationDotFollowsGps) {
+        if (MyApplication.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
             mInterval = 60000 * Utility.readPref(this, "RADAR_REFRESH_INTERVAL", 3)
             locationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -488,7 +489,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 //    UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
                 //}
                 UtilityRadarUI.updateLastRadarTime(this@WXGLRadarActivityMultiPane)
-                if (MyApplication.wxoglCenterOnLocation) {
+                if (RadarPreferences.wxoglCenterOnLocation) {
                     wxglSurfaceViews[z].resetView()
                     //UtilityWXGLTextObject.hideLabels(it, wxglTextObjects)
                     //UtilityWXGLTextObject.showLabels(it, wxglTextObjects)
@@ -820,7 +821,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             animateButton.setIcon(MyApplication.ICON_PLAY_WHITE)
             animateButton.title = animateButtonPlayString
         }
-        if (MyApplication.dualpaneshareposn) {
+        if (RadarPreferences.dualpaneshareposn) {
             // if one long presses change the currently active radar as well
             curRadar = idxIntAl
             panesList.forEach {
@@ -928,13 +929,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun setToolbarTitle() {
         if (numberOfPanes == 4) {
-            title = if (MyApplication.dualpaneshareposn) {
+            title = if (RadarPreferences.dualpaneshareposn) {
                 (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + "," + wxglRenders[2].product + "," + wxglRenders[3].product + ")"
             } else {
                 (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") " + wxglRenders[2].rid + "(" + wxglRenders[2].product + ") " + wxglRenders[3].rid + "(" + wxglRenders[3].product + ")"
             }
         } else if (numberOfPanes == 2) {
-            title = if (MyApplication.dualpaneshareposn) {
+            title = if (RadarPreferences.dualpaneshareposn) {
                 (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + ")"
             } else {
                 (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") "
@@ -959,7 +960,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         panesList.forEach {
             wxglRenders[it].constructLocationDot(locXCurrent, locYCurrent, false)
             wxglSurfaceViews[it].requestRender()
-            if (MyApplication.wxoglCenterOnLocation) {
+            if (RadarPreferences.wxoglCenterOnLocation) {
                 wxglSurfaceViews[it].resetView()
                 UtilityWXGLTextObject.hideLabels(it, wxglTextObjects)
                 UtilityWXGLTextObject.showLabels(it, wxglTextObjects)
@@ -996,7 +997,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun longPressRadarSiteSwitch(string: String) {
         val newRadarSite = string.parse(UtilityRadarUI.longPressRadarSiteRegex)
-        if (MyApplication.dualpaneshareposn) {
+        if (RadarPreferences.dualpaneshareposn) {
             panesList.forEach { wxglRenders[it].rid = newRadarSite }
             ridChanged = true
             ridMapSwitch(wxglRenders[curRadar].rid)
@@ -1052,7 +1053,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getContentIntelligent() {
-        if (MyApplication.dualpaneshareposn) {
+        if (RadarPreferences.dualpaneshareposn) {
             if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) getContentSerial() else getContentParallel()
         } else {
             getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)

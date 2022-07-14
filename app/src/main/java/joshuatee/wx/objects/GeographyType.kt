@@ -23,6 +23,7 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.MyApplication
 import joshuatee.wx.radar.RadarGeometry
+import joshuatee.wx.settings.RadarPreferences
 import java.nio.ByteBuffer
 
 enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: Int, var color: Int, var pref: Boolean, var lineWidth: Int) {
@@ -32,38 +33,38 @@ enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: 
             RadarGeometry.countState,
             MyApplication.radarColorState,
             true,
-            MyApplication.radarStateLineSize
+            RadarPreferences.radarStateLineSize
     ),
     COUNTY_LINES(
             RadarGeometry.countyRelativeBuffer,
             RadarGeometry.countCounty,
             MyApplication.radarColorCounty,
-            MyApplication.radarCounty,
-            MyApplication.radarCountyLineSize
+            RadarPreferences.radarCounty,
+            RadarPreferences.radarCountyLineSize
     ),
     LAKES(
             RadarGeometry.lakesRelativeBuffer,
             RadarGeometry.countLakes,
             MyApplication.radarColorLakes,
-            MyApplication.radarLakes,
-            MyApplication.radarLakeLineSize
+            RadarPreferences.radarLakes,
+            RadarPreferences.radarLakeLineSize
     ),
     HIGHWAYS(
             RadarGeometry.hwRelativeBuffer,
             RadarGeometry.countHw,
             MyApplication.radarColorHw,
-            MyApplication.radarHw,
-            MyApplication.radarHwLineSize
+            RadarPreferences.radarHw,
+            RadarPreferences.radarHwLineSize
     ),
     HIGHWAYS_EXTENDED(
             RadarGeometry.hwExtRelativeBuffer,
             RadarGeometry.countHwExt,
             MyApplication.radarColorHwExt,
-            MyApplication.radarHwEnhExt,
-            MyApplication.radarHwExtLineSize
+            RadarPreferences.radarHwEnhExt,
+            RadarPreferences.radarHwExtLineSize
     ),
-    CITIES(ByteBuffer.allocate(0), 0, MyApplication.radarColorCity, MyApplication.radarCities, 0),
-    COUNTY_LABELS(ByteBuffer.allocate(0), 0, MyApplication.radarColorCountyLabels, MyApplication.radarCountyLabels, 0),
+    CITIES(ByteBuffer.allocate(0), 0, MyApplication.radarColorCity, RadarPreferences.radarCities, 0),
+    COUNTY_LABELS(ByteBuffer.allocate(0), 0, MyApplication.radarColorCountyLabels, RadarPreferences.radarCountyLabels, 0),
     NONE(ByteBuffer.allocateDirect(0), 0, 0, false, 0);
 
     // FIXME refresh rest of values
@@ -85,18 +86,18 @@ enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: 
             HIGHWAYS.color = MyApplication.radarColorHw
 
             STATE_LINES.pref = true
-            COUNTY_LINES.pref = MyApplication.radarCounty
-            LAKES.pref = MyApplication.radarLakes
-            HIGHWAYS.pref = MyApplication.radarHw
-            HIGHWAYS_EXTENDED.pref = MyApplication.radarHwEnhExt
-            CITIES.pref = MyApplication.radarCities
-            COUNTY_LABELS.pref = MyApplication.radarCountyLabels
+            COUNTY_LINES.pref = RadarPreferences.radarCounty
+            LAKES.pref = RadarPreferences.radarLakes
+            HIGHWAYS.pref = RadarPreferences.radarHw
+            HIGHWAYS_EXTENDED.pref = RadarPreferences.radarHwEnhExt
+            CITIES.pref = RadarPreferences.radarCities
+            COUNTY_LABELS.pref = RadarPreferences.radarCountyLabels
 
-            STATE_LINES.lineWidth = MyApplication.radarStateLineSize
-            COUNTY_LINES.lineWidth = MyApplication.radarCountyLineSize
-            LAKES.lineWidth = MyApplication.radarLakeLineSize
-            HIGHWAYS.lineWidth = MyApplication.radarHwLineSize
-            HIGHWAYS_EXTENDED.lineWidth = MyApplication.radarHwExtLineSize
+            STATE_LINES.lineWidth = RadarPreferences.radarStateLineSize
+            COUNTY_LINES.lineWidth = RadarPreferences.radarCountyLineSize
+            LAKES.lineWidth = RadarPreferences.radarLakeLineSize
+            HIGHWAYS.lineWidth = RadarPreferences.radarHwLineSize
+            HIGHWAYS_EXTENDED.lineWidth = RadarPreferences.radarHwExtLineSize
         }
     }
 }

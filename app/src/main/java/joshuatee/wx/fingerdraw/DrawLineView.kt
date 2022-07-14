@@ -31,6 +31,7 @@ import android.view.View
 import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.radar.LatLon
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import kotlin.math.*
@@ -91,7 +92,7 @@ class DrawLineView : View {
         this.setOnTouchListener(drawListener)
         paint.color = MyApplication.drawToolColor
         paint.isAntiAlias = true
-        paint.strokeWidth = MyApplication.drawToolSize.toFloat()
+        paint.strokeWidth = RadarPreferences.drawToolSize.toFloat()
         paint.textSize = textSize
         paintText.color = Color.WHITE
         if (!MyApplication.blackBg) {

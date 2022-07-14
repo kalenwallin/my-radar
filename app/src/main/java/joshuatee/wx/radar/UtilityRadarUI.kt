@@ -35,6 +35,7 @@ import joshuatee.wx.util.*
 import kotlin.math.roundToInt
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.*
+import joshuatee.wx.settings.RadarPreferences
 
 internal object UtilityRadarUI {
 
@@ -104,7 +105,7 @@ internal object UtilityRadarUI {
         val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree, distRidKm)
         val heightMsl = (wxglRender.wxglNexradLevel3.radarHeight + heightAgl)
         longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
-        if (MyApplication.radarShowWpcFronts) {
+        if (RadarPreferences.radarShowWpcFronts) {
             var wpcFrontsTimeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
             wpcFrontsTimeStamp = wpcFrontsTimeStamp.replace(UtilityTime.getYear().toString(), "")
             if (wpcFrontsTimeStamp.length > 6) {
@@ -116,17 +117,17 @@ internal object UtilityRadarUI {
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
         // FIXME TODO what is this doing?
         ObjectPolygonWarning.isCountNonZero()
-        if ((MyApplication.radarWarnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
+        if ((RadarPreferences.radarWarnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
             longPressList.add("Show Warning text")
         }
         // Thanks to Ely
-        if (MyApplication.radarWatMcd && MyApplication.watchLatLonList.value != "") {
+        if (RadarPreferences.radarWatMcd && MyApplication.watchLatLonList.value != "") {
             longPressList.add("Show Watch text")
         }
-        if (MyApplication.radarWatMcd && MyApplication.mcdLatLon.value != "") {
+        if (RadarPreferences.radarWatMcd && MyApplication.mcdLatLon.value != "") {
             longPressList.add("Show MCD text")
         }
-        if (MyApplication.radarMpd && MyApplication.mpdLatLon.value != "") {
+        if (RadarPreferences.radarMpd && MyApplication.mpdLatLon.value != "") {
             longPressList.add("Show MPD text")
         }
         // end Thanks to Ely
@@ -243,7 +244,7 @@ internal object UtilityRadarUI {
                     wxglRender.deconstructHWLines()
             }.start()
             Thread {
-                if (MyApplication.radarHwEnhExt) {
+                if (RadarPreferences.radarHwEnhExt) {
                     wxglRender.constructHWEXTLines()
                     wxglSurfaceView.requestRender()
                 } else
@@ -259,8 +260,8 @@ internal object UtilityRadarUI {
             wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
-        if (MyApplication.locationDotFollowsGps) fnGps()
-        if (PolygonType.LOCDOT.pref || MyApplication.locationDotFollowsGps) {
+        if (RadarPreferences.locationDotFollowsGps) fnGps()
+        if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
             wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archiveMode)
         } else {
@@ -297,7 +298,7 @@ internal object UtilityRadarUI {
 
     fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
-            if (MyApplication.radarShowWpcFronts && !archiveMode) wxglRender.constructWpcFronts() else wxglRender.deconstructWpcFronts()
+            if (RadarPreferences.radarShowWpcFronts && !archiveMode) wxglRender.constructWpcFronts() else wxglRender.deconstructWpcFronts()
             wxglSurfaceView.requestRender()
         }.start()
     }
@@ -318,8 +319,8 @@ internal object UtilityRadarUI {
         if (PolygonType.STI.pref && !archiveMode) wxglRender.constructStiLines() else wxglRender.deconstructStiLines()
         if (PolygonType.HI.pref && !archiveMode) wxglRender.constructHi() else wxglRender.deconstructHi()
         if (PolygonType.TVS.pref && !archiveMode) wxglRender.constructTvs() else wxglRender.deconstructTvs()
-        if (MyApplication.locationDotFollowsGps && !archiveMode) fnGps()
-        if (PolygonType.LOCDOT.pref || archiveMode || MyApplication.locationDotFollowsGps) {
+        if (RadarPreferences.locationDotFollowsGps && !archiveMode) fnGps()
+        if (PolygonType.LOCDOT.pref || archiveMode || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
             wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archiveMode)
         } else {

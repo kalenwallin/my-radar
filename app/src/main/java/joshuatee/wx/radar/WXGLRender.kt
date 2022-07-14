@@ -36,6 +36,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
@@ -124,7 +125,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                     it.draw(projectionNumbers)
                 }
             }
-            if (locationDotBuffers.isInitialized && MyApplication.locationDotFollowsGps) {
+            if (locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 locCircleBuffers.lenInit = locationDotBuffers.lenInit
                 UtilityWXOGLPerf.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
             }
@@ -357,7 +358,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         GLES20.glEnableVertexAttribArray(colorHandle)
         matrixProjectionAndView = matrixProjectionAndViewOrig
         Matrix.multiplyMM(matrixProjectionAndView, 0, matrixProjection, 0, matrixView, 0)
-        if (!MyApplication.wxoglCenterOnLocation) {
+        if (!RadarPreferences.wxoglCenterOnLocation) {
             Matrix.translateM(matrixProjectionAndView, 0, x, y, 0.0f)
         } else {
             Matrix.translateM(matrixProjectionAndView, 0, gpsLatLonTransformed[0] * zoom, gpsLatLonTransformed[1] * zoom, 0.0f)
@@ -406,9 +407,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 }
             }
         }
-        GLES20.glLineWidth(MyApplication.radarGpsCircleLineSize.toFloat())
+        GLES20.glLineWidth(RadarPreferences.radarGpsCircleLineSize.toFloat())
         drawTriangles(locationDotBuffers)
-        if (MyApplication.locationDotFollowsGps && locCircleBuffers.floatBuffer.capacity() != 0 && locCircleBuffers.indexBuffer.capacity() != 0 && locCircleBuffers.colorBuffer.capacity() != 0) {
+        if (RadarPreferences.locationDotFollowsGps && locCircleBuffers.floatBuffer.capacity() != 0 && locCircleBuffers.indexBuffer.capacity() != 0 && locCircleBuffers.colorBuffer.capacity() != 0) {
             locCircleBuffers.chunkCount = 1
             drawPolygons(locCircleBuffers, 16)
         }
@@ -420,7 +421,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         GLES20.glLineWidth(PolygonType.SWO.size)
         listOf(swoBuffers).forEach { drawPolygons(it, 8) }
         if (zoom < (0.50 / zoomScreenScaleFactor)) {
-            GLES20.glLineWidth(MyApplication.radarWatchMcdLineSize)
+            GLES20.glLineWidth(RadarPreferences.radarWatchMcdLineSize)
             wpcFrontBuffersList.forEach { drawElement(it) }
         }
     }
@@ -479,7 +480,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         Matrix.setLookAtM(matrixView, 0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f)
         Matrix.multiplyMM(matrixProjectionAndView, 0, matrixProjection, 0, matrixView, 0)
         Matrix.multiplyMM(matrixProjectionAndViewOrig, 0, matrixProjection, 0, matrixView, 0)
-        if (!MyApplication.wxoglCenterOnLocation) {
+        if (!RadarPreferences.wxoglCenterOnLocation) {
             Matrix.translateM(matrixProjectionAndView, 0, x, y, 0.0f)
         } else {
             Matrix.translateM(matrixProjectionAndView, 0, gpsLatLonTransformed[0] * zoom, gpsLatLonTransformed[1] * zoom, 0.0f)
@@ -628,14 +629,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     fun constructLocationDot(locXCurrent: String, locYCurrentF: String, archiveMode: Boolean) {
         var locYCurrent = locYCurrentF
         var locationMarkers = mutableListOf<Double>()
-        locationDotBuffers.lenInit = MyApplication.radarLocdotSize.toFloat()
+        locationDotBuffers.lenInit = RadarPreferences.radarLocdotSize.toFloat()
         locYCurrent = locYCurrent.replace("-", "")
         val x = locXCurrent.toDoubleOrNull() ?: 0.0
         val y = locYCurrent.toDoubleOrNull() ?: 0.0
         if (PolygonType.LOCDOT.pref) {
             locationMarkers = UtilityLocation.latLonAsDouble()
         }
-        if (MyApplication.locationDotFollowsGps || archiveMode) {
+        if (RadarPreferences.locationDotFollowsGps || archiveMode) {
             locationMarkers.add(x)
             locationMarkers.add(y)
             gpsX = x
@@ -657,7 +658,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         } else {
             UtilityWXOGLPerf.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
         }
-        if (MyApplication.locationDotFollowsGps) {
+        if (RadarPreferences.locationDotFollowsGps) {
             locCircleBuffers.lenInit = locationDotBuffers.lenInit
             val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(gpsX, gpsY, projectionNumbers)
             gpsLatLonTransformed[0] = -gpsCoordinates[0].toFloat()
@@ -674,7 +675,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     fun constructSpotters() {
         spotterBuffers.isInitialized = false
-        spotterBuffers.lenInit = MyApplication.radarSpotterSize.toFloat()
+        spotterBuffers.lenInit = RadarPreferences.radarSpotterSize.toFloat()
         spotterBuffers.triangleCount = 6
         UtilitySpotter.get(context)
         spotterBuffers.xList = UtilitySpotter.x
@@ -687,7 +688,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructHi() {
-        hiBuffers.lenInit = MyApplication.radarHiSize.toFloat()
+        hiBuffers.lenInit = RadarPreferences.radarHiSize.toFloat()
         val stormList = WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString)
         hiBuffers.setXYList(stormList)
         constructTriangles(hiBuffers)
@@ -711,7 +712,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructTvs() {
-        tvsBuffers.lenInit = MyApplication.radarTvsSize.toFloat()
+        tvsBuffers.lenInit = RadarPreferences.radarTvsSize.toFloat()
         tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
         constructTriangles(tvsBuffers)
     }
@@ -846,7 +847,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     private fun constructWBCircle() {
-        wbCircleBuffers.lenInit = MyApplication.radarAviationSize.toFloat()
+        wbCircleBuffers.lenInit = RadarPreferences.radarAviationSize.toFloat()
         wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
         wbCircleBuffers.yList = UtilityMetar.metarDataList[paneNumber].y
         wbCircleBuffers.colorIntArray = UtilityMetar.metarDataList[paneNumber].obsArrAviationColor

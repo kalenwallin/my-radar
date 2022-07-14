@@ -32,6 +32,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityCanvasProjection
 import kotlin.math.*
@@ -80,7 +81,7 @@ class WXGLTextObject(
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeSmall * oglrZoom * 0.75f * MyApplication.radarTextSize
+            textSize = MyApplication.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.radarTextSize
             val cityMinZoom = 0.50
             // UtilityLog.d("WX", "DEBUG: " + wxglRender.zoom.toString() + " " + cityMinZoom.toString())
             if (wxglRender.zoom > cityMinZoom) {
@@ -129,7 +130,7 @@ class WXGLTextObject(
     }
 
     private fun initializeCountyLabels(context: Context) {
-        if (MyApplication.radarCountyLabels) {
+        if (RadarPreferences.radarCountyLabels) {
             UtilityCountyLabels.create(context)
             countyLabelsInitialized = true
         }
@@ -138,14 +139,14 @@ class WXGLTextObject(
     private fun getScale() = 8.1f * wxglRender.zoom / MyApplication.deviceScale * (glviewWidth / 800.0f * MyApplication.deviceScale) / textViewFudgeFactor
 
     private fun addCountyLabels() {
-        if (MyApplication.radarCountyLabels && countyLabelsInitialized) {
+        if (RadarPreferences.radarCountyLabels && countyLabelsInitialized) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             hideCountyLabels()
             wxglSurfaceView.countyLabels.clear()
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeSmall * oglrZoom * 0.65f * MyApplication.radarTextSize
+            textSize = MyApplication.textSizeSmall * oglrZoom * 0.65f * RadarPreferences.radarTextSize
             if (wxglRender.zoom > 1.50) {
                 UtilityCountyLabels.countyName.indices.forEach {
                     checkAndDrawText(
@@ -181,7 +182,7 @@ class WXGLTextObject(
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeSmall * oglrZoom * MyApplication.radarTextSize * 0.75f
+            textSize = MyApplication.textSizeSmall * oglrZoom * RadarPreferences.radarTextSize * 0.75f
             if (wxglRender.zoom > 0.5) {
                 // spotter list make copy first
                 // multiple bug reports against this
@@ -208,7 +209,7 @@ class WXGLTextObject(
         val coordinates = UtilityCanvasProjection.computeMercatorNumbers(lat, lon, projectionNumbers)
         val renderX: Float
         val renderY: Float
-        if (MyApplication.wxoglCenterOnLocation) {
+        if (RadarPreferences.wxoglCenterOnLocation) {
             renderX = wxglRender.gpsLatLonTransformed[0]
             renderY = wxglRender.gpsLatLonTransformed[1]
         } else {
@@ -247,7 +248,7 @@ class WXGLTextObject(
         val coordinates = UtilityCanvasProjection.computeMercatorNumbers(lat, lon, projectionNumbers)
         //coordinates[0] = coordinates[0] + wxglRender.x / wxglRender.zoom
         //coordinates[1] = coordinates[1] - wxglRender.y / wxglRender.zoom
-        if (MyApplication.wxoglCenterOnLocation) {
+        if (RadarPreferences.wxoglCenterOnLocation) {
             coordinates[0] = coordinates[0] + wxglRender.gpsLatLonTransformed[0]
             coordinates[1] = coordinates[1] - wxglRender.gpsLatLonTransformed[1]
         } else {
@@ -327,7 +328,7 @@ class WXGLTextObject(
                             spotterLat,
                             spotterLon * -1,
                             MyApplication.radarColorSpotter,
-                            MyApplication.textSizeSmall * oglrZoom * 1.5f * MyApplication.radarTextSize
+                            MyApplication.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.radarTextSize
                     )
                     if (drawText) {
                         if (!report) {
@@ -382,14 +383,14 @@ class WXGLTextObject(
     }
 
     fun addWpcPressureCenters() {
-        if (MyApplication.radarShowWpcFronts) {
+        if (RadarPreferences.radarShowWpcFronts) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             hideWpcPressureCenters()
             wxglSurfaceView.pressureCenterLabels.clear()
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeNormal * MyApplication.radarTextSize
+            textSize = MyApplication.textSizeNormal * RadarPreferences.radarTextSize
             if (wxglRender.zoom < (0.5 / wxglRender.zoomScreenScaleFactor)) {
                 UtilityWpcFronts.pressureCenters.indices.forEach {
                     var color = Color.rgb(0,127,225)
@@ -412,7 +413,7 @@ class WXGLTextObject(
 
     fun addObservations() {
         if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && observationsInitialized) {
-            val obsExtZoom = MyApplication.radarObsExtZoom.toDouble()
+            val obsExtZoom = RadarPreferences.radarObsExtZoom.toDouble()
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             spotterLat = 0.0
             spotterLon = 0.0
@@ -422,7 +423,7 @@ class WXGLTextObject(
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.0f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeSmall * oglrZoom * fontScaleFactorObs * MyApplication.radarTextSize
+            textSize = MyApplication.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.radarTextSize
             val obsArr = UtilityMetar.metarDataList[paneNumber].obsArr.toList()
             val obsArrExt = UtilityMetar.metarDataList[paneNumber].obsArrExt.toList()
             if (wxglRender.zoom > 0.5) {

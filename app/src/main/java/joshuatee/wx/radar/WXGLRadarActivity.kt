@@ -52,6 +52,7 @@ import joshuatee.wx.GlobalArrays
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
 
@@ -277,7 +278,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             wxglSurfaceView.scaleFactor = MyApplication.wxoglSize / 10.0f
             wxglRender.setViewInitial(MyApplication.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
-        if (MyApplication.radarShowLegend) {
+        if (RadarPreferences.radarShowLegend) {
             showLegend()
         }
         title = wxglRender.product
@@ -327,7 +328,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun checkForAutoRefresh() {
-        if (MyApplication.wxoglRadarAutoRefresh || MyApplication.locationDotFollowsGps) {
+        if (MyApplication.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
             mInterval = 60000 * Utility.readPref(this, "RADAR_REFRESH_INTERVAL", 3)
             locationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -454,7 +455,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             val tstCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTst.value)
             val torCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTor.value)
             val ffwCount = UtilityVtec.getStormCount(MyApplication.severeDashboardFfw.value)
-            if (MyApplication.radarWarnings) {
+            if (RadarPreferences.radarWarnings) {
                 title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
             }
             if (PolygonType.MCD.pref && !archiveMode) {
@@ -472,7 +473,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
-            if (MyApplication.radarShowWpcFronts && !archiveMode) {
+            if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
                 withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivity) }
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
@@ -837,7 +838,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private val locationListener: LocationListener = object : LocationListener {
         override fun onLocationChanged(location: Location) {
-            if (MyApplication.locationDotFollowsGps && !archiveMode) {
+            if (RadarPreferences.locationDotFollowsGps && !archiveMode) {
                 makeUseOfNewLocation(location)
             }
         }
@@ -855,7 +856,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getGPSFromDouble()
         wxglRender.constructLocationDot(locXCurrent, locYCurrent, archiveMode)
         wxglSurfaceView.requestRender()
-        if (MyApplication.wxoglCenterOnLocation) {
+        if (RadarPreferences.wxoglCenterOnLocation) {
             UtilityWXGLTextObject.hideLabels(1, wxglTextObjects)
             UtilityWXGLTextObject.showLabels(1, wxglTextObjects)
         }
@@ -929,12 +930,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
             legend = ViewColorLegend(this, wxglRender.product)
             rl.addView(legend, layoutParams)
-            MyApplication.radarShowLegend = true
+            RadarPreferences.radarShowLegend = true
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "true")
         } else {
             rl.removeView(legend)
             legendShown = false
-            MyApplication.radarShowLegend = false
+            RadarPreferences.radarShowLegend = false
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "false")
         }
     }
@@ -1009,7 +1010,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getReflectivity() {
-        if (MyApplication.radarIconsLevel2 && wxglRender.product.matches("N[0-3]Q".toRegex())) {
+        if (RadarPreferences.radarIconsLevel2 && wxglRender.product.matches("N[0-3]Q".toRegex())) {
             wxglRender.product = "L2REF"
             tiltOption = false
         } else {
@@ -1025,7 +1026,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getVelocity() {
-        if (MyApplication.radarIconsLevel2 && wxglRender.product.matches("N[0-3]U".toRegex())) {
+        if (RadarPreferences.radarIconsLevel2 && wxglRender.product.matches("N[0-3]U".toRegex())) {
             wxglRender.product = "L2VEL"
             tiltOption = false
         } else {

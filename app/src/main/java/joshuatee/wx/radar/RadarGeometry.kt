@@ -25,6 +25,7 @@ import android.content.Context
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityLog
 import java.io.BufferedInputStream
 import java.io.DataInputStream
@@ -63,14 +64,14 @@ object RadarGeometry {
 //        }
         var stateLinesFileResId = R.raw.statev2
         countState = 205748
-        if (MyApplication.radarStateHires) {
+        if (RadarPreferences.radarStateHires) {
             stateLinesFileResId = R.raw.statev3
             countState = 1166552
         }
-        if (MyApplication.radarCamxBorders) {
+        if (RadarPreferences.radarCamxBorders) {
             countState += caCnt + mxCnt
         }
-        if (MyApplication.radarCountyHires) {
+        if (RadarPreferences.radarCountyHires) {
             countyFileResId = R.raw.countyv2
             countCounty = 820852
         }
@@ -84,7 +85,7 @@ object RadarGeometry {
                 hwExtFileResId
         )
         val countArr = listOf(countLakes, countHw, countCounty, countState, caCnt, mxCnt, countHwExt)
-        val prefArr = listOf(true, true, true, true, MyApplication.radarCamxBorders, MyApplication.radarCamxBorders, MyApplication.radarHwEnhExt)
+        val prefArr = listOf(true, true, true, true, RadarPreferences.radarCamxBorders, RadarPreferences.radarCamxBorders, RadarPreferences.radarHwEnhExt)
         when (type) {
             GeographyType.STATE_LINES -> {
                 stateRelativeBuffer = ByteBuffer.allocateDirect(4 * countState)
@@ -101,7 +102,7 @@ object RadarGeometry {
                 }
             }
             GeographyType.HIGHWAYS_EXTENDED -> {
-                if (MyApplication.radarHwEnhExt) {
+                if (RadarPreferences.radarHwEnhExt) {
                     hwExtRelativeBuffer = ByteBuffer.allocateDirect(4 * countHwExt)
                     hwExtRelativeBuffer.order(ByteOrder.nativeOrder())
                     hwExtRelativeBuffer.position(0)
