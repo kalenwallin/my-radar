@@ -27,6 +27,7 @@
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] remove MyApplication.radarHwEnh, git rm ./app/src/main/res/raw/hw
+// [REF] move MyApplication.initRadarGeometryByType and MyApplication.loadBuffer to radar/RadarGeometry.kt
 ```
 [[_TOC_]]
 
