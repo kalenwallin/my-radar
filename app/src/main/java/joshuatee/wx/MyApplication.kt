@@ -158,7 +158,7 @@ class MyApplication : Application() {
         var telecineVideoSizePercentage = 0
         var telecineSwitchShowCountdown = false
         var telecineSwitchRecordingNotification = false
-        var telecineSwitchShowTouches = false
+        val telecineSwitchShowTouches = false
         var iconsEvenSpaced = false
         var simpleMode = false
         var checkspc = false
@@ -278,7 +278,6 @@ class MyApplication : Application() {
             telecineVideoSizePercentage = preferencesTelecine.getInt("video-size", 100)
             telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
             telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
-            telecineSwitchShowTouches = false
             vrButton = getInitialPreference("VR_BUTTON", "false")
             radarUseJni = getInitialPreference("RADAR_USE_JNI", "false")
             iconsEvenSpaced = getInitialPreference("UI_ICONS_EVENLY_SPACED", "false")
