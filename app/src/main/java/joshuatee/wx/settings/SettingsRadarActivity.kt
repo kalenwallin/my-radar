@@ -31,6 +31,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
@@ -332,7 +333,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Animation speed",
                         "ANIM_INTERVAL",
                         R.string.animation_interval_np_label,
-                        MyApplication.animationIntervalDefault,
+                        UIPreferences.animationIntervalDefault,
                         1,
                         15
                 ).card

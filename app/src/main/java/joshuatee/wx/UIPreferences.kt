@@ -65,6 +65,8 @@ object UIPreferences {
     var lightningUseGoes = true
     var useAwcMosaic = true
 
+    const val animationIntervalDefault = 8
+
     fun initPreferences(context: Context) {
         useNwsApi = Utility.readPref(context, "USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
         useNwsApiForHourly = Utility.readPref("USE_NWS_API_HOURLY", "true").startsWith("t")

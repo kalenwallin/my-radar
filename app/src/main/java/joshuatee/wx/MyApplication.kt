@@ -409,7 +409,6 @@ class MyApplication : Application() {
             GeographyType.refresh()
         }
 
-        const val animationIntervalDefault = 8
 
         private fun initRadarGeometryAll(context: Context) {
             RadarPreferences.initGenericRadarWarnings(context)
