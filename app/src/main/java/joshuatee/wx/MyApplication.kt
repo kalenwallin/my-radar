@@ -158,7 +158,7 @@ class MyApplication : Application() {
         var telecineVideoSizePercentage = 0
         var telecineSwitchShowCountdown = false
         var telecineSwitchRecordingNotification = false
-        val telecineSwitchShowTouches = false
+        const val telecineSwitchShowTouches = false
         var iconsEvenSpaced = false
         var simpleMode = false
         var checkspc = false
