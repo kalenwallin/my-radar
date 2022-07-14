@@ -24,6 +24,7 @@ package joshuatee.wx.util
 import joshuatee.wx.Extensions.parseColumn
 import joshuatee.wx.MyApplication
 import joshuatee.wx.canada.UtilityCanada
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.Location
 
@@ -41,7 +42,7 @@ class ObjectHazards {
     constructor(locationNumber: Int) {
         if (Location.isUS(locationNumber) && MyApplication.homescreenFav.contains("TXT-HAZ")) {
             hazards = getHazardsHtml(Location.getLatLon(locationNumber))
-            urls = hazards.parseColumn("\"id\": \"(" + MyApplication.nwsApiUrl + ".*?)\"")
+            urls = hazards.parseColumn("\"id\": \"(" + GlobalVariables.nwsApiUrl + ".*?)\"")
             titles = hazards.parseColumn("\"event\": \"(.*?)\"")
         }
     }
@@ -56,7 +57,7 @@ class ObjectHazards {
     // adhoc forecast
     constructor(latLon: LatLon) {
         hazards = getHazardsHtml(latLon)
-        urls = hazards.parseColumn("\"id\": \"(" + MyApplication.nwsApiUrl + ".*?)\"")
+        urls = hazards.parseColumn("\"id\": \"(" + GlobalVariables.nwsApiUrl + ".*?)\"")
         titles = hazards.parseColumn("\"event\": \"(.*?)\"")
     }
 

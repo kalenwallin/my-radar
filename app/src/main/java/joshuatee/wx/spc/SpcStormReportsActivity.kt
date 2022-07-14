@@ -41,6 +41,7 @@ import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.settings.UtilityLocation
@@ -119,8 +120,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         title = "() Storm Reports -"
         toolbar.subtitle = no
         updateIowaMesoData()
-        imgUrl = "${MyApplication.nwsSPCwebsitePrefix}/climo/reports/$no.gif"
-        textUrl = "${MyApplication.nwsSPCwebsitePrefix}/climo/reports/$no.csv"
+        imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.gif"
+        textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.csv"
         stateArray = listOf("")
         objectNavDrawer = ObjectNavDrawer(this, stateArray)
         objectNavDrawer.listView.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
@@ -258,8 +259,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (previousMonth != month || previousYear != year || previousDay != day) {
             updateIowaMesoData()
             no = date + "_rpts"
-            imgUrl = "${MyApplication.nwsSPCwebsitePrefix}/climo/reports/$no.gif"
-            textUrl = "${MyApplication.nwsSPCwebsitePrefix}/climo/reports/$no.csv"
+            imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.gif"
+            textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.csv"
             firstRun = true
             filter = "All"
             getContent()

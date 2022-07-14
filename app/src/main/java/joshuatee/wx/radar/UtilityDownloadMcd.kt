@@ -25,6 +25,7 @@ import android.content.Context
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.MyApplication
 import joshuatee.wx.RegExp
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.notifications.UtilityNotificationSpc
 import joshuatee.wx.objects.DownloadTimer
@@ -40,7 +41,7 @@ internal object UtilityDownloadMcd {
     fun get(context: Context) { if (timer.isRefreshNeeded(context)) getMcd(context) }
 
     fun getMcd(context: Context): WatchData {
-        val html = "${MyApplication.nwsSPCwebsitePrefix}/products/md/".getHtml()
+        val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/".getHtml()
         if (html != "" ) MyApplication.severeDashboardMcd.valueSet(context, html)
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()

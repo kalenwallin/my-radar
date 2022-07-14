@@ -26,6 +26,7 @@ import joshuatee.wx.radar.LatLon
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.RID
 import java.util.*
 
@@ -56,7 +57,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
     init {
         val obsClosest = UtilityMetar.findClosestObservation(context, location, index)
         UtilityUS.obsClosestClass = obsClosest.name
-        val urlMetar = "${MyApplication.nwsRadarPub}/data/observations/metar/decoded/" + obsClosest.name + ".TXT"
+        val urlMetar = "${GlobalVariables.nwsRadarPub}/data/observations/metar/decoded/" + obsClosest.name + ".TXT"
         val metarData = urlMetar.getHtmlSep().replace("<br>", MyApplication.newline)
         temperature = metarData.parse("Temperature: (.*?) F")
         dewPoint = metarData.parse("Dew Point: (.*?) F")
@@ -146,7 +147,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
         }
         val conditionModified = condition.split(";")[0]
         val shortCondition = UtilityMetarConditions.iconFromCondition[conditionModified] ?: ""
-        return MyApplication.nwsApiUrl + "/icons/land/$timeOfDay/$shortCondition?size=medium"
+        return GlobalVariables.nwsApiUrl + "/icons/land/$timeOfDay/$shortCondition?size=medium"
     }
 }
 

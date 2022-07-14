@@ -25,6 +25,7 @@ import android.content.Context
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.MyApplication
 import joshuatee.wx.RegExp
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.notifications.UtilityNotificationWpc
 import joshuatee.wx.objects.DownloadTimer
@@ -41,7 +42,7 @@ internal object UtilityDownloadMpd {
     fun get(context: Context) { if (timer.isRefreshNeeded(context)) getMpd(context) }
 
     fun getMpd(context: Context): WatchData {
-        val html = "${MyApplication.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd.php".getHtml()
+        val html = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd.php".getHtml()
         if (html != "") MyApplication.severeDashboardMpd.valueSet(context, html)
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()

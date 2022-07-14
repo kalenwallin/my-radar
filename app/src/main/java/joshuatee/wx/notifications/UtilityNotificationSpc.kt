@@ -32,15 +32,14 @@ import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
 import joshuatee.wx.spc.SpcSwoActivity
 import joshuatee.wx.util.UtilityString
-
 import android.app.PendingIntent
 import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import androidx.core.app.NotificationCompat
-
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityTime
@@ -121,7 +120,7 @@ internal object UtilityNotificationSpc {
         var notifUrls = ""
         val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
         (1..3).forEach { day ->
-            val urlBlob = "${MyApplication.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt"
+            val urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt"
             val html = urlBlob.getHtmlSep()
             val validTime = html.parse("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
             val htmlBlob = html.parse("... CATEGORICAL ...(.*?&)&")
@@ -274,8 +273,8 @@ internal object UtilityNotificationSpc {
     fun sendSwoD48LocationNotifications(context: Context): String {
         var notifUrls = ""
         val threatList = listOf("SPC30percent", "SPC15percent")
-        var urlBlob = UtilityString.getHtmlAndParse("${MyApplication.nwsSPCwebsitePrefix}/products/exper/day4-8/", "CLICK TO GET <a href=.(.*?txt).>WUUS48 PTSD48</a>")
-        urlBlob = "${MyApplication.nwsSPCwebsitePrefix}$urlBlob"
+        var urlBlob = UtilityString.getHtmlAndParse("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/", "CLICK TO GET <a href=.(.*?txt).>WUUS48 PTSD48</a>")
+        urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}$urlBlob"
         var html = urlBlob.getHtmlSep()
         val validTime = html.parse("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
         html = html.replace("<br>", " ").replace("0.30", "SPC30percent").replace("0.15", "SPC15percent")

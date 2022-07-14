@@ -26,6 +26,7 @@ import joshuatee.wx.Extensions.getHtmlSep
 import joshuatee.wx.Extensions.parse
 import joshuatee.wx.Extensions.parseColumn
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DownloadTimer
 
 internal object UtilitySwoDayOne {
@@ -54,7 +55,7 @@ internal object UtilitySwoDayOne {
 		&&*/
             val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
             val day = 1
-            val html = ("${MyApplication.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt").getHtmlSep()
+            val html = ("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt").getHtmlSep()
             val htmlChunk = html.parse("... CATEGORICAL ...(.*?&)&") // was (.*?)&&
             threatList.indices.forEach { threatIndex ->
                 var data = ""

@@ -26,7 +26,7 @@ import java.io.File
 import java.io.FileOutputStream
 import android.app.IntentService
 import android.content.Intent
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 
 // this service notifies the alarm manager to run AlertReceiver ( notifications ) according to the
 // configured interval
@@ -47,10 +47,10 @@ class CreateAnimatedGifService : IntentService("CreateAnimatedGifService") {
         encoder.finish()
         val dir = File("$filesDir/shared")
         if (!dir.mkdirs()) UtilityLog.d("wx", "unable to create: $filesDir/shared")
-        val file = File(dir, "${MyApplication.packageNameFileNameAsString}_anim.gif")
+        val file = File(dir, "${GlobalVariables.packageNameFileNameAsString}_anim.gif")
         val contentUri = FileProvider.getUriForFile(
             this,
-            "${MyApplication.packageNameAsString}.fileprovider",
+            "${GlobalVariables.packageNameAsString}.fileprovider",
             file
         )
         val outStream: FileOutputStream

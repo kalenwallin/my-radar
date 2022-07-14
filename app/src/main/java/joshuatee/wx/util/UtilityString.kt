@@ -26,6 +26,7 @@ import java.util.regex.Pattern
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.MyApplication
 import joshuatee.wx.RegExp
+import joshuatee.wx.common.GlobalVariables
 import java.util.*
 
 object UtilityString {
@@ -33,7 +34,7 @@ object UtilityString {
     fun extractPre(html: String): String {
         val separator = "ABC123E"
         val htmlOneLine = html.replace(MyApplication.newline, separator)
-        val parsedText = htmlOneLine.parse(MyApplication.pre2Pattern)
+        val parsedText = htmlOneLine.parse(GlobalVariables.pre2Pattern)
         return parsedText.replace(separator, MyApplication.newline)
     }
 

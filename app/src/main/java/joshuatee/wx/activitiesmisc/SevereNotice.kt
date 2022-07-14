@@ -24,8 +24,8 @@ package joshuatee.wx.activitiesmisc
 import android.graphics.Bitmap
 import java.util.regex.Pattern
 import joshuatee.wx.Extensions.getImage
-import joshuatee.wx.MyApplication
 import joshuatee.wx.RegExp
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.util.UtilityString
 
@@ -68,9 +68,9 @@ internal class SevereNotice(val type: PolygonType) {
                 numbers[count] = String.format("%4s", numbers[count]).replace(' ', '0')
             }
             val url = when (type) {
-                PolygonType.MCD -> "${MyApplication.nwsSPCwebsitePrefix}/products/md/mcd" + numbers[count] + ".gif"
-                PolygonType.WATCH -> "${MyApplication.nwsSPCwebsitePrefix}/products/watch/ww" + numbers[count] + "_radar.gif"
-                PolygonType.MPD -> "${MyApplication.nwsWPCwebsitePrefix}/metwatch/images/mcd" + numbers[count] + ".gif"
+                PolygonType.MCD -> "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/mcd" + numbers[count] + ".gif"
+                PolygonType.WATCH -> "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww" + numbers[count] + "_radar.gif"
+                PolygonType.MPD -> "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/images/mcd" + numbers[count] + ".gif"
                 else -> ""
             }
             bitmaps.add(url.getImage())

@@ -65,6 +65,7 @@ import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.fingerdraw.DrawLineView
 import joshuatee.wx.fingerdraw.DrawView
 import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.util.FileProvider
 import joshuatee.wx.util.UtilityTime
@@ -81,8 +82,8 @@ internal class RecordingSession(
     private val mainThread = Handler(Looper.getMainLooper())
     private val picturesDir: File? = context.getExternalFilesDir(DIRECTORY_DCIM)
     private val moviesDir: File? = context.getExternalFilesDir(DIRECTORY_MOVIES)
-    private val videoFileFormat = SimpleDateFormat("'${MyApplication.packageNameFileNameAsString}'yyyyMMddHHmmss'.mp4'", Locale.US)
-    private val audioFileFormat = SimpleDateFormat("'${MyApplication.packageNameFileNameAsString}'yyyyMMddHHmmss'.jpeg'", Locale.US)
+    private val videoFileFormat = SimpleDateFormat("'${GlobalVariables.packageNameFileNameAsString}'yyyyMMddHHmmss'.mp4'", Locale.US)
+    private val audioFileFormat = SimpleDateFormat("'${GlobalVariables.packageNameFileNameAsString}'yyyyMMddHHmmss'.jpeg'", Locale.US)
     private val notificationManager: NotificationManager = context.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
     private val windowManager: WindowManager = context.getSystemService(WINDOW_SERVICE) as WindowManager
     private var projectionManager: MediaProjectionManager? = null
@@ -258,7 +259,7 @@ internal class RecordingSession(
             recorder!!.release()
         }
         display!!.release()
-        val uri = FileProvider.getUriForFile(context, "${MyApplication.packageNameAsString}.fileprovider", File(outputFile!!))
+        val uri = FileProvider.getUriForFile(context, "${GlobalVariables.packageNameAsString}.fileprovider", File(outputFile!!))
         mainThread.post {showNotification(uri, null)}
     }
 
@@ -371,7 +372,7 @@ internal class RecordingSession(
                     fos = FileOutputStream(outputFile!!)
                     croppedBitmap!!.compress(Bitmap.CompressFormat.JPEG, 100, fos)
                     //UtilityLog.d("wx", outputFile.toString())
-                    val uri = FileProvider.getUriForFile(context, "${MyApplication.packageNameAsString}.fileprovider", File(outputFile!!))
+                    val uri = FileProvider.getUriForFile(context, "${GlobalVariables.packageNameAsString}.fileprovider", File(outputFile!!))
                     showScreenshotNotification(uri, null)
                 }
             } catch (e: Exception) {

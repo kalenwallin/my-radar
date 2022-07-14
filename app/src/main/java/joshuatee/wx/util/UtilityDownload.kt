@@ -28,6 +28,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.activitiesmisc.UtilityLightning
 import joshuatee.wx.activitiesmisc.UtilityUSHourly
 import joshuatee.wx.audio.UtilityPlayList
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.spc.*
@@ -91,38 +92,38 @@ object UtilityDownload {
             "USWARN" -> url = "https://forecast.weather.gov/wwamap/png/US.png"
             "AKWARN" -> url = "https://forecast.weather.gov/wwamap/png/ak.png"
             "HIWARN" -> url = "https://forecast.weather.gov/wwamap/png/hi.png"
-            "FMAP" -> url = "${MyApplication.nwsWPCwebsitePrefix}/noaa/noaad1.gif"
-            "FMAPD2" -> url = "${MyApplication.nwsWPCwebsitePrefix}/noaa/noaad2.gif"
-            "FMAPD3" -> url = "${MyApplication.nwsWPCwebsitePrefix}/noaa/noaad3.gif"
-            "FMAP12" -> url = "${MyApplication.nwsWPCwebsitePrefix}/basicwx/92fwbg.gif"
-            "FMAP24" -> url = "${MyApplication.nwsWPCwebsitePrefix}/basicwx/94fwbg.gif"
-            "FMAP36" -> url = "${MyApplication.nwsWPCwebsitePrefix}/basicwx/96fwbg.gif"
-            "FMAP48" -> url = "${MyApplication.nwsWPCwebsitePrefix}/basicwx/98fwbg.gif"
-            "FMAP72" -> url = MyApplication.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf072.gif"
-            "FMAP96" -> url = MyApplication.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf096.gif"
-            "FMAP120" -> url = MyApplication.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf120.gif"
-            "FMAP144" -> url = MyApplication.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf144.gif"
-            "FMAP168" -> url = MyApplication.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf168.gif"
-            "FMAP3D" -> url = "${MyApplication.nwsWPCwebsitePrefix}/medr/9jhwbg_conus.gif"
-            "FMAP4D" -> url = "${MyApplication.nwsWPCwebsitePrefix}/medr/9khwbg_conus.gif"
-            "FMAP5D" -> url = "${MyApplication.nwsWPCwebsitePrefix}/medr/9lhwbg_conus.gif"
-            "FMAP6D" -> url = "${MyApplication.nwsWPCwebsitePrefix}/medr/9mhwbg_conus.gif"
-            "QPF1" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/fill_94qwbg.gif"
-            "QPF2" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/fill_98qwbg.gif"
-            "QPF3" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/fill_99qwbg.gif"
-            "QPF1-2" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/d12_fill.gif"
-            "QPF1-3" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/d13_fill.gif"
-            "QPF4-5" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/95ep48iwbg_fill.gif"
-            "QPF6-7" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/97ep48iwbg_fill.gif"
-            "QPF1-5" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/p120i.gif"
-            "QPF1-7" -> url = "${MyApplication.nwsWPCwebsitePrefix}/qpf/p168i.gif"
-            "WPC_ANALYSIS" -> url = "${MyApplication.nwsWPCwebsitePrefix}/images/wwd/radnat/NATRAD_24.gif"
-            "NHC2ATL" -> url = "${MyApplication.nwsNhcWebsitePrefix}/xgtwo/two_atl_2d0.png"
-            "NHC5ATL" -> url = "${MyApplication.nwsNhcWebsitePrefix}/xgtwo/two_atl_5d0.png"
-            "NHC2EPAC" -> url = "${MyApplication.nwsNhcWebsitePrefix}/xgtwo/two_pac_2d0.png"
-            "NHC5EPAC" -> url = "${MyApplication.nwsNhcWebsitePrefix}/xgtwo/two_pac_5d0.png"
-            "NHC2CPAC" -> url = "${MyApplication.nwsNhcWebsitePrefix}/xgtwo/two_cpac_2d0.png"
-            "NHC5CPAC" -> url = "${MyApplication.nwsNhcWebsitePrefix}/xgtwo/two_cpac_5d0.png"
+            "FMAP" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/noaa/noaad1.gif"
+            "FMAPD2" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/noaa/noaad2.gif"
+            "FMAPD3" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/noaa/noaad3.gif"
+            "FMAP12" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/basicwx/92fwbg.gif"
+            "FMAP24" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/basicwx/94fwbg.gif"
+            "FMAP36" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/basicwx/96fwbg.gif"
+            "FMAP48" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/basicwx/98fwbg.gif"
+            "FMAP72" -> url = GlobalVariables.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf072.gif"
+            "FMAP96" -> url = GlobalVariables.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf096.gif"
+            "FMAP120" -> url = GlobalVariables.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf120.gif"
+            "FMAP144" -> url = GlobalVariables.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf144.gif"
+            "FMAP168" -> url = GlobalVariables.nwsWPCwebsitePrefix + "/medr/display/wpcwx+frontsf168.gif"
+            "FMAP3D" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/medr/9jhwbg_conus.gif"
+            "FMAP4D" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/medr/9khwbg_conus.gif"
+            "FMAP5D" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/medr/9lhwbg_conus.gif"
+            "FMAP6D" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/medr/9mhwbg_conus.gif"
+            "QPF1" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/fill_94qwbg.gif"
+            "QPF2" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/fill_98qwbg.gif"
+            "QPF3" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/fill_99qwbg.gif"
+            "QPF1-2" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/d12_fill.gif"
+            "QPF1-3" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/d13_fill.gif"
+            "QPF4-5" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/95ep48iwbg_fill.gif"
+            "QPF6-7" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/97ep48iwbg_fill.gif"
+            "QPF1-5" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/p120i.gif"
+            "QPF1-7" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/p168i.gif"
+            "WPC_ANALYSIS" -> url = "${GlobalVariables.nwsWPCwebsitePrefix}/images/wwd/radnat/NATRAD_24.gif"
+            "NHC2ATL" -> url = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_2d0.png"
+            "NHC5ATL" -> url = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_5d0.png"
+            "NHC2EPAC" -> url = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_2d0.png"
+            "NHC5EPAC" -> url = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_5d0.png"
+            "NHC2CPAC" -> url = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_cpac_2d0.png"
+            "NHC5CPAC" -> url = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_cpac_5d0.png"
             "SPC_TST" -> {
                 needsBitmap = false
                 val images = UtilitySpc.thunderStormOutlookImages
@@ -268,27 +269,27 @@ object UtilityDownload {
                 val html = textUrl.getHtmlWithNewLine()
                 text = UtilityString.extractPre(html).removeLineBreaks().removeHtml()
             }
-            prod == "SWPC3DAY" -> text = (MyApplication.nwsSwpcWebSitePrefix + "/text/3-day-forecast.txt").getHtmlWithNewLine()
-            prod == "SWPC27DAY" -> text = (MyApplication.nwsSwpcWebSitePrefix + "/text/27-day-outlook.txt").getHtmlWithNewLine()
-            prod == "SWPCWWA" -> text = (MyApplication.nwsSwpcWebSitePrefix + "/text/advisory-outlook.txt").getHtmlWithNewLine()
-            prod == "SWPCHIGH" -> text = (MyApplication.nwsSwpcWebSitePrefix + "/text/weekly.txt").getHtmlWithNewLine().removeLineBreaks()
-            prod == "SWPCDISC" -> text = (MyApplication.nwsSwpcWebSitePrefix + "/text/discussion.txt").getHtmlWithNewLine().removeLineBreaks()
-            prod == "SWPC3DAYGEO" -> text = (MyApplication.nwsSwpcWebSitePrefix + "/text/3-day-geomag-forecast.txt").getHtmlWithNewLine()
-            prod.startsWith("MIATWS") -> text = "${MyApplication.nwsNhcWebsitePrefix}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine()
+            prod == "SWPC3DAY" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/3-day-forecast.txt").getHtmlWithNewLine()
+            prod == "SWPC27DAY" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/27-day-outlook.txt").getHtmlWithNewLine()
+            prod == "SWPCWWA" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/advisory-outlook.txt").getHtmlWithNewLine()
+            prod == "SWPCHIGH" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/weekly.txt").getHtmlWithNewLine().removeLineBreaks()
+            prod == "SWPCDISC" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/discussion.txt").getHtmlWithNewLine().removeLineBreaks()
+            prod == "SWPC3DAYGEO" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/3-day-geomag-forecast.txt").getHtmlWithNewLine()
+            prod.startsWith("MIATWS") -> text = "${GlobalVariables.nwsNhcWebsitePrefix}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine()
             prod.contains("MIATCP") || prod.contains("MIATCM") || prod.contains("MIATCD") || prod.contains("MIAPWS") || prod.contains("MIAHS") -> {
-                val url = "${MyApplication.nwsNhcWebsitePrefix}/text/$prod.shtml"
+                val url = "${GlobalVariables.nwsNhcWebsitePrefix}/text/$prod.shtml"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeHtml()
             }
-            prod.contains("MIAT") || prod == "HFOTWOCP" -> text = "${MyApplication.nwsNhcWebsitePrefix}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine().removeLineBreaks()
+            prod.contains("MIAT") || prod == "HFOTWOCP" -> text = "${GlobalVariables.nwsNhcWebsitePrefix}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine().removeLineBreaks()
             prod.startsWith("SCCNS") -> {
-                val url = "${MyApplication.nwsWPCwebsitePrefix}/discussions/nfd" + prod.lowercase(Locale.US).replace("ns", "") + ".html"
+                val url = "${GlobalVariables.nwsWPCwebsitePrefix}/discussions/nfd" + prod.lowercase(Locale.US).replace("ns", "") + ".html"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeHtml()
             }
             prod.contains("SPCMCD") -> {
                 val no = prod.substring(6)
-                val textUrl = "${MyApplication.nwsSPCwebsitePrefix}/products/md/md$no.html"
+                val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/md$no.html"
                 text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
                 text = text.replace("^<br><br>".toRegex(), "")
                 if (UIPreferences.nwsTextRemovelinebreaks) {
@@ -299,7 +300,7 @@ object UtilityDownload {
             }
             prod.contains("SPCWAT") -> {
                 val no = prod.substring(6)
-                val textUrl = "${MyApplication.nwsSPCwebsitePrefix}/products/watch/ww$no.html"
+                val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww$no.html"
                 text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
                 text = text.replace("^<br>".toRegex(), "")
                 if (UIPreferences.nwsTextRemovelinebreaks) {
@@ -309,7 +310,7 @@ object UtilityDownload {
             }
             prod.contains("WPCMPD") -> {
                 val no = prod.substring(6)
-                val textUrl = "${MyApplication.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd_multi.php?md=$no"
+                val textUrl = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd_multi.php?md=$no"
                 text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
                 text = text.replace("^<br>".toRegex(), "")
                 text = text.replace("^ <br>".toRegex(), "")
@@ -319,10 +320,10 @@ object UtilityDownload {
                 }
             }
             prod.startsWith("GLF") && !prod.contains("%") -> text = getTextProduct(context, "$prod%")
-            prod.contains("FOCN45") -> text = "${MyApplication.nwsRadarPub}/data/raw/fo/focn45.cwwg..txt".getHtmlWithNewLine().removeLineBreaks()
-            prod.startsWith("AWCN") -> text = ("${MyApplication.nwsRadarPub}/data/raw/aw/" + prod.lowercase(Locale.US) + ".cwwg..txt").getHtmlWithNewLine().removeLineBreaks()
+            prod.contains("FOCN45") -> text = "${GlobalVariables.nwsRadarPub}/data/raw/fo/focn45.cwwg..txt".getHtmlWithNewLine().removeLineBreaks()
+            prod.startsWith("AWCN") -> text = ("${GlobalVariables.nwsRadarPub}/data/raw/aw/" + prod.lowercase(Locale.US) + ".cwwg..txt").getHtmlWithNewLine().removeLineBreaks()
             prod.contains("NFD") -> {
-                text = (MyApplication.nwsOpcWebsitePrefix + "/mobile/mobile_product.php?id=" + prod.uppercase(Locale.US)).getHtml()
+                text = (GlobalVariables.nwsOpcWebsitePrefix + "/mobile/mobile_product.php?id=" + prod.uppercase(Locale.US)).getHtml()
                 text = Utility.fromHtml(text)
             }
             // use forecast but site=NWS
@@ -344,17 +345,17 @@ object UtilityDownload {
                 text = UtilityString.extractPreLsr(html)
             }
             prod.contains("FWDDY1") -> {
-                val url = "${MyApplication.nwsSPCwebsitePrefix}/products/fire_wx/fwdy1.html"
+                val url = "${GlobalVariables.nwsSPCwebsitePrefix}/products/fire_wx/fwdy1.html"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }
             prod.contains("FWDDY2") -> {
-                val url = "${MyApplication.nwsSPCwebsitePrefix}/products/fire_wx/fwdy2.html"
+                val url = "${GlobalVariables.nwsSPCwebsitePrefix}/products/fire_wx/fwdy2.html"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }
             prod.contains("FWDDY38") -> {
-                val url = "${MyApplication.nwsSPCwebsitePrefix}/products/exper/fire_wx/"
+                val url = "${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/fire_wx/"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }
@@ -370,18 +371,18 @@ object UtilityDownload {
             }
             prod.startsWith("VFD") -> {
                 val t2 = prod.substring(3)
-                text = (MyApplication.nwsAWCwebsitePrefix + "/fcstdisc/data?cwa=K$t2").getHtmlSep()
+                text = (GlobalVariables.nwsAWCwebsitePrefix + "/fcstdisc/data?cwa=K$t2").getHtmlSep()
                 text = text.parse("<!-- raw data starts -->(.*?)<!-- raw data ends -->")
                 text = text.replace(Regex("<br>\\s+<br>\\s+"), MyApplication.newline).removeHtml()
             }
-            prod.contains("FPCN48") -> text = "${MyApplication.nwsRadarPub}/data/raw/fp/fpcn48.cwao..txt".getHtmlSep()
+            prod.contains("FPCN48") -> text = "${GlobalVariables.nwsRadarPub}/data/raw/fp/fpcn48.cwao..txt".getHtmlSep()
             prod.contains("QPFPFD") -> {
-                val textUrl = MyApplication.nwsWPCwebsitePrefix + "/discussions/hpcdiscussions.php?disc=qpfpfd"
+                val textUrl = GlobalVariables.nwsWPCwebsitePrefix + "/discussions/hpcdiscussions.php?disc=qpfpfd"
                 text = textUrl.getHtmlSep()
                 text = text.parse(RegExp.pre2Pattern)
             }
             prod.contains("PMDTHR") -> {
-                val url = MyApplication.nwsCPCNcepWebsitePrefix + "/products/predictions/threats/threats.php"
+                val url = GlobalVariables.nwsCPCNcepWebsitePrefix + "/products/predictions/threats/threats.php"
                 text = url.getHtmlSep()
                 text = text.parse("<div id=\"discDiv\">(.*?)</div>")
                 text = text.replace("<br><br>", MyApplication.newline).removeHtml()
@@ -393,21 +394,21 @@ object UtilityDownload {
                 text = text.replace("<br><br>", MyApplication.newline)
             }
             prod.contains("PMD30D") -> {
-                val textUrl = MyApplication.tgftpSitePrefix + "/data/raw/fx/fxus07.kwbc.pmd.30d.txt"
+                val textUrl = GlobalVariables.tgftpSitePrefix + "/data/raw/fx/fxus07.kwbc.pmd.30d.txt"
                 text = textUrl.getHtmlWithNewLine()
                 text = text.removeLineBreaks()
             }
             prod.contains("PMD90D") -> {
-                val textUrl = MyApplication.tgftpSitePrefix + "/data/raw/fx/fxus05.kwbc.pmd.90d.txt"
+                val textUrl = GlobalVariables.tgftpSitePrefix + "/data/raw/fx/fxus05.kwbc.pmd.90d.txt"
                 text = textUrl.getHtmlWithNewLine()
                 text = text.removeLineBreaks()
             }
             prod.contains("PMDHCO") -> {
-                val textUrl = MyApplication.tgftpSitePrefix + "/data/raw/fx/fxhw40.kwbc.pmd.hco.txt"
+                val textUrl = GlobalVariables.tgftpSitePrefix + "/data/raw/fx/fxhw40.kwbc.pmd.hco.txt"
                 text = textUrl.getHtmlWithNewLine()
             }
             prod.contains("PMDMRD") -> {
-                val textUrl = MyApplication.tgftpSitePrefix + "/data/raw/fx/fxus06.kwbc.pmd.mrd.txt"
+                val textUrl = GlobalVariables.tgftpSitePrefix + "/data/raw/fx/fxus06.kwbc.pmd.mrd.txt"
                 text = textUrl.getHtmlWithNewLine().removeLineBreaks()
             }
             prod.startsWith("RWR") -> {
@@ -433,10 +434,10 @@ object UtilityDownload {
             prod.startsWith("RTP") && prod.length == 5 -> {
                 val product = prod.substring(0, 3)
                 val location = prod.substring(3, 5).replace("%", "")
-                val url = MyApplication.nwsApiUrl + "/products/types/$product/locations/$location"
+                val url = GlobalVariables.nwsApiUrl + "/products/types/$product/locations/$location"
                 val html = url.getNwsHtml()
                 val urlProd = html.parse("\"id\": \"(.*?)\"")
-                val prodHtml = (MyApplication.nwsApiUrl + "/products/$urlProd").getNwsHtml()
+                val prodHtml = (GlobalVariables.nwsApiUrl + "/products/$urlProd").getNwsHtml()
                 text = UtilityString.parseAcrossLines(prodHtml, "\"productText\": \"(.*?)\\}")
                 text = text.replace("\\n\\n", "\n")
                 text = text.replace("\\n", "\n")
@@ -457,10 +458,10 @@ object UtilityDownload {
                 val t1 = prod.substring(0, 3)
                 val t2 = prod.substring(3).replace("%", "")
                 if (useNwsApi) {
-                    val url = MyApplication.nwsApiUrl + "/products/types/$t1/locations/$t2"
+                    val url = GlobalVariables.nwsApiUrl + "/products/types/$t1/locations/$t2"
                     val html = url.getNwsHtml()
                     val urlProd = html.parse("\"id\": \"(.*?)\"")
-                    val prodHtml = (MyApplication.nwsApiUrl + "/products/$urlProd").getNwsHtml()
+                    val prodHtml = (GlobalVariables.nwsApiUrl + "/products/$urlProd").getNwsHtml()
                     text = UtilityString.parseAcrossLines(prodHtml, "\"productText\": \"(.*?)\\}")
                     if (!prod.startsWith("RTP")) {
                         text = text.replace("\\n\\n", "<BR>")
@@ -532,7 +533,7 @@ object UtilityDownload {
         val url = "https://forecast.weather.gov/product.php?site=NWS&product=$t1&issuedby=$t2&version=$version"
         var text = UtilityString.getHtmlAndParseSep(url, RegExp.prePattern)
         text = text.replace(
-                "Graphics available at <a href=\"${MyApplication.nwsWPCwebsitePrefix}/basicwx/basicwx_wbg.php\"><u>www.wpc.ncep.noaa.gov/basicwx/basicwx_wbg.php</u></a>",
+                "Graphics available at <a href=\"${GlobalVariables.nwsWPCwebsitePrefix}/basicwx/basicwx_wbg.php\"><u>www.wpc.ncep.noaa.gov/basicwx/basicwx_wbg.php</u></a>",
                 ""
         )
         text = text.substring(text.indexOf('>') + 1)

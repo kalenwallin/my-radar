@@ -56,7 +56,6 @@ import joshuatee.wx.util.UtilityCities
 import joshuatee.wx.util.UtilityLog
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
-import java.nio.ByteBuffer
 
 //
 // Class that has methods that run at app start and store critical preference data structures
@@ -134,27 +133,7 @@ class MyApplication : Application() {
         //
         // Helper variables referenced in numerous other classes
         //
-        const val packageNameAsString = "joshuatee.wx"
-        const val packageNameFileNameAsString = "joshuatee_wx"
-        const val emailAsString = "joshua.tee@gmail.com"
-        const val nwsSPCwebsitePrefix = "https://www.spc.noaa.gov"
-        const val nwsWPCwebsitePrefix = "https://www.wpc.ncep.noaa.gov"
-        const val nwsAWCwebsitePrefix = "https://www.aviationweather.gov"
-        const val nwsGraphicalWebsitePrefix = "https://graphical.weather.gov"
-        const val nwsCPCNcepWebsitePrefix = "https://www.cpc.ncep.noaa.gov"
-        const val nwsGoesWebsitePrefix = "https://www.goes.noaa.gov"
-        const val nwsOpcWebsitePrefix = "https://ocean.weather.gov"
-        const val nwsNhcWebsitePrefix = "https://www.nhc.noaa.gov"
-        const val nwsMagNcepWebsitePrefix = "https://mag.ncep.noaa.gov"
-        const val goes16Url = "https://cdn.star.nesdis.noaa.gov"
-        const val goes16AnimUrl = "https://www.star.nesdis.noaa.gov"
-        const val nwsApiUrl = "https://api.weather.gov"
-        const val nwsSwpcWebSitePrefix = "https://services.swpc.noaa.gov"
-        const val canadaEcSitePrefix = "https://weather.gc.ca"
-        const val tgftpSitePrefix = "https://tgftp.nws.noaa.gov"
         const val prefSeparator = " : : :"
-        const val sep = "ABC123"
-        const val pre2Pattern = "<pre>(.*?)</pre>"
         var uiAnimIconFrames = "rid"
         const val WIDGET_FILE_BAK = "BAK"
         val HM_CLASS = mutableMapOf<String, Class<*>>()
@@ -471,25 +450,6 @@ class MyApplication : Application() {
             initRadarGeometryAll(context)
             GeographyType.refresh()
         }
-
-        const val canadaResId = R.raw.ca
-        const val mexicoResId = R.raw.mx
-        const val caCnt = 161792
-        const val mxCnt = 151552
-        var stateRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-        var countState = 200000 // v3 205748
-        var hwRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-        var countHw = 862208 // on disk size 3448832 yields  862208
-        var hwExtRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-        const val countHwExt = 770048 // on disk 3080192 yields 770048
-        const val hwExtFileResId = R.raw.hwv4ext // 2016_04_06
-        var lakesRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-        const val countLakes = 503808 // was 14336 + 489476
-        var countyRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-        var countCounty = 212992 // file on disk is 851968, should be
-        var hwFileResId = R.raw.hwv4
-        const val lakesFileResId = R.raw.lakesv3
-        var countyFileResId = R.raw.county
         var radarColorHw = 0
         var radarColorHwExt = 0
         var radarColorState = 0
@@ -553,7 +513,6 @@ class MyApplication : Application() {
         //
         // Radar Preferences
         //
-        const val nwsRadarPub = "https://tgftp.nws.noaa.gov/"
         var radarWarnings = false
         var locationDotFollowsGps = false
         var dualpaneshareposn = false

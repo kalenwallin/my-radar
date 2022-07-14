@@ -23,8 +23,28 @@ package joshuatee.wx.common
 
 object GlobalVariables {
 
-    const val nwsAWCwebsitePrefix = "https://www.aviationweather.gov"
-    const val nwsOpcWebsitePrefix = "https://ocean.weather.gov"
-    const val nwsSPCwebsitePrefix = "https://www.spc.noaa.gov"
     const val newline = "\n"
+
+    const val packageNameAsString = "joshuatee.wx"
+    const val packageNameFileNameAsString = "joshuatee_wx"
+    const val emailAsString = "joshua.tee@gmail.com"
+
+    const val nwsRadarPub = "https://tgftp.nws.noaa.gov/"
+    const val nwsSPCwebsitePrefix = "https://www.spc.noaa.gov"
+    const val nwsWPCwebsitePrefix = "https://www.wpc.ncep.noaa.gov"
+    const val nwsAWCwebsitePrefix = "https://www.aviationweather.gov"
+    const val nwsGraphicalWebsitePrefix = "https://graphical.weather.gov"
+    const val nwsCPCNcepWebsitePrefix = "https://www.cpc.ncep.noaa.gov"
+    const val nwsGoesWebsitePrefix = "https://www.goes.noaa.gov"
+    const val nwsOpcWebsitePrefix = "https://ocean.weather.gov"
+    const val nwsNhcWebsitePrefix = "https://www.nhc.noaa.gov"
+    const val nwsMagNcepWebsitePrefix = "https://mag.ncep.noaa.gov"
+    const val goes16Url = "https://cdn.star.nesdis.noaa.gov"
+    const val goes16AnimUrl = "https://www.star.nesdis.noaa.gov"
+    const val nwsApiUrl = "https://api.weather.gov"
+    const val nwsSwpcWebSitePrefix = "https://services.swpc.noaa.gov"
+    const val canadaEcSitePrefix = "https://weather.gc.ca"
+    const val tgftpSitePrefix = "https://tgftp.nws.noaa.gov"
+    const val sep = "ABC123"
+    const val pre2Pattern = "<pre>(.*?)</pre>"
 }

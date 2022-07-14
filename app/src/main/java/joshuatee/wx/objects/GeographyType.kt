@@ -22,44 +22,45 @@
 package joshuatee.wx.objects
 
 import joshuatee.wx.MyApplication
+import joshuatee.wx.radar.RadarGeometry
 import java.nio.ByteBuffer
 
 enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: Int, var color: Int, var pref: Boolean, var lineWidth: Int) {
 
     STATE_LINES(
-        MyApplication.stateRelativeBuffer,
-        MyApplication.countState,
-        MyApplication.radarColorState,
-        true,
-        MyApplication.radarStateLineSize
+            RadarGeometry.stateRelativeBuffer,
+            RadarGeometry.countState,
+            MyApplication.radarColorState,
+            true,
+            MyApplication.radarStateLineSize
     ),
     COUNTY_LINES(
-        MyApplication.countyRelativeBuffer,
-        MyApplication.countCounty,
-        MyApplication.radarColorCounty,
-        MyApplication.radarCounty,
-        MyApplication.radarCountyLineSize
+            RadarGeometry.countyRelativeBuffer,
+            RadarGeometry.countCounty,
+            MyApplication.radarColorCounty,
+            MyApplication.radarCounty,
+            MyApplication.radarCountyLineSize
     ),
     LAKES(
-        MyApplication.lakesRelativeBuffer,
-        MyApplication.countLakes,
-        MyApplication.radarColorLakes,
-        MyApplication.radarLakes,
-        MyApplication.radarLakeLineSize
+            RadarGeometry.lakesRelativeBuffer,
+            RadarGeometry.countLakes,
+            MyApplication.radarColorLakes,
+            MyApplication.radarLakes,
+            MyApplication.radarLakeLineSize
     ),
     HIGHWAYS(
-        MyApplication.hwRelativeBuffer,
-        MyApplication.countHw,
-        MyApplication.radarColorHw,
-        MyApplication.radarHw,
-        MyApplication.radarHwLineSize
+            RadarGeometry.hwRelativeBuffer,
+            RadarGeometry.countHw,
+            MyApplication.radarColorHw,
+            MyApplication.radarHw,
+            MyApplication.radarHwLineSize
     ),
     HIGHWAYS_EXTENDED(
-        MyApplication.hwExtRelativeBuffer,
-        MyApplication.countHwExt,
-        MyApplication.radarColorHwExt,
-        MyApplication.radarHwEnhExt,
-        MyApplication.radarHwExtLineSize
+            RadarGeometry.hwExtRelativeBuffer,
+            RadarGeometry.countHwExt,
+            MyApplication.radarColorHwExt,
+            MyApplication.radarHwEnhExt,
+            MyApplication.radarHwExtLineSize
     ),
     CITIES(ByteBuffer.allocate(0), 0, MyApplication.radarColorCity, MyApplication.radarCities, 0),
     COUNTY_LABELS(ByteBuffer.allocate(0), 0, MyApplication.radarColorCountyLabels, MyApplication.radarCountyLabels, 0),
@@ -68,15 +69,15 @@ enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: 
     // FIXME refresh rest of values
     companion object {
         fun refresh() {
-            HIGHWAYS_EXTENDED.relativeBuffer = MyApplication.hwExtRelativeBuffer
-            STATE_LINES.relativeBuffer = MyApplication.stateRelativeBuffer
-            STATE_LINES.count = MyApplication.countState
-            COUNTY_LINES.relativeBuffer = MyApplication.countyRelativeBuffer
-            COUNTY_LINES.count = MyApplication.countCounty
-            HIGHWAYS.relativeBuffer = MyApplication.hwRelativeBuffer
-            HIGHWAYS.count = MyApplication.countHw
-            HIGHWAYS_EXTENDED.relativeBuffer = MyApplication.hwExtRelativeBuffer
-            LAKES.relativeBuffer = MyApplication.lakesRelativeBuffer
+            HIGHWAYS_EXTENDED.relativeBuffer = RadarGeometry.hwExtRelativeBuffer
+            STATE_LINES.relativeBuffer = RadarGeometry.stateRelativeBuffer
+            STATE_LINES.count = RadarGeometry.countState
+            COUNTY_LINES.relativeBuffer = RadarGeometry.countyRelativeBuffer
+            COUNTY_LINES.count = RadarGeometry.countCounty
+            HIGHWAYS.relativeBuffer = RadarGeometry.hwRelativeBuffer
+            HIGHWAYS.count = RadarGeometry.countHw
+            HIGHWAYS_EXTENDED.relativeBuffer = RadarGeometry.hwExtRelativeBuffer
+            LAKES.relativeBuffer = RadarGeometry.lakesRelativeBuffer
             STATE_LINES.color = MyApplication.radarColorState
             COUNTY_LINES.color = MyApplication.radarColorCounty
             LAKES.color = MyApplication.radarColorLakes

@@ -39,6 +39,7 @@
 * [REF] Change Level2 data site back to nomads after maintenance in Apr 2022
 * [ADD] radar.RadarGeometry and move items from MyApplication to it (ongoing)
 * [REF] remove MyApplication.radarHwEnh, git rm ./app/src/main/res/raw/hw (option has been gone for some time)
+* [REF] move numerous URLs and other val String into GlobalVariables (myapp is too big)
 
 ## 55607 2022_07_05
 * [ADD] framework for new NWS Mosaic (to replace AWC later this year), main menu, widget, homescreen widget

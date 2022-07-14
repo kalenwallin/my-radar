@@ -29,6 +29,7 @@ import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityMath
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import java.util.regex.Pattern
@@ -63,7 +64,7 @@ internal object UtilityMetar {
             metarDataList[paneNumber].obsStateOld = rid
             val obsList = getObservationSites(context, rid)
             // https://www.aviationweather.gov/metar/data?ids=KDTW%2CKARB&format=raw&date=&hours=0
-            val html = "${MyApplication.nwsAWCwebsitePrefix}/adds/metars/index?submit=1&station_ids=$obsList&chk_metars=on".getHtml()
+            val html = "${GlobalVariables.nwsAWCwebsitePrefix}/adds/metars/index?submit=1&station_ids=$obsList&chk_metars=on".getHtml()
             val metarsTmp = html.parseColumn("<FONT FACE=\"Monospace,Courier\">(.*?)</FONT><BR>")
             val metars = condenseObs(metarsTmp)
             if (!initializedObsMap) {
@@ -213,7 +214,7 @@ internal object UtilityMetar {
         }
         localMetarSites.sortBy { it.distance }
         // http://weather.noaa.gov/pub/data/observations/metar/decoded/KCSV.TXT
-        return (MyApplication.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSites[0].name + ".TXT").getHtmlSep().replace("<br>", MyApplication.newline)
+        return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSites[0].name + ".TXT").getHtmlSep().replace("<br>", MyApplication.newline)
     }
 
     //

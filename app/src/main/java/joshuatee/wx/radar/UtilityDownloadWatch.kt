@@ -25,6 +25,7 @@ import android.content.Context
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.MyApplication
 import joshuatee.wx.RegExp
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.PolygonType
@@ -39,7 +40,7 @@ internal object UtilityDownloadWatch {
     fun get(context: Context) { if (timer.isRefreshNeeded(context)) getWatch(context) }
 
     fun getWatch(context: Context): WatchData {
-        val html = "${MyApplication.nwsSPCwebsitePrefix}/products/watch/".getHtml()
+        val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/".getHtml()
         if (html != "" ) MyApplication.severeDashboardWat.valueSet(context, html)
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()
@@ -74,5 +75,5 @@ internal object UtilityDownloadWatch {
         return list
     }
 
-    fun getLatLon(number: String) = UtilityString.getHtmlAndParseLastMatch("${MyApplication.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
+    fun getLatLon(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
 }

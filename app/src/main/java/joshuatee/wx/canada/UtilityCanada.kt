@@ -26,6 +26,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.util.Utility
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.GlobalArrays
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.LatLon
 
 object UtilityCanada {
@@ -228,13 +229,13 @@ object UtilityCanada {
         return newName
     }
 
-    fun getProvidenceHtml(prov: String) = (MyApplication.canadaEcSitePrefix + "/forecast/canada/index_e.html?id=$prov").getHtmlSep()
+    fun getProvidenceHtml(prov: String) = (GlobalVariables.canadaEcSitePrefix + "/forecast/canada/index_e.html?id=$prov").getHtmlSep()
 
     fun getLocationHtml(location: LatLon): String {
         val prov = location.latString.split(":").dropLastWhile { it.isEmpty() }
         val id = location.lonString.split(":").dropLastWhile { it.isEmpty() }
         return if (prov.size > 1 && id.isNotEmpty()) {
-            (MyApplication.canadaEcSitePrefix + "/rss/city/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_e.xml").getHtmlSep()
+            (GlobalVariables.canadaEcSitePrefix + "/rss/city/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_e.xml").getHtmlSep()
         } else {
             ""
         }
@@ -246,14 +247,14 @@ object UtilityCanada {
         return if (prov.count() < 2 || id.isEmpty()) {
             ""
         } else {
-            MyApplication.canadaEcSitePrefix + "/city/pages/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_metric_e.html"
+            GlobalVariables.canadaEcSitePrefix + "/city/pages/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_metric_e.html"
         }
     }
 
     fun getStatus(html: String) = html.parse("<b>Observed at:</b>(.*?)<br/>")
 
     fun getRadarSite(x: String, y: String): String {
-        val url = (MyApplication.canadaEcSitePrefix + "/city/pages/"
+        val url = (GlobalVariables.canadaEcSitePrefix + "/city/pages/"
                 + x.split(":").dropLastWhile { it.isEmpty() }[1].lowercase(Locale.US) + "-"
                 + y.split(":").dropLastWhile { it.isEmpty() }[0] + "_metric_e.html")
         val html = url.getHtmlSep()
@@ -303,7 +304,7 @@ object UtilityCanada {
         chunk = html.parse("<div id=\"watch\" class=\"floatLeft\">(.*?)</div>")
         urls = chunk.parseColumn("<a href=\"(.*?)\">.*?</a>")
         titles = chunk.parseColumn("<a href=\".*?\">(.*?)</a>")
-        val watchUrl = urls.joinToString(",${MyApplication.canadaEcSitePrefix}")
+        val watchUrl = urls.joinToString(",${GlobalVariables.canadaEcSitePrefix}")
         val watch = titles.joinToString("<BR>")
         val result = mutableListOf(warning + statement + watch, "$warningUrl,$statementUrl,$watchUrl")
         if (!result[0].contains("No watches or warnings in effect")) {

@@ -23,21 +23,20 @@ package joshuatee.wx.spc
 
 import android.content.Context
 import android.graphics.Bitmap
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityVtec
-
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.RegExp
+import joshuatee.wx.common.GlobalVariables
 
 object UtilitySpc {
 
-    fun getStormReportsTodayUrl() = "${MyApplication.nwsSPCwebsitePrefix}/climo/reports/" + "today" + ".gif"
+    fun getStormReportsTodayUrl() = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/" + "today" + ".gif"
 
     internal val thunderStormOutlookImages: List<Bitmap>
         get() {
-            val url = "${MyApplication.nwsSPCwebsitePrefix}/products/exper/enhtstm/"
+            val url = "${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/enhtstm/"
             val html = url.getHtml()
             val dates = html.parseColumn("OnClick.\"show_tab\\(.([0-9]{4}).\\)\".*?")
             return dates.map { "${url}imgs/enh_$it.gif".getImage() }
@@ -45,7 +44,7 @@ object UtilitySpc {
 
     internal val thunderStormOutlookUrls: List<String>
         get() {
-            val url = "${MyApplication.nwsSPCwebsitePrefix}/products/exper/enhtstm/"
+            val url = "${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/enhtstm/"
             val html = url.getHtml()
             val dates = html.parseColumn("OnClick.\"show_tab\\(.([0-9]{4}).\\)\".*?")
             return dates.map { "${url}imgs/enh_$it.gif" }

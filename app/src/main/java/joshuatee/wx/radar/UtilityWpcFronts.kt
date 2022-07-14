@@ -27,6 +27,7 @@ import joshuatee.wx.util.Utility
 import kotlin.math.*
 import joshuatee.wx.util.UtilityMath
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DownloadTimer
 
 // Data file - https://www.wpc.ncep.noaa.gov/basicwx/coded_srp.txt
@@ -195,14 +196,14 @@ object UtilityWpcFronts {
         if (timer.isRefreshNeeded(context)) {
             pressureCenters.clear()
             fronts.clear()
-            val urlBlob = MyApplication.nwsWPCwebsitePrefix + "/basicwx/coded_srp.txt"
+            val urlBlob = GlobalVariables.nwsWPCwebsitePrefix + "/basicwx/coded_srp.txt"
             var html = urlBlob.getHtmlSep()
             html = html.replace("<br>", MyApplication.newline)
-            html = html.replace(MyApplication.newline, MyApplication.sep)
+            html = html.replace(MyApplication.newline, GlobalVariables.sep)
             val timestamp = html.parseFirst("SURFACE PROG VALID ([0-9]{12}Z)")
             Utility.writePref("WPC_FRONTS_TIMESTAMP", timestamp)
-            html = html.parseFirst("SURFACE PROG VALID [0-9]{12}Z(.*?)" + MyApplication.sep + " " + MyApplication.sep)
-            html = html.replace(MyApplication.sep, MyApplication.newline)
+            html = html.parseFirst("SURFACE PROG VALID [0-9]{12}Z(.*?)" + GlobalVariables.sep + " " + GlobalVariables.sep)
+            html = html.replace(GlobalVariables.sep, MyApplication.newline)
             val lines = html.split(MyApplication.newline).toMutableList()
             lines.indices.forEach { index ->
                 if (index < lines.size - 1) {

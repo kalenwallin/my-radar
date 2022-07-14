@@ -24,22 +24,22 @@ package joshuatee.wx.canada
 import java.util.Locale
 
 import joshuatee.wx.MyApplication
-
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.Utility
 
 internal object UtilityCanadaHourly {
 
     fun getString(locNumInt: Int): String {
-        val htmlUrl = MyApplication.canadaEcSitePrefix + "/forecast/hourly/" + (Location.getX(locNumInt).split(":"))[1].lowercase(Locale.US) + "-" + (Location.getY(locNumInt).split(":"))[0] + "_metric_e.html"
+        val htmlUrl = GlobalVariables.canadaEcSitePrefix + "/forecast/hourly/" + (Location.getX(locNumInt).split(":"))[1].lowercase(Locale.US) + "-" + (Location.getY(locNumInt).split(":"))[0] + "_metric_e.html"
         val html = htmlUrl.getHtml()
         val header = "Time    Temp  Summary                  Precip   Wind"
         return header + parse(html)
     }
 
     fun getUrl(locNumInt: Int) =
-            MyApplication.canadaEcSitePrefix + "/forecast/hourly/" + (Location.getX(locNumInt).split(":"))[1].lowercase(
+            GlobalVariables.canadaEcSitePrefix + "/forecast/hourly/" + (Location.getX(locNumInt).split(":"))[1].lowercase(
                     Locale.US) + "-" + (Location.getY(locNumInt).split(":"))[0] + "_metric_e.html"
 
     private fun parse(htmlFullPage: String): String {

@@ -33,6 +33,7 @@ import joshuatee.wx.util.UtilityLog
 import okhttp3.Request
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.GlobalDictionaries
+import joshuatee.wx.common.GlobalVariables
 import java.util.regex.Pattern
 
 class WXGLDownload {
@@ -211,11 +212,11 @@ class WXGLDownload {
 
         fun getRadarFileUrl(radarSite: String, product: String, tdwr: Boolean): String {
             val ridPrefix = UtilityWXOGL.getRidPrefix(radarSite, tdwr)
-            return MyApplication.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/sn.last"
+            return GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/sn.last"
         }
 
         private fun getRadarDirectoryUrl(radarSite: String, product: String, ridPrefix: String): String {
-            return MyApplication.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/"
+            return GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/"
         }
     }
 }

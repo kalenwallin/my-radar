@@ -25,7 +25,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
 import android.widget.LinearLayout
-import joshuatee.wx.MyApplication
 import joshuatee.wx.ui.ObjectCardImage
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.util.Utility
@@ -33,6 +32,7 @@ import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.ObjectLinearLayout
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityImg
 
@@ -83,7 +83,7 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
 
     fun getTextData() {
         statusList.clear()
-        val url = MyApplication.nwsNhcWebsitePrefix + "/CurrentStorms.json"
+        val url = GlobalVariables.nwsNhcWebsitePrefix + "/CurrentStorms.json"
         //val url = "https://www.nhc.noaa.gov/productexamples/NHC_JSON_Sample.json"
         val html = url.getHtml()
         ids = html.parseColumn("\"id\": \"(.*?)\"")
