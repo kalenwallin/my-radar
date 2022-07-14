@@ -36,6 +36,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
+import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
@@ -263,10 +264,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         radarBuffers.initialize()
         radarBuffers.setToPositionZero()
         val objectColorPalette =
-                if (MyApplication.colorMap.containsKey(radarBuffers.productCode.toInt())) {
-                    MyApplication.colorMap[radarBuffers.productCode.toInt()]!!
+                if (ObjectColorPalette.colorMap.containsKey(radarBuffers.productCode.toInt())) {
+                    ObjectColorPalette.colorMap[radarBuffers.productCode.toInt()]!!
                 } else {
-                    MyApplication.colorMap[94]!!
+                    ObjectColorPalette.colorMap[94]!!
                 }
         try {
             val fourBitProducts = listOf<Short>(56, 30, 181, 78, 80, 37, 38, 41, 57)

@@ -35,7 +35,7 @@ object UtilityColorPaletteGeneric {
         val lowerEnd: Int
         var prodOffset = 0.0
         var prodScale = 1.0
-        val objectColorPalette = MyApplication.colorMap[colorMapProductCode]!!
+        val objectColorPalette = ObjectColorPalette.colorMap[colorMapProductCode]!!
         when (colorMapProductCode) {
             94 -> {
                 scale = 2

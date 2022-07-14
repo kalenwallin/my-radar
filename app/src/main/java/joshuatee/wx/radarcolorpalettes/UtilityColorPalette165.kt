@@ -30,7 +30,7 @@ internal object UtilityColorPalette165 {
     private const val radarColorPaletteCode = 165
 
     private fun generate(context: Context, code: String) {
-        val objectColorPalette = MyApplication.colorMap[radarColorPaletteCode]!!
+        val objectColorPalette = ObjectColorPalette.colorMap[radarColorPaletteCode]!!
         objectColorPalette.position(0)
         val objectColorPaletteLines = mutableListOf<ObjectColorPaletteLine>()
         val text = UtilityColorPalette.getColorMapStringFromDisk(context, radarColorPaletteCode, code)

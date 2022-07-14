@@ -30,6 +30,10 @@ import joshuatee.wx.util.UtilityLog
 
 class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
 
+    companion object {
+        val colorMap = mutableMapOf<Int, ObjectColorPalette>()
+    }
+
     var redValues: ByteBuffer = ByteBuffer.allocateDirect(16)
         private set
     var greenValues: ByteBuffer = ByteBuffer.allocateDirect(16)

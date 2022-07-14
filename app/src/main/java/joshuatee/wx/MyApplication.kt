@@ -402,7 +402,7 @@ class MyApplication : Application() {
         // https://www.census.gov/geo/maps-data/data/kml/kml_counties.html
         // ./android-sdk-linux/platform-tools/adb pull /data/data/joshuatee.wx/files/statev3.bin
 
-        val colorMap = mutableMapOf<Int, ObjectColorPalette>()
+
         var loadedBuffers = false
 
         fun initBuffers(context: Context) {

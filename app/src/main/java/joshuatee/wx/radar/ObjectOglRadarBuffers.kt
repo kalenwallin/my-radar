@@ -24,8 +24,6 @@ package joshuatee.wx.radar
 import android.content.Context
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 
@@ -38,7 +36,7 @@ class ObjectOglRadarBuffers(val context: Context, var bgColor: Int) : ObjectOglB
     var productCode = 94.toShort()
 
     val colormap: ObjectColorPalette
-        get() = MyApplication.colorMap[productCode.toInt()]!!
+        get() = ObjectColorPalette.colorMap[productCode.toInt()]!!
 
     fun extractL3Data(rd: WXGLNexradLevel3) {
         productCode = rd.productCode

@@ -23,7 +23,6 @@ package joshuatee.wx.radar
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -31,8 +30,8 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Paint.Style
-
 import joshuatee.wx.MyApplication
+import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.util.*
 import java.lang.AssertionError
 import java.io.IOException
@@ -129,9 +128,9 @@ internal object UtilityNexradRadial8Bit {
                 "DSA" -> colorMapProductCode = 172
                 else -> colorMapProductCode = 94
             }
-            bufR = MyApplication.colorMap[colorMapProductCode]!!.redValues
-            bufG = MyApplication.colorMap[colorMapProductCode]!!.greenValues
-            bufB = MyApplication.colorMap[colorMapProductCode]!!.blueValues
+            bufR = ObjectColorPalette.colorMap[colorMapProductCode]!!.redValues
+            bufG = ObjectColorPalette.colorMap[colorMapProductCode]!!.greenValues
+            bufB = ObjectColorPalette.colorMap[colorMapProductCode]!!.blueValues
             for (g in 0 until numberOfRadials) {
                 angle = radialStart.float
                 binWord.mark()
