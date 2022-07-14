@@ -73,7 +73,6 @@ class WXGLTextObject(
     }
 
     private fun addCities() {
-        //UtilityLog.d("WX", "DEBUG: add cities" + citiesInitialized.toString())
         if (GeographyType.CITIES.pref && citiesInitialized) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             hideCities()
@@ -83,19 +82,10 @@ class WXGLTextObject(
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
             textSize = MyApplication.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.radarTextSize
             val cityMinZoom = 0.50
-            // UtilityLog.d("WX", "DEBUG: " + wxglRender.zoom.toString() + " " + cityMinZoom.toString())
             if (wxglRender.zoom > cityMinZoom) {
                 val cityExtLength = UtilityCitiesExtended.cities.size
                 for (index in 0 until cityExtLength) {
-                    //UtilityLog.d("WX", "DEBUG: " + index.toString())
                     if (wxglSurfaceView.cities.size < maxCitiesPerGlview) {
-                        /*checkAndDrawText(
-                                wxglSurfaceView.cities,
-                                UtilityCitiesExtended.cities[index].latD,
-                                UtilityCitiesExtended.cities[index].lonD,
-                                UtilityCitiesExtended.cities[index].name,
-                                MyApplication.radarColorCity
-                        )*/
                         checkAndDrawText(
                                 wxglSurfaceView.cities,
                                 UtilityCitiesExtended.cityLat[index],
@@ -246,8 +236,6 @@ class WXGLTextObject(
 
     private fun checkButDoNotDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, color: Int, textSizeTv: Float): Boolean {
         val coordinates = UtilityCanvasProjection.computeMercatorNumbers(lat, lon, projectionNumbers)
-        //coordinates[0] = coordinates[0] + wxglRender.x / wxglRender.zoom
-        //coordinates[1] = coordinates[1] - wxglRender.y / wxglRender.zoom
         if (RadarPreferences.wxoglCenterOnLocation) {
             coordinates[0] = coordinates[0] + wxglRender.gpsLatLonTransformed[0]
             coordinates[1] = coordinates[1] - wxglRender.gpsLatLonTransformed[1]
