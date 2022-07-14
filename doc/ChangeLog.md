@@ -30,6 +30,7 @@
 // [FIX] ViewPagerAdapter: Switch to ViewPager2 and use FragmentStateAdapter instead. https://stackoverflow.com/questions/56778106/fragmentpageradapter-deprecated
 // https://developer.android.com/reference/androidx/viewpager2/widget/ViewPager2
 // https://developer.android.com/reference/androidx/viewpager2/adapter/FragmentStateAdapter
+// https://developer.android.com/training/animation/vp2-migration#kotlin
 ```
 [[_TOC_]]
 
