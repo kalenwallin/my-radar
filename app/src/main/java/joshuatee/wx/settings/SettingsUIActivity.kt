@@ -28,7 +28,6 @@ import android.view.MenuItem
 import android.widget.EditText
 import android.widget.LinearLayout
 import androidx.core.app.NavUtils
-
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
