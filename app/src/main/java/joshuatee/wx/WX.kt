@@ -44,6 +44,7 @@ import com.google.android.material.navigation.NavigationView
 import com.google.android.material.tabs.TabLayout
 import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.canada.CanadaAlertsActivity
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.fragments.LocationFragment
 import joshuatee.wx.fragments.ViewPagerAdapter
 import joshuatee.wx.models.ModelsSpcHrefActivity
@@ -103,7 +104,7 @@ class WX : CommonActionBarFragment() {
         val menu = toolbarBottom.menu
         voiceRecognitionIcon = menu.findItem(R.id.action_vr)
         voiceRecognitionIcon.isVisible = MyApplication.vrButton
-        val fab = ObjectFab(this, this, R.id.fab, MyApplication.ICON_RADAR_WHITE) { openNexradRadar(this) }
+        val fab = ObjectFab(this, this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
         if (UIPreferences.mainScreenRadarFab) {
             val radarMi = menu.findItem(R.id.action_radar)
             radarMi.isVisible = false
@@ -259,7 +260,7 @@ class WX : CommonActionBarFragment() {
                 }
                 true
             }
-            ObjectFab(this, this, R.id.fab2, MyApplication.ICON_ADD2) {
+            ObjectFab(this, this, R.id.fab2, GlobalVariables.ICON_ADD2) {
                 val headerSize: Float
                 val tabStr = UtilitySpc.checkSpc()
                 if (MyApplication.checkspc || MyApplication.checktor || MyApplication.checkwpc && (tabStr[0] != "SPC" || tabStr[1] != "MISC")) {

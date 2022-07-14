@@ -36,6 +36,7 @@ import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.*
@@ -105,9 +106,9 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         updateSubmenuNotificationText()
         scrollView.smoothScrollTo(0, 0)
         if (MyApplication.nwsTextFav.contains(":$product:")) {
-            star.setIcon(MyApplication.STAR_ICON)
+            star.setIcon(GlobalVariables.STAR_ICON)
         } else {
-            star.setIcon(MyApplication.STAR_OUTLINE_ICON)
+            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
         ridFavOld = MyApplication.nwsTextFav
         FutureVoid(this, { html = UtilityDownload.getTextProduct(this@WpcTextProductsActivity, product) }, ::showText)

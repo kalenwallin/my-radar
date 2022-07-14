@@ -27,13 +27,12 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.Location
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
-
 import joshuatee.wx.objects.PolygonType.MCD
 import joshuatee.wx.objects.PolygonType.MPD
 import joshuatee.wx.objects.PolygonType.WATCH
@@ -107,11 +106,11 @@ class BackgroundFetch(val context: Context) {
                                     noMain,
                                     mcdPreModified,
                                     objectPendingIntents.resultPendingIntent,
-                                    MyApplication.ICON_MCD,
+                                    GlobalVariables.ICON_MCD,
                                     mcdPreModified,
                                     NotificationCompat.PRIORITY_HIGH,
                                     Color.YELLOW,
-                                    MyApplication.ICON_ACTION,
+                                    GlobalVariables.ICON_ACTION,
                                     objectPendingIntents.resultPendingIntent2,
                                     context.resources.getString(R.string.read_aloud)
                             )
@@ -152,11 +151,11 @@ class BackgroundFetch(val context: Context) {
                                     noMain,
                                     mcdPreModified,
                                     objectPendingIntents.resultPendingIntent,
-                                    MyApplication.ICON_MPD,
+                                    GlobalVariables.ICON_MPD,
                                     mcdPreModified,
                                     NotificationCompat.PRIORITY_HIGH,
                                     Color.GREEN,
-                                    MyApplication.ICON_ACTION,
+                                    GlobalVariables.ICON_ACTION,
                                     objectPendingIntents.resultPendingIntent2,
                                     context.resources.getString(R.string.read_aloud)
                             )
@@ -198,11 +197,11 @@ class BackgroundFetch(val context: Context) {
                                     noMain,
                                     mcdPreModified,
                                     objectPendingIntents.resultPendingIntent,
-                                    MyApplication.ICON_ALERT_2,
+                                    GlobalVariables.ICON_ALERT_2,
                                     mcdPreModified,
                                     NotificationCompat.PRIORITY_HIGH,
                                     Color.YELLOW,
-                                    MyApplication.ICON_ACTION,
+                                    GlobalVariables.ICON_ACTION,
                                     objectPendingIntents.resultPendingIntent2,
                                     context.resources.getString(R.string.read_aloud)
                             )

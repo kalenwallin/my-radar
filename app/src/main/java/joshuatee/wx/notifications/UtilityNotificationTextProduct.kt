@@ -30,6 +30,7 @@ import androidx.core.app.NotificationCompat
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.activitiesmisc.TextScreenActivity
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.ObjectPopupMessage
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownload
@@ -95,11 +96,11 @@ object UtilityNotificationTextProduct {
                 prod,
                 noBody,
                 objectPendingIntents.resultPendingIntent,
-                MyApplication.ICON_CURRENT_WHITE,
+                GlobalVariables.ICON_CURRENT_WHITE,
                 noSummary,
                 NotificationCompat.PRIORITY_HIGH,
                 Color.YELLOW,
-                MyApplication.ICON_ACTION,
+                GlobalVariables.ICON_ACTION,
                 objectPendingIntents.resultPendingIntent2,
                 context.resources.getString(R.string.read_aloud)
         )

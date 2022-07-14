@@ -30,6 +30,7 @@ import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
 import joshuatee.wx.MyApplication
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityTime
 
 // FIXME share more code with severe dashboard or radar
@@ -87,11 +88,11 @@ internal object UtilityNotificationTornado {
                                 noMain,
                                 noBody,
                                 objectPendingIntents.resultPendingIntent,
-                                MyApplication.ICON_TORNADO,
+                                GlobalVariables.ICON_TORNADO,
                                 noSummary,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.RED,
-                                MyApplication.ICON_ACTION,
+                                GlobalVariables.ICON_ACTION,
                                 objectPendingIntents.resultPendingIntent2,
                                 context.resources.getString(R.string.read_aloud)
                         )

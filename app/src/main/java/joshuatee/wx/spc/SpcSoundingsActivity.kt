@@ -86,9 +86,9 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
         locations = UtilityFavorites.setupMenu(this@SpcSoundingsActivity, MyApplication.sndFav, office, prefToken)
         invalidateOptionsMenu()
         if (MyApplication.sndFav.contains(":$office:")) {
-            star.setIcon(MyApplication.STAR_ICON)
+            star.setIcon(GlobalVariables.STAR_ICON)
         } else {
-            star.setIcon(MyApplication.STAR_OUTLINE_ICON)
+            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
         FutureVoid(this, { bitmap = UtilitySpcSoundings.getImage(this@SpcSoundingsActivity, office) }, ::showImage)
     }

@@ -60,11 +60,11 @@ internal object UtilityNotificationSpcFireWeather {
                     noMain,
                     noBody,
                     objectPendingIntents.resultPendingIntent,
-                    MyApplication.ICON_ALERT,
+                    GlobalVariables.ICON_ALERT,
                     noBody,
                     NotificationCompat.PRIORITY_HIGH, // was Notification.PRIORITY_DEFAULT
                     Color.YELLOW,
-                    MyApplication.ICON_ACTION,
+                    GlobalVariables.ICON_ACTION,
                     objectPendingIntents.resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )

@@ -41,6 +41,7 @@ import joshuatee.wx.settings.BottomSheetFragment
 import joshuatee.wx.util.Utility
 import joshuatee.wx.wpc.UtilityWpcText
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.*
 
@@ -61,9 +62,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         ObjectFab(this, this, R.id.fab) { playAll() }
         fabPause = ObjectFab(this, this, R.id.fab3) { playItemFab() }
         val icon = if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying) {
-            MyApplication.ICON_PAUSE_PRESSED
+            GlobalVariables.ICON_PAUSE_PRESSED
         } else {
-            MyApplication.ICON_PAUSE_WHITE
+            GlobalVariables.ICON_PAUSE_WHITE
         }
         fabPause.fabSetResDrawable(this, icon)
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
@@ -183,9 +184,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private fun playItemFab() {
         if (UtilityTts.mediaPlayer != null) UtilityTts.playMediaPlayer(1)
         val icon = if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying) {
-            MyApplication.ICON_PAUSE_PRESSED
+            GlobalVariables.ICON_PAUSE_PRESSED
         } else {
-            MyApplication.ICON_PAUSE
+            GlobalVariables.ICON_PAUSE
         }
         fabPause.fabSetResDrawable(this, icon)
         if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
@@ -194,7 +195,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun playAll() {
-        fabPause.fabSetResDrawable(this, MyApplication.ICON_PAUSE)
+        fabPause.fabSetResDrawable(this, GlobalVariables.ICON_PAUSE)
         if (isStoragePermissionGranted) UtilityTts.synthesizeTextAndPlayPlaylist(this, 1)
         if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
             UtilityNotification.createMediaControlNotification(applicationContext, "")

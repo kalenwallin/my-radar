@@ -34,6 +34,7 @@ import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.audio.AudioPlayActivity
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.*
@@ -167,9 +168,9 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         locations = UtilityFavorites.setupMenu(this@LsrByWfoActivity, MyApplication.wfoFav, wfo, prefToken)
         invalidateOptionsMenu()
         if (MyApplication.wfoFav.contains(":$wfo:")) {
-            star.setIcon(MyApplication.STAR_ICON)
+            star.setIcon(GlobalVariables.STAR_ICON)
         } else {
-            star.setIcon(MyApplication.STAR_OUTLINE_ICON)
+            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
         scrollView.smoothScrollTo(0, 0)
         ridFavOld = MyApplication.wfoFav

@@ -42,6 +42,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.GlobalArrays
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.ObjectCardText
@@ -164,9 +165,9 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         updateSubmenuNotificationText()
         invalidateOptionsMenu()
         if (MyApplication.wfoFav.contains(":$wfo:")) {
-            star.setIcon(MyApplication.STAR_ICON)
+            star.setIcon(GlobalVariables.STAR_ICON)
         } else {
-            star.setIcon(MyApplication.STAR_OUTLINE_ICON)
+            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
         scrollView.smoothScrollTo(0, 0)
         ridFavOld = MyApplication.wfoFav

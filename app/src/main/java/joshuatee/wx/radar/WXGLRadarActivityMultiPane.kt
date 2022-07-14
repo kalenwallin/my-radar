@@ -46,6 +46,7 @@ import joshuatee.wx.GlobalArrays
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.RadarPreferences
@@ -394,7 +395,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         delay = UtilityImg.animInterval(this)
         inOglAnim = false
         inOglAnimPaused = false
-        animateButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
         animateButton.title = animateButtonPlayString
         restartedZoom = true
         panesList.forEach {
@@ -639,7 +640,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             // otherwise the new selection might overwrite in the OGLR object - hack
             // (revert) 2016_08 have this apply to Level 3 in addition to Level 2
             if (wxglRenders[0].product.contains("L2") || wxglRenders[1].product.contains("L2")) SystemClock.sleep(2000)
-            animateButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
             animateButton.title = animateButtonPlayString
             // spotter code is serialized for now
             if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
@@ -746,11 +747,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_fav -> {
                 if (inOglAnim) {
                     inOglAnimPaused = if (!inOglAnimPaused) {
-                        pauseButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+                        pauseButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
                         pauseButton.title = resumeButtonString
                         true
                     } else {
-                        pauseButton.setIcon(MyApplication.ICON_PAUSE_WHITE)
+                        pauseButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
                         pauseButton.title = pauseButtonString
                         false
                     }
@@ -781,9 +782,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun animateRadar(frameCount: Int) {
-        animateButton.setIcon(MyApplication.ICON_STOP_WHITE)
+        animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
         animateButton.title = animateButtonStopString
-        pauseButton.setIcon(MyApplication.ICON_PAUSE_WHITE)
+        pauseButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
         pauseButton.title = pauseButtonString
         getAnimate(frameCount)
     }
@@ -818,7 +819,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             if (wxglRenders[0].product.contains("L2") || wxglRenders[1].product.contains("L2")) {
                 SystemClock.sleep(2000)
             }
-            animateButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
             animateButton.title = animateButtonPlayString
         }
         if (RadarPreferences.dualpaneshareposn) {

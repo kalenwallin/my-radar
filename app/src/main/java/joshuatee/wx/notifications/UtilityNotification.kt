@@ -53,6 +53,7 @@ import joshuatee.wx.*
 import joshuatee.wx.Extensions.*
 import android.media.AudioAttributes
 import androidx.core.app.NotificationManagerCompat
+import joshuatee.wx.common.GlobalVariables
 
 object UtilityNotification {
 
@@ -96,11 +97,11 @@ object UtilityNotification {
                                 noMain,
                                 Utility.fromHtml(hazUrls),
                                 objectPendingIntents.resultPendingIntent,
-                                MyApplication.ICON_ALERT,
+                                GlobalVariables.ICON_ALERT,
                                 noSummary,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.BLUE,
-                                MyApplication.ICON_ACTION,
+                                GlobalVariables.ICON_ACTION,
                                 objectPendingIntents.resultPendingIntent2,
                                 context.resources.getString(R.string.read_aloud)
                         )
@@ -139,7 +140,7 @@ object UtilityNotification {
                 stackBuilder2.addNextIntent(resultIntent2)
                 val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                 if (!(MyApplication.alertOnlyOnce && oldNotifStr.contains(url2 + "radar"))) {
-                    noti2 = createNotificationBigPicture(context, noMain, resultPendingIntent2, MyApplication.ICON_RADAR, bitmap)
+                    noti2 = createNotificationBigPicture(context, noMain, resultPendingIntent2, GlobalVariables.ICON_RADAR, bitmap)
                     if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
                         notifier2.notify(url2 + "radar", 1, noti2)
                     }
@@ -260,11 +261,11 @@ object UtilityNotification {
                             noMain,
                             noBody,
                             objectPendingIntents.resultPendingIntent,
-                            MyApplication.ICON_FORECAST,
+                            GlobalVariables.ICON_FORECAST,
                             noSummary,
                             Notification.PRIORITY_MIN,
                             Color.YELLOW,
-                            MyApplication.ICON_ACTION,
+                            GlobalVariables.ICON_ACTION,
                             objectPendingIntents.resultPendingIntent2,
                             "7 Day Forecast"
                     )
@@ -370,9 +371,9 @@ object UtilityNotification {
             MyApplication.mediaNotifTtsTitle = title
         val pauseIcon =
                 if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying)
-                    MyApplication.ICON_PAUSE_PRESSED
+                    GlobalVariables.ICON_PAUSE_PRESSED
                 else
-                    MyApplication.ICON_PAUSE
+                    GlobalVariables.ICON_PAUSE
         val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val noti: Notification
         val resultIntent = Intent(context, VoiceCommandActivity::class.java)
@@ -394,9 +395,9 @@ object UtilityNotification {
         } else {
             ""
         }
-        val actionBack = NotificationCompat.Action.Builder(MyApplication.ICON_SKIP_BACK, "", resultPendingIntentBack).build()
+        val actionBack = NotificationCompat.Action.Builder(GlobalVariables.ICON_SKIP_BACK, "", resultPendingIntentBack).build()
         val actionPlay = NotificationCompat.Action.Builder(pauseIcon, "", resultPendingIntent2).build()
-        val actionForward = NotificationCompat.Action.Builder(MyApplication.ICON_SKIP_FORWARD, "", resultPendingIntentForward).build()
+        val actionForward = NotificationCompat.Action.Builder(GlobalVariables.ICON_SKIP_FORWARD, "", resultPendingIntentForward).build()
         val style = MediaStyle().setShowActionsInCompactView(0, 1, 2)
         noti = NotificationCompat.Builder(context, notiChannelStrNoSound)
                 .setContentTitle("wX $title")
@@ -410,7 +411,7 @@ object UtilityNotification {
                 .addAction(actionBack)
                 .addAction(actionPlay)
                 .addAction(actionForward)
-                .setSmallIcon(MyApplication.ICON_MIC)
+                .setSmallIcon(GlobalVariables.ICON_MIC)
                 .build()
         notifier.notify("wx_media", 1, noti)
     }
@@ -418,7 +419,6 @@ object UtilityNotification {
     // this is used primary by the current conditions notification
     // bug: https://code.google.com/p/android/issues/detail?id=43179&q=setSmallIcon&colspec=ID%20Type%20Status%20Owner%20Summary%20Stars
     // pulldown small icon taking default level
-
     private fun createNotificationBigTextBigIcon(context: Context, sound: Boolean, noMain: String, noBody: String, resultPendingIntent: PendingIntent, smallIcon: Int,
             iconAlert: Bitmap, noSummary: String, prio: Int): Notification {
         initChannels(context)

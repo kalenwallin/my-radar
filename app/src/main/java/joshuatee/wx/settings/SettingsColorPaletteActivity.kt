@@ -33,6 +33,7 @@ import androidx.recyclerview.widget.RecyclerView
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.radarcolorpalettes.UtilityColorPaletteGeneric
@@ -74,7 +75,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
         title = MyApplication.radarColorPalette[typeAsInt]
         prefToken = "RADAR_COLOR_PALETTE_$type"
         fab1 = ObjectFab(this, this, R.id.fab1, R.drawable.ic_reorder_24dp) { addPalFab() }
-        fab2 = ObjectFab(this, this, R.id.fab2, MyApplication.ICON_DELETE_WHITE) { editPalFab() }
+        fab2 = ObjectFab(this, this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE) { editPalFab() }
         rowListItem = allItemList
         val gridLayoutManager = GridLayoutManager(this, UIPreferences.tilesPerRow)
         cardList.setHasFixedSize(true)
@@ -126,7 +127,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
                 if (MyApplication.radarColorPalette[typeAsInt] == it.colorMapLabel && it.builtin) {
                     builtinStr = "true"
                     fab2.visibility = View.GONE
-                    fab1.fab.setImageDrawable(ContextCompat.getDrawable(this@SettingsColorPaletteActivity, MyApplication.ICON_ADD2))
+                    fab1.fab.setImageDrawable(ContextCompat.getDrawable(this@SettingsColorPaletteActivity, GlobalVariables.ICON_ADD2))
                 }
             }
             return allItems
@@ -182,7 +183,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
         if (rowListItem[position].builtin) {
             builtinStr = "true"
             fab2.visibility = View.GONE
-            fab1.fab.setImageDrawable(ContextCompat.getDrawable(this, MyApplication.ICON_ADD2))
+            fab1.fab.setImageDrawable(ContextCompat.getDrawable(this, GlobalVariables.ICON_ADD2))
         } else {
             builtinStr = "false"
             fab2.visibility = View.VISIBLE

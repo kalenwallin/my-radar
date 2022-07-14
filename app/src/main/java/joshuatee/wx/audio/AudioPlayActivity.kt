@@ -33,6 +33,7 @@ import androidx.core.app.ActivityCompat
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.util.Utility
@@ -73,9 +74,9 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         initBottomToolbar()
         UtilityTts.initTts(this)
         pausePressedIcon = if (Utility.isThemeAllWhite()) {
-            MyApplication.ICON_PAUSE_PRESSED_BLUE
+            GlobalVariables.ICON_PAUSE_PRESSED_BLUE
         } else {
-            MyApplication.ICON_PAUSE_PRESSED
+            GlobalVariables.ICON_PAUSE_PRESSED
         }
     }
 
@@ -87,7 +88,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying)
             pause.setIcon(pausePressedIcon)
         else
-            pause.setIcon(MyApplication.ICON_PAUSE)
+            pause.setIcon(GlobalVariables.ICON_PAUSE)
     }
 
     protected fun audioPlayMenu(item: Int, txt: String, prod: String, playlistToken: String): Boolean {
@@ -97,7 +98,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
             R.id.action_read_aloud -> {
                 if (isStoragePermissionGranted) {
                     UtilityTts.synthesizeTextAndPlay(this, txt, prod)
-                    pause.setIcon(MyApplication.ICON_PAUSE)
+                    pause.setIcon(GlobalVariables.ICON_PAUSE)
                     if (UIPreferences.mediaControlNotif) UtilityNotification.createMediaControlNotification(applicationContext, "")
                 } else {
                     UtilityLog.d("wx", "perm to write to storage was not granted")
@@ -110,7 +111,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
                 if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying)
                     pause.setIcon(pausePressedIcon)
                 else
-                    pause.setIcon(MyApplication.ICON_PAUSE)
+                    pause.setIcon(GlobalVariables.ICON_PAUSE)
                 if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif)
                     UtilityNotification.createMediaControlNotification(applicationContext, "")
             }
@@ -124,7 +125,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying)
             pause.setIcon(pausePressedIcon)
         else
-            pause.setIcon(MyApplication.ICON_PAUSE)
+            pause.setIcon(GlobalVariables.ICON_PAUSE)
         super.onRestart()
     }
 
@@ -153,7 +154,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
                 // If request is cancelled, the result arrays are empty.
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                     UtilityTts.synthesizeTextAndPlay(applicationContext, ttsTxt, ttsProd)
-                    pause.setIcon(MyApplication.ICON_PAUSE)
+                    pause.setIcon(GlobalVariables.ICON_PAUSE)
                     if (UIPreferences.mediaControlNotif) {
                         UtilityNotification.createMediaControlNotification(applicationContext, "")
                     }

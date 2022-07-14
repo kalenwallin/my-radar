@@ -27,6 +27,7 @@ import android.view.View
 import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectWarning
 
 class ObjectCardDashAlertItem(context: Context, val linearLayout: LinearLayout, private val warning: ObjectWarning) {
@@ -37,8 +38,8 @@ class ObjectCardDashAlertItem(context: Context, val linearLayout: LinearLayout, 
     private val textViewStart = ObjectTextView(context)
     private val textViewEnd = ObjectTextView(context)
     private val textViewBottom = ObjectTextView(context, backgroundText = true)
-    val radarButton = ObjectButton(context,"Radar", MyApplication.ICON_RADAR)
-    val detailsButton = ObjectButton(context,"Details", MyApplication.ICON_CURRENT)
+    val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
+    val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
         val linearLayoutVertical = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)

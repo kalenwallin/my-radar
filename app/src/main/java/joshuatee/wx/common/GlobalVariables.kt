@@ -21,6 +21,8 @@
 
 package joshuatee.wx.common
 
+import joshuatee.wx.R
+
 object GlobalVariables {
 
     const val newline = "\n"
@@ -47,4 +49,34 @@ object GlobalVariables {
     const val tgftpSitePrefix = "https://tgftp.nws.noaa.gov"
     const val sep = "ABC123"
     const val pre2Pattern = "<pre>(.*?)</pre>"
+
+    const val ICON_ALERT_2 = R.drawable.ic_report_24dp
+    const val ICON_MAP = R.drawable.ic_public_24dp
+    const val ICON_MPD = R.drawable.ic_brightness_7_24dp
+    const val ICON_TORNADO = R.drawable.ic_flash_off_24dp
+    const val ICON_MCD = R.drawable.ic_directions_24dp
+    const val ICON_ACTION = R.drawable.ic_play_arrow_24dp
+    const val ICON_ALERT = R.drawable.ic_warning_24dp
+    const val ICON_RADAR = R.drawable.ic_flash_on_24dp
+    const val ICON_RADAR_WHITE = R.drawable.ic_flash_on_24dp_white
+    const val ICON_FORECAST = R.drawable.ic_place_24dp
+    const val ICON_CURRENT = R.drawable.ic_info_outline_24dp
+    const val ICON_CURRENT_WHITE = R.drawable.ic_info_outline_24dp_white
+    const val ICON_NHC_1 = R.drawable.ic_brightness_auto_24dp
+    const val ICON_DELETE_WHITE = R.drawable.ic_delete_24dp_white
+    const val STAR_ICON = R.drawable.ic_star_24dp
+    const val STAR_OUTLINE_ICON = R.drawable.ic_star_outline_24dp
+    const val STAR_ICON_WHITE = R.drawable.ic_star_24dp_white
+    const val STAR_OUTLINE_ICON_WHITE = R.drawable.ic_star_outline_24dp_white
+    const val ICON_PLAY_WHITE = R.drawable.ic_play_arrow_24dp_white
+    const val ICON_STOP_WHITE = R.drawable.ic_stop_24dp_white
+    const val ICON_MIC = R.drawable.ic_mic_24dp
+    const val ICON_PAUSE = R.drawable.ic_pause_24dp
+    const val ICON_PAUSE_WHITE = R.drawable.ic_pause_24dp_white
+    const val ICON_PAUSE_PRESSED = R.drawable.ic_pause_white_24dp
+    const val ICON_PAUSE_PRESSED_BLUE = R.drawable.ic_pause_blue_24dp
+    const val ICON_ADD = R.drawable.ic_add_box_24dp
+    const val ICON_ADD2 = R.drawable.ic_add2_box_24dp_white
+    const val ICON_SKIP_BACK = R.drawable.ic_skip_previous_24dp
+    const val ICON_SKIP_FORWARD = R.drawable.ic_skip_next_24dp
 }

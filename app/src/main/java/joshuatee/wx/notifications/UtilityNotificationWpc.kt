@@ -32,6 +32,7 @@ import android.content.Context
 import android.graphics.Color
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.safeGet
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.PolygonType.MPD
 import joshuatee.wx.radar.LatLon
 
@@ -88,11 +89,11 @@ internal object UtilityNotificationWpc {
                     noMain,
                     mcdPre,
                     objectPendingIntents.resultPendingIntent,
-                    MyApplication.ICON_ALERT,
+                    GlobalVariables.ICON_ALERT,
                     mcdPre,
                     NotificationCompat.PRIORITY_HIGH, // was Notification.PRIORITY_DEFAULT
                     Color.YELLOW,
-                    MyApplication.ICON_ACTION,
+                    GlobalVariables.ICON_ACTION,
                     objectPendingIntents.resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )

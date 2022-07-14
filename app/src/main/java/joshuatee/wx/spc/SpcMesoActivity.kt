@@ -159,7 +159,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         } else
             menu.findItem(R.id.action_multipane).isVisible = false
         star = menu.findItem(R.id.action_fav)
-        star.setIcon(MyApplication.STAR_OUTLINE_ICON)
+        star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         if (showRadar) {
             menuRadar.title = on + menuRadarStr
         }
@@ -210,9 +210,9 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         favListParm = UtilityFavorites.setupMenu(this@SpcMesoActivity, MyApplication.spcMesoFav, displayData.param[curImg], prefToken)
         invalidateOptionsMenu()
         if (MyApplication.spcMesoFav.contains(":" + displayData.param[curImg] + ":"))
-            star.setIcon(MyApplication.STAR_ICON)
+            star.setIcon(GlobalVariables.STAR_ICON)
         else
-            star.setIcon(MyApplication.STAR_OUTLINE_ICON)
+            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         FutureVoid(this@SpcMesoActivity,
                 {
                     (0 until numPanes).forEach {

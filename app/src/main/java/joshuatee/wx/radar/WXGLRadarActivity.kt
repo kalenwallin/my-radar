@@ -50,6 +50,7 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.GlobalArrays
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.RadarPreferences
@@ -300,9 +301,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setStarButton() {
         if (MyApplication.ridFav.contains(":" + wxglRender.rid + ":")) {
-            starButton.setIcon(MyApplication.STAR_ICON_WHITE)
+            starButton.setIcon(GlobalVariables.STAR_ICON_WHITE)
         } else {
-            starButton.setIcon(MyApplication.STAR_OUTLINE_ICON_WHITE)
+            starButton.setIcon(GlobalVariables.STAR_OUTLINE_ICON_WHITE)
         }
         starButton.title = starButtonString
     }
@@ -312,7 +313,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         inOglAnim = false
         inOglAnimPaused = false
         setStarButton()
-        animateButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
         animateButton.title = animateButtonPlayString
         restarted = true
         restartedZoom = true
@@ -598,7 +599,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 SystemClock.sleep(2000)
             }
             setStarButton()
-            animateButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
             animateButton.title = animateButtonPlayString
             getContent()
             if (item.itemId == R.id.action_a) {
@@ -705,9 +706,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun animateRadar(frameCount: Int) {
-        animateButton.setIcon(MyApplication.ICON_STOP_WHITE)
+        animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
         animateButton.title = animateButtonStopString
-        starButton.setIcon(MyApplication.ICON_PAUSE_WHITE)
+        starButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
         starButton.title = pauseButtonString
         getAnimate(frameCount)
     }
@@ -951,7 +952,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun stopAnimation() {
         inOglAnim = false
         inOglAnimPaused = false
-        animateButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
         animateButton.title = animateButtonPlayString
     }
 
@@ -1044,11 +1045,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun actionToggleFavorite() {
         if (inOglAnim) {
             inOglAnimPaused = if (!inOglAnimPaused) {
-                starButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+                starButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
                 starButton.title = resumeButtonString
                 true
             } else {
-                starButton.setIcon(MyApplication.ICON_PAUSE_WHITE)
+                starButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
                 starButton.title = pauseButtonString
                 false
             }
@@ -1109,7 +1110,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         // (revert) 2016_08 have this apply to Level 3 in addition to Level 2
                         if (wxglRender.product.contains("L2")) SystemClock.sleep(2000)
                         setStarButton()
-                        animateButton.setIcon(MyApplication.ICON_PLAY_WHITE)
+                        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
                         animateButton.title = animateButtonPlayString
                         getContent()
                     } else {

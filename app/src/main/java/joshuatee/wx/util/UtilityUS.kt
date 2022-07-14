@@ -29,6 +29,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.*
 import joshuatee.wx.settings.Location
 import java.util.regex.Matcher
@@ -87,11 +88,11 @@ object UtilityUS {
                                 noMain,
                                 noBody,
                                 objectPendingIntents.resultPendingIntent,
-                                MyApplication.ICON_ALERT,
+                                GlobalVariables.ICON_ALERT,
                                 noSummary,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.BLUE,
-                                MyApplication.ICON_ACTION,
+                                GlobalVariables.ICON_ACTION,
                                 objectPendingIntents.resultPendingIntent2,
                                 context.resources.getString(R.string.read_aloud)
                         )

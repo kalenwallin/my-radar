@@ -27,6 +27,7 @@ import androidx.core.app.NotificationCompat
 
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.ObjectNhcStormDetails
 import joshuatee.wx.nhc.UtilityNhc
@@ -97,11 +98,11 @@ object UtilityNotificationNhc {
                     stormData.id,
                     stormData.summaryForNotification(),
                     objPI.resultPendingIntent,
-                    MyApplication.ICON_NHC_1,
+                    GlobalVariables.ICON_NHC_1,
                     stormData.summaryForNotification(),
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
-                    MyApplication.ICON_ACTION,
+                    GlobalVariables.ICON_ACTION,
                     objPI.resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )

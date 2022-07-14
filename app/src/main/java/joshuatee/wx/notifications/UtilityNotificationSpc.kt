@@ -78,11 +78,11 @@ internal object UtilityNotificationSpc {
                                 noMain,
                                 noBody,
                                 objectPendingIntents.resultPendingIntent,
-                                MyApplication.ICON_MAP,
+                                GlobalVariables.ICON_MAP,
                                 noBody,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.YELLOW, // was Notification.PRIORITY_DEFAULT
-                                MyApplication.ICON_ACTION,
+                                GlobalVariables.ICON_ACTION,
                                 objectPendingIntents.resultPendingIntent2,
                                 context.resources.getString(R.string.read_aloud)
                         )
@@ -213,11 +213,11 @@ internal object UtilityNotificationSpc {
                     noMain,
                     mcdPre,
                     resultPendingIntent,
-                    MyApplication.ICON_ALERT,
+                    GlobalVariables.ICON_ALERT,
                     mcdPre,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
-                    MyApplication.ICON_ACTION,
+                    GlobalVariables.ICON_ACTION,
                     resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )
@@ -256,11 +256,11 @@ internal object UtilityNotificationSpc {
                     noMain,
                     detailRaw,
                     resultPendingIntent,
-                    MyApplication.ICON_ALERT,
+                    GlobalVariables.ICON_ALERT,
                     detailRaw,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
-                    MyApplication.ICON_ACTION,
+                    GlobalVariables.ICON_ACTION,
                     resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )

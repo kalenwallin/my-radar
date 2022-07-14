@@ -30,6 +30,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 
 import joshuatee.wx.activitiesmisc.CapAlert
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.TextSize
 
 class ObjectCardAlertSummaryItem(context: Context) {
@@ -40,8 +41,8 @@ class ObjectCardAlertSummaryItem(context: Context) {
     private val textViewStart = ObjectTextView(context, TextSize.SMALL)
     private val textViewEnd = ObjectTextView(context, TextSize.SMALL)
     private val textViewBottom = ObjectTextView(context, backgroundText = true)
-    val radarButton = ObjectButton(context,"Radar", MyApplication.ICON_RADAR)
-    val detailsButton = ObjectButton(context,"Details", MyApplication.ICON_CURRENT)
+    val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
+    val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)

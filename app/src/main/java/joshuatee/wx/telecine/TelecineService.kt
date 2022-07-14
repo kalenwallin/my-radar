@@ -23,6 +23,7 @@ import joshuatee.wx.notifications.UtilityNotification
 import android.app.NotificationManager
 import android.media.projection.MediaProjectionManager
 import android.os.Build
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityTime
 
 class TelecineService : Service() {
@@ -101,7 +102,7 @@ class TelecineService : Service() {
         val requestID= UtilityTime.currentTimeMillis().toInt()
         UtilityNotification.initChannels(this)
         val notification = NotificationCompat.Builder(this, UtilityNotification.notiChannelStrNoSound)
-                .setSmallIcon(MyApplication.ICON_RADAR)
+                .setSmallIcon(GlobalVariables.ICON_RADAR)
                 .setWhen(requestIDLong)
                 .setContentTitle("wX")
                 .setContentText(label)

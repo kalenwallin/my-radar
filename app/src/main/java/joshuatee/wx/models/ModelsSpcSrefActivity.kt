@@ -100,7 +100,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatusParam1 = menu.findItem(R.id.action_status_param1)
         miStatusParam2 = menu.findItem(R.id.action_status_param2)
         star = menu.findItem(R.id.action_fav)
-        star.setIcon(MyApplication.STAR_OUTLINE_ICON)
+        star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         title = activityArguments[2]
         if (om.numPanes < 2) {
             fab1 = ObjectFab(this, this, R.id.fab1) {
@@ -144,9 +144,9 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun updateStarIcon() {
         if (MyApplication.srefFav.contains(":" + om.displayData.param[om.curImg] + ":"))
-            star.setIcon(MyApplication.STAR_ICON)
+            star.setIcon(GlobalVariables.STAR_ICON)
         else
-            star.setIcon(MyApplication.STAR_OUTLINE_ICON)
+            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
     }
 
     private fun getRunStatus() {
