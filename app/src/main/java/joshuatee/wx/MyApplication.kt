@@ -56,11 +56,7 @@ import joshuatee.wx.util.UtilityCities
 import joshuatee.wx.util.UtilityLog
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
-import java.io.BufferedInputStream
-import java.io.DataInputStream
-import java.io.IOException
 import java.nio.ByteBuffer
-import java.nio.ByteOrder
 
 //
 // Class that has methods that run at app start and store critical preference data structures
@@ -678,7 +674,7 @@ class MyApplication : Application() {
         const val radarWarnLineSizeDefault = 5
         var radarWatchMcdLineSize = 4.0f
         var radarWatchMcdLineSizeDefault = 4
-        var radarHwEnh = true
+//        var radarHwEnh = true
         var radarHwEnhExt = false
         var radarCamxBorders = false
         var radarIconsLevel2 = false

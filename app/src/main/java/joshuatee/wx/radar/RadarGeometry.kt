@@ -37,10 +37,10 @@ object RadarGeometry {
     // TODO FIXME move resid/count/buffer from MyApp here
     // TODO FIXME rename to initialize
     fun initRadarGeometryByType(context: Context, type: GeographyType) {
-        if (!MyApplication.radarHwEnh) {
-            MyApplication.hwFileResId = R.raw.hw
-            MyApplication.countHw = 112640
-        }
+//        if (!MyApplication.radarHwEnh) {
+//            MyApplication.hwFileResId = R.raw.hw
+//            MyApplication.countHw = 112640
+//        }
         var stateLinesFileResId = R.raw.statev2
         MyApplication.countState = 205748
         if (MyApplication.radarStateHires) {
