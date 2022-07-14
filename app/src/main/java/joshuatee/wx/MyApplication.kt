@@ -38,6 +38,7 @@ import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
+import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.radar.UtilitySpotter
 import joshuatee.wx.radar.WXGLNexrad
