@@ -305,9 +305,9 @@ class MyApplication : Application() {
         //
         // Legacy forecast support
         //
-        var utilUS_weather_summary_pattern: Pattern = Pattern.compile(".*?weather-summary=(.*?)/>.*?")
-        var utilUS_period_name_pattern: Pattern = Pattern.compile(".*?period-name=(.*?)>.*?")
-        var xml_value_pattern: Pattern = Pattern.compile("<value>")
+        val utilUSWeatherSummaryPattern: Pattern = Pattern.compile(".*?weather-summary=(.*?)/>.*?")
+        val utilUSPeriodNamePattern: Pattern = Pattern.compile(".*?period-name=(.*?)>.*?")
+        val xmlValuePattern: Pattern = Pattern.compile("<value>")
 
         fun initPreferences(context: Context) {
             initRadarPreferences()
