@@ -27,7 +27,7 @@
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] move UIPreferences into settings/
-// [FIX] Switch to ViewPager2 and use FragmentStateAdapter instead. https://stackoverflow.com/questions/56778106/fragmentpageradapter-deprecated
+// [FIX] ViewPagerAdapter: Switch to ViewPager2 and use FragmentStateAdapter instead. https://stackoverflow.com/questions/56778106/fragmentpageradapter-deprecated
 // https://developer.android.com/reference/androidx/viewpager2/widget/ViewPager2
 // https://developer.android.com/reference/androidx/viewpager2/adapter/FragmentStateAdapter
 ```
