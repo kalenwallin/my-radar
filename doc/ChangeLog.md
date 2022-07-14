@@ -26,6 +26,7 @@
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] when animating in vis/mosaic, show stop button, etc
+// [REF] remove MyApplication.radarHwEnh, git rm ./app/src/main/res/raw/hw
 ```
 [[_TOC_]]
 
