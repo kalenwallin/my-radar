@@ -39,9 +39,10 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import androidx.viewpager.widget.ViewPager
+import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.navigation.NavigationView
 import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.canada.CanadaAlertsActivity
 import joshuatee.wx.common.GlobalVariables
@@ -71,7 +72,7 @@ class WX : CommonActionBarFragment() {
     private lateinit var navigationView: NavigationView
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var slidingTabLayout: TabLayout
-    private lateinit var viewPager: ViewPager
+    private lateinit var viewPager: ViewPager2
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(UIPreferences.themeInt)
@@ -112,10 +113,14 @@ class WX : CommonActionBarFragment() {
             fab.visibility = View.GONE
         }
         viewPager.offscreenPageLimit = 4
-        vpa = ViewPagerAdapter(supportFragmentManager)
+        vpa = ViewPagerAdapter(this)
         viewPager.adapter = vpa
         slidingTabLayout.tabGravity = TabLayout.GRAVITY_FILL
-        slidingTabLayout.setupWithViewPager(viewPager)
+//        slidingTabLayout.setupWithViewPager(viewPager)
+        TabLayoutMediator(slidingTabLayout, viewPager) { tab, position ->
+            tab.text = "OBJECT ${(position + 1)}"
+        }.attach()
+
         slidingTabLayout.elevation = MyApplication.elevationPref
         if (MyApplication.simpleMode || UIPreferences.hideTopToolbar || UIPreferences.navDrawerMainScreen) {
             slidingTabLayout.visibility = View.GONE
