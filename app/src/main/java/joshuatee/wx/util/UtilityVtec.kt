@@ -24,7 +24,6 @@ package joshuatee.wx.util
 import joshuatee.wx.MyApplication
 // FIXME see if this external can be removed
 import joshuatee.wx.external.ExternalDuplicateRemover
-
 import joshuatee.wx.Extensions.*
 
 object UtilityVtec {

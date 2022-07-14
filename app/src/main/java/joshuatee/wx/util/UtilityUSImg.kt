@@ -22,7 +22,6 @@
 package joshuatee.wx.util
 
 import android.content.Context
-
 import joshuatee.wx.radar.UtilityUSImgWX
 
 object UtilityUSImg {

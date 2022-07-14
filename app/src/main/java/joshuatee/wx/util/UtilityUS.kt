@@ -31,14 +31,12 @@ import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
 import joshuatee.wx.notifications.*
 import joshuatee.wx.settings.Location
-import java.util.*
 import java.util.regex.Matcher
 import kotlin.collections.ArrayList
 
-
 object UtilityUS {
 
-    var obsClosestClass: String = ""
+    var obsClosestClass = ""
     private val OBS_CODE_TO_LOCATION = mutableMapOf<String, String>()
 
     internal fun getStatusViaMetar(context: Context, conditionsTimeStr: String): String {

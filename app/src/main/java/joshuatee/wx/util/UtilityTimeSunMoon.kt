@@ -28,7 +28,6 @@ import joshuatee.wx.external.ExternalSunriseLocation
 import joshuatee.wx.external.ExternalSunriseSunsetCalculator
 import joshuatee.wx.radar.RID
 import joshuatee.wx.settings.Location
-
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -37,8 +36,8 @@ object UtilityTimeSunMoon {
     fun getSunriseSunsetFromObs(obs: RID): List<Calendar> {
         val location = ExternalSunriseLocation(obs.location.latString, obs.location.lonString)
         val calculator = ExternalSunriseSunsetCalculator(location, TimeZone.getDefault())
-        val officialSunriseCal: Calendar = calculator.getOfficialSunriseCalendarForDate(Calendar.getInstance())
-        val officialSunsetCal: Calendar = calculator.getOfficialSunsetCalendarForDate(Calendar.getInstance())
+        val officialSunriseCal = calculator.getOfficialSunriseCalendarForDate(Calendar.getInstance())
+        val officialSunsetCal = calculator.getOfficialSunsetCalendarForDate(Calendar.getInstance())
         return listOf(officialSunriseCal, officialSunsetCal)
     }
 

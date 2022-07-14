@@ -79,15 +79,15 @@ object UtilityMath {
     }
 
     fun celsiusToFahrenheit(value: String) = if (MyApplication.unitsF) {
-            round(((value.toDoubleOrNull() ?: 0.0) * 9 / 5 + 32)).toInt().toString()
+            round(((value.toDoubleOrNull() ?: 0.0) * 9.0 / 5.0 + 32.0)).toInt().toString()
         } else {
             value
         }
 
-    internal fun fahrenheitToCelsius(value: Double) = round(((value - 32) * 5 / 9)).toInt().toString()
+    internal fun fahrenheitToCelsius(value: Double) = round(((value - 32.0) * 5.0 / 9.0)).toInt().toString()
 
     // used by celsiusToFahrenheitTable only
-    private fun celsiusToFahrenheitAsInt(value: Int) = round((value * 9 / 5 + 32).toFloat()).toString()
+    private fun celsiusToFahrenheitAsInt(value: Int) = round((value * 9.0 / 5.0 + 32.0).toFloat()).toString()
 
     fun celsiusToFahrenheitTable(): String {
         var table = ""
@@ -104,8 +104,8 @@ object UtilityMath {
             ?: 0.0) / 33.8637526)) + " in"
 
     fun pixPerDegreeLon(centerX: Double, factor: Double): Double {
-        val radius = 180 / PI * (1 / cos(Math.toRadians(30.51))) * factor
-        return radius * (PI / 180) * cos(Math.toRadians(centerX))
+        val radius = 180.0 / PI * (1.0 / cos(Math.toRadians(30.51))) * factor
+        return radius * (PI / 180.0) * cos(Math.toRadians(centerX))
     }
 
     fun deg2rad(deg: Double) = deg * PI / 180.0
@@ -153,7 +153,7 @@ object UtilityMath {
                 tmpNum = value.toDouble()
             } catch (e: java.lang.Exception) {
             }
-            tmpNum = (tmpNum - 32) * 5 / 9
+            tmpNum = (tmpNum - 32.0) * 5.0 / 9.0
             value = tmpNum.roundToInt().toString()
         }
         return value
