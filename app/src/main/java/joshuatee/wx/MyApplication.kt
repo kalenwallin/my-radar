@@ -263,7 +263,6 @@ class MyApplication : Application() {
         var padding = 0
         var paddingSettings = 0
         var paddingSmall = 0
-        var tabHeaders = arrayOf("", "", "")
         var radarLocationUpdateInterval = 10
 
 
@@ -385,9 +384,7 @@ class MyApplication : Application() {
             cardElevation = elevationPref
             fabElevation = elevationPref
             fabElevationDepressed = elevationPref * 2
-            tabHeaders[0] = getInitialPreferenceString("TAB1_HEADER", "LOCAL")
-            tabHeaders[1] = getInitialPreferenceString("TAB2_HEADER", "SPC")
-            tabHeaders[2] = getInitialPreferenceString("TAB3_HEADER", "MISC")
+
         }
 
         val locations = mutableListOf<Location>()

@@ -28,6 +28,7 @@ import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityVtec
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.RegExp
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 
 object UtilitySpc {
@@ -106,7 +107,7 @@ object UtilitySpc {
                 items.forEach { dashboardStrMpd += ":$it" }
             }
         }
-        var label = MyApplication.tabHeaders[1]
+        var label = UIPreferences.tabHeaders[1]
         val tabStrSpc: String
         if (watchPresent || mdPresent || mpdPresent) {
             if (watchPresent) label += " W($watchCount)"
@@ -114,7 +115,7 @@ object UtilitySpc {
             if (mpdPresent) label += " P($mpdCount)"
             tabStrSpc = label
         } else {
-            tabStrSpc = MyApplication.tabHeaders[1]
+            tabStrSpc = UIPreferences.tabHeaders[1]
         }
         // US Warn
         var usWarnPresent = false
@@ -128,9 +129,9 @@ object UtilitySpc {
             if (tStormCount > 0 || torCount > 0 || floodCount > 0) usWarnPresent = true
         }
         val tabStr = if (usWarnPresent) {
-            MyApplication.tabHeaders[2] + " W(" + tStormCount + "," + torCount + "," + floodCount + ")"
+            UIPreferences.tabHeaders[2] + " W(" + tStormCount + "," + torCount + "," + floodCount + ")"
         } else {
-            MyApplication.tabHeaders[2]
+            UIPreferences.tabHeaders[2]
         }
         return listOf(tabStrSpc, tabStr)
     }

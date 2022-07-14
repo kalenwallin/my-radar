@@ -303,7 +303,7 @@ class WX : CommonActionBarFragment() {
             vpa.setTabTitles(1, tabStr[0])
             vpa.setTabTitles(2, tabStr[1])
             if (slidingTabLayout.tabCount > 2) {
-                slidingTabLayout.getTabAt(0)!!.text = MyApplication.tabHeaders[0]
+                slidingTabLayout.getTabAt(0)!!.text = UIPreferences.tabHeaders[0]
                 slidingTabLayout.getTabAt(1)!!.text = vpa.tabTitles[1]
                 slidingTabLayout.getTabAt(2)!!.text = vpa.tabTitles[2]
             }

@@ -29,7 +29,7 @@ class ViewPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_
         }
 
     override fun getPageTitle(position: Int): CharSequence {
-        tabTitles[0] = MyApplication.tabHeaders[0]
+        tabTitles[0] = UIPreferences.tabHeaders[0]
         return tabTitles[position]
     }
 

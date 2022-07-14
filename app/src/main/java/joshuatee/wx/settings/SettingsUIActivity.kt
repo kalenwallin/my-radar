@@ -464,9 +464,9 @@ class SettingsUIActivity : BaseActivity() {
 
     override fun onStop() {
         super.onStop()
-        MyApplication.tabHeaders[0] = et1.text.toString()
-        MyApplication.tabHeaders[1] = et2.text.toString()
-        MyApplication.tabHeaders[2] = et3.text.toString()
+        UIPreferences.tabHeaders[0] = et1.text.toString()
+        UIPreferences.tabHeaders[1] = et2.text.toString()
+        UIPreferences.tabHeaders[2] = et3.text.toString()
         Utility.writePref(this, "TAB1_HEADER", et1.text.toString())
         Utility.writePref(this, "TAB2_HEADER", et2.text.toString())
         Utility.writePref(this, "TAB3_HEADER", et3.text.toString())
@@ -475,9 +475,9 @@ class SettingsUIActivity : BaseActivity() {
     }
 
     private fun setupEditText() {
-        et1.setText(MyApplication.tabHeaders[0])
-        et2.setText(MyApplication.tabHeaders[1])
-        et3.setText(MyApplication.tabHeaders[2])
+        et1.setText(UIPreferences.tabHeaders[0])
+        et2.setText(UIPreferences.tabHeaders[1])
+        et3.setText(UIPreferences.tabHeaders[2])
         if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB) {
             listOf(et1, et2, et3).forEach {
                 it.setTextColor(Color.BLACK)

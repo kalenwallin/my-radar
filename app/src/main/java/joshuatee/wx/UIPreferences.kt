@@ -64,6 +64,7 @@ object UIPreferences {
     var useNwsApiForHourly = true
     var lightningUseGoes = true
     var useAwcMosaic = true
+    var tabHeaders = arrayOf("", "", "")
 
     const val animationIntervalDefault = 8
 
@@ -116,5 +117,9 @@ object UIPreferences {
             backgroundColor = Color.WHITE
             themeIsWhite = false
         }
+
+        tabHeaders[0] = Utility.readPref("TAB1_HEADER", "LOCAL")
+        tabHeaders[1] = Utility.readPref("TAB2_HEADER", "SPC")
+        tabHeaders[2] = Utility.readPref("TAB3_HEADER", "MISC")
     }
 }
