@@ -91,7 +91,7 @@ class WXGLTextObject(
                                 UtilityCitiesExtended.cityLat[index],
                                 UtilityCitiesExtended.cityLon[index],
                                 UtilityCitiesExtended.cityLabels[index],
-                                MyApplication.radarColorCity
+                                RadarPreferences.radarColorCity
                         )
                     } else {
                         break
@@ -144,7 +144,7 @@ class WXGLTextObject(
                             UtilityCountyLabels.countyLat[it],
                             UtilityCountyLabels.countyLon[it],
                             UtilityCountyLabels.countyName[it],
-                            MyApplication.radarColorCountyLabels
+                            RadarPreferences.radarColorCountyLabels
                     )
                 }
             } else {
@@ -184,7 +184,7 @@ class WXGLTextObject(
                             spotterListCopy[it].latD,
                             spotterListCopy[it].lonD,
                             spotterListCopy[it].lastName.replace("0FAV ", ""),
-                            MyApplication.radarColorSpotter
+                            RadarPreferences.radarColorSpotter
                     )
                 }
             } else {
@@ -315,7 +315,7 @@ class WXGLTextObject(
                             wxglSurfaceView.spotterTextView,
                             spotterLat,
                             spotterLon * -1,
-                            MyApplication.radarColorSpotter,
+                           RadarPreferences.radarColorSpotter,
                             MyApplication.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.radarTextSize
                     )
                     if (drawText) {
@@ -427,7 +427,7 @@ class WXGLTextObject(
                                 wxglSurfaceView.observations,
                                 spotterLat,
                                 spotterLon * -1,
-                                MyApplication.radarColorObs,
+                                RadarPreferences.radarColorObs,
                                 textSize
                         )
                         if (drawText) {

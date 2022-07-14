@@ -651,7 +651,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 32 * locCircleBuffers.triangleCount,
                 8 * locCircleBuffers.triangleCount,
                 6 * locCircleBuffers.triangleCount,
-                MyApplication.radarColorLocdot
+                RadarPreferences.radarColorLocdot
         )
         if (MyApplication.radarUseJni) {
             Jni.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)

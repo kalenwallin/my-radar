@@ -21,7 +21,6 @@
 
 package joshuatee.wx.objects
 
-import joshuatee.wx.MyApplication
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.settings.RadarPreferences
 import java.nio.ByteBuffer
@@ -31,40 +30,40 @@ enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: 
     STATE_LINES(
             RadarGeometry.stateRelativeBuffer,
             RadarGeometry.countState,
-            MyApplication.radarColorState,
+            RadarPreferences.radarColorState,
             true,
             RadarPreferences.radarStateLineSize
     ),
     COUNTY_LINES(
             RadarGeometry.countyRelativeBuffer,
             RadarGeometry.countCounty,
-            MyApplication.radarColorCounty,
+            RadarPreferences.radarColorCounty,
             RadarPreferences.radarCounty,
             RadarPreferences.radarCountyLineSize
     ),
     LAKES(
             RadarGeometry.lakesRelativeBuffer,
             RadarGeometry.countLakes,
-            MyApplication.radarColorLakes,
+            RadarPreferences.radarColorLakes,
             RadarPreferences.radarLakes,
             RadarPreferences.radarLakeLineSize
     ),
     HIGHWAYS(
             RadarGeometry.hwRelativeBuffer,
             RadarGeometry.countHw,
-            MyApplication.radarColorHw,
+            RadarPreferences.radarColorHw,
             RadarPreferences.radarHw,
             RadarPreferences.radarHwLineSize
     ),
     HIGHWAYS_EXTENDED(
             RadarGeometry.hwExtRelativeBuffer,
             RadarGeometry.countHwExt,
-            MyApplication.radarColorHwExt,
+            RadarPreferences.radarColorHwExt,
             RadarPreferences.radarHwEnhExt,
             RadarPreferences.radarHwExtLineSize
     ),
-    CITIES(ByteBuffer.allocate(0), 0, MyApplication.radarColorCity, RadarPreferences.radarCities, 0),
-    COUNTY_LABELS(ByteBuffer.allocate(0), 0, MyApplication.radarColorCountyLabels, RadarPreferences.radarCountyLabels, 0),
+    CITIES(ByteBuffer.allocate(0), 0, RadarPreferences.radarColorCity, RadarPreferences.radarCities, 0),
+    COUNTY_LABELS(ByteBuffer.allocate(0), 0, RadarPreferences.radarColorCountyLabels, RadarPreferences.radarCountyLabels, 0),
     NONE(ByteBuffer.allocateDirect(0), 0, 0, false, 0);
 
     // FIXME refresh rest of values
@@ -79,11 +78,11 @@ enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: 
             HIGHWAYS.count = RadarGeometry.countHw
             HIGHWAYS_EXTENDED.relativeBuffer = RadarGeometry.hwExtRelativeBuffer
             LAKES.relativeBuffer = RadarGeometry.lakesRelativeBuffer
-            STATE_LINES.color = MyApplication.radarColorState
-            COUNTY_LINES.color = MyApplication.radarColorCounty
-            LAKES.color = MyApplication.radarColorLakes
-            HIGHWAYS_EXTENDED.color = MyApplication.radarColorHwExt
-            HIGHWAYS.color = MyApplication.radarColorHw
+            STATE_LINES.color = RadarPreferences.radarColorState
+            COUNTY_LINES.color = RadarPreferences.radarColorCounty
+            LAKES.color = RadarPreferences.radarColorLakes
+            HIGHWAYS_EXTENDED.color = RadarPreferences.radarColorHwExt
+            HIGHWAYS.color = RadarPreferences.radarColorHw
 
             STATE_LINES.pref = true
             COUNTY_LINES.pref = RadarPreferences.radarCounty

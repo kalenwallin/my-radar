@@ -27,16 +27,15 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Paint.Style
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.Location
-
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.RegExp
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.radar.LatLon
+import joshuatee.wx.settings.RadarPreferences
 
 internal object UtilityCanvas {
 
@@ -45,7 +44,7 @@ internal object UtilityCanvas {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.STROKE
         val path = Path()
-        val paintList = listOf(MyApplication.radarColorFfw, MyApplication.radarColorTstorm, MyApplication.radarColorTor)
+        val paintList = listOf(RadarPreferences.radarColorFfw, RadarPreferences.radarColorTstorm, RadarPreferences.radarColorTor)
         val dataList = listOf(MyApplication.severeDashboardFfw.value, MyApplication.severeDashboardTst.value, MyApplication.severeDashboardTor.value)
         if (projectionType.needsCanvasShift) canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
@@ -99,7 +98,7 @@ internal object UtilityCanvas {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
         paint.strokeWidth = 1.0f
-        paint.color = MyApplication.radarColorLocdot
+        paint.color = RadarPreferences.radarColorLocdot
         if (projectionType.needsCanvasShift) canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         val x = Location.x.toDoubleOrNull() ?: 0.0
         val y = Location.y.replace("-", "").toDoubleOrNull() ?: 0.0
@@ -108,7 +107,7 @@ internal object UtilityCanvas {
         } else {
             UtilityCanvasProjection.compute4326Numbers(x, y, projectionNumbers)
         }
-        paint.color = MyApplication.radarColorLocdot
+        paint.color = RadarPreferences.radarColorLocdot
         canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2f, paint)
     }
 

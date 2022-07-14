@@ -33,7 +33,7 @@ import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.util.*
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.MyApplication
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import java.util.*
 import java.util.regex.Pattern
@@ -128,8 +128,10 @@ object UtilityCanvasStormInfo {
             UtilityLog.handleException(e)
         }
         val stormLists = FloatArray(stormList.size)
-        stormList.indices.forEach { stormLists[it] = stormList[it].toFloat() }
-        paint.color = MyApplication.radarColorSti
+        stormList.indices.forEach {
+            stormLists[it] = stormList[it].toFloat()
+        }
+        paint.color = RadarPreferences.radarColorSti
         canvas.drawLines(stormLists, paint)
         val wallPath = Path()
         wallPath.reset()

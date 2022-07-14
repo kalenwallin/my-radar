@@ -39,14 +39,7 @@ import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.RadarGeometry
-import joshuatee.wx.radar.UtilityMetar
-import joshuatee.wx.radar.UtilitySpotter
 import joshuatee.wx.radar.WXGLNexrad
-import joshuatee.wx.radar.UtilityDownloadMcd
-import joshuatee.wx.radar.UtilityDownloadMpd
-import joshuatee.wx.radar.UtilityDownloadWarnings
-import joshuatee.wx.radar.UtilityDownloadWatch
-import joshuatee.wx.radar.UtilitySwoDayOne
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.RadarPreferences
@@ -313,7 +306,7 @@ class MyApplication : Application() {
         fun initPreferences(context: Context) {
             RadarPreferences.initRadarPreferences()
             UIPreferences.initPreferences(context)
-            radarGeometrySetColors()
+            RadarPreferences.radarGeometrySetColors()
             listOf(94, 99, 134, 135, 159, 161, 163, 165, 172).forEach {
                 radarColorPalette[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
             }
@@ -451,51 +444,9 @@ class MyApplication : Application() {
             initRadarGeometryAll(context)
             GeographyType.refresh()
         }
-        var radarColorHw = 0
-        var radarColorHwExt = 0
-        var radarColorState = 0
-        var radarColorTstorm = 0
-        var radarColorTstormWatch = 0
-        var radarColorTor = 0
-        var radarColorTorWatch = 0
-        var radarColorFfw = 0
-        var radarColorMcd = 0
-        var radarColorMpd = 0
-        var radarColorLocdot = 0
-        var radarColorSpotter = 0
-        var radarColorCity = 0
-        var radarColorLakes = 0
-        var radarColorCounty = 0
-        var radarColorSti = 0
-        var radarColorHi = 0
-        var radarColorObs = 0
-        var radarColorObsWindbarbs = 0
-        var radarColorCountyLabels = 0
+
         var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
         const val animationIntervalDefault = 8
-
-        private fun radarGeometrySetColors() {
-            radarColorHw = getInitialPreference("RADAR_COLOR_HW", Color.rgb(135, 135, 135))
-            radarColorHwExt = getInitialPreference("RADAR_COLOR_HW_EXT", Color.rgb(91, 91, 91))
-            radarColorState = getInitialPreference("RADAR_COLOR_STATE", Color.rgb(255, 255, 255))
-            radarColorTstorm = getInitialPreference("RADAR_COLOR_TSTORM", Color.rgb(255, 255, 0))
-            radarColorTstormWatch = getInitialPreference("RADAR_COLOR_TSTORM_WATCH", Color.rgb(255, 187, 0))
-            radarColorTor = getInitialPreference("RADAR_COLOR_TOR", Color.rgb(243, 85, 243))
-            radarColorTorWatch = getInitialPreference("RADAR_COLOR_TOR_WATCH", Color.rgb(255, 0, 0))
-            radarColorFfw = getInitialPreference("RADAR_COLOR_FFW", Color.rgb(0, 255, 0))
-            radarColorMcd = getInitialPreference("RADAR_COLOR_MCD", Color.rgb(153, 51, 255))
-            radarColorMpd = getInitialPreference("RADAR_COLOR_MPD", Color.rgb(0, 255, 0))
-            radarColorLocdot = getInitialPreference("RADAR_COLOR_LOCDOT", Color.rgb(255, 255, 255))
-            radarColorSpotter = getInitialPreference("RADAR_COLOR_SPOTTER", Color.rgb(255, 0, 245))
-            radarColorCity = getInitialPreference("RADAR_COLOR_CITY", Color.rgb(255, 255, 255))
-            radarColorLakes = getInitialPreference("RADAR_COLOR_LAKES", Color.rgb(0, 0, 255))
-            radarColorCounty = getInitialPreference("RADAR_COLOR_COUNTY", Color.rgb(75, 75, 75))
-            radarColorSti = getInitialPreference("RADAR_COLOR_STI", Color.rgb(255, 255, 255))
-            radarColorHi = getInitialPreference("RADAR_COLOR_HI", Color.rgb(0, 255, 0))
-            radarColorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
-            radarColorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
-            radarColorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
-        }
 
         private fun initRadarGeometryAll(context: Context) {
             initGenericRadarWarnings(context)

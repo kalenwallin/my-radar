@@ -21,6 +21,7 @@
 
 package joshuatee.wx.settings
 
+import android.graphics.Color
 import joshuatee.wx.MyApplication
 import joshuatee.wx.radar.*
 import joshuatee.wx.radar.UtilityDownloadMcd
@@ -89,6 +90,27 @@ object RadarPreferences {
     var radarAviationSizeDefault = 7
     var radarLocationDotSizeDefault = 8
 
+    var radarColorHw = 0
+    var radarColorHwExt = 0
+    var radarColorState = 0
+    var radarColorTstorm = 0
+    var radarColorTstormWatch = 0
+    var radarColorTor = 0
+    var radarColorTorWatch = 0
+    var radarColorFfw = 0
+    var radarColorMcd = 0
+    var radarColorMpd = 0
+    var radarColorLocdot = 0
+    var radarColorSpotter = 0
+    var radarColorCity = 0
+    var radarColorLakes = 0
+    var radarColorCounty = 0
+    var radarColorSti = 0
+    var radarColorHi = 0
+    var radarColorObs = 0
+    var radarColorObsWindbarbs = 0
+    var radarColorCountyLabels = 0
+
     fun initRadarPreferences() {
         radarShowWpcFronts = getInitialPreference("RADAR_SHOW_WPC_FRONTS", "false")
         MyApplication.radarLocationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
@@ -143,6 +165,29 @@ object RadarPreferences {
         radarSwoLineSize = getInitialPreference("RADAR_SWO_LINESIZE", 3)
         radarWbLineSize = getInitialPreference("RADAR_WB_LINESIZE", 3)
         resetTimerOnRadarPolygons()
+    }
+
+    fun radarGeometrySetColors() {
+        radarColorHw = getInitialPreference("RADAR_COLOR_HW", Color.rgb(135, 135, 135))
+        radarColorHwExt = getInitialPreference("RADAR_COLOR_HW_EXT", Color.rgb(91, 91, 91))
+        radarColorState = getInitialPreference("RADAR_COLOR_STATE", Color.rgb(255, 255, 255))
+        radarColorTstorm = getInitialPreference("RADAR_COLOR_TSTORM", Color.rgb(255, 255, 0))
+        radarColorTstormWatch = getInitialPreference("RADAR_COLOR_TSTORM_WATCH", Color.rgb(255, 187, 0))
+        radarColorTor = getInitialPreference("RADAR_COLOR_TOR", Color.rgb(243, 85, 243))
+        radarColorTorWatch = getInitialPreference("RADAR_COLOR_TOR_WATCH", Color.rgb(255, 0, 0))
+        radarColorFfw = getInitialPreference("RADAR_COLOR_FFW", Color.rgb(0, 255, 0))
+        radarColorMcd = getInitialPreference("RADAR_COLOR_MCD", Color.rgb(153, 51, 255))
+        radarColorMpd = getInitialPreference("RADAR_COLOR_MPD", Color.rgb(0, 255, 0))
+        radarColorLocdot = getInitialPreference("RADAR_COLOR_LOCDOT", Color.rgb(255, 255, 255))
+        radarColorSpotter = getInitialPreference("RADAR_COLOR_SPOTTER", Color.rgb(255, 0, 245))
+        radarColorCity = getInitialPreference("RADAR_COLOR_CITY", Color.rgb(255, 255, 255))
+        radarColorLakes = getInitialPreference("RADAR_COLOR_LAKES", Color.rgb(0, 0, 255))
+        radarColorCounty = getInitialPreference("RADAR_COLOR_COUNTY", Color.rgb(75, 75, 75))
+        radarColorSti = getInitialPreference("RADAR_COLOR_STI", Color.rgb(255, 255, 255))
+        radarColorHi = getInitialPreference("RADAR_COLOR_HI", Color.rgb(0, 255, 0))
+        radarColorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
+        radarColorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
+        radarColorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
     }
 
     private fun resetTimerOnRadarPolygons() {
