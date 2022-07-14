@@ -194,9 +194,9 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener,
         centerY = yStr.toFloatOrNull() ?: 0.0f
         val ppd = wxglRender.oneDegreeScaleFactor
         newX = centerY + (wxglRender.x / mScaleFactor + diffX) / ppd
-        val test2 = 180 / PI * log(tan(PI / 4 + centerX * (PI / 180) / 2), E)
+        val test2 = 180.0 / PI * log(tan(PI / 4.0 + centerX * (PI / 180.0) / 2.0), E)
         newY = test2.toFloat() + (-wxglRender.y / mScaleFactor + diffY) / ppd
-        newY = (180 / PI * (2 * atan(exp(newY * PI / 180)) - PI / 2)).toFloat()
+        newY = (180.0 / PI * (2.0 * atan(exp(newY * PI / 180.0)) - PI / 2.0)).toFloat()
         wxglRender.ridNewList = UtilityLocation.getNearestRadarSites(LatLon(newY.toString(), (newX * -1).toString()), 5)
         listener?.onProgressChanged(index, index, idxInt)
     }
@@ -367,14 +367,12 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener,
         density = (wxglRender.ortInt * 2).toFloat() / width
         mScaleFactor *= ( 2.0f * (1.0f * paneScaleFactor))
         if (RadarPreferences.dualpaneshareposn && !locationFragment) {
-            //mScaleFactor *= 2.0f
             (0 until numPanes).forEach {
                 wxglRenders[it].setViewInitial(mScaleFactor, wxglRenders[it].x * 2.0f, wxglRenders[it].y * 2.0f)
                 wxglSurfaceViews[it].mScaleFactor = mScaleFactor
                 wxglSurfaceViews[it].requestRender()
             }
         } else {
-            //mScaleFactor *= 2.0f
             wxglRender.setViewInitial(mScaleFactor, wxglRender.x * 2.0f, wxglRender.y * 2.0f)
             requestRender()
         }
