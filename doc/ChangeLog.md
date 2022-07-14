@@ -26,8 +26,6 @@
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] when animating in vis/mosaic, show stop button, etc
-// [REF] remove MyApplication.radarHwEnh, git rm ./app/src/main/res/raw/hw
-// [REF] move MyApplication.initRadarGeometryByType and MyApplication.loadBuffer to radar/RadarGeometry.kt
 ```
 [[_TOC_]]
 
@@ -40,6 +38,7 @@
 * [REF] move patterns in RegExp that are only used in one class back into those classes
 * [REF] Change Level2 data site back to nomads after maintenance in Apr 2022
 * [ADD] radar.RadarGeometry and move items from MyApplication to it (ongoing)
+* [REF] remove MyApplication.radarHwEnh, git rm ./app/src/main/res/raw/hw (option has been gone for some time)
 
 ## 55607 2022_07_05
 * [ADD] framework for new NWS Mosaic (to replace AWC later this year), main menu, widget, homescreen widget
