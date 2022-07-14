@@ -268,12 +268,7 @@ class MyApplication : Application() {
         var paddingSmall = 0
         var tabHeaders = arrayOf("", "", "")
         var radarLocationUpdateInterval = 10
-        //
-        // Legacy forecast support
-        //
-        val utilUSWeatherSummaryPattern: Pattern = Pattern.compile(".*?weather-summary=(.*?)/>.*?")
-        val utilUSPeriodNamePattern: Pattern = Pattern.compile(".*?period-name=(.*?)>.*?")
-        val xmlValuePattern: Pattern = Pattern.compile("<value>")
+
 
         fun initPreferences(context: Context) {
             RadarPreferences.initRadarPreferences()

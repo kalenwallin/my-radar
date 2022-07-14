@@ -275,7 +275,7 @@ object UtilityString {
             payload = ""
         }
         payload = payload.replace("<name>.*?</name>".toRegex() , "").replace( "</value>" , "")
-        return MyApplication.xmlValuePattern.split(payload)
+        return GlobalVariables.xmlValuePattern.split(payload)
     }
 
     fun parseXmlExt (regexpList: Array<String>, html: String): Array<String> {

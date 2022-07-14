@@ -148,7 +148,7 @@ object UtilityUS {
 
     private fun get7DayExt(rawData: Array<String>): String {
         val forecast = UtilityString.parseXml(rawData[11], "text")
-        val timeP12n13List = UtilityString.parseColumnMutable(rawData[15], MyApplication.utilUSPeriodNamePattern)
+        val timeP12n13List = UtilityString.parseColumnMutable(rawData[15], GlobalVariables.utilUSPeriodNamePattern)
         timeP12n13List.add(0, "")
         var forecastString = ""
         for (j in 1 until forecast.size) {
@@ -179,18 +179,16 @@ object UtilityUS {
         val maxTemp = UtilityString.parseXmlValue(raw_data[8])
         val minTemp = UtilityString.parseXmlValue(raw_data[9])
         var m: Matcher
-        //p = Pattern.compile(".*?weather-summary=(.*?)/>.*?");
         try {
-            m = MyApplication.utilUSWeatherSummaryPattern.matcher(raw_data[18])
+            m = GlobalVariables.utilUSWeatherSummaryPattern.matcher(raw_data[18])
             weatherSummaryList.add("")
             while (m.find()) {
                 weatherSummaryList.add((m.group(1) ?: "").replace("\"",""))
             }
         } catch (e: Exception) {
         }
-        //p = Pattern.compile(".*?period-name=(.*?)>.*?");
         try {
-            m = MyApplication.utilUSPeriodNamePattern.matcher(raw_data[15])
+            m = GlobalVariables.utilUSPeriodNamePattern.matcher(raw_data[15])
             timeP12n13List.add("")
             while (m.find()) {
                 timeP12n13List.add((m.group(1) ?: "").replace("\"",""))
@@ -198,7 +196,7 @@ object UtilityUS {
         } catch (e: Exception) {
         }
         try {
-            m = MyApplication.utilUSPeriodNamePattern.matcher(raw_data[16])
+            m = GlobalVariables.utilUSPeriodNamePattern.matcher(raw_data[16])
             timeP24n7List.add("")
             while (m.find()) {
                 timeP24n7List.add((m.group(1) ?: "").replace("\"",""))
