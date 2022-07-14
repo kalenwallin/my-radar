@@ -188,7 +188,6 @@ class MyApplication : Application() {
         var telecineSwitchShowCountdown = false
         var telecineSwitchRecordingNotification = false
         var telecineSwitchShowTouches = false
-//        var tileDownsize = false
         var iconsEvenSpaced = false
         var simpleMode = false
         var checkspc = false
@@ -296,7 +295,6 @@ class MyApplication : Application() {
         const val ICON_CURRENT = R.drawable.ic_info_outline_24dp
         const val ICON_CURRENT_WHITE = R.drawable.ic_info_outline_24dp_white
         const val ICON_NHC_1 = R.drawable.ic_brightness_auto_24dp
-//        const val ICON_DELETE = R.drawable.ic_delete_24dp
         const val ICON_DELETE_WHITE = R.drawable.ic_delete_24dp_white
         const val STAR_ICON = R.drawable.ic_star_24dp
         const val STAR_OUTLINE_ICON = R.drawable.ic_star_outline_24dp
@@ -346,7 +344,6 @@ class MyApplication : Application() {
             telecineSwitchShowTouches = false
             vrButton = getInitialPreference("VR_BUTTON", "false")
             radarUseJni = getInitialPreference("RADAR_USE_JNI", "false")
-//            tileDownsize = getInitialPreference("TILE_IMAGE_DOWNSIZE", "false")
             iconsEvenSpaced = getInitialPreference("UI_ICONS_EVENLY_SPACED", "false")
             simpleMode = getInitialPreference("SIMPLE_MODE", "false")
             checkspc = getInitialPreference("CHECKSPC", "false")
@@ -592,7 +589,6 @@ class MyApplication : Application() {
         const val radarWarnLineSizeDefault = 5
         var radarWatchMcdLineSize = 4.0f
         var radarWatchMcdLineSizeDefault = 4
-//        var radarHwEnh = true
         var radarHwEnhExt = false
         var radarCamxBorders = false
         var radarIconsLevel2 = false
