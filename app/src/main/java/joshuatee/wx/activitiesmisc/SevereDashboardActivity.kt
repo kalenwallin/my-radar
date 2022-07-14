@@ -199,9 +199,11 @@ class SevereDashboardActivity : BaseActivity() {
             } else {
                 card = ObjectCardImage(this@SevereDashboardActivity, horizontalLinearLayouts.last().get(), sn.bitmaps[j], imagesPerRow)
             }
-            val number = sn.numbers[j]
-            card.setOnClickListener {
-                ObjectIntent.showMcd(this@SevereDashboardActivity, arrayOf(number, "", sn.toString()))
+            if (j < sn.numbers.size) {
+                val number = sn.numbers[j]
+                card.setOnClickListener {
+                    ObjectIntent.showMcd(this@SevereDashboardActivity, arrayOf(number, "", sn.toString()))
+                }
             }
             numberOfImages += 1
         }
