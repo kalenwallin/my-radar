@@ -425,7 +425,9 @@ class MyApplication : Application() {
             // FIXME don't need both, prefer top one shared with iOS
             ObjectPolygonWarning.load(context)
             radarWarningPolygons.clear()
-            PolygonWarningType.values().forEach { radarWarningPolygons.add(ObjectPolygonWarning(context, it)) }
+            PolygonWarningType.values().forEach {
+                radarWarningPolygons.add(ObjectPolygonWarning(context, it))
+            }
         }
 
         private fun getInitialPreference(pref: String, initValue: Int) = preferences.getInt(pref, initValue)
