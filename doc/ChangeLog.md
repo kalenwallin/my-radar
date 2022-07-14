@@ -30,8 +30,11 @@
 ```
 [[_TOC_]]
 
-## 55609 2022_07_14
+## 55610 2022_07_14
 *
+
+## 55609 2022_07_14
+* [REF] continue moving content out of MyApp and into GlobalVariables and RadarPreferences
 
 ## 55608 2022_07_14
 * [REF] complete task "deprecate SettingsPlaylistAutodownloadActivity" by doing the following
