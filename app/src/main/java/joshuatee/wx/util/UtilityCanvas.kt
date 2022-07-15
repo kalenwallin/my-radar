@@ -32,7 +32,7 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.Location
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.RegExp
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.RadarPreferences

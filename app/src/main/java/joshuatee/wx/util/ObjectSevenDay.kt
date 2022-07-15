@@ -24,9 +24,8 @@ package joshuatee.wx.util
 import joshuatee.wx.MyApplication
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.settings.Location
-
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.LatLon
 
 class ObjectSevenDay {

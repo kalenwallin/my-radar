@@ -31,7 +31,7 @@ import android.util.TypedValue
 import android.widget.TextView
 import android.view.ViewGroup
 import android.view.View
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
 
 class ObjectDialogue {

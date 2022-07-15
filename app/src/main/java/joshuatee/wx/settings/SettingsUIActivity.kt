@@ -30,7 +30,6 @@ import android.widget.LinearLayout
 import androidx.core.app.NavUtils
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCard
 import joshuatee.wx.ui.ObjectCardText

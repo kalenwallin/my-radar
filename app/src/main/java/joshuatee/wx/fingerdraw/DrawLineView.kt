@@ -28,7 +28,7 @@ import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.RadarPreferences

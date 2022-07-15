@@ -19,7 +19,7 @@
 
  */
 
-package joshuatee.wx
+package joshuatee.wx.common
 
 object GlobalDictionaries {
 

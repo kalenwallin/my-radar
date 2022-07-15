@@ -30,7 +30,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.Spotter

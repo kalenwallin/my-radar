@@ -34,7 +34,6 @@ import android.widget.EditText
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.radarcolorpalettes.UtilityColorPalette

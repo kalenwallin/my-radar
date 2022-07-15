@@ -19,10 +19,9 @@
 
 */
 
-package joshuatee.wx
+package joshuatee.wx.radarcolorpalettes
 
 import android.content.Context
-import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 
 internal object ColorPalettes {
 

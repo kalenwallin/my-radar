@@ -31,7 +31,6 @@ import android.widget.LinearLayout
 import android.widget.Spinner
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility

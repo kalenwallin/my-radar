@@ -42,10 +42,10 @@ import android.widget.RelativeLayout
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.content.ContextCompat
 import joshuatee.wx.Extensions.parse
-import joshuatee.wx.GlobalArrays
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.PolygonType

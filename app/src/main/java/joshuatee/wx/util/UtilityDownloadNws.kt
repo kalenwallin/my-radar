@@ -29,7 +29,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.radar.LatLon
 import okhttp3.Request
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 
 object UtilityDownloadNws {

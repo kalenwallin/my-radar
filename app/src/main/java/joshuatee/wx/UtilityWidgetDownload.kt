@@ -32,6 +32,7 @@ import joshuatee.wx.nhc.UtilityNhc
 import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.objects.WidgetFile.*
 import joshuatee.wx.settings.Location
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.*
 import joshuatee.wx.wpc.UtilityWpcImages
 

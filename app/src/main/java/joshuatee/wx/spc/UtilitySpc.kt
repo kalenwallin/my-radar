@@ -27,8 +27,8 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityVtec
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.RegExp
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.RegExp
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 
 object UtilitySpc {

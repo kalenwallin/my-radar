@@ -26,9 +26,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import joshuatee.wx.Extensions.parseMultiple
-import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
-
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.TextSize

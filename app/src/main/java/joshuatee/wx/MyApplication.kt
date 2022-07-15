@@ -31,14 +31,14 @@ import android.util.TypedValue
 import java.util.concurrent.TimeUnit
 import java.util.regex.Pattern
 import joshuatee.wx.audio.UtilityTts
+import joshuatee.wx.objects.DataStorage
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radar.WXGLNexrad
+import joshuatee.wx.radarcolorpalettes.ColorPalettes
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
-import joshuatee.wx.settings.Location
-import joshuatee.wx.settings.NotificationPreferences
-import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.*
 import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.util.UtilityLog
 import okhttp3.Interceptor
@@ -69,8 +69,6 @@ class MyApplication : Application() {
         }
         initPreferences(this)
         Location.refreshLocationData(this)
-//        System.setProperty("http.keepAlive", "false")
-//        newline = System.getProperty("line.separator") ?: "\n"
         newline = System.lineSeparator()
         okhttpInit()
         if (NotificationPreferences.notifTts) {
@@ -163,15 +161,11 @@ class MyApplication : Application() {
         fun initBuffers(context: Context) {
             loadedBuffers = true
             ColorPalettes.initialize(context)
-            initRadarGeometryAll(context)
-            GeographyType.refresh()
-        }
-
-        private fun initRadarGeometryAll(context: Context) {
             RadarPreferences.initGenericRadarWarnings(context)
             GeographyType.values().forEach {
                 RadarGeometry.initRadarGeometryByType(context, it)
             }
+            GeographyType.refresh()
         }
 
         private fun okhttpInit() {

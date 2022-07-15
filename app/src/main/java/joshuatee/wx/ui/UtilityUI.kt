@@ -33,7 +33,7 @@ import kotlin.math.sqrt
 import kotlin.math.pow
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
 
 object UtilityUI {

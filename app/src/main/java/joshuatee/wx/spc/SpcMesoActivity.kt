@@ -32,7 +32,7 @@ import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.Extensions.startAnimation
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.models.DisplayDataNoSpinner
 import joshuatee.wx.models.ObjectModelNoSpinner

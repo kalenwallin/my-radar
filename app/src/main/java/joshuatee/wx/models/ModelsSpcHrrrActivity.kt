@@ -34,7 +34,7 @@ import android.widget.AdapterView
 import android.widget.LinearLayout
 import java.util.Locale
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.VideoRecordActivity

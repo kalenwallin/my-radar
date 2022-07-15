@@ -28,7 +28,7 @@ import android.view.Gravity
 import android.view.View
 import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 
 class ObjectTextView(val context: Context) {

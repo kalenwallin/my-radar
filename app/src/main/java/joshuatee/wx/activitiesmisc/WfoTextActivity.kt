@@ -41,8 +41,8 @@ import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.MyApplication
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.settings.Location
-import joshuatee.wx.GlobalArrays
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalArrays
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.ObjectImageMap

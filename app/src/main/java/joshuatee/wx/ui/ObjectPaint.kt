@@ -23,7 +23,7 @@ package joshuatee.wx.ui
 
 import android.graphics.Paint
 import android.graphics.Typeface
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 
 class ObjectPaint {
 

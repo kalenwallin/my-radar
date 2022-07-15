@@ -26,8 +26,7 @@ import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.util.UtilityFavorites
-import joshuatee.wx.GlobalArrays
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.ui.ObjectRecyclerView
 import joshuatee.wx.util.Utility

@@ -28,7 +28,7 @@ import joshuatee.wx.radar.LatLon
 import joshuatee.wx.util.Utility
 import java.util.*
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.GlobalDictionaries
+import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.util.UtilityString
 
 // implement up/down mini fab in settings

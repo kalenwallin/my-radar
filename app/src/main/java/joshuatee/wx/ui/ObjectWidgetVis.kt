@@ -24,9 +24,8 @@ package joshuatee.wx.ui
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.UtilityWidget
 import joshuatee.wx.objects.WidgetFile.VIS
 import joshuatee.wx.vis.GoesActivity

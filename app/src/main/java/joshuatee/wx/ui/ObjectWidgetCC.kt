@@ -28,6 +28,7 @@ import android.net.Uri
 import android.widget.RemoteViews
 import joshuatee.wx.*
 import joshuatee.wx.settings.Location
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityForecastIcon
 import joshuatee.wx.util.UtilityImg

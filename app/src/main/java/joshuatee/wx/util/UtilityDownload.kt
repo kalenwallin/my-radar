@@ -33,8 +33,8 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.spc.*
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.RegExp
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.RegExp
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.UtilityAwcRadarMosaic
 import joshuatee.wx.radar.UtilityNwsRadarMosaic
 import joshuatee.wx.vis.UtilityGoes

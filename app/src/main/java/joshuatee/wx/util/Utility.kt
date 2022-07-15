@@ -28,12 +28,10 @@ import androidx.preference.PreferenceManager
 import android.text.Html
 import android.content.Context
 import android.content.res.Configuration
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.UtilityRadar
 import joshuatee.wx.radar.UtilityRadarUI
 import joshuatee.wx.settings.UtilityNavDrawer

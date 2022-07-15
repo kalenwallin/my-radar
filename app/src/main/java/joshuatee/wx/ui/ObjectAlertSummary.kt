@@ -25,7 +25,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import joshuatee.wx.GlobalDictionaries
+import joshuatee.wx.common.GlobalDictionaries
 import java.util.Locale
 import joshuatee.wx.MyApplication
 import joshuatee.wx.activitiesmisc.CapAlert

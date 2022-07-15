@@ -21,7 +21,7 @@
 
 package joshuatee.wx.util
 
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.ProjectionType
 
 class ProjectionNumbers {

@@ -31,7 +31,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import android.graphics.Color
 import android.widget.Button
-import joshuatee.wx.UIPreferences
 import joshuatee.wx.ui.ColorPicker
 import joshuatee.wx.ui.SaturationBar
 import joshuatee.wx.ui.ValueBar

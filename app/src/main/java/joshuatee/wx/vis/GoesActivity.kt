@@ -29,7 +29,7 @@ import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.Extensions.startAnimation
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.radar.VideoRecordActivity

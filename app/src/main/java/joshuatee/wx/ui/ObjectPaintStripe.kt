@@ -23,7 +23,7 @@ package joshuatee.wx.ui
 
 import android.graphics.Color
 import android.graphics.Paint
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 
 class ObjectPaintStripe {
 

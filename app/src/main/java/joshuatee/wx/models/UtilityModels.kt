@@ -31,7 +31,7 @@ import java.util.Calendar
 import java.util.TimeZone
 import joshuatee.wx.Extensions.startAnimation
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.TouchImageView2

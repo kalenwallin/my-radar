@@ -26,8 +26,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.R
-import joshuatee.wx.GlobalArrays
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility

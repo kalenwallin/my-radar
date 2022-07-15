@@ -19,18 +19,19 @@
 
  */
 
-package joshuatee.wx
+package joshuatee.wx.settings
 
 import android.content.Context
 import android.graphics.Color
 import android.util.TypedValue
 import androidx.core.content.ContextCompat
+import joshuatee.wx.MyApplication
+import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 
 object UIPreferences {
-
 
     var refreshLocMin = 0
     var translateText = false

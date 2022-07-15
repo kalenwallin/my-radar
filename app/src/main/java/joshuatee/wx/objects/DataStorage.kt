@@ -19,7 +19,7 @@
 
  */
 
-package joshuatee.wx
+package joshuatee.wx.objects
 
 import android.content.Context
 import androidx.preference.PreferenceManager

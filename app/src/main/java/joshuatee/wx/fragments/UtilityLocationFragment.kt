@@ -24,7 +24,7 @@ package joshuatee.wx.fragments
 import android.content.Context
 import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.WXGLRender
 import joshuatee.wx.settings.Location

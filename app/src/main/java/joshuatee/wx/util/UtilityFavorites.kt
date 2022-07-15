@@ -23,7 +23,7 @@ package joshuatee.wx.util
 
 import android.content.Context
 import android.view.MenuItem
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.spc.UtilitySpcMeso

@@ -32,8 +32,8 @@ import android.view.View
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.app.ActivityCompat
 import java.util.Locale
-import joshuatee.wx.GlobalArrays
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalArrays
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.settings.BottomSheetFragment

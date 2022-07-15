@@ -33,7 +33,7 @@ import android.widget.LinearLayout
 import java.util.Locale
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent

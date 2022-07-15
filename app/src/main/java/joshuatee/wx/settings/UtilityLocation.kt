@@ -27,7 +27,7 @@ import android.location.Location
 import android.location.LocationManager
 import androidx.core.content.ContextCompat
 import joshuatee.wx.MyApplication
-import joshuatee.wx.GlobalArrays
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.radar.RID
 import joshuatee.wx.objects.DistanceUnit

@@ -31,7 +31,7 @@ import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.audio.UtilityTtsTranslations
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.TextSize

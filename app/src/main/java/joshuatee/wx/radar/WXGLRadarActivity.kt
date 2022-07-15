@@ -47,8 +47,8 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.SettingsRadarActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.UIPreferences
-import joshuatee.wx.GlobalArrays
+import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectIntent

@@ -30,7 +30,7 @@ import joshuatee.wx.Extensions.truncate
 import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.util.UtilityIO
-import joshuatee.wx.GlobalArrays
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.settings.Location

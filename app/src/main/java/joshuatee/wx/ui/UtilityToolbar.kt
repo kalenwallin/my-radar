@@ -29,7 +29,7 @@ import androidx.appcompat.widget.Toolbar
 import android.util.DisplayMetrics
 import android.view.View
 import android.view.ViewGroup
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.VideoRecordActivity
 
 object UtilityToolbar {

@@ -53,6 +53,7 @@ import android.media.AudioAttributes
 import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.NotificationPreferences
+import joshuatee.wx.settings.UIPreferences
 
 object UtilityNotification {
 

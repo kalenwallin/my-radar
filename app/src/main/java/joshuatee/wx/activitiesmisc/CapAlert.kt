@@ -25,8 +25,8 @@ import joshuatee.wx.util.UtilityDownloadNws
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.MyApplication
-import joshuatee.wx.RegExp
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.RegExp
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.util.UtilityString
 

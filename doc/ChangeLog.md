@@ -29,11 +29,16 @@
 // [REF] move UIPreferences into settings/
 // [REF] move UtilityHomeScreen.setupMap() to UIPref init
 // [REF] move storage containers in MyApp (DataStorage types) somewhere else
+// [REF] cleanup toplevel - widgets need to stay
+// [REF] move remaining patterns to RegExp (or test and don't use)
+// [REF] ObjectPolygonWatch ?
+// [FIX] NHCStorm for Central Pac
 ```
 [[_TOC_]]
 
 ## 55614 2022_07_15
-*
+* [FIX] attempted fix for screen recorder in RecordingSession by adding delay for getMediaProjection
+* [FIX] partial - For NHC central pacific storms
 
 ## 55613 2022_07_15
 * [REF] continue moving content out of MyApp and into UIPreferences and others

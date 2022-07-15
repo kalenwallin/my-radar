@@ -23,7 +23,7 @@ package joshuatee.wx.activitiesmisc
 
 import joshuatee.wx.Extensions.parseColumn
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility

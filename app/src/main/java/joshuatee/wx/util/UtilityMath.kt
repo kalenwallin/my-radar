@@ -22,7 +22,7 @@
 package joshuatee.wx.util
 
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import java.util.*
 import kotlin.math.*
 

@@ -24,7 +24,7 @@ package joshuatee.wx.activitiesmisc
 import android.graphics.Bitmap
 import java.util.regex.Pattern
 import joshuatee.wx.Extensions.getImage
-import joshuatee.wx.RegExp
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.util.UtilityString

@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx
+package joshuatee.wx.ui
 
 import android.app.Activity
 import android.content.Context
@@ -31,6 +31,9 @@ import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
+import joshuatee.wx.MyApplication
+import joshuatee.wx.R
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.audio.UtilityTts
@@ -39,7 +42,6 @@ import joshuatee.wx.canada.*
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.SettingsMainActivity
-import joshuatee.wx.ui.ObjectPopupMessage
 
 open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListener {
 

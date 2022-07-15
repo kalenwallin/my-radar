@@ -23,7 +23,7 @@ package joshuatee.wx.spc
 
 import android.util.SparseArray
 import joshuatee.wx.Extensions.safeGet
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectMenuTitle
 import joshuatee.wx.util.Group
 

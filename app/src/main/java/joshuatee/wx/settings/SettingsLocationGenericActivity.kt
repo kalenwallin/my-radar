@@ -38,7 +38,6 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
 import joshuatee.wx.canada.UtilityCitiesCanada
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.FutureText2

@@ -3,7 +3,7 @@ package joshuatee.wx.fragments
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 
 class ViewPagerAdapter(activity: FragmentActivity?) : FragmentStateAdapter(activity!!) {
 

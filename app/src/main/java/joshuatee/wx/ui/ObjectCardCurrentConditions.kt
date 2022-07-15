@@ -26,7 +26,7 @@ import android.graphics.Bitmap
 import android.view.Gravity
 import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.ObjectCurrentConditions

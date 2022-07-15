@@ -22,7 +22,7 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-import joshuatee.wx.GlobalArrays
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.RadarPreferences

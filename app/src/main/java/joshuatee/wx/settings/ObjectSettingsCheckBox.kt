@@ -31,7 +31,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.MyApplication
-import joshuatee.wx.UIPreferences
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.radar.RadarGeometry

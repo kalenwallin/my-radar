@@ -32,7 +32,7 @@ import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import okhttp3.Request
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.GlobalDictionaries
+import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.common.GlobalVariables
 import java.util.regex.Pattern
 

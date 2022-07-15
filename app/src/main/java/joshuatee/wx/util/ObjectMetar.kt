@@ -26,7 +26,7 @@ import joshuatee.wx.radar.LatLon
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.RID
 import java.util.*

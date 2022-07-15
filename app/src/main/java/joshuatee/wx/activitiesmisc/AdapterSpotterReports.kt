@@ -27,7 +27,7 @@ import android.view.View
 import android.view.ViewGroup
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.UIPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.radar.SpotterReports
 import joshuatee.wx.ui.ObjectCard
