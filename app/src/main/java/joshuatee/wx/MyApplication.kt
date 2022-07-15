@@ -253,12 +253,6 @@ class MyApplication : Application() {
         var wpcTextFav = ""
         var spotterFav = ""
 
-        var spchrrrZoom = 0.0f
-        var spchrrrX = 0.0f
-        var spchrrrY = 0.0f
-        var wpcgefsZoom = 0.0f
-        var wpcgefsX = 0.0f
-        var wpcgefsY = 0.0f
         var nwsIconSize = 0
         var padding = 0
         var paddingSettings = 0
@@ -374,12 +368,6 @@ class MyApplication : Application() {
             mpdNoList.update(context)
             wfoTextFav = getInitialPreferenceString("WFO_TEXT_FAV", "AFD")
             wpcTextFav = getInitialPreferenceString("WPC_TEXT_FAV", "pmdspd")
-            spchrrrZoom = getInitialPreference("SPCHRRR_ZOOM", 1.0f)
-            spchrrrX = getInitialPreference("SPCHRRR_X", 0.5f)
-            spchrrrY = getInitialPreference("SPCHRRR_Y", 0.5f)
-            wpcgefsZoom = getInitialPreference("WPCGEFS_ZOOM", 1.0f)
-            wpcgefsX = getInitialPreference("WPCGEFS_X", 0.5f)
-            wpcgefsY = getInitialPreference("WPCGEFS_Y", 0.5f)
             elevationPref = getInitialPreference("ELEVATION_PREF", elevationPrefDefault).toFloat()
             elevationPref = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, elevationPref, dm)
             cardElevation = elevationPref

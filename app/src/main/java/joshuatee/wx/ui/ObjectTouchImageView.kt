@@ -124,19 +124,19 @@ class ObjectTouchImageView {
                 Utility.writePref(context, prefStr + "_X", x)
                 Utility.writePref(context, prefStr + "_Y", y)
                 Utility.writePref(context, prefStr + "_ZOOM", z)
-                when (prefStr) {
-                    "SPCHRRR" -> {
-                        MyApplication.spchrrrZoom = z
-                        MyApplication.spchrrrX = x
-                        MyApplication.spchrrrY = y
-                    }
-                    "WPCGEFS1" -> {
-                        MyApplication.wpcgefsZoom = z
-                        MyApplication.wpcgefsX = x
-                        MyApplication.wpcgefsY = y
-                    }
-                    else -> {}
-                }
+//                when (prefStr) {
+//                    "SPCHRRR" -> {
+//                        MyApplication.spchrrrZoom = z
+//                        MyApplication.spchrrrX = x
+//                        MyApplication.spchrrrY = y
+//                    }
+//                    "WPCGEFS1" -> {
+//                        MyApplication.wpcgefsZoom = z
+//                        MyApplication.wpcgefsX = x
+//                        MyApplication.wpcgefsY = y
+//                    }
+//                    else -> {}
+//                }
             }
         }
     }
