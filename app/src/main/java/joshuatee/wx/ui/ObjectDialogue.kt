@@ -26,13 +26,12 @@ import android.content.DialogInterface
 import android.graphics.Color
 import androidx.appcompat.app.AlertDialog
 import android.widget.ArrayAdapter
-
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import android.util.TypedValue
 import android.widget.TextView
 import android.view.ViewGroup
 import android.view.View
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.util.Utility
 
 class ObjectDialogue {
@@ -55,7 +54,7 @@ class ObjectDialogue {
                 return view
             }
         }
-        arrayAdapter.setDropDownViewResource(MyApplication.spinnerLayout)
+        arrayAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
         alertDialog.setNegativeButton("Done") { dialog, _ -> dialog.dismiss() }
     }
 
@@ -69,12 +68,12 @@ class ObjectDialogue {
                 return view
             }
         }
-        arrayAdapter.setDropDownViewResource(MyApplication.spinnerLayout)
+        arrayAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
         alertDialog.setNegativeButton("Done") { dialog, _ -> dialog.dismiss() }
     }
 
     fun setupTextView(textView: TextView) {
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeNormal)
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         if (Utility.isThemeAllWhite()) {
             textView.setTextColor(Color.BLACK)
         } else {

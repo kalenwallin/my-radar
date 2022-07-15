@@ -49,7 +49,7 @@ class SettingsRadarActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         linearLayout = findViewById(R.id.linearLayout)
         toolbar.subtitle = "Please tap on text for additional help."
-        val textSize = MyApplication.textSizeLarge
+        val textSize = UIPreferences.textSizeLarge
         val padding = MyApplication.paddingSettings
         ObjectCardText(this, linearLayout, "Colors", textSize, SettingsColorsActivity::class.java, padding)
         ObjectCardText(this, linearLayout, "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
@@ -498,7 +498,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "WXOGL initial view size",
                         "WXOGL_SIZE",
                         R.string.wxogl_size_np,
-                        MyApplication.wxoglSizeDefault,
+                        RadarPreferences.wxoglSizeDefault,
                         5,
                         25
                 ).card

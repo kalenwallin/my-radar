@@ -30,7 +30,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.setPadding
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.audio.UtilityTtsTranslations
@@ -212,23 +211,23 @@ class ObjectCardText(context: Context) {
     fun setOnClickListener(fn: View.OnClickListener) = tv.setOnClickListener(fn)
 
     fun refreshTextSize(size: TextSize) = when (size) {
-            TextSize.SMALL -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeSmall)
-            TextSize.MEDIUM -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeNormal)
-            TextSize.LARGE -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeLarge)
+            TextSize.SMALL -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+            TextSize.MEDIUM -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+            TextSize.LARGE -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeLarge)
         }
 
     companion object {
         fun textViewSetup(textView: TextView) {
             textView.setPadding(MyApplication.padding)
             textView.gravity = Gravity.START
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeSmall)
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
             textView.setTextColor(UIPreferences.backgroundColor)
         }
 
         fun textViewSetup(objectCardText: ObjectCardText) {
             objectCardText.tv.setPadding(objectCardText.padding)
             objectCardText.tv.gravity = Gravity.START
-            objectCardText.tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeSmall)
+            objectCardText.tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
             objectCardText.tv.setTextColor(UIPreferences.backgroundColor)
         }
     }

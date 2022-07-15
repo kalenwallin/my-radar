@@ -26,6 +26,7 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
@@ -46,7 +47,7 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
                     this,
                     linearLayout,
                     WXGLNexrad.productCodeStringToName[product] + ": " + ObjectColorPalette.radarColorPalette[product],
-                    MyApplication.textSizeNormal,
+                    UIPreferences.textSizeNormal,
                     MyApplication.paddingSettings
             )
             card.setOnClickListener {

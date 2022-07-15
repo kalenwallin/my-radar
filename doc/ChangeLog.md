@@ -27,11 +27,14 @@
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] move UIPreferences into settings/
+// [REF] move UtilityHomeScreen.setupMap() to UIPref init
+// [REF] move storage containers in MyApp (DataStorage types) somewhere else
 ```
 [[_TOC_]]
 
 ## 55613 2022_07_15
-* [REF] continue moving content out of MyApp and into UIPreferences - *fav (favorites for misc activities)
+* [REF] continue moving content out of MyApp and into UIPreferences and others
+* [REF] ObjectImagesCollection - remove the need to call init func
 
 ## 55612 2022_07_15
 * [REF] continue moving content out of MyApp and into UIPreferences - *fav (favorites for misc activities)

@@ -175,8 +175,8 @@ internal object UtilityRadarUI {
         wxglSurfaceView.setRenderVar(wxglRenders[index], wxglRenders, wxglSurfaceViews)
         wxglSurfaceView.renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
         wxglSurfaceView.setOnProgressChangeListener(changeListener)
-        wxglRenders[index].zoom = MyApplication.wxoglSize.toFloat() / 10.0f
-        wxglSurfaceView.scaleFactor = MyApplication.wxoglSize.toFloat() / 10.0f
+        wxglRenders[index].zoom = RadarPreferences.wxoglSize.toFloat() / 10.0f
+        wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize.toFloat() / 10.0f
         return true
     }
 
@@ -347,8 +347,8 @@ internal object UtilityRadarUI {
     }
 
     fun resetGlview(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
-        wxglSurfaceView.scaleFactor = MyApplication.wxoglSize.toFloat() / 10.0f
-        wxglRender.setViewInitial(MyApplication.wxoglSize.toFloat() / 10.0f, 0.0f, 0.0f)
+        wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize.toFloat() / 10.0f
+        wxglRender.setViewInitial(RadarPreferences.wxoglSize.toFloat() / 10.0f, 0.0f, 0.0f)
         wxglSurfaceView.requestRender()
     }
 

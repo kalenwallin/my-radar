@@ -29,7 +29,6 @@ import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.Extensions.getImage
-import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.radar.VideoRecordActivity
@@ -74,7 +73,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.imagecollection, iconsEvenlySpaced = true, bottomToolbar = false)
         val activityArguments = intent.getStringArrayExtra(TYPE)!!
-        imageCollection = MyApplication.imageCollectionMap[activityArguments[0]]!!
+        imageCollection = ObjectImagesCollection.imageCollectionMap[activityArguments[0]]!!
         title = imageCollection.title
         drw = ObjectNavDrawer(this, imageCollection.labels, imageCollection.urls, ::getContent)
         img = ObjectTouchImageView(this, this, toolbar, toolbarBottom, R.id.iv, drw, imageCollection.prefTokenIdx)

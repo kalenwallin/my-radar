@@ -28,7 +28,7 @@ import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
-import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.RadarPreferences
@@ -47,7 +47,7 @@ class DrawLineView : View {
     private val drawListener = DrawListener()
     private val paint = Paint()
     private val paintText = Paint()
-    private val textSize = MyApplication.textSizeLarge
+    private val textSize = UIPreferences.textSizeLarge
     private var xMiddle = 0.0f
     private var yMiddle = 0.0f
     private var centerX = 0.0f
@@ -90,12 +90,12 @@ class DrawLineView : View {
         isFocusable = true
         isFocusableInTouchMode = true
         this.setOnTouchListener(drawListener)
-        paint.color = MyApplication.drawToolColor
+        paint.color = RadarPreferences.drawToolColor
         paint.isAntiAlias = true
         paint.strokeWidth = RadarPreferences.drawToolSize.toFloat()
         paint.textSize = textSize
         paintText.color = Color.WHITE
-        if (!MyApplication.blackBg) {
+        if (!RadarPreferences.blackBg) {
             paintText.color = Color.BLACK
         }
         paintText.isAntiAlias = true

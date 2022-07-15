@@ -30,7 +30,6 @@ import android.net.Uri
 import android.os.Environment
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
-import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
@@ -104,7 +103,7 @@ object UtilityTts {
     }
 
     internal fun synthesizeTextAndPlayPlaylist(context: Context, index: Int) {
-        playlistArr = MyApplication.playlistStr.split(":")
+        playlistArr = UIPreferences.playlistStr.split(":")
         playlistNumber = index
         // perform check to see if idx is correct in array
         // got one bug for index being greater
@@ -139,7 +138,7 @@ object UtilityTts {
     }
 
     internal fun synthesizeTextAndPlayNext(context: Context) {
-        playlistArr = MyApplication.playlistStr.split(":")
+        playlistArr = UIPreferences.playlistStr.split(":")
         playlistNumber += 1
         if (playlistNumber >= playlistArr.size) {
             playlistNumber = 1
@@ -177,7 +176,7 @@ object UtilityTts {
     }
 
     private fun synthesizeTextAndPlayPrevious(context: Context) {
-        playlistArr = MyApplication.playlistStr.split(":")
+        playlistArr = UIPreferences.playlistStr.split(":")
         playlistNumber -= 1
         if (playlistNumber == -1) {
             playlistNumber = playlistArr.lastIndex

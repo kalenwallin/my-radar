@@ -117,9 +117,27 @@ object RadarPreferences {
 
     var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
 
+    var uiAnimIconFrames = "rid"
+    var radarUseJni = false
+    var drawToolColor = 0
+    var blackBg = false
+
+
+    var wxoglSize = 0
+    var wxoglSizeDefault = 13
+    var wxoglRememberLocation = false
+    var wxoglRadarAutoRefresh = false
+    var radarLocationUpdateInterval = 10
+
+    var wxoglZoom = 0.0f
+    var wxoglRid = ""
+    var wxoglProd = ""
+    var wxoglX = 0.0f
+    var wxoglY = 0.0f
+
     fun initRadarPreferences() {
         radarShowWpcFronts = getInitialPreference("RADAR_SHOW_WPC_FRONTS", "false")
-        MyApplication.radarLocationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
+        radarLocationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
         radarWarnings = getInitialPreference("COD_WARNINGS_DEFAULT", "false")
         locationDotFollowsGps = getInitialPreference("LOCDOT_FOLLOWS_GPS", "false")
         dualpaneshareposn = getInitialPreference("DUALPANE_SHARE_POSN", "true")
@@ -170,6 +188,24 @@ object RadarPreferences {
         radarStiLineSize = getInitialPreference("RADAR_STI_LINESIZE", 3)
         radarSwoLineSize = getInitialPreference("RADAR_SWO_LINESIZE", 3)
         radarWbLineSize = getInitialPreference("RADAR_WB_LINESIZE", 3)
+
+        uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
+        radarUseJni = getInitialPreference("RADAR_USE_JNI", "false")
+        drawToolColor = getInitialPreference("DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
+        blackBg = getInitialPreference("NWS_RADAR_BG_BLACK", "")
+
+        if (UtilityUI.isTablet()) {
+            wxoglSizeDefault = 8
+        }
+        wxoglSize = getInitialPreference("WXOGL_SIZE", wxoglSizeDefault)
+        wxoglRememberLocation = getInitialPreference("WXOGL_REMEMBER_LOCATION", "false")
+        wxoglRadarAutoRefresh = getInitialPreference("RADAR_AUTOREFRESH", "false")
+        wxoglZoom = MyApplication.preferences.getFloat("WXOGL_ZOOM", wxoglSize.toFloat() / 10.0f)
+        wxoglRid = getInitialPreferenceString("WXOGL_RID", "")
+        wxoglProd = getInitialPreferenceString("WXOGL_PROD", "N0Q")
+        wxoglX = getInitialPreference("WXOGL_X", 0.0f)
+        wxoglY = getInitialPreference("WXOGL_Y", 0.0f)
+
         resetTimerOnRadarPolygons()
     }
 
@@ -223,4 +259,7 @@ object RadarPreferences {
     private fun getInitialPreference(pref: String, initValue: Float) = MyApplication.preferences.getFloat(pref, initValue)
 
     private fun getInitialPreference(pref: String, initValue: String) = (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
+
+    private fun getInitialPreferenceString(pref: String, initValue: String) = MyApplication.preferences.getString(pref, initValue) ?: initValue
+
 }

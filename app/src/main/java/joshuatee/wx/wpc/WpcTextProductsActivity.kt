@@ -35,7 +35,6 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
-import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
@@ -89,7 +88,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         activityArguments = intent.getStringArrayExtra(URL)!!
         if (activityArguments[0] == "pmdspd") {
-            product = MyApplication.wpcTextFav
+            product = UIPreferences.wpcTextFav
         } else {
             product = activityArguments[0]
             initialProduct = product
@@ -125,7 +124,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         UtilityTts.conditionalPlay(activityArguments, 2, applicationContext, html, "wpctext")
         if (initialProduct != product) {
             Utility.writePref(this@WpcTextProductsActivity, "WPC_TEXT_FAV", product)
-            MyApplication.wpcTextFav = product
+            UIPreferences.wpcTextFav = product
         }
     }
 

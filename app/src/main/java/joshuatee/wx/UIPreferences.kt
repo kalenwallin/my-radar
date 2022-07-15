@@ -31,6 +31,7 @@ import joshuatee.wx.util.Utility
 
 object UIPreferences {
 
+
     var refreshLocMin = 0
     var translateText = false
     var nwsTextRemovelinebreaks = false
@@ -105,11 +106,25 @@ object UIPreferences {
     var spcMesoFav = ""
     var caRidFav = ""
     var nwsTextFav = ""
+    var wfoTextFav = ""
+    var wpcTextFav = ""
+    var spotterFav = ""
+    var playlistStr = ""
+
+    var widgetCCShow7Day = false
+    var primaryColor = 0
+    var spinnerLayout = R.layout.spinner_row_blue
+    var textSizeSmall = 0.0f
+    var textSizeNormal = 0.0f
+    var textSizeLarge = 0.0f
 
     const val animationIntervalDefault = 8
     const val HOMESCREEN_FAV_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
 
     fun initPreferences(context: Context) {
+
+
+
         useNwsApi = Utility.readPref(context, "USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
         useNwsApiForHourly = Utility.readPref("USE_NWS_API_HOURLY", "true").startsWith("t")
         lightningUseGoes = Utility.readPref("LIGHTNING_USE_GOES", "true").startsWith("t")
@@ -120,9 +135,9 @@ object UIPreferences {
             normalTextSizeDefault = 18
         }
         normalTextSize = Utility.readPref(context, "TEXTVIEW_FONT_SIZE", normalTextSizeDefault) // 14 16 21
-        MyApplication.textSizeSmall = UtilityUI.spToPx(normalTextSize - 2, context)
-        MyApplication.textSizeNormal = UtilityUI.spToPx(normalTextSize, context)
-        MyApplication.textSizeLarge = UtilityUI.spToPx(normalTextSize + 5, context)
+        textSizeSmall = UtilityUI.spToPx(normalTextSize - 2, context)
+        textSizeNormal = UtilityUI.spToPx(normalTextSize, context)
+        textSizeLarge = UtilityUI.spToPx(normalTextSize + 5, context)
         locfragDontShowIcons = Utility.readPref(context, "UI_LOCFRAG_NO_ICONS", "false").startsWith("t")
         mainScreenRadarFab = Utility.readPref(context, "UI_MAIN_SCREEN_RADAR_FAB", "true").startsWith("t")
         homescreenTextLength = Utility.readPref(context, "HOMESCREEN_TEXT_LENGTH_PREF", 500)
@@ -202,6 +217,20 @@ object UIPreferences {
         spcMesoFav = getInitialPreferenceString("SPCMESO_FAV", GlobalVariables.prefSeparator)
         caRidFav = getInitialPreferenceString("RID_CA_FAV", GlobalVariables.prefSeparator)
         nwsTextFav = getInitialPreferenceString("NWS_TEXT_FAV", GlobalVariables.prefSeparator)
+        spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")
+        wfoTextFav = getInitialPreferenceString("WFO_TEXT_FAV", "AFD")
+        wpcTextFav = getInitialPreferenceString("WPC_TEXT_FAV", "pmdspd")
+        playlistStr = getInitialPreferenceString("PLAYLIST", "")
+
+        widgetCCShow7Day = getInitialPreference("WIDGET_CC_DONOTSHOW_7_DAY", "true")
+
+        primaryColor = MyApplication.preferences.getInt("MYAPP_PRIMARY_COLOR", 0)
+        spinnerLayout = if (themeIsWhite) {
+            R.layout.spinner_row_white
+        } else {
+            R.layout.spinner_row_blue
+        }
+
     }
 
     private fun getInitialPreference(pref: String, initValue: Int) = MyApplication.preferences.getInt(pref, initValue)

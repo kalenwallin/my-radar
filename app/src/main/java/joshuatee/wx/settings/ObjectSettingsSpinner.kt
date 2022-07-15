@@ -29,7 +29,6 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.Spinner
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
@@ -57,7 +56,7 @@ class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefI
             setupSpinner(spinner, false)
         }
         val dataAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, spinnerArr)
-        dataAdapter.setDropDownViewResource(MyApplication.spinnerLayout)
+        dataAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
         spinner.adapter = dataAdapter
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, pos: Int, id: Long) {

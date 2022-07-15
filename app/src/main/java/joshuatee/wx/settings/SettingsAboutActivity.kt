@@ -73,7 +73,7 @@ class SettingsAboutActivity : BaseActivity() {
         }
 
         textCard = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
-        val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", MyApplication.textSizeNormal, MyApplication.paddingSettings)
+        val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, MyApplication.paddingSettings)
         cardDeleteFiles.setOnClickListener {
             ObjectPopupMessage(linearLayout, "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
         }

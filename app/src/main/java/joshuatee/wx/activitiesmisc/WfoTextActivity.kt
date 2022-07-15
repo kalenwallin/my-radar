@@ -129,7 +129,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             wfo = "OUN"
         }
         product = if (activityArguments[1] == "") {
-            MyApplication.wfoTextFav
+            UIPreferences.wfoTextFav
         } else {
             activityArguments[1]
         }
@@ -220,7 +220,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             } else {
                 Utility.writePref(this@WfoTextActivity, "WFO_TEXT_FAV", product)
             }
-            MyApplication.wfoTextFav = product
+            UIPreferences.wfoTextFav = product
         }
         oldProduct = product
         oldWfo = wfo

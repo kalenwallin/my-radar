@@ -29,6 +29,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 
 class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
 
@@ -61,7 +62,7 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
         if (list.size == textViews.size) {
             list.indices.forEach {
                 textViews[it].text = list[it]
-                textViews[it].setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeSmall)
+                textViews[it].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
             }
         }
     }

@@ -24,7 +24,6 @@ package joshuatee.wx.ui
 import android.content.Context
 import android.util.TypedValue
 import android.widget.RemoteViews
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.UtilityWidget
@@ -41,7 +40,7 @@ class ObjectWidgetAfd(context: Context) {
         val wfo = Utility.readPref(context, "NWS$widgetLocationNumber", "")
         val afd = Utility.readPref(context, "AFD_WIDGET", "")
         remoteViews.setTextViewText(R.id.text1, Utility.fromHtml(afd))
-        remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeSmall)
+        remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
         val product = if (Utility.readPref(context, "WFO_TEXT_FAV", "").startsWith("VFD")) {
             "VFD"
         } else {

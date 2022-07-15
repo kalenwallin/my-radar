@@ -37,6 +37,7 @@ import android.content.Intent
 import android.widget.LinearLayout
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.ui.BaseActivity
@@ -52,13 +53,13 @@ class SettingsNotificationsActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         linearLayout = findViewById(R.id.linearLayout)
         toolbar.subtitle = "Please tap on text for additional help."
-        val cardSound = ObjectCardText(this, linearLayout, "Notification sound chooser", MyApplication.textSizeNormal, MyApplication.paddingSettings)
-        val cardWFOFilter = ObjectCardText(this, linearLayout, "WFO notification filter", MyApplication.textSizeNormal, MyApplication.paddingSettings)
+        val cardSound = ObjectCardText(this, linearLayout, "Notification sound chooser", UIPreferences.textSizeNormal, MyApplication.paddingSettings)
+        val cardWFOFilter = ObjectCardText(this, linearLayout, "WFO notification filter", UIPreferences.textSizeNormal, MyApplication.paddingSettings)
         ObjectCardText(
                 this,
                 linearLayout,
                 "Text product notifications: " + UtilityNotificationTextProduct.showAll(),
-                MyApplication.textSizeNormal,
+                UIPreferences.textSizeNormal,
                 MyApplication.paddingSettings
         )
         cardSound.setOnClickListener { notifSoundPicker() }

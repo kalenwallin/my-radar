@@ -268,16 +268,16 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects[it].initializeLabels(this)
         }
-        if (MyApplication.wxoglRememberLocation && !archiveMode && !fixedSite) {
-            wxglSurfaceView.scaleFactor = MyApplication.wxoglZoom
-            if (MyApplication.wxoglRid != "") {
-                wxglRender.rid = MyApplication.wxoglRid
+        if (RadarPreferences.wxoglRememberLocation && !archiveMode && !fixedSite) {
+            wxglSurfaceView.scaleFactor = RadarPreferences.wxoglZoom
+            if (RadarPreferences.wxoglRid != "") {
+                wxglRender.rid = RadarPreferences.wxoglRid
             }
-            wxglRender.product = MyApplication.wxoglProd
-            wxglRender.setViewInitial(MyApplication.wxoglZoom, MyApplication.wxoglX, MyApplication.wxoglY)
+            wxglRender.product = RadarPreferences.wxoglProd
+            wxglRender.setViewInitial(RadarPreferences.wxoglZoom, RadarPreferences.wxoglX, RadarPreferences.wxoglY)
         } else {
-            wxglSurfaceView.scaleFactor = MyApplication.wxoglSize / 10.0f
-            wxglRender.setViewInitial(MyApplication.wxoglSize / 10.0f, 0.0f, 0.0f)
+            wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
+            wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
         if (RadarPreferences.radarShowLegend) {
             showLegend()
@@ -329,7 +329,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun checkForAutoRefresh() {
-        if (MyApplication.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
+        if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
             mInterval = 60000 * Utility.readPref(this, "RADAR_REFRESH_INTERVAL", 3)
             locationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -340,7 +340,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     locationManager?.requestLocationUpdates(
                             LocationManager.GPS_PROVIDER,
                             //20000.toLong(),
-                            (MyApplication.radarLocationUpdateInterval * 1000).toLong(),
+                            (RadarPreferences.radarLocationUpdateInterval * 1000).toLong(),
                             WXGLNexrad.radarLocationUpdateDistanceInMeters,
                             locationListener
                     )
@@ -675,7 +675,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a12 -> animateRadar(12)
             R.id.action_a18 -> animateRadar(18)
             R.id.action_a6_sm -> animateRadar(6)
-            R.id.action_a -> animateRadar(MyApplication.uiAnimIconFrames.toIntOrNull() ?: 0)
+            R.id.action_a -> animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
             R.id.action_a36 -> animateRadar(36)
             R.id.action_a72 -> animateRadar(72)
             R.id.action_a144 -> animateRadar(144)
@@ -739,8 +739,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectImageMap.hideMap()
         wxglRender.rid = radarSite
         mapShown = false
-        wxglSurfaceView.scaleFactor = MyApplication.wxoglSize / 10.0f
-        wxglRender.setViewInitial(MyApplication.wxoglSize / 10.0f, 0.0f, 0.0f)
+        wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
+        wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         adjustTiltMenu()
         getContent()
     }
@@ -1114,7 +1114,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         animateButton.title = animateButtonPlayString
                         getContent()
                     } else {
-                        animateRadar(MyApplication.uiAnimIconFrames.toIntOrNull() ?: 0)
+                        animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
                     }
                 }
                 return true

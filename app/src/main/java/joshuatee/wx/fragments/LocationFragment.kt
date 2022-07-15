@@ -260,8 +260,8 @@ class LocationFragment : Fragment() {
                 radarLocationChangedAl[oglrIdx] = false
             }
             if (UIPreferences.locDisplayImg && oglrIdx != -1) {
-                wxglSurfaceViews[oglrIdx].scaleFactor = MyApplication.wxoglSize.toFloat() / 10.0f
-                wxglRenders[oglrIdx].setViewInitial(MyApplication.wxoglSize.toFloat() / 10.0f, 0.0f, 0.0f)
+                wxglSurfaceViews[oglrIdx].scaleFactor = RadarPreferences.wxoglSize.toFloat() / 10.0f
+                wxglRenders[oglrIdx].setViewInitial(RadarPreferences.wxoglSize.toFloat() / 10.0f, 0.0f, 0.0f)
             }
             homeScreenImageCards.forEach { it.resetZoom() }
             setImageOnClick()
@@ -301,7 +301,7 @@ class LocationFragment : Fragment() {
         locationLabel.text = Location.name
         sevenDayCards.forEach { it.refreshTextSize() }
         homeScreenTextCards.forEach { it.refreshTextSize() }
-        hazardsCards.forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeNormal) }
+        hazardsCards.forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal) }
         // TODO use a Timer class to handle the data refresh stuff
         val currentTime = UtilityTime.currentTimeMillis()
         val currentTimeSec = currentTime / 1000
@@ -567,7 +567,7 @@ class LocationFragment : Fragment() {
         hazardsExpandedAl.add(false)
         hazardsCards.add(ObjectCardText(activityReference))
         hazardsCards[0].setPaddingAmount(MyApplication.paddingSettings)
-        hazardsCards[0].setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeNormal)
+        hazardsCards[0].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         hazardsCards[0].setTextColor(UIPreferences.textHighlightColor)
         hazardsCards[0].text = hazUrl
         val hazUrlCa = objectHazards.hazards
@@ -624,8 +624,8 @@ class LocationFragment : Fragment() {
             Utility.writePref(activityReference, "HOMESCREEN_FAV", UIPreferences.homescreenFav)
         }
         radarLocationChangedAl[idxIntG] = true
-        wxglSurfaceViews[idxIntG].scaleFactor = MyApplication.wxoglSize.toFloat() / 10.0f
-        wxglRenders[idxIntG].setViewInitial(MyApplication.wxoglSize.toFloat() / 10.0f, 0.0f, 0.0f)
+        wxglSurfaceViews[idxIntG].scaleFactor = RadarPreferences.wxoglSize.toFloat() / 10.0f
+        wxglRenders[idxIntG].setViewInitial(RadarPreferences.wxoglSize.toFloat() / 10.0f, 0.0f, 0.0f)
         getRadar(idxIntG)
     }
 
@@ -652,7 +652,7 @@ class LocationFragment : Fragment() {
                 hazardsExpandedAl.add(false)
                 hazardsCards.add(ObjectCardText(activityReference))
                 hazardsCards[z].setPaddingAmount(MyApplication.paddingSettings)
-                hazardsCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeNormal)
+                hazardsCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
                 hazardsCards[z].setTextColor(UIPreferences.textHighlightColor)
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
                 hazardsCards[z].setOnClickListener { ObjectIntent.showHazard(activityReference, arrayOf(objectHazards.urls[z])) }

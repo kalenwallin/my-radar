@@ -37,7 +37,6 @@ import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.canada.UtilityCitiesCanada
@@ -315,7 +314,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         UtilityCitiesCanada.initialize()
         val combinedCitiesList = UtilityCitiesExtended.cityLabels.toList()
         val cityArrayAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, combinedCitiesList)
-        cityArrayAdapter.setDropDownViewResource(MyApplication.spinnerLayout)
+        cityArrayAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
         searchView.setAdapter(cityArrayAdapter)
         searchView.queryHint = "Enter city here"
         searchView.setOnItemClickListener { _, _, position, _ ->

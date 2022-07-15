@@ -29,6 +29,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
@@ -80,7 +81,7 @@ class WXGLTextObject(
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.radarTextSize
+            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.radarTextSize
             val cityMinZoom = 0.50
             if (wxglRender.zoom > cityMinZoom) {
                 val cityExtLength = UtilityCitiesExtended.cities.size
@@ -136,7 +137,7 @@ class WXGLTextObject(
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeSmall * oglrZoom * 0.65f * RadarPreferences.radarTextSize
+            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.65f * RadarPreferences.radarTextSize
             if (wxglRender.zoom > 1.50) {
                 UtilityCountyLabels.countyName.indices.forEach {
                     checkAndDrawText(
@@ -172,7 +173,7 @@ class WXGLTextObject(
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeSmall * oglrZoom * RadarPreferences.radarTextSize * 0.75f
+            textSize = UIPreferences.textSizeSmall * oglrZoom * RadarPreferences.radarTextSize * 0.75f
             if (wxglRender.zoom > 0.5) {
                 // spotter list make copy first
                 // multiple bug reports against this
@@ -316,7 +317,7 @@ class WXGLTextObject(
                             spotterLat,
                             spotterLon * -1,
                            RadarPreferences.radarColorSpotter,
-                            MyApplication.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.radarTextSize
+                           UIPreferences.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.radarTextSize
                     )
                     if (drawText) {
                         if (!report) {
@@ -378,7 +379,7 @@ class WXGLTextObject(
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.00f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeNormal * RadarPreferences.radarTextSize
+            textSize = UIPreferences.textSizeNormal * RadarPreferences.radarTextSize
             if (wxglRender.zoom < (0.5 / wxglRender.zoomScreenScaleFactor)) {
                 UtilityWpcFronts.pressureCenters.indices.forEach {
                     var color = Color.rgb(0,127,225)
@@ -411,7 +412,7 @@ class WXGLTextObject(
             scale = getScale()
             oglrZoom = 1.0f
             if (wxglRender.zoom < 1.0f) oglrZoom = wxglRender.zoom * 0.8f
-            textSize = MyApplication.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.radarTextSize
+            textSize = UIPreferences.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.radarTextSize
             val obsArr = UtilityMetar.metarDataList[paneNumber].obsArr.toList()
             val obsArrExt = UtilityMetar.metarDataList[paneNumber].obsArrExt.toList()
             if (wxglRender.zoom > 0.5) {

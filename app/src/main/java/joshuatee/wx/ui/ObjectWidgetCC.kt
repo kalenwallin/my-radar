@@ -81,7 +81,7 @@ class ObjectWidgetCC(context: Context) {
             remoteViews.setTextViewText(R.id.bigdewpt, temperatureList[1].replace("^ ".toRegex(), ""))
             remoteViews.setTextColor(R.id.bigtemp, UIPreferences.widgetHighlightTextColor)
         }
-        if (!MyApplication.widgetCCShow7Day) {
+        if (!UIPreferences.widgetCCShow7Day) {
             remoteViews.setTextViewText(R.id.text4, sevenDay)
             remoteViews.setTextColor(R.id.text4, UIPreferences.widgetTextColor)
         }

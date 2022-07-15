@@ -83,6 +83,7 @@ object GlobalVariables {
 
     const val DEGREE_SYMBOL = "\u00B0"
     const val prefSeparator = " : : :"
+    const val WIDGET_FILE_BAK = "BAK"
 
 
     //

@@ -28,30 +28,51 @@ import joshuatee.wx.vis.UtilityGoesFullDisk
 class ObjectImagesCollection(val title: String, val urls: List<String>, val labels: List<String>, val prefTokenIdx: String, val prefImagePosition: String) {
 
     companion object {
-        fun initialize(): MutableMap<String, ObjectImagesCollection> {
-            val collectionMap = mutableMapOf<String, ObjectImagesCollection>()
-            collectionMap["OPC"] = ObjectImagesCollection(
+
+        val imageCollectionMap = mapOf(
+            "OPC" to ObjectImagesCollection(
                     "OPC",
                     UtilityOpcImages.urls,
                     UtilityOpcImages.labels,
                     "OPC_IMG_FAV_IDX",
-                    "OPCIMG"
-            )
-            collectionMap["OBSERVATIONS"] = ObjectImagesCollection(
+                    "OPCIMG"),
+            "OBSERVATIONS" to ObjectImagesCollection(
                     "Observations",
                     UtilityObservations.urls,
                     UtilityObservations.labels,
                     "SFC_OBS_IMG_IDX",
-                    "OBS"
-            )
-            collectionMap["GOESFD"] = ObjectImagesCollection(
+                    "OBS"),
+            "GOESFD" to ObjectImagesCollection(
                     "GOESFD",
                     UtilityGoesFullDisk.urls,
                     UtilityGoesFullDisk.labels,
                     "GOESFULLDISK_IMG_FAV_IDX",
-                    "GOESFULLDISKIMG"
-            )
-            return collectionMap
-        }
+                    "GOESFULLDISKIMG"),
+        )
+
+
+//        fun initialize() {
+//            imageCollectionMap["OPC"] = ObjectImagesCollection(
+//                    "OPC",
+//                    UtilityOpcImages.urls,
+//                    UtilityOpcImages.labels,
+//                    "OPC_IMG_FAV_IDX",
+//                    "OPCIMG"
+//            )
+//            imageCollectionMap["OBSERVATIONS"] = ObjectImagesCollection(
+//                    "Observations",
+//                    UtilityObservations.urls,
+//                    UtilityObservations.labels,
+//                    "SFC_OBS_IMG_IDX",
+//                    "OBS"
+//            )
+//            imageCollectionMap["GOESFD"] = ObjectImagesCollection(
+//                    "GOESFD",
+//                    UtilityGoesFullDisk.urls,
+//                    UtilityGoesFullDisk.labels,
+//                    "GOESFULLDISK_IMG_FAV_IDX",
+//                    "GOESFULLDISKIMG"
+//            )
+//        }
     }
 }

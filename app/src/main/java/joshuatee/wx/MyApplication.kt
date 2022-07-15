@@ -25,7 +25,6 @@ import android.app.Application
 import android.content.ContentResolver
 import android.content.Context
 import android.content.SharedPreferences
-import android.graphics.Color
 import androidx.preference.PreferenceManager
 import android.util.DisplayMetrics
 import android.util.TypedValue
@@ -41,9 +40,6 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityHomeScreen
-import joshuatee.wx.ui.ObjectImagesCollection
-import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.UtilityCities
 import joshuatee.wx.util.UtilityLog
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -51,7 +47,6 @@ import okhttp3.OkHttpClient
 //
 // Class that has methods that run at app start and store critical preference data structures
 //
-
 class MyApplication : Application() {
 
     override fun onCreate() {
@@ -67,48 +62,17 @@ class MyApplication : Application() {
         padding = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, res.getDimension(R.dimen.padding_dynamic_tv), dm).toInt()
         paddingSettings = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, res.getDimension(R.dimen.padding_dynamic_tv_settings), dm).toInt()
         paddingSmall = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, res.getDimension(R.dimen.padding_dynamic_tv_small), dm).toInt()
-        // FIXME needed? dup in UIpref
-        val normalTextSize = getInitialPreference("TEXTVIEW_FONT_SIZE", 16) // 14 16 21
-        textSizeSmall = UtilityUI.spToPx(normalTextSize - 2, this)
-        textSizeNormal = UtilityUI.spToPx(normalTextSize, this)
-        textSizeLarge = UtilityUI.spToPx(normalTextSize + 5, this)
         lLpadding = res.getDimension(R.dimen.padding_ll)
-        // Calculate ActionBar height
         val tv = TypedValue()
         if (theme.resolveAttribute(android.R.attr.actionBarSize, tv, true)) {
             actionBarHeight = TypedValue.complexToDimensionPixelSize(tv.data, res.displayMetrics)
         }
         initPreferences(this)
-        primaryColor = preferences.getInt("MYAPP_PRIMARY_COLOR", 0)
         Location.refreshLocationData(this)
-        System.setProperty("http.keepAlive", "false")
-        newline = System.getProperty("line.separator") ?: "\n"
-        spinnerLayout = if (UIPreferences.themeIsWhite) {
-            R.layout.spinner_row_white
-        } else {
-            R.layout.spinner_row_blue
-        }
-        //
-        // Most HTTP downloads will use the structures setup below
-        //
-        val okHttp3Interceptor = Interceptor { chain ->
-            val request = chain.request()
-            var response = chain.proceed(request)
-            var tryCount = 0
-            while (!response.isSuccessful && tryCount < 3) {
-                tryCount += 1
-                // https://github.com/square/okhttp/issues/4986
-                response.close()
-                response = chain.proceed(request)
-            }
-            response
-        }
-        httpClient = OkHttpClient.Builder()
-                .connectTimeout(15, TimeUnit.SECONDS)
-                .readTimeout(15, TimeUnit.SECONDS)
-                .addInterceptor(okHttp3Interceptor)
-                .build()
-        UtilityCities.initialize()
+//        System.setProperty("http.keepAlive", "false")
+//        newline = System.getProperty("line.separator") ?: "\n"
+        newline = System.lineSeparator()
+        okhttpInit()
         if (NotificationPreferences.notifTts) {
             UtilityTts.initTts(applicationContext)
             UtilityLog.d("wx", "DEBUG: TTS init for notif" )
@@ -116,71 +80,36 @@ class MyApplication : Application() {
         if (!loadedBuffers) {
             initBuffers(this)
         }
-        imageCollectionMap = ObjectImagesCollection.initialize()
         PolygonType.refresh()
     }
 
     companion object {
-        //
-        // Helper variables referenced in numerous other classes
-        //
-        var uiAnimIconFrames = "rid"
-        const val WIDGET_FILE_BAK = "BAK"
         val HM_CLASS = mutableMapOf<String, Class<*>>()
         val HM_CLASS_ARGS = mutableMapOf<String, Array<String>>()
         val HM_CLASS_ID = mutableMapOf<String, String>()
-        var imageCollectionMap = mutableMapOf<String, ObjectImagesCollection>()
-        init {
-            UtilityHomeScreen.setupMap()
-        }
-        var primaryColor = 0
-        var deviceScale = 0f
         var httpClient: OkHttpClient? = null
         lateinit var preferences: SharedPreferences
         private lateinit var preferencesTelecine: SharedPreferences
         lateinit var editor: SharedPreferences.Editor
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context
-
-
-        var textSizeSmall = 0.0f
-        var textSizeNormal = 0.0f
-        var textSizeLarge = 0.0f
+        var deviceScale = 0.0f
         var cardCorners = 0.0f
+        var padding = 0
+        var paddingSettings = 0
+        var paddingSmall = 0
         var lLpadding = 0.0f
+        var actionBarHeight = 0
         var telecineVideoSizePercentage = 0
         var telecineSwitchShowCountdown = false
         var telecineSwitchRecordingNotification = false
         const val telecineSwitchShowTouches = false
-
-        var radarUseJni = false
         var contentResolverLocal: ContentResolver? = null
-        var blackBg = false
-
-        var drawToolColor = 0
-
-        var widgetCCShow7Day = false
-
-        var wxoglSize = 0
-        var wxoglSizeDefault = 13
-        var wxoglRememberLocation = false
-        var wxoglRadarAutoRefresh = false
-
-
-
-        var playlistStr = ""
         var newline = ""
         var space: Pattern = Pattern.compile(" ")
         var colon: Pattern = Pattern.compile(":")
         var slash: Pattern = Pattern.compile("/")
         var comma: Pattern = Pattern.compile(",")
-        var spinnerLayout = R.layout.spinner_row_blue
-        var actionBarHeight = 0
-        var wxoglZoom = 0.0f
-        var wxoglRid = ""
-        var wxoglProd = ""
-        var wxoglX = 0.0f
-        var wxoglY = 0.0f
         val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
         val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
         val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
@@ -195,20 +124,12 @@ class MyApplication : Application() {
         val mcdNoList = DataStorage("MCD_NO_LIST")
         val mpdLatLon = DataStorage("MPD_LATLON")
         val mpdNoList = DataStorage("MPD_NO_LIST")
-        var wfoTextFav = ""
-        var wpcTextFav = ""
-        var spotterFav = ""
-
-        var padding = 0
-        var paddingSettings = 0
-        var paddingSmall = 0
-        var radarLocationUpdateInterval = 10
-
         val locations = mutableListOf<Location>()
 
         fun initPreferences(context: Context) {
             RadarPreferences.initRadarPreferences()
             UIPreferences.initPreferences(context)
+            UtilityHomeScreen.setupMap()
             RadarPreferences.radarGeometrySetColors()
             NotificationPreferences.initPreferences()
             listOf(94, 99, 134, 135, 159, 161, 163, 165, 172).forEach {
@@ -218,38 +139,9 @@ class MyApplication : Application() {
             telecineVideoSizePercentage = preferencesTelecine.getInt("video-size", 100)
             telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
             telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
-            radarUseJni = getInitialPreference("RADAR_USE_JNI", "false")
-
-
-
-            uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
-            blackBg = getInitialPreference("NWS_RADAR_BG_BLACK", "")
-
-
-            drawToolColor = getInitialPreference("DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
-
-            widgetCCShow7Day = getInitialPreference("WIDGET_CC_DONOTSHOW_7_DAY", "true")
-
-            if (UtilityUI.isTablet()) {
-                wxoglSizeDefault = 8
-            }
-            wxoglSize = getInitialPreference("WXOGL_SIZE", wxoglSizeDefault)
-            wxoglRememberLocation = getInitialPreference("WXOGL_REMEMBER_LOCATION", "false")
-            wxoglRadarAutoRefresh = getInitialPreference("RADAR_AUTOREFRESH", "false")
-
-
-            spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")
-
-
-            playlistStr = getInitialPreferenceString("PLAYLIST", "")
             WXGLNexrad.colorPaletteProducts.forEach {
                 ObjectColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
             }
-            wxoglZoom = preferences.getFloat("WXOGL_ZOOM", wxoglSize.toFloat() / 10.0f)
-            wxoglRid = getInitialPreferenceString("WXOGL_RID", "")
-            wxoglProd = getInitialPreferenceString("WXOGL_PROD", "N0Q")
-            wxoglX = getInitialPreference("WXOGL_X", 0.0f)
-            wxoglY = getInitialPreference("WXOGL_Y", 0.0f)
             Location.currentLocationStr = getInitialPreferenceString("CURRENT_LOC_FRAGMENT", "1")
             severeDashboardTor.update(context)
             severeDashboardTst.update(context)
@@ -265,19 +157,7 @@ class MyApplication : Application() {
             mcdNoList.update(context)
             mpdLatLon.update(context)
             mpdNoList.update(context)
-            wfoTextFav = getInitialPreferenceString("WFO_TEXT_FAV", "AFD")
-            wpcTextFav = getInitialPreferenceString("WPC_TEXT_FAV", "pmdspd")
-
-
         }
-
-        // source for county and state lines
-        // http://www2.census.gov/geo/tiger/GENZ2010/
-        // gz_2010_us_040_00_20m.kml
-        //
-        // cb_2014_us_county_20m.kml
-        // https://www.census.gov/geo/maps-data/data/kml/kml_counties.html
-        // ./android-sdk-linux/platform-tools/adb pull /data/data/joshuatee.wx/files/statev3.bin
 
         var loadedBuffers = false
         fun initBuffers(context: Context) {
@@ -294,12 +174,25 @@ class MyApplication : Application() {
             }
         }
 
-        private fun getInitialPreference(pref: String, initValue: Int) = preferences.getInt(pref, initValue)
-
-        private fun getInitialPreference(pref: String, initValue: Float) = preferences.getFloat(pref, initValue)
-
-        private fun getInitialPreference(pref: String, initValue: String) = (preferences.getString(pref, initValue) ?: initValue).startsWith("t")
+        private fun okhttpInit() {
+            val okHttp3Interceptor = Interceptor { chain ->
+                val request = chain.request()
+                var response = chain.proceed(request)
+                var tryCount = 0
+                while (!response.isSuccessful && tryCount < 3) {
+                    tryCount += 1
+                    response.close()
+                    response = chain.proceed(request)
+                }
+                response
+            }
+            httpClient = OkHttpClient.Builder()
+                    .connectTimeout(15, TimeUnit.SECONDS)
+                    .readTimeout(15, TimeUnit.SECONDS)
+                    .addInterceptor(okHttp3Interceptor)
+                    .build()
+        }
 
         private fun getInitialPreferenceString(pref: String, initValue: String) = preferences.getString(pref, initValue) ?: initValue
-    } // end companion object
+    }
 }

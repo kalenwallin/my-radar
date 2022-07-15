@@ -50,7 +50,7 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
     init {
         val textView = TextView(context)
         ObjectCardText.textViewSetup(textView)
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeNormal)
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         textView.setTextColor(UIPreferences.backgroundColor)
         textView.setPadding(MyApplication.paddingSettings)
         textView.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)

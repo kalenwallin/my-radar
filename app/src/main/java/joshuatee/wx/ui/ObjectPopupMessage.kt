@@ -26,7 +26,7 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
-import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 
 class ObjectPopupMessage(view: View, message: String) {
 
@@ -39,7 +39,7 @@ class ObjectPopupMessage(view: View, message: String) {
         val fgColor = Color.WHITE
         val bgColor = Color.BLACK
         textView.setTextColor(fgColor)
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeNormal)
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         viewSnack.setBackgroundColor(bgColor)
         snack.show()
     }

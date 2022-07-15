@@ -25,7 +25,7 @@ import android.content.Context
 import joshuatee.wx.GlobalArrays
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
 
 object WXGLNexrad {
@@ -196,11 +196,11 @@ object WXGLNexrad {
         Utility.writePref(context, prefPrefix + "_ZOOM", wxglRender.zoom)
         Utility.writePref(context, prefPrefix + "_X", wxglRender.x)
         Utility.writePref(context, prefPrefix + "_Y", wxglRender.y)
-        MyApplication.wxoglRid = wxglRender.rid
-        MyApplication.wxoglProd = wxglRender.product
-        MyApplication.wxoglZoom = wxglRender.zoom
-        MyApplication.wxoglX = wxglRender.x
-        MyApplication.wxoglY = wxglRender.y
+        RadarPreferences.wxoglRid = wxglRender.rid
+        RadarPreferences.wxoglProd = wxglRender.product
+        RadarPreferences.wxoglZoom = wxglRender.zoom
+        RadarPreferences.wxoglX = wxglRender.x
+        RadarPreferences.wxoglY = wxglRender.y
     }
 
     fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {

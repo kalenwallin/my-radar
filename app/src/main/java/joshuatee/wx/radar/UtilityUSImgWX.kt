@@ -33,14 +33,11 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.LayerDrawable
 import joshuatee.wx.Extensions.getInputStream
-
-import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.util.UtilityCanvasMain
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityLog
-
 import joshuatee.wx.R
 import joshuatee.wx.settings.RadarPreferences
 
@@ -154,7 +151,7 @@ object UtilityUSImgWX {
         val hwLineWidth = 1
         val animDrawable = AnimationDrawable()
         val bitmapCanvas = Bitmap.createBitmap(1000, 1000, Config.ARGB_8888)
-        val cd = if (MyApplication.blackBg) {
+        val cd = if (RadarPreferences.blackBg) {
             ColorDrawable(Color.BLACK)
         } else {
             ColorDrawable(Color.WHITE)
@@ -183,7 +180,7 @@ object UtilityUSImgWX {
         val fileName = "nids_dvn_" + product + "_archive"
         UtilityIO.saveRawToInternalStorage(context, WXGLNexrad.productCodeStringToResourceFile[product] ?: R.raw.dvn94, fileName)
         val layers = mutableListOf<Drawable>()
-        val colorDrawable = if (MyApplication.blackBg) {
+        val colorDrawable = if (RadarPreferences.blackBg) {
             ColorDrawable(Color.BLACK)
         } else {
             ColorDrawable(Color.WHITE)

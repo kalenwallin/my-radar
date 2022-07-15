@@ -33,7 +33,6 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.app.ActivityCompat
 import java.util.Locale
 import joshuatee.wx.GlobalArrays
-import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.ObjectIntent
@@ -74,7 +73,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             if (!ridFav.contains(product)) {
                 ridFav = "$ridFav:$product"
                 Utility.writePref(this, prefToken, ridFav)
-                MyApplication.playlistStr = ridFav
+                UIPreferences.playlistStr = ridFav
                 playListItems.add(getLongString(product))
                 getContent()
                 dialog.dismiss()
@@ -92,7 +91,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 ridFav = "$ridFav:$product"
                 Utility.writePref(this, prefToken, ridFav)
                 playListItems.add(getLongString(product))
-                MyApplication.playlistStr = ridFav
+                UIPreferences.playlistStr = ridFav
                 getContent()
                 dialog.dismiss()
             } else {
@@ -124,13 +123,13 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun updateList() {
-        MyApplication.playlistStr = ridFav
+        UIPreferences.playlistStr = ridFav
         val tempList = ridFav.split(":")
         playListItems = (1 until tempList.size).map { getLongString(tempList[it]) }.toMutableList()
     }
 
     private fun updateListNoInit() {
-        MyApplication.playlistStr = ridFav
+        UIPreferences.playlistStr = ridFav
         val tempList = ridFav.split(":")
         (1 until tempList.size).forEach {
             playListItems[it - 1] = getLongString(tempList[it])
@@ -215,16 +214,16 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         Utility.writePref(this, prefToken, ridFav)
         Utility.removePref(this, "PLAYLIST_" + playListItems[position].split(";").dropLastWhile { it.isEmpty() }[0])
         ca.deleteItem(position)
-        MyApplication.playlistStr = ridFav
+        UIPreferences.playlistStr = ridFav
     }
 
     private fun moveDownItem(position: Int) {
-        MyApplication.playlistStr = UtilityUI.moveDown(this, prefToken, playListItems, position)
+        UIPreferences.playlistStr = UtilityUI.moveDown(this, prefToken, playListItems, position)
         ca.notifyDataSetChanged()
     }
 
     private fun moveUpItem(position: Int) {
-        MyApplication.playlistStr = UtilityUI.moveUp(this, prefToken, playListItems, position)
+        UIPreferences.playlistStr = UtilityUI.moveUp(this, prefToken, playListItems, position)
         ca.notifyDataSetChanged()
     }
 

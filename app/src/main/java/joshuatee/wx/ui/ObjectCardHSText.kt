@@ -26,7 +26,6 @@ import android.graphics.Typeface
 import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
-import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.util.Utility
@@ -78,7 +77,7 @@ class ObjectCardHSText(context: Context, val product: String) {
         }
     }
 
-    fun refreshTextSize() = textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, MyApplication.textSizeSmall)
+    fun refreshTextSize() = textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
 
     private fun setTextLong(text: String) { textLong = text }
 

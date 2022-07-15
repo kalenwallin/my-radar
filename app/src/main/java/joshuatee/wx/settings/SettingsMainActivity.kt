@@ -24,10 +24,10 @@ package joshuatee.wx.settings
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.widget.LinearLayout
-
 import joshuatee.wx.R
 import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.BaseActivity
@@ -45,7 +45,7 @@ class SettingsMainActivity : BaseActivity() {
         linearLayout = findViewById(R.id.linearLayout)
         UtilityTheme.setPrimaryColor(this)
         val version = Utility.getVersion(this)
-        val textSize = MyApplication.textSizeLarge
+        val textSize = UIPreferences.textSizeLarge
         val padding = MyApplication.paddingSettings
         toolbar.subtitle = "$version, tap on text for additional help."
         val cardAbout = ObjectCardText(this, "About wX", textSize, padding)

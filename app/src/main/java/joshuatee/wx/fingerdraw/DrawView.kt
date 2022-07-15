@@ -72,7 +72,7 @@ class DrawView : View {
         isFocusable = true
         isFocusableInTouchMode = true
         this.setOnTouchListener(drawListener)
-        paint.color = MyApplication.drawToolColor
+        paint.color = RadarPreferences.drawToolColor
         paint.isAntiAlias = true
         paint.strokeWidth = RadarPreferences.drawToolSize.toFloat()
     }

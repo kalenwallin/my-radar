@@ -74,7 +74,7 @@ class SettingsUIActivity : BaseActivity() {
         tilesPerRowStart = UIPreferences.tilesPerRow
         navDrawerMainScreen = UIPreferences.navDrawerMainScreen
         navDrawerMainScreenOnRight = UIPreferences.navDrawerMainScreenOnRight
-        val textSize = MyApplication.textSizeLarge
+        val textSize = UIPreferences.textSizeLarge
         val padding = MyApplication.paddingSettings
         if (UIPreferences.navDrawerMainScreen) {
             val cardNavDrawer = ObjectCardText(this, "Navigation Drawer Configuration", textSize, SettingsNavDrawerActivity::class.java, padding)
