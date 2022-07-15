@@ -31,7 +31,8 @@
 [[_TOC_]]
 
 ## 55610 2022_07_14
-*
+* [ADD] Switch to ViewPager2 and use FragmentStateAdapter
+* [REF] continue moving content out of MyApp and into GlobalVariables and RadarPreferences
 
 ## 55609 2022_07_14
 * [REF] continue moving content out of MyApp and into GlobalVariables and RadarPreferences
