@@ -265,6 +265,7 @@ class MyApplication : Application() {
         var paddingSmall = 0
         var radarLocationUpdateInterval = 10
 
+        val locations = mutableListOf<Location>()
 
         fun initPreferences(context: Context) {
             RadarPreferences.initRadarPreferences()
@@ -387,8 +388,6 @@ class MyApplication : Application() {
 
         }
 
-        val locations = mutableListOf<Location>()
-
         // source for county and state lines
         // http://www2.census.gov/geo/tiger/GENZ2010/
         // gz_2010_us_040_00_20m.kml
@@ -404,7 +403,6 @@ class MyApplication : Application() {
             initRadarGeometryAll(context)
             GeographyType.refresh()
         }
-
 
         private fun initRadarGeometryAll(context: Context) {
             RadarPreferences.initGenericRadarWarnings(context)
