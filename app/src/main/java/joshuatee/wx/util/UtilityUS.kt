@@ -32,6 +32,7 @@ import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.*
 import joshuatee.wx.settings.Location
+import joshuatee.wx.settings.NotificationPreferences
 import java.util.regex.Matcher
 import kotlin.collections.ArrayList
 
@@ -79,9 +80,9 @@ object UtilityUS {
                     val noSummary = title + ": " + ca.area + " " + ca.summary
                     val objectPendingIntents = ObjectPendingIntents(context, USAlertsDetailActivity::class.java, USAlertsDetailActivity.URL, arrayOf(url, ""), arrayOf(url, "sound"))
                     val tornadoWarningPresent = title.contains(tornadoWarningString)
-                    if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, url))) {
+                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, url))) {
                         val sound = MyApplication.locations[currentLoc].sound && !inBlackout || MyApplication.locations[currentLoc].sound
-                                && tornadoWarningPresent && MyApplication.alertBlackoutTornado
+                                && tornadoWarningPresent && NotificationPreferences.alertBlackoutTornado
                         val objectNotification = ObjectNotification(
                                 context,
                                 sound,
@@ -99,7 +100,7 @@ object UtilityUS {
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
                         objectNotification.sendNotification(context, url, 1, notification)
                     }
-                    notificationUrls += url + MyApplication.notificationStrSep
+                    notificationUrls += url + NotificationPreferences.notificationStrSep
                 }
             }
             i += 1

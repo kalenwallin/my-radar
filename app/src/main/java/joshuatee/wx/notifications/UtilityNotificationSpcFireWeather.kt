@@ -34,6 +34,7 @@ import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.LatLon
+import joshuatee.wx.settings.NotificationPreferences
 
 internal object UtilityNotificationSpcFireWeather {
 
@@ -52,7 +53,7 @@ internal object UtilityNotificationSpcFireWeather {
         val noBody = detailRaw
         val objectPendingIntents = ObjectPendingIntents(context, SpcFireOutlookSummaryActivity::class.java)
         val cancelString = "spcfwloc$day$locNum$threatLevel$validTime"
-        if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
+        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
             val sound = MyApplication.locations[locNumInt].sound && !inBlackout
             val objectNotification = ObjectNotification(
                     context,
@@ -71,7 +72,7 @@ internal object UtilityNotificationSpcFireWeather {
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
             objectNotification.sendNotification(context, cancelString, 1, notification)
         }
-        return cancelString + MyApplication.notificationStrSep
+        return cancelString + NotificationPreferences.notificationStrSep
     }
 
     fun sendSpcFireWeatherD12LocationNotifications(context: Context): String {

@@ -24,13 +24,12 @@ package joshuatee.wx.notifications
 import android.content.Context
 import android.graphics.Color
 import androidx.core.app.NotificationCompat
-
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.ObjectNhcStormDetails
 import joshuatee.wx.nhc.UtilityNhc
+import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 
@@ -53,7 +52,7 @@ object UtilityNotificationNhc {
             storms.forEach {
                 if (it.id.startsWith("ep")) {
                     if (!muteStr.contains(it.id)) {
-                        notifUrls += sendNotification(context, MyApplication.alertNotificationSoundNhcAtl, it)
+                        notifUrls += sendNotification(context, NotificationPreferences.alertNotificationSoundNhcAtl, it)
                     } else {
                         UtilityLog.d("wx", "blocking " + it.id)
                     }
@@ -65,7 +64,7 @@ object UtilityNotificationNhc {
             storms.forEach {
                 if (it.id.startsWith("al")) {
                     if (!muteStr.contains(it.id)) {
-                        notifUrls += sendNotification(context, MyApplication.alertNotificationSoundNhcAtl, it)
+                        notifUrls += sendNotification(context, NotificationPreferences.alertNotificationSoundNhcAtl, it)
                     } else {
                         UtilityLog.d("wx", "blocking " + it.id)
                     }
@@ -90,7 +89,7 @@ object UtilityNotificationNhc {
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val objPI = ObjectPendingIntents(context, NhcStormActivity::class.java, NhcStormActivity.URL, stormData)
         val cancelString = stormData.id + stormData.dateTime
-        if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
+        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
             val sound = soundPref && !inBlackout
             val objectNotification = ObjectNotification(
                     context,
@@ -109,6 +108,6 @@ object UtilityNotificationNhc {
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
             objectNotification.sendNotification(context, cancelString, 1, notification)
         }
-        return cancelString + MyApplication.notificationStrSep
+        return cancelString + NotificationPreferences.notificationStrSep
     }
 }

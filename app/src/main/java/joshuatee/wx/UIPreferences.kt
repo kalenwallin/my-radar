@@ -57,6 +57,8 @@ object UIPreferences {
     var mainScreenRadarFab = true
     var locfragDontShowIcons = false
     var nwsIconSizeDefault = 20
+    var nwsIconSize = 0
+
     var normalTextSizeDefault = 16
     var normalTextSize = 16
     var navDrawerMainScreen = false
@@ -92,7 +94,12 @@ object UIPreferences {
     var checktor = false
     var vrButton = false
 
+    var homescreenFav = ""
+    var locDisplayImg = false
+
+
     const val animationIntervalDefault = 8
+    const val HOMESCREEN_FAV_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
 
     fun initPreferences(context: Context) {
         useNwsApi = Utility.readPref(context, "USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
@@ -171,9 +178,20 @@ object UIPreferences {
         checkwpc = getInitialPreference("CHECKWPC", "false")
         checktor = getInitialPreference("CHECKTOR", "false")
         vrButton = getInitialPreference("VR_BUTTON", "false")
+
+        if (UtilityUI.isTablet()) {
+            nwsIconSizeDefault = 6
+        }
+        nwsIconSize = MyApplication.preferences.getInt("NWS_ICON_SIZE_PREF", nwsIconSizeDefault)
+
+        homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", HOMESCREEN_FAV_DEFAULT)
+        locDisplayImg = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
     }
 
     private fun getInitialPreference(pref: String, initValue: Int) = MyApplication.preferences.getInt(pref, initValue)
 
     private fun getInitialPreference(pref: String, initValue: String) = (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
+
+    private fun getInitialPreferenceString(pref: String, initValue: String) = MyApplication.preferences.getString(pref, initValue) ?: initValue
+
 }

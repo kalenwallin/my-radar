@@ -24,6 +24,7 @@ package joshuatee.wx.fragments
 import android.content.Context
 import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.WXGLRender
 import joshuatee.wx.settings.Location
@@ -154,7 +155,7 @@ object UtilityLocationFragment {
         }
     }
 
-    fun setNwsIconSize() = (MyApplication.dm.widthPixels * (MyApplication.nwsIconSize / 100.0f)).toInt()
+    fun setNwsIconSize() = (MyApplication.dm.widthPixels * (UIPreferences.nwsIconSize / 100.0f)).toInt()
 
     fun extractWindDirection(chunk: String): String {
         val windDir1 = chunk.parseLastMatch(sevenDayWinddir1)

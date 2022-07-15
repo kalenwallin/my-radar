@@ -27,7 +27,7 @@ import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.R
 import joshuatee.wx.GlobalArrays
-import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
@@ -54,7 +54,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_homescreen, R.menu.settings_homescreen, true)
         toolbarBottom.setOnMenuItemClickListener(this)
-        favoriteString = MyApplication.homescreenFav
+        favoriteString = UIPreferences.homescreenFav
         homeScreenFavOrig = favoriteString
         toolbar.subtitle = "Tap item to delete or move."
         UtilityToolbar.fullScreenMode(toolbar, false)
@@ -132,14 +132,14 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             R.id.action_web -> dialogueWeb.show()
             R.id.action_help -> ObjectDialogue(this, resources.getString(R.string.homescreen_help_label))
             R.id.action_reset -> {
-                MyApplication.homescreenFav = MyApplication.HOMESCREEN_FAV_DEFAULT
-                favoriteString = MyApplication.homescreenFav
+                UIPreferences.homescreenFav = UIPreferences.HOMESCREEN_FAV_DEFAULT
+                favoriteString = UIPreferences.homescreenFav
                 updateList(true)
                 recyclerView.refreshList(labels)
             }
             R.id.action_reset_ca -> {
-                MyApplication.homescreenFav = homeScreenCanadaDefault
-                favoriteString = MyApplication.homescreenFav
+                UIPreferences.homescreenFav = homeScreenCanadaDefault
+                favoriteString = UIPreferences.homescreenFav
                 updateList(true)
                 recyclerView.refreshList(labels)
             }
@@ -149,7 +149,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun moveUp(position: Int) {
-        favoriteString = MyApplication.homescreenFav
+        favoriteString = UIPreferences.homescreenFav
         favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
         if (position != 0) {
             val tmp = favoriteList[position - 1]
@@ -166,7 +166,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun moveDown(position: Int) {
-        favoriteString = MyApplication.homescreenFav
+        favoriteString = UIPreferences.homescreenFav
         favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
         if (position != favoriteList.lastIndex) {
             val tmp = favoriteList[position + 1]
@@ -184,7 +184,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     private fun saveHomescreenList() {
         Utility.writePref(this, prefToken, favoriteString)
-        MyApplication.homescreenFav = favoriteString
+        UIPreferences.homescreenFav = favoriteString
     }
 
     private fun findPositionTEXT(key: String) = (UtilityWpcText.labels.indices)
@@ -253,7 +253,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     private fun deleteItem(position: Int) {
         if (position < favoriteList.size) {
-            favoriteString = MyApplication.homescreenFav
+            favoriteString = UIPreferences.homescreenFav
             favoriteString += ":"
             favoriteString = favoriteString.replace(favoriteList[position] + ":", "")
             favoriteString = favoriteString.replace(":$".toRegex(), "")
@@ -273,12 +273,12 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                 "OGL-" + textProduct.uppercase(Locale.US)
             }
         }
-        favoriteString = MyApplication.homescreenFav
+        favoriteString = UIPreferences.homescreenFav
         val homeScreenList = favoriteString.split(":")
         if (!homeScreenList.contains(textProduct)) {
             favoriteString = "$favoriteString:$textProduct"
             Utility.writePref(this, prefToken, favoriteString)
-            MyApplication.homescreenFav = favoriteString
+            UIPreferences.homescreenFav = favoriteString
             labels.add(textProduct)
             updateList()
             recyclerView.notifyDataSetChanged()

@@ -27,19 +27,18 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Color
 import androidx.preference.PreferenceManager
-import android.provider.Settings
 import android.util.DisplayMetrics
 import android.util.TypedValue
 import java.util.concurrent.TimeUnit
 import java.util.regex.Pattern
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.Location
+import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.ObjectImagesCollection
@@ -110,7 +109,7 @@ class MyApplication : Application() {
                 .addInterceptor(okHttp3Interceptor)
                 .build()
         UtilityCities.initialize()
-        if (notifTts) {
+        if (NotificationPreferences.notifTts) {
             UtilityTts.initTts(applicationContext)
             UtilityLog.d("wx", "DEBUG: TTS init for notif" )
         }
@@ -143,8 +142,7 @@ class MyApplication : Application() {
         lateinit var editor: SharedPreferences.Editor
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context
-        var mediaNotifTtsTitle = ""
-        const val notificationStrSep = ","
+
 
         var textSizeSmall = 0.0f
         var textSizeNormal = 0.0f
@@ -160,8 +158,6 @@ class MyApplication : Application() {
         var contentResolverLocal: ContentResolver? = null
         var blackBg = false
 
-        var locDisplayImg = false
-        var alertOnlyOnce = false
         var drawToolColor = 0
 
         var widgetCCShow7Day = false
@@ -178,34 +174,8 @@ class MyApplication : Application() {
         var caRidFav = ""
         var nwsTextFav = ""
 
-        var notifSoundUri = ""
-        var homescreenFav = ""
-        const val HOMESCREEN_FAV_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
-        var alertNotificationSoundTornadoCurrent = false
-        var alertNotificationSoundSpcmcd = false
-        var alertNotificationSoundWpcmpd = false
-        var alertNotificationSoundNhcAtl = false
-        var alertNotificationSoundSpcwat = false
-        var alertNotificationSoundSpcswo = false
-        var alertNotificationSoundTextProd = false
-        var notifSoundRepeat = false
-        var notifTts = false
-        var alertBlackoutAmCurrent = 0
-        var alertBlackoutPmCurrent = 0
-        var alertTornadoNotification = false
-        var alertSpcMcdNotification = false
-        var alertSpcWatchNotification = false
-        var alertSpcSwoNotification = false
-        var alertSpcSwoSlightNotification = false
-        var alertWpcMpdNotification = false
-        var alertBlackoutTornado = false
-        var alertNhcEpacNotification = false
-        var alertNhcAtlNotification = false
-        var alertAutocancel = false
-        var alertBlackout = false
-        const val DEGREE_SYMBOL = "\u00B0"
+
         var playlistStr = ""
-        var notifTextProdStr = ""
         var newline = ""
         var space: Pattern = Pattern.compile(" ")
         var colon: Pattern = Pattern.compile(":")
@@ -236,7 +206,6 @@ class MyApplication : Application() {
         var wpcTextFav = ""
         var spotterFav = ""
 
-        var nwsIconSize = 0
         var padding = 0
         var paddingSettings = 0
         var paddingSmall = 0
@@ -248,6 +217,7 @@ class MyApplication : Application() {
             RadarPreferences.initRadarPreferences()
             UIPreferences.initPreferences(context)
             RadarPreferences.radarGeometrySetColors()
+            NotificationPreferences.initPreferences()
             listOf(94, 99, 134, 135, 159, 161, 163, 165, 172).forEach {
                 ObjectColorPalette.radarColorPalette[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
             }
@@ -258,14 +228,10 @@ class MyApplication : Application() {
             radarUseJni = getInitialPreference("RADAR_USE_JNI", "false")
 
 
-            if (UtilityUI.isTablet()) {
-                UIPreferences.nwsIconSizeDefault = 6
-            }
-            nwsIconSize = preferences.getInt("NWS_ICON_SIZE_PREF", UIPreferences.nwsIconSizeDefault)
+
             uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
             blackBg = getInitialPreference("NWS_RADAR_BG_BLACK", "")
 
-            alertOnlyOnce = getInitialPreference("ALERT_ONLYONCE", "false")
 
             drawToolColor = getInitialPreference("DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
 
@@ -284,37 +250,11 @@ class MyApplication : Application() {
             spcMesoFav = getInitialPreferenceString("SPCMESO_FAV", prefSeparator)
             caRidFav = getInitialPreferenceString("RID_CA_FAV", prefSeparator)
             nwsTextFav = getInitialPreferenceString("NWS_TEXT_FAV", prefSeparator)
-            notifSoundUri = getInitialPreferenceString("NOTIF_SOUND_URI", "")
-            if (notifSoundUri == "") {
-                notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
-            }
+
             spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")
-            homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", HOMESCREEN_FAV_DEFAULT)
-            locDisplayImg = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
-            alertNotificationSoundTornadoCurrent = getInitialPreference("ALERT_NOTIFICATION_SOUND_TORNADO", "false")
-            alertNotificationSoundSpcmcd = getInitialPreference("ALERT_NOTIFICATION_SOUND_SPCMCD", "false")
-            alertNotificationSoundWpcmpd = getInitialPreference("ALERT_NOTIFICATION_SOUND_WPCMPD", "false")
-            alertNotificationSoundNhcAtl = getInitialPreference("ALERT_NOTIFICATION_SOUND_NHC_ATL", "false")
-            alertNotificationSoundSpcwat = getInitialPreference("ALERT_NOTIFICATION_SOUND_SPCWAT", "false")
-            alertNotificationSoundSpcswo = getInitialPreference("ALERT_NOTIFICATION_SOUND_SPCSWO", "false")
-            alertNotificationSoundTextProd = getInitialPreference("ALERT_NOTIFICATION_SOUND_TEXT_PROD", "false")
-            notifSoundRepeat = getInitialPreference("NOTIF_SOUND_REPEAT", "false")
-            notifTts = getInitialPreference("NOTIF_TTS", "false")
-            alertBlackoutAmCurrent = getInitialPreference("ALERT_BLACKOUT_AM", -1)
-            alertBlackoutPmCurrent = getInitialPreference("ALERT_BLACKOUT_PM", -1)
-            alertTornadoNotification = getInitialPreference("ALERT_TORNADO_NOTIFICATION", "false")
-            alertSpcMcdNotification = getInitialPreference("ALERT_SPCMCD_NOTIFICATION", "false")
-            alertSpcWatchNotification = getInitialPreference("ALERT_SPCWAT_NOTIFICATION", "false")
-            alertSpcSwoNotification = getInitialPreference("ALERT_SPCSWO_NOTIFICATION", "false")
-            alertSpcSwoSlightNotification = getInitialPreference("ALERT_SPCSWO_SLIGHT_NOTIFICATION", "false")
-            alertWpcMpdNotification = getInitialPreference("ALERT_WPCMPD_NOTIFICATION", "false")
-            alertBlackoutTornado = getInitialPreference("ALERT_BLACKOUT_TORNADO", "false")
-            alertNhcEpacNotification = getInitialPreference("ALERT_NHC_EPAC_NOTIFICATION", "false")
-            alertNhcAtlNotification = getInitialPreference("ALERT_NHC_ATL_NOTIFICATION", "false")
-            alertAutocancel = getInitialPreference("ALERT_AUTOCANCEL", "false")
-            alertBlackout = getInitialPreference("ALERT_BLACKOUT", "false")
+
+
             playlistStr = getInitialPreferenceString("PLAYLIST", "")
-            notifTextProdStr = getInitialPreferenceString(UtilityNotificationTextProduct.PREF_TOKEN, "")
             WXGLNexrad.colorPaletteProducts.forEach {
                 ObjectColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
             }

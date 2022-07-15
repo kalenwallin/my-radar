@@ -23,6 +23,7 @@ package joshuatee.wx.notifications
 
 import android.content.Context
 import joshuatee.wx.MyApplication
+import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityTime
 
@@ -31,8 +32,8 @@ object UtilityNotificationUtils {
     fun checkBlackOut(): Boolean {
         val hourCurrent = UtilityTime.currentHourIn24
         var inBlackout = false
-        if (MyApplication.alertBlackout) {
-            if (hourCurrent < MyApplication.alertBlackoutAmCurrent || hourCurrent >= MyApplication.alertBlackoutPmCurrent) {
+        if (NotificationPreferences.alertBlackout) {
+            if (hourCurrent < NotificationPreferences.alertBlackoutAmCurrent || hourCurrent >= NotificationPreferences.alertBlackoutPmCurrent) {
                 inBlackout = true
             }
         }

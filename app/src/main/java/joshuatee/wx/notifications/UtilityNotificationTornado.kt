@@ -27,10 +27,10 @@ import androidx.core.app.NotificationCompat
 import joshuatee.wx.R
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.UtilityTime
 
 // FIXME share more code with severe dashboard or radar
@@ -80,8 +80,8 @@ internal object UtilityNotificationTornado {
                             arrayOf(url, ""),
                             arrayOf(url, "sound")
                     )
-                    if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, url))) {
-                        val sound = MyApplication.alertNotificationSoundTornadoCurrent && !inBlackout
+                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, url))) {
+                        val sound = NotificationPreferences.alertNotificationSoundTornadoCurrent && !inBlackout
                         val objectNotification = ObjectNotification(
                                 context,
                                 sound,
@@ -99,7 +99,7 @@ internal object UtilityNotificationTornado {
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
                         objectNotification.sendNotification(context, url, 1, notification)
                     }
-                    notifUrls += url + MyApplication.notificationStrSep
+                    notifUrls += url + NotificationPreferences.notificationStrSep
                 }
             } // end size check of URL list
             i += 1

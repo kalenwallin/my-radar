@@ -209,7 +209,7 @@ class LocationFragment : Fragment() {
                     inflater.inflate(R.layout.fragment_location_white, container, false)
                 else
                     inflater.inflate(R.layout.fragment_location, container, false)
-        homescreenFavLocal = MyApplication.homescreenFav
+        homescreenFavLocal = UIPreferences.homescreenFav
         if (homescreenFavLocal.contains("TXT-CC") || homescreenFavLocal.contains("TXT-HAZ") || homescreenFavLocal.contains("TXT-7DAY")) {
             needForecastData = true
         }
@@ -239,7 +239,7 @@ class LocationFragment : Fragment() {
         }
         addDynamicCards()
         getContent()
-        if (MyApplication.locDisplayImg) {
+        if (UIPreferences.locDisplayImg) {
             wxglSurfaceViews.indices.forEach {
                 glviewInitialized = UtilityRadarUI.initGlviewFragment(wxglSurfaceViews[it], it, wxglRenders, wxglSurfaceViews, wxglTextObjects, changeListener)
             }
@@ -259,7 +259,7 @@ class LocationFragment : Fragment() {
             if (oglrIdx != -1) {
                 radarLocationChangedAl[oglrIdx] = false
             }
-            if (MyApplication.locDisplayImg && oglrIdx != -1) {
+            if (UIPreferences.locDisplayImg && oglrIdx != -1) {
                 wxglSurfaceViews[oglrIdx].scaleFactor = MyApplication.wxoglSize.toFloat() / 10.0f
                 wxglRenders[oglrIdx].setViewInitial(MyApplication.wxoglSize.toFloat() / 10.0f, 0.0f, 0.0f)
             }
@@ -283,7 +283,7 @@ class LocationFragment : Fragment() {
         homeScreenWebViews.indices.forEach { _ -> getWebProduct() }
         x = Location.x
         y = Location.y
-        if (MyApplication.locDisplayImg) {
+        if (UIPreferences.locDisplayImg) {
             getAllRadars()
         }
         val currentTime = UtilityTime.currentTimeMillis()
@@ -308,7 +308,7 @@ class LocationFragment : Fragment() {
         val refreshIntervalSec = (UIPreferences.refreshLocMin * 60).toLong()
         val xOld = x
         val yOld = y
-        if (MyApplication.locDisplayImg) {
+        if (UIPreferences.locDisplayImg) {
             if (!glviewInitialized) {
                 wxglSurfaceViews.indices.forEach {
                     glviewInitialized = UtilityRadarUI.initGlviewFragment(
@@ -620,8 +620,8 @@ class LocationFragment : Fragment() {
         val oldRidIdx = wxglRenders[idxIntG].rid
         wxglRenders[idxIntG].rid = ridNew
         if (idxIntG != oglrIdx) {
-            MyApplication.homescreenFav = MyApplication.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + wxglRenders[idxIntG].rid)
-            Utility.writePref(activityReference, "HOMESCREEN_FAV", MyApplication.homescreenFav)
+            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + wxglRenders[idxIntG].rid)
+            Utility.writePref(activityReference, "HOMESCREEN_FAV", UIPreferences.homescreenFav)
         }
         radarLocationChangedAl[idxIntG] = true
         wxglSurfaceViews[idxIntG].scaleFactor = MyApplication.wxoglSize.toFloat() / 10.0f

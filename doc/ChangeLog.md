@@ -30,8 +30,8 @@
 ```
 [[_TOC_]]
 
-## 55611 2022_07_14
-* [REF] continue moving content out of MyApp and into GlobalVariables and RadarPreferences
+## 55611 2022_07_15
+* [REF] continue moving content out of MyApp and into GlobalVariables and NotificationPreferences
 
 ## 55610 2022_07_14
 * [ADD] Switch to ViewPager2 and use FragmentStateAdapter

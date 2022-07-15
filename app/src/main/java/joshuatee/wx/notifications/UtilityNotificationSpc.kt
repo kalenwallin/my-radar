@@ -41,6 +41,7 @@ import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.LatLon
+import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityTime
 
@@ -48,11 +49,11 @@ internal object UtilityNotificationSpc {
 
     fun sendSwoNotifications(context: Context, inBlackout: Boolean): String {
         var notifUrls = ""
-        if (MyApplication.alertSpcSwoNotification) {
+        if (NotificationPreferences.alertSpcSwoNotification) {
             val urls = arrayOf("SWODY1", "SWODY2", "SWODY3")
             urls.indices.forEach {
                 val threatLevel = UtilitySpc.checkSpcDayX(context, urls[it])
-                val test = if (MyApplication.alertSpcSwoSlightNotification) {
+                val test = if (NotificationPreferences.alertSpcSwoSlightNotification) {
                     threatLevel[0] == "high" || threatLevel[0] == "modt" || threatLevel[0] == "enh" || threatLevel[0] == "slight"
                 } else {
                     threatLevel[0] == "high" || threatLevel[0] == "modt" || threatLevel[0] == "enh"
@@ -70,8 +71,8 @@ internal object UtilityNotificationSpc {
                             arrayOf((it + 1).toString(), ""), arrayOf((it + 1).toString(), "sound")
                     )
                     val cancelString = "usspcswo" + it.toString() + threatLevel[0] + validTime
-                    if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
-                        val sound = MyApplication.alertNotificationSoundSpcswo && !inBlackout
+                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
+                        val sound = NotificationPreferences.alertNotificationSoundSpcswo && !inBlackout
                         val objectNotification = ObjectNotification(
                                 context,
                                 sound,
@@ -89,7 +90,7 @@ internal object UtilityNotificationSpc {
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
                         objectNotification.sendNotification(context, cancelString, 1, notification)
                     }
-                    notifUrls += cancelString + MyApplication.notificationStrSep
+                    notifUrls += cancelString + NotificationPreferences.notificationStrSep
                 }
             }
         }
@@ -205,7 +206,7 @@ internal object UtilityNotificationSpc {
         val resultPendingIntent = stackBuilder.getPendingIntent(requestID, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val resultPendingIntent2 = PendingIntent.getActivity(context, requestID + 1, resultIntent2, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val cancelString = "spcmcdloc$mdNo$locNum"
-        if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
+        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
             val sound = MyApplication.locations[locNumInt].sound && !inBlackout
             val objectNotification = ObjectNotification(
                     context,
@@ -224,7 +225,7 @@ internal object UtilityNotificationSpc {
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
             objectNotification.sendNotification(context, cancelString, 1, notification)
         }
-        return cancelString + MyApplication.notificationStrSep
+        return cancelString + NotificationPreferences.notificationStrSep
     }
 
     private fun sendSwoNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
@@ -248,7 +249,7 @@ internal object UtilityNotificationSpc {
         val resultPendingIntent = stackBuilder.getPendingIntent(requestID, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val resultPendingIntent2 = PendingIntent.getActivity(context, requestID + 1, resultIntent2, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val cancelString = "spcswoloc$day$locNum$threatLevel$validTime"
-        if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
+        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
             val sound = (MyApplication.locations.getOrNull(locNumInt)?.sound ?: false) && !inBlackout
             val objectNotification = ObjectNotification(
                     context,
@@ -267,7 +268,7 @@ internal object UtilityNotificationSpc {
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
             objectNotification.sendNotification(context, cancelString, 1, notification)
         }
-        return cancelString + MyApplication.notificationStrSep
+        return cancelString + NotificationPreferences.notificationStrSep
     }
 
     fun sendSwoD48LocationNotifications(context: Context): String {

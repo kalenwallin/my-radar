@@ -25,8 +25,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.Gravity
 import android.widget.LinearLayout
-
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.ObjectCurrentConditions
@@ -82,7 +82,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             alertDialogStatusAl.clear()
             alertDialogStatusAl.add("Edit Location...")
             alertDialogStatusAl.add("Force Data Refresh...")
-            if (MyApplication.locDisplayImg && Location.isUS) {
+            if (UIPreferences.locDisplayImg && Location.isUS) {
                 alertDialogStatusAl.add("Radar type: Reflectivity")
                 alertDialogStatusAl.add("Radar type: Velocity")
                 alertDialogStatusAl.add("Reset zoom and center")

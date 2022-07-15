@@ -25,9 +25,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
 import android.widget.LinearLayout
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.fragments.UtilityLocationFragment
 import joshuatee.wx.objects.TextSize
 
@@ -60,7 +60,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
                         items[0] + " (" + UtilityLocationFragment.extractTemperature(
                                 items[1]
                         )
-                                + MyApplication.DEGREE_SYMBOL
+                                + GlobalVariables.DEGREE_SYMBOL
                                 + UtilityLocationFragment.extractWindDirection(items[1].substring(1))
                                 + UtilityLocationFragment.extract7DayMetrics(items[1].substring(1)) + ")"
                 )
@@ -68,7 +68,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
                 setTopLine(
                         items[0] + " ("
                                 + UtilityLocationFragment.extractCanadaTemperature(items[1])
-                                + MyApplication.DEGREE_SYMBOL
+                                + GlobalVariables.DEGREE_SYMBOL
                                 + UtilityLocationFragment.extractCanadaWindDirection(items[1])
                                 + UtilityLocationFragment.extractCanadaWindSpeed(items[1]) + ")"
                 )

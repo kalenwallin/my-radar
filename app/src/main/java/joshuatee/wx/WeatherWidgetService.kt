@@ -23,7 +23,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
-
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.fragments.UtilityLocationFragment
 import joshuatee.wx.util.UtilityForecastIcon
 
@@ -72,7 +72,7 @@ internal class StackRemoteViewsFactory(private val context: Context) : RemoteVie
             if (list.size > 1) {
                 t1 = list[0].replace(":", " ") + " (" +
                         UtilityLocationFragment.extractTemperature(list[1]) +
-                        MyApplication.DEGREE_SYMBOL +
+                        GlobalVariables.DEGREE_SYMBOL +
                         UtilityLocationFragment.extractWindDirection(list[1].substring(1)) +
                         UtilityLocationFragment.extract7DayMetrics(list[1].substring(1)) + ")"
                 t2 = list[1]

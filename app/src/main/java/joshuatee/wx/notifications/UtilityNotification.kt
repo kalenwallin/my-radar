@@ -32,7 +32,6 @@ import android.graphics.Color
 import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.media.app.NotificationCompat.MediaStyle
-
 import joshuatee.wx.activitiesmisc.HourlyActivity
 import joshuatee.wx.audio.AudioServiceBack
 import joshuatee.wx.audio.AudioServiceForward
@@ -49,11 +48,11 @@ import joshuatee.wx.util.*
 import android.app.NotificationChannel
 import android.os.Build
 import joshuatee.wx.*
-
 import joshuatee.wx.Extensions.*
 import android.media.AudioAttributes
 import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.settings.NotificationPreferences
 
 object UtilityNotification {
 
@@ -89,8 +88,8 @@ object UtilityNotification {
                             arrayOf(hazUrls, hazSum, "sound")
                     )
                     val cancelStr = Location.getY(locNumInt) + hazUrls.parse("(</h2> <p>.*?</strong> </p>)").replace(",".toRegex(), "").replace(" ".toRegex(), "")
-                    if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-                        val sound = MyApplication.locations[locNumInt].sound && !inBlackout || MyApplication.locations[locNumInt].sound && MyApplication.alertBlackoutTornado
+                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+                        val sound = MyApplication.locations[locNumInt].sound && !inBlackout || MyApplication.locations[locNumInt].sound && NotificationPreferences.alertBlackoutTornado
                         val notifObj = ObjectNotification(
                                 context,
                                 sound,
@@ -108,7 +107,7 @@ object UtilityNotification {
                         val notification = createNotificationBigTextWithAction(notifObj)
                         notifObj.sendNotification(context, cancelStr, 1, notification)
                     }
-                    notifUrls += cancelStr + MyApplication.notificationStrSep
+                    notifUrls += cancelStr + NotificationPreferences.notificationStrSep
                 }
             }
             if (alertPresent && MyApplication.locations[locNumInt].notificationRadar) {
@@ -139,13 +138,13 @@ object UtilityNotification {
                 }
                 stackBuilder2.addNextIntent(resultIntent2)
                 val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                if (!(MyApplication.alertOnlyOnce && oldNotifStr.contains(url2 + "radar"))) {
+                if (!(NotificationPreferences.alertOnlyOnce && oldNotifStr.contains(url2 + "radar"))) {
                     noti2 = createNotificationBigPicture(context, noMain, resultPendingIntent2, GlobalVariables.ICON_RADAR, bitmap)
                     if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
                         notifier2.notify(url2 + "radar", 1, noti2)
                     }
                 }
-                notifUrls += url2 + "radar" + MyApplication.notificationStrSep
+                notifUrls += url2 + "radar" + NotificationPreferences.notificationStrSep
             } // end if for radar
         } // end of if to test if alerts1 are enabled
         return notifUrls
@@ -175,10 +174,10 @@ object UtilityNotification {
             val currentUpdateTime = UtilityTime.currentTimeMillis()
             val lastUpdateTime = Utility.readPref(context, "CC" + locNum + "_LAST_UPDATE", 0.toLong())
             if (MyApplication.locations[locNumInt].ccNotification) {
-                notifUrls += url + "CC" + MyApplication.notificationStrSep
+                notifUrls += url + "CC" + NotificationPreferences.notificationStrSep
             }
             if (MyApplication.locations[locNumInt].sevenDayNotification) {
-                notifUrls += url + "7day" + MyApplication.notificationStrSep
+                notifUrls += url + "7day" + NotificationPreferences.notificationStrSep
             }
             if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
                 val objCc = ObjectCurrentConditions(context, locNumInt)
@@ -207,7 +206,7 @@ object UtilityNotification {
                         stackBuilder.addParentStack(CanadaHourlyActivity::class.java)
                     stackBuilder.addNextIntent(resultIntent)
                     val resultPendingIntent = stackBuilder.getPendingIntent(x, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                    val tmpArr = noBody.split(MyApplication.DEGREE_SYMBOL.toRegex()).dropLastWhile { it.isEmpty() }
+                    val tmpArr = noBody.split(GlobalVariables.DEGREE_SYMBOL.toRegex()).dropLastWhile { it.isEmpty() }
                     var smallIconResource = R.drawable.temp_0
                     if (tmpArr.isNotEmpty()) {
                         smallIconResource = if (Location.isUS(locNumInt)) {
@@ -286,7 +285,7 @@ object UtilityNotification {
         val channel = NotificationChannel("default", "Channel name", NotificationManager.IMPORTANCE_HIGH)
         channel.description = "wX weather"
         channel.setSound(
-                Uri.parse(MyApplication.notifSoundUri), AudioAttributes.Builder()
+                Uri.parse(NotificationPreferences.notifSoundUri), AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_NOTIFICATION_COMMUNICATION_INSTANT)
                 .build()
         )
@@ -308,7 +307,7 @@ object UtilityNotification {
                         .setContentTitle(noMain)
                         .setSmallIcon(iconRadar)
                         .setSound(null)
-                        .setAutoCancel(MyApplication.alertAutocancel)
+                        .setAutoCancel(NotificationPreferences.alertAutocancel)
                         .setColor(UIPreferences.colorNotif)
                         .setLargeIcon(bitmap)
         ).bigPicture(bitmap).build()!!
@@ -329,9 +328,9 @@ object UtilityNotification {
                             .setContentText(notification.noBody)
                             .setContentIntent(notification.resultPendingIntent)
                             .setOnlyAlertOnce(true)
-                            .setAutoCancel(MyApplication.alertAutocancel)
+                            .setAutoCancel(NotificationPreferences.alertAutocancel)
                             .setColor(UIPreferences.colorNotif)
-                            .setSound(Uri.parse(MyApplication.notifSoundUri)) // was Settings.System.DEFAULT_NOTIFICATION_URI
+                            .setSound(Uri.parse(NotificationPreferences.notifSoundUri)) // was Settings.System.DEFAULT_NOTIFICATION_URI
                             .setPriority(notification.priority)
                             .addAction(
                                     notification.iconAction,
@@ -341,8 +340,12 @@ object UtilityNotification {
                             .setLights(notification.color, onMs, offMs)
                             .setSmallIcon(notification.iconAlert)
             ).bigText(notification.noSummary).build()!!
-            if (MyApplication.notifSoundRepeat) noti.flags = noti.flags or Notification.FLAG_INSISTENT
-            if (MyApplication.notifTts) UtilityTts.synthesizeTextAndPlay(notification.context, notification.noMain, notification.noMain)
+            if (NotificationPreferences.notifSoundRepeat) {
+                noti.flags = noti.flags or Notification.FLAG_INSISTENT
+            }
+            if (NotificationPreferences.notifTts) {
+                UtilityTts.synthesizeTextAndPlay(notification.context, notification.noMain, notification.noMain)
+            }
         } else {
             noti = NotificationCompat.BigTextStyle(
                     NotificationCompat.Builder(notification.context, notiChannelStrNoSound)
@@ -351,7 +354,7 @@ object UtilityNotification {
                             .setContentIntent(notification.resultPendingIntent)
                             .setOnlyAlertOnce(true)
                             .setSound(null)
-                            .setAutoCancel(MyApplication.alertAutocancel)
+                            .setAutoCancel(NotificationPreferences.alertAutocancel)
                             .setColor(UIPreferences.colorNotif)
                             .setPriority(notification.priority)
                             .addAction(notification.iconAction, notification.buttonStr, notification.actionPendingIntent)
@@ -366,9 +369,9 @@ object UtilityNotification {
         initChannels(context)
         var title = titleF
         if (title == "")
-            title = MyApplication.mediaNotifTtsTitle
+            title = NotificationPreferences.mediaNotifTtsTitle
         else
-            MyApplication.mediaNotifTtsTitle = title
+            NotificationPreferences.mediaNotifTtsTitle = title
         val pauseIcon =
                 if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying)
                     GlobalVariables.ICON_PAUSE_PRESSED
@@ -435,14 +438,14 @@ object UtilityNotification {
                             .setOnlyAlertOnce(true)
                             .setAutoCancel(false)
                             .setColor(UIPreferences.colorNotif)
-                            .setSound(Uri.parse(MyApplication.notifSoundUri))
+                            .setSound(Uri.parse(NotificationPreferences.notifSoundUri))
                             .setPriority(prio)
                             .setSmallIcon(smallIcon)
                             .setLargeIcon(bitmap)
             ).bigText(noSummary).build()!!
-            if (MyApplication.notifSoundRepeat)
+            if (NotificationPreferences.notifSoundRepeat)
                 noti.flags = noti.flags or Notification.FLAG_INSISTENT
-            if (MyApplication.notifTts)
+            if (NotificationPreferences.notifTts)
                 UtilityTts.synthesizeTextAndPlay(context, noMain, noMain)
         } else {
             noti = NotificationCompat.BigTextStyle(

@@ -35,7 +35,6 @@ import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
 import android.content.Intent
 import android.widget.LinearLayout
-
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
@@ -277,7 +276,7 @@ class SettingsNotificationsActivity : BaseActivity() {
 
     override fun onStop() {
         super.onStop()
-        if (MyApplication.notifTts != Utility.readPref(this, "NOTIF_TTS", "false").startsWith("t")) {
+        if (NotificationPreferences.notifTts != Utility.readPref(this, "NOTIF_TTS", "false").startsWith("t")) {
             showFileWritePermsDialogue()
         }
         MyApplication.initPreferences(this)
@@ -291,7 +290,9 @@ class SettingsNotificationsActivity : BaseActivity() {
 
     private fun notifSoundPicker() {
         var uri: Uri? = null
-        if (MyApplication.notifSoundUri != "") uri = Uri.parse(MyApplication.notifSoundUri)
+        if (NotificationPreferences.notifSoundUri != "") {
+            uri = Uri.parse(NotificationPreferences.notifSoundUri)
+        }
         val intent = Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Select Tone")
@@ -303,10 +304,10 @@ class SettingsNotificationsActivity : BaseActivity() {
         if (requestCode == 1 && resultCode == Activity.RESULT_OK) {
             val uri = data!!.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
             if (uri != null) {
-                MyApplication.notifSoundUri = uri.toString()
-                Utility.writePref(this, "NOTIF_SOUND_URI", MyApplication.notifSoundUri)
+                NotificationPreferences.notifSoundUri = uri.toString()
+                Utility.writePref(this, "NOTIF_SOUND_URI", NotificationPreferences.notifSoundUri)
             } else {
-                MyApplication.notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
+                NotificationPreferences.notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
                 Utility.writePrefWithNull(this, "NOTIF_SOUND_URI", null)
             }
         }

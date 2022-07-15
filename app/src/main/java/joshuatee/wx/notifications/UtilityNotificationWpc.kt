@@ -35,6 +35,7 @@ import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.PolygonType.MPD
 import joshuatee.wx.radar.LatLon
+import joshuatee.wx.settings.NotificationPreferences
 
 internal object UtilityNotificationWpc {
 
@@ -81,7 +82,7 @@ internal object UtilityNotificationWpc {
                 arrayOf(mdNo, "sound", polygonType.toString())
         )
         val cancelStr = "wpcmpdloc$mdNo$locNum"
-        if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
             val sound = MyApplication.locations[locNumInt].sound && !inBlackout
             val objectNotification = ObjectNotification(
                     context,
@@ -100,6 +101,6 @@ internal object UtilityNotificationWpc {
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
             objectNotification.sendNotification(context, cancelStr, 1, notification)
         }
-        return cancelStr + MyApplication.notificationStrSep
+        return cancelStr + NotificationPreferences.notificationStrSep
     }
 }

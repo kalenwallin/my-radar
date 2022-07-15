@@ -269,7 +269,7 @@ object UtilityCanada {
         val rh = html.parse("<b>Temperature:</b> .*?&deg;C <br/>.*?<b>Humidity:</b> (.*?) %<br/>.*?<b>Dewpoint:</b> .*?&deg;C <br/>")
         val dew = html.parse("<b>Temperature:</b> .*?&deg;C <br/>.*?<b>Humidity:</b> .*? %<br/>.*?<b>Dewpoint:</b> (.*?)&deg;C <br/>")
         val wind = Utility.fromHtml(html.parse("<b>Wind:</b> (.*?)<br/>")).replace(MyApplication.newline, "")
-        return temp + MyApplication.DEGREE_SYMBOL + " / " + dew + MyApplication.DEGREE_SYMBOL + " (" + rh + "%) - " + pressure + "kPa - " + wind + " - " + vis + " - " + sum + " "
+        return temp + GlobalVariables.DEGREE_SYMBOL + " / " + dew + GlobalVariables.DEGREE_SYMBOL + " (" + rh + "%) - " + pressure + "kPa - " + wind + " - " + vis + " - " + sum + " "
     }
 
     fun get7Day(html: String): String {

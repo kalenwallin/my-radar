@@ -41,6 +41,7 @@ import joshuatee.wx.radar.UtilityDownloadMcd
 import joshuatee.wx.radar.UtilityDownloadMpd
 import joshuatee.wx.radar.UtilityDownloadWarnings
 import joshuatee.wx.radar.UtilityDownloadWatch
+import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
@@ -70,10 +71,10 @@ class BackgroundFetch(val context: Context) {
                 it.storage.valueSet(context, "")
             }
         }
-        if (MyApplication.alertTornadoNotification || UIPreferences.checktor || PolygonType.TST.pref) {
+        if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor || PolygonType.TST.pref) {
             try {
                 UtilityDownloadWarnings.getForNotification(context)
-                if (MyApplication.alertTornadoNotification) {
+                if (NotificationPreferences.alertTornadoNotification) {
                     notificationUrls += UtilityNotificationTornado.checkAndSend(context, MyApplication.severeDashboardTor.value)
                 }
             } catch (e: Exception) {
@@ -84,11 +85,11 @@ class BackgroundFetch(val context: Context) {
             MyApplication.severeDashboardTst.valueSet(context, "")
             MyApplication.severeDashboardFfw.valueSet(context, "")
         }
-        if (MyApplication.alertSpcMcdNotification || UIPreferences.checkspc || MCD.pref || locationNeedsMcd) {
+        if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || MCD.pref || locationNeedsMcd) {
             try {
                 val mcdData = UtilityDownloadMcd.getMcd(context)
                 mcdData.numberList.forEachIndexed { index, mcdNumber ->
-                    if (MyApplication.alertSpcMcdNotification) {
+                    if (NotificationPreferences.alertSpcMcdNotification) {
                         val noMain = "SPC MCD #$mcdNumber"
                         val mcdPreModified = mcdData.htmlList[index].replace("<.*?>".toRegex(), " ")
                         val polygonType = MCD
@@ -100,8 +101,8 @@ class BackgroundFetch(val context: Context) {
                                 arrayOf(mcdNumber, "sound", polygonType.toString())
                         )
                         cancelStr = "usspcmcd$mcdNumber"
-                        if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-                            val sound = MyApplication.alertNotificationSoundSpcmcd && !inBlackout
+                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+                            val sound = NotificationPreferences.alertNotificationSoundSpcmcd && !inBlackout
                             val notificationObj = ObjectNotification(
                                     context,
                                     sound,
@@ -119,7 +120,7 @@ class BackgroundFetch(val context: Context) {
                             val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
                             notificationObj.sendNotification(context, cancelStr, 1, notification)
                         }
-                        notificationUrls += cancelStr + MyApplication.notificationStrSep
+                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
                     }
                 } // end while find
             } catch (e: Exception) {
@@ -129,11 +130,11 @@ class BackgroundFetch(val context: Context) {
             MyApplication.severeDashboardMcd.valueSet(context, "")
             // end of if to test if alerts_spcmcd are enabled
         }
-        if (MyApplication.alertWpcMpdNotification || UIPreferences.checkwpc || MPD.pref || locationNeedsWpcMpd) {
+        if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || MPD.pref || locationNeedsWpcMpd) {
             try {
                 val mpdData = UtilityDownloadMpd.getMpd(context)
                 mpdData.numberList.forEachIndexed { index, mpdNumber ->
-                    if (MyApplication.alertWpcMpdNotification) {
+                    if (NotificationPreferences.alertWpcMpdNotification) {
                         val noMain = "WPC MPD #$mpdNumber"
                         val mcdPreModified = mpdData.htmlList[index].replace("<.*?>".toRegex(), " ")
                         val polygonType = MPD
@@ -145,8 +146,8 @@ class BackgroundFetch(val context: Context) {
                                 arrayOf(mpdNumber, "sound", polygonType.toString())
                         )
                         cancelStr = "uswpcmpd$mpdNumber"
-                        if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-                            val sound = MyApplication.alertNotificationSoundWpcmpd && !inBlackout
+                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+                            val sound = NotificationPreferences.alertNotificationSoundWpcmpd && !inBlackout
                             val notificationObj = ObjectNotification(
                                     context,
                                     sound,
@@ -164,7 +165,7 @@ class BackgroundFetch(val context: Context) {
                             val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
                             notificationObj.sendNotification(context, cancelStr, 1, notification)
                         }
-                        notificationUrls += cancelStr + MyApplication.notificationStrSep
+                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
                     }
 
                 } // end forEach
@@ -175,11 +176,11 @@ class BackgroundFetch(val context: Context) {
             MyApplication.severeDashboardMpd.valueSet(context, "")
             // end of if to test if alerts_wpcmpd are enabled
         }
-        if (MyApplication.alertSpcWatchNotification || UIPreferences.checkspc || MCD.pref) {
+        if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc || MCD.pref) {
             try {
                 val watchData = UtilityDownloadWatch.getWatch(context)
                 watchData.numberList.forEachIndexed { index, watchNumber ->
-                    if (MyApplication.alertSpcWatchNotification) {
+                    if (NotificationPreferences.alertSpcWatchNotification) {
                         val noMain = "SPC Watch #$watchNumber"
                         val mcdPreModified = watchData.htmlList[index].replace("<.*?>".toRegex(), " ")
                         val polygonType = WATCH
@@ -191,8 +192,8 @@ class BackgroundFetch(val context: Context) {
                                 arrayOf(watchNumber, "sound", polygonType.toString())
                         )
                         cancelStr = "usspcwat$watchNumber"
-                        if (!(MyApplication.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-                            val sound = MyApplication.alertNotificationSoundSpcwat && !inBlackout
+                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+                            val sound = NotificationPreferences.alertNotificationSoundSpcwat && !inBlackout
                             val notificationObj = ObjectNotification(
                                     context,
                                     sound,
@@ -210,7 +211,7 @@ class BackgroundFetch(val context: Context) {
                             val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
                             notificationObj.sendNotification(context, cancelStr, 1, notification)
                         }
-                        notificationUrls += cancelStr + MyApplication.notificationStrSep
+                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
                     }
                 } // end forEach
             } catch (e: Exception) {
@@ -222,7 +223,12 @@ class BackgroundFetch(val context: Context) {
         }
         LocalBroadcastManager.getInstance(context).sendBroadcast(Intent("notifran"))
         notificationUrls += UtilityNotificationSpc.sendSwoNotifications(context, inBlackout)
-        if (MyApplication.alertNhcEpacNotification || MyApplication.alertNhcAtlNotification) notificationUrls += UtilityNotificationNhc.send(context, MyApplication.alertNhcEpacNotification, MyApplication.alertNhcAtlNotification)
+        if (NotificationPreferences.alertNhcEpacNotification || NotificationPreferences.alertNhcAtlNotification) {
+            notificationUrls += UtilityNotificationNhc.send(
+                    context,
+                    NotificationPreferences.alertNhcEpacNotification,
+                    NotificationPreferences.alertNhcAtlNotification)
+        }
         // send 7day and current conditions notifications for locations
         (1..Location.numLocations).forEach {
             val requestID = UtilityTime.currentTimeMillis().toInt()
