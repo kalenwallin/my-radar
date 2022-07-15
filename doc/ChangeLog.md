@@ -30,6 +30,9 @@
 ```
 [[_TOC_]]
 
+## 55613 2022_07_15
+* [REF] continue moving content out of MyApp and into UIPreferences - *fav (favorites for misc activities)
+
 ## 55612 2022_07_15
 * [REF] continue moving content out of MyApp and into UIPreferences - *fav (favorites for misc activities)
 
