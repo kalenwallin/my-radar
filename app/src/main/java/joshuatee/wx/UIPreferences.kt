@@ -23,6 +23,7 @@ package joshuatee.wx
 
 import android.content.Context
 import android.graphics.Color
+import android.util.TypedValue
 import androidx.core.content.ContextCompat
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
@@ -65,6 +66,24 @@ object UIPreferences {
     var lightningUseGoes = true
     var useAwcMosaic = true
     var tabHeaders = arrayOf("", "", "")
+
+    var widgetPreventTap = false
+    var fullscreenMode = false
+    var lockToolbars = false
+    var unitsM = false
+    var unitsF = false
+
+    var widgetTextColor = 0
+    var widgetHighlightTextColor = 0
+    var widgetNexradSize = 0
+    var nwsIconTextColor = 0
+    var nwsIconBottomColor = 0
+
+    var cardElevation = 0.0f
+    var fabElevation = 0.0f
+    var fabElevationDepressed = 0.0f
+    var elevationPref = 0.0f
+    var elevationPrefDefault = 5
 
     const val animationIntervalDefault = 8
 
@@ -121,5 +140,26 @@ object UIPreferences {
         tabHeaders[0] = Utility.readPref("TAB1_HEADER", "LOCAL")
         tabHeaders[1] = Utility.readPref("TAB2_HEADER", "SPC")
         tabHeaders[2] = Utility.readPref("TAB3_HEADER", "MISC")
+
+        widgetPreventTap = getInitialPreference("UI_WIDGET_PREVENT_TAP", "")
+        fullscreenMode = getInitialPreference("FULLSCREEN_MODE", "false")
+        lockToolbars = getInitialPreference("LOCK_TOOLBARS", "false")
+        unitsM = getInitialPreference("UNITS_M", "true")
+        unitsF = getInitialPreference("UNITS_F", "true")
+        widgetTextColor = getInitialPreference("WIDGET_TEXT_COLOR", Color.WHITE)
+        widgetHighlightTextColor = getInitialPreference("WIDGET_HIGHLIGHT_TEXT_COLOR", Color.YELLOW)
+        widgetNexradSize = getInitialPreference("WIDGET_NEXRAD_SIZE", 10)
+        nwsIconTextColor = getInitialPreference("NWS_ICON_TEXT_COLOR", Color.rgb(38, 97, 139))
+        nwsIconBottomColor = getInitialPreference("NWS_ICON_BOTTOM_COLOR", Color.rgb(255, 255, 255))
+
+        elevationPref = getInitialPreference("ELEVATION_PREF", elevationPrefDefault).toFloat()
+        elevationPref = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, elevationPref, MyApplication.dm)
+        cardElevation = elevationPref
+        fabElevation = elevationPref
+        fabElevationDepressed = elevationPref * 2
     }
+
+    private fun getInitialPreference(pref: String, initValue: Int) = MyApplication.preferences.getInt(pref, initValue)
+
+    private fun getInitialPreference(pref: String, initValue: String) = (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
 }

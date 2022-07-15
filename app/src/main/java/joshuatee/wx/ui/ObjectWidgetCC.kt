@@ -26,10 +26,7 @@ import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.net.Uri
 import android.widget.RemoteViews
-import joshuatee.wx.MyApplication
-import joshuatee.wx.R
-import joshuatee.wx.UtilityWidget
-import joshuatee.wx.WX
+import joshuatee.wx.*
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityForecastIcon
@@ -63,7 +60,7 @@ class ObjectWidgetCC(context: Context) {
                             true
                     )
             )
-            remoteViews.setTextColor(R.id.location, MyApplication.widgetTextColor)
+            remoteViews.setTextColor(R.id.location, UIPreferences.widgetTextColor)
         }
         if (currentConditionsList.size > 4 && !currentConditionsList[0].contains("NA") && Location.isUS(widgetLocationNumberAsInteger)) {
             val temperatureList = currentConditionsList[0].split("/").dropLastWhile { it.isEmpty() }
@@ -74,21 +71,21 @@ class ObjectWidgetCC(context: Context) {
             }
             remoteViews.setTextViewText(R.id.pressure, currentConditionsList[1])
             remoteViews.setTextViewText(R.id.visibility, currentConditionsList[3])
-            remoteViews.setTextColor(R.id.bigdewpt, MyApplication.widgetTextColor)
-            remoteViews.setTextColor(R.id.wind, MyApplication.widgetTextColor)
-            remoteViews.setTextColor(R.id.pressure, MyApplication.widgetTextColor)
-            remoteViews.setTextColor(R.id.visibility, MyApplication.widgetTextColor)
+            remoteViews.setTextColor(R.id.bigdewpt, UIPreferences.widgetTextColor)
+            remoteViews.setTextColor(R.id.wind, UIPreferences.widgetTextColor)
+            remoteViews.setTextColor(R.id.pressure, UIPreferences.widgetTextColor)
+            remoteViews.setTextColor(R.id.visibility, UIPreferences.widgetTextColor)
             remoteViews.setTextViewText(R.id.updatetime, currentConditionsTime)
-            remoteViews.setTextColor(R.id.updatetime, MyApplication.widgetTextColor)
+            remoteViews.setTextColor(R.id.updatetime, UIPreferences.widgetTextColor)
             remoteViews.setTextViewText(R.id.bigtemp, temperatureList[0])
             remoteViews.setTextViewText(R.id.bigdewpt, temperatureList[1].replace("^ ".toRegex(), ""))
-            remoteViews.setTextColor(R.id.bigtemp, MyApplication.widgetHighlightTextColor)
+            remoteViews.setTextColor(R.id.bigtemp, UIPreferences.widgetHighlightTextColor)
         }
         if (!MyApplication.widgetCCShow7Day) {
             remoteViews.setTextViewText(R.id.text4, sevenDay)
-            remoteViews.setTextColor(R.id.text4, MyApplication.widgetTextColor)
+            remoteViews.setTextColor(R.id.text4, UIPreferences.widgetTextColor)
         }
-        val wbIcon = UtilityImg.vectorDrawableToBitmap(context, R.drawable.ic_navigation_white_24dp, MyApplication.widgetHighlightTextColor)
+        val wbIcon = UtilityImg.vectorDrawableToBitmap(context, R.drawable.ic_navigation_white_24dp, UIPreferences.widgetHighlightTextColor)
         var windBardRotate = 0.0f
         if (currentConditionsList.size > 2) {
             val tmpWindArr = MyApplication.space.split(currentConditionsList[2])
@@ -121,7 +118,7 @@ class ObjectWidgetCC(context: Context) {
             remoteViews.setImageViewUri(R.id.iv, Uri.parse(""))
             remoteViews.setImageViewBitmap(R.id.iv, bitmap)
         }
-        if (!MyApplication.widgetPreventTap) {
+        if (!UIPreferences.widgetPreventTap) {
             UtilityWidget.setupIntent(context, remoteViews, WX::class.java, R.id.layout, "WX")
         }
     }

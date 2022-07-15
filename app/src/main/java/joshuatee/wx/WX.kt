@@ -94,7 +94,7 @@ class WX : CommonActionBarFragment() {
         UtilityTheme.setPrimaryColor(this)
         val toolbarBottom: Toolbar = findViewById(R.id.toolbar_bottom)
         view = findViewById(android.R.id.content)
-        toolbarBottom.elevation = MyApplication.elevationPref
+        toolbarBottom.elevation = UIPreferences.elevationPref
         if (MyApplication.iconsEvenSpaced) {
             UtilityToolbar.setupEvenlyDistributedToolbar(this, toolbarBottom, R.menu.cab)
         } else {
@@ -121,7 +121,7 @@ class WX : CommonActionBarFragment() {
             tab.text = "OBJECT ${(position + 1)}"
         }.attach()
 
-        slidingTabLayout.elevation = MyApplication.elevationPref
+        slidingTabLayout.elevation = UIPreferences.elevationPref
         if (MyApplication.simpleMode || UIPreferences.hideTopToolbar || UIPreferences.navDrawerMainScreen) {
             slidingTabLayout.visibility = View.GONE
         }

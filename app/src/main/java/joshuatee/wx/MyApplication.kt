@@ -145,11 +145,7 @@ class MyApplication : Application() {
         lateinit var appContext: Context
         var mediaNotifTtsTitle = ""
         const val notificationStrSep = ","
-        var cardElevation = 0.0f
-        var fabElevation = 0.0f
-        var fabElevationDepressed = 0.0f
-        var elevationPref = 0.0f
-        var elevationPrefDefault = 5
+
         var textSizeSmall = 0.0f
         var textSizeNormal = 0.0f
         var textSizeLarge = 0.0f
@@ -168,20 +164,13 @@ class MyApplication : Application() {
         var radarUseJni = false
         var contentResolverLocal: ContentResolver? = null
         var blackBg = false
-        var widgetPreventTap = false
-        var fullscreenMode = false
-        var lockToolbars = false
-        var unitsM = false
-        var unitsF = false
+
         var locDisplayImg = false
         var alertOnlyOnce = false
         var drawToolColor = 0
-        var widgetTextColor = 0
-        var widgetHighlightTextColor = 0
-        var widgetNexradSize = 0
+
         var widgetCCShow7Day = false
-        var nwsIconTextColor = 0
-        var nwsIconBottomColor = 0
+
         var wxoglSize = 0
         var wxoglSizeDefault = 13
         var wxoglRememberLocation = false
@@ -284,19 +273,13 @@ class MyApplication : Application() {
             nwsIconSize = preferences.getInt("NWS_ICON_SIZE_PREF", UIPreferences.nwsIconSizeDefault)
             uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
             blackBg = getInitialPreference("NWS_RADAR_BG_BLACK", "")
-            widgetPreventTap = getInitialPreference("UI_WIDGET_PREVENT_TAP", "")
-            fullscreenMode = getInitialPreference("FULLSCREEN_MODE", "false")
-            lockToolbars = getInitialPreference("LOCK_TOOLBARS", "false")
+
             alertOnlyOnce = getInitialPreference("ALERT_ONLYONCE", "false")
-            unitsM = getInitialPreference("UNITS_M", "true")
-            unitsF = getInitialPreference("UNITS_F", "true")
+
             drawToolColor = getInitialPreference("DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
-            widgetTextColor = getInitialPreference("WIDGET_TEXT_COLOR", Color.WHITE)
-            widgetHighlightTextColor = getInitialPreference("WIDGET_HIGHLIGHT_TEXT_COLOR", Color.YELLOW)
-            widgetNexradSize = getInitialPreference("WIDGET_NEXRAD_SIZE", 10)
+
             widgetCCShow7Day = getInitialPreference("WIDGET_CC_DONOTSHOW_7_DAY", "true")
-            nwsIconTextColor = getInitialPreference("NWS_ICON_TEXT_COLOR", Color.rgb(38, 97, 139))
-            nwsIconBottomColor = getInitialPreference("NWS_ICON_BOTTOM_COLOR", Color.rgb(255, 255, 255))
+
             if (UtilityUI.isTablet()) {
                 wxoglSizeDefault = 8
             }
@@ -366,11 +349,7 @@ class MyApplication : Application() {
             mpdNoList.update(context)
             wfoTextFav = getInitialPreferenceString("WFO_TEXT_FAV", "AFD")
             wpcTextFav = getInitialPreferenceString("WPC_TEXT_FAV", "pmdspd")
-            elevationPref = getInitialPreference("ELEVATION_PREF", elevationPrefDefault).toFloat()
-            elevationPref = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, elevationPref, dm)
-            cardElevation = elevationPref
-            fabElevation = elevationPref
-            fabElevationDepressed = elevationPref * 2
+
 
         }
 

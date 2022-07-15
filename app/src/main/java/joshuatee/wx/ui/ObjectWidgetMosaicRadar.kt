@@ -23,8 +23,8 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.widget.RemoteViews
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.UtilityWidget
 import joshuatee.wx.objects.WidgetFile.MOSAIC_RADAR
 import joshuatee.wx.radar.AwcRadarMosaicActivity
@@ -35,7 +35,7 @@ class ObjectWidgetMosaicRadar(context: Context) {
 
     init {
         UtilityWidget.setImage(context, remoteViews, MOSAIC_RADAR.fileName)
-        if (!MyApplication.widgetPreventTap) {
+        if (!UIPreferences.widgetPreventTap) {
             UtilityWidget.setupIntent(context, remoteViews, AwcRadarMosaicActivity::class.java, R.id.iv, AwcRadarMosaicActivity.URL, arrayOf("widget"), MOSAIC_RADAR.action)
         }
     }

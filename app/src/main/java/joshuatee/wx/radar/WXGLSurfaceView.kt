@@ -228,7 +228,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener,
                 }
             }
             if (fullScreen || numPanes > 1) {
-                if (!MyApplication.lockToolbars) {
+                if (!UIPreferences.lockToolbars) {
                     toolbar!!.visibility = View.GONE
                     toolbarBottom!!.visibility = View.GONE
                     toolbarsHidden = true
@@ -265,7 +265,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener,
                 }
             }
             if (fullScreen || numPanes > 1) {
-                if (!MyApplication.lockToolbars) {
+                if (!UIPreferences.lockToolbars) {
                     toolbar!!.visibility = View.GONE
                     toolbarBottom!!.visibility = View.GONE
                     toolbarsHidden = true

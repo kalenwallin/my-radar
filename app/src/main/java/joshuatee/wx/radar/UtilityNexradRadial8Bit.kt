@@ -31,6 +31,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Paint.Style
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
@@ -90,7 +91,7 @@ internal object UtilityNexradRadial8Bit {
             rBuff.order(ByteOrder.nativeOrder())
             rBuff.position(0)
             val numberOfRangeBins = UtilityWXOGLPerf.decode8BitWX(context, fileName, radialStart, binWord)
-            val binSize = WXGLNexrad.getBinSize(productCode.toInt()) * 0.2f * MyApplication.widgetNexradSize.toFloat()
+            val binSize = WXGLNexrad.getBinSize(productCode.toInt()) * 0.2f * UIPreferences.widgetNexradSize.toFloat()
             val centerX = 500 + UtilityCanvasMain.xOffset.toInt()
             val centerY = 500 + UtilityCanvasMain.yOffset.toInt()
             val paint = Paint()

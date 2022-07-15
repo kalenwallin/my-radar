@@ -68,15 +68,15 @@ class ObjectFab {
             fab.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
         }
         fabSetResDrawable(context, icon)
-        fab.elevation = MyApplication.fabElevation
-        fab.translationZ = MyApplication.fabElevationDepressed
+        fab.elevation = UIPreferences.fabElevation
+        fab.translationZ = UIPreferences.fabElevationDepressed
     }
 
     private fun setupFab(context: Context) {
         if (UIPreferences.themeIsWhite) {
             fab.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
         }
-        fab.elevation = MyApplication.fabElevation
-        fab.translationZ = MyApplication.fabElevationDepressed
+        fab.elevation = UIPreferences.fabElevation
+        fab.translationZ = UIPreferences.fabElevationDepressed
     }
 }

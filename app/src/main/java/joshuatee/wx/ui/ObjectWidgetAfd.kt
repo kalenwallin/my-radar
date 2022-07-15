@@ -26,6 +26,7 @@ import android.util.TypedValue
 import android.widget.RemoteViews
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.UtilityWidget
 import joshuatee.wx.activitiesmisc.WfoTextActivity
 import joshuatee.wx.objects.WidgetFile
@@ -46,7 +47,7 @@ class ObjectWidgetAfd(context: Context) {
         } else {
             "AFD"
         }
-        if (!MyApplication.widgetPreventTap) {
+        if (!UIPreferences.widgetPreventTap) {
             UtilityWidget.setupIntent(context, remoteViews, WfoTextActivity::class.java, R.id.text1, WfoTextActivity.URL, arrayOf(wfo, product), WidgetFile.AFD.action)
         }
     }

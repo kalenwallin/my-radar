@@ -22,6 +22,7 @@
 package joshuatee.wx.util
 
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import java.util.*
 import kotlin.math.*
 
@@ -70,7 +71,7 @@ object UtilityMath {
 
     fun unitsPressure(value: String): String {
         var num = value.toDoubleOrNull() ?: 0.0
-        return if (MyApplication.unitsM) {
+        return if (UIPreferences.unitsM) {
             num *= 33.8637526
             String.format(Locale.US, "%.2f", num) + " mb"
         } else {
@@ -78,7 +79,7 @@ object UtilityMath {
         }
     }
 
-    fun celsiusToFahrenheit(value: String) = if (MyApplication.unitsF) {
+    fun celsiusToFahrenheit(value: String) = if (UIPreferences.unitsF) {
             round(((value.toDoubleOrNull() ?: 0.0) * 9.0 / 5.0 + 32.0)).toInt().toString()
         } else {
             value
@@ -147,7 +148,7 @@ object UtilityMath {
     fun unitsTemp(valueF: String): String {
         var value = valueF
         var tmpNum = 0.0
-        if (!MyApplication.unitsF) {
+        if (!UIPreferences.unitsF) {
             // Deduct 32, then multiply by 5, then divide by 9
             try {
                 tmpNum = value.toDouble()

@@ -23,8 +23,8 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.widget.RemoteViews
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.UtilityWidget
 import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.objects.WidgetFile.*
@@ -39,7 +39,7 @@ class ObjectWidgetGeneric(context: Context, val type: WidgetFile) {
 
     init {
         UtilityWidget.setImage(context, remoteViews, type.fileName)
-        if (!MyApplication.widgetPreventTap) {
+        if (!UIPreferences.widgetPreventTap) {
             when (type) {
                 WPCIMG -> UtilityWidget.setupIntent(context, remoteViews, WpcImagesActivity::class.java, R.id.iv, WpcImagesActivity.URL, arrayOf(""), type.action)
                 SPCMESO -> UtilityWidget.setupIntent(context, remoteViews, SpcMesoActivity::class.java, R.id.iv, SpcMesoActivity.INFO, arrayOf("SPCMESO1", "1", "SPCMESO"), type.action)

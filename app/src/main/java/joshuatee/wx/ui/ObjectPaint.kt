@@ -23,14 +23,14 @@ package joshuatee.wx.ui
 
 import android.graphics.Paint
 import android.graphics.Typeface
-import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 
 class ObjectPaint {
 
     val paint = Paint()
 
     init {
-        paint.color = MyApplication.nwsIconTextColor
+        paint.color = UIPreferences.nwsIconTextColor
         paint.textSize = 14f
         paint.typeface = Typeface.DEFAULT_BOLD
         paint.isAntiAlias = true

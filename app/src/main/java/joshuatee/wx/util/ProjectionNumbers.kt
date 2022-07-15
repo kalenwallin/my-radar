@@ -21,7 +21,7 @@
 
 package joshuatee.wx.util
 
-import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.objects.ProjectionType
 
 class ProjectionNumbers {
@@ -68,7 +68,7 @@ class ProjectionNumbers {
                 yCenter = 400.0
             }
             ProjectionType.WX_RENDER -> {
-                scale = 38.00 * MyApplication.widgetNexradSize
+                scale = 38.00 * UIPreferences.widgetNexradSize
                 xCenter = 500.0
                 yCenter = 500.0
                 polygonWidth = 2.0
