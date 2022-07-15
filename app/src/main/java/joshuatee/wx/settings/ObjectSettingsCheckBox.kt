@@ -99,7 +99,7 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
                 Utility.writePref(context, pref, "false")
             }
             if (pref == "SIMPLE_MODE") {
-                if (MyApplication.simpleMode != Utility.readPref(context, "SIMPLE_MODE", "false").startsWith("t")) {
+                if (UIPreferences.simpleMode != Utility.readPref(context, "SIMPLE_MODE", "false").startsWith("t")) {
                     Utility.commitPref(context)
                     UtilityAlertDialog.restart()
                 }

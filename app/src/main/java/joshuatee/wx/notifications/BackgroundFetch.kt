@@ -29,6 +29,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.Location
@@ -69,7 +70,7 @@ class BackgroundFetch(val context: Context) {
                 it.storage.valueSet(context, "")
             }
         }
-        if (MyApplication.alertTornadoNotification || MyApplication.checktor || PolygonType.TST.pref) {
+        if (MyApplication.alertTornadoNotification || UIPreferences.checktor || PolygonType.TST.pref) {
             try {
                 UtilityDownloadWarnings.getForNotification(context)
                 if (MyApplication.alertTornadoNotification) {
@@ -83,7 +84,7 @@ class BackgroundFetch(val context: Context) {
             MyApplication.severeDashboardTst.valueSet(context, "")
             MyApplication.severeDashboardFfw.valueSet(context, "")
         }
-        if (MyApplication.alertSpcMcdNotification || MyApplication.checkspc || MCD.pref || locationNeedsMcd) {
+        if (MyApplication.alertSpcMcdNotification || UIPreferences.checkspc || MCD.pref || locationNeedsMcd) {
             try {
                 val mcdData = UtilityDownloadMcd.getMcd(context)
                 mcdData.numberList.forEachIndexed { index, mcdNumber ->
@@ -128,7 +129,7 @@ class BackgroundFetch(val context: Context) {
             MyApplication.severeDashboardMcd.valueSet(context, "")
             // end of if to test if alerts_spcmcd are enabled
         }
-        if (MyApplication.alertWpcMpdNotification || MyApplication.checkwpc || MPD.pref || locationNeedsWpcMpd) {
+        if (MyApplication.alertWpcMpdNotification || UIPreferences.checkwpc || MPD.pref || locationNeedsWpcMpd) {
             try {
                 val mpdData = UtilityDownloadMpd.getMpd(context)
                 mpdData.numberList.forEachIndexed { index, mpdNumber ->
@@ -174,7 +175,7 @@ class BackgroundFetch(val context: Context) {
             MyApplication.severeDashboardMpd.valueSet(context, "")
             // end of if to test if alerts_wpcmpd are enabled
         }
-        if (MyApplication.alertSpcWatchNotification || MyApplication.checkspc || MCD.pref) {
+        if (MyApplication.alertSpcWatchNotification || UIPreferences.checkspc || MCD.pref) {
             try {
                 val watchData = UtilityDownloadWatch.getWatch(context)
                 watchData.numberList.forEachIndexed { index, watchNumber ->

@@ -35,8 +35,6 @@ import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.telecine.TelecineService
@@ -65,7 +63,7 @@ abstract class VideoRecordActivity : AppCompatActivity() {
         toolbarBottom = if (bottomToolbar) findViewById(R.id.toolbar_bottom) else Toolbar(this as Context)
         // for model activities need to force false regardless of user setting
         if (menuResId != null && bottomToolbar) {
-            if (MyApplication.iconsEvenSpaced && iconsEvenlySpaced) {
+            if (UIPreferences.iconsEvenSpaced && iconsEvenlySpaced) {
                 UtilityToolbar.setupEvenlyDistributedToolbar(this, toolbarBottom, menuResId)
             } else {
                 toolbarBottom.inflateMenu(menuResId)

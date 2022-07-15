@@ -155,12 +155,7 @@ class MyApplication : Application() {
         var telecineSwitchShowCountdown = false
         var telecineSwitchRecordingNotification = false
         const val telecineSwitchShowTouches = false
-        var iconsEvenSpaced = false
-        var simpleMode = false
-        var checkspc = false
-        var checkwpc = false
-        var checktor = false
-        var vrButton = false
+
         var radarUseJni = false
         var contentResolverLocal: ContentResolver? = null
         var blackBg = false
@@ -260,13 +255,9 @@ class MyApplication : Application() {
             telecineVideoSizePercentage = preferencesTelecine.getInt("video-size", 100)
             telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
             telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
-            vrButton = getInitialPreference("VR_BUTTON", "false")
             radarUseJni = getInitialPreference("RADAR_USE_JNI", "false")
-            iconsEvenSpaced = getInitialPreference("UI_ICONS_EVENLY_SPACED", "false")
-            simpleMode = getInitialPreference("SIMPLE_MODE", "false")
-            checkspc = getInitialPreference("CHECKSPC", "false")
-            checkwpc = getInitialPreference("CHECKWPC", "false")
-            checktor = getInitialPreference("CHECKTOR", "false")
+
+
             if (UtilityUI.isTablet()) {
                 UIPreferences.nwsIconSizeDefault = 6
             }

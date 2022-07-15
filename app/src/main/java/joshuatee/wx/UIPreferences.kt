@@ -85,6 +85,13 @@ object UIPreferences {
     var elevationPref = 0.0f
     var elevationPrefDefault = 5
 
+    var iconsEvenSpaced = false
+    var simpleMode = false
+    var checkspc = false
+    var checkwpc = false
+    var checktor = false
+    var vrButton = false
+
     const val animationIntervalDefault = 8
 
     fun initPreferences(context: Context) {
@@ -157,6 +164,13 @@ object UIPreferences {
         cardElevation = elevationPref
         fabElevation = elevationPref
         fabElevationDepressed = elevationPref * 2
+
+        iconsEvenSpaced = getInitialPreference("UI_ICONS_EVENLY_SPACED", "false")
+        simpleMode = getInitialPreference("SIMPLE_MODE", "false")
+        checkspc = getInitialPreference("CHECKSPC", "false")
+        checkwpc = getInitialPreference("CHECKWPC", "false")
+        checktor = getInitialPreference("CHECKTOR", "false")
+        vrButton = getInitialPreference("VR_BUTTON", "false")
     }
 
     private fun getInitialPreference(pref: String, initValue: Int) = MyApplication.preferences.getInt(pref, initValue)

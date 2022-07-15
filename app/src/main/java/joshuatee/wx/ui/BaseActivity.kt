@@ -25,8 +25,6 @@ import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
 
@@ -44,7 +42,7 @@ abstract class BaseActivity : AppCompatActivity() {
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         if (bottomToolbar) {
             toolbarBottom = findViewById(R.id.toolbar_bottom)
-            if (MyApplication.iconsEvenSpaced) {
+            if (UIPreferences.iconsEvenSpaced) {
                 UtilityToolbar.setupEvenlyDistributedToolbar(this, toolbarBottom, menuResId!!)
             } else {
                 toolbarBottom.inflateMenu(menuResId!!)

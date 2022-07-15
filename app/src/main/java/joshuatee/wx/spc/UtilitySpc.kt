@@ -85,7 +85,7 @@ object UtilitySpc {
         var dashboardStrWat = ""
         var dashboardStrMpd = ""
         var dashboardStrMcd = ""
-        if (MyApplication.checkspc) {
+        if (UIPreferences.checkspc) {
             if (!MyApplication.severeDashboardMcd.value.contains(mcdNothingString)) {
                 mdPresent = true
                 val items = MyApplication.severeDashboardMcd.value.parseColumn(RegExp.mcdPatternUtilSpc)
@@ -99,7 +99,7 @@ object UtilitySpc {
                 items.forEach { dashboardStrWat += ":$it" }
             }
         }
-        if (MyApplication.checkwpc) {
+        if (UIPreferences.checkwpc) {
             if (!MyApplication.severeDashboardMpd.value.contains(mpdNothingString)) {
                 mpdPresent = true
                 val items = MyApplication.severeDashboardMpd.value.parseColumn(RegExp.mpdPattern)
@@ -122,7 +122,7 @@ object UtilitySpc {
         var torCount = 0
         var tStormCount = 0
         var floodCount = 0
-        if (MyApplication.checktor) {
+        if (UIPreferences.checktor) {
             tStormCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTst.value)
             torCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTor.value)
             floodCount = UtilityVtec.getStormCount(MyApplication.severeDashboardFfw.value)

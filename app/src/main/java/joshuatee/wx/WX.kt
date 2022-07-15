@@ -95,7 +95,7 @@ class WX : CommonActionBarFragment() {
         val toolbarBottom: Toolbar = findViewById(R.id.toolbar_bottom)
         view = findViewById(android.R.id.content)
         toolbarBottom.elevation = UIPreferences.elevationPref
-        if (MyApplication.iconsEvenSpaced) {
+        if (UIPreferences.iconsEvenSpaced) {
             UtilityToolbar.setupEvenlyDistributedToolbar(this, toolbarBottom, R.menu.cab)
         } else {
             toolbarBottom.inflateMenu(R.menu.cab)
@@ -104,7 +104,7 @@ class WX : CommonActionBarFragment() {
         toolbarBottom.setOnClickListener { toolbarBottom.showOverflowMenu() }
         val menu = toolbarBottom.menu
         voiceRecognitionIcon = menu.findItem(R.id.action_vr)
-        voiceRecognitionIcon.isVisible = MyApplication.vrButton
+        voiceRecognitionIcon.isVisible = UIPreferences.vrButton
         val fab = ObjectFab(this, this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
         if (UIPreferences.mainScreenRadarFab) {
             val radarMi = menu.findItem(R.id.action_radar)
@@ -122,7 +122,7 @@ class WX : CommonActionBarFragment() {
         }.attach()
 
         slidingTabLayout.elevation = UIPreferences.elevationPref
-        if (MyApplication.simpleMode || UIPreferences.hideTopToolbar || UIPreferences.navDrawerMainScreen) {
+        if (UIPreferences.simpleMode || UIPreferences.hideTopToolbar || UIPreferences.navDrawerMainScreen) {
             slidingTabLayout.visibility = View.GONE
         }
         slidingTabLayout.setSelectedTabIndicatorColor(UtilityTheme.getPrimaryColorFromSelectedTheme(this, 0))
@@ -268,7 +268,7 @@ class WX : CommonActionBarFragment() {
             ObjectFab(this, this, R.id.fab2, GlobalVariables.ICON_ADD2) {
                 val headerSize: Float
                 val tabStr = UtilitySpc.checkSpc()
-                if (MyApplication.checkspc || MyApplication.checktor || MyApplication.checkwpc && (tabStr[0] != "SPC" || tabStr[1] != "MISC")) {
+                if (UIPreferences.checkspc || UIPreferences.checktor || UIPreferences.checkwpc && (tabStr[0] != "SPC" || tabStr[1] != "MISC")) {
                     statusText.visibility = View.VISIBLE
                     statusText.text = tabStr[0] + " " + tabStr[1]
                     headerSize = 280f
@@ -303,7 +303,7 @@ class WX : CommonActionBarFragment() {
     }
 
     private fun refreshDynamicContent() {
-        if (!MyApplication.simpleMode) {
+        if (!UIPreferences.simpleMode) {
             val tabStr = UtilitySpc.checkSpc()
             vpa.setTabTitles(1, tabStr[0])
             vpa.setTabTitles(2, tabStr[1])
@@ -331,7 +331,7 @@ class WX : CommonActionBarFragment() {
 
     override fun onRestart() {
         super.onRestart()
-        voiceRecognitionIcon.isVisible = MyApplication.vrButton
+        voiceRecognitionIcon.isVisible = UIPreferences.vrButton
         backButtonCounter = 0
         refreshDynamicContent()
     }

@@ -3,20 +3,19 @@ package joshuatee.wx.fragments
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 
 class ViewPagerAdapter(activity: FragmentActivity?) : FragmentStateAdapter(activity!!) {
 
     val tabTitles = arrayOf("LOCAL", "SPC", "MISC")
 
-    override fun getItemCount() = if (MyApplication.simpleMode || UIPreferences.navDrawerMainScreen) {
+    override fun getItemCount() = if (UIPreferences.simpleMode || UIPreferences.navDrawerMainScreen) {
         1
     } else {
         tabTitles.size
     }
 
-    override fun createFragment(position: Int): Fragment = if (MyApplication.simpleMode || UIPreferences.navDrawerMainScreen) {
+    override fun createFragment(position: Int): Fragment = if (UIPreferences.simpleMode || UIPreferences.navDrawerMainScreen) {
             LocationFragment()
         } else {
             when (position) {
