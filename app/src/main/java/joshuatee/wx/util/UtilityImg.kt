@@ -38,7 +38,6 @@ import androidx.core.graphics.drawable.DrawableCompat
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import joshuatee.wx.Extensions.getImage
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.radar.WXGLNexrad
@@ -68,20 +67,8 @@ object UtilityImg {
 
     fun getBlankBitmap(): Bitmap = Bitmap.createBitmap(10, 10, Config.ARGB_8888)
 
-//    fun getBitmapRemoveBackground(imgUrl: String, color: Int) = eraseBackground(imgUrl.getImage(), color)
-
     fun getBitmapAddWhiteBackground(context: Context, imgUrl: String) =
             layerDrawableToBitmap(listOf(ColorDrawable(Color.WHITE), BitmapDrawable(context.resources, imgUrl.getImage())))
-
-    // FIXME rename Posn to Position
-//    fun firstRunSetZoomPosn(firstRunF: Boolean, img: TouchImageView2, pref: String): Boolean {
-//        var firstRun = firstRunF
-//        if (!firstRun) {
-//            img.setZoom(pref)
-//            firstRun = true
-//        }
-//        return firstRun
-//    }
 
     fun imgRestorePosnZoom(context: Context, img: TouchImageView2, prefStr: String) {
         img.setZoom(
@@ -103,19 +90,6 @@ object UtilityImg {
             Utility.writePref(context, prefStr + "_X", x)
             Utility.writePref(context, prefStr + "_Y", y)
             Utility.writePref(context, prefStr + "_ZOOM", z)
-//            when (prefStr) {
-//                "SPCHRRR" -> {
-//                    MyApplication.spchrrrZoom = z
-//                    MyApplication.spchrrrX = x
-//                    MyApplication.spchrrrY = y
-//                }
-//                "WPCGEFS1" -> {
-//                    MyApplication.wpcgefsZoom = z
-//                    MyApplication.wpcgefsX = x
-//                    MyApplication.wpcgefsY = y
-//                }
-//                else -> {}
-//            }
         }
     }
 

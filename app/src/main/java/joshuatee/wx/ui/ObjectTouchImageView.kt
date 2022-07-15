@@ -27,7 +27,6 @@ import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
 import android.view.View
 import androidx.appcompat.widget.Toolbar
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 
@@ -124,19 +123,6 @@ class ObjectTouchImageView {
                 Utility.writePref(context, prefStr + "_X", x)
                 Utility.writePref(context, prefStr + "_Y", y)
                 Utility.writePref(context, prefStr + "_ZOOM", z)
-//                when (prefStr) {
-//                    "SPCHRRR" -> {
-//                        MyApplication.spchrrrZoom = z
-//                        MyApplication.spchrrrX = x
-//                        MyApplication.spchrrrY = y
-//                    }
-//                    "WPCGEFS1" -> {
-//                        MyApplication.wpcgefsZoom = z
-//                        MyApplication.wpcgefsX = x
-//                        MyApplication.wpcgefsY = y
-//                    }
-//                    else -> {}
-//                }
             }
         }
     }
