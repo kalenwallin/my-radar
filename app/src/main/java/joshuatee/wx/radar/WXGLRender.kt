@@ -79,7 +79,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var gpsX = 0.toDouble()
     private var gpsY = 0.toDouble()
     private val zoomToHideMiscFeatures = 0.5f
-    private val radarBuffers = ObjectOglRadarBuffers(context, MyApplication.nexradRadarBackgroundColor)
+    private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradRadarBackgroundColor)
     private val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
     private val stateLineBuffers = ObjectOglBuffers(GeographyType.STATE_LINES, 0.0f)
     private val countyLineBuffers = ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f) // was .75
@@ -169,9 +169,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         set(value) { prod = value }
 
     init {
-        bgColorFRed = Color.red(MyApplication.nexradRadarBackgroundColor) / 255.0f
-        bgColorFGreen = Color.green(MyApplication.nexradRadarBackgroundColor) / 255.0f
-        bgColorFBlue = Color.blue(MyApplication.nexradRadarBackgroundColor) / 255.0f
+        bgColorFRed = Color.red(RadarPreferences.nexradRadarBackgroundColor) / 255.0f
+        bgColorFGreen = Color.green(RadarPreferences.nexradRadarBackgroundColor) / 255.0f
+        bgColorFBlue = Color.blue(RadarPreferences.nexradRadarBackgroundColor) / 255.0f
         try {
             triangleIndexBuffer = ByteBuffer.allocateDirect(12 * breakSize15)
             lineIndexBuffer = ByteBuffer.allocateDirect(4 * breakSizeLine)

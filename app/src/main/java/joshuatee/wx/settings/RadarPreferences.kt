@@ -113,6 +113,7 @@ object RadarPreferences {
     var radarColorObs = 0
     var radarColorObsWindbarbs = 0
     var radarColorCountyLabels = 0
+    var nexradRadarBackgroundColor = 0
 
     var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
 
@@ -193,6 +194,8 @@ object RadarPreferences {
         radarColorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
         radarColorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
         radarColorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
+        nexradRadarBackgroundColor = getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
+
     }
 
     fun initGenericRadarWarnings(context: Context) {

@@ -182,7 +182,6 @@ class MyApplication : Application() {
         var widgetCCShow7Day = false
         var nwsIconTextColor = 0
         var nwsIconBottomColor = 0
-        var nexradRadarBackgroundColor = 0
         var wxoglSize = 0
         var wxoglSizeDefault = 13
         var wxoglRememberLocation = false
@@ -298,7 +297,6 @@ class MyApplication : Application() {
             widgetCCShow7Day = getInitialPreference("WIDGET_CC_DONOTSHOW_7_DAY", "true")
             nwsIconTextColor = getInitialPreference("NWS_ICON_TEXT_COLOR", Color.rgb(38, 97, 139))
             nwsIconBottomColor = getInitialPreference("NWS_ICON_BOTTOM_COLOR", Color.rgb(255, 255, 255))
-            nexradRadarBackgroundColor = getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
             if (UtilityUI.isTablet()) {
                 wxoglSizeDefault = 8
             }

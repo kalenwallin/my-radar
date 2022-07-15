@@ -32,6 +32,7 @@ import android.graphics.Path
 import android.graphics.Paint.Style
 import joshuatee.wx.MyApplication
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import java.lang.AssertionError
 import java.io.IOException
@@ -45,7 +46,7 @@ internal object UtilityNexradRadial8Bit {
         val rBuff = ByteBuffer.allocateDirect(32)
         UtilityCanvasMain.setImageOffset(context)
         val canvas = Canvas(bitmap)
-        val zeroColor = MyApplication.nexradRadarBackgroundColor
+        val zeroColor = RadarPreferences.nexradRadarBackgroundColor
         try {
             val dis = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName))
             dis.bigEndian = true
