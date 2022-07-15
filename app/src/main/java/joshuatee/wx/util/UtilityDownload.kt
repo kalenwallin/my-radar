@@ -155,7 +155,7 @@ object UtilityDownload {
             }
             "SPCMESO1" -> {
                 var param = "500mb"
-                val items = MyApplication.spcMesoFav.split(":").dropLastWhile { it.isEmpty() }
+                val items = UIPreferences.spcMesoFav.split(":").dropLastWhile { it.isEmpty() }
                 if (items.size > 3) param = items[3]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -166,7 +166,7 @@ object UtilityDownload {
             }
             "SPCMESO2" -> {
                 var param = "pmsl"
-                val items = MyApplication.spcMesoFav.split(":")
+                val items = UIPreferences.spcMesoFav.split(":")
                 if (items.size > 4) param = items[4]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -177,7 +177,7 @@ object UtilityDownload {
             }
             "SPCMESO3" -> {
                 var param = "ttd"
-                val items = MyApplication.spcMesoFav.split(":")
+                val items = UIPreferences.spcMesoFav.split(":")
                 if (items.size > 5) param = items[5]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -188,7 +188,7 @@ object UtilityDownload {
             }
             "SPCMESO4" -> {
                 var param = "rgnlrad"
-                val items = MyApplication.spcMesoFav.split(":")
+                val items = UIPreferences.spcMesoFav.split(":")
                 if (items.size > 6) param = items[6]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -199,7 +199,7 @@ object UtilityDownload {
             }
             "SPCMESO5" -> {
                 var param = "lllr"
-                val items = MyApplication.spcMesoFav.split(":")
+                val items = UIPreferences.spcMesoFav.split(":")
                 if (items.size > 7) param = items[7]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -210,7 +210,7 @@ object UtilityDownload {
             }
             "SPCMESO6" -> {
                 var param = "laps"
-                val items = MyApplication.spcMesoFav.split(":")
+                val items = UIPreferences.spcMesoFav.split(":")
                 if (items.size > 8) param = items[8]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(

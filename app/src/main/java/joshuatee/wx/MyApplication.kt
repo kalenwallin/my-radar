@@ -124,7 +124,6 @@ class MyApplication : Application() {
         //
         // Helper variables referenced in numerous other classes
         //
-        const val prefSeparator = " : : :"
         var uiAnimIconFrames = "rid"
         const val WIDGET_FILE_BAK = "BAK"
         val HM_CLASS = mutableMapOf<String, Class<*>>()
@@ -166,13 +165,7 @@ class MyApplication : Application() {
         var wxoglSizeDefault = 13
         var wxoglRememberLocation = false
         var wxoglRadarAutoRefresh = false
-        var wfoFav = ""
-        var ridFav = ""
-        var sndFav = ""
-        var srefFav = ""
-        var spcMesoFav = ""
-        var caRidFav = ""
-        var nwsTextFav = ""
+
 
 
         var playlistStr = ""
@@ -243,13 +236,7 @@ class MyApplication : Application() {
             wxoglSize = getInitialPreference("WXOGL_SIZE", wxoglSizeDefault)
             wxoglRememberLocation = getInitialPreference("WXOGL_REMEMBER_LOCATION", "false")
             wxoglRadarAutoRefresh = getInitialPreference("RADAR_AUTOREFRESH", "false")
-            wfoFav = getInitialPreferenceString("WFO_FAV", prefSeparator)
-            ridFav = getInitialPreferenceString("RID_FAV", prefSeparator)
-            sndFav = getInitialPreferenceString("SND_FAV", prefSeparator)
-            srefFav = getInitialPreferenceString("SREF_FAV", prefSeparator)
-            spcMesoFav = getInitialPreferenceString("SPCMESO_FAV", prefSeparator)
-            caRidFav = getInitialPreferenceString("RID_CA_FAV", prefSeparator)
-            nwsTextFav = getInitialPreferenceString("NWS_TEXT_FAV", prefSeparator)
+
 
             spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")
 

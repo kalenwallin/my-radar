@@ -23,9 +23,7 @@ package joshuatee.wx.util
 
 import android.content.Context
 import android.view.MenuItem
-
-import joshuatee.wx.MyApplication
-
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.spc.UtilitySpcMeso
@@ -45,8 +43,8 @@ object UtilityFavorites {
             val newFav = value.replace(":{2,}".toRegex(), ":")
             savePref(context, newFav, prefToken)
         }
-        if (!value.contains(MyApplication.prefSeparator)) {
-            val newFav = MyApplication.prefSeparator + value.trimStart()
+        if (!value.contains(GlobalVariables.prefSeparator)) {
+            val newFav = GlobalVariables.prefSeparator + value.trimStart()
             savePref(context, newFav, prefToken)
         }
     }
@@ -54,13 +52,13 @@ object UtilityFavorites {
     private fun savePref(context: Context, value: String, prefToken: String) {
         Utility.writePref(context, prefToken, value)
         when (prefToken) {
-            "WFO_FAV" -> MyApplication.wfoFav = value
-            "RID_FAV" -> MyApplication.ridFav = value
-            "SND_FAV" -> MyApplication.sndFav = value
-            "SREF_FAV" -> MyApplication.srefFav = value
-            "NWS_TEXT_FAV" -> MyApplication.nwsTextFav = value
-            "SPCMESO_FAV" -> MyApplication.spcMesoFav = value
-            "RID_CA_FAV" -> MyApplication.caRidFav = value
+            "WFO_FAV" -> UIPreferences.wfoFav = value
+            "RID_FAV" -> UIPreferences.ridFav = value
+            "SND_FAV" -> UIPreferences.sndFav = value
+            "SREF_FAV" -> UIPreferences.srefFav = value
+            "NWS_TEXT_FAV" -> UIPreferences.nwsTextFav = value
+            "SPCMESO_FAV" -> UIPreferences.spcMesoFav = value
+            "RID_CA_FAV" -> UIPreferences.caRidFav = value
         }
     }
 
@@ -100,13 +98,13 @@ object UtilityFavorites {
         }
         Utility.writePref(context, prefToken, favoriteString)
         when (prefToken) {
-            "RID_FAV" -> MyApplication.ridFav = favoriteString
-            "WFO_FAV" -> MyApplication.wfoFav = favoriteString
-            "SND_FAV" -> MyApplication.sndFav = favoriteString
-            "SREF_FAV" -> MyApplication.srefFav = favoriteString
-            "NWS_TEXT_FAV" -> MyApplication.nwsTextFav = favoriteString
-            "SPCMESO_FAV" -> MyApplication.spcMesoFav = favoriteString
-            "RID_CA_FAV" -> MyApplication.caRidFav = favoriteString
+            "RID_FAV" -> UIPreferences.ridFav = favoriteString
+            "WFO_FAV" -> UIPreferences.wfoFav = favoriteString
+            "SND_FAV" -> UIPreferences.sndFav = favoriteString
+            "SREF_FAV" -> UIPreferences.srefFav = favoriteString
+            "NWS_TEXT_FAV" -> UIPreferences.nwsTextFav = favoriteString
+            "SPCMESO_FAV" -> UIPreferences.spcMesoFav = favoriteString
+            "RID_CA_FAV" -> UIPreferences.caRidFav = favoriteString
         }
     }
 }

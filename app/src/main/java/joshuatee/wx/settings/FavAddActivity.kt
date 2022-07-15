@@ -23,14 +23,11 @@ package joshuatee.wx.settings
 
 import android.annotation.SuppressLint
 import android.os.Bundle
-
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.GlobalArrays
-
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.models.UtilityModelSpcSrefInterface
 import joshuatee.wx.ui.BaseActivity
-
 import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.ui.ObjectRecyclerView
 import joshuatee.wx.util.Utility
@@ -136,13 +133,13 @@ class FavAddActivity : BaseActivity() {
 
     private fun saveMyApp(favorite: String) {
         when (type) {
-            "SND" -> MyApplication.sndFav = favorite
-            "WFO" -> MyApplication.wfoFav = favorite
-            "RID" -> MyApplication.ridFav = favorite
-            "NWSTEXT" -> MyApplication.nwsTextFav = favorite
-            "SREF" -> MyApplication.srefFav = favorite
-            "SPCMESO" -> MyApplication.spcMesoFav = favorite
-            "RIDCA" -> MyApplication.caRidFav = favorite
+            "SND" -> UIPreferences.sndFav = favorite
+            "WFO" -> UIPreferences.wfoFav = favorite
+            "RID" -> UIPreferences.ridFav = favorite
+            "NWSTEXT" -> UIPreferences.nwsTextFav = favorite
+            "SREF" -> UIPreferences.srefFav = favorite
+            "SPCMESO" -> UIPreferences.spcMesoFav = favorite
+            "RIDCA" -> UIPreferences.caRidFav = favorite
         }
     }
 }

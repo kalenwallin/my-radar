@@ -31,7 +31,6 @@ import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.Extensions.startAnimation
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
@@ -207,9 +206,9 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        favListParm = UtilityFavorites.setupMenu(this@SpcMesoActivity, MyApplication.spcMesoFav, displayData.param[curImg], prefToken)
+        favListParm = UtilityFavorites.setupMenu(this@SpcMesoActivity, UIPreferences.spcMesoFav, displayData.param[curImg], prefToken)
         invalidateOptionsMenu()
-        if (MyApplication.spcMesoFav.contains(":" + displayData.param[curImg] + ":"))
+        if (UIPreferences.spcMesoFav.contains(":" + displayData.param[curImg] + ":"))
             star.setIcon(GlobalVariables.STAR_ICON)
         else
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
@@ -400,7 +399,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (drw.actionBarDrawerToggle.onOptionsItemSelected(item)) {
             return true
         }
-        favListParm = UtilityFavorites.setupMenu(this, MyApplication.spcMesoFav, displayData.param[curImg], prefToken)
+        favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], prefToken)
         when (item.itemId) {
             R.id.action_product -> genericDialog(favListParm) {
                 when (it) {

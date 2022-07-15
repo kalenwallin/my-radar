@@ -25,6 +25,7 @@ import android.content.Context
 import android.graphics.Color
 import android.util.TypedValue
 import androidx.core.content.ContextCompat
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 
@@ -97,6 +98,13 @@ object UIPreferences {
     var homescreenFav = ""
     var locDisplayImg = false
 
+    var wfoFav = ""
+    var ridFav = ""
+    var sndFav = ""
+    var srefFav = ""
+    var spcMesoFav = ""
+    var caRidFav = ""
+    var nwsTextFav = ""
 
     const val animationIntervalDefault = 8
     const val HOMESCREEN_FAV_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
@@ -186,6 +194,14 @@ object UIPreferences {
 
         homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", HOMESCREEN_FAV_DEFAULT)
         locDisplayImg = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
+
+        wfoFav = getInitialPreferenceString("WFO_FAV", GlobalVariables.prefSeparator)
+        ridFav = getInitialPreferenceString("RID_FAV", GlobalVariables.prefSeparator)
+        sndFav = getInitialPreferenceString("SND_FAV", GlobalVariables.prefSeparator)
+        srefFav = getInitialPreferenceString("SREF_FAV", GlobalVariables.prefSeparator)
+        spcMesoFav = getInitialPreferenceString("SPCMESO_FAV", GlobalVariables.prefSeparator)
+        caRidFav = getInitialPreferenceString("RID_CA_FAV", GlobalVariables.prefSeparator)
+        nwsTextFav = getInitialPreferenceString("NWS_TEXT_FAV", GlobalVariables.prefSeparator)
     }
 
     private fun getInitialPreference(pref: String, initValue: Int) = MyApplication.preferences.getInt(pref, initValue)

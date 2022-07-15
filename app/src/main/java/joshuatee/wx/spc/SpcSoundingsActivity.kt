@@ -31,7 +31,7 @@ import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.Extensions.parse
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
-import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
@@ -83,9 +83,9 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        locations = UtilityFavorites.setupMenu(this@SpcSoundingsActivity, MyApplication.sndFav, office, prefToken)
+        locations = UtilityFavorites.setupMenu(this@SpcSoundingsActivity, UIPreferences.sndFav, office, prefToken)
         invalidateOptionsMenu()
-        if (MyApplication.sndFav.contains(":$office:")) {
+        if (UIPreferences.sndFav.contains(":$office:")) {
             star.setIcon(GlobalVariables.STAR_ICON)
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
@@ -153,7 +153,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        locations = UtilityFavorites.setupMenu(this, MyApplication.sndFav, office, prefToken)
+        locations = UtilityFavorites.setupMenu(this, UIPreferences.sndFav, office, prefToken)
         when (item.itemId) {
             R.id.action_sector -> genericDialog(locations) {
                 if (locations.isNotEmpty()) {

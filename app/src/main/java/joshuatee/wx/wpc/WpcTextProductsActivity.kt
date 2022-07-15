@@ -36,6 +36,7 @@ import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.MyApplication
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
@@ -101,16 +102,16 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        products = UtilityFavorites.setupMenu(this@WpcTextProductsActivity, MyApplication.nwsTextFav, product, prefToken)
+        products = UtilityFavorites.setupMenu(this@WpcTextProductsActivity, UIPreferences.nwsTextFav, product, prefToken)
         invalidateOptionsMenu()
         updateSubmenuNotificationText()
         scrollView.smoothScrollTo(0, 0)
-        if (MyApplication.nwsTextFav.contains(":$product:")) {
+        if (UIPreferences.nwsTextFav.contains(":$product:")) {
             star.setIcon(GlobalVariables.STAR_ICON)
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
-        ridFavOld = MyApplication.nwsTextFav
+        ridFavOld = UIPreferences.nwsTextFav
         FutureVoid(this, { html = UtilityDownload.getTextProduct(this@WpcTextProductsActivity, product) }, ::showText)
     }
 
@@ -149,7 +150,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (drw.actionBarDrawerToggle.onOptionsItemSelected(item)) {
             return true
         }
-        products = UtilityFavorites.setupMenu(this, MyApplication.nwsTextFav, product, prefToken)
+        products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, prefToken)
         when (item.itemId) {
             R.id.action_product -> {
                 genericDialog(products) {

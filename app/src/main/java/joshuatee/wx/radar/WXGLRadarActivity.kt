@@ -300,7 +300,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun isTdwr() = wxglRender.product in WXGLNexrad.tdwrProductList
 
     private fun setStarButton() {
-        if (MyApplication.ridFav.contains(":" + wxglRender.rid + ":")) {
+        if (UIPreferences.ridFav.contains(":" + wxglRender.rid + ":")) {
             starButton.setIcon(GlobalVariables.STAR_ICON_WHITE)
         } else {
             starButton.setIcon(GlobalVariables.STAR_OUTLINE_ICON_WHITE)
@@ -353,7 +353,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() = GlobalScope.launch(uiDispatcher) {
-        radarSitesForFavorites = UtilityFavorites.setupMenu(this@WXGLRadarActivity, MyApplication.ridFav, wxglRender.rid, prefToken)
+        radarSitesForFavorites = UtilityFavorites.setupMenu(this@WXGLRadarActivity, UIPreferences.ridFav, wxglRender.rid, prefToken)
         invalidateOptionsMenu()
         if (!isGetContentInProgress) {
             isGetContentInProgress = true
@@ -957,7 +957,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        radarSitesForFavorites = UtilityFavorites.setupMenu(this, MyApplication.ridFav, wxglRender.rid, prefToken)
+        radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, wxglRender.rid, prefToken)
         when (item.itemId) {
             R.id.action_sector -> {
                 genericDialog(radarSitesForFavorites) {

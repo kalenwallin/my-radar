@@ -42,6 +42,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.GlobalArrays
+import joshuatee.wx.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.ObjectImageMap
@@ -154,23 +155,23 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onRestart() {
-        if (ridFavOld != MyApplication.wfoFav) {
-            locationList = UtilityFavorites.setupMenu(this, MyApplication.wfoFav, wfo, prefToken)
+        if (ridFavOld != UIPreferences.wfoFav) {
+            locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
         }
         super.onRestart()
     }
 
     private fun getContent() {
-        locationList = UtilityFavorites.setupMenu(this@WfoTextActivity, MyApplication.wfoFav, wfo, prefToken)
+        locationList = UtilityFavorites.setupMenu(this@WfoTextActivity, UIPreferences.wfoFav, wfo, prefToken)
         updateSubmenuNotificationText()
         invalidateOptionsMenu()
-        if (MyApplication.wfoFav.contains(":$wfo:")) {
+        if (UIPreferences.wfoFav.contains(":$wfo:")) {
             star.setIcon(GlobalVariables.STAR_ICON)
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
         scrollView.smoothScrollTo(0, 0)
-        ridFavOld = MyApplication.wfoFav
+        ridFavOld = UIPreferences.wfoFav
         if (product != oldProduct) {
             version = 1
         }
@@ -294,7 +295,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun getContentByState() {
         scrollView.smoothScrollTo(0, 0)
-        ridFavOld = MyApplication.wfoFav
+        ridFavOld = UIPreferences.wfoFav
         if (product != oldProduct) {
             version = 1
         }
@@ -332,7 +333,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (drw.actionBarDrawerToggle.onOptionsItemSelected(item)) {
             return true
         }
-        locationList = UtilityFavorites.setupMenu(this@WfoTextActivity, MyApplication.wfoFav, wfo, prefToken)
+        locationList = UtilityFavorites.setupMenu(this@WfoTextActivity, UIPreferences.wfoFav, wfo, prefToken)
         when (item.itemId) {
             R.id.action_sector -> genericDialog(locationList) {
                 if (locationList.isNotEmpty()) {
