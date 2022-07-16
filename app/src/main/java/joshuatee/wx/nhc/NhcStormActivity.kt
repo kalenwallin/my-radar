@@ -28,7 +28,6 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getImage
-
 import joshuatee.wx.R
 import joshuatee.wx.notifications.UtilityNotificationNhc
 import joshuatee.wx.objects.FutureText

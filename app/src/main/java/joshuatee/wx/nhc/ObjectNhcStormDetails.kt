@@ -22,8 +22,6 @@
 package joshuatee.wx.nhc
 
 import java.io.Serializable
-
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.MyApplication
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMath

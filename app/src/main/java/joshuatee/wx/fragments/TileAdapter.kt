@@ -4,9 +4,7 @@ import android.content.Context
 import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.ViewGroup
-
 import java.util.Collections
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.util.Utility
