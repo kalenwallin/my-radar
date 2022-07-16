@@ -28,14 +28,12 @@
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] move UtilityHomeScreen.setupMap() to UIPref init
 // [REF] move storage containers in MyApp (DataStorage types) somewhere else
-// [REF] cleanup toplevel - widgets need to stay
-// [REF] move remaining patterns to RegExp (or test and don't use)
 // [REF] ObjectPolygonWatch ?
 // [FIX] NHCStorm for Central Pac
 ```
 [[_TOC_]]
 
-## 55615 2022_07_15
+## 55615 2022_07_16
 * [ADD] NWS Radar Mosaic - play icon toggles to stop and add ability to stop animation via button
 * [ADD] Nexrad radar long press - shorten verbiage
 
