@@ -90,35 +90,6 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "Cities",
-                        "COD_CITIES_DEFAULT",
-                        R.string.cod_cities_default_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Highways",
-                        "COD_HW_DEFAULT",
-                        R.string.cod_hw_default_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Secondary roads",
-                        "RADAR_HW_ENH_EXT",
-                        R.string.hw_enh_ext_label
-                ).card
-        )
-
-
-
-
-
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
                         "Location marker",
                         "COD_LOCDOT_DEFAULT",
                         R.string.cod_locdot_default_label
@@ -172,6 +143,14 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.radar_center_on_location_default_label
                 ).card
         )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Cities",
+                        "COD_CITIES_DEFAULT",
+                        R.string.cod_cities_default_label
+                ).card
+        )
 
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -214,7 +193,14 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.show_hi_label
                 ).card
         )
-
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Highways",
+                        "COD_HW_DEFAULT",
+                        R.string.cod_hw_default_label
+                ).card
+        )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
@@ -269,6 +255,14 @@ class SettingsRadarActivity : BaseActivity() {
                         "Screen stays on and auto refresh radar",
                         "RADAR_AUTOREFRESH",
                         R.string.autorefresh_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Secondary roads",
+                        "RADAR_HW_ENH_EXT",
+                        R.string.hw_enh_ext_label
                 ).card
         )
         linearLayout.addView(
