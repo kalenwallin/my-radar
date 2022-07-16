@@ -14,10 +14,8 @@ import android.content.Intent
 import android.os.IBinder
 import android.provider.Settings
 import androidx.core.content.ContextCompat
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.notifications.UtilityNotification
 import android.app.NotificationManager

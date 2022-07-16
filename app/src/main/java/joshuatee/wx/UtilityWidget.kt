@@ -22,7 +22,6 @@
 package joshuatee.wx
 
 import java.io.File
-
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
