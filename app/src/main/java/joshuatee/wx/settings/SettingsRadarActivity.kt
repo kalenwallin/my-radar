@@ -183,6 +183,15 @@ class SettingsRadarActivity : BaseActivity() {
                 Utility.writePref(this, "LOCDOT_FOLLOWS_GPS", "false")
             }
         }
+
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Black background",
+                        "NWS_RADAR_BG_BLACK",
+                        R.string.nws_black_bg_label
+                ).card
+        )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
@@ -191,12 +200,13 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.radar_center_on_location_default_label
                 ).card
         )
+
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "Black background",
-                        "NWS_RADAR_BG_BLACK",
-                        R.string.nws_black_bg_label
+                        "Convective Outlook Day One",
+                        "RADAR_SHOW_SWO",
+                        R.string.show_swo_label
                 ).card
         )
         linearLayout.addView(
@@ -210,14 +220,6 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "County labels",
-                        "RADAR_COUNTY_LABELS",
-                        R.string.show_county_labels_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
                         "Counties use high resolution data",
                         "RADAR_COUNTY_HIRES",
                         R.string.county_hires_label
@@ -226,19 +228,12 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "States use high resolution data",
-                        "RADAR_STATE_HIRES",
-                        R.string.state_hires_label
+                        "County labels",
+                        "RADAR_COUNTY_LABELS",
+                        R.string.show_county_labels_label
                 ).card
         )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Storm tracks",
-                        "RADAR_SHOW_STI",
-                        R.string.show_sti_label
-                ).card
-        )
+
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
@@ -247,30 +242,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.show_hi_label
                 ).card
         )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Tornado Vortex Signature",
-                        "RADAR_SHOW_TVS",
-                        R.string.show_tvs_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Convective Outlook Day One",
-                        "RADAR_SHOW_SWO",
-                        R.string.show_swo_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Screen stays on and auto refresh radar",
-                        "RADAR_AUTOREFRESH",
-                        R.string.autorefresh_label
-                ).card
-        )
+
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
@@ -301,6 +273,39 @@ class SettingsRadarActivity : BaseActivity() {
                         "Remember location / product",
                         "WXOGL_REMEMBER_LOCATION",
                         R.string.rememberloc_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Screen stays on and auto refresh radar",
+                        "RADAR_AUTOREFRESH",
+                        R.string.autorefresh_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "States use high resolution data",
+                        "RADAR_STATE_HIRES",
+                        R.string.state_hires_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Storm tracks",
+                        "RADAR_SHOW_STI",
+                        R.string.show_sti_label
+                ).card
+        )
+
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Tornado Vortex Signature",
+                        "RADAR_SHOW_TVS",
+                        R.string.show_tvs_label
                 ).card
         )
         linearLayout.addView(
