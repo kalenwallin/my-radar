@@ -122,16 +122,14 @@ class MyApplication : Application() {
             UtilityHomeScreen.setupMap()
             RadarPreferences.radarGeometrySetColors()
             NotificationPreferences.initPreferences()
-            listOf(94, 99, 134, 135, 159, 161, 163, 165, 172).forEach {
+            WXGLNexrad.colorPaletteProducts.forEach {
                 ObjectColorPalette.radarColorPalette[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
+                ObjectColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
             }
             cardCorners = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, preferences.getInt("CARD_CORNER_RADIUS", 0).toFloat(), dm)
             telecineVideoSizePercentage = preferencesTelecine.getInt("video-size", 100)
             telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
             telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
-            WXGLNexrad.colorPaletteProducts.forEach {
-                ObjectColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
-            }
             Location.currentLocationStr = getInitialPreferenceString("CURRENT_LOC_FRAGMENT", "1")
             severeDashboardTor.update(context)
             severeDashboardTst.update(context)
