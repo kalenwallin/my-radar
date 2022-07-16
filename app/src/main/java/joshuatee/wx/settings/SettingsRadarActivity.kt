@@ -331,6 +331,9 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.radar_show_wpc_fronts_label
                 ).card
         )
+        //
+        // start of slides
+        //
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
@@ -345,32 +348,10 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
-                        "Warning line size",
-                        "RADAR_WARN_LINESIZE",
-                        R.string.warn_linesize_np_label,
-                        RadarPreferences.radarWarnLineSizeDefault,
-                        1,
-                        10
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "MCD/MPD/Watch line size",
-                        "RADAR_WATMCD_LINESIZE",
-                        R.string.watmcd_linesize_np,
-                        RadarPreferences.radarWatchMcdLineSizeDefault,
-                        1,
-                        10
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "State line size",
-                        "RADAR_STATE_LINESIZE",
-                        R.string.state_linesize_np,
-                        2,
+                        "Convective outlook line size",
+                        "RADAR_SWO_LINESIZE",
+                        R.string.swo_linesize_np,
+                        3,
                         1,
                         10
                 ).card
@@ -381,39 +362,6 @@ class SettingsRadarActivity : BaseActivity() {
                         "County line size",
                         "RADAR_COUNTY_LINESIZE",
                         R.string.county_linesize_np,
-                        2,
-                        1,
-                        10
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Highway line size",
-                        "RADAR_HW_LINESIZE",
-                        R.string.hw_linesize_np,
-                        2,
-                        1,
-                        10
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Secondary road line size",
-                        "RADAR_HWEXT_LINESIZE",
-                        R.string.hwext_linesize_np,
-                        2,
-                        1,
-                        10
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Lake line size",
-                        "RADAR_LAKE_LINESIZE",
-                        R.string.lakes_linesize_np,
                         2,
                         1,
                         10
@@ -433,10 +381,76 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
+                        "Highway line size",
+                        "RADAR_HW_LINESIZE",
+                        R.string.hw_linesize_np,
+                        2,
+                        1,
+                        10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Lake line size",
+                        "RADAR_LAKE_LINESIZE",
+                        R.string.lakes_linesize_np,
+                        2,
+                        1,
+                        10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "MCD/MPD/Watch line size",
+                        "RADAR_WATMCD_LINESIZE",
+                        R.string.watmcd_linesize_np,
+                        RadarPreferences.radarWatchMcdLineSizeDefault,
+                        1,
+                        10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Secondary road line size",
+                        "RADAR_HWEXT_LINESIZE",
+                        R.string.hwext_linesize_np,
+                        2,
+                        1,
+                        10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "State line size",
+                        "RADAR_STATE_LINESIZE",
+                        R.string.state_linesize_np,
+                        2,
+                        1,
+                        10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
                         "Storm tracks line size",
                         "RADAR_STI_LINESIZE",
                         R.string.sti_linesize_np,
                         3,
+                        1,
+                        10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Warning line size",
+                        "RADAR_WARN_LINESIZE",
+                        R.string.warn_linesize_np_label,
+                        RadarPreferences.radarWarnLineSizeDefault,
                         1,
                         10
                 ).card
@@ -452,17 +466,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Convective outlook line size",
-                        "RADAR_SWO_LINESIZE",
-                        R.string.swo_linesize_np,
-                        3,
-                        1,
-                        10
-                ).card
-        )
+
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
