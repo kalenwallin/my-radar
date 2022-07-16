@@ -71,11 +71,7 @@ class MyApplication : Application() {
         initPreferences(this)
         Location.refreshLocationData(this)
         okhttpInit()
-
-        if (NotificationPreferences.notifTts) {
-            UtilityTts.initTts(applicationContext)
-            UtilityLog.d("wx", "DEBUG: TTS init for notif" )
-        }
+        loadTts(applicationContext)
         loadGeomAndColorBuffers(this)
     }
 
@@ -148,6 +144,13 @@ class MyApplication : Application() {
             mcdNoList.update(context)
             mpdLatLon.update(context)
             mpdNoList.update(context)
+        }
+
+        fun loadTts(context: Context) {
+            if (NotificationPreferences.notifTts) {
+                UtilityTts.initTts(context)
+                UtilityLog.d("wx", "DEBUG: TTS init for notif" )
+            }
         }
 
         fun loadGeomAndColorBuffers(context: Context) {
