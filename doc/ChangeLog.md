@@ -12,7 +12,6 @@
 // TODO [REF] add ObjectLocation
 // TODO [FIX] 7day not honoring C/F setting
 // TODO [FIX] usalerts sps don't show radar icon if no poly
-// TODO [REF] deprecate SettingsPlaylistAutodownloadActivity
 // TODO [REF] migrate all to Future* (models/radar/LocationFragment)
 // TODO [FIX] textual vwp is not looking to good
 // TODO [FIX] deprecate UtilityUI.makeToastLegacy
