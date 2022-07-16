@@ -38,16 +38,14 @@ import androidx.fragment.app.Fragment
 import androidx.cardview.widget.CardView
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.settings.Location
-import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.util.*
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.notifications.UtilityNotificationTools
 import joshuatee.wx.objects.*
 import joshuatee.wx.radar.*
-import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.*
+import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.*
 import kotlinx.coroutines.*
 
@@ -508,9 +506,9 @@ class LocationFragment : Fragment() {
 
     private fun setImageOnClick() {
         homeScreenImageCards.indices.forEach { ii ->
-            val cl = MyApplication.HM_CLASS[homeScreenImageCards[ii].product]
-            val id = MyApplication.HM_CLASS_ID[homeScreenImageCards[ii].product]
-            val argsOrig = MyApplication.HM_CLASS_ARGS[homeScreenImageCards[ii].product]
+            val cl = UtilityHomeScreen.HM_CLASS[homeScreenImageCards[ii].product]
+            val id = UtilityHomeScreen.HM_CLASS_ID[homeScreenImageCards[ii].product]
+            val argsOrig = UtilityHomeScreen.HM_CLASS_ARGS[homeScreenImageCards[ii].product]
             homeScreenImageCards[ii].setOnClickListener {
                 if (argsOrig != null) {
                     val args = arrayOfNulls<String>(argsOrig.size)

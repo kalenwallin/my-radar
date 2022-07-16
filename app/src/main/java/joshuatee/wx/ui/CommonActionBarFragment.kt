@@ -31,7 +31,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.*
@@ -42,6 +41,7 @@ import joshuatee.wx.canada.*
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.SettingsMainActivity
+import joshuatee.wx.settings.UtilityHomeScreen
 
 open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListener {
 
@@ -140,6 +140,6 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
     }
 
     fun openActivity(context: Context, activityName: String) {
-        ObjectIntent(context, MyApplication.HM_CLASS[activityName]!!, MyApplication.HM_CLASS_ID[activityName]!!, MyApplication.HM_CLASS_ARGS[activityName]!!)
+        ObjectIntent(context, UtilityHomeScreen.HM_CLASS[activityName]!!, UtilityHomeScreen.HM_CLASS_ID[activityName]!!, UtilityHomeScreen.HM_CLASS_ARGS[activityName]!!)
     }
 }

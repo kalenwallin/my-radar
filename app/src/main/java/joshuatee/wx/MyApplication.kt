@@ -80,9 +80,7 @@ class MyApplication : Application() {
     }
 
     companion object {
-        val HM_CLASS = mutableMapOf<String, Class<*>>()
-        val HM_CLASS_ARGS = mutableMapOf<String, Array<String>>()
-        val HM_CLASS_ID = mutableMapOf<String, String>()
+
         var httpClient: OkHttpClient? = null
         lateinit var preferences: SharedPreferences
         private lateinit var preferencesTelecine: SharedPreferences
