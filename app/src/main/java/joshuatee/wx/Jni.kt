@@ -22,6 +22,8 @@
 package joshuatee.wx
 
 // interface to JNI functions to be used by all Java files
+// This file must stay in this location otherwise the underlying C source code files need
+// to be updated
 
 import java.nio.ByteBuffer
 

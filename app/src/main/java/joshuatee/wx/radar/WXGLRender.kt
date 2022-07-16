@@ -32,7 +32,6 @@ import android.opengl.GLES20
 import android.opengl.Matrix
 import joshuatee.wx.Extensions.isEven
 import joshuatee.wx.Jni
-import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType

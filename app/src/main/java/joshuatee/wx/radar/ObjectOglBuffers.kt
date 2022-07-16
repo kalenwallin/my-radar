@@ -22,12 +22,9 @@
 package joshuatee.wx.radar
 
 import android.graphics.Color
-
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-
 import joshuatee.wx.Jni
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.objects.GeographyType
