@@ -25,7 +25,6 @@
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] when animating in vis/mosaic, show stop button, etc
-// [REF] move UtilityHomeScreen.setupMap() to UIPref init
 // [REF] move storage containers in MyApp (DataStorage types) somewhere else
 // [REF] ObjectPolygonWatch ?
 // [FIX] NHCStorm for Central Pac
