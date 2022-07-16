@@ -104,10 +104,10 @@ class MyApplication : Application() {
         const val telecineSwitchShowTouches = false
         var contentResolverLocal: ContentResolver? = null
         var newline = ""
-        var space: Pattern = Pattern.compile(" ")
-        var colon: Pattern = Pattern.compile(":")
-        var slash: Pattern = Pattern.compile("/")
-        var comma: Pattern = Pattern.compile(",")
+        val space: Pattern = Pattern.compile(" ")
+        val colon: Pattern = Pattern.compile(":")
+        val slash: Pattern = Pattern.compile("/")
+        val comma: Pattern = Pattern.compile(",")
         val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
         val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
         val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
