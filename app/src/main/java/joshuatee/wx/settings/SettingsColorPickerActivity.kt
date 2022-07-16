@@ -25,7 +25,6 @@ import joshuatee.wx.R
 import joshuatee.wx.ui.ColorPicker.OnColorChangedListener
 import joshuatee.wx.MyApplication
 import joshuatee.wx.ui.UtilityToolbar
-
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar

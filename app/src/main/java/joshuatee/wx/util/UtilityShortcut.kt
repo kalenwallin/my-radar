@@ -30,7 +30,6 @@ import android.graphics.drawable.Icon
 import android.net.Uri
 import androidx.appcompat.widget.Toolbar
 import android.view.Menu
-
 import joshuatee.wx.R
 import joshuatee.wx.activitiesmisc.WfoTextActivity
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity

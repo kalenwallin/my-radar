@@ -22,7 +22,6 @@
 package joshuatee.wx.settings
 
 import android.annotation.SuppressLint
-
 import android.os.Bundle
 import android.view.View
 import android.view.View.OnClickListener
@@ -40,11 +39,8 @@ class SettingsLocationCanadaMapActivity : BaseActivity(), OnClickListener {
     // Use image maps to select locations for canada to save
     // arg1: province or territory
     //
-    //
 
-    companion object {
-        const val URL = ""
-    }
+    companion object { const val URL = "" }
 
     private var url = ""
 

@@ -26,7 +26,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Paint.Style
-
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.ProjectionType
 import java.nio.ByteBuffer

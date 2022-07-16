@@ -29,7 +29,6 @@ import androidx.appcompat.app.ActionBarDrawerToggle
 import android.util.SparseArray
 import android.widget.ExpandableListView
 import joshuatee.wx.util.MyExpandableListAdapter
-
 import joshuatee.wx.R
 import joshuatee.wx.util.Group
 import joshuatee.wx.util.Utility

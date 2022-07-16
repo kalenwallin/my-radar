@@ -22,7 +22,6 @@
 package joshuatee.wx.util
 
 import java.util.regex.Pattern
-
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.MyApplication
 import joshuatee.wx.common.RegExp
