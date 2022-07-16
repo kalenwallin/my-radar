@@ -38,12 +38,12 @@ import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
-import joshuatee.wx.MyApplication
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.ObjectCardText
@@ -288,7 +288,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val state = locationList[0].split(" ")[1]
         wfoListPerState.clear()
         GlobalArrays.wfos.filter { it.contains(state) }.forEach {
-                    wfoListPerState.add(MyApplication.space.split(it)[0].replace(":", ""))
+                    wfoListPerState.add(RegExp.space.split(it)[0].replace(":", ""))
                 }
         wfoListPerState.sort()
     }

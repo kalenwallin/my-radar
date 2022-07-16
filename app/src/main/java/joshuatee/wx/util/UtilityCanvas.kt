@@ -81,7 +81,7 @@ internal object UtilityCanvas {
             }
             if (textSize > 0) {
                 canvas.drawText(
-                        MyApplication.comma.split(UtilityCities.list[it].city)[0],
+                        RegExp.comma.split(UtilityCities.list[it].city)[0],
                         coordinates[0].toFloat() + 4,
                         coordinates[1].toFloat() - 4,
                         paint

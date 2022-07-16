@@ -22,7 +22,7 @@
 package joshuatee.wx.notifications
 
 import android.content.Context
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityTime
@@ -52,7 +52,7 @@ object UtilityNotificationUtils {
             val maxCnt = 40
             if (tokenCnt > maxCnt) {
                 issuedStr = ""
-                val issuedTokens = MyApplication.comma.split(issuedStrOrig)
+                val issuedTokens = RegExp.comma.split(issuedStrOrig)
                 for (j in maxCnt / 2 until issuedTokens.size) {
                     issuedStr = issuedStr + "," + issuedTokens[j]
                 }

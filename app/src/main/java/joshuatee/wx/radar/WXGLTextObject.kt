@@ -29,6 +29,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
@@ -418,8 +419,8 @@ class WXGLTextObject(
             if (wxglRender.zoom > 0.5) {
                 obsArr.indices.forEach {
                     if (it < obsArr.size && it < obsArrExt.size) {
-                        val observations = MyApplication.colon.split(obsArr[it])
-                        val observationsExtended = MyApplication.colon.split(obsArrExt[it])
+                        val observations = RegExp.colon.split(obsArr[it])
+                        val observationsExtended = RegExp.colon.split(obsArrExt[it])
                         if (observations.size > 1) {
                             spotterLat = observations[0].toDoubleOrNull() ?: 0.0
                             spotterLon = observations[1].toDoubleOrNull() ?: 0.0

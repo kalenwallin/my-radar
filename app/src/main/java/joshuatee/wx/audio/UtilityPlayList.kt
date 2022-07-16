@@ -25,6 +25,7 @@ import java.util.Locale
 import android.content.Context
 import android.view.View
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectPopupMessage
 import joshuatee.wx.util.Utility
@@ -60,7 +61,7 @@ object UtilityPlayList {
 
     internal fun downloadAll(context: Context): String {
         var string = ""
-        val items = MyApplication.colon.split(UIPreferences.playlistStr)
+        val items = RegExp.colon.split(UIPreferences.playlistStr)
         val formattedDate = UtilityTime.getDateAsString(FORMAT_TIME_STR)
         (1 until items.size).forEach {
             var text = UtilityDownload.getTextProduct(context, items[it])

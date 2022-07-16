@@ -33,8 +33,8 @@ import android.widget.AdapterView
 import android.widget.LinearLayout
 import androidx.core.view.GravityCompat
 import java.util.Locale
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
@@ -210,7 +210,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             om.rtd.listRun = om.ncepRuns
             miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
             (0 until om.times.size).forEach {
-                val items = MyApplication.space.split(om.times[it])[0]
+                val items = RegExp.space.split(om.times[it])[0]
                 om.times[it] = "$items " + UtilityModels.convertTimeRunToTimeString(om.rtd.mostRecentRun.replace("Z", ""), items, true)
             }
         } else {

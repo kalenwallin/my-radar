@@ -22,13 +22,11 @@
 package joshuatee.wx.audio
 
 import java.util.Locale
-
 import android.content.Context
 import android.view.View
-
 import joshuatee.wx.settings.Location
 import joshuatee.wx.spc.SpcMesoActivity
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.util.Utility
 import joshuatee.wx.wpc.WpcTextProductsActivity
@@ -40,7 +38,7 @@ object UtilityVoiceCommand {
         var radarSite = radarSiteArg
         var wfo = wfoOriginal
         var gotHit = true
-        val tokens = MyApplication.space.split(vrString)
+        val tokens = RegExp.space.split(vrString)
         if (vrString.contains("radar")) {
             var validRid = true
             if (tokens.size > 1) {

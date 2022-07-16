@@ -37,6 +37,7 @@ import android.content.Intent
 import android.widget.LinearLayout
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.ui.BaseActivity
@@ -320,7 +321,7 @@ class SettingsNotificationsActivity : BaseActivity() {
         val nwsWfoFilterStr = Utility.readPref(this, "NOTIF_WFO_FILTER", "")
         var valueInArray: Boolean
         items.indices.forEach { i ->
-            valueInArray = MyApplication.colon.split(nwsWfoFilterStr).any { it == items[i] }
+            valueInArray = RegExp.colon.split(nwsWfoFilterStr).any { it == items[i] }
             if (valueInArray) {
                 checkedItems[i] = true
                 selectedItems.add(i)

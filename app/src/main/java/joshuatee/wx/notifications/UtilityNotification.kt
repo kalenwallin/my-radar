@@ -52,6 +52,7 @@ import joshuatee.wx.Extensions.*
 import android.media.AudioAttributes
 import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
 
@@ -116,7 +117,7 @@ object UtilityNotification {
                 var nws1StateCurrent = ""
                 if (Location.isUS(locNumInt)) {
                     val nwsLocation = Utility.getWfoSiteName(MyApplication.locations[locNumInt].wfo)
-                    val nwsLocationArr = MyApplication.comma.split(nwsLocation)
+                    val nwsLocationArr = RegExp.comma.split(nwsLocation)
                     nws1StateCurrent = nwsLocationArr[0]
                 }
                 val bitmap: Bitmap

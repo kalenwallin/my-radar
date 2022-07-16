@@ -31,6 +31,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.Location
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
@@ -249,7 +250,7 @@ class BackgroundFetch(val context: Context) {
     private fun cancelOldNotifications(notificationString: String) {
         val oldNotificationString = Utility.readPref(context, "NOTIF_STR", "")
         val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val notificationList = MyApplication.comma.split(oldNotificationString)
+        val notificationList = RegExp.comma.split(oldNotificationString)
         notificationList.filterNot { notificationString.contains(it) }.forEach {
             notifier.cancel(it, 1)
         }

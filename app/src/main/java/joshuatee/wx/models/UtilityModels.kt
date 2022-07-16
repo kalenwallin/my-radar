@@ -30,7 +30,7 @@ import java.sql.Date
 import java.util.Calendar
 import java.util.TimeZone
 import joshuatee.wx.Extensions.startAnimation
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.objects.FutureVoid
@@ -205,7 +205,7 @@ object UtilityModels {
                 run = ((run.toIntOrNull() ?: 0) - 24).toString()
             }
             (0 until listTime.size).forEach {
-                val tmpStr = MyApplication.space.split(listTime[it])[0].replace(prefix, "")
+                val tmpStr = RegExp.space.split(listTime[it])[0].replace(prefix, "")
                 listTime[it] = prefix + tmpStr + " " + convertTimeRunToTimeString(run, tmpStr, showDate)
             }
             //dataAdapterTime.notifyDataSetChanged()

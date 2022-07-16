@@ -25,8 +25,8 @@ import android.content.Context
 import joshuatee.wx.Extensions.getHtmlSep
 import joshuatee.wx.Extensions.parse
 import joshuatee.wx.Extensions.parseColumn
-import joshuatee.wx.MyApplication
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DownloadTimer
 
 internal object UtilitySwoDayOne {
@@ -71,7 +71,7 @@ internal object UtilitySwoDayOne {
                 val polygons = data.split(":").dropLastWhile { it.isEmpty() }
                 if (polygons.isNotEmpty()) {
                     polygons.forEach { polygon ->
-                        val numbers = MyApplication.space.split(polygon)
+                        val numbers = RegExp.space.split(polygon)
                         val x = numbers.filterIndexed { index: Int, _: String -> index and 1 == 0 }.map { it.toDoubleOrNull() ?: 0.0 }
                         val y = numbers.filterIndexed { index: Int, _: String -> index and 1 != 0 }.map { (it.toDoubleOrNull() ?: 0.0) * -1.0 }
                         if (x.isNotEmpty() && y.isNotEmpty()) {

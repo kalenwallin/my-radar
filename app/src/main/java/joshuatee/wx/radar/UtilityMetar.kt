@@ -30,6 +30,7 @@ import joshuatee.wx.util.UtilityMath
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import java.util.regex.Pattern
@@ -81,9 +82,9 @@ internal object UtilityMetar {
                 var validWind = false
                 var validWindGust = false
                 if ((z.startsWith("K") || z.startsWith("P")) && !z.contains("NIL")) {
-                    val tmpArr2 = MyApplication.space.split(z)
+                    val tmpArr2 = RegExp.space.split(z)
                     val tmpBlob = z.parse(pattern1)
-                    val tdArr = MyApplication.slash.split(tmpBlob)
+                    val tdArr = RegExp.slash.split(tmpBlob)
                     var timeBlob = ""
                     if (tmpArr2.size > 1) {
                         timeBlob = tmpArr2[1]
@@ -95,7 +96,7 @@ internal object UtilityMetar {
                     }
                     val conditionsBlob = z.parse(pattern5)
                     var visBlob = z.parse(" ([0-9].*?SM) ")
-                    val visBlobArr = MyApplication.space.split(visBlob)
+                    val visBlobArr = RegExp.space.split(visBlob)
                     val visBlobDisplay = visBlobArr.last()
                     visBlob = visBlobArr.last().replace("SM", "")
                     // might have 1/2 or 1/4 , just call it zero

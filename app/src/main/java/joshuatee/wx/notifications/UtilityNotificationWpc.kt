@@ -33,6 +33,7 @@ import android.graphics.Color
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.PolygonType.MPD
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.NotificationPreferences
@@ -45,8 +46,8 @@ internal object UtilityNotificationWpc {
         val textMcd = MyApplication.mpdLatLon.value
         val textMcdNoList = MyApplication.mpdNoList.value
         var notifUrls = ""
-        val items = MyApplication.colon.split(textMcd)
-        val mpdNumbers = MyApplication.colon.split(textMcdNoList)
+        val items = RegExp.colon.split(textMcd)
+        val mpdNumbers = RegExp.colon.split(textMcdNoList)
         items.indices.forEach { z ->
             val latLons = LatLon.parseStringToLatLons(items[z], -1.0, false)
             if (latLons.isNotEmpty()) {

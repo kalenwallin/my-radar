@@ -22,11 +22,11 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UtilityLocation
 import java.util.regex.Pattern
 
@@ -56,7 +56,7 @@ internal object WXGLNexradLevel3TVS {
         tvs.forEach {
             val ecc = ExternalGeodeticCalculator()
             val string = it.parse(pattern2)
-            val items = MyApplication.slash.split(string)
+            val items = RegExp.slash.split(string)
             val degree = items[0].replace(" ", "").toIntOrNull() ?: 0
             val nm = items[1].replace(" ", "").toIntOrNull() ?: 0
             val start = ExternalGlobalCoordinates(location)

@@ -27,6 +27,7 @@ import android.graphics.Matrix
 import android.net.Uri
 import android.widget.RemoteViews
 import joshuatee.wx.*
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
@@ -89,7 +90,7 @@ class ObjectWidgetCC(context: Context) {
         val wbIcon = UtilityImg.vectorDrawableToBitmap(context, R.drawable.ic_navigation_white_24dp, UIPreferences.widgetHighlightTextColor)
         var windBardRotate = 0.0f
         if (currentConditionsList.size > 2) {
-            val tmpWindArr = MyApplication.space.split(currentConditionsList[2])
+            val tmpWindArr = RegExp.space.split(currentConditionsList[2])
             var windDirStr = ""
             if (tmpWindArr.isNotEmpty()) {
                 windDirStr = tmpWindArr[0]

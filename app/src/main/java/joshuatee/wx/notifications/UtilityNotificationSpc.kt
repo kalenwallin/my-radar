@@ -40,6 +40,7 @@ import android.graphics.Color
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
@@ -132,7 +133,7 @@ internal object UtilityNotificationSpc {
                     string += UtilityNotification.storeWatchMcdLatLon(it)
                     string = string.replace(" 99.99 99.99 ", " ") // need for the way SPC ConvO seperates on 8 's
                 } // end looping over polygons of one threat level
-                val items = MyApplication.colon.split(string)
+                val items = RegExp.colon.split(string)
                 items.forEach {
                     val latLons = LatLon.parseStringToLatLons(it, -1.0, false)
                     // inject bounding box coords if first doesn't equal last
@@ -166,8 +167,8 @@ internal object UtilityNotificationSpc {
         val textMcd = MyApplication.mcdLatLon.value
         val textMcdNoList = MyApplication.mcdNoList.value
         var notifUrls = ""
-        val items = MyApplication.colon.split(textMcd)
-        val mcdNumbers = MyApplication.colon.split(textMcdNoList)
+        val items = RegExp.colon.split(textMcd)
+        val mcdNumbers = RegExp.colon.split(textMcdNoList)
         items.indices.forEach { z ->
             val latLons = LatLon.parseStringToLatLons(items[z], -1.0, false)
             if (latLons.isNotEmpty()) {
