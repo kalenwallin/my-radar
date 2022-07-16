@@ -6,12 +6,15 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55611 2022_07_15 (BETA)
+## 55615 2022_07_16 (BETA)
 * [REF] Refactor some parts of the code base to make it more maintainable - you should not notice anything
 * [ADD] (main screen tabs) Switch to ViewPager2 and use FragmentStateAdapter since Google deprecated ViewPager - you should not notice anything
 * [ADD] Option to use new NWS Radar Mosaic (restart required). This is a temporary option as it appears likely the default mosaic will switch to NWS (away from AWC) later this year. Note the behavior may change slightly as the feature is refined
 * [REF] Change Level2 data site back to nomads after maintenance in Apr 2022
 * [REF] (remove unused assets to slightly reduce size of app) remove MyApplication.radarHwEnh, git rm ./app/src/main/res/raw/hw
+* [ADD] NWS Radar Mosaic - play icon toggles to stop and add ability to stop animation via button
+* [ADD] Nexrad radar long press - shorten verbiage
+* [FIX] partial - For NHC central pacific storms (images show but not text product - work in progress)
 
 ## 55607 2022_07_09 (BETA)
 * [FIX] NHC notifications will now alert for ATL or EPAC depending on which is selected
