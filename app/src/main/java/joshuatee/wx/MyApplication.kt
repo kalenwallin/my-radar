@@ -83,6 +83,7 @@ class MyApplication : Application() {
         lateinit var editor: SharedPreferences.Editor
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context
+
         var deviceScale = 0.0f
         var cardCorners = 0.0f
         var padding = 0
@@ -90,10 +91,12 @@ class MyApplication : Application() {
         var paddingSmall = 0
         var lLpadding = 0.0f
         var actionBarHeight = 0
+
         var telecineVideoSizePercentage = 0
         var telecineSwitchShowCountdown = false
         var telecineSwitchRecordingNotification = false
         const val telecineSwitchShowTouches = false
+
         var contentResolverLocal: ContentResolver? = null
         val newline: String = System.lineSeparator()
 
