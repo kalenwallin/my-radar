@@ -22,7 +22,6 @@
 package joshuatee.wx.canada
 
 import java.util.Locale
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
