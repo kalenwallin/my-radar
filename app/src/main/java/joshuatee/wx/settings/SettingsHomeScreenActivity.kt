@@ -93,8 +93,12 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
         if (favoriteString != "") {
             favoriteList.clear()
-            tempList.forEach { favoriteList.add(it) }
-            if (firstTime) labels = mutableListOf()
+            tempList.forEach {
+                favoriteList.add(it)
+            }
+            if (firstTime) {
+                labels = mutableListOf()
+            }
             favoriteList.indices.forEach { k ->
                 if (!firstTime) {
                     labels[k] = findPositionAFD(favoriteList[k])
@@ -160,7 +164,9 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             favoriteList[0] = tmp
         }
         favoriteString = ""
-        favoriteList.forEach { favoriteString += ":$it" }
+        favoriteList.forEach {
+            favoriteString += ":$it"
+        }
         updateList()
     }
 
@@ -177,7 +183,9 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             favoriteList[favoriteList.lastIndex] = tmp
         }
         favoriteString = ""
-        favoriteList.forEach { favoriteString += ":$it" }
+        favoriteList.forEach {
+            favoriteString += ":$it"
+        }
         updateList()
     }
 
