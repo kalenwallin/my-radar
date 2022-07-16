@@ -111,46 +111,10 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.hw_enh_ext_label
                 ).card
         )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Canadian and Mexican borders",
-                        "RADAR_CAMX_BORDERS",
-                        R.string.camx_borders_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Lakes and rivers",
-                        "COD_LAKES_DEFAULT",
-                        R.string.cod_lakes_default_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Spotters",
-                        "WXOGL_SPOTTERS",
-                        R.string.spotters_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Spotter labels",
-                        "WXOGL_SPOTTERS_LABEL",
-                        R.string.spotters_label_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Observations",
-                        "WXOGL_OBS",
-                        R.string.obs_label
-                ).card
-        )
+
+
+
+
 
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -190,6 +154,14 @@ class SettingsRadarActivity : BaseActivity() {
                         "Black background",
                         "NWS_RADAR_BG_BLACK",
                         R.string.nws_black_bg_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Canadian and Mexican borders",
+                        "RADAR_CAMX_BORDERS",
+                        R.string.camx_borders_label
                 ).card
         )
         linearLayout.addView(
@@ -254,6 +226,14 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
+                        "Lakes and rivers",
+                        "COD_LAKES_DEFAULT",
+                        R.string.cod_lakes_default_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
                         "Multi-pane: share lat/lon/zoom",
                         "DUALPANE_SHARE_POSN",
                         R.string.dualpaneshareposn_label
@@ -270,6 +250,14 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
+                        "Observations",
+                        "WXOGL_OBS",
+                        R.string.obs_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
                         "Remember location / product",
                         "WXOGL_REMEMBER_LOCATION",
                         R.string.rememberloc_label
@@ -281,6 +269,22 @@ class SettingsRadarActivity : BaseActivity() {
                         "Screen stays on and auto refresh radar",
                         "RADAR_AUTOREFRESH",
                         R.string.autorefresh_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Spotters",
+                        "WXOGL_SPOTTERS",
+                        R.string.spotters_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Spotter labels",
+                        "WXOGL_SPOTTERS_LABEL",
+                        R.string.spotters_label_label
                 ).card
         )
         linearLayout.addView(
