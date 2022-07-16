@@ -33,7 +33,7 @@
 [[_TOC_]]
 
 ## 55617 2022_07_16
-
+* [ADD] Nexrad radar long press - shorten verbiage (con't)
 
 ## 55616 2022_07_16
 * [ADD] Radar settings - mostly alphabetized now with common options listed at top
