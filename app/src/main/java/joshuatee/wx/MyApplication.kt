@@ -57,6 +57,7 @@ class MyApplication : Application() {
         contentResolverLocal = contentResolver
         val res = resources
         dm = res.displayMetrics
+
         deviceScale = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 1f, dm)
         padding = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, res.getDimension(R.dimen.padding_dynamic_tv), dm).toInt()
         paddingSettings = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, res.getDimension(R.dimen.padding_dynamic_tv_settings), dm).toInt()
@@ -66,9 +67,11 @@ class MyApplication : Application() {
         if (theme.resolveAttribute(android.R.attr.actionBarSize, tv, true)) {
             actionBarHeight = TypedValue.complexToDimensionPixelSize(tv.data, res.displayMetrics)
         }
+
         initPreferences(this)
         Location.refreshLocationData(this)
         okhttpInit()
+
         if (NotificationPreferences.notifTts) {
             UtilityTts.initTts(applicationContext)
             UtilityLog.d("wx", "DEBUG: TTS init for notif" )
