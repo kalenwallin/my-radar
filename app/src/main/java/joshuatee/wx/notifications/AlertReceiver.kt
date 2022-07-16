@@ -24,7 +24,6 @@ package joshuatee.wx.notifications
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityTime
