@@ -799,7 +799,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         wpcFrontBuffersList = mutableListOf()
         wpcFrontPaints = mutableListOf()
         var coordinates: DoubleArray
-        val fronts = UtilityWpcFronts.fronts.toMutableList()
+        val fronts = UtilityWpcFronts.fronts.toList()
         fronts.forEach { _ ->
             val buff = ObjectOglBuffers()
             buff.breakSize = 30000
