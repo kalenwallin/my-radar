@@ -76,10 +76,7 @@ class MyApplication : Application() {
             UtilityTts.initTts(applicationContext)
             UtilityLog.d("wx", "DEBUG: TTS init for notif" )
         }
-        if (!loadedBuffers) {
-            initBuffers(this)
-        }
-        PolygonType.refresh()
+        loadGeomAndColorBuffers(this)
     }
 
     companion object {
@@ -153,8 +150,15 @@ class MyApplication : Application() {
             mpdNoList.update(context)
         }
 
-        var loadedBuffers = false
-        fun initBuffers(context: Context) {
+        fun loadGeomAndColorBuffers(context: Context) {
+            if (!loadedBuffers) {
+                initBuffers(context)
+            }
+            PolygonType.refresh()
+        }
+
+        private var loadedBuffers = false
+        private fun initBuffers(context: Context) {
             loadedBuffers = true
             ColorPalettes.initialize(context)
             RadarPreferences.initGenericRadarWarnings(context)
