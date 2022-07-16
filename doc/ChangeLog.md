@@ -37,7 +37,7 @@
 [[_TOC_]]
 
 ## 55615 2022_07_15
-*
+* [ADD] NWS Radar Mosaic - play icon toggles to stop and add ability to stop animation via button
 
 ## 55614 2022_07_15
 * [FIX] attempted fix for screen recorder in RecordingSession by adding delay for getMediaProjection

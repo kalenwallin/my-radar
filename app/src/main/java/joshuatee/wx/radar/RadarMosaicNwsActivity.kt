@@ -27,7 +27,9 @@ import android.graphics.drawable.AnimationDrawable
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.settings.Location
@@ -55,10 +57,17 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     private val prefImagePosition = "RADARMOSAICNWS"
     private val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
     private var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
+    private lateinit var animateButton: MenuItem
+
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.awcmosaic, menu)
         return true
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        animateButton = menu.findItem(R.id.action_animate)
+        return super.onPrepareOptionsMenu(menu)
     }
 
     @SuppressLint("MissingSuperCall")
@@ -83,6 +92,10 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun getContent() {
+        if (animDrawable.isRunning) {
+            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+            animDrawable.stop()
+        }
         title = objectNavDrawer.url
         FutureVoid(this, { bitmap = UtilityNwsRadarMosaic.get(objectNavDrawer.url) }, ::showImage)
     }
@@ -95,9 +108,15 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun getAnimate() {
-        FutureVoid(this@RadarMosaicNwsActivity,
-            { animDrawable = UtilityNwsRadarMosaic.getAnimation(this@RadarMosaicNwsActivity, objectNavDrawer.url) })
+        if (animDrawable.isRunning) {
+            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+            animDrawable.stop()
+        } else {
+            animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
+            FutureVoid(this@RadarMosaicNwsActivity,
+                    { animDrawable = UtilityNwsRadarMosaic.getAnimation(this@RadarMosaicNwsActivity, objectNavDrawer.url) })
             { animRan = UtilityImgAnim.startAnimation(animDrawable, img) }
+        }
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
