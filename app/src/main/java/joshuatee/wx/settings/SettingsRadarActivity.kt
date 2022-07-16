@@ -348,6 +348,17 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
+                        "GPS update interval",
+                        "RADAR_LOCATION_UPDATE_INTERVAL",
+                        R.string.gps_update_interval_label,
+                        10,
+                        1,
+                        60
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
                         "Refresh interval",
                         "RADAR_REFRESH_INTERVAL",
                         R.string.wxogl_refresh_interval_label,
@@ -385,6 +396,17 @@ class SettingsRadarActivity : BaseActivity() {
                         "RADAR_COUNTY_LINESIZE",
                         R.string.county_linesize_np,
                         2,
+                        1,
+                        10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Detailed observations Zoom",
+                        "RADAR_OBS_EXT_ZOOM",
+                        R.string.obs_ext_zoom_label,
+                        7,
                         1,
                         10
                 ).card
@@ -574,28 +596,8 @@ class SettingsRadarActivity : BaseActivity() {
 
 
 
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Detailed observations Zoom",
-                        "RADAR_OBS_EXT_ZOOM",
-                        R.string.obs_ext_zoom_label,
-                        7,
-                        1,
-                        10
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "GPS update interval",
-                        "RADAR_LOCATION_UPDATE_INTERVAL",
-                        R.string.gps_update_interval_label,
-                        10,
-                        1,
-                        60
-                ).card
-        )
+
+
     }
 
     // formerly onStop
