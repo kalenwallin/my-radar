@@ -23,7 +23,6 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.graphics.Bitmap
-
 import joshuatee.wx.util.UtilityImg
 
 class ObjectCardHSImage(context: Context, val product: String) : ObjectCardImage(context) {
