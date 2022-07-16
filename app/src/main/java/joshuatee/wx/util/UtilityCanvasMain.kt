@@ -24,7 +24,6 @@ package joshuatee.wx.util
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
-
 import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType

@@ -22,7 +22,6 @@
 package joshuatee.wx.radarcolorpalettes
 
 import android.content.Context
-
 import joshuatee.wx.R
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityIO

@@ -22,7 +22,6 @@
 package joshuatee.wx.util
 
 import android.content.Context
-
 import java.io.File
 
 object UtilityFileManagement {

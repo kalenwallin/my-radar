@@ -23,7 +23,6 @@ package joshuatee.wx.audio
 
 import android.app.IntentService
 import android.content.Intent
-
 import joshuatee.wx.notifications.UtilityNotification
 
 class AudioServiceToggleState : IntentService("AudioServiceToggleState") {

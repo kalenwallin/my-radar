@@ -38,7 +38,6 @@ package joshuatee.wx.radar
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas

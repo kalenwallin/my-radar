@@ -23,18 +23,15 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.graphics.Color
-
 import java.io.BufferedInputStream
 import java.io.ByteArrayInputStream
 import java.io.DataInputStream
 import java.nio.ByteBuffer
-
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UCARRandomAccessFile
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.bzip2.Compression
-
 import kotlin.math.*
 
 internal object UtilityWXOGLPerf {

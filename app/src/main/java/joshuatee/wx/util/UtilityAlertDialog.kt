@@ -25,7 +25,6 @@ import android.app.Activity
 import androidx.appcompat.app.AlertDialog
 import android.webkit.WebView
 import android.webkit.WebViewClient
-
 import android.webkit.WebResourceRequest
 import android.os.Build
 import android.annotation.TargetApi

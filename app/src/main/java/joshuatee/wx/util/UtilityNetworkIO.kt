@@ -28,7 +28,6 @@ import java.io.InputStream
 import java.io.InputStreamReader
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-
 import joshuatee.wx.MyApplication
 import okhttp3.Request
 

@@ -22,12 +22,10 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-
 import java.io.BufferedInputStream
 import java.io.DataInputStream
 import java.io.IOException
 import java.nio.ByteBuffer
-
 import joshuatee.wx.util.UtilityLog
 
 internal object UtilityWXOGLPerfL3FourBit {

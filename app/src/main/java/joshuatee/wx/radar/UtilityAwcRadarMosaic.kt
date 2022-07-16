@@ -24,9 +24,7 @@ package joshuatee.wx.radar
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
-
 import joshuatee.wx.util.UtilityImgAnim
-
 import joshuatee.wx.Extensions.*
 
 object UtilityAwcRadarMosaic {

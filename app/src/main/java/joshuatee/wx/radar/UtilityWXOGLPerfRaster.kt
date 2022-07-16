@@ -22,7 +22,6 @@
 package joshuatee.wx.radar
 
 import android.graphics.Color
-
 import java.nio.ByteBuffer
 
 internal object UtilityWXOGLPerfRaster {

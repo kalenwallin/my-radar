@@ -35,7 +35,6 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityTime
-
 import java.util.Random
 
 /**
