@@ -29,7 +29,6 @@ import androidx.preference.PreferenceManager
 import android.util.DisplayMetrics
 import android.util.TypedValue
 import java.util.concurrent.TimeUnit
-import java.util.regex.Pattern
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.DataStorage
 import joshuatee.wx.objects.GeographyType
@@ -69,7 +68,6 @@ class MyApplication : Application() {
         }
         initPreferences(this)
         Location.refreshLocationData(this)
-        newline = System.lineSeparator()
         okhttpInit()
         if (NotificationPreferences.notifTts) {
             UtilityTts.initTts(applicationContext)
@@ -103,7 +101,7 @@ class MyApplication : Application() {
         var telecineSwitchRecordingNotification = false
         const val telecineSwitchShowTouches = false
         var contentResolverLocal: ContentResolver? = null
-        var newline = ""
+        val newline: String = System.lineSeparator()
 
         val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
         val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
