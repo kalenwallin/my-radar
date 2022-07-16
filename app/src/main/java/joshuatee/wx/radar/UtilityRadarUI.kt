@@ -133,10 +133,10 @@ internal object UtilityRadarUI {
             longPressList.add("Show MPD")
         }
         // end Thanks to Ely
-        longPressList.add("Show nearest observation: " + obsSite.name + " (" + obsSite.distance.toString() + " mi)")
-        longPressList.add("Show nearest forecast: $latLonTitle")
-        longPressList.add("Show nearest meteogram: " + obsSite.name)
-        longPressList.add("Show radar status message: " + wxglRender.rid)
+        longPressList.add("Nearest observation: " + obsSite.name + " (" + obsSite.distance.toString() + " mi)")
+        longPressList.add("Nearest forecast: $latLonTitle")
+        longPressList.add("Nearest meteogram: " + obsSite.name)
+        longPressList.add("Radar status message: " + wxglRender.rid)
         longPressDialogue.show()
     }
 
@@ -154,10 +154,10 @@ internal object UtilityRadarUI {
             s.contains("Show Watch") -> showNearestProduct(context, PolygonType.WATCH, wxglSurfaceView)
             s.contains("Show MCD") -> showNearestProduct(context, PolygonType.MCD, wxglSurfaceView)
             s.contains("Show MPD") -> showNearestProduct(context, PolygonType.MPD, wxglSurfaceView)
-            s.contains("Show nearest observation") -> getMetar(wxglSurfaceView, activity, context)
-            s.contains("Show nearest meteogram") -> showNearestMeteogram(context, wxglSurfaceView)
-            s.contains("Show radar status message") -> getRadarStatus(activity, context, wxglRender)
-            s.contains("Show nearest forecast") -> showNearestForecast(context, wxglSurfaceView)
+            s.contains("Nearest observation") -> getMetar(wxglSurfaceView, activity, context)
+            s.contains("Nearest forecast") -> showNearestForecast(context, wxglSurfaceView)
+            s.contains("Nearest meteogram") -> showNearestMeteogram(context, wxglSurfaceView)
+            s.contains("Radar status message") -> getRadarStatus(activity, context, wxglRender)
             else -> function(s)
         }
     }
