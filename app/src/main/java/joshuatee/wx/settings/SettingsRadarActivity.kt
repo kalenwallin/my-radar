@@ -348,6 +348,28 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
+                        "Refresh interval",
+                        "RADAR_REFRESH_INTERVAL",
+                        R.string.wxogl_refresh_interval_label,
+                        3,
+                        1,
+                        15
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Aviation dot size",
+                        "RADAR_AVIATION_SIZE",
+                        R.string.aviation_size_label,
+                        RadarPreferences.radarAviationSizeDefault,
+                        1,
+                        50
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
                         "Convective outlook line size",
                         "RADAR_SWO_LINESIZE",
                         R.string.swo_linesize_np,
@@ -370,12 +392,34 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
+                        "Draw tool line size",
+                        "DRAWTOOL_SIZE",
+                        R.string.drawtool_size_label,
+                        4,
+                        1,
+                        20
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
                         "GPS Circle line size",
                         "RADAR_GPSCIRCLE_LINESIZE",
                         R.string.gpscircle_linesize_np,
                         5,
                         1,
                         10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Hail marker size",
+                        "RADAR_HI_SIZE",
+                        R.string.hi_size_np,
+                        8,
+                        1,
+                        50
                 ).card
         )
         linearLayout.addView(
@@ -398,6 +442,17 @@ class SettingsRadarActivity : BaseActivity() {
                         2,
                         1,
                         10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Location marker size",
+                        "RADAR_LOCDOT_SIZE",
+                        R.string.locdot_size_np,
+                        RadarPreferences.radarLocationDotSizeDefault,
+                        1,
+                        50
                 ).card
         )
         linearLayout.addView(
@@ -436,12 +491,45 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
+                        "Storm spotter size",
+                        "RADAR_SPOTTER_SIZE",
+                        R.string.spotter_size_label,
+                        RadarPreferences.radarSpotterSizeDefault,
+                        1,
+                        50
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
                         "Storm tracks line size",
                         "RADAR_STI_LINESIZE",
                         R.string.sti_linesize_np,
                         3,
                         1,
                         10
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "Text size",
+                        "RADAR_TEXT_SIZE",
+                        R.string.text_size_label,
+                        (RadarPreferences.radarTextSizeDefault * 10).toInt(),
+                        4,
+                        40
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsSeekBar(
+                        this,
+                        "TVS marker size",
+                        "RADAR_TVS_SIZE",
+                        R.string.tvs_size_np,
+                        8,
+                        1,
+                        50
                 ).card
         )
         linearLayout.addView(
@@ -467,39 +555,9 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
 
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Location marker size",
-                        "RADAR_LOCDOT_SIZE",
-                        R.string.locdot_size_np,
-                        RadarPreferences.radarLocationDotSizeDefault,
-                        1,
-                        50
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Hail marker size",
-                        "RADAR_HI_SIZE",
-                        R.string.hi_size_np,
-                        8,
-                        1,
-                        50
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "TVS marker size",
-                        "RADAR_TVS_SIZE",
-                        R.string.tvs_size_np,
-                        8,
-                        1,
-                        50
-                ).card
-        )
+
+
+
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
@@ -511,61 +569,11 @@ class SettingsRadarActivity : BaseActivity() {
                         25
                 ).card
         )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Refresh interval",
-                        "RADAR_REFRESH_INTERVAL",
-                        R.string.wxogl_refresh_interval_label,
-                        3,
-                        1,
-                        15
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Storm spotter size",
-                        "RADAR_SPOTTER_SIZE",
-                        R.string.spotter_size_label,
-                        RadarPreferences.radarSpotterSizeDefault,
-                        1,
-                        50
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Aviation dot size",
-                        "RADAR_AVIATION_SIZE",
-                        R.string.aviation_size_label,
-                        RadarPreferences.radarAviationSizeDefault,
-                        1,
-                        50
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Text size",
-                        "RADAR_TEXT_SIZE",
-                        R.string.text_size_label,
-                        (RadarPreferences.radarTextSizeDefault * 10).toInt(),
-                        4,
-                        40
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsSeekBar(
-                        this,
-                        "Draw tool line size",
-                        "DRAWTOOL_SIZE",
-                        R.string.drawtool_size_label,
-                        4,
-                        1,
-                        20
-                ).card
-        )
+
+
+
+
+
         linearLayout.addView(
                 ObjectSettingsSeekBar(
                         this,
