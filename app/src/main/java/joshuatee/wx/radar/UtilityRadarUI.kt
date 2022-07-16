@@ -82,7 +82,9 @@ internal object UtilityRadarUI {
 
     private fun showNearestWarning(context: Context, wxglSurfaceView: WXGLSurfaceView) {
         val polygonUrl = UtilityWXOGL.showTextProducts(wxglSurfaceView.latLon)
-        if (polygonUrl != "") ObjectIntent.showHazard(context, arrayOf(polygonUrl, ""))
+        if (polygonUrl != "") {
+            ObjectIntent.showHazard(context, arrayOf(polygonUrl, ""))
+        }
     }
 
     fun addItemsToLongPress(longPressList: MutableList<String>, lat: String, lon: String, context: Context, wxglSurfaceView: WXGLSurfaceView,
@@ -116,19 +118,19 @@ internal object UtilityRadarUI {
         longPressList += wxglRender.ridNewList.map { "Radar: (" + it.distance + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name) }
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
         // FIXME TODO what is this doing?
-        ObjectPolygonWarning.isCountNonZero()
+//        ObjectPolygonWarning.isCountNonZero()
         if ((RadarPreferences.radarWarnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
-            longPressList.add("Show Warning text")
+            longPressList.add("Show Warning")
         }
         // Thanks to Ely
         if (RadarPreferences.radarWatMcd && MyApplication.watchLatLonList.value != "") {
-            longPressList.add("Show Watch text")
+            longPressList.add("Show Watch")
         }
         if (RadarPreferences.radarWatMcd && MyApplication.mcdLatLon.value != "") {
-            longPressList.add("Show MCD text")
+            longPressList.add("Show MCD")
         }
         if (RadarPreferences.radarMpd && MyApplication.mpdLatLon.value != "") {
-            longPressList.add("Show MPD text")
+            longPressList.add("Show MPD")
         }
         // end Thanks to Ely
         longPressList.add("Show nearest observation: " + obsSite.name + " (" + obsSite.distance.toString() + " mi)")
@@ -139,7 +141,7 @@ internal object UtilityRadarUI {
     }
 
     fun doLongPressAction(
-            string: String,
+            s: String,
             context: Context,
             activity: Activity,
             wxglSurfaceView: WXGLSurfaceView,
@@ -147,16 +149,16 @@ internal object UtilityRadarUI {
             function: (String) -> Unit
     ) {
         when {
-            string.contains("miles from") -> {}
-            string.contains("Show Warning text") -> showNearestWarning(context, wxglSurfaceView)
-            string.contains("Show Watch text") -> showNearestProduct(context, PolygonType.WATCH, wxglSurfaceView)
-            string.contains("Show MCD text") -> showNearestProduct(context, PolygonType.MCD, wxglSurfaceView)
-            string.contains("Show MPD text") -> showNearestProduct(context, PolygonType.MPD, wxglSurfaceView)
-            string.contains("Show nearest observation") -> getMetar(wxglSurfaceView, activity, context)
-            string.contains("Show nearest meteogram") -> showNearestMeteogram(context, wxglSurfaceView)
-            string.contains("Show radar status message") -> getRadarStatus(activity, context, wxglRender)
-            string.contains("Show nearest forecast") -> showNearestForecast(context, wxglSurfaceView)
-            else -> function(string)
+            s.contains("miles from") -> {}
+            s.contains("Show Warning") -> showNearestWarning(context, wxglSurfaceView)
+            s.contains("Show Watch") -> showNearestProduct(context, PolygonType.WATCH, wxglSurfaceView)
+            s.contains("Show MCD") -> showNearestProduct(context, PolygonType.MCD, wxglSurfaceView)
+            s.contains("Show MPD") -> showNearestProduct(context, PolygonType.MPD, wxglSurfaceView)
+            s.contains("Show nearest observation") -> getMetar(wxglSurfaceView, activity, context)
+            s.contains("Show nearest meteogram") -> showNearestMeteogram(context, wxglSurfaceView)
+            s.contains("Show radar status message") -> getRadarStatus(activity, context, wxglRender)
+            s.contains("Show nearest forecast") -> showNearestForecast(context, wxglSurfaceView)
+            else -> function(s)
         }
     }
 
@@ -314,7 +316,9 @@ internal object UtilityRadarUI {
     ) {
         wxglRender.constructPolygons("", urlString, true)
         // work-around for a bug in which raster doesn't show on first launch
-        if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") wxglRender.constructPolygons("", urlString, true)
+        if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") {
+            wxglRender.constructPolygons("", urlString, true)
+        }
         if ((PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) && !archiveMode) wxglRender.constructSpotters() else wxglRender.deconstructSpotters()
         if (PolygonType.STI.pref && !archiveMode) wxglRender.constructStiLines() else wxglRender.deconstructStiLines()
         if (PolygonType.HI.pref && !archiveMode) wxglRender.constructHi() else wxglRender.deconstructHi()
@@ -326,7 +330,9 @@ internal object UtilityRadarUI {
         } else {
             wxglRender.deconstructLocationDot()
         }
-        if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber)
+        if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
+            UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber)
+        }
         if (PolygonType.WIND_BARB.pref && !archiveMode) wxglRender.constructWBLines() else wxglRender.deconstructWBLines()
         if (showExtras) {
             /*if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
