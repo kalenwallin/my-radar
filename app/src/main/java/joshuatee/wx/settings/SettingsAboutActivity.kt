@@ -60,23 +60,18 @@ class SettingsAboutActivity : BaseActivity() {
         val faqButton = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
         faqButton.setTextColor(UIPreferences.textHighlightColor)
         faqButton.text = "View FAQ (current app issues listed at top)"
-        faqButton.setOnClickListener {
-            ObjectIntent.showWeb(this, faqUrl)
-        }
+        faqButton.setOnClickListener { ObjectIntent.showWeb(this, faqUrl) }
 
         val releaseNotesButton = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
         releaseNotesButton.setTextColor(UIPreferences.textHighlightColor)
         releaseNotesButton.text = "View release notes"
-        releaseNotesButton.setOnClickListener {
-            ObjectIntent.showWeb(this, releaseNotesUrl)
-        }
+        releaseNotesButton.setOnClickListener { ObjectIntent.showWeb(this, releaseNotesUrl) }
 
         textCard = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
         val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, MyApplication.paddingSettings)
         cardDeleteFiles.setOnClickListener {
             ObjectPopupMessage(linearLayout, "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
         }
-
         linearLayout.addView(cardDeleteFiles.card)
         displayContent()
     }
