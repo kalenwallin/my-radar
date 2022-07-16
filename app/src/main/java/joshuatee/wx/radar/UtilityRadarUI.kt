@@ -184,9 +184,9 @@ internal object UtilityRadarUI {
 
     fun initGlView(
             wxglSurfaceView: WXGLSurfaceView,
-            wxglSurfaceViews: MutableList<WXGLSurfaceView>,
+            wxglSurfaceViews: List<WXGLSurfaceView>,
             wxglRender: WXGLRender,
-            wxglRenders: MutableList<WXGLRender>,
+            wxglRenders: List<WXGLRender>,
             activity: Activity,
             toolbar: Toolbar,
             toolbarBottom: Toolbar,
