@@ -27,7 +27,6 @@ import android.os.Bundle
 import android.widget.CompoundButton
 import android.widget.LinearLayout
 import androidx.appcompat.widget.SwitchCompat
-
 import joshuatee.wx.R
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.MyApplication

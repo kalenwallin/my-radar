@@ -26,7 +26,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.ui.ObjectCard
