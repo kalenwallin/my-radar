@@ -72,10 +72,10 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener,
     private val scaleDetector: ScaleGestureDetector
     private val gestureDetector: GestureDetector
     private var numPanes = 0
-    private var wxglRenders = mutableListOf<WXGLRender>()
+    private var wxglRenders = listOf<WXGLRender>()
     private lateinit var wxglRender: WXGLRender
     private var density = 0.0f
-    private var wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
+    private var wxglSurfaceViews = listOf<WXGLSurfaceView>()
     var idxInt = 0
     private var widthDivider = 0
     private var heightDivider = 2
@@ -102,13 +102,13 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener,
         scaleDetector = ScaleGestureDetector(context, ScaleListener())
     }
 
-    fun setRenderVar(wxglRender: WXGLRender, wxglRenders: MutableList<WXGLRender>, wxglSurfaceViews: MutableList<WXGLSurfaceView>) {
+    fun setRenderVar(wxglRender: WXGLRender, wxglRenders: List<WXGLRender>, wxglSurfaceViews: List<WXGLSurfaceView>) {
         this.wxglRenders = wxglRenders
         this.wxglRender = wxglRender
         this.wxglSurfaceViews = wxglSurfaceViews
     }
 
-    fun setRenderVar(wxglRender: WXGLRender, wxglRenders: MutableList<WXGLRender>, wxglSurfaceViews: MutableList<WXGLSurfaceView>, activity: Activity) {
+    fun setRenderVar(wxglRender: WXGLRender, wxglRenders: List<WXGLRender>, wxglSurfaceViews: List<WXGLSurfaceView>, activity: Activity) {
         this.wxglRenders = wxglRenders
         this.wxglRender = wxglRender
         this.wxglSurfaceViews = wxglSurfaceViews

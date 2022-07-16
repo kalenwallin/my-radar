@@ -34,6 +34,7 @@
 
 ## 55617 2022_07_16
 * [ADD] Nexrad radar long press - shorten verbiage (con't)
+* [REF] UtilityRadarUI/WXGLSurfaceView change from MutableList to List in some areas
 
 ## 55616 2022_07_16
 * [ADD] Radar settings - mostly alphabetized now with common options listed at top

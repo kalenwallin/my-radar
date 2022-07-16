@@ -165,9 +165,9 @@ internal object UtilityRadarUI {
     fun initGlviewFragment(
             wxglSurfaceView: WXGLSurfaceView,
             index: Int,
-            wxglRenders: MutableList<WXGLRender>,
-            wxglSurfaceViews: MutableList<WXGLSurfaceView>,
-            wxglTextObjects: MutableList<WXGLTextObject>,
+            wxglRenders: List<WXGLRender>,
+            wxglSurfaceViews: List<WXGLSurfaceView>,
+            wxglTextObjects: List<WXGLTextObject>,
             changeListener: WXGLSurfaceView.OnProgressChangeListener
     ): Boolean {
         wxglSurfaceView.setEGLContextClientVersion(2)
