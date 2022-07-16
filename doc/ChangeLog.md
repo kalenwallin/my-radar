@@ -15,7 +15,7 @@
 // TODO [REF] migrate all to Future* (models/radar/LocationFragment)
 // TODO [FIX] textual vwp is not looking to good
 // TODO [FIX] deprecate UtilityUI.makeToastLegacy
-// TODO [ADD] alphabetize prefs in settings
+// TODO [ADD] alphabetize notif prefs in settings
 // TODO [ADD] have nexrad long press verbiage match iOS version
 // TODO [REF] replace String.format with stuff in to.
 // TODO [FIX] review multipane data usage
