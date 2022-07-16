@@ -77,12 +77,12 @@ internal object WXGLNexradLevel3StormInfo {
                 val nm2 = motNumbers[s + 1].toDouble()
                 var start = ExternalGlobalCoordinates(location)
                 var ec = externalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
-                stormList += UtilityCanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toMutableList()
+                stormList += UtilityCanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toList()
                 start = ExternalGlobalCoordinates(ec)
                 ec = externalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, nm2 * 1852.0)
                 // mercator expects lat/lon to both be positive as many products have this
                 val coordinates = UtilityCanvasProjection.computeMercatorNumbers(ec, projectionNumbers)
-                stormList += coordinates.toMutableList()
+                stormList += coordinates.toList()
                 val ecArr = mutableListOf<ExternalGlobalCoordinates>()
                 val latLons = mutableListOf<LatLon>()
                 (0..3).forEach { z ->
