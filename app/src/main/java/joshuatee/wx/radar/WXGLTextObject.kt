@@ -179,7 +179,7 @@ class WXGLTextObject(
                 // spotter list make copy first
                 // multiple bug reports against this
                 // look at performance impact
-                val spotterListCopy = UtilitySpotter.spotterList.toMutableList()
+                val spotterListCopy = UtilitySpotter.spotterList.toList()
                 spotterListCopy.indices.forEach {
                     checkAndDrawText(
                             wxglSurfaceView.spotterLabels,
