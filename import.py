@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 #
+# find files that don't have contiguous import statements
 #
 
 from glob import glob
