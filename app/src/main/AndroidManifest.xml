@@ -89,10 +89,10 @@
       android:theme="@style/MyCustomTheme_whiter_NOAB"
       >
   </activity>
-  <activity
-      android:name="joshuatee.wx.CommonActionBarFragment"
-      android:parentActivityName="WX" >
-  </activity>
+<!--  <activity-->
+<!--      android:name="joshuatee.wx.ui.CommonActionBarFragment"-->
+<!--      android:parentActivityName="WX" >-->
+<!--  </activity>-->
   <activity
       android:name=".settings.SettingsMainActivity"
       android:label="@string/title_activity_settings_main"
