@@ -11,6 +11,8 @@ for file in files:
     lines: List[str] = list(open(file))
     firstImportFound: bool = False
     for index, line in enumerate(lines):
+        # if "joshua.tee@gmail.com" in line:
+        #     print(line.strip(), file.split("/")[-1])
         if line.startswith("import") and lines[index - 1] == "\n" and firstImportFound:
             print(file.split("/")[-1])
         if line.startswith("import"):
