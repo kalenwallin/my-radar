@@ -151,14 +151,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.obs_label
                 ).card
         )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
-                        "Wind barbs",
-                        "WXOGL_OBS_WINDBARBS",
-                        R.string.obs_windbarbs_label
-                ).card
-        )
+
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
@@ -281,9 +274,25 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
+                        "Launch app directly to radar",
+                        "LAUNCH_TO_RADAR",
+                        R.string.launch_to_radar_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
                         "Multi-pane: share lat/lon/zoom",
                         "DUALPANE_SHARE_POSN",
                         R.string.dualpaneshareposn_label
+                ).card
+        )
+        linearLayout.addView(
+                ObjectSettingsCheckBox(
+                        this,
+                        "Multipurpose radar icons",
+                        "WXOGL_ICONS_LEVEL2",
+                        R.string.radar_icons_level2_label
                 ).card
         )
         linearLayout.addView(
@@ -297,25 +306,18 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "Launch app directly to radar",
-                        "LAUNCH_TO_RADAR",
-                        R.string.launch_to_radar_label
-                ).card
-        )
-        linearLayout.addView(
-                ObjectSettingsCheckBox(
-                        this,
                         "Use JNI for radar (beta)",
                         "RADAR_USE_JNI",
                         R.string.radar_use_jni_label
                 ).card
         )
+
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "Enable multipurpose radar icons",
-                        "WXOGL_ICONS_LEVEL2",
-                        R.string.radar_icons_level2_label
+                        "Wind barbs",
+                        "WXOGL_OBS_WINDBARBS",
+                        R.string.obs_windbarbs_label
                 ).card
         )
         linearLayout.addView(
