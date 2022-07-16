@@ -84,9 +84,6 @@ object UtilityForecastIcon {
         }
     }
 
-//    private const val dimensions = 86
-//    private const val numHeight = 15
-
     // Given two strings return a custom bitmap made of two bitmaps with optional numeric label
     // input examples
     //  rain_showers,60 rain_showers,30
