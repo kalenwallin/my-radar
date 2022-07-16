@@ -22,7 +22,6 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.settings.RadarPreferences

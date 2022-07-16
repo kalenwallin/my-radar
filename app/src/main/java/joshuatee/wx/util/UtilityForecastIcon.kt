@@ -23,12 +23,7 @@ package joshuatee.wx.util
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
-
 import joshuatee.wx.ui.ForecastIcon
-import joshuatee.wx.ui.ObjectPaint
-import joshuatee.wx.ui.ObjectPaintStripe
 
 object UtilityForecastIcon {
 
@@ -89,8 +84,8 @@ object UtilityForecastIcon {
         }
     }
 
-    private const val dimensions = 86
-    private const val numHeight = 15
+//    private const val dimensions = 86
+//    private const val numHeight = 15
 
     // Given two strings return a custom bitmap made of two bitmaps with optional numeric label
     // input examples
@@ -132,7 +127,7 @@ object UtilityForecastIcon {
         val forecastIcon = ForecastIcon(context, leftWeatherCondition, rightWeatherCondition)
         forecastIcon.drawLeftText(leftNumber)
         forecastIcon.drawRightText(rightNumber)
-        return forecastIcon.get();
+        return forecastIcon.get()
 
 //        val halfWidth = 41
 //        val middlePoint = 45
