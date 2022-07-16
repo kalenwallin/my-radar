@@ -591,13 +591,6 @@ class SettingsRadarActivity : BaseActivity() {
                         25
                 ).card
         )
-
-
-
-
-
-
-
     }
 
     // formerly onStop
