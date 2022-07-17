@@ -129,7 +129,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
                     checkOverlayPerms()
                 } else {
                     if (animRan) {
-                        UtilityShare.animGif(this, "NWS mosaic", animDrawable)
+                        //UtilityShare.animGif(this, "NWS mosaic", animDrawable)
                     } else {
                         UtilityShare.bitmap(this, this, "NWS mosaic", bitmap)
                     }

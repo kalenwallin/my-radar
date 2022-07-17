@@ -115,11 +115,11 @@ object UtilityShare {
     internal var animDrawablePublic: AnimationDrawable? = null
     internal var subjectPublic: String? = null
 
-    fun animGif(context: Context, subject: String, animDrawable: AnimationDrawable) {
-        UtilityUI.makeToastLegacy(context, "Creating animated gif")
-        animDrawablePublic = animDrawable
-        subjectPublic = subject
-        val intent = Intent(context, CreateAnimatedGifService::class.java)
-        context.startService(intent)
-    }
+//    fun animGif(context: Context, subject: String, animDrawable: AnimationDrawable) {
+//        UtilityUI.makeToastLegacy(context, "Creating animated gif")
+//        animDrawablePublic = animDrawable
+//        subjectPublic = subject
+//        val intent = Intent(context, CreateAnimatedGifService::class.java)
+//        context.startService(intent)
+//    }
 }

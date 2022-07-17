@@ -32,6 +32,7 @@
 [[_TOC_]]
 
 ## 55619 2022_07_17
+* [REF] remove animated gif share which is not working and is considered deprecated within the program
 
 ## 55618 2022_07_17
 * [ADD] Nexrad radar long press - shorten verbiage (con't)

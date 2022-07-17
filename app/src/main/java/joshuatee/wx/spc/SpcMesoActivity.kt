@@ -416,16 +416,16 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     checkOverlayPerms()
                 } else {
                     var title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[0]
-                    if (animRan) {
-                        UtilityShare.animGif(this, title, displayData.animDrawable[0])
-                    } else {
+//                    if (animRan) {
+//                        UtilityShare.animGif(this, title, displayData.animDrawable[0])
+//                    } else {
                         if (numPanes == 1) {
                             UtilityShare.bitmap(this, this, title, displayData.bitmap[0])
                         } else {
                             title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[curImg]
                             UtilityShare.bitmap(this, this, title, displayData.bitmap[curImg])
                         }
-                    }
+//                    }
                 }
             }
             else -> return super.onOptionsItemSelected(item)

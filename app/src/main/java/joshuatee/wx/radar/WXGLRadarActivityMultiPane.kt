@@ -665,21 +665,21 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    if (animRan) {
-                        val animDrawable = UtilityUSImgWX.animationFromFiles(
-                                this,
-                                wxglRenders[curRadar].rid,
-                                wxglRenders[curRadar].product,
-                                frameCountGlobal,
-                                (curRadar + 1).toString(),
-                                true
-                        )
-                        UtilityShare.animGif(
-                                this,
-                                wxglRenders[curRadar].rid + " (" + Utility.getRadarSiteName(wxglRenders[curRadar].rid)
-                                        + ") " + wxglRenders[curRadar].product, animDrawable
-                        )
-                    } else {
+//                    if (animRan) {
+//                        val animDrawable = UtilityUSImgWX.animationFromFiles(
+//                                this,
+//                                wxglRenders[curRadar].rid,
+//                                wxglRenders[curRadar].product,
+//                                frameCountGlobal,
+//                                (curRadar + 1).toString(),
+//                                true
+//                        )
+//                        UtilityShare.animGif(
+//                                this,
+//                                wxglRenders[curRadar].rid + " (" + Utility.getRadarSiteName(wxglRenders[curRadar].rid)
+//                                        + ") " + wxglRenders[curRadar].product, animDrawable
+//                        )
+//                    } else {
                         UtilityShare.bitmap(
                                 this,
                                 this,
@@ -688,7 +688,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                                         + wxglRenders[curRadar].product,
                                 getBitmapForShare()
                         )
-                    }
+//                    }
                 }
             }
             R.id.action_settings -> startActivity(Intent(this@WXGLRadarActivityMultiPane, SettingsRadarActivity::class.java))

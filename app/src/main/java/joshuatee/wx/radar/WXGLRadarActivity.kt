@@ -627,16 +627,16 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     showDistanceTool = "true"
                     checkOverlayPerms()
                 } else {
-                    if (animRan) {
-                        val animDrawable = UtilityUSImgWX.animationFromFiles(this, wxglRender.rid, wxglRender.product, frameCountGlobal, "", true)
-                        UtilityShare.animGif(
-                                this,
-                                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
-                                animDrawable
-                        )
-                    } else {
+//                    if (animRan) {
+//                        val animDrawable = UtilityUSImgWX.animationFromFiles(this, wxglRender.rid, wxglRender.product, frameCountGlobal, "", true)
+//                        UtilityShare.animGif(
+//                                this,
+//                                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
+//                                animDrawable
+//                        )
+//                    } else {
                         getImageForShare()
-                    }
+//                    }
                 }
             }
             R.id.action_settings -> startActivity(Intent(this, SettingsRadarActivity::class.java))
