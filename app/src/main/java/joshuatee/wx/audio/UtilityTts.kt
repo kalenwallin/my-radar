@@ -33,6 +33,7 @@ import android.speech.tts.UtteranceProgressListener
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
+import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import java.io.IOException
@@ -52,6 +53,13 @@ object UtilityTts {
     private var playlistTotal = 0
     private var playlistNumber = 0
     private var playlistArr = List(2) { "" }
+
+    fun loadTts(context: Context) {
+        if (NotificationPreferences.notifTts) {
+            initTts(context)
+            UtilityLog.d("wx", "DEBUG: TTS init for notif" )
+        }
+    }
 
     fun initTts(context: Context) {
         // samsung bug, if users do not have google TTS selected it will crash - add try-catch so user can at least use rest of prog
