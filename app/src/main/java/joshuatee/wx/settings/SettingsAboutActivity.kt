@@ -27,7 +27,6 @@ import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.LinearLayout
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.BaseActivity
@@ -68,7 +67,7 @@ class SettingsAboutActivity : BaseActivity() {
         releaseNotesButton.setOnClickListener { ObjectIntent.showWeb(this, releaseNotesUrl) }
 
         textCard = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
-        val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, MyApplication.paddingSettings)
+        val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
         cardDeleteFiles.setOnClickListener {
             ObjectPopupMessage(linearLayout, "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
         }

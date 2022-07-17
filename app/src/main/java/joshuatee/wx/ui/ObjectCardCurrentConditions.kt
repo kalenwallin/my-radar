@@ -25,7 +25,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.Gravity
 import android.widget.LinearLayout
-import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.Location
@@ -43,9 +42,9 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
         val linearLayoutHorizontal = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
         val linearLayoutVertical = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
         if (version == 2) {
-            textViewTop.setPadding(MyApplication.padding, 0, MyApplication.paddingSmall, 0)
-            textViewMiddle.setPadding(MyApplication.padding, 0, MyApplication.paddingSmall, 0)
-            textViewBottom.setPadding(MyApplication.padding, 0, MyApplication.paddingSmall, MyApplication.paddingSmall)
+            textViewTop.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
+            textViewMiddle.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
+            textViewBottom.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, UIPreferences.paddingSmall)
             linearLayoutVertical.addViews(listOf(textViewTop.tv, textViewMiddle.tv, textViewBottom.tv))
             linearLayoutHorizontal.addViews(listOf(objectImageView.imageView, linearLayoutVertical.linearLayout))
         } else {
@@ -53,9 +52,9 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             textViewTop.gravity = Gravity.CENTER
             textViewBottom.gravity = Gravity.CENTER
             textViewMiddle.gravity = Gravity.CENTER
-            textViewTop.setPadding(MyApplication.padding, 0, MyApplication.padding, 0)
-            textViewBottom.setPadding(MyApplication.padding, 0, MyApplication.padding, 2)
-            textViewMiddle.setPadding(MyApplication.padding, 0, MyApplication.padding, 0)
+            textViewTop.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
+            textViewBottom.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 2)
+            textViewMiddle.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
             linearLayoutHorizontal.orientation = LinearLayout.VERTICAL
             linearLayoutHorizontal.addView(textViewTop)
             linearLayoutHorizontal.addView(textViewBottom)

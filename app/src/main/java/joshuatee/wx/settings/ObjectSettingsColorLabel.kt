@@ -26,7 +26,6 @@ import android.graphics.Color
 import android.view.Gravity
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.ObjectCard
@@ -40,7 +39,7 @@ internal class ObjectSettingsColorLabel(val context: Context, label: String, pri
 
     init {
         refreshColor()
-        objectTextView.setPadding(MyApplication.paddingSettings)
+        objectTextView.setPadding(UIPreferences.paddingSettings)
         objectTextView.tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
         objectTextView.text = label
         objectTextView.tv.setBackgroundColor(ContextCompat.getColor(context, R.color.black))

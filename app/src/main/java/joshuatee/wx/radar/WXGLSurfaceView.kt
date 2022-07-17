@@ -462,7 +462,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener,
                     height = MyApplication.dm.heightPixels / heightDivider
                 }
             } else {
-                height = MyApplication.dm.heightPixels / heightDivider - MyApplication.actionBarHeight
+                height = MyApplication.dm.heightPixels / heightDivider - UIPreferences.actionBarHeight
             }
             this.setMeasuredDimension(width, height)
         }

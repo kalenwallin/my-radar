@@ -27,7 +27,6 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import joshuatee.wx.Extensions.setPadding
-import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 
@@ -45,7 +44,7 @@ class ObjectTextView(val context: Context) {
 
     init {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-        tv.setPadding(MyApplication.padding, 0, MyApplication.padding, 0)
+        tv.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
         tv.gravity = Gravity.START
     }
 

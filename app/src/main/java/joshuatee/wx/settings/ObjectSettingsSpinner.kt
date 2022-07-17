@@ -29,7 +29,6 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.Spinner
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.ui.*
@@ -42,7 +41,7 @@ class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefI
 
     init {
         val objectTextView = ObjectTextView(context)
-        objectTextView.setPadding(MyApplication.paddingSettings)
+        objectTextView.setPadding(UIPreferences.paddingSettings)
         objectTextView.tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
         objectTextView.text = label
         objectTextView.gravity = Gravity.CENTER_VERTICAL

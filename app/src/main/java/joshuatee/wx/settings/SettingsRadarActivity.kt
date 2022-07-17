@@ -49,7 +49,7 @@ class SettingsRadarActivity : BaseActivity() {
         linearLayout = findViewById(R.id.linearLayout)
         toolbar.subtitle = "Please tap on text for additional help."
         val textSize = UIPreferences.textSizeLarge
-        val padding = MyApplication.paddingSettings
+        val padding = UIPreferences.paddingSettings
         ObjectCardText(this, linearLayout, "Colors", textSize, SettingsColorsActivity::class.java, padding)
         ObjectCardText(this, linearLayout, "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
         ObjectCardText(this, linearLayout, "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding)

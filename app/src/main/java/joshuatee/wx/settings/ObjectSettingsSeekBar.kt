@@ -27,7 +27,6 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.SeekBar
-import joshuatee.wx.MyApplication
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 
@@ -52,7 +51,7 @@ internal class ObjectSettingsSeekBar(
     private val seekBar = SeekBar(context)
 
     init {
-        objectTextView.setPadding(MyApplication.padding)
+        objectTextView.setPadding(UIPreferences.padding)
         objectTextView.tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
         objectTextView.gravity = Gravity.TOP
         objectTextView.tv.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }

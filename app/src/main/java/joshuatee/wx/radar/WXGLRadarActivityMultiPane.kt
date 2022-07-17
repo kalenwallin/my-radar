@@ -254,7 +254,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     params.height = MyApplication.dm.heightPixels / 2 + UtilityUI.statusBarHeight(this)
                 else
                     params.height = MyApplication.dm.heightPixels /
-                            2 - MyApplication.actionBarHeight /
+                            2 - UIPreferences.actionBarHeight /
                             2 - UtilityUI.statusBarHeight(this) / 2 -
                             (UtilityUI.navigationBarHeight(this) / 2.0).toInt()
                 if (UIPreferences.radarToolbarTransparent && !UIPreferences.radarImmersiveMode && numberOfPanes == 4) {
@@ -269,7 +269,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 val params = relativeLayouts[it].layoutParams
                 if (!landScape) {
                     params.height = MyApplication.dm.heightPixels / 2 -
-                            (MyApplication.actionBarHeight / 2) - UtilityUI.statusBarHeight(this) / 2 -
+                            (UIPreferences.actionBarHeight / 2) - UtilityUI.statusBarHeight(this) / 2 -
                             (UtilityUI.navigationBarHeight(this) / 2.0).toInt()
                     params.width = MyApplication.dm.widthPixels
                 } else {

@@ -18,6 +18,7 @@ import android.view.View
 import android.widget.Button
 import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.UtilityUI
 
 /**
@@ -36,7 +37,7 @@ class DrawView : View {
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         setMeasuredDimension(
             MyApplication.dm.widthPixels,
-            MyApplication.dm.heightPixels - UtilityUI.statusBarHeight(context) - MyApplication.actionBarHeight
+            MyApplication.dm.heightPixels - UtilityUI.statusBarHeight(context) - UIPreferences.actionBarHeight
         )
     }
 

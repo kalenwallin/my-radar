@@ -25,7 +25,6 @@ import android.app.Activity
 import android.content.Context
 import androidx.cardview.widget.CardView
 import android.view.View
-import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.UIPreferences
 
 class ObjectCard {
@@ -43,7 +42,7 @@ class ObjectCard {
         card.setCardBackgroundColor(UtilityTheme.primaryColorFromSelectedTheme)
         card.cardElevation = UIPreferences.cardElevation
         card.setContentPadding(padding, padding, padding, padding)
-        card.radius = MyApplication.cardCorners
+        card.radius = UIPreferences.cardCorners
         card.useCompatPadding = true
         card.preventCornerOverlap = true
     }

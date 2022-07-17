@@ -25,7 +25,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
 import android.widget.LinearLayout
-import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.fragments.UtilityLocationFragment
@@ -41,8 +40,8 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
     init {
         val horizontalContainer = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
         val verticalContainer = ObjectLinearLayout(context, LinearLayout.VERTICAL)
-        topLineText.setPadding(MyApplication.padding, 0, MyApplication.paddingSmall, 0)
-        bottomLineText.setPadding(MyApplication.padding, 0, MyApplication.paddingSmall, 0)
+        topLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
+        bottomLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         verticalContainer.addViews(listOf(topLineText.tv, bottomLineText.tv))
         if (!UIPreferences.locfragDontShowIcons) {
             horizontalContainer.addView(objectImageView)

@@ -30,7 +30,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.setPadding
-import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.audio.UtilityTtsTranslations
 import joshuatee.wx.objects.ObjectIntent
@@ -40,7 +39,7 @@ class ObjectCardText(context: Context) {
 
     private val objectCard = ObjectCard(context)
     val tv = TextView(context)
-    var padding = MyApplication.padding
+    var padding = UIPreferences.padding
 
     init {
         textViewSetup(this)
@@ -218,7 +217,7 @@ class ObjectCardText(context: Context) {
 
     companion object {
         fun textViewSetup(textView: TextView) {
-            textView.setPadding(MyApplication.padding)
+            textView.setPadding(UIPreferences.padding)
             textView.gravity = Gravity.START
             textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
             textView.setTextColor(UIPreferences.backgroundColor)

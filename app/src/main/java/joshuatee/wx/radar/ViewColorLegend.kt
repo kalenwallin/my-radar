@@ -30,6 +30,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.UtilityLog
 
 class ViewColorLegend(context: Context, private val product: String) : View(context) {
@@ -81,7 +82,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         if (!RadarPreferences.blackBg) {
             paintText.color = Color.BLACK
         }
-        val startHeight = MyApplication.actionBarHeight.toFloat()
+        val startHeight = UIPreferences.actionBarHeight.toFloat()
         val width = 50f
         val widthStarting = 0f
         val textFromLegend = 10f

@@ -128,7 +128,7 @@ class WXGLTextObject(
         }
     }
 
-    private fun getScale() = 8.1f * wxglRender.zoom / MyApplication.deviceScale * (glviewWidth / 800.0f * MyApplication.deviceScale) / textViewFudgeFactor
+    private fun getScale() = 8.1f * wxglRender.zoom / UIPreferences.deviceScale * (glviewWidth / 800.0f * UIPreferences.deviceScale) / textViewFudgeFactor
 
     private fun addCountyLabels() {
         if (RadarPreferences.radarCountyLabels && countyLabelsInitialized) {

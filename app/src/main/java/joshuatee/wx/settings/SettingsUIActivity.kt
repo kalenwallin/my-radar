@@ -74,7 +74,7 @@ class SettingsUIActivity : BaseActivity() {
         navDrawerMainScreen = UIPreferences.navDrawerMainScreen
         navDrawerMainScreenOnRight = UIPreferences.navDrawerMainScreenOnRight
         val textSize = UIPreferences.textSizeLarge
-        val padding = MyApplication.paddingSettings
+        val padding = UIPreferences.paddingSettings
         if (UIPreferences.navDrawerMainScreen) {
             val cardNavDrawer = ObjectCardText(this, "Navigation Drawer Configuration", textSize, SettingsNavDrawerActivity::class.java, padding)
             linearLayout.addView(cardNavDrawer.card)

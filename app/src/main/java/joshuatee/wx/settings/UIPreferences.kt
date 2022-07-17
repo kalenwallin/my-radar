@@ -38,6 +38,13 @@ object UIPreferences {
     var telecineVideoSizePercentage = 0
     var telecineSwitchShowCountdown = false
     var telecineSwitchRecordingNotification = false
+    var deviceScale = 0.0f
+    var cardCorners = 0.0f
+    var padding = 0
+    var paddingSettings = 0
+    var paddingSmall = 0
+    var lLpadding = 0.0f
+    var actionBarHeight = 0
 
     //
     var refreshLocMin = 0

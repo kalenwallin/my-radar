@@ -107,7 +107,7 @@ class ObjectWidgetCC(context: Context) {
                 else -> 1000f
             }
         }
-        val scaleFactor = MyApplication.deviceScale / 3.0f * 1.25f
+        val scaleFactor = UIPreferences.deviceScale / 3.0f * 1.25f
         val matrix = Matrix()
         matrix.postRotate(windBardRotate, 100f, 100f)
         var rotatedWb = Bitmap.createBitmap(wbIcon, 0, 0, wbIcon.width, wbIcon.height, matrix, true)

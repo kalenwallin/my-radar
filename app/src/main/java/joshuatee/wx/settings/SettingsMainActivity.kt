@@ -45,7 +45,7 @@ class SettingsMainActivity : BaseActivity() {
         UtilityTheme.setPrimaryColor(this)
         val version = Utility.getVersion(this)
         val textSize = UIPreferences.textSizeLarge
-        val padding = MyApplication.paddingSettings
+        val padding = UIPreferences.paddingSettings
         toolbar.subtitle = "$version, tap on text for additional help."
         val cardAbout = ObjectCardText(this, "About wX", textSize, padding)
         val cardLocations = ObjectCardText(this, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)

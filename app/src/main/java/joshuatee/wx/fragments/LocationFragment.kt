@@ -151,7 +151,7 @@ class LocationFragment : Fragment() {
                 wxglTextObjects[index].initializeLabels(activityReference)
                 relativeLayouts[index].addView(wxglSurfaceViews[index])
                 cardViews.last().addView(relativeLayouts[index])
-                cardViews.last().layoutParams = RelativeLayout.LayoutParams(MyApplication.dm.widthPixels - (MyApplication.lLpadding * 2).toInt(), MyApplication.dm.widthPixels - (MyApplication.lLpadding * 2).toInt())
+                cardViews.last().layoutParams = RelativeLayout.LayoutParams(MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(), MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
                 linearLayout.addView(cardViews.last())
                 index += 1
             } else if (token.contains("TXT-")) {
@@ -181,8 +181,8 @@ class LocationFragment : Fragment() {
                 relativeLayouts[index].addView(wxglSurfaceViews[index])
                 cardViews.last().addView(relativeLayouts[index])
                 cardViews.last().layoutParams = RelativeLayout.LayoutParams(
-                        MyApplication.dm.widthPixels - (MyApplication.lLpadding * 2).toInt(),
-                        MyApplication.dm.widthPixels - (MyApplication.lLpadding * 2).toInt()
+                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
+                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt()
                 )
                 linearLayout.addView(cardViews.last())
                 index += 1
@@ -564,7 +564,7 @@ class LocationFragment : Fragment() {
         hazardsCards.clear()
         hazardsExpandedAl.add(false)
         hazardsCards.add(ObjectCardText(activityReference))
-        hazardsCards[0].setPaddingAmount(MyApplication.paddingSettings)
+        hazardsCards[0].setPaddingAmount(UIPreferences.paddingSettings)
         hazardsCards[0].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         hazardsCards[0].setTextColor(UIPreferences.textHighlightColor)
         hazardsCards[0].text = hazUrl
@@ -649,7 +649,7 @@ class LocationFragment : Fragment() {
             if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, objectHazards.titles[z])) {
                 hazardsExpandedAl.add(false)
                 hazardsCards.add(ObjectCardText(activityReference))
-                hazardsCards[z].setPaddingAmount(MyApplication.paddingSettings)
+                hazardsCards[z].setPaddingAmount(UIPreferences.paddingSettings)
                 hazardsCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
                 hazardsCards[z].setTextColor(UIPreferences.textHighlightColor)
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
