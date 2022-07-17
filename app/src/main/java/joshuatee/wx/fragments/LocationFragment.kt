@@ -104,7 +104,7 @@ class LocationFragment : Fragment() {
     private var paneList = listOf<Int>()
     private var bitmapForCurrentConditions: Bitmap? = null
     private var objectCurrentConditions = ObjectCurrentConditions()
-    var bitmaps = listOf<Bitmap>()
+    private var bitmaps = listOf<Bitmap>()
 
     private fun addDynamicCards() {
         var currentConditionsAdded = false
