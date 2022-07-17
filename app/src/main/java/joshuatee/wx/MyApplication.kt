@@ -84,7 +84,6 @@ class MyApplication : Application() {
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context
         var contentResolverLocal: ContentResolver? = null
-//        val newline: String = System.lineSeparator()
 
         val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
         val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
