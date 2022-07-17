@@ -92,7 +92,7 @@ class MyApplication : Application() {
         .readTimeout(15, TimeUnit.SECONDS)
         .addInterceptor(okHttp3Interceptor)
         .build()
-//        var httpClient: OkHttpClient? = null
+
         lateinit var preferences: SharedPreferences
         private lateinit var preferencesTelecine: SharedPreferences
         lateinit var editor: SharedPreferences.Editor
