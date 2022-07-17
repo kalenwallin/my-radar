@@ -59,6 +59,7 @@ class ObjectNhcStormDetails(
 //        if (modBinNumber.length == 3) {
 //            modBinNumber = modBinNumber.insert(2, "0")
 //        }
+        UtilityLog.d("wxNHC2", forecastDiscussionUrl)
 
         val modBinNumber = id.substring(0, 4).uppercase()
         UtilityLog.d("wxNHC", id)

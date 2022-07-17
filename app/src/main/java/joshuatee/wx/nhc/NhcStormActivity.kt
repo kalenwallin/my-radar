@@ -69,6 +69,7 @@ class NhcStormActivity : BaseActivity() {
         "_wind_probs_64_F120_sm2.png"
     )
     private var textProductUrl = ""
+    private var office = "MIA"
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.nhc_storm, menu)
@@ -87,6 +88,9 @@ class NhcStormActivity : BaseActivity() {
         product = "MIATCP${stormData.binNumber}"
 
         textProductUrl = stormData.advisoryNumber
+        if (textProductUrl.startsWith("HFO")) {
+            office = "HFO"
+        }
 
         if (UtilityUI.isLandScape(this)) {
             imagesPerRow = 3
@@ -102,7 +106,7 @@ class NhcStormActivity : BaseActivity() {
     private fun getContent() {
         FutureVoid( this, ::downloadImages, ::showImages)
 //        FutureText(this, product, ::showText)
-        UtilityLog.d("wxNHC", textProductUrl)
+        UtilityLog.d("wxNHC2", textProductUrl)
         FutureText(this, textProductUrl, ::showText)
     }
 
@@ -158,10 +162,10 @@ class NhcStormActivity : BaseActivity() {
         when (item.itemId) {
             R.id.action_cloud -> ObjectIntent.showVisNhc(this, stormData.goesUrl)
             R.id.action_share -> UtilityShare.text(this, this, stormData.name, "", bitmaps)
-            R.id.action_MIATCPEP2 -> ObjectIntent.showWpcText(this, arrayOf("MIATCP${stormData.binNumber}"))
-            R.id.action_MIATCMEP2 -> ObjectIntent.showWpcText(this, arrayOf("MIATCM${stormData.binNumber}"))
-            R.id.action_MIATCDEP2 -> ObjectIntent.showWpcText(this, arrayOf("MIATCD${stormData.binNumber}"))
-            R.id.action_MIAPWSEP2 -> ObjectIntent.showWpcText(this, arrayOf("MIAPWS${stormData.binNumber}"))
+            R.id.action_MIATCPEP2 -> ObjectIntent.showWpcText(this, arrayOf("${office}TCP${stormData.binNumber}"))
+            R.id.action_MIATCMEP2 -> ObjectIntent.showWpcText(this, arrayOf("${office}TCM${stormData.binNumber}"))
+            R.id.action_MIATCDEP2 -> ObjectIntent.showWpcText(this, arrayOf("${office}TCD${stormData.binNumber}"))
+            R.id.action_MIAPWSEP2 -> ObjectIntent.showWpcText(this, arrayOf("${office}PWS${stormData.binNumber}"))
             R.id.action_mute_notification -> UtilityNotificationNhc.muteNotification(this, stormData.id)
             else -> return super.onOptionsItemSelected(item)
         }
