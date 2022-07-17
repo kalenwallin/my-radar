@@ -114,10 +114,10 @@
       android:name=".notifications.AlertService"
       android:enabled="true" >
   </service>
-  <service
-      android:name=".util.CreateAnimatedGifService"
-      android:enabled="true" >
-  </service>
+<!--  <service-->
+<!--      android:name=".util.CreateAnimatedGifService"-->
+<!--      android:enabled="true" >-->
+<!--  </service>-->
   <service
       android:name=".audio.StopAudioService"
       android:enabled="true" >
