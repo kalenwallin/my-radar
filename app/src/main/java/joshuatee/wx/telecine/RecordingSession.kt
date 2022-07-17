@@ -114,7 +114,7 @@ internal class RecordingSession(
             val cameraWidth = camcorderProfile?.videoFrameWidth ?: -1
             val cameraHeight = camcorderProfile?.videoFrameHeight ?: -1
             val cameraFrameRate = camcorderProfile?.videoFrameRate ?: 30
-            val sizePercentage = MyApplication.telecineVideoSizePercentage
+            val sizePercentage = UIPreferences.telecineVideoSizePercentage
             return calculateRecordingInfo(
                 displayWidth, displayHeight, displayDensity, isLandscape,
                 cameraWidth, cameraHeight, cameraFrameRate, sizePercentage

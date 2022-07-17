@@ -92,9 +92,7 @@ class MyApplication : Application() {
         var lLpadding = 0.0f
         var actionBarHeight = 0
 
-        var telecineVideoSizePercentage = 0
-        var telecineSwitchShowCountdown = false
-        var telecineSwitchRecordingNotification = false
+
 
         var contentResolverLocal: ContentResolver? = null
         val newline: String = System.lineSeparator()
@@ -126,9 +124,9 @@ class MyApplication : Application() {
                 ObjectColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
             }
             cardCorners = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, preferences.getInt("CARD_CORNER_RADIUS", 0).toFloat(), dm)
-            telecineVideoSizePercentage = preferencesTelecine.getInt("video-size", 100)
-            telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
-            telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
+            UIPreferences.telecineVideoSizePercentage = preferencesTelecine.getInt("video-size", 100)
+            UIPreferences.telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
+            UIPreferences.telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
             Location.currentLocationStr = getInitialPreferenceString("CURRENT_LOC_FRAGMENT", "1")
             severeDashboardTor.update(context)
             severeDashboardTst.update(context)

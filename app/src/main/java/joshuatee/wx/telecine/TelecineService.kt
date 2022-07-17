@@ -37,7 +37,7 @@ class TelecineService : Service() {
             if (UIPreferences.telecineSwitchShowTouches) {
                 Settings.System.putInt(MyApplication.contentResolverLocal, SHOW_TOUCHES, 1)
             }
-            if (!MyApplication.telecineSwitchRecordingNotification) {
+            if (!UIPreferences.telecineSwitchRecordingNotification) {
                 return
             }
             val context = applicationContext

@@ -35,8 +35,11 @@ object UIPreferences {
 
     // These are set in myapp still
     const val telecineSwitchShowTouches = false
+    var telecineVideoSizePercentage = 0
+    var telecineSwitchShowCountdown = false
+    var telecineSwitchRecordingNotification = false
 
-
+    //
     var refreshLocMin = 0
     var translateText = false
     var nwsTextRemovelinebreaks = false
