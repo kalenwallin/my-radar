@@ -23,7 +23,6 @@ package joshuatee.wx.nhc
 
 import java.io.Serializable
 import joshuatee.wx.MyApplication
-import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMath
 import java.util.*
 
@@ -40,7 +39,7 @@ class ObjectNhcStormDetails(
         var lon: String,
         var intensity: String,
         var status: String,
-        var advisoryUrl: String,
+        advisoryUrl: String,
         var forecastAdvisoryUrl: String,
         var forecastDiscussionUrl: String,
         var windSpeedProbabilitiesUrl: String
@@ -59,12 +58,7 @@ class ObjectNhcStormDetails(
 //        if (modBinNumber.length == 3) {
 //            modBinNumber = modBinNumber.insert(2, "0")
 //        }
-        UtilityLog.d("wxNHC2", forecastDiscussionUrl)
-
         val modBinNumber = id.substring(0, 4).uppercase()
-        UtilityLog.d("wxNHC", id)
-        UtilityLog.d("wxNHC", modBinNumber)
-
         baseUrl = "https://www.nhc.noaa.gov/storm_graphics/" + modBinNumber + "/" + id.uppercase(Locale.US)
         goesUrl = "https://cdn.star.nesdis.noaa.gov/FLOATER/data/" + id.uppercase(Locale.US) + "/GEOCOLOR/latest.jpg"
     }
