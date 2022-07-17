@@ -83,11 +83,6 @@ class MyApplication : Application() {
         lateinit var editor: SharedPreferences.Editor
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context
-
-
-
-
-
         var contentResolverLocal: ContentResolver? = null
         val newline: String = System.lineSeparator()
 
