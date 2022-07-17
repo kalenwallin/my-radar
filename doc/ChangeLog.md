@@ -27,7 +27,6 @@
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] move storage containers in MyApp (DataStorage types) somewhere else
 // [REF] ObjectPolygonWatch ?
-// [FIX] NHCStorm for Central Pac
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 ```
 [[_TOC_]]
