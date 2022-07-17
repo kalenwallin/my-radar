@@ -22,6 +22,7 @@ import android.app.NotificationManager
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.UtilityTime
 
 class TelecineService : Service() {
@@ -33,7 +34,7 @@ class TelecineService : Service() {
 
     private val listener = object : RecordingSession.Listener {
         override fun onStart() {
-            if (MyApplication.telecineSwitchShowTouches) {
+            if (UIPreferences.telecineSwitchShowTouches) {
                 Settings.System.putInt(MyApplication.contentResolverLocal, SHOW_TOUCHES, 1)
             }
             if (!MyApplication.telecineSwitchRecordingNotification) {
@@ -53,7 +54,7 @@ class TelecineService : Service() {
         }
 
         override fun onStop() {
-            if (MyApplication.telecineSwitchShowTouches) {
+            if (UIPreferences.telecineSwitchShowTouches) {
                 Settings.System.putInt(MyApplication.contentResolverLocal, SHOW_TOUCHES, 0)
             }
         }

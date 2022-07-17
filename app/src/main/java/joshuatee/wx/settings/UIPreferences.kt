@@ -33,6 +33,10 @@ import joshuatee.wx.util.Utility
 
 object UIPreferences {
 
+    // These are set in myapp still
+    const val telecineSwitchShowTouches = false
+
+
     var refreshLocMin = 0
     var translateText = false
     var nwsTextRemovelinebreaks = false

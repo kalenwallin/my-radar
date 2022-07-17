@@ -95,7 +95,6 @@ class MyApplication : Application() {
         var telecineVideoSizePercentage = 0
         var telecineSwitchShowCountdown = false
         var telecineSwitchRecordingNotification = false
-        const val telecineSwitchShowTouches = false
 
         var contentResolverLocal: ContentResolver? = null
         val newline: String = System.lineSeparator()
