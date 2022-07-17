@@ -70,7 +70,6 @@ class MyApplication : Application() {
 
         initPreferences(this)
         Location.refreshLocationData(this)
-//        okhttpInit()
         loadTts(applicationContext)
         loadGeomAndColorBuffers(this)
     }
@@ -172,25 +171,6 @@ class MyApplication : Application() {
             }
             GeographyType.refresh()
         }
-
-//        private fun okhttpInit() {
-//            val okHttp3Interceptor = Interceptor { chain ->
-//                val request = chain.request()
-//                var response = chain.proceed(request)
-//                var tryCount = 0
-//                while (!response.isSuccessful && tryCount < 3) {
-//                    tryCount += 1
-//                    response.close()
-//                    response = chain.proceed(request)
-//                }
-//                response
-//            }
-//            httpClient = OkHttpClient.Builder()
-//                    .connectTimeout(15, TimeUnit.SECONDS)
-//                    .readTimeout(15, TimeUnit.SECONDS)
-//                    .addInterceptor(okHttp3Interceptor)
-//                    .build()
-//        }
 
         private fun getInitialPreferenceString(pref: String, initValue: String) = preferences.getString(pref, initValue) ?: initValue
     }
