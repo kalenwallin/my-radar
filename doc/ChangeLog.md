@@ -36,6 +36,7 @@
 * [ADD] Nexrad radar long press - shorten verbiage (con't)
 * [REF] UtilityRadarUI/WXGLSurfaceView change from MutableList to List in some areas
 * [FIX] new NWS Radar Mosaic - remove menu with products that aren't available
+* [FIX] NHC now shows complete summary information and initial text product for Central Pacific "CP" hurricanes
 
 ## 55616 2022_07_16
 * [ADD] Radar settings - mostly alphabetized now with common options listed at top

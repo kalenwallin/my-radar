@@ -68,6 +68,7 @@ class NhcStormActivity : BaseActivity() {
         "_wind_probs_50_F120_sm2.png",
         "_wind_probs_64_F120_sm2.png"
     )
+    private var textProductUrl = ""
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.nhc_storm, menu)
@@ -84,6 +85,9 @@ class NhcStormActivity : BaseActivity() {
         title = stormData.name + " " + stormData.classification
         toolbar.subtitle = stormData.forTopHeader()
         product = "MIATCP${stormData.binNumber}"
+
+        textProductUrl = stormData.advisoryNumber
+
         if (UtilityUI.isLandScape(this)) {
             imagesPerRow = 3
         }
@@ -97,7 +101,9 @@ class NhcStormActivity : BaseActivity() {
 
     private fun getContent() {
         FutureVoid( this, ::downloadImages, ::showImages)
-        FutureText(this, product, ::showText)
+//        FutureText(this, product, ::showText)
+        UtilityLog.d("wxNHC", textProductUrl)
+        FutureText(this, textProductUrl, ::showText)
     }
 
     private fun downloadImages() {

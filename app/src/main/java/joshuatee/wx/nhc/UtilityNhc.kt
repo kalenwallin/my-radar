@@ -69,6 +69,10 @@ object UtilityNhc {
                         latitudes[index],
                         longitudes[index],
                         intensities[index],
+                        "",
+                        "",
+                        "",
+                        "",
                         ""
                 )
                 stormDataList.add(objectNhcStormDetails)
