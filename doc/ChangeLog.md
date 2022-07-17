@@ -32,9 +32,10 @@
 ```
 [[_TOC_]]
 
-## 55617 2022_07_16
+## 55617 2022_07_17
 * [ADD] Nexrad radar long press - shorten verbiage (con't)
 * [REF] UtilityRadarUI/WXGLSurfaceView change from MutableList to List in some areas
+* [FIX] new NWS Radar Mosaic - remove menu with products that aren't available
 
 ## 55616 2022_07_16
 * [ADD] Radar settings - mostly alphabetized now with common options listed at top

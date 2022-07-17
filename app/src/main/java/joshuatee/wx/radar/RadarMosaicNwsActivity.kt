@@ -58,9 +58,8 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     private var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
     private lateinit var animateButton: MenuItem
 
-
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.awcmosaic, menu)
+        menuInflater.inflate(R.menu.radarnwsmosaic, menu)
         return true
     }
 
