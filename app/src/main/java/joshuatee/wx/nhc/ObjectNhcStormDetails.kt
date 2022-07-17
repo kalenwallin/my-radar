@@ -51,7 +51,7 @@ class ObjectNhcStormDetails(
     var movement = UtilityMath.convertWindDir(movementDir.toDoubleOrNull() ?: 0.0) + " at " + movementSpeed + " mph"
     var baseUrl: String
     var goesUrl: String
-    var advisoryNumber: String
+    var advisoryNumber = advisoryUrl.split("/").last().replace(".shtml", "")
 
     init {
         // OLD changed Jul 22
@@ -59,8 +59,6 @@ class ObjectNhcStormDetails(
 //        if (modBinNumber.length == 3) {
 //            modBinNumber = modBinNumber.insert(2, "0")
 //        }
-
-        advisoryNumber = advisoryUrl.split("/").last().replace(".shtml", "")
 
         val modBinNumber = id.substring(0, 4).uppercase()
         UtilityLog.d("wxNHC", id)
