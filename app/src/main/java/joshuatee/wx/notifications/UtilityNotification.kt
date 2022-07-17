@@ -190,8 +190,8 @@ object UtilityNotification {
                 if (locNum == widgetLocNum && widgetsEnabled) UtilityWidget.widgetDownloadData(context, objCc, objSevenDay, objHazards)
                 if (MyApplication.locations[locNumInt].ccNotification) {
                     noMain = locLabelStr
-                    noBody = objCc.data + MyApplication.newline + objCc.status
-                    noSummary = objCc.data + MyApplication.newline + objCc.status
+                    noBody = objCc.data + GlobalVariables.newline + objCc.status
+                    noSummary = objCc.data + GlobalVariables.newline + objCc.status
                     val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                     val resultIntent: Intent
                     if (Location.isUS(locNumInt)) {

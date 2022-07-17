@@ -27,8 +27,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import joshuatee.wx.common.GlobalDictionaries
 import java.util.Locale
-import joshuatee.wx.MyApplication
 import joshuatee.wx.activitiesmisc.CapAlert
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
@@ -133,7 +133,7 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
         var filter = filterOriginal
         filter = filter.replace("[|*?.]".toRegex(), " ")
         if (mapOut.isNotEmpty()) {
-            cardText.text = ("Filter: " + filter.replace("\\^".toRegex(), "") + " (" + i + ")" + MyApplication.newline + mapOut)
+            cardText.text = ("Filter: " + filter.replace("\\^".toRegex(), "") + " (" + i + ")" + GlobalVariables.newline + mapOut)
         } else {
             cardText.text = ("Filter: " + filter.replace("\\^".toRegex(), "") + " (" + i + ")")
         }

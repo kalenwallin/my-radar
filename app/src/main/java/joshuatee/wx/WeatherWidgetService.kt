@@ -85,7 +85,7 @@ internal class StackRemoteViewsFactory(private val context: Context) : RemoteVie
                 t1 = items[4].replace("^ ", "") + " " + list[0] + items[2]
                 t2 = list[1].replace("^ ", "") + sep + items[1] + sep + items[3]
             }
-            t2 += MyApplication.newline + preferences.getString("UPDTIME_WIDGET", "No data")
+            t2 += GlobalVariables.newline + preferences.getString("UPDTIME_WIDGET", "No data")
         }
         remoteViews.setTextViewText(R.id.widget_tv1, String.format(formatString, temp, t1))
         remoteViews.setTextViewText(R.id.widget_tv2, String.format(formatString, temp, t2))

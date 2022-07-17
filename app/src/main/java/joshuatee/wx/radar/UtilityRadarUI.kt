@@ -34,6 +34,7 @@ import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.util.*
 import kotlin.math.roundToInt
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
 
@@ -113,7 +114,7 @@ internal object UtilityRadarUI {
             if (wpcFrontsTimeStamp.length > 6) {
                 wpcFrontsTimeStamp = wpcFrontsTimeStamp.insert(4, " ")
             }
-            longPressList.add(MyApplication.newline + "WPC Fronts: " + wpcFrontsTimeStamp)
+            longPressList.add(GlobalVariables.newline + "WPC Fronts: " + wpcFrontsTimeStamp)
         }
         longPressList += wxglRender.ridNewList.map { "Radar: (" + it.distance + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name) }
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)

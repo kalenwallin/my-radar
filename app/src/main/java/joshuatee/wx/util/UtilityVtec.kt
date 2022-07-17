@@ -21,10 +21,10 @@
 
 package joshuatee.wx.util
 
-import joshuatee.wx.MyApplication
 // FIXME see if this external can be removed
 import joshuatee.wx.external.ExternalDuplicateRemover
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 
 object UtilityVtec {
 
@@ -42,11 +42,11 @@ object UtilityVtec {
                 } else {
                     ""
                 }
-                dashboardString += "  " + officeLabel + MyApplication.newline
+                dashboardString += "  " + officeLabel + GlobalVariables.newline
             }
         }
         dashboardString = ExternalDuplicateRemover().stripDuplicates(dashboardString)
-        return dashboardString.split(MyApplication.newline).dropLastWhile { it.isEmpty() }.size
+        return dashboardString.split(GlobalVariables.newline).dropLastWhile { it.isEmpty() }.size
     }
 
     fun getStormCountGeneric(data: String) = data.parseColumn("(\"id\": \"https://api.weather.gov/alerts/urn:oid)").size

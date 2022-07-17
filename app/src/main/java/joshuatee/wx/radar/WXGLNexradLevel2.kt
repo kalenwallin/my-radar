@@ -25,7 +25,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import android.content.Context
 import joshuatee.wx.Jni
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 
@@ -136,7 +136,7 @@ class WXGLNexradLevel2 {
             val days2 = days.short
             val milliSeconds = msecs.int
             val d = UtilityTime.radarTimeL2(days2, milliSeconds)
-            val radarInfo = d.toString() + MyApplication.newline + "Product Code: " + productCode.toString()
+            val radarInfo = d.toString() + GlobalVariables.newline + "Product Code: " + productCode.toString()
             WXGLNexrad.writeRadarInfo(context, radarStatusStr, radarInfo)
             binSize = WXGLNexrad.getBinSize(productCode.toInt())
         } catch (e: Exception) {

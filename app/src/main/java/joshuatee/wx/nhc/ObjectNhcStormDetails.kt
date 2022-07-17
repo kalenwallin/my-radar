@@ -22,7 +22,7 @@
 package joshuatee.wx.nhc
 
 import java.io.Serializable
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityMath
 import java.util.*
 
@@ -65,8 +65,8 @@ class ObjectNhcStormDetails(
 
     fun forTopHeader() = "$movement, $pressure mb, $intensity mph"
 
-    fun summaryForNotification() = name + " " + classification + MyApplication.newline + center + MyApplication.newline +
-                movement + MyApplication.newline + pressure + " mb" + MyApplication.newline + intensity + " mph"
+    fun summaryForNotification() = name + " " + classification + GlobalVariables.newline + center + GlobalVariables.newline +
+                movement + GlobalVariables.newline + pressure + " mb" + GlobalVariables.newline + intensity + " mph"
 }
 
 /*

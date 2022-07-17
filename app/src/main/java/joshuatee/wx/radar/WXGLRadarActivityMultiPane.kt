@@ -655,11 +655,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         when (item.itemId) {
             R.id.action_help -> ObjectDialogue(this,
                     resources.getString(R.string.help_radar)
-                            + MyApplication.newline + MyApplication.newline
+                            + GlobalVariables.newline + GlobalVariables.newline
                             + resources.getString(R.string.help_radar_drawingtools)
-                            + MyApplication.newline + MyApplication.newline
+                            + GlobalVariables.newline + GlobalVariables.newline
                             + resources.getString(R.string.help_radar_recording)
-                            + MyApplication.newline + MyApplication.newline
+                            + GlobalVariables.newline + GlobalVariables.newline
             )
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
@@ -849,7 +849,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         val infoArr = Array(numberOfPanes) { "" }
         panesList.forEach {
             infoArr[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
-            scanInfo += infoArr[it] + MyApplication.newline + MyApplication.newline
+            scanInfo += infoArr[it] + GlobalVariables.newline + GlobalVariables.newline
         }
         ObjectDialogue(this, scanInfo)
     }

@@ -29,6 +29,7 @@ import java.io.InputStreamReader
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import okhttp3.Request
 
 object UtilityNetworkIO {
@@ -65,7 +66,7 @@ object UtilityNetworkIO {
             val bufferedReader = BufferedReader(InputStreamReader(inputStream))
             var line: String? = bufferedReader.readLine()
             while (line != null) {
-                out.append(line + MyApplication.newline)
+                out.append(line + GlobalVariables.newline)
                 line = bufferedReader.readLine()
             }
             bufferedReader.close()

@@ -24,7 +24,7 @@ package joshuatee.wx.audio
 import java.util.Locale
 import android.content.Context
 import android.view.View
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectPopupMessage
@@ -76,7 +76,7 @@ object UtilityPlayList {
             string += items[it] + " " + text.length.toString() + " "
         }
         val date = UtilityTime.getDateAsString("MM-dd-yy HH:mm:SS Z")
-        Utility.writePref(context, "PLAYLIST_STATUS", date + MyApplication.newline + string)
+        Utility.writePref(context, "PLAYLIST_STATUS", date + GlobalVariables.newline + string)
         return string
     }
 }

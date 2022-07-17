@@ -216,7 +216,7 @@ object UtilityUS {
             sb.append(" (")
             sb.append(weatherSummaryList[1])
             sb.append(")")
-            sb.append(MyApplication.newline)
+            sb.append(GlobalVariables.newline)
             sumCnt = 2
             maxCnt = 1
             k++
@@ -255,7 +255,7 @@ object UtilityUS {
             sb.append(Utility.safeGet(weatherSummaryList, k))
             k += 1
             sb.append(")")
-            sb.append(MyApplication.newline)
+            sb.append(GlobalVariables.newline)
             maxCnt++
         }
         if (timeP12n13List.size > 3) {

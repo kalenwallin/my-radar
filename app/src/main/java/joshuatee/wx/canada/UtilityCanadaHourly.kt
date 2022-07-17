@@ -22,7 +22,6 @@
 package joshuatee.wx.canada
 
 import java.util.Locale
-import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
@@ -56,7 +55,7 @@ internal object UtilityCanadaHourly {
         var string = ""
         val space = "   "
         times.indices.forEach {
-            string += MyApplication.newline + times[it] + space +
+            string += GlobalVariables.newline + times[it] + space +
                     Utility.safeGet(temperatures, it).padEnd(3, ' ')  + space +
                     Utility.safeGet(currentConditions, it).padEnd(22, ' ') + space +
                     Utility.safeGet(precipChances, it).padEnd(6, ' ')  + space +

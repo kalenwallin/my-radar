@@ -22,7 +22,6 @@
 package joshuatee.wx.canada
 
 import java.util.Locale
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.Utility
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalArrays
@@ -43,13 +42,13 @@ object UtilityCanada {
 
     fun getIcons7Day(html: String): String {
         var iconList = ""
-        val days = html.split((MyApplication.newline + MyApplication.newline)).dropLastWhile { it.isEmpty() }
+        val days = html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
         days.forEach { iconList += translateIconName(it) + "!" }
         return iconList
     }
 
     fun getIcons7DayAsList(html: String): List<String> {
-        val days = html.split((MyApplication.newline + MyApplication.newline)).dropLastWhile { it.isEmpty() }
+        val days = html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
         return days.map { translateIconName(it) }
     }
 
@@ -268,7 +267,7 @@ object UtilityCanada {
         val temp = html.parse("<b>Temperature:</b> (.*?)&deg;C <br/>.*?<b>Humidity:</b> .*? %<br/>.*?<b>Dewpoint:</b> .*?&deg;C <br/>")
         val rh = html.parse("<b>Temperature:</b> .*?&deg;C <br/>.*?<b>Humidity:</b> (.*?) %<br/>.*?<b>Dewpoint:</b> .*?&deg;C <br/>")
         val dew = html.parse("<b>Temperature:</b> .*?&deg;C <br/>.*?<b>Humidity:</b> .*? %<br/>.*?<b>Dewpoint:</b> (.*?)&deg;C <br/>")
-        val wind = Utility.fromHtml(html.parse("<b>Wind:</b> (.*?)<br/>")).replace(MyApplication.newline, "")
+        val wind = Utility.fromHtml(html.parse("<b>Wind:</b> (.*?)<br/>")).replace(GlobalVariables.newline, "")
         return temp + GlobalVariables.DEGREE_SYMBOL + " / " + dew + GlobalVariables.DEGREE_SYMBOL + " (" + rh + "%) - " + pressure + "kPa - " + wind + " - " + vis + " - " + sum + " "
     }
 
@@ -285,7 +284,7 @@ object UtilityCanada {
                 continue
             }
             val string = resultListDay[i].split(":")[0] + ": " + stringList[j]
-            sevenDayForecast += string + MyApplication.newline + MyApplication.newline
+            sevenDayForecast += string + GlobalVariables.newline + GlobalVariables.newline
             j += 1
         }
         return sevenDayForecast

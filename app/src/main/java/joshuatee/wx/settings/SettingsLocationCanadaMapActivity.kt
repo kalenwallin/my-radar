@@ -30,6 +30,7 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.*
 import java.util.*
 
@@ -161,7 +162,7 @@ class SettingsLocationCanadaMapActivity : BaseActivity(), OnClickListener {
 
     private fun getCityFromXml(token: String): String {
         val data = UtilityIO.readTextFileFromRaw(this@SettingsLocationCanadaMapActivity.resources, R.raw.maps)
-        val lines = data.split(MyApplication.newline)
+        val lines = data.split(GlobalVariables.newline)
         lines.forEach { if (it.contains(token)) return it.parse("title=\"(.*?)\"") }
         return ""
     }

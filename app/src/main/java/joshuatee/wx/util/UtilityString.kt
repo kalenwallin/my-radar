@@ -23,7 +23,6 @@ package joshuatee.wx.util
 
 import java.util.regex.Pattern
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.MyApplication
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.common.GlobalVariables
 import java.util.*
@@ -32,16 +31,16 @@ object UtilityString {
 
     fun extractPre(html: String): String {
         val separator = "ABC123E"
-        val htmlOneLine = html.replace(MyApplication.newline, separator)
+        val htmlOneLine = html.replace(GlobalVariables.newline, separator)
         val parsedText = htmlOneLine.parse(GlobalVariables.pre2Pattern)
-        return parsedText.replace(separator, MyApplication.newline)
+        return parsedText.replace(separator, GlobalVariables.newline)
     }
 
     fun extractPreLsr(html: String): String {
         val separator = "ABC123E"
-        val htmlOneLine = html.replace(MyApplication.newline, separator)
+        val htmlOneLine = html.replace(GlobalVariables.newline, separator)
         val parsedText = htmlOneLine.parse(RegExp.prePattern)
-        return parsedText.replace(separator, MyApplication.newline)
+        return parsedText.replace(separator, GlobalVariables.newline)
     }
 
     internal fun capitalizeString(s: String): String {

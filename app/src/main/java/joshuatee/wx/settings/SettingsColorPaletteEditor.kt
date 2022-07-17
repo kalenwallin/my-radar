@@ -32,8 +32,8 @@ import android.util.TypedValue
 import android.view.MenuItem
 import android.widget.EditText
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.radarcolorpalettes.UtilityColorPalette
@@ -122,20 +122,20 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
                 try {
                     if (list.size > 4) {
                         if (priorValue >= (list[1].toDoubleOrNull() ?: 0.0)) {
-                            errors += "The following lines do not have dbz values in increasing order: " + MyApplication.newline + priorValue + " " + list[1] + MyApplication.newline
+                            errors += "The following lines do not have dbz values in increasing order: " + GlobalVariables.newline + priorValue + " " + list[1] + GlobalVariables.newline
                         }
                         priorValue = list[1].toDoubleOrNull() ?: 0.0
                         if ((list[2].toDoubleOrNull() ?: 0.0) > 255 || (list[2].toDoubleOrNull() ?: 0.0) < 0) {
-                            errors = errors + "Red value must be between 0 and 255: " + MyApplication.newline + line + MyApplication.newline
+                            errors = errors + "Red value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
                         }
                         if ((list[3].toDoubleOrNull() ?: 0.0) > 255 || (list[3].toDoubleOrNull() ?: 0.0) < 0) {
-                            errors += "Green value must be between 0 and 255: " + MyApplication.newline + line + MyApplication.newline
+                            errors += "Green value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
                         }
                         if ((list[4].toDoubleOrNull() ?: 0.0) > 255 || (list[4].toDoubleOrNull() ?: 0.0) < 0) {
-                            errors += "Blue value must be between 0 and 255: " + MyApplication.newline + line + MyApplication.newline
+                            errors += "Blue value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
                         }
                     } else {
-                        errors += "The following line does not have the correct number of command separated entries: " + MyApplication.newline + line + MyApplication.newline
+                        errors += "The following line does not have the correct number of command separated entries: " + GlobalVariables.newline + line + GlobalVariables.newline
                     }
                 } catch (e: Exception) {
                     errors += "Problem parsing number."
@@ -188,12 +188,12 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         txtLocal = txtLocal.trim { it <= ' ' }.replace(" +".toRegex(), " ")
         txtLocal = txtLocal.trim { it <= ' ' }.replace(" ".toRegex(), ",")
         txtLocal = txtLocal.replace("\\s".toRegex(), "")
-        val lines = txtLocal.split(MyApplication.newline.toRegex()).dropLastWhile { it.isEmpty() }
-        if (lines.size < 3) txtLocal = txtLocal.replace("Color", MyApplication.newline + "Color")
-        txtLocal = txtLocal.replace("Step", MyApplication.newline + "#Step")
-        txtLocal = txtLocal.replace("Units", MyApplication.newline + "#Units")
-        txtLocal = txtLocal.replace("ND", MyApplication.newline + "#ND")
-        txtLocal = txtLocal.replace("RF", MyApplication.newline + "#RF")
+        val lines = txtLocal.split(GlobalVariables.newline.toRegex()).dropLastWhile { it.isEmpty() }
+        if (lines.size < 3) txtLocal = txtLocal.replace("Color", GlobalVariables.newline + "Color")
+        txtLocal = txtLocal.replace("Step", GlobalVariables.newline + "#Step")
+        txtLocal = txtLocal.replace("Units", GlobalVariables.newline + "#Units")
+        txtLocal = txtLocal.replace("ND", GlobalVariables.newline + "#ND")
+        txtLocal = txtLocal.replace("RF", GlobalVariables.newline + "#RF")
         return txtLocal
     }
 

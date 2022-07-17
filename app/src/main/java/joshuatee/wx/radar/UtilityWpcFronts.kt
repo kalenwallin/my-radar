@@ -22,7 +22,6 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.Utility
 import kotlin.math.*
 import joshuatee.wx.util.UtilityMath
@@ -198,13 +197,13 @@ object UtilityWpcFronts {
             fronts.clear()
             val urlBlob = GlobalVariables.nwsWPCwebsitePrefix + "/basicwx/coded_srp.txt"
             var html = urlBlob.getHtmlSep()
-            html = html.replace("<br>", MyApplication.newline)
-            html = html.replace(MyApplication.newline, GlobalVariables.sep)
+            html = html.replace("<br>", GlobalVariables.newline)
+            html = html.replace(GlobalVariables.newline, GlobalVariables.sep)
             val timestamp = html.parseFirst("SURFACE PROG VALID ([0-9]{12}Z)")
             Utility.writePref("WPC_FRONTS_TIMESTAMP", timestamp)
             html = html.parseFirst("SURFACE PROG VALID [0-9]{12}Z(.*?)" + GlobalVariables.sep + " " + GlobalVariables.sep)
-            html = html.replace(GlobalVariables.sep, MyApplication.newline)
-            val lines = html.split(MyApplication.newline).toMutableList()
+            html = html.replace(GlobalVariables.sep, GlobalVariables.newline)
+            val lines = html.split(GlobalVariables.newline).toMutableList()
             lines.indices.forEach { index ->
                 if (index < lines.size - 1) {
                     // Handle lines that wrap around, check to see if lines don't start

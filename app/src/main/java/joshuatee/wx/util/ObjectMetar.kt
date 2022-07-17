@@ -24,7 +24,6 @@ package joshuatee.wx.util
 import android.content.Context
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.radar.UtilityMetar
-import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
@@ -59,7 +58,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
         val obsClosest = UtilityMetar.findClosestObservation(context, location, index)
         UtilityUS.obsClosestClass = obsClosest.name
         val urlMetar = "${GlobalVariables.nwsRadarPub}/data/observations/metar/decoded/" + obsClosest.name + ".TXT"
-        val metarData = urlMetar.getHtmlSep().replace("<br>", MyApplication.newline)
+        val metarData = urlMetar.getHtmlSep().replace("<br>", GlobalVariables.newline)
         temperature = metarData.parse("Temperature: (.*?) F")
         dewPoint = metarData.parse("Dew Point: (.*?) F")
         windDirection = metarData.parse("Wind: from the (.*?) \\(.*? degrees\\) at .*? MPH ")
@@ -70,9 +69,9 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
         relativeHumidity = metarData.parse("Relative Humidity: (.*?)%")
         windChill = metarData.parse("Windchill: (.*?) F")
         heatIndex = UtilityMath.heatIndex(temperature, relativeHumidity)
-        rawMetar = metarData.parse("ob: (.*?)" + MyApplication.newline)
-        metarSkyCondition = metarData.parse("Sky conditions: (.*?)" + MyApplication.newline)
-        metarWeatherCondition = metarData.parse("Weather: (.*?)" + MyApplication.newline)
+        rawMetar = metarData.parse("ob: (.*?)" + GlobalVariables.newline)
+        metarSkyCondition = metarData.parse("Sky conditions: (.*?)" + GlobalVariables.newline)
+        metarWeatherCondition = metarData.parse("Weather: (.*?)" + GlobalVariables.newline)
         metarSkyCondition = capitalizeString(metarSkyCondition)
         metarWeatherCondition = capitalizeString(metarWeatherCondition)
         condition = if (metarWeatherCondition == "" || metarWeatherCondition.contains("Inches Of Snow On Ground")) {
@@ -86,7 +85,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
         }
         icon = decodeIconFromMetar(condition, obsClosest)
         condition = condition.replace(";", " and")
-        val metarDataList = metarData.split(MyApplication.newline)
+        val metarDataList = metarData.split(GlobalVariables.newline)
         if (metarDataList.size > 2) {
             val localStatus = metarDataList[1].split("/")
             if (localStatus.size > 1) {

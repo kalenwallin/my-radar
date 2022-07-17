@@ -24,7 +24,6 @@ package joshuatee.wx.util
 import java.util.Locale
 import android.content.Context
 import android.graphics.Bitmap
-import joshuatee.wx.MyApplication
 import joshuatee.wx.activitiesmisc.UtilityLightning
 import joshuatee.wx.activitiesmisc.UtilityUSHourly
 import joshuatee.wx.audio.UtilityPlayList
@@ -370,14 +369,14 @@ object UtilityDownload {
                 val daysAndRegion = prod.replace("FXCN01_", "").lowercase(Locale.US)
                 text = ("http://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/" + dateString + "/fx_" + daysAndRegion + "_" + dateString + "00.html")
                         .getHtml()
-                        .replace(MyApplication.newline + MyApplication.newline, MyApplication.newline)
+                        .replace(GlobalVariables.newline + GlobalVariables.newline, GlobalVariables.newline)
                 text = Utility.fromHtml(text)
             }
             prod.startsWith("VFD") -> {
                 val t2 = prod.substring(3)
                 text = (GlobalVariables.nwsAWCwebsitePrefix + "/fcstdisc/data?cwa=K$t2").getHtmlSep()
                 text = text.parse("<!-- raw data starts -->(.*?)<!-- raw data ends -->")
-                text = text.replace(Regex("<br>\\s+<br>\\s+"), MyApplication.newline).removeHtml()
+                text = text.replace(Regex("<br>\\s+<br>\\s+"), GlobalVariables.newline).removeHtml()
             }
             prod.contains("FPCN48") -> text = "${GlobalVariables.nwsRadarPub}/data/raw/fp/fpcn48.cwao..txt".getHtmlSep()
             prod.contains("QPFPFD") -> {
@@ -389,13 +388,13 @@ object UtilityDownload {
                 val url = GlobalVariables.nwsCPCNcepWebsitePrefix + "/products/predictions/threats/threats.php"
                 text = url.getHtmlSep()
                 text = text.parse("<div id=\"discDiv\">(.*?)</div>")
-                text = text.replace("<br><br>", MyApplication.newline).removeHtml()
+                text = text.replace("<br><br>", GlobalVariables.newline).removeHtml()
             }
             prod.contains("USHZD37") -> {
                 val url = "https://www.wpc.ncep.noaa.gov/threats/threats.php"
                 text = url.getHtmlSep()
                 text = text.parse("<div class=.haztext.>(.*?)</div>")
-                text = text.replace("<br><br>", MyApplication.newline)
+                text = text.replace("<br><br>", GlobalVariables.newline)
             }
             prod.contains("PMD30D") -> {
                 val textUrl = GlobalVariables.tgftpSitePrefix + "/data/raw/fx/fxus07.kwbc.pmd.30d.txt"
@@ -454,7 +453,7 @@ object UtilityDownload {
                 text = UtilityString.extractPreLsr(text)
                 text = text.replace("<br>", "\n")
             }
-            prod.contains("CTOF") -> text = "Celsius to Fahrenheit table" + MyApplication.newline + UtilityMath.celsiusToFahrenheitTable()
+            prod.contains("CTOF") -> text = "Celsius to Fahrenheit table" + GlobalVariables.newline + UtilityMath.celsiusToFahrenheitTable()
             else -> {
                 // Feb 8 2020 Sat
                 // The NWS API for text products has been unstable Since Wed Feb 5

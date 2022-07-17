@@ -26,7 +26,7 @@ import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.bzip2.Compression
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
@@ -145,7 +145,7 @@ object UtilityIO {
             val reader = BufferedReader(InputStreamReader(inputStream!!))
             var line = reader.readLine()
             while (line != null) {
-                content += line + MyApplication.newline
+                content += line + GlobalVariables.newline
                 line = reader.readLine()
             }
         } catch (e: Exception) {

@@ -40,7 +40,6 @@ import joshuatee.wx.Extensions.getHtmlSep
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
-import joshuatee.wx.MyApplication
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.objects.FutureVoid
@@ -230,7 +229,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         var mapOut = mapState.toString()
         mapOut = mapOut.replace("[{}]".toRegex(), "")
         objectCardText.text = mapOut
-        out.insert(0, Utility.fromHtml("<br><b>" + mapOut + MyApplication.newline + "</b><br>"))
+        out.insert(0, Utility.fromHtml("<br><b>" + mapOut + GlobalVariables.newline + "</b><br>"))
         if (firstRun) {
             stateArray = mapState.keys.toList()
             val stateArrayLabel = mutableListOf<String>()

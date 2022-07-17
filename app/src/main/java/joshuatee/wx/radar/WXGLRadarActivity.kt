@@ -610,11 +610,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_help -> ObjectDialogue( this,
                     resources.getString(R.string.help_radar)
-                            + MyApplication.newline + MyApplication.newline
+                            + GlobalVariables.newline + GlobalVariables.newline
                             + resources.getString(R.string.help_radar_drawingtools)
-                            + MyApplication.newline + MyApplication.newline
+                            + GlobalVariables.newline + GlobalVariables.newline
                             + resources.getString(R.string.help_radar_recording)
-                            + MyApplication.newline + MyApplication.newline
+                            + GlobalVariables.newline + GlobalVariables.newline
             )
             R.id.action_jellybean_drawtools -> {
                 val intent = TelecineService.newIntent(this, 1, Intent())

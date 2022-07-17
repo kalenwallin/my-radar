@@ -23,7 +23,6 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.graphics.Color
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityMath
@@ -170,10 +169,10 @@ internal object UtilityMetar {
                             obsAl.add(latLon[0] + ":" + latLon[1] + ":" + temperature + "/" + dewPoint)
                             obsAlExt.add(
                                 latLon[0] + ":" + latLon[1] + ":" + temperature + "/" + dewPoint + " (" + obsSite + ")"
-                                        + MyApplication.newline + pressureBlob + " - " + visBlobDisplay
-                                        + MyApplication.newline + windBlob
-                                        + MyApplication.newline + conditionsBlob
-                                        + MyApplication.newline + timeBlob
+                                        + GlobalVariables.newline + pressureBlob + " - " + visBlobDisplay
+                                        + GlobalVariables.newline + windBlob
+                                        + GlobalVariables.newline + conditionsBlob
+                                        + GlobalVariables.newline + timeBlob
                             )
                             if (validWind) {
                                 obsAlWb.add(latLon[0] + ":" + latLon[1] + ":" + windDir + ":" + windInKt)
@@ -215,7 +214,7 @@ internal object UtilityMetar {
         }
         localMetarSites.sortBy { it.distance }
         // http://weather.noaa.gov/pub/data/observations/metar/decoded/KCSV.TXT
-        return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSites[0].name + ".TXT").getHtmlSep().replace("<br>", MyApplication.newline)
+        return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSites[0].name + ".TXT").getHtmlSep().replace("<br>", GlobalVariables.newline)
     }
 
     //

@@ -29,13 +29,12 @@ import android.graphics.drawable.AnimationDrawable
 import androidx.core.app.ShareCompat.IntentBuilder
 import java.io.File
 import java.io.FileOutputStream
-import joshuatee.wx.MyApplication
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.UtilityUI
 
 object UtilityShare {
 
-    fun prepTextForShare(text: String) = text.replace(MyApplication.newline, MyApplication.newline + MyApplication.newline)
+    fun prepTextForShare(text: String) = text.replace(GlobalVariables.newline, GlobalVariables.newline + GlobalVariables.newline)
 
     fun textAsAttachment(activity: Activity, context: Context, subject: String, text: String, filename: String) {
         val dir = File(context.filesDir.toString() + "/shared")

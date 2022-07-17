@@ -26,7 +26,7 @@ import java.util.regex.Pattern
 
 object GlobalVariables {
 
-    const val newline = "\n"
+    val newline: String = System.lineSeparator()
 
     const val packageNameAsString = "joshuatee.wx"
     const val packageNameFileNameAsString = "joshuatee_wx"

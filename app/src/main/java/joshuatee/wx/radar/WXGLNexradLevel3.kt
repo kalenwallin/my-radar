@@ -27,7 +27,7 @@ import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import android.content.Context
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import java.util.*
@@ -277,12 +277,12 @@ class WXGLNexradLevel3 internal constructor() {
     }
 
     private fun formatRadarString(date: Date) = try {
-            date.toString() + MyApplication.newline +
-                    "Radar Mode: " + operationalMode + MyApplication.newline +
-                    "VCP: " + volumeCoveragePattern + MyApplication.newline +
-                    "Product Code: " + productCode + MyApplication.newline +
-                    "Radar height: " + radarHeight + MyApplication.newline +
-                    "Radar Lat: " + latitudeOfRadar + MyApplication.newline +
+            date.toString() + GlobalVariables.newline +
+                    "Radar Mode: " + operationalMode + GlobalVariables.newline +
+                    "VCP: " + volumeCoveragePattern + GlobalVariables.newline +
+                    "Product Code: " + productCode + GlobalVariables.newline +
+                    "Radar height: " + radarHeight + GlobalVariables.newline +
+                    "Radar Lat: " + latitudeOfRadar + GlobalVariables.newline +
                     "Radar Lon: " + longitudeOfRadar
         } catch (e: AssertionError) {
             ""

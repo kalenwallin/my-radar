@@ -21,7 +21,7 @@
 
 package joshuatee.wx.util
 
-import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import java.util.*
 import kotlin.math.*
@@ -94,7 +94,7 @@ object UtilityMath {
         var table = ""
         val cInit = -40
         for (z in 40 downTo cInit) {
-            table += z.toString() + "  " + celsiusToFahrenheitAsInt(z) + MyApplication.newline
+            table += z.toString() + "  " + celsiusToFahrenheitAsInt(z) + GlobalVariables.newline
         }
         return table
     }
