@@ -33,6 +33,7 @@ import joshuatee.wx.common.GlobalVariables
 
 class CreateAnimatedGifService : IntentService("CreateAnimatedGifService") {
 
+    
     override fun onHandleIntent(intent: Intent?) {
         val bos = ByteArrayOutputStream()
         val encoder = AnimatedGifEncoderExternal()
