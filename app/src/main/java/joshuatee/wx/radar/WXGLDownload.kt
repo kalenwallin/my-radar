@@ -189,7 +189,7 @@ class WXGLDownload {
             }
             return try {
                 val request = Request.Builder().url(url).header("Range", "bytes=0-$byteEnd").build()
-                val response = MyApplication.httpClient!!.newCall(request).execute() // was client
+                val response = MyApplication.httpClient.newCall(request).execute() // was client
                 response.body!!.byteStream()
             } catch (e: IOException) {
                 null
@@ -215,8 +215,7 @@ class WXGLDownload {
             return GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/sn.last"
         }
 
-        private fun getRadarDirectoryUrl(radarSite: String, product: String, ridPrefix: String): String {
-            return GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/"
-        }
+        private fun getRadarDirectoryUrl(radarSite: String, product: String, ridPrefix: String) =
+                GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/"
     }
 }

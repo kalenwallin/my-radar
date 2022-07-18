@@ -66,7 +66,7 @@ object UtilityDownloadNws {
                     //.addHeader("Accept", ACCEPT_STR)
                     .addHeader("Accept", header)
                     .build()
-            val response = MyApplication.httpClient!!.newCall(request).execute()
+            val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
             val bufferedReader = BufferedReader(InputStreamReader(inputStream))
             var line: String? = bufferedReader.readLine()
@@ -89,7 +89,7 @@ object UtilityDownloadNws {
                     .url(url)
                     .header("User-Agent", USER_AGENT_STR)
                     .build()
-            val response = MyApplication.httpClient!!.newCall(request).execute()
+            val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
             val bufferedReader = BufferedReader(InputStreamReader(inputStream))
             var line: String? = bufferedReader.readLine()
@@ -113,7 +113,7 @@ object UtilityDownloadNws {
                     .header("User-Agent", USER_AGENT_STR)
                     .addHeader("Accept", ACCEPT_STR)
                     .build()
-            val response = MyApplication.httpClient!!.newCall(request).execute()
+            val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
             val bufferedReader = BufferedReader(InputStreamReader(inputStream))
             var line: String? = bufferedReader.readLine()
@@ -138,7 +138,7 @@ object UtilityDownloadNws {
                     .header("User-Agent", USER_AGENT_STR)
                     .addHeader("Accept", "application/vnd.noaa.dwml+xml;version=1")
                     .build()
-            val response = MyApplication.httpClient!!.newCall(request).execute()
+            val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
             val bufferedReader = BufferedReader(InputStreamReader(inputStream))
             var line: String? = bufferedReader.readLine()
@@ -162,17 +162,16 @@ object UtilityDownloadNws {
         return hourlyUrl.getNwsHtml()
     }
 
-    fun get7DayData(latLon: LatLon): String {
-        return if (UIPreferences.useNwsApi) {
-            val pointsData = getLocationPointData(latLon)
-            val forecastUrl = pointsData.parse("\"forecast\": \"(.*?)\"")
-            // set static var at object level for use elsewhere
-            forecastZone = forecastUrl
-            forecastUrl.getNwsHtml()
-        } else {
-            UtilityUS.getLocationHtml(latLon.latString, latLon.lonString)
-        }
-    }
+    fun get7DayData(latLon: LatLon) =
+            if (UIPreferences.useNwsApi) {
+                val pointsData = getLocationPointData(latLon)
+                val forecastUrl = pointsData.parse("\"forecast\": \"(.*?)\"")
+                // set static var at object level for use elsewhere
+                forecastZone = forecastUrl
+                forecastUrl.getNwsHtml()
+            } else {
+                UtilityUS.getLocationHtml(latLon.latString, latLon.lonString)
+            }
 
     private fun getLocationPointData(latLon: LatLon) = (GlobalVariables.nwsApiUrl + "/points/" + latLon.latString + "," + latLon.lonString).getNwsHtml()
 }

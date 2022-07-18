@@ -85,7 +85,6 @@ object GlobalVariables {
     const val prefSeparator = " : : :"
     const val WIDGET_FILE_BAK = "BAK"
 
-
     //
     // Legacy forecast support
     //

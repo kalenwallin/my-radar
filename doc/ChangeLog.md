@@ -34,6 +34,7 @@
 ## 55620 2022_07_17
 * [REF] remove CreateAnimatedGifService.kt
 * [REF] simplify okhttp setup in myapp
+* [FIX] status bar icon for location specific radar notification
 
 ## 55619 2022_07_17
 * [REF] remove animated gif share which is not working and is considered deprecated within the program

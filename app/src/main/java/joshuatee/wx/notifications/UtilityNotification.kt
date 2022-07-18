@@ -141,7 +141,7 @@ object UtilityNotification {
                 stackBuilder2.addNextIntent(resultIntent2)
                 val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                 if (!(NotificationPreferences.alertOnlyOnce && oldNotifStr.contains(url2 + "radar"))) {
-                    noti2 = createNotificationBigPicture(context, noMain, resultPendingIntent2, GlobalVariables.ICON_RADAR, bitmap)
+                    noti2 = createNotificationBigPicture(context, noMain, resultPendingIntent2, GlobalVariables.ICON_RADAR_WHITE, bitmap)
                     if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
                         notifier2.notify(url2 + "radar", 1, noti2)
                     }
