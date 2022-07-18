@@ -222,7 +222,8 @@ class LocationFragment : Fragment() {
         // The button the user will tape so change location
         locationLabel = ObjectCardText(activityReference, linearLayout, Location.name, TextSize.MEDIUM)
         val locationLabelPadding = if (UtilityUI.isTablet()) 10 else 20
-        locationLabel.tv.setPadding(locationLabelPadding)
+//        locationLabel.tv.setPadding(locationLabelPadding)
+        locationLabel.setPaddingAmount(locationLabelPadding)
         locationLabel.setTextColor(UIPreferences.textHighlightColor)
         locationLabel.setOnClickListener { locationDialogue.show() }
         if (homescreenFavLocal.contains("TXT-CC2")) {
