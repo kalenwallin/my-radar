@@ -22,7 +22,6 @@
 package joshuatee.wx.objects
 
 import android.content.Context
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityVtec
