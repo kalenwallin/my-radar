@@ -46,7 +46,9 @@ internal object UtilityDownloadWatch {
 
     fun getWatch(context: Context): WatchData {
         val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/".getHtml()
-        if (html != "" ) MyApplication.severeDashboardWat.valueSet(context, html)
+        if (html != "" ) {
+            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.valueSet(context, html)
+        }
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()
         var watchLatLonList = ""
@@ -72,7 +74,7 @@ internal object UtilityDownloadWatch {
     }
 
     private fun getListOfNumbers(context: Context): List<String> {
-        val listOriginal = UtilityString.parseColumn(MyApplication.severeDashboardWat.value, RegExp.watchPattern)
+        val listOriginal = UtilityString.parseColumn(ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.value, RegExp.watchPattern)
         val list = listOriginal.map { String.format("%4s", it).replace(' ', '0') }
         var watchNoList = ""
         list.forEach {

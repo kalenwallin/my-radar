@@ -96,9 +96,9 @@ object UtilitySpc {
                     dashboardStrMcd += ":$it"
                 }
             }
-            if (!MyApplication.severeDashboardWat.value.contains(watchNothingString)) {
+            if (!ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.value.contains(watchNothingString)) {
                 watchPresent = true
-                val items = MyApplication.severeDashboardWat.value.parseColumn(RegExp.watchPattern)
+                val items = ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.value.parseColumn(RegExp.watchPattern)
                 watchCount = items.size
                 items.forEach {
                     dashboardStrWat += ":$it"

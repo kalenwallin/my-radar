@@ -104,20 +104,13 @@ class MyApplication : Application() {
         val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
         val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
 
-        val severeDashboardWat = DataStorage("SEVERE_DASHBOARD_WAT")
+//        val severeDashboardWat = DataStorage("SEVERE_DASHBOARD_WAT")
 //        val severeDashboardMcd = DataStorage("SEVERE_DASHBOARD_MCD")
 //        val severeDashboardMpd = DataStorage("SEVERE_DASHBOARD_MPD")
 
-//        val watchLatLon = DataStorage("WATCH_LATLON")
         val watchNoList = DataStorage("WATCH_NO_LIST")
-
-//        val watchLatLonTor = DataStorage("WATCH_LATLON_TOR")
         val watchLatLonList = DataStorage("WATCH_LATLON_LIST")
-
-//        val mcdLatLon = DataStorage("MCD_LATLON")
         val mcdNoList = DataStorage("MCD_NO_LIST")
-
-//        val mpdLatLon = DataStorage("MPD_LATLON")
         val mpdNoList = DataStorage("MPD_NO_LIST")
 
         val locations = mutableListOf<Location>()
@@ -140,16 +133,10 @@ class MyApplication : Application() {
             severeDashboardTor.update(context)
             severeDashboardTst.update(context)
             severeDashboardFfw.update(context)
-            severeDashboardWat.update(context)
-//            severeDashboardMcd.update(context)
-//            severeDashboardMpd.update(context)
+
             watchNoList.update(context)
             watchLatLonList.update(context)
-//            watchLatLon.update(context)
-//            watchLatLonTor.update(context)
-//            mcdLatLon.update(context)
             mcdNoList.update(context)
-//            mpdLatLon.update(context)
             mpdNoList.update(context)
             ObjectPolygonWatch.load(context)
             println("ObjectPolygonWatch loaded")

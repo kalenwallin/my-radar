@@ -28,7 +28,6 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getImage
-import joshuatee.wx.MyApplication
 import joshuatee.wx.radar.*
 import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.ui.*
@@ -95,8 +94,9 @@ class SevereDashboardActivity : BaseActivity() {
     private fun downloadWatch() {
         bitmaps.add((UtilityDownload.getImageProduct(this@SevereDashboardActivity, "USWARN")))
         bitmaps.add((UtilitySpc.getStormReportsTodayUrl()).getImage())
+        // TODO FIXME refactor
         UtilityDownloadWatch.get(this@SevereDashboardActivity)
-        watchesByType[PolygonType.WATCH]!!.getBitmaps(MyApplication.severeDashboardWat.value)
+        watchesByType[PolygonType.WATCH]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.value)
         UtilityDownloadMcd.get(this@SevereDashboardActivity)
         watchesByType[PolygonType.MCD]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.value)
         UtilityDownloadMpd.get(this@SevereDashboardActivity)

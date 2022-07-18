@@ -220,7 +220,7 @@ class BackgroundFetch(val context: Context) {
                 UtilityLog.handleException(e)
             }
         } else {
-            MyApplication.severeDashboardWat.valueSet(context, "")
+            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.valueSet(context, "")
             // end of if to test if alerts_spcwat are enabled
         }
         LocalBroadcastManager.getInstance(context).sendBroadcast(Intent("notifran"))
