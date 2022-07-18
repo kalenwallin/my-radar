@@ -51,7 +51,6 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
         }
     }
 
-    // Not currently used
 //    fun getData(): String {
 //        return storage.value
 //    }
