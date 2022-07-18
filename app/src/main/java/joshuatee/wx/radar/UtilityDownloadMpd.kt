@@ -23,7 +23,6 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import joshuatee.wx.Extensions.getHtml
-import joshuatee.wx.MyApplication
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
@@ -72,7 +71,7 @@ internal object UtilityDownloadMpd {
             mpdNoList += "$it:"
         }
         if (PolygonType.MPD.pref || UtilityNotificationWpc.locationNeedsMpd()) {
-            MyApplication.mpdNoList.valueSet(context, mpdNoList)
+            ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.numberList.valueSet(context, mpdNoList)
         }
         return list
     }

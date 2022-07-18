@@ -166,7 +166,7 @@ internal object UtilityNotificationSpc {
 
     fun sendMcdLocationNotifications(context: Context): String {
         val textMcd = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
-        val textMcdNoList = MyApplication.mcdNoList.value
+        val textMcdNoList = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.numberList.value
         var notifUrls = ""
         val items = RegExp.colon.split(textMcd)
         val mcdNumbers = RegExp.colon.split(textMcdNoList)

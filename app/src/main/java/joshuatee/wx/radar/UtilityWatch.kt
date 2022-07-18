@@ -57,11 +57,11 @@ internal object UtilityWatch {
                 watchLatLon = MyApplication.watchLatLonList.value
             }
             PolygonType.MCD -> {
-                numberList = MyApplication.mcdNoList.value.split(":").dropLastWhile { it.isEmpty() }
+                numberList = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.numberList.value.split(":").dropLastWhile { it.isEmpty() }
                 watchLatLon = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
             }
             PolygonType.MPD -> {
-                numberList = MyApplication.mpdNoList.value.split(":").dropLastWhile { it.isEmpty() }
+                numberList = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.numberList.value.split(":").dropLastWhile { it.isEmpty() }
                 watchLatLon = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
             }
             else -> {

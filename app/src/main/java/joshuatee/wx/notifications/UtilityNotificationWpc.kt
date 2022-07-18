@@ -45,7 +45,7 @@ internal object UtilityNotificationWpc {
 
     fun sendMpdLocationNotifications(context: Context): String {
         val textMcd = ObjectPolygonWatch.polygonDataByType[MPD]!!.latLonList.value
-        val textMcdNoList = MyApplication.mpdNoList.value
+        val textMcdNoList = ObjectPolygonWatch.polygonDataByType[MPD]!!.numberList.value
         var notifUrls = ""
         val items = RegExp.colon.split(textMcd)
         val mpdNumbers = RegExp.colon.split(textMcdNoList)
