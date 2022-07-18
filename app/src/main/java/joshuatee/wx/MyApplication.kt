@@ -108,10 +108,10 @@ class MyApplication : Application() {
 //        val severeDashboardMcd = DataStorage("SEVERE_DASHBOARD_MCD")
 //        val severeDashboardMpd = DataStorage("SEVERE_DASHBOARD_MPD")
 
-        val watchLatLon = DataStorage("WATCH_LATLON")
+//        val watchLatLon = DataStorage("WATCH_LATLON")
         val watchNoList = DataStorage("WATCH_NO_LIST")
 
-        val watchLatLonTor = DataStorage("WATCH_LATLON_TOR")
+//        val watchLatLonTor = DataStorage("WATCH_LATLON_TOR")
         val watchLatLonList = DataStorage("WATCH_LATLON_LIST")
 
 //        val mcdLatLon = DataStorage("MCD_LATLON")
@@ -145,8 +145,8 @@ class MyApplication : Application() {
 //            severeDashboardMpd.update(context)
             watchNoList.update(context)
             watchLatLonList.update(context)
-            watchLatLon.update(context)
-            watchLatLonTor.update(context)
+//            watchLatLon.update(context)
+//            watchLatLonTor.update(context)
 //            mcdLatLon.update(context)
             mcdNoList.update(context)
 //            mpdLatLon.update(context)

@@ -124,8 +124,8 @@ internal object UtilityCanvas {
         val prefToken = when (polygonType) {
             PolygonType.MCD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
             PolygonType.MPD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
-            PolygonType.WATCH -> MyApplication.watchLatLon.value
-            PolygonType.WATCH_TORNADO -> MyApplication.watchLatLonTor.value
+            PolygonType.WATCH -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.latLonList.value
+            PolygonType.WATCH_TORNADO -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.value
             else -> ""
         }
         val list = prefToken.split(":").dropLastWhile { it.isEmpty() }

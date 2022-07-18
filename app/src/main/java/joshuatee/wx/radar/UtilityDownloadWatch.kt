@@ -28,6 +28,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.DownloadTimer
+import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityString
@@ -64,8 +65,8 @@ internal object UtilityDownloadWatch {
         }
         if (PolygonType.MCD.pref) {
             MyApplication.watchLatLonList.valueSet(context, watchLatLonList)
-            MyApplication.watchLatLon.valueSet(context, watchLatLon)
-            MyApplication.watchLatLonTor.valueSet(context, watchLatLonTor)
+            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.latLonList.valueSet(context, watchLatLon)
+            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
         }
         return WatchData(numberList, htmlList)
     }
