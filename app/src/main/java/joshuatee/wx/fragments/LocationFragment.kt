@@ -222,7 +222,6 @@ class LocationFragment : Fragment() {
         // The button the user will tape so change location
         locationLabel = ObjectCardText(activityReference, linearLayout, Location.name, TextSize.MEDIUM)
         val locationLabelPadding = if (UtilityUI.isTablet()) 10 else 20
-//        locationLabel.tv.setPadding(locationLabelPadding)
         locationLabel.setPaddingAmount(locationLabelPadding)
         locationLabel.setTextColor(UIPreferences.textHighlightColor)
         locationLabel.setOnClickListener { locationDialogue.show() }
@@ -565,9 +564,6 @@ class LocationFragment : Fragment() {
         hazardsCards.clear()
         hazardsExpandedAl.add(false)
         hazardsCards.add(ObjectCardText(activityReference))
-//        hazardsCards[0].setPaddingAmount(UIPreferences.paddingSettings)
-//        hazardsCards[0].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-//        hazardsCards[0].setTextColor(UIPreferences.textHighlightColor)
         hazardsCards[0].setupHazard()
         hazardsCards[0].text = hazUrl
         val hazUrlCa = objectHazards.hazards
@@ -651,9 +647,6 @@ class LocationFragment : Fragment() {
             if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, objectHazards.titles[z])) {
                 hazardsExpandedAl.add(false)
                 hazardsCards.add(ObjectCardText(activityReference))
-//                hazardsCards[z].setPaddingAmount(UIPreferences.paddingSettings)
-//                hazardsCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-//                hazardsCards[z].setTextColor(UIPreferences.textHighlightColor)
                 hazardsCards[z].setupHazard()
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
                 hazardsCards[z].setOnClickListener { ObjectIntent.showHazard(activityReference, arrayOf(objectHazards.urls[z])) }
