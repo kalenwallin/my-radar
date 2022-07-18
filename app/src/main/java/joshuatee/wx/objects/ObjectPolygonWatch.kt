@@ -32,12 +32,12 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
     private val storage: DataStorage
     val latLonList: DataStorage
     val numberList: DataStorage
-//    var isEnabled: Boolean
+    var isEnabled: Boolean
     private val timer: DownloadTimer
 //    var colorInt: Int
 
     init {
-//        isEnabled = Utility.readPref(prefTokenEnabled(), "false").startsWith("t")
+        isEnabled = Utility.readPref(prefTokenEnabled(), "false").startsWith("t")
         storage = DataStorage(prefTokenStorage())
         storage.update(context)
         latLonList = DataStorage(prefTokenLatLon())
@@ -49,7 +49,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 //        colorInt = Utility.readPrefInt(colorPrefByType[type]!!, colorDefaultByType[type]!!)
     }
 
-//    private fun prefTokenEnabled() = "RADAR_SHOW_" + getTypeName().uppercase()
+    private fun prefTokenEnabled() = "RADAR_SHOW_" + getTypeName().uppercase()
 
     private fun prefTokenLatLon() = getTypeName() + "LATLON"
 
@@ -65,6 +65,11 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         PolygonType.WATCH_TORNADO -> GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/"
         PolygonType.MPD -> GlobalVariables.nwsWPCwebsitePrefix + "/metwatch/metwatch_mpd.php"
         else -> ""
+    }
+
+    private fun update() {
+        isEnabled = Utility.readPref(prefTokenEnabled(), "false").startsWith("t")
+//        colorInt = Utility.readPrefInt(colorPrefByType[type]!!, colorDefaultByType[type]!!)
     }
 
     companion object {
@@ -92,17 +97,17 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 //                PolygonType.WatchTornado to "RADAR_COLOR_TOR_WATCH",
 //        )
 
-//        fun load() {
-//            polygonList.forEach {
-//                if (!polygonDataByType.containsKey(it)) {
-//                    polygonDataByType[it] = ObjectPolygonWatch(it)
-//                } else {
-//                    polygonDataByType[it]!!.update()
-//                }
-//            }
-//            polygonDataByType[PolygonType.WatchTornado]!!.isEnabled = polygonDataByType[PolygonType.Watch]!!.isEnabled
-//        }
-//
+        fun load(context: Context) {
+            polygonList.forEach {
+                if (!polygonDataByType.containsKey(it)) {
+                    polygonDataByType[it] = ObjectPolygonWatch(context, it)
+                } else {
+                    polygonDataByType[it]!!.update()
+                }
+            }
+            polygonDataByType[PolygonType.WATCH_TORNADO]!!.isEnabled = polygonDataByType[PolygonType.WATCH]!!.isEnabled
+        }
+
 //        fun getLatLon(number: String): String {
 //            val html = UtilityIO.getHtml(GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/wou" + number + ".html")
 //            return UtilityString.parseLastMatch(html, GlobalVariables.pre2Pattern)
