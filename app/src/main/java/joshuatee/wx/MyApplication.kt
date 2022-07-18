@@ -104,10 +104,6 @@ class MyApplication : Application() {
         val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
         val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
 
-//        val severeDashboardWat = DataStorage("SEVERE_DASHBOARD_WAT")
-//        val severeDashboardMcd = DataStorage("SEVERE_DASHBOARD_MCD")
-//        val severeDashboardMpd = DataStorage("SEVERE_DASHBOARD_MPD")
-
         val watchNoList = DataStorage("WATCH_NO_LIST")
         val watchLatLonList = DataStorage("WATCH_LATLON_LIST")
         val mcdNoList = DataStorage("MCD_NO_LIST")
