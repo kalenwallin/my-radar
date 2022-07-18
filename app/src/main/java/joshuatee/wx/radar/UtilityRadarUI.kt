@@ -111,7 +111,7 @@ internal object UtilityRadarUI {
         longPressList.add(dist.toString().take(6) + " miles from location")
         longPressList.add(distRid.toString().take(6) + " miles from " + wxglRender.rid)
         val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree, distRidKm)
-        val heightMsl = (wxglRender.wxglNexradLevel3.radarHeight + heightAgl)
+        val heightMsl = wxglRender.wxglNexradLevel3.radarHeight + heightAgl
         longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
         if (RadarPreferences.radarShowWpcFronts) {
             var wpcFrontsTimeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
@@ -123,8 +123,6 @@ internal object UtilityRadarUI {
         }
         longPressList += wxglRender.ridNewList.map { "Radar: (" + it.distance + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name) }
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
-        // FIXME TODO what is this doing?
-//        ObjectPolygonWarning.isCountNonZero()
         if ((RadarPreferences.radarWarnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
             longPressList.add("Show Warning")
         }
