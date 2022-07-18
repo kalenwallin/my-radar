@@ -26,7 +26,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import java.util.Locale
-import joshuatee.wx.Extensions.truncate
 import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.util.UtilityIO
@@ -77,7 +76,7 @@ class NwsObsSitesActivity : BaseActivity() {
 
     private fun itemClicked(position: Int) {
         if (!siteDisplay) {
-            stateSelected = GlobalArrays.states[position].truncate(2)
+            stateSelected = GlobalArrays.states[position].take(2)
             title = "$titleString ($stateSelected)"
             stateSelected()
         } else {
@@ -107,7 +106,9 @@ class NwsObsSitesActivity : BaseActivity() {
         val lines = text.split("\n")
         val listSort = mutableListOf<String>()
         val listCity = mutableListOf<String>()
-        listOf(listIds).forEach { it.clear() }
+        listOf(listIds).forEach {
+            it.clear()
+        }
         listCity.add("..Back to state list")
         listIds.add("..Back to state list")
         lines.filterTo(listSort) { it.startsWith(stateSelected.uppercase(Locale.US)) }

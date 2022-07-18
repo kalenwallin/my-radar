@@ -30,7 +30,6 @@ import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.Spinner
 import joshuatee.wx.R
-import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityAlertDialog
@@ -75,7 +74,7 @@ class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefI
         }
         var value = Utility.readPref(context, pref, prefInit)
         if (pref == "WIDGET_LOCATION") {
-            value += ": " + UtilityStringExternal.truncate(Utility.readPref(context, "LOC" + value + "_LABEL", ""), 20)
+            value += ": " + Utility.readPref(context, "LOC" + value + "_LABEL", "").take(20)
         }
         spinner.setSelection(dataAdapter.getPosition(value))
         objectLinearLayout.addView(spinner)

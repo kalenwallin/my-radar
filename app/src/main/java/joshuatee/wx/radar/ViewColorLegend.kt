@@ -27,7 +27,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.view.View
 import joshuatee.wx.MyApplication
-import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
@@ -253,10 +252,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 (100 downTo -1 step 1).forEach {
                     if (it % 5 == 0) {
                         canvas.drawText(
-                            UtilityStringExternal.truncate(
-                                (it / 100.0).toString(),
-                                4
-                            ) + units,
+                            (it / 100.0).toString().take(4) + units,
                             widthStarting + width + textFromLegend,
                             3f * scaledHeightVel * (100 - it).toFloat() + heightFudge + startHeight,
                             paintText
@@ -336,16 +332,16 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 var j = WXGLRadarActivity.dspLegendMax
                 while (j > 0) {
                     canvas.drawText(
-                        UtilityStringExternal.truncate(j.toString(), 4) + units,
+                        j.toString().take(4) + units,
                         widthStarting + width + textFromLegend,
-                        255f / WXGLRadarActivity.dspLegendMax * scaledHeightVel * (WXGLRadarActivity.dspLegendMax - j) + heightFudge + startHeight,
+                        255.0f / WXGLRadarActivity.dspLegendMax * scaledHeightVel * (WXGLRadarActivity.dspLegendMax - j) + heightFudge + startHeight,
                         paintText
                     )
                     if (!unitsDrawn) {
                         unitsDrawn = true
                         units = ""
                     }
-                    j -= WXGLRadarActivity.dspLegendMax / 16f
+                    j -= WXGLRadarActivity.dspLegendMax / 16.0f
                 }
             }
             else -> {}

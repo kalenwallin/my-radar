@@ -27,7 +27,6 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.util.Utility
 
 class ObjectCardHSText(context: Context, val product: String) {
@@ -69,7 +68,7 @@ class ObjectCardHSText(context: Context, val product: String) {
             longText = Utility.fromHtml(longTextDownload)
         }
         setTextLong(longText)
-        val shortText = UtilityStringExternal.truncate(longText, UIPreferences.homescreenTextLength)
+        val shortText = longText.take(UIPreferences.homescreenTextLength)
         setTextShort(shortText)
         setText(shortText)
         if (product == "HOURLY") {
@@ -79,13 +78,19 @@ class ObjectCardHSText(context: Context, val product: String) {
 
     fun refreshTextSize() = textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
 
-    private fun setTextLong(text: String) { textLong = text }
+    private fun setTextLong(text: String) {
+        textLong = text
+    }
 
-    private fun setTextShort(text: String) { textShort = text }
+    private fun setTextShort(text: String) {
+        textShort = text
+    }
 
     fun setOnClickListener(fn: View.OnClickListener) = textView.setOnClickListener(fn)
 
-    private fun typefaceMono() { textView.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL) }
+    private fun typefaceMono() {
+        textView.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
+    }
 
     val card get() = objectCard.card
 }

@@ -29,12 +29,15 @@
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	Level 23	Marshmallow
 // [FIX] common verbiage between nexrad long press ios and android
-// [REF] replace UtilityStringExternal.truncate with String.take
+// [FIX] deprecate WIDGET_MOSAIC_WARNINGS
 ```
 [[_TOC_]]
 
 ## 55621 2022_07_17
 * [REF] remove ./app/src/main/java/joshuatee/wx/util/AnimatedGifEncoderExternal.java
+* [REF] replace UtilityStringExternal.truncate with String.take
+* [FIX] remove deprecated option in settings->widgets (show warnings in radar mosaic)
+* [ADD] minor alphabetization in settings->widgets
 
 ## 55620 2022_07_17
 * [REF] remove CreateAnimatedGifService.kt

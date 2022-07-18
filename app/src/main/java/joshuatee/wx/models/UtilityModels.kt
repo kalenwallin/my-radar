@@ -32,7 +32,6 @@ import java.util.TimeZone
 import joshuatee.wx.Extensions.startAnimation
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.TouchImageView2
 import joshuatee.wx.util.Utility
@@ -45,7 +44,7 @@ object UtilityModels {
     fun getContentNonSpinner(context: Context, om: ObjectModelNoSpinner, overlayImg: List<String>) {
         om.sectorInt = om.sectors.indexOf(om.sector)
         if (om.truncateTime) {
-            om.time = UtilityStringExternal.truncate(om.time, om.timeTruncate)
+            om.time = om.time.take(om.timeTruncate)
         }
         writePrefs(context, om)
         FutureVoid(
@@ -137,7 +136,7 @@ object UtilityModels {
         // 06 000
         // 06 003
         // 006 009
-        timeStr = UtilityStringExternal.truncate(timeStr, 3)
+        timeStr = timeStr.take(3)
         val runInt = runStr.toIntOrNull() ?: 0
         val timeInt = timeStr.toIntOrNull() ?: 0
         // realTimeGmt - the time in GMT as related to the current model run looking forward in hours
