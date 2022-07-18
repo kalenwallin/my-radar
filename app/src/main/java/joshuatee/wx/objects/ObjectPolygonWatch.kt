@@ -45,7 +45,6 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         numberList = DataStorage(prefTokenNumberList())
         numberList.update(context)
         timer = DownloadTimer("WATCH_" + getTypeName())
-        println(getTypeName())
 //        colorInt = Utility.readPrefInt(colorPrefByType[type]!!, colorDefaultByType[type]!!)
     }
 

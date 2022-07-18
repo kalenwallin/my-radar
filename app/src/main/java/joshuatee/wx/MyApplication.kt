@@ -32,6 +32,7 @@ import java.util.concurrent.TimeUnit
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.DataStorage
 import joshuatee.wx.objects.GeographyType
+import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radar.WXGLNexrad
@@ -150,6 +151,7 @@ class MyApplication : Application() {
             mcdNoList.update(context)
             mpdLatLon.update(context)
             mpdNoList.update(context)
+            ObjectPolygonWatch.load(context)
         }
 
         fun loadGeomAndColorBuffers(context: Context) {

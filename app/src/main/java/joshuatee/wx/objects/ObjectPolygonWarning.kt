@@ -55,17 +55,11 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 //        return storage.value
 //    }
 
-    fun getUrlToken(): String {
-        return longName[type] ?: ""
-    }
+    fun getUrlToken() = longName[type] ?: ""
 
-    private fun getUrl(): String {
-        return baseUrl + getUrlToken()
-    }
+    private fun getUrl() = baseUrl + getUrlToken()
 
-    private fun getTypeName(): String {
-        return type.toString().replace("PolygonType.", "")
-    }
+    private fun getTypeName() = type.toString().replace("PolygonType.", "")
 
     val name get() = type.urlToken.replace("%20", " ")
 
@@ -95,16 +89,22 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 //            PolygonType.ffw: "Flash%20Flood%20Warning",
         )
 
-        const val baseUrl: String = "https://api.weather.gov/alerts/active?event="
+        const val baseUrl = "https://api.weather.gov/alerts/active?event="
 
         fun areAnyEnabled(): Boolean {
             var anyEnabled = false
-            polygonList.forEach { if (polygonDataByType[it]!!.isEnabled) anyEnabled = true }
+            polygonList.forEach {
+                if (polygonDataByType[it]!!.isEnabled) {
+                    anyEnabled = true
+                }
+            }
             return anyEnabled
         }
 
         fun load(context: Context) {
-            polygonList.forEach { polygonDataByType[it] = ObjectPolygonWarning(context, it) }
+            polygonList.forEach {
+                polygonDataByType[it] = ObjectPolygonWarning(context, it)
+            }
         }
 
         fun isCountNonZero(): Boolean {
