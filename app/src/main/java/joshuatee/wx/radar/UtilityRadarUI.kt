@@ -88,8 +88,15 @@ internal object UtilityRadarUI {
         }
     }
 
-    fun addItemsToLongPress(longPressList: MutableList<String>, lat: String, lon: String, context: Context, wxglSurfaceView: WXGLSurfaceView,
-            wxglRender: WXGLRender, longPressDialogue: ObjectDialogue) {
+    fun addItemsToLongPress(
+            longPressList: MutableList<String>,
+            lat: String,
+            lon: String,
+            context: Context,
+            wxglSurfaceView: WXGLSurfaceView,
+            wxglRender: WXGLRender,
+            longPressDialogue: ObjectDialogue
+    ) {
         longPressList.clear()
         val locX = To.double(lat)
         val locY = To.double(lon)
