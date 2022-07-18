@@ -26,7 +26,6 @@ import android.content.Context
 import android.opengl.GLSurfaceView
 import android.view.View
 import androidx.appcompat.widget.Toolbar
-import joshuatee.wx.MyApplication
 import joshuatee.wx.activitiesmisc.ForecastActivity
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
