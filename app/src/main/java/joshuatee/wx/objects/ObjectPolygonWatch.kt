@@ -23,9 +23,7 @@ package joshuatee.wx.objects
 
 import android.content.Context
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityIO
-import joshuatee.wx.util.UtilityString
+import joshuatee.wx.util.*
 
 class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
@@ -46,6 +44,25 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         numberList.update(context)
         timer = DownloadTimer("WATCH_" + getTypeName())
 //        colorInt = Utility.readPrefInt(colorPrefByType[type]!!, colorDefaultByType[type]!!)
+    }
+
+    fun download() {
+        if (timer.isRefreshNeeded(context)) {
+            val html = UtilityIO.getHtml(getUrl())
+            storage.valueSet(context, html)
+            when (type) {
+                PolygonType.MPD -> {
+
+                }
+                PolygonType.MCD -> {
+
+                }
+                PolygonType.WATCH -> {
+
+                }
+                else -> {}
+            }
+        }
     }
 
     private fun prefTokenEnabled() = "RADAR_SHOW_" + getTypeName().uppercase()
