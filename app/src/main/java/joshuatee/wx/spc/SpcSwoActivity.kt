@@ -149,8 +149,8 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun downloadImages() {
         urls = UtilitySpcSwo.getUrls(day)
-        for (index in urls.indices) {
-            FutureVoid(this, { bitmaps[index] = urls[index].getImage() }, { showImage(index) })
+        urls.indices.forEach {
+            FutureVoid(this, { bitmaps[it] = urls[it].getImage() }, { showImage(it) })
         }
     }
 
@@ -169,9 +169,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun setImageAndClickAction(index: Int) {
         objectCardImageList[index].visibility = View.VISIBLE
         objectCardImageList[index].setImage(bitmaps[index], imagesPerRow)
-        objectCardImageList[index].setOnClickListener {
-            showImageProduct(urls[index], imageLabel)
-        }
+        objectCardImageList[index].setOnClickListener { showImageProduct(urls[index], imageLabel) }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
