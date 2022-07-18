@@ -34,8 +34,8 @@ import joshuatee.wx.util.UtilityString
 
 internal object UtilityDownloadWatch {
 
-    const val type = "WATCH"
-    val timer = DownloadTimer(type)
+    val type = PolygonType.WATCH
+    val timer = DownloadTimer("WATCH")
 
     fun get(context: Context) {
         if (timer.isRefreshNeeded(context)) {
@@ -46,7 +46,7 @@ internal object UtilityDownloadWatch {
     fun getWatch(context: Context): WatchData {
         val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/".getHtml()
         if (html != "" ) {
-            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.valueSet(context, html)
+            ObjectPolygonWatch.polygonDataByType[type]!!.storage.valueSet(context, html)
         }
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()
@@ -66,21 +66,21 @@ internal object UtilityDownloadWatch {
         }
         if (PolygonType.MCD.pref) {
             ObjectPolygonWatch.watchLatlonCombined.valueSet(context, watchLatLonList)
-            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.latLonList.valueSet(context, watchLatLon)
+            ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.valueSet(context, watchLatLon)
             ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
         }
         return WatchData(numberList, htmlList)
     }
 
     private fun getListOfNumbers(context: Context): List<String> {
-        val listOriginal = UtilityString.parseColumn(ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.value, RegExp.watchPattern)
+        val listOriginal = UtilityString.parseColumn(ObjectPolygonWatch.polygonDataByType[type]!!.storage.value, RegExp.watchPattern)
         val list = listOriginal.map { String.format("%4s", it).replace(' ', '0') }
         var watchNoList = ""
         list.forEach {
             watchNoList += "$it:"
         }
         if (PolygonType.MCD.pref) {
-            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.numberList.valueSet(context, watchNoList)
+            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, watchNoList)
         }
         return list
     }

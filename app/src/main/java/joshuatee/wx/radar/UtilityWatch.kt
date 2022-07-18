@@ -30,6 +30,7 @@ internal object UtilityWatch {
 
     fun add(projectionNumbers: ProjectionNumbers, polygonType: PolygonType): List<Double> {
         val warningList = mutableListOf<Double>()
+        // TODO FIXME refactor
         val prefToken = when (polygonType) {
             PolygonType.MCD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
             PolygonType.WATCH -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.latLonList.value
@@ -50,6 +51,7 @@ internal object UtilityWatch {
     fun show(latLon: LatLon, type: PolygonType): String {
         val numberList: List<String>
         val watchLatLon: String
+        // TODO FIXME refactor
         when (type) {
             PolygonType.WATCH -> {
                 numberList = ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.numberList.value.split(":").dropLastWhile { it.isEmpty() }

@@ -34,9 +34,8 @@ import joshuatee.wx.util.*
 
 internal object UtilityDownloadMcd {
 
-    const val type = "MCD"
-    // val typeEnum = PolygonType.MCD
-    val timer = DownloadTimer(type)
+    val type = PolygonType.MCD
+    val timer = DownloadTimer("MCD")
 
     fun get(context: Context) {
         if (timer.isRefreshNeeded(context)) {
@@ -47,7 +46,7 @@ internal object UtilityDownloadMcd {
     fun getMcd(context: Context): WatchData {
         val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/".getHtml()
         if (html != "" ) {
-            ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.valueSet(context, html)
+            ObjectPolygonWatch.polygonDataByType[type]!!.storage.valueSet(context, html)
         }
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()
@@ -57,20 +56,20 @@ internal object UtilityDownloadMcd {
             htmlList.add(mcdData[0])
             latLonString += mcdData[1]
         }
-        if (PolygonType.MCD.pref || UtilityNotificationSpc.locationNeedsMcd()) {
-            ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.valueSet(context, latLonString)
+        if (type.pref || UtilityNotificationSpc.locationNeedsMcd()) {
+            ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.valueSet(context, latLonString)
         }
         return WatchData(numberList, htmlList)
     }
 
     private fun getListOfNumbers(context: Context): List<String> {
-        val list = UtilityString.parseColumn(ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.value, RegExp.mcdPatternAlerts)
+        val list = UtilityString.parseColumn(ObjectPolygonWatch.polygonDataByType[type]!!.storage.value, RegExp.mcdPatternAlerts)
         var mcdNoList = ""
         list.forEach {
             mcdNoList += "$it:"
         }
-        if (PolygonType.MCD.pref || UtilityNotificationSpc.locationNeedsMcd()) {
-            ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.numberList.valueSet(context, mcdNoList)
+        if (type.pref || UtilityNotificationSpc.locationNeedsMcd()) {
+            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, mcdNoList)
         }
         return list
     }
