@@ -23,12 +23,29 @@ package joshuatee.wx.objects
 
 import android.content.Context
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityString
 
 class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
+    private val storage: DataStorage
+    val latLonList: DataStorage
+    val numberList: DataStorage
+//    var isEnabled: Boolean
+    private val timer: DownloadTimer
+//    var colorInt: Int
+
     init {
+//        isEnabled = Utility.readPref(prefTokenEnabled(), "false").startsWith("t")
+        storage = DataStorage(prefTokenStorage())
+        storage.update(context)
+        latLonList = DataStorage(prefTokenLatLon())
+        latLonList.update(context)
+        numberList = DataStorage(prefTokenNumberList())
+        numberList.update(context)
+        timer = DownloadTimer("WATCH_" + getTypeName())
+//        colorInt = Utility.readPrefInt(colorPrefByType[type]!!, colorDefaultByType[type]!!)
     }
 
 //    private fun prefTokenEnabled() = "RADAR_SHOW_" + getTypeName().uppercase()
@@ -37,7 +54,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
     private fun prefTokenNumberList() = getTypeName() + "NOLIST"
 
-    private fun prefTokenStorage() = "SEVEREDASHBOARD" + getTypeName()
+    private fun prefTokenStorage() = "SEVERE_DASHBOARD_" + getTypeName()
 
     private fun getTypeName() = type.toString().replace("PolygonType.", "")
 

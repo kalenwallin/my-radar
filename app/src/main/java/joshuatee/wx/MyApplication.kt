@@ -102,6 +102,7 @@ class MyApplication : Application() {
         val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
         val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
         val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
+
         val severeDashboardWat = DataStorage("SEVERE_DASHBOARD_WAT")
         val severeDashboardMcd = DataStorage("SEVERE_DASHBOARD_MCD")
         val severeDashboardMpd = DataStorage("SEVERE_DASHBOARD_MPD")

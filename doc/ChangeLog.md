@@ -21,6 +21,7 @@
 // TODO [FIX] snow squall warning enabled - no way to long press
 // TODO [FIX] settings label for C/F to indicate what it modifies
 // TODO [ADD] user request for metar homescreen widget
+// TODO [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] when animating in vis/mosaic, show stop button, etc
