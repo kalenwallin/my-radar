@@ -215,6 +215,12 @@ class ObjectCardText(context: Context) {
             TextSize.LARGE -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeLarge)
         }
 
+    fun setupHazard() {
+        setPaddingAmount(UIPreferences.paddingSettings)
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+        setTextColor(UIPreferences.textHighlightColor)
+    }
+
     companion object {
         fun textViewSetup(textView: TextView) {
             textView.setPadding(UIPreferences.padding)

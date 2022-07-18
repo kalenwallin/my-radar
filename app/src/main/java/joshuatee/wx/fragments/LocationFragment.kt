@@ -565,9 +565,10 @@ class LocationFragment : Fragment() {
         hazardsCards.clear()
         hazardsExpandedAl.add(false)
         hazardsCards.add(ObjectCardText(activityReference))
-        hazardsCards[0].setPaddingAmount(UIPreferences.paddingSettings)
-        hazardsCards[0].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-        hazardsCards[0].setTextColor(UIPreferences.textHighlightColor)
+//        hazardsCards[0].setPaddingAmount(UIPreferences.paddingSettings)
+//        hazardsCards[0].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+//        hazardsCards[0].setTextColor(UIPreferences.textHighlightColor)
+        hazardsCards[0].setupHazard()
         hazardsCards[0].text = hazUrl
         val hazUrlCa = objectHazards.hazards
         hazardsCards[0].setOnClickListener { ObjectIntent.showText(activityReference, arrayOf(Utility.fromHtml(hazUrlCa), hazUrl)) }
@@ -650,9 +651,10 @@ class LocationFragment : Fragment() {
             if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, objectHazards.titles[z])) {
                 hazardsExpandedAl.add(false)
                 hazardsCards.add(ObjectCardText(activityReference))
-                hazardsCards[z].setPaddingAmount(UIPreferences.paddingSettings)
-                hazardsCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-                hazardsCards[z].setTextColor(UIPreferences.textHighlightColor)
+//                hazardsCards[z].setPaddingAmount(UIPreferences.paddingSettings)
+//                hazardsCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+//                hazardsCards[z].setTextColor(UIPreferences.textHighlightColor)
+                hazardsCards[z].setupHazard()
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
                 hazardsCards[z].setOnClickListener { ObjectIntent.showHazard(activityReference, arrayOf(objectHazards.urls[z])) }
                 linearLayoutHazards?.addView(hazardsCards[z].card)

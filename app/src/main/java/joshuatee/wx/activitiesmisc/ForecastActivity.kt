@@ -153,9 +153,10 @@ class ForecastActivity : BaseActivity() {
         hazardCards.clear()
         objectHazards.titles.indices.forEach { z ->
             hazardCards.add(ObjectCardText(this@ForecastActivity))
-            hazardCards[z].setPaddingAmount(UIPreferences.paddingSettings)
-            hazardCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-            hazardCards[z].setTextColor(UIPreferences.textHighlightColor)
+//            hazardCards[z].setPaddingAmount(UIPreferences.paddingSettings)
+//            hazardCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+//            hazardCards[z].setTextColor(UIPreferences.textHighlightColor)
+            hazardCards[z].setupHazard()
             hazardCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
             hazardCards[z].setOnClickListener { ObjectIntent.showHazard(this@ForecastActivity, arrayOf(objectHazards.urls[z])) }
             linearLayoutHazards.addView(hazardCards[z].card)
