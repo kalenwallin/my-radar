@@ -50,14 +50,6 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
         val locations = (1 until Location.numLocations + 1).map {
             "$it: " + Utility.readPref(this, "LOC" + it + "_LABEL", "").take(20)
         }
-//        linearLayout.addView(
-//                ObjectSettingsCheckBox(
-//                        this,
-//                        "Warnings in radar mosaic",
-//                        "WIDGET_MOSAIC_WARNINGS",
-//                        R.string.loc1_radar_warnings_label
-//                ).card
-//        )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
