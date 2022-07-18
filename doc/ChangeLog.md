@@ -31,7 +31,6 @@
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	Level 23	Marshmallow
 // [FIX] common verbiage between nexrad long press ios and android
-// [FIX] startup error related to UtilityColorPalette165.loadColorMap
 // [REF] WXGLRender should show elements based on pref not buffer size (ca/mx statelines ex.)
 ```
 [[_TOC_]]
