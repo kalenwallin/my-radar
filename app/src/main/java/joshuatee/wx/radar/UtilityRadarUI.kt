@@ -28,7 +28,6 @@ import android.view.View
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.MyApplication
 import joshuatee.wx.activitiesmisc.ForecastActivity
-import joshuatee.wx.external.UtilityStringExternal
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.util.*
@@ -107,10 +106,10 @@ internal object UtilityRadarUI {
         val ridY = -1.0 * To.double(Utility.getRadarSiteY(wxglRender.rid))
         val distRid = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.MILE)
         val distRidKm = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.KM)
-        val latLonTitle = UtilityStringExternal.truncate(wxglSurfaceView.newY.toString(), 6) + ", -" + UtilityStringExternal.truncate(wxglSurfaceView.newX.toString(), 6)
+        val latLonTitle = wxglSurfaceView.newY.toString().take(6) + ", -" + wxglSurfaceView.newX.toString().take(6)
         longPressDialogue.setTitle(latLonTitle)
-        longPressList.add(UtilityStringExternal.truncate(dist.toString(), 6) + " miles from location")
-        longPressList.add(UtilityStringExternal.truncate(distRid.toString(), 6) + " miles from " + wxglRender.rid)
+        longPressList.add(dist.toString().take(6) + " miles from location")
+        longPressList.add(distRid.toString().take(6) + " miles from " + wxglRender.rid)
         val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree, distRidKm)
         val heightMsl = (wxglRender.wxglNexradLevel3.radarHeight + heightAgl)
         longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
