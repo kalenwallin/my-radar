@@ -107,7 +107,6 @@ internal object UtilityRadarUI {
         val ridY = -1.0 * To.double(Utility.getRadarSiteY(wxglRender.rid))
         val distRid = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.MILE)
         val distRidKm = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.KM)
-        // TODO FIXME look at iOS version and try to match in data provided and improve formatting
         val latLonTitle = UtilityStringExternal.truncate(wxglSurfaceView.newY.toString(), 6) + ", -" + UtilityStringExternal.truncate(wxglSurfaceView.newX.toString(), 6)
         longPressDialogue.setTitle(latLonTitle)
         longPressList.add(UtilityStringExternal.truncate(dist.toString(), 6) + " miles from location")

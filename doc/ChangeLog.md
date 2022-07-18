@@ -28,6 +28,8 @@
 // [REF] ObjectPolygonWatch ?
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	Level 23	Marshmallow
+// [FIX] common verbiage between nexrad long press ios and android
+// [REF] replace UtilityStringExternal.truncate with String.take
 ```
 [[_TOC_]]
 
