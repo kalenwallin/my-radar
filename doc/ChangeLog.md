@@ -35,7 +35,9 @@
 ```
 [[_TOC_]]
 
-## 55621 2022_07_17
+## 55622 2022_07_18
+
+## 55621 2022_07_18
 * [REF] remove ./app/src/main/java/joshuatee/wx/util/AnimatedGifEncoderExternal.java
 * [REF] replace UtilityStringExternal.truncate with String.take
 * [FIX] remove deprecated option in settings->widgets (show warnings in radar mosaic)
