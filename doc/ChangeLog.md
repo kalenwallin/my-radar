@@ -32,6 +32,7 @@
 [[_TOC_]]
 
 ## 55621 2022_07_17
+* [REF] remove ./app/src/main/java/joshuatee/wx/util/AnimatedGifEncoderExternal.java
 
 ## 55620 2022_07_17
 * [REF] remove CreateAnimatedGifService.kt
