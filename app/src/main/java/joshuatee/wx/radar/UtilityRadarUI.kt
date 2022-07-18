@@ -130,10 +130,10 @@ internal object UtilityRadarUI {
         if (RadarPreferences.radarWatMcd && MyApplication.watchLatLonList.value != "") {
             longPressList.add("Show Watch")
         }
-        if (RadarPreferences.radarWatMcd && MyApplication.mcdLatLon.value != "") {
+        if (RadarPreferences.radarWatMcd && ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value != "") {
             longPressList.add("Show MCD")
         }
-        if (RadarPreferences.radarMpd && MyApplication.mpdLatLon.value != "") {
+        if (RadarPreferences.radarMpd && ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value != "") {
             longPressList.add("Show MPD")
         }
         // end Thanks to Ely

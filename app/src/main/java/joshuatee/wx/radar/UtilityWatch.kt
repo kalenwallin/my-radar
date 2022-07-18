@@ -25,16 +25,17 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.external.ExternalPolygon
+import joshuatee.wx.objects.ObjectPolygonWatch
 
 internal object UtilityWatch {
 
     fun add(projectionNumbers: ProjectionNumbers, polygonType: PolygonType): List<Double> {
         val warningList = mutableListOf<Double>()
         val prefToken = when (polygonType) {
-            PolygonType.MCD -> MyApplication.mcdLatLon.value
+            PolygonType.MCD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
             PolygonType.WATCH -> MyApplication.watchLatLon.value
             PolygonType.WATCH_TORNADO -> MyApplication.watchLatLonTor.value
-            PolygonType.MPD -> MyApplication.mpdLatLon.value
+            PolygonType.MPD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
             else -> ""
         }
         if (prefToken != "") {
@@ -57,11 +58,11 @@ internal object UtilityWatch {
             }
             PolygonType.MCD -> {
                 numberList = MyApplication.mcdNoList.value.split(":").dropLastWhile { it.isEmpty() }
-                watchLatLon = MyApplication.mcdLatLon.value
+                watchLatLon = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
             }
             PolygonType.MPD -> {
                 numberList = MyApplication.mpdNoList.value.split(":").dropLastWhile { it.isEmpty() }
-                watchLatLon = MyApplication.mpdLatLon.value
+                watchLatLon = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
             }
             else -> {
                 numberList = MyApplication.watchNoList.value.split(":").dropLastWhile { it.isEmpty() }

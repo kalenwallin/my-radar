@@ -34,6 +34,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.GeographyType
+import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.RadarPreferences
 
@@ -121,8 +122,8 @@ internal object UtilityCanvas {
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
         paint.color = polygonType.color
         val prefToken = when (polygonType) {
-            PolygonType.MCD -> MyApplication.mcdLatLon.value
-            PolygonType.MPD -> MyApplication.mpdLatLon.value
+            PolygonType.MCD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
+            PolygonType.MPD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
             PolygonType.WATCH -> MyApplication.watchLatLon.value
             PolygonType.WATCH_TORNADO -> MyApplication.watchLatLonTor.value
             else -> ""

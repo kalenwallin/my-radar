@@ -114,10 +114,10 @@ class MyApplication : Application() {
         val watchLatLonTor = DataStorage("WATCH_LATLON_TOR")
         val watchLatLonList = DataStorage("WATCH_LATLON_LIST")
 
-        val mcdLatLon = DataStorage("MCD_LATLON")
+//        val mcdLatLon = DataStorage("MCD_LATLON")
         val mcdNoList = DataStorage("MCD_NO_LIST")
 
-        val mpdLatLon = DataStorage("MPD_LATLON")
+//        val mpdLatLon = DataStorage("MPD_LATLON")
         val mpdNoList = DataStorage("MPD_NO_LIST")
 
         val locations = mutableListOf<Location>()
@@ -147,9 +147,9 @@ class MyApplication : Application() {
             watchLatLonList.update(context)
             watchLatLon.update(context)
             watchLatLonTor.update(context)
-            mcdLatLon.update(context)
+//            mcdLatLon.update(context)
             mcdNoList.update(context)
-            mpdLatLon.update(context)
+//            mpdLatLon.update(context)
             mpdNoList.update(context)
             ObjectPolygonWatch.load(context)
             println("ObjectPolygonWatch loaded")

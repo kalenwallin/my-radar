@@ -41,6 +41,7 @@ import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
@@ -164,7 +165,7 @@ internal object UtilityNotificationSpc {
     }
 
     fun sendMcdLocationNotifications(context: Context): String {
-        val textMcd = MyApplication.mcdLatLon.value
+        val textMcd = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
         val textMcdNoList = MyApplication.mcdNoList.value
         var notifUrls = ""
         val items = RegExp.colon.split(textMcd)

@@ -59,7 +59,7 @@ internal object UtilityDownloadMcd {
             latLonString += mcdData[1]
         }
         if (PolygonType.MCD.pref || UtilityNotificationSpc.locationNeedsMcd()) {
-            MyApplication.mcdLatLon.valueSet(context, latLonString)
+            ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.valueSet(context, latLonString)
         }
         return WatchData(numberList, htmlList)
     }

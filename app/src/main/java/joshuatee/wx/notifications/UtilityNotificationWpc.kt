@@ -34,6 +34,7 @@ import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType.MPD
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.NotificationPreferences
@@ -43,7 +44,7 @@ internal object UtilityNotificationWpc {
     fun locationNeedsMpd() = (0 until Location.numLocations).any { MyApplication.locations.getOrNull(it)?.notificationWpcMpd ?: false }
 
     fun sendMpdLocationNotifications(context: Context): String {
-        val textMcd = MyApplication.mpdLatLon.value
+        val textMcd = ObjectPolygonWatch.polygonDataByType[MPD]!!.latLonList.value
         val textMcdNoList = MyApplication.mpdNoList.value
         var notifUrls = ""
         val items = RegExp.colon.split(textMcd)
@@ -52,7 +53,9 @@ internal object UtilityNotificationWpc {
             val latLons = LatLon.parseStringToLatLons(items[z], -1.0, false)
             if (latLons.isNotEmpty()) {
                 val poly2 = ExternalPolygon.Builder()
-                latLons.forEach { latLon -> poly2.addVertex(ExternalPoint(latLon)) }
+                latLons.forEach {
+                    latLon -> poly2.addVertex(ExternalPoint(latLon))
+                }
                 val polygon2 = poly2.build()
                 (1..Location.numLocations).forEach { n ->
                     val locNum = n.toString()
@@ -60,7 +63,9 @@ internal object UtilityNotificationWpc {
                         // if location is watching for MCDs pull ib lat/lon and iterate over polygons
                         // call secondary method to send notification if required
                         val contains = polygon2.contains(Location.getLatLon(n - 1).asPoint())
-                        if (contains) notifUrls += sendMpdNotification(context, locNum, mpdNumbers.safeGet(z))
+                        if (contains) {
+                            notifUrls += sendMpdNotification(context, locNum, mpdNumbers.safeGet(z))
+                        }
                     }
                 }
             }
