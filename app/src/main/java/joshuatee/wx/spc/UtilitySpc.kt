@@ -30,6 +30,8 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.PolygonType
 
 object UtilitySpc {
 
@@ -100,11 +102,13 @@ object UtilitySpc {
             }
         }
         if (UIPreferences.checkwpc) {
-            if (!MyApplication.severeDashboardMpd.value.contains(mpdNothingString)) {
+            if (!ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.storage.value.contains(mpdNothingString)) {
                 mpdPresent = true
-                val items = MyApplication.severeDashboardMpd.value.parseColumn(RegExp.mpdPattern)
+                val items = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.storage.value.parseColumn(RegExp.mpdPattern)
                 mpdCount = items.size
-                items.forEach { dashboardStrMpd += ":$it" }
+                items.forEach {
+                    dashboardStrMpd += ":$it"
+                }
             }
         }
         var label = UIPreferences.tabHeaders[1]

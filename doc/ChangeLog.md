@@ -39,6 +39,7 @@
 * [REF] replace UtilityStringExternal.truncate with String.take
 * [FIX] remove deprecated option in settings->widgets (show warnings in radar mosaic)
 * [ADD] minor alphabetization in settings->widgets
+* [ADD] ObjectPolygonWatch and use simple framework (just DataStorage directly)
 
 ## 55620 2022_07_17
 * [REF] remove CreateAnimatedGifService.kt

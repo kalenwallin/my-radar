@@ -29,6 +29,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.notifications.UtilityNotificationWpc
 import joshuatee.wx.objects.DownloadTimer
+import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityString
@@ -43,7 +44,9 @@ internal object UtilityDownloadMpd {
 
     fun getMpd(context: Context): WatchData {
         val html = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd.php".getHtml()
-        if (html != "") MyApplication.severeDashboardMpd.valueSet(context, html)
+        if (html != "") {
+            ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.storage.valueSet(context, html)
+        }
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()
         var latLonString = ""
@@ -57,7 +60,7 @@ internal object UtilityDownloadMpd {
     }
 
     private fun getListOfNumbers(context: Context): List<String> {
-        val list = UtilityString.parseColumn(MyApplication.severeDashboardMpd.value, RegExp.mpdPattern)
+        val list = UtilityString.parseColumn(ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.storage.value, RegExp.mpdPattern)
         var mpdNoList = ""
         list.forEach { mpdNoList += "$it:" }
         if (PolygonType.MPD.pref || UtilityNotificationWpc.locationNeedsMpd()) MyApplication.mpdNoList.valueSet(context, mpdNoList)

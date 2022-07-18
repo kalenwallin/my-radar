@@ -26,6 +26,7 @@ class StartupActivity : Activity() {
         }
         MyApplication.initPreferences(this)
         Location.refreshLocationData(this)
+        println("UtilityWXJobService started")
         UtilityWXJobService.startService(this)
         if (UIPreferences.mediaControlNotif) {
             UtilityNotification.createMediaControlNotification(applicationContext, "")

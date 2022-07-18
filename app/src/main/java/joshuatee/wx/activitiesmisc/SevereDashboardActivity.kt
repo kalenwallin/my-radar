@@ -29,14 +29,11 @@ import android.view.MenuItem
 import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.MyApplication
-import joshuatee.wx.objects.ObjectIntent
-import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.radar.*
 import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.ui.*
 import joshuatee.wx.R
-import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.*
 import joshuatee.wx.util.*
 
 class SevereDashboardActivity : BaseActivity() {
@@ -103,7 +100,7 @@ class SevereDashboardActivity : BaseActivity() {
         UtilityDownloadMcd.get(this@SevereDashboardActivity)
         watchesByType[PolygonType.MCD]!!.getBitmaps(MyApplication.severeDashboardMcd.value)
         UtilityDownloadMpd.get(this@SevereDashboardActivity)
-        watchesByType[PolygonType.MPD]!!.getBitmaps(MyApplication.severeDashboardMpd.value)
+        watchesByType[PolygonType.MPD]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.storage.value)
     }
 
     private fun downloadWarnings() {

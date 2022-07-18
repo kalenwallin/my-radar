@@ -29,7 +29,7 @@ import joshuatee.wx.util.UtilityString
 
 class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
-    private val storage: DataStorage
+    val storage: DataStorage
     val latLonList: DataStorage
     val numberList: DataStorage
     var isEnabled: Boolean

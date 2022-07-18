@@ -106,7 +106,7 @@ class MyApplication : Application() {
 
         val severeDashboardWat = DataStorage("SEVERE_DASHBOARD_WAT")
         val severeDashboardMcd = DataStorage("SEVERE_DASHBOARD_MCD")
-        val severeDashboardMpd = DataStorage("SEVERE_DASHBOARD_MPD")
+//        val severeDashboardMpd = DataStorage("SEVERE_DASHBOARD_MPD")
 
         val watchLatLon = DataStorage("WATCH_LATLON")
         val watchNoList = DataStorage("WATCH_NO_LIST")
@@ -142,7 +142,7 @@ class MyApplication : Application() {
             severeDashboardFfw.update(context)
             severeDashboardWat.update(context)
             severeDashboardMcd.update(context)
-            severeDashboardMpd.update(context)
+//            severeDashboardMpd.update(context)
             watchNoList.update(context)
             watchLatLonList.update(context)
             watchLatLon.update(context)
@@ -152,6 +152,7 @@ class MyApplication : Application() {
             mpdLatLon.update(context)
             mpdNoList.update(context)
             ObjectPolygonWatch.load(context)
+            println("ObjectPolygonWatch loaded")
         }
 
         fun loadGeomAndColorBuffers(context: Context) {

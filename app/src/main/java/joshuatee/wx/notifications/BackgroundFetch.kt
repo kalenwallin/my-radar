@@ -32,6 +32,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.Location
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
@@ -174,7 +175,7 @@ class BackgroundFetch(val context: Context) {
                 UtilityLog.handleException(e)
             }
         } else {
-            MyApplication.severeDashboardMpd.valueSet(context, "")
+            ObjectPolygonWatch.polygonDataByType[MPD]!!.storage.valueSet(context, "")
             // end of if to test if alerts_wpcmpd are enabled
         }
         if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc || MCD.pref) {
