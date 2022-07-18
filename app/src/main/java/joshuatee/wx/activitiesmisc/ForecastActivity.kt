@@ -24,7 +24,6 @@ package joshuatee.wx.activitiesmisc
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -41,7 +40,6 @@ import joshuatee.wx.util.UtilityForecastIcon
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityTimeSunMoon
 import joshuatee.wx.util.UtilityTime
-import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.radar.LatLon
@@ -153,9 +151,6 @@ class ForecastActivity : BaseActivity() {
         hazardCards.clear()
         objectHazards.titles.indices.forEach { z ->
             hazardCards.add(ObjectCardText(this@ForecastActivity))
-//            hazardCards[z].setPaddingAmount(UIPreferences.paddingSettings)
-//            hazardCards[z].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-//            hazardCards[z].setTextColor(UIPreferences.textHighlightColor)
             hazardCards[z].setupHazard()
             hazardCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
             hazardCards[z].setOnClickListener { ObjectIntent.showHazard(this@ForecastActivity, arrayOf(objectHazards.urls[z])) }
