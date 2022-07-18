@@ -37,7 +37,11 @@ internal object UtilityDownloadWatch {
     const val type = "WATCH"
     val timer = DownloadTimer(type)
 
-    fun get(context: Context) { if (timer.isRefreshNeeded(context)) getWatch(context) }
+    fun get(context: Context) {
+        if (timer.isRefreshNeeded(context)) {
+            getWatch(context)
+        }
+    }
 
     fun getWatch(context: Context): WatchData {
         val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/".getHtml()
@@ -70,8 +74,12 @@ internal object UtilityDownloadWatch {
         val listOriginal = UtilityString.parseColumn(MyApplication.severeDashboardWat.value, RegExp.watchPattern)
         val list = listOriginal.map { String.format("%4s", it).replace(' ', '0') }
         var watchNoList = ""
-        list.forEach { watchNoList += "$it:" }
-        if (PolygonType.MCD.pref) MyApplication.watchNoList.valueSet(context, watchNoList)
+        list.forEach {
+            watchNoList += "$it:"
+        }
+        if (PolygonType.MCD.pref) {
+            MyApplication.watchNoList.valueSet(context, watchNoList)
+        }
         return list
     }
 

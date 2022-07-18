@@ -105,14 +105,18 @@ class MyApplication : Application() {
         val severeDashboardWat = DataStorage("SEVERE_DASHBOARD_WAT")
         val severeDashboardMcd = DataStorage("SEVERE_DASHBOARD_MCD")
         val severeDashboardMpd = DataStorage("SEVERE_DASHBOARD_MPD")
+
         val watchLatLon = DataStorage("WATCH_LATLON")
-        val watchLatLonTor = DataStorage("WATCH_LATLON_TOR")
         val watchNoList = DataStorage("WATCH_NO_LIST")
+
+        val watchLatLonTor = DataStorage("WATCH_LATLON_TOR")
         val watchLatLonList = DataStorage("WATCH_LATLON_LIST")
+
         val mcdLatLon = DataStorage("MCD_LATLON")
         val mcdNoList = DataStorage("MCD_NO_LIST")
         val mpdLatLon = DataStorage("MPD_LATLON")
         val mpdNoList = DataStorage("MPD_NO_LIST")
+
         val locations = mutableListOf<Location>()
 
         fun initPreferences(context: Context) {

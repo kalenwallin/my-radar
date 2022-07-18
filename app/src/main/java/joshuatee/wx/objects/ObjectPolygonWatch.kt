@@ -22,9 +22,64 @@
 package joshuatee.wx.objects
 
 import android.content.Context
+import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.util.UtilityIO
+import joshuatee.wx.util.UtilityString
 
 class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
     init {
+    }
+
+//    private fun prefTokenEnabled() = "RADAR_SHOW_" + getTypeName().uppercase()
+
+    private fun prefTokenLatLon() = getTypeName() + "LATLON"
+
+    private fun prefTokenNumberList() = getTypeName() + "NOLIST"
+
+    private fun prefTokenStorage() = "SEVEREDASHBOARD" + getTypeName()
+
+    private fun getTypeName() = type.toString().replace("PolygonType.", "")
+
+    companion object {
+
+        val polygonList = listOf(
+                PolygonType.WATCH,
+                PolygonType.WATCH_TORNADO,
+                PolygonType.MCD,
+                PolygonType.MPD
+        )
+        val polygonDataByType = mutableMapOf<PolygonType, ObjectPolygonWatch>()
+
+//        var watchLatlonCombined = DataStorage("WATCH_LATLON_COMBINED")
+
+//        val colorDefaultByType = mapOf(
+//                PolygonType.Mcd to Color.rgb(153, 51, 255),
+//                PolygonType.Mpd to Color.rgb(0, 255, 0),
+//                PolygonType.Watch to Color.rgb(255, 187, 0),
+//                PolygonType.WatchTornado to Color.rgb(255, 0, 0),
+//        )
+//        val colorPrefByType = mapOf(
+//                PolygonType.Mcd to "RADAR_COLOR_MCD",
+//                PolygonType.Mpd to "RADAR_COLOR_MPD",
+//                PolygonType.Watch to "RADAR_COLOR_TSTORM_WATCH",
+//                PolygonType.WatchTornado to "RADAR_COLOR_TOR_WATCH",
+//        )
+
+//        fun load() {
+//            polygonList.forEach {
+//                if (!polygonDataByType.containsKey(it)) {
+//                    polygonDataByType[it] = ObjectPolygonWatch(it)
+//                } else {
+//                    polygonDataByType[it]!!.update()
+//                }
+//            }
+//            polygonDataByType[PolygonType.WatchTornado]!!.isEnabled = polygonDataByType[PolygonType.Watch]!!.isEnabled
+//        }
+//
+//        fun getLatLon(number: String): String {
+//            val html = UtilityIO.getHtml(GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/wou" + number + ".html")
+//            return UtilityString.parseLastMatch(html, GlobalVariables.pre2Pattern)
+//        }
     }
 }

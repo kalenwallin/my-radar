@@ -26,6 +26,7 @@
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] move storage containers in MyApp (DataStorage types) somewhere else
 // [REF] ObjectPolygonWatch ?
+// [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	Level 23	Marshmallow
 // [FIX] common verbiage between nexrad long press ios and android
