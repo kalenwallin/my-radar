@@ -21,7 +21,6 @@
 
 package joshuatee.wx.objects
 
-import joshuatee.wx.MyApplication
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.UtilityLocation
@@ -118,13 +117,13 @@ class ObjectWarning() {
         fun getBulkData(type1: PolygonType): String {
             return when (type1) {
                 PolygonType.TOR -> {
-                    MyApplication.severeDashboardTor.value
+                    ObjectPolygonWarning.severeDashboardTor.value
                 }
                 PolygonType.TST -> {
-                    MyApplication.severeDashboardTst.value
+                    ObjectPolygonWarning.severeDashboardTst.value
                 }
                 PolygonType.FFW -> {
-                    MyApplication.severeDashboardFfw.value
+                    ObjectPolygonWarning.severeDashboardFfw.value
                 }
                 else -> {
                     ""

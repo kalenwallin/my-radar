@@ -70,6 +70,11 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
     private val prefTokenStorage get() = "SEVERE_DASHBOARD_" + type.productCode
 
     companion object {
+
+        val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
+        val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
+        val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
+
         private var polygonDataByType = mutableMapOf<PolygonWarningType, ObjectPolygonWarning>()
 
         private val polygonList = listOf(
@@ -102,15 +107,20 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
         }
 
         fun load(context: Context) {
+            println("ObjectPolygonWarning load")
+            severeDashboardTor.update(context)
+            severeDashboardTst.update(context)
+            severeDashboardFfw.update(context)
+
             polygonList.forEach {
                 polygonDataByType[it] = ObjectPolygonWarning(context, it)
             }
         }
 
         fun isCountNonZero(): Boolean {
-            val tstCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTst.value)
-            val torCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTor.value)
-            val ffwCount = UtilityVtec.getStormCount(MyApplication.severeDashboardFfw.value)
+            val tstCount = UtilityVtec.getStormCount(severeDashboardTst.value)
+            val torCount = UtilityVtec.getStormCount(severeDashboardTor.value)
+            val ffwCount = UtilityVtec.getStormCount(severeDashboardFfw.value)
             var count = tstCount + torCount + ffwCount
             polygonList.forEach {
                 if (polygonDataByType[it]!!.isEnabled) {

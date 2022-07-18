@@ -43,7 +43,6 @@ import android.view.*
 import joshuatee.wx.R
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.telecine.TelecineService
-import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.SettingsRadarActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
@@ -52,6 +51,7 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
@@ -453,9 +453,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
             }
             // FIXME move to method
-            val tstCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTst.value)
-            val torCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTor.value)
-            val ffwCount = UtilityVtec.getStormCount(MyApplication.severeDashboardFfw.value)
+            val tstCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
+            val torCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
+            val ffwCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
             if (RadarPreferences.radarWarnings) {
                 title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
             }

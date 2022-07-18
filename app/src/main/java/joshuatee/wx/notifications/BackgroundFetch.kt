@@ -32,6 +32,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.Location
@@ -77,15 +78,15 @@ class BackgroundFetch(val context: Context) {
             try {
                 UtilityDownloadWarnings.getForNotification(context)
                 if (NotificationPreferences.alertTornadoNotification) {
-                    notificationUrls += UtilityNotificationTornado.checkAndSend(context, MyApplication.severeDashboardTor.value)
+                    notificationUrls += UtilityNotificationTornado.checkAndSend(context, ObjectPolygonWarning.severeDashboardTor.value)
                 }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
         } else {
-            MyApplication.severeDashboardTor.valueSet(context, "")
-            MyApplication.severeDashboardTst.valueSet(context, "")
-            MyApplication.severeDashboardFfw.valueSet(context, "")
+            ObjectPolygonWarning.severeDashboardTor.valueSet(context, "")
+            ObjectPolygonWarning.severeDashboardTst.valueSet(context, "")
+            ObjectPolygonWarning.severeDashboardFfw.valueSet(context, "")
         }
         if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || MCD.pref || locationNeedsMcd) {
             try {

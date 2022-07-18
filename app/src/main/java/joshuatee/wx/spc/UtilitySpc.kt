@@ -23,13 +23,13 @@ package joshuatee.wx.spc
 
 import android.content.Context
 import android.graphics.Bitmap
-import joshuatee.wx.MyApplication
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityVtec
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 
@@ -131,9 +131,9 @@ object UtilitySpc {
         var tStormCount = 0
         var floodCount = 0
         if (UIPreferences.checktor) {
-            tStormCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTst.value)
-            torCount = UtilityVtec.getStormCount(MyApplication.severeDashboardTor.value)
-            floodCount = UtilityVtec.getStormCount(MyApplication.severeDashboardFfw.value)
+            tStormCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
+            torCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
+            floodCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
             if (tStormCount > 0 || torCount > 0 || floodCount > 0) usWarnPresent = true
         }
         val tabStr = if (usWarnPresent) {

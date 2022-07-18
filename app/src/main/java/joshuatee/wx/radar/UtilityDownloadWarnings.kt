@@ -22,8 +22,8 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.DownloadTimer
+import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
@@ -74,15 +74,15 @@ internal object UtilityDownloadWarnings {
         // FIXME improve structure
         val tstData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(tStormUrl)
         if (tstData != "") {
-            MyApplication.severeDashboardTst.valueSet(context, tstData)
+            ObjectPolygonWarning.severeDashboardTst.valueSet(context, tstData)
         }
         val ffwData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(ffwUrl)
         if (ffwData != "") {
-            MyApplication.severeDashboardFfw.valueSet(context, ffwData)
+            ObjectPolygonWarning.severeDashboardFfw.valueSet(context, ffwData)
         }
         val torData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(tornadoUrl)
         if (torData != "") {
-            MyApplication.severeDashboardTor.valueSet(context, torData)
+            ObjectPolygonWarning.severeDashboardTor.valueSet(context, torData)
         }
     }
 

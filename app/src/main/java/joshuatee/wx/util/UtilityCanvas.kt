@@ -27,14 +27,10 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Paint.Style
-import joshuatee.wx.MyApplication
-import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.Location
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.objects.GeographyType
-import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.*
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.RadarPreferences
 
@@ -46,7 +42,7 @@ internal object UtilityCanvas {
         paint.style = Style.STROKE
         val path = Path()
         val paintList = listOf(RadarPreferences.radarColorFfw, RadarPreferences.radarColorTstorm, RadarPreferences.radarColorTor)
-        val dataList = listOf(MyApplication.severeDashboardFfw.value, MyApplication.severeDashboardTst.value, MyApplication.severeDashboardTor.value)
+        val dataList = listOf(ObjectPolygonWarning.severeDashboardFfw.value, ObjectPolygonWarning.severeDashboardTst.value, ObjectPolygonWarning.severeDashboardTor.value)
         if (projectionType.needsCanvasShift) canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
         dataList.forEachIndexed { index, it ->

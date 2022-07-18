@@ -100,10 +100,6 @@ class MyApplication : Application() {
         lateinit var appContext: Context
         var contentResolverLocal: ContentResolver? = null
 
-        val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
-        val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
-        val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
-
         val locations = mutableListOf<Location>()
 
         fun initPreferences(context: Context) {
@@ -121,9 +117,7 @@ class MyApplication : Application() {
             UIPreferences.telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
             UIPreferences.telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
             Location.currentLocationStr = getInitialPreferenceString("CURRENT_LOC_FRAGMENT", "1")
-            severeDashboardTor.update(context)
-            severeDashboardTst.update(context)
-            severeDashboardFfw.update(context)
+
             ObjectPolygonWatch.load(context)
             println("ObjectPolygonWatch loaded")
         }
