@@ -46,8 +46,8 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 //        colorInt = Utility.readPrefInt(colorPrefByType[type]!!, colorDefaultByType[type]!!)
     }
 
-    private fun download() {
-        if (timer.isRefreshNeeded(context)) {
+    private fun download(ignoreTimer: Boolean = false) {
+        if (ignoreTimer || timer.isRefreshNeeded(context)) {
             val html = UtilityIO.getHtml(getUrl())
             storage.valueSet(context, html)
             when (type) {
