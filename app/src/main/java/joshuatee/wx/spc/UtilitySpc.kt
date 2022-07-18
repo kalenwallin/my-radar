@@ -88,17 +88,21 @@ object UtilitySpc {
         var dashboardStrMpd = ""
         var dashboardStrMcd = ""
         if (UIPreferences.checkspc) {
-            if (!MyApplication.severeDashboardMcd.value.contains(mcdNothingString)) {
+            if (!ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.value.contains(mcdNothingString)) {
                 mdPresent = true
-                val items = MyApplication.severeDashboardMcd.value.parseColumn(RegExp.mcdPatternUtilSpc)
+                val items = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.value.parseColumn(RegExp.mcdPatternUtilSpc)
                 mdCount = items.size
-                items.forEach { dashboardStrMcd += ":$it" }
+                items.forEach {
+                    dashboardStrMcd += ":$it"
+                }
             }
             if (!MyApplication.severeDashboardWat.value.contains(watchNothingString)) {
                 watchPresent = true
                 val items = MyApplication.severeDashboardWat.value.parseColumn(RegExp.watchPattern)
                 watchCount = items.size
-                items.forEach { dashboardStrWat += ":$it" }
+                items.forEach {
+                    dashboardStrWat += ":$it"
+                }
             }
         }
         if (UIPreferences.checkwpc) {

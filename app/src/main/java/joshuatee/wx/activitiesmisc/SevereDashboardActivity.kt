@@ -98,7 +98,7 @@ class SevereDashboardActivity : BaseActivity() {
         UtilityDownloadWatch.get(this@SevereDashboardActivity)
         watchesByType[PolygonType.WATCH]!!.getBitmaps(MyApplication.severeDashboardWat.value)
         UtilityDownloadMcd.get(this@SevereDashboardActivity)
-        watchesByType[PolygonType.MCD]!!.getBitmaps(MyApplication.severeDashboardMcd.value)
+        watchesByType[PolygonType.MCD]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.value)
         UtilityDownloadMpd.get(this@SevereDashboardActivity)
         watchesByType[PolygonType.MPD]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.storage.value)
     }

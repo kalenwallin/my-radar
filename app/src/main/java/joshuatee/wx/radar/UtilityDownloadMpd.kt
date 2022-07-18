@@ -40,7 +40,11 @@ internal object UtilityDownloadMpd {
     // val typeEnum = PolygonType.MPD
     val timer = DownloadTimer(type)
 
-    fun get(context: Context) { if (timer.isRefreshNeeded(context)) getMpd(context) }
+    fun get(context: Context) {
+        if (timer.isRefreshNeeded(context)) {
+            getMpd(context)
+        }
+    }
 
     fun getMpd(context: Context): WatchData {
         val html = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd.php".getHtml()
@@ -55,15 +59,21 @@ internal object UtilityDownloadMpd {
             htmlList.add(mcdData[0])
             latLonString += mcdData[1]
         }
-        if (PolygonType.MPD.pref || UtilityNotificationWpc.locationNeedsMpd()) MyApplication.mpdLatLon.valueSet(context, latLonString)
+        if (PolygonType.MPD.pref || UtilityNotificationWpc.locationNeedsMpd()) {
+            MyApplication.mpdLatLon.valueSet(context, latLonString)
+        }
         return WatchData(numberList, htmlList)
     }
 
     private fun getListOfNumbers(context: Context): List<String> {
         val list = UtilityString.parseColumn(ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.storage.value, RegExp.mpdPattern)
         var mpdNoList = ""
-        list.forEach { mpdNoList += "$it:" }
-        if (PolygonType.MPD.pref || UtilityNotificationWpc.locationNeedsMpd()) MyApplication.mpdNoList.valueSet(context, mpdNoList)
+        list.forEach {
+            mpdNoList += "$it:"
+        }
+        if (PolygonType.MPD.pref || UtilityNotificationWpc.locationNeedsMpd()) {
+            MyApplication.mpdNoList.valueSet(context, mpdNoList)
+        }
         return list
     }
 

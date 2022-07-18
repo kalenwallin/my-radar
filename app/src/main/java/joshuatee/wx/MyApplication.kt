@@ -105,7 +105,7 @@ class MyApplication : Application() {
         val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
 
         val severeDashboardWat = DataStorage("SEVERE_DASHBOARD_WAT")
-        val severeDashboardMcd = DataStorage("SEVERE_DASHBOARD_MCD")
+//        val severeDashboardMcd = DataStorage("SEVERE_DASHBOARD_MCD")
 //        val severeDashboardMpd = DataStorage("SEVERE_DASHBOARD_MPD")
 
         val watchLatLon = DataStorage("WATCH_LATLON")
@@ -141,7 +141,7 @@ class MyApplication : Application() {
             severeDashboardTst.update(context)
             severeDashboardFfw.update(context)
             severeDashboardWat.update(context)
-            severeDashboardMcd.update(context)
+//            severeDashboardMcd.update(context)
 //            severeDashboardMpd.update(context)
             watchNoList.update(context)
             watchLatLonList.update(context)

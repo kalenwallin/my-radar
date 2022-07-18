@@ -29,6 +29,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.notifications.UtilityNotificationSpc
 import joshuatee.wx.objects.DownloadTimer
+import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.util.*
 
@@ -38,12 +39,16 @@ internal object UtilityDownloadMcd {
     // val typeEnum = PolygonType.MCD
     val timer = DownloadTimer(type)
 
-    fun get(context: Context) { if (timer.isRefreshNeeded(context)) getMcd(context) }
+    fun get(context: Context) {
+        if (timer.isRefreshNeeded(context)) {
+            getMcd(context)
+        }
+    }
 
     fun getMcd(context: Context): WatchData {
         val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/".getHtml()
         if (html != "" ) {
-            MyApplication.severeDashboardMcd.valueSet(context, html)
+            ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.valueSet(context, html)
         }
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()
@@ -53,15 +58,21 @@ internal object UtilityDownloadMcd {
             htmlList.add(mcdData[0])
             latLonString += mcdData[1]
         }
-        if (PolygonType.MCD.pref || UtilityNotificationSpc.locationNeedsMcd()) MyApplication.mcdLatLon.valueSet(context, latLonString)
+        if (PolygonType.MCD.pref || UtilityNotificationSpc.locationNeedsMcd()) {
+            MyApplication.mcdLatLon.valueSet(context, latLonString)
+        }
         return WatchData(numberList, htmlList)
     }
 
     private fun getListOfNumbers(context: Context): List<String> {
-        val list = UtilityString.parseColumn(MyApplication.severeDashboardMcd.value, RegExp.mcdPatternAlerts)
+        val list = UtilityString.parseColumn(ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.value, RegExp.mcdPatternAlerts)
         var mcdNoList = ""
-        list.forEach { mcdNoList += "$it:" }
-        if (PolygonType.MCD.pref || UtilityNotificationSpc.locationNeedsMcd()) MyApplication.mcdNoList.valueSet(context, mcdNoList)
+        list.forEach {
+            mcdNoList += "$it:"
+        }
+        if (PolygonType.MCD.pref || UtilityNotificationSpc.locationNeedsMcd()) {
+            MyApplication.mcdNoList.valueSet(context, mcdNoList)
+        }
         return list
     }
 

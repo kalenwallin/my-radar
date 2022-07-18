@@ -129,7 +129,7 @@ class BackgroundFetch(val context: Context) {
                 UtilityLog.handleException(e)
             }
         } else {
-            MyApplication.severeDashboardMcd.valueSet(context, "")
+            ObjectPolygonWatch.polygonDataByType[MCD]!!.storage.valueSet(context, "")
             // end of if to test if alerts_spcmcd are enabled
         }
         if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || MPD.pref || locationNeedsWpcMpd) {
