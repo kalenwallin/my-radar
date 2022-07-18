@@ -38,7 +38,9 @@ object RadarGeometry {
     const val mexicoResId = R.raw.mx
     private const val caCnt = 161792
     private const val mxCnt = 151552
-    var countState = 200000 // v3 205748
+//    var countState = 200000 // v3 205748
+    private const val countStateUs = 205748
+    var countState = 205748
     var countHw = 862208 // on disk size 3448832 yields  862208
     const val countHwExt = 770048 // on disk 3080192 yields 770048
     private const val hwExtFileResId = R.raw.hwv4ext // 2016_04_06
@@ -83,14 +85,16 @@ object RadarGeometry {
                 mexicoResId,
                 hwExtFileResId
         )
-        val countArr = listOf(countLakes, countHw, countCounty, countState, caCnt, mxCnt, countHwExt)
+        val countArr = listOf(countLakes, countHw, countCounty, countStateUs, caCnt, mxCnt, countHwExt)
         val prefArr = listOf(true, true, true, true, RadarPreferences.radarCamxBorders, RadarPreferences.radarCamxBorders, RadarPreferences.radarHwEnhExt)
         when (type) {
             GeographyType.STATE_LINES -> {
                 stateRelativeBuffer = ByteBuffer.allocateDirect(4 * countState)
                 stateRelativeBuffer.order(ByteOrder.nativeOrder())
                 stateRelativeBuffer.position(0)
-                listOf(3, 4, 5).forEach { loadBuffer(context, fileIds[it], stateRelativeBuffer, countArr[it], prefArr[it]) }
+                listOf(3, 4, 5).forEach {
+                    loadBuffer(context, fileIds[it], stateRelativeBuffer, countArr[it], prefArr[it])
+                }
             }
             GeographyType.HIGHWAYS -> {
                 hwRelativeBuffer = ByteBuffer.allocateDirect(4 * countHw)
