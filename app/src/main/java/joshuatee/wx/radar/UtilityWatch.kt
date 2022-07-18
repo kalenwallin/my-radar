@@ -53,8 +53,8 @@ internal object UtilityWatch {
         val watchLatLon: String
         when (type) {
             PolygonType.WATCH -> {
-                numberList = MyApplication.watchNoList.value.split(":").dropLastWhile { it.isEmpty() }
-                watchLatLon = MyApplication.watchLatLonList.value
+                numberList = ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.numberList.value.split(":").dropLastWhile { it.isEmpty() }
+                watchLatLon = ObjectPolygonWatch.watchLatlonCombined.value
             }
             PolygonType.MCD -> {
                 numberList = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.numberList.value.split(":").dropLastWhile { it.isEmpty() }
@@ -65,8 +65,8 @@ internal object UtilityWatch {
                 watchLatLon = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
             }
             else -> {
-                numberList = MyApplication.watchNoList.value.split(":").dropLastWhile { it.isEmpty() }
-                watchLatLon = MyApplication.watchLatLonList.value
+                numberList = ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.numberList.value.split(":").dropLastWhile { it.isEmpty() }
+                watchLatLon = ObjectPolygonWatch.watchLatlonCombined.value
             }
         }
         val polygons = watchLatLon.split(":").dropLastWhile { it.isEmpty() }

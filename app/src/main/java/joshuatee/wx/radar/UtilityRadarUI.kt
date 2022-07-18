@@ -127,7 +127,7 @@ internal object UtilityRadarUI {
             longPressList.add("Show Warning")
         }
         // Thanks to Ely
-        if (RadarPreferences.radarWatMcd && MyApplication.watchLatLonList.value != "") {
+        if (RadarPreferences.radarWatMcd && ObjectPolygonWatch.watchLatlonCombined.value != "") {
             longPressList.add("Show Watch")
         }
         if (RadarPreferences.radarWatMcd && ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value != "") {

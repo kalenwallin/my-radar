@@ -81,7 +81,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         )
         val polygonDataByType = mutableMapOf<PolygonType, ObjectPolygonWatch>()
 
-//        var watchLatlonCombined = DataStorage("WATCH_LATLON_COMBINED")
+        var watchLatlonCombined = DataStorage("WATCH_LATLON_COMBINED")
 
 //        val colorDefaultByType = mapOf(
 //                PolygonType.Mcd to Color.rgb(153, 51, 255),

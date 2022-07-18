@@ -104,8 +104,8 @@ class MyApplication : Application() {
         val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
         val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
 
-        val watchNoList = DataStorage("WATCH_NO_LIST")
-        val watchLatLonList = DataStorage("WATCH_LATLON_LIST")
+//        val watchNoList = DataStorage("WATCH_NO_LIST")
+//        val watchLatLonList = DataStorage("WATCH_LATLON_LIST")
 //        val mcdNoList = DataStorage("MCD_NO_LIST")
 //        val mpdNoList = DataStorage("MPD_NO_LIST")
 
@@ -130,8 +130,8 @@ class MyApplication : Application() {
             severeDashboardTst.update(context)
             severeDashboardFfw.update(context)
 
-            watchNoList.update(context)
-            watchLatLonList.update(context)
+//            watchNoList.update(context)
+//            watchLatLonList.update(context)
 //            mcdNoList.update(context)
 //            mpdNoList.update(context)
             ObjectPolygonWatch.load(context)

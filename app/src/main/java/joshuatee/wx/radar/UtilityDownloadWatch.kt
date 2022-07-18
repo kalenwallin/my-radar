@@ -66,7 +66,7 @@ internal object UtilityDownloadWatch {
             }
         }
         if (PolygonType.MCD.pref) {
-            MyApplication.watchLatLonList.valueSet(context, watchLatLonList)
+            ObjectPolygonWatch.watchLatlonCombined.valueSet(context, watchLatLonList)
             ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.latLonList.valueSet(context, watchLatLon)
             ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
         }
@@ -81,7 +81,7 @@ internal object UtilityDownloadWatch {
             watchNoList += "$it:"
         }
         if (PolygonType.MCD.pref) {
-            MyApplication.watchNoList.valueSet(context, watchNoList)
+            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.numberList.valueSet(context, watchNoList)
         }
         return list
     }
