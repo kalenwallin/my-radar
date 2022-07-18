@@ -45,6 +45,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         numberList = DataStorage(prefTokenNumberList())
         numberList.update(context)
         timer = DownloadTimer("WATCH_" + getTypeName())
+        println(getTypeName())
 //        colorInt = Utility.readPrefInt(colorPrefByType[type]!!, colorDefaultByType[type]!!)
     }
 
@@ -54,9 +55,17 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
     private fun prefTokenNumberList() = getTypeName() + "NOLIST"
 
-    private fun prefTokenStorage() = "SEVERE_DASHBOARD_" + getTypeName()
+    private fun prefTokenStorage() = "SEVEREDASHBOARD_" + getTypeName()
 
     private fun getTypeName() = type.toString().replace("PolygonType.", "")
+
+    private fun getUrl() = when (type) {
+        PolygonType.MCD -> GlobalVariables.nwsSPCwebsitePrefix + "/products/md/"
+        PolygonType.WATCH -> GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/"
+        PolygonType.WATCH_TORNADO -> GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/"
+        PolygonType.MPD -> GlobalVariables.nwsWPCwebsitePrefix + "/metwatch/metwatch_mpd.php"
+        else -> ""
+    }
 
     companion object {
 

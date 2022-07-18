@@ -115,6 +115,7 @@ class MyApplication : Application() {
 
         val mcdLatLon = DataStorage("MCD_LATLON")
         val mcdNoList = DataStorage("MCD_NO_LIST")
+
         val mpdLatLon = DataStorage("MPD_LATLON")
         val mpdNoList = DataStorage("MPD_NO_LIST")
 

@@ -42,7 +42,9 @@ internal object UtilityDownloadMcd {
 
     fun getMcd(context: Context): WatchData {
         val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/".getHtml()
-        if (html != "" ) MyApplication.severeDashboardMcd.valueSet(context, html)
+        if (html != "" ) {
+            MyApplication.severeDashboardMcd.valueSet(context, html)
+        }
         val numberList = getListOfNumbers(context)
         val htmlList = mutableListOf<String>()
         var latLonString = ""
