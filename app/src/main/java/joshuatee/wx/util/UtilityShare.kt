@@ -25,12 +25,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.drawable.AnimationDrawable
 import androidx.core.app.ShareCompat.IntentBuilder
 import java.io.File
 import java.io.FileOutputStream
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.ui.UtilityUI
 
 object UtilityShare {
 
@@ -112,8 +110,8 @@ object UtilityShare {
         }
     }
 
-    internal var animDrawablePublic: AnimationDrawable? = null
-    internal var subjectPublic: String? = null
+//    internal var animDrawablePublic: AnimationDrawable? = null
+//    internal var subjectPublic: String? = null
 
 //    fun animGif(context: Context, subject: String, animDrawable: AnimationDrawable) {
 //        UtilityUI.makeToastLegacy(context, "Creating animated gif")

@@ -90,7 +90,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
     companion object {
 
-        val polygonList = listOf(
+        private val polygonList = listOf(
                 PolygonType.WATCH,
                 PolygonType.WATCH_TORNADO,
                 PolygonType.MCD,

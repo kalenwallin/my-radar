@@ -142,23 +142,23 @@ object UtilityImg {
         return bitmap
     }
 
-    fun drawableToBitmap(drawable: Drawable): Bitmap {
-        val width = drawable.intrinsicWidth
-        val height = drawable.intrinsicHeight
-        val bitmap: Bitmap
-        if (width > 0 && height > 0) {
-            bitmap = Bitmap.createBitmap(width, height, Config.ARGB_8888)
-            val canvas = Canvas(bitmap)
-            drawable.setBounds(0, 0, canvas.width, canvas.height)
-            drawable.draw(canvas)
-        } else {
-            bitmap = Bitmap.createBitmap(10, 10, Config.ARGB_8888)
-            val canvas = Canvas(bitmap)
-            drawable.setBounds(0, 0, canvas.width, canvas.height)
-            drawable.draw(canvas)
-        }
-        return bitmap
-    }
+//    fun drawableToBitmap(drawable: Drawable): Bitmap {
+//        val width = drawable.intrinsicWidth
+//        val height = drawable.intrinsicHeight
+//        val bitmap: Bitmap
+//        if (width > 0 && height > 0) {
+//            bitmap = Bitmap.createBitmap(width, height, Config.ARGB_8888)
+//            val canvas = Canvas(bitmap)
+//            drawable.setBounds(0, 0, canvas.width, canvas.height)
+//            drawable.draw(canvas)
+//        } else {
+//            bitmap = Bitmap.createBitmap(10, 10, Config.ARGB_8888)
+//            val canvas = Canvas(bitmap)
+//            drawable.setBounds(0, 0, canvas.width, canvas.height)
+//            drawable.draw(canvas)
+//        }
+//        return bitmap
+//    }
 
     fun eraseBackground(src: Bitmap, color: Int): Bitmap {
         val width = src.width
