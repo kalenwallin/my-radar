@@ -40,7 +40,7 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
         objectLinearLayout.linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
         objectLinearLayout.linearLayout.isBaselineAligned = false
         objectCard.addView(objectLinearLayout)
-        (0 until numberOfColumns).forEach {_ ->
+        repeat(numberOfColumns) {
             val linearLayout = LinearLayout(context)
             linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
             objectLinearLayout.linearLayout.addView(linearLayout)
