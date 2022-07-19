@@ -67,9 +67,15 @@ class ObjectCard {
         get() = card.visibility
         set(newValue) { card.visibility = newValue }
 
-    fun addView(view: View) { card.addView(view) }
+    fun addView(view: View) {
+        card.addView(view)
+    }
 
-    fun addView(objectLinearLayout: ObjectLinearLayout) { card.addView(objectLinearLayout.linearLayout) }
+    fun addView(objectLinearLayout: ObjectLinearLayout) {
+        card.addView(objectLinearLayout.linearLayout)
+    }
 
-    fun setOnClickListener(fn: View.OnClickListener) { card.setOnClickListener(fn) }
+    fun setOnClickListener(fn: View.OnClickListener) {
+        card.setOnClickListener(fn)
+    }
 }
