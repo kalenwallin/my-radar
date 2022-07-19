@@ -107,4 +107,6 @@ class ObjectTextView(val context: Context) {
     fun setPadding(left: Int, top: Int, right: Int, bottom: Int): Unit = tv.setPadding(left, top, right, bottom)
 
     fun setPadding(padding: Int): Unit = tv.setPadding(padding)
+
+    fun get() = tv
 }
