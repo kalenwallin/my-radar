@@ -34,7 +34,7 @@
 // [REF] WXGLRender should show elements based on pref not buffer size (ca/mx statelines ex.)
 // [REF] unecessary try in locfrag
 // [REF] ObjectCard make card protected or private
-
+// [REF] ObjectRecyclerViewGeneric and others getter/setter for adapter
 ```
 [[_TOC_]]
 
