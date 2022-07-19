@@ -38,7 +38,11 @@
 ```
 [[_TOC_]]
 
-## 55622 2022_07_18
+## 55623 2022_07_19
+* [REF] misc refactor - UI
+
+## 55622 2022_07_19
+* [REF] misc refactor
 
 ## 55621 2022_07_18
 * [REF] remove ./app/src/main/java/joshuatee/wx/util/AnimatedGifEncoderExternal.java
