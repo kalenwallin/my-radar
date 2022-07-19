@@ -39,9 +39,9 @@ class ObjectAlertDetail(val context: Context, linearLayout: LinearLayout) {
 
     init {
         repeat(6) { _ ->
-            val objectTextView = ObjectTextView(context)
-            objectTextViews.add(objectTextView)
-            linearLayout.addView(objectTextView.tv)
+//            val objectTextView = ObjectTextView(context)
+            objectTextViews.add(ObjectTextView(context))
+            linearLayout.addView(objectTextViews.last().tv)
         }
         objectTextViews[0].setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
         objectTextViews[1].setPadding(UIPreferences.padding, 0, UIPreferences.padding, UIPreferences.padding)
