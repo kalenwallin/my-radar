@@ -42,8 +42,6 @@ class ObjectCardBlackHeaderText(context: Context, val linearLayout: LinearLayout
         setTextHeader()
     }
 
-    val card get() = objectCard.card
-
     fun setListener(fn: View.OnClickListener) = objectCard.card.setOnClickListener(fn)
 
     private fun setTextHeader() {

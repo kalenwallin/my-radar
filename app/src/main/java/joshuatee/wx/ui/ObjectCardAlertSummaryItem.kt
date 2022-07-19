@@ -56,7 +56,11 @@ class ObjectCardAlertSummaryItem(context: Context) {
 
     val card get() = objectCard.card
 
-    fun setId(id: Int) { objectCard.card.id = id }
+    fun get() = objectCard.get()
+
+    fun setId(id: Int) {
+        objectCard.card.id = id
+    }
 
     fun setListener(fn: View.OnClickListener) = objectCard.card.setOnClickListener(fn)
 
