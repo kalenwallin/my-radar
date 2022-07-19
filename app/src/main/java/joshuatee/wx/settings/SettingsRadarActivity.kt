@@ -59,7 +59,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Warnings (TST/TOR/FFW)",
                         "COD_WARNINGS_DEFAULT",
                         R.string.cod_warnings_default_label
-                ).card
+                ).get()
         )
         RadarPreferences.radarWarningPolygons.forEach {
             linearLayout.addView(
@@ -68,7 +68,7 @@ class SettingsRadarActivity : BaseActivity() {
                             it.name,
                             it.prefTokenEnabled,
                             R.string.cod_warnings_default_label
-                    ).card
+                    ).get()
             )
         }
         linearLayout.addView(
@@ -77,7 +77,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "SPC MCD/Watches",
                         "RADAR_SHOW_WATCH",
                         R.string.radar_show_watch_default_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -85,7 +85,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "WPC MPDs",
                         "RADAR_SHOW_MPD",
                         R.string.radar_show_mpd_default_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -93,7 +93,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Location marker",
                         "COD_LOCDOT_DEFAULT",
                         R.string.cod_locdot_default_label
-                ).card
+                ).get()
         )
         val gpsSw = ObjectSettingsCheckBox(
                 this,
@@ -101,7 +101,7 @@ class SettingsRadarActivity : BaseActivity() {
                 "LOCDOT_FOLLOWS_GPS",
                 R.string.locdot_follows_gps_label
         )
-        linearLayout.addView(gpsSw.card)
+        linearLayout.addView(gpsSw.get())
         gpsSw.setOnCheckedChangeListener { compoundButton, _ ->
             RadarPreferences.locationDotFollowsGps = compoundButton.isChecked
             if (RadarPreferences.locationDotFollowsGps != Utility.readPref(
@@ -125,7 +125,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Black background",
                         "NWS_RADAR_BG_BLACK",
                         R.string.nws_black_bg_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -133,7 +133,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Canadian and Mexican borders",
                         "RADAR_CAMX_BORDERS",
                         R.string.camx_borders_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -141,7 +141,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Center radar on location",
                         "RADAR_CENTER_ON_LOCATION",
                         R.string.radar_center_on_location_default_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -149,7 +149,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Cities",
                         "COD_CITIES_DEFAULT",
                         R.string.cod_cities_default_label
-                ).card
+                ).get()
         )
 
         linearLayout.addView(
@@ -158,7 +158,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Convective Outlook Day One",
                         "RADAR_SHOW_SWO",
                         R.string.show_swo_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -166,7 +166,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Counties",
                         "RADAR_SHOW_COUNTY",
                         R.string.show_county_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -174,7 +174,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Counties use high resolution data",
                         "RADAR_COUNTY_HIRES",
                         R.string.county_hires_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -182,7 +182,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "County labels",
                         "RADAR_COUNTY_LABELS",
                         R.string.show_county_labels_label
-                ).card
+                ).get()
         )
 
         linearLayout.addView(
@@ -191,7 +191,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Hail index",
                         "RADAR_SHOW_HI",
                         R.string.show_hi_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -199,7 +199,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Highways",
                         "COD_HW_DEFAULT",
                         R.string.cod_hw_default_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -207,7 +207,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Launch app directly to radar",
                         "LAUNCH_TO_RADAR",
                         R.string.launch_to_radar_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -215,7 +215,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Lakes and rivers",
                         "COD_LAKES_DEFAULT",
                         R.string.cod_lakes_default_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -223,7 +223,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Multi-pane: share lat/lon/zoom",
                         "DUALPANE_SHARE_POSN",
                         R.string.dualpaneshareposn_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -231,7 +231,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Multipurpose radar icons",
                         "WXOGL_ICONS_LEVEL2",
                         R.string.radar_icons_level2_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -239,7 +239,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Observations",
                         "WXOGL_OBS",
                         R.string.obs_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -247,7 +247,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Remember location / product",
                         "WXOGL_REMEMBER_LOCATION",
                         R.string.rememberloc_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -255,7 +255,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Screen stays on and auto refresh radar",
                         "RADAR_AUTOREFRESH",
                         R.string.autorefresh_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -263,7 +263,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Secondary roads",
                         "RADAR_HW_ENH_EXT",
                         R.string.hw_enh_ext_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -271,7 +271,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Spotters",
                         "WXOGL_SPOTTERS",
                         R.string.spotters_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -279,7 +279,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Spotter labels",
                         "WXOGL_SPOTTERS_LABEL",
                         R.string.spotters_label_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -287,7 +287,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "States use high resolution data",
                         "RADAR_STATE_HIRES",
                         R.string.state_hires_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -295,7 +295,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Storm tracks",
                         "RADAR_SHOW_STI",
                         R.string.show_sti_label
-                ).card
+                ).get()
         )
 
         linearLayout.addView(
@@ -304,7 +304,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Tornado Vortex Signature",
                         "RADAR_SHOW_TVS",
                         R.string.show_tvs_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -312,7 +312,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Use JNI for radar (beta)",
                         "RADAR_USE_JNI",
                         R.string.radar_use_jni_label
-                ).card
+                ).get()
         )
 
         linearLayout.addView(
@@ -321,7 +321,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "Wind barbs",
                         "WXOGL_OBS_WINDBARBS",
                         R.string.obs_windbarbs_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -329,7 +329,7 @@ class SettingsRadarActivity : BaseActivity() {
                         "WPC Fronts and pressure highs and lows",
                         "RADAR_SHOW_WPC_FRONTS",
                         R.string.radar_show_wpc_fronts_label
-                ).card
+                ).get()
         )
         //
         // start of slides

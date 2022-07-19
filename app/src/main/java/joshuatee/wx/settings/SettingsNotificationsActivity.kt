@@ -70,7 +70,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "US Tornado",
                         "ALERT_TORNADO_NOTIFICATION",
                         R.string.b_tornado
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -78,7 +78,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "SPC MCD",
                         "ALERT_SPCMCD_NOTIFICATION",
                         R.string.b_mcd
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -86,7 +86,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "SPC Watch",
                         "ALERT_SPCWAT_NOTIFICATION",
                         R.string.b_wat
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -94,7 +94,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "SPC SWO",
                         "ALERT_SPCSWO_NOTIFICATION",
                         R.string.b_swo
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -102,7 +102,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "SPC SWO include slight",
                         "ALERT_SPCSWO_SLIGHT_NOTIFICATION",
                         R.string.b_swo2
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -110,7 +110,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "WPC MPD",
                         "ALERT_WPCMPD_NOTIFICATION",
                         R.string.b_mpd
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -118,7 +118,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "NHC Advisories EPAC",
                         "ALERT_NHC_EPAC_NOTIFICATION",
                         R.string.b_nhc_epac
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -126,7 +126,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "NHC Advisories ATL",
                         "ALERT_NHC_ATL_NOTIFICATION",
                         R.string.b_nhc_atl
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -134,7 +134,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "US Tornado Sound",
                         "ALERT_NOTIFICATION_SOUND_TORNADO",
                         R.string.alert_sound_tornado_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -142,7 +142,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "SPC MCD Sound",
                         "ALERT_NOTIFICATION_SOUND_SPCMCD",
                         R.string.alert_sound_spcmcd_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -150,7 +150,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "SPC Watch Sound",
                         "ALERT_NOTIFICATION_SOUND_SPCWAT",
                         R.string.alert_sound_spcwat_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -158,7 +158,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "SPC SWO Sound",
                         "ALERT_NOTIFICATION_SOUND_SPCSWO",
                         R.string.alert_sound_spcswo_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -166,7 +166,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "WPC MPD Sound",
                         "ALERT_NOTIFICATION_SOUND_WPCMPD",
                         R.string.alert_sound_wpcmpd_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -174,7 +174,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "NHC Advisories EPAC Sound",
                         "ALERT_NOTIFICATION_SOUND_NHC_EPAC",
                         R.string.alert_sound_nhc_epac_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -182,7 +182,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "NHC Advisories ATL Sound",
                         "ALERT_NOTIFICATION_SOUND_NHC_ATL",
                         R.string.alert_sound_nhc_atl_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -190,7 +190,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "Text products Sound",
                         "ALERT_NOTIFICATION_SOUND_TEXT_PROD",
                         R.string.alert_sound_text_prod_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -198,7 +198,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "Play sound repeatedly",
                         "NOTIF_SOUND_REPEAT",
                         R.string.tv_notif_sound_repeat_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -206,7 +206,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "Notif text to speech",
                         "NOTIF_TTS",
                         R.string.tv_notif_tts_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -214,7 +214,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "Blackout alert sounds",
                         "ALERT_BLACKOUT",
                         R.string.alert_blackout_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -222,7 +222,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "Alert only once",
                         "ALERT_ONLYONCE",
                         R.string.alert_onlyonce_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -230,7 +230,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "Auto cancel notifs",
                         "ALERT_AUTOCANCEL",
                         R.string.alert_autocancel_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -238,7 +238,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         "Tor warn override blackout",
                         "ALERT_BLACKOUT_TORNADO",
                         R.string.alert_blackout_tornado_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsSeekBar(

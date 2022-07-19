@@ -138,7 +138,7 @@ class LocationFragment : Fragment() {
                 wxglRenders.add(WXGLRender(activityReference, 4))
                 oglrIdx = oglrCount
                 oglrCount += 1
-                cardViews.add(ObjectCard(activityReference).card)
+                cardViews.add(ObjectCard(activityReference).get())
                 wxglSurfaceViews.add(WXGLSurfaceView(activityReference, widthDivider, numPanes, 1))
                 wxglRenders[index].rid = ""
                 oldRadarSites[index] = ""
@@ -161,13 +161,13 @@ class LocationFragment : Fragment() {
                 hsTextTmp.setOnClickListener { hsTextTmp.toggleText() }
             } else if (token.contains("IMG-")) {
                 val hsImageTmp = ObjectCardHSImage(activityReference, token.replace("IMG-", ""))
-                linearLayout.addView(hsImageTmp.card)
+                linearLayout.addView(hsImageTmp.get())
                 homeScreenImageCards.add(hsImageTmp)
                 setImageOnClick()
             } else if (token.contains("NXRD-")) {
                 wxglRenders.add(WXGLRender(activityReference, 4))
                 oglrCount += 1
-                cardViews.add(ObjectCard(activityReference).card)
+                cardViews.add(ObjectCard(activityReference).get())
                 wxglSurfaceViews.add(WXGLSurfaceView(activityReference, widthDivider, numPanes, 1))
                 wxglSurfaceViews[index].index = index
                 wxglRenders[index].rid = token.replace("NXRD-", "")
@@ -192,7 +192,7 @@ class LocationFragment : Fragment() {
                     homeScreenWebCards.add(ObjectCard(activityReference))
                     homeScreenWebViews.add(wv)
                     homeScreenWebCards.last().addView(homeScreenWebViews.last())
-                    linearLayout.addView(homeScreenWebCards.last().card)
+                    linearLayout.addView(homeScreenWebCards.last().get())
                 }
             }
         } // end of loop over HM tokens

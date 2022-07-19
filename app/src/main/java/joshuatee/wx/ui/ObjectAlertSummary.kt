@@ -52,7 +52,7 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
 
     init {
         linearLayout.addView(cardText.card)
-        linearLayout.addView(objectCardImageView.card)
+        linearLayout.addView(objectCardImageView.get())
     }
 
     fun updateImage(bitmap: Bitmap) {
@@ -66,7 +66,7 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
         linearLayout.addView(cardText.card)
         objectCardImageView = ObjectCardImage(context, bitmap)
         objectCardImageView.setOnClickListener { ObjectIntent.showImage(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
-        linearLayout.addView(objectCardImageView.card)
+        linearLayout.addView(objectCardImageView.get())
         totalAlertsCnt = 0
         val mapEvent = mutableMapOf<String, Int>()
         val mapState = mutableMapOf<String, Int>()

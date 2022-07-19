@@ -52,12 +52,14 @@ class ObjectCardNhcStormReportItem(context: Context, linearLayout: LinearLayout,
         textViewPressure.text = "Min pressure: " + stormData.pressure
         textViewWindSpeed.text = "Max sustained: " + stormData.intensity
         textViewBottom.text = stormData.status + " " + stormData.binNumber + " " + stormData.id.uppercase(Locale.US)
-        linearLayout.addView(objectCard.card)
+        linearLayout.addView(objectCard.get())
     }
 
-    val card get() = objectCard.card
+//    val card get() = objectCard.card
+
+    fun get() = objectCard.get()
 
     fun setListener(fn: View.OnClickListener) {
-        objectCard.card.setOnClickListener(fn)
+        objectCard.setOnClickListener(fn)
     }
 }

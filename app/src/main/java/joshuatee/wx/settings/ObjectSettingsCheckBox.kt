@@ -137,7 +137,7 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
         checkBox.isChecked = value
     }
 
-    val card get() = objectCard.card
+    fun get() = objectCard.get()
 
     internal fun setOnCheckedChangeListener(listener: CompoundButton.OnCheckedChangeListener) {
         checkBox.setOnCheckedChangeListener(listener)

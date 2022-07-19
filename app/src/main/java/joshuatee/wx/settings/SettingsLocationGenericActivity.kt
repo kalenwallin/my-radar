@@ -222,7 +222,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 alertSpcfwSw,
                 alertWpcmpdSw
         ).forEach{
-            linearLayout.addView(it.card)
+            linearLayout.addView(it.get())
         }
         hideNonUSNotifications()
     }
@@ -263,7 +263,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 alertSpcfwSw,
                 alertWpcmpdSw
         ).forEach{
-            it.card.visibility = View.VISIBLE
+            it.get().visibility = View.VISIBLE
         }
         // FIXME fold into forEach above
         alertSw.isChecked(alertNotificationCurrent == "true")
@@ -501,7 +501,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 alertSpcfwSw,
                 alertWpcmpdSw
         ).forEach{
-            it.card.visibility = visibility
+            it.get().visibility = visibility
         }
     }
 

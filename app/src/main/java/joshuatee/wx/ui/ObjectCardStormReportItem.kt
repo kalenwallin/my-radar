@@ -44,11 +44,15 @@ class ObjectCardStormReportItem(context: Context) {
         objectCard.addView(linearLayoutVertical)
     }
 
-    val card get() = objectCard.card
+//    val card get() = objectCard.card
 
-    fun setId(id: Int) { objectCard.card.id = id }
+    fun get() = objectCard.get()
 
-    fun setListener(fn: View.OnClickListener) = objectCard.card.setOnClickListener(fn)
+    fun setId(id: Int) {
+        objectCard.setId(id)
+    }
+
+    fun setListener(fn: View.OnClickListener) = objectCard.setOnClickListener(fn)
 
     fun setTextFields(stormReport: StormReport) {
         textViewTop.text = stormReport.state + ", " + stormReport.city + " " + stormReport.time

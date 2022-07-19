@@ -56,7 +56,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "Do not show 7day in CC widget",
                         "WIDGET_CC_DONOTSHOW_7_DAY",
                         R.string.cc_widget_show_sevenday
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -64,7 +64,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "Download AFD",
                         WidgetFile.AFD.prefString,
                         R.string.loc1_txt_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -72,7 +72,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "Download HWO",
                         WidgetFile.HWO.prefString,
                         R.string.loc1_txt_hwo_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -80,7 +80,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "Download mosaics",
                         WidgetFile.VIS.prefString,
                         R.string.loc1_mosaics_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -88,7 +88,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "Download nexrad radar",
                         WidgetFile.NEXRAD_RADAR.prefString,
                         R.string.loc1_radar_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -96,9 +96,8 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "Download radar mosaic",
                         WidgetFile.MOSAIC_RADAR.prefString,
                         R.string.loc1_mosaics_rad_label
-                ).card
+                ).get()
         )
-
         linearLayout.addView(
                 ObjectSettingsSpinner(
                         this,

@@ -53,7 +53,7 @@ open class ObjectCardImage {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
         objectCard.addView(img)
-        linearLayout.addView(card)
+        linearLayout.addView(get())
     }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, bitmap: Bitmap) {
@@ -63,7 +63,7 @@ open class ObjectCardImage {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         objectCard.addView(img)
-        linearLayout.addView(card)
+        linearLayout.addView(get())
         setOnClickListener { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -74,7 +74,7 @@ open class ObjectCardImage {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         objectCard.addView(img)
-        linearLayout.addView(card)
+        linearLayout.addView(get())
         setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
@@ -88,7 +88,7 @@ open class ObjectCardImage {
         this.context = context
         img = TouchImageView2(context)
         objectCard = ObjectCard(context)
-        linearLayout.addView(card)
+        linearLayout.addView(get())
     }
 
     open fun setImage(bitmap: Bitmap, numberAcross: Int = 1) {
@@ -108,7 +108,9 @@ open class ObjectCardImage {
 
     fun resetZoom() = img.resetZoom()
 
-    val card get() = objectCard.card
+    protected val card get() = objectCard.card
+
+    fun get() = objectCard.card
 
     var visibility
         get() = objectCard.visibility

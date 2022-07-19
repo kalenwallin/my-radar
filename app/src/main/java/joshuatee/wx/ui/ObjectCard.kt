@@ -79,5 +79,9 @@ class ObjectCard {
         card.setOnClickListener(fn)
     }
 
+    fun setId(id: Int) {
+        card.id = id
+    }
+
     fun get() = card
 }

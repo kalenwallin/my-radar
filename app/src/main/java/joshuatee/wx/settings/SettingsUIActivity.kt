@@ -98,7 +98,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Check for SPC MCD/Watches",
                         "CHECKSPC",
                         R.string.checkspc_switch_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -106,7 +106,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Check for WPC MPDs",
                         "CHECKWPC",
                         R.string.checkwpc_switch_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -114,7 +114,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Check for TOR,TST,FFW",
                         "CHECKTOR",
                         R.string.checktor_switch_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -122,7 +122,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Dual-pane radar from main screen",
                         "DUALPANE_RADAR_ICON",
                         R.string.dualpane_radar_icon_tv
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -130,7 +130,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Fahrenheit in current conditions",
                         "UNITS_F",
                         R.string.units_f_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -138,7 +138,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Fullscreen mode",
                         "FULLSCREEN_MODE",
                         R.string.fullscreen_mode_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -146,7 +146,7 @@ class SettingsUIActivity : BaseActivity() {
                         "GOES GLM for lightning (requires restart)",
                         "LIGHTNING_USE_GOES",
                         R.string.use_goes_for_lightning
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -154,7 +154,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Hide top toolbar (restarts app)",
                         "HIDE_TOP_TOOLBAR",
                         R.string.hide_top_toolbar_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -162,7 +162,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Icons evenly spaced",
                         "UI_ICONS_EVENLY_SPACED",
                         R.string.icons_spacing_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -170,7 +170,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Lock toolbars",
                         "LOCK_TOOLBARS",
                         R.string.lock_toolbars_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -178,7 +178,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Main screen radar button (requires restart)",
                         "UI_MAIN_SCREEN_RADAR_FAB",
                         R.string.mainscreen_radar_button
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -186,7 +186,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Media control notification",
                         "MEDIA_CONTROL_NOTIF",
                         R.string.media_control_notif_tv
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -194,7 +194,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Millibars in current conditions",
                         "UNITS_M",
                         R.string.units_m_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -202,7 +202,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Models: use FAB",
                         "FAB_IN_MODELS",
                         R.string.fab_in_models_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -210,7 +210,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Navigation drawer on main screen",
                         "NAV_DRAWER_MAIN_SCREEN",
                         R.string.nav_drawer_main_screen_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -218,7 +218,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Navigation drawer on main screen is on right side",
                         "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
                         R.string.nav_drawer_main_screen_on_right_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -226,7 +226,7 @@ class SettingsUIActivity : BaseActivity() {
                         "NWS Text: remove line breaks",
                         "NWS_TEXT_REMOVELINEBREAKS",
                         R.string.nws_text_removelinebreak_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -234,7 +234,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Prevent accidental exit",
                         "PREF_PREVENT_ACCIDENTAL_EXIT",
                         R.string.prevent_accidental_exit_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -242,23 +242,15 @@ class SettingsUIActivity : BaseActivity() {
                         "Simple mode (restarts app)",
                         "SIMPLE_MODE",
                         R.string.simple_mode_label
-                ).card
+                ).get()
         )
-//        linearLayout.addView(
-//                ObjectSettingsCheckBox(
-//                        this,
-//                        "Reduce size of tile images",
-//                        "TILE_IMAGE_DOWNSIZE",
-//                        R.string.tile_img_resize_label
-//                ).card
-//        )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Radar: immersive mode",
                         "RADAR_IMMERSIVE_MODE",
                         R.string.radar_immersive_mode_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -266,7 +258,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Radar: transparent status bar",
                         "RADAR_STATUSBAR_TRANSPARENT",
                         R.string.radar_statusbar_transparent_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -274,7 +266,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Radar: transparent toolbars",
                         "RADAR_TOOLBAR_TRANSPARENT",
                         R.string.radar_toolbar_transparent_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -282,7 +274,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Record screen for sharing",
                         "RECORD_SCREEN_SHARE",
                         R.string.record_screen_share_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -290,7 +282,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Translate abbreviations",
                         "TRANSLATE_TEXT",
                         R.string.translate_text_label
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -298,7 +290,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Use AWC Radar Mosaic",
                         "USE_AWC_MOSAIC",
                         R.string.use_awc_mosaic,
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -306,7 +298,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Use new NWS API for 7 day",
                         "USE_NWS_API_SEVEN_DAY",
                         R.string.use_nws_api
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -314,7 +306,7 @@ class SettingsUIActivity : BaseActivity() {
                         "Use new NWS API for Hourly",
                         "USE_NWS_API_HOURLY",
                         R.string.use_nws_api_hourly
-                ).card
+                ).get()
         )
 //        linearLayout.addView(
 //                ObjectSettingsCheckBox(
@@ -330,7 +322,7 @@ class SettingsUIActivity : BaseActivity() {
                         "WFO: remember location",
                         "WFO_REMEMBER_LOCATION",
                         R.string.wfo_remember
-                ).card
+                ).get()
         )
         linearLayout.addView(
                 ObjectSettingsCheckBox(
@@ -338,24 +330,8 @@ class SettingsUIActivity : BaseActivity() {
                         "Widgets: prevent opening app on tap",
                         "UI_WIDGET_PREVENT_TAP",
                         R.string.widget_prevent_tap
-                ).card
+                ).get()
         )
-//        linearLayout.addView(
-//                ObjectSettingsCheckBox(
-//                        this,
-//                        "Use the AWC Radar mosaic images instead of the main NWS images.",
-//                        "USE_AWC_RADAR_MOSAIC",
-//                        R.string.ui_awc_radar_mosaic
-//                ).card
-//        )
-
-
-
-
-
-
-
-
         //
         // sliders
         //
