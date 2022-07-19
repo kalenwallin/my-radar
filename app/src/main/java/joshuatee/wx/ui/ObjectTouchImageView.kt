@@ -32,7 +32,7 @@ import joshuatee.wx.util.UtilityImg
 
 class ObjectTouchImageView {
 
-    var img: TouchImageView2
+    private var img: TouchImageView2
     private val context: Context
     private var imageLoaded = false
     var firstRun = false
@@ -72,6 +72,10 @@ class ObjectTouchImageView {
     ) : this(activity, context, resourceId, drw, prefTokenIdx) {
         setOnClickListener { UtilityToolbar.showHide(toolbar) }
     }
+
+    var visibility
+        get() = img.visibility
+        set(value) { img.visibility = value }
 
     fun setBitmap(bitmap: Bitmap) {
         img.setImageBitmap(bitmap)
@@ -136,4 +140,6 @@ class ObjectTouchImageView {
             }
         }
     }
+
+    fun get() = img
 }
