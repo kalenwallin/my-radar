@@ -81,15 +81,25 @@ class ObjectTouchImageView {
         }
     }
 
-    fun setOnClickListener(listener: View.OnClickListener): Unit = img.setOnClickListener(listener)
+    fun setOnClickListener(listener: View.OnClickListener) {
+        img.setOnClickListener(listener)
+    }
 
-    fun setImageDrawable(animDrawable: AnimationDrawable): Unit = img.setImageDrawable(animDrawable)
+    fun setImageDrawable(animDrawable: AnimationDrawable) {
+        img.setImageDrawable(animDrawable)
+    }
 
-    fun resetZoom(): Unit = img.resetZoom()
+    fun resetZoom() {
+        img.resetZoom()
+    }
 
-    fun setMaxZoom(zoom: Float) { img.maxZoom = zoom }
+    fun setMaxZoom(zoom: Float) {
+        img.maxZoom = zoom
+    }
 
-    fun setZoom(zoom: Float): Unit = img.setZoom(zoom)
+    fun setZoom(zoom: Float) {
+        img.setZoom(zoom)
+    }
 
     fun setListener(context: Context, drw: ObjectNavDrawer, fn: () -> Unit) {
         img.setOnTouchListener(object : OnSwipeTouchListener(context) {
