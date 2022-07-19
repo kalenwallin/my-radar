@@ -35,6 +35,7 @@
 // [REF] unecessary try in locfrag
 // [REF] ObjectCard make card protected or private
 // [REF] ObjectRecyclerViewGeneric and others getter/setter for adapter
+// [REF] ObjectTextView make tv private
 ```
 [[_TOC_]]
 
