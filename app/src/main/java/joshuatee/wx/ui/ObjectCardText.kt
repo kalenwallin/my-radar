@@ -191,17 +191,25 @@ class ObjectCardText(context: Context) {
         get() = tv.text.toString()
         set(newValue) { tv.text = newValue }
 
-    fun center() { tv.gravity = Gravity.CENTER }
+    fun center() {
+        tv.gravity = Gravity.CENTER
+    }
 
-    fun setTextColor(color: Int) = tv.setTextColor(color)
+    fun setTextColor(color: Int) {
+        tv.setTextColor(color)
+    }
 
-    fun setTextSize(type: Int, size: Float) = tv.setTextSize(type, size)
+    fun setTextSize(type: Int, size: Float) {
+        tv.setTextSize(type, size)
+    }
 
-    fun typefaceMono() { tv.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL) }
+    fun typefaceMono() {
+        tv.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
+    }
 
-    fun typefaceDefault() { tv.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL) }
-
-//    val card get() = objectCard.card
+    fun typefaceDefault() {
+        tv.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+    }
 
     fun get() = objectCard.card
 
@@ -209,7 +217,9 @@ class ObjectCardText(context: Context) {
         get() = objectCard.visibility
         set(newValue) { objectCard.visibility = newValue }
 
-    fun setOnClickListener(fn: View.OnClickListener) = tv.setOnClickListener(fn)
+    fun setOnClickListener(fn: View.OnClickListener) {
+        tv.setOnClickListener(fn)
+    }
 
     fun refreshTextSize(size: TextSize) = when (size) {
             TextSize.SMALL -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
