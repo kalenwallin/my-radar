@@ -69,8 +69,8 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        for (i in UtilitySpcFireOutlook.urls.indices) {
-            FutureVoid(this, { bitmaps[i] = UtilitySpcFireOutlook.urls[i].getImage() }) { updateImage(i) }
+        UtilitySpcFireOutlook.urls.indices.forEach {
+            FutureVoid(this, { bitmaps[it] = UtilitySpcFireOutlook.urls[it].getImage() }) { updateImage(it) }
         }
     }
 
