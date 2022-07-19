@@ -52,12 +52,12 @@ internal class ObjectSettingsSeekBar(
 
     init {
         objectTextView.setPadding(UIPreferences.padding)
-        objectTextView.tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
+        objectTextView.get().layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
         objectTextView.gravity = Gravity.TOP
-        objectTextView.tv.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
+        objectTextView.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
         objectLinearLayout.matchParent()
-        objectLinearLayout.addView(objectTextView.tv)
+        objectLinearLayout.addView(objectTextView.get())
         seekBar.max = highValue - lowValue
         seekBar.progress = convert(initValue)
         val padding = 30
@@ -70,7 +70,7 @@ internal class ObjectSettingsSeekBar(
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
                 if (pref == "TEXTVIEW_FONT_SIZE") {
-                    objectTextView.tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(convertForSave(seekBar.progress), context))
+                    objectTextView.get().setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(convertForSave(seekBar.progress), context))
                 }
                 updateLabel()
             }

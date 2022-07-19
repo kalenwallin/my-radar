@@ -42,7 +42,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
         val verticalContainer = ObjectLinearLayout(context, LinearLayout.VERTICAL)
         topLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         bottomLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
-        verticalContainer.addViews(listOf(topLineText.tv, bottomLineText.tv))
+        verticalContainer.addViews(listOf(topLineText.get(), bottomLineText.get()))
         if (!UIPreferences.locfragDontShowIcons) {
             horizontalContainer.addView(objectImageView)
         }

@@ -41,13 +41,13 @@ class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefI
     init {
         val objectTextView = ObjectTextView(context)
         objectTextView.setPadding(UIPreferences.paddingSettings)
-        objectTextView.tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
+        objectTextView.get().layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
         objectTextView.text = label
         objectTextView.gravity = Gravity.CENTER_VERTICAL
-        objectTextView.tv.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
+        objectTextView.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, Gravity.CENTER_VERTICAL)
         objectLinearLayout.matchParent()
-        objectLinearLayout.addView(objectTextView.tv)
+        objectLinearLayout.addView(objectTextView.get())
         val spinner = Spinner(context)
         if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB) {
             setupSpinner(spinner, false)

@@ -44,7 +44,7 @@ class ObjectCardAlertSummaryItem(context: Context) {
 
     init {
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
-        objectLinearLayout.addViews(listOf(textViewTop.tv, textViewTitle.tv, textViewStart.tv, textViewEnd.tv, textViewBottom.tv))
+        objectLinearLayout.addViews(listOf(textViewTop.get(), textViewTitle.get(), textViewStart.get(), textViewEnd.get(), textViewBottom.get()))
         val linearLayoutHorizontal = LinearLayout(context)
         val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         linearLayoutHorizontal.layoutParams = layoutParams
@@ -79,7 +79,7 @@ class ObjectCardAlertSummaryItem(context: Context) {
         }
         textViewTop.text = "$office ($location)"
         if (office == "") {
-            textViewTop.tv.visibility = View.GONE
+            textViewTop.visibility = View.GONE
         }
         textViewBottom.text = capAlert.area
         textViewTitle.text = title
@@ -87,7 +87,7 @@ class ObjectCardAlertSummaryItem(context: Context) {
         if (endTime != "") {
             textViewEnd.text = "End: $endTime"
         } else {
-            textViewEnd.tv.visibility = View.GONE
+            textViewEnd.visibility = View.GONE
         }
     }
 }

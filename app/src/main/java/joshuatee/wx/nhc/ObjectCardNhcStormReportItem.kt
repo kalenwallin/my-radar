@@ -43,8 +43,8 @@ class ObjectCardNhcStormReportItem(context: Context, linearLayout: LinearLayout,
 
     init {
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
-        objectLinearLayout.addViews(listOf(textViewTop.tv, textViewTime.tv, textViewMovement.tv))
-        objectLinearLayout.addViews(listOf(textViewPressure.tv, textViewWindSpeed.tv, textViewBottom.tv))
+        objectLinearLayout.addViews(listOf(textViewTop.get(), textViewTime.get(), textViewMovement.get()))
+        objectLinearLayout.addViews(listOf(textViewPressure.get(), textViewWindSpeed.get(), textViewBottom.get()))
         objectCard.addView(objectLinearLayout.linearLayout)
         textViewTop.text = stormData.name + " (" + stormData.classification + ") " + stormData.center
         textViewTime.text = stormData.dateTime.replace("T", " ").replace(":00.000Z", "Z")

@@ -40,12 +40,12 @@ internal class ObjectSettingsColorLabel(val context: Context, label: String, pri
     init {
         refreshColor()
         objectTextView.setPadding(UIPreferences.paddingSettings)
-        objectTextView.tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
+        objectTextView.get().layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
         objectTextView.text = label
-        objectTextView.tv.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
+        objectTextView.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
         objectCard.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
         objectTextView.gravity = Gravity.CENTER_VERTICAL
-        objectCard.addView(objectTextView.tv)
+        objectCard.addView(objectTextView.get())
         val prefInner = pref
         objectCard.setOnClickListener {
             ObjectIntent(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(prefInner, label))

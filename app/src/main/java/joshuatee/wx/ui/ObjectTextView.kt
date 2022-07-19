@@ -32,7 +32,7 @@ import joshuatee.wx.objects.TextSize
 
 class ObjectTextView(val context: Context) {
 
-    var tv = AppCompatTextView(context)
+    private var tv = AppCompatTextView(context)
 
     var text
         get() = tv.text.toString()
@@ -41,6 +41,14 @@ class ObjectTextView(val context: Context) {
     var gravity
         get() = tv.gravity
         set(value) { tv.gravity = value }
+
+    var visibility
+        get() = tv.visibility
+        set(value) { tv.visibility = value }
+
+//    var layoutParams: ViewGroup.LayoutParams
+//        get() = tv.layoutParams
+//        set(value) { tv.layoutParams = value }
 
     init {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
@@ -114,6 +122,14 @@ class ObjectTextView(val context: Context) {
 
     fun setPadding(padding: Int) {
         tv.setPadding(padding)
+    }
+
+    fun setBackgroundColor(color: Int) {
+        tv.setBackgroundColor(color)
+    }
+
+    fun setTextColor(color: Int) {
+        tv.setTextColor(color)
     }
 
     fun get() = tv

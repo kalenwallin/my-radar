@@ -49,7 +49,7 @@ class ObjectCardBlackHeaderText(context: Context, val linearLayout: LinearLayout
         objectTextView.setTextSize(TextSize.LARGE)
         objectTextView.setPadding(20)
         objectTextView.color = UIPreferences.textHighlightColor
-        objectTextView.tv.setBackgroundColor(Color.BLACK)
-        objectTextView.tv.setTextColor(Color.WHITE)
+        objectTextView.setBackgroundColor(Color.BLACK)
+        objectTextView.setTextColor(Color.WHITE)
     }
 }

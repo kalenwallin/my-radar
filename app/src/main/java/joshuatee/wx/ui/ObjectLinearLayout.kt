@@ -48,7 +48,7 @@ class ObjectLinearLayout(val context: Context) {
     }
 
     fun addView(objectTextView: ObjectTextView) {
-        linearLayout.addView(objectTextView.tv)
+        linearLayout.addView(objectTextView.get())
     }
 
     fun addView(objectLinearLayout: ObjectLinearLayout) {

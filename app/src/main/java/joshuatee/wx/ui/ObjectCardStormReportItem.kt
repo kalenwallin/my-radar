@@ -40,7 +40,7 @@ class ObjectCardStormReportItem(context: Context) {
 
     init {
         val linearLayoutVertical = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
-        linearLayoutVertical.addViews(listOf(textViewTop.tv, textViewTitle.tv, textViewBottom.tv))
+        linearLayoutVertical.addViews(listOf(textViewTop.get(), textViewTitle.get(), textViewBottom.get()))
         objectCard.addView(linearLayoutVertical)
     }
 
@@ -64,9 +64,9 @@ class ObjectCardStormReportItem(context: Context) {
         textViewTop.text = stormReport.title.uppercase(Locale.US)
         textViewTop.setTextSize(TextSize.LARGE)
         textViewTop.setPadding(20)
-        textViewTitle.tv.visibility = View.GONE
-        textViewBottom.tv.visibility = View.GONE
-        textViewTop.tv.setBackgroundColor(Color.BLACK)
-        textViewTop.tv.setTextColor(Color.WHITE)
+        textViewTitle.visibility = View.GONE
+        textViewBottom.visibility = View.GONE
+        textViewTop.setBackgroundColor(Color.BLACK)
+        textViewTop.setTextColor(Color.WHITE)
     }
 }
