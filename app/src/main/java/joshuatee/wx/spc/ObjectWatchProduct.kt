@@ -93,9 +93,9 @@ internal class ObjectWatchProduct(val type: PolygonType, productNumber: String) 
 
     private fun getCenterOfPolygon(latLons: List<LatLon>): LatLon {
         val center = LatLon(0.0, 0.0)
-        for (latLon in latLons) {
-            center.lat += latLon.lat
-            center.lon += latLon.lon
+        latLons.forEach {
+            center.lat += it.lat
+            center.lon += it.lon
         }
         val totalPoints = latLons.size
         center.lat = center.lat / totalPoints
