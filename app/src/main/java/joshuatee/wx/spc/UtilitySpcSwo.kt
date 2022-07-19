@@ -32,7 +32,9 @@ internal object UtilitySpcSwo {
     fun getImages(day: String, getAllImages: Boolean): List<Bitmap> {
         val imgUrls = mutableListOf<String>()
         if (day == "4-8" || day == "48" || day == "4") {
-            (4..8).forEach { imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/day" + it.toString() + "prob.gif") }
+            (4..8).forEach {
+                imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/day" + it.toString() + "prob.gif")
+            }
             return imgUrls.map { it.getImage() }
         } else {
             val html = ("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/day" + day + "otlk.html").getHtml()
@@ -62,7 +64,9 @@ internal object UtilitySpcSwo {
     fun getUrls(day: String): List<String> {
         val imgUrls = mutableListOf<String>()
         if (day == "4-8" || day == "48" || day == "4") {
-            (4..8).forEach { imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/day" + it.toString() + "prob.gif") }
+            (4..8).forEach {
+                imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/day" + it.toString() + "prob.gif")
+            }
             return imgUrls
         } else {
             val html = ("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/day" + day + "otlk.html").getHtml()

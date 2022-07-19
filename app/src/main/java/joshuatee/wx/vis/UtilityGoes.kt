@@ -39,8 +39,7 @@ object UtilityGoes {
     }
 
     fun getImageGoesFloater(url: String, product: String): Bitmap {
-        var urlFinal = url
-        urlFinal = urlFinal.replace("GEOCOLOR", product)
+        val urlFinal = url.replace("GEOCOLOR", product)
         return urlFinal.getImage()
     }
 
