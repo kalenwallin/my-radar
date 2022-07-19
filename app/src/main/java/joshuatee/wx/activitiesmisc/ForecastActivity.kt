@@ -85,7 +85,7 @@ class ForecastActivity : BaseActivity() {
         title = "Forecast for"
         toolbar.subtitle = latLon.latString + "," + latLon.lonString
         objectCardCurrentConditions = ObjectCardCurrentConditions(this, 2)
-        linearLayout.addView(objectCardCurrentConditions.card)
+        linearLayout.addView(objectCardCurrentConditions.get())
         linearLayoutHazards = ObjectLinearLayout(this, linearLayout)
         linearLayoutForecast = ObjectLinearLayout(this, linearLayout)
         getContent()

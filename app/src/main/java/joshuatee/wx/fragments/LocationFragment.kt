@@ -122,7 +122,7 @@ class LocationFragment : Fragment() {
             val numPanes = 1
             if (token == "TXT-CC" || token == "TXT-CC2") {
                 if (!currentConditionsAdded && objectCardCurrentConditions != null) {
-                    linearLayout.addView(objectCardCurrentConditions!!.card)
+                    linearLayout.addView(objectCardCurrentConditions!!.get())
                     currentConditionsAdded = true
                 }
             } else if (token == "TXT-HAZ") {
@@ -156,7 +156,7 @@ class LocationFragment : Fragment() {
                 index += 1
             } else if (token.contains("TXT-")) {
                 val hsTextTmp = ObjectCardHSText(activityReference, token.replace("TXT-", ""))
-                linearLayout.addView(hsTextTmp.card)
+                linearLayout.addView(hsTextTmp.get())
                 homeScreenTextCards.add(hsTextTmp)
                 hsTextTmp.setOnClickListener { hsTextTmp.toggleText() }
             } else if (token.contains("IMG-")) {

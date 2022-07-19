@@ -56,8 +56,6 @@ class ObjectCardDashAlertItem(context: Context, val linearLayout: LinearLayout, 
         linearLayout.addView(objectCard.card)
     }
 
-    val card get() = objectCard.card
-
     fun setListener(fn: View.OnClickListener) = objectCard.card.setOnClickListener(fn)
 
     private fun setTextFields() {
@@ -68,5 +66,7 @@ class ObjectCardDashAlertItem(context: Context, val linearLayout: LinearLayout, 
         textViewBottom.text = warning.area
     }
 
-    fun setId(id: Int) { objectCard.card.id = id }
+    fun setId(id: Int) {
+        objectCard.card.id = id
+    }
 }

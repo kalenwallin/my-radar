@@ -76,7 +76,9 @@ class ObjectCardHSText(context: Context, val product: String) {
         }
     }
 
-    fun refreshTextSize() = textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+    fun refreshTextSize() {
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+    }
 
     private fun setTextLong(text: String) {
         textLong = text
@@ -86,11 +88,13 @@ class ObjectCardHSText(context: Context, val product: String) {
         textShort = text
     }
 
-    fun setOnClickListener(fn: View.OnClickListener) = textView.setOnClickListener(fn)
+    fun setOnClickListener(fn: View.OnClickListener) {
+        textView.setOnClickListener(fn)
+    }
 
     private fun typefaceMono() {
         textView.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
     }
 
-    val card get() = objectCard.card
+    fun get() = objectCard.card
 }
