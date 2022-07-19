@@ -43,7 +43,7 @@ import joshuatee.wx.objects.ObjectIntent
 class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     //
-    // show a summary of  MCD or a specific MCD, long press on image to save location
+    // show a summary of  MCD or a specific MCD
     //
     // Arguments
     // - MCD/Wat number
