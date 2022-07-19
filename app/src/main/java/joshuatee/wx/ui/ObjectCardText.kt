@@ -203,6 +203,8 @@ class ObjectCardText(context: Context) {
 
     val card get() = objectCard.card
 
+    fun get() = objectCard.card
+
     var visibility
         get() = objectCard.visibility
         set(newValue) { objectCard.visibility = newValue }
