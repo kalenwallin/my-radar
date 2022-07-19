@@ -41,7 +41,8 @@ import joshuatee.wx.util.UtilityShare
 
 class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
-    // show a specific MCD, Watch, or MPD - long press on image to save location
+    //
+    // show a specific MCD, Watch, or MPD
     //
     // Arguments
     //
