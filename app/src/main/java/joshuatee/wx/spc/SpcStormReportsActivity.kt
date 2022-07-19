@@ -163,7 +163,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun updateImage() {
-        //objectCardImage = ObjectCardImage(this@SpcStormReportsActivity, linearLayout, bitmap)
         objectCardImage.setImage2(bitmap)
         addListener()
     }
@@ -179,19 +178,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val linesOfData = text.split("<br>").dropLastWhile { it.isEmpty() }
         mapState.clear()
         boxText.removeAllViews()
-        // objectCardImage = ObjectCardImage(this@SpcStormReportsActivity, linearLayout, bitmap)
         addListener()
-//        objectCardImage.setOnClickListener {
-//            val stDatePicker = DatePickerDialog(this, pDateSetListener, year, month, day)
-//            val cal = Calendar.getInstance()
-//            cal.set(Calendar.YEAR, 2004) // 2011-05-27 was the earliest date for filtered, moved to non-filtered and can go back to 2004-03-23
-//            cal.set(Calendar.MONTH, 2)
-//            cal.set(Calendar.DAY_OF_MONTH, 23)
-//            stDatePicker.datePicker.minDate = cal.timeInMillis - 1000
-//            stDatePicker.datePicker.maxDate = UtilityTime.currentTimeMillis()
-//            stDatePicker.setCanceledOnTouchOutside(true)
-//            stDatePicker.show()
-//        }
         objectCardImage.resetZoom()
         val objectCardText = ObjectCardText(this@SpcStormReportsActivity, boxText.get())
         objectCardText.visibility = View.GONE
@@ -232,8 +219,12 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (firstRun) {
             stateArray = mapState.keys.toList()
             val stateArrayLabel = mutableListOf<String>()
-            stateArray.indices.forEach { stateArrayLabel.add(stateArray[it] + ": " + mapState[stateArray[it]]) }
-            if (stateArrayLabel.size > 0) objectNavDrawer.updateLists(this@SpcStormReportsActivity, stateArrayLabel)
+            stateArray.indices.forEach {
+                stateArrayLabel.add(stateArray[it] + ": " + mapState[stateArray[it]])
+            }
+            if (stateArrayLabel.size > 0) {
+                objectNavDrawer.updateLists(this@SpcStormReportsActivity, stateArrayLabel)
+            }
             firstRun = false
         }
         title = "($stormCnt) Storm Reports - $filter"
