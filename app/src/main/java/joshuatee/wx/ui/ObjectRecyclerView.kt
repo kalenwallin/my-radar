@@ -47,13 +47,19 @@ class ObjectRecyclerView(context: Context, activity: Activity, resourceId: Int, 
         recyclerView.adapter = ca
     }
 
-    fun notifyDataSetChanged() = ca.notifyDataSetChanged()
+    fun notifyDataSetChanged() {
+        ca.notifyDataSetChanged()
+    }
 
-    fun setItem(index: Int, str: String) = ca.setItem(index, str)
+    fun setItem(index: Int, str: String) {
+        ca.setItem(index, str)
+    }
 
     fun getItem(index: Int) = ca.getItem(index)
 
-    fun deleteItem(index: Int) = ca.deleteItem(index)
+    fun deleteItem(index: Int) {
+        ca.deleteItem(index)
+    }
 
     override fun toString() = ca.toString()
 }
