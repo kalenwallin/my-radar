@@ -732,7 +732,7 @@ class LocationFragment : Fragment() {
                 bitmaps.forEachIndexed { index, bitmap ->
                     val objectCard7Day = ObjectCard7Day(activityReference, bitmap, Location.isUS, index, day7Arr)
                     objectCard7Day.setOnClickListener { scrollView.smoothScrollTo(0, 0) }
-                    linearLayoutForecast?.addView(objectCard7Day.card)
+                    linearLayoutForecast?.addView(objectCard7Day.get())
                     sevenDayCards.add(objectCard7Day)
                 }
                 // sunrise card

@@ -54,8 +54,6 @@ class ObjectCardAlertSummaryItem(context: Context) {
         objectCard.addView(objectLinearLayout)
     }
 
-    val card get() = objectCard.card
-
     fun get() = objectCard.get()
 
     fun setId(id: Int) {

@@ -137,7 +137,7 @@ class ForecastActivity : BaseActivity() {
         bitmaps.forEachIndexed { index, bitmap ->
             val objectCard7Day = ObjectCard7Day(this@ForecastActivity, bitmap, true, index, objectSevenDay.forecastList)
             objectCard7Day.setOnClickListener { scrollView.smoothScrollTo(0, 0) }
-            linearLayoutForecast.addView(objectCard7Day.card)
+            linearLayoutForecast.addView(objectCard7Day.get())
         }
         // sunrise card
         val objectCardText = ObjectCardText(this@ForecastActivity)

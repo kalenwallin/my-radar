@@ -94,7 +94,5 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
         bottomLineText.refreshTextSize(TextSize.MEDIUM)
     }
 
-    val card get() = objectCard.card
-
     fun get() = objectCard.get()
 }

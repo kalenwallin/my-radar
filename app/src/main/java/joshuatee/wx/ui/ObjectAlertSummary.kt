@@ -121,7 +121,7 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
                     objectCardAlertSummaryItem.setListener { showWarningDetails(url) }
                     objectCardAlertSummaryItem.radarButton.setOnClickListener { radarInterface(nwsOffice) }
                     objectCardAlertSummaryItem.detailsButton.setOnClickListener { showWarningDetails(url) }
-                    linearLayout.addView(objectCardAlertSummaryItem.card)
+                    linearLayout.addView(objectCardAlertSummaryItem.get())
                     i += 1
                 }
             }
