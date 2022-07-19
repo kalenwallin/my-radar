@@ -74,7 +74,7 @@ class SettingsColorsActivity : BaseActivity() {
         }
         objectSettingsColorLabels = mapColorToPref.keys.sorted().map { ObjectSettingsColorLabel(this, it, mapColorToPref[it]!!) }
         objectSettingsColorLabels.forEach {
-            linearLayout.addView(it.card)
+            linearLayout.addView(it.get())
         }
     }
 
