@@ -49,30 +49,5 @@ class ObjectImagesCollection(val title: String, val urls: List<String>, val labe
                     "GOESFULLDISK_IMG_FAV_IDX",
                     "GOESFULLDISKIMG"),
         )
-
-
-//        fun initialize() {
-//            imageCollectionMap["OPC"] = ObjectImagesCollection(
-//                    "OPC",
-//                    UtilityOpcImages.urls,
-//                    UtilityOpcImages.labels,
-//                    "OPC_IMG_FAV_IDX",
-//                    "OPCIMG"
-//            )
-//            imageCollectionMap["OBSERVATIONS"] = ObjectImagesCollection(
-//                    "Observations",
-//                    UtilityObservations.urls,
-//                    UtilityObservations.labels,
-//                    "SFC_OBS_IMG_IDX",
-//                    "OBS"
-//            )
-//            imageCollectionMap["GOESFD"] = ObjectImagesCollection(
-//                    "GOESFD",
-//                    UtilityGoesFullDisk.urls,
-//                    UtilityGoesFullDisk.labels,
-//                    "GOESFULLDISK_IMG_FAV_IDX",
-//                    "GOESFULLDISKIMG"
-//            )
-//        }
     }
 }

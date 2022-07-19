@@ -93,13 +93,21 @@ class ObjectDialogue {
         ad.show()
     }
 
-    fun show() { alertDialog.show() }
+    fun show() {
+        alertDialog.show()
+    }
 
-    fun setSingleChoiceItems(listener: DialogInterface.OnClickListener) { alertDialog.setSingleChoiceItems(arrayAdapter, checkedItem, listener) }
+    fun setSingleChoiceItems(listener: DialogInterface.OnClickListener) {
+        alertDialog.setSingleChoiceItems(arrayAdapter, checkedItem, listener)
+    }
 
-    fun setNegativeButton(listener: DialogInterface.OnClickListener) { alertDialog.setNegativeButton("Cancel", listener) }
+    fun setNegativeButton(listener: DialogInterface.OnClickListener) {
+        alertDialog.setNegativeButton("Cancel", listener)
+    }
 
-    fun setTitle(title: String) { alertDialog.setTitle(title) }
+    fun setTitle(title: String) {
+        alertDialog.setTitle(title)
+    }
 
     fun getItem(index: Int) = arrayAdapter.getItem(index) ?: ""
 }
