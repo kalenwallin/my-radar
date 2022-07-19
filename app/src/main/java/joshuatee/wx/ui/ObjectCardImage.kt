@@ -114,5 +114,7 @@ open class ObjectCardImage {
         get() = objectCard.visibility
         set(newValue) { objectCard.visibility = newValue }
 
-    fun setOnClickListener(fn: View.OnClickListener) = img.setOnClickListener(fn)
+    fun setOnClickListener(fn: View.OnClickListener) {
+        img.setOnClickListener(fn)
+    }
 }
