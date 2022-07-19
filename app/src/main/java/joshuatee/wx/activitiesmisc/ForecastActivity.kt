@@ -143,7 +143,7 @@ class ForecastActivity : BaseActivity() {
         val objectCardText = ObjectCardText(this@ForecastActivity)
         objectCardText.center()
         objectCardText.text = (UtilityTimeSunMoon.getSunriseSunset(this@ForecastActivity, Location.currentLocationStr, false) + GlobalVariables.newline + UtilityTime.gmtTime())
-        linearLayoutForecast.addView(objectCardText.card)
+        linearLayoutForecast.addView(objectCardText.get())
     }
 
     private fun setupHazardCards() {
@@ -154,7 +154,7 @@ class ForecastActivity : BaseActivity() {
             hazardCards[z].setupHazard()
             hazardCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
             hazardCards[z].setOnClickListener { ObjectIntent.showHazard(this@ForecastActivity, arrayOf(objectHazards.urls[z])) }
-            linearLayoutHazards.addView(hazardCards[z].card)
+            linearLayoutHazards.addView(hazardCards[z].get())
         }
     }
 

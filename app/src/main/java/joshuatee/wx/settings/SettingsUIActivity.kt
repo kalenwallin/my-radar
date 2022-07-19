@@ -77,7 +77,7 @@ class SettingsUIActivity : BaseActivity() {
         val padding = UIPreferences.paddingSettings
         if (UIPreferences.navDrawerMainScreen) {
             val cardNavDrawer = ObjectCardText(this, "Navigation Drawer Configuration", textSize, SettingsNavDrawerActivity::class.java, padding)
-            linearLayout.addView(cardNavDrawer.card)
+            linearLayout.addView(cardNavDrawer.get())
         }
         ObjectCard(this, R.id.cv_tab_labels)
         setupEditText()

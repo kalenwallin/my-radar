@@ -62,16 +62,16 @@ class SettingsMainActivity : BaseActivity() {
         }
         cardAbout.setOnClickListener { ObjectIntent(this, SettingsAboutActivity::class.java) }
         listOf(
-                cardAbout.card,
-                cardLocations.card,
-                cardNotif.card,
-                cardWidgets.card,
-                cardColors.card,
-                cardPL.card,
-                cardRadar.card,
-                cardHS.card,
-                cardUI.card,
-                cardCtoF.card
+                cardAbout.get(),
+                cardLocations.get(),
+                cardNotif.get(),
+                cardWidgets.get(),
+                cardColors.get(),
+                cardPL.get(),
+                cardRadar.get(),
+                cardHS.get(),
+                cardUI.get(),
+                cardCtoF.get()
         ).forEach {
             linearLayout.addView(it)
         }

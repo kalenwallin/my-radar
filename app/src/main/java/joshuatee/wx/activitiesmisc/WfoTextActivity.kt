@@ -138,7 +138,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             product = "RTP$state"
         }
         title = product
-        imageMap = ObjectImageMap(this, this, R.id.map, toolbar, toolbarBottom, listOf<View>(objectCardText.card, scrollView))
+        imageMap = ObjectImageMap(this, this, R.id.map, toolbar, toolbarBottom, listOf<View>(objectCardText.get(), scrollView))
         imageMap.addClickHandler(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
     }
@@ -325,7 +325,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         wfoProd.forEach {
             val textCard = ObjectCardText(this@WfoTextActivity, linearLayout)
             textCard.setTextAndTranslate(it)
-            cardList.add(textCard.card)
+            cardList.add(textCard.get())
         }
     }
 

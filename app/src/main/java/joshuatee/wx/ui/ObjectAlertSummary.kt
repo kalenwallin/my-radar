@@ -51,7 +51,7 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
     private val cardText = ObjectCardText(context)
 
     init {
-        linearLayout.addView(cardText.card)
+        linearLayout.addView(cardText.get())
         linearLayout.addView(objectCardImageView.get())
     }
 
@@ -63,7 +63,7 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
     fun updateContent(data: String, filterOriginal: String, firstRun: Boolean) {
         linearLayout.removeAllViews()
         scrollView.smoothScrollTo(0, 0)
-        linearLayout.addView(cardText.card)
+        linearLayout.addView(cardText.get())
         objectCardImageView = ObjectCardImage(context, bitmap)
         objectCardImageView.setOnClickListener { ObjectIntent.showImage(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
         linearLayout.addView(objectCardImageView.get())

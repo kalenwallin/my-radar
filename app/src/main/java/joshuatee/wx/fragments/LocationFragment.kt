@@ -569,7 +569,7 @@ class LocationFragment : Fragment() {
         val hazUrlCa = objectHazards.hazards
         hazardsCards[0].setOnClickListener { ObjectIntent.showText(activityReference, arrayOf(Utility.fromHtml(hazUrlCa), hazUrl)) }
         if (!hazUrl.startsWith("NO WATCHES OR WARNINGS IN EFFECT")) {
-            linearLayoutHazards?.addView(hazardsCards[0].card)
+            linearLayoutHazards?.addView(hazardsCards[0].get())
         }
     }
 
@@ -650,7 +650,7 @@ class LocationFragment : Fragment() {
                 hazardsCards[z].setupHazard()
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
                 hazardsCards[z].setOnClickListener { ObjectIntent.showHazard(activityReference, arrayOf(objectHazards.urls[z])) }
-                linearLayoutHazards?.addView(hazardsCards[z].card)
+                linearLayoutHazards?.addView(hazardsCards[z].get())
             } else {
                 hazardsExpandedAl.add(false)
                 hazardsCards.add(ObjectCardText(activityReference))
@@ -744,7 +744,7 @@ class LocationFragment : Fragment() {
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
                 }
-                linearLayoutForecast?.addView(cardSunrise.card)
+                linearLayoutForecast?.addView(cardSunrise.get())
             }
             //
             // Canada legal card

@@ -38,8 +38,8 @@ import joshuatee.wx.objects.TextSize
 class ObjectCardText(context: Context) {
 
     private val objectCard = ObjectCard(context)
-    val tv = TextView(context)
-    var padding = UIPreferences.padding
+    private val tv = TextView(context)
+    private var padding = UIPreferences.padding
 
     init {
         textViewSetup(this)
@@ -48,21 +48,21 @@ class ObjectCardText(context: Context) {
         objectCard.addView(tv)
     }
 
-    constructor(context: Context, linearLayout: LinearLayout) : this(context) { linearLayout.addView(card) }
+    constructor(context: Context, linearLayout: LinearLayout) : this(context) { linearLayout.addView(get()) }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
-        linearLayout.addView(card)
+        linearLayout.addView(get())
         setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
-        linearLayout.addView(card)
+        linearLayout.addView(get())
         setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
         text = textValue
     }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar) : this(context) {
-        linearLayout.addView(card)
+        linearLayout.addView(get())
         setOnClickListener { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -74,7 +74,7 @@ class ObjectCardText(context: Context) {
     constructor(context: Context, linearLayout: LinearLayout, text: String) : this(context) {
         tv.text = text
         tv.isFocusable = false
-        linearLayout.addView(card)
+        linearLayout.addView(get())
     }
 
     constructor(context: Context, text: String, textSize: Float) : this(context, text) {
@@ -98,7 +98,7 @@ class ObjectCardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        linearLayout.addView(card)
+        linearLayout.addView(get())
     }
 
     constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: TextSize) : this(
@@ -107,7 +107,7 @@ class ObjectCardText(context: Context) {
     ) {
         refreshTextSize(textSize)
         tv.isFocusable = false
-        linearLayout.addView(card)
+        linearLayout.addView(get())
     }
 
     constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: Float, padding: Int) : this(
@@ -120,7 +120,7 @@ class ObjectCardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        linearLayout.addView(card)
+        linearLayout.addView(get())
     }
 
     constructor(context: Context, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
@@ -154,7 +154,7 @@ class ObjectCardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        linearLayout.addView(card)
+        linearLayout.addView(get())
         setOnClickListener { ObjectIntent(context, clazz) }
     }
 
@@ -169,7 +169,7 @@ class ObjectCardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        linearLayout.addView(card)
+        linearLayout.addView(get())
         setOnClickListener { ObjectIntent(context, clazz) }
     }
 
@@ -201,7 +201,7 @@ class ObjectCardText(context: Context) {
 
     fun typefaceDefault() { tv.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL) }
 
-    val card get() = objectCard.card
+//    val card get() = objectCard.card
 
     fun get() = objectCard.card
 

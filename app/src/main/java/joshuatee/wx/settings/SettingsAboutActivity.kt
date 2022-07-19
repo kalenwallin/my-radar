@@ -71,7 +71,7 @@ class SettingsAboutActivity : BaseActivity() {
         cardDeleteFiles.setOnClickListener {
             ObjectPopupMessage(linearLayout, "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
         }
-        linearLayout.addView(cardDeleteFiles.card)
+        linearLayout.addView(cardDeleteFiles.get())
         displayContent()
     }
 

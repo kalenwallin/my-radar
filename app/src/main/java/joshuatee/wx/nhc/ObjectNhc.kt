@@ -159,7 +159,7 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
         linearLayoutText.removeAllViewsInLayout()
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
         notificationCard = ObjectCardText(context, cardNotificationHeaderText + muteStr)
-        linearLayoutText.addView(notificationCard!!.card)
+        linearLayoutText.addView(notificationCard!!.get())
         notificationCard?.setOnClickListener { clearNhcNotificationBlock() }
         if (muteStr != "") {
             notificationCard?.visibility = View.VISIBLE
