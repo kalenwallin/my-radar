@@ -33,7 +33,7 @@ import joshuatee.wx.util.Utility
 
 class ObjectWidgetAfd(context: Context) {
 
-    val remoteViews = RemoteViews(context.packageName, R.layout.widget_textview_layout)
+    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_textview_layout)
 
     init {
         val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
@@ -50,4 +50,6 @@ class ObjectWidgetAfd(context: Context) {
             UtilityWidget.setupIntent(context, remoteViews, WfoTextActivity::class.java, R.id.text1, WfoTextActivity.URL, arrayOf(wfo, product), WidgetFile.AFD.action)
         }
     }
+
+    fun get() = remoteViews
 }

@@ -85,7 +85,7 @@ object UtilityWidget {
                 SPCMESO, CONUSWV, STRPT, WPCIMG -> appWidgetManager.updateAppWidget(widgetId, ObjectWidgetGeneric(context, widgetType).remoteViews)
                 SPCSWO -> appWidgetManager.updateAppWidget(widgetId, ObjectWidgetSpcSwo(context).remoteViews)
                 NHC -> appWidgetManager.updateAppWidget(widgetId, ObjectWidgetNhc(context).remoteViews)
-                AFD -> appWidgetManager.updateAppWidget(widgetId, ObjectWidgetAfd(context).remoteViews)
+                AFD -> appWidgetManager.updateAppWidget(widgetId, ObjectWidgetAfd(context).get())
                 HWO -> appWidgetManager.updateAppWidget(widgetId, ObjectWidgetHwo(context).remoteViews)
                 TEXT_WPC -> appWidgetManager.updateAppWidget(widgetId, ObjectWidgetTextWpc(context).remoteViews)
                 CC -> appWidgetManager.updateAppWidget(widgetId, ObjectWidgetCC(context).remoteViews)
