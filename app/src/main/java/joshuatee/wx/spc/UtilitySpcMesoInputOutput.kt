@@ -33,7 +33,6 @@ import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.Utility
-import kotlin.math.*
 
 object UtilitySpcMesoInputOutput {
 
@@ -81,35 +80,15 @@ object UtilitySpcMesoInputOutput {
         return UtilityImg.layerDrawableToBitmap(drawables)
     }
 
-    fun getAnimation(context: Context, product: String, sector: String, frameCnt: Int): AnimationDrawable {
+    fun getAnimation(context: Context, product: String, sector: String, frameCount: Int): AnimationDrawable {
         var urls = listOf<String>()
         val timeList = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/new/archiveviewer.php?sector=19&parm=pmsl".getHtml().parseColumn("dattim\\[[0-9]{1,2}\\].*?=.*?([0-9]{8})")
         val delay = UtilityImg.animInterval(context)
-        if (timeList.size > frameCnt) {
-            urls = stride(frameCnt - 1, -1, -1).map { "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/s" + sector + "/" + product + "/" + product + "_" + timeList[it] + ".gif" }
+        if (timeList.size > frameCount) {
+            urls = (frameCount - 1 downTo 0).map {
+                "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/s" + sector + "/" + product + "/" + product + "_" + timeList[it] + ".gif"
+            }
         }
         return UtilityImgAnim.getAnimationDrawableFromUrlListWhiteBackground(context, urls, delay)
-    }
-
-    private fun stride(start: Int, end: Int, incr: Int): IntArray {
-        val arrSize = ceil((end - start).toDouble() / incr.toDouble()).toInt()
-        val retArr = IntArray(arrSize)
-        var j = 0
-        if (start < end) {
-            var i = start
-            while (i < end) {
-                retArr[j] = i
-                j += 1
-                i += incr
-            }
-        } else {
-            var i = start
-            while (i > end) {
-                retArr[j] = i
-                j += 1
-                i += incr
-            }
-        }
-        return retArr
     }
 }
