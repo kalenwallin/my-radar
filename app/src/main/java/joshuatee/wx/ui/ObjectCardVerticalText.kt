@@ -53,7 +53,7 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
     }
 
     constructor(context: Context, numberOfColumns: Int, linearLayout: LinearLayout, toolbar: Toolbar) : this(context, numberOfColumns) {
-        linearLayout.addView(card)
+        linearLayout.addView(get())
         setOnClickListener { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -66,7 +66,9 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
         }
     }
 
-    val card get() = objectCard.card
+    private fun get() = objectCard.card
 
-    fun setOnClickListener(fn: View.OnClickListener) = objectCard.setOnClickListener(fn)
+    fun setOnClickListener(fn: View.OnClickListener) {
+        objectCard.setOnClickListener(fn)
+    }
 }
