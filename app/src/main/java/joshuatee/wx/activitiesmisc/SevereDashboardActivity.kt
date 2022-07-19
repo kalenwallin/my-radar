@@ -92,8 +92,8 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun downloadWatch() {
-        bitmaps.add((UtilityDownload.getImageProduct(this@SevereDashboardActivity, "USWARN")))
-        bitmaps.add((UtilitySpc.getStormReportsTodayUrl()).getImage())
+        bitmaps.add(UtilityDownload.getImageProduct(this@SevereDashboardActivity, "USWARN"))
+        bitmaps.add(UtilitySpc.getStormReportsTodayUrl().getImage())
         // TODO FIXME refactor
         UtilityDownloadWatch.get(this@SevereDashboardActivity)
         watchesByType[PolygonType.WATCH]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.value)

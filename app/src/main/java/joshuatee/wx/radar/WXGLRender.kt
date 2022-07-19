@@ -159,7 +159,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // after you zoom out past a certain point you need to hide the nexrad, show the mosaic
     // and reconstruct all geometry and warning/watch lines using 4326 projection (set this variable to false to not use mercator transformation )
     // so far, only the base geometry ( state lines, county, etc ) respect this setting
-    private var useMercatorProjection = true
+//    private var useMercatorProjection = true
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
     private var projectionNumbers = ProjectionNumbers()
@@ -522,27 +522,27 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             buffers.isInitialized = true
         }
         if (!RadarPreferences.radarUseJni) {
-            if (useMercatorProjection) {
-                UtilityWXOGLPerf.genMercator(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
-            } else {
-                UtilityWXOGLPerf.generate4326Projection(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
-            }
+//            if (useMercatorProjection) {
+            UtilityWXOGLPerf.genMercator(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
+//            } else {
+//                UtilityWXOGLPerf.generate4326Projection(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
+//            }
         } else {
-            if (useMercatorProjection) {
-                Jni.genMercato(
-                        buffers.geotype.relativeBuffer,
-                        buffers.floatBuffer,
-                        projectionNumbers.xFloat,
-                        projectionNumbers.yFloat,
-                        projectionNumbers.xCenter.toFloat(),
-                        projectionNumbers.yCenter.toFloat(),
-                        projectionNumbers.oneDegreeScaleFactorFloat,
-                        buffers.count
-                )
-            } else {
-                // This is not used at the moment
-                UtilityWXOGLPerf.generate4326Projection(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
-            }
+//            if (useMercatorProjection) {
+            Jni.genMercato(
+                    buffers.geotype.relativeBuffer,
+                    buffers.floatBuffer,
+                    projectionNumbers.xFloat,
+                    projectionNumbers.yFloat,
+                    projectionNumbers.xCenter.toFloat(),
+                    projectionNumbers.yCenter.toFloat(),
+                    projectionNumbers.oneDegreeScaleFactorFloat,
+                    buffers.count
+            )
+//            } else {
+//                // This is not used at the moment
+//                UtilityWXOGLPerf.generate4326Projection(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
+//            }
         }
         buffers.setToPositionZero()
     }

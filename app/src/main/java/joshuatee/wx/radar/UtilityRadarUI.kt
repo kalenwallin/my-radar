@@ -120,7 +120,9 @@ internal object UtilityRadarUI {
             }
             longPressList.add(GlobalVariables.newline + "WPC Fronts: " + wpcFrontsTimeStamp)
         }
-        longPressList += wxglRender.ridNewList.map { "Radar: (" + it.distance + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name) }
+        longPressList += wxglRender.ridNewList.map {
+            "Radar: (" + it.distance.roundToInt() + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name)
+        }
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
         if ((RadarPreferences.radarWarnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
             longPressList.add("Show Warning")
@@ -136,7 +138,7 @@ internal object UtilityRadarUI {
             longPressList.add("Show MPD")
         }
         // end Thanks to Ely
-        longPressList.add("Nearest observation: " + obsSite.name + " (" + obsSite.distance.toString() + " mi)")
+        longPressList.add("Nearest observation: " + obsSite.name + " (" + obsSite.distance.roundToInt() + " mi)")
         longPressList.add("Nearest forecast: $latLonTitle")
         longPressList.add("Nearest meteogram: " + obsSite.name)
         longPressList.add("Radar status message: " + wxglRender.rid)
