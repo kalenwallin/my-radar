@@ -43,7 +43,7 @@ internal class ObjectSettingsColorLabel(val context: Context, label: String, pri
         objectTextView.tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
         objectTextView.text = label
         objectTextView.tv.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
-        objectCard.card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
+        objectCard.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
         objectTextView.gravity = Gravity.CENTER_VERTICAL
         objectCard.addView(objectTextView.tv)
         val prefInner = pref

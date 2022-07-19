@@ -83,5 +83,9 @@ class ObjectCard {
         card.id = id
     }
 
+    fun setCardBackgroundColor(color: Int) {
+        card.setCardBackgroundColor(color)
+    }
+
     fun get() = card
 }
