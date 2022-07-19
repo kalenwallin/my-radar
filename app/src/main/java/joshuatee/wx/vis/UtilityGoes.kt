@@ -91,14 +91,13 @@ object UtilityGoes {
     }
 
     fun getAnimationGoesFloater(context: Context, product: String, url: String, frameCount: Int): AnimationDrawable {
-        var baseUrl = url
-        baseUrl = baseUrl.replace("GEOCOLOR", product).replace("latest.jpg", "")
+        val baseUrl = url.replace("GEOCOLOR", product).replace("latest.jpg", "")
         val html = baseUrl.getHtml()
         val urlList = UtilityString.parseColumn(html.replace("\r\n", " "), "<a href=\"([^\\s]*?1000x1000.jpg)\">")
         val returnList = mutableListOf<String>()
         if (urlList.size > frameCount) {
-            for (i in (urlList.size - frameCount) until urlList.size) {
-                returnList.add(baseUrl + urlList[i])
+            ((urlList.size - frameCount) until urlList.size).forEach {
+                returnList.add(baseUrl + urlList[it])
             }
         }
         val bitmaps = returnList.map { it.getImage() }
