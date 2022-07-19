@@ -38,14 +38,16 @@ class ObjectAlertDetail(val context: Context, linearLayout: LinearLayout) {
         private set
 
     init {
-        (0..5).forEach { _ ->
+        repeat(6) { _ ->
             val objectTextView = ObjectTextView(context)
             objectTextViews.add(objectTextView)
             linearLayout.addView(objectTextView.tv)
         }
         objectTextViews[0].setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
         objectTextViews[1].setPadding(UIPreferences.padding, 0, UIPreferences.padding, UIPreferences.padding)
-        (2..5).forEach { objectTextViews[it].setPadding(UIPreferences.padding) }
+        (2..5).forEach {
+            objectTextViews[it].setPadding(UIPreferences.padding)
+        }
     }
 
     fun updateContent(capAlert: CapAlert, url: String) {
