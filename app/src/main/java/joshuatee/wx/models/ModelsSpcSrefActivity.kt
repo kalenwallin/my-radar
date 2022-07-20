@@ -219,7 +219,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    UtilityModels.legacyShare(this, this, om.animRan, om)
+                    UtilityModels.legacyShare(this, om.animRan, om)
                 }
             }
             R.id.action_animate -> UtilityModels.getAnimate(this@ModelsSpcSrefActivity, om, listOf(""))
