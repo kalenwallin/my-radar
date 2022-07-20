@@ -129,7 +129,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
         objectAlertSummary.updateContent(html, turlLocal[0], firstRun)
         title = objectAlertSummary.getTitle(turlLocal[1])
         if (firstRun) {
-            objectNavDrawer.updateLists(this@USWarningsWithRadarActivity, objectAlertSummary.navList.toList())
+            objectNavDrawer.updateLists(objectAlertSummary.navList.toList())
             firstRun = false
         }
     }

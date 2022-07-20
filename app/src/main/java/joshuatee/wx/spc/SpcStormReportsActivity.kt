@@ -225,7 +225,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 stateArrayLabel.add(stateArray[it] + ": " + mapState[stateArray[it]])
             }
             if (stateArrayLabel.size > 0) {
-                objectNavDrawer.updateLists(this@SpcStormReportsActivity, stateArrayLabel)
+                objectNavDrawer.updateLists(stateArrayLabel)
             }
             firstRun = false
         }

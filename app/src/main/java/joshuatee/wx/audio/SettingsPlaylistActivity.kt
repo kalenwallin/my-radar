@@ -49,7 +49,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private var playListItems = mutableListOf<String>()
     private var ridFav = ""
     private val prefToken = "PLAYLIST"
-    private lateinit var ca: PlayListAdapter
+    private lateinit var adapter: PlayListAdapter
     private lateinit var fabPause: ObjectFab
     private lateinit var diaMain: ObjectDialogue
     private lateinit var diaAfd: ObjectDialogue
@@ -104,9 +104,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         ridFav = Utility.readPref(this, prefToken, "")
         updateList()
         val recyclerView = ObjectRecyclerViewGeneric(this, this, R.id.card_list)
-        ca = PlayListAdapter(playListItems)
-        recyclerView.recyclerView.adapter = ca
-        ca.setListener(::itemSelected)
+        adapter = PlayListAdapter(playListItems)
+        recyclerView.recyclerView.adapter = adapter
+        adapter.setListener(::itemSelected)
         UtilityTts.initTts(this)
         getContent()
     }
@@ -117,7 +117,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 { UtilityPlayList.downloadAll(this@SettingsPlaylistActivity) },
                 {
                     updateListNoInit()
-                    ca.notifyDataSetChanged()
+                    adapter.notifyDataSetChanged()
                 }
         )
     }
@@ -181,7 +181,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun playItemFab() {
-        if (UtilityTts.mediaPlayer != null) UtilityTts.playMediaPlayer(1)
+        if (UtilityTts.mediaPlayer != null) {
+            UtilityTts.playMediaPlayer(1)
+        }
         val icon = if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying) {
             GlobalVariables.ICON_PAUSE_PRESSED
         } else {
@@ -195,7 +197,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun playAll() {
         fabPause.fabSetResDrawable(GlobalVariables.ICON_PAUSE)
-        if (isStoragePermissionGranted) UtilityTts.synthesizeTextAndPlayPlaylist(this, 1)
+        if (isStoragePermissionGranted) {
+            UtilityTts.synthesizeTextAndPlayPlaylist(this, 1)
+        }
         if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
             UtilityNotification.createMediaControlNotification(applicationContext, "")
         }
@@ -213,18 +217,18 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         ridFav = ridFav.replace(":" + playListItems[position].split(";").dropLastWhile { it.isEmpty() }[0], "")
         Utility.writePref(this, prefToken, ridFav)
         Utility.removePref(this, "PLAYLIST_" + playListItems[position].split(";").dropLastWhile { it.isEmpty() }[0])
-        ca.deleteItem(position)
+        adapter.deleteItem(position)
         UIPreferences.playlistStr = ridFav
     }
 
     private fun moveDownItem(position: Int) {
         UIPreferences.playlistStr = UtilityUI.moveDown(this, prefToken, playListItems, position)
-        ca.notifyDataSetChanged()
+        adapter.notifyDataSetChanged()
     }
 
     private fun moveUpItem(position: Int) {
         UIPreferences.playlistStr = UtilityUI.moveUp(this, prefToken, playListItems, position)
-        ca.notifyDataSetChanged()
+        adapter.notifyDataSetChanged()
     }
 
     private fun viewItem(position: Int) {

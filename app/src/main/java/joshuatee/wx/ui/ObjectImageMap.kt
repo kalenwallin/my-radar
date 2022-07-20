@@ -83,7 +83,7 @@ class ObjectImageMap(
 
     private fun setupMap() {
         views.forEach { it.visibility = View.GONE }
-        setupImageMap(context, toolbar, toolbarBottom)
+        setupImageMap(toolbar, toolbarBottom)
         map.visibility = View.VISIBLE
     }
 
@@ -103,7 +103,7 @@ class ObjectImageMap(
         })
     }
 
-    private fun setupImageMap(context: Context, toolbar: Toolbar, toolbarBottom: Toolbar) {
+    private fun setupImageMap(toolbar: Toolbar, toolbarBottom: Toolbar) {
         val layoutParams = map.layoutParams
         layoutParams.height = MyApplication.dm.heightPixels - toolbar.height - toolbarBottom.height - UtilityUI.statusBarHeight(context)
         layoutParams.width = MyApplication.dm.widthPixels

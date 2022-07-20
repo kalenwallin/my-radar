@@ -297,7 +297,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.displayData.param[1] = om.params[0]
                 om.displayData.paramLabel[1] = om.labels[0]
             }
-        drw.updateLists(this, om.labels, om.params)
+        drw.updateLists(om.labels, om.params)
         when (om.modelType) {
             ModelType.NCEP -> setupListRunZ(om.numberRuns)
             else -> {}
