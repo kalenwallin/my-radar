@@ -132,7 +132,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
                     if (animRan) {
                         //UtilityShare.animGif(this, "NWS mosaic", animDrawable)
                     } else {
-                        UtilityShare.bitmap(this, this, "NWS mosaic", bitmap)
+                        UtilityShare.bitmap(this, "NWS mosaic", bitmap)
                     }
                 }
             }

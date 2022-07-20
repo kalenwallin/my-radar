@@ -699,7 +699,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         ) }
         UtilityShare.bitmap(
                 this@WXGLRadarActivity,
-                this@WXGLRadarActivity,
                 wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
                 bitmapForShare
         )

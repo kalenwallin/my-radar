@@ -40,13 +40,6 @@
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 
 
-app/src/main/java/joshuatee/wx/ui/CommonActionBarFragment.kt:    fun openActivity(context: Context, activityName: String) {
-app/src/main/java/joshuatee/wx/settings/SettingsWidgetsActivity.kt:    private fun restartNotifications(context: Context) {
-app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:    override fun onCreateContextMenu(menu: ContextMenu, v: View, menuInfo: ContextMenuInfo?) {
-app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:    override fun onContextItemSelected(item: MenuItem): Boolean {
-app/src/main/java/joshuatee/wx/util/UtilityShare.kt:    fun textAsAttachment(activity: Activity, context: Context, subject: String, text: String, filename: String) {
-app/src/main/java/joshuatee/wx/util/UtilityShare.kt:    fun text(activity: Activity, context: Context, subject: String, text: String, bitmaps: List<Bitmap>) {
-app/src/main/java/joshuatee/wx/util/UtilityShare.kt:    fun bitmap(activity: Activity, context: Context, subject: String, bitmap: Bitmap, text: String = "") {
 app/src/main/java/joshuatee/wx/util/Utility.kt:    fun showVersion(context: Context, activity: Activity): String {
 app/src/main/java/joshuatee/wx/models/UtilityModels.kt:    fun legacyShare(activity: Activity, context: Context, animRan: Boolean, om: ObjectModelNoSpinner) {
 app/src/main/java/joshuatee/wx/radar/UtilityRadarUI.kt:    private fun getRadarStatus(activity: Activity, context: Context, wxglRender: WXGLRender) {

@@ -195,7 +195,7 @@ class GoesActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, this, objectNavDrawer.getLabel(), bitmap)
+                    UtilityShare.bitmap(this, objectNavDrawer.getLabel(), bitmap)
                 }
             }
             else -> return super.onOptionsItemSelected(item)

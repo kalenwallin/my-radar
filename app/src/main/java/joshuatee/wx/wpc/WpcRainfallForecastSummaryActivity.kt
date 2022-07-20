@@ -82,7 +82,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_share -> UtilityShare.text(this, this, getString(UtilityWpcRainfallForecast.activityTitle), "", bitmaps)
+            R.id.action_share -> UtilityShare.text(this, getString(UtilityWpcRainfallForecast.activityTitle), "", bitmaps)
             else -> return super.onOptionsItemSelected(item)
         }
         return true

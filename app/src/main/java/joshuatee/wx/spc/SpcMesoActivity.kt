@@ -420,10 +420,10 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 //                        UtilityShare.animGif(this, title, displayData.animDrawable[0])
 //                    } else {
                         if (numPanes == 1) {
-                            UtilityShare.bitmap(this, this, title, displayData.bitmap[0])
+                            UtilityShare.bitmap(this, title, displayData.bitmap[0])
                         } else {
                             title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[curImg]
-                            UtilityShare.bitmap(this, this, title, displayData.bitmap[curImg])
+                            UtilityShare.bitmap(this, title, displayData.bitmap[curImg])
                         }
 //                    }
                 }

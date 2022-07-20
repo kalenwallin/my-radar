@@ -682,7 +682,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 //                    } else {
                         UtilityShare.bitmap(
                                 this,
-                                this,
                                 wxglRenders[curRadar].rid +
                                         " (" + Utility.getRadarSiteName(wxglRenders[curRadar].rid) + ") "
                                         + wxglRenders[curRadar].product,

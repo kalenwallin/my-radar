@@ -119,7 +119,6 @@ object UtilityModels {
 //        else
             UtilityShare.bitmap(
                     activity,
-                    context,
                     om.prefModel + " " + om.displayData.paramLabel[0] + " " + om.timeIndex.toString(),
                     om.displayData.bitmap[0]
             )

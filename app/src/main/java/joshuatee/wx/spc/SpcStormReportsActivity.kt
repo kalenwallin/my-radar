@@ -335,9 +335,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             return true
         }
         when (item.itemId) {
-            R.id.action_share_all -> UtilityShare.bitmap(this, this, "Storm Reports - $no", bitmap, out.toString())
+            R.id.action_share_all -> UtilityShare.bitmap(this, "Storm Reports - $no", bitmap, out.toString())
             R.id.action_share_text -> UtilityShare.text(this, "Storm Reports - $no", out.toString())
-            R.id.action_share_image -> UtilityShare.bitmap(this, this, "Storm Reports - $no", bitmap)
+            R.id.action_share_image -> UtilityShare.bitmap(this, "Storm Reports - $no", bitmap)
             R.id.action_lsrbywfo -> ObjectIntent(this, LsrByWfoActivity::class.java, LsrByWfoActivity.URL, arrayOf(Location.wfo, "LSR"))
             else -> return super.onOptionsItemSelected(item)
         }

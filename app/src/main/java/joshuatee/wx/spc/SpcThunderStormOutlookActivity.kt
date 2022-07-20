@@ -90,7 +90,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_share -> UtilityShare.text(this, this, "SPC Thunderstorm Outlook", "", bitmaps)
+            R.id.action_share -> UtilityShare.text(this, "SPC Thunderstorm Outlook", "", bitmaps)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
