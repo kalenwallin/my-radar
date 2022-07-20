@@ -104,7 +104,7 @@ class ForecastActivity : BaseActivity() {
 
     private fun downloadCc() {
         objectCurrentConditions = ObjectCurrentConditions(this, latLon)
-        objectCurrentConditions.timeCheck()
+        objectCurrentConditions.timeCheck(this)
         bitmapForCurrentCondition = UtilityForecastIcon.getIcon(this, objectCurrentConditions.iconUrl)
     }
 
