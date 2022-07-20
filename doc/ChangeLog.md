@@ -39,7 +39,6 @@
 // [REF] ObjectTouchImageView remove redundant context
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 // [ADD] Class for star icon
-// [FIX] LSRbyWfo change site does not clear cards
 ```
 [[_TOC_]]
 
