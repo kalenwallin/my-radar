@@ -80,7 +80,7 @@ class GoesActivity : VideoRecordActivity() {
         drw = ObjectNavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
         img = ObjectTouchImageView(this, toolbar, toolbarBottom, R.id.iv, drw, "")
         img.setMaxZoom(8.0f)
-        img.setListener(this, drw) { getContent(sector) }
+        img.setListener(drw) { getContent(sector) }
         readPrefs()
         getContent(sector)
     }

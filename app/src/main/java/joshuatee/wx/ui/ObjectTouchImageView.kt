@@ -105,7 +105,7 @@ class ObjectTouchImageView {
         img.setZoom(zoom)
     }
 
-    fun setListener(context: Context, drw: ObjectNavDrawer, fn: () -> Unit) {
+    fun setListener(drw: ObjectNavDrawer, fn: () -> Unit) {
         img.setOnTouchListener(object : OnSwipeTouchListener(context) {
             override fun onSwipeLeft() {
                 if (img.currentZoom < 1.01f) UtilityImg.showNextImg(drw, fn)

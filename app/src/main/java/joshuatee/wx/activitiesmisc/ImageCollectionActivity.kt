@@ -77,7 +77,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
         title = imageCollection.title
         drw = ObjectNavDrawer(this, imageCollection.labels, imageCollection.urls, ::getContent)
         img = ObjectTouchImageView(this, toolbar, toolbarBottom, R.id.iv, drw, imageCollection.prefTokenIdx)
-        img.setListener(this, drw, ::getContent)
+        img.setListener(drw, ::getContent)
         drw.index = Utility.readPref(this, imageCollection.prefTokenIdx, 0)
         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
         getContent()

@@ -75,7 +75,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
         img = ObjectTouchImageView(this, toolbar, toolbarBottom, R.id.iv, objectNavDrawer, "")
         img.setMaxZoom(8.0f)
-        img.setListener(this, objectNavDrawer) { getContent() }
+        img.setListener(objectNavDrawer) { getContent() }
         if (activityArguments.isNotEmpty() && activityArguments[0] != "") {
             sector = activityArguments[0]
         }
