@@ -6,6 +6,10 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+
+## 55627 2022_07_20 (BETA)
+* [FIX] Nexrad: if non-default option to use hi-res State lines data, not all lines were showing
+
 ## 55625 2022_07_20 (BETA)
 * [ADD] In GOES, AWC, and NWS radar mosaic if you touch blank space in the top toolbar or the label to the left it will open the navigation drawer
 * [FIX] remove deprecated option in settings->widgets (show warnings in radar mosaic)
