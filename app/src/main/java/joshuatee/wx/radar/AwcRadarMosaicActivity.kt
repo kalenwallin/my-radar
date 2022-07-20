@@ -141,7 +141,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom(this, prefImagePosition)
+        img.imgSavePosnZoom(prefImagePosition)
         super.onStop()
     }
 }

@@ -119,7 +119,7 @@ class LightningActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom(this, "LIGHTNING")
+        img.imgSavePosnZoom("LIGHTNING")
         super.onStop()
     }
 }

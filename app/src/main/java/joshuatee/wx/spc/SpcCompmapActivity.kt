@@ -131,7 +131,7 @@ class SpcCompmapActivity : BaseActivity() {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom(this, "SPCCOMPMAP")
+        img.imgSavePosnZoom("SPCCOMPMAP")
         super.onStop()
     }
 }

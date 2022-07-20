@@ -133,7 +133,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom(this, imageCollection.prefImagePosition)
+        img.imgSavePosnZoom(imageCollection.prefImagePosition)
         super.onStop()
     }
 

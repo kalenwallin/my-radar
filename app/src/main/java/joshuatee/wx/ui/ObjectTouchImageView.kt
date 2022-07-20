@@ -41,16 +41,16 @@ class ObjectTouchImageView {
 
     constructor(activity: Activity, context: Context, resourceId: Int) {
         img = activity.findViewById(resourceId)
-        this.context = context
+        this.context = activity
     }
 
-    constructor(activity: Activity, context: Context, toolbar: Toolbar, resourceId: Int) : this(activity, context, resourceId) {
+    constructor(activity: Activity, context: Context, toolbar: Toolbar, resourceId: Int) : this(activity, activity, resourceId) {
         setOnClickListener {
             UtilityToolbar.showHide(toolbar)
         }
     }
 
-    constructor(activity: Activity, context: Context, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int) : this(activity, context, resourceId) {
+    constructor(activity: Activity, context: Context, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int) : this(activity, activity, resourceId) {
         setOnClickListener {
             UtilityToolbar.showHide(toolbar, toolbarBottom)
         }
@@ -58,18 +58,18 @@ class ObjectTouchImageView {
 
     constructor(activity: Activity, context: Context, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String) {
         img = activity.findViewById(resourceId)
-        this.context = context
+        this.context = activity
         this.drw = drw
         this.prefTokenIdx = prefTokenIdx
     }
 
     constructor(activity: Activity, context: Context, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
-    ) : this(activity, context, resourceId, drw, prefTokenIdx) {
+    ) : this(activity, activity, resourceId, drw, prefTokenIdx) {
         setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
     constructor(activity: Activity, context: Context, toolbar: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
-    ) : this(activity, context, resourceId, drw, prefTokenIdx) {
+    ) : this(activity, activity, resourceId, drw, prefTokenIdx) {
         setOnClickListener { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -124,7 +124,7 @@ class ObjectTouchImageView {
         }
     }
 
-    fun imgSavePosnZoom(context: Context, prefStr: String) {
+    fun imgSavePosnZoom(prefStr: String) {
         if (imageLoaded) {
             val poi = img.scrollPosition
             var z = img.currentZoom

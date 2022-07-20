@@ -191,7 +191,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom(this, "SOUNDING")
+        img.imgSavePosnZoom("SOUNDING")
         super.onStop()
     }
 }

@@ -123,7 +123,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom(this, imgPrefToken)
+        img.imgSavePosnZoom(imgPrefToken)
         super.onStop()
     }
 }
