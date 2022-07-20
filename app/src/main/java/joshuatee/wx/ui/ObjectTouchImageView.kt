@@ -39,18 +39,18 @@ class ObjectTouchImageView {
     private var prefTokenIdx = ""
     private var drw: ObjectNavDrawer? = null
 
-    constructor(activity: Activity, context: Context, resourceId: Int) {
+    constructor(activity: Activity, resourceId: Int) {
         img = activity.findViewById(resourceId)
         this.context = activity
     }
 
-    constructor(activity: Activity, context: Context, toolbar: Toolbar, resourceId: Int) : this(activity, activity, resourceId) {
+    constructor(activity: Activity, toolbar: Toolbar, resourceId: Int) : this(activity, resourceId) {
         setOnClickListener {
             UtilityToolbar.showHide(toolbar)
         }
     }
 
-    constructor(activity: Activity, context: Context, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int) : this(activity, activity, resourceId) {
+    constructor(activity: Activity, context: Context, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int) : this(activity, resourceId) {
         setOnClickListener {
             UtilityToolbar.showHide(toolbar, toolbarBottom)
         }
