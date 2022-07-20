@@ -70,7 +70,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_spcswostate, R.menu.spcswostate_top, iconsEvenlySpaced = true, bottomToolbar = false)
         day = intent.getStringArrayExtra(NO)!![0]
         state = Utility.getWfoSiteName(Location.wfo).split(",")[0]
-        img = ObjectTouchImageView(this, toolbar, toolbarBottom, R.id.iv)
+        img = ObjectTouchImageView(this, toolbar, R.id.iv)
         getContent()
     }
 
@@ -109,7 +109,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
     }
 
     private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
-        val objectDialogue = ObjectDialogue(this@SpcSwoStateGraphicsActivity, list)
+        val objectDialogue = ObjectDialogue(this, list)
         objectDialogue.setNegativeButton { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)

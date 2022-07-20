@@ -38,11 +38,13 @@
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
 // [REF] ObjectTouchImageView remove redundant context
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
+// [FIX] LSRbyWfo change site does not clear cards
 ```
 [[_TOC_]]
 
 ## 55626 2022_07_20
-*
+* [ADD] In US Alerts - if you touch blank space in the top toolbar or the label to the left it will open the navigation drawer
+* [REF] In all activities when a context is needed replace "this@ForecastActivity" with "this" (example)
 
 ## 55625 2022_07_20
 * [ADD] In GOES, AWC, and NWS radar mosaic if you touch blank space in the top toolbar or the label to the left it will open the navigation drawer

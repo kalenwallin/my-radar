@@ -101,13 +101,13 @@ class ImageShowActivity : BaseActivity() {
 
     private fun showImage() {
         if (needsWhiteBackground) {
-            bitmap = UtilityImg.addColorBackground(this@ImageShowActivity, bitmap, Color.WHITE)
+            bitmap = UtilityImg.addColorBackground(this, bitmap, Color.WHITE)
         }
         img.setBitmap(bitmap)
     }
 
     private fun getContentFromStorage() {
-        img.setBitmap(UtilityIO.bitmapFromInternalStorage(this@ImageShowActivity, urls[1]))
+        img.setBitmap(UtilityIO.bitmapFromInternalStorage(this, urls[1]))
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

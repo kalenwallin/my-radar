@@ -138,8 +138,8 @@ class ImageCollectionActivity : VideoRecordActivity() {
     }
 
     private fun getAnimate() {
-        FutureVoid(this@ImageCollectionActivity,
-            { animDrawable = UtilityGoesFullDisk.getAnimation(this@ImageCollectionActivity, objectNavDrawer.url) })
+        FutureVoid(this,
+            { animDrawable = UtilityGoesFullDisk.getAnimation(this, objectNavDrawer.url) })
             { UtilityImgAnim.startAnimation(animDrawable, img) }
     }
 }

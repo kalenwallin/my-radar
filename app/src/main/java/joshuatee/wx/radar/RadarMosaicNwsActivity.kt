@@ -103,7 +103,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         img.setBitmap(bitmap)
         animRan = false
         img.firstRunSetZoomPosn(prefImagePosition)
-        Utility.writePref(this@RadarMosaicNwsActivity, prefTokenSector, objectNavDrawer.url)
+        Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
     }
 
     private fun getAnimate() {
@@ -112,8 +112,8 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
             animDrawable.stop()
         } else {
             animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
-            FutureVoid(this@RadarMosaicNwsActivity,
-                    { animDrawable = UtilityNwsRadarMosaic.getAnimation(this@RadarMosaicNwsActivity, objectNavDrawer.url) })
+            FutureVoid(this,
+                    { animDrawable = UtilityNwsRadarMosaic.getAnimation(this, objectNavDrawer.url) })
             { animRan = UtilityImgAnim.startAnimation(animDrawable, img) }
         }
     }

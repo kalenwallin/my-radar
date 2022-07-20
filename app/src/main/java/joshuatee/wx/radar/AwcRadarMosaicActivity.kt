@@ -90,13 +90,13 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
         img.setBitmap(bitmap)
         animRan = false
         img.firstRunSetZoomPosn(prefImagePosition)
-        Utility.writePref(this@AwcRadarMosaicActivity, prefTokenSector, objectNavDrawer.url)
-        Utility.writePref(this@AwcRadarMosaicActivity, prefTokenProduct, product)
+        Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
+        Utility.writePref(this, prefTokenProduct, product)
     }
 
     private fun getAnimate() {
-        FutureVoid(this@AwcRadarMosaicActivity,
-            { animDrawable = UtilityAwcRadarMosaic.getAnimation(this@AwcRadarMosaicActivity, objectNavDrawer.url, product) })
+        FutureVoid(this,
+            { animDrawable = UtilityAwcRadarMosaic.getAnimation(this, objectNavDrawer.url, product) })
             { animRan = UtilityImgAnim.startAnimation(animDrawable, img) }
     }
 

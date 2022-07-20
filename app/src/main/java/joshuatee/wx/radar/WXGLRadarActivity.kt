@@ -227,7 +227,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         img = findViewById(R.id.iv)
         img.maxZoom = 6.0f
         wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
-        objectImageMap = ObjectImageMap(this, this, R.id.map, toolbar, toolbarBottom, listOf(img, wxglSurfaceView))
+        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(img, wxglSurfaceView))
         objectImageMap.addClickHandler(::mapSwitch, UtilityImageMap::mapToRid)
         rl = findViewById(R.id.rl)
         rl.addView(wxglSurfaceView)
@@ -558,7 +558,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun progressUpdate(vararg values: String) {
         if ((values[1].toIntOrNull() ?: 0) > 1) {
-            val list = WXGLNexrad.getRadarInfo(this@WXGLRadarActivity,"").split(" ")
+            val list = WXGLNexrad.getRadarInfo(this,"").split(" ")
             if (list.size > 3)
                 toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
             else
@@ -569,7 +569,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setSubTitle() {
-        val items = WXGLNexrad.getRadarInfo(this@WXGLRadarActivity,"").split(" ")
+        val items = WXGLNexrad.getRadarInfo(this,"").split(" ")
         if (items.size > 3) {
             toolbar.subtitle = items[3]
             if (UtilityTime.isRadarTimeOld(items[3]))
@@ -749,7 +749,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun showRadarScanInfo() {
-        ObjectDialogue(this, WXGLNexrad.getRadarInfo(this@WXGLRadarActivity,""))
+        ObjectDialogue(this, WXGLNexrad.getRadarInfo(this,""))
     }
 
     private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
@@ -872,16 +872,16 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getLatLon() = LatLon(locXCurrent, locYCurrent)
 
     private fun setupAlertDialogRadarLongPress() {
-        dialogRadarLongPress = ObjectDialogue(this@WXGLRadarActivity, dialogStatusList)
+        dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)
         dialogRadarLongPress!!.setNegativeButton { dialog, _ ->
             dialog.dismiss()
-            UtilityUI.immersiveMode(this@WXGLRadarActivity)
+            UtilityUI.immersiveMode(this)
         }
         dialogRadarLongPress!!.setSingleChoiceItems { dialog, which ->
             val strName = dialogStatusList[which]
             UtilityRadarUI.doLongPressAction(
                     strName,
-                    this@WXGLRadarActivity,
+                    this,
                     wxglSurfaceView,
                     wxglRender,
                     ::longPressRadarSiteSwitch
@@ -898,10 +898,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun alertDialogTdwr() {
-        val diaTdwr = ObjectDialogue(this@WXGLRadarActivity, GlobalArrays.tdwrRadars)
+        val diaTdwr = ObjectDialogue(this, GlobalArrays.tdwrRadars)
         diaTdwr.setNegativeButton { dialog, _ ->
             dialog.dismiss()
-            UtilityUI.immersiveMode(this@WXGLRadarActivity)
+            UtilityUI.immersiveMode(this)
         }
         diaTdwr.setSingleChoiceItems { dialog, which ->
             val strName = GlobalArrays.tdwrRadars[which]
@@ -983,7 +983,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             android.R.id.home -> {
-                if (Utility.readPref(this@WXGLRadarActivity, "LAUNCH_TO_RADAR", "false") == "false") {
+                if (Utility.readPref(this, "LAUNCH_TO_RADAR", "false") == "false") {
                     NavUtils.navigateUpFromSameTask(this)
                 } else {
                     navigateUp()

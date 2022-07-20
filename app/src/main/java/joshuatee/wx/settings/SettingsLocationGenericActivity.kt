@@ -280,8 +280,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private fun saveLocation(locNum: String, xStr: String, yStr: String, labelStr: String) {
         FutureText2(
-                this@SettingsLocationGenericActivity,
-                { Location.save(this@SettingsLocationGenericActivity, locNum, xStr, yStr, labelStr) },
+                this,
+                { Location.save(this, locNum, xStr, yStr, labelStr) })
                 { toastStr ->
                     showMessage(toastStr)
                     updateTitle = true
@@ -292,7 +292,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                         notificationsCanada(false)
                     }
                 }
-        )
     }
 
     override fun onStop() {

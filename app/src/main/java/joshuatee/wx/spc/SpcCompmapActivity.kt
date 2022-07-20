@@ -108,7 +108,7 @@ class SpcCompmapActivity : BaseActivity() {
     private fun showImage() {
         img.setBitmap(bitmap)
         img.firstRunSetZoomPosn("SPCCOMPMAP")
-        Utility.writePref(this@SpcCompmapActivity, "SPCCOMPMAP_LAYERSTR", layerStr)
+        Utility.writePref(this, "SPCCOMPMAP_LAYERSTR", layerStr)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {

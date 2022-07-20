@@ -136,7 +136,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             textUrl = "SWOD48"
         }
         FutureVoid(this, ::downloadImages, ::showImages)
-        FutureVoid(this, { html = UtilityDownload.getTextProduct(this@SpcSwoActivity, textUrl) }, ::showText)
+        FutureVoid(this, { html = UtilityDownload.getTextProduct(this, textUrl) }, ::showText)
     }
 
     private fun showText() {

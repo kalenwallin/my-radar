@@ -103,7 +103,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         toolbar.subtitle = "Tap item to play, view, delete or move."
         ridFav = Utility.readPref(this, prefToken, "")
         updateList()
-        val recyclerView = ObjectRecyclerViewGeneric(this, this, R.id.card_list)
+        val recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
         adapter = PlayListAdapter(playListItems)
         recyclerView.recyclerView.adapter = adapter
         adapter.setListener(::itemSelected)
@@ -113,13 +113,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun getContent() {
         FutureVoid(
-                this@SettingsPlaylistActivity,
-                { UtilityPlayList.downloadAll(this@SettingsPlaylistActivity) },
-                {
-                    updateListNoInit()
-                    adapter.notifyDataSetChanged()
-                }
-        )
+                this,
+                { UtilityPlayList.downloadAll(this) })
+                { updateListNoInit(); adapter.notifyDataSetChanged() }
     }
 
     private fun updateList() {

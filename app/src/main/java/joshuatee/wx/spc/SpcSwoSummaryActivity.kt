@@ -58,7 +58,7 @@ class SpcSwoSummaryActivity : BaseActivity() {
         }
         toolbar.subtitle = "SPC"
         title = "Convective Outlooks"
-        objectImageSummary = ObjectImageSummary(this@SpcSwoSummaryActivity, linearLayout, bitmaps)
+        objectImageSummary = ObjectImageSummary(this, linearLayout, bitmaps)
         getContent()
     }
 
@@ -83,7 +83,7 @@ class SpcSwoSummaryActivity : BaseActivity() {
             "4-8"
         }
         objectImageSummary.setImage(index, bitmaps[index])
-        objectImageSummary.setOnClickListener(index) { ObjectIntent.showSpcSwo(this@SpcSwoSummaryActivity, arrayOf(day, "")) }
+        objectImageSummary.setOnClickListener(index) { ObjectIntent.showSpcSwo(this, arrayOf(day, "")) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

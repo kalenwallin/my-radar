@@ -83,7 +83,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     }
 
     private fun getContent() {
-        FutureVoid(this, { html = UtilityDownload.getTextProduct(this@WpcRainfallForecastActivity, textProduct) }, ::showText)
+        FutureVoid(this, { html = UtilityDownload.getTextProduct(this, textProduct) }, ::showText)
         FutureVoid(this, { bitmap = imageUrl.getImage()}, ::showImage)
     }
 
@@ -99,7 +99,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
             objectCardImage.setImage(bitmap)
         }
         objectCardImage.setOnClickListener {
-            ObjectIntent.showImage(this@WpcRainfallForecastActivity, arrayOf(imageUrl, textProduct, "true"))
+            ObjectIntent.showImage(this, arrayOf(imageUrl, textProduct, "true"))
         }
     }
 

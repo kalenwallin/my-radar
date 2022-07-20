@@ -78,7 +78,7 @@ class GoesActivity : VideoRecordActivity() {
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         activityArguments = intent.getStringArrayExtra(RID)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
-        img = ObjectTouchImageView(this, toolbar, toolbarBottom, R.id.iv, objectNavDrawer, "")
+        img = ObjectTouchImageView(this, toolbar, R.id.iv, objectNavDrawer, "")
         toolbar.setOnClickListener { objectNavDrawer.drawerLayout.openDrawer(objectNavDrawer.listView) }
         img.setMaxZoom(8.0f)
         img.setListener(objectNavDrawer) { getContent(sector) }
@@ -126,8 +126,8 @@ class GoesActivity : VideoRecordActivity() {
 
     private fun readPrefs() {
         if (activityArguments.isNotEmpty() && activityArguments[0] == "") {
-            sector = Utility.readPref(this@GoesActivity, "GOES16_SECTOR", sector)
-            objectNavDrawer.index = Utility.readPref(this@GoesActivity, "GOES16_IMG_FAV_IDX", 0)
+            sector = Utility.readPref(this, "GOES16_SECTOR", sector)
+            objectNavDrawer.index = Utility.readPref(this, "GOES16_IMG_FAV_IDX", 0)
         } else if (activityArguments.size > 1 && activityArguments[0].contains("http")) {
             // NHC floater
             goesFloater = true
@@ -215,12 +215,12 @@ class GoesActivity : VideoRecordActivity() {
 
     private fun getAnimate(frameCount: Int) {
         if (!goesFloater) {
-            FutureVoid(this@GoesActivity,
-                { animDrawable = UtilityGoes.getAnimation(this@GoesActivity, objectNavDrawer.url, sector, frameCount) })
+            FutureVoid(this,
+                { animDrawable = UtilityGoes.getAnimation(this, objectNavDrawer.url, sector, frameCount) })
                 { animDrawable.startAnimation(img) }
         } else {
-            FutureVoid(this@GoesActivity,
-                { animDrawable = UtilityGoes.getAnimationGoesFloater(this@GoesActivity, objectNavDrawer.url, sector, frameCount) })
+            FutureVoid(this,
+                { animDrawable = UtilityGoes.getAnimationGoesFloater(this, objectNavDrawer.url, sector, frameCount) })
                 { animDrawable.startAnimation(img) }
         }
     }

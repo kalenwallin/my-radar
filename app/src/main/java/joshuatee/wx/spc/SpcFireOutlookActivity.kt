@@ -84,7 +84,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun getContent() {
         FutureVoid(this, { bitmap = imageUrl.getImage() }, ::showImage)
-        FutureVoid(this, { html = UtilityDownload.getTextProduct(this@SpcFireOutlookActivity, textProduct) }, ::showText)
+        FutureVoid(this, { html = UtilityDownload.getTextProduct(this, textProduct) }, ::showText)
     }
 
     private fun showImage() {
@@ -94,7 +94,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
             objectCardImage.setImage(bitmap)
         }
         objectCardImage.setOnClickListener {
-            ObjectIntent.showImage(this@SpcFireOutlookActivity, arrayOf(imageUrl, textProduct, "true"))
+            ObjectIntent.showImage(this, arrayOf(imageUrl, textProduct, "true"))
         }
     }
 
