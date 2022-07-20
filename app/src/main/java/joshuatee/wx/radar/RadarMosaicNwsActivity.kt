@@ -74,7 +74,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         val activityArguments = intent.getStringArrayExtra(URL)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
         img = ObjectTouchImageView(this, toolbar, R.id.iv, objectNavDrawer, "")
-        toolbar.setOnClickListener { objectNavDrawer.drawerLayout.openDrawer(objectNavDrawer.listView) }
+        toolbar.setOnClickListener { objectNavDrawer.open() }
         img.setMaxZoom(8.0f)
         img.setListener(objectNavDrawer) { getContent() }
         if (activityArguments.isNotEmpty() && activityArguments[0] != "") {

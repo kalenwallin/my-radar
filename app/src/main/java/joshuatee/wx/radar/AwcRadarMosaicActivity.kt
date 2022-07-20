@@ -65,7 +65,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.awcmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
         objectNavDrawer = ObjectNavDrawer(this, UtilityAwcRadarMosaic.labels, UtilityAwcRadarMosaic.sectors) { getContent(product) }
         img = ObjectTouchImageView(this, toolbar, R.id.iv, objectNavDrawer, "")
-        toolbar.setOnClickListener { objectNavDrawer.drawerLayout.openDrawer(objectNavDrawer.listView) }
+        toolbar.setOnClickListener { objectNavDrawer.open() }
         img.setMaxZoom(8.0f)
         img.setListener(objectNavDrawer) { getContent(product) }
         sector = Utility.readPref(this, prefTokenSector, sector)

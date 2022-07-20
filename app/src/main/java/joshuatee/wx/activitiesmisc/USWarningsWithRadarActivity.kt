@@ -91,7 +91,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
             }
             getContent()
         }
-        toolbar.setOnClickListener { objectNavDrawer.drawerLayout.openDrawer(objectNavDrawer.listView) }
+        toolbar.setOnClickListener { objectNavDrawer.open() }
         getContent()
     }
 

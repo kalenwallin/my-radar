@@ -79,7 +79,7 @@ class GoesActivity : VideoRecordActivity() {
         activityArguments = intent.getStringArrayExtra(RID)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
         img = ObjectTouchImageView(this, toolbar, R.id.iv, objectNavDrawer, "")
-        toolbar.setOnClickListener { objectNavDrawer.drawerLayout.openDrawer(objectNavDrawer.listView) }
+        toolbar.setOnClickListener { objectNavDrawer.open() }
         img.setMaxZoom(8.0f)
         img.setListener(objectNavDrawer) { getContent(sector) }
         readPrefs()

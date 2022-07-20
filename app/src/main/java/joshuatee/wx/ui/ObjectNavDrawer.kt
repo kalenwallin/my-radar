@@ -137,4 +137,8 @@ class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) 
             fn()
         }
     }
+
+    fun open() {
+        drawerLayout.openDrawer(listView)
+    }
 }
