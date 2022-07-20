@@ -70,7 +70,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_spcswostate, R.menu.spcswostate_top, iconsEvenlySpaced = true, bottomToolbar = false)
         day = intent.getStringArrayExtra(NO)!![0]
         state = Utility.getWfoSiteName(Location.wfo).split(",")[0]
-        img = ObjectTouchImageView(this, this, toolbar, toolbarBottom, R.id.iv)
+        img = ObjectTouchImageView(this, toolbar, toolbarBottom, R.id.iv)
         getContent()
     }
 

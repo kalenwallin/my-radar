@@ -70,7 +70,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_spcsoundings, R.menu.spcsoundings, true)
         toolbarBottom.setOnMenuItemClickListener(this)
         star = toolbarBottom.menu.findItem(R.id.action_fav)
-        img = ObjectTouchImageView(this, this, toolbar, toolbarBottom, R.id.iv)
+        img = ObjectTouchImageView(this, toolbar, toolbarBottom, R.id.iv)
         office = UtilityLocation.getNearestSoundingSite(Location.latLon)
         imageMap = ObjectImageMap(this, this, R.id.map, toolbar, toolbarBottom, listOf<View>(img.get()))
         imageMap.addClickHandler(::mapSwitch, UtilityImageMap::mapToSnd)

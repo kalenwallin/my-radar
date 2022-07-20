@@ -50,26 +50,26 @@ class ObjectTouchImageView {
         }
     }
 
-    constructor(activity: Activity, context: Context, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int) : this(activity, resourceId) {
+    constructor(activity: Activity, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int) : this(activity, resourceId) {
         setOnClickListener {
             UtilityToolbar.showHide(toolbar, toolbarBottom)
         }
     }
 
-    constructor(activity: Activity, context: Context, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String) {
+    constructor(activity: Activity, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String) {
         img = activity.findViewById(resourceId)
         this.context = activity
         this.drw = drw
         this.prefTokenIdx = prefTokenIdx
     }
 
-    constructor(activity: Activity, context: Context, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
-    ) : this(activity, activity, resourceId, drw, prefTokenIdx) {
+    constructor(activity: Activity, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
+    ) : this(activity, resourceId, drw, prefTokenIdx) {
         setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
-    constructor(activity: Activity, context: Context, toolbar: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
-    ) : this(activity, activity, resourceId, drw, prefTokenIdx) {
+    constructor(activity: Activity, toolbar: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
+    ) : this(activity, resourceId, drw, prefTokenIdx) {
         setOnClickListener { UtilityToolbar.showHide(toolbar) }
     }
 
