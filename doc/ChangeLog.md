@@ -38,11 +38,13 @@
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
 // [REF] ObjectTouchImageView remove redundant context
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
+// [ADD] Class for star icon
 // [FIX] LSRbyWfo change site does not clear cards
 ```
 [[_TOC_]]
 
 ## 55627 2022_07_20
+* [FIX] Nexrad: if non-default option to use hi-res State lines data, not all lines were showing
 
 ## 55626 2022_07_20
 * [ADD] In US Alerts - if you touch blank space in the top toolbar or the label to the left it will open the navigation drawer
