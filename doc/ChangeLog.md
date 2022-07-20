@@ -39,8 +39,8 @@
 ```
 [[_TOC_]]
 
-## 55625 2022_07_19
-*
+## 55625 2022_07_20
+* [ADD] In GOES, AWC, and NWS radar mosaic if you touch blank space in the top toolbar or the label to the left it will open the navigation drawer
 
 ## 55624 2022_07_19
 * [REF] misc refactor

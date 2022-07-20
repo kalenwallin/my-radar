@@ -81,6 +81,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         }
         // sector = Utility.readPref(this, prefTokenSector, sector)
         objectNavDrawer.index = UtilityNwsRadarMosaic.sectors.indexOf(sector)
+        toolbar.setOnClickListener { objectNavDrawer.drawerLayout.openDrawer(objectNavDrawer.listView) }
         getContent()
     }
 
