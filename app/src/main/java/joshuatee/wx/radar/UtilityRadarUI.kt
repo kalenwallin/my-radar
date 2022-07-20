@@ -47,9 +47,9 @@ internal object UtilityRadarUI {
 
     fun getLastRadarTime(context: Context) = Utility.readPref(context, lastRadarTimePref, "")
 
-    private fun getRadarStatus(activity: Activity, context: Context, wxglRender: WXGLRender) {
-        FutureText2(context,
-                { UtilityDownload.getRadarStatusMessage(context, wxglRender.rid) },
+    private fun getRadarStatus(activity: Activity, wxglRender: WXGLRender) {
+        FutureText2(activity,
+                { UtilityDownload.getRadarStatusMessage(activity, wxglRender.rid) },
                 { s ->
                     var radarStatus = s
                     if (radarStatus == "") {
@@ -60,10 +60,10 @@ internal object UtilityRadarUI {
         )
     }
 
-    private fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Activity, context: Context) {
+    private fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Activity) {
         FutureText2(
-                context,
-                { UtilityMetar.findClosestMetar(context, wxglSurfaceView.latLon) },
+                activity,
+                { UtilityMetar.findClosestMetar(activity, wxglSurfaceView.latLon) },
                 { s -> ObjectDialogue(activity, s) }
         )
     }
@@ -147,7 +147,6 @@ internal object UtilityRadarUI {
 
     fun doLongPressAction(
             s: String,
-            context: Context,
             activity: Activity,
             wxglSurfaceView: WXGLSurfaceView,
             wxglRender: WXGLRender,
@@ -155,14 +154,14 @@ internal object UtilityRadarUI {
     ) {
         when {
             s.contains("miles from") -> {}
-            s.contains("Show Warning") -> showNearestWarning(context, wxglSurfaceView)
-            s.contains("Show Watch") -> showNearestProduct(context, PolygonType.WATCH, wxglSurfaceView)
-            s.contains("Show MCD") -> showNearestProduct(context, PolygonType.MCD, wxglSurfaceView)
-            s.contains("Show MPD") -> showNearestProduct(context, PolygonType.MPD, wxglSurfaceView)
-            s.contains("Nearest observation") -> getMetar(wxglSurfaceView, activity, context)
-            s.contains("Nearest forecast") -> showNearestForecast(context, wxglSurfaceView)
-            s.contains("Nearest meteogram") -> showNearestMeteogram(context, wxglSurfaceView)
-            s.contains("Radar status message") -> getRadarStatus(activity, context, wxglRender)
+            s.contains("Show Warning") -> showNearestWarning(activity, wxglSurfaceView)
+            s.contains("Show Watch") -> showNearestProduct(activity, PolygonType.WATCH, wxglSurfaceView)
+            s.contains("Show MCD") -> showNearestProduct(activity, PolygonType.MCD, wxglSurfaceView)
+            s.contains("Show MPD") -> showNearestProduct(activity, PolygonType.MPD, wxglSurfaceView)
+            s.contains("Nearest observation") -> getMetar(wxglSurfaceView, activity)
+            s.contains("Nearest forecast") -> showNearestForecast(activity, wxglSurfaceView)
+            s.contains("Nearest meteogram") -> showNearestMeteogram(activity, wxglSurfaceView)
+            s.contains("Radar status message") -> getRadarStatus(activity, wxglRender)
             else -> function(s)
         }
     }

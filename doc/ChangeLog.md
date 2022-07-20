@@ -39,7 +39,6 @@
 // [REF] ObjectTouchImageView remove redundant context
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 
-app/src/main/java/joshuatee/wx/radar/UtilityRadarUI.kt:    private fun getRadarStatus(activity: Activity, context: Context, wxglRender: WXGLRender) {
 app/src/main/java/joshuatee/wx/radar/UtilityRadarUI.kt:    private fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Activity, context: Context) {
 ```
 [[_TOC_]]

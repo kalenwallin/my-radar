@@ -882,7 +882,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             UtilityRadarUI.doLongPressAction(
                     strName,
                     this@WXGLRadarActivity,
-                    this@WXGLRadarActivity,
                     wxglSurfaceView,
                     wxglRender,
                     ::longPressRadarSiteSwitch
