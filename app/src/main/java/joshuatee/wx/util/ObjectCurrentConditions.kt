@@ -115,7 +115,7 @@ class ObjectCurrentConditions {
     // if older then a certain amount, download the 2nd closest site and process
     fun timeCheck(context: Context) {
         if (isUS) {
-            val obsTime: ObjectDateTime = ObjectDateTime.fromObs(timeStringUtc)
+            val obsTime = ObjectDateTime.fromObs(timeStringUtc)
             val currentTime = ObjectDateTime.getCurrentTimeInUTC()
             val isTimeCurrent = ObjectDateTime.timeDifference(currentTime, obsTime.dateTime, 120)
             if (!isTimeCurrent) {
