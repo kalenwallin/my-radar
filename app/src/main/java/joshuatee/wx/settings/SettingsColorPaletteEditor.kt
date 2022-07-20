@@ -64,7 +64,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         palTitle = findViewById(R.id.palTitle)
         palContent = findViewById(R.id.palContent)
         toolbarBottom.setOnMenuItemClickListener(this)
-        ObjectFab(this, this, R.id.fab) { fabSavePalette(this) }
+        ObjectFab(this, R.id.fab) { fabSavePalette(this) }
         ObjectCard(this, R.id.cv1)
         if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB) {
             listOf(palTitle, palContent).forEach {

@@ -36,6 +36,7 @@
 // [FIX] settings color pal editor shows "null"
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
 // [REF] ObjectTouchImageView remove redundant context
+// [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 ```
 [[_TOC_]]
 

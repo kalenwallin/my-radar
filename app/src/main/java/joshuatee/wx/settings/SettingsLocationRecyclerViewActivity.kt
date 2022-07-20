@@ -45,7 +45,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_recyclerview, null, false)
-        ObjectFab(this, this, R.id.fab_add) { addLocation() }
+        ObjectFab(this, R.id.fab_add) { addLocation() }
         toolbar.subtitle = "Tap location to edit, delete, or move."
         updateList()
         recyclerView = ObjectRecyclerViewGeneric(this, this, R.id.card_list)

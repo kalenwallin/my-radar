@@ -102,11 +102,11 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         title = activityArguments[2]
         if (om.numPanes < 2) {
-            fab1 = ObjectFab(this, this, R.id.fab1) {
+            fab1 = ObjectFab(this, R.id.fab1) {
                 om.leftClick()
                 getContent()
             }
-            fab2 = ObjectFab(this, this, R.id.fab2) {
+            fab2 = ObjectFab(this, R.id.fab2) {
                 om.rightClick()
                 getContent()
             }

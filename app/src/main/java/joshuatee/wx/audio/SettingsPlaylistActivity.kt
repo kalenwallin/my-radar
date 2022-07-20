@@ -58,14 +58,14 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_playlist, R.menu.settings_playlist, true)
         toolbarBottom.setOnMenuItemClickListener(this)
-        ObjectFab(this, this, R.id.fab) { playAll() }
-        fabPause = ObjectFab(this, this, R.id.fab3) { playItemFab() }
+        ObjectFab(this, R.id.fab) { playAll() }
+        fabPause = ObjectFab(this, R.id.fab3) { playItemFab() }
         val icon = if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying) {
             GlobalVariables.ICON_PAUSE_PRESSED
         } else {
             GlobalVariables.ICON_PAUSE_WHITE
         }
-        fabPause.fabSetResDrawable(this, icon)
+        fabPause.fabSetResDrawable(icon)
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
         diaAfd.setSingleChoiceItems { dialog, which ->
             val name = diaAfd.getItem(which)
@@ -187,14 +187,14 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         } else {
             GlobalVariables.ICON_PAUSE
         }
-        fabPause.fabSetResDrawable(this, icon)
+        fabPause.fabSetResDrawable(icon)
         if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
             UtilityNotification.createMediaControlNotification(applicationContext, "")
         }
     }
 
     private fun playAll() {
-        fabPause.fabSetResDrawable(this, GlobalVariables.ICON_PAUSE)
+        fabPause.fabSetResDrawable(GlobalVariables.ICON_PAUSE)
         if (isStoragePermissionGranted) UtilityTts.synthesizeTextAndPlayPlaylist(this, 1)
         if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
             UtilityNotification.createMediaControlNotification(applicationContext, "")

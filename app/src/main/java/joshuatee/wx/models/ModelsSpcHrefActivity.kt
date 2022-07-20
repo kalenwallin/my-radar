@@ -90,8 +90,8 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatusParam1 = menu.findItem(R.id.action_status_param1)
         miStatusParam2 = menu.findItem(R.id.action_status_param2)
         if (om.numPanes < 2) {
-            fab1 = ObjectFab(this, this, R.id.fab1) { om.leftClick() }
-            fab2 = ObjectFab(this, this, R.id.fab2) { om.rightClick() }
+            fab1 = ObjectFab(this, R.id.fab1) { om.leftClick() }
+            fab2 = ObjectFab(this, R.id.fab2) { om.rightClick() }
             menu.findItem(R.id.action_img1).isVisible = false
             menu.findItem(R.id.action_img2).isVisible = false
             if (UIPreferences.fabInModels) {
