@@ -9,7 +9,6 @@
 // TODO [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 // TODO [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 // TODO [FIX] code cleanup in utilDownloadMcd/w/mpd
-// TODO [REF] add ObjectLocation
 // TODO [FIX] 7day not honoring C/F setting
 // TODO [FIX] usalerts sps don't show radar icon if no poly
 // TODO [REF] migrate all to Future* (models/radar/LocationFragment)
@@ -19,7 +18,6 @@
 // TODO [REF] replace String.format with stuff in to.
 // TODO [FIX] review multipane data usage
 // TODO [FIX] snow squall warning enabled - no way to long press
-// TODO [FIX] settings label for C/F to indicate what it modifies
 // TODO [ADD] user request for metar homescreen widget
 // TODO [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
@@ -38,11 +36,12 @@
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 // [ADD] Class for star icon
-// [ADD] evolve ObjectNavDrawer
+// [REF] move MyApplication.locations to Location
 ```
 [[_TOC_]]
 
 ## 55628 2022_07_20
+* [REF] add ObjectLocation
 
 ## 55627 2022_07_20
 * [FIX] Nexrad: if non-default option to use hi-res State lines data, not all lines were showing

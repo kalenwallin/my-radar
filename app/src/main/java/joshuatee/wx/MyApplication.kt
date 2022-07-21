@@ -99,7 +99,7 @@ class MyApplication : Application() {
         lateinit var appContext: Context
         var contentResolverLocal: ContentResolver? = null
 
-        val locations = mutableListOf<Location>()
+        val locations = mutableListOf<ObjectLocation>()
 
         fun initPreferences(context: Context) {
             RadarPreferences.initRadarPreferences()

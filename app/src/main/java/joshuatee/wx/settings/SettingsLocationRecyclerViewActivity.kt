@@ -128,13 +128,13 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
 
     private fun moveUp(position: Int) {
         if (position > 0) {
-            val locA = Location(this, position - 1)
-            val locB = Location(this, position)
+            val locA = ObjectLocation(this, position - 1)
+            val locB = ObjectLocation(this, position)
             locA.saveToNewSlot(position)
             locB.saveToNewSlot(position - 1)
         } else {
-            val locA = Location(this, Location.numLocations - 1)
-            val locB = Location(this, 0)
+            val locA = ObjectLocation(this, Location.numLocations - 1)
+            val locB = ObjectLocation(this, 0)
             locA.saveToNewSlot(0)
             locB.saveToNewSlot(Location.numLocations - 1)
         }
@@ -143,13 +143,13 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
 
     private fun moveDown(position: Int) {
         if (position < Location.numLocations - 1) {
-            val locA = Location(this, position)
-            val locB = Location(this, position + 1)
+            val locA = ObjectLocation(this, position)
+            val locB = ObjectLocation(this, position + 1)
             locA.saveToNewSlot(position + 1)
             locB.saveToNewSlot(position)
         } else {
-            val locA = Location(this, position)
-            val locB = Location(this, 0)
+            val locA = ObjectLocation(this, position)
+            val locB = ObjectLocation(this, 0)
             locA.saveToNewSlot(0)
             locB.saveToNewSlot(position)
         }
