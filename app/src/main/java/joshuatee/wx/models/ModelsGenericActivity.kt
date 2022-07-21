@@ -126,7 +126,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         objectNavDrawer.listView.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
             objectNavDrawer.listView.setItemChecked(position, false)
-            objectNavDrawer.drawerLayout.closeDrawer(objectNavDrawer.listView)
+            objectNavDrawer.close()
             om.displayData.param[om.curImg] = objectNavDrawer.tokens[position]
             om.displayData.paramLabel[om.curImg] = objectNavDrawer.getLabel(position)
             getContent()

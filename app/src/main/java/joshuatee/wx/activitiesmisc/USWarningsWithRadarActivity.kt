@@ -81,7 +81,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
         objectNavDrawer = ObjectNavDrawer(this, objectAlertSummary.filterArray.toList())
         objectNavDrawer.listView.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
             objectNavDrawer.listView.setItemChecked(position, false)
-            objectNavDrawer.drawerLayout.closeDrawer(objectNavDrawer.listView)
+            objectNavDrawer.close()
             if (objectAlertSummary.filterArray[position].length != 2) {
                 turlLocal[0] = "^" + objectAlertSummary.filterArray[position]
                 turlLocal[1] = "us"

@@ -141,4 +141,8 @@ class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) 
     fun open() {
         drawerLayout.openDrawer(listView)
     }
+
+    fun close() {
+        drawerLayout.closeDrawer(listView)
+    }
 }

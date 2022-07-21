@@ -55,7 +55,7 @@ class SpcCompmapActivity : BaseActivity() {
         objectNavDrawer = ObjectNavDrawer(this, paramList)
         objectNavDrawer.listView.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
             objectNavDrawer.listView.setItemChecked(position, false)
-            objectNavDrawer.drawerLayout.closeDrawer(objectNavDrawer.listView)
+            objectNavDrawer.close()
             val positionStr = UtilitySpcCompmap.urlIndex[position]
             if (paramList[position].contains("(on)")) {
                 paramList[position] = paramList[position].replace("\\(on\\) ".toRegex(), "")
@@ -90,7 +90,7 @@ class SpcCompmapActivity : BaseActivity() {
             }
         }
         objectNavDrawer.listView.setItemChecked(position, false)
-        objectNavDrawer.drawerLayout.closeDrawer(objectNavDrawer.listView)
+        objectNavDrawer.close()
         if (!paramList[position].contains("(on)")) {
             paramList[position] = "(on) " + paramList[position]
         }

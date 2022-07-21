@@ -124,7 +124,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         objectNavDrawer = ObjectNavDrawer(this, stateArray)
         objectNavDrawer.listView.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
             objectNavDrawer.listView.setItemChecked(position, false)
-            objectNavDrawer.drawerLayout.closeDrawer(objectNavDrawer.listView)
+            objectNavDrawer.close()
             filter = stateArray.getOrNull(position) ?: ""
             getContent()
         }

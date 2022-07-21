@@ -38,6 +38,7 @@
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 // [ADD] Class for star icon
+// [ADD] evolve ObjectNavDrawer
 ```
 [[_TOC_]]
 
