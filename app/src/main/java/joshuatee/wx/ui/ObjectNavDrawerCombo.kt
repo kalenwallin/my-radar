@@ -43,7 +43,7 @@ class ObjectNavDrawerCombo(
 ) {
 
     private val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
-    val listView: ExpandableListView = activity.findViewById(R.id.left_drawer)
+    private val listView: ExpandableListView = activity.findViewById(R.id.left_drawer)
     private val actionBarDrawerToggle: ActionBarDrawerToggle
     var imgIdx: Int
     var imgGroupIdx: Int
@@ -87,6 +87,10 @@ class ObjectNavDrawerCombo(
             fn()
             true
         }
+    }
+
+    fun setListener2(fn: ExpandableListView.OnChildClickListener) {
+        listView.setOnChildClickListener(fn)
     }
 
     fun open() {
