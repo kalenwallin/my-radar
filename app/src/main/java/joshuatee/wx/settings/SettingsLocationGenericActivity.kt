@@ -514,7 +514,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private fun updateSubTitle() {
         val subTitleString = "WFO: " + Utility.readPref(this, "NWS$locNum", "") + " - Nexrad: " + Utility.readPref(this, "RID$locNum", "")
-        if (subTitleString != "WFO:  - Nexrad: " && updateTitle) toolbar.subtitle = subTitleString
+        if (subTitleString != "WFO:  - Nexrad: " && updateTitle) {
+            toolbar.subtitle = subTitleString
+        }
     }
 
     private fun changeSearchViewTextColor(view: View?) {
