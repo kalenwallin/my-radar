@@ -27,7 +27,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 class ObjectRecyclerViewGeneric(activity: Activity, resourceId: Int) {
 
-    val recyclerView: RecyclerView = activity.findViewById(resourceId)
+    private val recyclerView: RecyclerView = activity.findViewById(resourceId)
 
     init {
         recyclerView.setHasFixedSize(true)
@@ -43,4 +43,6 @@ class ObjectRecyclerViewGeneric(activity: Activity, resourceId: Int) {
     var adapter
         get() = recyclerView.adapter
         set(value) { recyclerView.adapter = value }
+
+    fun get() = recyclerView
 }

@@ -122,7 +122,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
             updateTitle()
             UtilityWXJobService.startService(this)
         } else {
-            ObjectPopupMessage(recyclerView.recyclerView, "Must have at least one location.")
+            ObjectPopupMessage(recyclerView.get(), "Must have at least one location.")
         }
     }
 
