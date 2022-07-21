@@ -39,7 +39,7 @@ import joshuatee.wx.util.Utility
 class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) {
 
     private val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
-    val listView: ListView = activity.findViewById(R.id.left_drawer)
+    private val listView: ListView = activity.findViewById(R.id.left_drawer)
     private val actionBarDrawerToggle: ActionBarDrawerToggle
     var tokens = listOf<String>()
     var index = 0
@@ -138,6 +138,10 @@ class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) 
             index = position
             fn()
         }
+    }
+
+    fun setListener2(fn: AdapterView.OnItemClickListener) {
+        listView.onItemClickListener = fn
     }
 
     fun setItemChecked(position: Int, value: Boolean) {
