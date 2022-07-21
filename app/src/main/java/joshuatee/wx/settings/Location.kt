@@ -130,7 +130,8 @@ class Location(val context: Context, locNumInt: Int) {
     companion object {
 
         // TODO FIXME migrate to this
-        val locations = mutableListOf<ObjectLocation>()
+//        val locations = mutableListOf<ObjectLocation>()
+        val locations = mutableListOf<Location>()
 
         var numLocations = 1
         var currentLocation = 0
