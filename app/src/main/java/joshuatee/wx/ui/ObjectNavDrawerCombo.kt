@@ -109,7 +109,5 @@ class ObjectNavDrawerCombo(
         actionBarDrawerToggle.onConfigurationChanged(newConfig)
     }
 
-    fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return actionBarDrawerToggle.onOptionsItemSelected(item)
-    }
+    fun onOptionsItemSelected(item: MenuItem) = actionBarDrawerToggle.onOptionsItemSelected(item)
 }

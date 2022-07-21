@@ -50,7 +50,9 @@ class ObjectCardStormReportItem(context: Context) {
         objectCard.setId(id)
     }
 
-    fun setListener(fn: View.OnClickListener) = objectCard.setOnClickListener(fn)
+    fun setListener(fn: View.OnClickListener) {
+        objectCard.setOnClickListener(fn)
+    }
 
     fun setTextFields(stormReport: StormReport) {
         textViewTop.text = stormReport.state + ", " + stormReport.city + " " + stormReport.time
