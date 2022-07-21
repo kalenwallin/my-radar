@@ -22,7 +22,9 @@
 package joshuatee.wx.ui
 
 import android.app.Activity
+import android.content.res.Configuration
 import android.graphics.Color
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
@@ -38,7 +40,7 @@ class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) 
 
     private val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
     val listView: ListView = activity.findViewById(R.id.left_drawer)
-    val actionBarDrawerToggle: ActionBarDrawerToggle
+    private val actionBarDrawerToggle: ActionBarDrawerToggle
     var tokens = listOf<String>()
     var index = 0
 
@@ -138,6 +140,10 @@ class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) 
         }
     }
 
+    fun setItemChecked(position: Int, value: Boolean) {
+        listView.setItemChecked(position, value)
+    }
+
     fun open() {
         drawerLayout.openDrawer(listView)
     }
@@ -148,5 +154,17 @@ class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) 
 
     fun close() {
         drawerLayout.closeDrawer(listView)
+    }
+
+    fun syncState() {
+        actionBarDrawerToggle.syncState()
+    }
+
+    fun onConfigurationChanged(newConfig: Configuration) {
+        actionBarDrawerToggle.onConfigurationChanged(newConfig)
+    }
+
+    fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return actionBarDrawerToggle.onOptionsItemSelected(item)
     }
 }
