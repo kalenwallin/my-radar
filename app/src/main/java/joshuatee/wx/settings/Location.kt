@@ -31,14 +31,6 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.util.UtilityString
 
-// implement up/down mini fab in settings
-// hide fabs if only one location
-// if up arrow selected , read in  j ( as B )  and j-1 ( as A ) provided j > 0
-// if down arrow selected , read in j ( as A ) and j+1 ( as B )  provided j < num_loc-2
-// handle corner cases later
-// if up selected, write out A(j) and B(j-1)
-// if down selected, write out A(j+1) and B(j)
-
 class Location(val context: Context, locNumInt: Int) {
 
     val x: String
@@ -148,7 +140,9 @@ class Location(val context: Context, locNumInt: Int) {
 
         fun us(xStr: String) = if (xStr.isNotEmpty()) Character.isDigit(xStr[0]) else true
 
-        fun addToListOfNames(name: String) { listOf.add(name) }
+        fun addToListOfNames(name: String) {
+            listOf.add(name)
+        }
 
         fun checkCurrentLocationValidity() {
             if (currentLocation >= MyApplication.locations.size) {
@@ -157,7 +151,9 @@ class Location(val context: Context, locNumInt: Int) {
             }
         }
 
-        private fun clearListOfNames() { listOf.clear() }
+        private fun clearListOfNames() {
+            listOf.clear()
+        }
 
         private fun initNumLocations(context: Context) {
             val numberOfLocations = Utility.readPref(context, "LOC_NUM_INT", 1)
@@ -240,7 +236,9 @@ class Location(val context: Context, locNumInt: Int) {
                 save(context, (numLocations + 1).toString(), latLon.latString, latLon.lonString, latLon.toString())
 
         fun save(context: Context, locNum: String, xStr: String, yStr: String, labelStr: String): String {
-            if (xStr == "" || yStr == "" || labelStr == "") return "Location label, latitude, and longitude all must have valid values, please try again."
+            if (xStr == "" || yStr == "" || labelStr == "") {
+                return "Location label, latitude, and longitude all must have valid values, please try again."
+            }
             val locNumInt = locNum.toIntOrNull() ?: 0
             val locNumIntCurrent = numLocations
             val locNumToSave = if (locNumInt == locNumIntCurrent + 1) locNumInt else locNumIntCurrent
