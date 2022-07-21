@@ -396,7 +396,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             KeyEvent.KEYCODE_D -> {
                 if (event.isCtrlPressed)
-                    objectNavDrawer.drawerLayout.openDrawer(GravityCompat.START)
+                    objectNavDrawer.openGravity(GravityCompat.START)
                 true
             }
             KeyEvent.KEYCODE_F -> {

@@ -386,7 +386,9 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 true
             }
             KeyEvent.KEYCODE_D -> {
-                if (event.isCtrlPressed) objectNavDrawer.drawerLayout.openDrawer(GravityCompat.START)
+                if (event.isCtrlPressed) {
+                    objectNavDrawer.openGravity(GravityCompat.START)
+                }
                 true
             }
             else -> super.onKeyUp(keyCode, event)

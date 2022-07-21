@@ -36,7 +36,7 @@ import joshuatee.wx.util.Utility
 
 class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) {
 
-    val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
+    private val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
     val listView: ListView = activity.findViewById(R.id.left_drawer)
     val actionBarDrawerToggle: ActionBarDrawerToggle
     var tokens = listOf<String>()
@@ -140,6 +140,10 @@ class ObjectNavDrawer(val activity: Activity, private var labels: List<String>) 
 
     fun open() {
         drawerLayout.openDrawer(listView)
+    }
+
+    fun openGravity(gravity: Int) {
+        drawerLayout.openDrawer(gravity)
     }
 
     fun close() {
