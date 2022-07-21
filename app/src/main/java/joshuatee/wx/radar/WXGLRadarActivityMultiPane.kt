@@ -398,7 +398,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         animateButton.title = animateButtonPlayString
         restartedZoom = true
         panesList.forEach {
-            if (objectImageMap.map.visibility == View.GONE) {
+            if (objectImageMap.visibility == View.GONE) {
                 wxglTextObjects[it].initializeLabels(this)
                 wxglTextObjects[it].addLabels()
             }
@@ -766,7 +766,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_TDWR -> alertDialogTdwr()
             R.id.action_ridmap -> {
                 objectImageMap.toggleMap()
-                oglInView = if (objectImageMap.map.visibility != View.GONE) {
+                oglInView = if (objectImageMap.visibility != View.GONE) {
                     UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
                     false
                 } else {
@@ -1115,7 +1115,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun showMap() {
         objectImageMap.toggleMap()
-        if (objectImageMap.map.visibility != View.GONE) {
+        if (objectImageMap.visibility != View.GONE) {
             UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
         } else {
             UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)

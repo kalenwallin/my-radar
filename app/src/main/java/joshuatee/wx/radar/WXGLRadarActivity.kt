@@ -318,7 +318,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         restarted = true
         restartedZoom = true
         paneList.forEach {
-            if (objectImageMap.map.visibility == View.GONE) {
+            if (objectImageMap.visibility == View.GONE) {
                 wxglTextObjects[it].initializeLabels(this)
                 wxglTextObjects[it].addLabels()
             }
@@ -1058,7 +1058,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun showMap() {
         objectImageMap.toggleMap()
-        if (objectImageMap.map.visibility != View.GONE) {
+        if (objectImageMap.visibility != View.GONE) {
             UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
         } else {
             UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)

@@ -273,7 +273,7 @@ internal object UtilityRadarUI {
         } else {
             wxglRender.deconstructLocationDot()
         }
-        if (imageMap != null && imageMap.map.visibility != View.VISIBLE) {
+        if (imageMap != null && imageMap.visibility != View.VISIBLE) {
             paneList.forEach { wxglSurfaceViews[it].visibility = View.VISIBLE }
         }
     }
