@@ -42,7 +42,7 @@ class ObjectNavDrawerCombo(
     prefPrefix: String
 ) {
 
-    val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
+    private val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
     val listView: ExpandableListView = activity.findViewById(R.id.left_drawer)
     private val actionBarDrawerToggle: ActionBarDrawerToggle
     var imgIdx: Int
