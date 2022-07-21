@@ -28,7 +28,7 @@ import android.widget.LinearLayout
 
 class ObjectLinearLayout(val context: Context) {
 
-    val linearLayout = LinearLayout(context)
+    private val linearLayout = LinearLayout(context)
 
     constructor(context: Context, parentView: LinearLayout) : this(context) {
         linearLayout.orientation = LinearLayout.VERTICAL
@@ -78,6 +78,10 @@ class ObjectLinearLayout(val context: Context) {
     var visibility
         get() = linearLayout.visibility
         set(value) { linearLayout.visibility = value }
+
+    var isBaselineAligned
+        get() = linearLayout.isBaselineAligned
+        set(value) { linearLayout.isBaselineAligned = value }
 
     var orientation
         get() = linearLayout.orientation
