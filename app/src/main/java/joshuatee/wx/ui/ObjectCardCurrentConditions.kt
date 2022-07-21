@@ -46,7 +46,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             textViewMiddle.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
             textViewBottom.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, UIPreferences.paddingSmall)
             linearLayoutVertical.addViews(listOf(textViewTop.get(), textViewMiddle.get(), textViewBottom.get()))
-            linearLayoutHorizontal.addViews(listOf(objectImageView.get(), linearLayoutVertical.linearLayout))
+            linearLayoutHorizontal.addViews(listOf(objectImageView.get(), linearLayoutVertical.get()))
         } else {
             // legacy code
             textViewTop.gravity = Gravity.CENTER

@@ -125,11 +125,11 @@ class NhcStormActivity : BaseActivity() {
                 val objectCardImage: ObjectCardImage
                 if (numberOfImages % imagesPerRow == 0) {
                     val objectLinearLayout = ObjectLinearLayout(this, linearLayoutImage.get())
-                    objectLinearLayout.linearLayout.orientation = LinearLayout.HORIZONTAL
+                    objectLinearLayout.orientation = LinearLayout.HORIZONTAL
                     horizontalLinearLayouts.add(objectLinearLayout)
-                    objectCardImage = ObjectCardImage(this, objectLinearLayout.linearLayout, bitmap, imagesPerRow)
+                    objectCardImage = ObjectCardImage(this, objectLinearLayout.get(), bitmap, imagesPerRow)
                 } else {
-                    objectCardImage = ObjectCardImage(this, horizontalLinearLayouts.last().linearLayout, bitmap, imagesPerRow)
+                    objectCardImage = ObjectCardImage(this, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
                 }
                 numberOfImages += 1
                 objectCardImage.setOnClickListener {

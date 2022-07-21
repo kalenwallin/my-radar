@@ -77,11 +77,11 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         (0..4).forEach { index ->
             if (numberOfImages % imagesPerRow == 0) {
                 val objectLinearLayout = ObjectLinearLayout(this, linearLayout)
-                objectLinearLayout.linearLayout.orientation = LinearLayout.HORIZONTAL
+                objectLinearLayout.orientation = LinearLayout.HORIZONTAL
                 horizontalLinearLayouts.add(objectLinearLayout)
-                objectCardImageList.add(ObjectCardImage(this, objectLinearLayout.linearLayout))
+                objectCardImageList.add(ObjectCardImage(this, objectLinearLayout.get()))
             } else {
-                objectCardImageList.add(ObjectCardImage(this, horizontalLinearLayouts.last().linearLayout))
+                objectCardImageList.add(ObjectCardImage(this, horizontalLinearLayouts.last().get()))
             }
             objectCardImageList[index].visibility = View.GONE
             numberOfImages += 1

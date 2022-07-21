@@ -201,11 +201,11 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
             val bitmap = UtilityImg.getBlankBitmap()
             if (numberOfImages % imagesPerRow == 0) {
                 val objectLinearLayout = ObjectLinearLayout(context, linearLayoutImages.get())
-                objectLinearLayout.linearLayout.orientation = LinearLayout.HORIZONTAL
+                objectLinearLayout.orientation = LinearLayout.HORIZONTAL
                 horizontalLinearLayouts.add(objectLinearLayout)
-                objectCardImage = ObjectCardImage(context, objectLinearLayout.linearLayout, bitmap, imagesPerRow)
+                objectCardImage = ObjectCardImage(context, objectLinearLayout.get(), bitmap, imagesPerRow)
             } else {
-                objectCardImage = ObjectCardImage(context, horizontalLinearLayouts.last().linearLayout, bitmap, imagesPerRow)
+                objectCardImage = ObjectCardImage(context, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
             }
             numberOfImages += 1
             objectCardImage.setOnClickListener { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }

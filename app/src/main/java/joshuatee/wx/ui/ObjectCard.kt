@@ -72,7 +72,7 @@ class ObjectCard {
     }
 
     fun addView(objectLinearLayout: ObjectLinearLayout) {
-        card.addView(objectLinearLayout.linearLayout)
+        card.addView(objectLinearLayout.get())
     }
 
     fun setOnClickListener(fn: View.OnClickListener) {

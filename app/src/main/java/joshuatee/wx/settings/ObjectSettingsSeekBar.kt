@@ -65,7 +65,7 @@ internal class ObjectSettingsSeekBar(
         layoutParams.setMargins(padding, padding, padding, padding)
         seekBar.layoutParams = layoutParams
         objectLinearLayout.addView(seekBar)
-        objectCard.addView(objectLinearLayout.linearLayout)
+        objectCard.addView(objectLinearLayout.get())
         updateLabel()
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {

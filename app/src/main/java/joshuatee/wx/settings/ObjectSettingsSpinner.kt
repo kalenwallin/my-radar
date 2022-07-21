@@ -78,7 +78,7 @@ class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefI
         }
         spinner.setSelection(dataAdapter.getPosition(value))
         objectLinearLayout.addView(spinner)
-        objectCard.addView(objectLinearLayout.linearLayout)
+        objectCard.addView(objectLinearLayout.get())
     }
 
     val card get() = objectCard.get()

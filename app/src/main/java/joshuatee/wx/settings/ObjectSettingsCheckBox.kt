@@ -130,7 +130,7 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
             }
         }
         objectLinearLayout.addView(checkBox)
-        objectCard.addView(objectLinearLayout.linearLayout)
+        objectCard.addView(objectLinearLayout.get())
     }
 
     fun isChecked(value: Boolean) {

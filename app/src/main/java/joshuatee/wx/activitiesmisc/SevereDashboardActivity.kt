@@ -117,8 +117,8 @@ class SevereDashboardActivity : BaseActivity() {
         listOf(0, 1).forEach {
             val card: ObjectCardImage
             if (numberOfImages % imagesPerRow == 0) {
-                val objectLinearLayout = ObjectLinearLayout(this, linearLayoutWatches.linearLayout)
-                objectLinearLayout.linearLayout.orientation = LinearLayout.HORIZONTAL
+                val objectLinearLayout = ObjectLinearLayout(this, linearLayoutWatches.get())
+                objectLinearLayout.orientation = LinearLayout.HORIZONTAL
                 horizontalLinearLayouts.add(objectLinearLayout)
                 card = ObjectCardImage(this, objectLinearLayout.get(), bitmaps[it], imagesPerRow)
             } else {
@@ -190,9 +190,9 @@ class SevereDashboardActivity : BaseActivity() {
             val card: ObjectCardImage
             if (numberOfImages % imagesPerRow == 0) {
                 val objectLinearLayout = ObjectLinearLayout(this, linearLayoutWatches.get())
-                objectLinearLayout.linearLayout.orientation = LinearLayout.HORIZONTAL
+                objectLinearLayout.orientation = LinearLayout.HORIZONTAL
                 horizontalLinearLayouts.add(objectLinearLayout)
-                card = ObjectCardImage(this, objectLinearLayout.linearLayout, sn.bitmaps[j], imagesPerRow)
+                card = ObjectCardImage(this, objectLinearLayout.get(), sn.bitmaps[j], imagesPerRow)
             } else {
                 card = ObjectCardImage(this, horizontalLinearLayouts.last().get(), sn.bitmaps[j], imagesPerRow)
             }
