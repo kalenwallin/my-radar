@@ -25,7 +25,6 @@ import android.annotation.SuppressLint
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.Menu
-import android.widget.AdapterView
 import java.util.Locale
 import android.view.MenuItem
 import android.widget.LinearLayout
