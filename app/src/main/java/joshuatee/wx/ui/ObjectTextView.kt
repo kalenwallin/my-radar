@@ -52,9 +52,13 @@ class ObjectTextView(val context: Context) {
         tv.gravity = Gravity.START
     }
 
-    constructor(context: Context, text: String) : this(context) { tv.text = text }
+    constructor(context: Context, text: String) : this(context) {
+        tv.text = text
+    }
 
-    constructor(context: Context, color: Int) : this(context) { this.color = color }
+    constructor(context: Context, color: Int) : this(context) {
+        this.color = color
+    }
 
     constructor(context: Context, backgroundText: Boolean) : this(context) {
         if (backgroundText) {
@@ -62,7 +66,9 @@ class ObjectTextView(val context: Context) {
         }
     }
 
-    constructor(view: View, resourceId: Int) : this(view.context) { tv = view.findViewById(resourceId) }
+    constructor(view: View, resourceId: Int) : this(view.context) {
+        tv = view.findViewById(resourceId)
+    }
 
     constructor(view: View, resourceId: Int, backgroundText: Boolean) : this(view, resourceId) {
         tv = view.findViewById(resourceId)
@@ -71,16 +77,22 @@ class ObjectTextView(val context: Context) {
         }
     }
 
-    constructor(view: View, resourceId: Int, color: Int) : this(view, resourceId) { this.color = color }
+    constructor(view: View, resourceId: Int, color: Int) : this(view, resourceId) {
+        this.color = color
+    }
 
     constructor(view: View, resourceId: Int, size: TextSize) : this(view.context, size) {
         tv = view.findViewById(resourceId)
         refreshTextSize(size)
     }
 
-    constructor(view: View, resourceId: Int, color: Int, size: TextSize) : this(view, resourceId, size) { this.color = color }
+    constructor(view: View, resourceId: Int, color: Int, size: TextSize) : this(view, resourceId, size) {
+        this.color = color
+    }
 
-    constructor(context: Context, size: TextSize) : this(context) { refreshTextSize(size) }
+    constructor(context: Context, size: TextSize) : this(context) {
+        refreshTextSize(size)
+    }
 
     fun refreshTextSize(size: TextSize) {
         when (size) {
