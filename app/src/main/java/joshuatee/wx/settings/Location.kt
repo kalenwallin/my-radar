@@ -22,7 +22,6 @@
 package joshuatee.wx.settings
 
 import android.content.Context
-import joshuatee.wx.MyApplication
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.util.Utility
@@ -33,8 +32,7 @@ import joshuatee.wx.util.UtilityString
 
 object Location {
 
-//    val locations = mutableListOf<ObjectLocation>()
-
+    val locations = mutableListOf<ObjectLocation>()
     var numLocations = 1
     var currentLocation = 0
         private set
@@ -48,8 +46,8 @@ object Location {
     }
 
     fun checkCurrentLocationValidity() {
-        if (currentLocation >= MyApplication.locations.size) {
-            currentLocation = MyApplication.locations.lastIndex
+        if (currentLocation >= locations.size) {
+            currentLocation = locations.lastIndex
             currentLocationStr = (currentLocation + 1).toString()
         }
     }
@@ -72,55 +70,55 @@ object Location {
         get() = (currentLocation + 1).toString()
         set(currentLocationStr) { currentLocation = (currentLocationStr.toIntOrNull() ?: 0) - 1 }
 
-    val state get() = MyApplication.locations.getOrNull(currentLocation)?.state ?: "MI"
+    val state get() = locations.getOrNull(currentLocation)?.state ?: "MI"
 
-    val wfo get() = MyApplication.locations.getOrNull(currentLocation)?.wfo ?: "DTX"
+    val wfo get() = locations.getOrNull(currentLocation)?.wfo ?: "DTX"
 
-    val rid get() = MyApplication.locations.getOrNull(currentLocation)?.rid ?: "DTX"
+    val rid get() = locations.getOrNull(currentLocation)?.rid ?: "DTX"
 
-    val x get() = MyApplication.locations.getOrNull(currentLocation)?.x ?: "0.0"
+    val x get() = locations.getOrNull(currentLocation)?.x ?: "0.0"
 
-    val y get() = MyApplication.locations.getOrNull(currentLocation)?.y ?: "-0.0"
+    val y get() = locations.getOrNull(currentLocation)?.y ?: "-0.0"
 
     val latLon get() = LatLon(x, y)
 
-    val name get() = MyApplication.locations.getOrNull(currentLocation)?.name ?: ""
+    val name get() = locations.getOrNull(currentLocation)?.name ?: ""
 
-    fun getName(locNum: Int) = MyApplication.locations.getOrNull(locNum)?.name ?: "0.0"
+    fun getName(locNum: Int) = locations.getOrNull(locNum)?.name ?: "0.0"
 
-    fun getX(locNum: Int) = MyApplication.locations.getOrNull(locNum)?.x ?: "0.0"
+    fun getX(locNum: Int) = locations.getOrNull(locNum)?.x ?: "0.0"
 
-    fun getY(locNum: Int) = MyApplication.locations.getOrNull(locNum)?.y ?: "-0.0"
+    fun getY(locNum: Int) = locations.getOrNull(locNum)?.y ?: "-0.0"
 
-    fun getRid(locNum: Int) = MyApplication.locations.getOrNull(locNum)?.rid ?: "DTX"
+    fun getRid(locNum: Int) = locations.getOrNull(locNum)?.rid ?: "DTX"
 
-    fun getWfo(locNum: Int) = MyApplication.locations.getOrNull(locNum)?.wfo ?: "DTX"
+    fun getWfo(locNum: Int) = locations.getOrNull(locNum)?.wfo ?: "DTX"
 
-    fun getObservation(locNum: Int) = MyApplication.locations.getOrNull(locNum)?.observation ?: ""
+    fun getObservation(locNum: Int) = locations.getOrNull(locNum)?.observation ?: ""
 
     fun getLatLon(locNum: Int) = LatLon(getX(locNum), getY(locNum))
 
     fun getIdentifier(locNum: Int): String {
-        val lat = MyApplication.locations.getOrNull(locNum)?.x ?: ""
-        val lon = MyApplication.locations.getOrNull(locNum)?.y ?: ""
+        val lat = locations.getOrNull(locNum)?.x ?: ""
+        val lon = locations.getOrNull(locNum)?.y ?: ""
         return "LAT" + lat + "LON" + lon
     }
 
     val locationIndex get() = currentLocation
 
-    fun isUS(locationNumber: Int) = MyApplication.locations.getOrNull(locationNumber)?.isUS ?: true
+    fun isUS(locationNumber: Int) = locations.getOrNull(locationNumber)?.isUS ?: true
 
-    fun isUS(locationNumberString: String) = MyApplication.locations[locationNumberString.toInt() - 1].isUS
+    fun isUS(locationNumberString: String) = locations[locationNumberString.toInt() - 1].isUS
 
-    val isUS get() = MyApplication.locations.getOrNull(currentLocation)?.isUS ?: true
+    val isUS get() = locations.getOrNull(currentLocation)?.isUS ?: true
 
     fun getRid(context: Context, locNum: String) = Utility.readPref(context, "RID$locNum", "")
 
     fun refreshLocationData(context: Context) {
         initNumLocations(context)
-        MyApplication.locations.clear()
+        locations.clear()
         clearListOfNames()
-        (0 until numLocations).mapTo(MyApplication.locations) { ObjectLocation(context, it) }
+        (0 until numLocations).mapTo(locations) { ObjectLocation(context, it) }
         addToListOfNames(ADD_LOC_STR)
         checkCurrentLocationValidity()
     }

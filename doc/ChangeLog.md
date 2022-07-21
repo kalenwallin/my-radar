@@ -36,12 +36,12 @@
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 // [ADD] Class for star icon
-// [REF] move MyApplication.locations to Location
 ```
 [[_TOC_]]
 
-## 55628 2022_07_20
+## 55628 2022_07_21
 * [REF] add ObjectLocation
+* [REF] move MyApplication.locations to Location
 
 ## 55627 2022_07_20
 * [FIX] Nexrad: if non-default option to use hi-res State lines data, not all lines were showing

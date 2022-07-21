@@ -23,7 +23,6 @@ package joshuatee.wx.settings
 
 import android.annotation.SuppressLint
 import android.os.Bundle
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.FutureVoid
@@ -63,7 +62,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     }
 
     private fun download() {
-        MyApplication.locations.indices.forEach { index ->
+        Location.locations.indices.forEach { index ->
             val objectForecastPackageCurrentConditions = ObjectCurrentConditions(this, index)
             currentConditions.add(objectForecastPackageCurrentConditions)
             objectForecastPackageCurrentConditions.format()
@@ -77,14 +76,14 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
 
     private fun updateList() {
         locations = MutableList(Location.numLocations) { "" }
-        MyApplication.locations.forEach {
+        Location.locations.forEach {
             it.updateObservation("")
         }
     }
 
     private fun updateListWithCurrentConditions() {
         locations.clear()
-        MyApplication.locations.forEachIndexed { index, location ->
+        Location.locations.forEachIndexed { index, location ->
             location.updateObservation(currentConditions[index].topLine)
             locations.add(currentConditions[index].topLine)
         }
