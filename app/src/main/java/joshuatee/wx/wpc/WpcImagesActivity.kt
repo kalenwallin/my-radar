@@ -50,7 +50,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     private var timePeriod = 1
     private var firstRun = false
     private var imageLoaded = false
-    private lateinit var drw: ObjectNavDrawerCombo
+    private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var activityArguments: Array<String>
     private lateinit var img: TouchImageView2
     private var calledFromHomeScreen = false
@@ -66,7 +66,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
         val actionForward = menu.findItem(R.id.action_forward)
         actionBack!!.isVisible = false
         actionForward!!.isVisible = false
-        if (drw.getUrl().contains("https://graphical.weather.gov/images/conus/")) {
+        if (objectNavDrawerCombo.getUrl().contains("https://graphical.weather.gov/images/conus/")) {
             actionBack.isVisible = true
             actionForward.isVisible = true
         }
@@ -95,9 +95,9 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
             }
         }
         UtilityWpcImages.create()
-        drw = ObjectNavDrawerCombo(this, UtilityWpcImages.groups, UtilityWpcImages.longCodes, UtilityWpcImages.shortCodes, "WPG_IMG")
-        drw.setListener { getContent() }
-        toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
+        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcImages.groups, UtilityWpcImages.longCodes, UtilityWpcImages.shortCodes, "WPG_IMG")
+        objectNavDrawerCombo.setListener { getContent() }
+        toolbar.setOnClickListener { objectNavDrawerCombo.open() }
         getContent()
     }
 
@@ -109,7 +109,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     private fun getContent() {
         if (!calledFromHomeScreen) {
             title = "Images"
-            toolbar.subtitle = drw.getLabel()
+            toolbar.subtitle = objectNavDrawerCombo.getLabel()
         } else {
             title = "Images"
             toolbar.subtitle = GlobalArrays.nwsImageProducts.findLast { it.startsWith("$homeScreenId:") }!!.split(":")[1]
@@ -120,13 +120,13 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     private fun download() {
         if (!calledFromHomeScreen) {
             val getUrl = when {
-                drw.getUrl().contains("https://graphical.weather.gov/images/conus/") -> drw.getUrl() + timePeriod + "_conus.png"
-                drw.getUrl().contains("aviationweather") -> drw.getUrl()
-                else -> drw.getUrl()
+                objectNavDrawerCombo.getUrl().contains("https://graphical.weather.gov/images/conus/") -> objectNavDrawerCombo.getUrl() + timePeriod + "_conus.png"
+                objectNavDrawerCombo.getUrl().contains("aviationweather") -> objectNavDrawerCombo.getUrl()
+                else -> objectNavDrawerCombo.getUrl()
             }
-            Utility.writePref(this, "WPG_IMG_FAV_URL", drw.getUrl())
-            Utility.writePref(this, "WPG_IMG_IDX", drw.imgIdx)
-            Utility.writePref(this, "WPG_IMG_GROUPIDX", drw.imgGroupIdx)
+            Utility.writePref(this, "WPG_IMG_FAV_URL", objectNavDrawerCombo.getUrl())
+            Utility.writePref(this, "WPG_IMG_IDX", objectNavDrawerCombo.imgIdx)
+            Utility.writePref(this, "WPG_IMG_GROUPIDX", objectNavDrawerCombo.imgGroupIdx)
             bitmap = getUrl.getImage()
         } else {
             bitmap = UtilityDownload.getImageProduct(this, homeScreenId)
@@ -146,16 +146,16 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        drw.actionBarDrawerToggle.syncState()
+        objectNavDrawerCombo.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        drw.actionBarDrawerToggle.onConfigurationChanged(newConfig)
+        objectNavDrawerCombo.onConfigurationChanged(newConfig)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (drw.actionBarDrawerToggle.onOptionsItemSelected(item)) {
+        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -171,7 +171,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else
-                    UtilityShare.bitmap(this, drw.getLabel(), bitmap)
+                    UtilityShare.bitmap(this, objectNavDrawerCombo.getLabel(), bitmap)
             }
             else -> return super.onOptionsItemSelected(item)
         }
@@ -192,19 +192,19 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     }
 
     private fun showNextImg() {
-        drw.imgIdx += 1
-        if (UtilityWpcImages.shortCodes[drw.imgGroupIdx][drw.imgIdx] == "") {
-            drw.imgIdx = 0
+        objectNavDrawerCombo.imgIdx += 1
+        if (UtilityWpcImages.shortCodes[objectNavDrawerCombo.imgGroupIdx][objectNavDrawerCombo.imgIdx] == "") {
+            objectNavDrawerCombo.imgIdx = 0
         }
         getContent()
     }
 
     private fun showPrevImg() {
-        drw.imgIdx -= 1
-        if (drw.imgIdx == -1) {
-            for (j in UtilityWpcImages.shortCodes[drw.imgGroupIdx].indices) {
-                if (UtilityWpcImages.shortCodes[drw.imgGroupIdx][j] == "") {
-                    drw.imgIdx = j - 1
+        objectNavDrawerCombo.imgIdx -= 1
+        if (objectNavDrawerCombo.imgIdx == -1) {
+            for (j in UtilityWpcImages.shortCodes[objectNavDrawerCombo.imgGroupIdx].indices) {
+                if (UtilityWpcImages.shortCodes[objectNavDrawerCombo.imgGroupIdx][j] == "") {
+                    objectNavDrawerCombo.imgIdx = j - 1
                     break
                 }
             }

@@ -63,7 +63,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var notificationToggle: MenuItem
     private var ridFavOld = ""
     private lateinit var textCard: ObjectCardText
-    private lateinit var drw: ObjectNavDrawerCombo
+    private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var scrollView: ScrollView
     private lateinit var linearLayout: LinearLayout
     private val prefToken = "NWS_TEXT_FAV"
@@ -95,8 +95,8 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         textCard = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
         UtilityWpcText.create()
-        drw = ObjectNavDrawerCombo(this, UtilityWpcText.groups, UtilityWpcText.longCodes, UtilityWpcText.shortCodes, "")
-        drw.setListener(::changeProduct)
+        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcText.groups, UtilityWpcText.longCodes, UtilityWpcText.shortCodes, "")
+        objectNavDrawerCombo.setListener(::changeProduct)
         getContent()
     }
 
@@ -146,7 +146,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (drw.actionBarDrawerToggle.onOptionsItemSelected(item)) {
+        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, prefToken)
@@ -187,7 +187,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun changeProduct() {
-        product = drw.getUrl()
+        product = objectNavDrawerCombo.getUrl()
         getContent()
     }
 
@@ -201,11 +201,11 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        drw.actionBarDrawerToggle.syncState()
+        objectNavDrawerCombo.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        drw.actionBarDrawerToggle.onConfigurationChanged(newConfig)
+        objectNavDrawerCombo.onConfigurationChanged(newConfig)
     }
 }
