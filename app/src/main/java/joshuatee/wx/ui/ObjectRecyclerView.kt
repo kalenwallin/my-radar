@@ -60,6 +60,10 @@ class ObjectRecyclerView(activity: Activity, resourceId: Int, list: MutableList<
         ca.deleteItem(index)
     }
 
+//    var adapter: RecyclerView.Adapter<RecyclerView.ViewHolder>?
+//        get() = recyclerView.adapter
+//        set(value) { recyclerView.adapter = value }
+
     fun get() = recyclerView
 
     override fun toString() = ca.toString()

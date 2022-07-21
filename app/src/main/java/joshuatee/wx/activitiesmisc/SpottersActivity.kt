@@ -105,7 +105,7 @@ class SpottersActivity : BaseActivity() {
     private fun showText() {
         markFavorites()
         adapter = AdapterSpotter(spotterList)
-        recyclerView.recyclerView.adapter = adapter
+        recyclerView.adapter = adapter
         title = spotterList.size.toString() + " " + titleString
         adapter.setListener(::itemClicked)
     }

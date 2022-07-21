@@ -39,4 +39,8 @@ class ObjectRecyclerViewGeneric(activity: Activity, resourceId: Int) {
     fun scrollToPosition(position: Int) {
         recyclerView.scrollToPosition(position)
     }
+
+    var adapter
+        get() = recyclerView.adapter
+        set(value) { recyclerView.adapter = value }
 }

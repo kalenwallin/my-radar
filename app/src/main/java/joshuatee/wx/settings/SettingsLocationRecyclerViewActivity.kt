@@ -50,7 +50,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
         updateList()
         recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
         settingsLocationAdapterList = SettingsLocationAdapterList(locations)
-        recyclerView.recyclerView.adapter = settingsLocationAdapterList
+        recyclerView.adapter = settingsLocationAdapterList
         updateTitle()
         settingsLocationAdapterList.setListener(::itemSelected)
         getContent()
@@ -93,7 +93,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     override fun onRestart() {
         updateList()
         settingsLocationAdapterList = SettingsLocationAdapterList(locations)
-        recyclerView.recyclerView.adapter = settingsLocationAdapterList
+        recyclerView.adapter = settingsLocationAdapterList
         updateTitle()
         Location.refreshLocationData(this)
         getContent()
