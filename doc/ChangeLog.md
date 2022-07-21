@@ -40,6 +40,8 @@
 [[_TOC_]]
 
 ## 55629 2022_07_21
+* [FIX] slowness in LocationEdit search icon appearing by loading cities before the activity is displayed
+* [FIX] SPC HREF - some images not working, more work is needed (non-production model service)
 
 ## 55628 2022_07_21
 * [REF] add ObjectLocation

@@ -91,13 +91,18 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         linearLayout = findViewById(R.id.linearLayout)
         rl = findViewById(R.id.rl)
 
+        UtilityCitiesExtended.create(this)
+        UtilityCitiesCanada.initialize()
+
         toolbarBottom.setOnMenuItemClickListener(this)
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
         Utility.writePref(this, "LOCATION_CANADA_CITY", "")
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
         ObjectFab(this, R.id.fab) { fabSaveLocation() }
         val me = toolbarBottom.menu
-        listOf(R.id.cv1).forEach { ObjectCard(this, it) }
+        listOf(R.id.cv1).forEach {
+            ObjectCard(this, it)
+        }
         val locNumArr = intent.getStringArrayExtra(LOC_NUM)
         locNum = locNumArr!![0]
         val locNumInt = locNum.toIntOrNull() ?: 0
@@ -308,8 +313,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val inflater = menuInflater
         inflater.inflate(R.menu.settings_location_generic, menu)
         val searchView = menu.findItem(R.id.ab_search).actionView as ArrayAdapterSearchView
-        UtilityCitiesExtended.create(this)
-        UtilityCitiesCanada.initialize()
+//        UtilityCitiesExtended.create(this)
+//        UtilityCitiesCanada.initialize()
         val combinedCitiesList = UtilityCitiesExtended.cityLabels.toList()
         val cityArrayAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, combinedCitiesList)
         cityArrayAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
