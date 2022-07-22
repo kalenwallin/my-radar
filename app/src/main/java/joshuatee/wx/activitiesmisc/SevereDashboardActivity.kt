@@ -151,11 +151,11 @@ class SevereDashboardActivity : BaseActivity() {
                 severeWarning.warningList.forEach { w ->
                     if (w.isCurrent) {
                         val objectCardDashAlertItem = ObjectCardDashAlertItem(this, linearLayoutWarnings.get(), w)
-                        objectCardDashAlertItem.setListener { showWarningDetails(w.url) }
+                        objectCardDashAlertItem.setListener { ObjectIntent.showHazard(this, arrayOf(w.url, ""))  }
 //                        objectCardDashAlertItem.radarButton.setOnClickListener {
 //                            ObjectIntent.showRadarBySite(this, w.getClosestRadar())
 //                        }
-                        objectCardDashAlertItem.detailsButton.setOnClickListener { showWarningDetails(w.url) }
+//                        objectCardDashAlertItem.detailsButton.setOnClickListener { showWarningDetails(w.url) }
                         objectCardDashAlertItem.setId(numberOfWarnings)
                         numberOfWarnings += 1
                     }
@@ -215,7 +215,7 @@ class SevereDashboardActivity : BaseActivity() {
         return true
     }
 
-    private fun showWarningDetails(url: String) {
-        ObjectIntent.showHazard(this, arrayOf(url, ""))
-    }
+//    private fun showWarningDetails(url: String) {
+//        ObjectIntent.showHazard(this, arrayOf(url, ""))
+//    }
 }

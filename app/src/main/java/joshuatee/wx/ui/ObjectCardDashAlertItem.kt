@@ -56,6 +56,7 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
         setTextFields()
         linearLayout.addView(objectCard.get())
         radarButton.setOnClickListener { ObjectIntent.showRadarBySite(context, warning.getClosestRadar()) }
+        detailsButton.setOnClickListener { ObjectIntent.showHazard(context, arrayOf(warning.url, "")) }
     }
 
     fun setListener(fn: View.OnClickListener) {
