@@ -10,7 +10,6 @@
 // TODO [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 // TODO [FIX] code cleanup in utilDownloadMcd/w/mpd
 // TODO [FIX] 7day not honoring C/F setting
-// TODO [FIX] usalerts sps don't show radar icon if no poly
 // TODO [REF] migrate all to Future* (models/radar/LocationFragment)
 // TODO [ADD] have nexrad long press verbiage match iOS version
 // TODO [REF] replace String.format with stuff in to.
@@ -34,6 +33,7 @@
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 // [ADD] Class for star icon
+// [FIX] USAlerts use polygon data to show closest radar
 ```
 [[_TOC_]]
 
@@ -42,6 +42,7 @@
 * [FIX] SPC HREF - some images not working, more work is needed (non-production model service)
 * [ADD] Settings->Notification: alphabetize with logical groups
 * [ADD] Settings: alphabetize
+* [FIX] In usalerts for sps (special weather statement) and other alerts - don't show radar button if no polygon data is present
 
 ## 55628 2022_07_21
 * [REF] add ObjectLocation

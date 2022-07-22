@@ -30,6 +30,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.TextSize
+import joshuatee.wx.util.UtilityLog
 
 class ObjectCardAlertSummaryItem(context: Context) {
 
@@ -90,6 +91,12 @@ class ObjectCardAlertSummaryItem(context: Context) {
             textViewEnd.text = "End: $endTime"
         } else {
             textViewEnd.visibility = View.GONE
+        }
+        if (capAlert.points.size < 2) {
+            UtilityLog.d("WX", "POINTS HIDE")
+            radarButton.visibility = View.GONE
+        } else {
+            UtilityLog.d("WX", "POINTS NO HIDE " + capAlert.points.size)
         }
     }
 }

@@ -57,6 +57,8 @@ class CapAlert {
     private var tornadoThreat = ""
     var motion = ""
     var extended = ""
+    // used for XML
+    private var polygon = ""
 
     fun getClosestRadar(): String {
         return ObjectWarning.getClosestRadarCompute(points)
@@ -78,6 +80,7 @@ class CapAlert {
             capAlert.event = eventText.parse("<cap:event>(.*?)</cap:event>")
             capAlert.vtec = eventText.parse("<valueName>VTEC</valueName>.*?<value>(.*?)</value>")
             capAlert.zones = eventText.parse("<valueName>UGC</valueName>.*?<value>(.*?)</value>")
+            capAlert.polygon = eventText.parse("<cap:polygon>(.*?)</cap:polygon>")
             capAlert.text = ""
             capAlert.text += capAlert.title
             capAlert.text += GlobalVariables.newline + GlobalVariables.newline
@@ -91,6 +94,7 @@ class CapAlert {
             if (UIPreferences.nwsTextRemovelinebreaks) {
                 capAlert.instructions = capAlert.instructions.replace("<br><br>", "<BR><BR>").replace("<br>", " ")
             }
+            capAlert.points = capAlert.polygon.split(" ")
             return capAlert
         }
 
