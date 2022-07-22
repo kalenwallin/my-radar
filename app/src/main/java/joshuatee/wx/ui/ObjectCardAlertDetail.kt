@@ -45,23 +45,25 @@ class ObjectCardAlertDetail(val context: Context) {
     private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
-        val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
-        objectLinearLayout.addViews(listOf(textViewTop.get(), textViewTitle.get(), textViewStart.get(), textViewEnd.get(), textViewBottom.get()))
-        val linearLayoutHorizontal = LinearLayout(context)
-        val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-        linearLayoutHorizontal.layoutParams = layoutParams
-        linearLayoutHorizontal.addView(radarButton.get())
-        linearLayoutHorizontal.addView(detailsButton.get())
-        objectLinearLayout.addView(linearLayoutHorizontal)
-        objectCard.addView(objectLinearLayout)
+        val vbox = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
+        vbox.addViews(listOf(textViewTop.get(), textViewTitle.get(), textViewStart.get(), textViewEnd.get(), textViewBottom.get()))
+
+//        val hbox = LinearLayout(context)
+//        val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+//        hbox.layoutParams = layoutParams
+//        hbox.addView(radarButton.get())
+//        hbox.addView(detailsButton.get())
+
+        val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
+        hbox.wrap()
+        hbox.addView(radarButton.get())
+        hbox.addView(detailsButton.get())
+
+        vbox.addView(hbox)
+        objectCard.addView(vbox)
     }
 
     fun get() = objectCard.get()
-
-    // FIXME TODO remove?
-    fun setId(id: Int) {
-        objectCard.setId(id)
-    }
 
     fun setListener(fn: View.OnClickListener) {
         objectCard.setOnClickListener(fn)

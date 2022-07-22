@@ -37,18 +37,22 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
 
     init {
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, Gravity.CENTER)
-        objectLinearLayout.get().layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
+        objectLinearLayout.matchParent()
         objectLinearLayout.isBaselineAligned = false
         objectCard.addView(objectLinearLayout)
         repeat(numberOfColumns) {
-            val linearLayout = LinearLayout(context)
-            linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
-            objectLinearLayout.addView(linearLayout)
+//            val linearLayout = LinearLayout(context)
+//            linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
+//
+
+            val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
+            hbox.wrap()
+            objectLinearLayout.addView(hbox)
             val textView = TextView(context)
             textViews.add(textView)
             textView.gravity = Gravity.START
             textView.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-            linearLayout.addView(textView)
+            hbox.addView(textView)
         }
     }
 

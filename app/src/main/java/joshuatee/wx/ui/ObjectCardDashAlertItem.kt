@@ -42,17 +42,24 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
     private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
-        val linearLayoutVertical = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
+        val vbox = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
         listOf(textViewTop, textViewTitle, textViewStart, textViewEnd, textViewBottom).forEach {
-            linearLayoutVertical.addView(it)
+            vbox.addView(it)
         }
-        val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-        val linearLayoutHorizontal = LinearLayout(context)
-        linearLayoutHorizontal.layoutParams = layoutParams
-        linearLayoutHorizontal.addView(radarButton.get())
-        linearLayoutHorizontal.addView(detailsButton.get())
-        linearLayoutVertical.addView(linearLayoutHorizontal)
-        objectCard.addView(linearLayoutVertical)
+
+//        val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+//        val hbox = LinearLayout(context)
+//        hbox.layoutParams = layoutParams
+//        hbox.addView(radarButton.get())
+//        hbox.addView(detailsButton.get())
+
+        val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
+        hbox.wrap()
+        hbox.addView(radarButton.get())
+        hbox.addView(detailsButton.get())
+
+        vbox.addView(hbox)
+        objectCard.addView(vbox)
         setTextFields()
         linearLayout.addView(objectCard.get())
         radarButton.setOnClickListener { ObjectIntent.showRadarBySite(context, warning.getClosestRadar()) }
@@ -70,8 +77,4 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
         textViewEnd.text = warning.expires.replace("T", " ").replace(Regex(":00-0[0-9]:00"), "").replace(Regex(":00-10:00"), "")
         textViewBottom.text = warning.area
     }
-
-//    fun setId(id: Int) {
-//        objectCard.setId(id)
-//    }
 }

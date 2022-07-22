@@ -46,6 +46,7 @@ class ObjectCardStormReportItem(context: Context) {
 
     fun get() = objectCard.get()
 
+    // This is needed for long press on the card for archived L2 radar (unreliable feature which should be removed)
     fun setId(id: Int) {
         objectCard.setId(id)
     }

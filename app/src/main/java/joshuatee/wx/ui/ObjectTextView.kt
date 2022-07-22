@@ -26,6 +26,7 @@ import androidx.appcompat.widget.AppCompatTextView
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.widget.LinearLayout
 import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
@@ -118,6 +119,14 @@ class ObjectTextView(val context: Context) {
     private fun setAsSmallText() {
         tv.setTextColor(UIPreferences.backgroundColor)
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+    }
+
+    fun matchParent() {
+        tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
+    }
+
+    fun wrap() {
+        tv.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
     }
 
     fun setOnClickListener(fn: View.OnClickListener) {

@@ -143,7 +143,6 @@ class SevereDashboardActivity : BaseActivity() {
 
     private fun updateWarnings() {
         linearLayoutWarnings.removeAllViews()
-//        var numberOfWarnings = 0
         listOf(PolygonType.TOR, PolygonType.TST, PolygonType.FFW).forEach {
             val severeWarning = warningsByType[it]!!
             if (severeWarning.getCount() > 0) {
@@ -152,8 +151,6 @@ class SevereDashboardActivity : BaseActivity() {
                     if (w.isCurrent) {
                         val objectCardDashAlertItem = ObjectCardDashAlertItem(this, linearLayoutWarnings.get(), w)
                         objectCardDashAlertItem.setListener { ObjectIntent.showHazard(this, arrayOf(w.url, ""))  }
-//                        objectCardDashAlertItem.setId(numberOfWarnings)
-//                        numberOfWarnings += 1
                     }
                 }
             }

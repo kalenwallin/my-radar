@@ -52,7 +52,7 @@ internal class ObjectSettingsSeekBar(
 
     init {
         objectTextView.setPadding(UIPreferences.padding)
-        objectTextView.get().layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
+        objectTextView.wrap()
         objectTextView.gravity = Gravity.TOP
         objectTextView.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)

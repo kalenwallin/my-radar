@@ -38,16 +38,16 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
     private val bottomLineText = ObjectTextView(context, backgroundText = true)
 
     init {
-        val horizontalContainer = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
-        val verticalContainer = ObjectLinearLayout(context, LinearLayout.VERTICAL)
+        val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
+        val vbox = ObjectLinearLayout(context, LinearLayout.VERTICAL)
         topLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         bottomLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
-        verticalContainer.addViews(listOf(topLineText.get(), bottomLineText.get()))
+        vbox.addViews(listOf(topLineText.get(), bottomLineText.get()))
         if (!UIPreferences.locfragDontShowIcons) {
-            horizontalContainer.addView(objectImageView)
+            hbox.addView(objectImageView)
         }
-        horizontalContainer.addView(verticalContainer)
-        objectCard.addView(horizontalContainer)
+        hbox.addView(vbox)
+        objectCard.addView(hbox)
         val items = if (forecasts.size > day) {
             forecasts[day].split(": ")
         } else {

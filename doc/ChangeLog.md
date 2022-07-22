@@ -34,7 +34,17 @@
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 // [ADD] Class for star icon
 // [FIX] USAlerts use polygon data to show closest radar
+// [FIX] USAlerts state count is not accurate
 // [FIX] check that dash alert is using polygon for radar detection
+// [REF] rationalize other cards
+// [REF] consider VBox/HBox for consistency with desktop and reduced verbiage
+// [REF] scan for and refactor: val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+// [REF] Look for LinearLayout that should be ObjectLinearLayout
+// [REF] Use ObjectTextView in ObjectCardVerticalText and ObjectSettings*
+// [REF] write wrapper class for SeekBar
+// [REF] write wrapper class for Spinner
+// [REF] ObjectNHC should not pass LinearLayout to card
+// [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
 ```
 [[_TOC_]]
 

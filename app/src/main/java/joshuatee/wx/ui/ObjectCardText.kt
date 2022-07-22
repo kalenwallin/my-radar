@@ -48,7 +48,9 @@ class ObjectCardText(context: Context) {
         objectCard.addView(tv)
     }
 
-    constructor(context: Context, linearLayout: LinearLayout) : this(context) { linearLayout.addView(get()) }
+    constructor(context: Context, linearLayout: LinearLayout) : this(context) {
+        linearLayout.addView(get())
+    }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
         linearLayout.addView(get())
