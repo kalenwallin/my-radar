@@ -39,7 +39,7 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
     private val textViewEnd = ObjectTextView(context)
     private val textViewBottom = ObjectTextView(context, backgroundText = true)
     private val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
-    val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
+    private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
         val linearLayoutVertical = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
@@ -71,7 +71,7 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
         textViewBottom.text = warning.area
     }
 
-    fun setId(id: Int) {
-        objectCard.setId(id)
-    }
+//    fun setId(id: Int) {
+//        objectCard.setId(id)
+//    }
 }

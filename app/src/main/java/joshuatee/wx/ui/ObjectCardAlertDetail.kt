@@ -41,8 +41,8 @@ class ObjectCardAlertDetail(val context: Context) {
     private val textViewStart = ObjectTextView(context, TextSize.SMALL)
     private val textViewEnd = ObjectTextView(context, TextSize.SMALL)
     private val textViewBottom = ObjectTextView(context, backgroundText = true)
-    val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
-    val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
+    private val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
+    private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
@@ -58,6 +58,7 @@ class ObjectCardAlertDetail(val context: Context) {
 
     fun get() = objectCard.get()
 
+    // FIXME TODO remove?
     fun setId(id: Int) {
         objectCard.setId(id)
     }
