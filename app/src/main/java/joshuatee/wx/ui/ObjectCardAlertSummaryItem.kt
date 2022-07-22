@@ -28,11 +28,13 @@ import android.widget.LinearLayout
 import joshuatee.wx.Extensions.parseMultiple
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert
+import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.util.UtilityLog
 
-class ObjectCardAlertSummaryItem(context: Context) {
+class ObjectCardAlertSummaryItem(val context: Context) {
 
     private val objectCard = ObjectCard(context)
     private val textViewTop = ObjectTextView(context, UIPreferences.textHighlightColor)
@@ -96,7 +98,8 @@ class ObjectCardAlertSummaryItem(context: Context) {
             UtilityLog.d("WX", "POINTS HIDE")
             radarButton.visibility = View.GONE
         } else {
-            UtilityLog.d("WX", "POINTS NO HIDE " + capAlert.points.size)
+            UtilityLog.d("WX", "POINTS NO HIDE " + capAlert.points.size + " " + capAlert.getClosestRadarXml())
+            radarButton.setOnClickListener { ObjectIntent.showRadarBySite(context, capAlert.getClosestRadarXml()) }
         }
     }
 }

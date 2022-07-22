@@ -27,6 +27,8 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.ObjectWarning
+import joshuatee.wx.radar.LatLon
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.UtilityString
 
 class CapAlert {
@@ -62,6 +64,23 @@ class CapAlert {
 
     fun getClosestRadar(): String {
         return ObjectWarning.getClosestRadarCompute(points)
+    }
+
+    fun getClosestRadarXml(): String {
+        if (points.size > 2) {
+            val latTmp = points[0]
+            val list1 = latTmp.split(",")
+            val lat = list1[0]
+            val lonTmp = points[0]
+            val list2 = lonTmp.split(",")
+            val lon = list2[1]
+            val radarSites = UtilityLocation.getNearestRadarSites(LatLon(lat, lon), 1, false)
+            if (radarSites.isEmpty()) {
+                return ""
+            }
+            return radarSites[0].name
+        }
+        return ""
     }
 
     companion object {
