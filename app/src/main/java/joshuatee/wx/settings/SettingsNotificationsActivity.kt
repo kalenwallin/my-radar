@@ -46,25 +46,25 @@ import joshuatee.wx.util.Utility
 
 class SettingsNotificationsActivity : BaseActivity() {
 
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: LinearLayout
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        linearLayout = findViewById(R.id.linearLayout)
+        box = findViewById(R.id.linearLayout)
         toolbar.subtitle = "Please tap on text for additional help."
-        val cardSound = ObjectCardText(this, linearLayout, "Notification sound chooser", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
-        val cardWFOFilter = ObjectCardText(this, linearLayout, "WFO notification filter", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
+        val cardSound = ObjectCardText(this, box, "Notification sound chooser", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
+        val cardWFOFilter = ObjectCardText(this, box, "WFO notification filter", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
         ObjectCardText(
                 this,
-                linearLayout,
+                box,
                 "Text product notifications: " + UtilityNotificationTextProduct.showAll(),
                 UIPreferences.textSizeNormal,
                 UIPreferences.paddingSettings
         )
         cardSound.setOnClickListener { notifSoundPicker() }
         cardWFOFilter.setOnClickListener { showWFONotificationFilterDialogue() }
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "NHC Advisories EPAC",
@@ -72,7 +72,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_nhc_epac
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "NHC Advisories ATL",
@@ -80,7 +80,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_nhc_atl
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "SPC MCD",
@@ -88,7 +88,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_mcd
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "SPC SWO",
@@ -96,7 +96,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_swo
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "SPC SWO include slight",
@@ -104,7 +104,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_swo2
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "SPC Watch",
@@ -112,7 +112,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_wat
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "US Tornado",
@@ -120,7 +120,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_tornado
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "WPC MPD",
@@ -128,7 +128,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_mpd
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Sound: NHC Advisories EPAC",
@@ -136,7 +136,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_nhc_epac_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Sound: NHC Advisories ATL",
@@ -144,7 +144,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_nhc_atl_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Sound: SPC MCD",
@@ -152,7 +152,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_spcmcd_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Sound: SPC SWO",
@@ -160,7 +160,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_spcswo_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Sound: SPC Watch",
@@ -168,7 +168,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_spcwat_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Sound: Text products",
@@ -176,7 +176,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_text_prod_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Sound: US Tornado",
@@ -184,7 +184,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_tornado_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Sound: WPC MPD Sound",
@@ -192,7 +192,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_wpcmpd_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Alert only once",
@@ -200,7 +200,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_onlyonce_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Auto cancel notifs",
@@ -208,7 +208,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_autocancel_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Blackout alert sounds",
@@ -216,7 +216,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_blackout_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Notif text to speech",
@@ -224,7 +224,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.tv_notif_tts_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Play sound repeatedly",
@@ -232,7 +232,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.tv_notif_sound_repeat_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsCheckBox(
                         this,
                         "Tor warn override blackout",
@@ -240,7 +240,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_blackout_tornado_label
                 ).get()
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsSeekBar(
                         this,
                         "Notification check interval in minutes",
@@ -251,7 +251,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         121
                 ).card
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsSeekBar(
                         this,
                         "Notification blackout - AM(h)",
@@ -262,7 +262,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         23
                 ).card
         )
-        linearLayout.addView(
+        box.addView(
                 ObjectSettingsSeekBar(
                         this,
                         "Notification blackout - PM(h)",

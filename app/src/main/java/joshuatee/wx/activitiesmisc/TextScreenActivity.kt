@@ -50,18 +50,18 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var url = ""
     private var html = ""
     private lateinit var textCard: ObjectCardText
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: LinearLayout
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.shared_tts)
-        linearLayout = findViewById(R.id.linearLayout)
+        box = findViewById(R.id.linearLayout)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         toolbarBottom.setOnMenuItemClickListener(this)
         activityArguments = intent.getStringArrayExtra(URL)!!
         url = activityArguments[0]
         title = activityArguments[1]
-        textCard = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
+        textCard = ObjectCardText(this, box, toolbar, toolbarBottom)
         if (!url.startsWith("http")) {
             if (url.contains("<")) textCard.text = Utility.fromHtml(url) else textCard.text = url
             html = url

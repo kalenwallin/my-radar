@@ -31,7 +31,7 @@
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] settings color pal editor shows "null"
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
-// [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
+// [REF] shorten name of some objects ObjectTouchImageView -> TouchImage, etc, ObjectTextView
 // [ADD] Class for star icon
 // [FIX] USAlerts use polygon data to show closest radar
 // [FIX] USAlerts state count is not accurate
@@ -45,10 +45,14 @@
 // [REF] write wrapper class for Spinner
 // [REF] ObjectNHC should not pass LinearLayout to card
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
+// [REF] rename ObjectLinearLayout to HBox and VBox move to addWidget/addLayout (mimic desktop)
+// [REF] rename activityArguments to arguments
+// [REF] scan for android.widget.TextView, have ObjectTextView accept layout id
 ```
 [[_TOC_]]
 
 ## 55631 2022_07_22
+* [REF] misc refactor
 
 ## 55630 2022_07_22
 * [REF] misc refactor

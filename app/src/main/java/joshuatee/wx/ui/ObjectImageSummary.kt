@@ -41,14 +41,12 @@ class ObjectImageSummary(context: Context, val linearLayout: LinearLayout, val b
         var numberOfImages = 0
         val horizontalLinearLayouts = mutableListOf<ObjectLinearLayout>()
         bitmaps.forEach { bitmap ->
-            val objectCardImage: ObjectCardImage
-            if (numberOfImages % imagesPerRow == 0) {
-                val objectLinearLayout = ObjectLinearLayout(context, linearLayout)
-                objectLinearLayout.orientation = LinearLayout.HORIZONTAL
-                horizontalLinearLayouts.add(objectLinearLayout)
-                objectCardImage = ObjectCardImage(context, objectLinearLayout.get(), bitmap, imagesPerRow)
+            val objectCardImage = if (numberOfImages % imagesPerRow == 0) {
+                val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, linearLayout)
+                horizontalLinearLayouts.add(hbox)
+                ObjectCardImage(context, hbox.get(), bitmap, imagesPerRow)
             } else {
-                objectCardImage = ObjectCardImage(context, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
+                ObjectCardImage(context, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
             }
             objectCardImages.add(objectCardImage)
             numberOfImages += 1

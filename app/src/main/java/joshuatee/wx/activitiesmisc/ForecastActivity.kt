@@ -66,7 +66,7 @@ class ForecastActivity : BaseActivity() {
     private lateinit var linearLayoutHazards: ObjectLinearLayout
     private val hazardCards = mutableListOf<ObjectCardText>()
     private lateinit var scrollView: ScrollView
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: LinearLayout
     private var bitmapForCurrentCondition = UtilityImg.getBlankBitmap()
     private var bitmaps = listOf<Bitmap>()
 
@@ -79,15 +79,15 @@ class ForecastActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         scrollView = findViewById(R.id.scrollView)
-        linearLayout = findViewById(R.id.linearLayout)
+        box = findViewById(R.id.linearLayout)
         val activityArguments = intent.getStringArrayExtra(URL)!!
         latLon = LatLon(activityArguments[0], activityArguments[1])
         title = "Forecast for"
         toolbar.subtitle = latLon.latString + "," + latLon.lonString
         objectCardCurrentConditions = ObjectCardCurrentConditions(this, 2)
-        linearLayout.addView(objectCardCurrentConditions.get())
-        linearLayoutHazards = ObjectLinearLayout(this, linearLayout)
-        linearLayoutForecast = ObjectLinearLayout(this, linearLayout)
+        box.addView(objectCardCurrentConditions.get())
+        linearLayoutHazards = ObjectLinearLayout(this, box)
+        linearLayoutForecast = ObjectLinearLayout(this, box)
         getContent()
     }
 
@@ -168,6 +168,6 @@ class ForecastActivity : BaseActivity() {
 
     private fun saveLocation() {
         val message = Location.save(this, latLon)
-        ObjectPopupMessage(linearLayout, message)
+        ObjectPopupMessage(box, message)
     }
 }

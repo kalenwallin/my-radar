@@ -86,7 +86,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var stormReports = mutableListOf<StormReport>()
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var scrollView: ScrollView
-    private lateinit var linearLayoutMain: LinearLayout
+    private lateinit var box: LinearLayout
     private lateinit var objectCardImage: ObjectCardImage
     private lateinit var boxImages: ObjectLinearLayout
     private lateinit var boxText: ObjectLinearLayout
@@ -96,9 +96,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_show_navdrawer_bottom_toolbar, R.menu.spc_stormreports)
         scrollView = findViewById(R.id.scrollView)
-        linearLayoutMain = findViewById(R.id.linearLayout)
-        boxImages = ObjectLinearLayout(this, linearLayoutMain)
-        boxText = ObjectLinearLayout(this, linearLayoutMain)
+        box = findViewById(R.id.linearLayout)
+        boxImages = ObjectLinearLayout(this, box)
+        boxText = ObjectLinearLayout(this, box)
         objectCardImage = ObjectCardImage(this, boxImages.get(), UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false

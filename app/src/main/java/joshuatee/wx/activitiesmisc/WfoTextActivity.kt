@@ -94,7 +94,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var objectCardText: ObjectCardText
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var scrollView: ScrollView
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: LinearLayout
     private var originalWfo = ""
     private val fixedWidthProducts = listOf("RTP", "RWR", "CLI", "RVA")
     private var wfoProd = mutableListOf<String>()
@@ -113,11 +113,11 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_afd, R.menu.afd)
         scrollView = findViewById(R.id.scrollView)
-        linearLayout = findViewById(R.id.linearLayout)
+        box = findViewById(R.id.linearLayout)
         toolbarBottom.setOnMenuItemClickListener(this)
         objectNavDrawer = ObjectNavDrawer(this, UtilityWfoText.labels, UtilityWfoText.codes, ::getContentFixThis)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
-        objectCardText = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
+        objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
         star = toolbarBottom.menu.findItem(R.id.action_fav)
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         activityArguments = intent.getStringArrayExtra(URL)!!
@@ -201,7 +201,9 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             else -> product + wfo
         }
         toolbar.subtitle = UtilityWfoText.codeToName[product]
-        cardList.forEach { linearLayout.removeView(it) }
+        cardList.forEach {
+            box.removeView(it)
+        }
         objectCardText.visibility = View.VISIBLE
         scrollView.visibility = View.VISIBLE
         if (html == "") {
@@ -243,7 +245,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             R.id.action_fav -> toggleFavorite()
             R.id.action_notif_text_prod -> {
-                UtilityNotificationTextProduct.toggle(this, linearLayout, product + wfo)
+                UtilityNotificationTextProduct.toggle(this, box, product + wfo)
                 updateSubmenuNotificationText()
             }
             R.id.action_prod_by_state -> {
@@ -323,7 +325,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         objectCardText.visibility = View.GONE
         cardList.clear()
         wfoProd.forEach {
-            val textCard = ObjectCardText(this, linearLayout)
+            val textCard = ObjectCardText(this, box)
             textCard.setTextAndTranslate(it)
             cardList.add(textCard.get())
         }

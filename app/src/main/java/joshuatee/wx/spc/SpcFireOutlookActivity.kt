@@ -57,7 +57,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var activityArguments: Array<String>
     private lateinit var objectCardImage: ObjectCardImage
     private lateinit var objectCardText: ObjectCardText
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: LinearLayout
     private var tabletInLandscape = false
     private var html = ""
 
@@ -69,16 +69,16 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         imageUrl = activityArguments[1]
         title = "Fire Weather Outlook"
         toolbar.subtitle = "SPC $textProduct"
-        linearLayout = findViewById(R.id.linearLayout)
+        box = findViewById(R.id.linearLayout)
         toolbarBottom.setOnMenuItemClickListener(this)
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
         if (tabletInLandscape) {
-            linearLayout.orientation = LinearLayout.HORIZONTAL
-            objectCardImage = ObjectCardImage(this, linearLayout, UtilityImg.getBlankBitmap(), 2)
+            box.orientation = LinearLayout.HORIZONTAL
+            objectCardImage = ObjectCardImage(this, box, UtilityImg.getBlankBitmap(), 2)
         } else {
-            objectCardImage = ObjectCardImage(this, linearLayout)
+            objectCardImage = ObjectCardImage(this, box)
         }
-        objectCardText = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
+        objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
         getContent()
     }
 

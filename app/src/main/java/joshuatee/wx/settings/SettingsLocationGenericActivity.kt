@@ -79,7 +79,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var locLabelEt: EditText
     private lateinit var locXEt: EditText
     private lateinit var locYEt: EditText
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: LinearLayout
     private lateinit var rl: RelativeLayout
 
     @SuppressLint("MissingSuperCall")
@@ -88,7 +88,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         locLabelEt = findViewById(R.id.locLabelEt)
         locXEt = findViewById(R.id.locXEt)
         locYEt = findViewById(R.id.locYEt)
-        linearLayout = findViewById(R.id.linearLayout)
+        box = findViewById(R.id.linearLayout)
         rl = findViewById(R.id.rl)
 
         UtilityCitiesExtended.create(this)
@@ -225,7 +225,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 alertSpcfwSw,
                 alertWpcmpdSw
         ).forEach{
-            linearLayout.addView(it.get())
+            box.addView(it.get())
         }
         hideNonUSNotifications()
     }

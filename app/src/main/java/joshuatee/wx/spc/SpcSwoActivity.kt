@@ -59,7 +59,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var day = ""
     private var playlistProd = ""
     private lateinit var objectCardText: ObjectCardText
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: LinearLayout
     private val objectCardImageList = mutableListOf<ObjectCardImage>()
     private var imagesPerRow = 2
     private var imageLabel = ""
@@ -67,7 +67,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcswo)
-        linearLayout = findViewById(R.id.linearLayout)
+        box = findViewById(R.id.linearLayout)
         if (UtilityUI.isLandScape(this) && UtilityUI.isTablet()) {
             imagesPerRow = 4
         }
@@ -76,8 +76,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val horizontalLinearLayouts = mutableListOf<ObjectLinearLayout>()
         (0..4).forEach { index ->
             if (numberOfImages % imagesPerRow == 0) {
-                val objectLinearLayout = ObjectLinearLayout(this, linearLayout)
-                objectLinearLayout.orientation = LinearLayout.HORIZONTAL
+                val objectLinearLayout = ObjectLinearLayout(this, LinearLayout.HORIZONTAL, box)
                 horizontalLinearLayouts.add(objectLinearLayout)
                 objectCardImageList.add(ObjectCardImage(this, objectLinearLayout.get()))
             } else {
@@ -86,7 +85,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             objectCardImageList[index].visibility = View.GONE
             numberOfImages += 1
         }
-        objectCardText = ObjectCardText(this, linearLayout, toolbar, toolbarBottom)
+        objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
         activityArguments = intent.getStringArrayExtra(NUMBER)!!
         day = activityArguments[0]
         title = "Day $day Convective Outlook"

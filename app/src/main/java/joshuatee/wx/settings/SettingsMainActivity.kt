@@ -36,12 +36,12 @@ import joshuatee.wx.util.*
 
 class SettingsMainActivity : BaseActivity() {
 
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: LinearLayout
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        linearLayout = findViewById(R.id.linearLayout)
+        box = findViewById(R.id.linearLayout)
         UtilityTheme.setPrimaryColor(this)
         val version = Utility.getVersion(this)
         val textSize = UIPreferences.textSizeLarge
@@ -73,7 +73,7 @@ class SettingsMainActivity : BaseActivity() {
                 cardUI.get(),
                 cardWidgets.get(),
         ).forEach {
-            linearLayout.addView(it)
+            box.addView(it)
         }
     }
 
