@@ -35,6 +35,7 @@
 // [ADD] Class for star icon
 // [FIX] USAlerts use polygon data to show closest radar
 // [REF] rename ObjectCardAlertSummaryItem to ObjectCardAlertDetail
+// [FIX] check that dash alert is using polygon for radar detection
 ```
 [[_TOC_]]
 
