@@ -38,6 +38,8 @@
 ```
 [[_TOC_]]
 
+## 55630 2022_07_22
+
 ## 55629 2022_07_22
 * [FIX] slowness in LocationEdit search icon appearing by loading cities before the activity is displayed
 * [FIX] SPC HREF - some images not working, more work is needed (non-production model service)
