@@ -75,7 +75,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     companion object { const val URL = "" }
 
     private var firstTime = true
-    private lateinit var activityArguments: Array<String>
+    private lateinit var arguments: Array<String>
     private var product = ""
     private var wfo = ""
     private lateinit var imageMap: ObjectImageMap
@@ -120,18 +120,18 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
         star = toolbarBottom.menu.findItem(R.id.action_fav)
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
-        activityArguments = intent.getStringArrayExtra(URL)!!
-        wfo = activityArguments[0]
+        arguments = intent.getStringArrayExtra(URL)!!
+        wfo = arguments[0]
         if (Utility.readPref(this, "WFO_REMEMBER_LOCATION", "") == "true") {
             wfo = Utility.readPref(this, "WFO_LAST_USED", Location.wfo)
         }
         if (wfo == "") {
             wfo = "OUN"
         }
-        product = if (activityArguments[1] == "") {
+        product = if (arguments[1] == "") {
             UIPreferences.wfoTextFav
         } else {
-            activityArguments[1]
+            arguments[1]
         }
         if (product.startsWith("RTP") && product.length == 5) {
             val state = Utility.getWfoSiteName(wfo).split(",")[0]
@@ -215,8 +215,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         } else {
             objectCardText.typefaceDefault()
         }
-        UtilityTts.conditionalPlay(activityArguments, 2, applicationContext, html, product)
-        if (activityArguments[1] == "") {
+        UtilityTts.conditionalPlay(arguments, 2, applicationContext, html, product)
+        if (arguments[1] == "") {
             if (product.startsWith("RTP") && product.length == 5) {
                 Utility.writePref(this, "WFO_TEXT_FAV", "RTPZZ")
             } else {

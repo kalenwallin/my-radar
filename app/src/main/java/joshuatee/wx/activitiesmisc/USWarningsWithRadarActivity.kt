@@ -73,9 +73,9 @@ class USWarningsWithRadarActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_show_navdrawer, R.menu.uswarn, false)
         scrollView = findViewById(R.id.scrollView)
         box = findViewById(R.id.linearLayout)
-        val activityArguments = intent.getStringArrayExtra(URL)!!
-        turlLocal[0] = activityArguments[0]
-        turlLocal[1] = activityArguments[1]
+        val arguments = intent.getStringArrayExtra(URL)!!
+        turlLocal[0] = arguments[0]
+        turlLocal[1] = arguments[1]
         objectAlertSummary = ObjectAlertSummary(this, box, scrollView)
         objectNavDrawer = ObjectNavDrawer(this, objectAlertSummary.filterArray.toList())
         objectNavDrawer.setListener2 { _, _, position, _ ->
