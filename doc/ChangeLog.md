@@ -12,7 +12,6 @@
 // TODO [FIX] 7day not honoring C/F setting
 // TODO [FIX] usalerts sps don't show radar icon if no poly
 // TODO [REF] migrate all to Future* (models/radar/LocationFragment)
-// TODO [ADD] alphabetize notif prefs in settings
 // TODO [ADD] have nexrad long press verbiage match iOS version
 // TODO [REF] replace String.format with stuff in to.
 // TODO [FIX] review multipane data usage
@@ -42,6 +41,7 @@
 * [FIX] slowness in LocationEdit search icon appearing by loading cities before the activity is displayed
 * [FIX] SPC HREF - some images not working, more work is needed (non-production model service)
 * [ADD] Settings->Notification: alphabetize with logical groups
+* [ADD] Settings: alphabetize
 
 ## 55628 2022_07_21
 * [REF] add ObjectLocation
