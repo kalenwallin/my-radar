@@ -152,9 +152,9 @@ class SevereDashboardActivity : BaseActivity() {
                     if (w.isCurrent) {
                         val objectCardDashAlertItem = ObjectCardDashAlertItem(this, linearLayoutWarnings.get(), w)
                         objectCardDashAlertItem.setListener { showWarningDetails(w.url) }
-                        objectCardDashAlertItem.radarButton.setOnClickListener {
-                            ObjectIntent.showRadarBySite(this, w.getClosestRadar())
-                        }
+//                        objectCardDashAlertItem.radarButton.setOnClickListener {
+//                            ObjectIntent.showRadarBySite(this, w.getClosestRadar())
+//                        }
                         objectCardDashAlertItem.detailsButton.setOnClickListener { showWarningDetails(w.url) }
                         objectCardDashAlertItem.setId(numberOfWarnings)
                         numberOfWarnings += 1

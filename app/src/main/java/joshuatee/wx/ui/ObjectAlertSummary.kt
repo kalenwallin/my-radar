@@ -25,7 +25,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import joshuatee.wx.common.GlobalDictionaries
 import java.util.Locale
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.common.GlobalVariables
@@ -111,7 +110,7 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
                         map[state] = if (frequencyLocal == null) 1 else frequencyLocal + 1
                         mapButtonState[i] = state
                     }
-                    val objectCardAlertSummaryItem = ObjectCardAlertSummaryItem(context)
+                    val objectCardAlertSummaryItem = ObjectCardAlertDetail(context)
                     objectCardAlertSummaryItem.setId(i)
                     mapButtonNws[i] = nwsOffice
                     mapButtonCounty[i] = firstCounty

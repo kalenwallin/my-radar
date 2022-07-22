@@ -34,7 +34,6 @@
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 // [ADD] Class for star icon
 // [FIX] USAlerts use polygon data to show closest radar
-// [REF] rename ObjectCardAlertSummaryItem to ObjectCardAlertDetail, move other button connection to card
 // [FIX] check that dash alert is using polygon for radar detection
 ```
 [[_TOC_]]
@@ -45,6 +44,7 @@
 * [ADD] Settings->Notification: alphabetize with logical groups
 * [ADD] Settings: alphabetize
 * [FIX] In usalerts for sps (special weather statement) and other alerts - don't show radar button if no polygon data is present
+* [REF] rename ObjectCardAlertSummaryItem to ObjectCardAlertDetail, move button connections into card
 
 ## 55628 2022_07_21
 * [REF] add ObjectLocation

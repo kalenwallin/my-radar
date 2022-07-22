@@ -27,9 +27,10 @@ import android.view.View
 import android.widget.LinearLayout
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.ObjectWarning
 
-class ObjectCardDashAlertItem(context: Context, val linearLayout: LinearLayout, private val warning: ObjectWarning) {
+class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayout, private val warning: ObjectWarning) {
 
     private val objectCard = ObjectCard(context)
     private val textViewTop = ObjectTextView(context, UIPreferences.textHighlightColor)
@@ -37,7 +38,7 @@ class ObjectCardDashAlertItem(context: Context, val linearLayout: LinearLayout, 
     private val textViewStart = ObjectTextView(context)
     private val textViewEnd = ObjectTextView(context)
     private val textViewBottom = ObjectTextView(context, backgroundText = true)
-    val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
+    private val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
     val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
@@ -54,6 +55,7 @@ class ObjectCardDashAlertItem(context: Context, val linearLayout: LinearLayout, 
         objectCard.addView(linearLayoutVertical)
         setTextFields()
         linearLayout.addView(objectCard.get())
+        radarButton.setOnClickListener { ObjectIntent.showRadarBySite(context, warning.getClosestRadar()) }
     }
 
     fun setListener(fn: View.OnClickListener) {
