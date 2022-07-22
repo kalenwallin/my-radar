@@ -34,7 +34,7 @@
 // [REF] shorten name of some objects ObjectTouchImageView -> ObjectTouchImage, etc
 // [ADD] Class for star icon
 // [FIX] USAlerts use polygon data to show closest radar
-// [REF] rename ObjectCardAlertSummaryItem to ObjectCardAlertDetail
+// [REF] rename ObjectCardAlertSummaryItem to ObjectCardAlertDetail, move other button connection to card
 // [FIX] check that dash alert is using polygon for radar detection
 ```
 [[_TOC_]]
