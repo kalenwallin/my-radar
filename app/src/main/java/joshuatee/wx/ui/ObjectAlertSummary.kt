@@ -117,10 +117,10 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
                     mapButtonCounty[i] = firstCounty
                     mapButtonZone[i] = firstZone
                     objectCardAlertSummaryItem.setTextFields(nwsOffice, nwsLoc, capAlert)
-                    val url = capAlert.url
-                    objectCardAlertSummaryItem.setListener { showWarningDetails(url) }
+//                    val url = capAlert.url
+                    objectCardAlertSummaryItem.setListener { ObjectIntent.showHazard(context, arrayOf(capAlert.url, "")) }
 //                    objectCardAlertSummaryItem.radarButton.setOnClickListener { radarInterface(nwsOffice) }
-                    objectCardAlertSummaryItem.detailsButton.setOnClickListener { showWarningDetails(url) }
+//                    objectCardAlertSummaryItem.detailsButton.setOnClickListener { showWarningDetails(url) }
                     linearLayout.addView(objectCardAlertSummaryItem.get())
                     i += 1
                 }
@@ -151,13 +151,13 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
         }
     }
 
-    private fun radarInterface(office: String) {
-        ObjectIntent.showRadarBySite(context, GlobalDictionaries.wfoToRadarSite[office] ?: "")
-    }
+//    private fun radarInterface(office: String) {
+//        ObjectIntent.showRadarBySite(context, GlobalDictionaries.wfoToRadarSite[office] ?: "")
+//    }
 
-    private fun showWarningDetails(url: String) {
-        ObjectIntent.showHazard(context, arrayOf(url, ""))
-    }
+//    private fun showWarningDetails(url: String) {
+//        ObjectIntent.showHazard(context, arrayOf(url, ""))
+//    }
 
     fun getTitle(title: String) = "(" + totalAlertsCnt + ") " + title.uppercase(Locale.US) + " Alerts"
 }
