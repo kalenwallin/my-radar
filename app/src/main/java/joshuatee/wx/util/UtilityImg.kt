@@ -43,7 +43,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.ui.ObjectNavDrawer
 import joshuatee.wx.ui.TouchImage
-import joshuatee.wx.ui.TouchImageView2
 import joshuatee.wx.ui.UtilityUI
 
 object UtilityImg {

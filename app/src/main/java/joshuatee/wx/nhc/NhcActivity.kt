@@ -53,7 +53,7 @@ class NhcActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc, false)
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
-        objectNhc = ObjectNhc(this, box.get())
+        objectNhc = ObjectNhc(this, box)
         getContent()
     }
 

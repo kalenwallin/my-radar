@@ -29,7 +29,6 @@
 // [REF] unecessary try in locfrag
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] settings color pal editor shows "null"
-// [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [ADD] Class for star icon
 // [FIX] USAlerts state count is not accurate

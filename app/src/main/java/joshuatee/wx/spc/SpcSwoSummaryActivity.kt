@@ -25,7 +25,6 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureVoid
@@ -38,7 +37,7 @@ import joshuatee.wx.util.UtilityShortcut
 
 class SpcSwoSummaryActivity : BaseActivity() {
 
-    private val bitmaps = MutableList(8){ UtilityImg.getBlankBitmap() }
+    private val bitmaps = MutableList(8) { UtilityImg.getBlankBitmap() }
     private var imagesPerRow = 2
     private lateinit var box: VBox
     private lateinit var objectImageSummary: ObjectImageSummary

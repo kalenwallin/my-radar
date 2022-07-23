@@ -24,7 +24,6 @@ package joshuatee.wx.nhc
 import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
-import android.widget.LinearLayout
 import joshuatee.wx.ui.ObjectCardImage
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.objects.ObjectIntent
@@ -34,7 +33,7 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.*
 
-class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
+class ObjectNhc(val context: Context, box: VBox) {
 
     private var notificationCard: ObjectCardText? = null
     private val cardNotificationHeaderText = "Currently blocked storm notifications, tap this text to clear all blocks "
@@ -69,8 +68,8 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
     private val objectCardImages = mutableListOf<ObjectCardImage>()
     val urls = mutableListOf<String>()
     private val imageTitles = mutableListOf<String>()
-    private val boxText = VBox(context, linearLayout1)
-    private val linearLayoutImages = VBox(context, linearLayout1)
+    private val boxText = VBox(context, box.get())
+    private val boxImages = VBox(context, box.get())
 
     init {
         if (UtilityUI.isLandScape(context)) {
@@ -200,7 +199,7 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
             val objectCardImage: ObjectCardImage
             val bitmap = UtilityImg.getBlankBitmap()
             objectCardImage = if (numberOfImages % imagesPerRow == 0) {
-                val vbox = VBox(context, linearLayoutImages.get())
+                val vbox = VBox(context, boxImages.get())
                 vbox.makeHorizontal()
                 horizontalLinearLayouts.add(vbox)
                 ObjectCardImage(context, vbox.get(), bitmap, imagesPerRow)
