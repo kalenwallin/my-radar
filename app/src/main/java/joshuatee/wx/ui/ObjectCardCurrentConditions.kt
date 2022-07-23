@@ -56,8 +56,8 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             textViewBottom.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 2)
             textViewMiddle.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
             hbox.orientation = LinearLayout.VERTICAL
-            hbox.addView(textViewTop.get())
-            hbox.addView(textViewBottom.get())
+            hbox.addWidget(textViewTop.get())
+            hbox.addWidget(textViewBottom.get())
         }
         objectCard.addView(hbox.get())
     }

@@ -41,12 +41,12 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
         repeat(numberOfColumns) {
             val hbox = HBox(context)
             hbox.wrap()
-            objectLinearLayout.addView(hbox.get())
+            objectLinearLayout.addWidget(hbox.get())
             val textView = ObjectTextView(context)
             textViews.add(textView)
             textView.gravity = Gravity.START
             textView.wrap()
-            hbox.addView(textView.get())
+            hbox.addWidget(textView.get())
         }
     }
 

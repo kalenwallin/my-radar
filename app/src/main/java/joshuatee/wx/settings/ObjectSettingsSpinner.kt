@@ -38,15 +38,15 @@ class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefI
     private val objectCard = ObjectCard(context)
 
     init {
-        val objectTextView = ObjectTextView(context)
-        objectTextView.setPadding(UIPreferences.paddingSettings)
-        objectTextView.wrap()
-        objectTextView.text = label
-        objectTextView.gravity = Gravity.CENTER_VERTICAL
-        objectTextView.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
-        val objectLinearLayout = HBox(context, Gravity.CENTER_VERTICAL)
-        objectLinearLayout.matchParent()
-        objectLinearLayout.addView(objectTextView.get())
+        val text = ObjectTextView(context)
+        text.setPadding(UIPreferences.paddingSettings)
+        text.wrap()
+        text.text = label
+        text.gravity = Gravity.CENTER_VERTICAL
+        text.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
+        val hbox = HBox(context, Gravity.CENTER_VERTICAL)
+        hbox.matchParent()
+        hbox.addWidget(text.get())
         val spinner = Spinner(context)
         if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB) {
             setupSpinner(spinner, false)
@@ -76,8 +76,8 @@ class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefI
             value += ": " + Utility.readPref(context, "LOC" + value + "_LABEL", "").take(20)
         }
         spinner.setSelection(dataAdapter.getPosition(value))
-        objectLinearLayout.addView(spinner)
-        objectCard.addView(objectLinearLayout.get())
+        hbox.addWidget(spinner)
+        objectCard.addView(hbox.get())
     }
 
     val card get() = objectCard.get()
