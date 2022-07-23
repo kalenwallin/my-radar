@@ -34,9 +34,9 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
 
     private val objectCard = ObjectCard(context)
     private val objectImageView = ObjectImageView(context)
-    private val textViewTop = ObjectTextView(context, TextSize.MEDIUM)
-    private val textViewBottom = ObjectTextView(context, backgroundText = true)
-    private val textViewMiddle = ObjectTextView(context, backgroundText = true)
+    private val textViewTop = Text(context, TextSize.MEDIUM)
+    private val textViewBottom = Text(context, backgroundText = true)
+    private val textViewMiddle = Text(context, backgroundText = true)
 
     init {
         val hbox = HBox(context)

@@ -35,11 +35,11 @@ import joshuatee.wx.util.UtilityLog
 class ObjectCardAlertDetail(val context: Context) {
 
     private val objectCard = ObjectCard(context)
-    private val textViewTop = ObjectTextView(context, UIPreferences.textHighlightColor)
-    private val textViewTitle = ObjectTextView(context)
-    private val textViewStart = ObjectTextView(context, TextSize.SMALL)
-    private val textViewEnd = ObjectTextView(context, TextSize.SMALL)
-    private val textViewBottom = ObjectTextView(context, backgroundText = true)
+    private val textViewTop = Text(context, UIPreferences.textHighlightColor)
+    private val textViewTitle = Text(context)
+    private val textViewStart = Text(context, TextSize.SMALL)
+    private val textViewEnd = Text(context, TextSize.SMALL)
+    private val textViewBottom = Text(context, backgroundText = true)
     private val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
     private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 

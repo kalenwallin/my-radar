@@ -33,8 +33,8 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
 
     private val objectCard = ObjectCard(context)
     private val objectImageView = ObjectImageView(context)
-    private val topLineText = ObjectTextView(context, TextSize.MEDIUM)
-    private val bottomLineText = ObjectTextView(context, backgroundText = true)
+    private val topLineText = Text(context, TextSize.MEDIUM)
+    private val bottomLineText = Text(context, backgroundText = true)
 
     init {
         val hbox = HBox(context)

@@ -27,18 +27,18 @@ import android.view.View
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectCard
 import joshuatee.wx.ui.VBox
-import joshuatee.wx.ui.ObjectTextView
+import joshuatee.wx.ui.Text
 import java.util.*
 
 class ObjectCardNhcStormReportItem(context: Context, box: VBox, stormData: ObjectNhcStormDetails) {
 
     private val objectCard = ObjectCard(context)
-    private val textViewTop = ObjectTextView(context, UIPreferences.textHighlightColor)
-    private val textViewTime = ObjectTextView(context)
-    private val textViewMovement = ObjectTextView(context)
-    private val textViewPressure = ObjectTextView(context)
-    private val textViewWindSpeed = ObjectTextView(context)
-    private val textViewBottom = ObjectTextView(context, backgroundText = true)
+    private val textViewTop = Text(context, UIPreferences.textHighlightColor)
+    private val textViewTime = Text(context)
+    private val textViewMovement = Text(context)
+    private val textViewPressure = Text(context)
+    private val textViewWindSpeed = Text(context)
+    private val textViewBottom = Text(context, backgroundText = true)
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)

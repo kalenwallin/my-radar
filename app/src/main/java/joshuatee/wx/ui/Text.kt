@@ -32,7 +32,7 @@ import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 
-class ObjectTextView(val context: Context) {
+class Text(val context: Context) {
 
     private var tv = AppCompatTextView(context)
 

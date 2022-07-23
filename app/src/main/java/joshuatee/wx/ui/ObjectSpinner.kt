@@ -38,7 +38,7 @@ class ObjectSpinner(context: Context, label: String, pref: String, prefInit: Str
     private val objectCard = ObjectCard(context)
 
     init {
-        val text = ObjectTextView(context)
+        val text = Text(context)
         text.setPadding(UIPreferences.paddingSettings)
         text.wrap()
         text.text = label

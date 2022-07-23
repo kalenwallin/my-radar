@@ -33,9 +33,9 @@ import java.util.*
 class ObjectCardStormReportItem(context: Context) {
 
     private val objectCard = ObjectCard(context)
-    private val textViewTop = ObjectTextView(context, UIPreferences.textHighlightColor)
-    private val textViewTitle = ObjectTextView(context)
-    private val textViewBottom = ObjectTextView(context, backgroundText = true)
+    private val textViewTop = Text(context, UIPreferences.textHighlightColor)
+    private val textViewTitle = Text(context)
+    private val textViewBottom = Text(context, backgroundText = true)
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)

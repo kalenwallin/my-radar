@@ -29,7 +29,6 @@ import android.widget.LinearLayout
 import android.widget.SeekBar
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 
 internal class ObjectNumberPicker(
@@ -49,7 +48,7 @@ internal class ObjectNumberPicker(
         "CARD_CORNER_RADIUS" -> (Utility.readPref(context, pref, 0))
         else -> Utility.readPref(context, pref, defValue)
     }
-    private val text = ObjectTextView(context)
+    private val text = Text(context)
     private val seekBar = SeekBar(context)
 
     init {

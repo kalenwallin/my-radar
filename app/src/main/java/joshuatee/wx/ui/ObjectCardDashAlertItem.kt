@@ -33,11 +33,11 @@ import joshuatee.wx.objects.ObjectWarning
 class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayout, private val warning: ObjectWarning) {
 
     private val objectCard = ObjectCard(context)
-    private val textViewTop = ObjectTextView(context, UIPreferences.textHighlightColor)
-    private val textViewTitle = ObjectTextView(context)
-    private val textViewStart = ObjectTextView(context)
-    private val textViewEnd = ObjectTextView(context)
-    private val textViewBottom = ObjectTextView(context, backgroundText = true)
+    private val textViewTop = Text(context, UIPreferences.textHighlightColor)
+    private val textViewTitle = Text(context)
+    private val textViewStart = Text(context)
+    private val textViewEnd = Text(context)
+    private val textViewBottom = Text(context, backgroundText = true)
     private val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
     private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 

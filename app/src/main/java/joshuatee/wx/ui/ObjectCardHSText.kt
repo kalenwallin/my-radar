@@ -31,7 +31,7 @@ import joshuatee.wx.util.Utility
 class ObjectCardHSText(context: Context, val product: String) {
 
     private val objectCard = ObjectCard(context)
-    private val textView = ObjectTextView(context)
+    private val textView = Text(context)
     private var textShort = ""
     private var textLong = ""
     private var textShownSmall = true

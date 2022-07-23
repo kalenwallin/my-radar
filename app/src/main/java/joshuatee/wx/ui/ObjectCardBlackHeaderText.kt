@@ -32,7 +32,7 @@ import joshuatee.wx.objects.TextSize
 class ObjectCardBlackHeaderText(context: Context, val linearLayout: LinearLayout, val title: String) {
 
     private val objectCard = ObjectCard(context)
-    private val text = ObjectTextView(context, UIPreferences.textHighlightColor)
+    private val text = Text(context, UIPreferences.textHighlightColor)
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)

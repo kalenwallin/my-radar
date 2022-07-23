@@ -41,7 +41,7 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
     private val checkBox = CheckBox(context)
 
     init {
-        val textView = ObjectTextView(context)
+        val textView = Text(context)
         textView.wrap()
         textView.setPadding(UIPreferences.paddingSettings)
         textView.text = label

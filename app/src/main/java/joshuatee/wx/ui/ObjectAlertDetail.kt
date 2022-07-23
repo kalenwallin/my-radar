@@ -31,7 +31,7 @@ import joshuatee.wx.objects.TextSize
 
 class ObjectAlertDetail(val context: Context, linearLayout: LinearLayout) {
 
-    private val objectTextViews = mutableListOf<ObjectTextView>()
+    private val objectTextViews = mutableListOf<Text>()
     var title = ""
         private set
     var wfoTitle = ""
@@ -39,7 +39,7 @@ class ObjectAlertDetail(val context: Context, linearLayout: LinearLayout) {
 
     init {
         repeat(6) {
-            objectTextViews.add(ObjectTextView(context))
+            objectTextViews.add(Text(context))
             linearLayout.addView(objectTextViews.last().get())
         }
         objectTextViews[0].setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
