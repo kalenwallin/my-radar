@@ -26,12 +26,12 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.LinearLayout
 import joshuatee.wx.R
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.ui.ObjectPopupMessage
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFileManagement
 import joshuatee.wx.util.UtilityShare
@@ -42,7 +42,7 @@ class SettingsAboutActivity : BaseActivity() {
     private lateinit var textCard: ObjectCardText
     private val faqUrl = "https://gitlab.com/joshua.tee/wxl23/-/tree/master/doc/FAQ.md"
     private val releaseNotesUrl = "https://gitlab.com/joshua.tee/wx/-/tree/master/doc/ChangeLog_User.md"
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.generic_about, menu)
@@ -52,26 +52,26 @@ class SettingsAboutActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.generic_about, false)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         val version = Utility.getVersion(this)
         toolbar.subtitle = "version: $version"
 
-        val faqButton = ObjectCardText(this, box, toolbar, toolbarBottom)
+        val faqButton = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         faqButton.setTextColor(UIPreferences.textHighlightColor)
         faqButton.text = "View FAQ (current app issues listed at top)"
         faqButton.setOnClickListener { ObjectIntent.showWeb(this, faqUrl) }
 
-        val releaseNotesButton = ObjectCardText(this, box, toolbar, toolbarBottom)
+        val releaseNotesButton = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         releaseNotesButton.setTextColor(UIPreferences.textHighlightColor)
         releaseNotesButton.text = "View release notes"
         releaseNotesButton.setOnClickListener { ObjectIntent.showWeb(this, releaseNotesUrl) }
 
-        textCard = ObjectCardText(this, box, toolbar, toolbarBottom)
+        textCard = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
         cardDeleteFiles.setOnClickListener {
-            ObjectPopupMessage(box, "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
+            ObjectPopupMessage(box.get(), "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
         }
-        box.addView(cardDeleteFiles.get())
+        box.addWidget(cardDeleteFiles.get())
         displayContent()
     }
 

@@ -93,6 +93,10 @@ class VBox(val context: Context) {
         linearLayout.removeView(view)
     }
 
+    fun setBackgroundColor(color: Int) {
+        linearLayout.setBackgroundColor(color)
+    }
+
     fun matchParent() {
         linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
     }
