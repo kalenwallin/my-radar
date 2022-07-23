@@ -34,6 +34,7 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.ObjectAlertDetail
 import joshuatee.wx.ui.ObjectCard
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 
@@ -44,19 +45,19 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var arguments: Array<String>
     private var capAlert = CapAlert()
     private lateinit var objectAlertDetail: ObjectAlertDetail
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private lateinit var radarIcon: MenuItem
     private var radarSite = ""
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_usalertsdetail, R.menu.usalerts_detail)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         ObjectCard(this, R.id.cardView)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         radarIcon = toolbarBottom.menu.findItem(R.id.action_radar)
         toolbarBottom.setOnMenuItemClickListener(this)
-        objectAlertDetail = ObjectAlertDetail(this, box)
+        objectAlertDetail = ObjectAlertDetail(this, box.get())
         arguments = intent.getStringArrayExtra(URL)!!
         getContent()
     }
