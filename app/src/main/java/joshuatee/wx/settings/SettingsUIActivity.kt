@@ -33,6 +33,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCard
 import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityAlertDialog
 import joshuatee.wx.util.UtilityLog
@@ -336,7 +337,7 @@ class SettingsUIActivity : BaseActivity() {
         // sliders
         //
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Animation - frames for toolbar icon",
                         "UI_ANIM_ICON_FRAMES",
@@ -347,7 +348,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Card corner radius",
                         "CARD_CORNER_RADIUS",
@@ -358,7 +359,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Home screen text length",
                         "HOMESCREEN_TEXT_LENGTH_PREF",
@@ -369,7 +370,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Image tiles per row",
                         "UI_TILES_PER_ROW",
@@ -380,7 +381,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "NWS icon size",
                         "NWS_ICON_SIZE_PREF",
@@ -391,7 +392,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Refresh interval for location in minutes",
                         "REFRESH_LOC_MIN",
@@ -402,7 +403,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Text size",
                         "TEXTVIEW_FONT_SIZE",
@@ -413,7 +414,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Text to speech speed, requires app restart",
                         "TTS_SPEED_PREF",
@@ -424,7 +425,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "UI elevation height",
                         "ELEVATION_PREF",

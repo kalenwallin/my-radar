@@ -42,6 +42,7 @@ import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.util.Utility
 
 class SettingsNotificationsActivity : BaseActivity() {
@@ -241,7 +242,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Notification check interval in minutes",
                         "ALERT_NOTIFICATION_INTERVAL",
@@ -252,7 +253,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Notification blackout - AM(h)",
                         "ALERT_BLACKOUT_AM",
@@ -263,7 +264,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Notification blackout - PM(h)",
                         "ALERT_BLACKOUT_PM",

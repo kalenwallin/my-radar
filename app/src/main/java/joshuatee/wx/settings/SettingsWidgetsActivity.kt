@@ -32,6 +32,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.util.Utility
 
 class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeListener {
@@ -129,7 +130,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Widget check interval in minutes",
                         "CC_NOTIFICATION_INTERVAL",
@@ -140,7 +141,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Widget nexrad size",
                         "WIDGET_NEXRAD_SIZE",

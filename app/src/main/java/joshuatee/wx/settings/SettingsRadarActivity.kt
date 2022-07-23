@@ -37,6 +37,7 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.telecine.SettingsTelecineActivity
+import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.util.Utility
 
 class SettingsRadarActivity : BaseActivity() {
@@ -335,7 +336,7 @@ class SettingsRadarActivity : BaseActivity() {
         // start of slides
         //
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Animation speed",
                         "ANIM_INTERVAL",
@@ -346,7 +347,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "GPS update interval",
                         "RADAR_LOCATION_UPDATE_INTERVAL",
@@ -357,7 +358,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Refresh interval",
                         "RADAR_REFRESH_INTERVAL",
@@ -368,7 +369,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Aviation dot size",
                         "RADAR_AVIATION_SIZE",
@@ -379,7 +380,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Convective outlook line size",
                         "RADAR_SWO_LINESIZE",
@@ -390,7 +391,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "County line size",
                         "RADAR_COUNTY_LINESIZE",
@@ -401,7 +402,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Detailed observations Zoom",
                         "RADAR_OBS_EXT_ZOOM",
@@ -412,7 +413,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Draw tool line size",
                         "DRAWTOOL_SIZE",
@@ -423,7 +424,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "GPS Circle line size",
                         "RADAR_GPSCIRCLE_LINESIZE",
@@ -434,7 +435,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Hail marker size",
                         "RADAR_HI_SIZE",
@@ -445,7 +446,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Highway line size",
                         "RADAR_HW_LINESIZE",
@@ -456,7 +457,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Lake line size",
                         "RADAR_LAKE_LINESIZE",
@@ -467,7 +468,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Location marker size",
                         "RADAR_LOCDOT_SIZE",
@@ -478,7 +479,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "MCD/MPD/Watch line size",
                         "RADAR_WATMCD_LINESIZE",
@@ -489,7 +490,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Secondary road line size",
                         "RADAR_HWEXT_LINESIZE",
@@ -500,7 +501,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "State line size",
                         "RADAR_STATE_LINESIZE",
@@ -511,7 +512,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Storm spotter size",
                         "RADAR_SPOTTER_SIZE",
@@ -522,7 +523,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Storm tracks line size",
                         "RADAR_STI_LINESIZE",
@@ -533,7 +534,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Text size",
                         "RADAR_TEXT_SIZE",
@@ -544,7 +545,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "TVS marker size",
                         "RADAR_TVS_SIZE",
@@ -555,7 +556,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Warning line size",
                         "RADAR_WARN_LINESIZE",
@@ -566,7 +567,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "Wind barbs line size",
                         "RADAR_WB_LINESIZE",
@@ -577,7 +578,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsSeekBar(
+                ObjectNumberPicker(
                         this,
                         "WXOGL initial view size",
                         "WXOGL_SIZE",

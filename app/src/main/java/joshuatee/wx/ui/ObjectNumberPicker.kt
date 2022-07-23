@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.settings
+package joshuatee.wx.ui
 
 import android.content.Context
 import android.util.TypedValue
@@ -27,10 +27,12 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.SeekBar
+import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 
-internal class ObjectSettingsSeekBar(
+internal class ObjectNumberPicker(
         context: Context,
         val label: String,
         pref: String,
