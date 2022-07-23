@@ -33,7 +33,6 @@
 // [REF] shorten name of some objects , etc, ObjectTextView
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [ADD] Class for star icon
-// [FIX] USAlerts use polygon data to show closest radar
 // [FIX] USAlerts state count is not accurate
 // [FIX] check that dash alert is using polygon for radar detection
 // [REF] rationalize other cards
