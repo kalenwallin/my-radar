@@ -24,13 +24,10 @@ package joshuatee.wx.nhc
 import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
-import joshuatee.wx.ui.ObjectCardImage
-import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.objects.ObjectIntent
-import joshuatee.wx.ui.VBox
-import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
 
 class ObjectNhc(val context: Context, box: VBox) {
@@ -39,7 +36,7 @@ class ObjectNhc(val context: Context, box: VBox) {
     private val cardNotificationHeaderText = "Currently blocked storm notifications, tap this text to clear all blocks "
     private var numberOfImages = 0
     var imagesPerRow = 2
-    private val horizontalLinearLayouts = mutableListOf<VBox>()
+    private val boxRows = mutableListOf<HBox>()
     private val regionMap = mutableMapOf<NhcOceanEnum, ObjectNhcRegionSummary>()
     private var stormDataList = mutableListOf<ObjectNhcStormDetails>()
     private var ids = listOf<String>()
@@ -199,12 +196,11 @@ class ObjectNhc(val context: Context, box: VBox) {
             val objectCardImage: ObjectCardImage
             val bitmap = UtilityImg.getBlankBitmap()
             objectCardImage = if (numberOfImages % imagesPerRow == 0) {
-                val vbox = VBox(context, boxImages.get())
-                vbox.makeHorizontal()
-                horizontalLinearLayouts.add(vbox)
-                ObjectCardImage(context, vbox.get(), bitmap, imagesPerRow)
+                val hbox = HBox(context, boxImages.get())
+                boxRows.add(hbox)
+                ObjectCardImage(context, hbox.get(), bitmap, imagesPerRow)
             } else {
-                ObjectCardImage(context, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
+                ObjectCardImage(context, boxRows.last().get(), bitmap, imagesPerRow)
             }
             numberOfImages += 1
             objectCardImage.setOnClickListener { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }
