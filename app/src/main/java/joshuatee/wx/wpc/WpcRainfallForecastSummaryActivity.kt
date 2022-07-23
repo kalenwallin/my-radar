@@ -38,7 +38,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
 
     private val bitmaps = MutableList(UtilityWpcRainfallForecast.urls.size){ UtilityImg.getBlankBitmap() }
     private var imagesPerRow = 2
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private lateinit var objectImageSummary: ObjectImageSummary
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -49,13 +49,13 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.shared_multigraphics, false)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         if (UtilityUI.isLandScape(this)) {
             imagesPerRow = 3
         }
         title = "Excessive Rainfall Outlooks"
         toolbar.subtitle = "WPC"
-        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
+        objectImageSummary = ObjectImageSummary(this, box.get(), bitmaps)
         getContent()
     }
 
