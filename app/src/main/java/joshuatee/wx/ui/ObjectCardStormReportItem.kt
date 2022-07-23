@@ -25,7 +25,6 @@ import android.content.Context
 import android.graphics.Color
 import android.view.Gravity
 import android.view.View
-import android.widget.LinearLayout
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.spc.StormReport
@@ -39,9 +38,9 @@ class ObjectCardStormReportItem(context: Context) {
     private val textViewBottom = ObjectTextView(context, backgroundText = true)
 
     init {
-        val linearLayoutVertical = VBox(context, Gravity.CENTER_VERTICAL)
-        linearLayoutVertical.addViews(listOf(textViewTop.get(), textViewTitle.get(), textViewBottom.get()))
-        objectCard.addView(linearLayoutVertical)
+        val vbox = VBox(context, Gravity.CENTER_VERTICAL)
+        vbox.addViews(listOf(textViewTop.get(), textViewTitle.get(), textViewBottom.get()))
+        objectCard.addView(vbox)
     }
 
     fun get() = objectCard.get()

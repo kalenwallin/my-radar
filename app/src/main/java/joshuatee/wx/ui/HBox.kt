@@ -48,9 +48,9 @@ class HBox(val context: Context) {
         this.gravity = gravity
     }
 
-    fun removeAllViewsInLayout() {
-        linearLayout.removeAllViewsInLayout()
-    }
+//    fun removeAllViewsInLayout() {
+//        linearLayout.removeAllViewsInLayout()
+//    }
 
     fun addView(child: View) {
         linearLayout.addView(child)
