@@ -36,7 +36,7 @@ class ObjectCardBlackHeaderText(context: Context, val linearLayout: LinearLayout
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
-        vbox.addView(text)
+        vbox.addView(text.get())
         objectCard.addView(vbox)
         linearLayout.addView(objectCard.get())
         setTextHeader()

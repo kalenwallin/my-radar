@@ -65,18 +65,6 @@ class VBox(val context: Context) {
         linearLayout.addView(child)
     }
 
-    fun addView(objectTextView: ObjectTextView) {
-        linearLayout.addView(objectTextView.get())
-    }
-
-//    fun addLayout(objectLinearLayout: VBox) {
-//        linearLayout.addView(objectLinearLayout.linearLayout)
-//    }
-
-    fun addView(objectImageView: ObjectImageView) {
-        linearLayout.addView(objectImageView.get())
-    }
-
     fun addViews(children: List<View>) {
         children.forEach {
             linearLayout.addView(it)

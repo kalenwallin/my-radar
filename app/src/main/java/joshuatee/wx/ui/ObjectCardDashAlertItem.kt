@@ -44,7 +44,7 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         listOf(textViewTop, textViewTitle, textViewStart, textViewEnd, textViewBottom).forEach {
-            vbox.addView(it)
+            vbox.addView(it.get())
         }
         val hbox = HBox(context)
         hbox.wrap()
