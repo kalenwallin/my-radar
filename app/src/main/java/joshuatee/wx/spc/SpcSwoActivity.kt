@@ -69,14 +69,14 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         toolbarBottom.setOnMenuItemClickListener(this)
         var numberOfImages = 0
-        val horizontalLinearLayouts = mutableListOf<HBox>()
+        val boxRows = mutableListOf<HBox>()
         (0..4).forEach { index ->
             if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(this, box.get())
-                horizontalLinearLayouts.add(hbox)
+                boxRows.add(hbox)
                 images.add(Image(this, hbox.get()))
             } else {
-                images.add(Image(this, horizontalLinearLayouts.last().get()))
+                images.add(Image(this, boxRows.last().get()))
             }
             images[index].visibility = View.GONE
             numberOfImages += 1

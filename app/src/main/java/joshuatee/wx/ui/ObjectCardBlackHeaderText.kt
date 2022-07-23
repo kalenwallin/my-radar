@@ -24,7 +24,6 @@ package joshuatee.wx.ui
 import android.content.Context
 import android.graphics.Color
 import android.view.Gravity
-import android.view.View
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 
@@ -39,10 +38,6 @@ class ObjectCardBlackHeaderText(context: Context, val box: VBox, val title: Stri
         objectCard.addView(vbox)
         box.addWidget(objectCard.get())
         setTextHeader()
-    }
-
-    fun setListener(fn: View.OnClickListener) {
-        objectCard.setOnClickListener(fn)
     }
 
     private fun setTextHeader() {

@@ -99,7 +99,7 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
                     }
                     val objectCardAlertSummaryItem = ObjectCardAlertDetail(context)
                     objectCardAlertSummaryItem.setTextFields(nwsOffice, nwsLoc, capAlert)
-                    objectCardAlertSummaryItem.setListener { ObjectIntent.showHazard(context, arrayOf(capAlert.url, "")) }
+                    objectCardAlertSummaryItem.connect { ObjectIntent.showHazard(context, arrayOf(capAlert.url, "")) }
                     box.addWidget(objectCardAlertSummaryItem.get())
                     i += 1
                 }

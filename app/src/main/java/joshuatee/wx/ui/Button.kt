@@ -50,7 +50,7 @@ class Button(context: Context, title: String, icon: Int) {
         }
     }
 
-    fun setOnClickListener(fn: View.OnClickListener) {
+    fun connect(fn: View.OnClickListener) {
         button.setOnClickListener(fn)
     }
 

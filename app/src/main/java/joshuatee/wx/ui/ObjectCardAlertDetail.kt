@@ -30,7 +30,6 @@ import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.TextSize
-import joshuatee.wx.util.UtilityLog
 
 class ObjectCardAlertDetail(val context: Context) {
 
@@ -56,7 +55,7 @@ class ObjectCardAlertDetail(val context: Context) {
 
     fun get() = objectCard.get()
 
-    fun setListener(fn: View.OnClickListener) {
+    fun connect(fn: View.OnClickListener) {
         objectCard.setOnClickListener(fn)
     }
 
@@ -88,12 +87,10 @@ class ObjectCardAlertDetail(val context: Context) {
             textViewEnd.visibility = View.GONE
         }
         if (capAlert.points.size < 2) {
-            UtilityLog.d("WX", "POINTS HIDE")
             radarButton.visibility = View.GONE
         } else {
-            UtilityLog.d("WX", "POINTS NO HIDE " + capAlert.points.size + " " + capAlert.getClosestRadarXml())
-            radarButton.setOnClickListener { ObjectIntent.showRadarBySite(context, capAlert.getClosestRadarXml()) }
+            radarButton.connect { ObjectIntent.showRadarBySite(context, capAlert.getClosestRadarXml()) }
         }
-        detailsButton.setOnClickListener { ObjectIntent.showHazard(context, arrayOf(capAlert.url, "")) }
+        detailsButton.connect { ObjectIntent.showHazard(context, arrayOf(capAlert.url, "")) }
     }
 }

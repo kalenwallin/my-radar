@@ -79,7 +79,9 @@ class SettingsUIActivity : BaseActivity() {
         }
         ObjectCard(this, R.id.cv_tab_labels)
         setupEditText()
-        (0 until 20).forEach { textSizeArr.add(((it + 1) * 50).toString()) }
+        (0 until 20).forEach {
+            textSizeArr.add(((it + 1) * 50).toString())
+        }
         box.addWidget(
                 ObjectSpinner(
                         this,

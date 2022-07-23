@@ -227,7 +227,7 @@ class LocationFragment : Fragment() {
         locationLabel.setOnClickListener { locationDialogue.show() }
         if (homescreenFavLocal.contains("TXT-CC2")) {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
-            objectCardCurrentConditions?.setListener(alertDialogStatus, alertDialogStatusList, ::radarTimestamps)
+            objectCardCurrentConditions?.connect(alertDialogStatus, alertDialogStatusList, ::radarTimestamps)
         } else {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 1)
         }
