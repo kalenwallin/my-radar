@@ -65,7 +65,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         } else {
             GlobalVariables.ICON_PAUSE_WHITE
         }
-        fabPause.fabSetResDrawable(icon)
+        fabPause.setResDrawable(icon)
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
         diaAfd.setSingleChoiceItems { dialog, which ->
             val name = diaAfd.getItem(which)
@@ -185,14 +185,14 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         } else {
             GlobalVariables.ICON_PAUSE
         }
-        fabPause.fabSetResDrawable(icon)
+        fabPause.setResDrawable(icon)
         if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
             UtilityNotification.createMediaControlNotification(applicationContext, "")
         }
     }
 
     private fun playAll() {
-        fabPause.fabSetResDrawable(GlobalVariables.ICON_PAUSE)
+        fabPause.setResDrawable(GlobalVariables.ICON_PAUSE)
         if (isStoragePermissionGranted) {
             UtilityTts.synthesizeTextAndPlayPlaylist(this, 1)
         }

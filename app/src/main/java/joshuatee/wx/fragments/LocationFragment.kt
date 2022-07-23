@@ -456,7 +456,7 @@ class LocationFragment : Fragment() {
         val productIndex = To.int(productString)
         FutureBytes2(MyApplication.appContext,
                 { UtilityDownload.getImageProduct(MyApplication.appContext, homeScreenImageCards[productIndex].product) },
-                homeScreenImageCards[productIndex]::setImage
+                homeScreenImageCards[productIndex]::set
         )
     }
 

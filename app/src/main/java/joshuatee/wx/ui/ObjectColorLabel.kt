@@ -35,17 +35,17 @@ import joshuatee.wx.util.Utility
 internal class ObjectColorLabel(val context: Context, label: String, private val pref: String) {
 
     private val objectCard = ObjectCard(context, R.color.black)
-    private val objectTextView = Text(context)
+    private val text = Text(context)
 
     init {
         refreshColor()
-        objectTextView.setPadding(UIPreferences.paddingSettings)
-        objectTextView.wrap()
-        objectTextView.text = label
-        objectTextView.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
+        text.setPadding(UIPreferences.paddingSettings)
+        text.wrap()
+        text.text = label
+        text.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
         objectCard.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
-        objectTextView.gravity = Gravity.CENTER_VERTICAL
-        objectCard.addView(objectTextView.get())
+        text.gravity = Gravity.CENTER_VERTICAL
+        objectCard.addView(text.get())
         val prefInner = pref
         objectCard.setOnClickListener {
             ObjectIntent(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(prefInner, label))
@@ -55,9 +55,9 @@ internal class ObjectColorLabel(val context: Context, label: String, private val
     fun refreshColor() {
         val colorInt = Utility.readPref(context, pref, UtilityColor.setColor(pref))
         if (colorInt != Color.BLACK) {
-            objectTextView.color = colorInt
+            text.color = colorInt
         } else {
-            objectTextView.color = Color.WHITE
+            text.color = Color.WHITE
         }
     }
 

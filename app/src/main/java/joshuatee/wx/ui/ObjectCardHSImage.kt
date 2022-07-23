@@ -33,7 +33,7 @@ class ObjectCardHSImage(context: Context, val product: String) : Image(context) 
         card.addView(img)
     }
 
-    fun setImage(bitmap: Bitmap) {
+    fun set(bitmap: Bitmap) {
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
     }
 }
