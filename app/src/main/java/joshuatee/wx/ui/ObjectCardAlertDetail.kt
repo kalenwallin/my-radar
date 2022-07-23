@@ -47,11 +47,11 @@ class ObjectCardAlertDetail(val context: Context) {
     init {
         val vbox = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
         vbox.addViews(listOf(textViewTop.get(), textViewTitle.get(), textViewStart.get(), textViewEnd.get(), textViewBottom.get()))
-        val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
+        val hbox = HBox(context)
         hbox.wrap()
         hbox.addView(radarButton.get())
         hbox.addView(detailsButton.get())
-        vbox.addView(hbox)
+        vbox.addView(hbox.get())
         objectCard.addView(vbox)
     }
 
