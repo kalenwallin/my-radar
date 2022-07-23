@@ -36,6 +36,7 @@ import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectAlertSummary
 import joshuatee.wx.ui.ObjectNavDrawer
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityDownloadNws
 import joshuatee.wx.util.UtilityImg
 
@@ -61,7 +62,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var objectAlertSummary: ObjectAlertSummary
     private lateinit var scrollView: ScrollView
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswarn, menu)
@@ -72,11 +73,11 @@ class USWarningsWithRadarActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_show_navdrawer, R.menu.uswarn, false)
         scrollView = findViewById(R.id.scrollView)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         val arguments = intent.getStringArrayExtra(URL)!!
         turlLocal[0] = arguments[0]
         turlLocal[1] = arguments[1]
-        objectAlertSummary = ObjectAlertSummary(this, box, scrollView)
+        objectAlertSummary = ObjectAlertSummary(this, box.get(), scrollView)
         objectNavDrawer = ObjectNavDrawer(this, objectAlertSummary.filterArray.toList())
         objectNavDrawer.setListener2 { _, _, position, _ ->
             objectNavDrawer.setItemChecked(position, false)
