@@ -24,7 +24,6 @@ package joshuatee.wx.activitiesmisc
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.MenuItem
-import android.widget.LinearLayout
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
@@ -34,6 +33,7 @@ import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.ui.VBox
 
 // TODO rename to TextViewer
 class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
@@ -50,18 +50,18 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var url = ""
     private var html = ""
     private lateinit var textCard: ObjectCardText
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.shared_tts)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         toolbarBottom.setOnMenuItemClickListener(this)
         arguments = intent.getStringArrayExtra(URL)!!
         url = arguments[0]
         title = arguments[1]
-        textCard = ObjectCardText(this, box, toolbar, toolbarBottom)
+        textCard = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         if (!url.startsWith("http")) {
             if (url.contains("<")) textCard.text = Utility.fromHtml(url) else textCard.text = url
             html = url

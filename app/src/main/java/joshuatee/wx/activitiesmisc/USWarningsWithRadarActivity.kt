@@ -27,7 +27,6 @@ import android.os.Bundle
 import android.view.Menu
 import java.util.Locale
 import android.view.MenuItem
-import android.widget.LinearLayout
 import android.widget.ScrollView
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
