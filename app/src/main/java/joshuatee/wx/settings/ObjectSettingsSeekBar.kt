@@ -47,17 +47,17 @@ internal class ObjectSettingsSeekBar(
         "CARD_CORNER_RADIUS" -> (Utility.readPref(context, pref, 0))
         else -> Utility.readPref(context, pref, defValue)
     }
-    private val objectTextView = ObjectTextView(context)
+    private val text = ObjectTextView(context)
     private val seekBar = SeekBar(context)
 
     init {
-        objectTextView.setPadding(UIPreferences.padding)
-        objectTextView.wrap()
-        objectTextView.gravity = Gravity.TOP
-        objectTextView.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
+        text.setPadding(UIPreferences.padding)
+        text.wrap()
+        text.gravity = Gravity.TOP
+        text.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.matchParent()
-        vbox.addView(objectTextView.get())
+        vbox.addView(text.get())
         seekBar.max = highValue - lowValue
         seekBar.progress = convert(initValue)
         val padding = 30
@@ -70,7 +70,7 @@ internal class ObjectSettingsSeekBar(
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
                 if (pref == "TEXTVIEW_FONT_SIZE") {
-                    objectTextView.get().setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(convertForSave(seekBar.progress), context))
+                    text.get().setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(convertForSave(seekBar.progress), context))
                 }
                 updateLabel()
             }
@@ -96,7 +96,7 @@ internal class ObjectSettingsSeekBar(
     private fun convertForSave(value: Int) = value + lowValue
 
     fun updateLabel() {
-        objectTextView.text = label + " (default is " + defValue.toString() + "): " + convertForSave(seekBar.progress).toString()
+        text.text = label + " (default is " + defValue.toString() + "): " + convertForSave(seekBar.progress).toString()
     }
 
     val card get() = objectCard.get()
