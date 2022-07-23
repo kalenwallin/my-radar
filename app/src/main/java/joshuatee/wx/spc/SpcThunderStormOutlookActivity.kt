@@ -26,7 +26,6 @@ import android.os.Bundle
 import android.graphics.Bitmap
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureVoid
@@ -43,7 +42,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     private var bitmaps = mutableListOf<Bitmap>()
     private var urls = listOf<String>()
     private var imagesPerRow = 2
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private lateinit var objectImageSummary: ObjectImageSummary
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -54,7 +53,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.shared_multigraphics, false)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         if (UtilityUI.isLandScape(this)) {
             imagesPerRow = 3
         }
@@ -75,7 +74,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     private fun getImages() {
         bitmaps = MutableList(urls.size){ UtilityImg.getBlankBitmap() }
         box.removeAllViews()
-        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
+        objectImageSummary = ObjectImageSummary(this, box.get(), bitmaps)
         urls.indices.forEach {
             FutureVoid(this, { bitmaps[it] = urls[it].getImage() }, { updateImage(it) })
         }

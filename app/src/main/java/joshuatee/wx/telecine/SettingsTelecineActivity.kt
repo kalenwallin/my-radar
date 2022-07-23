@@ -10,19 +10,19 @@ package joshuatee.wx.telecine
 
 import android.annotation.SuppressLint
 import android.os.Bundle
-import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.ui.ObjectSpinner
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectSwitch
+import joshuatee.wx.ui.VBox
 
 class SettingsTelecineActivity : BaseActivity() {
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        val box: LinearLayout = findViewById(R.id.linearLayout)
+        val box = VBox.fromResource(this)
         val vidSize = listOf("100", "75", "50")
         val vidSpinner = ObjectSpinner(
             this,
@@ -32,8 +32,8 @@ class SettingsTelecineActivity : BaseActivity() {
             R.string.widget_nexrad_size_label,
             vidSize
         )
-        box.addView(vidSpinner.card)
-        box.addView(
+        box.addWidget(vidSpinner.card)
+        box.addWidget(
                 ObjectSwitch(
                 this,
                 "Three Second Countdown",
@@ -41,7 +41,7 @@ class SettingsTelecineActivity : BaseActivity() {
                 R.string.loc1_radar_label
             ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                 this,
                 "Recording Notification",
