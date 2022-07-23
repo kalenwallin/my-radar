@@ -28,12 +28,13 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
+import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.UIPreferences
 
 class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
 
     private val objectCard = ObjectCard(context)
-    private val textViews = mutableListOf<TextView>()
+    private val textViews = mutableListOf<ObjectTextView>()
 
     init {
         val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, Gravity.CENTER)
@@ -48,10 +49,10 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
             val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
             hbox.wrap()
             objectLinearLayout.addView(hbox)
-            val textView = TextView(context)
+            val textView = ObjectTextView(context)
             textViews.add(textView)
             textView.gravity = Gravity.START
-            textView.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            textView.wrap()
             hbox.addView(textView)
         }
     }
@@ -65,7 +66,8 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
         if (list.size == textViews.size) {
             list.indices.forEach {
                 textViews[it].text = list[it]
-                textViews[it].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+//                textViews[it].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+                textViews[it].refreshTextSize(TextSize.SMALL)
             }
         }
     }
