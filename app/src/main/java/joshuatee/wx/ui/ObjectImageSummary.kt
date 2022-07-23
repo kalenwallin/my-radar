@@ -52,7 +52,7 @@ class ObjectImageSummary(context: Context, val box: VBox, val bitmaps: List<Bitm
         }
     }
 
-    fun setOnClickListener(index: Int, fn: View.OnClickListener) {
+    fun connect(index: Int, fn: View.OnClickListener) {
         images[index].connect(fn)
     }
 

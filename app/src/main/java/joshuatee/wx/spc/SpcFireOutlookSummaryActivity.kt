@@ -75,10 +75,10 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
 
     private fun updateImage(index: Int) {
         objectImageSummary.setImage(index, bitmaps[index])
-        objectImageSummary.setOnClickListener(index) {
+        objectImageSummary.connect(index) {
             val textProduct = UtilitySpcFireOutlook.textProducts[index]
             val imageUrl = UtilitySpcFireOutlook.urls[index]
-            ObjectIntent(this@SpcFireOutlookSummaryActivity, SpcFireOutlookActivity::class.java, SpcFireOutlookActivity.NUMBER, arrayOf(textProduct, imageUrl))
+            ObjectIntent(this, SpcFireOutlookActivity::class.java, SpcFireOutlookActivity.NUMBER, arrayOf(textProduct, imageUrl))
         }
     }
 

@@ -82,7 +82,7 @@ class SpcSwoSummaryActivity : BaseActivity() {
             "4-8"
         }
         objectImageSummary.setImage(index, bitmaps[index])
-        objectImageSummary.setOnClickListener(index) { ObjectIntent.showSpcSwo(this, arrayOf(day, "")) }
+        objectImageSummary.connect(index) { ObjectIntent.showSpcSwo(this, arrayOf(day, "")) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

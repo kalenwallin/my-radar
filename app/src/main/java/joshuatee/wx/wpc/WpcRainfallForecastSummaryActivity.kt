@@ -71,7 +71,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
 
     private fun updateImage(index: Int) {
         objectImageSummary.setImage(index, bitmaps[index])
-        objectImageSummary.setOnClickListener(index) {
+        objectImageSummary.connect(index) {
             val textProduct = UtilityWpcRainfallForecast.productCode[index]
             val imageUrl = UtilityWpcRainfallForecast.urls[index]
             val day = (index + 1).toString()

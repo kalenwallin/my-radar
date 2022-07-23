@@ -82,9 +82,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
 
     private fun updateImage(index: Int) {
         objectImageSummary.setImage(index, bitmaps[index])
-        objectImageSummary.setOnClickListener(index) {
-            ObjectIntent.showImage(this, arrayOf(urls[index], ""))
-        }
+        objectImageSummary.connect(index) { ObjectIntent.showImage(this, arrayOf(urls[index], "")) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
