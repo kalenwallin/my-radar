@@ -102,8 +102,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         objectCardImage = ObjectCardImage(this, boxImages.get(), UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
-        val activityArguments = intent.getStringArrayExtra(NO)
-        no = activityArguments!![0]
+        val arguments = intent.getStringArrayExtra(NO)!!
+        no = arguments[0]
         val cal = Calendar.getInstance()
         year = cal.get(Calendar.YEAR)
         month = cal.get(Calendar.MONTH)

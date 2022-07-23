@@ -71,14 +71,14 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
-        val activityArguments = intent.getStringArrayExtra(URL)!!
+        val arguments = intent.getStringArrayExtra(URL)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
         img = ObjectTouchImageView(this, toolbar, R.id.iv, objectNavDrawer, "")
         toolbar.setOnClickListener { objectNavDrawer.open() }
         img.setMaxZoom(8.0f)
         img.setListener(objectNavDrawer) { getContent() }
-        if (activityArguments.isNotEmpty() && activityArguments[0] != "") {
-            sector = activityArguments[0]
+        if (arguments.isNotEmpty() && arguments[0] != "") {
+            sector = arguments[0]
         }
         // sector = Utility.readPref(this, prefTokenSector, sector)
         objectNavDrawer.index = UtilityNwsRadarMosaic.sectors.indexOf(sector)

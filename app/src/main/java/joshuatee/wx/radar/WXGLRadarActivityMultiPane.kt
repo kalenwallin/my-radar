@@ -129,15 +129,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
-        val activityArguments = intent.getStringArrayExtra(RID)
-        if (activityArguments != null && activityArguments.size > 3 ) {
-            if (activityArguments[3] == "true") { // invoked from single pane radar
+        val arguments = intent.getStringArrayExtra(RID)
+        if (arguments != null && arguments.size > 3 ) {
+            if (arguments[3] == "true") { // invoked from single pane radar
                 doNotSavePref = true
                 useSinglePanePref = true
             }
         }
         landScape = UtilityUI.isLandScape(this)
-        numberOfPanes = activityArguments!![2].toIntOrNull() ?: 0
+        numberOfPanes = arguments!![2].toIntOrNull() ?: 0
         panesList = (0 until numberOfPanes).toList()
         UtilityFileManagement.deleteCacheFiles(this)
         isGetContentInProgress = false
@@ -303,8 +303,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         objectImageMap.addClickHandler(::ridMapSwitch, UtilityImageMap::mapToRid)
         oglInView = true
         panesList.forEach {
-            var initialRadarSite = activityArguments[0]
-            if (activityArguments[0] == "") {
+            var initialRadarSite = arguments[0]
+            if (arguments[0] == "") {
                 initialRadarSite = joshuatee.wx.settings.Location.rid
             }
             if (!useSinglePanePref) {

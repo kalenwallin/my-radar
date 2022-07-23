@@ -102,11 +102,11 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
-        var activityArguments = intent.getStringArrayExtra(INFO)
-        if (activityArguments == null) {
-            activityArguments = arrayOf("", "1", "SPCMESO")
-        }
-        val numPanesAsString = activityArguments[1]
+        var arguments = intent.getStringArrayExtra(INFO)!!
+//        if (arguments == null) {
+//            arguments = arrayOf("", "1", "SPCMESO")
+//        }
+        val numPanesAsString = arguments[1]
         numPanes = numPanesAsString.toIntOrNull() ?: 0
         if (numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_spcmeso, R.menu.spcmesomultipane, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -119,7 +119,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         toolbarBottom.setOnMenuItemClickListener(this)
         title = "SPC Meso"
-        prefModel = activityArguments[2]
+        prefModel = arguments[2]
         prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
         prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
         prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"
@@ -130,8 +130,8 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             displayData.param[1] = "500mb"
             displayData.paramLabel[1] = "500mb Analysis"
         }
-        if (activityArguments[0] != "" && numPanes == 1) {
-            val tmpArrFav = UtilitySpcMeso.setParamFromFav(activityArguments[0])
+        if (arguments[0] != "" && numPanes == 1) {
+            val tmpArrFav = UtilitySpcMeso.setParamFromFav(arguments[0])
             displayData.param[0] = tmpArrFav
             displayData.paramLabel[0] = UtilitySpcMeso.getLabelFromParam(tmpArrFav)
         } else {

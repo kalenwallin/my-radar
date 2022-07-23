@@ -54,7 +54,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var textProduct = ""
     private var imageUrl = ""
     private var bitmap = UtilityImg.getBlankBitmap()
-    private lateinit var activityArguments: Array<String>
+    private lateinit var arguments: Array<String>
     private lateinit var objectCardImage: ObjectCardImage
     private lateinit var objectCardText: ObjectCardText
     private lateinit var box: LinearLayout
@@ -64,9 +64,9 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
-        activityArguments = intent.getStringArrayExtra(NUMBER)!!
-        textProduct = activityArguments[0]
-        imageUrl = activityArguments[1]
+        arguments = intent.getStringArrayExtra(NUMBER)!!
+        textProduct = arguments[0]
+        imageUrl = arguments[1]
         title = "Fire Weather Outlook"
         toolbar.subtitle = "SPC $textProduct"
         box = findViewById(R.id.linearLayout)
@@ -100,7 +100,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun showText() {
         objectCardText.text = html
-        UtilityTts.conditionalPlay(activityArguments, 1, applicationContext, objectCardText.text, textProduct)
+        UtilityTts.conditionalPlay(arguments, 1, applicationContext, objectCardText.text, textProduct)
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {

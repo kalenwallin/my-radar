@@ -82,8 +82,8 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = findViewById(R.id.linearLayout)
         toolbarBottom.setOnMenuItemClickListener(this)
         star = toolbarBottom.menu.findItem(R.id.action_fav)
-        val activityArguments = intent.getStringArrayExtra(URL)
-        wfo = activityArguments!![0]
+        val arguments = intent.getStringArrayExtra(URL)!!
+        wfo = arguments[0]
         if (wfo == "") {
             wfo = "OUN"
         }
