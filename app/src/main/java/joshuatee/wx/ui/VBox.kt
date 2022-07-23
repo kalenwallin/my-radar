@@ -89,6 +89,10 @@ class VBox(val context: Context) {
         linearLayout.removeAllViews()
     }
 
+    fun removeView(view: View) {
+        linearLayout.removeView(view)
+    }
+
     fun matchParent() {
         linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
     }

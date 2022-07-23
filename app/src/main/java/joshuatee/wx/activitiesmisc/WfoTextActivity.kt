@@ -45,14 +45,9 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.ui.ObjectImageMap
-import joshuatee.wx.ui.ObjectCardText
-import joshuatee.wx.ui.ObjectNavDrawer
-import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.ui.UtilityToolbar
-import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.ShortcutType
+import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityShortcut
@@ -94,7 +89,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var objectCardText: ObjectCardText
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var scrollView: ScrollView
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private var originalWfo = ""
     private val fixedWidthProducts = listOf("RTP", "RWR", "CLI", "RVA")
     private var wfoProd = mutableListOf<String>()
@@ -113,11 +108,11 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_afd, R.menu.afd)
         scrollView = findViewById(R.id.scrollView)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
         objectNavDrawer = ObjectNavDrawer(this, UtilityWfoText.labels, UtilityWfoText.codes, ::getContentFixThis)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
-        objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
+        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         star = toolbarBottom.menu.findItem(R.id.action_fav)
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         arguments = intent.getStringArrayExtra(URL)!!
@@ -245,7 +240,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             R.id.action_fav -> toggleFavorite()
             R.id.action_notif_text_prod -> {
-                UtilityNotificationTextProduct.toggle(this, box, product + wfo)
+                UtilityNotificationTextProduct.toggle(this, box.get(), product + wfo)
                 updateSubmenuNotificationText()
             }
             R.id.action_prod_by_state -> {
@@ -325,7 +320,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         objectCardText.visibility = View.GONE
         cardList.clear()
         wfoProd.forEach {
-            val textCard = ObjectCardText(this, box)
+            val textCard = ObjectCardText(this, box.get())
             textCard.setTextAndTranslate(it)
             cardList.add(textCard.get())
         }
