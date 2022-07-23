@@ -89,7 +89,7 @@ class ObjectCardHSText(context: Context, val product: String) {
     }
 
     fun setOnClickListener(fn: View.OnClickListener) {
-        textView.setOnClickListener(fn)
+        textView.connect(fn)
     }
 
     private fun typefaceMono() {

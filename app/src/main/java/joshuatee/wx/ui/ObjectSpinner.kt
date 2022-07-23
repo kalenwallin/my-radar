@@ -43,7 +43,7 @@ class ObjectSpinner(context: Context, label: String, pref: String, prefInit: Str
         text.wrap()
         text.text = label
         text.gravity = Gravity.CENTER_VERTICAL
-        text.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
+        text.connect { ObjectDialogue(context, context.resources.getString(strId)) }
         val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
         hbox.addWidget(text.get())

@@ -46,7 +46,7 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
         textView.setPadding(UIPreferences.paddingSettings)
         textView.text = label
         val strInner = context.resources.getString(strId)
-        textView.setOnClickListener { ObjectDialogue(context, strInner) }
+        textView.connect { ObjectDialogue(context, strInner) }
         val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
         hbox.addWidget(textView.get())

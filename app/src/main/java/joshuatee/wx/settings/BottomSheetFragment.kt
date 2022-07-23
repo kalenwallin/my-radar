@@ -79,7 +79,7 @@ class BottomSheetFragment(
             } else {
                 item.color = Color.BLACK
             }
-            item.setOnClickListener {
+            item.connect {
                 functions[index](position)
                 dismiss()
             }

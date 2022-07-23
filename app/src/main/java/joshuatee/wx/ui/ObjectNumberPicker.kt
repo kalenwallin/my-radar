@@ -55,7 +55,7 @@ internal class ObjectNumberPicker(
         text.setPadding(UIPreferences.padding)
         text.wrap()
         text.gravity = Gravity.TOP
-        text.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
+        text.connect { ObjectDialogue(context, context.resources.getString(strId)) }
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.matchParent()
         vbox.addWidget(text.get())
