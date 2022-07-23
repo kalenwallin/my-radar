@@ -26,7 +26,6 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.radar.*
 import joshuatee.wx.spc.UtilitySpc
@@ -48,7 +47,7 @@ class SevereDashboardActivity : BaseActivity() {
     private var numberOfImages = 0
     private val boxRows = mutableListOf<HBox>()
     private var imagesPerRow = 2
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private lateinit var boxImages: VBox
     private lateinit var boxWarnings: VBox
     private val watchesByType = mapOf(
@@ -71,9 +70,9 @@ class SevereDashboardActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        box = findViewById(R.id.linearLayout)
-        boxImages = VBox(this, box)
-        boxWarnings = VBox(this, box)
+        box = VBox.fromResource(this)
+        boxImages = VBox(this, box.get())
+        boxWarnings = VBox(this, box.get())
         if (UtilityUI.isLandScape(this)) {
             imagesPerRow = 3
         }
