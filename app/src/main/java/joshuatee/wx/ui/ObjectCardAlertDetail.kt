@@ -40,8 +40,8 @@ class ObjectCardAlertDetail(val context: Context) {
     private val textViewStart = Text(context, TextSize.SMALL)
     private val textViewEnd = Text(context, TextSize.SMALL)
     private val textViewBottom = Text(context, backgroundText = true)
-    private val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
-    private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
+    private val radarButton = Button(context,"Radar", GlobalVariables.ICON_RADAR)
+    private val detailsButton = Button(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)

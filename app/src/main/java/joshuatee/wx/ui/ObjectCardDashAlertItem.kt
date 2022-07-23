@@ -38,8 +38,8 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
     private val textViewStart = Text(context)
     private val textViewEnd = Text(context)
     private val textViewBottom = Text(context, backgroundText = true)
-    private val radarButton = ObjectButton(context,"Radar", GlobalVariables.ICON_RADAR)
-    private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
+    private val radarButton = Button(context,"Radar", GlobalVariables.ICON_RADAR)
+    private val detailsButton = Button(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
