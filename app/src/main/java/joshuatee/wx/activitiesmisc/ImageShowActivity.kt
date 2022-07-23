@@ -64,13 +64,13 @@ class ImageShowActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show, R.menu.image_show_activity, false)
         image = TouchImage(this, toolbar, R.id.iv)
-        val activityArguments: Array<String> = intent.getStringArrayExtra(URL)!!
-        url = activityArguments[0]
+        val arguments = intent.getStringArrayExtra(URL)!!
+        url = arguments[0]
         title = "Image Viewer"
-        toolbar.subtitle = activityArguments[1]
-        shareTitle = activityArguments[1]
-        if (activityArguments.size > 2) {
-            needsWhiteBackground = activityArguments[2] == "true"
+        toolbar.subtitle = arguments[1]
+        shareTitle = arguments[1]
+        if (arguments.size > 2) {
+            needsWhiteBackground = arguments[2] == "true"
         }
         when {
             url.contains("file:") -> {
