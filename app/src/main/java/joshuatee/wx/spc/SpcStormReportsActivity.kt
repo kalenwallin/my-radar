@@ -33,7 +33,6 @@ import android.view.ContextMenu
 import android.view.MenuItem
 import android.view.View
 import android.view.ContextMenu.ContextMenuInfo
-import android.widget.LinearLayout
 import android.widget.ScrollView
 import joshuatee.wx.Extensions.getHtmlSep
 import joshuatee.wx.Extensions.getImage
@@ -86,7 +85,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var stormReports = mutableListOf<StormReport>()
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var scrollView: ScrollView
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private lateinit var objectCardImage: ObjectCardImage
     private lateinit var boxImages: VBox
     private lateinit var boxText: VBox
@@ -96,9 +95,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_show_navdrawer_bottom_toolbar, R.menu.spc_stormreports)
         scrollView = findViewById(R.id.scrollView)
-        box = findViewById(R.id.linearLayout)
-        boxImages = VBox(this, box)
-        boxText = VBox(this, box)
+        box = VBox.fromResource(this)
+        boxImages = VBox(this, box.get())
+        boxText = VBox(this, box.get())
         objectCardImage = ObjectCardImage(this, boxImages.get(), UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false

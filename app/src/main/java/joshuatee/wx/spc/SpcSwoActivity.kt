@@ -25,7 +25,6 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-import android.widget.LinearLayout
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
@@ -56,7 +55,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var day = ""
     private var playlistProd = ""
     private lateinit var objectCardText: ObjectCardText
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private val objectCardImageList = mutableListOf<ObjectCardImage>()
     private var imagesPerRow = 2
     private var imageLabel = ""
@@ -64,7 +63,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcswo)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         if (UtilityUI.isLandScape(this) && UtilityUI.isTablet()) {
             imagesPerRow = 4
         }
@@ -73,7 +72,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val horizontalLinearLayouts = mutableListOf<HBox>()
         (0..4).forEach { index ->
             if (numberOfImages % imagesPerRow == 0) {
-                val hbox = HBox(this, box)
+                val hbox = HBox(this, box.get())
                 horizontalLinearLayouts.add(hbox)
                 objectCardImageList.add(ObjectCardImage(this, hbox.get()))
             } else {
@@ -82,7 +81,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             objectCardImageList[index].visibility = View.GONE
             numberOfImages += 1
         }
-        objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
+        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         day = arguments[0]
         title = "Day $day Convective Outlook"
