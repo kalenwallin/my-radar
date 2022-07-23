@@ -76,7 +76,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
         val arguments = intent.getStringArrayExtra(URL)!!
         turlLocal[0] = arguments[0]
         turlLocal[1] = arguments[1]
-        objectAlertSummary = ObjectAlertSummary(this, box.get(), scrollView)
+        objectAlertSummary = ObjectAlertSummary(this, box, scrollView)
         objectNavDrawer = ObjectNavDrawer(this, objectAlertSummary.filterArray.toList())
         objectNavDrawer.setListener2 { _, _, position, _ ->
             objectNavDrawer.setItemChecked(position, false)

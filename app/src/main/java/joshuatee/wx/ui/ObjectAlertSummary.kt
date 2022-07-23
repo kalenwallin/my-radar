@@ -23,7 +23,6 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.widget.LinearLayout
 import android.widget.ScrollView
 import java.util.Locale
 import joshuatee.wx.activitiesmisc.CapAlert
@@ -34,7 +33,7 @@ import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityString
 
-class ObjectAlertSummary(private val context: Context, private val linearLayout: LinearLayout, private val scrollView: ScrollView) {
+class ObjectAlertSummary(private val context: Context, private val box: VBox, private val scrollView: ScrollView) {
 
     private var totalAlertsCnt = 0
     var navList = listOf<String>()
@@ -46,8 +45,8 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
     private val cardText = ObjectCardText(context)
 
     init {
-        linearLayout.addView(cardText.get())
-        linearLayout.addView(objectCardImageView.get())
+        box.addWidget(cardText.get())
+        box.addWidget(objectCardImageView.get())
     }
 
     fun updateImage(bitmap: Bitmap) {
@@ -56,12 +55,12 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
     }
 
     fun updateContent(data: String, filterOriginal: String, firstRun: Boolean) {
-        linearLayout.removeAllViews()
+        box.removeAllViews()
         scrollView.smoothScrollTo(0, 0)
-        linearLayout.addView(cardText.get())
+        box.addWidget(cardText.get())
         objectCardImageView = ObjectCardImage(context, bitmap)
         objectCardImageView.setOnClickListener { ObjectIntent.showImage(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
-        linearLayout.addView(objectCardImageView.get())
+        box.addWidget(objectCardImageView.get())
         totalAlertsCnt = 0
         val mapEvent = mutableMapOf<String, Int>()
         val mapState = mutableMapOf<String, Int>()
@@ -101,7 +100,7 @@ class ObjectAlertSummary(private val context: Context, private val linearLayout:
                     val objectCardAlertSummaryItem = ObjectCardAlertDetail(context)
                     objectCardAlertSummaryItem.setTextFields(nwsOffice, nwsLoc, capAlert)
                     objectCardAlertSummaryItem.setListener { ObjectIntent.showHazard(context, arrayOf(capAlert.url, "")) }
-                    linearLayout.addView(objectCardAlertSummaryItem.get())
+                    box.addWidget(objectCardAlertSummaryItem.get())
                     i += 1
                 }
             }
