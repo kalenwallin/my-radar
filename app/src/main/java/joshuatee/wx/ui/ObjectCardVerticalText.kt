@@ -22,14 +22,11 @@
 package joshuatee.wx.ui
 
 import android.content.Context
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.objects.TextSize
-import joshuatee.wx.settings.UIPreferences
 
 class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
 
@@ -42,10 +39,6 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
         objectLinearLayout.isBaselineAligned = false
         objectCard.addView(objectLinearLayout)
         repeat(numberOfColumns) {
-//            val linearLayout = LinearLayout(context)
-//            linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f)
-//
-
             val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
             hbox.wrap()
             objectLinearLayout.addView(hbox)
@@ -66,7 +59,6 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
         if (list.size == textViews.size) {
             list.indices.forEach {
                 textViews[it].text = list[it]
-//                textViews[it].setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
                 textViews[it].refreshTextSize(TextSize.SMALL)
             }
         }
