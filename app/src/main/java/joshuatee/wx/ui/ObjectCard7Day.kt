@@ -45,7 +45,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
         if (!UIPreferences.locfragDontShowIcons) {
             hbox.addView(objectImageView)
         }
-        hbox.addView(vbox)
+        hbox.addLayout(vbox)
         objectCard.addView(hbox.get())
         val items = if (forecasts.size > day) {
             forecasts[day].split(": ")

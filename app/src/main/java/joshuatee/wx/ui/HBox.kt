@@ -56,11 +56,11 @@ class HBox(val context: Context) {
         linearLayout.addView(child)
     }
 
-    fun addView(objectTextView: ObjectTextView) {
-        linearLayout.addView(objectTextView.get())
-    }
+//    fun addView(objectTextView: ObjectTextView) {
+//        linearLayout.addView(objectTextView.get())
+//    }
 
-    fun addView(objectLinearLayout: VBox) {
+    fun addLayout(objectLinearLayout: VBox) {
         linearLayout.addView(objectLinearLayout.get())
     }
 

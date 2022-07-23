@@ -53,7 +53,7 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
         textView.setOnClickListener { ObjectDialogue(context, strInner) }
         val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
-        hbox.addView(textView)
+        hbox.addView(textView.get())
         checkBox.gravity = Gravity.CENTER_VERTICAL
         val truePrefs = listOf(
                 "COD_HW_DEFAULT",

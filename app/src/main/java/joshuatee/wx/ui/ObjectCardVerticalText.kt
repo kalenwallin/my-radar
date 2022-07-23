@@ -46,7 +46,7 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
             textViews.add(textView)
             textView.gravity = Gravity.START
             textView.wrap()
-            hbox.addView(textView)
+            hbox.addView(textView.get())
         }
     }
 
