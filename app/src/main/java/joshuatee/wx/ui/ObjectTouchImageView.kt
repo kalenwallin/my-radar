@@ -39,6 +39,7 @@ class ObjectTouchImageView {
     private var prefTokenIdx = ""
     private var drw: ObjectNavDrawer? = null
 
+
     constructor(activity: Activity, resourceId: Int) {
         img = activity.findViewById(resourceId)
         this.context = activity
