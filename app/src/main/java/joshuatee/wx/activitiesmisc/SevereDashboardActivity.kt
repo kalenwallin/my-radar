@@ -46,7 +46,7 @@ class SevereDashboardActivity : BaseActivity() {
 
     private val bitmaps = mutableListOf<Bitmap>()
     private var numberOfImages = 0
-    private val boxRows = mutableListOf<ObjectLinearLayout>()
+    private val boxRows = mutableListOf<HBox>()
     private var imagesPerRow = 2
     private lateinit var box: LinearLayout
     private lateinit var boxImages: ObjectLinearLayout
@@ -116,7 +116,7 @@ class SevereDashboardActivity : BaseActivity() {
         numberOfImages = 0
         listOf(0, 1).forEach {
             val card = if (numberOfImages % imagesPerRow == 0) {
-                val hbox = ObjectLinearLayout(this, LinearLayout.HORIZONTAL, boxImages.get())
+                val hbox = HBox(this, boxImages.get())
                 boxRows.add(hbox)
                 ObjectCardImage(this, hbox.get(), bitmaps[it], imagesPerRow)
             } else {
@@ -179,7 +179,7 @@ class SevereDashboardActivity : BaseActivity() {
     private fun showItems(sn: SevereNotice) {
         sn.bitmaps.indices.forEach { j ->
             val card = if (numberOfImages % imagesPerRow == 0) {
-                val hbox = ObjectLinearLayout(this, LinearLayout.HORIZONTAL, boxImages.get())
+                val hbox = HBox(this, boxImages.get())
                 boxRows.add(hbox)
                 ObjectCardImage(this, hbox.get(), sn.bitmaps[j], imagesPerRow)
             } else {

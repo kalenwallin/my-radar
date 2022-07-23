@@ -30,15 +30,12 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.ui.ObjectCardImage
-import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
-import joshuatee.wx.ui.ObjectLinearLayout
-import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityImg
 
 class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
@@ -73,12 +70,12 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         toolbarBottom.setOnMenuItemClickListener(this)
         var numberOfImages = 0
-        val horizontalLinearLayouts = mutableListOf<ObjectLinearLayout>()
+        val horizontalLinearLayouts = mutableListOf<HBox>()
         (0..4).forEach { index ->
             if (numberOfImages % imagesPerRow == 0) {
-                val objectLinearLayout = ObjectLinearLayout(this, LinearLayout.HORIZONTAL, box)
-                horizontalLinearLayouts.add(objectLinearLayout)
-                objectCardImageList.add(ObjectCardImage(this, objectLinearLayout.get()))
+                val hbox = HBox(this, box)
+                horizontalLinearLayouts.add(hbox)
+                objectCardImageList.add(ObjectCardImage(this, hbox.get()))
             } else {
                 objectCardImageList.add(ObjectCardImage(this, horizontalLinearLayouts.last().get()))
             }

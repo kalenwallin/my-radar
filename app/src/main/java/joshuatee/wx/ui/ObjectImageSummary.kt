@@ -39,10 +39,10 @@ class ObjectImageSummary(context: Context, val linearLayout: LinearLayout, val b
         val imagesPerRow = 2
         linearLayout.removeAllViews()
         var numberOfImages = 0
-        val horizontalLinearLayouts = mutableListOf<ObjectLinearLayout>()
+        val horizontalLinearLayouts = mutableListOf<HBox>()
         bitmaps.forEach { bitmap ->
             val objectCardImage = if (numberOfImages % imagesPerRow == 0) {
-                val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, linearLayout)
+                val hbox = HBox(context, linearLayout)
                 horizontalLinearLayouts.add(hbox)
                 ObjectCardImage(context, hbox.get(), bitmap, imagesPerRow)
             } else {
