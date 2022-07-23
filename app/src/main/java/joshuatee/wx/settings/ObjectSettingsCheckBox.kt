@@ -26,7 +26,6 @@ import android.content.Context
 import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.CompoundButton
-import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.GeographyType

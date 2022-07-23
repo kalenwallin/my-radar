@@ -30,7 +30,6 @@ import android.view.View
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.util.UtilityLog
 
 class TouchImage {
 

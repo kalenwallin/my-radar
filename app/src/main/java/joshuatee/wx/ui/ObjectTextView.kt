@@ -22,6 +22,7 @@
 package joshuatee.wx.ui
 
 import android.content.Context
+import android.graphics.Typeface
 import androidx.appcompat.widget.AppCompatTextView
 import android.util.TypedValue
 import android.view.Gravity
@@ -111,7 +112,7 @@ class ObjectTextView(val context: Context) {
         get() = tv.currentTextColor
         set(newValue) { tv.setTextColor(newValue) }
 
-    var typeface
+    var typeface: Typeface
         get() = tv.typeface
         set(newValue) { tv.typeface = newValue }
 

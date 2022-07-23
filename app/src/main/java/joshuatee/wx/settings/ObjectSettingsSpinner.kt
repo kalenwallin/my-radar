@@ -27,7 +27,6 @@ import android.view.Gravity
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.LinearLayout
 import android.widget.Spinner
 import joshuatee.wx.R
 import joshuatee.wx.ui.*

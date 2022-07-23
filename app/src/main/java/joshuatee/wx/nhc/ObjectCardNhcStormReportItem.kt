@@ -24,7 +24,6 @@ package joshuatee.wx.nhc
 import android.content.Context
 import android.view.Gravity
 import android.view.View
-import android.widget.LinearLayout
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectCard
 import joshuatee.wx.ui.VBox
