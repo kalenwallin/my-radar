@@ -40,33 +40,31 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.notifications.UtilityWXJobService
-import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
-import joshuatee.wx.ui.ObjectSwitch
 import joshuatee.wx.util.Utility
 
 class SettingsNotificationsActivity : BaseActivity() {
 
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         toolbar.subtitle = "Please tap on text for additional help."
-        val cardSound = ObjectCardText(this, box, "Notification sound chooser", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
-        val cardWFOFilter = ObjectCardText(this, box, "WFO notification filter", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
+        val cardSound = ObjectCardText(this, box.get(), "Notification sound chooser", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
+        val cardWFOFilter = ObjectCardText(this, box.get(), "WFO notification filter", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
         ObjectCardText(
                 this,
-                box,
+                box.get(),
                 "Text product notifications: " + UtilityNotificationTextProduct.showAll(),
                 UIPreferences.textSizeNormal,
                 UIPreferences.paddingSettings
         )
         cardSound.setOnClickListener { notifSoundPicker() }
         cardWFOFilter.setOnClickListener { showWFONotificationFilterDialogue() }
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "NHC Advisories EPAC",
@@ -74,7 +72,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_nhc_epac
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "NHC Advisories ATL",
@@ -82,7 +80,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_nhc_atl
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "SPC MCD",
@@ -90,7 +88,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_mcd
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "SPC SWO",
@@ -98,7 +96,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_swo
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "SPC SWO include slight",
@@ -106,7 +104,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_swo2
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "SPC Watch",
@@ -114,7 +112,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_wat
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "US Tornado",
@@ -122,7 +120,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_tornado
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "WPC MPD",
@@ -130,7 +128,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.b_mpd
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Sound: NHC Advisories EPAC",
@@ -138,7 +136,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_nhc_epac_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Sound: NHC Advisories ATL",
@@ -146,7 +144,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_nhc_atl_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Sound: SPC MCD",
@@ -154,7 +152,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_spcmcd_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Sound: SPC SWO",
@@ -162,7 +160,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_spcswo_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Sound: SPC Watch",
@@ -170,7 +168,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_spcwat_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Sound: Text products",
@@ -178,7 +176,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_text_prod_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Sound: US Tornado",
@@ -186,7 +184,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_tornado_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Sound: WPC MPD Sound",
@@ -194,7 +192,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_sound_wpcmpd_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Alert only once",
@@ -202,7 +200,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_onlyonce_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Auto cancel notifs",
@@ -210,7 +208,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_autocancel_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Blackout alert sounds",
@@ -218,7 +216,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_blackout_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Notif text to speech",
@@ -226,7 +224,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.tv_notif_tts_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Play sound repeatedly",
@@ -234,7 +232,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.tv_notif_sound_repeat_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Tor warn override blackout",
@@ -242,7 +240,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         R.string.alert_blackout_tornado_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Notification check interval in minutes",
@@ -253,7 +251,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         121
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Notification blackout - AM(h)",
@@ -264,7 +262,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         23
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Notification blackout - PM(h)",
