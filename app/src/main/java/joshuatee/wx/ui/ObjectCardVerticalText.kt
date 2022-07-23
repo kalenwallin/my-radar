@@ -34,14 +34,14 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
     private val textViews = mutableListOf<ObjectTextView>()
 
     init {
-        val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, Gravity.CENTER)
+        val objectLinearLayout = HBox(context, Gravity.CENTER)
         objectLinearLayout.matchParent()
         objectLinearLayout.isBaselineAligned = false
-        objectCard.addView(objectLinearLayout)
+        objectCard.addView(objectLinearLayout.get())
         repeat(numberOfColumns) {
-            val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
+            val hbox = HBox(context)
             hbox.wrap()
-            objectLinearLayout.addView(hbox)
+            objectLinearLayout.addView(hbox.get())
             val textView = ObjectTextView(context)
             textViews.add(textView)
             textView.gravity = Gravity.START

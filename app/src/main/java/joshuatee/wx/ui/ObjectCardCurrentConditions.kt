@@ -39,7 +39,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
     private val textViewMiddle = ObjectTextView(context, backgroundText = true)
 
     init {
-        val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL)
+        val hbox = HBox(context)
         val vbox = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
         if (version == 2) {
             textViewTop.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
@@ -59,7 +59,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             hbox.addView(textViewTop)
             hbox.addView(textViewBottom)
         }
-        objectCard.addView(hbox)
+        objectCard.addView(hbox.get())
     }
 
     fun get() = objectCard.get()

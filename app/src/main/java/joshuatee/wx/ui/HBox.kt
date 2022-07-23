@@ -30,6 +30,10 @@ class HBox(val context: Context) {
 
     private val linearLayout = LinearLayout(context)
 
+    init {
+        linearLayout.orientation = LinearLayout.HORIZONTAL
+    }
+
     constructor(context: Context, parentView: LinearLayout) : this(context) {
         linearLayout.orientation = LinearLayout.HORIZONTAL
         parentView.addView(linearLayout)
@@ -39,15 +43,10 @@ class HBox(val context: Context) {
 //        linearLayout.orientation = orientation
 //        parentView.addView(linearLayout)
 //    }
-//
-//
-//    constructor(context: Context, orientation: Int) : this(context) {
-//        this.orientation = orientation
-//    }
-//
-//    constructor(context: Context, orientation: Int, gravity: Int) : this(context, orientation) {
-//        this.gravity = gravity
-//    }
+
+    constructor(context: Context, gravity: Int) : this(context) {
+        this.gravity = gravity
+    }
 
     fun removeAllViewsInLayout() {
         linearLayout.removeAllViewsInLayout()

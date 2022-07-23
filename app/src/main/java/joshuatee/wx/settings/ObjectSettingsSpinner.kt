@@ -45,7 +45,7 @@ class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefI
         objectTextView.text = label
         objectTextView.gravity = Gravity.CENTER_VERTICAL
         objectTextView.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
-        val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, Gravity.CENTER_VERTICAL)
+        val objectLinearLayout = HBox(context, Gravity.CENTER_VERTICAL)
         objectLinearLayout.matchParent()
         objectLinearLayout.addView(objectTextView.get())
         val spinner = Spinner(context)

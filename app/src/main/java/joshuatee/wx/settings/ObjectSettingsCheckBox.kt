@@ -52,7 +52,7 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
 //        textView.gravity = Gravity.CENTER_VERTICAL
         val strInner = context.resources.getString(strId)
         textView.setOnClickListener { ObjectDialogue(context, strInner) }
-        val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, Gravity.CENTER_VERTICAL)
+        val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
         hbox.addView(textView)
         checkBox.gravity = Gravity.CENTER_VERTICAL
