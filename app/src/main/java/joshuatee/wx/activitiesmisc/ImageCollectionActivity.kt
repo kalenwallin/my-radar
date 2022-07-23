@@ -44,7 +44,7 @@ import joshuatee.wx.vis.UtilityGoesFullDisk
 class ImageCollectionActivity : VideoRecordActivity() {
 
     //
-    // used for OPC, GOES Full Disk, other?
+    // used for OPC, GOES Full Disk, Observations
     //
 
     companion object { const val TYPE = "" }
@@ -72,8 +72,8 @@ class ImageCollectionActivity : VideoRecordActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.imagecollection, iconsEvenlySpaced = true, bottomToolbar = false)
-        val activityArguments = intent.getStringArrayExtra(TYPE)!!
-        imageCollection = ObjectImagesCollection.imageCollectionMap[activityArguments[0]]!!
+        val arguments = intent.getStringArrayExtra(TYPE)!!
+        imageCollection = ObjectImagesCollection.imageCollectionMap[arguments[0]]!!
         title = imageCollection.title
         objectNavDrawer = ObjectNavDrawer(this, imageCollection.labels, imageCollection.urls, ::getContent)
         image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, imageCollection.prefTokenIdx)

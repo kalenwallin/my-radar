@@ -41,8 +41,7 @@
 // [REF] scan for and refactor: val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
 // [REF] Look for LinearLayout that should be ObjectLinearLayout
 // [REF] Use ObjectTextView in ObjectCardVerticalText and ObjectSettings*
-// [REF] write wrapper class for SeekBar
-// [REF] write wrapper class for Spinner
+// [REF] move Spinner, SeekBar, CheckBox, ColorLabel to UI - rename to match desktop if needed
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
 // [REF] rename ObjectLinearLayout to HBox and VBox move to addWidget/addLayout (mimic desktop)
 // [REF] rename activityArguments to arguments
