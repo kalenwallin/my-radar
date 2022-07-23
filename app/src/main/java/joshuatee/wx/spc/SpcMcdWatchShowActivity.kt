@@ -25,7 +25,6 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
-import android.widget.LinearLayout
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
@@ -35,6 +34,7 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.ui.ObjectCardImage
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
@@ -56,22 +56,22 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var objectCardImage: ObjectCardImage
     private lateinit var objectCardText: ObjectCardText
     private lateinit var objectWatchProduct: ObjectWatchProduct
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private var tabletInLandscape = false
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
-        if (tabletInLandscape) {
-            box.orientation = LinearLayout.HORIZONTAL
-            objectCardImage = ObjectCardImage(this, box, UtilityImg.getBlankBitmap(), 2)
+        objectCardImage = if (tabletInLandscape) {
+            box.makeHorizontal()
+            ObjectCardImage(this, box.get(), UtilityImg.getBlankBitmap(), 2)
         } else {
-            objectCardImage = ObjectCardImage(this, box)
+            ObjectCardImage(this, box.get())
         }
-        objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
+        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         number = arguments[0]
         when (arguments[2]) {
