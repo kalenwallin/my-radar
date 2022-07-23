@@ -42,7 +42,7 @@ class ObjectCardNhcStormReportItem(context: Context, box: ObjectLinearLayout, st
     private val textViewBottom = ObjectTextView(context, backgroundText = true)
 
     init {
-        val vbox = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
+        val vbox = ObjectLinearLayout(context, Gravity.CENTER_VERTICAL)
         vbox.addViews(listOf(textViewTop.get(), textViewTime.get(), textViewMovement.get()))
         vbox.addViews(listOf(textViewPressure.get(), textViewWindSpeed.get(), textViewBottom.get()))
         objectCard.addView(vbox.get())

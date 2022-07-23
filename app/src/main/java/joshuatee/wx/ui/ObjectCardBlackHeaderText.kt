@@ -35,7 +35,7 @@ class ObjectCardBlackHeaderText(context: Context, val linearLayout: LinearLayout
     private val text = ObjectTextView(context, UIPreferences.textHighlightColor)
 
     init {
-        val vbox = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
+        val vbox = ObjectLinearLayout(context, Gravity.CENTER_VERTICAL)
         vbox.addView(text)
         objectCard.addView(vbox)
         linearLayout.addView(objectCard.get())

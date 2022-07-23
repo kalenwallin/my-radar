@@ -40,11 +40,16 @@ class ObjectLinearLayout(val context: Context) {
         parentView.addView(linearLayout)
     }
 
-    constructor(context: Context, orientation: Int) : this(context) {
-        this.orientation = orientation
-    }
+//    constructor(context: Context, orientation: Int) : this(context) {
+//        this.orientation = orientation
+//    }
+//
+//    constructor(context: Context, orientation: Int, gravity: Int) : this(context, orientation) {
+//        this.gravity = gravity
+//    }
 
-    constructor(context: Context, orientation: Int, gravity: Int) : this(context, orientation) {
+    constructor(context: Context, gravity: Int) : this(context) {
+        linearLayout.orientation = LinearLayout.VERTICAL
         this.gravity = gravity
     }
 

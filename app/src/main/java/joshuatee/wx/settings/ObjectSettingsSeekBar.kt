@@ -55,7 +55,7 @@ internal class ObjectSettingsSeekBar(
         objectTextView.wrap()
         objectTextView.gravity = Gravity.TOP
         objectTextView.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
-        val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.VERTICAL, Gravity.CENTER_VERTICAL)
+        val objectLinearLayout = ObjectLinearLayout(context, Gravity.CENTER_VERTICAL)
         objectLinearLayout.matchParent()
         objectLinearLayout.addView(objectTextView.get())
         seekBar.max = highValue - lowValue
