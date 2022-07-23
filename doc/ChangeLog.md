@@ -34,14 +34,13 @@
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [ADD] Class for star icon
 // [FIX] USAlerts state count is not accurate
-// [REF] consider VBox/HBox for consistency with desktop and reduced verbiage
 // [REF] scan for and refactor: val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
 // [REF] Look for LinearLayout that should be ObjectLinearLayout
 // [REF] Use ObjectTextView in ObjectCardVerticalText and ObjectSettings*
-// [REF] move Spinner, SeekBar, CheckBox, ColorLabel to UI - rename to match desktop if needed
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
-// [REF] rename ObjectLinearLayout to HBox and VBox move to addWidget/addLayout (mimic desktop)
 // [REF] scan for android.widget.TextView, have ObjectTextView accept layout id
+// [REF] move Spinner, SeekBar, CheckBox, ColorLabel to UI - rename to match desktop if needed
+// [REF] HBox/VBox move to addWidget/addLayout (mimic desktop)
 ```
 [[_TOC_]]
 
