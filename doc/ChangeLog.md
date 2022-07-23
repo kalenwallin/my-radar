@@ -30,7 +30,7 @@
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] settings color pal editor shows "null"
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
-// [REF] shorten name of some objects ObjectTouchImageView -> TouchImage, etc, ObjectTextView
+// [REF] shorten name of some objects , etc, ObjectTextView
 // [ADD] Class for star icon
 // [FIX] USAlerts use polygon data to show closest radar
 // [FIX] USAlerts state count is not accurate
@@ -49,9 +49,10 @@
 ```
 [[_TOC_]]
 
-## 55632 2022_07_22
+## 55632 2022_07_23
 * [REF] misc refactor
 * [FIX] 7day not honoring C/F setting
+* [REF] ObjectTouchImageView -> TouchImage
 
 ## 55631 2022_07_22
 * [REF] misc refactor

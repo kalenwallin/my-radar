@@ -30,7 +30,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectNavDrawer
-import joshuatee.wx.ui.ObjectTouchImageView
+import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
@@ -38,7 +38,7 @@ import joshuatee.wx.util.UtilityShare
 class SpcCompmapActivity : BaseActivity() {
 
     private var layerStr = ""
-    private lateinit var img: ObjectTouchImageView
+    private lateinit var image: TouchImage
     private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private val paramList = UtilitySpcCompmap.labels.toMutableList()
@@ -67,7 +67,7 @@ class SpcCompmapActivity : BaseActivity() {
             }
         }
         toolbar.setOnClickListener { objectNavDrawer.open() }
-        img = ObjectTouchImageView(this, R.id.iv)
+        image = TouchImage(this, R.id.iv)
         layerStr = Utility.readPref(this, "SPCCOMPMAP_LAYERSTR", "a7:a19:") // mslp, hpc fronts
         setupInitLayerString()
         getContent()
@@ -105,8 +105,8 @@ class SpcCompmapActivity : BaseActivity() {
     }
 
     private fun showImage() {
-        img.setBitmap(bitmap)
-        img.firstRunSetZoomPosn("SPCCOMPMAP")
+        image.setBitmap(bitmap)
+        image.firstRunSetZoomPosn("SPCCOMPMAP")
         Utility.writePref(this, "SPCCOMPMAP_LAYERSTR", layerStr)
     }
 
@@ -132,7 +132,7 @@ class SpcCompmapActivity : BaseActivity() {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom("SPCCOMPMAP")
+        image.imgSavePosnZoom("SPCCOMPMAP")
         super.onStop()
     }
 }

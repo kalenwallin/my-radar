@@ -52,7 +52,7 @@ class GoesActivity : VideoRecordActivity() {
     companion object { const val RID = "" }
 
     private var bitmap = UtilityImg.getBlankBitmap()
-    private lateinit var img: ObjectTouchImageView
+    private lateinit var image: TouchImage
     private var animDrawable = AnimationDrawable()
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private var sector = "cgl"
@@ -78,10 +78,10 @@ class GoesActivity : VideoRecordActivity() {
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         arguments = intent.getStringArrayExtra(RID)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
-        img = ObjectTouchImageView(this, toolbar, R.id.iv, objectNavDrawer, "")
+        image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
         toolbar.setOnClickListener { objectNavDrawer.open() }
-        img.setMaxZoom(8.0f)
-        img.setListener(objectNavDrawer) { getContent(sector) }
+        image.setMaxZoom(8.0f)
+        image.setListener(objectNavDrawer) { getContent(sector) }
         readPrefs()
         getContent(sector)
     }
@@ -99,10 +99,10 @@ class GoesActivity : VideoRecordActivity() {
     }
 
     private fun display() {
-        img.setBitmap(bitmap)
-        img.firstRunSetZoomPosn(prefImagePosition)
+        image.setBitmap(bitmap)
+        image.firstRunSetZoomPosn(prefImagePosition)
         if (oldSector != sector) {
-            img.setZoom(1.0f)
+            image.setZoom(1.0f)
             oldSector = sector
         }
     }
@@ -209,7 +209,7 @@ class GoesActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom(prefImagePosition)
+        image.imgSavePosnZoom(prefImagePosition)
         super.onStop()
     }
 
@@ -217,11 +217,11 @@ class GoesActivity : VideoRecordActivity() {
         if (!goesFloater) {
             FutureVoid(this,
                 { animDrawable = UtilityGoes.getAnimation(this, objectNavDrawer.url, sector, frameCount) })
-                { animDrawable.startAnimation(img) }
+                { animDrawable.startAnimation(image) }
         } else {
             FutureVoid(this,
                 { animDrawable = UtilityGoes.getAnimationGoesFloater(this, objectNavDrawer.url, sector, frameCount) })
-                { animDrawable.startAnimation(img) }
+                { animDrawable.startAnimation(image) }
         }
     }
 }

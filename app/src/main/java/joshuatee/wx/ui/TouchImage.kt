@@ -30,7 +30,7 @@ import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 
-class ObjectTouchImageView {
+class TouchImage {
 
     private var img: TouchImageView2
     private val context: Context
@@ -38,7 +38,6 @@ class ObjectTouchImageView {
     private var firstRun = false
     private var prefTokenIdx = ""
     private var drw: ObjectNavDrawer? = null
-
 
     constructor(activity: Activity, resourceId: Int) {
         img = activity.findViewById(resourceId)

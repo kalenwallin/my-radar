@@ -50,7 +50,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     private var animRan = false
     private var animDrawable = AnimationDrawable()
-    private lateinit var img: ObjectTouchImageView
+    private lateinit var image: TouchImage
     private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private val prefImagePosition = "RADARMOSAICNWS"
@@ -73,10 +73,10 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(URL)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
-        img = ObjectTouchImageView(this, toolbar, R.id.iv, objectNavDrawer, "")
+        image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
         toolbar.setOnClickListener { objectNavDrawer.open() }
-        img.setMaxZoom(8.0f)
-        img.setListener(objectNavDrawer) { getContent() }
+        image.setMaxZoom(8.0f)
+        image.setListener(objectNavDrawer) { getContent() }
         if (arguments.isNotEmpty() && arguments[0] != "") {
             sector = arguments[0]
         }
@@ -100,9 +100,9 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun showImage() {
-        img.setBitmap(bitmap)
+        image.setBitmap(bitmap)
         animRan = false
-        img.firstRunSetZoomPosn(prefImagePosition)
+        image.firstRunSetZoomPosn(prefImagePosition)
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
     }
 
@@ -114,7 +114,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
             animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
             FutureVoid(this,
                     { animDrawable = UtilityNwsRadarMosaic.getAnimation(this, objectNavDrawer.url) })
-            { animRan = UtilityImgAnim.startAnimation(animDrawable, img) }
+            { animRan = UtilityImgAnim.startAnimation(animDrawable, image) }
         }
     }
 
@@ -152,7 +152,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        img.imgSavePosnZoom(prefImagePosition)
+        image.imgSavePosnZoom(prefImagePosition)
         super.onStop()
     }
 }
