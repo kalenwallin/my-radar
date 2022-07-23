@@ -23,7 +23,6 @@ package joshuatee.wx.settings
 
 import android.annotation.SuppressLint
 import android.os.Bundle
-import android.widget.LinearLayout
 import joshuatee.wx.R
 import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.MyApplication
@@ -32,16 +31,17 @@ import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.ui.UtilityTheme
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.*
 
 class SettingsMainActivity : BaseActivity() {
 
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         UtilityTheme.setPrimaryColor(this)
         val version = Utility.getVersion(this)
         val textSize = UIPreferences.textSizeLarge
@@ -73,7 +73,7 @@ class SettingsMainActivity : BaseActivity() {
                 cardUI.get(),
                 cardWidgets.get(),
         ).forEach {
-            box.addView(it)
+            box.addWidget(it)
         }
     }
 
