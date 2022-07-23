@@ -30,16 +30,13 @@
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] settings color pal editor shows "null"
 // [REF] ImageCollection         toolbar.setOnClickListener { drw.drawerLayout.openDrawer(drw.listView) }
-// [REF] shorten name of some objects , etc, ObjectTextView
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [ADD] Class for star icon
 // [FIX] USAlerts state count is not accurate
 // [REF] scan for and refactor: val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
 // [REF] Look for LinearLayout that should be ObjectLinearLayout
-// [REF] Use ObjectTextView in ObjectCardVerticalText and ObjectSettings*
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
 // [REF] scan for android.widget.TextView, have ObjectTextView accept layout id
-// [REF] move Spinner, SeekBar, CheckBox, ColorLabel to UI - rename to match desktop if needed
 ```
 [[_TOC_]]
 
