@@ -40,7 +40,6 @@
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
 // [REF] scan for android.widget.TextView, have ObjectTextView accept layout id
 // [REF] move Spinner, SeekBar, CheckBox, ColorLabel to UI - rename to match desktop if needed
-// [REF] HBox/VBox move to addWidget/addLayout (mimic desktop)
 ```
 [[_TOC_]]
 
