@@ -30,7 +30,6 @@ import android.widget.ArrayAdapter
 import android.widget.Spinner
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityAlertDialog
 
