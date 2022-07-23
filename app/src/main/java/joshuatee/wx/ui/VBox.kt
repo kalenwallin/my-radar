@@ -97,6 +97,10 @@ class VBox(val context: Context) {
         linearLayout.setBackgroundColor(color)
     }
 
+    fun makeHorizontal() {
+        linearLayout.orientation = LinearLayout.HORIZONTAL
+    }
+
     fun matchParent() {
         linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
     }

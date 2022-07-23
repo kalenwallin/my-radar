@@ -25,7 +25,6 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
-import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
@@ -35,6 +34,7 @@ import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.ObjectCardImage
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
@@ -57,7 +57,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var arguments: Array<String>
     private lateinit var objectCardImage: ObjectCardImage
     private lateinit var objectCardText: ObjectCardText
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private var tabletInLandscape = false
     private var html = ""
 
@@ -69,16 +69,16 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         imageUrl = arguments[1]
         title = "Fire Weather Outlook"
         toolbar.subtitle = "SPC $textProduct"
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
-        if (tabletInLandscape) {
-            box.orientation = LinearLayout.HORIZONTAL
-            objectCardImage = ObjectCardImage(this, box, UtilityImg.getBlankBitmap(), 2)
+        objectCardImage = if (tabletInLandscape) {
+            box.makeHorizontal()
+            ObjectCardImage(this, box.get(), UtilityImg.getBlankBitmap(), 2)
         } else {
-            objectCardImage = ObjectCardImage(this, box)
+            ObjectCardImage(this, box.get())
         }
-        objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
+        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         getContent()
     }
 
