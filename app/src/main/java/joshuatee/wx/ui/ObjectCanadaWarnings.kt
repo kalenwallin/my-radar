@@ -68,7 +68,7 @@ class ObjectCanadaWarnings(private val activity: Activity, private val linearLay
 
     fun showData() {
         linearLayout.removeAllViews()
-        ObjectCardImage(activity, linearLayout, toolbar, bitmap)
+        Image(activity, linearLayout, toolbar, bitmap)
         var locWarning: String
         var locWatch: String
         var locStatement: String

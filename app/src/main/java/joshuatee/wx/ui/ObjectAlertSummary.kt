@@ -41,7 +41,7 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
     var filterArray = listOf<String>()
         private set
     var bitmap = UtilityImg.getBlankBitmap()
-    private var objectCardImageView = ObjectCardImage(context, bitmap)
+    private var objectCardImageView = Image(context, bitmap)
     private val cardText = ObjectCardText(context)
 
     init {
@@ -58,7 +58,7 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
         box.removeAllViews()
         scrollView.smoothScrollTo(0, 0)
         box.addWidget(cardText.get())
-        objectCardImageView = ObjectCardImage(context, bitmap)
+        objectCardImageView = Image(context, bitmap)
         objectCardImageView.setOnClickListener { ObjectIntent.showImage(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
         box.addWidget(objectCardImageView.get())
         totalAlertsCnt = 0

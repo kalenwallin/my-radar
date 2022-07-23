@@ -31,7 +31,7 @@ import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
-import joshuatee.wx.ui.ObjectCardImage
+import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
@@ -55,7 +55,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     private var imageUrl = ""
     private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var arguments: Array<String>
-    private lateinit var objectCardImage: ObjectCardImage
+    private lateinit var objectCardImage: Image
     private lateinit var objectCardText: ObjectCardText
     private lateinit var box: VBox
     private var tabletInLandscape = false
@@ -69,9 +69,9 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
         objectCardImage = if (tabletInLandscape) {
             box.makeHorizontal()
-            ObjectCardImage(this, box.get(), UtilityImg.getBlankBitmap(), 2)
+            Image(this, box.get(), UtilityImg.getBlankBitmap(), 2)
         } else {
-            ObjectCardImage(this, box.get())
+            Image(this, box.get())
         }
         objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!

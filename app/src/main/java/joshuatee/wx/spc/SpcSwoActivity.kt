@@ -56,7 +56,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var playlistProd = ""
     private lateinit var objectCardText: ObjectCardText
     private lateinit var box: VBox
-    private val objectCardImageList = mutableListOf<ObjectCardImage>()
+    private val objectCardImageList = mutableListOf<Image>()
     private var imagesPerRow = 2
     private var imageLabel = ""
 
@@ -74,9 +74,9 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(this, box.get())
                 horizontalLinearLayouts.add(hbox)
-                objectCardImageList.add(ObjectCardImage(this, hbox.get()))
+                objectCardImageList.add(Image(this, hbox.get()))
             } else {
-                objectCardImageList.add(ObjectCardImage(this, horizontalLinearLayouts.last().get()))
+                objectCardImageList.add(Image(this, horizontalLinearLayouts.last().get()))
             }
             objectCardImageList[index].visibility = View.GONE
             numberOfImages += 1

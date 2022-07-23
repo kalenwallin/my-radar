@@ -29,7 +29,7 @@ import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.ui.ObjectCardImage
+import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownload
@@ -144,7 +144,7 @@ class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListe
 
     private fun update() {
         mcdList.indices.forEach { mcdIndex ->
-            val objectCardImage = ObjectCardImage(this, box.get(), bitmaps[mcdIndex])
+            val objectCardImage = Image(this, box.get(), bitmaps[mcdIndex])
             objectCardImage.setOnClickListener {
                 ObjectIntent.showMcd(this, arrayOf(mcdNumbers[mcdIndex], "", polygonType.toString()))
             }

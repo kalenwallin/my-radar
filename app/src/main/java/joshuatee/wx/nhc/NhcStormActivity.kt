@@ -125,9 +125,9 @@ class NhcStormActivity : BaseActivity() {
                 val objectCardImage = if (numberOfImages % imagesPerRow == 0) {
                     val hbox = HBox(this, boxImage.get())
                     boxRows.add(hbox)
-                    ObjectCardImage(this, hbox.get(), bitmap, imagesPerRow)
+                    Image(this, hbox.get(), bitmap, imagesPerRow)
                 } else {
-                    ObjectCardImage(this, boxRows.last().get(), bitmap, imagesPerRow)
+                    Image(this, boxRows.last().get(), bitmap, imagesPerRow)
                 }
                 numberOfImages += 1
                 objectCardImage.setOnClickListener {

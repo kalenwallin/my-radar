@@ -29,7 +29,7 @@ import android.widget.TableLayout
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.util.UtilityImg
 
-open class ObjectCardImage {
+open class Image {
 
     protected val objectCard: ObjectCard
     private val context: Context

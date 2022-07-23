@@ -62,7 +62,7 @@ class ObjectNhc(val context: Context, box: VBox) {
     private var windSpeedProbabilities = mutableListOf<String>()
 
     val bitmaps = mutableListOf<Bitmap>()
-    private val objectCardImages = mutableListOf<ObjectCardImage>()
+    private val objectCardImages = mutableListOf<Image>()
     val urls = mutableListOf<String>()
     private val imageTitles = mutableListOf<String>()
     private val boxText = VBox(context, box.get())
@@ -193,14 +193,13 @@ class ObjectNhc(val context: Context, box: VBox) {
     private fun showImageData() {
         bitmaps.clear()
         urls.indices.forEach { index ->
-            val objectCardImage: ObjectCardImage
             val bitmap = UtilityImg.getBlankBitmap()
-            objectCardImage = if (numberOfImages % imagesPerRow == 0) {
+            val objectCardImage = if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(context, boxImages.get())
                 boxRows.add(hbox)
-                ObjectCardImage(context, hbox.get(), bitmap, imagesPerRow)
+                Image(context, hbox.get(), bitmap, imagesPerRow)
             } else {
-                ObjectCardImage(context, boxRows.last().get(), bitmap, imagesPerRow)
+                Image(context, boxRows.last().get(), bitmap, imagesPerRow)
             }
             numberOfImages += 1
             objectCardImage.setOnClickListener { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }

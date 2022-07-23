@@ -86,7 +86,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
-    private lateinit var objectCardImage: ObjectCardImage
+    private lateinit var objectCardImage: Image
     private lateinit var boxImages: VBox
     private lateinit var boxText: VBox
 
@@ -98,7 +98,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         boxImages = VBox(this, box.get())
         boxText = VBox(this, box.get())
-        objectCardImage = ObjectCardImage(this, boxImages.get(), UtilityImg.getBlankBitmap())
+        objectCardImage = Image(this, boxImages.get(), UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         val arguments = intent.getStringArrayExtra(NO)!!
