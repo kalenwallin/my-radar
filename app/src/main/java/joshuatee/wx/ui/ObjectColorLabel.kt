@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.settings
+package joshuatee.wx.ui
 
 import android.content.Context
 import android.graphics.Color
@@ -27,11 +27,14 @@ import android.view.Gravity
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
 import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.settings.SettingsColorPickerActivity
+import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.settings.UtilityColor
 import joshuatee.wx.ui.ObjectCard
 import joshuatee.wx.ui.ObjectTextView
 import joshuatee.wx.util.Utility
 
-internal class ObjectSettingsColorLabel(val context: Context, label: String, private val pref: String) {
+internal class ObjectColorLabel(val context: Context, label: String, private val pref: String) {
 
     private val objectCard = ObjectCard(context, R.color.black)
     private val objectTextView = ObjectTextView(context)

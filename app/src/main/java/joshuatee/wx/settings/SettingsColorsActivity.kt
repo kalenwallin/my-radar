@@ -30,10 +30,11 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.ObjectColorLabel
 
 class SettingsColorsActivity : BaseActivity() {
 
-    private var objectSettingsColorLabels = listOf<ObjectSettingsColorLabel>()
+    private var objectSettingsColorLabels = listOf<ObjectColorLabel>()
     private lateinit var box: LinearLayout
 
     @SuppressLint("MissingSuperCall")
@@ -72,7 +73,9 @@ class SettingsColorsActivity : BaseActivity() {
         RadarPreferences.radarWarningPolygons.forEach {
             mapColorToPref[it.name + " color"] = it.prefTokenColor
         }
-        objectSettingsColorLabels = mapColorToPref.keys.sorted().map { ObjectSettingsColorLabel(this, it, mapColorToPref[it]!!) }
+        objectSettingsColorLabels = mapColorToPref.keys.sorted().map {
+            ObjectColorLabel(this, it, mapColorToPref[it]!!)
+        }
         objectSettingsColorLabels.forEach {
             box.addView(it.get())
         }
