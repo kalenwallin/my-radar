@@ -33,30 +33,30 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
 
     private val objectCard = ObjectCard(context)
     private val objectImageView = ObjectImageView(context)
-    private val textViewTop = Text(context, TextSize.MEDIUM)
-    private val textViewBottom = Text(context, backgroundText = true)
-    private val textViewMiddle = Text(context, backgroundText = true)
+    private val text1 = Text(context, TextSize.MEDIUM)
+    private val text2 = Text(context, backgroundText = true)
+    private val text3 = Text(context, backgroundText = true)
 
     init {
         val hbox = HBox(context)
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         if (version == 2) {
-            textViewTop.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
-            textViewMiddle.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
-            textViewBottom.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, UIPreferences.paddingSmall)
-            vbox.addViews(listOf(textViewTop.get(), textViewMiddle.get(), textViewBottom.get()))
+            text1.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
+            text2.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
+            text3.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, UIPreferences.paddingSmall)
+            vbox.addViews(listOf(text1.get(), text2.get(), text3.get()))
             hbox.addViews(listOf(objectImageView.get(), vbox.get()))
         } else {
             // legacy code
-            textViewTop.gravity = Gravity.CENTER
-            textViewBottom.gravity = Gravity.CENTER
-            textViewMiddle.gravity = Gravity.CENTER
-            textViewTop.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
-            textViewBottom.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 2)
-            textViewMiddle.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
+            text1.gravity = Gravity.CENTER
+            text3.gravity = Gravity.CENTER
+            text2.gravity = Gravity.CENTER
+            text1.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
+            text3.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 2)
+            text2.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
             hbox.makeVertical()
-            hbox.addWidget(textViewTop.get())
-            hbox.addWidget(textViewBottom.get())
+            hbox.addWidget(text1.get())
+            hbox.addWidget(text3.get())
         }
         objectCard.addView(hbox.get())
     }
@@ -64,21 +64,21 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
     fun get() = objectCard.get()
 
     fun refreshTextSize() {
-        textViewTop.refreshTextSize(TextSize.MEDIUM)
-        textViewMiddle.refreshTextSize(TextSize.SMALL)
-        textViewBottom.refreshTextSize(TextSize.SMALL)
+        text1.refreshTextSize(TextSize.MEDIUM)
+        text2.refreshTextSize(TextSize.SMALL)
+        text3.refreshTextSize(TextSize.SMALL)
     }
 
     fun setStatus(text: String) {
-        textViewBottom.text = text
+        text3.text = text
     }
 
     fun setTopLine(text: String) {
-        textViewTop.text = text
+        text1.text = text
     }
 
     private fun setMiddleLine(text: String) {
-        textViewMiddle.text = text
+        text2.text = text
     }
 
     fun setListener(alertDialogStatus: ObjectDialogue?, alertDialogStatusAl: MutableList<String>, radarTimestamps: () -> List<String>) {
