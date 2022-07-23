@@ -38,11 +38,8 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
     private val bottomLineText = ObjectTextView(context, backgroundText = true)
 
     init {
-//        val hbox = HBox(context, LinearLayout.HORIZONTAL)
-//        val vbox = VBox(context, LinearLayout.VERTICAL)
         val hbox = HBox(context)
         val vbox = VBox(context)
-
         topLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         bottomLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         vbox.addViews(listOf(topLineText.get(), bottomLineText.get()))
