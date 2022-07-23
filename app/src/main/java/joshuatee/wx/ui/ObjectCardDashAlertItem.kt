@@ -42,7 +42,7 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
     private val detailsButton = ObjectButton(context,"Details", GlobalVariables.ICON_CURRENT)
 
     init {
-        val vbox = ObjectLinearLayout(context, Gravity.CENTER_VERTICAL)
+        val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         listOf(textViewTop, textViewTitle, textViewStart, textViewEnd, textViewBottom).forEach {
             vbox.addView(it)
         }

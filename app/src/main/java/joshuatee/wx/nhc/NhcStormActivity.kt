@@ -52,8 +52,8 @@ class NhcStormActivity : BaseActivity() {
     private val bitmaps = mutableListOf<Bitmap>()
     private lateinit var objectCardText: ObjectCardText
     private lateinit var box: LinearLayout
-    private lateinit var boxText: ObjectLinearLayout
-    private lateinit var boxImage: ObjectLinearLayout
+    private lateinit var boxText: VBox
+    private lateinit var boxImage: VBox
     private var numberOfImages = 0
     private var imagesPerRow = 2
     private val horizontalLinearLayouts = mutableListOf<HBox>()
@@ -80,8 +80,8 @@ class NhcStormActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc_storm, false)
         box = findViewById(R.id.linearLayout)
-        boxImage = ObjectLinearLayout(this, box)
-        boxText = ObjectLinearLayout(this, box)
+        boxImage = VBox(this, box)
+        boxText = VBox(this, box)
         stormData = intent.getSerializableExtra(URL) as ObjectNhcStormDetails
         title = stormData.name + " " + stormData.classification
         toolbar.subtitle = stormData.forTopHeader()

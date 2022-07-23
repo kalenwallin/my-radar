@@ -88,8 +88,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var scrollView: ScrollView
     private lateinit var box: LinearLayout
     private lateinit var objectCardImage: ObjectCardImage
-    private lateinit var boxImages: ObjectLinearLayout
-    private lateinit var boxText: ObjectLinearLayout
+    private lateinit var boxImages: VBox
+    private lateinit var boxText: VBox
 
 
     @SuppressLint("MissingSuperCall")
@@ -97,8 +97,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_show_navdrawer_bottom_toolbar, R.menu.spc_stormreports)
         scrollView = findViewById(R.id.scrollView)
         box = findViewById(R.id.linearLayout)
-        boxImages = ObjectLinearLayout(this, box)
-        boxText = ObjectLinearLayout(this, box)
+        boxImages = VBox(this, box)
+        boxText = VBox(this, box)
         objectCardImage = ObjectCardImage(this, boxImages.get(), UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false

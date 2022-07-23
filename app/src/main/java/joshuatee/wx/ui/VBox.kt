@@ -26,9 +26,13 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 
-class ObjectLinearLayout(val context: Context) {
+class VBox(val context: Context) {
 
     private val linearLayout = LinearLayout(context)
+
+    init {
+        linearLayout.orientation = LinearLayout.VERTICAL
+    }
 
     constructor(context: Context, parentView: LinearLayout) : this(context) {
         linearLayout.orientation = LinearLayout.VERTICAL
@@ -65,7 +69,7 @@ class ObjectLinearLayout(val context: Context) {
         linearLayout.addView(objectTextView.get())
     }
 
-    fun addView(objectLinearLayout: ObjectLinearLayout) {
+    fun addView(objectLinearLayout: VBox) {
         linearLayout.addView(objectLinearLayout.linearLayout)
     }
 

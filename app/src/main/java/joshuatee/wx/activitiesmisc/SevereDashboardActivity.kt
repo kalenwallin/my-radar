@@ -49,8 +49,8 @@ class SevereDashboardActivity : BaseActivity() {
     private val boxRows = mutableListOf<HBox>()
     private var imagesPerRow = 2
     private lateinit var box: LinearLayout
-    private lateinit var boxImages: ObjectLinearLayout
-    private lateinit var boxWarnings: ObjectLinearLayout
+    private lateinit var boxImages: VBox
+    private lateinit var boxWarnings: VBox
     private val watchesByType = mapOf(
             PolygonType.WATCH to SevereNotice(PolygonType.WATCH),
             PolygonType.MCD to SevereNotice(PolygonType.MCD),
@@ -72,8 +72,8 @@ class SevereDashboardActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         box = findViewById(R.id.linearLayout)
-        boxImages = ObjectLinearLayout(this, box)
-        boxWarnings = ObjectLinearLayout(this, box)
+        boxImages = VBox(this, box)
+        boxWarnings = VBox(this, box)
         if (UtilityUI.isLandScape(this)) {
             imagesPerRow = 3
         }

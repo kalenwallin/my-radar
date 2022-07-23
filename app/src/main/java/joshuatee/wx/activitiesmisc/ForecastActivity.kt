@@ -62,8 +62,8 @@ class ForecastActivity : BaseActivity() {
     private var currentConditionsTime = ""
     private var radarTime = ""
     private lateinit var objectCardCurrentConditions: ObjectCardCurrentConditions
-    private lateinit var linearLayoutForecast: ObjectLinearLayout
-    private lateinit var linearLayoutHazards: ObjectLinearLayout
+    private lateinit var linearLayoutForecast: VBox
+    private lateinit var linearLayoutHazards: VBox
     private val hazardCards = mutableListOf<ObjectCardText>()
     private lateinit var scrollView: ScrollView
     private lateinit var box: LinearLayout
@@ -86,8 +86,8 @@ class ForecastActivity : BaseActivity() {
         toolbar.subtitle = latLon.latString + "," + latLon.lonString
         objectCardCurrentConditions = ObjectCardCurrentConditions(this, 2)
         box.addView(objectCardCurrentConditions.get())
-        linearLayoutHazards = ObjectLinearLayout(this, box)
-        linearLayoutForecast = ObjectLinearLayout(this, box)
+        linearLayoutHazards = VBox(this, box)
+        linearLayoutForecast = VBox(this, box)
         getContent()
     }
 

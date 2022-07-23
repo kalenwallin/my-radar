@@ -40,7 +40,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
 
     init {
         val hbox = HBox(context)
-        val vbox = ObjectLinearLayout(context, Gravity.CENTER_VERTICAL)
+        val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         if (version == 2) {
             textViewTop.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
             textViewMiddle.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)

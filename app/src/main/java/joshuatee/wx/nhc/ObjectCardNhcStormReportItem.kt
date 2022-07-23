@@ -27,11 +27,11 @@ import android.view.View
 import android.widget.LinearLayout
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectCard
-import joshuatee.wx.ui.ObjectLinearLayout
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.ui.ObjectTextView
 import java.util.*
 
-class ObjectCardNhcStormReportItem(context: Context, box: ObjectLinearLayout, stormData: ObjectNhcStormDetails) {
+class ObjectCardNhcStormReportItem(context: Context, box: VBox, stormData: ObjectNhcStormDetails) {
 
     private val objectCard = ObjectCard(context)
     private val textViewTop = ObjectTextView(context, UIPreferences.textHighlightColor)
@@ -42,7 +42,7 @@ class ObjectCardNhcStormReportItem(context: Context, box: ObjectLinearLayout, st
     private val textViewBottom = ObjectTextView(context, backgroundText = true)
 
     init {
-        val vbox = ObjectLinearLayout(context, Gravity.CENTER_VERTICAL)
+        val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.addViews(listOf(textViewTop.get(), textViewTime.get(), textViewMovement.get()))
         vbox.addViews(listOf(textViewPressure.get(), textViewWindSpeed.get(), textViewBottom.get()))
         objectCard.addView(vbox.get())
