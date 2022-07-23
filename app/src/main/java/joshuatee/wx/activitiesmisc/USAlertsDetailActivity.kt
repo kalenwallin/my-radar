@@ -56,7 +56,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         radarIcon = toolbarBottom.menu.findItem(R.id.action_radar)
         toolbarBottom.setOnMenuItemClickListener(this)
-        objectAlertDetail = ObjectAlertDetail(this, box.get())
+        objectAlertDetail = ObjectAlertDetail(this, box)
         arguments = intent.getStringArrayExtra(URL)!!
         getContent()
     }

@@ -29,7 +29,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.objects.TextSize
 
-class ObjectAlertDetail(val context: Context, linearLayout: LinearLayout) {
+class ObjectAlertDetail(val context: Context, box: VBox) {
 
     private val objectTextViews = mutableListOf<Text>()
     var title = ""
@@ -40,7 +40,7 @@ class ObjectAlertDetail(val context: Context, linearLayout: LinearLayout) {
     init {
         repeat(6) {
             objectTextViews.add(Text(context))
-            linearLayout.addView(objectTextViews.last().get())
+            box.addWidget(objectTextViews.last().get())
         }
         objectTextViews[0].setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
         objectTextViews[1].setPadding(UIPreferences.padding, 0, UIPreferences.padding, UIPreferences.padding)
