@@ -68,6 +68,10 @@ class HBox(val context: Context) {
         linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
     }
 
+    fun makeVertical() {
+        linearLayout.orientation = LinearLayout.VERTICAL
+    }
+
     fun get() = linearLayout
 
     var visibility

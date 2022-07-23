@@ -24,7 +24,6 @@ package joshuatee.wx.ui
 import android.content.Context
 import android.graphics.Bitmap
 import android.view.Gravity
-import android.widget.LinearLayout
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.Location
@@ -55,7 +54,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             textViewTop.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
             textViewBottom.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 2)
             textViewMiddle.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
-            hbox.orientation = LinearLayout.VERTICAL
+            hbox.makeVertical()
             hbox.addWidget(textViewTop.get())
             hbox.addWidget(textViewBottom.get())
         }
