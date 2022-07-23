@@ -30,7 +30,7 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.ui.Image
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityShare
@@ -152,7 +152,7 @@ class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListe
         if (mcdList.size == 1) {
             val wfoStr = text.parse("ATTN...WFO...(.*?)... ")
             wfos = wfoStr.split("\\.\\.\\.".toRegex()).dropLastWhile { it.isEmpty() }
-            ObjectCardText(this, box.get(), toolbar, toolbarBottom, Utility.fromHtml(text))
+            CardText(this, box.get(), toolbar, toolbarBottom, Utility.fromHtml(text))
             title = titleString
             if (!number.contains("at")) {
                 toolbar.subtitle = text.parse("Areas affected...(.*?)<BR>")
@@ -167,7 +167,7 @@ class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListe
             title = titleString
         }
         if (mcdList.isEmpty()) {
-            ObjectCardText(this, box.get(), toolbar, toolbarBottom, nothingPresentStr)
+            CardText(this, box.get(), toolbar, toolbarBottom, nothingPresentStr)
         }
     }
 

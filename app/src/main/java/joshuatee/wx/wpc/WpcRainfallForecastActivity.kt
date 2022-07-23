@@ -32,7 +32,7 @@ import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.Image
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityDownload
@@ -56,7 +56,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var arguments: Array<String>
     private lateinit var image: Image
-    private lateinit var objectCardText: ObjectCardText
+    private lateinit var cardText: CardText
     private lateinit var box: VBox
     private var tabletInLandscape = false
     private var html = ""
@@ -73,7 +73,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         } else {
             Image(this, box.get())
         }
-        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         textProduct = arguments[0]
         imageUrl = arguments[1]
@@ -88,8 +88,8 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     }
 
     private fun showText() {
-        objectCardText.text = html
-        UtilityTts.conditionalPlay(arguments, 1, applicationContext, objectCardText.text, textProduct)
+        cardText.text = html
+        UtilityTts.conditionalPlay(arguments, 1, applicationContext, cardText.text, textProduct)
     }
 
     private fun showImage() {
@@ -102,12 +102,12 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (audioPlayMenu(item.itemId, objectCardText.text, textProduct, textProduct)) {
+        if (audioPlayMenu(item.itemId, cardText.text, textProduct, textProduct)) {
             return true
         }
         when (item.itemId) {
-            R.id.action_share_all -> UtilityShare.bitmap(this, textProduct, bitmap, objectCardText.text)
-            R.id.action_share_text -> UtilityShare.text(this, textProduct, objectCardText.text)
+            R.id.action_share_all -> UtilityShare.bitmap(this, textProduct, bitmap, cardText.text)
+            R.id.action_share_text -> UtilityShare.text(this, textProduct, cardText.text)
             R.id.action_share_url -> UtilityShare.text(this, textProduct, textProduct)
             R.id.action_share_image -> UtilityShare.bitmap(this, textProduct, bitmap)
             else -> return super.onOptionsItemSelected(item)

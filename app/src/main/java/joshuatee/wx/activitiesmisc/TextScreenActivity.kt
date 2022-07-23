@@ -28,7 +28,7 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.Extensions.*
@@ -49,7 +49,7 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var arguments: Array<String>
     private var url = ""
     private var html = ""
-    private lateinit var textCard: ObjectCardText
+    private lateinit var cardText: CardText
     private lateinit var box: VBox
 
     @SuppressLint("MissingSuperCall")
@@ -61,9 +61,9 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
         arguments = intent.getStringArrayExtra(URL)!!
         url = arguments[0]
         title = arguments[1]
-        textCard = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
         if (!url.startsWith("http")) {
-            if (url.contains("<")) textCard.text = Utility.fromHtml(url) else textCard.text = url
+            if (url.contains("<")) cardText.text = Utility.fromHtml(url) else cardText.text = url
             html = url
         } else {
             getContent()
@@ -86,7 +86,7 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     fun update() {
-        textCard.setTextAndTranslate(Utility.fromHtml(html))
+        cardText.setTextAndTranslate(Utility.fromHtml(html))
         UtilityTts.conditionalPlay(arguments, 2, applicationContext, html, "textscreen")
     }
 

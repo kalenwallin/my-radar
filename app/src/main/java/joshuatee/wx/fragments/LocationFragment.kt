@@ -59,7 +59,7 @@ class LocationFragment : Fragment() {
     private val uiDispatcher = Dispatchers.Main
     private lateinit var scrollView: ScrollView
     private lateinit var locationDialogue: ObjectDialogue
-    private lateinit var locationLabel: ObjectCardText
+    private lateinit var locationLabel: CardText
     private var lastRefresh = 0.toLong()
     private var currentConditionsTime = ""
     private var radarTime = ""
@@ -89,7 +89,7 @@ class LocationFragment : Fragment() {
     private var linearLayoutForecast: LinearLayout? = null
     // hazards
     private var linearLayoutHazards: LinearLayout? = null
-    private val hazardsCards = mutableListOf<ObjectCardText>()
+    private val hazardsCards = mutableListOf<CardText>()
     private val hazardsExpandedAl = mutableListOf<Boolean>()
     private var dataNotInitialized = true
     private var alertDialogStatus: ObjectDialogue? = null
@@ -220,11 +220,11 @@ class LocationFragment : Fragment() {
         // The main LL that holds all content
         linearLayout = view.findViewById(R.id.ll)
         // The button the user will tape so change location
-        locationLabel = ObjectCardText(activityReference, linearLayout, Location.name, TextSize.MEDIUM)
+        locationLabel = CardText(activityReference, linearLayout, Location.name, TextSize.MEDIUM)
         val locationLabelPadding = if (UtilityUI.isTablet()) 10 else 20
         locationLabel.setPaddingAmount(locationLabelPadding)
         locationLabel.setTextColor(UIPreferences.textHighlightColor)
-        locationLabel.setOnClickListener { locationDialogue.show() }
+        locationLabel.connect { locationDialogue.show() }
         if (homescreenFavLocal.contains("TXT-CC2")) {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
             objectCardCurrentConditions?.connect(alertDialogStatus, alertDialogStatusList, ::radarTimestamps)
@@ -299,7 +299,9 @@ class LocationFragment : Fragment() {
         locationLabel.text = Location.name
         sevenDayCards.forEach { it.refreshTextSize() }
         homeScreenTextCards.forEach { it.refreshTextSize() }
-        hazardsCards.forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal) }
+        hazardsCards.forEach {
+            it.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+        }
         // TODO use a Timer class to handle the data refresh stuff
         val currentTime = UtilityTime.currentTimeMillis()
         val currentTimeSec = currentTime / 1000
@@ -563,11 +565,11 @@ class LocationFragment : Fragment() {
         hazardsExpandedAl.clear()
         hazardsCards.clear()
         hazardsExpandedAl.add(false)
-        hazardsCards.add(ObjectCardText(activityReference))
+        hazardsCards.add(CardText(activityReference))
         hazardsCards[0].setupHazard()
         hazardsCards[0].text = hazUrl
         val hazUrlCa = objectHazards.hazards
-        hazardsCards[0].setOnClickListener { ObjectIntent.showText(activityReference, arrayOf(Utility.fromHtml(hazUrlCa), hazUrl)) }
+        hazardsCards[0].connect { ObjectIntent.showText(activityReference, arrayOf(Utility.fromHtml(hazUrlCa), hazUrl)) }
         if (!hazUrl.startsWith("NO WATCHES OR WARNINGS IN EFFECT")) {
             linearLayoutHazards?.addView(hazardsCards[0].get())
         }
@@ -646,14 +648,14 @@ class LocationFragment : Fragment() {
         objectHazards.titles.indices.forEach { z ->
             if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, objectHazards.titles[z])) {
                 hazardsExpandedAl.add(false)
-                hazardsCards.add(ObjectCardText(activityReference))
+                hazardsCards.add(CardText(activityReference))
                 hazardsCards[z].setupHazard()
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
-                hazardsCards[z].setOnClickListener { ObjectIntent.showHazard(activityReference, arrayOf(objectHazards.urls[z])) }
+                hazardsCards[z].connect { ObjectIntent.showHazard(activityReference, arrayOf(objectHazards.urls[z])) }
                 linearLayoutHazards?.addView(hazardsCards[z].get())
             } else {
                 hazardsExpandedAl.add(false)
-                hazardsCards.add(ObjectCardText(activityReference))
+                hazardsCards.add(CardText(activityReference))
             }
         }
     }
@@ -736,9 +738,9 @@ class LocationFragment : Fragment() {
                     sevenDayCards.add(objectCard7Day)
                 }
                 // sunrise card
-                val cardSunrise = ObjectCardText(activityReference)
+                val cardSunrise = CardText(activityReference)
                 cardSunrise.center()
-                cardSunrise.setOnClickListener { scrollView.smoothScrollTo(0, 0) }
+                cardSunrise.connect { scrollView.smoothScrollTo(0, 0) }
                 try {
                     cardSunrise.text = UtilityTimeSunMoon.getForHomeScreen(activityReference)
                 } catch (e: Exception) {

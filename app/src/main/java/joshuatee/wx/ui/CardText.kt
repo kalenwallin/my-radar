@@ -35,7 +35,7 @@ import joshuatee.wx.audio.UtilityTtsTranslations
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.TextSize
 
-class ObjectCardText(context: Context) {
+class CardText(context: Context) {
 
     private val card = Card(context)
     private val tv = TextView(context)
@@ -54,18 +54,18 @@ class ObjectCardText(context: Context) {
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
         linearLayout.addView(get())
-        setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
+        connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
         linearLayout.addView(get())
-        setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
+        connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
         text = textValue
     }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar) : this(context) {
         linearLayout.addView(get())
-        setOnClickListener { UtilityToolbar.showHide(toolbar) }
+        connect { UtilityToolbar.showHide(toolbar) }
     }
 
     constructor(context: Context, text: String) : this(context) {
@@ -134,7 +134,7 @@ class ObjectCardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        setOnClickListener { ObjectIntent(context, clazz) }
+        connect { ObjectIntent(context, clazz) }
     }
 
     constructor(context: Context, text: String, textSize: Float, clazz: Class<*>) : this(
@@ -144,7 +144,7 @@ class ObjectCardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        setOnClickListener { ObjectIntent(context, clazz) }
+        connect { ObjectIntent(context, clazz) }
     }
 
     constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: Float, clazz: Class<*>) : this(
@@ -157,7 +157,7 @@ class ObjectCardText(context: Context) {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
         linearLayout.addView(get())
-        setOnClickListener { ObjectIntent(context, clazz) }
+        connect { ObjectIntent(context, clazz) }
     }
 
     constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
@@ -172,7 +172,7 @@ class ObjectCardText(context: Context) {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
         linearLayout.addView(get())
-        setOnClickListener { ObjectIntent(context, clazz) }
+        connect { ObjectIntent(context, clazz) }
     }
 
     fun setPaddingAmount(padding: Int) {
@@ -219,7 +219,7 @@ class ObjectCardText(context: Context) {
         get() = card.visibility
         set(newValue) { card.visibility = newValue }
 
-    fun setOnClickListener(fn: View.OnClickListener) {
+    fun connect(fn: View.OnClickListener) {
         tv.setOnClickListener(fn)
     }
 
@@ -244,7 +244,7 @@ class ObjectCardText(context: Context) {
 //            textView.setTextColor(UIPreferences.backgroundColor)
 //        }
 
-        fun textViewSetup(objectCardText: ObjectCardText) {
+        fun textViewSetup(objectCardText: CardText) {
             objectCardText.tv.setPadding(objectCardText.padding)
             objectCardText.tv.gravity = Gravity.START
             objectCardText.tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)

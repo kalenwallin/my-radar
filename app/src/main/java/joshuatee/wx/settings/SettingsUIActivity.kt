@@ -74,7 +74,7 @@ class SettingsUIActivity : BaseActivity() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         if (UIPreferences.navDrawerMainScreen) {
-            val cardNavDrawer = ObjectCardText(this, "Navigation Drawer Configuration", textSize, SettingsNavDrawerActivity::class.java, padding)
+            val cardNavDrawer = CardText(this, "Navigation Drawer Configuration", textSize, SettingsNavDrawerActivity::class.java, padding)
             box.addWidget(cardNavDrawer.get())
         }
         Card(this, R.id.cv_tab_labels)

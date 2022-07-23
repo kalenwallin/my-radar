@@ -42,7 +42,7 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
         private set
     var bitmap = UtilityImg.getBlankBitmap()
     private var image = Image(context, bitmap)
-    private val cardText = ObjectCardText(context)
+    private val cardText = CardText(context)
 
     init {
         box.addWidget(cardText.get())

@@ -61,7 +61,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var star: MenuItem
     private lateinit var notificationToggle: MenuItem
     private var ridFavOld = ""
-    private lateinit var textCard: ObjectCardText
+    private lateinit var cardText: CardText
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
@@ -92,7 +92,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             product = arguments[0]
             initialProduct = product
         }
-        textCard = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
         UtilityWpcText.create()
         objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcText.groups, UtilityWpcText.longCodes, UtilityWpcText.shortCodes, "")
         objectNavDrawerCombo.setListener(::changeProduct)
@@ -114,11 +114,11 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun showText() {
-        textCard.setTextAndTranslate(html)
+        cardText.setTextAndTranslate(html)
         if (UtilityWpcText.needsFixedWidthFont(product.uppercase(Locale.US))) {
-            textCard.typefaceMono()
+            cardText.typefaceMono()
         } else {
-            textCard.typefaceDefault()
+            cardText.typefaceDefault()
         }
         UtilityTts.conditionalPlay(arguments, 2, applicationContext, html, "wpctext")
         if (initialProduct != product) {

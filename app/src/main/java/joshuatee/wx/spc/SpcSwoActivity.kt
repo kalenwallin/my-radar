@@ -54,7 +54,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var arguments: Array<String>
     private var day = ""
     private var playlistProd = ""
-    private lateinit var objectCardText: ObjectCardText
+    private lateinit var cardText: CardText
     private lateinit var box: VBox
     private val images = mutableListOf<Image>()
     private var imagesPerRow = 2
@@ -81,7 +81,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             images[index].visibility = View.GONE
             numberOfImages += 1
         }
-        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         day = arguments[0]
         title = "Day $day Convective Outlook"
@@ -139,7 +139,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun showText() {
-        objectCardText.text = html
+        cardText.text = html
         toolbar.subtitle = html.parse("(Valid.*?Z - [0-9]{6}Z)")
         if (arguments[1] == "sound") {
             UtilityTts.synthesizeTextAndPlay(applicationContext, html, "spcswo")

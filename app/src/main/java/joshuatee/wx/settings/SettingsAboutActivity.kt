@@ -29,7 +29,7 @@ import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.ObjectPopupMessage
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
@@ -39,7 +39,7 @@ import joshuatee.wx.util.UtilityShare
 class SettingsAboutActivity : BaseActivity() {
 
     private var html = ""
-    private lateinit var textCard: ObjectCardText
+    private lateinit var cardText: CardText
     private val faqUrl = "https://gitlab.com/joshua.tee/wxl23/-/tree/master/doc/FAQ.md"
     private val releaseNotesUrl = "https://gitlab.com/joshua.tee/wx/-/tree/master/doc/ChangeLog_User.md"
     private lateinit var box: VBox
@@ -56,19 +56,19 @@ class SettingsAboutActivity : BaseActivity() {
         val version = Utility.getVersion(this)
         toolbar.subtitle = "version: $version"
 
-        val faqButton = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        val faqButton = CardText(this, box.get(), toolbar, toolbarBottom)
         faqButton.setTextColor(UIPreferences.textHighlightColor)
         faqButton.text = "View FAQ (current app issues listed at top)"
-        faqButton.setOnClickListener { ObjectIntent.showWeb(this, faqUrl) }
+        faqButton.connect { ObjectIntent.showWeb(this, faqUrl) }
 
-        val releaseNotesButton = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        val releaseNotesButton = CardText(this, box.get(), toolbar, toolbarBottom)
         releaseNotesButton.setTextColor(UIPreferences.textHighlightColor)
         releaseNotesButton.text = "View release notes"
-        releaseNotesButton.setOnClickListener { ObjectIntent.showWeb(this, releaseNotesUrl) }
+        releaseNotesButton.connect { ObjectIntent.showWeb(this, releaseNotesUrl) }
 
-        textCard = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
-        val cardDeleteFiles = ObjectCardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
-        cardDeleteFiles.setOnClickListener {
+        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
+        val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
+        cardDeleteFiles.connect {
             ObjectPopupMessage(box.get(), "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
         }
         box.addWidget(cardDeleteFiles.get())
@@ -76,12 +76,12 @@ class SettingsAboutActivity : BaseActivity() {
     }
 
     private fun displayContent() {
-        textCard.text = Utility.showVersion(this)
+        cardText.text = Utility.showVersion(this)
         html = Utility.showVersion(this)
     }
 
     override fun onRestart() {
-        textCard.text = Utility.showVersion(this)
+        cardText.text = Utility.showVersion(this)
         html = Utility.showVersion(this)
         super.onRestart()
     }
@@ -95,7 +95,7 @@ class SettingsAboutActivity : BaseActivity() {
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
-        textCard.text = keyCode.toString() + " " + Utility.showVersion(this)
+        cardText.text = keyCode.toString() + " " + Utility.showVersion(this)
         return when (keyCode) {
             KeyEvent.KEYCODE_DPAD_LEFT -> true
             KeyEvent.KEYCODE_DPAD_RIGHT -> true

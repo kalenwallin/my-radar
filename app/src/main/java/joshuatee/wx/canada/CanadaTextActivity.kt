@@ -32,7 +32,7 @@ import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.ObjectCALegal
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownload
@@ -44,7 +44,7 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private var product = "focn45"
     private var html = ""
-    private lateinit var objectCardText: ObjectCardText
+    private lateinit var cardText: CardText
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
 
@@ -54,7 +54,7 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
-        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
         ObjectCALegal(this, box.get(), GlobalVariables.canadaEcSitePrefix)
         product = Utility.readPref(this, "CA_TEXT_LASTUSED", product)
         getContent()
@@ -81,7 +81,7 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun update() {
-        objectCardText.setTextAndTranslate(Utility.fromHtml(html))
+        cardText.setTextAndTranslate(Utility.fromHtml(html))
         Utility.writePref(this@CanadaTextActivity, "CA_TEXT_LASTUSED", product)
     }
 

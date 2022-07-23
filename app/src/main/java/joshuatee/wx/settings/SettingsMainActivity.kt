@@ -29,7 +29,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.UtilityTheme
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.*
@@ -47,20 +47,20 @@ class SettingsMainActivity : BaseActivity() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         toolbar.subtitle = "$version, tap on text for additional help."
-        val cardAbout = ObjectCardText(this, "About wX", textSize, padding)
-        val cardLocations = ObjectCardText(this, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
-        val cardNotif = ObjectCardText(this, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
-        val cardWidgets = ObjectCardText(this, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
-        val cardColors = ObjectCardText(this, "Colors", textSize, SettingsColorsActivity::class.java, padding)
-        val cardPL = ObjectCardText(this, "PlayList", textSize, SettingsPlaylistActivity::class.java, padding)
-        val cardRadar = ObjectCardText(this, "Radar", textSize, SettingsRadarActivity::class.java, padding)
-        val cardHS = ObjectCardText(this, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
-        val cardUI = ObjectCardText(this, "User Interface", textSize, SettingsUIActivity::class.java, padding)
-        val cardCtoF = ObjectCardText(this, "Celsius to fahrenheit table", textSize, padding)
-        cardCtoF.setOnClickListener {
+        val cardAbout = CardText(this, "About wX", textSize, padding)
+        val cardLocations = CardText(this, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
+        val cardNotif = CardText(this, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
+        val cardWidgets = CardText(this, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
+        val cardColors = CardText(this, "Colors", textSize, SettingsColorsActivity::class.java, padding)
+        val cardPL = CardText(this, "PlayList", textSize, SettingsPlaylistActivity::class.java, padding)
+        val cardRadar = CardText(this, "Radar", textSize, SettingsRadarActivity::class.java, padding)
+        val cardHS = CardText(this, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
+        val cardUI = CardText(this, "User Interface", textSize, SettingsUIActivity::class.java, padding)
+        val cardCtoF = CardText(this, "Celsius to fahrenheit table", textSize, padding)
+        cardCtoF.connect {
             ObjectIntent.showText(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table"))
         }
-        cardAbout.setOnClickListener { ObjectIntent(this, SettingsAboutActivity::class.java) }
+        cardAbout.connect { ObjectIntent(this, SettingsAboutActivity::class.java) }
         listOf(
                 cardAbout.get(),
                 cardCtoF.get(),

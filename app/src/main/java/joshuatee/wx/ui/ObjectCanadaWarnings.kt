@@ -92,11 +92,11 @@ class ObjectCanadaWarnings(private val activity: Activity, private val linearLay
                 locStatement = locStatement.replace("<.*?>".toRegex(), "")
             }
             val province = listLocUrl[index].parse("report_e.html.([a-z]{2}).*?")
-            val objectCardText = ObjectCardText(activity, linearLayout)
-            objectCardText.text = Utility.fromHtml(province.uppercase(Locale.US) + ": " + locWarning + " " + locWatch + " " + locStatement)
+            val cardText = CardText(activity, linearLayout)
+            cardText.text = Utility.fromHtml(province.uppercase(Locale.US) + ": " + locWarning + " " + locWatch + " " + locStatement)
             val url = GlobalVariables.canadaEcSitePrefix + listLocUrl[index]
             val location = listLocName[index]
-            objectCardText.setOnClickListener { getWarningDetail(url, location) }
+            cardText.connect { getWarningDetail(url, location) }
         }
         ObjectCALegal(activity, linearLayout, GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
     }

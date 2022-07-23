@@ -49,9 +49,9 @@ class SettingsRadarActivity : BaseActivity() {
         toolbar.subtitle = "Please tap on text for additional help."
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        ObjectCardText(this, box.get(), "Colors", textSize, SettingsColorsActivity::class.java, padding)
-        ObjectCardText(this, box.get(), "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
-        ObjectCardText(this, box.get(), "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding)
+        CardText(this, box.get(), "Colors", textSize, SettingsColorsActivity::class.java, padding)
+        CardText(this, box.get(), "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
+        CardText(this, box.get(), "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding)
         box.addWidget(
                 ObjectSwitch(
                         this,

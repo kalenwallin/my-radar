@@ -50,7 +50,7 @@ class NhcStormActivity : BaseActivity() {
     private lateinit var stormData: ObjectNhcStormDetails
     private var product = ""
     private val bitmaps = mutableListOf<Bitmap>()
-    private lateinit var objectCardText: ObjectCardText
+    private lateinit var cardText: CardText
     private lateinit var box: VBox
     private lateinit var boxText: VBox
     private lateinit var boxImage: VBox
@@ -144,11 +144,11 @@ class NhcStormActivity : BaseActivity() {
 
     fun showText(s: String) {
         boxText.removeAllViews()
-        objectCardText = ObjectCardText(this, boxText.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, boxText.get(), toolbar, toolbarBottom)
         if (s.contains("<")) {
-            objectCardText.text = Utility.fromHtml(s)
+            cardText.text = Utility.fromHtml(s)
         } else {
-            objectCardText.text = s
+            cardText.text = s
         }
     }
 

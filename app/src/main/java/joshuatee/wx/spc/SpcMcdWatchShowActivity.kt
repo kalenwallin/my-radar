@@ -32,7 +32,7 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.ui.Image
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
@@ -54,7 +54,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var number = ""
     private lateinit var arguments: Array<String>
     private lateinit var image: Image
-    private lateinit var objectCardText: ObjectCardText
+    private lateinit var cardText: CardText
     private lateinit var objectWatchProduct: ObjectWatchProduct
     private lateinit var box: VBox
     private var tabletInLandscape = false
@@ -71,7 +71,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
         } else {
             Image(this, box.get())
         }
-        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         number = arguments[0]
         when (arguments[2]) {
@@ -93,7 +93,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun update() {
-        objectCardText.text = Utility.fromHtml(objectWatchProduct.text)
+        cardText.text = Utility.fromHtml(objectWatchProduct.text)
         toolbar.subtitle = objectWatchProduct.textForSubtitle
         if (tabletInLandscape) {
             image.set(objectWatchProduct.bitmap, 2)

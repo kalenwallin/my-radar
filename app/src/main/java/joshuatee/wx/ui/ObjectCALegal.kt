@@ -31,12 +31,12 @@ import joshuatee.wx.objects.TextSize
 
 class ObjectCALegal(context: Context, box: LinearLayout, url: String) {
 
-    private val text = ObjectCardText(context)
+    private val text = CardText(context)
 
     init {
         text.refreshTextSize(TextSize.SMALL)
         text.center()
-        text.setOnClickListener { ObjectIntent(context, Intent.ACTION_VIEW, Uri.parse(url)) }
+        text.connect { ObjectIntent(context, Intent.ACTION_VIEW, Uri.parse(url)) }
         text.text = context.resources.getText(R.string.main_screen_ca_disclaimor).toString()
         box.addView(text.get())
     }

@@ -85,7 +85,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var oldWfo = ""
     private val wfoListPerState = mutableListOf<String>()
     private val cardList = mutableListOf<CardView>()
-    private lateinit var objectCardText: ObjectCardText
+    private lateinit var cardText: CardText
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
@@ -111,7 +111,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         toolbarBottom.setOnMenuItemClickListener(this)
         objectNavDrawer = ObjectNavDrawer(this, UtilityWfoText.labels, UtilityWfoText.codes, ::getContentFixThis)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
-        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
         star = toolbarBottom.menu.findItem(R.id.action_fav)
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         arguments = intent.getStringArrayExtra(URL)!!
@@ -132,7 +132,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             product = "RTP$state"
         }
         title = product
-        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(objectCardText.get(), scrollView))
+        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(cardText.get(), scrollView))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
     }
@@ -198,16 +198,16 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         cardList.forEach {
             box.removeView(it)
         }
-        objectCardText.visibility = View.VISIBLE
+        cardText.visibility = View.VISIBLE
         scrollView.visibility = View.VISIBLE
         if (html == "") {
             html = "None issued by this office recently."
         }
-        objectCardText.setTextAndTranslate(html)
+        cardText.setTextAndTranslate(html)
         if (fixedWidthProducts.contains(product) || product.startsWith("RTP")) {
-            objectCardText.typefaceMono()
+            cardText.typefaceMono()
         } else {
-            objectCardText.typefaceDefault()
+            cardText.typefaceDefault()
         }
         UtilityTts.conditionalPlay(arguments, 2, applicationContext, html, product)
         if (arguments[1] == "") {
@@ -316,10 +316,10 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun updateState() {
-        objectCardText.visibility = View.GONE
+        cardText.visibility = View.GONE
         cardList.clear()
         wfoProd.forEach {
-            val textCard = ObjectCardText(this, box.get())
+            val textCard = CardText(this, box.get())
             textCard.setTextAndTranslate(it)
             cardList.add(textCard.get())
         }

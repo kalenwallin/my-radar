@@ -32,7 +32,7 @@ import joshuatee.wx.util.*
 
 class ObjectNhc(val context: Context, box: VBox) {
 
-    private var notificationCard: ObjectCardText? = null
+    private var notificationCard: CardText? = null
     private val cardNotificationHeaderText = "Currently blocked storm notifications, tap this text to clear all blocks "
     private var numberOfImages = 0
     var imagesPerRow = 2
@@ -154,9 +154,9 @@ class ObjectNhc(val context: Context, box: VBox) {
     fun showTextData() {
         boxText.removeAllViewsInLayout()
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
-        notificationCard = ObjectCardText(context, cardNotificationHeaderText + muteStr)
+        notificationCard = CardText(context, cardNotificationHeaderText + muteStr)
         boxText.addWidget(notificationCard!!.get())
-        notificationCard?.setOnClickListener { clearNhcNotificationBlock() }
+        notificationCard?.connect { clearNhcNotificationBlock() }
         if (muteStr != "") {
             notificationCard?.visibility = View.VISIBLE
         } else {

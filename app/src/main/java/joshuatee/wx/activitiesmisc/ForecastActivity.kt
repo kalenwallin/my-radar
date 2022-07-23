@@ -63,7 +63,7 @@ class ForecastActivity : BaseActivity() {
     private lateinit var objectCardCurrentConditions: ObjectCardCurrentConditions
     private lateinit var linearLayoutForecast: VBox
     private lateinit var linearLayoutHazards: VBox
-    private val hazardCards = mutableListOf<ObjectCardText>()
+    private val hazardCards = mutableListOf<CardText>()
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
     private var bitmapForCurrentCondition = UtilityImg.getBlankBitmap()
@@ -139,7 +139,7 @@ class ForecastActivity : BaseActivity() {
             linearLayoutForecast.addWidget(objectCard7Day.get())
         }
         // sunrise card
-        val objectCardText = ObjectCardText(this)
+        val objectCardText = CardText(this)
         objectCardText.center()
         objectCardText.text = (UtilityTimeSunMoon.getSunriseSunset(this, Location.currentLocationStr, false) + GlobalVariables.newline + UtilityTime.gmtTime())
         linearLayoutForecast.addWidget(objectCardText.get())
@@ -149,10 +149,10 @@ class ForecastActivity : BaseActivity() {
         linearLayoutHazards.removeAllViews()
         hazardCards.clear()
         objectHazards.titles.indices.forEach { z ->
-            hazardCards.add(ObjectCardText(this))
+            hazardCards.add(CardText(this))
             hazardCards[z].setupHazard()
             hazardCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
-            hazardCards[z].setOnClickListener { ObjectIntent.showHazard(this, arrayOf(objectHazards.urls[z])) }
+            hazardCards[z].connect { ObjectIntent.showHazard(this, arrayOf(objectHazards.urls[z])) }
             linearLayoutHazards.addWidget(hazardCards[z].get())
         }
     }

@@ -178,9 +178,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         boxText.removeAllViews()
         addListener()
         image.resetZoom()
-        val objectCardText = ObjectCardText(this, boxText.get())
-        objectCardText.visibility = View.GONE
-        objectCardText.setOnClickListener {
+        val cardText = CardText(this, boxText.get())
+        cardText.visibility = View.GONE
+        cardText.connect {
             filter = "All"
             displayData()
         }
@@ -214,7 +214,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         var mapOut = mapState.toString()
         mapOut = mapOut.replace("[{}]".toRegex(), "")
-        objectCardText.text = mapOut
+        cardText.text = mapOut
         out.insert(0, Utility.fromHtml("<br><b>" + mapOut + GlobalVariables.newline + "</b><br>"))
         if (firstRun) {
             stateArray = mapState.keys.toList()
@@ -230,9 +230,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         title = "($stormCnt) Storm Reports - $filter"
         toolbar.subtitle = no
         if (stormCnt > 0) {
-            objectCardText.visibility = View.VISIBLE
+            cardText.visibility = View.VISIBLE
         } else {
-            objectCardText.visibility = View.GONE
+            cardText.visibility = View.GONE
         }
     }
 

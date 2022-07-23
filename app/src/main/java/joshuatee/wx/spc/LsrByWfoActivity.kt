@@ -61,7 +61,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private val prefToken = "WFO_FAV"
     private var ridFavOld = ""
     private var lsrList = mutableListOf<String>()
-    private var textList = mutableListOf<ObjectCardText>()
+    private var textList = mutableListOf<CardText>()
     private var numberLSR = ""
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -208,7 +208,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             var i = 0
             (1..maxVersions + 1 step 2).forEach { version ->
                 lsrList.add("")
-                textList.add(ObjectCardText(this, box.get()))
+                textList.add(CardText(this, box.get()))
                 val iFinal = i
                 FutureVoid(this, { download(iFinal, version) }, { update(iFinal) })
                 i += 1
