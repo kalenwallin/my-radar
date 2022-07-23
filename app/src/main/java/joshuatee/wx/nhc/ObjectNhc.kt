@@ -199,14 +199,13 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
         urls.indices.forEach { index ->
             val objectCardImage: ObjectCardImage
             val bitmap = UtilityImg.getBlankBitmap()
-            if (numberOfImages % imagesPerRow == 0) {
-                // TODO FIXME
-                val objectLinearLayout = VBox(context, linearLayoutImages.get())
-                objectLinearLayout.orientation = LinearLayout.HORIZONTAL
-                horizontalLinearLayouts.add(objectLinearLayout)
-                objectCardImage = ObjectCardImage(context, objectLinearLayout.get(), bitmap, imagesPerRow)
+            objectCardImage = if (numberOfImages % imagesPerRow == 0) {
+                val vbox = VBox(context, linearLayoutImages.get())
+                vbox.makeHorizontal()
+                horizontalLinearLayouts.add(vbox)
+                ObjectCardImage(context, vbox.get(), bitmap, imagesPerRow)
             } else {
-                objectCardImage = ObjectCardImage(context, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
+                ObjectCardImage(context, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
             }
             numberOfImages += 1
             objectCardImage.setOnClickListener { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }
