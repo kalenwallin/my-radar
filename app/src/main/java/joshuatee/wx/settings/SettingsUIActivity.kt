@@ -92,7 +92,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).card
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Check for SPC MCD/Watches",
                         "CHECKSPC",
@@ -100,7 +100,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Check for WPC MPDs",
                         "CHECKWPC",
@@ -108,7 +108,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Check for TOR,TST,FFW",
                         "CHECKTOR",
@@ -116,7 +116,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Dual-pane radar from main screen",
                         "DUALPANE_RADAR_ICON",
@@ -124,7 +124,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Fahrenheit in current conditions/7day",
                         "UNITS_F",
@@ -132,7 +132,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Fullscreen mode",
                         "FULLSCREEN_MODE",
@@ -140,7 +140,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "GOES GLM for lightning (requires restart)",
                         "LIGHTNING_USE_GOES",
@@ -148,7 +148,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Hide top toolbar (restarts app)",
                         "HIDE_TOP_TOOLBAR",
@@ -156,7 +156,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Icons evenly spaced",
                         "UI_ICONS_EVENLY_SPACED",
@@ -164,7 +164,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Lock toolbars",
                         "LOCK_TOOLBARS",
@@ -172,7 +172,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Main screen radar button (requires restart)",
                         "UI_MAIN_SCREEN_RADAR_FAB",
@@ -180,7 +180,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Media control notification",
                         "MEDIA_CONTROL_NOTIF",
@@ -188,7 +188,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Millibars in current conditions",
                         "UNITS_M",
@@ -196,7 +196,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Models: use FAB",
                         "FAB_IN_MODELS",
@@ -204,7 +204,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Navigation drawer on main screen",
                         "NAV_DRAWER_MAIN_SCREEN",
@@ -212,7 +212,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Navigation drawer on main screen is on right side",
                         "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
@@ -220,7 +220,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "NWS Text: remove line breaks",
                         "NWS_TEXT_REMOVELINEBREAKS",
@@ -228,7 +228,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Prevent accidental exit",
                         "PREF_PREVENT_ACCIDENTAL_EXIT",
@@ -236,7 +236,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Simple mode (restarts app)",
                         "SIMPLE_MODE",
@@ -244,7 +244,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Radar: immersive mode",
                         "RADAR_IMMERSIVE_MODE",
@@ -252,7 +252,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Radar: transparent status bar",
                         "RADAR_STATUSBAR_TRANSPARENT",
@@ -260,7 +260,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Radar: transparent toolbars",
                         "RADAR_TOOLBAR_TRANSPARENT",
@@ -268,7 +268,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Record screen for sharing",
                         "RECORD_SCREEN_SHARE",
@@ -276,7 +276,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Translate abbreviations",
                         "TRANSLATE_TEXT",
@@ -284,7 +284,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Use AWC Radar Mosaic",
                         "USE_AWC_MOSAIC",
@@ -292,7 +292,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Use new NWS API for 7 day",
                         "USE_NWS_API_SEVEN_DAY",
@@ -300,7 +300,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Use new NWS API for Hourly",
                         "USE_NWS_API_HOURLY",
@@ -308,7 +308,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
 //        box.addView(
-//                ObjectSettingsCheckBox(
+//                ObjectSwitch(
 //                        this,
 //                        "Show VR button on main screen",
 //                        "VR_BUTTON",
@@ -316,7 +316,7 @@ class SettingsUIActivity : BaseActivity() {
 //                ).card
 //        )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "WFO: remember location",
                         "WFO_REMEMBER_LOCATION",
@@ -324,7 +324,7 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Widgets: prevent opening app on tap",
                         "UI_WIDGET_PREVENT_TAP",

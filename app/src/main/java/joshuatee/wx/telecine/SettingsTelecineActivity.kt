@@ -13,9 +13,9 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.settings.ObjectSettingsCheckBox
 import joshuatee.wx.ui.ObjectSpinner
 import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.ObjectSwitch
 
 class SettingsTelecineActivity : BaseActivity() {
 
@@ -34,7 +34,7 @@ class SettingsTelecineActivity : BaseActivity() {
         )
         box.addView(vidSpinner.card)
         box.addView(
-            ObjectSettingsCheckBox(
+                ObjectSwitch(
                 this,
                 "Three Second Countdown",
                 "show-countdown",
@@ -42,7 +42,7 @@ class SettingsTelecineActivity : BaseActivity() {
             ).get()
         )
         box.addView(
-            ObjectSettingsCheckBox(
+                ObjectSwitch(
                 this,
                 "Recording Notification",
                 "recording-notification",

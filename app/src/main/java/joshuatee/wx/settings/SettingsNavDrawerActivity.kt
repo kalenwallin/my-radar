@@ -27,6 +27,7 @@ import android.view.MenuItem
 import android.widget.LinearLayout
 import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.ObjectSwitch
 import joshuatee.wx.util.UtilityAlertDialog
 
 class SettingsNavDrawerActivity : BaseActivity() {
@@ -43,7 +44,7 @@ class SettingsNavDrawerActivity : BaseActivity() {
         toolbar.subtitle = "Turn items off or on for the main screen nav drawer."
         UtilityNavDrawer.labels.forEach {
             box.addView(
-                    ObjectSettingsCheckBox(
+                    ObjectSwitch(
                             this,
                             it,
                             UtilityNavDrawer.getPrefVar(UtilityNavDrawer.labelToTokenMap[it] ?: ""),

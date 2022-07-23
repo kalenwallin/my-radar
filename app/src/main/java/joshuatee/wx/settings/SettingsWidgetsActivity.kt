@@ -34,6 +34,7 @@ import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.ui.ObjectSpinner
+import joshuatee.wx.ui.ObjectSwitch
 import joshuatee.wx.util.Utility
 
 class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeListener {
@@ -53,7 +54,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
             "$it: " + Utility.readPref(this, "LOC" + it + "_LABEL", "").take(20)
         }
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Do not show 7day in CC widget",
                         "WIDGET_CC_DONOTSHOW_7_DAY",
@@ -61,7 +62,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Download AFD",
                         WidgetFile.AFD.prefString,
@@ -69,7 +70,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Download HWO",
                         WidgetFile.HWO.prefString,
@@ -77,7 +78,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Download mosaics",
                         WidgetFile.VIS.prefString,
@@ -85,7 +86,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Download nexrad radar",
                         WidgetFile.NEXRAD_RADAR.prefString,
@@ -93,7 +94,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Download radar mosaic",
                         WidgetFile.MOSAIC_RADAR.prefString,

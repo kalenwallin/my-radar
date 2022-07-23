@@ -43,6 +43,7 @@ import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.ui.ObjectNumberPicker
+import joshuatee.wx.ui.ObjectSwitch
 import joshuatee.wx.util.Utility
 
 class SettingsNotificationsActivity : BaseActivity() {
@@ -66,7 +67,7 @@ class SettingsNotificationsActivity : BaseActivity() {
         cardSound.setOnClickListener { notifSoundPicker() }
         cardWFOFilter.setOnClickListener { showWFONotificationFilterDialogue() }
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "NHC Advisories EPAC",
                         "ALERT_NHC_EPAC_NOTIFICATION",
@@ -74,7 +75,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "NHC Advisories ATL",
                         "ALERT_NHC_ATL_NOTIFICATION",
@@ -82,7 +83,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "SPC MCD",
                         "ALERT_SPCMCD_NOTIFICATION",
@@ -90,7 +91,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "SPC SWO",
                         "ALERT_SPCSWO_NOTIFICATION",
@@ -98,7 +99,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "SPC SWO include slight",
                         "ALERT_SPCSWO_SLIGHT_NOTIFICATION",
@@ -106,7 +107,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "SPC Watch",
                         "ALERT_SPCWAT_NOTIFICATION",
@@ -114,7 +115,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "US Tornado",
                         "ALERT_TORNADO_NOTIFICATION",
@@ -122,7 +123,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "WPC MPD",
                         "ALERT_WPCMPD_NOTIFICATION",
@@ -130,7 +131,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Sound: NHC Advisories EPAC",
                         "ALERT_NOTIFICATION_SOUND_NHC_EPAC",
@@ -138,7 +139,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Sound: NHC Advisories ATL",
                         "ALERT_NOTIFICATION_SOUND_NHC_ATL",
@@ -146,7 +147,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Sound: SPC MCD",
                         "ALERT_NOTIFICATION_SOUND_SPCMCD",
@@ -154,7 +155,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Sound: SPC SWO",
                         "ALERT_NOTIFICATION_SOUND_SPCSWO",
@@ -162,7 +163,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Sound: SPC Watch",
                         "ALERT_NOTIFICATION_SOUND_SPCWAT",
@@ -170,7 +171,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Sound: Text products",
                         "ALERT_NOTIFICATION_SOUND_TEXT_PROD",
@@ -178,7 +179,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Sound: US Tornado",
                         "ALERT_NOTIFICATION_SOUND_TORNADO",
@@ -186,7 +187,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Sound: WPC MPD Sound",
                         "ALERT_NOTIFICATION_SOUND_WPCMPD",
@@ -194,7 +195,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Alert only once",
                         "ALERT_ONLYONCE",
@@ -202,7 +203,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Auto cancel notifs",
                         "ALERT_AUTOCANCEL",
@@ -210,7 +211,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Blackout alert sounds",
                         "ALERT_BLACKOUT",
@@ -218,7 +219,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Notif text to speech",
                         "NOTIF_TTS",
@@ -226,7 +227,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Play sound repeatedly",
                         "NOTIF_SOUND_REPEAT",
@@ -234,7 +235,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Tor warn override blackout",
                         "ALERT_BLACKOUT_TORNADO",

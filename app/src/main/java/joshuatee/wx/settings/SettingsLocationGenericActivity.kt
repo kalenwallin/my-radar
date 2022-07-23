@@ -66,15 +66,15 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private var locLabelCurrent = ""
     private var locNum = ""
     private var locNumToSaveStr = ""
-    private lateinit var alertRadar1Sw: ObjectSettingsCheckBox
-    private lateinit var alertSoundSw: ObjectSettingsCheckBox
-    private lateinit var alert7Day1Sw: ObjectSettingsCheckBox
-    private lateinit var alertCcSw: ObjectSettingsCheckBox
-    private lateinit var alertSw: ObjectSettingsCheckBox
-    private lateinit var alertMcdSw: ObjectSettingsCheckBox
-    private lateinit var alertSwoSw: ObjectSettingsCheckBox
-    private lateinit var alertSpcfwSw: ObjectSettingsCheckBox
-    private lateinit var alertWpcmpdSw: ObjectSettingsCheckBox
+    private lateinit var alertRadar1Sw: ObjectSwitch
+    private lateinit var alertSoundSw: ObjectSwitch
+    private lateinit var alert7Day1Sw: ObjectSwitch
+    private lateinit var alertCcSw: ObjectSwitch
+    private lateinit var alertSw: ObjectSwitch
+    private lateinit var alertMcdSw: ObjectSwitch
+    private lateinit var alertSwoSw: ObjectSwitch
+    private lateinit var alertSpcfwSw: ObjectSwitch
+    private lateinit var alertWpcmpdSw: ObjectSwitch
     private var menuLocal: Menu? = null
     private lateinit var locLabelEt: EditText
     private lateinit var locXEt: EditText
@@ -151,63 +151,63 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             locXEt.setHintTextColor(Color.GRAY)
             locYEt.setHintTextColor(Color.GRAY)
         }
-        alertSw = ObjectSettingsCheckBox(
+        alertSw = ObjectSwitch(
                 this,
                 "Alert",
                 "ALERT" + locNum + "_NOTIFICATION",
                 R.string.alert_switch_text
         )
         alertSw.isChecked(alertNotificationCurrent == "true")
-        alertCcSw = ObjectSettingsCheckBox(
+        alertCcSw = ObjectSwitch(
                 this,
                 "Conditions",
                 "ALERT_CC" + locNum + "_NOTIFICATION",
                 R.string.alert_cc_switch_text
         )
         alertCcSw.isChecked(alertCcNotificationCurrent == "true")
-        alert7Day1Sw = ObjectSettingsCheckBox(
+        alert7Day1Sw = ObjectSwitch(
                 this,
                 "7day",
                 "ALERT_7DAY_" + locNum + "_NOTIFICATION",
                 R.string.alert_7day_1_switch_text
         )
         alert7Day1Sw.isChecked(alert7Day1NotificationCurrent == "true")
-        alertSoundSw = ObjectSettingsCheckBox(
+        alertSoundSw = ObjectSwitch(
                 this,
                 "Sound",
                 "ALERT_NOTIFICATION_SOUND$locNum",
                 R.string.alert_sound_switch_text
         )
         alertSoundSw.isChecked(alertNotificationSoundCurrent == "true")
-        alertRadar1Sw = ObjectSettingsCheckBox(
+        alertRadar1Sw = ObjectSwitch(
                 this,
                 "Radar",
                 "ALERT_NOTIFICATION_RADAR$locNum",
                 R.string.alert_radar1_switch_text
         )
         alertRadar1Sw.isChecked(alertNotificationRadarCurrent == "true")
-        alertMcdSw = ObjectSettingsCheckBox(
+        alertMcdSw = ObjectSwitch(
                 this,
                 "SPC MCD",
                 "ALERT_NOTIFICATION_MCD$locNum",
                 R.string.alert_mcd_switch_text
         )
         alertMcdSw.isChecked(alertNotificationMcdCurrent == "true")
-        alertSwoSw = ObjectSettingsCheckBox(
+        alertSwoSw = ObjectSwitch(
                 this,
                 "SPC SWO",
                 "ALERT_NOTIFICATION_SWO$locNum",
                 R.string.alert_swo_switch_text
         )
         alertSwoSw.isChecked(alertNotificationSwoCurrent == "true")
-        alertSpcfwSw = ObjectSettingsCheckBox(
+        alertSpcfwSw = ObjectSwitch(
                 this,
                 "SPC FW",
                 "ALERT_NOTIFICATION_SPCFW$locNum",
                 R.string.alert_spcfw_switch_text
         )
         alertSpcfwSw.isChecked(alertNotificationSpcfwCurrent == "true")
-        alertWpcmpdSw = ObjectSettingsCheckBox(
+        alertWpcmpdSw = ObjectSwitch(
                 this,
                 "WPC MPD",
                 "ALERT_NOTIFICATION_WPCMPD$locNum",

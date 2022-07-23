@@ -38,6 +38,7 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.telecine.SettingsTelecineActivity
 import joshuatee.wx.ui.ObjectNumberPicker
+import joshuatee.wx.ui.ObjectSwitch
 import joshuatee.wx.util.Utility
 
 class SettingsRadarActivity : BaseActivity() {
@@ -55,7 +56,7 @@ class SettingsRadarActivity : BaseActivity() {
         ObjectCardText(this, box, "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
         ObjectCardText(this, box, "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding)
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Warnings (TST/TOR/FFW)",
                         "COD_WARNINGS_DEFAULT",
@@ -64,7 +65,7 @@ class SettingsRadarActivity : BaseActivity() {
         )
         RadarPreferences.radarWarningPolygons.forEach {
             box.addView(
-                    ObjectSettingsCheckBox(
+                    ObjectSwitch(
                             this,
                             it.name,
                             it.prefTokenEnabled,
@@ -73,7 +74,7 @@ class SettingsRadarActivity : BaseActivity() {
             )
         }
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "SPC MCD/Watches",
                         "RADAR_SHOW_WATCH",
@@ -81,7 +82,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "WPC MPDs",
                         "RADAR_SHOW_MPD",
@@ -89,14 +90,14 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Location marker",
                         "COD_LOCDOT_DEFAULT",
                         R.string.cod_locdot_default_label
                 ).get()
         )
-        val gpsSw = ObjectSettingsCheckBox(
+        val gpsSw = ObjectSwitch(
                 this,
                 "Location marker follows GPS",
                 "LOCDOT_FOLLOWS_GPS",
@@ -121,7 +122,7 @@ class SettingsRadarActivity : BaseActivity() {
         }
 
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Black background",
                         "NWS_RADAR_BG_BLACK",
@@ -129,7 +130,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Canadian and Mexican borders",
                         "RADAR_CAMX_BORDERS",
@@ -137,7 +138,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Center radar on location",
                         "RADAR_CENTER_ON_LOCATION",
@@ -145,7 +146,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Cities",
                         "COD_CITIES_DEFAULT",
@@ -154,7 +155,7 @@ class SettingsRadarActivity : BaseActivity() {
         )
 
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Convective Outlook Day One",
                         "RADAR_SHOW_SWO",
@@ -162,7 +163,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Counties",
                         "RADAR_SHOW_COUNTY",
@@ -170,7 +171,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Counties use high resolution data",
                         "RADAR_COUNTY_HIRES",
@@ -178,7 +179,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "County labels",
                         "RADAR_COUNTY_LABELS",
@@ -187,7 +188,7 @@ class SettingsRadarActivity : BaseActivity() {
         )
 
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Hail index",
                         "RADAR_SHOW_HI",
@@ -195,7 +196,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Highways",
                         "COD_HW_DEFAULT",
@@ -203,7 +204,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Launch app directly to radar",
                         "LAUNCH_TO_RADAR",
@@ -211,7 +212,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Lakes and rivers",
                         "COD_LAKES_DEFAULT",
@@ -219,7 +220,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Multi-pane: share lat/lon/zoom",
                         "DUALPANE_SHARE_POSN",
@@ -227,7 +228,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Multipurpose radar icons",
                         "WXOGL_ICONS_LEVEL2",
@@ -235,7 +236,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Observations",
                         "WXOGL_OBS",
@@ -243,7 +244,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Remember location / product",
                         "WXOGL_REMEMBER_LOCATION",
@@ -251,7 +252,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Screen stays on and auto refresh radar",
                         "RADAR_AUTOREFRESH",
@@ -259,7 +260,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Secondary roads",
                         "RADAR_HW_ENH_EXT",
@@ -267,7 +268,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Spotters",
                         "WXOGL_SPOTTERS",
@@ -275,7 +276,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Spotter labels",
                         "WXOGL_SPOTTERS_LABEL",
@@ -283,7 +284,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "States use high resolution data",
                         "RADAR_STATE_HIRES",
@@ -291,7 +292,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Storm tracks",
                         "RADAR_SHOW_STI",
@@ -300,7 +301,7 @@ class SettingsRadarActivity : BaseActivity() {
         )
 
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Tornado Vortex Signature",
                         "RADAR_SHOW_TVS",
@@ -308,7 +309,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Use JNI for radar (beta)",
                         "RADAR_USE_JNI",
@@ -317,7 +318,7 @@ class SettingsRadarActivity : BaseActivity() {
         )
 
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "Wind barbs",
                         "WXOGL_OBS_WINDBARBS",
@@ -325,7 +326,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         box.addView(
-                ObjectSettingsCheckBox(
+                ObjectSwitch(
                         this,
                         "WPC Fronts and pressure highs and lows",
                         "RADAR_SHOW_WPC_FRONTS",

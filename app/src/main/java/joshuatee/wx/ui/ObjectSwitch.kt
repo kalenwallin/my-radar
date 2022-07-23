@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.settings
+package joshuatee.wx.ui
 
 import android.app.NotificationManager
 import android.content.Context
@@ -30,11 +30,13 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.radar.RadarGeometry
+import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.settings.UtilityNavDrawer
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityAlertDialog
 
-class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strId: Int) {
+class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
 
     private val objectCard = ObjectCard(context)
     private val checkBox = CheckBox(context)
