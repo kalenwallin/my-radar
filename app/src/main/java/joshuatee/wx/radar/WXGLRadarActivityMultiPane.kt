@@ -300,7 +300,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 toolbarBottom,
                 relativeLayouts.toList() as List<View> + wxglSurfaceViews.toList() as List<View>
         )
-        objectImageMap.addClickHandler(::ridMapSwitch, UtilityImageMap::mapToRid)
+        objectImageMap.connect(::ridMapSwitch, UtilityImageMap::mapToRid)
         oglInView = true
         panesList.forEach {
             var initialRadarSite = arguments[0]

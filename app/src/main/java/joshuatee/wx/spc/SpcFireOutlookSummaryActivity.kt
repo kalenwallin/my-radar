@@ -58,7 +58,7 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
         }
         toolbar.subtitle = "SPC"
         title = "Fire Weather Outlooks"
-        objectImageSummary = ObjectImageSummary(this, box.get(), bitmaps)
+        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
         getContent()
     }
 

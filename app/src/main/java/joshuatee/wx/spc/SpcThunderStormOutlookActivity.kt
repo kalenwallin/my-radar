@@ -74,7 +74,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     private fun getImages() {
         bitmaps = MutableList(urls.size){ UtilityImg.getBlankBitmap() }
         box.removeAllViews()
-        objectImageSummary = ObjectImageSummary(this, box.get(), bitmaps)
+        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
         urls.indices.forEach {
             FutureVoid(this, { bitmaps[it] = urls[it].getImage() }, { updateImage(it) })
         }

@@ -89,7 +89,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         title = "LSR"
         locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
         imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(scrollView))
-        imageMap.addClickHandler(::mapSwitch, UtilityImageMap::mapToWfo)
+        imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
     }
 

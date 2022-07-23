@@ -228,7 +228,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         img.maxZoom = 6.0f
         wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(img, wxglSurfaceView))
-        objectImageMap.addClickHandler(::mapSwitch, UtilityImageMap::mapToRid)
+        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         rl = findViewById(R.id.rl)
         rl.addView(wxglSurfaceView)
         val relativeLayouts = arrayOf(rl)

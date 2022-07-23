@@ -24,9 +24,8 @@ package joshuatee.wx.ui
 import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
-import android.widget.LinearLayout
 
-class ObjectImageSummary(context: Context, val linearLayout: LinearLayout, val bitmaps: List<Bitmap>) {
+class ObjectImageSummary(context: Context, val box: VBox, val bitmaps: List<Bitmap>) {
 
     //
     // used by:
@@ -37,12 +36,12 @@ class ObjectImageSummary(context: Context, val linearLayout: LinearLayout, val b
 
     init {
         val imagesPerRow = 2
-        linearLayout.removeAllViews()
+        box.removeAllViews()
         var numberOfImages = 0
         val horizontalLinearLayouts = mutableListOf<HBox>()
         bitmaps.forEach { bitmap ->
             val image = if (numberOfImages % imagesPerRow == 0) {
-                val hbox = HBox(context, linearLayout)
+                val hbox = HBox(context, box.get())
                 horizontalLinearLayouts.add(hbox)
                 Image(context, hbox.get(), bitmap, imagesPerRow)
             } else {

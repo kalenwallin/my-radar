@@ -54,7 +54,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
         }
         title = "Excessive Rainfall Outlooks"
         toolbar.subtitle = "WPC"
-        objectImageSummary = ObjectImageSummary(this, box.get(), bitmaps)
+        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
         getContent()
     }
 

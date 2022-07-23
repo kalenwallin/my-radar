@@ -133,7 +133,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         title = product
         imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(objectCardText.get(), scrollView))
-        imageMap.addClickHandler(::mapSwitch, UtilityImageMap::mapToWfo)
+        imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
     }
 

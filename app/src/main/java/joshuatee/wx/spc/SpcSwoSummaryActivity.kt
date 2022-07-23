@@ -57,7 +57,7 @@ class SpcSwoSummaryActivity : BaseActivity() {
         }
         toolbar.subtitle = "SPC"
         title = "Convective Outlooks"
-        objectImageSummary = ObjectImageSummary(this, box.get(), bitmaps)
+        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
         getContent()
     }
 
