@@ -22,7 +22,6 @@
 package joshuatee.wx.ui
 
 import android.content.Context
-import android.widget.LinearLayout
 import joshuatee.wx.Extensions.parseMultiple
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
