@@ -8,7 +8,7 @@ import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
-import joshuatee.wx.ui.ObjectCard
+import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.Text
 import joshuatee.wx.util.Utility
 
@@ -23,7 +23,7 @@ internal class PlayListAdapter(private val dataSet: MutableList<String>) : Recyc
         val timeAndSize = Text(itemView, R.id.timeandsize, TextSize.SMALL)
 
         init {
-            ObjectCard(itemView, R.id.cv1)
+            Card(itemView, R.id.cv1)
             itemView.setOnClickListener(this)
         }
 

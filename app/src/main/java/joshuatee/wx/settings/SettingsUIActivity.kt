@@ -77,7 +77,7 @@ class SettingsUIActivity : BaseActivity() {
             val cardNavDrawer = ObjectCardText(this, "Navigation Drawer Configuration", textSize, SettingsNavDrawerActivity::class.java, padding)
             box.addWidget(cardNavDrawer.get())
         }
-        ObjectCard(this, R.id.cv_tab_labels)
+        Card(this, R.id.cv_tab_labels)
         setupEditText()
         (0 until 20).forEach {
             textSizeArr.add(((it + 1) * 50).toString())
@@ -90,7 +90,7 @@ class SettingsUIActivity : BaseActivity() {
                         "white",
                         R.string.spinner_theme_label,
                         colorArr
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectSwitch(
@@ -344,7 +344,7 @@ class SettingsUIActivity : BaseActivity() {
                         10,
                         2,
                         40
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -355,7 +355,7 @@ class SettingsUIActivity : BaseActivity() {
                         0,
                         0,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -366,7 +366,7 @@ class SettingsUIActivity : BaseActivity() {
                         500,
                         50,
                         1000
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -377,7 +377,7 @@ class SettingsUIActivity : BaseActivity() {
                         UIPreferences.tilesPerRowDefault,
                         3,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -388,7 +388,7 @@ class SettingsUIActivity : BaseActivity() {
                         UIPreferences.nwsIconSizeDefault,
                         1,
                         50
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -399,7 +399,7 @@ class SettingsUIActivity : BaseActivity() {
                         10,
                         0,
                         120
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -410,7 +410,7 @@ class SettingsUIActivity : BaseActivity() {
                         UIPreferences.normalTextSizeDefault,
                         12,
                         25
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -421,7 +421,7 @@ class SettingsUIActivity : BaseActivity() {
                         10,
                         1,
                         20
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -432,7 +432,7 @@ class SettingsUIActivity : BaseActivity() {
                         UIPreferences.elevationPrefDefault,
                         0,
                         30
-                ).card
+                ).get()
         )
     }
 

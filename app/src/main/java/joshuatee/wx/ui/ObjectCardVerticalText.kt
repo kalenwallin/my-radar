@@ -30,14 +30,14 @@ import joshuatee.wx.objects.TextSize
 
 class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val textViews = mutableListOf<Text>()
 
     init {
         val objectLinearLayout = HBox(context, Gravity.CENTER)
         objectLinearLayout.matchParent()
         objectLinearLayout.isBaselineAligned = false
-        objectCard.addView(objectLinearLayout.get())
+        card.addView(objectLinearLayout.get())
         repeat(numberOfColumns) {
             val hbox = HBox(context)
             hbox.wrap()
@@ -64,9 +64,9 @@ class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
         }
     }
 
-    private fun get() = objectCard.get()
+    private fun get() = card.get()
 
     fun connect(fn: View.OnClickListener) {
-        objectCard.setOnClickListener(fn)
+        card.connect(fn)
     }
 }

@@ -185,7 +185,7 @@ class ObjectNhc(val context: Context, box: VBox) {
                 )
                 stormDataList.add(objectNhcStormDetails)
                 val card = ObjectCardNhcStormReportItem(context, boxText, objectNhcStormDetails)
-                card.setListener { ObjectIntent.showNhcStorm(context, objectNhcStormDetails) }
+                card.connect { ObjectIntent.showNhcStorm(context, objectNhcStormDetails) }
             }
         }
     }

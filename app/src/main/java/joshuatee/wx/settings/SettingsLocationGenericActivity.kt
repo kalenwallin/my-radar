@@ -100,7 +100,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
         ObjectFab(this, R.id.fab) { fabSaveLocation() }
         val me = toolbarBottom.menu
-        ObjectCard(this, R.id.cv1)
+        Card(this, R.id.cv1)
         val locNumArr = intent.getStringArrayExtra(LOC_NUM)
         locNum = locNumArr!![0]
         val locNumInt = locNum.toIntOrNull() ?: 0

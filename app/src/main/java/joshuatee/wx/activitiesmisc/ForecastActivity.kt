@@ -135,7 +135,7 @@ class ForecastActivity : BaseActivity() {
         linearLayoutForecast.removeAllViewsInLayout()
         bitmaps.forEachIndexed { index, bitmap ->
             val objectCard7Day = ObjectCard7Day(this, bitmap, true, index, objectSevenDay.forecastList)
-            objectCard7Day.setOnClickListener { scrollView.smoothScrollTo(0, 0) }
+            objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
             linearLayoutForecast.addWidget(objectCard7Day.get())
         }
         // sunrise card

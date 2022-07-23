@@ -32,7 +32,7 @@ import androidx.cardview.widget.CardView
 import joshuatee.wx.R
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectCard
+import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.ObjectCardVerticalText
 import joshuatee.wx.util.UtilityShare
 import com.jjoe64.graphview.series.DataPoint
@@ -56,7 +56,7 @@ class HourlyActivity : BaseActivity() {
     companion object { const val LOC_NUM = "" }
 
     private var htmlShare = listOf<String>()
-    private lateinit var objectCard: ObjectCard
+    private lateinit var card: Card
     private lateinit var objectCardVerticalText: ObjectCardVerticalText
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
@@ -78,7 +78,7 @@ class HourlyActivity : BaseActivity() {
         graphCard = findViewById(R.id.graphCard)
         graph = findViewById(R.id.graph)
         locationNumber = (intent.getStringExtra(LOC_NUM)!!.toIntOrNull() ?: 0) - 1
-        objectCard = ObjectCard(this, R.color.black, R.id.graphCard)
+        card = Card(this, R.color.black, R.id.graphCard)
         graphCard.visibility = View.GONE
         objectCardVerticalText = ObjectCardVerticalText(this, 5, box.get(), toolbar)
         objectCardVerticalText.connect { scrollView.scrollTo(0, 0) }

@@ -37,7 +37,7 @@ import joshuatee.wx.util.UtilityAlertDialog
 
 class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val checkBox = CheckBox(context)
 
     init {
@@ -120,14 +120,14 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
             }
         }
         hbox.addWidget(checkBox)
-        objectCard.addView(hbox.get())
+        card.addView(hbox.get())
     }
 
     fun isChecked(value: Boolean) {
         checkBox.isChecked = value
     }
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 
     internal fun setOnCheckedChangeListener(listener: CompoundButton.OnCheckedChangeListener) {
         checkBox.setOnCheckedChangeListener(listener)

@@ -30,7 +30,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.radar.SpotterReports
-import joshuatee.wx.ui.ObjectCard
+import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.Text
 
 internal class AdapterSpotterReports(private val dataSet: List<SpotterReports>) : RecyclerView.Adapter<AdapterSpotterReports.DataObjectHolder>() {
@@ -44,7 +44,7 @@ internal class AdapterSpotterReports(private val dataSet: List<SpotterReports>) 
         val summary = Text(itemView, R.id.summary, backgroundText = true)
 
         init {
-            ObjectCard(itemView, R.id.cv1)
+            Card(itemView, R.id.cv1)
             itemView.setOnClickListener(this)
         }
 

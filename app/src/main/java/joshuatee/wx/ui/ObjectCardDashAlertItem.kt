@@ -32,7 +32,7 @@ import joshuatee.wx.objects.ObjectWarning
 
 class ObjectCardDashAlertItem(val context: Context, val box: VBox, private val warning: ObjectWarning) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val textTop = Text(context, UIPreferences.textHighlightColor)
     private val textTitle = Text(context)
     private val textStart = Text(context)
@@ -51,15 +51,15 @@ class ObjectCardDashAlertItem(val context: Context, val box: VBox, private val w
         hbox.addWidget(radarButton.get())
         hbox.addWidget(detailsButton.get())
         vbox.addLayout(hbox.get())
-        objectCard.addView(vbox)
+        card.addView(vbox)
         setTextFields()
-        box.addWidget(objectCard.get())
+        box.addWidget(card.get())
         radarButton.connect { ObjectIntent.showRadarBySite(context, warning.getClosestRadar()) }
         detailsButton.connect { ObjectIntent.showHazard(context, arrayOf(warning.url, "")) }
     }
 
     fun connect(fn: View.OnClickListener) {
-        objectCard.setOnClickListener(fn)
+        card.connect(fn)
     }
 
     private fun setTextFields() {

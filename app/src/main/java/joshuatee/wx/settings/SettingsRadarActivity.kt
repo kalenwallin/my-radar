@@ -342,7 +342,7 @@ class SettingsRadarActivity : BaseActivity() {
                         UIPreferences.animationIntervalDefault,
                         1,
                         15
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -353,7 +353,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10,
                         1,
                         60
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -364,7 +364,7 @@ class SettingsRadarActivity : BaseActivity() {
                         3,
                         1,
                         15
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -375,7 +375,7 @@ class SettingsRadarActivity : BaseActivity() {
                         RadarPreferences.radarAviationSizeDefault,
                         1,
                         50
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -386,7 +386,7 @@ class SettingsRadarActivity : BaseActivity() {
                         3,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -397,7 +397,7 @@ class SettingsRadarActivity : BaseActivity() {
                         2,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -408,7 +408,7 @@ class SettingsRadarActivity : BaseActivity() {
                         7,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -419,7 +419,7 @@ class SettingsRadarActivity : BaseActivity() {
                         4,
                         1,
                         20
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -430,7 +430,7 @@ class SettingsRadarActivity : BaseActivity() {
                         5,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -441,7 +441,7 @@ class SettingsRadarActivity : BaseActivity() {
                         8,
                         1,
                         50
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -452,7 +452,7 @@ class SettingsRadarActivity : BaseActivity() {
                         2,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -463,7 +463,7 @@ class SettingsRadarActivity : BaseActivity() {
                         2,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -474,7 +474,7 @@ class SettingsRadarActivity : BaseActivity() {
                         RadarPreferences.radarLocationDotSizeDefault,
                         1,
                         50
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -485,7 +485,7 @@ class SettingsRadarActivity : BaseActivity() {
                         RadarPreferences.radarWatchMcdLineSizeDefault,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -496,7 +496,7 @@ class SettingsRadarActivity : BaseActivity() {
                         2,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -507,7 +507,7 @@ class SettingsRadarActivity : BaseActivity() {
                         2,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -518,7 +518,7 @@ class SettingsRadarActivity : BaseActivity() {
                         RadarPreferences.radarSpotterSizeDefault,
                         1,
                         50
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -529,7 +529,7 @@ class SettingsRadarActivity : BaseActivity() {
                         3,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -540,7 +540,7 @@ class SettingsRadarActivity : BaseActivity() {
                         (RadarPreferences.radarTextSizeDefault * 10).toInt(),
                         4,
                         40
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -551,7 +551,7 @@ class SettingsRadarActivity : BaseActivity() {
                         8,
                         1,
                         50
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -562,7 +562,7 @@ class SettingsRadarActivity : BaseActivity() {
                         RadarPreferences.radarWarnLineSizeDefault,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -573,7 +573,7 @@ class SettingsRadarActivity : BaseActivity() {
                         3,
                         1,
                         10
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -584,7 +584,7 @@ class SettingsRadarActivity : BaseActivity() {
                         RadarPreferences.wxoglSizeDefault,
                         5,
                         25
-                ).card
+                ).get()
         )
     }
 

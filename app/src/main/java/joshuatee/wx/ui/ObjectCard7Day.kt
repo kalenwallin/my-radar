@@ -31,7 +31,7 @@ import joshuatee.wx.objects.TextSize
 
 class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, forecasts: List<String>) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val photo = Photo(context)
     private val topLineText = Text(context, TextSize.MEDIUM)
     private val bottomLineText = Text(context, backgroundText = true)
@@ -46,7 +46,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
             hbox.addWidget(photo.get())
         }
         hbox.addLayout(vbox)
-        objectCard.addView(hbox.get())
+        card.addView(hbox.get())
         val items = if (forecasts.size > day) {
             forecasts[day].split(": ")
         } else {
@@ -86,8 +86,8 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
         bottomLineText.text = text
     }
 
-    fun setOnClickListener(fn: View.OnClickListener) {
-        objectCard.setOnClickListener(fn)
+    fun connect(fn: View.OnClickListener) {
+        card.connect(fn)
     }
 
     fun refreshTextSize() {
@@ -95,5 +95,5 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
         bottomLineText.refreshTextSize(TextSize.MEDIUM)
     }
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 }

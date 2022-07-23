@@ -31,7 +31,7 @@ import joshuatee.wx.util.UtilityImg
 
 open class Image {
 
-    protected val objectCard: ObjectCard
+    protected val card: Card
     private val context: Context
     var img: TouchImageView2
         internal set
@@ -39,41 +39,41 @@ open class Image {
 
     constructor(context: Context, bitmap: Bitmap) {
         this.context = context
-        objectCard = ObjectCard(context)
+        card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
-        objectCard.addView(img)
+        card.addView(img)
     }
 
     constructor(context: Context, linearLayout: LinearLayout, bitmap: Bitmap, numberAcross: Int = 1) {
         this.context = context
-        objectCard = ObjectCard(context)
+        card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
-        objectCard.addView(img)
+        card.addView(img)
         linearLayout.addView(get())
     }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, bitmap: Bitmap) {
         this.context = context
-        objectCard = ObjectCard(context)
+        card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
-        objectCard.addView(img)
+        card.addView(img)
         linearLayout.addView(get())
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar, bitmap: Bitmap) {
         this.context = context
-        objectCard = ObjectCard(context)
+        card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
-        objectCard.addView(img)
+        card.addView(img)
         linearLayout.addView(get())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
@@ -81,13 +81,13 @@ open class Image {
     constructor(context: Context) {
         this.context = context
         img = TouchImageView2(context)
-        objectCard = ObjectCard(context)
+        card = Card(context)
     }
 
     constructor(context: Context, linearLayout: LinearLayout) {
         this.context = context
         img = TouchImageView2(context)
-        objectCard = ObjectCard(context)
+        card = Card(context)
         linearLayout.addView(get())
     }
 
@@ -95,28 +95,28 @@ open class Image {
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
-        objectCard.addView(img)
+        card.addView(img)
     }
 
     open fun set2(bitmap: Bitmap, numberAcross: Int = 1) {
-        objectCard.get().removeAllViews()
+        card.get().removeAllViews()
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
-        objectCard.addView(img)
+        card.addView(img)
     }
 
     fun resetZoom() {
         img.resetZoom()
     }
 
-    protected val card get() = objectCard.get()
+//    protected val card get() = objectCard.get()
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 
     var visibility
-        get() = objectCard.visibility
-        set(newValue) { objectCard.visibility = newValue }
+        get() = card.visibility
+        set(newValue) { card.visibility = newValue }
 
     fun connect(fn: View.OnClickListener) {
         img.setOnClickListener(fn)

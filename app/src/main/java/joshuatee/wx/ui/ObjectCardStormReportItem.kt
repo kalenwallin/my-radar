@@ -32,7 +32,7 @@ import java.util.*
 
 class ObjectCardStormReportItem(context: Context) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val textTop = Text(context, UIPreferences.textHighlightColor)
     private val textTitle = Text(context)
     private val textBottom = Text(context, backgroundText = true)
@@ -40,18 +40,18 @@ class ObjectCardStormReportItem(context: Context) {
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.addViews(listOf(textTop.get(), textTitle.get(), textBottom.get()))
-        objectCard.addView(vbox)
+        card.addView(vbox)
     }
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 
     // This is needed for long press on the card for archived L2 radar (unreliable feature which should be removed)
     fun setId(id: Int) {
-        objectCard.setId(id)
+        card.setId(id)
     }
 
-    fun setListener(fn: View.OnClickListener) {
-        objectCard.setOnClickListener(fn)
+    fun connect(fn: View.OnClickListener) {
+        card.connect(fn)
     }
 
     fun setTextFields(stormReport: StormReport) {

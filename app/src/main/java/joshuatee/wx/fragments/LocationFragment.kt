@@ -73,7 +73,7 @@ class LocationFragment : Fragment() {
     private val sevenDayCards = mutableListOf<ObjectCard7Day>()
     private val homeScreenTextCards = mutableListOf<ObjectCardHSText>()
     private val homeScreenImageCards = mutableListOf<ObjectCardHSImage>()
-    private val homeScreenWebCards = mutableListOf<ObjectCard>()
+    private val homeScreenWebCards = mutableListOf<Card>()
     private val homeScreenWebViews = mutableListOf<WebView>()
     private val wxglRenders = mutableListOf<WXGLRender>()
     private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
@@ -138,7 +138,7 @@ class LocationFragment : Fragment() {
                 wxglRenders.add(WXGLRender(activityReference, 4))
                 oglrIdx = oglrCount
                 oglrCount += 1
-                cardViews.add(ObjectCard(activityReference).get())
+                cardViews.add(Card(activityReference).get())
                 wxglSurfaceViews.add(WXGLSurfaceView(activityReference, widthDivider, numPanes, 1))
                 wxglRenders[index].rid = ""
                 oldRadarSites[index] = ""
@@ -167,7 +167,7 @@ class LocationFragment : Fragment() {
             } else if (token.contains("NXRD-")) {
                 wxglRenders.add(WXGLRender(activityReference, 4))
                 oglrCount += 1
-                cardViews.add(ObjectCard(activityReference).get())
+                cardViews.add(Card(activityReference).get())
                 wxglSurfaceViews.add(WXGLSurfaceView(activityReference, widthDivider, numPanes, 1))
                 wxglSurfaceViews[index].index = index
                 wxglRenders[index].rid = token.replace("NXRD-", "")
@@ -189,7 +189,7 @@ class LocationFragment : Fragment() {
             } else if (token.contains("WEB-")) {
                 if (token == "WEB-7DAY") {
                     val wv = WebView(activityReference)
-                    homeScreenWebCards.add(ObjectCard(activityReference))
+                    homeScreenWebCards.add(Card(activityReference))
                     homeScreenWebViews.add(wv)
                     homeScreenWebCards.last().addView(homeScreenWebViews.last())
                     linearLayout.addView(homeScreenWebCards.last().get())
@@ -731,7 +731,7 @@ class LocationFragment : Fragment() {
                 val day7Arr = objectSevenDay.forecastList
                 bitmaps.forEachIndexed { index, bitmap ->
                     val objectCard7Day = ObjectCard7Day(activityReference, bitmap, Location.isUS, index, day7Arr)
-                    objectCard7Day.setOnClickListener { scrollView.smoothScrollTo(0, 0) }
+                    objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
                     linearLayoutForecast?.addView(objectCard7Day.get())
                     sevenDayCards.add(objectCard7Day)
                 }

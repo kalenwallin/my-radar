@@ -41,7 +41,7 @@ internal class ObjectNumberPicker(
         highValue: Int
 ) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val initValue = when (pref) {
         "RADAR_TEXT_SIZE" -> (Utility.readPref(context, pref, defValue.toFloat()) * 10).toInt()
         "UI_ANIM_ICON_FRAMES" -> (Utility.readPref(context, pref, RadarPreferences.uiAnimIconFrames)).toIntOrNull() ?: 0
@@ -66,7 +66,7 @@ internal class ObjectNumberPicker(
         layoutParams.setMargins(padding, padding, padding, padding)
         seekBar.layoutParams = layoutParams
         vbox.addWidget(seekBar)
-        objectCard.addView(vbox.get())
+        card.addView(vbox.get())
         updateLabel()
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
@@ -100,5 +100,5 @@ internal class ObjectNumberPicker(
         text.text = label + " (default is " + defValue.toString() + "): " + convertForSave(seekBar.progress).toString()
     }
 
-    val card get() = objectCard.get()
+    fun get() = card.get()
 }

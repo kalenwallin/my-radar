@@ -34,7 +34,7 @@ import joshuatee.wx.util.Utility
 
 internal class ObjectColorLabel(val context: Context, label: String, private val pref: String) {
 
-    private val objectCard = ObjectCard(context, R.color.black)
+    private val card = Card(context, R.color.black)
     private val text = Text(context)
 
     init {
@@ -43,11 +43,11 @@ internal class ObjectColorLabel(val context: Context, label: String, private val
         text.wrap()
         text.text = label
         text.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
-        objectCard.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
+        card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
         text.gravity = Gravity.CENTER_VERTICAL
-        objectCard.addView(text.get())
+        card.addView(text.get())
         val prefInner = pref
-        objectCard.setOnClickListener {
+        card.connect {
             ObjectIntent(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(prefInner, label))
         }
     }
@@ -61,5 +61,5 @@ internal class ObjectColorLabel(val context: Context, label: String, private val
         }
     }
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 }

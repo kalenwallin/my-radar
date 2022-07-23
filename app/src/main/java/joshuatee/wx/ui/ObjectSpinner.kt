@@ -35,7 +35,7 @@ import joshuatee.wx.util.UtilityAlertDialog
 
 class ObjectSpinner(context: Context, label: String, pref: String, prefInit: String, strId: Int, spinnerArr: List<String>) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
 
     init {
         val text = Text(context)
@@ -77,10 +77,10 @@ class ObjectSpinner(context: Context, label: String, pref: String, prefInit: Str
         }
         spinner.setSelection(dataAdapter.getPosition(value))
         hbox.addWidget(spinner)
-        objectCard.addView(hbox.get())
+        card.addView(hbox.get())
     }
 
-    val card get() = objectCard.get()
+    fun get() = card.get()
 
     companion object {
 

@@ -106,7 +106,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "1km",
                         R.string.widget_nexrad_size_label,
                         sectors
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectSpinner(
@@ -116,7 +116,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "",
                         R.string.spinner_location_label,
                         locations
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectSpinner(
@@ -126,7 +126,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         "",
                         R.string.nexrad_center_label,
                         nexradCenterList
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -137,7 +137,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         30,
                         1,
                         120
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -148,7 +148,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         10,
                         1,
                         15
-                ).card
+                ).get()
         )
         abSwitch.setOnCheckedChangeListener(this)
         abSwitch.isChecked = Utility.readPref(this, "WIDGETS_ENABLED", "false").startsWith("t")

@@ -29,14 +29,14 @@ import joshuatee.wx.objects.TextSize
 
 class ObjectCardBlackHeaderText(context: Context, val box: VBox, val title: String) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val text = Text(context, UIPreferences.textHighlightColor)
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.addWidget(text.get())
-        objectCard.addView(vbox)
-        box.addWidget(objectCard.get())
+        card.addView(vbox)
+        box.addWidget(card.get())
         setTextHeader()
     }
 

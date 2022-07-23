@@ -30,7 +30,7 @@ import joshuatee.wx.util.Utility
 
 class ObjectCardHSText(context: Context, val product: String) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val textView = Text(context)
     private var textShort = ""
     private var textLong = ""
@@ -40,7 +40,7 @@ class ObjectCardHSText(context: Context, val product: String) {
 //        ObjectCardText.textViewSetup(textView)
 //        textView.setTextIsSelectable(true)
 //        textView.isFocusable = false
-        objectCard.addView(textView.get())
+        card.addView(textView.get())
     }
 
     fun toggleText() {
@@ -96,5 +96,5 @@ class ObjectCardHSText(context: Context, val product: String) {
         textView.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
     }
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 }

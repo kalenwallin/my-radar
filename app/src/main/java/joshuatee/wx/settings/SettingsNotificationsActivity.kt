@@ -248,7 +248,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         12,
                         1,
                         121
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -259,7 +259,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         7,
                         0,
                         23
-                ).card
+                ).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
@@ -270,7 +270,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                         22,
                         0,
                         23
-                ).card
+                ).get()
         )
     }
 

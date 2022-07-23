@@ -33,7 +33,7 @@ import joshuatee.wx.objects.TextSize
 
 class ObjectCardAlertDetail(val context: Context) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val textViewTop = Text(context, UIPreferences.textHighlightColor)
     private val textViewTitle = Text(context)
     private val textViewStart = Text(context, TextSize.SMALL)
@@ -50,13 +50,13 @@ class ObjectCardAlertDetail(val context: Context) {
         hbox.addWidget(radarButton.get())
         hbox.addWidget(detailsButton.get())
         vbox.addLayout(hbox.get())
-        objectCard.addView(vbox)
+        card.addView(vbox)
     }
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 
     fun connect(fn: View.OnClickListener) {
-        objectCard.setOnClickListener(fn)
+        card.connect(fn)
     }
 
     fun setTextFields(office: String, location: String, capAlert: CapAlert) {

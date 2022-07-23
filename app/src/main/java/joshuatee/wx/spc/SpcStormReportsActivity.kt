@@ -203,12 +203,12 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 }
                 val xStr = stormReport.lat
                 val yStr = stormReport.lon
-                stormCard.setListener {
+                stormCard.connect {
                     ObjectIntent.showWebView(this, arrayOf(UtilityMap.getUrl(xStr, yStr, "10"), "$xStr,$yStr"))
                 }
                 if (!(stormReport.description.contains("(") && stormReport.description.contains(")"))) {
                     stormCard.setTextHeader(stormReport)
-                    stormCard.setListener { scrollView.smoothScrollTo(0, 0) }
+                    stormCard.connect { scrollView.smoothScrollTo(0, 0) }
                 }
             }
         }

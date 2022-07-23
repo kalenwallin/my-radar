@@ -37,7 +37,7 @@ import joshuatee.wx.objects.TextSize
 
 class ObjectCardText(context: Context) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val tv = TextView(context)
     private var padding = UIPreferences.padding
 
@@ -45,7 +45,7 @@ class ObjectCardText(context: Context) {
         textViewSetup(this)
         tv.setTextIsSelectable(true)
         tv.isFocusable = false
-        objectCard.addView(tv)
+        card.addView(tv)
     }
 
     constructor(context: Context, linearLayout: LinearLayout) : this(context) {
@@ -213,11 +213,11 @@ class ObjectCardText(context: Context) {
         tv.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
     }
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 
     var visibility
-        get() = objectCard.visibility
-        set(newValue) { objectCard.visibility = newValue }
+        get() = card.visibility
+        set(newValue) { card.visibility = newValue }
 
     fun setOnClickListener(fn: View.OnClickListener) {
         tv.setOnClickListener(fn)

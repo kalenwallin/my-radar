@@ -31,7 +31,7 @@ import joshuatee.wx.util.ObjectCurrentConditions
 
 class ObjectCardCurrentConditions(context: Context, version: Int) {
 
-    private val objectCard = ObjectCard(context)
+    private val card = Card(context)
     private val photo = Photo(context)
     private val text1 = Text(context, TextSize.MEDIUM)
     private val text2 = Text(context, backgroundText = true)
@@ -58,10 +58,10 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             hbox.addWidget(text1.get())
             hbox.addWidget(text3.get())
         }
-        objectCard.addView(hbox.get())
+        card.addView(hbox.get())
     }
 
-    fun get() = objectCard.get()
+    fun get() = card.get()
 
     fun refreshTextSize() {
         text1.refreshTextSize(TextSize.MEDIUM)

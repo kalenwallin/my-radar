@@ -32,7 +32,7 @@ class SettingsTelecineActivity : BaseActivity() {
             R.string.widget_nexrad_size_label,
             vidSize
         )
-        box.addWidget(vidSpinner.card)
+        box.addWidget(vidSpinner.get())
         box.addWidget(
                 ObjectSwitch(
                 this,

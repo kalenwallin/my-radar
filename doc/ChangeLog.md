@@ -36,6 +36,7 @@
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
 // [REF] scan for android.widget.TextView, have ObjectTextView accept layout id
 // [REF] connect instead of click, etc
+// [REF] rename vars w/ linearLayout
 ```
 [[_TOC_]]
 
