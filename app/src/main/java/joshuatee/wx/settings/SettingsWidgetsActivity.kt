@@ -31,29 +31,27 @@ import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.WidgetFile
-import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
-import joshuatee.wx.ui.ObjectSpinner
-import joshuatee.wx.ui.ObjectSwitch
 import joshuatee.wx.util.Utility
 
 class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeListener {
 
     private val sectors = listOf("regional", "usa")
     private val nexradCenterList = listOf("Center", "NW", "NE", "SW", "SE", "N", "E", "S", "W")
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private lateinit var abSwitch: SwitchCompat
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_widgets, null, false)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         abSwitch = findViewById(R.id.abSwitch)
         toolbar.subtitle = "Please tap on text for additional help."
         val locations = (1 until Location.numLocations + 1).map {
             "$it: " + Utility.readPref(this, "LOC" + it + "_LABEL", "").take(20)
         }
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Do not show 7day in CC widget",
@@ -61,7 +59,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         R.string.cc_widget_show_sevenday
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Download AFD",
@@ -69,7 +67,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         R.string.loc1_txt_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Download HWO",
@@ -77,7 +75,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         R.string.loc1_txt_hwo_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Download mosaics",
@@ -85,7 +83,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         R.string.loc1_mosaics_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Download nexrad radar",
@@ -93,7 +91,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         R.string.loc1_radar_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Download radar mosaic",
@@ -101,7 +99,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         R.string.loc1_mosaics_rad_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSpinner(
                         this,
                         "Radar mosaic level",
@@ -111,7 +109,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         sectors
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectSpinner(
                         this,
                         "Location",
@@ -121,7 +119,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         locations
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectSpinner(
                         this,
                         "Nexrad centered at:",
@@ -131,7 +129,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         nexradCenterList
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Widget check interval in minutes",
@@ -142,7 +140,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                         120
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Widget nexrad size",
