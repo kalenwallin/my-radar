@@ -33,7 +33,6 @@
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [ADD] Class for star icon
 // [FIX] USAlerts state count is not accurate
-// [REF] scan for and refactor: val layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
 // [REF] Look for LinearLayout that should be ObjectLinearLayout
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
 // [REF] scan for android.widget.TextView, have ObjectTextView accept layout id
