@@ -56,7 +56,7 @@ class NhcStormActivity : BaseActivity() {
     private lateinit var boxImage: VBox
     private var numberOfImages = 0
     private var imagesPerRow = 2
-    private val horizontalLinearLayouts = mutableListOf<HBox>()
+    private val boxRows = mutableListOf<HBox>()
     private val imageUrls = listOf(
         "_5day_cone_with_line_and_wind_sm2.png",
         "_key_messages.png",
@@ -124,10 +124,10 @@ class NhcStormActivity : BaseActivity() {
             if (bitmap.width > 100) {
                 val objectCardImage = if (numberOfImages % imagesPerRow == 0) {
                     val hbox = HBox(this, boxImage.get())
-                    horizontalLinearLayouts.add(hbox)
+                    boxRows.add(hbox)
                     ObjectCardImage(this, hbox.get(), bitmap, imagesPerRow)
                 } else {
-                    ObjectCardImage(this, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
+                    ObjectCardImage(this, boxRows.last().get(), bitmap, imagesPerRow)
                 }
                 numberOfImages += 1
                 objectCardImage.setOnClickListener {
