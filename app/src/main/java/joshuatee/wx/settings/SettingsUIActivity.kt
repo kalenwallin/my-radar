@@ -127,7 +127,7 @@ class SettingsUIActivity : BaseActivity() {
         box.addView(
                 ObjectSettingsCheckBox(
                         this,
-                        "Fahrenheit in current conditions",
+                        "Fahrenheit in current conditions/7day",
                         "UNITS_F",
                         R.string.units_f_label
                 ).get()

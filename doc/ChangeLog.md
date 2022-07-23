@@ -9,7 +9,6 @@
 // TODO [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 // TODO [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 // TODO [FIX] code cleanup in utilDownloadMcd/w/mpd
-// TODO [FIX] 7day not honoring C/F setting
 // TODO [REF] migrate all to Future* (models/radar/LocationFragment)
 // TODO [ADD] have nexrad long press verbiage match iOS version
 // TODO [REF] replace String.format with stuff in to.
@@ -52,6 +51,7 @@
 
 ## 55632 2022_07_22
 * [REF] misc refactor
+* [FIX] 7day not honoring C/F setting
 
 ## 55631 2022_07_22
 * [REF] misc refactor
