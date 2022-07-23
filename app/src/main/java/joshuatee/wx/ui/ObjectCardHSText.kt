@@ -23,9 +23,7 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.graphics.Typeface
-import android.util.TypedValue
 import android.view.View
-import android.widget.TextView
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
