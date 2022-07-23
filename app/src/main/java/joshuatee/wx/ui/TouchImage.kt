@@ -24,11 +24,13 @@ package joshuatee.wx.ui
 import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.PointF
 import android.graphics.drawable.AnimationDrawable
 import android.view.View
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityLog
 
 class TouchImage {
 
@@ -38,6 +40,11 @@ class TouchImage {
     private var firstRun = false
     private var prefTokenIdx = ""
     private var drw: ObjectNavDrawer? = null
+
+    constructor(context: Context) {
+        img = TouchImageView2(context)
+        this.context = context
+    }
 
     constructor(activity: Activity, resourceId: Int) {
         img = activity.findViewById(resourceId)
@@ -77,6 +84,16 @@ class TouchImage {
         get() = img.visibility
         set(value) { img.visibility = value }
 
+    val currentZoom
+        get() = img.currentZoom
+
+//    var maxZoom
+//        get() = img.maxZoom
+//        set(value) { img.maxZoom = value }
+
+    val scrollPosition: PointF?
+        get() = img.scrollPosition
+
     fun setBitmap(bitmap: Bitmap) {
         img.setImageBitmap(bitmap)
         imageLoaded = true
@@ -93,6 +110,10 @@ class TouchImage {
         img.setImageDrawable(animDrawable)
     }
 
+//    fun setImageBitmap(bitmap: Bitmap) {
+//        img.setImageBitmap(bitmap)
+//    }
+
     fun resetZoom() {
         img.resetZoom()
     }
@@ -103,6 +124,14 @@ class TouchImage {
 
     fun setZoom(zoom: Float) {
         img.setZoom(zoom)
+    }
+
+    fun setZoom(image: TouchImage) {
+        img.setZoom(image.currentZoom)
+    }
+
+    fun setZoom(x: Float, y: Float, z: Float) {
+        img.setZoom(x, y, z)
     }
 
     fun setListener(drw: ObjectNavDrawer, fn: () -> Unit) {
@@ -117,8 +146,17 @@ class TouchImage {
         })
     }
 
+    fun setListener(fn: OnSwipeTouchListener) {
+        img.setOnTouchListener(fn)
+    }
+
+    fun setListener2(fn: () -> Unit) {
+        img.setOnTouchImageViewListener { fn() }
+    }
+
     fun firstRunSetZoomPosn(pref: String) {
         if (!firstRun) {
+            UtilityLog.d("wx", "IMAGE RESTORE2")
             img.setZoom(pref)
             firstRun = true
         }
@@ -134,6 +172,8 @@ class TouchImage {
                 if (x.isNaN()) x = 1.0f
                 if (y.isNaN()) y = 1.0f
                 if (z.isNaN()) z = 1.0f
+                UtilityLog.d("wx", "IMAGE SAVE2")
+                UtilityLog.d("wx", "IMAGE SAVE2" + z.toString())
                 Utility.writePref(context, prefStr + "_X", x)
                 Utility.writePref(context, prefStr + "_Y", y)
                 Utility.writePref(context, prefStr + "_ZOOM", z)

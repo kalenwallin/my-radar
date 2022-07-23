@@ -33,14 +33,8 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.radar.VideoRecordActivity
-import joshuatee.wx.ui.ObjectNavDrawerCombo
-import joshuatee.wx.ui.OnSwipeTouchListener
-import joshuatee.wx.ui.TouchImageView2
-import joshuatee.wx.ui.UtilityToolbar
-import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityDownload
-import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.util.UtilityShare
+import joshuatee.wx.ui.*
+import joshuatee.wx.util.*
 
 class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
@@ -48,13 +42,14 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     private var bitmap = UtilityImg.getBlankBitmap()
     private var timePeriod = 1
-    private var firstRun = false
-    private var imageLoaded = false
+//    private var firstRun = false
+//    private var imageLoaded = false
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var arguments: Array<String>
-    private lateinit var img: TouchImageView2
+    private lateinit var image: TouchImage
     private var calledFromHomeScreen = false
     private var homeScreenId = ""
+    private val prefImagePosition = "WPCIMG"
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.wpcimages, menu)
@@ -76,15 +71,15 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_wpcimages, R.menu.wpcimages, iconsEvenlySpaced = true, bottomToolbar = false)
-        img = findViewById(R.id.img)
-        img.setOnClickListener(this)
-        img.setOnTouchListener(object : OnSwipeTouchListener(this) {
+        image = TouchImage(this, R.id.img)
+        image.setOnClickListener(this)
+        image.setListener(object : OnSwipeTouchListener(this) {
             override fun onSwipeLeft() {
-                if (img.currentZoom < 1.01f) showNextImg()
+                if (image.currentZoom < 1.01f) showNextImg()
             }
 
             override fun onSwipeRight() {
-                if (img.currentZoom < 1.01f) showPrevImg()
+                if (image.currentZoom < 1.01f) showPrevImg()
             }
         })
         arguments = intent.getStringArrayExtra(URL)!!
@@ -135,12 +130,8 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     }
 
     private fun update() {
-        img.setImageBitmap(bitmap)
-        if (!firstRun && arguments.size < 2) {
-            img.setZoom("WPCIMG")
-            firstRun = true
-        }
-        imageLoaded = true
+        image.setBitmap(bitmap)
+        image.firstRunSetZoomPosn(prefImagePosition)
         invalidateOptionsMenu()
     }
 
@@ -185,9 +176,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     }
 
     override fun onStop() {
-        if (imageLoaded && arguments.size < 2) {
-            UtilityImg.imgSavePosnZoom(this, img, "WPCIMG")
-        }
+        image.imgSavePosnZoom(prefImagePosition)
         super.onStop()
     }
 

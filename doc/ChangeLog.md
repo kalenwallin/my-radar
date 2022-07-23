@@ -53,6 +53,7 @@
 * [REF] misc refactor
 * [FIX] 7day not honoring C/F setting
 * [REF] ObjectTouchImageView -> TouchImage
+* [REF] DisplayDataNoSpinner and WpcImagesActivity were not using TouchImage (using raw TouchImageView2)
 
 ## 55631 2022_07_22
 * [REF] misc refactor

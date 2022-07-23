@@ -27,6 +27,7 @@ import android.content.res.Configuration
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.ImageView
 import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.Extensions.safeGet
@@ -102,7 +103,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
-        var arguments = intent.getStringArrayExtra(INFO)!!
+        val arguments = intent.getStringArrayExtra(INFO)!!
 //        if (arguments == null) {
 //            arguments = arrayOf("", "1", "SPCMESO")
 //        }
@@ -175,7 +176,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             menuCounty.title = on + menuCountyStr
         }
         if (numPanes == 1) {
-            displayData.img[0].setOnTouchListener(object : OnSwipeTouchListener(this) {
+            displayData.img[0].setListener(object : OnSwipeTouchListener(this) {
                 override fun onSwipeLeft() { if (displayData.img[curImg].currentZoom < 1.01f) {
                     val index = UtilitySpcMeso.moveForward(getFavList())
                     showProductInFavList(index)
@@ -219,14 +220,15 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                 }
         )  {
-                (0 until numPanes).forEach {
-                if (numPanes > 1) {
-                    UtilityImg.resizeViewAndSetImage(this, displayData.bitmap[it], displayData.img[it])
-                } else {
-                    displayData.img[it].setImageBitmap(displayData.bitmap[it])
-                }
-                displayData.img[it].maxZoom = 4f
-                animRan = false
+            (0 until numPanes).forEach {
+                    if (numPanes > 1) {
+                        UtilityImg.resizeViewAndSetImage(this, displayData.bitmap[it], displayData.img[it].get() as ImageView)
+                    } else {
+//                        displayData.img[it].setImageBitmap(displayData.bitmap[it])
+                        displayData.img[it].setBitmap(displayData.bitmap[it])
+                    }
+                    displayData.img[it].setMaxZoom(4.0f)
+                    animRan = false
             }
             if (!firstRun) {
                 (0 until numPanes).forEach {
