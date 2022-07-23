@@ -29,7 +29,7 @@ import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.fragments.UtilityLocationFragment
 import joshuatee.wx.settings.UIPreferences
 
-class ObjectImageView(context: Context) {
+class Photo(context: Context) {
 
     private val imageView = ImageView(context)
 

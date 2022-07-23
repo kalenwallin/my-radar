@@ -32,7 +32,7 @@ import joshuatee.wx.util.ObjectCurrentConditions
 class ObjectCardCurrentConditions(context: Context, version: Int) {
 
     private val objectCard = ObjectCard(context)
-    private val objectImageView = ObjectImageView(context)
+    private val photo = Photo(context)
     private val text1 = Text(context, TextSize.MEDIUM)
     private val text2 = Text(context, backgroundText = true)
     private val text3 = Text(context, backgroundText = true)
@@ -45,7 +45,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             text2.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
             text3.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, UIPreferences.paddingSmall)
             vbox.addViews(listOf(text1.get(), text2.get(), text3.get()))
-            hbox.addViews(listOf(objectImageView.get(), vbox.get()))
+            hbox.addViews(listOf(photo.get(), vbox.get()))
         } else {
             // legacy code
             text1.gravity = Gravity.CENTER
@@ -82,7 +82,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
     }
 
     fun setListener(alertDialogStatus: ObjectDialogue?, alertDialogStatusAl: MutableList<String>, radarTimestamps: () -> List<String>) {
-        objectImageView.setOnClickListener {
+        photo.setOnClickListener {
             alertDialogStatusAl.clear()
             alertDialogStatusAl.add("Edit Location...")
             alertDialogStatusAl.add("Force Data Refresh...")
@@ -97,7 +97,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
     }
 
     fun updateContent(bitmap: Bitmap, objCc: ObjectCurrentConditions, isUS: Boolean, time: String, radarTime: String) {
-        objectImageView.setImage(bitmap)
+        photo.setImage(bitmap)
         val sep = " - "
         val conditionTokens = objCc.data.split(sep).dropLastWhile { it.isEmpty() }
         if (conditionTokens.size > 4 && isUS) {

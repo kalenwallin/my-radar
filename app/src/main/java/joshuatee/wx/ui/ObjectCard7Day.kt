@@ -32,7 +32,7 @@ import joshuatee.wx.objects.TextSize
 class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, forecasts: List<String>) {
 
     private val objectCard = ObjectCard(context)
-    private val objectImageView = ObjectImageView(context)
+    private val photo = Photo(context)
     private val topLineText = Text(context, TextSize.MEDIUM)
     private val bottomLineText = Text(context, backgroundText = true)
 
@@ -43,7 +43,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
         bottomLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         vbox.addViews(listOf(topLineText.get(), bottomLineText.get()))
         if (!UIPreferences.locfragDontShowIcons) {
-            hbox.addWidget(objectImageView.get())
+            hbox.addWidget(photo.get())
         }
         hbox.addLayout(vbox)
         objectCard.addView(hbox.get())
@@ -74,7 +74,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
             setBottomLine(items[1])
         }
         if (!UIPreferences.locfragDontShowIcons) {
-            objectImageView.setImage(bitmap)
+            photo.setImage(bitmap)
         }
     }
 
