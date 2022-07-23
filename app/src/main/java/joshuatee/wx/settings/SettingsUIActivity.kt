@@ -30,9 +30,7 @@ import android.widget.LinearLayout
 import androidx.core.app.NavUtils
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
-import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectCard
-import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityAlertDialog
@@ -84,7 +82,7 @@ class SettingsUIActivity : BaseActivity() {
         setupEditText()
         (0 until 20).forEach { textSizeArr.add(((it + 1) * 50).toString()) }
         box.addView(
-                ObjectSettingsSpinner(
+                ObjectSpinner(
                         this,
                         "Theme (restarts app)",
                         "THEME_BLUE",

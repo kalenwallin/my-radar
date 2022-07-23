@@ -14,7 +14,7 @@ import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.ObjectSettingsCheckBox
-import joshuatee.wx.settings.ObjectSettingsSpinner
+import joshuatee.wx.ui.ObjectSpinner
 import joshuatee.wx.ui.BaseActivity
 
 class SettingsTelecineActivity : BaseActivity() {
@@ -24,7 +24,7 @@ class SettingsTelecineActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         val box: LinearLayout = findViewById(R.id.linearLayout)
         val vidSize = listOf("100", "75", "50")
-        val vidSpinner = ObjectSettingsSpinner(
+        val vidSpinner = ObjectSpinner(
             this,
             "Video Size",
             "video-size",

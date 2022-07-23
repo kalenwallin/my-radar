@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.settings
+package joshuatee.wx.ui
 
 import android.content.Context
 import android.content.res.ColorStateList
@@ -29,11 +29,12 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import joshuatee.wx.R
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityAlertDialog
 
-class ObjectSettingsSpinner(context: Context, label: String, pref: String, prefInit: String, strId: Int, spinnerArr: List<String>) {
+class ObjectSpinner(context: Context, label: String, pref: String, prefInit: String, strId: Int, spinnerArr: List<String>) {
 
     private val objectCard = ObjectCard(context)
 

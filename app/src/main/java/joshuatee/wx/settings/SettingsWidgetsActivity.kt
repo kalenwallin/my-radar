@@ -33,6 +33,7 @@ import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectNumberPicker
+import joshuatee.wx.ui.ObjectSpinner
 import joshuatee.wx.util.Utility
 
 class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeListener {
@@ -100,7 +101,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).get()
         )
         box.addView(
-                ObjectSettingsSpinner(
+                ObjectSpinner(
                         this,
                         "Radar mosaic level",
                         "WIDGET_RADAR_LEVEL",
@@ -110,7 +111,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).card
         )
         box.addView(
-                ObjectSettingsSpinner(
+                ObjectSpinner(
                         this,
                         "Location",
                         "WIDGET_LOCATION",
@@ -120,7 +121,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ).card
         )
         box.addView(
-                ObjectSettingsSpinner(
+                ObjectSpinner(
                         this,
                         "Nexrad centered at:",
                         "WIDGET_NEXRAD_CENTER",
