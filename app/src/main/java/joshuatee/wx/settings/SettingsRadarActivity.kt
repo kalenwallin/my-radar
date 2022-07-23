@@ -26,7 +26,6 @@ import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.widget.LinearLayout
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
@@ -34,28 +33,26 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectCardText
 import joshuatee.wx.telecine.SettingsTelecineActivity
+import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
-import joshuatee.wx.ui.ObjectSwitch
 import joshuatee.wx.util.Utility
 
 class SettingsRadarActivity : BaseActivity() {
 
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         toolbar.subtitle = "Please tap on text for additional help."
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        ObjectCardText(this, box, "Colors", textSize, SettingsColorsActivity::class.java, padding)
-        ObjectCardText(this, box, "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
-        ObjectCardText(this, box, "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding)
-        box.addView(
+        ObjectCardText(this, box.get(), "Colors", textSize, SettingsColorsActivity::class.java, padding)
+        ObjectCardText(this, box.get(), "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
+        ObjectCardText(this, box.get(), "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding)
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Warnings (TST/TOR/FFW)",
@@ -64,7 +61,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
         RadarPreferences.radarWarningPolygons.forEach {
-            box.addView(
+            box.addWidget(
                     ObjectSwitch(
                             this,
                             it.name,
@@ -73,7 +70,7 @@ class SettingsRadarActivity : BaseActivity() {
                     ).get()
             )
         }
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "SPC MCD/Watches",
@@ -81,7 +78,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.radar_show_watch_default_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "WPC MPDs",
@@ -89,7 +86,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.radar_show_mpd_default_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Location marker",
@@ -103,7 +100,7 @@ class SettingsRadarActivity : BaseActivity() {
                 "LOCDOT_FOLLOWS_GPS",
                 R.string.locdot_follows_gps_label
         )
-        box.addView(gpsSw.get())
+        box.addWidget(gpsSw.get())
         gpsSw.setOnCheckedChangeListener { compoundButton, _ ->
             RadarPreferences.locationDotFollowsGps = compoundButton.isChecked
             if (RadarPreferences.locationDotFollowsGps != Utility.readPref(
@@ -121,7 +118,7 @@ class SettingsRadarActivity : BaseActivity() {
             }
         }
 
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Black background",
@@ -129,7 +126,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.nws_black_bg_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Canadian and Mexican borders",
@@ -137,7 +134,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.camx_borders_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Center radar on location",
@@ -145,7 +142,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.radar_center_on_location_default_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Cities",
@@ -154,7 +151,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
 
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Convective Outlook Day One",
@@ -162,7 +159,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.show_swo_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Counties",
@@ -170,7 +167,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.show_county_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Counties use high resolution data",
@@ -178,7 +175,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.county_hires_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "County labels",
@@ -187,7 +184,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
 
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Hail index",
@@ -195,7 +192,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.show_hi_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Highways",
@@ -203,7 +200,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.cod_hw_default_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Launch app directly to radar",
@@ -211,7 +208,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.launch_to_radar_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Lakes and rivers",
@@ -219,7 +216,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.cod_lakes_default_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Multi-pane: share lat/lon/zoom",
@@ -227,7 +224,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.dualpaneshareposn_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Multipurpose radar icons",
@@ -235,7 +232,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.radar_icons_level2_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Observations",
@@ -243,7 +240,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.obs_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Remember location / product",
@@ -251,7 +248,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.rememberloc_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Screen stays on and auto refresh radar",
@@ -259,7 +256,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.autorefresh_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Secondary roads",
@@ -267,7 +264,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.hw_enh_ext_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Spotters",
@@ -275,7 +272,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.spotters_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Spotter labels",
@@ -283,7 +280,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.spotters_label_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "States use high resolution data",
@@ -291,7 +288,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.state_hires_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Storm tracks",
@@ -300,7 +297,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
 
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Tornado Vortex Signature",
@@ -308,7 +305,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.show_tvs_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Use JNI for radar (beta)",
@@ -317,7 +314,7 @@ class SettingsRadarActivity : BaseActivity() {
                 ).get()
         )
 
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "Wind barbs",
@@ -325,7 +322,7 @@ class SettingsRadarActivity : BaseActivity() {
                         R.string.obs_windbarbs_label
                 ).get()
         )
-        box.addView(
+        box.addWidget(
                 ObjectSwitch(
                         this,
                         "WPC Fronts and pressure highs and lows",
@@ -336,7 +333,7 @@ class SettingsRadarActivity : BaseActivity() {
         //
         // start of slides
         //
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Animation speed",
@@ -347,7 +344,7 @@ class SettingsRadarActivity : BaseActivity() {
                         15
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "GPS update interval",
@@ -358,7 +355,7 @@ class SettingsRadarActivity : BaseActivity() {
                         60
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Refresh interval",
@@ -369,7 +366,7 @@ class SettingsRadarActivity : BaseActivity() {
                         15
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Aviation dot size",
@@ -380,7 +377,7 @@ class SettingsRadarActivity : BaseActivity() {
                         50
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Convective outlook line size",
@@ -391,7 +388,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "County line size",
@@ -402,7 +399,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Detailed observations Zoom",
@@ -413,7 +410,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Draw tool line size",
@@ -424,7 +421,7 @@ class SettingsRadarActivity : BaseActivity() {
                         20
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "GPS Circle line size",
@@ -435,7 +432,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Hail marker size",
@@ -446,7 +443,7 @@ class SettingsRadarActivity : BaseActivity() {
                         50
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Highway line size",
@@ -457,7 +454,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Lake line size",
@@ -468,7 +465,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Location marker size",
@@ -479,7 +476,7 @@ class SettingsRadarActivity : BaseActivity() {
                         50
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "MCD/MPD/Watch line size",
@@ -490,7 +487,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Secondary road line size",
@@ -501,7 +498,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "State line size",
@@ -512,7 +509,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Storm spotter size",
@@ -523,7 +520,7 @@ class SettingsRadarActivity : BaseActivity() {
                         50
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Storm tracks line size",
@@ -534,7 +531,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Text size",
@@ -545,7 +542,7 @@ class SettingsRadarActivity : BaseActivity() {
                         40
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "TVS marker size",
@@ -556,7 +553,7 @@ class SettingsRadarActivity : BaseActivity() {
                         50
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Warning line size",
@@ -567,7 +564,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "Wind barbs line size",
@@ -578,7 +575,7 @@ class SettingsRadarActivity : BaseActivity() {
                         10
                 ).card
         )
-        box.addView(
+        box.addWidget(
                 ObjectNumberPicker(
                         this,
                         "WXOGL initial view size",

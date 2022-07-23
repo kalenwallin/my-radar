@@ -34,7 +34,6 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
 import android.content.Intent
-import android.widget.LinearLayout
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.common.RegExp
