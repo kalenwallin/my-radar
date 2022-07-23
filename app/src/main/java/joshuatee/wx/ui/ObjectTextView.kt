@@ -111,6 +111,10 @@ class ObjectTextView(val context: Context) {
         get() = tv.currentTextColor
         set(newValue) { tv.setTextColor(newValue) }
 
+    var typeface
+        get() = tv.typeface
+        set(newValue) { tv.typeface = newValue }
+
     private fun setAsBackgroundText() {
         setAsSmallText()
         tv.setTextColor(UIPreferences.textSmallThemeColor)
