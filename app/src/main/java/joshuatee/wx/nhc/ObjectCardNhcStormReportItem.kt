@@ -31,7 +31,7 @@ import joshuatee.wx.ui.ObjectLinearLayout
 import joshuatee.wx.ui.ObjectTextView
 import java.util.*
 
-class ObjectCardNhcStormReportItem(context: Context, linearLayout: LinearLayout, stormData: ObjectNhcStormDetails) {
+class ObjectCardNhcStormReportItem(context: Context, box: ObjectLinearLayout, stormData: ObjectNhcStormDetails) {
 
     private val objectCard = ObjectCard(context)
     private val textViewTop = ObjectTextView(context, UIPreferences.textHighlightColor)
@@ -52,7 +52,7 @@ class ObjectCardNhcStormReportItem(context: Context, linearLayout: LinearLayout,
         textViewPressure.text = "Min pressure: " + stormData.pressure
         textViewWindSpeed.text = "Max sustained: " + stormData.intensity
         textViewBottom.text = stormData.status + " " + stormData.binNumber + " " + stormData.id.uppercase(Locale.US)
-        linearLayout.addView(objectCard.get())
+        box.addView(objectCard.get())
     }
 
     fun get() = objectCard.get()

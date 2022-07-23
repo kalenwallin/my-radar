@@ -69,7 +69,7 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
     private val objectCardImages = mutableListOf<ObjectCardImage>()
     val urls = mutableListOf<String>()
     private val imageTitles = mutableListOf<String>()
-    private val linearLayoutText = ObjectLinearLayout(context, linearLayout1)
+    private val boxText = ObjectLinearLayout(context, linearLayout1)
     private val linearLayoutImages = ObjectLinearLayout(context, linearLayout1)
 
     init {
@@ -156,10 +156,10 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
     }
 
     fun showTextData() {
-        linearLayoutText.removeAllViewsInLayout()
+        boxText.removeAllViewsInLayout()
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
         notificationCard = ObjectCardText(context, cardNotificationHeaderText + muteStr)
-        linearLayoutText.addView(notificationCard!!.get())
+        boxText.addView(notificationCard!!.get())
         notificationCard?.setOnClickListener { clearNhcNotificationBlock() }
         if (muteStr != "") {
             notificationCard?.visibility = View.VISIBLE
@@ -188,7 +188,7 @@ class ObjectNhc(val context: Context, linearLayout1: LinearLayout) {
                         Utility.safeGet(windSpeedProbabilities, index),
                 )
                 stormDataList.add(objectNhcStormDetails)
-                val card = ObjectCardNhcStormReportItem(context, linearLayoutText.get(), objectNhcStormDetails)
+                val card = ObjectCardNhcStormReportItem(context, boxText, objectNhcStormDetails)
                 card.setListener { ObjectIntent.showNhcStorm(context, objectNhcStormDetails) }
             }
         }

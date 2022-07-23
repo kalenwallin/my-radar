@@ -43,7 +43,6 @@
 // [REF] Use ObjectTextView in ObjectCardVerticalText and ObjectSettings*
 // [REF] write wrapper class for SeekBar
 // [REF] write wrapper class for Spinner
-// [REF] ObjectNHC should not pass LinearLayout to card
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
 // [REF] rename ObjectLinearLayout to HBox and VBox move to addWidget/addLayout (mimic desktop)
 // [REF] rename activityArguments to arguments
