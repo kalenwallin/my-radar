@@ -34,6 +34,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.ObjectCALegal
 import joshuatee.wx.ui.ObjectCardText
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityShare
@@ -46,16 +47,16 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var html = ""
     private lateinit var objectCardText: ObjectCardText
     private lateinit var scrollView: ScrollView
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.canada_text)
         scrollView = findViewById(R.id.scrollView)
-        box = findViewById(R.id.linearLayout)
+        box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
-        objectCardText = ObjectCardText(this, box, toolbar, toolbarBottom)
-        ObjectCALegal(this, box, GlobalVariables.canadaEcSitePrefix)
+        objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
+        ObjectCALegal(this, box.get(), GlobalVariables.canadaEcSitePrefix)
         product = Utility.readPref(this, "CA_TEXT_LASTUSED", product)
         getContent()
     }

@@ -26,7 +26,6 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.LinearLayout
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.notifications.UtilityNotificationNhc
@@ -38,6 +37,7 @@ import joshuatee.wx.util.*
 
 class NhcStormActivity : BaseActivity() {
 
+    //
     // Main page for details on individual storms
     //
     // Arguments
@@ -51,7 +51,7 @@ class NhcStormActivity : BaseActivity() {
     private var product = ""
     private val bitmaps = mutableListOf<Bitmap>()
     private lateinit var objectCardText: ObjectCardText
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
     private lateinit var boxText: VBox
     private lateinit var boxImage: VBox
     private var numberOfImages = 0
@@ -79,9 +79,9 @@ class NhcStormActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc_storm, false)
-        box = findViewById(R.id.linearLayout)
-        boxImage = VBox(this, box)
-        boxText = VBox(this, box)
+        box = VBox.fromResource(this)
+        boxImage = VBox(this, box.get())
+        boxText = VBox(this, box.get())
         stormData = intent.getSerializableExtra(URL) as ObjectNhcStormDetails
         title = stormData.name + " " + stormData.classification
         toolbar.subtitle = stormData.forTopHeader()

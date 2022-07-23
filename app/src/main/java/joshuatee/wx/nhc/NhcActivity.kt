@@ -25,7 +25,6 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.LinearLayout
 import android.widget.ScrollView
 import java.util.Locale
 import joshuatee.wx.R
@@ -35,13 +34,14 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.objects.ObjectIntent
 import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.wpc.WpcTextProductsActivity
 
 class NhcActivity : BaseActivity() {
 
     private lateinit var objectNhc: ObjectNhc
     private lateinit var scrollView: ScrollView
-    private lateinit var box: LinearLayout
+    private lateinit var box: VBox
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.nhc, menu)
@@ -52,8 +52,8 @@ class NhcActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc, false)
         scrollView = findViewById(R.id.scrollView)
-        box = findViewById(R.id.linearLayout)
-        objectNhc = ObjectNhc(this, box)
+        box = VBox.fromResource(this)
+        objectNhc = ObjectNhc(this, box.get())
         getContent()
     }
 
