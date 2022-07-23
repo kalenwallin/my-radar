@@ -41,15 +41,15 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
     private val checkBox = CheckBox(context)
 
     init {
-        val textView = Text(context)
-        textView.wrap()
-        textView.setPadding(UIPreferences.paddingSettings)
-        textView.text = label
+        val text = Text(context)
+        text.wrap()
+        text.setPadding(UIPreferences.paddingSettings)
+        text.text = label
         val strInner = context.resources.getString(strId)
-        textView.connect { ObjectDialogue(context, strInner) }
+        text.connect { ObjectDialogue(context, strInner) }
         val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
-        hbox.addWidget(textView.get())
+        hbox.addWidget(text.get())
         checkBox.gravity = Gravity.CENTER_VERTICAL
         val truePrefs = listOf(
                 "COD_HW_DEFAULT",

@@ -43,7 +43,7 @@ class Photo(context: Context) {
         imageView.layoutParams = layoutParams
     }
 
-    fun setOnClickListener(fn: View.OnClickListener) {
+    fun connect(fn: View.OnClickListener) {
         imageView.setOnClickListener(fn)
     }
 

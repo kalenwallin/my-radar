@@ -82,7 +82,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
     }
 
     fun connect(alertDialogStatus: ObjectDialogue?, alertDialogStatusAl: MutableList<String>, radarTimestamps: () -> List<String>) {
-        photo.setOnClickListener {
+        photo.connect {
             alertDialogStatusAl.clear()
             alertDialogStatusAl.add("Edit Location...")
             alertDialogStatusAl.add("Force Data Refresh...")
