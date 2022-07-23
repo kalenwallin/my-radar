@@ -43,7 +43,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
         bottomLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         vbox.addViews(listOf(topLineText.get(), bottomLineText.get()))
         if (!UIPreferences.locfragDontShowIcons) {
-            hbox.addView(objectImageView)
+            hbox.addView(objectImageView.get())
         }
         hbox.addLayout(vbox)
         objectCard.addView(hbox.get())
