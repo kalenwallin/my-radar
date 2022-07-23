@@ -42,8 +42,6 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     private var bitmap = UtilityImg.getBlankBitmap()
     private var timePeriod = 1
-//    private var firstRun = false
-//    private var imageLoaded = false
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var arguments: Array<String>
     private lateinit var image: TouchImage

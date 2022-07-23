@@ -110,10 +110,6 @@ class TouchImage {
         img.setImageDrawable(animDrawable)
     }
 
-//    fun setImageBitmap(bitmap: Bitmap) {
-//        img.setImageBitmap(bitmap)
-//    }
-
     fun resetZoom() {
         img.resetZoom()
     }
@@ -156,7 +152,6 @@ class TouchImage {
 
     fun firstRunSetZoomPosn(pref: String) {
         if (!firstRun) {
-            UtilityLog.d("wx", "IMAGE RESTORE2")
             img.setZoom(pref)
             firstRun = true
         }
@@ -172,8 +167,6 @@ class TouchImage {
                 if (x.isNaN()) x = 1.0f
                 if (y.isNaN()) y = 1.0f
                 if (z.isNaN()) z = 1.0f
-                UtilityLog.d("wx", "IMAGE SAVE2")
-                UtilityLog.d("wx", "IMAGE SAVE2" + z.toString())
                 Utility.writePref(context, prefStr + "_X", x)
                 Utility.writePref(context, prefStr + "_Y", y)
                 Utility.writePref(context, prefStr + "_ZOOM", z)
