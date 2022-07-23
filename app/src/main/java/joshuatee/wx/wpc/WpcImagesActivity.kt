@@ -51,7 +51,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     private var firstRun = false
     private var imageLoaded = false
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
-    private lateinit var activityArguments: Array<String>
+    private lateinit var arguments: Array<String>
     private lateinit var img: TouchImageView2
     private var calledFromHomeScreen = false
     private var homeScreenId = ""
@@ -87,10 +87,10 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 if (img.currentZoom < 1.01f) showPrevImg()
             }
         })
-        activityArguments = intent.getStringArrayExtra(URL)!!
-        activityArguments.let {
-            if (activityArguments.size > 1 && activityArguments[0] == "HS") {
-                homeScreenId = activityArguments[1]
+        arguments = intent.getStringArrayExtra(URL)!!
+        arguments.let {
+            if (arguments.size > 1 && arguments[0] == "HS") {
+                homeScreenId = arguments[1]
                 calledFromHomeScreen = true
             }
         }
@@ -136,7 +136,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     private fun update() {
         img.setImageBitmap(bitmap)
-        if (!firstRun && activityArguments.size < 2) {
+        if (!firstRun && arguments.size < 2) {
             img.setZoom("WPCIMG")
             firstRun = true
         }
@@ -185,7 +185,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     }
 
     override fun onStop() {
-        if (imageLoaded && activityArguments.size < 2) {
+        if (imageLoaded && arguments.size < 2) {
             UtilityImg.imgSavePosnZoom(this, img, "WPCIMG")
         }
         super.onStop()

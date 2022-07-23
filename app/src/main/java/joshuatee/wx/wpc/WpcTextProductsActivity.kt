@@ -54,7 +54,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     companion object { const val URL = "" }
 
-    private lateinit var activityArguments: Array<String>
+    private lateinit var arguments: Array<String>
     private var product = ""
     private var html = ""
     private var initialProduct = ""
@@ -86,11 +86,11 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         toolbarBottom.setOnMenuItemClickListener(this)
         star = toolbarBottom.menu.findItem(R.id.action_fav)
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
-        activityArguments = intent.getStringArrayExtra(URL)!!
-        if (activityArguments[0] == "pmdspd") {
+        arguments = intent.getStringArrayExtra(URL)!!
+        if (arguments[0] == "pmdspd") {
             product = UIPreferences.wpcTextFav
         } else {
-            product = activityArguments[0]
+            product = arguments[0]
             initialProduct = product
         }
         textCard = ObjectCardText(this, box, toolbar, toolbarBottom)
@@ -121,7 +121,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         } else {
             textCard.typefaceDefault()
         }
-        UtilityTts.conditionalPlay(activityArguments, 2, applicationContext, html, "wpctext")
+        UtilityTts.conditionalPlay(arguments, 2, applicationContext, html, "wpctext")
         if (initialProduct != product) {
             Utility.writePref(this, "WPC_TEXT_FAV", product)
             UIPreferences.wpcTextFav = product

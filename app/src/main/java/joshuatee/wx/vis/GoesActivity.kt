@@ -58,7 +58,7 @@ class GoesActivity : VideoRecordActivity() {
     private var sector = "cgl"
     private var oldSector = "cgl"
     private var savePrefs = true
-    private lateinit var activityArguments: Array<String>
+    private lateinit var arguments: Array<String>
     private val prefImagePosition = "GOES16_IMG"
     // NHC
     var goesFloater = false
@@ -76,7 +76,7 @@ class GoesActivity : VideoRecordActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.goes16, iconsEvenlySpaced = true, bottomToolbar = false)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
-        activityArguments = intent.getStringArrayExtra(RID)!!
+        arguments = intent.getStringArrayExtra(RID)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
         img = ObjectTouchImageView(this, toolbar, R.id.iv, objectNavDrawer, "")
         toolbar.setOnClickListener { objectNavDrawer.open() }
@@ -125,20 +125,20 @@ class GoesActivity : VideoRecordActivity() {
     }
 
     private fun readPrefs() {
-        if (activityArguments.isNotEmpty() && activityArguments[0] == "") {
+        if (arguments.isNotEmpty() && arguments[0] == "") {
             sector = Utility.readPref(this, "GOES16_SECTOR", sector)
             objectNavDrawer.index = Utility.readPref(this, "GOES16_IMG_FAV_IDX", 0)
-        } else if (activityArguments.size > 1 && activityArguments[0].contains("http")) {
+        } else if (arguments.size > 1 && arguments[0].contains("http")) {
             // NHC floater
             goesFloater = true
-            goesFloaterUrl = activityArguments[0]
+            goesFloaterUrl = arguments[0]
             objectNavDrawer.index = 0
             sector = goesFloaterUrl
             savePrefs = false
         } else {
-            if (activityArguments.size > 1) {
-                sector = activityArguments[0]
-                objectNavDrawer.index = To.int(activityArguments[1])
+            if (arguments.size > 1) {
+                sector = arguments[0]
+                objectNavDrawer.index = To.int(arguments[1])
                 savePrefs = false
             }
         }
