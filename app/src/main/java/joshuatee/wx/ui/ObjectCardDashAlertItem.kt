@@ -44,13 +44,13 @@ class ObjectCardDashAlertItem(val context: Context, val linearLayout: LinearLayo
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         listOf(textViewTop, textViewTitle, textViewStart, textViewEnd, textViewBottom).forEach {
-            vbox.addView(it.get())
+            vbox.addWidget(it.get())
         }
         val hbox = HBox(context)
         hbox.wrap()
         hbox.addWidget(radarButton.get())
         hbox.addWidget(detailsButton.get())
-        vbox.addView(hbox.get())
+        vbox.addLayout(hbox.get())
         objectCard.addView(vbox)
         setTextFields()
         linearLayout.addView(objectCard.get())

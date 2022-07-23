@@ -57,14 +57,14 @@ internal class ObjectSettingsSeekBar(
         text.setOnClickListener { ObjectDialogue(context, context.resources.getString(strId)) }
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.matchParent()
-        vbox.addView(text.get())
+        vbox.addWidget(text.get())
         seekBar.max = highValue - lowValue
         seekBar.progress = convert(initValue)
         val padding = 30
         val layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         layoutParams.setMargins(padding, padding, padding, padding)
         seekBar.layoutParams = layoutParams
-        vbox.addView(seekBar)
+        vbox.addWidget(seekBar)
         objectCard.addView(vbox.get())
         updateLabel()
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
