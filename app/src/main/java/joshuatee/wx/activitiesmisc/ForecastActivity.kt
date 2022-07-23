@@ -137,13 +137,13 @@ class ForecastActivity : BaseActivity() {
         bitmaps.forEachIndexed { index, bitmap ->
             val objectCard7Day = ObjectCard7Day(this, bitmap, true, index, objectSevenDay.forecastList)
             objectCard7Day.setOnClickListener { scrollView.smoothScrollTo(0, 0) }
-            linearLayoutForecast.addView(objectCard7Day.get())
+            linearLayoutForecast.addWidget(objectCard7Day.get())
         }
         // sunrise card
         val objectCardText = ObjectCardText(this)
         objectCardText.center()
         objectCardText.text = (UtilityTimeSunMoon.getSunriseSunset(this, Location.currentLocationStr, false) + GlobalVariables.newline + UtilityTime.gmtTime())
-        linearLayoutForecast.addView(objectCardText.get())
+        linearLayoutForecast.addWidget(objectCardText.get())
     }
 
     private fun setupHazardCards() {
@@ -154,7 +154,7 @@ class ForecastActivity : BaseActivity() {
             hazardCards[z].setupHazard()
             hazardCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
             hazardCards[z].setOnClickListener { ObjectIntent.showHazard(this, arrayOf(objectHazards.urls[z])) }
-            linearLayoutHazards.addView(hazardCards[z].get())
+            linearLayoutHazards.addWidget(hazardCards[z].get())
         }
     }
 

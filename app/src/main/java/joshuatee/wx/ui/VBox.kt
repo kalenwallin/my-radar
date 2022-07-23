@@ -61,6 +61,10 @@ class VBox(val context: Context) {
         linearLayout.removeAllViewsInLayout()
     }
 
+    fun addWidget(child: View) {
+        linearLayout.addView(child)
+    }
+
     fun addView(child: View) {
         linearLayout.addView(child)
     }

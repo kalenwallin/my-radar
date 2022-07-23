@@ -51,7 +51,7 @@ class ObjectCardNhcStormReportItem(context: Context, box: VBox, stormData: Objec
         textViewPressure.text = "Min pressure: " + stormData.pressure
         textViewWindSpeed.text = "Max sustained: " + stormData.intensity
         textViewBottom.text = stormData.status + " " + stormData.binNumber + " " + stormData.id.uppercase(Locale.US)
-        box.addView(objectCard.get())
+        box.addWidget(objectCard.get())
     }
 
     fun get() = objectCard.get()
