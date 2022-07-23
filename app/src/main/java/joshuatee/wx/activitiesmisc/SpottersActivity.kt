@@ -116,7 +116,9 @@ class SpottersActivity : BaseActivity() {
                 if (view is TextView) {
                     view.setTextColor(Color.WHITE)
                 } else if (view is ViewGroup) {
-                    (0 until view.childCount).forEach { changeSearchViewTextColor(view.getChildAt(it)) }
+                    (0 until view.childCount).forEach {
+                        changeSearchViewTextColor(view.getChildAt(it))
+                    }
                 }
             }
         }

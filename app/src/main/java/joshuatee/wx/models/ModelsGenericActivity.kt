@@ -59,7 +59,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private var fab1: ObjectFab? = null
     private var fab2: ObjectFab? = null
-    private var activityArguments: Array<String>? = arrayOf()
+    private var arguments: Array<String> = arrayOf()
     private lateinit var miStatus: MenuItem
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
@@ -82,9 +82,11 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
-        activityArguments = intent.getStringArrayExtra(INFO)
-        if (activityArguments == null) activityArguments = arrayOf("1", "NCEP", "NCEP")
-        om = ObjectModelNoSpinner(this, activityArguments!![1], activityArguments!![0])
+        arguments = intent.getStringArrayExtra(INFO)!!
+//        if (arguments == null) {
+//            arguments = arrayOf("1", "NCEP", "NCEP")
+//        }
+        om = ObjectModelNoSpinner(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_nospinner, R.menu.models_generic, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
@@ -95,7 +97,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         toolbarBottom.setOnMenuItemClickListener(this)
-        title = activityArguments!![2]
+        title = arguments[2]
         val menu = toolbarBottom.menu
         timeMenuItem = menu.findItem(R.id.action_time)
         runMenuItem = menu.findItem(R.id.action_run)
@@ -160,7 +162,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         "(" + (om.curImg + 1).toString() + ")" + om.displayData.param[0] + "/" + om.displayData.param[1]
                 )
             }
-            R.id.action_multipane -> ObjectIntent.showModel(this, arrayOf("2", activityArguments!![1], activityArguments!![2]))
+            R.id.action_multipane -> ObjectIntent.showModel(this, arrayOf("2", arguments[1], arguments[2]))
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
