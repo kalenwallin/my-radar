@@ -56,7 +56,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var playlistProd = ""
     private lateinit var objectCardText: ObjectCardText
     private lateinit var box: VBox
-    private val objectCardImageList = mutableListOf<Image>()
+    private val images = mutableListOf<Image>()
     private var imagesPerRow = 2
     private var imageLabel = ""
 
@@ -74,11 +74,11 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(this, box.get())
                 horizontalLinearLayouts.add(hbox)
-                objectCardImageList.add(Image(this, hbox.get()))
+                images.add(Image(this, hbox.get()))
             } else {
-                objectCardImageList.add(Image(this, horizontalLinearLayouts.last().get()))
+                images.add(Image(this, horizontalLinearLayouts.last().get()))
             }
-            objectCardImageList[index].visibility = View.GONE
+            images[index].visibility = View.GONE
             numberOfImages += 1
         }
         objectCardText = ObjectCardText(this, box.get(), toolbar, toolbarBottom)
@@ -166,9 +166,9 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun setImageAndClickAction(index: Int) {
-        objectCardImageList[index].visibility = View.VISIBLE
-        objectCardImageList[index].setImage(bitmaps[index], imagesPerRow)
-        objectCardImageList[index].setOnClickListener { showImageProduct(urls[index], imageLabel) }
+        images[index].visibility = View.VISIBLE
+        images[index].set(bitmaps[index], imagesPerRow)
+        images[index].connect { showImageProduct(urls[index], imageLabel) }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {

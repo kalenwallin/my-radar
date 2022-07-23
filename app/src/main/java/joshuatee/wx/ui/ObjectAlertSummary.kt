@@ -41,26 +41,26 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
     var filterArray = listOf<String>()
         private set
     var bitmap = UtilityImg.getBlankBitmap()
-    private var objectCardImageView = Image(context, bitmap)
+    private var image = Image(context, bitmap)
     private val cardText = ObjectCardText(context)
 
     init {
         box.addWidget(cardText.get())
-        box.addWidget(objectCardImageView.get())
+        box.addWidget(image.get())
     }
 
     fun updateImage(bitmap: Bitmap) {
         this.bitmap = bitmap
-        objectCardImageView.setImage(bitmap)
+        image.set(bitmap)
     }
 
     fun updateContent(data: String, filterOriginal: String, firstRun: Boolean) {
         box.removeAllViews()
         scrollView.smoothScrollTo(0, 0)
         box.addWidget(cardText.get())
-        objectCardImageView = Image(context, bitmap)
-        objectCardImageView.setOnClickListener { ObjectIntent.showImage(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
-        box.addWidget(objectCardImageView.get())
+        image = Image(context, bitmap)
+        image.connect { ObjectIntent.showImage(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
+        box.addWidget(image.get())
         totalAlertsCnt = 0
         val mapEvent = mutableMapOf<String, Int>()
         val mapState = mutableMapOf<String, Int>()

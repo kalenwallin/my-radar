@@ -509,7 +509,7 @@ class LocationFragment : Fragment() {
             val cl = UtilityHomeScreen.HM_CLASS[homeScreenImageCards[ii].product]
             val id = UtilityHomeScreen.HM_CLASS_ID[homeScreenImageCards[ii].product]
             val argsOrig = UtilityHomeScreen.HM_CLASS_ARGS[homeScreenImageCards[ii].product]
-            homeScreenImageCards[ii].setOnClickListener {
+            homeScreenImageCards[ii].connect {
                 if (argsOrig != null) {
                     val args = arrayOfNulls<String>(argsOrig.size)
                     System.arraycopy(argsOrig, 0, args, 0, argsOrig.size)

@@ -62,7 +62,7 @@ class ObjectNhc(val context: Context, box: VBox) {
     private var windSpeedProbabilities = mutableListOf<String>()
 
     val bitmaps = mutableListOf<Bitmap>()
-    private val objectCardImages = mutableListOf<Image>()
+    private val images = mutableListOf<Image>()
     val urls = mutableListOf<String>()
     private val imageTitles = mutableListOf<String>()
     private val boxText = VBox(context, box.get())
@@ -194,7 +194,7 @@ class ObjectNhc(val context: Context, box: VBox) {
         bitmaps.clear()
         urls.indices.forEach { index ->
             val bitmap = UtilityImg.getBlankBitmap()
-            val objectCardImage = if (numberOfImages % imagesPerRow == 0) {
+            val image = if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(context, boxImages.get())
                 boxRows.add(hbox)
                 Image(context, hbox.get(), bitmap, imagesPerRow)
@@ -202,15 +202,15 @@ class ObjectNhc(val context: Context, box: VBox) {
                 Image(context, boxRows.last().get(), bitmap, imagesPerRow)
             }
             numberOfImages += 1
-            objectCardImage.setOnClickListener { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }
+            image.connect { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }
             bitmaps.add(bitmap)
-            objectCardImages.add(objectCardImage)
+            images.add(image)
         }
     }
 
     fun updateImageData(index: Int, bitmap: Bitmap) {
-        objectCardImages[index].setImage2(bitmap, imagesPerRow)
-        objectCardImages[index].setOnClickListener { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }
+        images[index].set2(bitmap, imagesPerRow)
+        images[index].connect { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }
     }
 
     private fun clearNhcNotificationBlock() {

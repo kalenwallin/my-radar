@@ -86,7 +86,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
-    private lateinit var objectCardImage: Image
+    private lateinit var image: Image
     private lateinit var boxImages: VBox
     private lateinit var boxText: VBox
 
@@ -98,7 +98,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         boxImages = VBox(this, box.get())
         boxText = VBox(this, box.get())
-        objectCardImage = Image(this, boxImages.get(), UtilityImg.getBlankBitmap())
+        image = Image(this, boxImages.get(), UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         val arguments = intent.getStringArrayExtra(NO)!!
@@ -141,7 +141,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun addListener() {
-        objectCardImage.setOnClickListener {
+        image.connect {
             val stDatePicker = DatePickerDialog(this, pDateSetListener, year, month, day)
             val cal = Calendar.getInstance()
             cal.set(Calendar.YEAR, 2004) // 2011-05-27 was the earliest date for filtered, moved to non-filtered and can go back to 2004-03-23
@@ -161,7 +161,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun updateImage() {
-        objectCardImage.setImage2(bitmap)
+        image.set2(bitmap)
         addListener()
     }
 
@@ -177,7 +177,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         mapState.clear()
         boxText.removeAllViews()
         addListener()
-        objectCardImage.resetZoom()
+        image.resetZoom()
         val objectCardText = ObjectCardText(this, boxText.get())
         objectCardText.visibility = View.GONE
         objectCardText.setOnClickListener {

@@ -53,7 +53,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private var number = ""
     private lateinit var arguments: Array<String>
-    private lateinit var objectCardImage: Image
+    private lateinit var image: Image
     private lateinit var objectCardText: ObjectCardText
     private lateinit var objectWatchProduct: ObjectWatchProduct
     private lateinit var box: VBox
@@ -65,7 +65,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
-        objectCardImage = if (tabletInLandscape) {
+        image = if (tabletInLandscape) {
             box.makeHorizontal()
             Image(this, box.get(), UtilityImg.getBlankBitmap(), 2)
         } else {
@@ -96,12 +96,12 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
         objectCardText.text = Utility.fromHtml(objectWatchProduct.text)
         toolbar.subtitle = objectWatchProduct.textForSubtitle
         if (tabletInLandscape) {
-            objectCardImage.setImage(objectWatchProduct.bitmap, 2)
+            image.set(objectWatchProduct.bitmap, 2)
         } else {
-            objectCardImage.setImage(objectWatchProduct.bitmap)
+            image.set(objectWatchProduct.bitmap)
         }
-        objectCardImage.setOnClickListener {
-            ObjectIntent.showImage(this@SpcMcdWatchShowActivity, arrayOf(objectWatchProduct.imgUrl, objectWatchProduct.title, "true"))
+        image.connect {
+            ObjectIntent.showImage(this, arrayOf(objectWatchProduct.imgUrl, objectWatchProduct.title, "true"))
         }
         UtilityTts.conditionalPlay(arguments, 1, applicationContext, objectWatchProduct.text, objectWatchProduct.prod)
     }

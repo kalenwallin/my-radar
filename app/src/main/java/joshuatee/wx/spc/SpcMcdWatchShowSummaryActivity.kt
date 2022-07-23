@@ -144,8 +144,8 @@ class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListe
 
     private fun update() {
         mcdList.indices.forEach { mcdIndex ->
-            val objectCardImage = Image(this, box.get(), bitmaps[mcdIndex])
-            objectCardImage.setOnClickListener {
+            val image = Image(this, box.get(), bitmaps[mcdIndex])
+            image.connect {
                 ObjectIntent.showMcd(this, arrayOf(mcdNumbers[mcdIndex], "", polygonType.toString()))
             }
         }

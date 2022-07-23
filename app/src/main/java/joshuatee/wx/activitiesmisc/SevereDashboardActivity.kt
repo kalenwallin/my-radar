@@ -122,9 +122,9 @@ class SevereDashboardActivity : BaseActivity() {
                 Image(this, boxRows.last().get(), bitmaps[it], imagesPerRow)
             }
             if (it == 0) {
-                card.setOnClickListener { ObjectIntent.showUsAlerts(this) }
+                card.connect { ObjectIntent.showUsAlerts(this) }
             } else {
-                card.setOnClickListener { ObjectIntent.showSpcStormReports(this) }
+                card.connect { ObjectIntent.showSpcStormReports(this) }
             }
             numberOfImages += 1
         }
@@ -186,9 +186,7 @@ class SevereDashboardActivity : BaseActivity() {
             }
             if (j < sn.numbers.size) {
                 val number = sn.numbers[j]
-                card.setOnClickListener {
-                    ObjectIntent.showMcd(this, arrayOf(number, "", sn.toString()))
-                }
+                card.connect { ObjectIntent.showMcd(this, arrayOf(number, "", sn.toString())) }
             }
             numberOfImages += 1
         }

@@ -122,7 +122,7 @@ class NhcStormActivity : BaseActivity() {
         numberOfImages = 0
         bitmaps.forEachIndexed { index, bitmap ->
             if (bitmap.width > 100) {
-                val objectCardImage = if (numberOfImages % imagesPerRow == 0) {
+                val image = if (numberOfImages % imagesPerRow == 0) {
                     val hbox = HBox(this, boxImage.get())
                     boxRows.add(hbox)
                     Image(this, hbox.get(), bitmap, imagesPerRow)
@@ -130,7 +130,7 @@ class NhcStormActivity : BaseActivity() {
                     Image(this, boxRows.last().get(), bitmap, imagesPerRow)
                 }
                 numberOfImages += 1
-                objectCardImage.setOnClickListener {
+                image.connect {
                     var url = stormData.baseUrl
                     if (imageUrls[index] == "WPCQPF_sm2.gif" || imageUrls[index] == "WPCERO_sm2.gif") {
                         url = url.dropLast(2)

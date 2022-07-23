@@ -33,7 +33,7 @@ class ObjectImageSummary(context: Context, val linearLayout: LinearLayout, val b
     // SPC Swo summary, SPC Tstorm, WPC Rainfall summary, SPC Fire outlook summary
     //
 
-    private val objectCardImages = mutableListOf<Image>()
+    private val images = mutableListOf<Image>()
 
     init {
         val imagesPerRow = 2
@@ -41,23 +41,23 @@ class ObjectImageSummary(context: Context, val linearLayout: LinearLayout, val b
         var numberOfImages = 0
         val horizontalLinearLayouts = mutableListOf<HBox>()
         bitmaps.forEach { bitmap ->
-            val objectCardImage = if (numberOfImages % imagesPerRow == 0) {
+            val image = if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(context, linearLayout)
                 horizontalLinearLayouts.add(hbox)
                 Image(context, hbox.get(), bitmap, imagesPerRow)
             } else {
                 Image(context, horizontalLinearLayouts.last().get(), bitmap, imagesPerRow)
             }
-            objectCardImages.add(objectCardImage)
+            images.add(image)
             numberOfImages += 1
         }
     }
 
     fun setOnClickListener(index: Int, fn: View.OnClickListener) {
-        objectCardImages[index].setOnClickListener(fn)
+        images[index].connect(fn)
     }
 
     fun setImage(index: Int, bitmap: Bitmap) {
-        objectCardImages[index].setImage2(bitmap, 2)
+        images[index].set2(bitmap, 2)
     }
 }

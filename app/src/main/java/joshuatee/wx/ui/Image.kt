@@ -64,7 +64,7 @@ open class Image {
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         objectCard.addView(img)
         linearLayout.addView(get())
-        setOnClickListener { UtilityToolbar.showHide(toolbar) }
+        connect { UtilityToolbar.showHide(toolbar) }
     }
 
     constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar, bitmap: Bitmap) {
@@ -75,7 +75,7 @@ open class Image {
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         objectCard.addView(img)
         linearLayout.addView(get())
-        setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
+        connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
     constructor(context: Context) {
@@ -91,14 +91,14 @@ open class Image {
         linearLayout.addView(get())
     }
 
-    open fun setImage(bitmap: Bitmap, numberAcross: Int = 1) {
+    open fun set(bitmap: Bitmap, numberAcross: Int = 1) {
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
         objectCard.addView(img)
     }
 
-    open fun setImage2(bitmap: Bitmap, numberAcross: Int = 1) {
+    open fun set2(bitmap: Bitmap, numberAcross: Int = 1) {
         objectCard.get().removeAllViews()
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
@@ -118,7 +118,7 @@ open class Image {
         get() = objectCard.visibility
         set(newValue) { objectCard.visibility = newValue }
 
-    fun setOnClickListener(fn: View.OnClickListener) {
+    fun connect(fn: View.OnClickListener) {
         img.setOnClickListener(fn)
     }
 }

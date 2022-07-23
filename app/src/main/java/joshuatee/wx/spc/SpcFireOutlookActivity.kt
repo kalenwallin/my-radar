@@ -55,7 +55,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var imageUrl = ""
     private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var arguments: Array<String>
-    private lateinit var objectCardImage: Image
+    private lateinit var image: Image
     private lateinit var objectCardText: ObjectCardText
     private lateinit var box: VBox
     private var tabletInLandscape = false
@@ -72,7 +72,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
-        objectCardImage = if (tabletInLandscape) {
+        image = if (tabletInLandscape) {
             box.makeHorizontal()
             Image(this, box.get(), UtilityImg.getBlankBitmap(), 2)
         } else {
@@ -89,13 +89,11 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun showImage() {
         if (tabletInLandscape) {
-            objectCardImage.setImage(bitmap, 2)
+            image.set(bitmap, 2)
         } else {
-            objectCardImage.setImage(bitmap)
+            image.set(bitmap)
         }
-        objectCardImage.setOnClickListener {
-            ObjectIntent.showImage(this, arrayOf(imageUrl, textProduct, "true"))
-        }
+        image.connect { ObjectIntent.showImage(this, arrayOf(imageUrl, textProduct, "true")) }
     }
 
     private fun showText() {

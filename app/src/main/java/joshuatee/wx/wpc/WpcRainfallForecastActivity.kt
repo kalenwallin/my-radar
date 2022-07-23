@@ -94,13 +94,11 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
 
     private fun showImage() {
         if (tabletInLandscape) {
-            image.setImage(bitmap, 2)
+            image.set(bitmap, 2)
         } else {
-            image.setImage(bitmap)
+            image.set(bitmap)
         }
-        image.setOnClickListener {
-            ObjectIntent.showImage(this, arrayOf(imageUrl, textProduct, "true"))
-        }
+        image.connect { ObjectIntent.showImage(this, arrayOf(imageUrl, textProduct, "true")) }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
