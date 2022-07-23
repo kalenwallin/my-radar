@@ -23,13 +23,10 @@ package joshuatee.wx.settings
 
 import android.app.NotificationManager
 import android.content.Context
-import android.util.TypedValue
 import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.CompoundButton
 import android.widget.LinearLayout
-import android.widget.TextView
-import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.GeographyType
@@ -55,9 +52,9 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
 //        textView.gravity = Gravity.CENTER_VERTICAL
         val strInner = context.resources.getString(strId)
         textView.setOnClickListener { ObjectDialogue(context, strInner) }
-        val objectLinearLayout = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, Gravity.CENTER_VERTICAL)
-        objectLinearLayout.matchParent()
-        objectLinearLayout.addView(textView)
+        val hbox = ObjectLinearLayout(context, LinearLayout.HORIZONTAL, Gravity.CENTER_VERTICAL)
+        hbox.matchParent()
+        hbox.addView(textView)
         checkBox.gravity = Gravity.CENTER_VERTICAL
         val truePrefs = listOf(
                 "COD_HW_DEFAULT",
@@ -127,8 +124,8 @@ class ObjectSettingsCheckBox(context: Context, label: String, pref: String, strI
                 }
             }
         }
-        objectLinearLayout.addView(checkBox)
-        objectCard.addView(objectLinearLayout.get())
+        hbox.addView(checkBox)
+        objectCard.addView(hbox.get())
     }
 
     fun isChecked(value: Boolean) {
