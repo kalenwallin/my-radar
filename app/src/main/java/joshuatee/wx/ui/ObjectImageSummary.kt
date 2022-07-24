@@ -56,7 +56,7 @@ class ObjectImageSummary(context: Context, val box: VBox, val bitmaps: List<Bitm
         images[index].connect(fn)
     }
 
-    fun setImage(index: Int, bitmap: Bitmap) {
+    fun set(index: Int, bitmap: Bitmap) {
         images[index].set2(bitmap, 2)
     }
 }

@@ -68,20 +68,20 @@ class SpcSwoSummaryActivity : BaseActivity() {
 
     private fun getContent() {
         (0..2).forEach {
-            FutureVoid(this, { bitmaps[it] = UtilitySpcSwo.getUrls((it + 1).toString())[0].getImage() }) { updateImage(it) }
+            FutureVoid(this, { bitmaps[it] = UtilitySpcSwo.getUrls((it + 1).toString())[0].getImage() }) { update(it) }
         }
         (3..7).forEach {
-            FutureVoid(this, { bitmaps[it] = UtilitySpcSwo.getImageUrlsDays48((it + 1).toString()).getImage() }) { updateImage(it) }
+            FutureVoid(this, { bitmaps[it] = UtilitySpcSwo.getImageUrlsDays48((it + 1).toString()).getImage() }) { update(it) }
         }
     }
 
-    private fun updateImage(index: Int) {
+    private fun update(index: Int) {
         val day = if (index < 3) {
             (index + 1).toString()
         } else {
             "4-8"
         }
-        objectImageSummary.setImage(index, bitmaps[index])
+        objectImageSummary.set(index, bitmaps[index])
         objectImageSummary.connect(index) { ObjectIntent.showSpcSwo(this, arrayOf(day, "")) }
     }
 

@@ -65,12 +65,12 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
 
     private fun getContent() {
         UtilityWpcRainfallForecast.urls.indices.forEach {
-            FutureVoid(this, { bitmaps[it] = UtilityWpcRainfallForecast.urls[it].getImage() }) { updateImage(it) }
+            FutureVoid(this, { bitmaps[it] = UtilityWpcRainfallForecast.urls[it].getImage() }) { update(it) }
         }
     }
 
-    private fun updateImage(index: Int) {
-        objectImageSummary.setImage(index, bitmaps[index])
+    private fun update(index: Int) {
+        objectImageSummary.set(index, bitmaps[index])
         objectImageSummary.connect(index) {
             val textProduct = UtilityWpcRainfallForecast.productCode[index]
             val imageUrl = UtilityWpcRainfallForecast.urls[index]

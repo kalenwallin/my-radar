@@ -74,7 +74,7 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
     }
 
     private fun updateImage(index: Int) {
-        objectImageSummary.setImage(index, bitmaps[index])
+        objectImageSummary.set(index, bitmaps[index])
         objectImageSummary.connect(index) {
             val textProduct = UtilitySpcFireOutlook.textProducts[index]
             val imageUrl = UtilitySpcFireOutlook.urls[index]

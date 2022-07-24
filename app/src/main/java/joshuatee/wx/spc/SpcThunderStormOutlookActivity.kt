@@ -76,12 +76,12 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
         box.removeAllViews()
         objectImageSummary = ObjectImageSummary(this, box, bitmaps)
         urls.indices.forEach {
-            FutureVoid(this, { bitmaps[it] = urls[it].getImage() }, { updateImage(it) })
+            FutureVoid(this, { bitmaps[it] = urls[it].getImage() }, { update(it) })
         }
     }
 
-    private fun updateImage(index: Int) {
-        objectImageSummary.setImage(index, bitmaps[index])
+    private fun update(index: Int) {
+        objectImageSummary.set(index, bitmaps[index])
         objectImageSummary.connect(index) { ObjectIntent.showImage(this, arrayOf(urls[index], "")) }
     }
 
