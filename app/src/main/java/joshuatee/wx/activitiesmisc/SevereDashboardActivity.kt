@@ -115,9 +115,9 @@ class SevereDashboardActivity : BaseActivity() {
         numberOfImages = 0
         listOf(0, 1).forEach {
             val card = if (numberOfImages % imagesPerRow == 0) {
-                val hbox = HBox(this, boxImages.get())
-                boxRows.add(hbox)
-                Image(this, hbox, bitmaps[it], imagesPerRow)
+                //val hbox = HBox(this, boxImages.get())
+                boxRows.add(HBox(this, boxImages.get()))
+                Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
             } else {
                 Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
             }
