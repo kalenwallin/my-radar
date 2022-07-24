@@ -37,18 +37,13 @@ class ObjectImageSummary(context: Context, val box: VBox, val bitmaps: List<Bitm
     init {
         val imagesPerRow = 2
         box.removeChildrenAndLayout()
-        var numberOfImages = 0
         val boxRows = mutableListOf<HBox>()
-        bitmaps.forEach { bitmap ->
-            val image = if (numberOfImages % imagesPerRow == 0) {
-                val hbox = HBox(context, box.get())
-                boxRows.add(hbox)
-                Image(context, hbox, bitmap, imagesPerRow)
-            } else {
-                Image(context, boxRows.last(), bitmap, imagesPerRow)
+        bitmaps.forEachIndexed { index, bitmap ->
+            if (index % imagesPerRow == 0) {
+                boxRows.add(HBox(context, box.get()))
             }
+            val image = Image(context, boxRows.last(), bitmap, imagesPerRow)
             images.add(image)
-            numberOfImages += 1
         }
     }
 
