@@ -88,7 +88,7 @@ class LocationFragment : Fragment() {
     private var needForecastData = false
     private var boxForecast: VBox? = null
     // hazards
-    private var linearLayoutHazards: LinearLayout? = null
+    private var boxHazards: VBox? = null
     private val hazardsCards = mutableListOf<CardText>()
     private val hazardsExpandedAl = mutableListOf<Boolean>()
     private var dataNotInitialized = true
@@ -126,9 +126,8 @@ class LocationFragment : Fragment() {
                     currentConditionsAdded = true
                 }
             } else if (token == "TXT-HAZ") {
-                linearLayoutHazards = LinearLayout(activityReference)
-                linearLayoutHazards?.orientation = LinearLayout.VERTICAL
-                linearLayout.addView(linearLayoutHazards)
+                boxHazards = VBox(activityReference)
+                linearLayout.addView(boxHazards!!.get())
             } else if (token == "TXT-7DAY" || token == "TXT-7DAY2") {
                 if (!sevenDayAdded) {
                     linearLayout.addView(boxForecast?.get())
@@ -560,7 +559,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun setupHazardCardsCA(hazUrl: String) {
-        linearLayoutHazards?.removeAllViews()
+        boxHazards?.removeChildrenAndLayout()
         hazardsExpandedAl.clear()
         hazardsCards.clear()
         hazardsExpandedAl.add(false)
@@ -570,7 +569,7 @@ class LocationFragment : Fragment() {
         val hazUrlCa = objectHazards.hazards
         hazardsCards[0].connect { ObjectIntent.showText(activityReference, arrayOf(Utility.fromHtml(hazUrlCa), hazUrl)) }
         if (!hazUrl.startsWith("NO WATCHES OR WARNINGS IN EFFECT")) {
-            linearLayoutHazards?.addView(hazardsCards[0].get())
+            boxHazards?.addWidget(hazardsCards[0].get())
         }
     }
 
@@ -641,7 +640,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun setupHazardCards() {
-        linearLayoutHazards?.removeAllViews()
+        boxHazards?.removeChildrenAndLayout()
         hazardsExpandedAl.clear()
         hazardsCards.clear()
         objectHazards.titles.indices.forEach { z ->
@@ -651,7 +650,7 @@ class LocationFragment : Fragment() {
                 hazardsCards[z].setupHazard()
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
                 hazardsCards[z].connect { ObjectIntent.showHazard(activityReference, arrayOf(objectHazards.urls[z])) }
-                linearLayoutHazards?.addView(hazardsCards[z].get())
+                boxHazards?.addWidget(hazardsCards[z].get())
             } else {
                 hazardsExpandedAl.add(false)
                 hazardsCards.add(CardText(activityReference))
@@ -667,8 +666,8 @@ class LocationFragment : Fragment() {
         }
         FutureVoid(MyApplication.appContext, ::get7day, ::update7day)
         if (locationChangedHazards) {
-            linearLayoutHazards?.removeAllViewsInLayout()
-            linearLayoutHazards?.visibility = View.GONE
+            boxHazards?.removeChildren()
+            boxHazards?.visibility = View.GONE
             locationChangedHazards = false
         }
         FutureVoid(MyApplication.appContext, ::getHazards, ::updateHazards)
@@ -774,12 +773,12 @@ class LocationFragment : Fragment() {
             if (Location.isUS) {
                 if (objectHazards.titles.isEmpty()) {
                     if (homescreenFavLocal.contains("TXT-HAZ")) {
-                        linearLayoutHazards?.removeAllViews()
-                        linearLayoutHazards?.visibility = View.GONE
+                        boxHazards?.removeChildrenAndLayout()
+                        boxHazards?.visibility = View.GONE
                     }
                 } else {
                     if (homescreenFavLocal.contains("TXT-HAZ")) {
-                        linearLayoutHazards?.visibility = View.VISIBLE
+                        boxHazards?.visibility = View.VISIBLE
                         setupHazardCards()
                     }
                 }
@@ -787,7 +786,7 @@ class LocationFragment : Fragment() {
                 if (objectHazards.getHazardsShort() != "") {
                     val hazardsSum = objectHazards.getHazardsShort().uppercase(Locale.US)
                     if (homescreenFavLocal.contains("TXT-HAZ")) {
-                        linearLayoutHazards?.visibility = View.VISIBLE
+                        boxHazards?.visibility = View.VISIBLE
                         setupHazardCardsCA(hazardsSum)
                     }
                 }
