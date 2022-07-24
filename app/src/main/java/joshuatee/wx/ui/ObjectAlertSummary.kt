@@ -61,7 +61,6 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
         image = Image(context, bitmap)
         image.connect { ObjectIntent.showImage(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
         box.addWidget(image.get())
-        totalAlertsCnt = 0
         val mapEvent = mutableMapOf<String, Int>()
         val mapState = mutableMapOf<String, Int>()
         val map = mutableMapOf<String, Int>()
@@ -69,10 +68,12 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
         try {
             val capAlerts = mutableListOf<CapAlert>()
             val alerts = UtilityString.parseColumnMutable(data, "<entry>(.*?)</entry>")
-            alerts.forEach { alert -> capAlerts.add(CapAlert.initializeFromCap(alert)) }
+            alerts.forEach {
+                alert -> capAlerts.add(CapAlert.initializeFromCap(alert))
+            }
+            totalAlertsCnt = capAlerts.size
             capAlerts.forEach { capAlert ->
                 val zones = capAlert.zones.split(" ")
-                totalAlertsCnt += 1
                 val tmpStateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
                 val uniqueStates = tmpStateList.toSet()
                 uniqueStates.forEach {
