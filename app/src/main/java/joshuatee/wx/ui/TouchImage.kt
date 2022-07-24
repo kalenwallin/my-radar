@@ -51,15 +51,11 @@ class TouchImage {
     }
 
     constructor(activity: Activity, toolbar: Toolbar, resourceId: Int) : this(activity, resourceId) {
-        setOnClickListener {
-            UtilityToolbar.showHide(toolbar)
-        }
+        connectClick { UtilityToolbar.showHide(toolbar) }
     }
 
     constructor(activity: Activity, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int) : this(activity, resourceId) {
-        setOnClickListener {
-            UtilityToolbar.showHide(toolbar, toolbarBottom)
-        }
+        connectClick { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
     constructor(activity: Activity, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String) {
@@ -71,12 +67,12 @@ class TouchImage {
 
     constructor(activity: Activity, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
     ) : this(activity, resourceId, drw, prefTokenIdx) {
-        setOnClickListener { UtilityToolbar.showHide(toolbar, toolbarBottom) }
+        connectClick { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
     constructor(activity: Activity, toolbar: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
     ) : this(activity, resourceId, drw, prefTokenIdx) {
-        setOnClickListener { UtilityToolbar.showHide(toolbar) }
+        connectClick { UtilityToolbar.showHide(toolbar) }
     }
 
     var visibility
@@ -101,7 +97,7 @@ class TouchImage {
         }
     }
 
-    fun setOnClickListener(listener: View.OnClickListener) {
+    fun connectClick(listener: View.OnClickListener) {
         img.setOnClickListener(listener)
     }
 

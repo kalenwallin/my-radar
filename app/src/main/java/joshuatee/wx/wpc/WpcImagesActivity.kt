@@ -70,7 +70,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_wpcimages, R.menu.wpcimages, iconsEvenlySpaced = true, bottomToolbar = false)
         image = TouchImage(this, R.id.img)
-        image.setOnClickListener(this)
+        image.connectClick(this)
         image.connect(object : OnSwipeTouchListener(this) {
             override fun onSwipeLeft() {
                 if (image.currentZoom < 1.01f) showNextImg()
