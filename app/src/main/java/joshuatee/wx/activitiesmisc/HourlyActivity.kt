@@ -62,7 +62,7 @@ class HourlyActivity : BaseActivity() {
     private lateinit var box: VBox
     private lateinit var graphCard: CardView
     private lateinit var graph: GraphView
-    private var hourlyData = ObjectHourly()
+    private var objectHourly = ObjectHourly()
     private var locationNumber = 0
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -97,13 +97,18 @@ class HourlyActivity : BaseActivity() {
     }
 
     private fun update() {
-        hourlyData = if (UIPreferences.useNwsApiForHourly) {
+        objectHourly = if (UIPreferences.useNwsApiForHourly) {
             UtilityUSHourly.getStringForActivity(htmlShare[1])
         } else {
             UtilityUSHourly.getStringForActivityFromOldApi(htmlShare[1])
         }
         graphCard.visibility = View.VISIBLE
-        cardVerticalText.set(listOf(hourlyData.time, hourlyData.temp, hourlyData.windSpeed, hourlyData.windDir, hourlyData.conditions))
+        cardVerticalText.set(listOf(
+                objectHourly.time,
+                objectHourly.temp,
+                objectHourly.windSpeed,
+                objectHourly.windDir,
+                objectHourly.conditions))
         plotData()
     }
 
@@ -117,7 +122,7 @@ class HourlyActivity : BaseActivity() {
     }
 
     private fun plotData() {
-        val linesOfData = hourlyData.temp.split(GlobalVariables.newline).dropLastWhile { it.isEmpty() }
+        val linesOfData = objectHourly.temp.split(GlobalVariables.newline).dropLastWhile { it.isEmpty() }
         val dataPoints = mutableListOf<DataPoint>()
         (1 until linesOfData.lastIndex).forEach {
             val temp = linesOfData[it].toIntOrNull() ?: 0

@@ -66,7 +66,7 @@ class ForecastActivity : BaseActivity() {
     private val hazardCards = mutableListOf<CardText>()
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
-    private var bitmapForCurrentCondition = UtilityImg.getBlankBitmap()
+    private var bitmap = UtilityImg.getBlankBitmap()
     private var bitmaps = listOf<Bitmap>()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -104,12 +104,12 @@ class ForecastActivity : BaseActivity() {
     private fun downloadCc() {
         objectCurrentConditions = ObjectCurrentConditions(this, latLon)
         objectCurrentConditions.timeCheck(this)
-        bitmapForCurrentCondition = UtilityForecastIcon.getIcon(this, objectCurrentConditions.iconUrl)
+        bitmap = UtilityForecastIcon.getIcon(this, objectCurrentConditions.iconUrl)
     }
 
     private fun updateCc() {
         currentConditionsTime = objectCurrentConditions.status
-        objectCardCurrentConditions.updateContent(bitmapForCurrentCondition, objectCurrentConditions, true, currentConditionsTime, radarTime)
+        objectCardCurrentConditions.updateContent(bitmap, objectCurrentConditions, true, currentConditionsTime, radarTime)
     }
 
     private fun downloadHazards() {
@@ -139,10 +139,10 @@ class ForecastActivity : BaseActivity() {
             boxForecast.addWidget(objectCard7Day.get())
         }
         // sunrise card
-        val objectCardText = CardText(this)
-        objectCardText.center()
-        objectCardText.text = (UtilityTimeSunMoon.getSunriseSunset(this, Location.currentLocationStr, false) + GlobalVariables.newline + UtilityTime.gmtTime())
-        boxForecast.addWidget(objectCardText.get())
+        val sunriseCard = CardText(this)
+        sunriseCard.center()
+        sunriseCard.text = UtilityTimeSunMoon.getSunriseSunset(this, Location.currentLocationStr, false) + GlobalVariables.newline + UtilityTime.gmtTime()
+        boxForecast.addWidget(sunriseCard.get())
     }
 
     private fun setupHazardCards() {
