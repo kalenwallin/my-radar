@@ -217,7 +217,7 @@ class LocationFragment : Fragment() {
             dialog.dismiss()
         }
         // The main LL that holds all content
-        linearLayout = view.findViewById(R.id.ll)
+        linearLayout = view.findViewById(R.id.linearLayout)
         // The button the user will tape so change location
         locationLabel = CardText(activityReference, linearLayout, Location.name, TextSize.MEDIUM)
         val locationLabelPadding = if (UtilityUI.isTablet()) 10 else 20
