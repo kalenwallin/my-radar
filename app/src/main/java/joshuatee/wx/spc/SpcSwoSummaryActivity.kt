@@ -38,7 +38,6 @@ import joshuatee.wx.util.UtilityShortcut
 class SpcSwoSummaryActivity : BaseActivity() {
 
     private val bitmaps = MutableList(8) { UtilityImg.getBlankBitmap() }
-    private var imagesPerRow = 2
     private lateinit var box: VBox
     private lateinit var objectImageSummary: ObjectImageSummary
 
@@ -52,9 +51,6 @@ class SpcSwoSummaryActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.spc_swo_summary, false)
         box = VBox.fromResource(this)
-        if (UtilityUI.isLandScape(this)) {
-            imagesPerRow = 3
-        }
         toolbar.subtitle = "SPC"
         title = "Convective Outlooks"
         objectImageSummary = ObjectImageSummary(this, box, bitmaps)

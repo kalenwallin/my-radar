@@ -41,7 +41,6 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     //
     private var bitmaps = mutableListOf<Bitmap>()
     private var urls = listOf<String>()
-    private var imagesPerRow = 2
     private lateinit var box: VBox
     private lateinit var objectImageSummary: ObjectImageSummary
 
@@ -54,11 +53,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.shared_multigraphics, false)
         box = VBox.fromResource(this)
-        if (UtilityUI.isLandScape(this)) {
-            imagesPerRow = 3
-        }
-        toolbar.subtitle = "SPC"
-        title = "Thunderstorm Outlooks"
+        setTitle("Thunderstorm Outlooks", "SPC")
         getContent()
     }
 
@@ -72,7 +67,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     }
 
     private fun getImages() {
-        bitmaps = MutableList(urls.size){ UtilityImg.getBlankBitmap() }
+        bitmaps = MutableList(urls.size) { UtilityImg.getBlankBitmap() }
         box.removeChildrenAndLayout()
         objectImageSummary = ObjectImageSummary(this, box, bitmaps)
         urls.indices.forEach {
