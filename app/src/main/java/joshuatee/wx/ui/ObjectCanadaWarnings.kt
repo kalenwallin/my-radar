@@ -23,7 +23,6 @@ package joshuatee.wx.ui
 
 import android.app.Activity
 import androidx.appcompat.widget.Toolbar
-import android.widget.LinearLayout
 import java.util.Locale
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.util.Utility
@@ -33,7 +32,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.ObjectIntent
 
-class ObjectCanadaWarnings(private val activity: Activity, private val linearLayout: VBox, private val toolbar: Toolbar) {
+class ObjectCanadaWarnings(private val activity: Activity, private val box: VBox, private val toolbar: Toolbar) {
 
     private var listLocUrl = mutableListOf<String>()
     private var listLocName = mutableListOf<String>()
@@ -67,8 +66,8 @@ class ObjectCanadaWarnings(private val activity: Activity, private val linearLay
     }
 
     fun showData() {
-        linearLayout.removeChildrenAndLayout()
-        Image(activity, linearLayout.get(), toolbar, bitmap)
+        box.removeChildrenAndLayout()
+        Image(activity, box.get(), toolbar, bitmap)
         var locWarning: String
         var locWatch: String
         var locStatement: String
@@ -92,13 +91,13 @@ class ObjectCanadaWarnings(private val activity: Activity, private val linearLay
                 locStatement = locStatement.replace("<.*?>".toRegex(), "")
             }
             val province = listLocUrl[index].parse("report_e.html.([a-z]{2}).*?")
-            val cardText = CardText(activity, linearLayout)
+            val cardText = CardText(activity, box)
             cardText.text = Utility.fromHtml(province.uppercase(Locale.US) + ": " + locWarning + " " + locWatch + " " + locStatement)
             val url = GlobalVariables.canadaEcSitePrefix + listLocUrl[index]
             val location = listLocName[index]
             cardText.connect { getWarningDetail(url, location) }
         }
-        ObjectCALegal(activity, linearLayout.get(), GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
+        ObjectCALegal(activity, box.get(), GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
     }
 
     val title get() = provinceToLabel[province] + " (" + listLocUrl.size + ")"
