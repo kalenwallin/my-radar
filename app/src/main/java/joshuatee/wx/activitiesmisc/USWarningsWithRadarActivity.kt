@@ -54,8 +54,8 @@ class USWarningsWithRadarActivity : BaseActivity() {
     private var html = ""
     private var usDownloaded = false
     private var usDataStr = ""
-    // TODO refactor var naming
-    private val turlLocal = Array(3) { "" }
+    private var filter = ""
+    private var region = ""
     private var firstRun = true
     private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var objectNavDrawer: ObjectNavDrawer
@@ -74,19 +74,19 @@ class USWarningsWithRadarActivity : BaseActivity() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         val arguments = intent.getStringArrayExtra(URL)!!
-        turlLocal[0] = arguments[0]
-        turlLocal[1] = arguments[1]
+        filter = arguments[0]
+        region = arguments[1]
         objectAlertSummary = ObjectAlertSummary(this, box, scrollView)
         objectNavDrawer = ObjectNavDrawer(this, objectAlertSummary.filterArray.toList())
         objectNavDrawer.setListener2 { _, _, position, _ ->
             objectNavDrawer.setItemChecked(position, false)
             objectNavDrawer.close()
             if (objectAlertSummary.filterArray[position].length != 2) {
-                turlLocal[0] = "^" + objectAlertSummary.filterArray[position]
-                turlLocal[1] = "us"
+                filter = "^" + objectAlertSummary.filterArray[position]
+                region = "us"
             } else {
-                turlLocal[0] = ".*?"
-                turlLocal[1] = objectAlertSummary.filterArray[position].lowercase(Locale.US)
+                filter = ".*?"
+                region = objectAlertSummary.filterArray[position].lowercase(Locale.US)
             }
             getContent()
         }
@@ -113,11 +113,11 @@ class USWarningsWithRadarActivity : BaseActivity() {
     }
 
     private fun downloadText() {
-        if (turlLocal[1] == "us" && usDownloaded) {
+        if (region == "us" && usDownloaded) {
             html = usDataStr
         } else {
-            html = UtilityDownloadNws.getCap(turlLocal[1])
-            if (turlLocal[1] == "us") {
+            html = UtilityDownloadNws.getCap(region)
+            if (region == "us") {
                 usDataStr = html
                 usDownloaded = true
             }
@@ -125,8 +125,8 @@ class USWarningsWithRadarActivity : BaseActivity() {
     }
 
     private fun updateText() {
-        objectAlertSummary.updateContent(html, turlLocal[0], firstRun)
-        title = objectAlertSummary.getTitle(turlLocal[1])
+        objectAlertSummary.updateContent(html, filter, firstRun)
+        title = objectAlertSummary.getTitle(region)
         if (firstRun) {
             objectNavDrawer.updateLists(objectAlertSummary.navList.toList())
             firstRun = false
