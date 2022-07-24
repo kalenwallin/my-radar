@@ -55,7 +55,7 @@ class CardVerticalText(context: Context, numberOfColumns: Int) {
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
-    fun setText(list: List<String>) {
+    fun set(list: List<String>) {
         if (list.size == textViews.size) {
             list.indices.forEach {
                 textViews[it].text = list[it]
