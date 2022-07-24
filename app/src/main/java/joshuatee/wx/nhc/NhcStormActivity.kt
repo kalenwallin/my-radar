@@ -125,9 +125,9 @@ class NhcStormActivity : BaseActivity() {
                 val image = if (numberOfImages % imagesPerRow == 0) {
                     val hbox = HBox(this, boxImage.get())
                     boxRows.add(hbox)
-                    Image(this, hbox.get(), bitmap, imagesPerRow)
+                    Image(this, hbox, bitmap, imagesPerRow)
                 } else {
-                    Image(this, boxRows.last().get(), bitmap, imagesPerRow)
+                    Image(this, boxRows.last(), bitmap, imagesPerRow)
                 }
                 numberOfImages += 1
                 image.connect {

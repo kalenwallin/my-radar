@@ -67,7 +67,7 @@ class ObjectCanadaWarnings(private val activity: Activity, private val box: VBox
 
     fun showData() {
         box.removeChildrenAndLayout()
-        Image(activity, box.get(), toolbar, bitmap)
+        Image(activity, box, toolbar, bitmap)
         var locWarning: String
         var locWatch: String
         var locStatement: String

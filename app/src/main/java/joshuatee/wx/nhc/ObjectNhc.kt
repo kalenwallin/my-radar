@@ -197,9 +197,9 @@ class ObjectNhc(val context: Context, box: VBox) {
             val image = if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(context, boxImages.get())
                 boxRows.add(hbox)
-                Image(context, hbox.get(), bitmap, imagesPerRow)
+                Image(context, hbox, bitmap, imagesPerRow)
             } else {
-                Image(context, boxRows.last().get(), bitmap, imagesPerRow)
+                Image(context, boxRows.last(), bitmap, imagesPerRow)
             }
             numberOfImages += 1
             image.connect { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }

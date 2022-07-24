@@ -69,9 +69,9 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
         image = if (tabletInLandscape) {
             box.makeHorizontal()
-            Image(this, box.get(), UtilityImg.getBlankBitmap(), 2)
+            Image(this, box, UtilityImg.getBlankBitmap(), 2)
         } else {
-            Image(this, box.get())
+            Image(this, box)
         }
         cardText = CardText(this, box, toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!

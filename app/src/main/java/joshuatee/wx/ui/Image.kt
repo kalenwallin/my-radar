@@ -46,35 +46,45 @@ open class Image {
         card.addView(img)
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, bitmap: Bitmap, numberAcross: Int = 1) {
+    constructor(context: Context, linearLayout: VBox, bitmap: Bitmap, numberAcross: Int = 1) {
         this.context = context
         card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
         card.addView(img)
-        linearLayout.addView(get())
+        linearLayout.addWidget(get())
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, bitmap: Bitmap) {
+    constructor(context: Context, linearLayout: HBox, bitmap: Bitmap, numberAcross: Int = 1) {
+        this.context = context
+        card = Card(context)
+        img = TouchImageView2(context)
+        img.layoutParams = layoutParams
+        UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
+        card.addView(img)
+        linearLayout.addWidget(get())
+    }
+
+    constructor(context: Context, linearLayout: VBox, toolbar: Toolbar, bitmap: Bitmap) {
         this.context = context
         card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         card.addView(img)
-        linearLayout.addView(get())
+        linearLayout.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar, bitmap: Bitmap) {
+    constructor(context: Context, linearLayout: VBox, toolbar: Toolbar, toolbarBottom: Toolbar, bitmap: Bitmap) {
         this.context = context
         card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         card.addView(img)
-        linearLayout.addView(get())
+        linearLayout.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
@@ -84,11 +94,18 @@ open class Image {
         card = Card(context)
     }
 
-    constructor(context: Context, linearLayout: LinearLayout) {
+    constructor(context: Context, linearLayout: VBox) {
         this.context = context
         img = TouchImageView2(context)
         card = Card(context)
-        linearLayout.addView(get())
+        linearLayout.addWidget(get())
+    }
+
+    constructor(context: Context, linearLayout: HBox) {
+        this.context = context
+        img = TouchImageView2(context)
+        card = Card(context)
+        linearLayout.addWidget(get())
     }
 
     open fun set(bitmap: Bitmap, numberAcross: Int = 1) {

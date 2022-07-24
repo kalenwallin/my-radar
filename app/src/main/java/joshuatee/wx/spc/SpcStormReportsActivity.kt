@@ -98,7 +98,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         boxImages = VBox(this, box.get())
         boxText = VBox(this, box.get())
-        image = Image(this, boxImages.get(), UtilityImg.getBlankBitmap())
+        image = Image(this, boxImages, UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         val arguments = intent.getStringArrayExtra(NO)!!

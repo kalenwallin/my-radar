@@ -117,9 +117,9 @@ class SevereDashboardActivity : BaseActivity() {
             val card = if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(this, boxImages.get())
                 boxRows.add(hbox)
-                Image(this, hbox.get(), bitmaps[it], imagesPerRow)
+                Image(this, hbox, bitmaps[it], imagesPerRow)
             } else {
-                Image(this, boxRows.last().get(), bitmaps[it], imagesPerRow)
+                Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
             }
             if (it == 0) {
                 card.connect { ObjectIntent.showUsAlerts(this) }
@@ -180,9 +180,9 @@ class SevereDashboardActivity : BaseActivity() {
             val card = if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(this, boxImages.get())
                 boxRows.add(hbox)
-                Image(this, hbox.get(), sn.bitmaps[j], imagesPerRow)
+                Image(this, hbox, sn.bitmaps[j], imagesPerRow)
             } else {
-                Image(this, boxRows.last().get(), sn.bitmaps[j], imagesPerRow)
+                Image(this, boxRows.last(), sn.bitmaps[j], imagesPerRow)
             }
             if (j < sn.numbers.size) {
                 val number = sn.numbers[j]

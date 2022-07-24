@@ -72,9 +72,9 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         (0..4).forEach { index ->
             if (index % imagesPerRow == 0) {
                 boxRows.add(HBox(this, box.get()))
-                images.add(Image(this, boxRows.last().get()))
+                images.add(Image(this, boxRows.last()))
             } else {
-                images.add(Image(this, boxRows.last().get()))
+                images.add(Image(this, boxRows.last()))
             }
             images[index].visibility = View.GONE
         }
