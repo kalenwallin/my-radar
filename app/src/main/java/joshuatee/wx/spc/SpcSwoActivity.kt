@@ -68,17 +68,15 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             imagesPerRow = 4
         }
         toolbarBottom.setOnMenuItemClickListener(this)
-        var numberOfImages = 0
         val boxRows = mutableListOf<HBox>()
         (0..4).forEach { index ->
-            if (numberOfImages % imagesPerRow == 0) {
+            if (index % imagesPerRow == 0) {
                 boxRows.add(HBox(this, box.get()))
                 images.add(Image(this, boxRows.last().get()))
             } else {
                 images.add(Image(this, boxRows.last().get()))
             }
             images[index].visibility = View.GONE
-            numberOfImages += 1
         }
         cardText = CardText(this, box.get(), toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
