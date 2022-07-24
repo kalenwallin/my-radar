@@ -72,9 +72,8 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val boxRows = mutableListOf<HBox>()
         (0..4).forEach { index ->
             if (numberOfImages % imagesPerRow == 0) {
-                val hbox = HBox(this, box.get())
-                boxRows.add(hbox)
-                images.add(Image(this, hbox.get()))
+                boxRows.add(HBox(this, box.get()))
+                images.add(Image(this, boxRows.last().get()))
             } else {
                 images.add(Image(this, boxRows.last().get()))
             }
