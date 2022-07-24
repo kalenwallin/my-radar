@@ -33,7 +33,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Card
-import joshuatee.wx.ui.ObjectCardVerticalText
+import joshuatee.wx.ui.CardVerticalText
 import joshuatee.wx.util.UtilityShare
 import com.jjoe64.graphview.series.DataPoint
 import com.jjoe64.graphview.series.LineGraphSeries
@@ -57,7 +57,7 @@ class HourlyActivity : BaseActivity() {
 
     private var htmlShare = listOf<String>()
     private lateinit var card: Card
-    private lateinit var objectCardVerticalText: ObjectCardVerticalText
+    private lateinit var objectCardVerticalText: CardVerticalText
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
     private lateinit var graphCard: CardView
@@ -80,7 +80,7 @@ class HourlyActivity : BaseActivity() {
         locationNumber = (intent.getStringExtra(LOC_NUM)!!.toIntOrNull() ?: 0) - 1
         card = Card(this, R.color.black, R.id.graphCard)
         graphCard.visibility = View.GONE
-        objectCardVerticalText = ObjectCardVerticalText(this, 5, box.get(), toolbar)
+        objectCardVerticalText = CardVerticalText(this, 5, box.get(), toolbar)
         objectCardVerticalText.connect { scrollView.scrollTo(0, 0) }
         title = "Hourly Forecast"
         toolbar.subtitle = Location.getName(locationNumber)

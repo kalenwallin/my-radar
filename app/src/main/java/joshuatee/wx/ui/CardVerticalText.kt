@@ -28,7 +28,7 @@ import android.widget.LinearLayout
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.objects.TextSize
 
-class ObjectCardVerticalText(context: Context, numberOfColumns: Int) {
+class CardVerticalText(context: Context, numberOfColumns: Int) {
 
     private val card = Card(context)
     private val textViews = mutableListOf<Text>()
