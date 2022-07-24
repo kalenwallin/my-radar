@@ -237,13 +237,6 @@ class CardText(context: Context) {
 
     companion object {
 
-//        fun textViewSetup(textView: TextView) {
-//            textView.setPadding(UIPreferences.padding)
-//            textView.gravity = Gravity.START
-//            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
-//            textView.setTextColor(UIPreferences.backgroundColor)
-//        }
-
         fun textViewSetup(cardText: CardText) {
             cardText.tv.setPadding(cardText.padding)
             cardText.tv.gravity = Gravity.START
