@@ -43,12 +43,12 @@ class DisplayDataNoSpinner(context: Context, activity: Activity, numPanes: Int, 
             index -> img[index] = TouchImage(activity, resourceId[index])
         }
         if (numPanes > 1) {
-            img[0].setListener2 { img[1].setZoom(img[0]) }
-            img[1].setListener2 { img[0].setZoom(img[1]) }
+            img[0].connect2 { img[1].setZoom(img[0]) }
+            img[1].connect2 { img[0].setZoom(img[1]) }
         }
         (0 until numPanes).forEach {
             if (om.prefModel != "") { // Don't use in SPC Meso
-                img[it].setListener(object : OnSwipeTouchListener(context) {
+                img[it].connect(object : OnSwipeTouchListener(context) {
                     override fun onSwipeLeft() {
                         if (img[0].currentZoom < 1.01f) om.rightClick()
                     }

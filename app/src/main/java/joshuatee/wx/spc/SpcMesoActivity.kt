@@ -175,7 +175,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             menuCounty.title = on + menuCountyStr
         }
         if (numPanes == 1) {
-            displayData.img[0].setListener(object : OnSwipeTouchListener(this) {
+            displayData.img[0].connect(object : OnSwipeTouchListener(this) {
                 override fun onSwipeLeft() { if (displayData.img[curImg].currentZoom < 1.01f) {
                     val index = UtilitySpcMeso.moveForward(getFavList())
                     showProductInFavList(index)

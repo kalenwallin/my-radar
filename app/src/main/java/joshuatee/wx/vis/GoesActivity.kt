@@ -81,7 +81,7 @@ class GoesActivity : VideoRecordActivity() {
         image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
         toolbar.setOnClickListener { objectNavDrawer.open() }
         image.setMaxZoom(8.0f)
-        image.setListener(objectNavDrawer) { getContent(sector) }
+        image.connect(objectNavDrawer) { getContent(sector) }
         readPrefs()
         getContent(sector)
     }
