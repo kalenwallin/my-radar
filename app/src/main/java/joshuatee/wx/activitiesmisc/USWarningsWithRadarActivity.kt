@@ -101,15 +101,8 @@ class USWarningsWithRadarActivity : BaseActivity() {
 
     private fun getContent() {
         FutureVoid(this, ::downloadText, ::updateText)
-        FutureVoid(this, ::downloadImage, ::updateImage)
-    }
-
-    private fun downloadImage() {
-        bitmap = "https://forecast.weather.gov/wwamap/png/US.png".getImage()
-    }
-
-    private fun updateImage() {
-        objectAlertSummary.updateImage(bitmap)
+        FutureVoid(this, { bitmap = "https://forecast.weather.gov/wwamap/png/US.png".getImage() })
+            { objectAlertSummary.updateImage(bitmap) }
     }
 
     private fun downloadText() {
