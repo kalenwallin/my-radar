@@ -84,6 +84,11 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         arguments = intent.getStringArrayExtra(NUMBER)!!
         day = arguments[0]
         title = "Day $day Convective Outlook"
+        setupShareMenu()
+        getContent()
+    }
+
+    private fun setupShareMenu() {
         val menu = toolbarBottom.menu
         val miTornado = menu.findItem(R.id.action_share_tornado)
         val miHail = menu.findItem(R.id.action_share_hail)
@@ -119,7 +124,6 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 it.isVisible = true
             }
         }
-        getContent()
     }
 
     override fun onRestart() {
