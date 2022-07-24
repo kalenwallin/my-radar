@@ -42,8 +42,7 @@ class ObjectImageSummary(context: Context, val box: VBox, val bitmaps: List<Bitm
             if (index % imagesPerRow == 0) {
                 boxRows.add(HBox(context, box.get()))
             }
-            val image = Image(context, boxRows.last(), bitmap, imagesPerRow)
-            images.add(image)
+            images.add(Image(context, boxRows.last(), bitmap, imagesPerRow))
         }
     }
 
