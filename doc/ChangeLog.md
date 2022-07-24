@@ -36,7 +36,6 @@
 // [REF] XML based LinearLayout should be used to initialize ObjectLinearLayout
 // [REF] scan for android.widget.TextView, have ObjectTextView accept layout id
 // [REF] connect instead of click, etc
-// [REF] rename vars w/ linearLayout
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 ```
 [[_TOC_]]
