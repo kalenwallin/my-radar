@@ -86,7 +86,7 @@ class LocationFragment : Fragment() {
     // total # of wxogl
     private var oglrCount = 0
     private var needForecastData = false
-    private var linearLayoutForecast: LinearLayout? = null
+    private var boxForecast: VBox? = null
     // hazards
     private var linearLayoutHazards: LinearLayout? = null
     private val hazardsCards = mutableListOf<CardText>()
@@ -131,7 +131,7 @@ class LocationFragment : Fragment() {
                 linearLayout.addView(linearLayoutHazards)
             } else if (token == "TXT-7DAY" || token == "TXT-7DAY2") {
                 if (!sevenDayAdded) {
-                    linearLayout.addView(linearLayoutForecast)
+                    linearLayout.addView(boxForecast?.get())
                     sevenDayAdded = true
                 }
             } else if (token == "OGL-RADAR") {
@@ -232,8 +232,7 @@ class LocationFragment : Fragment() {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 1)
         }
         if (homescreenFavLocal.contains("TXT-7DAY")) {
-            linearLayoutForecast = LinearLayout(activityReference)
-            linearLayoutForecast?.orientation = LinearLayout.VERTICAL
+            boxForecast = VBox(activityReference)
         }
         addDynamicCards()
         getContent()
@@ -663,7 +662,7 @@ class LocationFragment : Fragment() {
     private fun getForecastData() {
         FutureVoid(MyApplication.appContext, ::getCc, ::updateCc)
         if (locationChangedSevenDay) {
-            linearLayoutForecast?.removeAllViewsInLayout()
+            boxForecast?.removeChildren()
             locationChangedSevenDay = false
         }
         FutureVoid(MyApplication.appContext, ::get7day, ::update7day)
@@ -728,13 +727,13 @@ class LocationFragment : Fragment() {
     private fun update7day() {
         if (isAdded) {
             if (homescreenFavLocal.contains("TXT-7DAY")) {
-                linearLayoutForecast?.removeAllViewsInLayout()
+                boxForecast?.removeChildren()
                 sevenDayCards.clear()
                 val day7Arr = objectSevenDay.forecastList
                 bitmaps.forEachIndexed { index, bitmap ->
                     val objectCard7Day = ObjectCard7Day(activityReference, bitmap, Location.isUS, index, day7Arr)
                     objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
-                    linearLayoutForecast?.addView(objectCard7Day.get())
+                    boxForecast?.addWidget(objectCard7Day.get())
                     sevenDayCards.add(objectCard7Day)
                 }
                 // sunrise card
@@ -746,13 +745,13 @@ class LocationFragment : Fragment() {
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
                 }
-                linearLayoutForecast?.addView(cardSunrise.get())
+                boxForecast?.addWidget(cardSunrise.get())
             }
             //
             // Canada legal card
             //
             if (!Location.isUS && homescreenFavLocal.contains("TXT-7DAY2")) {
-                ObjectCALegal(activityReference, linearLayoutForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
+                ObjectCALegal(activityReference, boxForecast!!.get(), UtilityCanada.getLocationUrl(Location.x, Location.y))
             }
         }
     }
