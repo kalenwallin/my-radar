@@ -50,9 +50,8 @@ class SpcSwoSummaryActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.spc_swo_summary, false)
+        setTitle("Convective Outlooks", "SPC")
         box = VBox.fromResource(this)
-        toolbar.subtitle = "SPC"
-        title = "Convective Outlooks"
         objectImageSummary = ObjectImageSummary(this, box, bitmaps)
         getContent()
     }
