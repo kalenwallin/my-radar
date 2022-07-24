@@ -79,12 +79,11 @@ class NhcStormActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc_storm, false)
+        stormData = intent.getSerializableExtra(URL) as ObjectNhcStormDetails
+        setTitle(stormData.name + " " + stormData.classification, stormData.forTopHeader())
         box = VBox.fromResource(this)
         boxImage = VBox(this, box.get())
         boxText = VBox(this, box.get())
-        stormData = intent.getSerializableExtra(URL) as ObjectNhcStormDetails
-        title = stormData.name + " " + stormData.classification
-        toolbar.subtitle = stormData.forTopHeader()
         product = "MIATCP${stormData.binNumber}"
         textProductUrl = stormData.advisoryNumber
         if (textProductUrl.startsWith("HFO")) {
@@ -120,15 +119,14 @@ class NhcStormActivity : BaseActivity() {
     fun showImages() {
         boxImage.removeChildrenAndLayout()
         numberOfImages = 0
+        // FIXME TODO use filter() and then remove numberOfImages
         bitmaps.forEachIndexed { index, bitmap ->
             if (bitmap.width > 100) {
-                val image = if (numberOfImages % imagesPerRow == 0) {
-                    val hbox = HBox(this, boxImage.get())
-                    boxRows.add(hbox)
-                    Image(this, hbox, bitmap, imagesPerRow)
-                } else {
+                if (numberOfImages % imagesPerRow == 0) {
+                    boxRows.add(HBox(this, boxImage.get()))
                     Image(this, boxRows.last(), bitmap, imagesPerRow)
                 }
+                val image = Image(this, boxRows.last(), bitmap, imagesPerRow)
                 numberOfImages += 1
                 image.connect {
                     var url = stormData.baseUrl

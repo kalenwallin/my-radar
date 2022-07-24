@@ -57,6 +57,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_playlist, R.menu.settings_playlist, true)
+        setTitle("PlayList", "Tap item to play, view, delete or move.")
         toolbarBottom.setOnMenuItemClickListener(this)
         ObjectFab(this, R.id.fab) { playAll() }
         fabPause = ObjectFab(this, R.id.fab3) { playItemFab() }
@@ -100,7 +101,6 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 ObjectPopupMessage(rootView, "$product already in playlist")
             }
         }
-        toolbar.subtitle = "Tap item to play, view, delete or move."
         ridFav = Utility.readPref(this, prefToken, "")
         updateList()
         val recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
@@ -112,8 +112,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureVoid(
-                this,
+        FutureVoid(this,
                 { UtilityPlayList.downloadAll(this) })
                 { updateListNoInit(); adapter.notifyDataSetChanged() }
     }
