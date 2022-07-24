@@ -132,7 +132,7 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun update7Day() {
-        boxForecast.removeChildren()
+        boxForecast.removeChildrenAndLayout()
         bitmaps.forEachIndexed { index, bitmap ->
             val objectCard7Day = ObjectCard7Day(this, bitmap, true, index, objectSevenDay.forecastList)
             objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
