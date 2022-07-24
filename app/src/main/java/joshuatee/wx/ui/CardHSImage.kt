@@ -25,7 +25,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import joshuatee.wx.util.UtilityImg
 
-class ObjectCardHSImage(context: Context, val product: String) : Image(context) {
+class CardHSImage(context: Context, val product: String) : Image(context) {
 
     init {
         img = TouchImageView2(context)
