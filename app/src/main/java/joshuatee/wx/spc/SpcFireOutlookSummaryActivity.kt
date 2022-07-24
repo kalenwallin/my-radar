@@ -40,7 +40,6 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
     //
 
     private val bitmaps = MutableList(UtilitySpcFireOutlook.urls.size) { UtilityImg.getBlankBitmap() }
-    private var imagesPerRow = 2
     private lateinit var box: VBox
     private lateinit var objectImageSummary: ObjectImageSummary
 
@@ -52,12 +51,8 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.shared_multigraphics, false)
+        setTitle("Fire Weather Outlooks", "SPC")
         box = VBox.fromResource(this)
-        if (UtilityUI.isLandScape(this)) {
-            imagesPerRow = 3
-        }
-        toolbar.subtitle = "SPC"
-        title = "Fire Weather Outlooks"
         objectImageSummary = ObjectImageSummary(this, box, bitmaps)
         getContent()
     }
