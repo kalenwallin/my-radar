@@ -112,12 +112,10 @@ class SevereDashboardActivity : BaseActivity() {
         boxImages.removeChildrenAndLayout()
         boxRows.clear()
         listOf(0, 1).forEach {
-            val card = if (it % imagesPerRow == 0) {
+            if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImages.get()))
-                Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
-            } else {
-                Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
             }
+            val card = Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
             if (it == 0) {
                 card.connect { ObjectIntent.showUsAlerts(this) }
             } else {
