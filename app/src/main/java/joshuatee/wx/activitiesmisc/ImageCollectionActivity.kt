@@ -74,7 +74,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.imagecollection, iconsEvenlySpaced = true, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(TYPE)!!
         imageCollection = ObjectImagesCollection.map[arguments[0]]!!
-        title = imageCollection.title
+        setTitle(imageCollection.title)
         objectNavDrawer = ObjectNavDrawer(this, imageCollection.labels, imageCollection.urls, ::getContent)
         image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, imageCollection.prefTokenIdx)
         image.connect(objectNavDrawer, ::getContent)
