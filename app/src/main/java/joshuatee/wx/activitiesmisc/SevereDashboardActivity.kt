@@ -110,7 +110,7 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun updateWatch() {
-        boxImages.removeAllViews()
+        boxImages.removeChildrenAndLayout()
         boxRows.clear()
         numberOfImages = 0
         listOf(0, 1).forEach {
@@ -139,7 +139,7 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun updateWarnings() {
-        boxWarnings.removeAllViews()
+        boxWarnings.removeChildrenAndLayout()
         listOf(PolygonType.TOR, PolygonType.TST, PolygonType.FFW).forEach {
             val severeWarning = warningsByType[it]!!
             if (severeWarning.getCount() > 0) {

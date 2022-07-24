@@ -175,7 +175,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         out.setLength(0)
         val linesOfData = text.split("<br>").dropLastWhile { it.isEmpty() }
         mapState.clear()
-        boxText.removeAllViews()
+        boxText.removeChildrenAndLayout()
         addListener()
         image.resetZoom()
         val cardText = CardText(this, boxText.get())

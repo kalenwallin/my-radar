@@ -36,7 +36,7 @@ class ObjectImageSummary(context: Context, val box: VBox, val bitmaps: List<Bitm
 
     init {
         val imagesPerRow = 2
-        box.removeAllViews()
+        box.removeChildrenAndLayout()
         var numberOfImages = 0
         val horizontalLinearLayouts = mutableListOf<HBox>()
         bitmaps.forEach { bitmap ->

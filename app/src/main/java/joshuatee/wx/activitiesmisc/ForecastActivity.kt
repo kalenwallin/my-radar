@@ -61,8 +61,8 @@ class ForecastActivity : BaseActivity() {
     private var currentConditionsTime = ""
     private var radarTime = ""
     private lateinit var objectCardCurrentConditions: ObjectCardCurrentConditions
-    private lateinit var linearLayoutForecast: VBox
-    private lateinit var linearLayoutHazards: VBox
+    private lateinit var boxForecast: VBox
+    private lateinit var boxHazards: VBox
     private val hazardCards = mutableListOf<CardText>()
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
@@ -85,8 +85,8 @@ class ForecastActivity : BaseActivity() {
         toolbar.subtitle = latLon.latString + "," + latLon.lonString
         objectCardCurrentConditions = ObjectCardCurrentConditions(this, 2)
         box.addWidget(objectCardCurrentConditions.get())
-        linearLayoutHazards = VBox(this, box.get())
-        linearLayoutForecast = VBox(this, box.get())
+        boxHazards = VBox(this, box.get())
+        boxForecast = VBox(this, box.get())
         getContent()
     }
 
@@ -118,10 +118,10 @@ class ForecastActivity : BaseActivity() {
 
     private fun updateHazards() {
         if (objectHazards.titles.isEmpty()) {
-            linearLayoutHazards.removeAllViews()
-            linearLayoutHazards.visibility = View.GONE
+            boxHazards.removeChildrenAndLayout()
+            boxHazards.visibility = View.GONE
         } else {
-            linearLayoutHazards.visibility = View.VISIBLE
+            boxHazards.visibility = View.VISIBLE
             setupHazardCards()
         }
     }
@@ -132,28 +132,28 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun update7Day() {
-        linearLayoutForecast.removeAllViewsInLayout()
+        boxForecast.removeChildren()
         bitmaps.forEachIndexed { index, bitmap ->
             val objectCard7Day = ObjectCard7Day(this, bitmap, true, index, objectSevenDay.forecastList)
             objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
-            linearLayoutForecast.addWidget(objectCard7Day.get())
+            boxForecast.addWidget(objectCard7Day.get())
         }
         // sunrise card
         val objectCardText = CardText(this)
         objectCardText.center()
         objectCardText.text = (UtilityTimeSunMoon.getSunriseSunset(this, Location.currentLocationStr, false) + GlobalVariables.newline + UtilityTime.gmtTime())
-        linearLayoutForecast.addWidget(objectCardText.get())
+        boxForecast.addWidget(objectCardText.get())
     }
 
     private fun setupHazardCards() {
-        linearLayoutHazards.removeAllViews()
+        boxHazards.removeChildrenAndLayout()
         hazardCards.clear()
         objectHazards.titles.indices.forEach { z ->
             hazardCards.add(CardText(this))
             hazardCards[z].setupHazard()
             hazardCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
             hazardCards[z].connect { ObjectIntent.showHazard(this, arrayOf(objectHazards.urls[z])) }
-            linearLayoutHazards.addWidget(hazardCards[z].get())
+            boxHazards.addWidget(hazardCards[z].get())
         }
     }
 

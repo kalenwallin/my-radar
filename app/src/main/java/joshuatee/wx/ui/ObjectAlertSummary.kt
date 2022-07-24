@@ -55,7 +55,7 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
     }
 
     fun updateContent(data: String, filterOriginal: String, firstRun: Boolean) {
-        box.removeAllViews()
+        box.removeChildrenAndLayout()
         scrollView.smoothScrollTo(0, 0)
         box.addWidget(cardText.get())
         image = Image(context, bitmap)

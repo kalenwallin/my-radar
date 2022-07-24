@@ -118,7 +118,7 @@ class NhcStormActivity : BaseActivity() {
     }
 
     fun showImages() {
-        boxImage.removeAllViews()
+        boxImage.removeChildrenAndLayout()
         numberOfImages = 0
         bitmaps.forEachIndexed { index, bitmap ->
             if (bitmap.width > 100) {
@@ -143,7 +143,7 @@ class NhcStormActivity : BaseActivity() {
     }
 
     fun showText(s: String) {
-        boxText.removeAllViews()
+        boxText.removeChildrenAndLayout()
         cardText = CardText(this, boxText.get(), toolbar, toolbarBottom)
         if (s.contains("<")) {
             cardText.text = Utility.fromHtml(s)

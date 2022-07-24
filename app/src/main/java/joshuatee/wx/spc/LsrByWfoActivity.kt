@@ -173,7 +173,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         scrollView.smoothScrollTo(0, 0)
         ridFavOld = UIPreferences.wfoFav
-        box.removeAllViewsInLayout()
+        box.removeChildren()
         FutureVoid(this, ::downloadFirst, ::getLsrFromWfo)
     }
 

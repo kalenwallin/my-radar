@@ -59,7 +59,9 @@ class VBox(val context: Context) {
         this.gravity = gravity
     }
 
-    fun removeAllViewsInLayout() {
+    // assumes you are doing this in onLayout and thus does not call requestLayout
+    // removeAllViews does call requestLayout
+    fun removeChildren() {
         linearLayout.removeAllViewsInLayout()
     }
 
@@ -77,7 +79,7 @@ class VBox(val context: Context) {
         }
     }
 
-    fun removeAllViews() {
+    fun removeChildrenAndLayout() {
         linearLayout.removeAllViews()
     }
 

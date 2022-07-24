@@ -152,7 +152,7 @@ class ObjectNhc(val context: Context, box: VBox) {
     }
 
     fun showTextData() {
-        boxText.removeAllViewsInLayout()
+        boxText.removeChildren()
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
         notificationCard = CardText(context, cardNotificationHeaderText + muteStr)
         boxText.addWidget(notificationCard!!.get())
