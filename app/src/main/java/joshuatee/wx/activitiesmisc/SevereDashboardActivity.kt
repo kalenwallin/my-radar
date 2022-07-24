@@ -44,6 +44,8 @@ class SevereDashboardActivity : BaseActivity() {
     //
 
     private val bitmaps = mutableListOf<Bitmap>()
+    private val numbers = mutableListOf<String>()
+    private val types = mutableListOf<String>()
     private val boxRows = mutableListOf<HBox>()
     private var imagesPerRow = 2
     private lateinit var box: VBox
@@ -92,6 +94,10 @@ class SevereDashboardActivity : BaseActivity() {
     private fun downloadWatch() {
         bitmaps.add(UtilityDownload.getImageProduct(this, "USWARN"))
         bitmaps.add(UtilitySpc.getStormReportsTodayUrl().getImage())
+        numbers.add("USWARN")
+        numbers.add("STORM_REPORTS")
+        types.add("")
+        types.add("")
         // TODO FIXME refactor
         UtilityDownloadWatch.get(this)
         watchesByType[PolygonType.WATCH]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.value)
@@ -111,22 +117,26 @@ class SevereDashboardActivity : BaseActivity() {
     private fun updateWatch() {
         boxImages.removeChildrenAndLayout()
         boxRows.clear()
-        listOf(0, 1).forEach {
-            if (it % imagesPerRow == 0) {
-                boxRows.add(HBox(this, boxImages.get()))
-            }
-            val card = Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
-            if (it == 0) {
-                card.connect { ObjectIntent.showUsAlerts(this) }
-            } else {
-                card.connect { ObjectIntent.showSpcStormReports(this) }
+//        listOf(0, 1).forEach {
+//            if (it % imagesPerRow == 0) {
+//                boxRows.add(HBox(this, boxImages.get()))
+//            }
+//            val card = Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
+//            if (it == 0) {
+//                card.connect { ObjectIntent.showUsAlerts(this) }
+//            } else {
+//                card.connect { ObjectIntent.showSpcStormReports(this) }
+//            }
+//        }
+        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
+//            showItems(watchesByType[it]!!)
+            bitmaps.addAll(watchesByType[type]!!.bitmaps)
+            numbers.addAll(watchesByType[type]!!.numbers)
+            repeat(watchesByType[type]!!.bitmaps.size) {
+                types.add(watchesByType[type]!!.toString())
             }
         }
-        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
-            showItems(watchesByType[it]!!)
-            bitmaps.addAll(watchesByType[it]!!.bitmaps)
-
-        }
+        showItems()
         toolbar.subtitle = getSubTitle()
     }
 
@@ -167,15 +177,25 @@ class SevereDashboardActivity : BaseActivity() {
         return subTitle
     }
 
-    private fun showItems(sn: SevereNotice) {
-        sn.bitmaps.indices.forEach {
+    private fun showItems() {
+        bitmaps.indices.forEach {
             if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImages.get()))
             }
-            val card = Image(this, boxRows.last(), sn.bitmaps[it], imagesPerRow)
-            if (it < sn.numbers.size) {
-                val number = sn.numbers[it]
-                card.connect { ObjectIntent.showMcd(this, arrayOf(number, "", sn.toString())) }
+            val card = Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
+            if (it < 2) {
+                if (it == 0) {
+                    card.connect { ObjectIntent.showUsAlerts(this) }
+                } else {
+                    card.connect { ObjectIntent.showSpcStormReports(this) }
+                }
+            } else {
+                UtilityLog.d("wx", "MCD " + it.toString() + " " + numbers.size.toString())
+                if (it < numbers.size) {
+                    val number = numbers[it]
+                    val type = types[it]
+                    card.connect { ObjectIntent.showMcd(this, arrayOf(number, "", type)) }
+                }
             }
         }
     }

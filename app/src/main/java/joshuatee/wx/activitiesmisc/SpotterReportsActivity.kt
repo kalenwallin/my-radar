@@ -59,8 +59,7 @@ class SpotterReportsActivity : BaseActivity() {
     }
 
     private fun updateTitles() {
-        title = UtilitySpotter.reports.size.toString() + " Spotter reports"
-        toolbar.subtitle = UtilityTime.gmtTime("HH:mm") + " UTC"
+        setTitle(UtilitySpotter.reports.size.toString() + " Spotter reports", UtilityTime.gmtTime("HH:mm") + " UTC")
     }
 
     private fun itemSelected(position: Int) {
