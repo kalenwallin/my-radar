@@ -71,7 +71,7 @@ class LocationFragment : Fragment() {
     private lateinit var linearLayout: LinearLayout
     private var homescreenFavLocal = ""
     private val sevenDayCards = mutableListOf<ObjectCard7Day>()
-    private val homeScreenTextCards = mutableListOf<ObjectCardHSText>()
+    private val homeScreenTextCards = mutableListOf<CardHSText>()
     private val homeScreenImageCards = mutableListOf<ObjectCardHSImage>()
     private val homeScreenWebCards = mutableListOf<Card>()
     private val homeScreenWebViews = mutableListOf<WebView>()
@@ -155,10 +155,10 @@ class LocationFragment : Fragment() {
                 linearLayout.addView(cardViews.last())
                 index += 1
             } else if (token.contains("TXT-")) {
-                val hsTextTmp = ObjectCardHSText(activityReference, token.replace("TXT-", ""))
+                val hsTextTmp = CardHSText(activityReference, token.replace("TXT-", ""))
                 linearLayout.addView(hsTextTmp.get())
                 homeScreenTextCards.add(hsTextTmp)
-                hsTextTmp.setOnClickListener { hsTextTmp.toggleText() }
+                hsTextTmp.connect { hsTextTmp.toggleText() }
             } else if (token.contains("IMG-")) {
                 val hsImageTmp = ObjectCardHSImage(activityReference, token.replace("IMG-", ""))
                 linearLayout.addView(hsImageTmp.get())
