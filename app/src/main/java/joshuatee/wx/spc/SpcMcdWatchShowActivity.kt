@@ -71,7 +71,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
         } else {
             Image(this, box.get())
         }
-        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box, toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         number = arguments[0]
         when (arguments[2]) {

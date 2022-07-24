@@ -73,7 +73,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         } else {
             Image(this, box.get())
         }
-        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box, toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         textProduct = arguments[0]
         imageUrl = arguments[1]

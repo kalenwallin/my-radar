@@ -152,7 +152,7 @@ class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListe
         if (mcdList.size == 1) {
             val wfoStr = text.parse("ATTN...WFO...(.*?)... ")
             wfos = wfoStr.split("\\.\\.\\.".toRegex()).dropLastWhile { it.isEmpty() }
-            CardText(this, box.get(), toolbar, toolbarBottom, Utility.fromHtml(text))
+            CardText(this, box, toolbar, toolbarBottom, Utility.fromHtml(text))
             title = titleString
             if (!number.contains("at")) {
                 toolbar.subtitle = text.parse("Areas affected...(.*?)<BR>")
@@ -167,7 +167,7 @@ class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListe
             title = titleString
         }
         if (mcdList.isEmpty()) {
-            CardText(this, box.get(), toolbar, toolbarBottom, nothingPresentStr)
+            CardText(this, box, toolbar, toolbarBottom, nothingPresentStr)
         }
     }
 

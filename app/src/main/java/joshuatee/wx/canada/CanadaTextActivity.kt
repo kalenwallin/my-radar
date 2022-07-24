@@ -54,7 +54,7 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
-        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box, toolbar, toolbarBottom)
         ObjectCALegal(this, box.get(), GlobalVariables.canadaEcSitePrefix)
         product = Utility.readPref(this, "CA_TEXT_LASTUSED", product)
         getContent()

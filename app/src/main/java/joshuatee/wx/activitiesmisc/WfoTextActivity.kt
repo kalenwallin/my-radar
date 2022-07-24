@@ -111,7 +111,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         toolbarBottom.setOnMenuItemClickListener(this)
         objectNavDrawer = ObjectNavDrawer(this, UtilityWfoText.labels, UtilityWfoText.codes, ::getContentFixThis)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
-        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box, toolbar, toolbarBottom)
         star = toolbarBottom.menu.findItem(R.id.action_fav)
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         arguments = intent.getStringArrayExtra(URL)!!
@@ -319,7 +319,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         cardText.visibility = View.GONE
         cardList.clear()
         wfoProd.forEach {
-            val textCard = CardText(this, box.get())
+            val textCard = CardText(this, box)
             textCard.setTextAndTranslate(it)
             cardList.add(textCard.get())
         }

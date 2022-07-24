@@ -61,7 +61,7 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
         arguments = intent.getStringArrayExtra(URL)!!
         url = arguments[0]
         title = arguments[1]
-        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box, toolbar, toolbarBottom)
         if (!url.startsWith("http")) {
             if (url.contains("<")) cardText.text = Utility.fromHtml(url) else cardText.text = url
             html = url

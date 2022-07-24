@@ -78,7 +78,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             images[index].visibility = View.GONE
         }
-        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box, toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         day = arguments[0]
         title = "Day $day Convective Outlook"

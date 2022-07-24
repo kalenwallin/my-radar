@@ -56,17 +56,17 @@ class SettingsAboutActivity : BaseActivity() {
         val version = Utility.getVersion(this)
         toolbar.subtitle = "version: $version"
 
-        val faqButton = CardText(this, box.get(), toolbar, toolbarBottom)
+        val faqButton = CardText(this, box, toolbar, toolbarBottom)
         faqButton.setTextColor(UIPreferences.textHighlightColor)
         faqButton.text = "View FAQ (current app issues listed at top)"
         faqButton.connect { ObjectIntent.showWeb(this, faqUrl) }
 
-        val releaseNotesButton = CardText(this, box.get(), toolbar, toolbarBottom)
+        val releaseNotesButton = CardText(this, box, toolbar, toolbarBottom)
         releaseNotesButton.setTextColor(UIPreferences.textHighlightColor)
         releaseNotesButton.text = "View release notes"
         releaseNotesButton.connect { ObjectIntent.showWeb(this, releaseNotesUrl) }
 
-        cardText = CardText(this, box.get(), toolbar, toolbarBottom)
+        cardText = CardText(this, box, toolbar, toolbarBottom)
         val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
         cardDeleteFiles.connect {
             ObjectPopupMessage(box.get(), "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))

@@ -48,23 +48,23 @@ class CardText(context: Context) {
         card.addView(tv)
     }
 
-    constructor(context: Context, linearLayout: LinearLayout) : this(context) {
-        linearLayout.addView(get())
+    constructor(context: Context, linearLayout: VBox) : this(context) {
+        linearLayout.addWidget(get())
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
-        linearLayout.addView(get())
+    constructor(context: Context, linearLayout: VBox, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
+        linearLayout.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
-        linearLayout.addView(get())
+    constructor(context: Context, linearLayout: VBox, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
+        linearLayout.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
         text = textValue
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, toolbar: Toolbar) : this(context) {
-        linearLayout.addView(get())
+    constructor(context: Context, linearLayout: VBox, toolbar: Toolbar) : this(context) {
+        linearLayout.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -73,10 +73,10 @@ class CardText(context: Context) {
         tv.isFocusable = false
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, text: String) : this(context) {
+    constructor(context: Context, linearLayout: VBox, text: String) : this(context) {
         tv.text = text
         tv.isFocusable = false
-        linearLayout.addView(get())
+        linearLayout.addWidget(get())
     }
 
     constructor(context: Context, text: String, textSize: Float) : this(context, text) {

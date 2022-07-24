@@ -47,7 +47,7 @@ class CanadaAlertsActivity : BaseActivity(), Toolbar.OnMenuItemClickListener {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
-        objectCanadaWarnings = ObjectCanadaWarnings(this, box.get(), toolbar)
+        objectCanadaWarnings = ObjectCanadaWarnings(this, box, toolbar)
         objectCanadaWarnings.province = Utility.readPref(this, "CA_ALERTS_PROV", objectCanadaWarnings.province)
         title = "Canada Alerts"
         getContent()

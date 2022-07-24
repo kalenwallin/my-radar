@@ -33,7 +33,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.ObjectIntent
 
-class ObjectCanadaWarnings(private val activity: Activity, private val linearLayout: LinearLayout, private val toolbar: Toolbar) {
+class ObjectCanadaWarnings(private val activity: Activity, private val linearLayout: VBox, private val toolbar: Toolbar) {
 
     private var listLocUrl = mutableListOf<String>()
     private var listLocName = mutableListOf<String>()
@@ -67,8 +67,8 @@ class ObjectCanadaWarnings(private val activity: Activity, private val linearLay
     }
 
     fun showData() {
-        linearLayout.removeAllViews()
-        Image(activity, linearLayout, toolbar, bitmap)
+        linearLayout.removeChildrenAndLayout()
+        Image(activity, linearLayout.get(), toolbar, bitmap)
         var locWarning: String
         var locWatch: String
         var locStatement: String
@@ -98,7 +98,7 @@ class ObjectCanadaWarnings(private val activity: Activity, private val linearLay
             val location = listLocName[index]
             cardText.connect { getWarningDetail(url, location) }
         }
-        ObjectCALegal(activity, linearLayout, GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
+        ObjectCALegal(activity, linearLayout.get(), GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
     }
 
     val title get() = provinceToLabel[province] + " (" + listLocUrl.size + ")"
