@@ -48,11 +48,12 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     companion object { const val URL = "" }
 
-    private lateinit var arguments: Array<String>
+    private var alertUrl = ""
+    private var radarSite = ""
     private var capAlert = CapAlert()
     private lateinit var objectAlertDetail: ObjectAlertDetail
     private lateinit var box: VBox
-    private var radarSite = ""
+    private lateinit var arguments: Array<String>
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,6 +64,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         toolbarBottom.setOnMenuItemClickListener(this)
         objectAlertDetail = ObjectAlertDetail(this, box)
         arguments = intent.getStringArrayExtra(URL)!!
+        alertUrl = arguments[0]
         getContent()
     }
 
@@ -72,7 +74,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureVoid(this, { capAlert = CapAlert.createFromUrl(arguments[0]) }, ::update)
+        FutureVoid(this, { capAlert = CapAlert.createFromUrl(alertUrl) }, ::update)
     }
 
     private fun update() {
@@ -80,7 +82,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (radarSite == "") {
             toolbarBottom.menu.findItem(R.id.action_radar).isVisible = false
         }
-        objectAlertDetail.updateContent(capAlert, arguments[0])
+        objectAlertDetail.updateContent(capAlert, alertUrl)
         setTitle(objectAlertDetail.title, objectAlertDetail.wfoTitle)
         UtilityTts.conditionalPlay(arguments, 1, applicationContext, Utility.fromHtml(capAlert.text), "alert")
     }
