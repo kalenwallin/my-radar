@@ -172,9 +172,8 @@ class SevereDashboardActivity : BaseActivity() {
     private fun showItems(sn: SevereNotice) {
         sn.bitmaps.indices.forEach { j ->
             val card = if (j % imagesPerRow == 0) {
-                val hbox = HBox(this, boxImages.get())
-                boxRows.add(hbox)
-                Image(this, hbox, sn.bitmaps[j], imagesPerRow)
+                boxRows.add(HBox(this, boxImages.get()))
+                Image(this, boxRows.last(), sn.bitmaps[j], imagesPerRow)
             } else {
                 Image(this, boxRows.last(), sn.bitmaps[j], imagesPerRow)
             }
