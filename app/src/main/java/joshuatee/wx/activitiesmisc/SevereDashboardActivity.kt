@@ -190,7 +190,6 @@ class SevereDashboardActivity : BaseActivity() {
                     card.connect { ObjectIntent.showSpcStormReports(this) }
                 }
             } else {
-                UtilityLog.d("wx", "MCD " + it.toString() + " " + numbers.size.toString())
                 if (it < numbers.size) {
                     val number = numbers[it]
                     val type = types[it]
