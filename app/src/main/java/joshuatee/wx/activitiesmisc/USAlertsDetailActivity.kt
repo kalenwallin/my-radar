@@ -58,13 +58,13 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_usalertsdetail, R.menu.usalerts_detail)
+        arguments = intent.getStringArrayExtra(URL)!!
+        alertUrl = arguments[0]
         box = VBox.fromResource(this)
         Card(this, R.id.cardView)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         toolbarBottom.setOnMenuItemClickListener(this)
         objectAlertDetail = ObjectAlertDetail(this, box)
-        arguments = intent.getStringArrayExtra(URL)!!
-        alertUrl = arguments[0]
         getContent()
     }
 
