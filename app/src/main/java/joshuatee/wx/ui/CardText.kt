@@ -48,23 +48,23 @@ class CardText(context: Context) {
         card.addView(tv)
     }
 
-    constructor(context: Context, linearLayout: VBox) : this(context) {
-        linearLayout.addWidget(get())
+    constructor(context: Context, box: VBox) : this(context) {
+        box.addWidget(get())
     }
 
-    constructor(context: Context, linearLayout: VBox, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
-        linearLayout.addWidget(get())
+    constructor(context: Context, box: VBox, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
+        box.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
-    constructor(context: Context, linearLayout: VBox, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
-        linearLayout.addWidget(get())
+    constructor(context: Context, box: VBox, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
+        box.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
         text = textValue
     }
 
-    constructor(context: Context, linearLayout: VBox, toolbar: Toolbar) : this(context) {
-        linearLayout.addWidget(get())
+    constructor(context: Context, box: VBox, toolbar: Toolbar) : this(context) {
+        box.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -73,10 +73,10 @@ class CardText(context: Context) {
         tv.isFocusable = false
     }
 
-    constructor(context: Context, linearLayout: VBox, text: String) : this(context) {
+    constructor(context: Context, box: VBox, text: String) : this(context) {
         tv.text = text
         tv.isFocusable = false
-        linearLayout.addWidget(get())
+        box.addWidget(get())
     }
 
     constructor(context: Context, text: String, textSize: Float) : this(context, text) {
@@ -92,7 +92,7 @@ class CardText(context: Context) {
         tv.isFocusable = false
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: Float) : this(
+    constructor(context: Context, box: LinearLayout, text: String, textSize: Float) : this(
             context,
             text,
             textSize
@@ -100,19 +100,19 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        linearLayout.addView(get())
+        box.addView(get())
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: TextSize) : this(
+    constructor(context: Context, box: LinearLayout, text: String, textSize: TextSize) : this(
             context,
             text
     ) {
         refreshTextSize(textSize)
         tv.isFocusable = false
-        linearLayout.addView(get())
+        box.addView(get())
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: Float, padding: Int) : this(
+    constructor(context: Context, box: LinearLayout, text: String, textSize: Float, padding: Int) : this(
             context,
             text,
             textSize
@@ -122,7 +122,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        linearLayout.addView(get())
+        box.addView(get())
     }
 
     constructor(context: Context, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
@@ -147,7 +147,7 @@ class CardText(context: Context) {
         connect { ObjectIntent(context, clazz) }
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: Float, clazz: Class<*>) : this(
+    constructor(context: Context, box: LinearLayout, text: String, textSize: Float, clazz: Class<*>) : this(
             context,
             text,
             textSize,
@@ -156,11 +156,11 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        linearLayout.addView(get())
+        box.addView(get())
         connect { ObjectIntent(context, clazz) }
     }
 
-    constructor(context: Context, linearLayout: LinearLayout, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
+    constructor(context: Context, box: LinearLayout, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
             context,
             text,
             textSize,
@@ -171,7 +171,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        linearLayout.addView(get())
+        box.addView(get())
         connect { ObjectIntent(context, clazz) }
     }
 
@@ -244,11 +244,11 @@ class CardText(context: Context) {
 //            textView.setTextColor(UIPreferences.backgroundColor)
 //        }
 
-        fun textViewSetup(objectCardText: CardText) {
-            objectCardText.tv.setPadding(objectCardText.padding)
-            objectCardText.tv.gravity = Gravity.START
-            objectCardText.tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
-            objectCardText.tv.setTextColor(UIPreferences.backgroundColor)
+        fun textViewSetup(cardText: CardText) {
+            cardText.tv.setPadding(cardText.padding)
+            cardText.tv.gravity = Gravity.START
+            cardText.tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+            cardText.tv.setTextColor(UIPreferences.backgroundColor)
         }
     }
 }
