@@ -130,11 +130,9 @@ class SevereDashboardActivity : BaseActivity() {
         }
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
             showItems(watchesByType[it]!!)
-        }
-        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
             bitmaps.addAll(watchesByType[it]!!.bitmaps)
+
         }
-        bitmaps.addAll(bitmaps)
         toolbar.subtitle = getSubTitle()
     }
 
