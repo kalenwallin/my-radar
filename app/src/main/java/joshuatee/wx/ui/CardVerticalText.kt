@@ -50,8 +50,8 @@ class CardVerticalText(context: Context, numberOfColumns: Int) {
         }
     }
 
-    constructor(context: Context, numberOfColumns: Int, linearLayout: LinearLayout, toolbar: Toolbar) : this(context, numberOfColumns) {
-        linearLayout.addView(get())
+    constructor(context: Context, numberOfColumns: Int, box: VBox, toolbar: Toolbar) : this(context, numberOfColumns) {
+        box.addWidget(get())
         connect { UtilityToolbar.showHide(toolbar) }
     }
 

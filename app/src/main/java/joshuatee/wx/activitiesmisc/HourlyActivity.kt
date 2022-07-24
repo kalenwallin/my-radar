@@ -80,7 +80,7 @@ class HourlyActivity : BaseActivity() {
         locationNumber = (intent.getStringExtra(LOC_NUM)!!.toIntOrNull() ?: 0) - 1
         card = Card(this, R.color.black, R.id.graphCard)
         graphCard.visibility = View.GONE
-        cardVerticalText = CardVerticalText(this, 5, box.get(), toolbar)
+        cardVerticalText = CardVerticalText(this, 5, box, toolbar)
         cardVerticalText.connect { scrollView.scrollTo(0, 0) }
         title = "Hourly Forecast"
         toolbar.subtitle = Location.getName(locationNumber)
