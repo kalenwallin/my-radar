@@ -39,6 +39,13 @@ import joshuatee.wx.util.UtilityShare
 
 class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
+    //
+    // Displayed detailed information on severe weather alert
+    //
+    // Arguments:
+    // 1: url
+    //
+
     companion object { const val URL = "" }
 
     private lateinit var arguments: Array<String>
@@ -74,8 +81,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
             toolbarBottom.menu.findItem(R.id.action_radar).isVisible = false
         }
         objectAlertDetail.updateContent(capAlert, arguments[0])
-        toolbar.subtitle = objectAlertDetail.wfoTitle
-        title = objectAlertDetail.title
+        setTitle(objectAlertDetail.title, objectAlertDetail.wfoTitle)
         UtilityTts.conditionalPlay(arguments, 1, applicationContext, Utility.fromHtml(capAlert.text), "alert")
     }
 
