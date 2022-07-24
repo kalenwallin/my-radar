@@ -44,7 +44,6 @@ class SevereDashboardActivity : BaseActivity() {
     //
 
     private val bitmaps = mutableListOf<Bitmap>()
-    private var numberOfImages = 0
     private val boxRows = mutableListOf<HBox>()
     private var imagesPerRow = 2
     private lateinit var box: VBox
@@ -112,10 +111,8 @@ class SevereDashboardActivity : BaseActivity() {
     private fun updateWatch() {
         boxImages.removeChildrenAndLayout()
         boxRows.clear()
-        numberOfImages = 0
         listOf(0, 1).forEach {
-            val card = if (numberOfImages % imagesPerRow == 0) {
-                //val hbox = HBox(this, boxImages.get())
+            val card = if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImages.get()))
                 Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
             } else {
@@ -126,7 +123,6 @@ class SevereDashboardActivity : BaseActivity() {
             } else {
                 card.connect { ObjectIntent.showSpcStormReports(this) }
             }
-            numberOfImages += 1
         }
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
             showItems(watchesByType[it]!!)
@@ -175,7 +171,7 @@ class SevereDashboardActivity : BaseActivity() {
 
     private fun showItems(sn: SevereNotice) {
         sn.bitmaps.indices.forEach { j ->
-            val card = if (numberOfImages % imagesPerRow == 0) {
+            val card = if (j % imagesPerRow == 0) {
                 val hbox = HBox(this, boxImages.get())
                 boxRows.add(hbox)
                 Image(this, hbox, sn.bitmaps[j], imagesPerRow)
@@ -186,7 +182,6 @@ class SevereDashboardActivity : BaseActivity() {
                 val number = sn.numbers[j]
                 card.connect { ObjectIntent.showMcd(this, arrayOf(number, "", sn.toString())) }
             }
-            numberOfImages += 1
         }
     }
 
