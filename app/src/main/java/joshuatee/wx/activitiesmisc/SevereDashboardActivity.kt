@@ -168,15 +168,13 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun showItems(sn: SevereNotice) {
-        sn.bitmaps.indices.forEach { j ->
-            val card = if (j % imagesPerRow == 0) {
+        sn.bitmaps.indices.forEach {
+            if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImages.get()))
-                Image(this, boxRows.last(), sn.bitmaps[j], imagesPerRow)
-            } else {
-                Image(this, boxRows.last(), sn.bitmaps[j], imagesPerRow)
             }
-            if (j < sn.numbers.size) {
-                val number = sn.numbers[j]
+            val card = Image(this, boxRows.last(), sn.bitmaps[it], imagesPerRow)
+            if (it < sn.numbers.size) {
+                val number = sn.numbers[it]
                 card.connect { ObjectIntent.showMcd(this, arrayOf(number, "", sn.toString())) }
             }
         }
