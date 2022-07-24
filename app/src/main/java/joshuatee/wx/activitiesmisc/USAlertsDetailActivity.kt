@@ -93,16 +93,9 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         when (item.itemId) {
             R.id.action_share -> UtilityShare.text(this, capAlert.title + " " + capAlert.area, capAlert.text)
-            R.id.action_radar -> radarInterface()
+            R.id.action_radar -> ObjectIntent.showRadarBySite(this, radarSite)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-    // TODO move to util
-    private fun radarInterface() {
-        val radarLabel = Utility.getRadarSiteName(radarSite)
-        val state = radarLabel.split(",").safeGet(0)
-        ObjectIntent.showRadar(this, arrayOf(radarSite, state, "N0Q", ""))
     }
 }
