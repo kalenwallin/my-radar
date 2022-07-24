@@ -49,7 +49,6 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     companion object { const val URL = "" }
 
     private var alertUrl = ""
-    private var radarSite = ""
     private var capAlert = CapAlert()
     private lateinit var objectAlertDetail: ObjectAlertDetail
     private lateinit var box: VBox
@@ -78,8 +77,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun update() {
-        radarSite = capAlert.getClosestRadar()
-        if (radarSite == "") {
+        if (capAlert.getClosestRadar() == "") {
             toolbarBottom.menu.findItem(R.id.action_radar).isVisible = false
         }
         objectAlertDetail.updateContent(capAlert, alertUrl)
@@ -93,7 +91,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         when (item.itemId) {
             R.id.action_share -> UtilityShare.text(this, capAlert.title + " " + capAlert.area, capAlert.text)
-            R.id.action_radar -> ObjectIntent.showRadarBySite(this, radarSite)
+            R.id.action_radar -> ObjectIntent.showRadarBySite(this, capAlert.getClosestRadar())
             else -> return super.onOptionsItemSelected(item)
         }
         return true
