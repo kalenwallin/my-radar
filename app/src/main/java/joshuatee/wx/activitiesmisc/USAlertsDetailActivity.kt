@@ -45,7 +45,6 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var capAlert = CapAlert()
     private lateinit var objectAlertDetail: ObjectAlertDetail
     private lateinit var box: VBox
-    private lateinit var radarIcon: MenuItem
     private var radarSite = ""
 
     @SuppressLint("MissingSuperCall")
@@ -54,7 +53,6 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         Card(this, R.id.cardView)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
-        radarIcon = toolbarBottom.menu.findItem(R.id.action_radar)
         toolbarBottom.setOnMenuItemClickListener(this)
         objectAlertDetail = ObjectAlertDetail(this, box)
         arguments = intent.getStringArrayExtra(URL)!!
@@ -73,7 +71,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun update() {
         radarSite = capAlert.getClosestRadar()
         if (radarSite == "") {
-            radarIcon.isVisible = false
+            toolbarBottom.menu.findItem(R.id.action_radar).isVisible = false
         }
         objectAlertDetail.updateContent(capAlert, arguments[0])
         toolbar.subtitle = objectAlertDetail.wfoTitle
