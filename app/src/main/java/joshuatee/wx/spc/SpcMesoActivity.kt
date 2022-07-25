@@ -175,13 +175,13 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             menuCounty.title = on + menuCountyStr
         }
         if (numPanes == 1) {
-            displayData.img[0].connect(object : OnSwipeTouchListener(this) {
-                override fun onSwipeLeft() { if (displayData.img[curImg].currentZoom < 1.01f) {
+            displayData.image[0].connect(object : OnSwipeTouchListener(this) {
+                override fun onSwipeLeft() { if (displayData.image[curImg].currentZoom < 1.01f) {
                     val index = UtilitySpcMeso.moveForward(getFavList())
                     showProductInFavList(index)
                 } }
 
-                override fun onSwipeRight() { if (displayData.img[curImg].currentZoom < 1.01f) {
+                override fun onSwipeRight() { if (displayData.image[curImg].currentZoom < 1.01f) {
                     val index = UtilitySpcMeso.moveBack(getFavList())
                     showProductInFavList(index)
                 } }
@@ -215,23 +215,23 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         FutureVoid(this,
                 {
                     (0 until numPanes).forEach {
-                        displayData.bitmap[it] = UtilitySpcMesoInputOutput.getImage(this, displayData.param[it], sector)
+                        displayData.bitmaps[it] = UtilitySpcMesoInputOutput.getImage(this, displayData.param[it], sector)
                     }
                 }
         )  {
             (0 until numPanes).forEach {
                     if (numPanes > 1) {
-                        UtilityImg.resizeViewAndSetImage(this, displayData.bitmap[it], displayData.img[it].get() as ImageView)
+                        UtilityImg.resizeViewAndSetImage(this, displayData.bitmaps[it], displayData.image[it].get() as ImageView)
                     } else {
 //                        displayData.img[it].setImageBitmap(displayData.bitmap[it])
-                        displayData.img[it].setBitmap(displayData.bitmap[it])
+                        displayData.image[it].setBitmap(displayData.bitmaps[it])
                     }
-                    displayData.img[it].setMaxZoom(4.0f)
+                    displayData.image[it].setMaxZoom(4.0f)
                     animRan = false
             }
             if (!firstRun) {
                 (0 until numPanes).forEach {
-                    displayData.img[it].setZoom(
+                    displayData.image[it].setZoom(
                             Utility.readPref(this, prefModel + numPanes + it.toString() + "_ZOOM", 1.0f),
                             Utility.readPref(this, prefModel + numPanes + it.toString() + "_X", 0.5f),
                             Utility.readPref(this, prefModel + numPanes + it.toString() + "_Y", 0.5f)
@@ -260,7 +260,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                 },
                 {
-                    (0 until numPanes).forEach { displayData.animDrawable[it].startAnimation(displayData.img[it]) }
+                    (0 until numPanes).forEach { displayData.animDrawable[it].startAnimation(displayData.image[it]) }
                     animRan = true
                 }
         )
@@ -385,7 +385,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setTitle() {
         if (numPanes > 1)
-            UtilityModels.setSubtitleRestoreIMGXYZOOM(displayData.img, toolbar, "(" + (curImg + 1) + ")" + displayData.paramLabel[0] + "/" + displayData.paramLabel[1])
+            UtilityModels.setSubtitleRestoreIMGXYZOOM(displayData.image, toolbar, "(" + (curImg + 1) + ")" + displayData.paramLabel[0] + "/" + displayData.paramLabel[1])
         else
             toolbar.subtitle = displayData.paramLabel[0]
     }
@@ -423,10 +423,10 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 //                        UtilityShare.animGif(this, title, displayData.animDrawable[0])
 //                    } else {
                         if (numPanes == 1) {
-                            UtilityShare.bitmap(this, title, displayData.bitmap[0])
+                            UtilityShare.bitmap(this, title, displayData.bitmaps[0])
                         } else {
                             title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[curImg]
-                            UtilityShare.bitmap(this, title, displayData.bitmap[curImg])
+                            UtilityShare.bitmap(this, title, displayData.bitmaps[curImg])
                         }
 //                    }
                 }
@@ -467,9 +467,9 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setAndLaunchSector(sectorNo: String) {
-        displayData.img[0].resetZoom()
+        displayData.image[0].resetZoom()
         if (numPanes > 1) {
-            displayData.img[1].resetZoom()
+            displayData.image[1].resetZoom()
         }
         sector = sectorNo
         Utility.writePref(this, prefSector, sector)
@@ -479,7 +479,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onStop() {
         if (imageLoaded) {
             (0 until numPanes).forEach {
-                UtilityImg.imgSavePosnZoom(this, displayData.img[it], prefModel + numPanes.toString() + it.toString())
+                UtilityImg.imgSavePosnZoom(this, displayData.image[it], prefModel + numPanes.toString() + it.toString())
             }
         }
         super.onStop()
