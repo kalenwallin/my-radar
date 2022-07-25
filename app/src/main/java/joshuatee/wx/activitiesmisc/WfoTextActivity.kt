@@ -343,7 +343,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
                                 val state = Utility.getWfoSiteName(wfo).split(",")[0]
                                 product = "RTP$state"
                             }
-                            getContent()
                         }
                     }
                     if (firstTime) {
