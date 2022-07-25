@@ -7,7 +7,7 @@
 // TODO [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 // TODO [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 // TODO [FIX] code cleanup in utilDownloadMcd/w/mpd
-// TODO [REF] migrate all to Future* (models/radar/LocationFragment)
+// TODO [REF] migrate all to Future* (radar/LocationFragment)
 // TODO [ADD] have nexrad long press verbiage match iOS version
 // TODO [REF] replace String.format with stuff in to.
 // TODO [FIX] review multipane data usage
@@ -28,7 +28,6 @@
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] settings color pal editor shows "null"
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
-// [ADD] Class for star icon
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [ADD] optimize for larger screens? ObjectImageSummary
@@ -36,12 +35,13 @@
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
-// [REF] ObjectDialogue.generic - look for dup getContent calls
+// [REF] readPrefInt
 ```
 [[_TOC_]]
 
 ## 55637 2022_07_25
 * [REF] misc refactor
+* [ADD] If device is in landscape some activities will show 3 images across instead of just 2 (SPC Convective outlook, fire, wpc rainfall, etc)
 
 ## 55636 2022_07_25
 * [REF] misc refactor

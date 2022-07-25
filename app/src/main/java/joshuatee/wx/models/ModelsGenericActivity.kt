@@ -178,7 +178,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.sector = om.sectors[it]
                 om.sectorInt = it
             }
-            R.id.action_model -> ObjectDialogue.generic(this, om.models, ::getContent) {
+            R.id.action_model -> ObjectDialogue.generic(this, om.models, {}) {
                 om.model = om.models[it]
                 Utility.writePref(this, om.prefModel, om.model)
                 Utility.writePref(this, om.prefModelIndex, it)

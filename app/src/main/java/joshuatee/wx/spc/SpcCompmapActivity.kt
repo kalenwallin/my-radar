@@ -59,12 +59,11 @@ class SpcCompmapActivity : BaseActivity() {
             if (paramList[position].contains("(on)")) {
                 paramList[position] = paramList[position].replace("\\(on\\) ".toRegex(), "")
                 layerStr = layerStr.replace("a$positionStr:", "")
-                getContent()
             } else {
                 paramList[position] = "(on) " + paramList[position]
                 layerStr = layerStr + "a" + positionStr + ":"
-                getContent()
             }
+            getContent()
         }
         toolbar.setOnClickListener { objectNavDrawer.open() }
         image = TouchImage(this, R.id.iv)

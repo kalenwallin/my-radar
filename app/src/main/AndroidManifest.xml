@@ -543,6 +543,10 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
+      android:name=".radar.WXGLRadarActivityNew"
+      android:parentActivityName="WX" >
+  </activity>
+  <activity
       android:name=".radar.WXGLRadarActivityMultiPane"
       android:parentActivityName="WX" >
   </activity>

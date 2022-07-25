@@ -115,6 +115,7 @@ class HourlyActivity : BaseActivity() {
         when (item.itemId) {
             R.id.action_share -> if (htmlShare.size > 1) UtilityShare.text(this, "Hourly", htmlShare[1])
             R.id.action_settings -> Route.settings(this)
+            R.id.action_radar -> Route.radarNew(this, arrayOf(Location.rid, ""))
             else -> return super.onOptionsItemSelected(item)
         }
         return true

@@ -31,10 +31,7 @@ import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.ObjectNhcStormDetails
-import joshuatee.wx.radar.AwcRadarMosaicActivity
-import joshuatee.wx.radar.RadarMosaicNwsActivity
-import joshuatee.wx.radar.WXGLRadarActivity
-import joshuatee.wx.radar.WXGLRadarActivityMultiPane
+import joshuatee.wx.radar.*
 import joshuatee.wx.settings.*
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
 import joshuatee.wx.spc.SpcSoundingsActivity
@@ -176,6 +173,10 @@ class Route() {
 
         fun radar(context: Context, array: Array<String>) {
             Route(context, WXGLRadarActivity::class.java, WXGLRadarActivity.RID, array)
+        }
+
+        fun radarNew(context: Context, array: Array<String>) {
+            Route(context, WXGLRadarActivityNew::class.java, WXGLRadarActivityNew.RID, array)
         }
 
         fun radarBySite(context: Context, radarSite: String) {

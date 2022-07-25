@@ -957,7 +957,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                     wxglRender.rid = radarSitesForFavorites[it].split(" ").getOrNull(0) ?: ""
                                 }
                                 mapSwitch(wxglRender.rid)
-                                getContent()
+                                //getContent()
                             }
                         }
                         if (firstTime) {

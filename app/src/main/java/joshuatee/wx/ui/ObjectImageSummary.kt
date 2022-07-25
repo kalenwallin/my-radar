@@ -33,9 +33,12 @@ class ObjectImageSummary(context: Context, box: VBox, bitmaps: List<Bitmap>) {
     //
 
     private val images = mutableListOf<Image>()
+    private var imagesPerRow = 2
 
     init {
-        val imagesPerRow = 2
+        if (UtilityUI.isLandScape(context)) {
+            imagesPerRow = 3
+        }
         box.removeChildrenAndLayout()
         val boxRows = mutableListOf<HBox>()
         bitmaps.forEachIndexed { index, bitmap ->
@@ -51,6 +54,6 @@ class ObjectImageSummary(context: Context, box: VBox, bitmaps: List<Bitmap>) {
     }
 
     fun set(index: Int, bitmap: Bitmap) {
-        images[index].set2(bitmap, 2)
+        images[index].set2(bitmap, imagesPerRow)
     }
 }
