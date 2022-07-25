@@ -35,6 +35,7 @@
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [ADD] optimize for larger screens? ObjectImageSummary
 // [REF] shorten function names in ObjectIntent
+// [REF] DisplayDataNoSpinner - rename members vars, move class to Objects
 ```
 [[_TOC_]]
 
