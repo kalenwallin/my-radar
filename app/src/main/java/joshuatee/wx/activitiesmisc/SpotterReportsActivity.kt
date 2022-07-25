@@ -24,7 +24,7 @@ package joshuatee.wx.activitiesmisc
 import android.annotation.SuppressLint
 import android.os.Bundle
 import joshuatee.wx.R
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.UtilitySpotter
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.settings.UtilityLocation
@@ -64,6 +64,6 @@ class SpotterReportsActivity : BaseActivity() {
 
     private fun itemSelected(position: Int) {
         val radarSite = UtilityLocation.getNearestOffice("RADAR", LatLon(UtilitySpotter.reports[position].lat, UtilitySpotter.reports[position].lon))
-        ObjectIntent.showRadar(this, arrayOf(radarSite, "", "N0Q", "", UtilitySpotter.reports[position].uniq))
+        Route.radar(this, arrayOf(radarSite, "", "N0Q", "", UtilitySpotter.reports[position].uniq))
     }
 }

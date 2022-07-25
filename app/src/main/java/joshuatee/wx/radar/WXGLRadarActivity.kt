@@ -50,7 +50,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.RadarPreferences
@@ -159,7 +159,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
         }
         toolbarBottom.setOnMenuItemClickListener(this)
-        toolbar.setOnClickListener { ObjectIntent(this, SevereDashboardActivity::class.java) }
+        toolbar.setOnClickListener { Route(this, SevereDashboardActivity::class.java) }
         UtilityUI.immersiveMode(this)
         if (UIPreferences.radarStatusBarTransparent) {
 //            This constant was deprecated in API level 30.
@@ -640,11 +640,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             R.id.action_settings -> startActivity(Intent(this, SettingsRadarActivity::class.java))
-            R.id.action_radar_markers -> ObjectIntent.showImage(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
+            R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
             R.id.action_radar_2 -> showMultipaneRadar("2")
             R.id.action_radar_4 -> showMultipaneRadar("4")
-            R.id.action_radar_site_status_l3 -> ObjectIntent.showWebView(this, arrayOf("http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended"))
-            R.id.action_radar_site_status_l2 -> ObjectIntent.showWebView(this, arrayOf("http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended"))
+            R.id.action_radar_site_status_l3 -> Route.webView(this, arrayOf("http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended"))
+            R.id.action_radar_site_status_l2 -> Route.webView(this, arrayOf("http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended"))
             R.id.action_n0q, R.id.action_n0q_menu  -> getReflectivity()
             R.id.action_n0u, R.id.action_n0u_menu -> getVelocity()
             R.id.action_n0b -> changeProd("N" + tilt + "B", true)
@@ -750,20 +750,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun showRadarScanInfo() {
         ObjectDialogue(this, WXGLNexrad.getRadarInfo(this,""))
-    }
-
-    private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
-        val objectDialogue = ObjectDialogue(this, list)
-        objectDialogue.setNegativeButton { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.setSingleChoiceItems { dialog, which ->
-            fn(which)
-            getContent()
-            dialog.dismiss()
-        }
-        objectDialogue.show()
     }
 
     override fun onStop() {
@@ -958,12 +944,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, wxglRender.rid, prefToken)
         when (item.itemId) {
             R.id.action_sector -> {
-                genericDialog(radarSitesForFavorites) {
+                ObjectDialogue.generic(this, radarSitesForFavorites, ::getContent) {
                     if (radarSitesForFavorites.size > 2) {
                         stopAnimation()
                         when (it) {
-                            1 -> ObjectIntent.favoriteAdd(this, arrayOf("RID"))
-                            2 -> ObjectIntent.favoriteRemove(this, arrayOf("RID"))
+                            1 -> Route.favoriteAdd(this, arrayOf("RID"))
+                            2 -> Route.favoriteRemove(this, arrayOf("RID"))
                             else -> {
                                 if (radarSitesForFavorites[it] == " ") {
                                     wxglRender.rid = joshuatee.wx.settings.Location.rid
@@ -1005,7 +991,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getContentVwp() = GlobalScope.launch(uiDispatcher) {
         val data = withContext(Dispatchers.IO) { UtilityWXOGL.getVwp(this@WXGLRadarActivity, wxglRender.rid) }
-        ObjectIntent.showText(this@WXGLRadarActivity, arrayOf(data, wxglRender.rid + " VAD Wind Profile"))
+        Route.text(this@WXGLRadarActivity, arrayOf(data, wxglRender.rid + " VAD Wind Profile"))
     }
 
     private fun getReflectivity() {
@@ -1069,7 +1055,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (!archiveMode && !fixedSite) {
             WXGLNexrad.savePrefs(this, "WXOGL", wxglRender)
         }
-        ObjectIntent.showRadarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes, "true"))
+        Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes, "true"))
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {

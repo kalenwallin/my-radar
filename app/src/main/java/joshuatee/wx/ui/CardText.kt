@@ -32,7 +32,7 @@ import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.audio.UtilityTtsTranslations
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 
 class CardText(context: Context) {
@@ -134,7 +134,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        connect { ObjectIntent(context, clazz) }
+        connect { Route(context, clazz) }
     }
 
     constructor(context: Context, text: String, textSize: Float, clazz: Class<*>) : this(
@@ -144,7 +144,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        connect { ObjectIntent(context, clazz) }
+        connect { Route(context, clazz) }
     }
 
     constructor(context: Context, box: LinearLayout, text: String, textSize: Float, clazz: Class<*>) : this(
@@ -157,7 +157,7 @@ class CardText(context: Context) {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
         box.addView(get())
-        connect { ObjectIntent(context, clazz) }
+        connect { Route(context, clazz) }
     }
 
     constructor(context: Context, box: LinearLayout, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
@@ -172,7 +172,7 @@ class CardText(context: Context) {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
         box.addView(get())
-        connect { ObjectIntent(context, clazz) }
+        connect { Route(context, clazz) }
     }
 
     fun setPaddingAmount(padding: Int) {

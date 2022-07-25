@@ -26,7 +26,7 @@ import android.view.Gravity
 import android.view.View
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ObjectWarning
 
 class ObjectCardDashAlertItem(val context: Context, val box: VBox, private val warning: ObjectWarning) {
@@ -53,8 +53,8 @@ class ObjectCardDashAlertItem(val context: Context, val box: VBox, private val w
         card.addView(vbox)
         setTextFields()
         box.addWidget(card.get())
-        radarButton.connect { ObjectIntent.showRadarBySite(context, warning.getClosestRadar()) }
-        detailsButton.connect { ObjectIntent.showHazard(context, arrayOf(warning.url, "")) }
+        radarButton.connect { Route.radarBySite(context, warning.getClosestRadar()) }
+        detailsButton.connect { Route.hazard(context, arrayOf(warning.url, "")) }
     }
 
     fun connect(fn: View.OnClickListener) {

@@ -27,7 +27,7 @@ import android.widget.ScrollView
 import java.util.Locale
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityLog
@@ -59,7 +59,7 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
         scrollView.smoothScrollTo(0, 0)
         box.addWidget(cardText.get())
         image = Image(context, bitmap)
-        image.connect { ObjectIntent.showImage(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
+        image.connect { Route.image(context, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "US Alerts", "true")) }
         box.addWidget(image.get())
         val mapEvent = mutableMapOf<String, Int>()
         val mapState = mutableMapOf<String, Int>()
@@ -100,7 +100,7 @@ class ObjectAlertSummary(private val context: Context, private val box: VBox, pr
                     }
                     val objectCardAlertSummaryItem = ObjectCardAlertDetail(context)
                     objectCardAlertSummaryItem.setTextFields(nwsOffice, nwsLoc, capAlert)
-                    objectCardAlertSummaryItem.connect { ObjectIntent.showHazard(context, arrayOf(capAlert.url, "")) }
+                    objectCardAlertSummaryItem.connect { Route.hazard(context, arrayOf(capAlert.url, "")) }
                     box.addWidget(objectCardAlertSummaryItem.get())
                     i += 1
                 }

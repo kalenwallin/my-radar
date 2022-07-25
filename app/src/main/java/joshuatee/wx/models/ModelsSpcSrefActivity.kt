@@ -36,7 +36,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
@@ -171,7 +171,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         favList = UtilityFavorites.setupMenu(this, UIPreferences.srefFav, om.displayData.param[om.curImg], prefToken)
         updateMenuTitles()
         updateStarIcon()
-        UtilityModels.getContentNonSpinner(this, om, listOf(""))
+        UtilityModels.getContent(this, om, listOf(""))
     }
 
     private fun updateMenuTitles() {
@@ -209,10 +209,10 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         "(" + (om.curImg + 1).toString() + ")" + om.displayData.param[0] + "/" + om.displayData.param[1]
                 )
             }
-            R.id.action_multipane -> ObjectIntent(this, ModelsSpcSrefActivity::class.java, INFO, arrayOf("2", arguments[1], arguments[2]))
+            R.id.action_multipane -> Route(this, ModelsSpcSrefActivity::class.java, INFO, arrayOf("2", arguments[1], arguments[2]))
             R.id.action_fav -> toggleFavorite()
-            R.id.action_time -> genericDialog(om.times) { om.setTimeIdx(it) }
-            R.id.action_run -> genericDialog(om.rtd.listRun) { om.run = om.rtd.listRun[it] }
+            R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
+            R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
@@ -233,10 +233,10 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         favList = UtilityFavorites.setupMenu(this, UIPreferences.srefFav, om.displayData.param[om.curImg], prefToken)
         when (item.itemId) {
-            R.id.action_param -> genericDialog(favList) {
+            R.id.action_param -> ObjectDialogue.generic(this, favList, ::getContent) {
                 when (it) {
-                    1 -> ObjectIntent.favoriteAdd(this, arrayOf("SREF"))
-                    2 -> ObjectIntent.favoriteRemove(this, arrayOf("SREF"))
+                    1 -> Route.favoriteAdd(this, arrayOf("SREF"))
+                    2 -> Route.favoriteRemove(this, arrayOf("SREF"))
                     else -> {
                         om.displayData.param[om.curImg] = favList[it].split(" ").safeGet(0)
                         getContent()
@@ -288,20 +288,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             om.displayData.param[it] = Utility.readPref(this, om.prefParam + it.toString(), "SREF_H5__")
             om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
         }
-    }
-
-    private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
-        val objectDialogue = ObjectDialogue(this, list)
-        objectDialogue.setNegativeButton { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.setSingleChoiceItems { dialog, which ->
-            fn(which)
-            getContent()
-            dialog.dismiss()
-        }
-        objectDialogue.show()
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {

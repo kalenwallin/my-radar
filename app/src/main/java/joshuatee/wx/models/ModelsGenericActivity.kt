@@ -36,7 +36,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
@@ -80,6 +80,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         arguments = intent.getStringArrayExtra(INFO)!!
+        title = arguments[2]
         om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_nospinner, R.menu.models_generic, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -91,7 +92,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         toolbarBottom.setOnMenuItemClickListener(this)
-        title = arguments[2]
         val menu = toolbarBottom.menu
         timeMenuItem = menu.findItem(R.id.action_time)
         runMenuItem = menu.findItem(R.id.action_run)
@@ -137,8 +137,8 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_back -> om.leftClick()
             R.id.action_forward -> om.rightClick()
-            R.id.action_time -> genericDialog(om.times) { om.setTimeIdx(it) }
-            R.id.action_run -> genericDialog(om.rtd.listRun) { om.run = om.rtd.listRun[it] }
+            R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
+            R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
             R.id.action_animate -> UtilityModels.getAnimate(this ,om, listOf(""))
             R.id.action_img1 -> {
                 om.curImg = 0
@@ -156,7 +156,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         "(" + (om.curImg + 1).toString() + ")" + om.displayData.param[0] + "/" + om.displayData.param[1]
                 )
             }
-            R.id.action_multipane -> ObjectIntent.showModel(this, arrayOf("2", arguments[1], arguments[2]))
+            R.id.action_multipane -> Route.model(this, arrayOf("2", arguments[1], arguments[2]))
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
@@ -174,11 +174,11 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             return true
         }
         when (item.itemId) {
-            R.id.action_region -> genericDialog(om.sectors) {
+            R.id.action_region -> ObjectDialogue.generic(this, om.sectors, ::getContent) {
                 om.sector = om.sectors[it]
                 om.sectorInt = it
             }
-            R.id.action_model -> genericDialog(om.models) {
+            R.id.action_model -> ObjectDialogue.generic(this, om.models, ::getContent) {
                 om.model = om.models[it]
                 Utility.writePref(this, om.prefModel, om.model)
                 Utility.writePref(this, om.prefModelIndex, it)
@@ -233,7 +233,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        UtilityModels.getContentNonSpinner(this, om, listOf(""))
+        UtilityModels.getContent(this, om, listOf(""))
         updateMenuTitles()
     }
 
@@ -251,20 +251,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         objectNavDrawer.onConfigurationChanged(newConfig)
-    }
-
-    private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
-        val objectDialogue = ObjectDialogue(this, list)
-        objectDialogue.setNegativeButton { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.setSingleChoiceItems { dialog, which ->
-            fn(which)
-            getContent()
-            dialog.dismiss()
-        }
-        objectDialogue.show()
     }
 
     override fun onStop() {

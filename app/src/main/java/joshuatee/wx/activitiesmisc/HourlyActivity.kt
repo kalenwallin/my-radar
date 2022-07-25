@@ -42,7 +42,7 @@ import com.jjoe64.graphview.GraphView
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.VBox
 
 class HourlyActivity : BaseActivity() {
@@ -114,7 +114,7 @@ class HourlyActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_share -> if (htmlShare.size > 1) UtilityShare.text(this, "Hourly", htmlShare[1])
-            R.id.action_settings -> ObjectIntent.showSettings(this)
+            R.id.action_settings -> Route.settings(this)
             else -> return super.onOptionsItemSelected(item)
         }
         return true

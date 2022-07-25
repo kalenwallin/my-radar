@@ -35,7 +35,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
@@ -118,7 +118,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             objectNavDrawer.close()
             om.displayData.param[om.curImg] = objectNavDrawer.tokens[position]
             om.displayData.paramLabel[om.curImg] = objectNavDrawer.getLabel(position)
-            UtilityModels.getContentNonSpinner(this, om, overlayImg)
+            UtilityModels.getContent(this, om, overlayImg)
             updateMenuTitles()
         }
         setupModel()
@@ -157,14 +157,14 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             R.id.action_layer_cnty -> overlaySelected("cnty")
             R.id.action_layer_clear -> {
                 overlayImg.clear()
-                UtilityModels.getContentNonSpinner(this, om, overlayImg)
+                UtilityModels.getContent(this, om, overlayImg)
             }
-            R.id.action_multipane -> ObjectIntent(this, ModelsSpcHrrrActivity::class.java, INFO, arrayOf("2", arguments[1], arguments[2]))
+            R.id.action_multipane -> Route(this, ModelsSpcHrrrActivity::class.java, INFO, arrayOf("2", arguments[1], arguments[2]))
             R.id.action_back -> om.leftClick()
             R.id.action_forward -> om.rightClick()
             R.id.action_animate -> UtilityModels.getAnimate(this, om, overlayImg)
-            R.id.action_time -> genericDialog(om.times) { om.setTimeIdx(it) }
-            R.id.action_run -> genericDialog(om.rtd.listRun) { om.run = om.rtd.listRun[it] }
+            R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
+            R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
@@ -182,7 +182,9 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             return true
         }
         when (item.itemId) {
-            R.id.action_region -> genericDialog(UtilityModelSpcHrrrInterface.sectors) { om.sector = UtilityModelSpcHrrrInterface.sectors[it] }
+            R.id.action_region -> ObjectDialogue.generic(this, UtilityModelSpcHrrrInterface.sectors, ::getContent) {
+                om.sector = UtilityModelSpcHrrrInterface.sectors[it]
+            }
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -211,7 +213,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     }
 
     private fun getContent() {
-        UtilityModels.getContentNonSpinner(this, om, overlayImg)
+        UtilityModels.getContent(this, om, overlayImg)
         updateMenuTitles()
     }
 
@@ -242,20 +244,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         objectNavDrawer.onConfigurationChanged(newConfig)
-    }
-
-    private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
-        val objectDialogue = ObjectDialogue(this, list)
-        objectDialogue.setNegativeButton { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.setSingleChoiceItems { dialog, which ->
-            fn(which)
-            getContent()
-            dialog.dismiss()
-        }
-        objectDialogue.show()
     }
 
     override fun onStop() {

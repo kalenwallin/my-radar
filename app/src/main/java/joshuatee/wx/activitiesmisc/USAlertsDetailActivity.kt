@@ -29,7 +29,7 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.ObjectAlertDetail
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.VBox
@@ -90,7 +90,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         when (item.itemId) {
             R.id.action_share -> UtilityShare.text(this, capAlert.title + " " + capAlert.area, capAlert.text)
-            R.id.action_radar -> ObjectIntent.showRadarBySite(this, capAlert.getClosestRadar())
+            R.id.action_radar -> Route.radarBySite(this, capAlert.getClosestRadar())
             else -> return super.onOptionsItemSelected(item)
         }
         return true

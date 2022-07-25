@@ -30,7 +30,7 @@ import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureText2
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 
 class ObjectCanadaWarnings(private val activity: Activity, private val box: VBox, private val toolbar: Toolbar) {
 
@@ -103,7 +103,7 @@ class ObjectCanadaWarnings(private val activity: Activity, private val box: VBox
     val title get() = provinceToLabel[province] + " (" + listLocUrl.size + ")"
 
     private fun getWarningDetail(url: String, location: String) {
-        FutureText2(activity, { UtilityCanada.getHazardsFromUrl(url) }) { data -> ObjectIntent.showText(activity, arrayOf(data, location)) }
+        FutureText2(activity, { UtilityCanada.getHazardsFromUrl(url) }) { data -> Route.text(activity, arrayOf(data, location)) }
     }
 
     companion object {

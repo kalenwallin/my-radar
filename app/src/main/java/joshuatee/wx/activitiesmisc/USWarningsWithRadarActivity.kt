@@ -31,7 +31,7 @@ import android.widget.ScrollView
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectAlertSummary
 import joshuatee.wx.ui.ObjectNavDrawer
@@ -141,9 +141,9 @@ class USWarningsWithRadarActivity : BaseActivity() {
             return true
         }
         when (item.itemId) {
-            R.id.action_warnmap -> ObjectIntent.showImage(this, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "CONUS warning map"))
-            R.id.action_warnmapAK -> ObjectIntent.showImage(this, arrayOf("https://forecast.weather.gov/wwamap/png/ak.png", "AK warning map"))
-            R.id.action_warnmapHI -> ObjectIntent.showImage(this, arrayOf("https://forecast.weather.gov/wwamap/png/hi.png", "HI warning map"))
+            R.id.action_warnmap -> Route.image(this, arrayOf("https://forecast.weather.gov/wwamap/png/US.png", "CONUS warning map"))
+            R.id.action_warnmapAK -> Route.image(this, arrayOf("https://forecast.weather.gov/wwamap/png/ak.png", "AK warning map"))
+            R.id.action_warnmapHI -> Route.image(this, arrayOf("https://forecast.weather.gov/wwamap/png/hi.png", "HI warning map"))
             else -> return super.onOptionsItemSelected(item)
         }
         return true

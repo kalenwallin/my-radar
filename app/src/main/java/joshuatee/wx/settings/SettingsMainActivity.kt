@@ -27,7 +27,7 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.UtilityTheme
@@ -58,9 +58,9 @@ class SettingsMainActivity : BaseActivity() {
         val cardUI = CardText(this, "User Interface", textSize, SettingsUIActivity::class.java, padding)
         val cardCtoF = CardText(this, "Celsius to fahrenheit table", textSize, padding)
         cardCtoF.connect {
-            ObjectIntent.showText(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table"))
+            Route.text(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table"))
         }
-        cardAbout.connect { ObjectIntent(this, SettingsAboutActivity::class.java) }
+        cardAbout.connect { Route(this, SettingsAboutActivity::class.java) }
         listOf(
                 cardAbout.get(),
                 cardCtoF.get(),

@@ -44,7 +44,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityShare
@@ -248,8 +248,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             R.id.action_map -> imageMap.toggleMap()
             R.id.action_pin -> UtilityShortcut.create(this, ShortcutType.AFD)
-            R.id.action_website -> ObjectIntent.showWebView(this, arrayOf("https://www.weather.gov/" + wfo.lowercase(Locale.US), wfo, "extended"))
-            R.id.action_hazards -> ObjectIntent.showImage(this, arrayOf("https://www.weather.gov/wwamap/png/" + wfo.lowercase(Locale.US) + ".png", "$wfo WWA Map"))
+            R.id.action_website -> Route.webView(this, arrayOf("https://www.weather.gov/" + wfo.lowercase(Locale.US), wfo, "extended"))
+            R.id.action_hazards -> Route.image(this, arrayOf("https://www.weather.gov/wwamap/png/" + wfo.lowercase(Locale.US) + ".png", "$wfo WWA Map"))
             R.id.action_share -> UtilityShare.text(this, product + wfo, textToShare)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -331,11 +331,11 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
         when (item.itemId) {
-            R.id.action_sector -> genericDialog(locationList) {
+            R.id.action_sector -> ObjectDialogue.generic(this, locationList, ::getContent) {
                 if (locationList.isNotEmpty()) {
                     when (it) {
-                        1 -> ObjectIntent.favoriteAdd(this, arrayOf("WFO"))
-                        2 -> ObjectIntent.favoriteRemove(this, arrayOf("WFO"))
+                        1 -> Route.favoriteAdd(this, arrayOf("WFO"))
+                        2 -> Route.favoriteRemove(this, arrayOf("WFO"))
                         else -> {
                             wfo = locationList[it].split(" ").getOrNull(0) ?: ""
                             originalWfo = wfo
@@ -355,20 +355,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-    private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
-        val objectDialogue = ObjectDialogue(this, list)
-        objectDialogue.setNegativeButton { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.setSingleChoiceItems { dialog, which ->
-            fn(which)
-            getContent()
-            dialog.dismiss()
-        }
-        objectDialogue.show()
     }
 
     // For navigation drawer

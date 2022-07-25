@@ -32,7 +32,7 @@ import android.widget.TextView
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.Spotter
 import joshuatee.wx.radar.UtilitySpotter
 import joshuatee.wx.radar.LatLon
@@ -94,7 +94,7 @@ class SpottersActivity : BaseActivity() {
     }
 
     private fun reportFAB() {
-        ObjectIntent(this, SpotterReportsActivity::class.java)
+        Route(this, SpotterReportsActivity::class.java)
     }
 
     private fun getContent() {
@@ -181,14 +181,14 @@ class SpottersActivity : BaseActivity() {
     }
 
     private fun showItemOnMap(position: Int) {
-        ObjectIntent.showWebView(this, arrayOf(UtilityMap.getUrl(spotterList[position].lat, spotterList[position].lon, "9"),
+        Route.webView(this, arrayOf(UtilityMap.getUrl(spotterList[position].lat, spotterList[position].lon, "9"),
                 spotterList[position].lastName + ", " + spotterList[position].firstName)
         )
     }
 
     private fun showItemOnRadar(position: Int) {
         val radarSite = UtilityLocation.getNearestOffice("RADAR", LatLon(spotterList[position].lat, spotterList[position].lon))
-        ObjectIntent.showRadar(this, arrayOf(radarSite, "", "N0Q", "", spotterList[position].unique))
+        Route.radar(this, arrayOf(radarSite, "", "N0Q", "", spotterList[position].unique))
     }
 
     private fun toggleFavorite(position: Int) { checkFavorite(position) }

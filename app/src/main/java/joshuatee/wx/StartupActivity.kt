@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.app.Activity
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.notifications.UtilityWXJobService
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityStorePreferences
@@ -32,12 +32,12 @@ class StartupActivity : Activity() {
             UtilityNotification.createMediaControlNotification(applicationContext, "")
         }
         if (Utility.readPref(this, "LAUNCH_TO_RADAR", "false") == "false") {
-            ObjectIntent(this, WX::class.java)
+            Route(this, WX::class.java)
         } else {
             val wfo = Location.wfo
             val state = Utility.getWfoSiteName(wfo).split(",")[0]
             val radarSite = Location.getRid(this, Location.currentLocationStr)
-            ObjectIntent.showRadar(this, arrayOf(radarSite, state))
+            Route.radar(this, arrayOf(radarSite, state))
         }
         finish()
     }

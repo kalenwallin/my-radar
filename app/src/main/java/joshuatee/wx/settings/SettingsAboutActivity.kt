@@ -27,7 +27,7 @@ import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.ObjectPopupMessage
@@ -59,12 +59,12 @@ class SettingsAboutActivity : BaseActivity() {
         val faqButton = CardText(this, box, toolbar, toolbarBottom)
         faqButton.setTextColor(UIPreferences.textHighlightColor)
         faqButton.text = "View FAQ (current app issues listed at top)"
-        faqButton.connect { ObjectIntent.showWeb(this, faqUrl) }
+        faqButton.connect { Route.web(this, faqUrl) }
 
         val releaseNotesButton = CardText(this, box, toolbar, toolbarBottom)
         releaseNotesButton.setTextColor(UIPreferences.textHighlightColor)
         releaseNotesButton.text = "View release notes"
-        releaseNotesButton.connect { ObjectIntent.showWeb(this, releaseNotesUrl) }
+        releaseNotesButton.connect { Route.web(this, releaseNotesUrl) }
 
         cardText = CardText(this, box, toolbar, toolbarBottom)
         val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)

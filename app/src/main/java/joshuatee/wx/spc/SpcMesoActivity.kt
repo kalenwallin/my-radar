@@ -39,7 +39,7 @@ import joshuatee.wx.models.UtilityModels
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
@@ -369,7 +369,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_SW -> setAndLaunchSector("12")
             R.id.action_NW -> setAndLaunchSector("11")
             R.id.action_help -> getHelp()
-            R.id.action_multipane -> ObjectIntent(this, SpcMesoActivity::class.java, INFO, arrayOf("", "2", prefModel))
+            R.id.action_multipane -> Route(this, SpcMesoActivity::class.java, INFO, arrayOf("", "2", prefModel))
             R.id.action_fav -> toggleFavorite()
             R.id.action_img1 -> setImage(0)
             R.id.action_img2 -> setImage(1)
@@ -404,10 +404,10 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], prefToken)
         when (item.itemId) {
-            R.id.action_product -> genericDialog(favListParm) {
+            R.id.action_product -> ObjectDialogue.generic(this, favListParm, ::getContent) {
                 when (it) {
-                    1 -> ObjectIntent.favoriteAdd(this, arrayOf("SPCMESO"))
-                    2 -> ObjectIntent.favoriteRemove(this, arrayOf("SPCMESO"))
+                    1 -> Route.favoriteAdd(this, arrayOf("SPCMESO"))
+                    2 -> Route.favoriteRemove(this, arrayOf("SPCMESO"))
                     else -> showProductInFavList(it)
                 }
             }
@@ -487,19 +487,5 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun toggleFavorite() {
         UtilityFavorites.toggle(this, displayData.param[curImg], star, prefToken)
-    }
-
-    private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
-        val objectDialogue = ObjectDialogue(this, list)
-        objectDialogue.setNegativeButton { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.setSingleChoiceItems { dialog, which ->
-            fn(which)
-            getContent()
-            dialog.dismiss()
-        }
-        objectDialogue.show()
     }
 }

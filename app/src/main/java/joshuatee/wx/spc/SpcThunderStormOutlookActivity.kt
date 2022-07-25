@@ -29,7 +29,7 @@ import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
@@ -77,7 +77,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
 
     private fun update(index: Int) {
         objectImageSummary.set(index, bitmaps[index])
-        objectImageSummary.connect(index) { ObjectIntent.showImage(this, arrayOf(urls[index], "")) }
+        objectImageSummary.connect(index) { Route.image(this, arrayOf(urls[index], "")) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

@@ -37,7 +37,7 @@ import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
 
@@ -151,10 +151,10 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, prefToken)
         when (item.itemId) {
             R.id.action_product -> {
-                genericDialog(products) {
+                ObjectDialogue.generic(this, products, ::getContent) {
                     when (it) {
-                        1 -> ObjectIntent.favoriteAdd(this, arrayOf("NWSTEXT"))
-                        2 -> ObjectIntent.favoriteRemove(this, arrayOf("NWSTEXT"))
+                        1 -> Route.favoriteAdd(this, arrayOf("NWSTEXT"))
+                        2 -> Route.favoriteRemove(this, arrayOf("NWSTEXT"))
                         else -> {
                             product = products[it].split(" ").getOrNull(0) ?: ""
                             getContent()
@@ -165,20 +165,6 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-    private fun genericDialog(list: List<String>, fn: (Int) -> Unit) {
-        val objectDialogue = ObjectDialogue(this, list)
-        objectDialogue.setNegativeButton { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.setSingleChoiceItems { dialog, which ->
-            fn(which)
-            getContent()
-            dialog.dismiss()
-        }
-        objectDialogue.show()
     }
 
     private fun toggleFavorite() {

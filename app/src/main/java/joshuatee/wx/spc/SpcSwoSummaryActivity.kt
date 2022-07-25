@@ -28,7 +28,7 @@ import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityImg
@@ -77,7 +77,7 @@ class SpcSwoSummaryActivity : BaseActivity() {
             "4-8"
         }
         objectImageSummary.set(index, bitmaps[index])
-        objectImageSummary.connect(index) { ObjectIntent.showSpcSwo(this, arrayOf(day, "")) }
+        objectImageSummary.connect(index) { Route.spcSwo(this, arrayOf(day, "")) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

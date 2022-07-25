@@ -41,7 +41,7 @@ import joshuatee.wx.R
 import joshuatee.wx.canada.UtilityCitiesCanada
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.FutureText2
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.UtilityCitiesExtended
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
@@ -401,10 +401,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val yStr = locYEt.text.toString()
         if (xStr.isNotEmpty() && yStr.isNotEmpty()) {
             if (Location.us(xStr)) {
-                ObjectIntent.showWebView(this, arrayOf(UtilityMap.getUrl(xStr, yStr, "9"), Location.name))
+                Route.webView(this, arrayOf(UtilityMap.getUrl(xStr, yStr, "9"), Location.name))
             } else {
                 val addressForMap = locLabelEt.text.toString()
-                ObjectIntent.showWebView(this, arrayOf(UtilityMap.getUrlFromAddress(addressForMap), Location.name))
+                Route.webView(this, arrayOf(UtilityMap.getUrlFromAddress(addressForMap), Location.name))
             }
         }
     }
@@ -413,7 +413,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         when (item.itemId) {
             R.id.action_delete -> delete()
             R.id.action_map -> showMap()
-            R.id.action_ca -> ObjectIntent(this, SettingsLocationCanadaActivity::class.java)
+            R.id.action_ca -> Route(this, SettingsLocationCanadaActivity::class.java)
             R.id.action_ab -> openCanadaMap("ab")
             R.id.action_bc -> openCanadaMap("bc")
             R.id.action_mb -> openCanadaMap("mb")
@@ -540,7 +540,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun openCanadaMap(s: String) {
-        ObjectIntent(this, SettingsLocationCanadaMapActivity::class.java, SettingsLocationCanadaMapActivity.URL, arrayOf(s))
+        Route(this, SettingsLocationCanadaMapActivity::class.java, SettingsLocationCanadaMapActivity.URL, arrayOf(s))
     }
 
     private fun showMessage(string: String) = ObjectPopupMessage(rl, string)

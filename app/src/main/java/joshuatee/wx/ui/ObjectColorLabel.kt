@@ -26,7 +26,7 @@ import android.graphics.Color
 import android.view.Gravity
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.SettingsColorPickerActivity
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityColor
@@ -48,7 +48,7 @@ internal class ObjectColorLabel(val context: Context, label: String, private val
         card.addView(text.get())
         val prefInner = pref
         card.connect {
-            ObjectIntent(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(prefInner, label))
+            Route(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(prefInner, label))
         }
     }
 

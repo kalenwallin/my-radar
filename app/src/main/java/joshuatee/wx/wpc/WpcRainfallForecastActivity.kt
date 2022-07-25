@@ -30,7 +30,7 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.UtilityUI
@@ -97,7 +97,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         } else {
             image.set(bitmap)
         }
-        image.connect { ObjectIntent.showImage(this, arrayOf(imageUrl, textProduct, "true")) }
+        image.connect { Route.image(this, arrayOf(imageUrl, textProduct, "true")) }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {

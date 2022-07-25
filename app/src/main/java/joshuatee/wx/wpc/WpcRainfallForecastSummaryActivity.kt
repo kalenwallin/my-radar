@@ -28,7 +28,7 @@ import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
@@ -70,7 +70,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
             val textProduct = UtilityWpcRainfallForecast.productCode[index]
             val imageUrl = UtilityWpcRainfallForecast.urls[index]
             val day = (index + 1).toString()
-            ObjectIntent(this, WpcRainfallForecastActivity::class.java, WpcRainfallForecastActivity.NUMBER, arrayOf(textProduct, imageUrl, day))
+            Route(this, WpcRainfallForecastActivity::class.java, WpcRainfallForecastActivity.NUMBER, arrayOf(textProduct, imageUrl, day))
         }
     }
 

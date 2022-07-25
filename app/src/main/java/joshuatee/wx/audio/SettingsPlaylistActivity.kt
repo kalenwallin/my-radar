@@ -35,7 +35,7 @@ import java.util.Locale
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.notifications.UtilityNotification
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.BottomSheetFragment
 import joshuatee.wx.util.Utility
 import joshuatee.wx.wpc.UtilityWpcText
@@ -227,7 +227,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun viewItem(position: Int) {
-        ObjectIntent.showWpcText(this, arrayOf(playListItems[position].split(";")[0].lowercase(Locale.US)))
+        Route.wpcText(this, arrayOf(playListItems[position].split(";")[0].lowercase(Locale.US)))
     }
 
     private fun playItem(position: Int) {

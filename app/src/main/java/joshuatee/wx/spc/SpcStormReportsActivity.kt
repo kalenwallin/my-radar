@@ -41,7 +41,7 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.radar.LatLon
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.*
@@ -192,7 +192,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 val xStr = stormReport.lat
                 val yStr = stormReport.lon
                 stormCard.connect {
-                    ObjectIntent.showWebView(this, arrayOf(UtilityMap.getUrl(xStr, yStr, "10"), "$xStr,$yStr"))
+                    Route.webView(this, arrayOf(UtilityMap.getUrl(xStr, yStr, "10"), "$xStr,$yStr"))
                 }
                 if (!(stormReport.description.contains("(") && stormReport.description.contains(")"))) {
                     stormCard.setTextHeader(stormReport)
@@ -293,7 +293,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             y = "0.0"
         }
         if (prod == "L2REF" || prod == "L2VEL") {
-            ObjectIntent.showRadar(this, arrayOf(radarSite, "", prod, "", patternL2, x, y))
+            Route.radar(this, arrayOf(radarSite, "", prod, "", patternL2, x, y))
         }
     }
 
@@ -317,7 +317,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             R.id.action_share_all -> UtilityShare.bitmap(this, "Storm Reports - $dayArgument", bitmap, textForShare.toString())
             R.id.action_share_text -> UtilityShare.text(this, "Storm Reports - $dayArgument", textForShare.toString())
             R.id.action_share_image -> UtilityShare.bitmap(this, "Storm Reports - $dayArgument", bitmap)
-            R.id.action_lsrbywfo -> ObjectIntent(this, LsrByWfoActivity::class.java, LsrByWfoActivity.URL, arrayOf(Location.wfo, "LSR"))
+            R.id.action_lsrbywfo -> Route(this, LsrByWfoActivity::class.java, LsrByWfoActivity.URL, arrayOf(Location.wfo, "LSR"))
             else -> return super.onOptionsItemSelected(item)
         }
         return true

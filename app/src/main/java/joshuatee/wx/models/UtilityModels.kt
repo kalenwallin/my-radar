@@ -41,7 +41,7 @@ import joshuatee.wx.util.UtilityTime
 
 object UtilityModels {
 
-    fun getContentNonSpinner(context: Context, om: ObjectModel, overlayImg: List<String>) {
+    fun getContent(context: Context, om: ObjectModel, overlayImg: List<String>) {
         om.sectorInt = om.sectors.indexOf(om.sector)
         if (om.truncateTime) {
             om.time = om.time.take(om.timeTruncate)

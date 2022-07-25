@@ -149,7 +149,7 @@ class SevereDashboardActivity : BaseActivity() {
                 severeWarning.warningList.forEach { w ->
                     if (w.isCurrent) {
                         val objectCardDashAlertItem = ObjectCardDashAlertItem(this, boxWarnings, w)
-                        objectCardDashAlertItem.connect { ObjectIntent.showHazard(this, arrayOf(w.url, ""))  }
+                        objectCardDashAlertItem.connect { Route.hazard(this, arrayOf(w.url, ""))  }
                     }
                 }
             }
@@ -185,15 +185,15 @@ class SevereDashboardActivity : BaseActivity() {
             val card = Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
             if (it < 2) {
                 if (it == 0) {
-                    card.connect { ObjectIntent.showUsAlerts(this) }
+                    card.connect { Route.usAlerts(this) }
                 } else {
-                    card.connect { ObjectIntent.spcStormReports(this) }
+                    card.connect { Route.spcStormReports(this) }
                 }
             } else {
                 if (it < numbers.size) {
                     val number = numbers[it]
                     val type = types[it]
-                    card.connect { ObjectIntent.showMcd(this, arrayOf(number, "", type)) }
+                    card.connect { Route.mcd(this, arrayOf(number, "", type)) }
                 }
             }
         }

@@ -69,20 +69,20 @@ internal object UtilityRadarUI {
     }
 
     private fun showNearestForecast(context: Context, wxglSurfaceView: WXGLSurfaceView) {
-        ObjectIntent(context, ForecastActivity::class.java, ForecastActivity.URL, arrayOf(wxglSurfaceView.newY.toString(), "-" + wxglSurfaceView.newX.toString()))
+        Route(context, ForecastActivity::class.java, ForecastActivity.URL, arrayOf(wxglSurfaceView.newY.toString(), "-" + wxglSurfaceView.newX.toString()))
     }
 
     private fun showNearestMeteogram(context: Context, wxglSurfaceView: WXGLSurfaceView) {
         // http://www.nws.noaa.gov/mdl/gfslamp/meteoform.php
         // http://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=KTEW
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
-        ObjectIntent.showImage(context, arrayOf(UtilityWXOGL.getMeteogramUrl(obsSite.name), obsSite.name + " Meteogram"))
+        Route.image(context, arrayOf(UtilityWXOGL.getMeteogramUrl(obsSite.name), obsSite.name + " Meteogram"))
     }
 
     private fun showNearestWarning(context: Context, wxglSurfaceView: WXGLSurfaceView) {
         val polygonUrl = UtilityWXOGL.showTextProducts(wxglSurfaceView.latLon)
         if (polygonUrl != "") {
-            ObjectIntent.showHazard(context, arrayOf(polygonUrl, ""))
+            Route.hazard(context, arrayOf(polygonUrl, ""))
         }
     }
 
@@ -368,7 +368,7 @@ internal object UtilityRadarUI {
                 { UtilityWatch.show(wxglSurfaceView.latLon, polygonType) },
                 { text ->
                     if (text != "") {
-                        ObjectIntent.showMcd(context, arrayOf(text, "", polygonType.toString()))
+                        Route.mcd(context, arrayOf(text, "", polygonType.toString()))
                     }
                 }
         )

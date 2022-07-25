@@ -28,7 +28,7 @@ import joshuatee.wx.Extensions.parseMultiple
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 
 class ObjectCardAlertDetail(val context: Context) {
@@ -89,8 +89,8 @@ class ObjectCardAlertDetail(val context: Context) {
         if (capAlert.points.size < 2) {
             radarButton.visibility = View.GONE
         } else {
-            radarButton.connect { ObjectIntent.showRadarBySite(context, capAlert.getClosestRadarXml()) }
+            radarButton.connect { Route.radarBySite(context, capAlert.getClosestRadarXml()) }
         }
-        detailsButton.connect { ObjectIntent.showHazard(context, arrayOf(capAlert.url, "")) }
+        detailsButton.connect { Route.hazard(context, arrayOf(capAlert.url, "")) }
     }
 }

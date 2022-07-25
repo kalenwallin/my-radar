@@ -4,8 +4,6 @@
 // TODO [FIX] storm reports - having location follow gps breaks the location marker
 // TODO [REF] WXGLRender rename rid to radarSite
 // TODO [FIX] NSSL WRF needs better runtime detection (reference C++ code)
-// TODO [ADD] 'IntentService' is deprecated. Deprecated in Jav
-    https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // TODO [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 // TODO [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 // TODO [FIX] code cleanup in utilDownloadMcd/w/mpd
@@ -34,11 +32,11 @@
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [ADD] optimize for larger screens? ObjectImageSummary
-// [REF] shorten function names in ObjectIntent
 // [REF] rationalize multiple model activities
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
+// [REF] ObjectDialogue.generic - look for dup getContent calls
 ```
 [[_TOC_]]
 

@@ -40,7 +40,7 @@ import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityTimeSunMoon
 import joshuatee.wx.util.UtilityTime
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.LatLon
 import joshuatee.wx.ui.*
 
@@ -152,7 +152,7 @@ class ForecastActivity : BaseActivity() {
             hazardCards.add(CardText(this))
             hazardCards[z].setupHazard()
             hazardCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
-            hazardCards[z].connect { ObjectIntent.showHazard(this, arrayOf(objectHazards.urls[z])) }
+            hazardCards[z].connect { Route.hazard(this, arrayOf(objectHazards.urls[z])) }
             boxHazards.addWidget(hazardCards[z].get())
         }
     }

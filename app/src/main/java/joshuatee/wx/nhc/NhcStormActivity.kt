@@ -31,7 +31,7 @@ import joshuatee.wx.R
 import joshuatee.wx.notifications.UtilityNotificationNhc
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
 
@@ -134,7 +134,7 @@ class NhcStormActivity : BaseActivity() {
                         url = url.dropLast(2)
                     }
                     val fullUrl = url + imageUrls[index]
-                    ObjectIntent.showImage(this, arrayOf(fullUrl, ""))
+                    Route.image(this, arrayOf(fullUrl, ""))
                 }
             }
         }
@@ -152,12 +152,12 @@ class NhcStormActivity : BaseActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_cloud -> ObjectIntent.showVisNhc(this, stormData.goesUrl)
+            R.id.action_cloud -> Route.visNhc(this, stormData.goesUrl)
             R.id.action_share -> UtilityShare.text(this, stormData.name, "", bitmaps)
-            R.id.action_MIATCPEP2 -> ObjectIntent.showWpcText(this, arrayOf("${office}TCP${stormData.binNumber}"))
-            R.id.action_MIATCMEP2 -> ObjectIntent.showWpcText(this, arrayOf("${office}TCM${stormData.binNumber}"))
-            R.id.action_MIATCDEP2 -> ObjectIntent.showWpcText(this, arrayOf("${office}TCD${stormData.binNumber}"))
-            R.id.action_MIAPWSEP2 -> ObjectIntent.showWpcText(this, arrayOf("${office}PWS${stormData.binNumber}"))
+            R.id.action_MIATCPEP2 -> Route.wpcText(this, arrayOf("${office}TCP${stormData.binNumber}"))
+            R.id.action_MIATCMEP2 -> Route.wpcText(this, arrayOf("${office}TCM${stormData.binNumber}"))
+            R.id.action_MIATCDEP2 -> Route.wpcText(this, arrayOf("${office}TCD${stormData.binNumber}"))
+            R.id.action_MIAPWSEP2 -> Route.wpcText(this, arrayOf("${office}PWS${stormData.binNumber}"))
             R.id.action_mute_notification -> UtilityNotificationNhc.muteNotification(this, stormData.id)
             else -> return super.onOptionsItemSelected(item)
         }

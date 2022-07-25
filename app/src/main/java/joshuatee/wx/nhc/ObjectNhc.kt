@@ -24,7 +24,7 @@ package joshuatee.wx.nhc
 import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
@@ -185,7 +185,7 @@ class ObjectNhc(val context: Context, box: VBox) {
                 )
                 stormDataList.add(objectNhcStormDetails)
                 val card = ObjectCardNhcStormReportItem(context, boxText, objectNhcStormDetails)
-                card.connect { ObjectIntent.showNhcStorm(context, objectNhcStormDetails) }
+                card.connect { Route.nhcStorm(context, objectNhcStormDetails) }
             }
         }
     }
@@ -202,7 +202,7 @@ class ObjectNhc(val context: Context, box: VBox) {
                 Image(context, boxRows.last(), bitmap, imagesPerRow)
             }
             numberOfImages += 1
-            image.connect { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }
+            image.connect { Route.image(context, arrayOf(urls[index], imageTitles[index])) }
             bitmaps.add(bitmap)
             images.add(image)
         }
@@ -210,7 +210,7 @@ class ObjectNhc(val context: Context, box: VBox) {
 
     fun updateImageData(index: Int, bitmap: Bitmap) {
         images[index].set2(bitmap, imagesPerRow)
-        images[index].connect { ObjectIntent.showImage(context, arrayOf(urls[index], imageTitles[index])) }
+        images[index].connect { Route.image(context, arrayOf(urls[index], imageTitles[index])) }
     }
 
     private fun clearNhcNotificationBlock() {

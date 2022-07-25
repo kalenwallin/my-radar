@@ -37,7 +37,7 @@ import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectIntent
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.VBox
 
 class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListener {
@@ -146,7 +146,7 @@ class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListe
         mcdList.indices.forEach { mcdIndex ->
             val image = Image(this, box, bitmaps[mcdIndex])
             image.connect {
-                ObjectIntent.showMcd(this, arrayOf(mcdNumbers[mcdIndex], "", polygonType.toString()))
+                Route.mcd(this, arrayOf(mcdNumbers[mcdIndex], "", polygonType.toString()))
             }
         }
         if (mcdList.size == 1) {
