@@ -63,6 +63,9 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcswo)
+        arguments = intent.getStringArrayExtra(NUMBER)!!
+        day = arguments[0]
+        title = "Day $day Convective Outlook"
         box = VBox.fromResource(this)
         if (UtilityUI.isLandScape(this) && UtilityUI.isTablet()) {
             imagesPerRow = 4
@@ -77,9 +80,6 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             images[it].visibility = View.GONE
         }
         cardText = CardText(this, box, toolbar, toolbarBottom)
-        arguments = intent.getStringArrayExtra(NUMBER)!!
-        day = arguments[0]
-        title = "Day $day Convective Outlook"
         setupShareMenu()
         getContent()
     }
@@ -133,7 +133,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (day == "4-8") {
             textUrl = "SWOD48"
         }
-        FutureVoid(this, ::downloadImages, ::showImages)
+        FutureVoid(this, ::downloadImages) {}
         FutureVoid(this, { html = UtilityDownload.getTextProduct(this, textUrl) }, ::showText)
     }
 
@@ -152,19 +152,11 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun showImage(i: Int) {
-        setImageAndClickAction(i)
-    }
-
-    private fun showImages() {
-        // do nothing
-    }
-
     private fun showImageProduct(imageUrl: String, title: String) {
         ObjectIntent.showImage(this, arrayOf(imageUrl, title))
     }
 
-    private fun setImageAndClickAction(index: Int) {
+    private fun showImage(index: Int) {
         images[index].visibility = View.VISIBLE
         images[index].set(bitmaps[index], imagesPerRow)
         images[index].connect { showImageProduct(urls[index], imageLabel) }
