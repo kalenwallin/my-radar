@@ -31,7 +31,7 @@ import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.ui.ObjectFab
 
-class ObjectModelNoSpinner(val context: Context, var prefModel: String, numPanesStr: String) {
+class ObjectModel(val context: Context, var prefModel: String, numPanesStr: String) {
 
     var run = "00Z"
     var time = "00"

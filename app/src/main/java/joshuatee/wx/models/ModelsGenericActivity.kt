@@ -60,7 +60,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var miStatus: MenuItem
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
-    private lateinit var om: ObjectModelNoSpinner
+    private lateinit var om: ObjectModel
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
@@ -80,10 +80,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         arguments = intent.getStringArrayExtra(INFO)!!
-//        if (arguments == null) {
-//            arguments = arrayOf("1", "NCEP", "NCEP")
-//        }
-        om = ObjectModelNoSpinner(this, arguments[1], arguments[0])
+        om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_nospinner, R.menu.models_generic, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {

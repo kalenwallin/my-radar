@@ -41,7 +41,7 @@ import joshuatee.wx.util.UtilityTime
 
 object UtilityModels {
 
-    fun getContentNonSpinner(context: Context, om: ObjectModelNoSpinner, overlayImg: List<String>) {
+    fun getContentNonSpinner(context: Context, om: ObjectModel, overlayImg: List<String>) {
         om.sectorInt = om.sectors.indexOf(om.sector)
         if (om.truncateTime) {
             om.time = om.time.take(om.timeTruncate)
@@ -76,7 +76,7 @@ object UtilityModels {
         )
     }
 
-    private fun updateToolbarLabels(om: ObjectModelNoSpinner) {
+    private fun updateToolbarLabels(om: ObjectModel) {
         if (om.numPanes > 1) {
             setSubtitleRestoreIMGXYZOOM(
                     om.displayData.image,
@@ -91,7 +91,7 @@ object UtilityModels {
         }
     }
 
-    fun getAnimate(context: Context, om: ObjectModelNoSpinner, overlayImg: List<String>) {
+    fun getAnimate(context: Context, om: ObjectModel, overlayImg: List<String>) {
         FutureVoid(
             context,
             { (0 until om.numPanes).forEach { om.displayData.animDrawable[it] = om.getAnimate(it, overlayImg) } },
@@ -102,7 +102,7 @@ object UtilityModels {
         )
     }
 
-    private fun writePrefs(context: Context, om: ObjectModelNoSpinner) {
+    private fun writePrefs(context: Context, om: ObjectModel) {
         Utility.writePref(context, om.prefSector, om.sector)
         (0 until om.numPanes).forEach {
             Utility.writePref(context, om.prefParam + it.toString(), om.displayData.param[it])
@@ -110,7 +110,7 @@ object UtilityModels {
         }
     }
 
-    fun legacyShare(activity: Activity, animRan: Boolean, om: ObjectModelNoSpinner) {
+    fun legacyShare(activity: Activity, animRan: Boolean, om: ObjectModel) {
 //        if (animRan)
 //            UtilityShare.animGif(
 //                    activity,

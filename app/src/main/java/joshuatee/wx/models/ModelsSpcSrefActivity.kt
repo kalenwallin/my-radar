@@ -61,7 +61,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
-    private lateinit var om: ObjectModelNoSpinner
+    private lateinit var om: ObjectModel
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
     private val prefToken = "SPCSREF_FAV"
@@ -79,7 +79,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         arguments = intent.getStringArrayExtra(INFO)!!
-        om = ObjectModelNoSpinner(this, arguments[1], arguments[0])
+        om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_spcsref, R.menu.models_spcsref, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {

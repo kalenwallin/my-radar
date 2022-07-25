@@ -34,7 +34,7 @@ import joshuatee.wx.Extensions.startAnimation
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.models.ObjectModelNoSpinner
+import joshuatee.wx.models.ObjectModel
 import joshuatee.wx.models.UtilityModels
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.objects.FutureText2
@@ -123,7 +123,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
         prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
         prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"
-        displayData = DisplayData(this, this, numPanes, ObjectModelNoSpinner(this, "", ""))
+        displayData = DisplayData(this, this, numPanes, ObjectModel(this, "", ""))
         displayData.param[0] = "pmsl"
         displayData.paramLabel[0] = "MSL Pressure/Wind"
         if (numPanes > 1) {

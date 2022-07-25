@@ -25,12 +25,12 @@ import android.app.Activity
 import android.content.Context
 import android.graphics.drawable.AnimationDrawable
 import joshuatee.wx.R
-import joshuatee.wx.models.ObjectModelNoSpinner
+import joshuatee.wx.models.ObjectModel
 import joshuatee.wx.ui.OnSwipeTouchListener
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.UtilityImg
 
-class DisplayData(context: Context, activity: Activity, numPanes: Int, om: ObjectModelNoSpinner) {
+class DisplayData(context: Context, activity: Activity, numPanes: Int, om: ObjectModel) {
 
     var animDrawable = MutableList(numPanes) { AnimationDrawable() }
     var param = MutableList(numPanes) {""}

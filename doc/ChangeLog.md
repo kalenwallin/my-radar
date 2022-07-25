@@ -36,6 +36,10 @@
 // [ADD] optimize for larger screens? ObjectImageSummary
 // [REF] shorten function names in ObjectIntent
 // [REF] rename to ObjectModel
+// [REF] rationalize multiple model activities
+// [ADD] onrestart for MCD
+// [REF] rationalize multiple MCD activities
+// [REF] ObjectDateTime migration
 ```
 [[_TOC_]]
 
