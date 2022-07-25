@@ -416,14 +416,18 @@ internal object UtilityRadarUI {
     }
 
     private fun showNearestProduct(context: Context, polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView) {
-        FutureText2(
-                context,
-                { UtilityWatch.show(wxglSurfaceView.latLon, polygonType) },
-                { text ->
-                    if (text != "") {
-                        Route.mcd(context, arrayOf(text, "", polygonType.toString()))
-                    }
-                }
-        )
+        val text = UtilityWatch.show(wxglSurfaceView.latLon, polygonType)
+        if (text != "") {
+            Route.mcd(context, arrayOf(text, "", polygonType.toString()))
+        }
+//        FutureText2(
+//                context,
+//                { UtilityWatch.show(wxglSurfaceView.latLon, polygonType) },
+//                { text ->
+//                    if (text != "") {
+//                        Route.mcd(context, arrayOf(text, "", polygonType.toString()))
+//                    }
+//                }
+//        )
     }
 }
