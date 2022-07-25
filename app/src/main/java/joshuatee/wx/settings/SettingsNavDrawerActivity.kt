@@ -38,10 +38,9 @@ class SettingsNavDrawerActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_navdrawer, null, false)
+        setTitle("Navigation Drawer", "Turn items off or on for the main screen nav drawer.")
         box = VBox.fromResource(this)
         tokenList = UtilityNavDrawer.getNavDrawerTokenList(this)
-        title = "Navigation Drawer"
-        toolbar.subtitle = "Turn items off or on for the main screen nav drawer."
         UtilityNavDrawer.labels.forEach {
             box.addWidget(
                     ObjectSwitch(

@@ -45,8 +45,8 @@ class SettingsRadarActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
+        setTitle("Radar", "Please tap on text for additional help.")
         box = VBox.fromResource(this)
-        toolbar.subtitle = "Please tap on text for additional help."
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         CardText(this, box.get(), "Colors", textSize, SettingsColorsActivity::class.java, padding)
@@ -117,7 +117,6 @@ class SettingsRadarActivity : BaseActivity() {
                 Utility.writePref(this, "LOCDOT_FOLLOWS_GPS", "false")
             }
         }
-
         box.addWidget(
                 ObjectSwitch(
                         this,

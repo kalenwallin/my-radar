@@ -41,12 +41,12 @@ class SettingsMainActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
+        val version = Utility.getVersion(this)
+        setTitle("Settings", "$version, tap on text for additional help.")
         box = VBox.fromResource(this)
         UtilityTheme.setPrimaryColor(this)
-        val version = Utility.getVersion(this)
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        toolbar.subtitle = "$version, tap on text for additional help."
         val cardAbout = CardText(this, "About wX", textSize, padding)
         val cardLocations = CardText(this, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
         val cardNotif = CardText(this, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)

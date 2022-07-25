@@ -62,12 +62,11 @@ class SettingsUIActivity : BaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_ui, null, false)
+        setTitle("User Interface", "Please tap on text for additional help.")
         box = VBox.fromResource(this)
         et1 = findViewById(R.id.et1)
         et2 = findViewById(R.id.et2)
         et3 = findViewById(R.id.et3)
-
-        toolbar.subtitle = "Please tap on text for additional help."
         tilesPerRowStart = UIPreferences.tilesPerRow
         navDrawerMainScreen = UIPreferences.navDrawerMainScreen
         navDrawerMainScreenOnRight = UIPreferences.navDrawerMainScreenOnRight
@@ -445,7 +444,6 @@ class SettingsUIActivity : BaseActivity() {
         Utility.writePref(this, "TAB2_HEADER", et2.text.toString())
         Utility.writePref(this, "TAB3_HEADER", et3.text.toString())
         MyApplication.initPreferences(this)
-        //UtilityLog.d("Wx", "ONSTOP")
     }
 
     private fun setupEditText() {
