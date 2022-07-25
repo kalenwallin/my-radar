@@ -404,7 +404,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], prefToken)
         when (item.itemId) {
-            R.id.action_product -> ObjectDialogue.generic(this, favListParm, ::getContent) {
+            R.id.action_product -> ObjectDialogue.generic(this, favListParm, {}) {
                 when (it) {
                     1 -> Route.favoriteAdd(this, arrayOf("SPCMESO"))
                     2 -> Route.favoriteRemove(this, arrayOf("SPCMESO"))
