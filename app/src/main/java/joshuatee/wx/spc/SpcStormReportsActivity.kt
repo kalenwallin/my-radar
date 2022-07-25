@@ -93,6 +93,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_show_navdrawer_bottom_toolbar, R.menu.spc_stormreports)
+        val arguments = intent.getStringArrayExtra(DAY)!!
+        dayArgument = arguments[0]
+        setTitle("() Storm Reports -", dayArgument + helpTitle)
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         boxImages = VBox(this, box.get())
@@ -100,8 +103,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         image = Image(this, boxImages, UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
-        val arguments = intent.getStringArrayExtra(DAY)!!
-        dayArgument = arguments[0]
         val cal = Calendar.getInstance()
         year = cal.get(Calendar.YEAR)
         month = cal.get(Calendar.MONTH)
@@ -112,7 +113,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         previousYear = year
         previousMonth = month
         previousDay = day
-        setTitle("() Storm Reports -", dayArgument + helpTitle)
         updateIowaMesoData()
         imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
         textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
