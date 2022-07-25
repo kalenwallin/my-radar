@@ -50,10 +50,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.Route
-import joshuatee.wx.objects.ObjectPolygonWarning
-import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
@@ -642,7 +639,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
 //                    }
                 }
             }
-            R.id.action_settings -> startActivity(Intent(this, SettingsRadarActivity::class.java))
+            R.id.action_settings -> Route(this, SettingsRadarActivity::class.java)
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
             R.id.action_radar_2 -> showMultipaneRadar("2")
             R.id.action_radar_4 -> showMultipaneRadar("4")
@@ -784,7 +781,9 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                         dialogRadarLongPress!!
                 )
             } else {
-                paneList.forEach { wxglTextObjects[it].addLabels() }
+                paneList.forEach {
+                    wxglTextObjects[it].addLabels()
+                }
             }
         }
     }
@@ -795,7 +794,11 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         override fun run() {
             if (mHandler != null) {
                 if (loopCount > 0) {
-                    if (inOglAnim) animTriggerDownloads = true else getContent()
+                    if (inOglAnim) {
+                        animTriggerDownloads = true
+                    } else {
+                        getContent()
+                    }
                 }
                 loopCount += 1
                 handler.postDelayed(this, mInterval.toLong())
@@ -960,7 +963,6 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                                     wxglRender.rid = radarSitesForFavorites[it].split(" ").getOrNull(0) ?: ""
                                 }
                                 mapSwitch(wxglRender.rid)
-                                //getContent()
                             }
                         }
                         if (firstTime) {
@@ -992,9 +994,12 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun getContentVwp() = GlobalScope.launch(uiDispatcher) {
-        val data = withContext(Dispatchers.IO) { UtilityWXOGL.getVwp(this@WXGLRadarActivityNew, wxglRender.rid) }
-        Route.text(this@WXGLRadarActivityNew, arrayOf(data, wxglRender.rid + " VAD Wind Profile"))
+    private fun getContentVwp() {
+//        val data = withContext(Dispatchers.IO) { UtilityWXOGL.getVwp(this@WXGLRadarActivityNew, wxglRender.rid) }
+//        Route.text(this@WXGLRadarActivityNew, arrayOf(data, wxglRender.rid + " VAD Wind Profile"))
+
+        FutureText2(this, { UtilityWXOGL.getVwp(this, wxglRender.rid) })
+                { data -> Route.text(this, arrayOf(data, wxglRender.rid + " VAD Wind Profile")) }
     }
 
     private fun getReflectivity() {
