@@ -266,7 +266,9 @@ internal object UtilityRadarUI {
             wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
-        if (RadarPreferences.locationDotFollowsGps) fnGps()
+        if (RadarPreferences.locationDotFollowsGps) {
+            fnGps()
+        }
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
             wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archiveMode)
@@ -280,7 +282,11 @@ internal object UtilityRadarUI {
 
     fun plotWarningPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
-            if (PolygonType.TST.pref && !archiveMode) wxglRender.constructWarningLines() else wxglRender.deconstructWarningLines()
+            if (PolygonType.TST.pref && !archiveMode) {
+                wxglRender.constructWarningLines()
+            } else {
+                wxglRender.deconstructWarningLines()
+            }
             wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
@@ -288,7 +294,11 @@ internal object UtilityRadarUI {
 
     fun plotMcdWatchPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
-            if (PolygonType.MCD.pref && !archiveMode) wxglRender.constructWatchMcdLines() else wxglRender.deconstructWatchMcdLines()
+            if (PolygonType.MCD.pref && !archiveMode) {
+                wxglRender.constructWatchMcdLines()
+            } else {
+                wxglRender.deconstructWatchMcdLines()
+            }
             wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
@@ -296,7 +306,11 @@ internal object UtilityRadarUI {
 
     fun plotMpdPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
-            if (PolygonType.MPD.pref && !archiveMode) wxglRender.constructMpdLines() else wxglRender.deconstructMpdLines()
+            if (PolygonType.MPD.pref && !archiveMode) {
+                wxglRender.constructMpdLines()
+            } else {
+                wxglRender.deconstructMpdLines()
+            }
             wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
