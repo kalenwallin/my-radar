@@ -31,6 +31,7 @@ import android.view.MenuItem
 import android.view.View
 import java.util.Locale
 import joshuatee.wx.R
+import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
@@ -102,7 +103,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = menu.findItem(R.id.action_status)
         miStatus.title = "in through"
-        om.displayData = DisplayDataNoSpinner(this, this, om.numPanes, om)
+        om.displayData = DisplayData(this, this, om.numPanes, om)
         om.sector = Utility.readPref(this, om.prefSector, om.sectors[0])
         UtilityModelSpcHrefInterface.createData()
         objectNavDrawerCombo = ObjectNavDrawerCombo(

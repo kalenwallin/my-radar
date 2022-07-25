@@ -19,17 +19,18 @@
 
  */
 
-package joshuatee.wx.models
+package joshuatee.wx.objects
 
 import android.app.Activity
 import android.content.Context
 import android.graphics.drawable.AnimationDrawable
 import joshuatee.wx.R
+import joshuatee.wx.models.ObjectModelNoSpinner
 import joshuatee.wx.ui.OnSwipeTouchListener
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.UtilityImg
 
-class DisplayDataNoSpinner(context: Context, activity: Activity, numPanes: Int, om: ObjectModelNoSpinner) {
+class DisplayData(context: Context, activity: Activity, numPanes: Int, om: ObjectModelNoSpinner) {
 
     var animDrawable = MutableList(numPanes) { AnimationDrawable() }
     var param = MutableList(numPanes) {""}

@@ -34,9 +34,9 @@ import joshuatee.wx.Extensions.startAnimation
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.models.DisplayDataNoSpinner
 import joshuatee.wx.models.ObjectModelNoSpinner
 import joshuatee.wx.models.UtilityModels
+import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
@@ -87,7 +87,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var prefParam: String
     private lateinit var prefParamLabel: String
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
-    private lateinit var displayData: DisplayDataNoSpinner
+    private lateinit var displayData: DisplayData
     private val prefToken = "SPCMESO_FAV"
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -123,7 +123,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
         prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
         prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"
-        displayData = DisplayDataNoSpinner(this, this, numPanes, ObjectModelNoSpinner(this, "", ""))
+        displayData = DisplayData(this, this, numPanes, ObjectModelNoSpinner(this, "", ""))
         displayData.param[0] = "pmsl"
         displayData.paramLabel[0] = "MSL Pressure/Wind"
         if (numPanes > 1) {

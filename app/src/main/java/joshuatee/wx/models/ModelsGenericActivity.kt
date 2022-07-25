@@ -33,6 +33,7 @@ import androidx.core.view.GravityCompat
 import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectIntent
@@ -118,7 +119,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = menu.findItem(R.id.action_status)
         miStatus.title = "in through"
-        om.displayData = DisplayDataNoSpinner(this, this, om.numPanes, om)
+        om.displayData = DisplayData(this, this, om.numPanes, om)
         objectNavDrawer = ObjectNavDrawer(this, om.labels, om.params)
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         objectNavDrawer.setListener2 { _, _, position, _ ->

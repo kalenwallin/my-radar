@@ -28,6 +28,7 @@ import android.graphics.drawable.AnimationDrawable
 import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.safeGet
+import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.ui.ObjectFab
 
 class ObjectModelNoSpinner(val context: Context, var prefModel: String, numPanesStr: String) {
@@ -56,7 +57,7 @@ class ObjectModelNoSpinner(val context: Context, var prefModel: String, numPanes
     var prefModelIndex = "MODEL_$prefModel${numPanesStr}_INDEX"
     private var modelIndex = 0
     var rtd = RunTimeData()
-    lateinit var displayData: DisplayDataNoSpinner
+    lateinit var displayData: DisplayData
     var sectors = listOf("")
     var labels = listOf("")
     var params = listOf("")
