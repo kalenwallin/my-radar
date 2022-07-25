@@ -78,8 +78,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var filter = "All"
     private var text = ""
     private var bitmap = UtilityImg.getBlankBitmap()
-    // FIXME get rid of this and create a method to iterate over storm reports
-    private val out = StringBuilder(5000)
+    private val textForShare = StringBuilder(5000)
     private var stormReports = mutableListOf<StormReport>()
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var scrollView: ScrollView
@@ -138,11 +137,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         FutureVoid(this, ::downloadImage, ::updateImage)
     }
 
-    private fun addListener() {
-        image.connect {
-            objectDatePicker = ObjectDatePicker(this, year, month, day, ::updateDisplay)
-        }
-    }
+//    private fun addListener() {
+//        image.connect { objectDatePicker = ObjectDatePicker(this, year, month, day, ::updateDisplay) }
+//    }
 
     private fun downloadImage() {
         if (firstRun) {
@@ -152,7 +149,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun updateImage() {
         image.set2(bitmap)
-        addListener()
+        image.connect { objectDatePicker = ObjectDatePicker(this, year, month, day, ::updateDisplay) }
+//        addListener()
     }
 
     private fun download() {
@@ -162,11 +160,11 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun displayData() {
-        out.setLength(0)
+        textForShare.setLength(0)
         val linesOfData = text.split("<br>").dropLastWhile { it.isEmpty() }
         mapState.clear()
         boxText.removeChildrenAndLayout()
-        addListener()
+//        addListener()
         image.resetZoom()
         val cardText = CardText(this, boxText)
         cardText.visibility = View.GONE
@@ -205,7 +203,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         var mapOut = mapState.toString()
         mapOut = mapOut.replace("[{}]".toRegex(), "")
         cardText.text = mapOut
-        out.insert(0, Utility.fromHtml("<br><b>" + mapOut + GlobalVariables.newline + "</b><br>"))
+        textForShare.insert(0, Utility.fromHtml("<br><b>" + mapOut + GlobalVariables.newline + "</b><br>"))
         if (firstRun) {
             stateArray = mapState.keys.toList()
             val stateArrayLabel = mutableListOf<String>()
@@ -295,7 +293,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             y = "0.0"
         }
         if (prod == "L2REF" || prod == "L2VEL") {
-            UtilityLog.d("wx LEVEL2", patternL2)
             ObjectIntent.showRadar(this, arrayOf(radarSite, "", prod, "", patternL2, x, y))
         }
     }
@@ -313,12 +310,12 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (objectNavDrawer.onOptionsItemSelected(item)) {
             return true
         }
-        if (audioPlayMenu(item.itemId, out.toString(), "spcstreports", "spcstreports")) {
+        if (audioPlayMenu(item.itemId, textForShare.toString(), "spcstreports", "spcstreports")) {
             return true
         }
         when (item.itemId) {
-            R.id.action_share_all -> UtilityShare.bitmap(this, "Storm Reports - $dayArgument", bitmap, out.toString())
-            R.id.action_share_text -> UtilityShare.text(this, "Storm Reports - $dayArgument", out.toString())
+            R.id.action_share_all -> UtilityShare.bitmap(this, "Storm Reports - $dayArgument", bitmap, textForShare.toString())
+            R.id.action_share_text -> UtilityShare.text(this, "Storm Reports - $dayArgument", textForShare.toString())
             R.id.action_share_image -> UtilityShare.bitmap(this, "Storm Reports - $dayArgument", bitmap)
             R.id.action_lsrbywfo -> ObjectIntent(this, LsrByWfoActivity::class.java, LsrByWfoActivity.URL, arrayOf(Location.wfo, "LSR"))
             else -> return super.onOptionsItemSelected(item)
