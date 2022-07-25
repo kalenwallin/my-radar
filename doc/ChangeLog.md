@@ -37,6 +37,7 @@
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [REF] use setTitle in activites
 // [ADD] optimize for larger screens? ObjectImageSummary
+// [REF] encapsulate date picker
 ```
 [[_TOC_]]
 

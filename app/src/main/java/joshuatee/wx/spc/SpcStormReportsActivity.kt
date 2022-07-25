@@ -113,8 +113,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         previousYear = year
         previousMonth = month
         previousDay = day
-        title = "() Storm Reports -"
-        toolbar.subtitle = no
+        setTitle("() Storm Reports -", no)
         updateIowaMesoData()
         imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.gif"
         textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.csv"
