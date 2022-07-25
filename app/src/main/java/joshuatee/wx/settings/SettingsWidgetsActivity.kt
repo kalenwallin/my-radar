@@ -44,9 +44,9 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_widgets, null, false)
+        setTitle("Widgets", "Please tap on text for additional help.")
         box = VBox.fromResource(this)
         abSwitch = findViewById(R.id.abSwitch)
-        toolbar.subtitle = "Please tap on text for additional help."
         val locations = (1 until Location.numLocations + 1).map {
             "$it: " + Utility.readPref(this, "LOC" + it + "_LABEL", "").take(20)
         }

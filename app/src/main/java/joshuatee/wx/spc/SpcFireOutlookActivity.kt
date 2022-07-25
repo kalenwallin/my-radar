@@ -67,8 +67,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         arguments = intent.getStringArrayExtra(NUMBER)!!
         textProduct = arguments[0]
         imageUrl = arguments[1]
-        title = "Fire Weather Outlook"
-        toolbar.subtitle = "SPC $textProduct"
+        setTitle("Fire Weather Outlook", "SPC $textProduct")
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
