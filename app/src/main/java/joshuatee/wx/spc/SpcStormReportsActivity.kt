@@ -59,7 +59,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     companion object { const val DAY = "" }
 
-    private var no = ""
+    private var dayArgument = ""
     private var imgUrl = ""
     private var textUrl = ""
     private var iowaMesoStr = ""
@@ -102,21 +102,21 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
         val arguments = intent.getStringArrayExtra(DAY)!!
-        no = arguments[0]
+        dayArgument = arguments[0]
         val cal = Calendar.getInstance()
         year = cal.get(Calendar.YEAR)
         month = cal.get(Calendar.MONTH)
         day = cal.get(Calendar.DAY_OF_MONTH)
-        if (no == "yesterday") {
+        if (dayArgument == "yesterday") {
             day -= 1
         }
         previousYear = year
         previousMonth = month
         previousDay = day
-        setTitle("() Storm Reports -", no + helpTitle)
+        setTitle("() Storm Reports -", dayArgument + helpTitle)
         updateIowaMesoData()
-        imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.gif"
-        textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.csv"
+        imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
+        textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
         stateArray = listOf("")
         objectNavDrawer = ObjectNavDrawer(this, stateArray)
         objectNavDrawer.setListener2 { _, _, position, _ ->
@@ -218,7 +218,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             firstRun = false
         }
-        setTitle("($stormCnt) Storm Reports - $filter", no + helpTitle)
+        setTitle("($stormCnt) Storm Reports - $filter", dayArgument + helpTitle)
         if (stormCnt > 0) {
             cardText.visibility = View.VISIBLE
         } else {
@@ -232,9 +232,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         day = objectDatePicker.day
         if (previousMonth != month || previousYear != year || previousDay != day) {
             updateIowaMesoData()
-            no = date + "_rpts"
-            imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.gif"
-            textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.csv"
+            dayArgument = date + "_rpts"
+            imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
+            textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
             firstRun = true
             filter = "All"
             getContent()
@@ -318,9 +318,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             return true
         }
         when (item.itemId) {
-            R.id.action_share_all -> UtilityShare.bitmap(this, "Storm Reports - $no", bitmap, out.toString())
-            R.id.action_share_text -> UtilityShare.text(this, "Storm Reports - $no", out.toString())
-            R.id.action_share_image -> UtilityShare.bitmap(this, "Storm Reports - $no", bitmap)
+            R.id.action_share_all -> UtilityShare.bitmap(this, "Storm Reports - $dayArgument", bitmap, out.toString())
+            R.id.action_share_text -> UtilityShare.text(this, "Storm Reports - $dayArgument", out.toString())
+            R.id.action_share_image -> UtilityShare.bitmap(this, "Storm Reports - $dayArgument", bitmap)
             R.id.action_lsrbywfo -> ObjectIntent(this, LsrByWfoActivity::class.java, LsrByWfoActivity.URL, arrayOf(Location.wfo, "LSR"))
             else -> return super.onOptionsItemSelected(item)
         }
