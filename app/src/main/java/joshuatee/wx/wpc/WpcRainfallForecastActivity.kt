@@ -64,6 +64,10 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
+        arguments = intent.getStringArrayExtra(NUMBER)!!
+        textProduct = arguments[0]
+        imageUrl = arguments[1]
+        setTitle("Day " + arguments[2] + " Excessive Rainfall Discussion", textProduct)
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
         tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
@@ -74,11 +78,6 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
             Image(this, box)
         }
         cardText = CardText(this, box, toolbar, toolbarBottom)
-        arguments = intent.getStringArrayExtra(NUMBER)!!
-        textProduct = arguments[0]
-        imageUrl = arguments[1]
-        title = "Day " + arguments[2] + " Excessive Rainfall Discussion"
-        toolbar.subtitle = textProduct
         getContent()
     }
 

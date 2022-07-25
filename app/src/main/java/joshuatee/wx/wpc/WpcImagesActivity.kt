@@ -101,11 +101,10 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     private fun getContent() {
         if (!calledFromHomeScreen) {
-            title = "Images"
-            toolbar.subtitle = objectNavDrawerCombo.getLabel()
+            setTitle("Images", objectNavDrawerCombo.getLabel())
         } else {
-            title = "Images"
-            toolbar.subtitle = GlobalArrays.nwsImageProducts.findLast { it.startsWith("$homeScreenId:") }!!.split(":")[1]
+            val subtitle = GlobalArrays.nwsImageProducts.findLast { it.startsWith("$homeScreenId:") }!!.split(":")[1]
+            setTitle("Images", subtitle)
         }
         FutureVoid(this, ::download, ::update)
     }
