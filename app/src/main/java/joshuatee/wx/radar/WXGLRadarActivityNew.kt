@@ -135,7 +135,6 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
     private var paneList = listOf<Int>()
     private var wxglTextObjects = mutableListOf<WXGLTextObject>()
     private var dialogRadarLongPress: ObjectDialogue? = null
-    private var isGetContentInProgress = false
     private val animateButtonPlayString = "Animate Frames"
     private val animateButtonStopString = "Stop animation"
     private val pauseButtonString = "Pause animation"
@@ -169,7 +168,6 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
             window.statusBarColor = Color.TRANSPARENT
         }
         spotterShowSelected = false
-        isGetContentInProgress = false
         locXCurrent = joshuatee.wx.settings.Location.x
         locYCurrent = joshuatee.wx.settings.Location.y
         val arguments = intent.getStringArrayExtra(RID)
@@ -353,146 +351,142 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun getContent() {
-        radarSitesForFavorites = UtilityFavorites.setupMenu(this@WXGLRadarActivityNew, UIPreferences.ridFav, wxglRender.rid, prefToken)
+    @Synchronized private fun getContent() {
+        radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, wxglRender.rid, prefToken)
         invalidateOptionsMenu()
-        if (!isGetContentInProgress) {
-            isGetContentInProgress = true
-            val ridIsTdwr = WXGLNexrad.isRidTdwr(wxglRender.rid)
-            if (ridIsTdwr) {
-                l3Menu.isVisible = false
-                l2Menu.isVisible = false
-                tdwrMenu.isVisible = true
-            } else {
-                l3Menu.isVisible = true
-                l2Menu.isVisible = true
-                tdwrMenu.isVisible = false
+        val ridIsTdwr = WXGLNexrad.isRidTdwr(wxglRender.rid)
+        if (ridIsTdwr) {
+            l3Menu.isVisible = false
+            l2Menu.isVisible = false
+            tdwrMenu.isVisible = true
+        } else {
+            l3Menu.isVisible = true
+            l2Menu.isVisible = true
+            tdwrMenu.isVisible = false
+        }
+        if ((wxglRender.product.matches(Regex("N[0-3]Q")) || wxglRender.product == "L2REF") && ridIsTdwr) {
+            if (tilt == "3") {
+                tilt = "2"
             }
-            if ((wxglRender.product.matches(Regex("N[0-3]Q")) || wxglRender.product == "L2REF") && ridIsTdwr) {
-                if (tilt == "3") {
-                    tilt = "2"
+            wxglRender.product = "TZL"
+        }
+        if ((wxglRender.product == "TZL" || wxglRender.product.startsWith("TZ")) && !ridIsTdwr) {
+            wxglRender.product = "N" + tilt + "Q"
+        }
+        if ((wxglRender.product.matches(Regex("N[0-3]U")) || wxglRender.product == "L2VEL") && ridIsTdwr) {
+            if (tilt == "3") {
+                tilt = "2"
+            }
+            wxglRender.product = "TV$tilt"
+        }
+        if (wxglRender.product.startsWith("TV") && !ridIsTdwr) {
+            wxglRender.product = "N" + tilt + "U"
+        }
+        title = wxglRender.product
+        adjustTiltMenu()
+        setStarButton()
+        toolbar.subtitle = ""
+        if (!wxglRender.product.startsWith("2")) {
+            UtilityRadarUI.initWxOglGeom(
+                    wxglSurfaceView,
+                    wxglRender,
+                    0,
+                    oldRadarSites, // was oldRidArr
+                    wxglRenders,
+                    wxglTextObjects,
+                    paneList,
+                    objectImageMap,
+                    wxglSurfaceViews,
+                    ::getGPSFromDouble,
+                    ::getLatLon,
+                    archiveMode
+            )
+        }
+        FutureVoid(this, {
+            UtilityRadarUI.plotRadar(
+                    wxglRender,
+                    urlStr,
+                    this,
+                    ::getGPSFromDouble,
+                    ::getLatLon,
+                    true,
+                    archiveMode
+            )
+        }, {
+                if (!oglInView) {
+                    img.visibility = View.GONE
+                    wxglSurfaceView.visibility = View.VISIBLE
+                    oglInView = true
                 }
-                wxglRender.product = "TZL"
-            }
-            if ((wxglRender.product == "TZL" || wxglRender.product.startsWith("TZ")) && !ridIsTdwr) {
-                wxglRender.product = "N" + tilt + "Q"
-            }
-            if ((wxglRender.product.matches(Regex("N[0-3]U")) || wxglRender.product == "L2VEL") && ridIsTdwr) {
-                if (tilt == "3") {
-                    tilt = "2"
+                if (ridChanged && !restartedZoom) {
+                    ridChanged = false
                 }
-                wxglRender.product = "TV$tilt"
-            }
-            if (wxglRender.product.startsWith("TV") && !ridIsTdwr) {
-                wxglRender.product = "N" + tilt + "U"
-            }
-            title = wxglRender.product
-            adjustTiltMenu()
-            setStarButton()
-            toolbar.subtitle = ""
-            if (!wxglRender.product.startsWith("2")) {
-                UtilityRadarUI.initWxOglGeom(
-                        wxglSurfaceView,
-                        wxglRender,
-                        0,
-                        oldRadarSites, // was oldRidArr
-                        wxglRenders,
-                        wxglTextObjects,
-                        paneList,
-                        objectImageMap,
-                        wxglSurfaceViews,
-                        ::getGPSFromDouble,
-                        ::getLatLon,
-                        archiveMode
-                )
-            }
+                if (restartedZoom) {
+                    restartedZoom = false
+                    ridChanged = false
+                }
+                if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
+                    UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
+                }
+                if (PolygonType.SPOTTER_LABELS.pref && !archiveMode) {
+                    UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
+                }
+                wxglSurfaceView.requestRender()
+                UtilityRadarUI.updateLastRadarTime(this@WXGLRadarActivityNew)
+        })
+        if (legendShown && wxglRender.product != oldProd && wxglRender.product != "DSA" && wxglRender.product != "DAA") {
+            updateLegend()
+        }
+        if (legendShown && (wxglRender.product == "DSA" || wxglRender.product == "DAA" || wxglRender.product == "N0U")) {
+            dspLegendMax = (255.0f / wxglRender.wxglNexradLevel3.halfword3132) * 0.01f
+            velMax = wxglRender.wxglNexradLevel3.halfword48
+            velMin = wxglRender.wxglNexradLevel3.halfword47
+            updateLegend()
+        }
+        oldProd = wxglRender.product
+        setSubTitle()
+        animRan = false
+        firstRun = false
+        FutureVoid(this, { UtilityDownloadWarnings.get(this) },
+                {
+                    if (!wxglRender.product.startsWith("2")) {
+                        UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
+                    }
+                    // FIXME move to method
+                    val tstCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
+                    val torCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
+                    val ffwCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
+                    if (RadarPreferences.radarWarnings) {
+                        title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
+                    }
+                })
+        // FIXME TODO break up
+        if (PolygonType.MCD.pref && !archiveMode) {
             FutureVoid(this, {
-                UtilityRadarUI.plotRadar(
-                        wxglRender,
-                        urlStr,
-                        this@WXGLRadarActivityNew,
-                        ::getGPSFromDouble,
-                        ::getLatLon,
-                        true,
-                        archiveMode
-                )
+                UtilityDownloadMcd.get(this)
+                UtilityDownloadWatch.get(this)
             }, {
-                    if (!oglInView) {
-                        img.visibility = View.GONE
-                        wxglSurfaceView.visibility = View.VISIBLE
-                        oglInView = true
-                    }
-                    if (ridChanged && !restartedZoom) {
-                        ridChanged = false
-                    }
-                    if (restartedZoom) {
-                        restartedZoom = false
-                        ridChanged = false
-                    }
-                    if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
-                        UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
-                    }
-                    if (PolygonType.SPOTTER_LABELS.pref && !archiveMode) {
-                        UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
-                    }
-                    wxglSurfaceView.requestRender()
-                    UtilityRadarUI.updateLastRadarTime(this@WXGLRadarActivityNew)
+                if (!wxglRender.product.startsWith("2")) {
+                    UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceView, wxglRender, archiveMode)
+                }
             })
-            if (legendShown && wxglRender.product != oldProd && wxglRender.product != "DSA" && wxglRender.product != "DAA") {
-                updateLegend()
-            }
-            if (legendShown && (wxglRender.product == "DSA" || wxglRender.product == "DAA" || wxglRender.product == "N0U")) {
-                dspLegendMax = (255.0f / wxglRender.wxglNexradLevel3.halfword3132) * 0.01f
-                velMax = wxglRender.wxglNexradLevel3.halfword48
-                velMin = wxglRender.wxglNexradLevel3.halfword47
-                updateLegend()
-            }
-            oldProd = wxglRender.product
-            setSubTitle()
-            animRan = false
-            firstRun = false
-            FutureVoid(this, { UtilityDownloadWarnings.get(this@WXGLRadarActivityNew) },
-                    {
-                        if (!wxglRender.product.startsWith("2")) {
-                            UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
-                        }
-                        // FIXME move to method
-                        val tstCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
-                        val torCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
-                        val ffwCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
-                        if (RadarPreferences.radarWarnings) {
-                            title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
-                        }
-                    })
-            // FIXME TODO break up
-            if (PolygonType.MCD.pref && !archiveMode) {
-                FutureVoid(this, {
-                    UtilityDownloadMcd.get(this@WXGLRadarActivityNew)
-                    UtilityDownloadWatch.get(this@WXGLRadarActivityNew)
-                }, {
-                    if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceView, wxglRender, archiveMode)
-                    }
-                })
-            }
-            if (PolygonType.MPD.pref && !archiveMode) {
-                FutureVoid(this, { UtilityDownloadMpd.get(this@WXGLRadarActivityNew) }, {
-                    if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
-                    }
-                })
-            }
-            if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
-                FutureVoid(this, { UtilityWpcFronts.get(this@WXGLRadarActivityNew) }, {
-                    if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
-                    }
-                    UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
-                })
-            }
+        }
+        if (PolygonType.MPD.pref && !archiveMode) {
+            FutureVoid(this, { UtilityDownloadMpd.get(this) }, {
+                if (!wxglRender.product.startsWith("2")) {
+                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
+                }
+            })
+        }
+        if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
+            FutureVoid(this, { UtilityWpcFronts.get(this) }, {
+                if (!wxglRender.product.startsWith("2")) {
+                    UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
+                }
+                UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
+            })
+        }
 //            UtilityRadarUI.updateLastRadarTime(this@WXGLRadarActivityNew)
-            isGetContentInProgress = false
-        } // end check is get content in progress
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
