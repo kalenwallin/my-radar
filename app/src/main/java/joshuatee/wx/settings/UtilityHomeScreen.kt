@@ -106,7 +106,7 @@ internal object UtilityHomeScreen {
 
         HM_CLASS["STRPT"] = SpcStormReportsActivity::class.java
         HM_CLASS_ARGS["STRPT"] = arrayOf("today")
-        HM_CLASS_ID["STRPT"] = SpcStormReportsActivity.NO
+        HM_CLASS_ID["STRPT"] = SpcStormReportsActivity.DAY
 
         if (UIPreferences.lightningUseGoes) {
             HM_CLASS["LTG"] = GoesActivity::class.java

@@ -34,7 +34,7 @@
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [ADD] optimize for larger screens? ObjectImageSummary
-// [REF] encapsulate date picker
+// [REF] shorten function names in ObjectIntent
 ```
 [[_TOC_]]
 

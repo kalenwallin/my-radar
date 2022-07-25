@@ -57,7 +57,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // 1: string "yesterday" or "today"
     //
 
-    companion object { const val NO = "" }
+    companion object { const val DAY = "" }
 
     private var no = ""
     private var imgUrl = ""
@@ -101,7 +101,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         image = Image(this, boxImages, UtilityImg.getBlankBitmap())
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbarBottom.menu.findItem(R.id.action_playlist).isVisible = false
-        val arguments = intent.getStringArrayExtra(NO)!!
+        val arguments = intent.getStringArrayExtra(DAY)!!
         no = arguments[0]
         val cal = Calendar.getInstance()
         year = cal.get(Calendar.YEAR)

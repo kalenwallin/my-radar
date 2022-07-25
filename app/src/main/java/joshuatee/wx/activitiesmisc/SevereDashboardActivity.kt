@@ -187,7 +187,7 @@ class SevereDashboardActivity : BaseActivity() {
                 if (it == 0) {
                     card.connect { ObjectIntent.showUsAlerts(this) }
                 } else {
-                    card.connect { ObjectIntent.showSpcStormReports(this) }
+                    card.connect { ObjectIntent.spcStormReports(this) }
                 }
             } else {
                 if (it < numbers.size) {

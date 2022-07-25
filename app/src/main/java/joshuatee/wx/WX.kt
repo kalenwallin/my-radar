@@ -245,7 +245,7 @@ class WX : CommonActionBarFragment() {
                     R.id.spc_mesoanalysis -> ObjectIntent(this,SpcMesoActivity::class.java, SpcMesoActivity.INFO, arrayOf("", "1", "SPCMESO"))
                     R.id.spc_soundings -> ObjectIntent.showSounding(this)
                     R.id.spc_sref -> ObjectIntent(this, ModelsSpcSrefActivity::class.java, ModelsSpcSrefActivity.INFO, arrayOf("1", "SPCSREF", "SPCSREF"))
-                    R.id.spc_storm_reports -> ObjectIntent.showSpcStormReports(this)
+                    R.id.spc_storm_reports -> ObjectIntent.spcStormReports(this)
                     R.id.spc_thunderstorm_outlooks -> ObjectIntent(this, SpcThunderStormOutlookActivity::class.java)
                     R.id.spotters -> ObjectIntent(this, SpottersActivity::class.java)
                     R.id.twitter_states -> ObjectIntent(this, WebViewTwitter::class.java)

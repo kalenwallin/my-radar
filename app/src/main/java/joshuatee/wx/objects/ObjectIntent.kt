@@ -150,8 +150,8 @@ class ObjectIntent() {
 //            ObjectIntent(context, RadarMosaicNwsActivity::class.java, RadarMosaicNwsActivity.URL, arrayOf("CONUS"))
         }
 
-        fun showSpcStormReports(context: Context) {
-            ObjectIntent(context, SpcStormReportsActivity::class.java, SpcStormReportsActivity.NO, arrayOf("today"))
+        fun spcStormReports(context: Context) {
+            ObjectIntent(context, SpcStormReportsActivity::class.java, SpcStormReportsActivity.DAY, arrayOf("today"))
         }
 
         fun showSpcSwo(context: Context, array: Array<String>) {
