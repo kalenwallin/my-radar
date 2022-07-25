@@ -24,7 +24,6 @@ package joshuatee.wx.spc
 import android.annotation.SuppressLint
 import java.util.Calendar
 import java.util.Locale
-import java.util.TreeMap
 import android.os.Bundle
 import android.content.res.Configuration
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
@@ -63,7 +62,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var imgUrl = ""
     private var textUrl = ""
     private var iowaMesoStr = ""
-    private val mapState = TreeMap<String, Int>()
+    private val mapState = mutableMapOf<String, Int>()
     private var date = ""
     private var monthStr = ""
     private var dayStr = ""
