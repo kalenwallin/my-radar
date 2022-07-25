@@ -26,6 +26,10 @@ import android.content.Context
 import joshuatee.wx.util.UtilityTime
 import java.util.*
 
+//
+// Used in SpcStormReportsActivity
+//
+
 class ObjectDatePicker(context: Context, var year: Int, var month: Int, var day: Int, private val updateFunc: () -> Unit) {
 
     private val pDateSetListener =
@@ -33,8 +37,7 @@ class ObjectDatePicker(context: Context, var year: Int, var month: Int, var day:
                 year = yearInDate
                 month = monthOfYear
                 day = dayOfMonth
-                //updateDisplay()
-                updateFunc
+                updateFunc()
             }
 
     init {

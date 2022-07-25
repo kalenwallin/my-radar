@@ -38,8 +38,10 @@
 ```
 [[_TOC_]]
 
-## 55635 2022_07_24
+## 55635 2022_07_25
 * [REF] misc refactor
+* [ADD] ObjectDatePicker for SpcStormReportsActivity
+* [ADD] SpcStormReportsActivity - add subtitle indicating you can tape the image to open a date picker
 
 ## 55634 2022_07_24
 * [REF] misc refactor

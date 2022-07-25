@@ -26,7 +26,6 @@ import java.util.Calendar
 import java.util.Locale
 import java.util.TreeMap
 import android.os.Bundle
-import android.app.DatePickerDialog
 import android.content.res.Configuration
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.ContextMenu
@@ -89,7 +88,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var image: Image
     private lateinit var boxImages: VBox
     private lateinit var boxText: VBox
-
+    private lateinit var objectDatePicker: ObjectDatePicker
+    private val helpTitle = " - tap image for date picker"
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -113,7 +113,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         previousYear = year
         previousMonth = month
         previousDay = day
-        setTitle("() Storm Reports -", no)
+        setTitle("() Storm Reports -", no + helpTitle)
         updateIowaMesoData()
         imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.gif"
         textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$no.csv"
@@ -141,15 +141,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun addListener() {
         image.connect {
-            val stDatePicker = DatePickerDialog(this, pDateSetListener, year, month, day)
-            val cal = Calendar.getInstance()
-            cal.set(Calendar.YEAR, 2004) // 2011-05-27 was the earliest date for filtered, moved to non-filtered and can go back to 2004-03-23
-            cal.set(Calendar.MONTH, 2)
-            cal.set(Calendar.DAY_OF_MONTH, 23)
-            stDatePicker.datePicker.minDate = cal.timeInMillis - 1000
-            stDatePicker.datePicker.maxDate = UtilityTime.currentTimeMillis()
-            stDatePicker.setCanceledOnTouchOutside(true)
-            stDatePicker.show()
+            objectDatePicker = ObjectDatePicker(this, year, month, day, ::updateDisplay)
         }
     }
 
@@ -226,8 +218,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             firstRun = false
         }
-        title = "($stormCnt) Storm Reports - $filter"
-        toolbar.subtitle = no
+        setTitle("($stormCnt) Storm Reports - $filter", no + helpTitle)
         if (stormCnt > 0) {
             cardText.visibility = View.VISIBLE
         } else {
@@ -235,15 +226,10 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
     }
 
-    private val pDateSetListener =
-            DatePickerDialog.OnDateSetListener { _, yearInDate, monthOfYear, dayOfMonth ->
-                year = yearInDate
-                month = monthOfYear
-                day = dayOfMonth
-                updateDisplay()
-            }
-
     private fun updateDisplay() {
+        year = objectDatePicker.year
+        month = objectDatePicker.month
+        day = objectDatePicker.day
         if (previousMonth != month || previousYear != year || previousDay != day) {
             updateIowaMesoData()
             no = date + "_rpts"
