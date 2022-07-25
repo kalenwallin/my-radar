@@ -35,7 +35,6 @@
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [ADD] optimize for larger screens? ObjectImageSummary
 // [REF] shorten function names in ObjectIntent
-// [REF] rename to ObjectModel
 // [REF] rationalize multiple model activities
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
