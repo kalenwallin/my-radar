@@ -260,9 +260,21 @@ internal object UtilityRadarUI {
             oldRadarSites[index] = wxglRenders[index].rid
         }
         Thread {
-            if (PolygonType.TST.pref && !archiveMode) wxglRender.constructWarningLines() else wxglRender.deconstructWarningLines()
-            if (PolygonType.MCD.pref && !archiveMode) wxglRender.constructWatchMcdLines() else wxglRender.deconstructWatchMcdLines()
-            if (PolygonType.MPD.pref && !archiveMode) wxglRender.constructMpdLines() else wxglRender.deconstructMpdLines()
+            if (PolygonType.TST.pref && !archiveMode) {
+                wxglRender.constructWarningLines()
+            } else {
+                wxglRender.deconstructWarningLines()
+            }
+            if (PolygonType.MCD.pref && !archiveMode) {
+                wxglRender.constructWatchMcdLines()
+            } else {
+                wxglRender.deconstructWatchMcdLines()
+            }
+            if (PolygonType.MPD.pref && !archiveMode) {
+                wxglRender.constructMpdLines()
+            } else {
+                wxglRender.deconstructMpdLines()
+            }
             wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
@@ -318,7 +330,11 @@ internal object UtilityRadarUI {
 
     fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
-            if (RadarPreferences.radarShowWpcFronts && !archiveMode) wxglRender.constructWpcFronts() else wxglRender.deconstructWpcFronts()
+            if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
+                wxglRender.constructWpcFronts()
+            } else {
+                wxglRender.deconstructWpcFronts()
+            }
             wxglSurfaceView.requestRender()
         }.start()
     }
@@ -338,11 +354,29 @@ internal object UtilityRadarUI {
         if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") {
             wxglRender.constructPolygons("", urlString, true)
         }
-        if ((PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) && !archiveMode) wxglRender.constructSpotters() else wxglRender.deconstructSpotters()
-        if (PolygonType.STI.pref && !archiveMode) wxglRender.constructStiLines() else wxglRender.deconstructStiLines()
-        if (PolygonType.HI.pref && !archiveMode) wxglRender.constructHi() else wxglRender.deconstructHi()
-        if (PolygonType.TVS.pref && !archiveMode) wxglRender.constructTvs() else wxglRender.deconstructTvs()
-        if (RadarPreferences.locationDotFollowsGps && !archiveMode) fnGps()
+        if ((PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) && !archiveMode) {
+            wxglRender.constructSpotters()
+        } else {
+            wxglRender.deconstructSpotters()
+        }
+        if (PolygonType.STI.pref && !archiveMode) {
+            wxglRender.constructStiLines()
+        } else {
+            wxglRender.deconstructStiLines()
+        }
+        if (PolygonType.HI.pref && !archiveMode) {
+            wxglRender.constructHi()
+        } else {
+            wxglRender.deconstructHi()
+        }
+        if (PolygonType.TVS.pref && !archiveMode) {
+            wxglRender.constructTvs()
+        } else {
+            wxglRender.deconstructTvs()
+        }
+        if (RadarPreferences.locationDotFollowsGps && !archiveMode) {
+            fnGps()
+        }
         if (PolygonType.LOCDOT.pref || archiveMode || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
             wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archiveMode)
@@ -352,7 +386,11 @@ internal object UtilityRadarUI {
         if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
             UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber)
         }
-        if (PolygonType.WIND_BARB.pref && !archiveMode) wxglRender.constructWBLines() else wxglRender.deconstructWBLines()
+        if (PolygonType.WIND_BARB.pref && !archiveMode) {
+            wxglRender.constructWBLines()
+        } else {
+            wxglRender.deconstructWBLines()
+        }
         if (showExtras) {
             /*if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
                 UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber)
