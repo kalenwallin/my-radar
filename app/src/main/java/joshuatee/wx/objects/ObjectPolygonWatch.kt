@@ -124,7 +124,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         val regex = mapOf(
                 PolygonType.MCD to RegExp.mcdPatternAlerts,
                 PolygonType.MPD to RegExp.mpdPattern,
-//            PolygonType.WATCH to "RADAR_COLOR_TSTORM_WATCH",
+                PolygonType.WATCH to RegExp.watchPattern,
 //            PolygonType.WatchTornado to "RADAR_COLOR_TOR_WATCH",
         )
 
