@@ -425,7 +425,8 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                     UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
                 }
                 wxglSurfaceView.requestRender()
-                UtilityRadarUI.updateLastRadarTime(this@WXGLRadarActivityNew)
+                UtilityRadarUI.updateLastRadarTime(this)
+                setSubTitle()
         })
         if (legendShown && wxglRender.product != oldProd && wxglRender.product != "DSA" && wxglRender.product != "DAA") {
             updateLegend()
