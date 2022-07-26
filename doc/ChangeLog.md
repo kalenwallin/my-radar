@@ -32,7 +32,6 @@
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
-// [REF] colorpal* to match desktop ports
 // [FIX] nexradNew - timestamp not updating on refresh
 // [REF] readPrefInt
 ```
