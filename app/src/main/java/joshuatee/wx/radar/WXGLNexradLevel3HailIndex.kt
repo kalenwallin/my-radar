@@ -79,11 +79,11 @@ internal object WXGLNexradLevel3HailIndex {
             for (s in posnNumbers.indices step 2) {
                 val hailSizeDbl = hailSizeNumbers[k].toDoubleOrNull() ?: 0.0
                 if (hailSizeDbl > 0.49 && ((hailPercentNumbers[s].toIntOrNull() ?: 0) > 60 || (hailPercentNumbers[s + 1].toDoubleOrNull() ?: 0.0) > 60)) {
-                    val ecc = ExternalGeodeticCalculator()
+//                    val ecc = ExternalGeodeticCalculator()
                     val degree = posnNumbers[s].toDoubleOrNull() ?: 0.0
                     val nm = posnNumbers[s + 1].toDoubleOrNull() ?: 0.0
                     val start = ExternalGlobalCoordinates(location)
-                    val ec = ecc.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
+                    val ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
                     stormList.add(ec.latitude)
                     stormList.add(ec.longitude * -1.0)
                     if (hailSizeDbl > 0.99) {

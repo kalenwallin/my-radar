@@ -9,9 +9,8 @@
 // TODO [FIX] code cleanup in utilDownloadMcd/w/mpd
 // TODO [REF] migrate all to Future* (radar/LocationFragment)
 // TODO [ADD] have nexrad long press verbiage match iOS version
-// TODO [REF] replace String.format with stuff in to.
+// TODO [REF] replace String.format with stuff in to.kt
 // TODO [FIX] review multipane data usage
-// TODO [FIX] snow squall warning enabled - no way to long press
 // TODO [ADD] user request for metar homescreen widget
 // TODO [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
