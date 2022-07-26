@@ -93,7 +93,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
     private var archiveMode = false
     private var ridChanged = true
     private var restartedZoom = false
-    private lateinit var img: TouchImageView2
+    private lateinit var touchImage: TouchImageView2
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
@@ -167,26 +167,23 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         spotterShowSelected = false
         locXCurrent = joshuatee.wx.settings.Location.x
         locYCurrent = joshuatee.wx.settings.Location.y
-        val arguments = intent.getStringArrayExtra(RID)
+        val arguments = intent.getStringArrayExtra(RID)!!
         paneList = (0 until numberOfPanes).toList()
         UtilityFileManagement.deleteCacheFiles(this)
-        // for L2 archive called from storm reports
-        if (arguments != null) {
-            if (arguments.size > 6) {
-                urlStr = arguments[4]
-                locXCurrent = arguments[5]
-                locYCurrent = arguments[6]
-                archiveMode = true
-            } else if (arguments.size > 4) {
-                spotterId = arguments[4]
-                spotterShowSelected = true
-            }
-            if (arguments.size > 3) {
-                fixedSite = true
-            }
-            if (arguments.size < 7) {
-                archiveMode = false
-            }
+        if (arguments.size > 6) {
+            urlStr = arguments[4]
+            locXCurrent = arguments[5]
+            locYCurrent = arguments[6]
+            archiveMode = true
+        } else if (arguments.size > 4) {
+            spotterId = arguments[4]
+            spotterShowSelected = true
+        }
+        if (arguments.size > 3) {
+            fixedSite = true
+        }
+        if (arguments.size < 7) {
+            archiveMode = false
         }
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
@@ -220,10 +217,10 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         menu.findItem(R.id.action_n0g).isVisible = false
 
         delay = UtilityImg.animInterval(this)
-        img = findViewById(R.id.iv)
-        img.maxZoom = 6.0f
+        touchImage = findViewById(R.id.iv)
+        touchImage.maxZoom = 6.0f
         wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
-        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(img, wxglSurfaceView))
+        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(touchImage, wxglSurfaceView))
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         rl = findViewById(R.id.rl)
         rl.addView(wxglSurfaceView)
@@ -244,16 +241,12 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         )
         wxglRender.product = "N0Q"
         oglInView = true
-        if (arguments == null) {
-            wxglRender.rid = joshuatee.wx.settings.Location.rid
-        } else {
-            wxglRender.rid = arguments[0]
-        }
+        wxglRender.rid = arguments[0]
         // hack, in rare cases a user will save a location that doesn't pick up RID
         if (wxglRender.rid == "") {
             wxglRender.rid = "TLX"
         }
-        if (arguments != null && arguments.size > 2) {
+        if (arguments.size > 2) {
             wxglRender.product = arguments[2]
             if (wxglRender.product == "N0R") {
                 wxglRender.product = "N0Q"
@@ -411,7 +404,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
             )
         }, {
                 if (!oglInView) {
-                    img.visibility = View.GONE
+                    touchImage.visibility = View.GONE
                     wxglSurfaceView.visibility = View.VISIBLE
                     oglInView = true
                 }
@@ -488,7 +481,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         if (!oglInView) {
-            img.visibility = View.GONE
+            touchImage.visibility = View.GONE
             wxglSurfaceView.visibility = View.VISIBLE
             oglInView = true
         }
