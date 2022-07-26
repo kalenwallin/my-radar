@@ -32,6 +32,7 @@
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
+// [REF] colorpal* to match desktop ports
 // [REF] readPrefInt
 ```
 [[_TOC_]]
