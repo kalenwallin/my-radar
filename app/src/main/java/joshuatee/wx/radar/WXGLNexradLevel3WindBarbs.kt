@@ -22,7 +22,6 @@
 package joshuatee.wx.radar
 
 import joshuatee.wx.objects.ProjectionType
-import joshuatee.wx.util.UtilityCanvasProjection
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.util.ProjectionNumbers

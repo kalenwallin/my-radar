@@ -23,6 +23,7 @@ package joshuatee.wx.radar
 
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
+import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.*
 
 internal object WXGLNexradLevel3Common {

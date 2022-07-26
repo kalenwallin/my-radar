@@ -26,7 +26,7 @@ import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.UtilitySpotter
-import joshuatee.wx.radar.LatLon
+import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectRecyclerViewGeneric

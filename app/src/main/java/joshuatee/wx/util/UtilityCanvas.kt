@@ -31,7 +31,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.*
-import joshuatee.wx.radar.LatLon
+import joshuatee.wx.radar.UtilityCanvasProjection
 import joshuatee.wx.settings.RadarPreferences
 
 internal object UtilityCanvas {

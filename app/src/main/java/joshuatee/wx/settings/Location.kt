@@ -23,7 +23,7 @@ package joshuatee.wx.settings
 
 import android.content.Context
 import joshuatee.wx.canada.UtilityCanada
-import joshuatee.wx.radar.LatLon
+import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.Utility
 import java.util.*
 import joshuatee.wx.Extensions.*

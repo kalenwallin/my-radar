@@ -50,6 +50,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
