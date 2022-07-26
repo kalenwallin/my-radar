@@ -46,6 +46,7 @@
 * [REF] readPref -> readPrefFloat
 * [REF] readPref -> readPrefLong
 * [REF] re-org colorpal* to match desktop ports
+* 
 
 ## 55638 2022_07_25
 * [REF] misc refactor
