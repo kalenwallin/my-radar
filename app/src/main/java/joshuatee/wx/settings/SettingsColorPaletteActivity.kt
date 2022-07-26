@@ -34,7 +34,6 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
-import joshuatee.wx.radarcolorpalettes.UtilityColorPaletteGeneric
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectFab
@@ -136,7 +135,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
         tileAdapterColorPalette = TileAdapterColorPalette(rowListItem, UIPreferences.tilesPerRow)
         cardList.adapter = tileAdapterColorPalette
         title = ObjectColorPalette.radarColorPalette[typeAsInt]
-        UtilityColorPaletteGeneric.loadColorMap(this, typeAsInt)
+        ObjectColorPalette.loadColorMap(this, typeAsInt)
         super.onRestart()
     }
 
@@ -166,7 +165,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
                 Utility.writePrefWithNull(this, rowListItem[globalPosition].prefToken, ObjectColorPalette.radarColorPalette[typeAsInt])
                 Utility.commitPref(this)
                 rowListItem[globalPosition].toolbar.title = ObjectColorPalette.radarColorPalette[typeAsInt]
-                UtilityColorPaletteGeneric.loadColorMap(this, typeAsInt)
+                ObjectColorPalette.loadColorMap(this, typeAsInt)
                 rowListItem = allItemList
                 tileAdapterColorPalette = TileAdapterColorPalette(rowListItem, UIPreferences.tilesPerRow)
                 cardList.adapter = tileAdapterColorPalette
@@ -191,12 +190,12 @@ class SettingsColorPaletteActivity : BaseActivity() {
             ObjectColorPalette.radarColorPalette[typeAsInt] = rowListItem[position].colorMapLabel
             Utility.writePrefWithNull(this, rowListItem[position].prefToken, ObjectColorPalette.radarColorPalette[typeAsInt])
             rowListItem[position].toolbar.title = ObjectColorPalette.radarColorPalette[typeAsInt]
-            UtilityColorPaletteGeneric.loadColorMap(this, typeAsInt)
+            ObjectColorPalette.loadColorMap(this, typeAsInt)
         } else {
             ObjectColorPalette.radarColorPalette[typeAsInt] = rowListItem[position].colorMapLabel
             Utility.writePrefWithNull(this, rowListItem[position].prefToken, ObjectColorPalette.radarColorPalette[typeAsInt])
             rowListItem[position].toolbar.title = ObjectColorPalette.radarColorPalette[typeAsInt]
-            UtilityColorPaletteGeneric.loadColorMap(this, typeAsInt)
+            ObjectColorPalette.loadColorMap(this, typeAsInt)
         }
     }
 }

@@ -42,6 +42,11 @@
 * [REF] misc refactor
 * [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 * [REF] writePref -> writePrefInt
+* [REF] writePref -> writePrefFloat
+* [REF] writePref -> writePrefLong
+* [REF] readPref -> readPrefFloat
+* [REF] readPref -> readPrefLong
+* [REF] re-org colorpal* to match desktop ports
 
 ## 55638 2022_07_25
 * [REF] misc refactor

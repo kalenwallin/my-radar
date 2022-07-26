@@ -229,12 +229,13 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     displayData.image[it].setMaxZoom(4.0f)
                     animRan = false
             }
+            // TODO FIXME why not imgRestorePosnZoom ?
             if (!firstRun) {
                 (0 until numPanes).forEach {
                     displayData.image[it].setZoom(
-                            Utility.readPref(this, prefModel + numPanes + it.toString() + "_ZOOM", 1.0f),
-                            Utility.readPref(this, prefModel + numPanes + it.toString() + "_X", 0.5f),
-                            Utility.readPref(this, prefModel + numPanes + it.toString() + "_Y", 0.5f)
+                            Utility.readPrefFloat(this, prefModel + numPanes + it.toString() + "_ZOOM", 1.0f),
+                            Utility.readPrefFloat(this, prefModel + numPanes + it.toString() + "_X", 0.5f),
+                            Utility.readPrefFloat(this, prefModel + numPanes + it.toString() + "_Y", 0.5f)
                     )
                 }
                 firstRun = true

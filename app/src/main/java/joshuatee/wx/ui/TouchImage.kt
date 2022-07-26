@@ -162,9 +162,9 @@ class TouchImage {
                 if (x.isNaN()) x = 1.0f
                 if (y.isNaN()) y = 1.0f
                 if (z.isNaN()) z = 1.0f
-                Utility.writePref(context, prefStr + "_X", x)
-                Utility.writePref(context, prefStr + "_Y", y)
-                Utility.writePref(context, prefStr + "_ZOOM", z)
+                Utility.writePrefFloat(context, prefStr + "_X", x)
+                Utility.writePrefFloat(context, prefStr + "_Y", y)
+                Utility.writePrefFloat(context, prefStr + "_ZOOM", z)
             }
         }
     }

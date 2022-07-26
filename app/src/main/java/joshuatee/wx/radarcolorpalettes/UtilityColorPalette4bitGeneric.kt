@@ -27,18 +27,5 @@ import joshuatee.wx.util.UtilityIO
 
 internal object UtilityColorPalette4bitGeneric {
 
-    fun generate(context: Context, product: Int) {
-        ObjectColorPalette.colorMap[product]!!.position(0)
-        val fileId = when (product) {
-            19 -> R.raw.colormap19
-            30 -> R.raw.colormap30
-            56 -> R.raw.colormap56
-            else -> R.raw.colormap19
-        }
-        UtilityIO.readTextFileFromRaw(context.resources, fileId).split("\n").forEach { line ->
-            if (line.contains(",")) {
-                ObjectColorPalette.colorMap[product]!!.putLine(line)
-            }
-        }
-    }
+
 }

@@ -72,9 +72,9 @@ object UtilityImg {
 
     fun imgRestorePosnZoom(context: Context, img: TouchImage, prefStr: String) {
         img.setZoom(
-                Utility.readPref(context, prefStr + "_ZOOM", 1.0f),
-                Utility.readPref(context, prefStr + "_X", 0.5f),
-                Utility.readPref(context, prefStr + "_Y", 0.5f)
+                Utility.readPrefFloat(context, prefStr + "_ZOOM", 1.0f),
+                Utility.readPrefFloat(context, prefStr + "_X", 0.5f),
+                Utility.readPrefFloat(context, prefStr + "_Y", 0.5f)
         )
     }
 
@@ -87,9 +87,9 @@ object UtilityImg {
             if (x.isNaN()) x = 1.0f
             if (y.isNaN()) y = 1.0f
             if (z.isNaN()) z = 1.0f
-            Utility.writePref(context, prefStr + "_X", x)
-            Utility.writePref(context, prefStr + "_Y", y)
-            Utility.writePref(context, prefStr + "_ZOOM", z)
+            Utility.writePrefFloat(context, prefStr + "_X", x)
+            Utility.writePrefFloat(context, prefStr + "_Y", y)
+            Utility.writePrefFloat(context, prefStr + "_ZOOM", z)
         }
     }
 

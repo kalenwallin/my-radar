@@ -330,27 +330,27 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             xPref = "_X"
             yPref = "_Y"
         }
-        wxglSurfaceViews[0].scaleFactor = Utility.readPref(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
+        wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
         wxglRenders[0].setViewInitial(
-                Utility.readPref(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
-                Utility.readPref(this, prefPrefix + xPref, 0.0f),
-                Utility.readPref(this, prefPrefix + yPref, 0.0f)
+                Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
+                Utility.readPrefFloat(this, prefPrefix + xPref, 0.0f),
+                Utility.readPrefFloat(this, prefPrefix + yPref, 0.0f)
         )
         if (RadarPreferences.dualpaneshareposn) {
             (1 until numberOfPanes).forEach {
                 wxglSurfaceViews[it].scaleFactor = wxglSurfaceViews[0].scaleFactor
                 wxglRenders[it].setViewInitial(
-                        Utility.readPref(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
+                        Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
                         wxglRenders[0].x, wxglRenders[0].y
                 )
             }
         } else {
             (1 until numberOfPanes).forEach {
-                wxglSurfaceViews[it].scaleFactor = Utility.readPref(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f)
+                wxglSurfaceViews[it].scaleFactor = Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f)
                 wxglRenders[it].setViewInitial(
-                        Utility.readPref(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f),
-                        Utility.readPref(this, prefPrefix + "_X" + (it + 1).toString(), 0.0f),
-                        Utility.readPref(this, prefPrefix + "_Y" + (it + 1).toString(), 0.0f)
+                        Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f),
+                        Utility.readPrefFloat(this, prefPrefix + "_X" + (it + 1).toString(), 0.0f),
+                        Utility.readPrefFloat(this, prefPrefix + "_Y" + (it + 1).toString(), 0.0f)
                 )
             }
         }

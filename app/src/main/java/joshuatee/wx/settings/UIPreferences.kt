@@ -140,16 +140,16 @@ object UIPreferences {
 
 
 
-        useNwsApi = Utility.readPref(context, "USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
-        useNwsApiForHourly = Utility.readPref("USE_NWS_API_HOURLY", "true").startsWith("t")
-        lightningUseGoes = Utility.readPref("LIGHTNING_USE_GOES", "true").startsWith("t")
-        useAwcMosaic = Utility.readPref("USE_AWC_MOSAIC", "true").startsWith("t")
-        navDrawerMainScreen = Utility.readPref(context, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
-        navDrawerMainScreenOnRight = Utility.readPref(context, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
+        useNwsApi = Utility.readPref(context,"USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
+        useNwsApiForHourly = Utility.readPref(context,"USE_NWS_API_HOURLY", "true").startsWith("t")
+        lightningUseGoes = Utility.readPref(context,"LIGHTNING_USE_GOES", "true").startsWith("t")
+        useAwcMosaic = Utility.readPref(context,"USE_AWC_MOSAIC", "true").startsWith("t")
+        navDrawerMainScreen = Utility.readPref(context,"NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
+        navDrawerMainScreenOnRight = Utility.readPref(context,"NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
         if (UtilityUI.isTablet()) {
             normalTextSizeDefault = 18
         }
-        normalTextSize = Utility.readPref(context, "TEXTVIEW_FONT_SIZE", normalTextSizeDefault) // 14 16 21
+        normalTextSize = Utility.readPref(context,"TEXTVIEW_FONT_SIZE", normalTextSizeDefault) // 14 16 21
         textSizeSmall = UtilityUI.spToPx(normalTextSize - 2, context)
         textSizeNormal = UtilityUI.spToPx(normalTextSize, context)
         textSizeLarge = UtilityUI.spToPx(normalTextSize + 5, context)
@@ -189,9 +189,9 @@ object UIPreferences {
             themeIsWhite = false
         }
 
-        tabHeaders[0] = Utility.readPref("TAB1_HEADER", "LOCAL")
-        tabHeaders[1] = Utility.readPref("TAB2_HEADER", "SPC")
-        tabHeaders[2] = Utility.readPref("TAB3_HEADER", "MISC")
+        tabHeaders[0] = Utility.readPref(context,"TAB1_HEADER", "LOCAL")
+        tabHeaders[1] = Utility.readPref(context,"TAB2_HEADER", "SPC")
+        tabHeaders[2] = Utility.readPref(context,"TAB3_HEADER", "MISC")
 
         widgetPreventTap = getInitialPreference("UI_WIDGET_PREVENT_TAP", "")
         fullscreenMode = getInitialPreference("FULLSCREEN_MODE", "false")

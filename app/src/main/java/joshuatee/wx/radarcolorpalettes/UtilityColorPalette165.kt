@@ -25,35 +25,11 @@ import android.content.Context
 
 internal object UtilityColorPalette165 {
 
-    private const val radarColorPaletteCode = 165
+//    private const val radarColorPaletteCode = 165
 
-    private fun generate(context: Context, code: String) {
-        val objectColorPalette = ObjectColorPalette.colorMap[radarColorPaletteCode]!!
-        objectColorPalette.position(0)
-        val objectColorPaletteLines = mutableListOf<ObjectColorPaletteLine>()
-        val text = UtilityColorPalette.getColorMapStringFromDisk(context, radarColorPaletteCode, code)
-        val lines = text.split("\n").dropLastWhile { it.isEmpty() }
-        lines.forEach { line ->
-            if (line.contains("olor") && !line.contains("#")) {
-                val items = if (line.contains(",")) {
-                    line.split(",")
-                } else {
-                    line.split(" ")
-                }
-                if (items.size > 4) {
-                    objectColorPaletteLines.add(ObjectColorPaletteLine(items))
-                }
-            }
-        }
-        val diff = 10
-        objectColorPaletteLines.forEach {
-            (0 until diff).forEach { _ ->
-                objectColorPalette.putLine(it)
-            }
-        }
-    }
 
-    fun loadColorMap(context: Context) {
-        generate(context, ObjectColorPalette.radarColorPalette[radarColorPaletteCode]!!)
-    }
+
+//    fun loadColorMap(context: Context) {
+//        generate(context, ObjectColorPalette.radarColorPalette[radarColorPaletteCode]!!)
+//    }
 }

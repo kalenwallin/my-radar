@@ -34,7 +34,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 //    var colorInt: Int
 
     init {
-        isEnabled = Utility.readPref(prefTokenEnabled(), "false").startsWith("t")
+        isEnabled = Utility.readPref(context, prefTokenEnabled(), "false").startsWith("t")
         storage = DataStorage(prefTokenStorage())
         storage.update(context)
         latLonList = DataStorage(prefTokenLatLon())
@@ -83,7 +83,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 //    }
 
     private fun update() {
-        isEnabled = Utility.readPref(prefTokenEnabled(), "false").startsWith("t")
+        isEnabled = Utility.readPref(context, prefTokenEnabled(), "false").startsWith("t")
 //        colorInt = Utility.readPrefInt(colorPrefByType[type]!!, colorDefaultByType[type]!!)
     }
 

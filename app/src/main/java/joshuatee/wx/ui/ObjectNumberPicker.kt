@@ -43,7 +43,7 @@ internal class ObjectNumberPicker(
 
     private val card = Card(context)
     private val initValue = when (pref) {
-        "RADAR_TEXT_SIZE" -> (Utility.readPref(context, pref, defValue.toFloat()) * 10).toInt()
+        "RADAR_TEXT_SIZE" -> (Utility.readPrefFloat(context, pref, defValue.toFloat()) * 10).toInt()
         "UI_ANIM_ICON_FRAMES" -> (Utility.readPref(context, pref, RadarPreferences.uiAnimIconFrames)).toIntOrNull() ?: 0
         "CARD_CORNER_RADIUS" -> (Utility.readPref(context, pref, 0))
         else -> Utility.readPref(context, pref, defValue)
@@ -83,7 +83,7 @@ internal class ObjectNumberPicker(
             override fun onStopTrackingTouch(seekBar: SeekBar) {
                 val newVal = convertForSave(seekBar.progress)
                 when (pref) {
-                    "RADAR_TEXT_SIZE" -> Utility.writePref(context, pref, newVal / 10.0f)
+                    "RADAR_TEXT_SIZE" -> Utility.writePrefFloat(context, pref, newVal / 10.0f)
                     "UI_ANIM_ICON_FRAMES" -> Utility.writePref(context, pref, newVal.toString())
                     else -> Utility.writePrefInt(context, pref, newVal)
                 }
