@@ -120,7 +120,7 @@ class GoesActivity : VideoRecordActivity() {
     private fun writePrefs() {
         if (savePrefs) {
             Utility.writePref(this, "GOES16_SECTOR", sector)
-            Utility.writePref(this, "GOES16_IMG_FAV_IDX", objectNavDrawer.index)
+            Utility.writePrefInt(this, "GOES16_IMG_FAV_IDX", objectNavDrawer.index)
         }
     }
 

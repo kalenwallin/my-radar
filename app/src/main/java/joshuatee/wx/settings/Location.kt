@@ -63,7 +63,7 @@ object Location {
 
     private fun setNumLocations(context: Context, numLocations: Int) {
         Location.numLocations = numLocations
-        Utility.writePref(context, "LOC_NUM_INT", numLocations)
+        Utility.writePrefInt(context, "LOC_NUM_INT", numLocations)
     }
 
     var currentLocationStr: String

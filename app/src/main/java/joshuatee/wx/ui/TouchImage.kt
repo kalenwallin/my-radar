@@ -93,7 +93,7 @@ class TouchImage {
         img.setImageBitmap(bitmap)
         imageLoaded = true
         if (prefTokenIdx != "" && drw != null) {
-            Utility.writePref(context, prefTokenIdx, drw!!.index)
+            Utility.writePrefInt(context, prefTokenIdx, drw!!.index)
         }
     }
 

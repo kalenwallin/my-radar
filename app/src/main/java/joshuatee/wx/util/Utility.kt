@@ -109,7 +109,7 @@ object Utility {
         editor.apply()
     }
 
-    fun writePref(context: Context, key: String, value: Int) {
+    fun writePrefInt(context: Context, key: String, value: Int) {
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
         val editor = preferences.edit()
         editor.putInt(key, value)

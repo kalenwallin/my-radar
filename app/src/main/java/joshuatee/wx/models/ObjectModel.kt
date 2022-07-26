@@ -197,7 +197,7 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
 
     fun setParams(selectedItemPosition: Int) {
         modelIndex = selectedItemPosition
-        Utility.writePref(context, prefModelIndex, modelIndex)
+        Utility.writePrefInt(context, prefModelIndex, modelIndex)
         when (modelType) {
             ModelType.SPCHRRR -> {
                 when (selectedItemPosition) {

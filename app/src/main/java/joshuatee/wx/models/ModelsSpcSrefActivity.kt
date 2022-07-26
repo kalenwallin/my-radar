@@ -277,7 +277,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             (0 until om.numPanes).forEach {
                 UtilityImg.imgSavePosnZoom(this, om.displayData.image[it], om.modelProvider + om.numPanes.toString() + it.toString())
             }
-            Utility.writePref(this, om.prefRunPosn, om.timeIndex)
+            Utility.writePrefInt(this, om.prefRunPosn, om.timeIndex)
         }
         super.onStop()
     }

@@ -40,6 +40,7 @@
 ## 55639 2022_07_26
 * [REF] misc refactor
 * [REF] ExternalGeodeticCalculator -> convert from class to object since all static
+* [REF] writePref -> writePrefInt
 
 ## 55638 2022_07_25
 * [REF] misc refactor

@@ -117,8 +117,8 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 else -> objectNavDrawerCombo.getUrl()
             }
             Utility.writePref(this, "WPG_IMG_FAV_URL", objectNavDrawerCombo.getUrl())
-            Utility.writePref(this, "WPG_IMG_IDX", objectNavDrawerCombo.imgIdx)
-            Utility.writePref(this, "WPG_IMG_GROUPIDX", objectNavDrawerCombo.imgGroupIdx)
+            Utility.writePrefInt(this, "WPG_IMG_IDX", objectNavDrawerCombo.imgIdx)
+            Utility.writePrefInt(this, "WPG_IMG_GROUPIDX", objectNavDrawerCombo.imgGroupIdx)
             bitmap = getUrl.getImage()
         } else {
             bitmap = UtilityDownload.getImageProduct(this, homeScreenId)

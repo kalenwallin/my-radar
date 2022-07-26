@@ -80,7 +80,7 @@ class SettingsColorPickerActivity : AppCompatActivity(), OnColorChangedListener 
         colorPicker.setOnColorChangedListener(this)
         buttonDefault.setOnClickListener {
             colorPicker.oldCenterColor = color
-            Utility.writePref(this, prefVal, color)
+            Utility.writePrefInt(this, prefVal, color)
             toolbar.subtitle = "(" + Color.red(color) + "," + Color.green(color) + "," + Color.blue(color) + ")"
         }
         val currColorViaPref = Utility.readPref(this, prefVal, color)
@@ -90,7 +90,7 @@ class SettingsColorPickerActivity : AppCompatActivity(), OnColorChangedListener 
     override fun onColorChanged(color: Int) {
         toolbar.subtitle = "(" + Color.red(color) + "," + Color.green(color) + "," + Color.blue(color) + ")"
         colorPicker.oldCenterColor = colorPicker.color
-        Utility.writePref(this, prefVal, colorPicker.color)
+        Utility.writePrefInt(this, prefVal, colorPicker.color)
     }
 
     override fun onStop() {

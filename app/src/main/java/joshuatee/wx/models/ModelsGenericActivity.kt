@@ -181,7 +181,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_model -> ObjectDialogue.generic(this, om.models, {}) {
                 om.model = om.models[it]
                 Utility.writePref(this, om.prefModel, om.model)
-                Utility.writePref(this, om.prefModelIndex, it)
+                Utility.writePrefInt(this, om.prefModelIndex, it)
                 setupModel()
                 getRunStatus()
             }
@@ -258,7 +258,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             (0 until om.numPanes).forEach {
                 UtilityImg.imgSavePosnZoom(this, om.displayData.image[it], om.modelProvider + om.numPanes.toString() + it.toString())
             }
-            Utility.writePref(this, om.prefRunPosn, om.timeIndex)
+            Utility.writePrefInt(this, om.prefRunPosn, om.timeIndex)
         }
         super.onStop()
     }

@@ -85,7 +85,7 @@ internal class ObjectNumberPicker(
                 when (pref) {
                     "RADAR_TEXT_SIZE" -> Utility.writePref(context, pref, newVal / 10.0f)
                     "UI_ANIM_ICON_FRAMES" -> Utility.writePref(context, pref, newVal.toString())
-                    else -> Utility.writePref(context, pref, newVal)
+                    else -> Utility.writePrefInt(context, pref, newVal)
                 }
                 Utility.writePref(context, "RESTART_NOTIF", "true")
             }
