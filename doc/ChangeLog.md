@@ -32,8 +32,6 @@
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
-// [FIX] nexradNew - timestamp not updating on refresh
-// [ADD] DownloadTimer in SevereDashboard
 ```
 [[_TOC_]]
 
