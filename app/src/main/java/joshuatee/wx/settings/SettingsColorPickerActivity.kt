@@ -67,8 +67,8 @@ class SettingsColorPickerActivity : AppCompatActivity(), OnColorChangedListener 
         setSupportActionBar(toolbar)
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         UtilityToolbar.fullScreenMode(toolbar, false)
-        val arguments = intent.getStringArrayExtra(INFO)
-        prefVal = arguments!![0]
+        val arguments = intent.getStringArrayExtra(INFO)!!
+        prefVal = arguments[0]
         title = arguments[1]
         color = UtilityColor.setColor(prefVal)
         val currentColor = Utility.readPref(this, prefVal, color)
