@@ -13,7 +13,6 @@
 // TODO [FIX] review multipane data usage
 // TODO [ADD] user request for metar homescreen widget
 // TODO [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
-// TODO [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] SPC HREF radar stuff
 // [FIX] when animating in vis/mosaic, show stop button, etc
@@ -38,8 +37,9 @@
 ```
 [[_TOC_]]
 
-## 55639 2022_07_25
+## 55639 2022_07_26
 * [REF] misc refactor
+* [REF] ExternalGeodeticCalculator -> convert from class to object since all static
 
 ## 55638 2022_07_25
 * [REF] misc refactor

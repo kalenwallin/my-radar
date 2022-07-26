@@ -31,7 +31,11 @@ internal object WXGLNexradLevel3WindBarbs {
     fun decodeAndPlot(radarSite: String, projectionType: ProjectionType, isGust: Boolean, dataSetIndex: Int): List<Double> {
         val stormList = mutableListOf<Double>()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
-        val arrWb = if (!isGust) UtilityMetar.metarDataList[dataSetIndex].obsArrWb else UtilityMetar.metarDataList[dataSetIndex].obsArrWbGust
+        val arrWb = if (!isGust) {
+            UtilityMetar.metarDataList[dataSetIndex].obsArrWb
+        } else {
+            UtilityMetar.metarDataList[dataSetIndex].obsArrWbGust
+        }
         val degreeShift = 180.00
         val arrowLength = 2.5
         val arrowSpacing = 3.0

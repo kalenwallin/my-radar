@@ -78,7 +78,6 @@ object UtilityCanvasWindbarbs {
             val barbLength = 15.0
             val barbOffset = 0.0
             arrWb.forEach { s ->
-//                val ecc = ExternalGeodeticCalculator()
                 val metarArr = s.split(":").dropLastWhile { it.isEmpty() }
                 var angle = 0
                 var length = 0

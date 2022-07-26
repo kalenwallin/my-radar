@@ -71,7 +71,6 @@ internal object WXGLNexradLevel3StormInfo {
         val sti15IncrementLength = 0.40
         if (posnNumbers.size == motNumbers.size && posnNumbers.size > 1) {
             for (s in posnNumbers.indices step 2) {
-//                val externalGeodeticCalculator = ExternalGeodeticCalculator()
                 val degree = posnNumbers[s].toDouble()
                 val nm = posnNumbers[s + 1].toDouble()
                 val degree2 = motNumbers[s].toDouble()
