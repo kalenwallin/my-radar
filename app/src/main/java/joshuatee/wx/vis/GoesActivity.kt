@@ -127,7 +127,7 @@ class GoesActivity : VideoRecordActivity() {
     private fun readPrefs() {
         if (arguments.isNotEmpty() && arguments[0] == "") {
             sector = Utility.readPref(this, "GOES16_SECTOR", sector)
-            objectNavDrawer.index = Utility.readPref(this, "GOES16_IMG_FAV_IDX", 0)
+            objectNavDrawer.index = Utility.readPrefInt(this, "GOES16_IMG_FAV_IDX", 0)
         } else if (arguments.size > 1 && arguments[0].contains("http")) {
             // NHC floater
             goesFloater = true

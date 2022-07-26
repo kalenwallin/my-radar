@@ -53,7 +53,7 @@ internal class ObjectColorLabel(val context: Context, label: String, private val
     }
 
     fun refreshColor() {
-        val colorInt = Utility.readPref(context, pref, UtilityColor.setColor(pref))
+        val colorInt = Utility.readPrefInt(context, pref, UtilityColor.setColor(pref))
         if (colorInt != Color.BLACK) {
             text.color = colorInt
         } else {

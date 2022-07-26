@@ -118,7 +118,7 @@ object UtilityImg {
         }
     }
 
-    fun animInterval(context: Context) = 50 * Utility.readPref(context, "ANIM_INTERVAL", UIPreferences.animationIntervalDefault)
+    fun animInterval(context: Context) = 50 * Utility.readPrefInt(context, "ANIM_INTERVAL", UIPreferences.animationIntervalDefault)
 
     fun bitmapToLayerDrawable(context: Context, bitmap: Bitmap) = LayerDrawable(arrayOf(BitmapDrawable(context.resources, bitmap)))
 

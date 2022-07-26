@@ -140,7 +140,7 @@ object Utility {
         return preferences.getString(key, value)!!
     }
 
-    fun readPref(context: Context, key: String, value: Int): Int {
+    fun readPrefInt(context: Context, key: String, value: Int): Int {
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
         return preferences.getInt(key, value)
     }

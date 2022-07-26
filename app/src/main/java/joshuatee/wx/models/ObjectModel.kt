@@ -151,7 +151,7 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
         prefRunPosn = "MODEL_" + prefModel + numPanesStr + "_RUN_POSN"
         modelProvider = "MODEL_$prefModel"
         prefModelIndex = "MODEL_$prefModel${numPanesStr}_INDEX"
-        modelIndex = Utility.readPref(context, prefModelIndex, 0)
+        modelIndex = Utility.readPrefInt(context, prefModelIndex, 0)
         setParams(modelIndex)
         sector = Utility.readPref(context, prefSector, sectors[0])
     }

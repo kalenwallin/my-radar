@@ -33,12 +33,13 @@
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
 // [FIX] nexradNew - timestamp not updating on refresh
-// [REF] readPrefInt
+// [ADD] DownloadTimer in SevereDashboard
 ```
 [[_TOC_]]
 
 ## 55640 2022_07_26
 * [REF] misc refactor
+* [REF] readPref -> readPrefInt
 
 ## 55639 2022_07_26
 * [REF] misc refactor

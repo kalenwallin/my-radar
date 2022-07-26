@@ -51,6 +51,7 @@ class SevereDashboardActivity : BaseActivity() {
     private lateinit var box: VBox
     private lateinit var boxImages: VBox
     private lateinit var boxWarnings: VBox
+    private var downloadTimer = DownloadTimer("SEVERE_DASHBOARD_ACTIVITY")
     private val watchesByType = mapOf(
             PolygonType.WATCH to SevereNotice(PolygonType.WATCH),
             PolygonType.MCD to SevereNotice(PolygonType.MCD),
@@ -86,9 +87,11 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        bitmaps.clear()
-        FutureVoid(this, ::downloadWatch, ::updateWatch)
-        FutureVoid(this, ::downloadWarnings, ::updateWarnings)
+        if (downloadTimer.isRefreshNeeded(this)) {
+            bitmaps.clear()
+            FutureVoid(this, ::downloadWatch, ::updateWatch)
+            FutureVoid(this, ::downloadWarnings, ::updateWarnings)
+        }
     }
 
     private fun downloadWatch() {

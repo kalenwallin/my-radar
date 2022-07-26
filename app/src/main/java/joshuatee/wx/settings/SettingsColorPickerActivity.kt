@@ -71,7 +71,7 @@ class SettingsColorPickerActivity : AppCompatActivity(), OnColorChangedListener 
         prefVal = arguments[0]
         title = arguments[1]
         color = UtilityColor.setColor(prefVal)
-        val currentColor = Utility.readPref(this, prefVal, color)
+        val currentColor = Utility.readPrefInt(this, prefVal, color)
         buttonDefault.setTextColor(color)
         colorPicker.oldCenterColor = currentColor
         colorPicker.color = currentColor
@@ -83,7 +83,7 @@ class SettingsColorPickerActivity : AppCompatActivity(), OnColorChangedListener 
             Utility.writePrefInt(this, prefVal, color)
             toolbar.subtitle = "(" + Color.red(color) + "," + Color.green(color) + "," + Color.blue(color) + ")"
         }
-        val currColorViaPref = Utility.readPref(this, prefVal, color)
+        val currColorViaPref = Utility.readPrefInt(this, prefVal, color)
         toolbar.subtitle = "(" + Color.red(currColorViaPref) + "," + Color.green(currColorViaPref) + "," + Color.blue(currColorViaPref) + ")"
     }
 

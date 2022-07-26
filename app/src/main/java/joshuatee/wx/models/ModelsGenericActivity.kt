@@ -225,7 +225,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         if (!firstRunTimeSet) {
             firstRunTimeSet = true
-            om.setTimeIdx(Utility.readPref(this, om.prefRunPosn, 1))
+            om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
         } else {
             om.setTimeIdx(1)
         }
@@ -264,7 +264,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupModel() {
-        val modelPosition = Utility.readPref(this, om.prefModelIndex, 0)
+        val modelPosition = Utility.readPrefInt(this, om.prefModelIndex, 0)
         om.setParams(modelPosition)
         (0 until om.numPanes).forEach {
             om.displayData.param[it] = om.params[0]

@@ -57,7 +57,7 @@ object Location {
     }
 
     private fun initNumLocations(context: Context) {
-        val numberOfLocations = Utility.readPref(context, "LOC_NUM_INT", 1)
+        val numberOfLocations = Utility.readPrefInt(context, "LOC_NUM_INT", 1)
         setNumLocations(context, numberOfLocations)
     }
 
