@@ -157,19 +157,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         }
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbar.setOnClickListener { Route(this, SevereDashboardActivity::class.java) }
-        UtilityUI.immersiveMode(this)
-        if (UIPreferences.radarStatusBarTransparent) {
-//            This constant was deprecated in API level 30.
-//            Use Window#setStatusBarColor(int) with a half-translucent color instead.
-            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            window.statusBarColor = Color.TRANSPARENT
-        }
-        spotterShowSelected = false
-        locXCurrent = joshuatee.wx.settings.Location.x
-        locYCurrent = joshuatee.wx.settings.Location.y
         val arguments = intent.getStringArrayExtra(RID)!!
-        paneList = (0 until numberOfPanes).toList()
-        UtilityFileManagement.deleteCacheFiles(this)
         if (arguments.size > 6) {
             urlStr = arguments[4]
             locXCurrent = arguments[5]
@@ -185,6 +173,18 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         if (arguments.size < 7) {
             archiveMode = false
         }
+        UtilityUI.immersiveMode(this)
+        if (UIPreferences.radarStatusBarTransparent) {
+//            This constant was deprecated in API level 30.
+//            Use Window#setStatusBarColor(int) with a half-translucent color instead.
+            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+            window.statusBarColor = Color.TRANSPARENT
+        }
+        spotterShowSelected = false
+        locXCurrent = joshuatee.wx.settings.Location.x
+        locYCurrent = joshuatee.wx.settings.Location.y
+        paneList = (0 until numberOfPanes).toList()
+        UtilityFileManagement.deleteCacheFiles(this)
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
