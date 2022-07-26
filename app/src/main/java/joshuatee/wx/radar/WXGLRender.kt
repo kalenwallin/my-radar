@@ -604,7 +604,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         deconstructGenericLines(watchTornadoBuffers)
     }
 
-    fun constructWarningLines() {
+    @Synchronized fun constructWarningLines() {
         constructGenericLines(warningTstBuffers)
         constructGenericLines(warningTorBuffers)
         constructGenericLines(warningFfwBuffers)
@@ -864,7 +864,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         wbCircleBuffers.isInitialized = false
     }
 
-    fun constructSwoLines() {
+    @Synchronized fun constructSwoLines() {
         val hashSwo = UtilitySwoDayOne.hashSwo.toMap()
         var coordinates: DoubleArray
         val fSize = (0..4).filter { hashSwo[it] != null }.sumOf { hashSwo.getOrElse(it) { listOf() }.size }
