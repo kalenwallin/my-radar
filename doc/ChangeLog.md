@@ -6,8 +6,7 @@
 // TODO [FIX] NSSL WRF needs better runtime detection (reference C++ code)
 // TODO [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 // TODO [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
-// TODO [FIX] code cleanup in utilDownloadMcd/w/mpd
-// TODO [REF] migrate all to Future* (radar/LocationFragment)
+// TODO [REF] migrate all to Future* (radar/LocationFragment) (BackgroundFetch, Nexrad)
 // TODO [ADD] have nexrad long press verbiage match iOS version
 // TODO [REF] replace String.format with stuff in to.kt
 // TODO [FIX] review multipane data usage
@@ -15,9 +14,6 @@
 // TODO [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] SPC HREF radar stuff
-// [FIX] when animating in vis/mosaic, show stop button, etc
-// [REF] ObjectPolygonWatch ?
-// [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	Level 23	Marshmallow
 // [FIX] common verbiage between nexrad long press ios and android
@@ -31,10 +27,12 @@
 // [REF] rationalize multiple model activities
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
-// [FIX] if multiple nexrad on homescreen, textual obs only show on main one
+// [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [REF] ObjectDateTime migration
-// [FIX] DownloadTimer - don't rely on pref for mpd/mcd/watch
+// [FIX] when animating in vis/mosaic, show stop button, etc
+// [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] cutover MCD/Watch to ObjectPolygonWatch for download
+// [REF] locfrag, move to FutureVoid (ran into issues on initial attempt, not able to replicate failures in google prelaunch)
 ```
 [[_TOC_]]
 
