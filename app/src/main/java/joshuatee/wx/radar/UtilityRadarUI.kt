@@ -276,7 +276,11 @@ internal object UtilityRadarUI {
                 wxglRender.deconstructMpdLines()
             }
             wxglRender.constructGenericWarningLines()
-            wxglSurfaceView.requestRender()
+            try {
+                wxglSurfaceView.requestRender()
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+            }
         }.start()
         if (RadarPreferences.locationDotFollowsGps) {
             fnGps()

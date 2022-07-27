@@ -137,11 +137,11 @@ class LocationFragment : Fragment() {
                     sevenDayAdded = true
                 }
             } else if (token == "OGL-RADAR") {
-                wxglRenders.add(WXGLRender(activityReference, 4))
+                wxglRenders.add(WXGLRender(MyApplication.appContext, 4))
                 oglrIdx = oglrCount
                 oglrCount += 1
                 cardViews.add(Card(activityReference).get())
-                wxglSurfaceViews.add(WXGLSurfaceView(activityReference, widthDivider, numPanes, 1))
+                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, widthDivider, numPanes, 1))
                 wxglRenders[index].rid = ""
                 oldRadarSites[index] = ""
                 radarLocationChangedAl.add(false)
@@ -288,7 +288,7 @@ class LocationFragment : Fragment() {
         val currentTime = UtilityTime.currentTimeMillis()
         lastRefresh = currentTime / 1000
         // TODO FIXME what is this for?
-        Utility.writePrefLong(activityReference, "LOC_LAST_UPDATE", lastRefresh)
+        Utility.writePrefLong(MyApplication.appContext, "LOC_LAST_UPDATE", lastRefresh)
     }
 
     override fun onResume() {
@@ -379,7 +379,7 @@ class LocationFragment : Fragment() {
                 UtilityRadarUI.plotRadar(
                         wxglRenders[idx],
                         "",
-                        activityReference,
+                        MyApplication.appContext,
                         ::getGPSFromDouble,
                         ::getLatLon,
                         false
@@ -414,7 +414,7 @@ class LocationFragment : Fragment() {
         }
         // recent adds Jan 2020
         if (RadarPreferences.radarWarnings && activityReferenceWithNull != null) {
-            FutureVoid(MyApplication.appContext, { UtilityDownloadWarnings.get(activityReference) }) {
+            FutureVoid(MyApplication.appContext, { UtilityDownloadWarnings.get(MyApplication.appContext) }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
                     UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
                 }
@@ -425,7 +425,7 @@ class LocationFragment : Fragment() {
 //                UtilityDownloadMcd.get(activityReference)
                 ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
                 if (activityReferenceWithNull != null) {
-                    UtilityDownloadWatch.get(activityReference)
+                    UtilityDownloadWatch.get(MyApplication.appContext)
                 }
             }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
@@ -434,7 +434,7 @@ class LocationFragment : Fragment() {
             }
         }
         if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
-            FutureVoid(MyApplication.appContext, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }) {
+            FutureVoid(MyApplication.appContext, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(MyApplication.appContext) }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
                     UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
                 }
@@ -656,12 +656,12 @@ class LocationFragment : Fragment() {
                             args[z] = Location.rid
                     }
                     if (cl != null && id != null) {
-                        val intent = Intent(activityReference, cl)
+                        val intent = Intent(MyApplication.appContext, cl)
                         intent.putExtra(id, args)
                         startActivity(intent)
                     }
                 } else {
-                    Route.vis(activityReference)
+                    Route.vis(MyApplication.appContext)
                 }
             }
         }
