@@ -246,7 +246,8 @@ object RadarPreferences {
     }
 
     private fun resetTimerOnRadarPolygons() {
-        UtilityDownloadMcd.timer.resetTimer()
+//        UtilityDownloadMcd.timer.resetTimer()
+        ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]?.timer?.resetTimer()
         ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]?.timer?.resetTimer()
         UtilityDownloadWarnings.timer.resetTimer()
         UtilityDownloadWarnings.timerSevereDashboard.resetTimer()

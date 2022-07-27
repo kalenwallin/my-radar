@@ -31,12 +31,15 @@
 // [REF] ObjectDateTime migration
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] PolygonType rename MCD -> Mcd, etc
-// [REF] cutover MCD/Watch to ObjectPolygonWatch for download
-// [REF] locfrag, move to FutureVoid (ran into issues on initial attempt, not able to replicate failures in google prelaunch)
+// [REF] cutover Watch to ObjectPolygonWatch for download
+// [REF] Card.kt -> addWidget / addLayout
 ```
 [[_TOC_]]
 
 ## 55643 2022_07_27
+* [ADD] locfrag.getRadar - move to FutureVoid. (ran into issues on initial attempt, not able to replicate failures in google prelaunch but did find emulators with older APIs to replicate)
+        ended up using MyApplication.appContext instead of activityReference in severeal spots
+* [REF] cutover MCD to ObjectPolygonWatch
 
 ## 55642 2022_07_27
 * [REF] misc refactor
@@ -49,7 +52,7 @@
 ## 55640 2022_07_26
 * [REF] misc refactor
 * [REF] readPref -> readPrefInt
-* [REF] cutover Mpd to ObjectPolygonWatch, put framework for Mcd/Watch in place as well
+* [REF] cutover MPD to ObjectPolygonWatch, put framework for Mcd/Watch in place as well
 
 ## 55639 2022_07_26
 * [REF] misc refactor

@@ -32,52 +32,52 @@ import joshuatee.wx.util.*
 
 internal object UtilityDownloadMcd {
 
-    val type = PolygonType.MCD
-    val timer = DownloadTimer("MCD")
-
-    fun get(context: Context) {
-        if (timer.isRefreshNeeded(context)) {
-            getMcd(context)
-        }
-    }
-
-    fun getMcd(context: Context): WatchData {
-//        val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/".getHtml()
-        val html = ObjectPolygonWatch.polygonDataByType[type]!!.getUrl().getHtml()
-        if (html != "" ) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.storage.valueSet(context, html)
-        }
-        val numberList = getListOfNumbers(context)
-        val htmlList = mutableListOf<String>()
-        var latLonString = ""
-        numberList.forEach {
-            val data = getLatLon(context, it)
-            htmlList.add(data[0])
-            latLonString += data[1]
-        }
-        if (type.pref || UtilityNotificationSpc.locationNeedsMcd()) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.valueSet(context, latLonString)
-        }
-        return WatchData(numberList, htmlList)
-    }
-
-    private fun getListOfNumbers(context: Context): List<String> {
-        val listOfNumbers = UtilityString.parseColumn(
-                ObjectPolygonWatch.polygonDataByType[type]!!.storage.value,
-                ObjectPolygonWatch.regex[type]!!)
-        var numbersAsString = ""
-        listOfNumbers.forEach {
-            numbersAsString += "$it:"
-        }
-        if (type.pref || UtilityNotificationSpc.locationNeedsMcd()) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, numbersAsString)
-        }
-        return listOfNumbers
-    }
-
-    // return the raw MCD text and the lat/lon as a list
-    private fun getLatLon(context: Context, number: String): List<String> {
-        val html = UtilityDownload.getTextProduct(context, ObjectPolygonWatch.textPrefix[type] + number)
-        return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
-    }
+//    val type = PolygonType.MCD
+//    val timer = DownloadTimer("MCD")
+//
+//    fun get(context: Context) {
+//        if (timer.isRefreshNeeded(context)) {
+//            getMcd(context)
+//        }
+//    }
+//
+//    fun getMcd(context: Context): WatchData {
+////        val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/".getHtml()
+//        val html = ObjectPolygonWatch.polygonDataByType[type]!!.getUrl().getHtml()
+//        if (html != "" ) {
+//            ObjectPolygonWatch.polygonDataByType[type]!!.storage.valueSet(context, html)
+//        }
+//        val numberList = getListOfNumbers(context)
+//        val htmlList = mutableListOf<String>()
+//        var latLonString = ""
+//        numberList.forEach {
+//            val data = getLatLon(context, it)
+//            htmlList.add(data[0])
+//            latLonString += data[1]
+//        }
+//        if (type.pref || UtilityNotificationSpc.locationNeedsMcd()) {
+//            ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.valueSet(context, latLonString)
+//        }
+//        return WatchData(numberList, htmlList)
+//    }
+//
+//    private fun getListOfNumbers(context: Context): List<String> {
+//        val listOfNumbers = UtilityString.parseColumn(
+//                ObjectPolygonWatch.polygonDataByType[type]!!.storage.value,
+//                ObjectPolygonWatch.regex[type]!!)
+//        var numbersAsString = ""
+//        listOfNumbers.forEach {
+//            numbersAsString += "$it:"
+//        }
+//        if (type.pref || UtilityNotificationSpc.locationNeedsMcd()) {
+//            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, numbersAsString)
+//        }
+//        return listOfNumbers
+//    }
+//
+//    // return the raw MCD text and the lat/lon as a list
+//    private fun getLatLon(context: Context, number: String): List<String> {
+//        val html = UtilityDownload.getTextProduct(context, ObjectPolygonWatch.textPrefix[type] + number)
+//        return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
+//    }
 }

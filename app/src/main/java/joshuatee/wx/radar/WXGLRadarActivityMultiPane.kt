@@ -472,7 +472,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 }
                 if (PolygonType.MCD.pref) {
                     withContext(Dispatchers.IO) {
-                        UtilityDownloadMcd.get(this@WXGLRadarActivityMultiPane)
+                        ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this@WXGLRadarActivityMultiPane)
+//                        UtilityDownloadMcd.get(this@WXGLRadarActivityMultiPane)
                         UtilityDownloadWatch.get(this@WXGLRadarActivityMultiPane)
                     }
                     if (!oglr.product.startsWith("2")) {

@@ -104,7 +104,8 @@ class SevereDashboardActivity : BaseActivity() {
         // TODO FIXME refactor
         UtilityDownloadWatch.get(this)
         watchesByType[PolygonType.WATCH]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.storage.value)
-        UtilityDownloadMcd.get(this)
+//        UtilityDownloadMcd.get(this)
+        ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
         watchesByType[PolygonType.MCD]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.storage.value)
         ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this)
         watchesByType[PolygonType.MPD]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.storage.value)

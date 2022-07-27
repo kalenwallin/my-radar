@@ -457,7 +457,8 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         // FIXME TODO break up
         if (PolygonType.MCD.pref && !archiveMode) {
             FutureVoid(this, {
-                UtilityDownloadMcd.get(this)
+//                UtilityDownloadMcd.get(this)
+                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
                 UtilityDownloadWatch.get(this)
             }, {
                 if (!wxglRender.product.startsWith("2")) {

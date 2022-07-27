@@ -459,7 +459,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
             if (PolygonType.MCD.pref && !archiveMode) {
                 withContext(Dispatchers.IO) {
-                    UtilityDownloadMcd.get(this@WXGLRadarActivity)
+//                    UtilityDownloadMcd.get(this@WXGLRadarActivity)
+                    ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this@WXGLRadarActivity)
                     UtilityDownloadWatch.get(this@WXGLRadarActivity)
                 }
                 if (!wxglRender.product.startsWith("2")) {

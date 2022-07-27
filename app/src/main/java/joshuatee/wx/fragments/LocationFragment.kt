@@ -338,7 +338,7 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun getRadarNew(idx: Int) {
+    private fun getRadar(idx: Int) {
         var radarTimeStampLocal = ""
         if (oglrIdx != -1)
             if (!radarLocationChangedAl[oglrIdx]) {
@@ -369,7 +369,7 @@ class LocationFragment : Fragment() {
                 ::getGPSFromDouble,
                 ::getLatLon
         )
-        FutureVoid(activityReference, {
+        FutureVoid(MyApplication.appContext, {
             // attempted bugfix for most plentiful crash
             //kotlin.KotlinNullPointerException:
             //at joshuatee.wx.fragments.LocationFragment.getActivityReference (LocationFragment.kt:783)
@@ -414,15 +414,16 @@ class LocationFragment : Fragment() {
         }
         // recent adds Jan 2020
         if (RadarPreferences.radarWarnings && activityReferenceWithNull != null) {
-            FutureVoid(activityReference, { UtilityDownloadWarnings.get(activityReference) }) {
+            FutureVoid(MyApplication.appContext, { UtilityDownloadWarnings.get(activityReference) }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
                     UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
                 }
             }
         }
         if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
-            FutureVoid(activityReference, {
-                UtilityDownloadMcd.get(activityReference)
+            FutureVoid(MyApplication.appContext, {
+//                UtilityDownloadMcd.get(activityReference)
+                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
                 if (activityReferenceWithNull != null) {
                     UtilityDownloadWatch.get(activityReference)
                 }
@@ -433,7 +434,7 @@ class LocationFragment : Fragment() {
             }
         }
         if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
-            FutureVoid(activityReference, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }) {
+            FutureVoid(MyApplication.appContext, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
                     UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
                 }
@@ -452,7 +453,7 @@ class LocationFragment : Fragment() {
         }*/
     }
 
-    private fun getRadar(idx: Int) = GlobalScope.launch(uiDispatcher) {
+    private fun getRadarOld(idx: Int) = GlobalScope.launch(uiDispatcher) {
         var radarTimeStampLocal = ""
         if (oglrIdx != -1)
             if (!radarLocationChangedAl[oglrIdx]) {
@@ -512,7 +513,8 @@ class LocationFragment : Fragment() {
         }
         if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
             withContext(Dispatchers.IO) {
-                UtilityDownloadMcd.get(activityReference)
+                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
+//                UtilityDownloadMcd.get(activityReference)
                 if (activityReferenceWithNull != null) {
                     UtilityDownloadWatch.get(activityReference)
                 }
@@ -806,13 +808,13 @@ class LocationFragment : Fragment() {
 
     private fun getCc() {
         try {
-            objectCurrentConditions = ObjectCurrentConditions(activityReference, Location.currentLocation)
-            objectCurrentConditions.timeCheck(activityReference)
+            objectCurrentConditions = ObjectCurrentConditions(MyApplication.appContext, Location.currentLocation)
+            objectCurrentConditions.timeCheck(MyApplication.appContext)
             if (homescreenFavLocal.contains("TXT-CC2")) {
                 bitmapForCurrentConditions = if (Location.isUS) {
-                    UtilityForecastIcon.getIcon(activityReference, objectCurrentConditions.iconUrl)
+                    UtilityForecastIcon.getIcon(MyApplication.appContext, objectCurrentConditions.iconUrl)
                 } else {
-                    UtilityForecastIcon.getIcon(activityReference, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
+                    UtilityForecastIcon.getIcon(MyApplication.appContext, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
                 }
             }
         } catch (e: Exception) {
@@ -840,14 +842,14 @@ class LocationFragment : Fragment() {
     private fun get7day() {
         try {
             objectSevenDay = ObjectSevenDay(Location.currentLocation)
-            Utility.writePref(activityReference, "FCST", objectSevenDay.sevenDayLong)
+            Utility.writePref(MyApplication.appContext, "FCST", objectSevenDay.sevenDayLong)
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
         try {
-            Utility.writePref(activityReference, "FCST", objectSevenDay.sevenDayLong)
+            Utility.writePref(MyApplication.appContext, "FCST", objectSevenDay.sevenDayLong)
             if (homescreenFavLocal.contains("TXT-7DAY")) {
-                bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(activityReference, it) }
+                bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(MyApplication.appContext, it) }
             }
         } catch (e: Exception) {
             UtilityLog.handleException(e)

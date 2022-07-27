@@ -27,6 +27,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
+import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
@@ -89,7 +90,8 @@ class BackgroundFetch(val context: Context) {
         }
         if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || MCD.pref || locationNeedsMcd) {
             try {
-                val mcdData = UtilityDownloadMcd.getMcd(context)
+//                val mcdData = UtilityDownloadMcd.getMcd(context)
+                val mcdData = ObjectPolygonWatch.polygonDataByType[MCD]!!.getImmediate(context)
                 mcdData.numberList.forEachIndexed { index, mcdNumber ->
                     if (NotificationPreferences.alertSpcMcdNotification) {
                         val noMain = "SPC MCD #$mcdNumber"
