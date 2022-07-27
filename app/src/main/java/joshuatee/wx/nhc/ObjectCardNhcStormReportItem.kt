@@ -42,8 +42,8 @@ class ObjectCardNhcStormReportItem(context: Context, box: VBox, stormData: Objec
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
-        vbox.addViews(listOf(textViewTop.get(), textViewTime.get(), textViewMovement.get()))
-        vbox.addViews(listOf(textViewPressure.get(), textViewWindSpeed.get(), textViewBottom.get()))
+        vbox.addWidgets(listOf(textViewTop.get(), textViewTime.get(), textViewMovement.get()))
+        vbox.addWidgets(listOf(textViewPressure.get(), textViewWindSpeed.get(), textViewBottom.get()))
         card.addLayout(vbox)
         textViewTop.text = stormData.name + " (" + stormData.classification + ") " + stormData.center
         textViewTime.text = stormData.dateTime.replace("T", " ").replace(":00.000Z", "Z")

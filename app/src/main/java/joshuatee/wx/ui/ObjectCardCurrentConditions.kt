@@ -44,8 +44,8 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             text1.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
             text2.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
             text3.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, UIPreferences.paddingSmall)
-            vbox.addViews(listOf(text1.get(), text2.get(), text3.get()))
-            hbox.addViews(listOf(photo.get(), vbox.get()))
+            vbox.addWidgets(listOf(text1.get(), text2.get(), text3.get()))
+            hbox.addWidgets(listOf(photo.get(), vbox.get()))
         } else {
             // legacy code
             text1.gravity = Gravity.CENTER
