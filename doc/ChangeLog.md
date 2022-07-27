@@ -32,6 +32,9 @@
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
+// [REF] locfrag, move to FutureVoid
+// [FIX] DownloadTimer - don't rely on pref for mpd/mcd/watch
+// [REF] cutover MCD/Watch to ObjectPolygonWatch for download
 ```
 [[_TOC_]]
 

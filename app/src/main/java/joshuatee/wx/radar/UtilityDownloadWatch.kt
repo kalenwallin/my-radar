@@ -77,15 +77,15 @@ internal object UtilityDownloadWatch {
         val listOriginal = UtilityString.parseColumn(
                 ObjectPolygonWatch.polygonDataByType[type]!!.storage.value,
                 ObjectPolygonWatch.regex[type]!!)
-        val list = listOriginal.map { String.format("%4s", it).replace(' ', '0') }
-        var watchNoList = ""
-        list.forEach {
-            watchNoList += "$it:"
+        val listOfNumbers = listOriginal.map { String.format("%4s", it).replace(' ', '0') }
+        var numbersAsString = ""
+        listOfNumbers.forEach {
+            numbersAsString += "$it:"
         }
         if (PolygonType.MCD.pref) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, watchNoList)
+            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, numbersAsString)
         }
-        return list
+        return listOfNumbers
     }
 
     fun getLatLon(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)

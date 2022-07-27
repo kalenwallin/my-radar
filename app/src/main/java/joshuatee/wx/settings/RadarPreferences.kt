@@ -25,6 +25,8 @@ import android.content.Context
 import android.graphics.Color
 import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.ObjectPolygonWarning
+import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.*
 import joshuatee.wx.radar.UtilityDownloadMcd
@@ -245,7 +247,7 @@ object RadarPreferences {
 
     private fun resetTimerOnRadarPolygons() {
         UtilityDownloadMcd.timer.resetTimer()
-        UtilityDownloadMpd.timer.resetTimer()
+        ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]?.timer?.resetTimer()
         UtilityDownloadWarnings.timer.resetTimer()
         UtilityDownloadWarnings.timerSevereDashboard.resetTimer()
         UtilityDownloadWatch.timer.resetTimer()

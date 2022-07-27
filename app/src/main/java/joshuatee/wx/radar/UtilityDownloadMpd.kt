@@ -24,6 +24,7 @@ package joshuatee.wx.radar
 import android.content.Context
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.notifications.UtilityNotification
+import joshuatee.wx.notifications.UtilityNotificationSpc
 import joshuatee.wx.notifications.UtilityNotificationWpc
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.ObjectPolygonWatch
@@ -33,52 +34,60 @@ import joshuatee.wx.util.UtilityString
 
 internal object UtilityDownloadMpd {
 
-    val type = PolygonType.MPD
-    val timer = DownloadTimer("MPD")
-
-    fun get(context: Context) {
-        if (timer.isRefreshNeeded(context)) {
-            getMpd(context)
-        }
-    }
-
-    fun getMpd(context: Context): WatchData {
-//        val html = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd.php".getHtml()
-        val html = ObjectPolygonWatch.polygonDataByType[type]!!.getUrl().getHtml()
-        if (html != "") {
-            ObjectPolygonWatch.polygonDataByType[type]!!.storage.valueSet(context, html)
-        }
-        val numberList = getListOfNumbers(context)
-        val htmlList = mutableListOf<String>()
-        var latLonString = ""
-        numberList.forEach {
-            val data = getLatLon(context, it)
-            htmlList.add(data[0])
-            latLonString += data[1]
-        }
-        if (type.pref || UtilityNotificationWpc.locationNeedsMpd()) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.valueSet(context, latLonString)
-        }
-        return WatchData(numberList, htmlList)
-    }
-
-    private fun getListOfNumbers(context: Context): List<String> {
-        val list = UtilityString.parseColumn(
-                ObjectPolygonWatch.polygonDataByType[type]!!.storage.value,
-                ObjectPolygonWatch.regex[type]!!)
-        var mpdNoList = ""
-        list.forEach {
-            mpdNoList += "$it:"
-        }
-        if (type.pref || UtilityNotificationWpc.locationNeedsMpd()) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, mpdNoList)
-        }
-        return list
-    }
-
-    // return the raw MPD text and the lat/lon as a list
-    private fun getLatLon(context: Context, number: String): List<String> {
-        val html = UtilityDownload.getTextProduct(context, ObjectPolygonWatch.textPrefix[type] + number)
-        return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
-    }
+//    val type = PolygonType.MPD
+//    val timer = DownloadTimer("MPD")
+//
+//    fun get(context: Context) {
+//        if (timer.isRefreshNeeded(context)) {
+//            getImmediate(context)
+//        }
+//    }
+//
+//    fun getImmediate(context: Context): WatchData {
+////        val html = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd.php".getHtml()
+//        val html = ObjectPolygonWatch.polygonDataByType[type]!!.getUrl().getHtml()
+//        if (html != "") {
+//            ObjectPolygonWatch.polygonDataByType[type]!!.storage.valueSet(context, html)
+//        }
+//        val numberList = getListOfNumbers(context)
+//        val htmlList = mutableListOf<String>()
+//        var latLonString = ""
+//        numberList.forEach {
+//            val data = getLatLon(context, it)
+//            htmlList.add(data[0])
+//            latLonString += data[1]
+//        }
+//        if (type.pref || UtilityNotificationWpc.locationNeedsMpd()) {
+//            ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.valueSet(context, latLonString)
+//        }
+//        return WatchData(numberList, htmlList)
+//    }
+//
+//    private fun getListOfNumbers(context: Context): List<String> {
+//        val listOfNumbers = UtilityString.parseColumn(
+//                ObjectPolygonWatch.polygonDataByType[type]!!.storage.value,
+//                ObjectPolygonWatch.regex[type]!!)
+//        var numbersAsString = ""
+//        listOfNumbers.forEach {
+//            numbersAsString += "$it:"
+//        }
+//        if (type.pref || locationNotification()) {
+//            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, numbersAsString)
+//        }
+//        return listOfNumbers
+//    }
+//
+//    // return the raw MPD text and the lat/lon as a list
+//    private fun getLatLon(context: Context, number: String): List<String> {
+//        val html = UtilityDownload.getTextProduct(context, ObjectPolygonWatch.textPrefix[type] + number)
+//        return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
+//    }
+//
+//    private fun locationNotification(): Boolean {
+//        return when(type) {
+//            PolygonType.MCD -> UtilityNotificationSpc.locationNeedsMcd()
+//            PolygonType.MPD -> UtilityNotificationWpc.locationNeedsMpd()
+//            else -> false
+//        }
+//    }
 }

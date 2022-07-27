@@ -62,22 +62,22 @@ internal object UtilityDownloadMcd {
     }
 
     private fun getListOfNumbers(context: Context): List<String> {
-        val list = UtilityString.parseColumn(
+        val listOfNumbers = UtilityString.parseColumn(
                 ObjectPolygonWatch.polygonDataByType[type]!!.storage.value,
                 ObjectPolygonWatch.regex[type]!!)
-        var mcdNoList = ""
-        list.forEach {
-            mcdNoList += "$it:"
+        var numbersAsString = ""
+        listOfNumbers.forEach {
+            numbersAsString += "$it:"
         }
         if (type.pref || UtilityNotificationSpc.locationNeedsMcd()) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, mcdNoList)
+            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, numbersAsString)
         }
-        return list
+        return listOfNumbers
     }
 
     // return the raw MCD text and the lat/lon as a list
     private fun getLatLon(context: Context, number: String): List<String> {
-        val html = UtilityDownload.getTextProduct(context, ObjectPolygonWatch.textPrefix[UtilityDownloadMpd.type] + number)
+        val html = UtilityDownload.getTextProduct(context, ObjectPolygonWatch.textPrefix[type] + number)
         return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
     }
 }

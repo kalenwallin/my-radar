@@ -399,7 +399,7 @@ class LocationFragment : Fragment() {
             }
         }
         if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
-            withContext(Dispatchers.IO) { UtilityDownloadMpd.get(activityReference) }
+            withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }
             if (!wxglRenders[idx].product.startsWith("2")) {
                 UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
             }

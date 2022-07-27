@@ -466,7 +466,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
             })
         }
         if (PolygonType.MPD.pref && !archiveMode) {
-            FutureVoid(this, { UtilityDownloadMpd.get(this) }, {
+            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this) }, {
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
                 }

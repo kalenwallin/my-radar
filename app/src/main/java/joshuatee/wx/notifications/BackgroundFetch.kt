@@ -134,7 +134,7 @@ class BackgroundFetch(val context: Context) {
         }
         if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || MPD.pref || locationNeedsWpcMpd) {
             try {
-                val mpdData = UtilityDownloadMpd.getMpd(context)
+                val mpdData = ObjectPolygonWatch.polygonDataByType[MPD]!!.getImmediate(context)
                 mpdData.numberList.forEachIndexed { index, mpdNumber ->
                     if (NotificationPreferences.alertWpcMpdNotification) {
                         val noMain = "WPC MPD #$mpdNumber"
