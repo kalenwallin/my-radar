@@ -45,7 +45,7 @@ internal class ObjectColorLabel(val context: Context, label: String, private val
         text.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
         card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
         text.gravity = Gravity.CENTER_VERTICAL
-        card.addView(text.get())
+        card.addWidget(text.get())
         val prefInner = pref
         card.connect {
             Route(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(prefInner, label))

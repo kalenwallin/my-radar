@@ -46,7 +46,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
             hbox.addWidget(photo.get())
         }
         hbox.addLayout(vbox)
-        card.addView(hbox.get())
+        card.addLayout(hbox)
         val items = if (forecasts.size > day) {
             forecasts[day].split(": ")
         } else {

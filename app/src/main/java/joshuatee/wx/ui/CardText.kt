@@ -45,7 +45,7 @@ class CardText(context: Context) {
         textViewSetup(this)
         tv.setTextIsSelectable(true)
         tv.isFocusable = false
-        card.addView(tv)
+        card.addWidget(tv)
     }
 
     constructor(context: Context, box: VBox) : this(context) {

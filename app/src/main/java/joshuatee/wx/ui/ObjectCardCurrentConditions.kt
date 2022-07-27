@@ -58,7 +58,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             hbox.addWidget(text1.get())
             hbox.addWidget(text3.get())
         }
-        card.addView(hbox.get())
+        card.addLayout(hbox)
     }
 
     fun get() = card.get()

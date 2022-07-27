@@ -32,7 +32,6 @@
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] cutover Watch to ObjectPolygonWatch for download
-// [REF] Card.kt -> addWidget / addLayout
 ```
 [[_TOC_]]
 

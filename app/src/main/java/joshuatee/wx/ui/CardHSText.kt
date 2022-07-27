@@ -40,7 +40,7 @@ class CardHSText(context: Context, val product: String) {
 //        ObjectCardText.textViewSetup(textView)
 //        textView.setTextIsSelectable(true)
 //        textView.isFocusable = false
-        card.addView(text.get())
+        card.addWidget(text.get())
     }
 
     fun toggleText() {
