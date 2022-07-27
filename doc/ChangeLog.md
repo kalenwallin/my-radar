@@ -38,9 +38,13 @@
 ```
 [[_TOC_]]
 
+## 55641 2022_07_26
+* [REF] misc refactor
+
 ## 55640 2022_07_26
 * [REF] misc refactor
 * [REF] readPref -> readPrefInt
+* [REF] cutover Mpd to ObjectPolygonWatch, put framework for Mcd/Watch in place as well
 
 ## 55639 2022_07_26
 * [REF] misc refactor
