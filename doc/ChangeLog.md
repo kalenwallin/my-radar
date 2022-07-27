@@ -31,15 +31,16 @@
 // [REF] rationalize multiple model activities
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
+// [FIX] if multiple nexrad on homescreen, textual obs only show on main one
 // [REF] ObjectDateTime migration
-// [REF] locfrag, move to FutureVoid
 // [FIX] DownloadTimer - don't rely on pref for mpd/mcd/watch
 // [REF] cutover MCD/Watch to ObjectPolygonWatch for download
 ```
 [[_TOC_]]
 
-## 55641 2022_07_26
+## 55641 2022_07_27
 * [REF] misc refactor
+* [REF] locfrag, move to FutureVoid
 
 ## 55640 2022_07_26
 * [REF] misc refactor

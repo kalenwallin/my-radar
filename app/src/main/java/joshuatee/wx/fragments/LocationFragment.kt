@@ -47,7 +47,6 @@ import joshuatee.wx.radar.*
 import joshuatee.wx.settings.*
 import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.*
-import kotlinx.coroutines.*
 
 class LocationFragment : Fragment() {
 
@@ -56,7 +55,6 @@ class LocationFragment : Fragment() {
     // hazards, 7 days and radar ( option )
     //
 
-    private val uiDispatcher = Dispatchers.Main
     private lateinit var scrollView: ScrollView
     private lateinit var locationDialogue: ObjectDialogue
     private lateinit var locationLabel: CardText
@@ -291,13 +289,19 @@ class LocationFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         if (glviewInitialized) {
-            wxglSurfaceViews.forEach { it.onResume() }
+            wxglSurfaceViews.forEach {
+                it.onResume()
+            }
         }
         objectCardCurrentConditions?.refreshTextSize()
         locationLabel.refreshTextSize(TextSize.MEDIUM)
         locationLabel.text = Location.name
-        sevenDayCards.forEach { it.refreshTextSize() }
-        homeScreenTextCards.forEach { it.refreshTextSize() }
+        sevenDayCards.forEach {
+            it.refreshTextSize()
+        }
+        homeScreenTextCards.forEach {
+            it.refreshTextSize()
+        }
         hazardsCards.forEach {
             it.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         }
@@ -329,7 +333,7 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun getRadar(idx: Int) = GlobalScope.launch(uiDispatcher) {
+    private fun getRadar(idx: Int) {
         var radarTimeStampLocal = ""
         if (oglrIdx != -1)
             if (!radarLocationChangedAl[oglrIdx]) {
@@ -360,7 +364,7 @@ class LocationFragment : Fragment() {
                 ::getGPSFromDouble,
                 ::getLatLon
         )
-        withContext(Dispatchers.IO) {
+        FutureVoid(activityReference, {
             // attempted bugfix for most plentiful crash
             //kotlin.KotlinNullPointerException:
             //at joshuatee.wx.fragments.LocationFragment.getActivityReference (LocationFragment.kt:783)
@@ -376,32 +380,58 @@ class LocationFragment : Fragment() {
                         false
                 )
             }
+        }) {
             if (idx == oglrIdx) {
                 radarTimeStampLocal = getRadarTimeStampForHomescreen(wxglRenders[oglrIdx].rid)
+            }
+            // NOTE: below was backed out, data structures for these features only support one radar site
+            // so locfrag and multi-pane don't current support. Would be nice to fix someday.
+            // Show extras a few lines above was changed from false to true along with few lines added below
+            // some time ago there were crashes caused by this additional content but I don't recall the details
+            // guess it's worth another try to see if the issue back then was fixed in the various re-writes that have
+            // occurred since
+            if (Location.isUS && idx == 0) {
+                if (PolygonType.SPOTTER_LABELS.pref) {
+                    UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
+                }
+            }
+            if (PolygonType.OBS.pref) {
+                UtilityWXGLTextObject.updateObservationsSinglePane(idx, wxglTextObjects)
+            }
+            wxglSurfaceViews[idx].requestRender()
+            if (idx == oglrIdx) {
+                radarTime = radarTimeStampLocal
+                objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
+            }
+            if (RadarPreferences.wxoglCenterOnLocation) {
+                wxglSurfaceViews[idx].resetView()
             }
         }
         // recent adds Jan 2020
         if (RadarPreferences.radarWarnings && activityReferenceWithNull != null) {
-            withContext(Dispatchers.IO) { UtilityDownloadWarnings.get(activityReference) }
-            if (!wxglRenders[idx].product.startsWith("2")) {
-                UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+            FutureVoid(activityReference, { UtilityDownloadWarnings.get(activityReference) }) {
+                if (!wxglRenders[idx].product.startsWith("2")) {
+                    UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+                }
             }
         }
         if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
-            withContext(Dispatchers.IO) {
+            FutureVoid(activityReference, {
                 UtilityDownloadMcd.get(activityReference)
                 if (activityReferenceWithNull != null) {
                     UtilityDownloadWatch.get(activityReference)
                 }
-            }
-            if (!wxglRenders[idx].product.startsWith("2")) {
-                UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+            }) {
+                if (!wxglRenders[idx].product.startsWith("2")) {
+                    UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+                }
             }
         }
         if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
-            withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }
-            if (!wxglRenders[idx].product.startsWith("2")) {
-                UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+            FutureVoid(activityReference, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }) {
+                if (!wxglRenders[idx].product.startsWith("2")) {
+                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+                }
             }
         }
         // end recent adds Jan 2020
@@ -415,29 +445,6 @@ class LocationFragment : Fragment() {
             }
             UtilityWXGLTextObject.updateWpcFronts(numPanesArr.size, wxgltextArr)
         }*/
-
-        // NOTE: below was backed out, data structures for these features only support one radar site
-        // so locfrag and multi-pane don't current support. Would be nice to fix someday.
-        // Show extras a few lines above was changed from false to true along with few lines added below
-        // some time ago there were crashes caused by this additional content but I don't recall the details
-        // guess it's worth another try to see if the issue back then was fixed in the various re-writes that have
-        // occurred since
-        if (Location.isUS && idx == 0) {
-            if (PolygonType.OBS.pref) {
-                UtilityWXGLTextObject.updateObservations(numberOfRadars, wxglTextObjects)
-            }
-            if (PolygonType.SPOTTER_LABELS.pref) {
-                UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
-            }
-            wxglSurfaceViews[idx].requestRender()
-            if (idx == oglrIdx) {
-                radarTime = radarTimeStampLocal
-                objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
-            }
-        }
-        if (RadarPreferences.wxoglCenterOnLocation) {
-            wxglSurfaceViews[idx].resetView()
-        }
     }
 
 //    private fun getRadar(idx: Int) = GlobalScope.launch(uiDispatcher) {
@@ -578,7 +585,9 @@ class LocationFragment : Fragment() {
                 idxIntG = idx
                 UtilityRadarUI.addItemsToLongPress(radarLongPressItems, Location.x, Location.y, activityReference, wxglSurfaceViews[idx], wxglRenders[idx], dialogRadarLongPress!!)
             } else {
-                (0 until numberOfRadars).forEach { wxglTextObjects[it].addLabels() }
+                (0 until numberOfRadars).forEach {
+                    wxglTextObjects[it].addLabels()
+                }
             }
         }
     }
@@ -611,7 +620,9 @@ class LocationFragment : Fragment() {
 
     override fun onPause() {
         if (glviewInitialized) {
-            wxglSurfaceViews.forEach { it.onPause() }
+            wxglSurfaceViews.forEach {
+                it.onPause()
+            }
         }
         super.onPause()
     }
@@ -651,6 +662,7 @@ class LocationFragment : Fragment() {
 
     private fun getAllRadars() {
         wxglSurfaceViews.indices.forEach {
+            // TODO FIXME cleanup
             if (!(PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref)) {
                 getRadar(it)
             } else {
@@ -715,8 +727,10 @@ class LocationFragment : Fragment() {
 
     private fun setupAlertDialogRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(activityReference, radarLongPressItems)
-        dialogRadarLongPress!!.setNegativeButton { dialog, _ -> dialog.dismiss() }
-        dialogRadarLongPress!!.setSingleChoiceItems { dialog, which ->
+        dialogRadarLongPress?.setNegativeButton { dialog, _ ->
+            dialog.dismiss()
+        }
+        dialogRadarLongPress?.setSingleChoiceItems { dialog, which ->
             val item = radarLongPressItems[which]
             UtilityRadarUI.doLongPressAction(item, activityReference, wxglSurfaceViews[idxIntG], wxglRenders[idxIntG], ::longPressRadarSiteSwitch)
             dialog.dismiss()
