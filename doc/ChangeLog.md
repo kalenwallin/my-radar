@@ -40,6 +40,7 @@
 
 ## 55642 2022_07_27
 * [REF] misc refactor
+* [FIX] revert locfrag change
 
 ## 55641 2022_07_27
 * [REF] misc refactor

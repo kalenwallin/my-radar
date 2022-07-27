@@ -47,6 +47,10 @@ import joshuatee.wx.radar.*
 import joshuatee.wx.settings.*
 import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class LocationFragment : Fragment() {
 
@@ -55,6 +59,7 @@ class LocationFragment : Fragment() {
     // hazards, 7 days and radar ( option )
     //
 
+    private val uiDispatcher = Dispatchers.Main
     private lateinit var scrollView: ScrollView
     private lateinit var locationDialogue: ObjectDialogue
     private lateinit var locationLabel: CardText
@@ -333,121 +338,7 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun getRadar(idx: Int) {
-        var radarTimeStampLocal = ""
-        if (oglrIdx != -1)
-            if (!radarLocationChangedAl[oglrIdx]) {
-                wxglRenders[oglrIdx].rid = Location.rid
-            }
-        if (wxglRenders[idx].product == "N0Q" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "TZL"
-        }
-        if (wxglRenders[idx].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "N0Q"
-        }
-        if (wxglRenders[idx].product == "N0U" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "TV0"
-        }
-        if (wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "N0U"
-        }
-        UtilityRadarUI.initWxOglGeom(
-                wxglSurfaceViews[idx],
-                wxglRenders[idx],
-                idx,
-                oldRadarSites,
-                wxglRenders,
-                wxglTextObjects,
-                paneList,
-                null,
-                wxglSurfaceViews,
-                ::getGPSFromDouble,
-                ::getLatLon
-        )
-        FutureVoid(activityReference, {
-            // attempted bugfix for most plentiful crash
-            //kotlin.KotlinNullPointerException:
-            //at joshuatee.wx.fragments.LocationFragment.getActivityReference (LocationFragment.kt:783)
-            //at joshuatee.wx.fragments.LocationFragment.access$getActivityReference$p (LocationFragment.kt:65)
-            //at joshuatee.wx.fragments.LocationFragment$getRadar$1$3.invokeSuspend (LocationFragment.kt:440)
-            if (Location.isUS && mActivity != null ) {
-                UtilityRadarUI.plotRadar(
-                        wxglRenders[idx],
-                        "",
-                        activityReference,
-                        ::getGPSFromDouble,
-                        ::getLatLon,
-                        false
-                )
-            }
-        }) {
-            if (idx == oglrIdx) {
-                radarTimeStampLocal = getRadarTimeStampForHomescreen(wxglRenders[oglrIdx].rid)
-            }
-            // NOTE: below was backed out, data structures for these features only support one radar site
-            // so locfrag and multi-pane don't current support. Would be nice to fix someday.
-            // Show extras a few lines above was changed from false to true along with few lines added below
-            // some time ago there were crashes caused by this additional content but I don't recall the details
-            // guess it's worth another try to see if the issue back then was fixed in the various re-writes that have
-            // occurred since
-            if (Location.isUS && idx == 0) {
-                if (PolygonType.SPOTTER_LABELS.pref) {
-                    UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
-                }
-            }
-            if (PolygonType.OBS.pref) {
-                UtilityWXGLTextObject.updateObservationsSinglePane(idx, wxglTextObjects)
-            }
-            wxglSurfaceViews[idx].requestRender()
-            if (idx == oglrIdx) {
-                radarTime = radarTimeStampLocal
-                objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
-            }
-            if (RadarPreferences.wxoglCenterOnLocation) {
-                wxglSurfaceViews[idx].resetView()
-            }
-        }
-        // recent adds Jan 2020
-        if (RadarPreferences.radarWarnings && activityReferenceWithNull != null) {
-            FutureVoid(activityReference, { UtilityDownloadWarnings.get(activityReference) }) {
-                if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
-                }
-            }
-        }
-        if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
-            FutureVoid(activityReference, {
-                UtilityDownloadMcd.get(activityReference)
-                if (activityReferenceWithNull != null) {
-                    UtilityDownloadWatch.get(activityReference)
-                }
-            }) {
-                if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
-                }
-            }
-        }
-        if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
-            FutureVoid(activityReference, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }) {
-                if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
-                }
-            }
-        }
-        // end recent adds Jan 2020
-        // don't enable until more stable
-        /*if (MyApplication.radarShowWpcFronts) {
-            withContext(Dispatchers.IO) {
-                UtilityWpcFronts.get(activityReference)
-            }
-            if (!oglrArr[idx].product.startsWith("2")) {
-                UtilityRadarUI.plotWpcFronts(glviewArr[idx], oglrArr[idx], false)
-            }
-            UtilityWXGLTextObject.updateWpcFronts(numPanesArr.size, wxgltextArr)
-        }*/
-    }
-
-//    private fun getRadar(idx: Int) = GlobalScope.launch(uiDispatcher) {
+//    private fun getRadar(idx: Int) {
 //        var radarTimeStampLocal = ""
 //        if (oglrIdx != -1)
 //            if (!radarLocationChangedAl[oglrIdx]) {
@@ -478,7 +369,7 @@ class LocationFragment : Fragment() {
 //                ::getGPSFromDouble,
 //                ::getLatLon
 //        )
-//        withContext(Dispatchers.IO) {
+//        FutureVoid(activityReference, {
 //            // attempted bugfix for most plentiful crash
 //            //kotlin.KotlinNullPointerException:
 //            //at joshuatee.wx.fragments.LocationFragment.getActivityReference (LocationFragment.kt:783)
@@ -494,32 +385,58 @@ class LocationFragment : Fragment() {
 //                        false
 //                )
 //            }
+//        }) {
 //            if (idx == oglrIdx) {
 //                radarTimeStampLocal = getRadarTimeStampForHomescreen(wxglRenders[oglrIdx].rid)
+//            }
+//            // NOTE: below was backed out, data structures for these features only support one radar site
+//            // so locfrag and multi-pane don't current support. Would be nice to fix someday.
+//            // Show extras a few lines above was changed from false to true along with few lines added below
+//            // some time ago there were crashes caused by this additional content but I don't recall the details
+//            // guess it's worth another try to see if the issue back then was fixed in the various re-writes that have
+//            // occurred since
+//            if (Location.isUS && idx == 0) {
+//                if (PolygonType.SPOTTER_LABELS.pref) {
+//                    UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
+//                }
+//            }
+//            if (PolygonType.OBS.pref) {
+//                UtilityWXGLTextObject.updateObservationsSinglePane(idx, wxglTextObjects)
+//            }
+//            wxglSurfaceViews[idx].requestRender()
+//            if (idx == oglrIdx) {
+//                radarTime = radarTimeStampLocal
+//                objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
+//            }
+//            if (RadarPreferences.wxoglCenterOnLocation) {
+//                wxglSurfaceViews[idx].resetView()
 //            }
 //        }
 //        // recent adds Jan 2020
 //        if (RadarPreferences.radarWarnings && activityReferenceWithNull != null) {
-//            withContext(Dispatchers.IO) { UtilityDownloadWarnings.get(activityReference) }
-//            if (!wxglRenders[idx].product.startsWith("2")) {
-//                UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+//            FutureVoid(activityReference, { UtilityDownloadWarnings.get(activityReference) }) {
+//                if (!wxglRenders[idx].product.startsWith("2")) {
+//                    UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+//                }
 //            }
 //        }
 //        if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
-//            withContext(Dispatchers.IO) {
+//            FutureVoid(activityReference, {
 //                UtilityDownloadMcd.get(activityReference)
 //                if (activityReferenceWithNull != null) {
 //                    UtilityDownloadWatch.get(activityReference)
 //                }
-//            }
-//            if (!wxglRenders[idx].product.startsWith("2")) {
-//                UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+//            }) {
+//                if (!wxglRenders[idx].product.startsWith("2")) {
+//                    UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+//                }
 //            }
 //        }
 //        if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
-//            withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }
-//            if (!wxglRenders[idx].product.startsWith("2")) {
-//                UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+//            FutureVoid(activityReference, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }) {
+//                if (!wxglRenders[idx].product.startsWith("2")) {
+//                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+//                }
 //            }
 //        }
 //        // end recent adds Jan 2020
@@ -533,30 +450,118 @@ class LocationFragment : Fragment() {
 //            }
 //            UtilityWXGLTextObject.updateWpcFronts(numPanesArr.size, wxgltextArr)
 //        }*/
-//
-//        // NOTE: below was backed out, data structures for these features only support one radar site
-//        // so locfrag and multi-pane don't current support. Would be nice to fix someday.
-//        // Show extras a few lines above was changed from false to true along with few lines added below
-//        // some time ago there were crashes caused by this additional content but I don't recall the details
-//        // guess it's worth another try to see if the issue back then was fixed in the various re-writes that have
-//        // occurred since
-//        if (Location.isUS && idx == 0) {
-//            if (PolygonType.OBS.pref) {
-//                UtilityWXGLTextObject.updateObservations(numberOfRadars, wxglTextObjects)
-//            }
-//            if (PolygonType.SPOTTER_LABELS.pref) {
-//                UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
-//            }
-//            wxglSurfaceViews[idx].requestRender()
-//            if (idx == oglrIdx) {
-//                radarTime = radarTimeStampLocal
-//                objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
-//            }
-//        }
-//        if (RadarPreferences.wxoglCenterOnLocation) {
-//            wxglSurfaceViews[idx].resetView()
-//        }
 //    }
+
+    private fun getRadar(idx: Int) = GlobalScope.launch(uiDispatcher) {
+        var radarTimeStampLocal = ""
+        if (oglrIdx != -1)
+            if (!radarLocationChangedAl[oglrIdx]) {
+                wxglRenders[oglrIdx].rid = Location.rid
+            }
+        if (wxglRenders[idx].product == "N0Q" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+            wxglRenders[idx].product = "TZL"
+        }
+        if (wxglRenders[idx].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+            wxglRenders[idx].product = "N0Q"
+        }
+        if (wxglRenders[idx].product == "N0U" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+            wxglRenders[idx].product = "TV0"
+        }
+        if (wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+            wxglRenders[idx].product = "N0U"
+        }
+        UtilityRadarUI.initWxOglGeom(
+                wxglSurfaceViews[idx],
+                wxglRenders[idx],
+                idx,
+                oldRadarSites,
+                wxglRenders,
+                wxglTextObjects,
+                paneList,
+                null,
+                wxglSurfaceViews,
+                ::getGPSFromDouble,
+                ::getLatLon
+        )
+        withContext(Dispatchers.IO) {
+            // attempted bugfix for most plentiful crash
+            //kotlin.KotlinNullPointerException:
+            //at joshuatee.wx.fragments.LocationFragment.getActivityReference (LocationFragment.kt:783)
+            //at joshuatee.wx.fragments.LocationFragment.access$getActivityReference$p (LocationFragment.kt:65)
+            //at joshuatee.wx.fragments.LocationFragment$getRadar$1$3.invokeSuspend (LocationFragment.kt:440)
+            if (Location.isUS && mActivity != null ) {
+                UtilityRadarUI.plotRadar(
+                        wxglRenders[idx],
+                        "",
+                        activityReference,
+                        ::getGPSFromDouble,
+                        ::getLatLon,
+                        false
+                )
+            }
+            if (idx == oglrIdx) {
+                radarTimeStampLocal = getRadarTimeStampForHomescreen(wxglRenders[oglrIdx].rid)
+            }
+        }
+        // recent adds Jan 2020
+        if (RadarPreferences.radarWarnings && activityReferenceWithNull != null) {
+            withContext(Dispatchers.IO) { UtilityDownloadWarnings.get(activityReference) }
+            if (!wxglRenders[idx].product.startsWith("2")) {
+                UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+            }
+        }
+        if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
+            withContext(Dispatchers.IO) {
+                UtilityDownloadMcd.get(activityReference)
+                if (activityReferenceWithNull != null) {
+                    UtilityDownloadWatch.get(activityReference)
+                }
+            }
+            if (!wxglRenders[idx].product.startsWith("2")) {
+                UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+            }
+        }
+        if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
+            withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(activityReference) }
+            if (!wxglRenders[idx].product.startsWith("2")) {
+                UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+            }
+        }
+        // end recent adds Jan 2020
+        // don't enable until more stable
+        /*if (MyApplication.radarShowWpcFronts) {
+            withContext(Dispatchers.IO) {
+                UtilityWpcFronts.get(activityReference)
+            }
+            if (!oglrArr[idx].product.startsWith("2")) {
+                UtilityRadarUI.plotWpcFronts(glviewArr[idx], oglrArr[idx], false)
+            }
+            UtilityWXGLTextObject.updateWpcFronts(numPanesArr.size, wxgltextArr)
+        }*/
+
+        // NOTE: below was backed out, data structures for these features only support one radar site
+        // so locfrag and multi-pane don't current support. Would be nice to fix someday.
+        // Show extras a few lines above was changed from false to true along with few lines added below
+        // some time ago there were crashes caused by this additional content but I don't recall the details
+        // guess it's worth another try to see if the issue back then was fixed in the various re-writes that have
+        // occurred since
+        if (Location.isUS && idx == 0) {
+            if (PolygonType.OBS.pref) {
+                UtilityWXGLTextObject.updateObservations(numberOfRadars, wxglTextObjects)
+            }
+            if (PolygonType.SPOTTER_LABELS.pref) {
+                UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
+            }
+            wxglSurfaceViews[idx].requestRender()
+            if (idx == oglrIdx) {
+                radarTime = radarTimeStampLocal
+                objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
+            }
+        }
+        if (RadarPreferences.wxoglCenterOnLocation) {
+            wxglSurfaceViews[idx].resetView()
+        }
+    }
 
     private fun getWebProduct() {
         val forecastUrl = "https://forecast.weather.gov/MapClick.php?lat=" + Location.x + "&lon=" + Location.y + "&unit=0&lg=english&FcstType=text&TextType=2"
