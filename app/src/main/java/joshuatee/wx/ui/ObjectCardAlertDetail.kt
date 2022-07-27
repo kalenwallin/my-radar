@@ -50,7 +50,7 @@ class ObjectCardAlertDetail(val context: Context) {
         hbox.addWidget(radarButton.get())
         hbox.addWidget(detailsButton.get())
         vbox.addLayout(hbox.get())
-        card.addView(vbox)
+        card.addLayout(vbox)
     }
 
     fun get() = card.get()
