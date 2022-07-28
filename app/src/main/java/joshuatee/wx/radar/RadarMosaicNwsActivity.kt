@@ -48,7 +48,6 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     companion object { const val URL = "" }
 
-//    private var animRan = false
     private lateinit var animator: Animator
     private lateinit var image: TouchImage
     private var bitmap = UtilityImg.getBlankBitmap()
@@ -100,7 +99,6 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     private fun showImage() {
         image.setBitmap(bitmap)
-//        animRan = false
         image.firstRunSetZoomPosn(prefImagePosition)
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
     }
