@@ -34,6 +34,7 @@
 // [REF] cutover Watch to ObjectPolygonWatch for download
 // [ADD] RadarMosaicNwsActivity pause button (mimic nexrad)
 // [REF] TouchImage setBitmap -> set and shorten firstRunSetZoomPosn
+// [REF] use ObjectAnimation in AWC, VIS, SPC Meso
 ```
 [[_TOC_]]
 
