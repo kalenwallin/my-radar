@@ -27,6 +27,7 @@ import android.graphics.drawable.BitmapDrawable
 import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.radar.UtilityNwsRadarMosaic
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImgAnim
@@ -56,6 +57,21 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
 
     fun isRunning(): Boolean {
         return animationDrawable.isRunning
+    }
+
+    fun animateClicked(getContent: () -> Unit, getFn: () -> List<String>) {
+        if (isRunning()) {
+            stop()
+            getContent()
+        } else {
+            setIconToRun()
+            FutureVoid(context,
+                    {
+                        urls = getFn()
+                        download()
+                    })
+            { start() }
+        }
     }
 
     companion object {

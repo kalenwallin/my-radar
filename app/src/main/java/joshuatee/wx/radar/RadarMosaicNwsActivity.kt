@@ -104,18 +104,19 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     // TODO FIXME move into ObjectAnimate
     private fun getAnimate() {
-        if (objectAnimate.isRunning()) {
-            objectAnimate.stop()
-            getContent()
-        } else {
-            objectAnimate.setIconToRun()
-            FutureVoid(this,
-                    {
-                        objectAnimate.urls = UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url)
-                        objectAnimate.download()
-                    })
-            { objectAnimate.start() }
-        }
+        objectAnimate.animateClicked(::getContent) { UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url) }
+//        if (objectAnimate.isRunning()) {
+//            objectAnimate.stop()
+//            getContent()
+//        } else {
+//            objectAnimate.setIconToRun()
+//            FutureVoid(this,
+//                    {
+//                        objectAnimate.urls = UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url)
+//                        objectAnimate.download()
+//                    })
+//            { objectAnimate.start() }
+//        }
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
