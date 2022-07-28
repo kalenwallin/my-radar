@@ -86,7 +86,7 @@ class ImageShowActivity : BaseActivity() {
 
     private fun loadRawBitmap() {
         bitmap = UtilityImg.loadBitmap(this, R.drawable.radar_legend, false)
-        image.setBitmap(bitmap)
+        image.set(bitmap)
     }
 
     override fun onRestart() {
@@ -102,11 +102,11 @@ class ImageShowActivity : BaseActivity() {
         if (needsWhiteBackground) {
             bitmap = UtilityImg.addColorBackground(this, bitmap, Color.WHITE)
         }
-        image.setBitmap(bitmap)
+        image.set(bitmap)
     }
 
     private fun getContentFromStorage() {
-        image.setBitmap(UtilityIO.bitmapFromInternalStorage(this, urls[1]))
+        image.set(UtilityIO.bitmapFromInternalStorage(this, urls[1]))
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

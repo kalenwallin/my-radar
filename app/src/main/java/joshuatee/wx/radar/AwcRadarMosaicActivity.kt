@@ -87,7 +87,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
     }
 
     private fun showImage() {
-        image.setBitmap(bitmap)
+        image.set(bitmap)
         animRan = false
         image.firstRunSetZoomPosn(prefImagePosition)
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)

@@ -87,7 +87,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
     }
 
     private fun showImage() {
-        image.setBitmap(bitmap)
+        image.set(bitmap)
         image.firstRunSetZoomPosn(imgPrefToken)
     }
 

@@ -77,7 +77,7 @@ class LightningActivity : VideoRecordActivity() {
     }
 
     private fun showImage() {
-        image.setBitmap(bitmap)
+        image.set(bitmap)
         image.firstRunSetZoomPosn("LIGHTNING")
         Utility.writePref(this@LightningActivity, "LIGHTNING_PERIOD", period)
     }

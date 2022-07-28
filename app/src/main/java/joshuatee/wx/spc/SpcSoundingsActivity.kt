@@ -95,7 +95,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun showImage() {
         image.visibility = View.VISIBLE
-        image.setBitmap(bitmap)
+        image.set(bitmap)
         image.setMaxZoom(4f)
         image.firstRunSetZoomPosn("SOUNDING")
         Utility.writePref(this, "SOUNDING_SECTOR", office)
@@ -114,7 +114,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun showSpcPlot() {
         image.visibility = View.VISIBLE
-        image.setBitmap(bitmap)
+        image.set(bitmap)
         image.setMaxZoom(4f)
     }
 

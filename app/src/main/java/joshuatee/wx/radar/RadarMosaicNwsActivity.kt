@@ -97,7 +97,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun showImage() {
-        image.setBitmap(bitmap)
+        image.set(bitmap)
         image.firstRunSetZoomPosn(prefImagePosition)
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
     }

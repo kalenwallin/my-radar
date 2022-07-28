@@ -99,7 +99,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
         } else {
             image.setMaxZoom(4.0f)
         }
-        image.setBitmap(bitmap)
+        image.set(bitmap)
         image.firstRunSetZoomPosn(imageCollection.prefImagePosition)
         invalidateOptionsMenu()
     }

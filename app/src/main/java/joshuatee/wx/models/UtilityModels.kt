@@ -56,7 +56,7 @@ object UtilityModels {
                         UtilityImg.resizeViewAndSetImage(context, om.displayData.bitmaps[it], om.displayData.image[it].get())
                     } else {
 //                        om.displayData.img[it].setImageBitmap(om.displayData.bitmap[it])
-                        om.displayData.image[it].setBitmap(om.displayData.bitmaps[it])
+                        om.displayData.image[it].set(om.displayData.bitmaps[it])
                     }
                 }
                 om.animRan = false

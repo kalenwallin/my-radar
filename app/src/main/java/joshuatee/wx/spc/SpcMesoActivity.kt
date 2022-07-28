@@ -224,7 +224,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         UtilityImg.resizeViewAndSetImage(this, displayData.bitmaps[it], displayData.image[it].get() as ImageView)
                     } else {
 //                        displayData.img[it].setImageBitmap(displayData.bitmap[it])
-                        displayData.image[it].setBitmap(displayData.bitmaps[it])
+                        displayData.image[it].set(displayData.bitmaps[it])
                     }
                     displayData.image[it].setMaxZoom(4.0f)
                     animRan = false

@@ -89,7 +89,7 @@ class TouchImage {
     val scrollPosition: PointF?
         get() = img.scrollPosition
 
-    fun setBitmap(bitmap: Bitmap) {
+    fun set(bitmap: Bitmap) {
         img.setImageBitmap(bitmap)
         imageLoaded = true
         if (prefTokenIdx != "" && drw != null) {
