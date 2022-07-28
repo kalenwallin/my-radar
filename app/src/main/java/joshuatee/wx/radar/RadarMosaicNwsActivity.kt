@@ -27,7 +27,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
-import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
