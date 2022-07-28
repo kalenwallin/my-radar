@@ -21,20 +21,27 @@
 
 package joshuatee.wx.objects
 
-import android.content.Context
 import android.graphics.drawable.AnimationDrawable
+import android.view.MenuItem
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.TouchImage
-import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityTime
-
-//
-// Used as an object to determine when data should be downloaded again
-// particularly in nexrad radar
-//
+import joshuatee.wx.util.UtilityImgAnim
 
 class Animator(val image: TouchImage) {
 
     var animationDrawable = AnimationDrawable()
+    var animateButton: MenuItem? = null
 
+    fun start() {
+        UtilityImgAnim.startAnimation(animationDrawable, image)
+    }
 
+    fun stop() {
+        animateButton?.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+        animationDrawable.stop()
+    }
+
+    fun isRunning(): Boolean {
+        return animationDrawable.isRunning
+    }
 }
