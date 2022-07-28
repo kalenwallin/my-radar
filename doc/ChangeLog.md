@@ -33,6 +33,7 @@
 // [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] cutover Watch to ObjectPolygonWatch for download
 // [ADD] RadarMosaicNwsActivity pause button (mimic nexrad)
+// [REF] TouchImage setBitmap -> set
 ```
 [[_TOC_]]
 
