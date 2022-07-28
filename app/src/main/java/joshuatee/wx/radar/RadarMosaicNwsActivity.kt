@@ -102,6 +102,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
     }
 
+    // TODO FIXME move into ObjectAnimate
     private fun getAnimate() {
         if (objectAnimate.isRunning()) {
             objectAnimate.stop()
