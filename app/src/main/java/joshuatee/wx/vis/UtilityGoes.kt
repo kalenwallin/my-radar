@@ -23,9 +23,6 @@ package joshuatee.wx.vis
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.drawable.AnimationDrawable
-import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityString
@@ -73,7 +70,7 @@ object UtilityGoes {
 
     // https://www.star.nesdis.noaa.gov/GOES/sector_band.php?sat=G17&sector=ak&band=GEOCOLOR&length=12
     // https://www.star.nesdis.noaa.gov/GOES/sector_band.php?sat=G16&sector=cgl&band=GEOCOLOR&length=12
-    fun getAnimation(context: Context, product: String, sector: String, frameCount: Int): AnimationDrawable {
+    fun getAnimation(product: String, sector: String, frameCount: Int): List<String> {
         val frameCountString = frameCount.toString()
         val satellite = if (sectorsInGoes17.contains(sector)) "G17" else "G16"
         val productLocal = product.replace("GLM", "EXTENT3")
@@ -85,12 +82,12 @@ object UtilityGoes {
         }
         val html = url.getHtml().replace("\n", "").replace("\r", "")
         val imageHtml = html.parse("animationImages = \\[(.*?)\\];")
-        val imageUrls = imageHtml.parseColumn("'(https.*?jpg)'")
-        val bitmaps = imageUrls.map { it.getImage() }
-        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps, UtilityImg.animInterval(context))
+        return imageHtml.parseColumn("'(https.*?jpg)'")
+//        val bitmaps = imageUrls.map { it.getImage() }
+//        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps, UtilityImg.animInterval(context))
     }
 
-    fun getAnimationGoesFloater(context: Context, product: String, url: String, frameCount: Int): AnimationDrawable {
+    fun getAnimationGoesFloater(product: String, url: String, frameCount: Int): List<String> {
         val baseUrl = url.replace("GEOCOLOR", product).replace("latest.jpg", "")
         val html = baseUrl.getHtml()
         val urlList = UtilityString.parseColumn(html.replace("\r\n", " "), "<a href=\"([^\\s]*?1000x1000.jpg)\">")
@@ -100,8 +97,9 @@ object UtilityGoes {
                 returnList.add(baseUrl + urlList[it])
             }
         }
-        val bitmaps = returnList.map { it.getImage() }
-        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps, UtilityImg.animInterval(context))
+        return returnList
+//        val bitmaps = returnList.map { it.getImage() }
+//        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps, UtilityImg.animInterval(context))
     }
 
     val labels = listOf(

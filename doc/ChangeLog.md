@@ -33,13 +33,16 @@
 // [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] remove old UtilityDownload MCD/MPD/Watch files
 // [ADD] RadarMosaicNwsActivity pause button (mimic nexrad)
-// [REF] use ObjectAnimation in VIS
 ```
 [[_TOC_]]
 
 ## 55645 2022_07_27
-* [ADD] Animator.kt to be used in RadarMosaicNwsActivity.kt (rename to ObjectAnimate)
+* [ADD] ObjectAnimate.kt to be used in RadarMosaicNwsActivity/SPC Meso/Vis
 * [REF] cutover WATCH to ObjectPolygonWatch
+* [ADD] Vis/SPC Meso/Radar Mosaic now have a play/stop bottom for animations that is more appropriate to the circumstance
+* [ADD] In GOES/SPC Meso animate icon now uses the number of frames (default 10 - can be change in settings->UI), similar to nexrad
+        a submenu in the main menu will allow access to the other frame count choices
+
 
 ## 55644 2022_07_27
 * [FIX] locfrag continued attempts to fix crash on app launch on older versions

@@ -40,11 +40,9 @@ import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityFavorites
-import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.util.UtilityShare
+import joshuatee.wx.util.*
 
 class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
@@ -387,6 +385,15 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     1 -> Route.favoriteAdd(this, arrayOf("SPCMESO"))
                     2 -> Route.favoriteRemove(this, arrayOf("SPCMESO"))
                     else -> showProductInFavList(it)
+                }
+            }
+            R.id.action_animate -> {
+                if (displayData.objectAnimates[0].isRunning()) {
+                    displayData.objectAnimates.forEach {
+                        it.stop()
+                    }
+                } else {
+                    getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
                 }
             }
             R.id.action_a6 -> getAnimate(6)
