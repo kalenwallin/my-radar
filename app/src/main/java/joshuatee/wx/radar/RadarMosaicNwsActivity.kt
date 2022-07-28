@@ -93,9 +93,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun getContent() {
-        if (animator.isRunning()) {
-            animator.stop()
-        }
+        animator.stop()
         title = objectNavDrawer.url
         FutureVoid(this, { bitmap = UtilityNwsRadarMosaic.get(objectNavDrawer.url) }, ::showImage)
     }
