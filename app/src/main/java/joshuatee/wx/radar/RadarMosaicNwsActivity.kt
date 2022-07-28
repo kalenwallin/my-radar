@@ -74,7 +74,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         val arguments = intent.getStringArrayExtra(URL)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
         image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
-        animator = Animator(image)
+        animator = Animator(this, image)
         toolbar.setOnClickListener { objectNavDrawer.open() }
         image.setMaxZoom(8.0f)
         image.connect(objectNavDrawer) { getContent() }
@@ -109,7 +109,10 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         } else {
             animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
             FutureVoid(this,
-                    { animator.animationDrawable = UtilityNwsRadarMosaic.getAnimation(this, objectNavDrawer.url) })
+                    {
+                        animator.urls = UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url)
+                        animator.download()
+                    })
             { animator.start() }
         }
     }

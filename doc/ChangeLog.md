@@ -36,6 +36,7 @@
 [[_TOC_]]
 
 ## 55645 2022_07_27
+* [ADD] Animator.kt to be used in RadarMosaicNwsActivity.kt (rename to ObjectAnimate)
 
 ## 55644 2022_07_27
 * [FIX] locfrag continued attempts to fix crash on app launch on older versions

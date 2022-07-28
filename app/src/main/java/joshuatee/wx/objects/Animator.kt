@@ -21,16 +21,21 @@
 
 package joshuatee.wx.objects
 
+import android.content.Context
 import android.graphics.drawable.AnimationDrawable
+import android.graphics.drawable.BitmapDrawable
 import android.view.MenuItem
+import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.TouchImage
+import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImgAnim
 
-class Animator(val image: TouchImage) {
+class Animator(val context: Context, val image: TouchImage) {
 
     var animationDrawable = AnimationDrawable()
     var animateButton: MenuItem? = null
+    var urls = listOf<String>()
 
     fun start() {
         UtilityImgAnim.startAnimation(animationDrawable, image)
@@ -41,7 +46,28 @@ class Animator(val image: TouchImage) {
         animationDrawable.stop()
     }
 
+    fun download() {
+        animationDrawable = getAnimationDrawableFromUrlList(context, urls)
+    }
+
     fun isRunning(): Boolean {
         return animationDrawable.isRunning
+    }
+
+    companion object {
+        fun getAnimationDrawableFromUrlList(context: Context, urls: List<String>): AnimationDrawable {
+            val bitmaps = urls.map { it.getImage() }
+            val animationDrawable = AnimationDrawable()
+            var delay = UtilityImg.animInterval(context) * 2
+            bitmaps.forEachIndexed { index, bitmap ->
+                if (bitmap.width > 10) {
+                    if (index == bitmaps.lastIndex) {
+                        delay *= 3
+                    }
+                    animationDrawable.addFrame(BitmapDrawable(context.resources, bitmap), delay)
+                }
+            }
+            return animationDrawable
+        }
     }
 }
