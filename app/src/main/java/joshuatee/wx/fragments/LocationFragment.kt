@@ -425,7 +425,8 @@ class LocationFragment : Fragment() {
 //                UtilityDownloadMcd.get(activityReference)
                 ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
                 if (activityReferenceWithNull != null) {
-                    UtilityDownloadWatch.get(MyApplication.appContext)
+//                    UtilityDownloadWatch.get(MyApplication.appContext)
+                    ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
                 }
             }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {

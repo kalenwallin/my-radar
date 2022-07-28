@@ -461,7 +461,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 withContext(Dispatchers.IO) {
 //                    UtilityDownloadMcd.get(this@WXGLRadarActivity)
                     ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this@WXGLRadarActivity)
-                    UtilityDownloadWatch.get(this@WXGLRadarActivity)
+//                    UtilityDownloadWatch.get(this@WXGLRadarActivity)
+                    ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this@WXGLRadarActivity)
                 }
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceView, wxglRender, archiveMode)

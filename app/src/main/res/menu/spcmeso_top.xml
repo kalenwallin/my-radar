@@ -25,7 +25,7 @@
         android:title=""
         app:showAsAction="always" />
     <item
-        android:id="@+id/action_test"
+        android:id="@+id/action_animate"
         android:icon="@drawable/ic_play_arrow_24dp"
         android:title="@string/label_animate"
         app:showAsAction="always">

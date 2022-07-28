@@ -31,15 +31,15 @@
 // [REF] ObjectDateTime migration
 // [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] PolygonType rename MCD -> Mcd, etc
-// [REF] cutover Watch to ObjectPolygonWatch for download
+// [REF] remove old UtilityDownload MCD/MPD/Watch files
 // [ADD] RadarMosaicNwsActivity pause button (mimic nexrad)
-// [REF] TouchImage setBitmap -> set and shorten firstRunSetZoomPosn
-// [REF] use ObjectAnimation in AWC, VIS, SPC Meso
+// [REF] use ObjectAnimation in VIS
 ```
 [[_TOC_]]
 
 ## 55645 2022_07_27
 * [ADD] Animator.kt to be used in RadarMosaicNwsActivity.kt (rename to ObjectAnimate)
+* [REF] cutover WATCH to ObjectPolygonWatch
 
 ## 55644 2022_07_27
 * [FIX] locfrag continued attempts to fix crash on app launch on older versions

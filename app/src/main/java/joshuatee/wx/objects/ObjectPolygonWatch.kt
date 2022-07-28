@@ -28,7 +28,6 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.notifications.UtilityNotificationSpc
 import joshuatee.wx.notifications.UtilityNotificationWpc
-import joshuatee.wx.radar.UtilityDownloadWatch
 import joshuatee.wx.radar.WatchData
 import joshuatee.wx.util.*
 
@@ -88,7 +87,9 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
             }
             if (PolygonType.MCD.pref) {
                 watchLatlonCombined.valueSet(context, watchLatLonList)
-                polygonDataByType[UtilityDownloadWatch.type]!!.latLonList.valueSet(context, watchLatLon)
+//                polygonDataByType[UtilityDownloadWatch.type]!!.latLonList.valueSet(context, watchLatLon)
+                UtilityLog.d("wxjosh", watchLatLon)
+                polygonDataByType[PolygonType.WATCH]!!.latLonList.valueSet(context, watchLatLon)
                 polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
             }
         } else {
@@ -139,8 +140,6 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         val html = UtilityDownload.getTextProduct(context, textPrefix[type] + number)
         return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
     }
-
-    private fun getLatLonWatch(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
 
     private fun locationNotification(): Boolean {
         return when(type) {
@@ -241,6 +240,8 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
             }
             polygonDataByType[PolygonType.WATCH_TORNADO]!!.isEnabled = polygonDataByType[PolygonType.WATCH]!!.isEnabled
         }
+
+        fun getLatLonWatch(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
 
 //        fun getLatLon(number: String): String {
 //            val html = UtilityIO.getHtml(GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/wou" + number + ".html")

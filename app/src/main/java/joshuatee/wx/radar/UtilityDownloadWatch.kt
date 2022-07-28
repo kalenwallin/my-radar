@@ -34,59 +34,59 @@ import joshuatee.wx.util.UtilityString
 
 internal object UtilityDownloadWatch {
 
-    val type = PolygonType.WATCH
-    val timer = DownloadTimer("WATCH")
-
-    fun get(context: Context) {
-        if (timer.isRefreshNeeded(context)) {
-            getWatch(context)
-        }
-    }
-
-    fun getWatch(context: Context): WatchData {
-//        val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/".getHtml()
-        val html = ObjectPolygonWatch.polygonDataByType[type]!!.getUrl().getHtml()
-        if (html != "" ) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.storage.valueSet(context, html)
-        }
-        val numberList = getListOfNumbers(context)
-        val htmlList = mutableListOf<String>()
-        var watchLatLonList = ""
-        var watchLatLon = ""
-        var watchLatLonTor = ""
-        numberList.forEach {
-            val watchHtml = UtilityDownload.getTextProduct(context, "SPCWAT$it")
-            htmlList.add(watchHtml)
-            val latLonHtml = getLatLon(it)
-            watchLatLonList += UtilityNotification.storeWatchMcdLatLon(latLonHtml)
-            if (!watchHtml.contains("Tornado Watch")) {
-                watchLatLon += UtilityNotification.storeWatchMcdLatLon(latLonHtml)
-            } else {
-                watchLatLonTor += UtilityNotification.storeWatchMcdLatLon(latLonHtml)
-            }
-        }
-        if (PolygonType.MCD.pref) {
-            ObjectPolygonWatch.watchLatlonCombined.valueSet(context, watchLatLonList)
-            ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.valueSet(context, watchLatLon)
-            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
-        }
-        return WatchData(numberList, htmlList)
-    }
-
-    private fun getListOfNumbers(context: Context): List<String> {
-        val listOriginal = UtilityString.parseColumn(
-                ObjectPolygonWatch.polygonDataByType[type]!!.storage.value,
-                ObjectPolygonWatch.regex[type]!!)
-        val listOfNumbers = listOriginal.map { String.format("%4s", it).replace(' ', '0') }
-        var numbersAsString = ""
-        listOfNumbers.forEach {
-            numbersAsString += "$it:"
-        }
-        if (PolygonType.MCD.pref) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, numbersAsString)
-        }
-        return listOfNumbers
-    }
-
-    fun getLatLon(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
+//    val type = PolygonType.WATCH
+//    val timer = DownloadTimer("WATCH")
+//
+//    fun get(context: Context) {
+//        if (timer.isRefreshNeeded(context)) {
+//            getWatch(context)
+//        }
+//    }
+//
+//    fun getWatch(context: Context): WatchData {
+////        val html = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/".getHtml()
+//        val html = ObjectPolygonWatch.polygonDataByType[type]!!.getUrl().getHtml()
+//        if (html != "" ) {
+//            ObjectPolygonWatch.polygonDataByType[type]!!.storage.valueSet(context, html)
+//        }
+//        val numberList = getListOfNumbers(context)
+//        val htmlList = mutableListOf<String>()
+//        var watchLatLonList = ""
+//        var watchLatLon = ""
+//        var watchLatLonTor = ""
+//        numberList.forEach {
+//            val watchHtml = UtilityDownload.getTextProduct(context, "SPCWAT$it")
+//            htmlList.add(watchHtml)
+//            val latLonHtml = getLatLon(it)
+//            watchLatLonList += UtilityNotification.storeWatchMcdLatLon(latLonHtml)
+//            if (!watchHtml.contains("Tornado Watch")) {
+//                watchLatLon += UtilityNotification.storeWatchMcdLatLon(latLonHtml)
+//            } else {
+//                watchLatLonTor += UtilityNotification.storeWatchMcdLatLon(latLonHtml)
+//            }
+//        }
+//        if (PolygonType.MCD.pref) {
+//            ObjectPolygonWatch.watchLatlonCombined.valueSet(context, watchLatLonList)
+//            ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.valueSet(context, watchLatLon)
+//            ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
+//        }
+//        return WatchData(numberList, htmlList)
+//    }
+//
+//    private fun getListOfNumbers(context: Context): List<String> {
+//        val listOriginal = UtilityString.parseColumn(
+//                ObjectPolygonWatch.polygonDataByType[type]!!.storage.value,
+//                ObjectPolygonWatch.regex[type]!!)
+//        val listOfNumbers = listOriginal.map { String.format("%4s", it).replace(' ', '0') }
+//        var numbersAsString = ""
+//        listOfNumbers.forEach {
+//            numbersAsString += "$it:"
+//        }
+//        if (PolygonType.MCD.pref) {
+//            ObjectPolygonWatch.polygonDataByType[type]!!.numberList.valueSet(context, numbersAsString)
+//        }
+//        return listOfNumbers
+//    }
+//
+//    fun getLatLon(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
 }

@@ -179,7 +179,8 @@ class BackgroundFetch(val context: Context) {
         }
         if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc || MCD.pref) {
             try {
-                val watchData = UtilityDownloadWatch.getWatch(context)
+//                val watchData = UtilityDownloadWatch.getWatch(context)
+                val watchData = ObjectPolygonWatch.polygonDataByType[WATCH]!!.getImmediate(context)
                 watchData.numberList.forEachIndexed { index, watchNumber ->
                     if (NotificationPreferences.alertSpcWatchNotification) {
                         val noMain = "SPC Watch #$watchNumber"

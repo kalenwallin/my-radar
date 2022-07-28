@@ -24,8 +24,10 @@ package joshuatee.wx.objects
 import android.content.Context
 import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.BitmapDrawable
+import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
+import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.UtilityImg
@@ -34,11 +36,15 @@ import joshuatee.wx.util.UtilityImgAnim
 class ObjectAnimate(val context: Context, val image: TouchImage) {
 
     var animationDrawable = AnimationDrawable()
-    var animateButton: MenuItem? = null
+    private var animateButton: MenuItem? = null
     var urls = listOf<String>()
 
     fun start() {
         UtilityImgAnim.startAnimation(animationDrawable, image)
+    }
+
+    fun setButton(menu: Menu) {
+        animateButton = menu.findItem(R.id.action_animate)
     }
 
     fun stop() {
@@ -78,6 +84,21 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
             val bitmaps = urls.map { it.getImage() }
             val animationDrawable = AnimationDrawable()
             var delay = UtilityImg.animInterval(context) * 2
+            bitmaps.forEachIndexed { index, bitmap ->
+                if (bitmap.width > 10) {
+                    if (index == bitmaps.lastIndex) {
+                        delay *= 3
+                    }
+                    animationDrawable.addFrame(BitmapDrawable(context.resources, bitmap), delay)
+                }
+            }
+            return animationDrawable
+        }
+
+        fun getAnimationDrawableFromUrlListWhiteBackground(context: Context, urls: List<String>, delayOriginal: Int): AnimationDrawable {
+            var delay = delayOriginal
+            val animationDrawable = AnimationDrawable()
+            val bitmaps = urls.map { UtilityImg.getBitmapAddWhiteBackground(context, it) }
             bitmaps.forEachIndexed { index, bitmap ->
                 if (bitmap.width > 10) {
                     if (index == bitmaps.lastIndex) {

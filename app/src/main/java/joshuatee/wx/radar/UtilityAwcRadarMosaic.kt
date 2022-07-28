@@ -21,10 +21,7 @@
 
 package joshuatee.wx.radar
 
-import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.drawable.AnimationDrawable
-import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.Extensions.*
 
 object UtilityAwcRadarMosaic {
@@ -119,7 +116,7 @@ object UtilityAwcRadarMosaic {
         return url.getImage()
     }
 
-    fun getAnimation(context: Context, sector: String, product: String): AnimationDrawable {
+    fun getAnimation(sector: String, product: String): List<String> {
         // image_url[14] = "/data/obs/radar/20190131/22/20190131_2216_rad_rala_dtw.gif";
         // https://www.aviationweather.gov/satellite/plot?region=us&type=wv
         var baseAddOn = "radar/"
@@ -144,7 +141,6 @@ object UtilityAwcRadarMosaic {
                         + sector
                         + imageType + ")."
         )
-        val bitmaps = urls.map { (baseUrl + baseAddOn + it).getImage() }
-        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+        return urls.map { (baseUrl + baseAddOn + it) }
     }
 }

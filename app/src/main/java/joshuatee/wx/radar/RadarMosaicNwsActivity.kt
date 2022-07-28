@@ -54,7 +54,6 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     private val prefImagePosition = "RADARMOSAICNWS"
     private val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
     private var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
-    private lateinit var animateButton: MenuItem
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.radarnwsmosaic, menu)
@@ -62,8 +61,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        animateButton = menu.findItem(R.id.action_animate)
-        objectAnimate.animateButton = animateButton
+        objectAnimate.setButton(menu)
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -102,23 +100,6 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
     }
 
-    // TODO FIXME move into ObjectAnimate
-    private fun getAnimate() {
-        objectAnimate.animateClicked(::getContent) { UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url) }
-//        if (objectAnimate.isRunning()) {
-//            objectAnimate.stop()
-//            getContent()
-//        } else {
-//            objectAnimate.setIconToRun()
-//            FutureVoid(this,
-//                    {
-//                        objectAnimate.urls = UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url)
-//                        objectAnimate.download()
-//                    })
-//            { objectAnimate.start() }
-//        }
-    }
-
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
         objectNavDrawer.syncState()
@@ -134,7 +115,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
             return true
         }
         when (item.itemId) {
-            R.id.action_animate -> getAnimate()
+            R.id.action_animate -> objectAnimate.animateClicked(::getContent) { UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url) }
             R.id.action_stop -> objectAnimate.stop()
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
