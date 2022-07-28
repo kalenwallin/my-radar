@@ -48,7 +48,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     companion object { const val URL = "" }
 
-    private var animRan = false
+//    private var animRan = false
     private var animDrawable = AnimationDrawable()
     private lateinit var image: TouchImage
     private var bitmap = UtilityImg.getBlankBitmap()
@@ -101,7 +101,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     private fun showImage() {
         image.setBitmap(bitmap)
-        animRan = false
+//        animRan = false
         image.firstRunSetZoomPosn(prefImagePosition)
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
     }
@@ -114,7 +114,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
             animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
             FutureVoid(this,
                     { animDrawable = UtilityNwsRadarMosaic.getAnimation(this, objectNavDrawer.url) })
-            { animRan = UtilityImgAnim.startAnimation(animDrawable, image) }
+            { UtilityImgAnim.startAnimation(animDrawable, image) }
         }
     }
 
@@ -139,11 +139,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    if (animRan) {
-                        //UtilityShare.animGif(this, "NWS mosaic", animDrawable)
-                    } else {
-                        UtilityShare.bitmap(this, "NWS mosaic", bitmap)
-                    }
+                    UtilityShare.bitmap(this, "NWS mosaic", bitmap)
                 }
             }
             else -> return super.onOptionsItemSelected(item)
