@@ -145,7 +145,7 @@ class TouchImage {
         img.setOnTouchImageViewListener { fn() }
     }
 
-    fun firstRunSetZoomPosn(pref: String) {
+    fun firstRun(pref: String) {
         if (!firstRun) {
             img.setZoom(pref)
             firstRun = true

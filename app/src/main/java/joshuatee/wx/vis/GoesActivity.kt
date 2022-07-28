@@ -100,7 +100,7 @@ class GoesActivity : VideoRecordActivity() {
 
     private fun display() {
         image.set(bitmap)
-        image.firstRunSetZoomPosn(prefImagePosition)
+        image.firstRun(prefImagePosition)
         if (oldSector != sector) {
             image.setZoom(1.0f)
             oldSector = sector

@@ -88,7 +88,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
 
     private fun showImage() {
         image.set(bitmap)
-        image.firstRunSetZoomPosn(imgPrefToken)
+        image.firstRun(imgPrefToken)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

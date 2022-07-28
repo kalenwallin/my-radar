@@ -128,7 +128,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     private fun update() {
         image.set(bitmap)
-        image.firstRunSetZoomPosn(prefImagePosition)
+        image.firstRun(prefImagePosition)
         invalidateOptionsMenu()
     }
 

@@ -105,7 +105,7 @@ class SpcCompmapActivity : BaseActivity() {
 
     private fun showImage() {
         image.set(bitmap)
-        image.firstRunSetZoomPosn("SPCCOMPMAP")
+        image.firstRun("SPCCOMPMAP")
         Utility.writePref(this, "SPCCOMPMAP_LAYERSTR", layerStr)
     }
 
