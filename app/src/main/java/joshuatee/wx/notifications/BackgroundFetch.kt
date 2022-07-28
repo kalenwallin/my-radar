@@ -27,7 +27,6 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
@@ -40,8 +39,6 @@ import joshuatee.wx.spc.SpcMcdWatchShowActivity
 import joshuatee.wx.objects.PolygonType.MCD
 import joshuatee.wx.objects.PolygonType.MPD
 import joshuatee.wx.objects.PolygonType.WATCH
-import joshuatee.wx.radar.UtilityDownloadMcd
-import joshuatee.wx.radar.UtilityDownloadMpd
 import joshuatee.wx.radar.UtilityDownloadWarnings
 import joshuatee.wx.radar.UtilityDownloadWatch
 import joshuatee.wx.settings.NotificationPreferences

@@ -28,7 +28,6 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.notifications.UtilityNotificationSpc
 import joshuatee.wx.notifications.UtilityNotificationWpc
-import joshuatee.wx.radar.UtilityDownloadMpd
 import joshuatee.wx.radar.UtilityDownloadWatch
 import joshuatee.wx.radar.WatchData
 import joshuatee.wx.util.*
@@ -141,7 +140,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
     }
 
-    fun getLatLonWatch(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
+    private fun getLatLonWatch(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
 
     private fun locationNotification(): Boolean {
         return when(type) {
