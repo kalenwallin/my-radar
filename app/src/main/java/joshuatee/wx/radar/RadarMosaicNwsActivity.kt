@@ -108,7 +108,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
             objectAnimate.stop()
             getContent()
         } else {
-            animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
+            objectAnimate.setIconToRun()
             FutureVoid(this,
                     {
                         objectAnimate.urls = UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url)

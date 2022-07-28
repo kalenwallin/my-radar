@@ -46,6 +46,10 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
         animationDrawable.stop()
     }
 
+    fun setIconToRun() {
+        animateButton?.setIcon(GlobalVariables.ICON_STOP_WHITE)
+    }
+
     fun download() {
         animationDrawable = getAnimationDrawableFromUrlList(context, urls)
     }
