@@ -28,7 +28,7 @@ import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.Animator
+import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.settings.Location
@@ -48,7 +48,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     companion object { const val URL = "" }
 
-    private lateinit var animator: Animator
+    private lateinit var objectAnimate: ObjectAnimate
     private lateinit var image: TouchImage
     private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var objectNavDrawer: ObjectNavDrawer
@@ -64,7 +64,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         animateButton = menu.findItem(R.id.action_animate)
-        animator.animateButton = animateButton
+        objectAnimate.animateButton = animateButton
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -74,7 +74,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         val arguments = intent.getStringArrayExtra(URL)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
         image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
-        animator = Animator(this, image)
+        objectAnimate = ObjectAnimate(this, image)
         toolbar.setOnClickListener { objectNavDrawer.open() }
         image.setMaxZoom(8.0f)
         image.connect(objectNavDrawer) { getContent() }
@@ -92,7 +92,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun getContent() {
-        animator.stop()
+        objectAnimate.stop()
         title = objectNavDrawer.url
         FutureVoid(this, { bitmap = UtilityNwsRadarMosaic.get(objectNavDrawer.url) }, ::showImage)
     }
@@ -104,16 +104,17 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun getAnimate() {
-        if (animator.isRunning()) {
-            animator.stop()
+        if (objectAnimate.isRunning()) {
+            objectAnimate.stop()
+            getContent()
         } else {
             animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
             FutureVoid(this,
                     {
-                        animator.urls = UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url)
-                        animator.download()
+                        objectAnimate.urls = UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url)
+                        objectAnimate.download()
                     })
-            { animator.start() }
+            { objectAnimate.start() }
         }
     }
 
@@ -133,7 +134,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         }
         when (item.itemId) {
             R.id.action_animate -> getAnimate()
-            R.id.action_stop -> animator.stop()
+            R.id.action_stop -> objectAnimate.stop()
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()

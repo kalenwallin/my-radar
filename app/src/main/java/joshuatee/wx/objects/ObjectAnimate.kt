@@ -31,7 +31,7 @@ import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImgAnim
 
-class Animator(val context: Context, val image: TouchImage) {
+class ObjectAnimate(val context: Context, val image: TouchImage) {
 
     var animationDrawable = AnimationDrawable()
     var animateButton: MenuItem? = null
