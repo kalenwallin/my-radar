@@ -21,7 +21,7 @@
 
 package joshuatee.wx.activitiesmisc
 
-import android.annotation.SuppressLint
+//import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
@@ -74,7 +74,7 @@ class ForecastActivity : BaseActivity() {
         return true
     }
 
-    @SuppressLint("MissingSuperCall")
+//    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         scrollView = findViewById(R.id.scrollView)
