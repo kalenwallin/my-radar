@@ -89,7 +89,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun getContent() {
-        objectAnimate.stop()
+        objectAnimate.stop(this)
         title = objectNavDrawer.url
         FutureVoid(this, { bitmap = UtilityNwsRadarMosaic.get(objectNavDrawer.url) }, ::showImage)
     }
@@ -115,8 +115,9 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
             return true
         }
         when (item.itemId) {
-            R.id.action_animate -> objectAnimate.animateClicked(::getContent) { UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url) }
-            R.id.action_stop -> objectAnimate.stop()
+            R.id.action_animate -> objectAnimate.animateClicked(this, ::getContent) { UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url) }
+            R.id.action_stop -> objectAnimate.stop(this)
+            R.id.action_pause -> objectAnimate.pause()
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()

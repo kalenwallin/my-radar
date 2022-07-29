@@ -96,6 +96,7 @@
     <string name="label_t4">Tilt 4</string>
     <string name="label_change_tilt">Change Tilt</string>
     <string name="label_animate">Animate</string>
+    <string name="label_pause">Pause</string>
     <string name="label_other">Level 3</string>
     <string name="label_l2">Level 2</string>
     <string name="label_n0x">N0X: Differential Reflectivity</string>

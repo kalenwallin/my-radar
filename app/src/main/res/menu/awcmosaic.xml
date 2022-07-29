@@ -26,10 +26,15 @@
         android:title="@string/label_animate"
         app:showAsAction="always" />
     <item
+        android:id="@+id/action_pause"
+        android:icon="@drawable/ic_pause_24dp"
+        android:title="@string/label_pause"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/action_share"
         android:icon="@drawable/ic_share_24dp"
         android:title="@string/label_share"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_rad_rala"
         android:title="@string/reflectivity"

@@ -87,7 +87,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
     }
 
     private fun getContent(productLocal: String = product) {
-        objectAnimate.stop()
+        objectAnimate.stop(this)
         product = productLocal
         toolbar.subtitle = objectNavDrawer.getLabel()
         title = product
@@ -122,8 +122,9 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
             return true
         }
         when (item.itemId) {
-            R.id.action_animate -> objectAnimate.animateClicked(::getContent) { UtilityAwcRadarMosaic.getAnimation(objectNavDrawer.url, product) }
+            R.id.action_animate -> objectAnimate.animateClicked(this, ::getContent) { UtilityAwcRadarMosaic.getAnimation(objectNavDrawer.url, product) }
             R.id.action_stop -> animDrawable.stop()
+            R.id.action_pause -> objectAnimate.pause()
             R.id.action_rad_rala -> getContent("rad_rala")
             R.id.action_rad_cref -> getContent("rad_cref")
             R.id.action_rad_tops18 -> getContent("rad_tops-18")

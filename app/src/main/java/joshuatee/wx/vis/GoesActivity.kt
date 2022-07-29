@@ -159,7 +159,7 @@ class GoesActivity : VideoRecordActivity() {
             R.id.action_pin -> UtilityShortcut.create(this, ShortcutType.GOES16)
             R.id.action_animate -> {
                 if (objectAnimate.isRunning()) {
-                    objectAnimate.stop()
+                    objectAnimate.stop(this)
                 } else {
                     getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
                 }
@@ -172,6 +172,7 @@ class GoesActivity : VideoRecordActivity() {
             R.id.action_a72 -> getAnimate(72)
             R.id.action_a84 -> getAnimate(84)
             R.id.action_a96 -> getAnimate(96)
+            R.id.action_pause -> objectAnimate.pause()
             R.id.action_FD -> getContent("FD")
             R.id.action_FD_G17 -> getContent("FD-G17")
             R.id.action_CONUS -> getContent("CONUS")
@@ -228,12 +229,12 @@ class GoesActivity : VideoRecordActivity() {
 
     private fun getAnimate(frameCount: Int) {
         if (!goesFloater) {
-            objectAnimate.animateClicked({}) { UtilityGoes.getAnimation(objectNavDrawer.url, sector, frameCount) }
+            objectAnimate.animateClicked(this, {}) { UtilityGoes.getAnimation(objectNavDrawer.url, sector, frameCount) }
 //            FutureVoid(this,
 //                { animDrawable = UtilityGoes.getAnimation(this, objectNavDrawer.url, sector, frameCount) })
 //                { animDrawable.startAnimation(image) }
         } else {
-            objectAnimate.animateClicked({}) { UtilityGoes.getAnimationGoesFloater(objectNavDrawer.url, sector, frameCount) }
+            objectAnimate.animateClicked(this, {}) { UtilityGoes.getAnimationGoesFloater(objectNavDrawer.url, sector, frameCount) }
 //            FutureVoid(this,
 //                { animDrawable = UtilityGoes.getAnimationGoesFloater(this, objectNavDrawer.url, sector, frameCount) })
 //                { animDrawable.startAnimation(image) }

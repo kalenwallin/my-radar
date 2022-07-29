@@ -200,7 +200,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getContent() {
         displayData.objectAnimates.forEach {
-            it.stop()
+            it.stop(this)
         }
         favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], prefToken)
         invalidateOptionsMenu()
@@ -235,7 +235,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getAnimate(frames: Int) {
         displayData.objectAnimates.forEachIndexed { index, objectAnimate ->
-            objectAnimate.animateClicked({}) { UtilitySpcMesoInputOutput.getAnimation(
+            objectAnimate.animateClicked(this, {}) { UtilitySpcMesoInputOutput.getAnimation(
                     displayData.param[index],
                     sector,
                     frames)}
@@ -390,7 +390,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_animate -> {
                 if (displayData.objectAnimates[0].isRunning()) {
                     displayData.objectAnimates.forEach {
-                        it.stop()
+                        it.stop(this)
                     }
                 } else {
                     getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
@@ -399,6 +399,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a6 -> getAnimate(6)
             R.id.action_a12 -> getAnimate(12)
             R.id.action_a18 -> getAnimate(18)
+            R.id.action_pause -> displayData.objectAnimates[0].pause()
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()

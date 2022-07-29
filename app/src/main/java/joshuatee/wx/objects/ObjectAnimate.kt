@@ -21,6 +21,7 @@
 
 package joshuatee.wx.objects
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.BitmapDrawable
@@ -37,6 +38,7 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
 
     var animationDrawable = AnimationDrawable()
     private var animateButton: MenuItem? = null
+    private var pauseButton: MenuItem? = null
     var urls = listOf<String>()
 
     fun start() {
@@ -45,15 +47,32 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
 
     fun setButton(menu: Menu) {
         animateButton = menu.findItem(R.id.action_animate)
+        pauseButton = menu.findItem(R.id.action_pause)
+        pauseButton?.isVisible = false
     }
 
-    fun stop() {
-        animateButton?.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+    fun stop(activity: Activity) {
+        animateButton?.setIcon(GlobalVariables.ICON_PLAY)
+        pauseButton?.isVisible = false
+//        activity.invalidateOptionsMenu()
         animationDrawable.stop()
     }
 
-    fun setIconToRun() {
-        animateButton?.setIcon(GlobalVariables.ICON_STOP_WHITE)
+    fun pause() {
+        if (isRunning()) {
+            animationDrawable.stop()
+            pauseButton?.setIcon(GlobalVariables.ICON_PLAY)
+        } else {
+            animationDrawable.start()
+            pauseButton?.setIcon(GlobalVariables.ICON_PAUSE)
+        }
+    }
+
+
+    fun setIconToRun(activity: Activity) {
+        animateButton?.setIcon(GlobalVariables.ICON_STOP)
+        pauseButton?.isVisible = true
+//        activity.invalidateOptionsMenu()
     }
 
     fun download() {
@@ -64,12 +83,12 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
         return animationDrawable.isRunning
     }
 
-    fun animateClicked(getContent: () -> Unit, getFn: () -> List<String>) {
+    fun animateClicked(activity: Activity, getContent: () -> Unit, getFn: () -> List<String>) {
         if (isRunning()) {
-            stop()
+            stop(activity)
             getContent()
         } else {
-            setIconToRun()
+            setIconToRun(activity)
             FutureVoid(context,
                     {
                         urls = getFn()
