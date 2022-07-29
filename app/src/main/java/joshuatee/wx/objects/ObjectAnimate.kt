@@ -40,6 +40,7 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
     private var animateButton: MenuItem? = null
     private var pauseButton: MenuItem? = null
     var urls = listOf<String>()
+    var isPaused = false
 
     fun start() {
         UtilityImgAnim.startAnimation(animationDrawable, image)
@@ -62,9 +63,11 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
         if (isRunning()) {
             animationDrawable.stop()
             pauseButton?.setIcon(GlobalVariables.ICON_PLAY)
+            isPaused = true
         } else {
             animationDrawable.start()
             pauseButton?.setIcon(GlobalVariables.ICON_PAUSE)
+            isPaused = false
         }
     }
 
@@ -72,6 +75,7 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
     fun setIconToRun(activity: Activity) {
         animateButton?.setIcon(GlobalVariables.ICON_STOP)
         pauseButton?.isVisible = true
+        pauseButton?.setIcon(GlobalVariables.ICON_PAUSE)
 //        activity.invalidateOptionsMenu()
     }
 
@@ -84,7 +88,8 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
     }
 
     fun animateClicked(activity: Activity, getContent: () -> Unit, getFn: () -> List<String>) {
-        if (isRunning()) {
+        if (isRunning() || isPaused) {
+            isPaused = false
             stop(activity)
             getContent()
         } else {
