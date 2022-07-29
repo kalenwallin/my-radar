@@ -29,7 +29,6 @@
 // [REF] rationalize multiple MCD activities
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [REF] ObjectDateTime migration
-// [FIX] when animating in vis/mosaic, show stop button, etc
 // [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] remove old UtilityDownload MCD/MPD/Watch files
 // [ADD] RadarMosaicNwsActivity pause button (mimic nexrad)
