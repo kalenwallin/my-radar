@@ -78,7 +78,7 @@ object UtilityModels {
 
     private fun updateToolbarLabels(om: ObjectModel) {
         if (om.numPanes > 1) {
-            setSubtitleRestoreIMGXYZOOM(
+            setSubtitleRestoreZoom(
                     om.displayData.image,
                     om.toolbar,
                     "(" + (om.curImg + 1).toString() + ")" + om.displayData.param[0] + "/" + om.displayData.param[1]
@@ -211,7 +211,7 @@ object UtilityModels {
         }
     }
 
-    fun setSubtitleRestoreIMGXYZOOM(img: MutableList<TouchImage>, toolbar: Toolbar, s: String) {
+    fun setSubtitleRestoreZoom(img: MutableList<TouchImage>, toolbar: Toolbar, s: String) {
         val x = FloatArray(img.size)
         val y = FloatArray(img.size)
         val z = FloatArray(img.size)

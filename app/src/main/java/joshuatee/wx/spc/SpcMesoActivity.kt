@@ -361,7 +361,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setTitle() {
         if (numPanes > 1)
-            UtilityModels.setSubtitleRestoreIMGXYZOOM(displayData.image, toolbar, "(" + (curImg + 1) + ")" + displayData.paramLabel[0] + "/" + displayData.paramLabel[1])
+            UtilityModels.setSubtitleRestoreZoom(displayData.image, toolbar, "(" + (curImg + 1) + ")" + displayData.paramLabel[0] + "/" + displayData.paramLabel[1])
         else
             toolbar.subtitle = displayData.paramLabel[0]
     }
