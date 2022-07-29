@@ -34,7 +34,8 @@
 [[_TOC_]]
 
 ## 55646 2022_07_29
-*
+* [REF] misc refactor
+* [REF] ObjectCardCurrentConditions.kt, remove time arg for updateContent, rename to  update
 
 ## 55645 2022_07_29
 * [ADD] ObjectAnimate.kt to be used in RadarMosaicNwsActivity/SPC Meso/Vis

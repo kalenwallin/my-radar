@@ -22,7 +22,6 @@
 package joshuatee.wx.settings
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -55,9 +54,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     // arg1 location number
     //
 
-    companion object {
-        const val LOC_NUM = ""
-    }
+    companion object { const val LOC_NUM = "" }
 
     private var locXStr = ""
     private var locYStr = ""
@@ -82,7 +79,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var box: VBox
     private lateinit var rl: RelativeLayout
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
         locLabelEt = findViewById(R.id.locLabelEt)

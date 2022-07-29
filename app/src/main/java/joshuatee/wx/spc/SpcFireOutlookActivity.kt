@@ -21,7 +21,7 @@
 
 package joshuatee.wx.spc
 
-import android.annotation.SuppressLint
+import android.graphics.Bitmap
 import android.os.Bundle
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
@@ -29,6 +29,7 @@ import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
+import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Image
@@ -53,7 +54,6 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private var textProduct = ""
     private var imageUrl = ""
-    private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var arguments: Array<String>
     private lateinit var image: Image
     private lateinit var cardText: CardText
@@ -61,7 +61,6 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var tabletInLandscape = false
     private var html = ""
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
         arguments = intent.getStringArrayExtra(NUMBER)!!
@@ -82,11 +81,11 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureVoid(this, { bitmap = imageUrl.getImage() }, ::showImage)
+        FutureBytes2(this, { imageUrl.getImage() }, ::showImage)
         FutureVoid(this, { html = UtilityDownload.getTextProduct(this, textProduct) }, ::showText)
     }
 
-    private fun showImage() {
+    private fun showImage(bitmap: Bitmap) {
         if (tabletInLandscape) {
             image.set(bitmap, 2)
         } else {
@@ -105,10 +104,10 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
             return true
         }
         when (item.itemId) {
-            R.id.action_share_all -> UtilityShare.bitmap(this, textProduct, bitmap, cardText.text)
+            R.id.action_share_all -> UtilityShare.bitmap(this, textProduct, image.bitmap, cardText.text)
             R.id.action_share_text -> UtilityShare.text(this, textProduct, cardText.text)
             R.id.action_share_url -> UtilityShare.text(this, textProduct, textProduct)
-            R.id.action_share_image -> UtilityShare.bitmap(this, textProduct, bitmap)
+            R.id.action_share_image -> UtilityShare.bitmap(this, textProduct, image.bitmap)
             else -> return super.onOptionsItemSelected(item)
         }
         return true

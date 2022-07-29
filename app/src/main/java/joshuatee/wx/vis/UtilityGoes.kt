@@ -21,7 +21,6 @@
 
 package joshuatee.wx.vis
 
-import android.content.Context
 import android.graphics.Bitmap
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables

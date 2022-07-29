@@ -58,8 +58,6 @@ class ForecastActivity : BaseActivity() {
     private var objectCurrentConditions = ObjectCurrentConditions()
     private var objectHazards = ObjectHazards()
     private var objectSevenDay = ObjectSevenDay()
-    private var currentConditionsTime = ""
-    private var radarTime = ""
     private lateinit var objectCardCurrentConditions: ObjectCardCurrentConditions
     private lateinit var boxForecast: VBox
     private lateinit var boxHazards: VBox
@@ -77,12 +75,11 @@ class ForecastActivity : BaseActivity() {
 //    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        scrollView = findViewById(R.id.scrollView)
-        box = VBox.fromResource(this)
         val arguments = intent.getStringArrayExtra(URL)!!
         latLon = LatLon(arguments[0], arguments[1])
-        title = "Forecast for"
-        toolbar.subtitle = latLon.latString + "," + latLon.lonString
+        setTitle("Forecast for", latLon.latString + "," + latLon.lonString)
+        scrollView = findViewById(R.id.scrollView)
+        box = VBox.fromResource(this)
         objectCardCurrentConditions = ObjectCardCurrentConditions(this, 2)
         box.addWidget(objectCardCurrentConditions.get())
         boxHazards = VBox(this, box.get())
@@ -108,8 +105,7 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun updateCc() {
-        currentConditionsTime = objectCurrentConditions.status
-        objectCardCurrentConditions.updateContent(bitmap, objectCurrentConditions, true, currentConditionsTime, radarTime)
+        objectCardCurrentConditions.update(bitmap, objectCurrentConditions, true)
     }
 
     private fun downloadHazards() {

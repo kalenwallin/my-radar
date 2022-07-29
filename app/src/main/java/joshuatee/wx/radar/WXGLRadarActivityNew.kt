@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.annotation.SuppressLint
 import java.io.File
 import android.content.Context
 import android.content.Intent
@@ -148,7 +147,6 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         return super.onPrepareOptionsMenu(menu)
     }
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         if (Utility.isThemeAllWhite()) {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl_white, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)

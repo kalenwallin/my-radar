@@ -22,7 +22,6 @@
 package joshuatee.wx.settings
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -42,7 +41,6 @@ class SettingsRadarActivity : BaseActivity() {
 
     private lateinit var box: VBox
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Radar", "Please tap on text for additional help.")

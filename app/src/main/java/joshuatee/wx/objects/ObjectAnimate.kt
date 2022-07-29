@@ -60,14 +60,14 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
     }
 
     fun pause() {
-        if (isRunning()) {
+        isPaused = if (isRunning()) {
             animationDrawable.stop()
             pauseButton?.setIcon(GlobalVariables.ICON_PLAY)
-            isPaused = true
+            true
         } else {
             animationDrawable.start()
             pauseButton?.setIcon(GlobalVariables.ICON_PAUSE)
-            isPaused = false
+            false
         }
     }
 

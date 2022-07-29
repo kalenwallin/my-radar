@@ -829,7 +829,7 @@ class LocationFragment : Fragment() {
                 if (homescreenFavLocal.contains("TXT-CC2")) {
                     currentConditionsTime = objectCurrentConditions.status
                     if (bitmapForCurrentConditions != null) {
-                        it.updateContent(bitmapForCurrentConditions!!, objectCurrentConditions, Location.isUS, currentConditionsTime, radarTime)
+                        it.update(bitmapForCurrentConditions!!, objectCurrentConditions, Location.isUS, radarTime)
                     }
                 } else {
                     it.setTopLine(objectCurrentConditions.data)

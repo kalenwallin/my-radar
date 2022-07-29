@@ -35,6 +35,7 @@ open class Image {
     var img: TouchImageView2
         internal set
     internal val layoutParams = TableLayout.LayoutParams(TableLayout.LayoutParams.WRAP_CONTENT, TableLayout.LayoutParams.WRAP_CONTENT)
+    var bitmap = UtilityImg.getBlankBitmap()
 
     constructor(context: Context, bitmap: Bitmap) {
         this.context = context
@@ -112,6 +113,7 @@ open class Image {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
         card.addWidget(img)
+        this.bitmap = bitmap
     }
 
     open fun set2(bitmap: Bitmap, numberAcross: Int = 1) {
@@ -120,6 +122,7 @@ open class Image {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
         card.addWidget(img)
+        this.bitmap = bitmap
     }
 
     fun resetZoom() {

@@ -21,7 +21,6 @@
 
 package joshuatee.wx.settings
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.notifications.UtilityWXJobService
@@ -41,7 +40,6 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     private lateinit var settingsLocationAdapterList: SettingsLocationAdapterList
     private var currentConditions = mutableListOf<ObjectCurrentConditions>()
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_recyclerview, null, false)
         ObjectFab(this, R.id.fab_add) { addLocation() }

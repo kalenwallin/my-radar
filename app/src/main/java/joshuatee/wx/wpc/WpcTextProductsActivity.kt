@@ -21,7 +21,6 @@
 
 package joshuatee.wx.wpc
 
-import android.annotation.SuppressLint
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.Menu
@@ -77,14 +76,8 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         return super.onPrepareOptionsMenu(menu)
     }
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_wpctextproducts, R.menu.wpctext_products)
-        scrollView = findViewById(R.id.scrollView)
-        box = VBox.fromResource(this)
-        toolbarBottom.setOnMenuItemClickListener(this)
-        star = toolbarBottom.menu.findItem(R.id.action_fav)
-        notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         arguments = intent.getStringArrayExtra(URL)!!
         if (arguments[0] == "pmdspd") {
             product = UIPreferences.wpcTextFav
@@ -92,6 +85,11 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             product = arguments[0]
             initialProduct = product
         }
+        scrollView = findViewById(R.id.scrollView)
+        box = VBox.fromResource(this)
+        toolbarBottom.setOnMenuItemClickListener(this)
+        star = toolbarBottom.menu.findItem(R.id.action_fav)
+        notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         cardText = CardText(this, box, toolbar, toolbarBottom)
         UtilityWpcText.create()
         objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcText.groups, UtilityWpcText.longCodes, UtilityWpcText.shortCodes, "")

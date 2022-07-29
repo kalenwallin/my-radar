@@ -21,15 +21,15 @@
 
 package joshuatee.wx.radar
 
-import android.annotation.SuppressLint
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
+import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
@@ -48,7 +48,6 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
     private lateinit var objectAnimate: ObjectAnimate
     private var animDrawable = AnimationDrawable()
     private lateinit var image: TouchImage
-    private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private val prefImagePosition = "AWCRADARMOSAIC"
     private var product = "rad_rala"
@@ -66,7 +65,6 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
         return super.onPrepareOptionsMenu(menu)
     }
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.awcmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
         objectNavDrawer = ObjectNavDrawer(this, UtilityAwcRadarMosaic.labels, UtilityAwcRadarMosaic.sectors) { getContent(product) }
@@ -91,10 +89,10 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
         product = productLocal
         toolbar.subtitle = objectNavDrawer.getLabel()
         title = product
-        FutureVoid(this, { bitmap = UtilityAwcRadarMosaic.get(objectNavDrawer.url, product) }, ::showImage)
+        FutureBytes2(this, { UtilityAwcRadarMosaic.get(objectNavDrawer.url, product) }, ::showImage)
     }
 
-    private fun showImage() {
+    private fun showImage(bitmap: Bitmap) {
         image.set(bitmap)
         image.firstRun(prefImagePosition)
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
@@ -137,7 +135,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, "NWS mosaic", bitmap)
+                    UtilityShare.bitmap(this, "NWS mosaic", image.bitmap)
                 }
             }
             else -> return super.onOptionsItemSelected(item)

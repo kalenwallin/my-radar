@@ -21,14 +21,14 @@
 
 package joshuatee.wx.vis
 
-import android.annotation.SuppressLint
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
+import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.radar.VideoRecordActivity
@@ -52,7 +52,6 @@ class GoesActivity : VideoRecordActivity() {
     companion object { const val RID = "" }
 
     private lateinit var objectAnimate: ObjectAnimate
-    private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var image: TouchImage
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private var sector = "cgl"
@@ -77,7 +76,6 @@ class GoesActivity : VideoRecordActivity() {
         return super.onPrepareOptionsMenu(menu)
     }
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.goes16, iconsEvenlySpaced = true, bottomToolbar = false)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
@@ -98,13 +96,13 @@ class GoesActivity : VideoRecordActivity() {
         toolbar.title = UtilityGoes.sectorToName[sector] ?: ""
         toolbar.subtitle = objectNavDrawer.getLabel()
         if (!goesFloater) {
-            FutureVoid(this, { bitmap = UtilityGoes.getImage(objectNavDrawer.url, sector) }, ::display)
+            FutureBytes2(this, { UtilityGoes.getImage(objectNavDrawer.url, sector) }, ::display)
         } else {
-            FutureVoid(this, { bitmap = UtilityGoes.getImageGoesFloater(goesFloaterUrl, objectNavDrawer.url) }, ::display)
+            FutureBytes2(this, { UtilityGoes.getImageGoesFloater(goesFloaterUrl, objectNavDrawer.url) }, ::display)
         }
     }
 
-    private fun display() {
+    private fun display(bitmap: Bitmap) {
         image.set(bitmap)
         image.firstRun(prefImagePosition)
         if (oldSector != sector) {
@@ -209,7 +207,7 @@ class GoesActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, objectNavDrawer.getLabel(), bitmap)
+                    UtilityShare.bitmap(this, objectNavDrawer.getLabel(), image.bitmap)
                 }
             }
             else -> return super.onOptionsItemSelected(item)

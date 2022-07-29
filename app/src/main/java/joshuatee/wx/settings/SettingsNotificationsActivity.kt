@@ -22,7 +22,6 @@
 package joshuatee.wx.settings
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.media.RingtoneManager
@@ -47,7 +46,6 @@ class SettingsNotificationsActivity : BaseActivity() {
 
     private lateinit var box: VBox
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Notifications", "Please tap on text for additional help.")

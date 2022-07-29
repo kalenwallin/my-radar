@@ -96,7 +96,7 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
         }
     }
 
-    fun updateContent(bitmap: Bitmap, objCc: ObjectCurrentConditions, isUS: Boolean, time: String, radarTime: String) {
+    fun update(bitmap: Bitmap, objCc: ObjectCurrentConditions, isUS: Boolean, radarTime: String = "") {
         photo.setImage(bitmap)
         val sep = " - "
         val conditionTokens = objCc.data.split(sep).dropLastWhile { it.isEmpty() }
@@ -104,12 +104,12 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
             val items = conditionTokens[0].split("/").dropLastWhile { it.isEmpty() }
             setTopLine(conditionTokens[4].replace("^ ".toRegex(), "") + " " + items[0] + conditionTokens[2])
             setMiddleLine(items[1].replace("^ ".toRegex(), "") + sep + conditionTokens[1] + sep + conditionTokens[3])
-            setStatus(time + radarTime)
+            setStatus(objCc.status + radarTime)
         } else {
             val items = conditionTokens[0].split("/").dropLastWhile { it.isEmpty() }
             setTopLine(conditionTokens[4] + "" + items[0] + conditionTokens[2])
             setMiddleLine(items[1].replace("^ ".toRegex(), "") + sep + conditionTokens[1] + sep + conditionTokens[3])
-            setStatus(time.replace("^ ".toRegex(), "") + radarTime)
+            setStatus(objCc.status.replace("^ ".toRegex(), "") + radarTime)
         }
     }
 }

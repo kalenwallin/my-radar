@@ -39,6 +39,7 @@ class TouchImage {
     private var firstRun = false
     private var prefTokenIdx = ""
     private var drw: ObjectNavDrawer? = null
+    var bitmap = UtilityImg.getBlankBitmap()
 
     constructor(context: Context) {
         img = TouchImageView2(context)
@@ -95,6 +96,7 @@ class TouchImage {
         if (prefTokenIdx != "" && drw != null) {
             Utility.writePrefInt(context, prefTokenIdx, drw!!.index)
         }
+        this.bitmap = bitmap
     }
 
     fun connectClick(listener: View.OnClickListener) {

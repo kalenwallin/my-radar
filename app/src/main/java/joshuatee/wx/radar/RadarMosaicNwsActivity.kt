@@ -21,15 +21,15 @@
 
 package joshuatee.wx.radar
 
-import android.annotation.SuppressLint
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
+import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
@@ -49,7 +49,6 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     private lateinit var objectAnimate: ObjectAnimate
     private lateinit var image: TouchImage
-    private var bitmap = UtilityImg.getBlankBitmap()
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private val prefImagePosition = "RADARMOSAICNWS"
     private val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
@@ -65,7 +64,6 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         return super.onPrepareOptionsMenu(menu)
     }
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(URL)!!
@@ -91,10 +89,10 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     private fun getContent() {
         objectAnimate.stop(this)
         title = objectNavDrawer.url
-        FutureVoid(this, { bitmap = UtilityNwsRadarMosaic.get(objectNavDrawer.url) }, ::showImage)
+        FutureBytes2(this, { UtilityNwsRadarMosaic.get(objectNavDrawer.url) }, ::showImage)
     }
 
-    private fun showImage() {
+    private fun showImage(bitmap: Bitmap) {
         image.set(bitmap)
         image.firstRun(prefImagePosition)
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
@@ -122,7 +120,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, "NWS mosaic", bitmap)
+                    UtilityShare.bitmap(this, "NWS mosaic", image.bitmap)
                 }
             }
             else -> return super.onOptionsItemSelected(item)

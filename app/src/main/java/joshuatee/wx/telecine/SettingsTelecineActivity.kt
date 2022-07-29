@@ -8,7 +8,6 @@ joshua.tee@gmail.com
 
 package joshuatee.wx.telecine
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
@@ -19,7 +18,6 @@ import joshuatee.wx.ui.VBox
 
 class SettingsTelecineActivity : BaseActivity() {
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         val box = VBox.fromResource(this)
