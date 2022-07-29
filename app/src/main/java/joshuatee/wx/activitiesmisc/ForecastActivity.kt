@@ -22,7 +22,6 @@
 package joshuatee.wx.activitiesmisc
 
 //import android.annotation.SuppressLint
-import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -36,7 +35,6 @@ import joshuatee.wx.util.ObjectCurrentConditions
 import joshuatee.wx.util.ObjectHazards
 import joshuatee.wx.util.ObjectSevenDay
 import joshuatee.wx.util.UtilityForecastIcon
-import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityTimeSunMoon
 import joshuatee.wx.util.UtilityTime
 import joshuatee.wx.objects.FutureVoid
@@ -64,8 +62,6 @@ class ForecastActivity : BaseActivity() {
     private val hazardCards = mutableListOf<CardText>()
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
-    private var bitmap = UtilityImg.getBlankBitmap()
-    private var bitmaps = listOf<Bitmap>()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.adhoc_forecast, menu)
@@ -101,11 +97,10 @@ class ForecastActivity : BaseActivity() {
     private fun downloadCc() {
         objectCurrentConditions = ObjectCurrentConditions(this, latLon)
         objectCurrentConditions.timeCheck(this)
-        bitmap = UtilityForecastIcon.getIcon(this, objectCurrentConditions.iconUrl)
     }
 
     private fun updateCc() {
-        objectCardCurrentConditions.update(bitmap, objectCurrentConditions, true)
+        objectCardCurrentConditions.update(objectCurrentConditions, true)
     }
 
     private fun downloadHazards() {
@@ -124,12 +119,14 @@ class ForecastActivity : BaseActivity() {
 
     private fun download7Day() {
         objectSevenDay = ObjectSevenDay(latLon)
-        bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(this, it) }
+        //bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(this, it) }
     }
 
     private fun update7Day() {
         boxForecast.removeChildrenAndLayout()
-        bitmaps.forEachIndexed { index, bitmap ->
+        objectSevenDay.icons.forEachIndexed { index, url ->
+        //bitmaps.forEachIndexed { index, bitmap ->
+            val bitmap = UtilityForecastIcon.getIcon(this, url)
             val objectCard7Day = ObjectCard7Day(this, bitmap, true, index, objectSevenDay.forecastList)
             objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(objectCard7Day.get())

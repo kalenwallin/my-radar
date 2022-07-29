@@ -24,12 +24,14 @@ package joshuatee.wx.ui
 import android.content.Context
 import android.graphics.Bitmap
 import android.view.Gravity
+import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.ObjectCurrentConditions
+import joshuatee.wx.util.UtilityForecastIcon
 
-class ObjectCardCurrentConditions(context: Context, version: Int) {
+class ObjectCardCurrentConditions(val context: Context, version: Int) {
 
     private val card = Card(context)
     private val photo = Photo(context)
@@ -96,8 +98,12 @@ class ObjectCardCurrentConditions(context: Context, version: Int) {
         }
     }
 
-    fun update(bitmap: Bitmap, objCc: ObjectCurrentConditions, isUS: Boolean, radarTime: String = "") {
-        photo.setImage(bitmap)
+    fun update(objCc: ObjectCurrentConditions, isUS: Boolean, radarTime: String = "") {
+        if (isUS) {
+            photo.setImage(UtilityForecastIcon.getIcon(context, objCc.iconUrl))
+        } else {
+            photo.setImage(UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status)))
+        }
         val sep = " - "
         val conditionTokens = objCc.data.split(sep).dropLastWhile { it.isEmpty() }
         if (conditionTokens.size > 4 && isUS) {

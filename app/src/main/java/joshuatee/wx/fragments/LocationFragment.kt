@@ -105,9 +105,7 @@ class LocationFragment : Fragment() {
     private var locationChangedSevenDay = false
     private var locationChangedHazards = false
     private var paneList = listOf<Int>()
-    private var bitmapForCurrentConditions: Bitmap? = null
     private var objectCurrentConditions = ObjectCurrentConditions()
-    private var bitmaps = listOf<Bitmap>()
 
     private fun addDynamicCards() {
         var currentConditionsAdded = false
@@ -811,13 +809,13 @@ class LocationFragment : Fragment() {
         try {
             objectCurrentConditions = ObjectCurrentConditions(MyApplication.appContext, Location.currentLocation)
             objectCurrentConditions.timeCheck(MyApplication.appContext)
-            if (homescreenFavLocal.contains("TXT-CC2")) {
-                bitmapForCurrentConditions = if (Location.isUS) {
-                    UtilityForecastIcon.getIcon(MyApplication.appContext, objectCurrentConditions.iconUrl)
-                } else {
-                    UtilityForecastIcon.getIcon(MyApplication.appContext, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
-                }
-            }
+//            if (homescreenFavLocal.contains("TXT-CC2")) {
+//                bitmapForCurrentConditions = if (Location.isUS) {
+//                    UtilityForecastIcon.getIcon(MyApplication.appContext, objectCurrentConditions.iconUrl)
+//                } else {
+//                    UtilityForecastIcon.getIcon(MyApplication.appContext, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
+//                }
+//            }
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
@@ -828,9 +826,9 @@ class LocationFragment : Fragment() {
             objectCardCurrentConditions?.let {
                 if (homescreenFavLocal.contains("TXT-CC2")) {
                     currentConditionsTime = objectCurrentConditions.status
-                    if (bitmapForCurrentConditions != null) {
-                        it.update(bitmapForCurrentConditions!!, objectCurrentConditions, Location.isUS, radarTime)
-                    }
+                    //if (bitmapForCurrentConditions != null) {
+                    it.update(objectCurrentConditions, Location.isUS, radarTime)
+                    //}
                 } else {
                     it.setTopLine(objectCurrentConditions.data)
                     currentConditionsTime = objectCurrentConditions.status
@@ -849,9 +847,9 @@ class LocationFragment : Fragment() {
         }
         try {
             Utility.writePref(MyApplication.appContext, "FCST", objectSevenDay.sevenDayLong)
-            if (homescreenFavLocal.contains("TXT-7DAY")) {
-                bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(MyApplication.appContext, it) }
-            }
+//            if (homescreenFavLocal.contains("TXT-7DAY")) {
+//                bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(MyApplication.appContext, it) }
+//            }
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
@@ -863,7 +861,8 @@ class LocationFragment : Fragment() {
                 boxForecast?.removeChildren()
                 sevenDayCards.clear()
                 val day7Arr = objectSevenDay.forecastList
-                bitmaps.forEachIndexed { index, bitmap ->
+                objectSevenDay.icons.forEachIndexed { index, url ->
+                    val bitmap = UtilityForecastIcon.getIcon(MyApplication.appContext, url)
                     val objectCard7Day = ObjectCard7Day(activityReference, bitmap, Location.isUS, index, day7Arr)
                     objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
                     boxForecast?.addWidget(objectCard7Day.get())

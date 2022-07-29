@@ -30,12 +30,17 @@
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
+// [REF] restructure 7day so that bitmaps are not handled externally (like desktop ports)
+// [REF] rename ObjectCard7Day to SevenDayCard
 ```
 [[_TOC_]]
 
 ## 55646 2022_07_29
 * [REF] misc refactor
 * [REF] ObjectCardCurrentConditions.kt, remove time arg for updateContent, rename to  update
+* [REF] ObjectCardCurrentConditions.kt, rename "updateContent" to "update"
+* [REF] ObjectCardCurrentConditions.kt, remove "bitmap: Bitmap" as first arg to "update"
+* [REF] progress towards ObjectCard7Day taking url instead of bitmap as 2nd arg
 
 ## 55645 2022_07_29
 * [ADD] ObjectAnimate.kt to be used in RadarMosaicNwsActivity/SPC Meso/Vis
