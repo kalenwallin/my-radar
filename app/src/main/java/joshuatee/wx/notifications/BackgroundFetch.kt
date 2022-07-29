@@ -40,7 +40,6 @@ import joshuatee.wx.objects.PolygonType.MCD
 import joshuatee.wx.objects.PolygonType.MPD
 import joshuatee.wx.objects.PolygonType.WATCH
 import joshuatee.wx.radar.UtilityDownloadWarnings
-import joshuatee.wx.radar.UtilityDownloadWatch
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*

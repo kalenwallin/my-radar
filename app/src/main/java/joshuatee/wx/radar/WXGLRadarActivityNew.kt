@@ -441,25 +441,18 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         setSubTitle()
         animRan = false
         firstRun = false
-        FutureVoid(this, { UtilityDownloadWarnings.get(this) },
+        FutureVoid(this,
+                { UtilityDownloadWarnings.get(this) },
                 {
                     if (!wxglRender.product.startsWith("2")) {
                         UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
                     }
-                    // FIXME move to method
-                    val tstCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
-                    val torCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
-                    val ffwCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
-                    if (RadarPreferences.radarWarnings) {
-                        title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
-                    }
+                    setTitleWithWarningCounts()
                 })
         // FIXME TODO break up
         if (PolygonType.MCD.pref && !archiveMode) {
             FutureVoid(this, {
-//                UtilityDownloadMcd.get(this)
                 ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
-//                UtilityDownloadWatch.get(this)
                 ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this)
             }, {
                 if (!wxglRender.product.startsWith("2")) {
@@ -485,6 +478,15 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
 //            UtilityRadarUI.updateLastRadarTime(this@WXGLRadarActivityNew)
     }
 
+    private fun setTitleWithWarningCounts() {
+        val tstCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
+        val torCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
+        val ffwCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
+        if (RadarPreferences.radarWarnings) {
+            title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
+        }
+    }
+
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         if (!oglInView) {
             touchImage.visibility = View.GONE
@@ -493,6 +495,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         }
         inOglAnim = true
         animRan = true
+        // TODO FIXME
         withContext(Dispatchers.IO) {
             frameCountGlobal = frameCount
             var animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityNew, frameCount, wxglRender.rid, wxglRender.product)
@@ -626,16 +629,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                     showDistanceTool = "true"
                     checkOverlayPerms()
                 } else {
-//                    if (animRan) {
-//                        val animDrawable = UtilityUSImgWX.animationFromFiles(this, wxglRender.rid, wxglRender.product, frameCountGlobal, "", true)
-//                        UtilityShare.animGif(
-//                                this,
-//                                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
-//                                animDrawable
-//                        )
-//                    } else {
-                        getImageForShare()
-//                    }
+                    getImageForShare()
                 }
             }
             R.id.action_settings -> Route(this, SettingsRadarActivity::class.java)
@@ -994,10 +988,8 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getContentVwp() {
-//        val data = withContext(Dispatchers.IO) { UtilityWXOGL.getVwp(this@WXGLRadarActivityNew, wxglRender.rid) }
-//        Route.text(this@WXGLRadarActivityNew, arrayOf(data, wxglRender.rid + " VAD Wind Profile"))
-
-        FutureText2(this, { UtilityWXOGL.getVwp(this, wxglRender.rid) })
+        FutureText2(this,
+                { UtilityWXOGL.getVwp(this, wxglRender.rid) })
                 { data -> Route.text(this, arrayOf(data, wxglRender.rid + " VAD Wind Profile")) }
     }
 

@@ -14,6 +14,7 @@
 // TODO [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] SPC HREF radar stuff
+// [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	Level 23	Marshmallow
 // [FIX] common verbiage between nexrad long press ios and android
@@ -27,17 +28,14 @@
 // [REF] rationalize multiple model activities
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
-// [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [REF] ObjectDateTime migration
-// [REF] PolygonType rename MCD -> Mcd, etc
-// [REF] remove old UtilityDownload MCD/MPD/Watch files
-// [ADD] RadarMosaicNwsActivity pause button (mimic nexrad)
+// [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 ```
 [[_TOC_]]
 
-## 55645 2022_07_27
+## 55645 2022_07_29
 * [ADD] ObjectAnimate.kt to be used in RadarMosaicNwsActivity/SPC Meso/Vis
-* [REF] cutover WATCH to ObjectPolygonWatch
+* [REF] cut-over WATCH to ObjectPolygonWatch
 * [ADD] Vis/SPC Meso/Radar Mosaic now have a play/stop/pause bottom for animations that is more appropriate to the circumstance and similar to Nexrad
 * [ADD] In GOES/SPC Meso animate icon now uses the number of frames (default 10 - can be change in settings->UI), similar to nexrad
         a submenu in the main menu will allow access to the other frame count choices
@@ -47,9 +45,9 @@
 * [FIX] locfrag continued attempts to fix crash on app launch on older versions
 
 ## 55643 2022_07_27
-* [ADD] locfrag.getRadar - move to FutureVoid. (ran into issues on initial attempt, not able to replicate failures in google prelaunch but did find emulators with older APIs to replicate)
+* [ADD] locfrag.getRadar - move to FutureVoid. (ran into issues on initial attempt, not able to replicate failures in google pre-launch but did find emulators with older APIs to replicate)
         ended up using MyApplication.appContext instead of activityReference in severeal spots
-* [REF] cutover MCD to ObjectPolygonWatch
+* [REF] cut-over MCD to ObjectPolygonWatch
 
 ## 55642 2022_07_27
 * [REF] misc refactor
@@ -62,7 +60,7 @@
 ## 55640 2022_07_26
 * [REF] misc refactor
 * [REF] readPref -> readPrefInt
-* [REF] cutover MPD to ObjectPolygonWatch, put framework for Mcd/Watch in place as well
+* [REF] cut-over MPD to ObjectPolygonWatch, put framework for Mcd/Watch in place as well
 
 ## 55639 2022_07_26
 * [REF] misc refactor
