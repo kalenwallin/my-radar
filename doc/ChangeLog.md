@@ -29,6 +29,7 @@
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
 // [FIX] pixel 6a, nav drawer on main screen needs more room at top
+// [ADD] deprecate launch to radar (add to gitlab page after API25 or lower is deprecated, static pinned launchers supported in API26 Android 8.0)
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
 // [FIX] change text size via operating system requires the app to be restarted
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
