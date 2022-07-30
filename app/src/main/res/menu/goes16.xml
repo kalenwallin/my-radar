@@ -146,44 +146,44 @@
             app:showAsAction="never">
             <menu>
                 <item
-                    android:id="@+id/action_gm"
-                    android:title="@string/gulf_of_mexico"
-                    app:showAsAction="never" />
-                <item
                     android:id="@+id/action_car"
                     android:title="@string/caribbean"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_eus"
-                    android:title="@string/u_s_atlantic_coast"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_pr"
-                    android:title="@string/puerto_rico"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_taw"
-                    android:title="@string/tropical_atlantic_wide_view"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_wus"
-                    android:title="@string/us_pacific_coast"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_tpw"
-                    android:title="@string/tropical_pacific"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_tsp"
-                    android:title="@string/south_pacific"
                     app:showAsAction="never" />
                 <item
                     android:id="@+id/action_eep"
                     android:title="@string/eastern_pacific"
                     app:showAsAction="never" />
                 <item
+                    android:id="@+id/action_gm"
+                    android:title="@string/gulf_of_mexico"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_pr"
+                    android:title="@string/puerto_rico"
+                    app:showAsAction="never" />
+                <item
                     android:id="@+id/action_np"
                     android:title="@string/northern_pacific"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_tsp"
+                    android:title="@string/south_pacific"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_taw"
+                    android:title="@string/tropical_atlantic_wide_view"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_tpw"
+                    android:title="@string/tropical_pacific"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_eus"
+                    android:title="@string/u_s_atlantic_coast"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_wus"
+                    android:title="@string/us_pacific_coast"
                     app:showAsAction="never" />
             </menu>
         </item>

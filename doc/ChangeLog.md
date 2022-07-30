@@ -42,6 +42,7 @@
 * [REF] ObjectCard7Day taking url instead of bitmap as 2nd arg
 * [REF] rename ObjectCard7Day to SevenDayCard
 * [ADD] new GOES sector: GOES-West South Pacific
+* [ADD] GOES activity - in Pac/Atl submenu - alphabetize entries
 
 ## 55645 2022_07_29
 * [ADD] ObjectAnimate.kt to be used in RadarMosaicNwsActivity/SPC Meso/Vis
