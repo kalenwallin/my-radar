@@ -45,7 +45,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
         setTitle("Widgets", "Please tap on text for additional help.")
         box = VBox.fromResource(this)
         abSwitch = findViewById(R.id.abSwitch)
-        val locations = (1 until Location.numLocations + 1).map {
+        val locations = (1..Location.numLocations).map {
             "$it: " + Utility.readPref(this, "LOC" + it + "_LABEL", "").take(20)
         }
         box.addWidget(
