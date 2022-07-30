@@ -160,7 +160,9 @@ class SpottersActivity : BaseActivity() {
         // spotterList = spotterList.sortedWith(compareBy({ it.lastName.lowercase() }, { it.firstName.lowercase() })).toMutableList()
         if (firstTime) {
             spotterList2 = mutableListOf()
-            spotterList.indices.forEach { spotterList2.add(spotterList[it]) }
+            spotterList.indices.forEach {
+                spotterList2.add(spotterList[it])
+            }
             firstTime = false
         }
         Collections.sort(spotterList2, Comparator { p1, p2 ->
