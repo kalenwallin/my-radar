@@ -28,8 +28,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
-import joshuatee.wx.Extensions.getImage
-import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.radar.VideoRecordActivity
@@ -87,7 +86,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
 
     private fun getContent() {
         setTitle(imageCollection.title, objectNavDrawer.getLabel())
-        FutureBytes2(this, { objectNavDrawer.url.getImage() }, ::showImage)
+        FutureBytes(this, objectNavDrawer.url, ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {

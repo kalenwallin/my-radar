@@ -32,7 +32,7 @@
 // [FIX] change text size via operating system requires the app to be restarted
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [REF] restructure 7day so that bitmaps are not handled externally (like desktop ports)
-// [REF] rename ObjectCard7Day to SevenDayCard
+// [REF] move from FutureBytes2 to FutureBytes when possible
 ```
 [[_TOC_]]
 
@@ -42,6 +42,7 @@
 * [REF] ObjectCardCurrentConditions.kt, rename "updateContent" to "update"
 * [REF] ObjectCardCurrentConditions.kt, remove "bitmap: Bitmap" as first arg to "update"
 * [REF] ObjectCard7Day taking url instead of bitmap as 2nd arg
+* [REF] rename ObjectCard7Day to SevenDayCard
 
 ## 55645 2022_07_29
 * [ADD] ObjectAnimate.kt to be used in RadarMosaicNwsActivity/SPC Meso/Vis
