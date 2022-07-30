@@ -62,213 +62,79 @@ class SettingsNotificationsActivity : BaseActivity() {
         cardSound.connect { notifSoundPicker() }
         cardWFOFilter.connect { showWFONotificationFilterDialogue() }
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "NHC Advisories EPAC",
-                        "ALERT_NHC_EPAC_NOTIFICATION",
-                        R.string.b_nhc_epac
-                ).get()
+                ObjectSwitch(this, "NHC Advisories EPAC", "ALERT_NHC_EPAC_NOTIFICATION", R.string.b_nhc_epac).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "NHC Advisories ATL",
-                        "ALERT_NHC_ATL_NOTIFICATION",
-                        R.string.b_nhc_atl
-                ).get()
+                ObjectSwitch(this, "NHC Advisories ATL", "ALERT_NHC_ATL_NOTIFICATION", R.string.b_nhc_atl).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "SPC MCD",
-                        "ALERT_SPCMCD_NOTIFICATION",
-                        R.string.b_mcd
-                ).get()
+                ObjectSwitch(this, "SPC MCD", "ALERT_SPCMCD_NOTIFICATION", R.string.b_mcd).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "SPC SWO",
-                        "ALERT_SPCSWO_NOTIFICATION",
-                        R.string.b_swo
-                ).get()
+                ObjectSwitch(this, "SPC SWO", "ALERT_SPCSWO_NOTIFICATION", R.string.b_swo).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "SPC SWO include slight",
-                        "ALERT_SPCSWO_SLIGHT_NOTIFICATION",
-                        R.string.b_swo2
-                ).get()
+                ObjectSwitch(this, "SPC SWO include slight", "ALERT_SPCSWO_SLIGHT_NOTIFICATION", R.string.b_swo2).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "SPC Watch",
-                        "ALERT_SPCWAT_NOTIFICATION",
-                        R.string.b_wat
-                ).get()
+                ObjectSwitch(this, "SPC Watch", "ALERT_SPCWAT_NOTIFICATION", R.string.b_wat).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "US Tornado",
-                        "ALERT_TORNADO_NOTIFICATION",
-                        R.string.b_tornado
-                ).get()
+                ObjectSwitch(this, "US Tornado", "ALERT_TORNADO_NOTIFICATION", R.string.b_tornado).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "WPC MPD",
-                        "ALERT_WPCMPD_NOTIFICATION",
-                        R.string.b_mpd
-                ).get()
+                ObjectSwitch(this, "WPC MPD", "ALERT_WPCMPD_NOTIFICATION", R.string.b_mpd).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Sound: NHC Advisories EPAC",
-                        "ALERT_NOTIFICATION_SOUND_NHC_EPAC",
-                        R.string.alert_sound_nhc_epac_label
-                ).get()
+                ObjectSwitch(this, "Sound: NHC Advisories EPAC", "ALERT_NOTIFICATION_SOUND_NHC_EPAC", R.string.alert_sound_nhc_epac_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Sound: NHC Advisories ATL",
-                        "ALERT_NOTIFICATION_SOUND_NHC_ATL",
-                        R.string.alert_sound_nhc_atl_label
-                ).get()
+                ObjectSwitch(this, "Sound: NHC Advisories ATL", "ALERT_NOTIFICATION_SOUND_NHC_ATL", R.string.alert_sound_nhc_atl_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Sound: SPC MCD",
-                        "ALERT_NOTIFICATION_SOUND_SPCMCD",
-                        R.string.alert_sound_spcmcd_label
-                ).get()
+                ObjectSwitch(this, "Sound: SPC MCD", "ALERT_NOTIFICATION_SOUND_SPCMCD", R.string.alert_sound_spcmcd_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Sound: SPC SWO",
-                        "ALERT_NOTIFICATION_SOUND_SPCSWO",
-                        R.string.alert_sound_spcswo_label
-                ).get()
+                ObjectSwitch(this, "Sound: SPC SWO", "ALERT_NOTIFICATION_SOUND_SPCSWO", R.string.alert_sound_spcswo_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Sound: SPC Watch",
-                        "ALERT_NOTIFICATION_SOUND_SPCWAT",
-                        R.string.alert_sound_spcwat_label
-                ).get()
+                ObjectSwitch(this, "Sound: SPC Watch", "ALERT_NOTIFICATION_SOUND_SPCWAT", R.string.alert_sound_spcwat_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Sound: Text products",
-                        "ALERT_NOTIFICATION_SOUND_TEXT_PROD",
-                        R.string.alert_sound_text_prod_label
-                ).get()
+                ObjectSwitch(this, "Sound: Text products", "ALERT_NOTIFICATION_SOUND_TEXT_PROD", R.string.alert_sound_text_prod_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Sound: US Tornado",
-                        "ALERT_NOTIFICATION_SOUND_TORNADO",
-                        R.string.alert_sound_tornado_label
-                ).get()
+                ObjectSwitch(this, "Sound: US Tornado", "ALERT_NOTIFICATION_SOUND_TORNADO", R.string.alert_sound_tornado_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Sound: WPC MPD Sound",
-                        "ALERT_NOTIFICATION_SOUND_WPCMPD",
-                        R.string.alert_sound_wpcmpd_label
-                ).get()
+                ObjectSwitch(this, "Sound: WPC MPD Sound", "ALERT_NOTIFICATION_SOUND_WPCMPD", R.string.alert_sound_wpcmpd_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Alert only once",
-                        "ALERT_ONLYONCE",
-                        R.string.alert_onlyonce_label
-                ).get()
+                ObjectSwitch(this, "Alert only once", "ALERT_ONLYONCE", R.string.alert_onlyonce_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Auto cancel notifs",
-                        "ALERT_AUTOCANCEL",
-                        R.string.alert_autocancel_label
-                ).get()
+                ObjectSwitch(this, "Auto cancel notifs", "ALERT_AUTOCANCEL", R.string.alert_autocancel_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Blackout alert sounds",
-                        "ALERT_BLACKOUT",
-                        R.string.alert_blackout_label
-                ).get()
+                ObjectSwitch(this, "Blackout alert sounds", "ALERT_BLACKOUT", R.string.alert_blackout_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Notif text to speech",
-                        "NOTIF_TTS",
-                        R.string.tv_notif_tts_label
-                ).get()
+                ObjectSwitch(this, "Notif text to speech", "NOTIF_TTS", R.string.tv_notif_tts_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Play sound repeatedly",
-                        "NOTIF_SOUND_REPEAT",
-                        R.string.tv_notif_sound_repeat_label
-                ).get()
+                ObjectSwitch(this, "Play sound repeatedly", "NOTIF_SOUND_REPEAT", R.string.tv_notif_sound_repeat_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Tor warn override blackout",
-                        "ALERT_BLACKOUT_TORNADO",
-                        R.string.alert_blackout_tornado_label
-                ).get()
+                ObjectSwitch(this, "Tor warn override blackout", "ALERT_BLACKOUT_TORNADO", R.string.alert_blackout_tornado_label).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Notification check interval in minutes",
-                        "ALERT_NOTIFICATION_INTERVAL",
-                        R.string.alert_interval_np_label,
-                        12,
-                        1,
-                        121
-                ).get()
+                ObjectNumberPicker(this, "Notification check interval in minutes", "ALERT_NOTIFICATION_INTERVAL", R.string.alert_interval_np_label, 12, 1, 121).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Notification blackout - AM(h)",
-                        "ALERT_BLACKOUT_AM",
-                        R.string.alert_blackout_am_np_label,
-                        7,
-                        0,
-                        23
-                ).get()
+                ObjectNumberPicker(this, "Notification blackout - AM(h)", "ALERT_BLACKOUT_AM", R.string.alert_blackout_am_np_label, 7, 0, 23).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Notification blackout - PM(h)",
-                        "ALERT_BLACKOUT_PM",
-                        R.string.alert_blackout_pm_np_label,
-                        22,
-                        0,
-                        23
-                ).get()
+                ObjectNumberPicker(this, "Notification blackout - PM(h)", "ALERT_BLACKOUT_PM", R.string.alert_blackout_pm_np_label, 22, 0, 23).get()
         )
     }
 
