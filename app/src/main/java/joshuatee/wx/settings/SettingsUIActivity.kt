@@ -188,103 +188,31 @@ class SettingsUIActivity : BaseActivity() {
         // sliders
         //
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Animation - frames for toolbar icon",
-                        "UI_ANIM_ICON_FRAMES",
-                        R.string.np_anim_generic_label,
-                        10,
-                        2,
-                        40
-                ).get()
+                ObjectNumberPicker(this, "Animation - frames for toolbar icon", "UI_ANIM_ICON_FRAMES", R.string.np_anim_generic_label, 10, 2, 40).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Card corner radius",
-                        "CARD_CORNER_RADIUS",
-                        R.string.card_corner_radius_np_label,
-                        0,
-                        0,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Card corner radius", "CARD_CORNER_RADIUS", R.string.card_corner_radius_np_label, 0, 0, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Home screen text length",
-                        "HOMESCREEN_TEXT_LENGTH_PREF",
-                        R.string.homescreen_text_length_np_label,
-                        500,
-                        50,
-                        1000
-                ).get()
+                ObjectNumberPicker(this, "Home screen text length", "HOMESCREEN_TEXT_LENGTH_PREF", R.string.homescreen_text_length_np_label, 500, 50, 1000).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Image tiles per row",
-                        "UI_TILES_PER_ROW",
-                        R.string.tiles_per_row_label,
-                        UIPreferences.tilesPerRowDefault,
-                        3,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Image tiles per row", "UI_TILES_PER_ROW", R.string.tiles_per_row_label, UIPreferences.tilesPerRowDefault, 3, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "NWS icon size",
-                        "NWS_ICON_SIZE_PREF",
-                        R.string.nws_icon_size_np_label,
-                        UIPreferences.nwsIconSizeDefault,
-                        1,
-                        50
-                ).get()
+                ObjectNumberPicker(this, "NWS icon size", "NWS_ICON_SIZE_PREF", R.string.nws_icon_size_np_label, UIPreferences.nwsIconSizeDefault, 1, 50).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Refresh interval for location in minutes",
-                        "REFRESH_LOC_MIN",
-                        R.string.refresh_loc_min_np_label,
-                        10,
-                        0,
-                        120
-                ).get()
+                ObjectNumberPicker(this, "Refresh interval for location in minutes", "REFRESH_LOC_MIN", R.string.refresh_loc_min_np_label, 10, 0, 120).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Text size",
-                        "TEXTVIEW_FONT_SIZE",
-                        R.string.textview_fontsize_np_label,
-                        UIPreferences.normalTextSizeDefault,
-                        12,
-                        25
-                ).get()
+                ObjectNumberPicker(this, "Text size", "TEXTVIEW_FONT_SIZE", R.string.textview_fontsize_np_label, UIPreferences.normalTextSizeDefault, 12, 25).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Text to speech speed, requires app restart",
-                        "TTS_SPEED_PREF",
-                        R.string.tts_speed_np_label,
-                        10,
-                        1,
-                        20
-                ).get()
+                ObjectNumberPicker(this, "Text to speech speed, requires app restart","TTS_SPEED_PREF", R.string.tts_speed_np_label, 10, 1, 20).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "UI elevation height",
-                        "ELEVATION_PREF",
-                        R.string.elevation_np_label,
-                        UIPreferences.elevationPrefDefault,
-                        0,
-                        30
-                ).get()
+                ObjectNumberPicker(this, "UI elevation height", "ELEVATION_PREF", R.string.elevation_np_label, UIPreferences.elevationPrefDefault, 0, 30).get()
         )
     }
 
