@@ -28,6 +28,7 @@
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
+// [FIX] pixel 6a, nav drawer on main screen needs more room at top
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
 // [FIX] change text size via operating system requires the app to be restarted
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
