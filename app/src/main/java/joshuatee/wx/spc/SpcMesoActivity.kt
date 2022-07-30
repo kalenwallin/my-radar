@@ -97,7 +97,11 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         title = "SPC Meso"
-        val arguments = intent.getStringArrayExtra(INFO)!!
+        var arguments = intent.getStringArrayExtra(INFO)
+        // Keep for static pinned shortcuts
+        if (arguments == null) {
+            arguments = arrayOf("", "1", "SPCMESO")
+        }
         val numPanesAsString = arguments[1]
         numPanes = numPanesAsString.toIntOrNull() ?: 0
         if (numPanes == 1) {
