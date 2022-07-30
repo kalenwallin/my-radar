@@ -207,125 +207,37 @@ class SettingsRadarActivity : BaseActivity() {
                 ObjectNumberPicker(this, "Lake line size", "RADAR_LAKE_LINESIZE", R.string.lakes_linesize_np, 2, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Location marker size",
-                        "RADAR_LOCDOT_SIZE",
-                        R.string.locdot_size_np,
-                        RadarPreferences.radarLocationDotSizeDefault,
-                        1,
-                        50
-                ).get()
+                ObjectNumberPicker(this, "Location marker size", "RADAR_LOCDOT_SIZE", R.string.locdot_size_np, RadarPreferences.radarLocationDotSizeDefault, 1, 50).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "MCD/MPD/Watch line size",
-                        "RADAR_WATMCD_LINESIZE",
-                        R.string.watmcd_linesize_np,
-                        RadarPreferences.radarWatchMcdLineSizeDefault,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "MCD/MPD/Watch line size", "RADAR_WATMCD_LINESIZE", R.string.watmcd_linesize_np, RadarPreferences.radarWatchMcdLineSizeDefault, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Secondary road line size",
-                        "RADAR_HWEXT_LINESIZE",
-                        R.string.hwext_linesize_np,
-                        2,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Secondary road line size", "RADAR_HWEXT_LINESIZE", R.string.hwext_linesize_np, 2, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "State line size",
-                        "RADAR_STATE_LINESIZE",
-                        R.string.state_linesize_np,
-                        2,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "State line size", "RADAR_STATE_LINESIZE", R.string.state_linesize_np, 2, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Storm spotter size",
-                        "RADAR_SPOTTER_SIZE",
-                        R.string.spotter_size_label,
-                        RadarPreferences.radarSpotterSizeDefault,
-                        1,
-                        50
-                ).get()
+                ObjectNumberPicker(this, "Storm spotter size", "RADAR_SPOTTER_SIZE", R.string.spotter_size_label, RadarPreferences.radarSpotterSizeDefault, 1, 50).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Storm tracks line size",
-                        "RADAR_STI_LINESIZE",
-                        R.string.sti_linesize_np,
-                        3,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Storm tracks line size", "RADAR_STI_LINESIZE", R.string.sti_linesize_np, 3, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Text size",
-                        "RADAR_TEXT_SIZE",
-                        R.string.text_size_label,
-                        (RadarPreferences.radarTextSizeDefault * 10).toInt(),
-                        4,
-                        40
-                ).get()
+                ObjectNumberPicker(this, "Text size", "RADAR_TEXT_SIZE", R.string.text_size_label, (RadarPreferences.radarTextSizeDefault * 10).toInt(), 4, 40).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "TVS marker size",
-                        "RADAR_TVS_SIZE",
-                        R.string.tvs_size_np,
-                        8,
-                        1,
-                        50
-                ).get()
+                ObjectNumberPicker(this, "TVS marker size", "RADAR_TVS_SIZE", R.string.tvs_size_np, 8, 1, 50).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Warning line size",
-                        "RADAR_WARN_LINESIZE",
-                        R.string.warn_linesize_np_label,
-                        RadarPreferences.radarWarnLineSizeDefault,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Warning line size", "RADAR_WARN_LINESIZE", R.string.warn_linesize_np_label, RadarPreferences.radarWarnLineSizeDefault, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Wind barbs line size",
-                        "RADAR_WB_LINESIZE",
-                        R.string.wb_linesize_np,
-                        3,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Wind barbs line size", "RADAR_WB_LINESIZE", R.string.wb_linesize_np, 3, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "WXOGL initial view size",
-                        "WXOGL_SIZE",
-                        R.string.wxogl_size_np,
-                        RadarPreferences.wxoglSizeDefault,
-                        5,
-                        25
-                ).get()
+                ObjectNumberPicker(this, "WXOGL initial view size", "WXOGL_SIZE", R.string.wxogl_size_np, RadarPreferences.wxoglSizeDefault, 5, 25).get()
         )
     }
 
