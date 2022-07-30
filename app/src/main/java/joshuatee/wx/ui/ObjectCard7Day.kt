@@ -22,7 +22,6 @@
 package joshuatee.wx.ui
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.view.View
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables

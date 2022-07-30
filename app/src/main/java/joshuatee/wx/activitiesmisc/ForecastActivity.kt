@@ -34,7 +34,6 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.util.ObjectCurrentConditions
 import joshuatee.wx.util.ObjectHazards
 import joshuatee.wx.util.ObjectSevenDay
-import joshuatee.wx.util.UtilityForecastIcon
 import joshuatee.wx.util.UtilityTimeSunMoon
 import joshuatee.wx.util.UtilityTime
 import joshuatee.wx.objects.FutureVoid
