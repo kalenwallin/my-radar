@@ -72,7 +72,7 @@ class LocationFragment : Fragment() {
     private var objectCardCurrentConditions: ObjectCardCurrentConditions? = null
     private lateinit var linearLayout: LinearLayout
     private var homescreenFavLocal = ""
-    private val sevenDayCards = mutableListOf<ObjectCard7Day>()
+    private val sevenDayCards = mutableListOf<SevenDayCard>()
     private val homeScreenTextCards = mutableListOf<CardHSText>()
     private val homeScreenImageCards = mutableListOf<CardHSImage>()
     private val homeScreenWebCards = mutableListOf<Card>()
@@ -859,9 +859,8 @@ class LocationFragment : Fragment() {
             if (homescreenFavLocal.contains("TXT-7DAY")) {
                 boxForecast?.removeChildren()
                 sevenDayCards.clear()
-                val day7Arr = objectSevenDay.forecastList
                 objectSevenDay.icons.forEachIndexed { index, iconUrl ->
-                    val objectCard7Day = ObjectCard7Day(activityReference, iconUrl, Location.isUS, index, day7Arr)
+                    val objectCard7Day = SevenDayCard(activityReference, iconUrl, Location.isUS, index, objectSevenDay.forecastList)
                     objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
                     boxForecast?.addWidget(objectCard7Day.get())
                     sevenDayCards.add(objectCard7Day)
