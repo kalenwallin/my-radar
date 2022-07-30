@@ -75,12 +75,14 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
         box.addWidget(
                 ObjectSpinner(this, "Nexrad centered at:", "WIDGET_NEXRAD_CENTER", "", R.string.nexrad_center_label, nexradCenterList).get()
         )
-        box.addWidget(
-                ObjectNumberPicker(this,"Widget check interval in minutes", "CC_NOTIFICATION_INTERVAL", R.string.cc_interval_np_label, 30, 1, 120).get()
+
+        val numberPickers = listOf(
+            ObjectNumberPicker(this,"Widget check interval in minutes", "CC_NOTIFICATION_INTERVAL", R.string.cc_interval_np_label, 30, 1, 120),
+            ObjectNumberPicker(this, "Widget nexrad size", "WIDGET_NEXRAD_SIZE", R.string.widget_nexrad_size_label, 10, 1, 15)
         )
-        box.addWidget(
-                ObjectNumberPicker(this, "Widget nexrad size", "WIDGET_NEXRAD_SIZE", R.string.widget_nexrad_size_label, 10, 1, 15).get()
-        )
+        numberPickers.forEach {
+            box.addWidget(it.get())
+        }
         abSwitch.setOnCheckedChangeListener(this)
         abSwitch.isChecked = Utility.readPref(this, "WIDGETS_ENABLED", "false").startsWith("t")
     }
