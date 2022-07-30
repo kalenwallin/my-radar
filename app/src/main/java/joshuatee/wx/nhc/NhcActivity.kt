@@ -34,7 +34,6 @@ import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.VBox
-import joshuatee.wx.wpc.WpcTextProductsActivity
 
 class NhcActivity : BaseActivity() {
 
@@ -65,7 +64,7 @@ class NhcActivity : BaseActivity() {
     }
 
     private fun showTextProduct(prod: String) {
-        Route(this, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf(prod.lowercase(Locale.US), ""))
+        Route.wpcText(this, arrayOf(prod.lowercase(Locale.US), ""))
     }
 
     private fun showImageProduct(imageUrl: String, title: String, needWhiteBackground: String) {
