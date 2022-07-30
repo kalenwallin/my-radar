@@ -115,9 +115,6 @@ class SettingsRadarActivity : BaseActivity() {
         configs2.forEach {
             box.addWidget(it.get())
         }
-        //
-        // start of slides
-        //
         val numberPickers = listOf(
             ObjectNumberPicker(this, "Animation speed", "ANIM_INTERVAL", R.string.animation_interval_np_label, UIPreferences.animationIntervalDefault, 1, 15),
             ObjectNumberPicker(this, "GPS update interval", "RADAR_LOCATION_UPDATE_INTERVAL", R.string.gps_update_interval_label, 10, 1, 60),
