@@ -58,15 +58,14 @@ class SettingsRadarActivity : BaseActivity() {
                     ObjectSwitch(this, it.name, it.prefTokenEnabled, R.string.cod_warnings_default_label).get()
             )
         }
-        box.addWidget(
-                ObjectSwitch(this, "SPC MCD/Watches", "RADAR_SHOW_WATCH", R.string.radar_show_watch_default_label).get()
+        val configs1 = listOf(
+            ObjectSwitch(this, "SPC MCD/Watches", "RADAR_SHOW_WATCH", R.string.radar_show_watch_default_label),
+            ObjectSwitch(this, "WPC MPDs", "RADAR_SHOW_MPD", R.string.radar_show_mpd_default_label),
+            ObjectSwitch(this, "Location marker", "COD_LOCDOT_DEFAULT", R.string.cod_locdot_default_label),
         )
-        box.addWidget(
-                ObjectSwitch(this, "WPC MPDs", "RADAR_SHOW_MPD", R.string.radar_show_mpd_default_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Location marker", "COD_LOCDOT_DEFAULT", R.string.cod_locdot_default_label).get()
-        )
+        configs1.forEach {
+            box.addWidget(it.get())
+        }
         val gpsSw = ObjectSwitch(this, "Location marker follows GPS", "LOCDOT_FOLLOWS_GPS", R.string.locdot_follows_gps_label)
         box.addWidget(gpsSw.get())
         gpsSw.setOnCheckedChangeListener { compoundButton, _ ->
@@ -85,88 +84,37 @@ class SettingsRadarActivity : BaseActivity() {
                 Utility.writePref(this, "LOCDOT_FOLLOWS_GPS", "false")
             }
         }
-        box.addWidget(
-                ObjectSwitch(this, "Black background", "NWS_RADAR_BG_BLACK", R.string.nws_black_bg_label).get()
+        val configs2 = listOf(
+            ObjectSwitch(this, "Black background", "NWS_RADAR_BG_BLACK", R.string.nws_black_bg_label),
+            ObjectSwitch(this, "Canadian and Mexican borders", "RADAR_CAMX_BORDERS", R.string.camx_borders_label),
+            ObjectSwitch(this, "Center radar on location", "RADAR_CENTER_ON_LOCATION", R.string.radar_center_on_location_default_label),
+            ObjectSwitch(this, "Cities", "COD_CITIES_DEFAULT", R.string.cod_cities_default_label),
+            ObjectSwitch(this, "Convective Outlook Day One", "RADAR_SHOW_SWO", R.string.show_swo_label),
+            ObjectSwitch(this, "Counties", "RADAR_SHOW_COUNTY", R.string.show_county_label),
+            ObjectSwitch(this, "Counties use high resolution data", "RADAR_COUNTY_HIRES", R.string.county_hires_label),
+            ObjectSwitch(this, "County labels", "RADAR_COUNTY_LABELS", R.string.show_county_labels_label),
+            ObjectSwitch(this, "Hail index", "RADAR_SHOW_HI", R.string.show_hi_label),
+            ObjectSwitch(this, "Highways", "COD_HW_DEFAULT", R.string.cod_hw_default_label),
+            ObjectSwitch(this, "Launch app directly to radar", "LAUNCH_TO_RADAR", R.string.launch_to_radar_label),
+            ObjectSwitch(this, "Lakes and rivers", "COD_LAKES_DEFAULT", R.string.cod_lakes_default_label),
+            ObjectSwitch(this, "Multi-pane: share lat/lon/zoom", "DUALPANE_SHARE_POSN", R.string.dualpaneshareposn_label),
+            ObjectSwitch(this, "Multipurpose radar icons", "WXOGL_ICONS_LEVEL2", R.string.radar_icons_level2_label),
+            ObjectSwitch(this, "Observations", "WXOGL_OBS", R.string.obs_label),
+            ObjectSwitch(this, "Remember location / product", "WXOGL_REMEMBER_LOCATION", R.string.rememberloc_label),
+            ObjectSwitch(this, "Screen stays on and auto refresh radar", "RADAR_AUTOREFRESH", R.string.autorefresh_label),
+            ObjectSwitch(this, "Secondary roads", "RADAR_HW_ENH_EXT", R.string.hw_enh_ext_label),
+            ObjectSwitch(this, "Spotters", "WXOGL_SPOTTERS", R.string.spotters_label),
+            ObjectSwitch(this, "Spotter labels", "WXOGL_SPOTTERS_LABEL", R.string.spotters_label_label),
+            ObjectSwitch(this, "States use high resolution data", "RADAR_STATE_HIRES", R.string.state_hires_label),
+            ObjectSwitch(this, "Storm tracks", "RADAR_SHOW_STI", R.string.show_sti_label),
+            ObjectSwitch(this, "Tornado Vortex Signature", "RADAR_SHOW_TVS", R.string.show_tvs_label),
+            ObjectSwitch(this, "Use JNI for radar (beta)", "RADAR_USE_JNI", R.string.radar_use_jni_label),
+            ObjectSwitch(this, "Wind barbs", "WXOGL_OBS_WINDBARBS", R.string.obs_windbarbs_label),
+            ObjectSwitch(this, "WPC Fronts and pressure highs and lows", "RADAR_SHOW_WPC_FRONTS", R.string.radar_show_wpc_fronts_label),
         )
-        box.addWidget(
-                ObjectSwitch(this, "Canadian and Mexican borders", "RADAR_CAMX_BORDERS", R.string.camx_borders_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Center radar on location", "RADAR_CENTER_ON_LOCATION", R.string.radar_center_on_location_default_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Cities", "COD_CITIES_DEFAULT", R.string.cod_cities_default_label).get()
-        )
-
-        box.addWidget(
-                ObjectSwitch(this, "Convective Outlook Day One", "RADAR_SHOW_SWO", R.string.show_swo_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Counties", "RADAR_SHOW_COUNTY", R.string.show_county_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Counties use high resolution data", "RADAR_COUNTY_HIRES", R.string.county_hires_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "County labels", "RADAR_COUNTY_LABELS", R.string.show_county_labels_label).get()
-        )
-
-        box.addWidget(
-                ObjectSwitch(this, "Hail index", "RADAR_SHOW_HI", R.string.show_hi_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Highways", "COD_HW_DEFAULT", R.string.cod_hw_default_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Launch app directly to radar", "LAUNCH_TO_RADAR", R.string.launch_to_radar_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Lakes and rivers", "COD_LAKES_DEFAULT", R.string.cod_lakes_default_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Multi-pane: share lat/lon/zoom", "DUALPANE_SHARE_POSN", R.string.dualpaneshareposn_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Multipurpose radar icons", "WXOGL_ICONS_LEVEL2", R.string.radar_icons_level2_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Observations", "WXOGL_OBS", R.string.obs_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Remember location / product", "WXOGL_REMEMBER_LOCATION", R.string.rememberloc_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Screen stays on and auto refresh radar", "RADAR_AUTOREFRESH", R.string.autorefresh_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Secondary roads", "RADAR_HW_ENH_EXT", R.string.hw_enh_ext_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Spotters", "WXOGL_SPOTTERS", R.string.spotters_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Spotter labels", "WXOGL_SPOTTERS_LABEL", R.string.spotters_label_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "States use high resolution data", "RADAR_STATE_HIRES", R.string.state_hires_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Storm tracks", "RADAR_SHOW_STI", R.string.show_sti_label).get()
-        )
-
-        box.addWidget(
-                ObjectSwitch(this, "Tornado Vortex Signature", "RADAR_SHOW_TVS", R.string.show_tvs_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "Use JNI for radar (beta)", "RADAR_USE_JNI", R.string.radar_use_jni_label).get()
-        )
-
-        box.addWidget(
-                ObjectSwitch(this, "Wind barbs", "WXOGL_OBS_WINDBARBS", R.string.obs_windbarbs_label).get()
-        )
-        box.addWidget(
-                ObjectSwitch(this, "WPC Fronts and pressure highs and lows", "RADAR_SHOW_WPC_FRONTS", R.string.radar_show_wpc_fronts_label).get()
-        )
+        configs2.forEach {
+            box.addWidget(it.get())
+        }
         //
         // start of slides
         //
