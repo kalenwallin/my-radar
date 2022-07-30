@@ -171,136 +171,40 @@ class SettingsRadarActivity : BaseActivity() {
         // start of slides
         //
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Animation speed",
-                        "ANIM_INTERVAL",
-                        R.string.animation_interval_np_label,
-                        UIPreferences.animationIntervalDefault,
-                        1,
-                        15
-                ).get()
+                ObjectNumberPicker(this, "Animation speed", "ANIM_INTERVAL", R.string.animation_interval_np_label, UIPreferences.animationIntervalDefault, 1, 15).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "GPS update interval",
-                        "RADAR_LOCATION_UPDATE_INTERVAL",
-                        R.string.gps_update_interval_label,
-                        10,
-                        1,
-                        60
-                ).get()
+                ObjectNumberPicker(this, "GPS update interval", "RADAR_LOCATION_UPDATE_INTERVAL", R.string.gps_update_interval_label, 10, 1, 60).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Refresh interval",
-                        "RADAR_REFRESH_INTERVAL",
-                        R.string.wxogl_refresh_interval_label,
-                        3,
-                        1,
-                        15
-                ).get()
+                ObjectNumberPicker(this, "Refresh interval", "RADAR_REFRESH_INTERVAL", R.string.wxogl_refresh_interval_label, 3, 1, 15).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Aviation dot size",
-                        "RADAR_AVIATION_SIZE",
-                        R.string.aviation_size_label,
-                        RadarPreferences.radarAviationSizeDefault,
-                        1,
-                        50
-                ).get()
+                ObjectNumberPicker(this, "Aviation dot size", "RADAR_AVIATION_SIZE", R.string.aviation_size_label, RadarPreferences.radarAviationSizeDefault, 1, 50).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Convective outlook line size",
-                        "RADAR_SWO_LINESIZE",
-                        R.string.swo_linesize_np,
-                        3,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Convective outlook line size", "RADAR_SWO_LINESIZE", R.string.swo_linesize_np, 3, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "County line size",
-                        "RADAR_COUNTY_LINESIZE",
-                        R.string.county_linesize_np,
-                        2,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "County line size", "RADAR_COUNTY_LINESIZE", R.string.county_linesize_np, 2, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Detailed observations Zoom",
-                        "RADAR_OBS_EXT_ZOOM",
-                        R.string.obs_ext_zoom_label,
-                        7,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Detailed observations Zoom", "RADAR_OBS_EXT_ZOOM", R.string.obs_ext_zoom_label, 7, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Draw tool line size",
-                        "DRAWTOOL_SIZE",
-                        R.string.drawtool_size_label,
-                        4,
-                        1,
-                        20
-                ).get()
+                ObjectNumberPicker(this, "Draw tool line size", "DRAWTOOL_SIZE", R.string.drawtool_size_label, 4, 1, 20).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "GPS Circle line size",
-                        "RADAR_GPSCIRCLE_LINESIZE",
-                        R.string.gpscircle_linesize_np,
-                        5,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "GPS Circle line size", "RADAR_GPSCIRCLE_LINESIZE", R.string.gpscircle_linesize_np, 5, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Hail marker size",
-                        "RADAR_HI_SIZE",
-                        R.string.hi_size_np,
-                        8,
-                        1,
-                        50
-                ).get()
+                ObjectNumberPicker(this, "Hail marker size", "RADAR_HI_SIZE", R.string.hi_size_np, 8, 1, 50).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Highway line size",
-                        "RADAR_HW_LINESIZE",
-                        R.string.hw_linesize_np,
-                        2,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Highway line size", "RADAR_HW_LINESIZE", R.string.hw_linesize_np, 2, 1, 10).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Lake line size",
-                        "RADAR_LAKE_LINESIZE",
-                        R.string.lakes_linesize_np,
-                        2,
-                        1,
-                        10
-                ).get()
+                ObjectNumberPicker(this, "Lake line size", "RADAR_LAKE_LINESIZE", R.string.lakes_linesize_np, 2, 1, 10).get()
         )
         box.addWidget(
                 ObjectNumberPicker(
