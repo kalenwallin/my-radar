@@ -122,7 +122,8 @@ class NwsObsSitesActivity : BaseActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_lastused -> showObsSite(Utility.readPref(this, prefToken, UtilityMetar.findClosestObservation(this, Location.latLon).name))
+            R.id.action_lastused -> showObsSite(
+                    Utility.readPref(this, prefToken, UtilityMetar.findClosestObservation(this, Location.latLon).name))
             R.id.action_map -> Route.webView(this,
                         arrayOf("https://www.wrh.noaa.gov/map/?obs=true&wfo=" + Location.wfo.lowercase(Locale.US),
                                 "Observations near " + Location.wfo))

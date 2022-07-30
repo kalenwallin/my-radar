@@ -27,9 +27,8 @@ import android.view.Menu
 import java.util.Locale
 import android.view.MenuItem
 import android.widget.ScrollView
-import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
-import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
@@ -98,7 +97,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
 
     private fun getContent() {
         FutureVoid(this, ::downloadText, ::updateText)
-        FutureBytes2(this, { "https://forecast.weather.gov/wwamap/png/US.png".getImage() }, objectAlertSummary::updateImage)
+        FutureBytes(this, "https://forecast.weather.gov/wwamap/png/US.png", objectAlertSummary::updateImage)
     }
 
     private fun downloadText() {
