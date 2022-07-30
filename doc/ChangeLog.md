@@ -1,5 +1,4 @@
 ```
-// TODO [FIX] dual/quad pane radar don't take up the entire screen on chromeOS
 // TODO [FIX] chromeOS: text size for observations in nexrad
 // TODO [FIX] storm reports - having location follow gps breaks the location marker
 // TODO [REF] WXGLRender rename rid to radarSite
@@ -29,6 +28,8 @@
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
+// [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
+// [FIX] change text size via operating system requires the app to be restarted
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [REF] restructure 7day so that bitmaps are not handled externally (like desktop ports)
 // [REF] rename ObjectCard7Day to SevenDayCard
