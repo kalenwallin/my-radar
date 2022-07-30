@@ -49,104 +49,37 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
             "$it: " + Utility.readPref(this, "LOC" + it + "_LABEL", "").take(20)
         }
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Do not show 7day in CC widget",
-                        "WIDGET_CC_DONOTSHOW_7_DAY",
-                        R.string.cc_widget_show_sevenday
-                ).get()
+                ObjectSwitch(this, "Do not show 7day in CC widget", "WIDGET_CC_DONOTSHOW_7_DAY", R.string.cc_widget_show_sevenday).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Download AFD",
-                        WidgetFile.AFD.prefString,
-                        R.string.loc1_txt_label
-                ).get()
+                ObjectSwitch(this, "Download AFD", WidgetFile.AFD.prefString, R.string.loc1_txt_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Download HWO",
-                        WidgetFile.HWO.prefString,
-                        R.string.loc1_txt_hwo_label
-                ).get()
+                ObjectSwitch(this, "Download HWO", WidgetFile.HWO.prefString, R.string.loc1_txt_hwo_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Download mosaics",
-                        WidgetFile.VIS.prefString,
-                        R.string.loc1_mosaics_label
-                ).get()
+                ObjectSwitch(this, "Download mosaics", WidgetFile.VIS.prefString, R.string.loc1_mosaics_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Download nexrad radar",
-                        WidgetFile.NEXRAD_RADAR.prefString,
-                        R.string.loc1_radar_label
-                ).get()
+                ObjectSwitch(this, "Download nexrad radar", WidgetFile.NEXRAD_RADAR.prefString, R.string.loc1_radar_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Download radar mosaic",
-                        WidgetFile.MOSAIC_RADAR.prefString,
-                        R.string.loc1_mosaics_rad_label
-                ).get()
+                ObjectSwitch(this, "Download radar mosaic", WidgetFile.MOSAIC_RADAR.prefString, R.string.loc1_mosaics_rad_label).get()
         )
         box.addWidget(
-                ObjectSpinner(
-                        this,
-                        "Radar mosaic level",
-                        "WIDGET_RADAR_LEVEL",
-                        "1km",
-                        R.string.widget_nexrad_size_label,
-                        sectors
-                ).get()
+                ObjectSpinner(this, "Radar mosaic level", "WIDGET_RADAR_LEVEL", "1km", R.string.widget_nexrad_size_label, sectors).get()
         )
         box.addWidget(
-                ObjectSpinner(
-                        this,
-                        "Location",
-                        "WIDGET_LOCATION",
-                        "",
-                        R.string.spinner_location_label,
-                        locations
-                ).get()
+                ObjectSpinner(this, "Location", "WIDGET_LOCATION", "", R.string.spinner_location_label, locations).get()
         )
         box.addWidget(
-                ObjectSpinner(
-                        this,
-                        "Nexrad centered at:",
-                        "WIDGET_NEXRAD_CENTER",
-                        "",
-                        R.string.nexrad_center_label,
-                        nexradCenterList
-                ).get()
+                ObjectSpinner(this, "Nexrad centered at:", "WIDGET_NEXRAD_CENTER", "", R.string.nexrad_center_label, nexradCenterList).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Widget check interval in minutes",
-                        "CC_NOTIFICATION_INTERVAL",
-                        R.string.cc_interval_np_label,
-                        30,
-                        1,
-                        120
-                ).get()
+                ObjectNumberPicker(this,"Widget check interval in minutes", "CC_NOTIFICATION_INTERVAL", R.string.cc_interval_np_label, 30, 1, 120).get()
         )
         box.addWidget(
-                ObjectNumberPicker(
-                        this,
-                        "Widget nexrad size",
-                        "WIDGET_NEXRAD_SIZE",
-                        R.string.widget_nexrad_size_label,
-                        10,
-                        1,
-                        15
-                ).get()
+                ObjectNumberPicker(this, "Widget nexrad size", "WIDGET_NEXRAD_SIZE", R.string.widget_nexrad_size_label, 10, 1, 15).get()
         )
         abSwitch.setOnCheckedChangeListener(this)
         abSwitch.isChecked = Utility.readPref(this, "WIDGETS_ENABLED", "false").startsWith("t")
