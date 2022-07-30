@@ -34,13 +34,14 @@
 ```
 [[_TOC_]]
 
-## 55646 2022_07_29
+## 55646 2022_07_30
 * [REF] misc refactor
 * [REF] ObjectCardCurrentConditions.kt, remove time arg for updateContent, rename to  update
 * [REF] ObjectCardCurrentConditions.kt, rename "updateContent" to "update"
 * [REF] ObjectCardCurrentConditions.kt, remove "bitmap: Bitmap" as first arg to "update"
 * [REF] ObjectCard7Day taking url instead of bitmap as 2nd arg
 * [REF] rename ObjectCard7Day to SevenDayCard
+* [ADD] new GOES sector: GOES-West South Pacific
 
 ## 55645 2022_07_29
 * [ADD] ObjectAnimate.kt to be used in RadarMosaicNwsActivity/SPC Meso/Vis

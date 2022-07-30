@@ -200,6 +200,7 @@ class GoesActivity : VideoRecordActivity() {
             R.id.action_cam -> getContent("cam")
             R.id.action_taw -> getContent("taw")
             R.id.action_tpw -> getContent("tpw")
+            R.id.action_tsp -> getContent("tsp")
             R.id.action_wus -> getContent("wus")
             R.id.action_eep -> getContent("eep")
             R.id.action_np -> getContent("np")
