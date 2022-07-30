@@ -35,7 +35,7 @@ class ObjectNhc(val context: Context, box: VBox) {
     private var notificationCard: CardText? = null
     private val cardNotificationHeaderText = "Currently blocked storm notifications, tap this text to clear all blocks "
     private var numberOfImages = 0
-    var imagesPerRow = 2
+    private var imagesPerRow = 2
     private val boxRows = mutableListOf<HBox>()
     private val regionMap = mutableMapOf<NhcOceanEnum, ObjectNhcRegionSummary>()
     private var stormDataList = mutableListOf<ObjectNhcStormDetails>()
