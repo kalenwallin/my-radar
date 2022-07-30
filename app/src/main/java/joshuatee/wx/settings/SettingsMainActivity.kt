@@ -39,8 +39,7 @@ class SettingsMainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        val version = Utility.getVersion(this)
-        setTitle("Settings", "$version, tap on text for additional help.")
+        setTitle("Settings", Utility.getVersion(this) + ", tap on text for additional help.")
         box = VBox.fromResource(this)
         UtilityTheme.setPrimaryColor(this)
         val textSize = UIPreferences.textSizeLarge
@@ -55,9 +54,7 @@ class SettingsMainActivity : BaseActivity() {
         val cardHS = CardText(this, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
         val cardUI = CardText(this, "User Interface", textSize, SettingsUIActivity::class.java, padding)
         val cardCtoF = CardText(this, "Celsius to fahrenheit table", textSize, padding)
-        cardCtoF.connect {
-            Route.text(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table"))
-        }
+        cardCtoF.connect { Route.text(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table")) }
         cardAbout.connect { Route(this, SettingsAboutActivity::class.java) }
         listOf(
                 cardAbout.get(),
