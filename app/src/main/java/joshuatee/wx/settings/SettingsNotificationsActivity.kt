@@ -88,16 +88,14 @@ class SettingsNotificationsActivity : BaseActivity() {
         configs.forEach {
             box.addWidget(it.get())
         }
-
-        box.addWidget(
-                ObjectNumberPicker(this, "Notification check interval in minutes", "ALERT_NOTIFICATION_INTERVAL", R.string.alert_interval_np_label, 12, 1, 121).get()
+        val numberPickers = listOf(
+            ObjectNumberPicker(this, "Notification check interval in minutes", "ALERT_NOTIFICATION_INTERVAL", R.string.alert_interval_np_label, 12, 1, 121),
+            ObjectNumberPicker(this, "Notification blackout - AM(h)", "ALERT_BLACKOUT_AM", R.string.alert_blackout_am_np_label, 7, 0, 23),
+            ObjectNumberPicker(this, "Notification blackout - PM(h)", "ALERT_BLACKOUT_PM", R.string.alert_blackout_pm_np_label, 22, 0, 23),
         )
-        box.addWidget(
-                ObjectNumberPicker(this, "Notification blackout - AM(h)", "ALERT_BLACKOUT_AM", R.string.alert_blackout_am_np_label, 7, 0, 23).get()
-        )
-        box.addWidget(
-                ObjectNumberPicker(this, "Notification blackout - PM(h)", "ALERT_BLACKOUT_PM", R.string.alert_blackout_pm_np_label, 22, 0, 23).get()
-        )
+        numberPickers.forEach {
+            box.addWidget(it.get())
+        }
     }
 
     override fun onStop() {
