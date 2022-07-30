@@ -247,6 +247,7 @@
     <string name="conus_goes_east">CONUS: GOES-East</string>
     <string name="pacus_goes_west">PACUS: GOES-West</string>
     <string name="regional_views">Regional Views</string>
+    <string name="north_south_america">North/South America</string>
     <string name="pacific_northwest">Pacific Northwest</string>
     <string name="northern_rockies">Northern Rockies</string>
     <string name="upper_mississippi_valley">Upper Mississippi Valley</string>
@@ -258,8 +259,8 @@
     <string name="southern_mississippi_valley">Southern Mississippi Valley</string>
     <string name="southeast">Southeast</string>
     <string name="alaska">Alaska</string>
-    <string name="central_alaska">Central Alaska</string>
-    <string name="southeastern_alaska">Southeastern Alaska</string>
+    <string name="central_alaska">Alaska - Central </string>
+    <string name="southeastern_alaska">Alaska - Southeastern</string>
     <string name="hawaii">Hawaii</string>
     <string name="canada">Canada</string>
     <string name="mexico">Mexico</string>

@@ -63,46 +63,6 @@
             app:showAsAction="never">
             <menu>
                 <item
-                    android:id="@+id/action_pnw"
-                    android:title="@string/pacific_northwest"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_nr"
-                    android:title="@string/northern_rockies"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_umv"
-                    android:title="@string/upper_mississippi_valley"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_cgl"
-                    android:title="@string/central_great_lakes"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_ne"
-                    android:title="@string/northeast"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_psw"
-                    android:title="@string/pacific_southwest"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_sr"
-                    android:title="@string/southern_rockies"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_sp"
-                    android:title="@string/southern_plains"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_smv"
-                    android:title="@string/southern_mississippi_valley"
-                    app:showAsAction="never" />
-                <item
-                    android:id="@+id/action_se"
-                    android:title="@string/southeast"
-                    app:showAsAction="never" />
-                <item
                     android:id="@+id/action_ak"
                     android:title="@string/alaska"
                     app:showAsAction="never" />
@@ -115,9 +75,59 @@
                     android:title="@string/southeastern_alaska"
                     app:showAsAction="never" />
                 <item
+                    android:id="@+id/action_cgl"
+                    android:title="@string/central_great_lakes"
+                    app:showAsAction="never" />
+                <item
                     android:id="@+id/action_hi"
                     android:title="@string/hawaii"
                     app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_ne"
+                    android:title="@string/northeast"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_nr"
+                    android:title="@string/northern_rockies"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_pnw"
+                    android:title="@string/pacific_northwest"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_psw"
+                    android:title="@string/pacific_southwest"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_se"
+                    android:title="@string/southeast"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_smv"
+                    android:title="@string/southern_mississippi_valley"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_sp"
+                    android:title="@string/southern_plains"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_sr"
+                    android:title="@string/southern_rockies"
+                    app:showAsAction="never" />
+                <item
+                    android:id="@+id/action_umv"
+                    android:title="@string/upper_mississippi_valley"
+                    app:showAsAction="never" />
+
+
+
+            </menu>
+        </item>
+        <item
+            android:id="@+id/action_americas"
+            android:title="@string/north_south_america"
+            app:showAsAction="never">
+            <menu>
                 <item
                     android:id="@+id/action_can"
                     android:title="@string/canada"

@@ -43,6 +43,8 @@
 * [REF] rename ObjectCard7Day to SevenDayCard
 * [ADD] new GOES sector: GOES-West South Pacific
 * [ADD] GOES activity - in Pac/Atl submenu - alphabetize entries
+* [ADD] GOES activity - in Regional Views - alphabetize entries
+* [ADD] GOES activity - add new submenu "North/South America" as "Regional Views" had too many entries
 
 ## 55645 2022_07_29
 * [ADD] ObjectAnimate.kt to be used in RadarMosaicNwsActivity/SPC Meso/Vis
