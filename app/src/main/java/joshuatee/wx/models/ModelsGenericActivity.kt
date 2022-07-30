@@ -289,12 +289,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         om.times.clear()
         when (om.modelType) {
-            ModelType.GLCFS -> {
-                (om.startStep..om.endStep step om.stepAmount).forEach {
-                    om.times.add(String.format(Locale.US, om.format, it))
-                }
-                (51..121 step 3).forEach { om.times.add(String.format(Locale.US, om.format, it)) }
-            }
             ModelType.NCEP -> {
                 when (om.model) {
                     "HRRR" -> {
