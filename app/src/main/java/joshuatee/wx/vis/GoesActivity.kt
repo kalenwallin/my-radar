@@ -27,7 +27,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
-import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.objects.ShortcutType
@@ -96,9 +96,9 @@ class GoesActivity : VideoRecordActivity() {
         toolbar.title = UtilityGoes.sectorToName[sector] ?: ""
         toolbar.subtitle = objectNavDrawer.getLabel()
         if (!goesFloater) {
-            FutureBytes2(this, { UtilityGoes.getImage(objectNavDrawer.url, sector) }, ::display)
+            FutureBytes(this, UtilityGoes.getImage(objectNavDrawer.url, sector), ::display)
         } else {
-            FutureBytes2(this, { UtilityGoes.getImageGoesFloater(goesFloaterUrl, objectNavDrawer.url) }, ::display)
+            FutureBytes(this, UtilityGoes.getImageGoesFloater(goesFloaterUrl, objectNavDrawer.url), ::display)
         }
     }
 

@@ -72,7 +72,7 @@ object UtilityDownload {
             "GOES16" -> {
                 needsBitmap = false
                 val index = Utility.readPrefInt(context, "GOES16_IMG_FAV_IDX", 0)
-                bitmap = UtilityGoes.getImage(UtilityGoes.codes[index], Utility.readPref(context, "GOES16_SECTOR", "cgl"))
+                bitmap = UtilityGoes.getImage(UtilityGoes.codes[index], Utility.readPref(context, "GOES16_SECTOR", "cgl")).getImage()
             }
             "VIS_1KM", "VIS_MAIN" -> needsBitmap = false
             "CARAIN" -> if (Location.x.contains("CANADA")) {
@@ -86,7 +86,7 @@ object UtilityDownload {
             "IR_2KM", "WV_2KM", "VIS_2KM" -> needsBitmap = false
             "VIS_CONUS" -> {
                 needsBitmap = false
-                bitmap = UtilityGoes.getImage("02", "CONUS")
+                bitmap = UtilityGoes.getImage("02", "CONUS").getImage()
             }
             "USWARN" -> url = "https://forecast.weather.gov/wwamap/png/US.png"
             "AKWARN" -> url = "https://forecast.weather.gov/wwamap/png/ak.png"
@@ -220,12 +220,12 @@ object UtilityDownload {
             }
             "CONUSWV" -> {
                 needsBitmap = false
-                bitmap = UtilityGoes.getImage("09", "CONUS")
+                bitmap = UtilityGoes.getImage("09", "CONUS").getImage()
             }
             "LTG" -> {
                 if (UIPreferences.lightningUseGoes) {
                     needsBitmap = false
-                    bitmap = UtilityGoes.getImage("GLM", "CONUS")
+                    bitmap = UtilityGoes.getImage("GLM", "CONUS").getImage()
                 } else {
                     needsBitmap = false
                     bitmap = UtilityLightning.getImage(

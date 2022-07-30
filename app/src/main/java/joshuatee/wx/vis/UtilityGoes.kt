@@ -21,7 +21,6 @@
 
 package joshuatee.wx.vis
 
-import android.graphics.Bitmap
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityString
@@ -34,12 +33,11 @@ object UtilityGoes {
         return "$size.jpg"
     }
 
-    fun getImageGoesFloater(url: String, product: String): Bitmap {
-        val urlFinal = url.replace("GEOCOLOR", product)
-        return urlFinal.getImage()
+    fun getImageGoesFloater(url: String, product: String): String {
+        return url.replace("GEOCOLOR", product)
     }
 
-    fun getImage(product: String, sector: String): Bitmap {
+    fun getImage(product: String, sector: String): String {
         var sectorLocal = if (sector == "FD" || sector == "CONUS" || sector == "CONUS-G17") {
             sector
         } else {
@@ -64,7 +62,7 @@ object UtilityGoes {
             url = url.replace("ABI", "GLM")
             url = url.replace("$sectorLocal/GLM", "$sectorLocal/EXTENT3")
         }
-        return url.getImage()
+        return url
     }
 
     // https://www.star.nesdis.noaa.gov/GOES/sector_band.php?sat=G17&sector=ak&band=GEOCOLOR&length=12
