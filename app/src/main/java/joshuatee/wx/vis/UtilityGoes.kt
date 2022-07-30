@@ -80,8 +80,6 @@ object UtilityGoes {
         val html = url.getHtml().replace("\n", "").replace("\r", "")
         val imageHtml = html.parse("animationImages = \\[(.*?)\\];")
         return imageHtml.parseColumn("'(https.*?jpg)'")
-//        val bitmaps = imageUrls.map { it.getImage() }
-//        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps, UtilityImg.animInterval(context))
     }
 
     fun getAnimationGoesFloater(product: String, url: String, frameCount: Int): List<String> {
@@ -95,8 +93,6 @@ object UtilityGoes {
             }
         }
         return returnList
-//        val bitmaps = returnList.map { it.getImage() }
-//        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps, UtilityImg.animInterval(context))
     }
 
     val labels = listOf(
