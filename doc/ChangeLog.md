@@ -47,7 +47,7 @@
 * [ADD] GOES activity - in Regional Views - alphabetize entries
 * [ADD] GOES activity - add new submenu "North/South America" as "Regional Views" had too many entries
 * [FIX] The following model is being removed from the program due to it's experimental nature and numerous breaking changes over the years:
-        Great Lakes Coastal Forecasting System, GLCFS
+        **it was accessible only via the NHC activity**: Great Lakes Coastal Forecasting System, GLCFS
         You can access it via a web browser here: https://www.glerl.noaa.gov/res/glcfs/
         As a reminder the best model interface in terms of stability continues to be MAG NCEP (MISC Tab - upper left)
         I believe all other models with interfaces provided are not considered true production services, please contact me if I am wrong
