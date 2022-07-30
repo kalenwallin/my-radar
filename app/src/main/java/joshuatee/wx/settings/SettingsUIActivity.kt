@@ -90,116 +90,46 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Check for SPC MCD/Watches",
-                        "CHECKSPC",
-                        R.string.checkspc_switch_label
-                ).get()
+                ObjectSwitch(this, "Check for SPC MCD/Watches", "CHECKSPC", R.string.checkspc_switch_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Check for WPC MPDs",
-                        "CHECKWPC",
-                        R.string.checkwpc_switch_label
-                ).get()
+                ObjectSwitch(this, "Check for WPC MPDs", "CHECKWPC", R.string.checkwpc_switch_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Check for TOR,TST,FFW",
-                        "CHECKTOR",
-                        R.string.checktor_switch_label
-                ).get()
+                ObjectSwitch(this, "Check for TOR,TST,FFW", "CHECKTOR", R.string.checktor_switch_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Dual-pane radar from main screen",
-                        "DUALPANE_RADAR_ICON",
-                        R.string.dualpane_radar_icon_tv
-                ).get()
+                ObjectSwitch(this, "Dual-pane radar from main screen", "DUALPANE_RADAR_ICON", R.string.dualpane_radar_icon_tv).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Fahrenheit in current conditions/7day",
-                        "UNITS_F",
-                        R.string.units_f_label
-                ).get()
+                ObjectSwitch(this, "Fahrenheit in current conditions/7day", "UNITS_F", R.string.units_f_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Fullscreen mode",
-                        "FULLSCREEN_MODE",
-                        R.string.fullscreen_mode_label
-                ).get()
+                ObjectSwitch(this, "Fullscreen mode", "FULLSCREEN_MODE", R.string.fullscreen_mode_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "GOES GLM for lightning (requires restart)",
-                        "LIGHTNING_USE_GOES",
-                        R.string.use_goes_for_lightning
-                ).get()
+                ObjectSwitch(this, "GOES GLM for lightning (requires restart)", "LIGHTNING_USE_GOES", R.string.use_goes_for_lightning).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Hide top toolbar (restarts app)",
-                        "HIDE_TOP_TOOLBAR",
-                        R.string.hide_top_toolbar_label
-                ).get()
+                ObjectSwitch(this, "Hide top toolbar (restarts app)", "HIDE_TOP_TOOLBAR", R.string.hide_top_toolbar_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Icons evenly spaced",
-                        "UI_ICONS_EVENLY_SPACED",
-                        R.string.icons_spacing_label
-                ).get()
+                ObjectSwitch(this, "Icons evenly spaced", "UI_ICONS_EVENLY_SPACED", R.string.icons_spacing_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Lock toolbars",
-                        "LOCK_TOOLBARS",
-                        R.string.lock_toolbars_label
-                ).get()
+                ObjectSwitch(this, "Lock toolbars", "LOCK_TOOLBARS", R.string.lock_toolbars_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Main screen radar button (requires restart)",
-                        "UI_MAIN_SCREEN_RADAR_FAB",
-                        R.string.mainscreen_radar_button
-                ).get()
+                ObjectSwitch(this, "Main screen radar button (requires restart)", "UI_MAIN_SCREEN_RADAR_FAB", R.string.mainscreen_radar_button).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Media control notification",
-                        "MEDIA_CONTROL_NOTIF",
-                        R.string.media_control_notif_tv
-                ).get()
+                ObjectSwitch(this, "Media control notification", "MEDIA_CONTROL_NOTIF", R.string.media_control_notif_tv).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Millibars in current conditions",
-                        "UNITS_M",
-                        R.string.units_m_label
-                ).get()
+                ObjectSwitch(this, "Millibars in current conditions", "UNITS_M", R.string.units_m_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Models: use FAB",
-                        "FAB_IN_MODELS",
-                        R.string.fab_in_models_label
-                ).get()
+                ObjectSwitch(this, "Models: use FAB", "FAB_IN_MODELS", R.string.fab_in_models_label).get()
         )
         box.addWidget(
                 ObjectSwitch(
