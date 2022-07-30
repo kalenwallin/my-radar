@@ -278,6 +278,7 @@
     <string name="south_pacific">South Pacific</string>
     <string name="eastern_pacific">Eastern Pacific</string>
     <string name="northern_pacific">Northern Pacific</string>
+    <string name="northern_atlantic">Northern Atlantic</string>
     <string name="wx_logo">wX Logo</string>
     <string name="visible_sat">Visible Sat</string>
     <string name="area_forecast_discussion">Area Forecast Discussion</string>

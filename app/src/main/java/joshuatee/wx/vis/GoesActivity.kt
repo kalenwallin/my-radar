@@ -204,6 +204,7 @@ class GoesActivity : VideoRecordActivity() {
             R.id.action_wus -> getContent("wus")
             R.id.action_eep -> getContent("eep")
             R.id.action_np -> getContent("np")
+            R.id.action_na -> getContent("na")
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()

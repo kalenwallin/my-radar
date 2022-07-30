@@ -172,6 +172,10 @@
                     android:title="@string/puerto_rico"
                     app:showAsAction="never" />
                 <item
+                    android:id="@+id/action_na"
+                    android:title="@string/northern_atlantic"
+                    app:showAsAction="never" />
+                <item
                     android:id="@+id/action_np"
                     android:title="@string/northern_pacific"
                     app:showAsAction="never" />
