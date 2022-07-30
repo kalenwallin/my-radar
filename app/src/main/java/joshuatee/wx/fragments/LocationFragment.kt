@@ -861,9 +861,8 @@ class LocationFragment : Fragment() {
                 boxForecast?.removeChildren()
                 sevenDayCards.clear()
                 val day7Arr = objectSevenDay.forecastList
-                objectSevenDay.icons.forEachIndexed { index, url ->
-                    val bitmap = UtilityForecastIcon.getIcon(MyApplication.appContext, url)
-                    val objectCard7Day = ObjectCard7Day(activityReference, bitmap, Location.isUS, index, day7Arr)
+                objectSevenDay.icons.forEachIndexed { index, iconUrl ->
+                    val objectCard7Day = ObjectCard7Day(activityReference, iconUrl, Location.isUS, index, day7Arr)
                     objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
                     boxForecast?.addWidget(objectCard7Day.get())
                     sevenDayCards.add(objectCard7Day)

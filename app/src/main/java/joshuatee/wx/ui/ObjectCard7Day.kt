@@ -28,8 +28,9 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.fragments.UtilityLocationFragment
 import joshuatee.wx.objects.TextSize
+import joshuatee.wx.util.UtilityForecastIcon
 
-class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, forecasts: List<String>) {
+class ObjectCard7Day(context: Context, iconUrl: String, isUS: Boolean, day: Int, forecasts: List<String>) {
 
     private val card = Card(context)
     private val photo = Photo(context)
@@ -74,7 +75,7 @@ class ObjectCard7Day(context: Context, bitmap: Bitmap, isUS: Boolean, day: Int, 
             setBottomLine(items[1])
         }
         if (!UIPreferences.locfragDontShowIcons) {
-            photo.setImage(bitmap)
+            photo.setImage(UtilityForecastIcon.getIcon(context, iconUrl))
         }
     }
 

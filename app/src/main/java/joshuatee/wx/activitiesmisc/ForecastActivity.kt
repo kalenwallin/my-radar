@@ -124,10 +124,9 @@ class ForecastActivity : BaseActivity() {
 
     private fun update7Day() {
         boxForecast.removeChildrenAndLayout()
-        objectSevenDay.icons.forEachIndexed { index, url ->
+        objectSevenDay.icons.forEachIndexed { index, iconUrl ->
         //bitmaps.forEachIndexed { index, bitmap ->
-            val bitmap = UtilityForecastIcon.getIcon(this, url)
-            val objectCard7Day = ObjectCard7Day(this, bitmap, true, index, objectSevenDay.forecastList)
+            val objectCard7Day = ObjectCard7Day(this, iconUrl, true, index, objectSevenDay.forecastList)
             objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(objectCard7Day.get())
         }
