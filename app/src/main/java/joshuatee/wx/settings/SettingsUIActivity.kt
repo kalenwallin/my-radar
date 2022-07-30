@@ -132,108 +132,43 @@ class SettingsUIActivity : BaseActivity() {
                 ObjectSwitch(this, "Models: use FAB", "FAB_IN_MODELS", R.string.fab_in_models_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Navigation drawer on main screen",
-                        "NAV_DRAWER_MAIN_SCREEN",
-                        R.string.nav_drawer_main_screen_label
-                ).get()
+                ObjectSwitch(this, "Navigation drawer on main screen", "NAV_DRAWER_MAIN_SCREEN", R.string.nav_drawer_main_screen_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Navigation drawer on main screen is on right side",
-                        "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
-                        R.string.nav_drawer_main_screen_on_right_label
-                ).get()
+                ObjectSwitch(this, "Navigation drawer on main screen is on right side", "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", R.string.nav_drawer_main_screen_on_right_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "NWS Text: remove line breaks",
-                        "NWS_TEXT_REMOVELINEBREAKS",
-                        R.string.nws_text_removelinebreak_label
-                ).get()
+                ObjectSwitch(this, "NWS Text: remove line breaks", "NWS_TEXT_REMOVELINEBREAKS", R.string.nws_text_removelinebreak_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Prevent accidental exit",
-                        "PREF_PREVENT_ACCIDENTAL_EXIT",
-                        R.string.prevent_accidental_exit_label
-                ).get()
+                ObjectSwitch(this, "Prevent accidental exit", "PREF_PREVENT_ACCIDENTAL_EXIT", R.string.prevent_accidental_exit_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Simple mode (restarts app)",
-                        "SIMPLE_MODE",
-                        R.string.simple_mode_label
-                ).get()
+                ObjectSwitch(this, "Simple mode (restarts app)", "SIMPLE_MODE", R.string.simple_mode_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Radar: immersive mode",
-                        "RADAR_IMMERSIVE_MODE",
-                        R.string.radar_immersive_mode_label
-                ).get()
+                ObjectSwitch(this, "Radar: immersive mode", "RADAR_IMMERSIVE_MODE", R.string.radar_immersive_mode_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Radar: transparent status bar",
-                        "RADAR_STATUSBAR_TRANSPARENT",
-                        R.string.radar_statusbar_transparent_label
-                ).get()
+                ObjectSwitch(this, "Radar: transparent status bar", "RADAR_STATUSBAR_TRANSPARENT", R.string.radar_statusbar_transparent_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Radar: transparent toolbars",
-                        "RADAR_TOOLBAR_TRANSPARENT",
-                        R.string.radar_toolbar_transparent_label
-                ).get()
+                ObjectSwitch(this, "Radar: transparent toolbars", "RADAR_TOOLBAR_TRANSPARENT", R.string.radar_toolbar_transparent_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Record screen for sharing",
-                        "RECORD_SCREEN_SHARE",
-                        R.string.record_screen_share_label
-                ).get()
+                ObjectSwitch(this, "Record screen for sharing", "RECORD_SCREEN_SHARE", R.string.record_screen_share_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Translate abbreviations",
-                        "TRANSLATE_TEXT",
-                        R.string.translate_text_label
-                ).get()
+                ObjectSwitch(this, "Translate abbreviations", "TRANSLATE_TEXT", R.string.translate_text_label).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Use AWC Radar Mosaic",
-                        "USE_AWC_MOSAIC",
-                        R.string.use_awc_mosaic,
-                ).get()
+                ObjectSwitch(this, "Use AWC Radar Mosaic", "USE_AWC_MOSAIC", R.string.use_awc_mosaic).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Use new NWS API for 7 day",
-                        "USE_NWS_API_SEVEN_DAY",
-                        R.string.use_nws_api
-                ).get()
+                ObjectSwitch(this, "Use new NWS API for 7 day", "USE_NWS_API_SEVEN_DAY", R.string.use_nws_api).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Use new NWS API for Hourly",
-                        "USE_NWS_API_HOURLY",
-                        R.string.use_nws_api_hourly
-                ).get()
+                ObjectSwitch(this, "Use new NWS API for Hourly", "USE_NWS_API_HOURLY", R.string.use_nws_api_hourly).get()
         )
 //        box.addWidget(
 //                ObjectSwitch(
@@ -244,20 +179,10 @@ class SettingsUIActivity : BaseActivity() {
 //                ).card
 //        )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "WFO: remember location",
-                        "WFO_REMEMBER_LOCATION",
-                        R.string.wfo_remember
-                ).get()
+                ObjectSwitch(this, "WFO: remember location", "WFO_REMEMBER_LOCATION", R.string.wfo_remember).get()
         )
         box.addWidget(
-                ObjectSwitch(
-                        this,
-                        "Widgets: prevent opening app on tap",
-                        "UI_WIDGET_PREVENT_TAP",
-                        R.string.widget_prevent_tap
-                ).get()
+                ObjectSwitch(this, "Widgets: prevent opening app on tap", "UI_WIDGET_PREVENT_TAP", R.string.widget_prevent_tap).get()
         )
         //
         // sliders
