@@ -29,7 +29,7 @@ import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Image
@@ -82,7 +82,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
 
     private fun getContent() {
         FutureVoid(this, { html = UtilityDownload.getTextProduct(this, textProduct) }, ::showText)
-        FutureBytes2(this, { imageUrl.getImage()}, ::showImage)
+        FutureBytes(this, imageUrl, ::showImage)
     }
 
     private fun showText() {

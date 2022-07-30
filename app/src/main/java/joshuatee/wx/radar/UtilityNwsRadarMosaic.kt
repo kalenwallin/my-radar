@@ -41,11 +41,11 @@ object UtilityNwsRadarMosaic {
         return sites[0].name
     }
 
-    fun get(sector: String): Bitmap {
+    fun get(sector: String): String {
         if (sector == "CONUS") {
-            return "https://radar.weather.gov/ridge/lite/CONUS-LARGE_0.gif".getImage()
+            return "https://radar.weather.gov/ridge/lite/CONUS-LARGE_0.gif"
         }
-        return (baseUrl + sector + "_0.gif").getImage()
+        return baseUrl + sector + "_0.gif"
     }
 
     fun getAnimation(sector: String): List<String> {

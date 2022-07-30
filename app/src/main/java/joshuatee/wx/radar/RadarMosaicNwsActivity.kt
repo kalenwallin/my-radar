@@ -27,7 +27,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
-import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.Location
@@ -89,7 +89,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     private fun getContent() {
         objectAnimate.stop(this)
         title = objectNavDrawer.url
-        FutureBytes2(this, { UtilityNwsRadarMosaic.get(objectNavDrawer.url) }, ::showImage)
+        FutureBytes(this, UtilityNwsRadarMosaic.get(objectNavDrawer.url), ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {

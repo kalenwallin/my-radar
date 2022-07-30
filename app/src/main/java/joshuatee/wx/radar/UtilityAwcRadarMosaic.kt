@@ -105,7 +105,7 @@ object UtilityAwcRadarMosaic {
     // https://www.aviationweather.gov/data/obs/radar/rad_tops-18_alb.gif
     // https://www.aviationweather.gov/data/obs/radar/rad_cref_bwi.gif
 
-    fun get(sector: String, product: String): Bitmap {
+    fun get(sector: String, product: String): String {
         var baseAddOn = "radar/"
         var imageType = ".gif"
         if (product.contains("sat_")) {
@@ -113,7 +113,7 @@ object UtilityAwcRadarMosaic {
             imageType = ".jpg"
         }
         val url = baseUrl + baseAddOn + product + "_" + sector + imageType
-        return url.getImage()
+        return url
     }
 
     fun getAnimation(sector: String, product: String): List<String> {

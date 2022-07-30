@@ -51,12 +51,12 @@ object UtilityDownload {
                 var sector = "us"
                 sector = Utility.readPref(context, prefTokenSector, sector)
                 product = Utility.readPref(context, prefTokenProduct, product)
-                UtilityAwcRadarMosaic.get(sector, product)
+                UtilityAwcRadarMosaic.get(sector, product).getImage()
             } else {
                 val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
                 var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
                 sector = Utility.readPref(context, prefTokenSector, sector)
-                UtilityNwsRadarMosaic.get(sector)
+                UtilityNwsRadarMosaic.get(sector).getImage()
             }
         } catch (e: Exception) {
             UtilityLog.handleException(e)
