@@ -26,9 +26,8 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
-import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.UtilityIO
@@ -93,7 +92,7 @@ class ImageShowActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureBytes2(this, { url.getImage() }, ::showImage)
+        FutureBytes(this, url, ::showImage)
     }
 
     private fun showImage(bitmap2: Bitmap) {

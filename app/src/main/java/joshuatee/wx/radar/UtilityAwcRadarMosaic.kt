@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.graphics.Bitmap
 import joshuatee.wx.Extensions.*
 
 object UtilityAwcRadarMosaic {
@@ -112,8 +111,7 @@ object UtilityAwcRadarMosaic {
             baseAddOn = "sat/us/"
             imageType = ".jpg"
         }
-        val url = baseUrl + baseAddOn + product + "_" + sector + imageType
-        return url
+        return baseUrl + baseAddOn + product + "_" + sector + imageType
     }
 
     fun getAnimation(sector: String, product: String): List<String> {

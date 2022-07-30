@@ -25,14 +25,11 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.settings.Location
-import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.common.GlobalArrays
-import joshuatee.wx.objects.FutureBytes2
-import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
@@ -82,7 +79,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
         title = "SWO D$day"
         invalidateOptionsMenu()
         imgUrl = UtilitySpcSwo.getSwoStateUrl(state, day)
-        FutureBytes2(this, { imgUrl.getImage() }, ::showImage)
+        FutureBytes(this, imgUrl, ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {

@@ -25,11 +25,10 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
-import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Image
@@ -81,7 +80,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureBytes2(this, { imageUrl.getImage() }, ::showImage)
+        FutureBytes(this, imageUrl, ::showImage)
         FutureVoid(this, { html = UtilityDownload.getTextProduct(this, textProduct) }, ::showText)
     }
 
