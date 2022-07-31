@@ -74,7 +74,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var firstRun = true
     private var filter = "All"
     private var text = ""
-//    private var bitmap = UtilityImg.getBlankBitmap()
     private val textForShare = StringBuilder(5000)
     private var stormReports = mutableListOf<StormReport>()
     private lateinit var objectNavDrawer: ObjectNavDrawer
@@ -133,10 +132,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         FutureBytes2(this, ::downloadImage, ::updateImage)
     }
 
-//    private fun addListener() {
-//        image.connect { objectDatePicker = ObjectDatePicker(this, year, month, day, ::updateDisplay) }
-//    }
-
     private fun downloadImage(): Bitmap {
         if (firstRun) {
             return imgUrl.getImage()
@@ -147,7 +142,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun updateImage(bitmap: Bitmap) {
         image.set2(bitmap)
         image.connect { objectDatePicker = ObjectDatePicker(this, year, month, day, ::updateDisplay) }
-//        addListener()
     }
 
     private fun download() {
@@ -161,7 +155,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val linesOfData = text.split("<br>").dropLastWhile { it.isEmpty() }
         mapState.clear()
         boxText.removeChildrenAndLayout()
-//        addListener()
         image.resetZoom()
         val cardText = CardText(this, boxText)
         cardText.visibility = View.GONE
