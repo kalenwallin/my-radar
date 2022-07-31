@@ -20,7 +20,6 @@
 // [REF] WXGLRender should show elements based on pref not buffer size (ca/mx statelines ex.)
 // [REF] unecessary try in locfrag
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
-// [FIX] settings color pal editor shows "null"
 // [FIX] SpcMcdWatchShowSummaryActivity - radar icon does not work
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [FIX] USAlerts state count is not accurate

@@ -38,7 +38,7 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         box = VBox.fromResource(this)
-        WXGLNexrad.colorPaletteProducts.forEach { product ->
+        WXGLNexrad.colorPaletteProducts.filter { it != 165 }.forEach { product ->
             val card = CardText(
                     this,
                     box.get(),
