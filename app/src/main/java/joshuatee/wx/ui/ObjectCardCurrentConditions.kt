@@ -22,7 +22,6 @@
 package joshuatee.wx.ui
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.view.Gravity
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.settings.UIPreferences

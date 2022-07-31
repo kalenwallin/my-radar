@@ -61,19 +61,19 @@ object UtilityImgAnim {
 //        return animationDrawable
 //    }
 
-    fun getAnimationDrawableFromBitmapList(context: Context, bitmaps: List<Bitmap>, delayOriginal: Int): AnimationDrawable {
-        var delay = delayOriginal
-        val animationDrawable = AnimationDrawable()
-        bitmaps.forEachIndexed { index, bitmap ->
-            if (bitmap.width > 10) {
-                if (index == bitmaps.lastIndex) {
-                    delay *= 3
-                }
-                animationDrawable.addFrame(BitmapDrawable(context.resources, bitmap), delay)
-            }
-        }
-        return animationDrawable
-    }
+//    fun getAnimationDrawableFromBitmapList(context: Context, bitmaps: List<Bitmap>, delayOriginal: Int): AnimationDrawable {
+//        var delay = delayOriginal
+//        val animationDrawable = AnimationDrawable()
+//        bitmaps.forEachIndexed { index, bitmap ->
+//            if (bitmap.width > 10) {
+//                if (index == bitmaps.lastIndex) {
+//                    delay *= 3
+//                }
+//                animationDrawable.addFrame(BitmapDrawable(context.resources, bitmap), delay)
+//            }
+//        }
+//        return animationDrawable
+//    }
 
     fun getAnimationDrawableFromBitmapList(context: Context, bitmaps: List<Bitmap>): AnimationDrawable {
         val animationDrawable = AnimationDrawable()
