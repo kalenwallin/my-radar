@@ -59,7 +59,6 @@ object UtilityModels {
                     if (om.numPanes > 1) {
                         UtilityImg.resizeViewAndSetImage(context, om.displayData.bitmaps[it], om.displayData.image[it].get())
                     } else {
-//                        om.displayData.img[it].setImageBitmap(om.displayData.bitmap[it])
                         om.displayData.image[it].set(om.displayData.bitmaps[it])
                     }
                 }
@@ -133,9 +132,6 @@ object UtilityModels {
                     om.displayData.bitmaps[0]
             )
     }
-
-    // FIXME don't need this - to simple
-    fun parameterInList(list: List<String>, parameter: String) = list.contains(parameter)
 
     fun convertTimeRunToTimeString(runStr: String, timeStringOriginal: String, showDate: Boolean): String {
         var timeStr = timeStringOriginal

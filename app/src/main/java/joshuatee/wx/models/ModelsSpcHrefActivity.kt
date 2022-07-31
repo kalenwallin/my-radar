@@ -213,7 +213,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             om.displayData.param[it] = Utility.readPref(this, om.prefParam + it.toString(), om.displayData.param[it])
             om.displayData.paramLabel[it] = "500 mb Height/Wind"
             om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), om.displayData.paramLabel[it])
-            if (!UtilityModels.parameterInList(UtilityModelSpcHrefInterface.params, om.displayData.param[it])) {
+            if (!UtilityModelSpcHrefInterface.params.contains(om.displayData.param[it])) {
                 om.displayData.param[it] = "500w_mean,500h_mean"
                 om.displayData.paramLabel[it] = "500 mb Height/Wind"
             }

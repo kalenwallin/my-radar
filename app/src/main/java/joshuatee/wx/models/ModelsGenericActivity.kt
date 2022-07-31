@@ -274,12 +274,12 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             om.displayData.paramLabel[it] = om.params[0]
             om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), om.displayData.paramLabel[0])
         }
-        if (!UtilityModels.parameterInList(om.params, om.displayData.param[0])) {
+        if (!om.params.contains(om.displayData.param[0])) {
             om.displayData.param[0] = om.params[0]
             om.displayData.paramLabel[0] = om.labels[0]
         }
         if (om.numPanes > 1)
-            if (!UtilityModels.parameterInList(om.params, om.displayData.param[1])) {
+            if (!om.params.contains(om.displayData.param[1])) {
                 om.displayData.param[1] = om.params[0]
                 om.displayData.paramLabel[1] = om.labels[0]
             }
