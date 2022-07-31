@@ -29,18 +29,18 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
-import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.audio.UtilityVoiceCommand
 import joshuatee.wx.canada.*
 import joshuatee.wx.objects.Route
-import joshuatee.wx.settings.Location
-import joshuatee.wx.settings.SettingsMainActivity
+import joshuatee.wx.settings.*
 import joshuatee.wx.settings.UtilityHomeScreen
 
 open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListener {
@@ -51,7 +51,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
     // settings, and about
     //
 
-    private val requestOk = 1
+//    private val requestOk = 1
     protected lateinit var view: View
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -89,7 +89,8 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
                 val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, "en-US")
                 try {
-                    startActivityForResult(intent, requestOk)
+//                    startActivityForResult(intent, requestOk)
+                    startForResult.launch(intent)
                 } catch (e: Exception) {
                     Toast.makeText(this, "Error initializing speech to text engine.", Toast.LENGTH_LONG).show()
                 }
@@ -99,9 +100,20 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
         return true
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == requestOk && resultCode == Activity.RESULT_OK) {
+//    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+//        super.onActivityResult(requestCode, resultCode, data)
+//        if (requestCode == requestOk && resultCode == Activity.RESULT_OK) {
+//            val thingsYouSaid = data!!.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+//            ObjectPopupMessage(view, thingsYouSaid!![0])
+//            val string = thingsYouSaid[0]
+//            UtilityVoiceCommand.processCommand(this, view, string, Location.rid, Location.wfo, Location.state)
+//        }
+//    }
+
+    private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val data = result.data
             val thingsYouSaid = data!!.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
             ObjectPopupMessage(view, thingsYouSaid!![0])
             val string = thingsYouSaid[0]
