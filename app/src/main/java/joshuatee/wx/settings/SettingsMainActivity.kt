@@ -46,32 +46,17 @@ class SettingsMainActivity : BaseActivity() {
         val padding = UIPreferences.paddingSettings
         val cardAbout = CardText(this, box, "About wX", textSize, padding)
         val cardCtoF = CardText(this, box, "Celsius to fahrenheit table", textSize, padding)
-        val cardColors = CardText(this, box, "Colors", textSize, SettingsColorsActivity::class.java, padding)
-        val cardHS = CardText(this, box, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
-        val cardLocations = CardText(this, box, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
-        val cardNotif = CardText(this, box, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
-        val cardPL = CardText(this, box, "PlayList", textSize, SettingsPlaylistActivity::class.java, padding)
-        val cardRadar = CardText(this, box, "Radar", textSize, SettingsRadarActivity::class.java, padding)
-        val cardUI = CardText(this, box, "User Interface", textSize, SettingsUIActivity::class.java, padding)
-        val cardWidgets = CardText(this, box, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
+        CardText(this, box, "Colors", textSize, SettingsColorsActivity::class.java, padding)
+        CardText(this, box, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
+        CardText(this, box, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
+        CardText(this, box, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
+        CardText(this, box, "PlayList", textSize, SettingsPlaylistActivity::class.java, padding)
+        CardText(this, box, "Radar", textSize, SettingsRadarActivity::class.java, padding)
+        CardText(this, box, "User Interface", textSize, SettingsUIActivity::class.java, padding)
+        CardText(this, box, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
 
         cardCtoF.connect { Route.text(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table")) }
         cardAbout.connect { Route(this, SettingsAboutActivity::class.java) }
-
-//        listOf(
-//                cardAbout.get(),
-//                cardCtoF.get(),
-//                cardColors.get(),
-//                cardHS.get(),
-//                cardLocations.get(),
-//                cardNotif.get(),
-//                cardPL.get(),
-//                cardRadar.get(),
-//                cardUI.get(),
-//                cardWidgets.get(),
-//        ).forEach {
-//            box.addWidget(it)
-//        }
     }
 
     override fun onStop() {

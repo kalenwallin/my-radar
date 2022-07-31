@@ -49,7 +49,6 @@ class SettingsUIActivity : BaseActivity() {
             "allWhite",
             "orange"
     )
-//    private val textSizeArr = mutableListOf<String>()
     private var tilesPerRowStart = 0
     private var navDrawerMainScreen = false
     private var navDrawerMainScreenOnRight = true
