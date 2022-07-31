@@ -81,6 +81,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
+        val locNumArr = intent.getStringArrayExtra(LOC_NUM)
+        locNum = locNumArr!![0]
+        val locNumInt = locNum.toIntOrNull() ?: 0
+        title = "Location $locNum"
+
         locLabelEt = findViewById(R.id.locLabelEt)
         locXEt = findViewById(R.id.locXEt)
         locYEt = findViewById(R.id.locYEt)
@@ -97,10 +102,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         ObjectFab(this, R.id.fab) { fabSaveLocation() }
         val me = toolbarBottom.menu
         Card(this, R.id.cv1)
-        val locNumArr = intent.getStringArrayExtra(LOC_NUM)
-        locNum = locNumArr!![0]
-        val locNumInt = locNum.toIntOrNull() ?: 0
-        title = "Location $locNum"
         locXStr = Utility.readPref(this, "LOC" + locNum + "_X", "")
         locYStr = Utility.readPref(this, "LOC" + locNum + "_Y", "")
         var alertNotificationCurrent = Utility.readPref(this, "ALERT" + locNum + "_NOTIFICATION", "false")
@@ -134,8 +135,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             alertNotificationWpcmpdCurrent = "false"
         }
         updateSubTitle()
-        val deleteButton = me.findItem(R.id.action_delete)
-        deleteButton.isVisible = Location.numLocations > 1
+        me.findItem(R.id.action_delete).isVisible = Location.numLocations > 1
         locLabelEt.setText(locLabelCurrent)
         locXEt.setText(locXStr)
         locYEt.setText(locYStr)
@@ -147,61 +147,45 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             locXEt.setHintTextColor(Color.GRAY)
             locYEt.setHintTextColor(Color.GRAY)
         }
-        alertSw = ObjectSwitch(
-                this,
+        alertSw = ObjectSwitch(this,
                 "Alert",
                 "ALERT" + locNum + "_NOTIFICATION",
-                R.string.alert_switch_text
-        )
+                R.string.alert_switch_text)
         alertSw.isChecked(alertNotificationCurrent == "true")
-        alertCcSw = ObjectSwitch(
-                this,
+        alertCcSw = ObjectSwitch(this,
                 "Conditions",
                 "ALERT_CC" + locNum + "_NOTIFICATION",
-                R.string.alert_cc_switch_text
-        )
+                R.string.alert_cc_switch_text)
         alertCcSw.isChecked(alertCcNotificationCurrent == "true")
-        alert7Day1Sw = ObjectSwitch(
-                this,
+        alert7Day1Sw = ObjectSwitch(this,
                 "7day",
                 "ALERT_7DAY_" + locNum + "_NOTIFICATION",
-                R.string.alert_7day_1_switch_text
-        )
+                R.string.alert_7day_1_switch_text)
         alert7Day1Sw.isChecked(alert7Day1NotificationCurrent == "true")
-        alertSoundSw = ObjectSwitch(
-                this,
+        alertSoundSw = ObjectSwitch(this,
                 "Sound",
                 "ALERT_NOTIFICATION_SOUND$locNum",
-                R.string.alert_sound_switch_text
-        )
+                R.string.alert_sound_switch_text)
         alertSoundSw.isChecked(alertNotificationSoundCurrent == "true")
-        alertRadar1Sw = ObjectSwitch(
-                this,
+        alertRadar1Sw = ObjectSwitch(this,
                 "Radar",
                 "ALERT_NOTIFICATION_RADAR$locNum",
-                R.string.alert_radar1_switch_text
-        )
+                R.string.alert_radar1_switch_text)
         alertRadar1Sw.isChecked(alertNotificationRadarCurrent == "true")
-        alertMcdSw = ObjectSwitch(
-                this,
+        alertMcdSw = ObjectSwitch(this,
                 "SPC MCD",
                 "ALERT_NOTIFICATION_MCD$locNum",
-                R.string.alert_mcd_switch_text
-        )
+                R.string.alert_mcd_switch_text)
         alertMcdSw.isChecked(alertNotificationMcdCurrent == "true")
-        alertSwoSw = ObjectSwitch(
-                this,
+        alertSwoSw = ObjectSwitch(this,
                 "SPC SWO",
                 "ALERT_NOTIFICATION_SWO$locNum",
-                R.string.alert_swo_switch_text
-        )
+                R.string.alert_swo_switch_text)
         alertSwoSw.isChecked(alertNotificationSwoCurrent == "true")
-        alertSpcfwSw = ObjectSwitch(
-                this,
+        alertSpcfwSw = ObjectSwitch(this,
                 "SPC FW",
                 "ALERT_NOTIFICATION_SPCFW$locNum",
-                R.string.alert_spcfw_switch_text
-        )
+                R.string.alert_spcfw_switch_text)
         alertSpcfwSw.isChecked(alertNotificationSpcfwCurrent == "true")
         alertWpcmpdSw = ObjectSwitch(
                 this,
