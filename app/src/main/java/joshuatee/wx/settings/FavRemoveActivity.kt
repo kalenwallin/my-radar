@@ -101,7 +101,6 @@ class FavRemoveActivity : BaseActivity() {
         favorites.clear()
         // TODO FIXME use slice or subList
         favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
-        // TODO FIXME use clear
         labels.clear()
         favorites.forEach {
             when (type) {
@@ -113,7 +112,7 @@ class FavRemoveActivity : BaseActivity() {
         }
     }
 
-    // FIXME this needs to be redone with consolidation of homescreen, settings-location activity as well
+    // FIXME this needs to be redone with consolidation of homescreen, activity as well
     private fun moveUp(position: Int) {
         favoriteString = Utility.readPref(this, prefToken, "")
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
@@ -123,16 +122,12 @@ class FavRemoveActivity : BaseActivity() {
             val tmp = favorites[position - 1]
             val tmp2 = favorites[position]
             favorites[position - 1] = tmp2
-//            objectRecyclerView.setItem(position - 1, objectRecyclerView.getItem(position))
             favorites[position] = tmp
-//            objectRecyclerView.setItem(position, getFullString(tmp))
         } else {
             val tmp = favorites.last()
             val tmp2 = favorites[position]
             favorites[favorites.lastIndex] = tmp2
-//            objectRecyclerView.setItem(favorites.lastIndex, objectRecyclerView.getItem(position))
             favorites[0] = tmp
-//            objectRecyclerView.setItem(0, getFullString(tmp))
         }
         favoriteString = initialValue
         favorites.forEach {
@@ -152,15 +147,11 @@ class FavRemoveActivity : BaseActivity() {
             val tmp = favorites[pos + 1]
             val tmp2 = favorites[pos]
             favorites[pos + 1] = tmp2
-//            objectRecyclerView.setItem(pos + 1, objectRecyclerView.getItem(pos))
             favorites[pos] = tmp
-//            objectRecyclerView.setItem(pos, getFullString(tmp))
         } else {
             val tmp = favorites[0]
             favorites[0] = favorites[pos]
-//            objectRecyclerView.setItem(0, objectRecyclerView.getItem(pos))
             favorites[favorites.lastIndex] = tmp
-//            objectRecyclerView.setItem(favorites.lastIndex, getFullString(tmp))
         }
         favoriteString = initialValue
         favorites.forEach { favoriteString += ":$it" }
