@@ -56,7 +56,6 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     private fun getContent() {
         currentConditions.clear()
         FutureVoid(this, ::download, ::update)
-
     }
 
     private fun download() {
@@ -97,7 +96,9 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
         super.onRestart()
     }
 
-    private fun updateTitle() { title = "Locations" }
+    private fun updateTitle() {
+        title = "Locations"
+    }
 
     private fun itemSelected(position: Int) {
         val bottomSheetFragment = BottomSheetFragment(this, position, Location.getName(position), true)
@@ -114,7 +115,6 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
         if (settingsLocationAdapterList.itemCount > 1) {
             Location.delete(this, (position + 1).toString())
             settingsLocationAdapterList.deleteItem(position)
-//            settingsLocationAdapterList.notifyDataSetChanged()
             settingsLocationAdapterList.notifyItemRemoved(position)
             updateTitle()
             UtilityWXJobService.startService(this)
