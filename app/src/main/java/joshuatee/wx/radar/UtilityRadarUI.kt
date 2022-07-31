@@ -422,14 +422,5 @@ internal object UtilityRadarUI {
         if (text != "") {
             Route.mcd(context, arrayOf(text, "", polygonType.toString()))
         }
-//        FutureText2(
-//                context,
-//                { UtilityWatch.show(wxglSurfaceView.latLon, polygonType) },
-//                { text ->
-//                    if (text != "") {
-//                        Route.mcd(context, arrayOf(text, "", polygonType.toString()))
-//                    }
-//                }
-//        )
     }
 }
