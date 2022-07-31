@@ -50,15 +50,8 @@ class FavAddActivity : BaseActivity() {
         when (type) {
             "SND" -> {
                 prefToken = "SND_FAV"
-                val list = mutableListOf<String>()
-                GlobalArrays.soundingSites.forEach { list.add("$it " + Utility.getSoundingSiteName(it)) }
-                data = list.toList()
+                data = GlobalArrays.soundingSites.map { "$it " + Utility.getSoundingSiteName(it) }
                 verboseTitle = "sounding site"
-            }
-            "RIDCA" -> {
-                prefToken = "RID_CA_FAV"
-                data = GlobalArrays.canadaRadars
-                verboseTitle = "radar site"
             }
             "WFO" -> {
                 prefToken = "WFO_FAV"
@@ -87,7 +80,7 @@ class FavAddActivity : BaseActivity() {
                 verboseTitle = "parameter"
             }
         }
-        title = "Add $verboseTitle"
+        setTitle("Add Favorite", verboseTitle)
         ObjectRecyclerView(this, R.id.card_list, data.toMutableList(), ::itemClicked)
     }
 
