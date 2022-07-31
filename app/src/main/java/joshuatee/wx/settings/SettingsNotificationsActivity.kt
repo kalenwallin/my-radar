@@ -138,6 +138,7 @@ class SettingsNotificationsActivity : BaseActivity() {
 //        }
 //    }
 
+    // https://developer.android.com/training/basics/intents/result#register
     private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         result: ActivityResult ->
         if (result.resultCode == Activity.RESULT_OK) {
