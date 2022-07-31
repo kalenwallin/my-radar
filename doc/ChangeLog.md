@@ -28,7 +28,6 @@
 // [ADD] onrestart for MCD
 // [REF] rationalize multiple MCD activities
 // [REF] ObjectDateTime migration
-// [FIX] pixel 6a, nav drawer on main screen needs more room at top
 // [ADD] deprecate launch to radar (add to gitlab page after API25 or lower is deprecated, static pinned launchers supported in API26 Android 8.0)
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
 // [FIX] change text size via operating system requires the app to be restarted
@@ -40,6 +39,7 @@
 * [REF] misc refactor
 * [FIX] in response to pixel 6a having main screen nav drawer truncating top entry made these two changes:
 * [FIX] in nav_header_main.xml change the main LinearLayout from android:layout_height="@dimen/nav_header_height" to android:layout_height="match_parent"
+* [FIX] in nav_header_main.xml change the main LinearLayout from android:gravity="bottom" to android:gravity="center_vertical"
 * [FIX] in activity_main_drawer.xml and app/src/main/res/layout/activity_main_drawer_right.xml change NavigationView at bottom to android:fitsSystemWindows="false"
 * [ADD] refactor Settings* to match desktop ports
 * [ADD] restructure (MCD/MPD/Watch viewer) SpcMcdWatchShowActivity to download text and image in parallel
