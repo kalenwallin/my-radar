@@ -63,11 +63,10 @@ class SettingsColorPaletteActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar_with_twofab, null, false)
-        cardList = findViewById(R.id.cardList)
         type = intent.getStringArrayExtra(TYPE)!![0]
         typeAsInt = type.toIntOrNull() ?: 94
-        toolbar.subtitle = WXGLNexrad.productCodeStringToName[typeAsInt]
-        title = ObjectColorPalette.radarColorPalette[typeAsInt]
+        cardList = findViewById(R.id.cardList)
+        setTitle(ObjectColorPalette.radarColorPalette[typeAsInt]!!, WXGLNexrad.productCodeStringToName[typeAsInt]!!)
         prefToken = "RADAR_COLOR_PALETTE_$type"
         fab1 = ObjectFab(this, R.id.fab1, R.drawable.ic_reorder_24dp) { addPalFab() }
         fab2 = ObjectFab(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE) { editPalFab() }
