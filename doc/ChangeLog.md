@@ -66,7 +66,7 @@
 
 ## 55643 2022_07_27
 * [ADD] locfrag.getRadar - move to FutureVoid. (ran into issues on initial attempt, not able to replicate failures in google pre-launch but did find emulators with older APIs to replicate)
-        ended up using MyApplication.appContext instead of activityReference in severeal spots
+        ended up using MyApplication.appContext instead of activityReference in several spots
 * [REF] cut-over MCD to ObjectPolygonWatch
 
 ## 55642 2022_07_27
