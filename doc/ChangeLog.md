@@ -29,7 +29,7 @@
 ```
 [[_TOC_]]
 
-## 55646 2022_07_30
+## 55646 2022_07_31
 * [REF] misc refactor
 * [FIX] in response to pixel 6a having main screen nav drawer truncating top entry made these two changes:
 * [FIX] in nav_header_main.xml change the main LinearLayout from android:layout_height="@dimen/nav_header_height" to android:layout_height="match_parent"
