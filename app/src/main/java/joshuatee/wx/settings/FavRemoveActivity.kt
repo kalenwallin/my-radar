@@ -99,7 +99,9 @@ class FavRemoveActivity : BaseActivity() {
     private fun updateList() {
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
         favorites.clear()
-        favorites = (startIndex until tempList.size).map{ tempList[it] }.toMutableList()
+        // TODO FIXME use slice or subList
+        favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
+        // TODO FIXME use clear
         labels = mutableListOf()
         favorites.forEach {
             when (type) {
@@ -133,7 +135,9 @@ class FavRemoveActivity : BaseActivity() {
             objectRecyclerView.setItem(0, getFullString(tmp))
         }
         favoriteString = initialValue
-        favorites.forEach { favoriteString += ":$it" }
+        favorites.forEach {
+            favoriteString += ":$it"
+        }
         Utility.writePref(this, prefToken, "$favoriteString:")
     }
 
