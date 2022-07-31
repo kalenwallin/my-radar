@@ -30,6 +30,8 @@
 ```
 [[_TOC_]]
 
+TEST: save location via GPS
+
 ## 55646 2022_07_31
 * [REF] misc refactor
 * [ADD] SettingsLocationGenericActivity.kt in onRequestPermissionsResult add super call, remove unused VR code
