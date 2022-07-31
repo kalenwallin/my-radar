@@ -54,7 +54,6 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private lateinit var arguments: Array<String>
     private var product = ""
-//    private var html = ""
     private var initialProduct = ""
     private var products = listOf<String>()
     private lateinit var star: MenuItem
