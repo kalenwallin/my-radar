@@ -230,14 +230,8 @@ class GoesActivity : VideoRecordActivity() {
     private fun getAnimate(frameCount: Int) {
         if (!goesFloater) {
             objectAnimate.animateClicked({}) { UtilityGoes.getAnimation(objectNavDrawer.url, sector, frameCount) }
-//            FutureVoid(this,
-//                { animDrawable = UtilityGoes.getAnimation(this, objectNavDrawer.url, sector, frameCount) })
-//                { animDrawable.startAnimation(image) }
         } else {
             objectAnimate.animateClicked({}) { UtilityGoes.getAnimationGoesFloater(objectNavDrawer.url, sector, frameCount) }
-//            FutureVoid(this,
-//                { animDrawable = UtilityGoes.getAnimationGoesFloater(this, objectNavDrawer.url, sector, frameCount) })
-//                { animDrawable.startAnimation(image) }
         }
     }
 }
