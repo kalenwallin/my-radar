@@ -26,7 +26,6 @@ import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.util.UtilityFavorites
-import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.ui.ObjectRecyclerView
 import joshuatee.wx.util.Utility
@@ -85,10 +84,6 @@ class FavRemoveActivity : BaseActivity() {
                 prefToken = "SREF_FAV"
                 verboseTitle = "parameters"
             }
-            "RIDCA" -> {
-                prefToken = "RID_CA_FAV"
-                verboseTitle = "radar sites"
-            }
             "SPCMESO" -> {
                 prefToken = "SPCMESO_FAV"
                 verboseTitle = "parameters"
@@ -110,7 +105,6 @@ class FavRemoveActivity : BaseActivity() {
             when (type) {
                 "NWSTEXT" -> labels.add(getFullString(it))
                 "SREF" -> labels.add(it)
-                "RIDCA" -> labels.add(findCanadaRadarSiteLabel(it))
                 "SPCMESO" -> labels.add(findSpcMesoLabel(it))
                 else -> labels.add(getFullString(it))
             }
@@ -174,7 +168,6 @@ class FavRemoveActivity : BaseActivity() {
             "RID" -> shortCode + ": " + Utility.getRadarSiteName(shortCode)
             "NWSTEXT" -> shortCode + ": " + UtilityWpcText.getLabel(shortCode)
             "SREF" -> shortCode
-            "RIDCA" -> findCanadaRadarSiteLabel(shortCode)
             "SPCMESO" -> findSpcMesoLabel(shortCode)
             else -> ""
         }
@@ -188,14 +181,8 @@ class FavRemoveActivity : BaseActivity() {
             "NWSTEXT" -> UIPreferences.nwsTextFav = favorite
             "SREF" -> UIPreferences.srefFav = favorite
             "SPCMESO" -> UIPreferences.spcMesoFav = favorite
-            "RIDCA" -> UIPreferences.caRidFav = favorite
         }
     }
-
-    private fun findCanadaRadarSiteLabel(rid: String) =
-            (GlobalArrays.canadaRadars.indices).firstOrNull {
-                        GlobalArrays.canadaRadars[it].contains(rid)
-                    }?.let { GlobalArrays.canadaRadars[it].replace(":", "") } ?: rid
 
     private fun findSpcMesoLabel(rid: String): String {
         val index = UtilitySpcMeso.params.indexOf(rid)

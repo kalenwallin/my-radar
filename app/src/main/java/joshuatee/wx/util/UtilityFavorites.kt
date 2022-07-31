@@ -58,7 +58,6 @@ object UtilityFavorites {
             "SREF_FAV" -> UIPreferences.srefFav = value
             "NWS_TEXT_FAV" -> UIPreferences.nwsTextFav = value
             "SPCMESO_FAV" -> UIPreferences.spcMesoFav = value
-            "RID_CA_FAV" -> UIPreferences.caRidFav = value
         }
     }
 
@@ -106,7 +105,6 @@ object UtilityFavorites {
             "SREF_FAV" -> UIPreferences.srefFav = favoriteString
             "NWS_TEXT_FAV" -> UIPreferences.nwsTextFav = favoriteString
             "SPCMESO_FAV" -> UIPreferences.spcMesoFav = favoriteString
-            "RID_CA_FAV" -> UIPreferences.caRidFav = favoriteString
         }
     }
 }

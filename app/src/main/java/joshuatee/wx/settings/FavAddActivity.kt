@@ -131,7 +131,6 @@ class FavAddActivity : BaseActivity() {
             "NWSTEXT" -> UIPreferences.nwsTextFav = favorite
             "SREF" -> UIPreferences.srefFav = favorite
             "SPCMESO" -> UIPreferences.spcMesoFav = favorite
-            "RIDCA" -> UIPreferences.caRidFav = favorite
         }
     }
 }
