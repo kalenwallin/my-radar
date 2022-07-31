@@ -25,6 +25,7 @@
 // [REF] ObjectDateTime migration
 // [ADD] deprecate launch to radar (add to gitlab page after API25 or lower is deprecated, static pinned launchers supported in API26 Android 8.0)
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
+// [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 ```
 [[_TOC_]]
