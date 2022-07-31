@@ -40,7 +40,7 @@ class FavRemoveActivity : BaseActivity() {
     // arg1: type such as SND WFO RID
     //
 
-    // FIXME this needs a refactor
+    // FIXME this needs a refactor - mostly moveUp, moveDown
 
     companion object { const val TYPE = "" }
 
@@ -186,7 +186,11 @@ class FavRemoveActivity : BaseActivity() {
 
     private fun findSpcMesoLabel(rid: String): String {
         val index = UtilitySpcMeso.params.indexOf(rid)
-        return if (index == -1) UtilitySpcMeso.labels[0] else UtilitySpcMeso.labels[index]
+        return if (index == -1) {
+            UtilitySpcMeso.labels[0]
+        } else {
+            UtilitySpcMeso.labels[index]
+        }
     }
 
     private fun itemClicked(position: Int) {
