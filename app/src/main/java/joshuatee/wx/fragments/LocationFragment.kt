@@ -570,10 +570,7 @@ class LocationFragment : Fragment() {
 
     private fun getTextProduct(productString: String) {
         val productIndex = To.int(productString)
-        FutureText2(MyApplication.appContext,
-            { UtilityDownload.getTextProduct(MyApplication.appContext, homeScreenTextCards[productIndex].product) },
-            homeScreenTextCards[productIndex]::setup
-        )
+        FutureText(MyApplication.appContext, homeScreenTextCards[productIndex].product, homeScreenTextCards[productIndex]::setup)
     }
 
     private fun getImageProduct(productString: String) {
