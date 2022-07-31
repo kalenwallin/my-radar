@@ -43,6 +43,7 @@
 * [REF] ObjectCardCurrentConditions.kt, remove "bitmap: Bitmap" as first arg to "update"
 * [REF] ObjectCard7Day taking url instead of bitmap as 2nd arg
 * [REF] rename ObjectCard7Day to SevenDayCard
+* [REF] fix deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt) 
 * [ADD] new GOES sector: South Pacific
 * [ADD] new GOES sector: Northern Atlantic
 * [ADD] GOES activity - in Pac/Atl submenu - alphabetize entries

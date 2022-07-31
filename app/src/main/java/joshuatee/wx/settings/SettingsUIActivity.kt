@@ -85,48 +85,40 @@ class SettingsUIActivity : BaseActivity() {
                 ).get()
         )
         val configs = listOf(
-            ObjectSwitch(this, "Check for SPC MCD/Watches", "CHECKSPC", R.string.checkspc_switch_label),
-            ObjectSwitch(this, "Check for WPC MPDs", "CHECKWPC", R.string.checkwpc_switch_label),
-            ObjectSwitch(this, "Check for TOR,TST,FFW", "CHECKTOR", R.string.checktor_switch_label),
-            ObjectSwitch(this, "Dual-pane radar from main screen", "DUALPANE_RADAR_ICON", R.string.dualpane_radar_icon_tv),
-            ObjectSwitch(this, "Fahrenheit in current conditions/7day", "UNITS_F", R.string.units_f_label),
-            ObjectSwitch(this, "Fullscreen mode", "FULLSCREEN_MODE", R.string.fullscreen_mode_label),
-            ObjectSwitch(this, "GOES GLM for lightning (requires restart)", "LIGHTNING_USE_GOES", R.string.use_goes_for_lightning),
-            ObjectSwitch(this, "Hide top toolbar (restarts app)", "HIDE_TOP_TOOLBAR", R.string.hide_top_toolbar_label),
-            ObjectSwitch(this, "Icons evenly spaced", "UI_ICONS_EVENLY_SPACED", R.string.icons_spacing_label),
-            ObjectSwitch(this, "Lock toolbars", "LOCK_TOOLBARS", R.string.lock_toolbars_label),
-            ObjectSwitch(this, "Main screen radar button (requires restart)", "UI_MAIN_SCREEN_RADAR_FAB", R.string.mainscreen_radar_button),
-            ObjectSwitch(this, "Media control notification", "MEDIA_CONTROL_NOTIF", R.string.media_control_notif_tv),
-            ObjectSwitch(this, "Millibars in current conditions", "UNITS_M", R.string.units_m_label),
-            ObjectSwitch(this, "Models: use FAB", "FAB_IN_MODELS", R.string.fab_in_models_label),
-            ObjectSwitch(this, "Navigation drawer on main screen", "NAV_DRAWER_MAIN_SCREEN", R.string.nav_drawer_main_screen_label),
-            ObjectSwitch(this, "Navigation drawer on main screen is on right side", "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", R.string.nav_drawer_main_screen_on_right_label),
-            ObjectSwitch(this, "NWS Text: remove line breaks", "NWS_TEXT_REMOVELINEBREAKS", R.string.nws_text_removelinebreak_label),
-            ObjectSwitch(this, "Prevent accidental exit", "PREF_PREVENT_ACCIDENTAL_EXIT", R.string.prevent_accidental_exit_label),
-            ObjectSwitch(this, "Simple mode (restarts app)", "SIMPLE_MODE", R.string.simple_mode_label),
-            ObjectSwitch(this, "Radar: immersive mode", "RADAR_IMMERSIVE_MODE", R.string.radar_immersive_mode_label),
-            ObjectSwitch(this, "Radar: transparent status bar", "RADAR_STATUSBAR_TRANSPARENT", R.string.radar_statusbar_transparent_label),
-            ObjectSwitch(this, "Radar: transparent toolbars", "RADAR_TOOLBAR_TRANSPARENT", R.string.radar_toolbar_transparent_label),
-            ObjectSwitch(this, "Record screen for sharing", "RECORD_SCREEN_SHARE", R.string.record_screen_share_label),
-            ObjectSwitch(this, "Translate abbreviations", "TRANSLATE_TEXT", R.string.translate_text_label),
-            ObjectSwitch(this, "Use AWC Radar Mosaic", "USE_AWC_MOSAIC", R.string.use_awc_mosaic),
-            ObjectSwitch(this, "Use new NWS API for 7 day", "USE_NWS_API_SEVEN_DAY", R.string.use_nws_api),
-            ObjectSwitch(this, "Use new NWS API for Hourly", "USE_NWS_API_HOURLY", R.string.use_nws_api_hourly),
-            ObjectSwitch(this, "WFO: remember location", "WFO_REMEMBER_LOCATION", R.string.wfo_remember),
-            ObjectSwitch(this, "Widgets: prevent opening app on tap", "UI_WIDGET_PREVENT_TAP", R.string.widget_prevent_tap),
+                ObjectSwitch(this, "Check for SPC MCD/Watches", "CHECKSPC", R.string.checkspc_switch_label),
+                ObjectSwitch(this, "Check for WPC MPDs", "CHECKWPC", R.string.checkwpc_switch_label),
+                ObjectSwitch(this, "Check for TOR,TST,FFW", "CHECKTOR", R.string.checktor_switch_label),
+                ObjectSwitch(this, "Dual-pane radar from main screen", "DUALPANE_RADAR_ICON", R.string.dualpane_radar_icon_tv),
+                ObjectSwitch(this, "Fahrenheit in current conditions/7day", "UNITS_F", R.string.units_f_label),
+                ObjectSwitch(this, "Fullscreen mode", "FULLSCREEN_MODE", R.string.fullscreen_mode_label),
+                ObjectSwitch(this, "GOES GLM for lightning (requires restart)", "LIGHTNING_USE_GOES", R.string.use_goes_for_lightning),
+                ObjectSwitch(this, "Hide top toolbar (restarts app)", "HIDE_TOP_TOOLBAR", R.string.hide_top_toolbar_label),
+                ObjectSwitch(this, "Icons evenly spaced", "UI_ICONS_EVENLY_SPACED", R.string.icons_spacing_label),
+                ObjectSwitch(this, "Lock toolbars", "LOCK_TOOLBARS", R.string.lock_toolbars_label),
+                ObjectSwitch(this, "Main screen radar button (requires restart)", "UI_MAIN_SCREEN_RADAR_FAB", R.string.mainscreen_radar_button),
+                ObjectSwitch(this, "Media control notification", "MEDIA_CONTROL_NOTIF", R.string.media_control_notif_tv),
+                ObjectSwitch(this, "Millibars in current conditions", "UNITS_M", R.string.units_m_label),
+                ObjectSwitch(this, "Models: use FAB", "FAB_IN_MODELS", R.string.fab_in_models_label),
+                ObjectSwitch(this, "Navigation drawer on main screen", "NAV_DRAWER_MAIN_SCREEN", R.string.nav_drawer_main_screen_label),
+                ObjectSwitch(this, "Navigation drawer on main screen is on right side", "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", R.string.nav_drawer_main_screen_on_right_label),
+                ObjectSwitch(this, "NWS Text: remove line breaks", "NWS_TEXT_REMOVELINEBREAKS", R.string.nws_text_removelinebreak_label),
+                ObjectSwitch(this, "Prevent accidental exit", "PREF_PREVENT_ACCIDENTAL_EXIT", R.string.prevent_accidental_exit_label),
+                ObjectSwitch(this, "Radar: immersive mode", "RADAR_IMMERSIVE_MODE", R.string.radar_immersive_mode_label),
+                ObjectSwitch(this, "Radar: transparent status bar", "RADAR_STATUSBAR_TRANSPARENT", R.string.radar_statusbar_transparent_label),
+                ObjectSwitch(this, "Radar: transparent toolbars", "RADAR_TOOLBAR_TRANSPARENT", R.string.radar_toolbar_transparent_label),
+                ObjectSwitch(this, "Record screen for sharing", "RECORD_SCREEN_SHARE", R.string.record_screen_share_label),
+                ObjectSwitch(this, "Simple mode (restarts app)", "SIMPLE_MODE", R.string.simple_mode_label),
+                ObjectSwitch(this, "Show VR button on main screen", "VR_BUTTON", R.string.vr_button_label),
+                ObjectSwitch(this, "Translate abbreviations", "TRANSLATE_TEXT", R.string.translate_text_label),
+                ObjectSwitch(this, "Use AWC Radar Mosaic", "USE_AWC_MOSAIC", R.string.use_awc_mosaic),
+                ObjectSwitch(this, "Use new NWS API for 7 day", "USE_NWS_API_SEVEN_DAY", R.string.use_nws_api),
+                ObjectSwitch(this, "Use new NWS API for Hourly", "USE_NWS_API_HOURLY", R.string.use_nws_api_hourly),
+                ObjectSwitch(this, "WFO: remember location", "WFO_REMEMBER_LOCATION", R.string.wfo_remember),
+                ObjectSwitch(this, "Widgets: prevent opening app on tap", "UI_WIDGET_PREVENT_TAP", R.string.widget_prevent_tap),
         )
         configs.forEach {
             box.addWidget(it.get())
         }
-
-//        box.addWidget(
-//                ObjectSwitch(
-//                        this,
-//                        "Show VR button on main screen",
-//                        "VR_BUTTON",
-//                        R.string.vr_button_label
-//                ).card
-//        )
 
         val numberPickers = listOf(
             ObjectNumberPicker(this, "Animation - frames for toolbar icon", "UI_ANIM_ICON_FRAMES", R.string.np_anim_generic_label, 10, 2, 40),
