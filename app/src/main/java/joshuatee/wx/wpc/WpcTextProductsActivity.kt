@@ -35,7 +35,7 @@ import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
@@ -54,7 +54,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private lateinit var arguments: Array<String>
     private var product = ""
-    private var html = ""
+//    private var html = ""
     private var initialProduct = ""
     private var products = listOf<String>()
     private lateinit var star: MenuItem
@@ -108,10 +108,10 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
         ridFavOld = UIPreferences.nwsTextFav
-        FutureVoid(this, { html = UtilityDownload.getTextProduct(this, product) }, ::showText)
+        FutureText(this, product, ::showText)
     }
 
-    private fun showText() {
+    private fun showText(html: String) {
         cardText.setTextAndTranslate(html)
         if (UtilityWpcText.needsFixedWidthFont(product.uppercase(Locale.US))) {
             cardText.typefaceMono()
@@ -126,8 +126,8 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        val textToShare = UtilityShare.prepTextForShare(html)
-        if (audioPlayMenu(item.itemId, html, product, product)) {
+        val textToShare = UtilityShare.prepTextForShare(cardText.text)
+        if (audioPlayMenu(item.itemId, cardText.text, product, product)) {
             return true
         }
         when (item.itemId) {
