@@ -40,7 +40,7 @@ class FavRemoveActivity : BaseActivity() {
     // arg1: type such as SND WFO RID
     //
 
-    // FIXME this is nasty, works but has not been touched in years
+    // FIXME this needs a refactor
 
     companion object { const val TYPE = "" }
 
