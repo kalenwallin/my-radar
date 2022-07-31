@@ -21,7 +21,6 @@
 
 package joshuatee.wx.settings
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
@@ -42,7 +41,6 @@ class FavAddActivity : BaseActivity() {
     private var dataTokens = listOf<String>()
     private var type = ""
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
         type = intent.getStringArrayExtra(TYPE)!![0]
