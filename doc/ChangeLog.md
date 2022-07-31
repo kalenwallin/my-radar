@@ -39,6 +39,7 @@
 ## 55646 2022_07_30
 * [REF] misc refactor
 * [ADD] refactor Settings* to match desktop ports
+* [ADD] restructure (MCD/MPD/Watch viewer) SpcMcdWatchShowActivity to download text and image in parallel
 * [REF] ObjectCardCurrentConditions.kt, remove time arg for updateContent, rename to  update
 * [REF] ObjectCardCurrentConditions.kt, rename "updateContent" to "update"
 * [REF] ObjectCardCurrentConditions.kt, remove "bitmap: Bitmap" as first arg to "update"

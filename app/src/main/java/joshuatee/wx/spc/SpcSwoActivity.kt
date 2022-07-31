@@ -47,7 +47,6 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     companion object { const val NUMBER = "" }
 
-//    private var html = ""
     private val bitmaps = MutableList(5) { UtilityImg.getBlankBitmap() }
     private var urls = listOf<String>()
     private lateinit var arguments: Array<String>

@@ -78,18 +78,34 @@ internal class ObjectWatchProduct(val type: PolygonType, productNumber: String) 
         }
     }
 
-    fun getData(context: Context) {
+//    fun getData(context: Context) {
+//        text = UtilityDownload.getTextProduct(context, prod)
+//        var textWithLatLon = text
+//        if (type == PolygonType.WATCH || type == PolygonType.WATCH_TORNADO) {
+//            textWithLatLon = ObjectPolygonWatch.getLatLonWatch(productNumber)
+//        }
+//        stringOfLatLon = UtilityNotification.storeWatchMcdLatLon(textWithLatLon).replace(":", "")
+//        latLons = stringOfLatLon.split(" ")
+//        bitmap = imgUrl.getImage()
+//        val wfoString = text.parse("ATTN...WFO...(.*?)...<BR><BR>")
+//        wfos = wfoString.split("\\.\\.\\.".toRegex()).dropLastWhile { it.isEmpty() }
+//    }
+
+    fun getText(context: Context) {
         text = UtilityDownload.getTextProduct(context, prod)
         var textWithLatLon = text
         if (type == PolygonType.WATCH || type == PolygonType.WATCH_TORNADO) {
-//            textWithLatLon = UtilityDownloadWatch.getLatLon(productNumber)
             textWithLatLon = ObjectPolygonWatch.getLatLonWatch(productNumber)
         }
         stringOfLatLon = UtilityNotification.storeWatchMcdLatLon(textWithLatLon).replace(":", "")
         latLons = stringOfLatLon.split(" ")
-        bitmap = imgUrl.getImage()
+//        bitmap = imgUrl.getImage()
         val wfoString = text.parse("ATTN...WFO...(.*?)...<BR><BR>")
         wfos = wfoString.split("\\.\\.\\.".toRegex()).dropLastWhile { it.isEmpty() }
+    }
+
+    fun getImage() {
+        bitmap = imgUrl.getImage()
     }
 
     private fun getCenterOfPolygon(latLons: List<LatLon>): LatLon {
