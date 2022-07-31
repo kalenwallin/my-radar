@@ -30,7 +30,7 @@
 ```
 [[_TOC_]]
 
-TEST: save location via GPS
+TEST: save location via GPS, colorpal share as attachment, severe dash share
 
 ## 55646 2022_07_31
 * [REF] misc refactor

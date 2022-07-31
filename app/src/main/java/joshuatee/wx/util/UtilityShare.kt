@@ -58,7 +58,8 @@ object UtilityShare {
                 }
         }
         val formattedDate = UtilityTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
-        val intentBuilder = IntentBuilder.from(activity)
+//        val intentBuilder = IntentBuilder.from(activity)
+        val intentBuilder = IntentBuilder(activity)
         intentBuilder.setSubject("$subject $formattedDate")
         intentBuilder.addEmailTo("")
         intentBuilder.setText(text)
@@ -96,7 +97,8 @@ object UtilityShare {
             UtilityLog.handleException(e)
         }
         val formattedDate = UtilityTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
-        val intentBuilder = IntentBuilder.from(activity)
+//        val intentBuilder = IntentBuilder.from(activity)
+        val intentBuilder = IntentBuilder(activity)
         intentBuilder.setSubject("$subject $formattedDate")
         intentBuilder.addEmailTo("")
         intentBuilder.setText(text)

@@ -202,7 +202,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getContent() {
         displayData.objectAnimates.forEach {
-            it.stop(this)
+            it.stop()
         }
         favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], prefToken)
         invalidateOptionsMenu()
@@ -237,7 +237,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getAnimate(frames: Int) {
         displayData.objectAnimates.forEachIndexed { index, objectAnimate ->
-            objectAnimate.animateClicked(this, {}) { UtilitySpcMesoInputOutput.getAnimation(
+            objectAnimate.animateClicked({}) { UtilitySpcMesoInputOutput.getAnimation(
                     displayData.param[index],
                     sector,
                     frames)}
@@ -392,7 +392,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_animate -> {
                 if (displayData.objectAnimates[0].isRunning()) {
                     displayData.objectAnimates.forEach {
-                        it.stop(this)
+                        it.stop()
                     }
                 } else {
                     getAnimate(To.int(RadarPreferences.uiAnimIconFrames))

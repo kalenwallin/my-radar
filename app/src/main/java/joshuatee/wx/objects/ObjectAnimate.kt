@@ -21,7 +21,6 @@
 
 package joshuatee.wx.objects
 
-import android.app.Activity
 import android.content.Context
 import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.BitmapDrawable
@@ -52,10 +51,9 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
         pauseButton?.isVisible = false
     }
 
-    fun stop(activity: Activity) {
+    fun stop() {
         animateButton?.setIcon(GlobalVariables.ICON_PLAY)
         pauseButton?.isVisible = false
-//        activity.invalidateOptionsMenu()
         animationDrawable.stop()
     }
 
@@ -71,12 +69,10 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
         }
     }
 
-
-    fun setIconToRun(activity: Activity) {
+    fun setIconToRun() {
         animateButton?.setIcon(GlobalVariables.ICON_STOP)
         pauseButton?.isVisible = true
         pauseButton?.setIcon(GlobalVariables.ICON_PAUSE)
-//        activity.invalidateOptionsMenu()
     }
 
     fun download() {
@@ -87,13 +83,13 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
         return animationDrawable.isRunning
     }
 
-    fun animateClicked(activity: Activity, getContent: () -> Unit, getFn: () -> List<String>) {
+    fun animateClicked(getContent: () -> Unit, getFn: () -> List<String>) {
         if (isRunning() || isPaused) {
             isPaused = false
-            stop(activity)
+            stop()
             getContent()
         } else {
-            setIconToRun(activity)
+            setIconToRun()
             FutureVoid(context,
                     {
                         urls = getFn()
