@@ -32,6 +32,7 @@
 
 ## 55646 2022_07_31
 * [REF] misc refactor
+* [ADD] SettingsLocationGenericActivity.kt in onRequestPermissionsResult add super call, remove unused VR code
 * [FIX] in response to pixel 6a having main screen nav drawer truncating top entry made these two changes:
 * [FIX] in nav_header_main.xml change the main LinearLayout from android:layout_height="@dimen/nav_header_height" to android:layout_height="match_parent"
 * [FIX] in nav_header_main.xml change the main LinearLayout from android:gravity="bottom" to android:gravity="center_vertical"

@@ -22,13 +22,10 @@
 package joshuatee.wx.settings
 
 import android.Manifest
-import android.app.Activity
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.speech.RecognizerIntent
 import android.view.*
 import android.widget.*
 import androidx.appcompat.widget.SearchView
@@ -58,7 +55,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private var locXStr = ""
     private var locYStr = ""
-    private val requestOk = 1
     private var updateTitle = true
     private var locLabelCurrent = ""
     private var locNum = ""
@@ -217,7 +213,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         if (caProv != "" || caCity != "" || caId != "") {
             locXEt.setText(resources.getString(R.string.settings_loc_generic_ca_x, caProv))
             locYEt.setText(caId)
-            locLabelEt.setText("$caCity, $caProv")
+            val caLabel = "$caCity, $caProv"
+            locLabelEt.setText(caLabel)
             notificationsCanada(true)
             fabSaveLocation()
         }
@@ -406,15 +403,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             R.id.action_qc -> openCanadaMap("qc")
             R.id.action_sk -> openCanadaMap("sk")
             R.id.action_yt -> openCanadaMap("yt")
-            R.id.action_vr -> {
-                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, "en-US")
-                try {
-                    startActivityForResult(intent, requestOk)
-                } catch (e: Exception) {
-                    Toast.makeText(this, "Error initializing speech to text engine.", Toast.LENGTH_LONG).show()
-                }
-            }
             R.id.action_help -> ObjectDialogue(this, resources.getString(R.string.activity_settings_generic_help))
             else -> return super.onOptionsItemSelected(item)
         }
@@ -455,22 +443,13 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private val myPermissionAccessFineLocation = 5001
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
             myPermissionAccessFineLocation -> if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 val xy = UtilityLocation.getGps(this)
                 locXEt.setText(xy[0].toString())
                 locYEt.setText(xy[1].toString())
             }
-        }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == requestOk && resultCode == Activity.RESULT_OK) {
-            val thingsYouSaid = data!!.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-            showMessage(thingsYouSaid!![0])
-            val addressStrTmp = thingsYouSaid[0]
-            locLabelEt.setText(addressStrTmp)
         }
     }
 
