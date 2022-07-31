@@ -174,6 +174,7 @@ class SpcMcdWatchShowSummaryActivity : AudioPlayActivity(), OnMenuItemClickListe
             return true
         }
         when (item.itemId) {
+//            R.id.action_radar -> Route.radarBySite(this, objectWatchProduct.getClosestRadar())
             R.id.action_share_all -> {
                 if (bitmaps.size > 1)
                     UtilityShare.text(this, titleString, "", bitmaps)
