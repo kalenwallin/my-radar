@@ -26,7 +26,6 @@ import android.content.Context
 import android.opengl.GLSurfaceView
 import android.view.View
 import androidx.appcompat.widget.Toolbar
-import joshuatee.wx.activitiesmisc.ForecastActivity
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.util.*
@@ -61,15 +60,14 @@ internal object UtilityRadarUI {
     }
 
     private fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Activity) {
-        FutureText2(
-                activity,
+        FutureText2(activity,
                 { UtilityMetar.findClosestMetar(activity, wxglSurfaceView.latLon) },
                 { s -> ObjectDialogue(activity, s) }
         )
     }
 
     private fun showNearestForecast(context: Context, wxglSurfaceView: WXGLSurfaceView) {
-        Route(context, ForecastActivity::class.java, ForecastActivity.URL, arrayOf(wxglSurfaceView.newY.toString(), "-" + wxglSurfaceView.newX.toString()))
+        Route.forecast(context, arrayOf(wxglSurfaceView.newY.toString(), "-" + wxglSurfaceView.newX.toString()))
     }
 
     private fun showNearestMeteogram(context: Context, wxglSurfaceView: WXGLSurfaceView) {

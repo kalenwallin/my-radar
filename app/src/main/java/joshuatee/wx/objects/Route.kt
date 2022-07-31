@@ -113,6 +113,10 @@ class Route() {
             Route(context, USAlertsDetailActivity::class.java, USAlertsDetailActivity.URL, array)
         }
 
+        fun forecast(context: Context, array: Array<String>) {
+            Route(context, ForecastActivity::class.java, ForecastActivity.URL, array)
+        }
+
         fun vis(context: Context) {
             Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf(""))
         }
