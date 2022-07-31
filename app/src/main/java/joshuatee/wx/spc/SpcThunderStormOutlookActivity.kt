@@ -38,6 +38,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     //
     // SPC Thunderstorm Outlooks
     //
+
     private var bitmaps = mutableListOf<Bitmap>()
     private var urls = listOf<String>()
     private lateinit var box: VBox

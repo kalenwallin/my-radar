@@ -46,7 +46,6 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
     companion object { const val URL = "" }
 
     private lateinit var objectAnimate: ObjectAnimate
-    private var animDrawable = AnimationDrawable()
     private lateinit var image: TouchImage
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private val prefImagePosition = "AWCRADARMOSAIC"
@@ -121,7 +120,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
         }
         when (item.itemId) {
             R.id.action_animate -> objectAnimate.animateClicked(::getContent) { UtilityAwcRadarMosaic.getAnimation(objectNavDrawer.url, product) }
-            R.id.action_stop -> animDrawable.stop()
+            R.id.action_stop -> objectAnimate.stop()
             R.id.action_pause -> objectAnimate.pause()
             R.id.action_rad_rala -> getContent("rad_rala")
             R.id.action_rad_cref -> getContent("rad_cref")
