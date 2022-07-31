@@ -25,18 +25,16 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
-import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.FutureBytes
-import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
-import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
 
@@ -59,7 +57,6 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     private lateinit var cardText: CardText
     private lateinit var box: VBox
     private var tabletInLandscape = false
-    private var html = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
@@ -81,11 +78,11 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     }
 
     private fun getContent() {
-        FutureVoid(this, { html = UtilityDownload.getTextProduct(this, textProduct) }, ::showText)
+        FutureText(this, textProduct, ::showText)
         FutureBytes(this, imageUrl, ::showImage)
     }
 
-    private fun showText() {
+    private fun showText(html: String) {
         cardText.text = html
         UtilityTts.conditionalPlay(arguments, 1, applicationContext, cardText.text, textProduct)
     }
