@@ -23,7 +23,6 @@ package joshuatee.wx.radar
 
 import android.content.res.Configuration
 import android.graphics.Bitmap
-import android.graphics.drawable.AnimationDrawable
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -97,12 +96,6 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
         Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
         Utility.writePref(this, prefTokenProduct, product)
     }
-
-//    private fun getAnimate() {
-//        FutureVoid(this,
-//            { animDrawable = UtilityAwcRadarMosaic.getAnimation(this, objectNavDrawer.url, product) })
-//            { animRan = UtilityImgAnim.startAnimation(animDrawable, image) }
-//    }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
