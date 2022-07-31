@@ -21,7 +21,6 @@
 
 package joshuatee.wx.settings
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
@@ -40,8 +39,6 @@ class FavRemoveActivity : BaseActivity() {
     // arg1: type such as SND WFO RID
     //
 
-    // FIXME this needs a refactor - mostly moveUp, moveDown
-
     companion object { const val TYPE = "" }
 
     private var favorites = mutableListOf<String>()
@@ -54,7 +51,6 @@ class FavRemoveActivity : BaseActivity() {
     private val initialValue = " : : "
     private val startIndex = 3
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
         val arguments = intent.getStringArrayExtra(TYPE)!!
@@ -112,7 +108,6 @@ class FavRemoveActivity : BaseActivity() {
         }
     }
 
-    // FIXME this needs to be redone with consolidation of homescreen, activity as well
     private fun moveUp(position: Int) {
         favoriteString = Utility.readPref(this, prefToken, "")
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
