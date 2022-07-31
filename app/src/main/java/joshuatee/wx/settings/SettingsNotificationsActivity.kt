@@ -50,17 +50,13 @@ class SettingsNotificationsActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Notifications", "Please tap on text for additional help.")
         box = VBox.fromResource(this)
-        val cardSound = CardText(this, box, "Notification sound chooser", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
-        val cardWFOFilter = CardText(this, box, "WFO notification filter", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
-        CardText(
-                this,
-                box,
+        CardText(this, box, "Notification sound chooser", UIPreferences.textSizeNormal, { notifSoundPicker() }, UIPreferences.paddingSettings)
+        CardText(this, box, "WFO notification filter", UIPreferences.textSizeNormal, { showWFONotificationFilterDialogue() }, UIPreferences.paddingSettings)
+        CardText(this, box,
                 "Text product notifications: " + UtilityNotificationTextProduct.showAll(),
                 UIPreferences.textSizeNormal,
                 UIPreferences.paddingSettings
         )
-        cardSound.connect { notifSoundPicker() }
-        cardWFOFilter.connect { showWFONotificationFilterDialogue() }
         val configs = listOf(
             ObjectSwitch(this, "NHC Advisories EPAC", "ALERT_NHC_EPAC_NOTIFICATION", R.string.b_nhc_epac),
             ObjectSwitch(this, "NHC Advisories ATL", "ALERT_NHC_ATL_NOTIFICATION", R.string.b_nhc_atl),

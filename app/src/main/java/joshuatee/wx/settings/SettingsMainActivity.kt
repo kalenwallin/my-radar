@@ -45,7 +45,8 @@ class SettingsMainActivity : BaseActivity() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         CardText(this, box, "About wX", textSize, SettingsAboutActivity::class.java, padding)
-        val cardCtoF = CardText(this, box, "Celsius to fahrenheit table", textSize, padding)
+        CardText(this, box, "Celsius to fahrenheit table", textSize,
+                { Route.text(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table")) }, padding)
         CardText(this, box, "Colors", textSize, SettingsColorsActivity::class.java, padding)
         CardText(this, box, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
         CardText(this, box, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
@@ -54,8 +55,6 @@ class SettingsMainActivity : BaseActivity() {
         CardText(this, box, "Radar", textSize, SettingsRadarActivity::class.java, padding)
         CardText(this, box, "User Interface", textSize, SettingsUIActivity::class.java, padding)
         CardText(this, box, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
-
-        cardCtoF.connect { Route.text(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table")) }
     }
 
     override fun onStop() {

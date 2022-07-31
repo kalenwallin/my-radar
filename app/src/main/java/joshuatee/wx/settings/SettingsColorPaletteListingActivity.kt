@@ -44,11 +44,9 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
                     box,
                     WXGLNexrad.productCodeStringToName[product] + ": " + ObjectColorPalette.radarColorPalette[product],
                     UIPreferences.textSizeNormal,
+                    { Route(this, SettingsColorPaletteActivity::class.java, SettingsColorPaletteActivity.TYPE, arrayOf(product.toString())) },
                     UIPreferences.paddingSettings
             )
-            card.connect {
-                Route(this, SettingsColorPaletteActivity::class.java, SettingsColorPaletteActivity.TYPE, arrayOf(product.toString()))
-            }
             cardColorPalettes.add(card)
         }
     }

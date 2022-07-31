@@ -112,6 +112,7 @@ class CardText(context: Context) {
         box.addView(get())
     }
 
+    // used in SettingsNotificationsActivity
     constructor(context: Context, box: VBox, text: String, textSize: Float, padding: Int) : this(
             context,
             text,
@@ -123,6 +124,20 @@ class CardText(context: Context) {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
         box.addWidget(get())
+    }
+
+    constructor(context: Context, box: VBox, text: String, textSize: Float, fn: () -> Unit, padding: Int) : this(
+            context,
+            text,
+            textSize
+    ) {
+        this.padding = padding
+        tv.setPadding(padding)
+        tv.text = text
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        tv.isFocusable = false
+        box.addWidget(get())
+        connect { fn() }
     }
 
     // used in settings main
