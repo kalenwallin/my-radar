@@ -44,7 +44,7 @@ class SettingsMainActivity : BaseActivity() {
         UtilityTheme.setPrimaryColor(this)
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        val cardAbout = CardText(this, box, "About wX", textSize, padding)
+        CardText(this, box, "About wX", textSize, SettingsAboutActivity::class.java, padding)
         val cardCtoF = CardText(this, box, "Celsius to fahrenheit table", textSize, padding)
         CardText(this, box, "Colors", textSize, SettingsColorsActivity::class.java, padding)
         CardText(this, box, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
@@ -56,7 +56,6 @@ class SettingsMainActivity : BaseActivity() {
         CardText(this, box, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
 
         cardCtoF.connect { Route.text(this, arrayOf(UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table")) }
-        cardAbout.connect { Route(this, SettingsAboutActivity::class.java) }
     }
 
     override fun onStop() {
