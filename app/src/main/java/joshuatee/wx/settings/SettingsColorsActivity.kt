@@ -60,7 +60,7 @@ class SettingsColorsActivity : BaseActivity() {
             "Storm tracks color" to "RADAR_COLOR_STI",
             "Hail marker color" to "RADAR_COLOR_HI",
             "Observations color" to "RADAR_COLOR_OBS",
-            "Windbarb color" to "RADAR_COLOR_OBS_WINDBARBS",
+            "Wind barb color" to "RADAR_COLOR_OBS_WINDBARBS",
             "Draw tool color" to "DRAW_TOOL_COLOR",
             "Widget Text color" to "WIDGET_TEXT_COLOR",
             "Widget Highlight Text color" to "WIDGET_HIGHLIGHT_TEXT_COLOR",
