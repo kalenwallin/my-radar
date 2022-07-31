@@ -102,7 +102,7 @@ class FavRemoveActivity : BaseActivity() {
         // TODO FIXME use slice or subList
         favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
         // TODO FIXME use clear
-        labels = mutableListOf()
+        labels.clear()
         favorites.forEach {
             when (type) {
                 "NWSTEXT" -> labels.add(getFullString(it))
@@ -123,22 +123,24 @@ class FavRemoveActivity : BaseActivity() {
             val tmp = favorites[position - 1]
             val tmp2 = favorites[position]
             favorites[position - 1] = tmp2
-            objectRecyclerView.setItem(position - 1, objectRecyclerView.getItem(position))
+//            objectRecyclerView.setItem(position - 1, objectRecyclerView.getItem(position))
             favorites[position] = tmp
-            objectRecyclerView.setItem(position, getFullString(tmp))
+//            objectRecyclerView.setItem(position, getFullString(tmp))
         } else {
             val tmp = favorites.last()
             val tmp2 = favorites[position]
             favorites[favorites.lastIndex] = tmp2
-            objectRecyclerView.setItem(favorites.lastIndex, objectRecyclerView.getItem(position))
+//            objectRecyclerView.setItem(favorites.lastIndex, objectRecyclerView.getItem(position))
             favorites[0] = tmp
-            objectRecyclerView.setItem(0, getFullString(tmp))
+//            objectRecyclerView.setItem(0, getFullString(tmp))
         }
         favoriteString = initialValue
         favorites.forEach {
             favoriteString += ":$it"
         }
         Utility.writePref(this, prefToken, "$favoriteString:")
+        updateList()
+        objectRecyclerView.notifyDataSetChanged()
     }
 
     private fun moveDown(pos: Int) {
@@ -150,19 +152,21 @@ class FavRemoveActivity : BaseActivity() {
             val tmp = favorites[pos + 1]
             val tmp2 = favorites[pos]
             favorites[pos + 1] = tmp2
-            objectRecyclerView.setItem(pos + 1, objectRecyclerView.getItem(pos))
+//            objectRecyclerView.setItem(pos + 1, objectRecyclerView.getItem(pos))
             favorites[pos] = tmp
-            objectRecyclerView.setItem(pos, getFullString(tmp))
+//            objectRecyclerView.setItem(pos, getFullString(tmp))
         } else {
             val tmp = favorites[0]
             favorites[0] = favorites[pos]
-            objectRecyclerView.setItem(0, objectRecyclerView.getItem(pos))
+//            objectRecyclerView.setItem(0, objectRecyclerView.getItem(pos))
             favorites[favorites.lastIndex] = tmp
-            objectRecyclerView.setItem(favorites.lastIndex, getFullString(tmp))
+//            objectRecyclerView.setItem(favorites.lastIndex, getFullString(tmp))
         }
         favoriteString = initialValue
         favorites.forEach { favoriteString += ":$it" }
         Utility.writePref(this, prefToken, "$favoriteString:")
+        updateList()
+        objectRecyclerView.notifyDataSetChanged()
     }
 
     private fun getFullString(shortCode: String): String {
