@@ -49,7 +49,11 @@ object UtilityModels {
         writePrefs(context, om)
         FutureVoid(
             context,
-            { (0 until om.numPanes).forEach { om.displayData.bitmaps[it] = om.getImage(it, overlayImg) } },
+            {
+                (0 until om.numPanes).forEach {
+                    om.displayData.bitmaps[it] = om.getImage(it, overlayImg)
+                }
+            },
             {
                 (0 until om.numPanes).forEach {
                     if (om.numPanes > 1) {
@@ -94,9 +98,14 @@ object UtilityModels {
     fun getAnimate(context: Context, om: ObjectModel, overlayImg: List<String>) {
         FutureVoid(
             context,
-            { (0 until om.numPanes).forEach { om.displayData.animDrawable[it] = om.getAnimate(it, overlayImg) } },
+            { (0 until om.numPanes).forEach {
+                    om.displayData.animDrawable[it] = om.getAnimate(it, overlayImg)
+                }
+            },
             {
-                (0 until om.numPanes).forEach { om.displayData.animDrawable[it].startAnimation(om.displayData.image[it]) }
+                (0 until om.numPanes).forEach {
+                    om.displayData.animDrawable[it].startAnimation(om.displayData.image[it])
+                }
                 om.animRan = true
             }
         )
