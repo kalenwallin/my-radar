@@ -43,6 +43,16 @@ import joshuatee.wx.util.UtilityString
 
 class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { // OnItemSelectedListener
 
+    //
+    // This code provides a native android interface to SPC HRRR
+    //
+    // arg1 - number of panes, 1 or 2
+    // arg2 - pref model token and hash lookup
+    // arg3 - title string
+    //
+    // arrayOf("1", "SPCHRRR", "SPC HRRR")
+    //
+
     companion object { const val INFO = "" }
 
     private var fab1: ObjectFab? = null
@@ -73,6 +83,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
 
     override fun onCreate(savedInstanceState: Bundle?) {
         arguments = intent.getStringArrayExtra(INFO)!!
+        title = arguments[2]
         om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_nospinner, R.menu.models_spchrrr, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -84,7 +95,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             }
         }
         toolbarBottom.setOnMenuItemClickListener(this)
-        title = arguments[2]
         overlayImg.addAll(listOf(*TextUtils.split(Utility.readPref(this, "SPCHRRR_OVERLAY", ""), ":")))
         val menu = toolbarBottom.menu
         timeMenuItem = menu.findItem(R.id.action_time)
@@ -189,7 +199,11 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     }
 
     private fun overlaySelected(overlay: String) {
-        if (overlayImg.contains(overlay)) overlayImg.remove(overlay) else overlayImg.add(overlay)
+        if (overlayImg.contains(overlay)) {
+            overlayImg.remove(overlay)
+        } else {
+            overlayImg.add(overlay)
+        }
         getContent()
     }
 
@@ -260,11 +274,15 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         return when (keyCode) {
             KeyEvent.KEYCODE_J -> {
-                if (event.isCtrlPressed) om.leftClick()
+                if (event.isCtrlPressed) {
+                    om.leftClick()
+                }
                 true
             }
             KeyEvent.KEYCODE_K -> {
-                if (event.isCtrlPressed) om.rightClick()
+                if (event.isCtrlPressed) {
+                    om.rightClick()
+                }
                 true
             }
             else -> super.onKeyUp(keyCode, event)
