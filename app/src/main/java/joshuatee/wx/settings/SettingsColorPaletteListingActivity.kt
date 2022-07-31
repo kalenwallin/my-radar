@@ -41,7 +41,7 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
         WXGLNexrad.colorPaletteProducts.filter { it != 165 }.forEach { product ->
             val card = CardText(
                     this,
-                    box.get(),
+                    box,
                     WXGLNexrad.productCodeStringToName[product] + ": " + ObjectColorPalette.radarColorPalette[product],
                     UIPreferences.textSizeNormal,
                     UIPreferences.paddingSettings

@@ -50,11 +50,11 @@ class SettingsNotificationsActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Notifications", "Please tap on text for additional help.")
         box = VBox.fromResource(this)
-        val cardSound = CardText(this, box.get(), "Notification sound chooser", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
-        val cardWFOFilter = CardText(this, box.get(), "WFO notification filter", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
+        val cardSound = CardText(this, box, "Notification sound chooser", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
+        val cardWFOFilter = CardText(this, box, "WFO notification filter", UIPreferences.textSizeNormal, UIPreferences.paddingSettings)
         CardText(
                 this,
-                box.get(),
+                box,
                 "Text product notifications: " + UtilityNotificationTextProduct.showAll(),
                 UIPreferences.textSizeNormal,
                 UIPreferences.paddingSettings
