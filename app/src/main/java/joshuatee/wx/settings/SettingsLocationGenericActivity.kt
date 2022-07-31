@@ -217,8 +217,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         if (caProv != "" || caCity != "" || caId != "") {
             locXEt.setText(resources.getString(R.string.settings_loc_generic_ca_x, caProv))
             locYEt.setText(caId)
-            val locationLabel = "$caCity, $caProv"
-            locLabelEt.setText(locationLabel)
+            locLabelEt.setText("$caCity, $caProv")
             notificationsCanada(true)
             fabSaveLocation()
         }
@@ -477,7 +476,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private fun notificationsCanada(hide: Boolean) {
         var visibility = View.VISIBLE
-        if (hide) visibility = View.GONE
+        if (hide) {
+            visibility = View.GONE
+        }
         listOf(alertMcdSw,
                 alertSwoSw,
                 alertSpcfwSw,
@@ -489,7 +490,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private fun hideNonUSNotifications() {
         val label = locXEt.text.toString()
-        if (label.contains("CANADA")) notificationsCanada(true)
+        if (label.contains("CANADA")) {
+            notificationsCanada(true)
+        }
     }
 
     private fun updateSubTitle() {
