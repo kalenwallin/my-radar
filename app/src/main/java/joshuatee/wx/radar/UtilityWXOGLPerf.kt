@@ -84,10 +84,10 @@ internal object UtilityWXOGLPerf {
                 if (radialNumber == 0) angle0 = angle
                 angleV = if (radialNumber < numberOfRadials - 1) angleNext else angle0
 
-                angleVCos = cos((angleV / M_180_div_PI).toDouble()).toFloat()
-                angleVSin = sin((angleV / M_180_div_PI).toDouble()).toFloat()
-                angleCos = cos((angle / M_180_div_PI).toDouble()).toFloat()
-                angleSin = sin((angle / M_180_div_PI).toDouble()).toFloat()
+                angleVCos = cos(angleV / M_180_div_PI)
+                angleVSin = sin(angleV / M_180_div_PI)
+                angleCos = cos(angle / M_180_div_PI)
+                angleSin = sin(angle / M_180_div_PI)
 
                 for (bin in 0 until numberOfRleHalfWords) {
                     try {
