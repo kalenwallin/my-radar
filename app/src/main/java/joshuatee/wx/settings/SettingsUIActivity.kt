@@ -72,13 +72,9 @@ class SettingsUIActivity : BaseActivity() {
         val padding = UIPreferences.paddingSettings
         if (UIPreferences.navDrawerMainScreen) {
             CardText(this, box, "Navigation Drawer Configuration", textSize, SettingsNavDrawerActivity::class.java, padding)
-            //box.addWidget(cardNavDrawer.get())
         }
         Card(this, R.id.cv_tab_labels)
         setupEditText()
-//        (0 until 20).forEach {
-//            textSizeArr.add(((it + 1) * 50).toString())
-//        }
         box.addWidget(
                 ObjectSpinner(
                         this,
