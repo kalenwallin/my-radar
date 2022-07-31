@@ -33,6 +33,10 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
 import android.content.Intent
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.ActivityResultCallback
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.common.RegExp
@@ -117,11 +121,27 @@ class SettingsNotificationsActivity : BaseActivity() {
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Select Tone")
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, uri)
-        startActivityForResult(intent, 1)
+//        startActivityForResult(intent, 1)
+        startForResult.launch(intent)
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == 1 && resultCode == Activity.RESULT_OK) {
+//    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+//        if (requestCode == 1 && resultCode == Activity.RESULT_OK) {
+//            val uri = data!!.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+//            if (uri != null) {
+//                NotificationPreferences.notifSoundUri = uri.toString()
+//                Utility.writePref(this, "NOTIF_SOUND_URI", NotificationPreferences.notifSoundUri)
+//            } else {
+//                NotificationPreferences.notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
+//                Utility.writePrefWithNull(this, "NOTIF_SOUND_URI", null)
+//            }
+//        }
+//    }
+
+    private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val data = result.data
             val uri = data!!.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
             if (uri != null) {
                 NotificationPreferences.notifSoundUri = uri.toString()
