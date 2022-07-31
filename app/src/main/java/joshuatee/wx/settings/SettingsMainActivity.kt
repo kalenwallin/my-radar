@@ -41,6 +41,7 @@ class SettingsMainActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Settings", Utility.getVersion(this) + ", tap on text for additional help.")
         box = VBox.fromResource(this)
+        // TODO FIXME why is this here? it's also in WX.kt
         UtilityTheme.setPrimaryColor(this)
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
