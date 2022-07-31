@@ -5,7 +5,7 @@
 // TODO [FIX] NSSL WRF needs better runtime detection (reference C++ code)
 // TODO [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 // TODO [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
-// TODO [REF] migrate all to Future* (radar/LocationFragment) (BackgroundFetch, Nexrad)
+// TODO [REF] migrate all to Future* (BackgroundFetch, Nexrad)
 // TODO [ADD] have nexrad long press verbiage match iOS version
 // TODO [REF] replace String.format with stuff in to.kt
 // TODO [FIX] review multipane data usage
@@ -13,24 +13,18 @@
 // TODO [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] SPC HREF radar stuff
-// [REF] PolygonType rename MCD -> Mcd, etc
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	Level 23	Marshmallow
-// [FIX] common verbiage between nexrad long press ios and android
 // [REF] WXGLRender should show elements based on pref not buffer size (ca/mx statelines ex.)
-// [REF] unecessary try in locfrag
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] SpcMcdWatchShowSummaryActivity - radar icon does not work
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
-// [REF] rationalize multiple model activities
-// [ADD] onrestart for MCD
-// [REF] rationalize multiple MCD activities
+// [REF] rationalize multiple MCD activities, onrestart for MCD
 // [REF] ObjectDateTime migration
 // [ADD] deprecate launch to radar (add to gitlab page after API25 or lower is deprecated, static pinned launchers supported in API26 Android 8.0)
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
-// [FIX] change text size via operating system requires the app to be restarted
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 ```
 [[_TOC_]]
