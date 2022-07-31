@@ -39,9 +39,7 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         box = VBox.fromResource(this)
         WXGLNexrad.colorPaletteProducts.filter { it != 165 }.forEach { product ->
-            val card = CardText(
-                    this,
-                    box,
+            val card = CardText(this, box,
                     WXGLNexrad.productCodeStringToName[product] + ": " + ObjectColorPalette.radarColorPalette[product],
                     UIPreferences.textSizeNormal,
                     { Route(this, SettingsColorPaletteActivity::class.java, SettingsColorPaletteActivity.TYPE, arrayOf(product.toString())) },
