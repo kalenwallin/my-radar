@@ -50,13 +50,17 @@ object UtilityImg {
 
     fun showNextImg(drw: ObjectNavDrawer, fn: () -> Unit) {
         drw.index += 1
-        if (drw.index == drw.getUrlCount()) drw.index = 0
+        if (drw.index == drw.getUrlCount()) {
+            drw.index = 0
+        }
         fn()
     }
 
     fun showPrevImg(drw: ObjectNavDrawer, fn: () -> Unit) {
         drw.index -= 1
-        if (drw.index == -1) drw.index = drw.getUrlCount() - 1
+        if (drw.index == -1) {
+            drw.index = drw.getUrlCount() - 1
+        }
         fn()
     }
 
@@ -143,24 +147,6 @@ object UtilityImg {
         return bitmap
     }
 
-//    fun drawableToBitmap(drawable: Drawable): Bitmap {
-//        val width = drawable.intrinsicWidth
-//        val height = drawable.intrinsicHeight
-//        val bitmap: Bitmap
-//        if (width > 0 && height > 0) {
-//            bitmap = Bitmap.createBitmap(width, height, Config.ARGB_8888)
-//            val canvas = Canvas(bitmap)
-//            drawable.setBounds(0, 0, canvas.width, canvas.height)
-//            drawable.draw(canvas)
-//        } else {
-//            bitmap = Bitmap.createBitmap(10, 10, Config.ARGB_8888)
-//            val canvas = Canvas(bitmap)
-//            drawable.setBounds(0, 0, canvas.width, canvas.height)
-//            drawable.draw(canvas)
-//        }
-//        return bitmap
-//    }
-
     fun eraseBackground(src: Bitmap, color: Int): Bitmap {
         val width = src.width
         val height = src.height
@@ -170,7 +156,9 @@ object UtilityImg {
             val size = width * height
             val pixels = IntArray(size)
             src.getPixels(pixels, 0, width, 0, 0, width, height)
-            (0 until size).filter { pixels[it] == color }.forEach { pixels[it] = 0 }
+            (0 until size).filter { pixels[it] == color }.forEach {
+                pixels[it] = 0
+            }
             b.setPixels(pixels, 0, width, 0, 0, width, height)
             b
         } catch (e: OutOfMemoryError) {
