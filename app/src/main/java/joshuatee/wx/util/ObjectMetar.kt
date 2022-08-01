@@ -132,7 +132,11 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
         return newValue
     }
 
-    private fun changePressureUnits(value: String) = if (!UIPreferences.unitsM) UtilityMath.pressureMBtoIn(value) else "$value mb"
+    private fun changePressureUnits(value: String) = if (!UIPreferences.unitsM) {
+        UtilityMath.pressureMBtoIn(value)
+    } else {
+        "$value mb"
+    }
 
     private fun decodeIconFromMetar(condition: String, obs: RID): String {
         // https://api.weather.gov/icons/land/day/ovc?size=medium

@@ -129,8 +129,6 @@ open class Image {
         img.resetZoom()
     }
 
-//    protected val card get() = objectCard.get()
-
     fun get() = card.get()
 
     var visibility

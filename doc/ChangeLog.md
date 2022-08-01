@@ -28,15 +28,15 @@
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
-
+// [REF] ImageMap.java: This custom view should extend `androidx.appcompat.widget.AppCompatImageView` instead
 ```
 [[_TOC_]]
 
+TEST: nexrad immersive mode, nexrad transparent status bar
+
 ## 55647 2022_08_01
-*
-
-
-TEST: save location via GPS, colorpal share as attachment, severe dash share
+* [REF] misc refactor
+* [FIX] deprecations in UtilityUI.immersiveMode, Nexrad related to tranparent status bar
 
 ## 55646 2022_08_01
 * [REF] misc refactor

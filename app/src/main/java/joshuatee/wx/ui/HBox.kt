@@ -56,10 +56,6 @@ class HBox(val context: Context) {
         }
     }
 
-//    fun removeAllViews() {
-//        linearLayout.removeAllViews()
-//    }
-
     fun matchParent() {
         linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
     }
