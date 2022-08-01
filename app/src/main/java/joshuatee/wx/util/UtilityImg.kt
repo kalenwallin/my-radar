@@ -39,6 +39,7 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.MyApplication
+import joshuatee.wx.radar.UtilityUSImgWX
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.WXGLNexrad
 import joshuatee.wx.ui.ObjectNavDrawer
@@ -283,4 +284,7 @@ object UtilityImg {
         }
         return combinedImage
     }
+
+    fun getNexradRefBitmap(context: Context, radarSite: String, isInteractive: Boolean) =
+            UtilityUSImgWX.layeredImg(context, radarSite, "N0Q", isInteractive)
 }

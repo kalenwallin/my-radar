@@ -61,7 +61,7 @@ internal object UtilityWidgetDownload {
         val rid = Location.getRid(context, widgetLocationNumber)
         try {
             val bitmap = if (Location.isUS(widgetLocationNumber)) {
-                UtilityUSImg.getNexradRefBitmap(context, rid, false)
+                UtilityImg.getNexradRefBitmap(context, rid, false)
             } else {
                 UtilityImg.getBlankBitmap()
             }
