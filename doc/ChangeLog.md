@@ -33,7 +33,7 @@
 
 TEST: save location via GPS, colorpal share as attachment, severe dash share
 
-## 55646 2022_07_31
+## 55646 2022_08_01
 * [REF] misc refactor
 * [ADD] In Settings -> Homescreen the menu option "Set to default (Canada)" is being removed in preparation for CA content removal by end of next year.
 * [ADD] SettingsLocationGenericActivity.kt in onRequestPermissionsResult add super call, remove unused VR code
