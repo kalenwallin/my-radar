@@ -221,8 +221,8 @@ object UtilityImg {
             val canvas = Canvas(bitmap)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             paint.color = textColor
-            paint.textSize = (12 * scale).toInt().toFloat()
-            paint.setShadowLayer(1f, 0f, 1f, Color.DKGRAY)
+            paint.textSize = 12 * scale
+            paint.setShadowLayer(1.0f, 0.0f, 1.0f, Color.DKGRAY)
             val bounds = Rect()
             paint.getTextBounds(text, 0, text.length, bounds)
             val x = (bitmap.width - bounds.width()) / 6
