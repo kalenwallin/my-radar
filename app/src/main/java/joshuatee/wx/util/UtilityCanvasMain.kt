@@ -110,7 +110,9 @@ object UtilityCanvasMain {
         } else {
             getLocalGeometryData(context)
         }
-        if (PolygonType.TST.pref) { UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers) }
+        if (PolygonType.TST.pref) {
+            UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
+        }
         if (GeographyType.HIGHWAYS.pref && highwayProvider) {
             UtilityCanvasGeneric.draw(
                     projectionType,
@@ -121,7 +123,9 @@ object UtilityCanvasMain {
                     geometryData.highways
             )
         }
-        if (GeographyType.CITIES.pref && cityProvider) UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
+        if (GeographyType.CITIES.pref && cityProvider) {
+            UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
+        }
         if (stateLinesProvider) {
             UtilityCanvasGeneric.draw(
                     projectionType,
@@ -154,7 +158,9 @@ object UtilityCanvasMain {
                 )
             }
         }
-        if (PolygonType.LOCDOT.pref) UtilityCanvas.addLocationDotForCurrentLocation(projectionType, bitmapCanvas, projectionNumbers)
+        if (PolygonType.LOCDOT.pref) {
+            UtilityCanvas.addLocationDotForCurrentLocation(projectionType, bitmapCanvas, projectionNumbers)
+        }
         if (PolygonType.WIND_BARB.pref && windBarbProvider) {
             UtilityCanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, true, 5)
             UtilityCanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, false, 5)
@@ -171,7 +177,9 @@ object UtilityCanvasMain {
                 UtilityCanvas.addMcd(projectionType, bitmapCanvas, projectionNumbers, it)
             }
         }
-        if (PolygonType.MPD.pref) UtilityCanvas.addMcd(projectionType, bitmapCanvas, projectionNumbers, PolygonType.MPD)
+        if (PolygonType.MPD.pref) {
+            UtilityCanvas.addMcd(projectionType, bitmapCanvas, projectionNumbers, PolygonType.MPD)
+        }
     }
 
     private fun getLocalGeometryData(context: Context): GeometryData {
@@ -254,7 +262,9 @@ object UtilityCanvasMain {
         try {
             val inputStream = resources.openRawResource(fileId)
             val dataInputStream = DataInputStream(BufferedInputStream(inputStream))
-            (0 until count).forEach { _ -> byteBuffer.putFloat(dataInputStream.readFloat()) }
+            (0 until count).forEach { _ ->
+                byteBuffer.putFloat(dataInputStream.readFloat())
+            }
             dataInputStream.close()
             inputStream.close()
         } catch (e: IOException) {
