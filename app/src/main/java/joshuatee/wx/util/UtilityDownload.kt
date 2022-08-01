@@ -75,10 +75,6 @@ object UtilityDownload {
                 bitmap = UtilityGoes.getImage(UtilityGoes.codes[index], Utility.readPref(context, "GOES16_SECTOR", "cgl")).getImage()
             }
             "VIS_1KM", "VIS_MAIN" -> needsBitmap = false
-            "CARAIN" -> if (Location.x.contains("CANADA")) {
-                needsBitmap = false
-                bitmap = UtilityImg.getBlankBitmap()
-            }
             "RAD_2KM" -> {
                 needsBitmap = false
                 bitmap = getRadarMosaic(context)
