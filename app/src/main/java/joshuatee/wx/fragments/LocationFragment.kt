@@ -46,6 +46,8 @@ import joshuatee.wx.radar.*
 import joshuatee.wx.settings.*
 import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.*
+import joshuatee.wx.vis.GoesActivity
+
 //import kotlinx.coroutines.Dispatchers
 //import kotlinx.coroutines.GlobalScope
 //import kotlinx.coroutines.launch
@@ -656,7 +658,7 @@ class LocationFragment : Fragment() {
                         startActivity(intent)
                     }
                 } else {
-                    Route.vis(MyApplication.appContext)
+                    Route.vis(activityReference)
                 }
             }
         }
