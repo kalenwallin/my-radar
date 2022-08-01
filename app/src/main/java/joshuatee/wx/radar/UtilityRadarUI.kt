@@ -107,7 +107,7 @@ internal object UtilityRadarUI {
         longPressDialogue.setTitle(latLonTitle)
         longPressList.add(dist.toString().take(6) + " miles from location")
         longPressList.add(distRid.toString().take(6) + " miles from " + wxglRender.rid)
-        val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree, distRidKm)
+        val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree.toDouble(), distRidKm)
         val heightMsl = wxglRender.wxglNexradLevel3.radarHeight + heightAgl
         longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
         if (RadarPreferences.radarShowWpcFronts) {

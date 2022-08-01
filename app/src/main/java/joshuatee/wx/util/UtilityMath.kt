@@ -119,12 +119,12 @@ object UtilityMath {
     }
 
     // https://training.weather.gov/wdtd/tools/misc/beamwidth/index.htm
-    fun getRadarBeamHeight(degree: Float, distance: Double) = 3.281 * (sin(Math.toRadians(degree.toDouble())) * distance + distance * distance / 15417.82) * 1000.0
+    fun getRadarBeamHeight(degree: Double, distance: Double) = 3.281 * (sin(Math.toRadians(degree)) * distance + distance * distance / 15417.82) * 1000.0
 
     fun heatIndex(temp: String, rh: String): String {
         val t = temp.toDoubleOrNull() ?: 0.0
         val r = rh.toDoubleOrNull() ?: 0.0
-        return if ( t > 80.0 && r > 40.0 ) {
+        return if (t > 80.0 && r > 40.0) {
             val s1 = -42.379
             val s2 = 2.04901523 * t
             val s3 = 10.14333127 * r
@@ -143,17 +143,10 @@ object UtilityMath {
     //
     // legacy forecast
     //
-    fun unitsTemp(valueF: String): String {
-        var value = valueF
-        var tmpNum = 0.0
+    fun unitsTemp(value: String): String {
         if (!UIPreferences.unitsF) {
-            // Deduct 32, then multiply by 5, then divide by 9
-            try {
-                tmpNum = value.toDouble()
-            } catch (e: java.lang.Exception) {
-            }
-            tmpNum = (tmpNum - 32.0) * 5.0 / 9.0
-            value = tmpNum.roundToInt().toString()
+            val tmpNum = value.toDoubleOrNull() ?: 0.0
+            fahrenheitToCelsius(tmpNum)
         }
         return value
     }
