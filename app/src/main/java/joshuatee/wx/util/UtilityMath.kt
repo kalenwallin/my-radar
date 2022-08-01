@@ -114,7 +114,7 @@ object UtilityMath {
     fun convertWindDir(direction: Double): String {
         val windDirections = listOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", "N")
         val normalizedDirection = direction.toInt() % 360
-        val listIndex = round((normalizedDirection.toDouble() / 22.5)).toInt()
+        val listIndex = (normalizedDirection.toDouble() / 22.5).roundToInt()
         return windDirections[listIndex]
     }
 
