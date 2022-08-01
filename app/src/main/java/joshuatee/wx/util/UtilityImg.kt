@@ -187,7 +187,11 @@ object UtilityImg {
     }
 
     fun resizeViewAndSetImage(context: Context, bitmap: Bitmap, imageView: ImageView) {
-        if (UtilityUI.isLandScape(context)) resizeViewSetImgByWidth(bitmap, imageView) else resizeViewSetImgByHeight(bitmap, imageView)
+        if (UtilityUI.isLandScape(context)) {
+            resizeViewSetImgByWidth(bitmap, imageView)
+        } else {
+            resizeViewSetImgByHeight(bitmap, imageView)
+        }
     }
 
     private fun resizeViewSetImgByHeight(bitmap: Bitmap, imageView: ImageView) {
