@@ -67,7 +67,7 @@ object UtilityMath {
     }
 
     // convert polar cords to rect
-    fun toRect(r: Float, t: Float) = floatArrayOf((r * cos(t / (180.00f / PI))).toFloat(), (r * sin(t / (180.00f / PI))).toFloat())
+    fun toRect(r: Float, t: Float) = floatArrayOf((r * cos(t / (180.0f / PI))).toFloat(), (r * sin(t / (180.0f / PI))).toFloat())
 
     fun unitsPressure(value: String): String {
         var num = value.toDoubleOrNull() ?: 0.0
@@ -88,7 +88,7 @@ object UtilityMath {
     internal fun fahrenheitToCelsius(value: Double) = round(((value - 32.0) * 5.0 / 9.0)).toInt().toString()
 
     // used by celsiusToFahrenheitTable only
-    private fun celsiusToFahrenheitAsInt(value: Int) = round((value * 9.0 / 5.0 + 32.0).toFloat()).toString()
+    private fun celsiusToFahrenheitAsInt(value: Int) = (value * 9.0 / 5.0 + 32.0).roundToInt().toString()
 
     fun celsiusToFahrenheitTable(): String {
         var table = ""
