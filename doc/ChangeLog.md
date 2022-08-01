@@ -34,6 +34,7 @@ TEST: save location via GPS, colorpal share as attachment, severe dash share
 
 ## 55646 2022_07_31
 * [REF] misc refactor
+* [ADD] In Settings -> Homescreen the menu option "Set to default (Canada)" is being removed in preparation for CA content removal by end of next year.
 * [ADD] SettingsLocationGenericActivity.kt in onRequestPermissionsResult add super call, remove unused VR code
 * [FIX] in response to pixel 6a having main screen nav drawer truncating top entry made these two changes:
 * [FIX] in nav_header_main.xml change the main LinearLayout from android:layout_height="@dimen/nav_header_height" to android:layout_height="match_parent"
