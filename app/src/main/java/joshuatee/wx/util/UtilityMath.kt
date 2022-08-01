@@ -80,12 +80,12 @@ object UtilityMath {
     }
 
     fun celsiusToFahrenheit(value: String) = if (UIPreferences.unitsF) {
-            round(((value.toDoubleOrNull() ?: 0.0) * 9.0 / 5.0 + 32.0)).toInt().toString()
+            ((value.toDoubleOrNull() ?: 0.0) * 9.0 / 5.0 + 32.0).roundToInt().toString()
         } else {
             value
         }
 
-    internal fun fahrenheitToCelsius(value: Double) = round(((value - 32.0) * 5.0 / 9.0)).toInt().toString()
+    internal fun fahrenheitToCelsius(value: Double) = ((value - 32.0) * 5.0 / 9.0).roundToInt().toString()
 
     // used by celsiusToFahrenheitTable only
     private fun celsiusToFahrenheitAsInt(value: Int) = (value * 9.0 / 5.0 + 32.0).roundToInt().toString()
