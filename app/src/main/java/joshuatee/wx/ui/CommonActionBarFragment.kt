@@ -51,7 +51,6 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
     // settings, and about
     //
 
-//    private val requestOk = 1
     protected lateinit var view: View
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -89,7 +88,6 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
                 val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, "en-US")
                 try {
-//                    startActivityForResult(intent, requestOk)
                     startForResult.launch(intent)
                 } catch (e: Exception) {
                     Toast.makeText(this, "Error initializing speech to text engine.", Toast.LENGTH_LONG).show()
@@ -100,16 +98,6 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
         return true
     }
 
-//    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-//        super.onActivityResult(requestCode, resultCode, data)
-//        if (requestCode == requestOk && resultCode == Activity.RESULT_OK) {
-//            val thingsYouSaid = data!!.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-//            ObjectPopupMessage(view, thingsYouSaid!![0])
-//            val string = thingsYouSaid[0]
-//            UtilityVoiceCommand.processCommand(this, view, string, Location.rid, Location.wfo, Location.state)
-//        }
-//    }
-
     private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         result: ActivityResult ->
         if (result.resultCode == Activity.RESULT_OK) {
@@ -117,7 +105,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
             val thingsYouSaid = data!!.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
             ObjectPopupMessage(view, thingsYouSaid!![0])
             val string = thingsYouSaid[0]
-            UtilityVoiceCommand.processCommand(this, view, string, Location.rid, Location.wfo, Location.state)
+            UtilityVoiceCommand.processCommand(this, string, Location.rid, Location.wfo, Location.state)
         }
     }
 

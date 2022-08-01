@@ -14,7 +14,8 @@
 // TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] SPC HREF radar stuff
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
-// [REF] After Oct 2022 - raise minSDK to Android 6	Level 23	Marshmallow
+// [REF] After Oct 2022 - raise minSDK to Android 6	API 23	Marshmallow
+// [REF] After Oct 2023 - raise minSDK to Android 7.1 API 25 Nougat (update upcoming changes)
 // [REF] WXGLRender should show elements based on pref not buffer size (ca/mx statelines ex.)
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] SpcMcdWatchShowSummaryActivity - radar icon does not work
