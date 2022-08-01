@@ -99,8 +99,6 @@ object UtilityMath {
         return table
     }
 
-    internal fun roundToString(value: Double) = round(value.toFloat()).toInt().toString()
-
     internal fun pressureMBtoIn(value: String) = String.format(Locale.US, "%.2f", ((value.toDoubleOrNull()
             ?: 0.0) / 33.8637526)) + " in"
 
