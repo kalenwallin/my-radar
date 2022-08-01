@@ -158,7 +158,6 @@ object UtilityForecastIcon {
         fileName = fileName.replace("http://api.weather.gov/icons/land/", "")
         fileName = fileName.replace("http://nids-wapiapp.bldr.ncep.noaa.gov:9000/icons/land/", "")
         fileName = fileName.replace("day/", "")
-
         // legacy add
         fileName = fileName.replace("http://forecast.weather.gov/newimages/medium/", "")
         fileName = fileName.replace("https://forecast.weather.gov/newimages/medium/", "")
@@ -167,7 +166,6 @@ object UtilityForecastIcon {
         fileName = fileName.replace("https://forecast.weather.gov/DualImage.php?", "")
         fileName = fileName.replace("&amp", "")
         // legacy add end
-
         if (fileName.contains("night")) {
             fileName = fileName.replace("night/", "n").replace("/", "/n")
         }
