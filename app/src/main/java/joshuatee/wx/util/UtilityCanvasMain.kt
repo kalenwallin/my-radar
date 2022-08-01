@@ -262,7 +262,7 @@ object UtilityCanvasMain {
         try {
             val inputStream = resources.openRawResource(fileId)
             val dataInputStream = DataInputStream(BufferedInputStream(inputStream))
-            (0 until count).forEach { _ ->
+            repeat(count) {
                 byteBuffer.putFloat(dataInputStream.readFloat())
             }
             dataInputStream.close()
