@@ -130,13 +130,29 @@ class TouchImage {
     fun connect(drw: ObjectNavDrawer, fn: () -> Unit) {
         img.setOnTouchListener(object : OnSwipeTouchListener(context) {
             override fun onSwipeLeft() {
-                if (img.currentZoom < 1.01f) UtilityImg.showNextImg(drw, fn)
+                if (img.currentZoom < 1.01f) showNextImg(drw, fn)
             }
 
             override fun onSwipeRight() {
-                if (img.currentZoom < 1.01f) UtilityImg.showPrevImg(drw, fn)
+                if (img.currentZoom < 1.01f) showPrevImg(drw, fn)
             }
         })
+    }
+
+    fun showNextImg(drw: ObjectNavDrawer, fn: () -> Unit) {
+        drw.index += 1
+        if (drw.index == drw.getUrlCount()) {
+            drw.index = 0
+        }
+        fn()
+    }
+
+    fun showPrevImg(drw: ObjectNavDrawer, fn: () -> Unit) {
+        drw.index -= 1
+        if (drw.index == -1) {
+            drw.index = drw.getUrlCount() - 1
+        }
+        fn()
     }
 
     fun connect(fn: OnSwipeTouchListener) {

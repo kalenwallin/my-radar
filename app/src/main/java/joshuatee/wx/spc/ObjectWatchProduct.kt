@@ -22,7 +22,6 @@
 package joshuatee.wx.spc
 
 import android.content.Context
-import android.graphics.Bitmap
 import joshuatee.wx.Extensions.condenseSpace
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.Extensions.parse
@@ -45,7 +44,7 @@ internal class ObjectWatchProduct(val type: PolygonType, productNumber: String) 
         private set
     var prod = ""
         private set
-    var bitmap: Bitmap = UtilityImg.getBlankBitmap()
+    var bitmap = UtilityImg.getBlankBitmap()
         private set
     var text = ""
         private set
