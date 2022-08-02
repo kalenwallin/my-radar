@@ -45,7 +45,6 @@ import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalArrays
-import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
@@ -152,7 +151,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
         }
         toolbarBottom.setOnMenuItemClickListener(this)
-        toolbar.setOnClickListener { Route(this, SevereDashboardActivity::class.java) }
+        toolbar.setOnClickListener { Route.severeDash(this) }
         val arguments = intent.getStringArrayExtra(RID)!!
         if (arguments.size > 6) {
             urlStr = arguments[4]
