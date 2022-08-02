@@ -84,7 +84,6 @@ class LocationFragment : Fragment() {
     private var oglrCount = 0
     private var needForecastData = false
     private var boxForecast: VBox? = null
-    // hazards
     private var boxHazards: VBox? = null
     private val hazardsCards = mutableListOf<CardText>()
     private val hazardsExpandedAl = mutableListOf<Boolean>()
@@ -139,13 +138,19 @@ class LocationFragment : Fragment() {
                 radarLocationChangedAl.add(false)
                 wxglSurfaceViews[index].index = index
                 relativeLayouts.add(RelativeLayout(activityReference))
-                wxglTextObjects.add(WXGLTextObject(activityReference, relativeLayouts[index], wxglSurfaceViews[index], wxglRenders[index], numPanes, 4))
+                wxglTextObjects.add(WXGLTextObject(activityReference,
+                        relativeLayouts[index],
+                        wxglSurfaceViews[index],
+                        wxglRenders[index],
+                        numPanes, 4))
                 wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
                 wxglSurfaceViews[index].locationFragment = true
                 wxglTextObjects[index].initializeLabels(activityReference)
                 relativeLayouts[index].addView(wxglSurfaceViews[index])
                 cardViews.last().addView(relativeLayouts[index])
-                cardViews.last().layoutParams = RelativeLayout.LayoutParams(MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(), MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
+                cardViews.last().layoutParams = RelativeLayout.LayoutParams(
+                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
+                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
                 linearLayout.addView(cardViews.last())
                 index += 1
             } else if (token.contains("TXT-")) {
@@ -168,7 +173,11 @@ class LocationFragment : Fragment() {
                 oldRadarSites[index] = ""
                 radarLocationChangedAl.add(false)
                 relativeLayouts.add(RelativeLayout(activityReference))
-                wxglTextObjects.add(WXGLTextObject(activityReference, relativeLayouts[index], wxglSurfaceViews[index], wxglRenders[index], numPanes, 4))
+                wxglTextObjects.add(WXGLTextObject(activityReference,
+                        relativeLayouts[index],
+                        wxglSurfaceViews[index],
+                        wxglRenders[index],
+                        numPanes, 4))
                 wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
                 wxglSurfaceViews[index].locationFragment = true
                 wxglTextObjects[index].initializeLabels(activityReference)
