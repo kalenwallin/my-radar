@@ -266,9 +266,9 @@ class MiscFragment : Fragment() {
                 miscPref += "wpc_rainfall:"
                 Utility.writePref("FRAGMENT_MISC_ORDER", miscPref)
             }
-            val tileOrderArr = miscPref.split(":").dropLastWhile { it.isEmpty() }
-            return tileOrderArr
+            val tiles = miscPref.split(":").dropLastWhile { it.isEmpty() }
+            return tiles
                     .filterNot { it.contains("model_cod") || it.contains("model_wrf") || it.contains("model_ncar_ensemble") }
-                    .mapTo(mutableListOf()) { hm[it]!! }
+                    .map { hm[it]!! }.toMutableList()
         }
 }
