@@ -641,7 +641,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 //                    }
                 }
             }
-            R.id.action_settings -> startActivity(Intent(this, SettingsRadarActivity::class.java))
+            R.id.action_settings -> Route.settingsRadar(this)
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
             R.id.action_radar_2 -> showMultipaneRadar("2")
             R.id.action_radar_4 -> showMultipaneRadar("4")

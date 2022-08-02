@@ -167,6 +167,10 @@ class Route() {
             Route(context, SettingsMainActivity::class.java)
         }
 
+        fun settingsRadar(context: Context) {
+            Route(context, SettingsRadarActivity::class.java)
+        }
+
         fun web(context: Context, url: String) {
             Route(context, Intent.ACTION_VIEW, Uri.parse(url))
         }
