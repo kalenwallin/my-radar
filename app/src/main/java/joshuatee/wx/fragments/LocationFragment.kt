@@ -714,13 +714,6 @@ class LocationFragment : Fragment() {
         try {
             objectCurrentConditions = ObjectCurrentConditions(MyApplication.appContext, Location.currentLocation)
             objectCurrentConditions.timeCheck(MyApplication.appContext)
-//            if (homescreenFavLocal.contains("TXT-CC2")) {
-//                bitmapForCurrentConditions = if (Location.isUS) {
-//                    UtilityForecastIcon.getIcon(MyApplication.appContext, objectCurrentConditions.iconUrl)
-//                } else {
-//                    UtilityForecastIcon.getIcon(MyApplication.appContext, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
-//                }
-//            }
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
@@ -731,9 +724,7 @@ class LocationFragment : Fragment() {
             objectCardCurrentConditions?.let {
                 if (homescreenFavLocal.contains("TXT-CC2")) {
                     currentConditionsTime = objectCurrentConditions.status
-                    //if (bitmapForCurrentConditions != null) {
                     it.update(objectCurrentConditions, Location.isUS, radarTime)
-                    //}
                 } else {
                     it.setTopLine(objectCurrentConditions.data)
                     currentConditionsTime = objectCurrentConditions.status
@@ -750,14 +741,7 @@ class LocationFragment : Fragment() {
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
-        try {
-            Utility.writePref(MyApplication.appContext, "FCST", objectSevenDay.sevenDayLong)
-//            if (homescreenFavLocal.contains("TXT-7DAY")) {
-//                bitmaps = objectSevenDay.icons.map { UtilityForecastIcon.getIcon(MyApplication.appContext, it) }
-//            }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
+        Utility.writePref(MyApplication.appContext, "FCST", objectSevenDay.sevenDayLong)
     }
 
     private fun update7day() {
