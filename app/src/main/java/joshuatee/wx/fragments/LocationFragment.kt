@@ -273,7 +273,9 @@ class LocationFragment : Fragment() {
                 wxglSurfaceViews[oglrIdx].scaleFactor = RadarPreferences.wxoglSize.toFloat() / 10.0f
                 wxglRenders[oglrIdx].setViewInitial(RadarPreferences.wxoglSize.toFloat() / 10.0f, 0.0f, 0.0f)
             }
-            homeScreenImageCards.forEach { it.resetZoom() }
+            homeScreenImageCards.forEach {
+                it.resetZoom()
+            }
             setImageOnClick()
             getContent()
         } else {
@@ -288,9 +290,15 @@ class LocationFragment : Fragment() {
         if (needForecastData) {
             getForecastData()
         }
-        homeScreenTextCards.indices.forEach { getTextProduct(it.toString()) }
-        homeScreenImageCards.indices.forEach { getImageProduct(it.toString()) }
-        homeScreenWebViews.indices.forEach { _ -> getWebProduct() }
+        homeScreenTextCards.indices.forEach {
+            getTextProduct(it.toString())
+        }
+        homeScreenImageCards.indices.forEach {
+            getImageProduct(it.toString())
+        }
+        homeScreenWebViews.indices.forEach { _ ->
+            getWebProduct()
+        }
         x = Location.x
         y = Location.y
         if (UIPreferences.locDisplayImg) {
@@ -336,8 +344,7 @@ class LocationFragment : Fragment() {
                             wxglRenders,
                             wxglSurfaceViews,
                             wxglTextObjects,
-                            changeListener
-                    )
+                            changeListener)
                 }
             }
         }
@@ -378,8 +385,7 @@ class LocationFragment : Fragment() {
                 null,
                 wxglSurfaceViews,
                 ::getGPSFromDouble,
-                ::getLatLon
-        )
+                ::getLatLon)
         FutureVoid(MyApplication.appContext, {
             // attempted bugfix for most plentiful crash
             //kotlin.KotlinNullPointerException:
@@ -393,8 +399,7 @@ class LocationFragment : Fragment() {
                         MyApplication.appContext,
                         ::getGPSFromDouble,
                         ::getLatLon,
-                        false
-                )
+                        false)
             }
         }) {
             if (idx == oglrIdx) {
@@ -433,10 +438,8 @@ class LocationFragment : Fragment() {
         }
         if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
             FutureVoid(MyApplication.appContext, {
-//                UtilityDownloadMcd.get(activityReference)
                 ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
                 if (activityReferenceWithNull != null) {
-//                    UtilityDownloadWatch.get(MyApplication.appContext)
                     ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
                 }
             }) {
