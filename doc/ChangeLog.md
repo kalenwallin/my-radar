@@ -32,11 +32,13 @@
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [REF] ImageMap.java: This custom view should extend `androidx.appcompat.widget.AppCompatImageView` instead
 // [REF] remove unecessary toFloat or toDouble
+// [REF] move ImageMap.java to external/
 ```
 [[_TOC_]]
 
 ## 55648 2022_08_02
-* 
+* [ADD] ImageMap.java - change base class from android.widget.ImageView to androidx.appcompat.widget.AppCompatImageView
+* [FIX] ObjectCurrentConditions.kt - if the heat index and the temp (both rounded) are equal, don't show heat index
 
 ## 55647 2022_08_02
 * [REF] misc refactor (radar incl)
