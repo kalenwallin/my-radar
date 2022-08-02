@@ -220,11 +220,15 @@ class LocationFragment : Fragment() {
             changeLocation(locationIndex)
             dialog.dismiss()
         }
-        // The main LL that holds all content
+        // The main LinearLayout that holds all content
         linearLayout = view.findViewById(R.id.linearLayout)
-        // The button the user will tape so change location
+        // The button the user will tap to change the current location
         locationLabel = CardText(activityReference, linearLayout, Location.name, TextSize.MEDIUM)
-        val locationLabelPadding = if (UtilityUI.isTablet()) 10 else 20
+        val locationLabelPadding = if (UtilityUI.isTablet()) {
+            10
+        } else {
+            20
+        }
         locationLabel.setPaddingAmount(locationLabelPadding)
         locationLabel.setTextColor(UIPreferences.textHighlightColor)
         locationLabel.connect { locationDialogue.show() }
@@ -241,7 +245,13 @@ class LocationFragment : Fragment() {
         getContent()
         if (UIPreferences.locDisplayImg) {
             wxglSurfaceViews.indices.forEach {
-                glviewInitialized = UtilityRadarUI.initGlviewFragment(wxglSurfaceViews[it], it, wxglRenders, wxglSurfaceViews, wxglTextObjects, changeListener)
+                glviewInitialized = UtilityRadarUI.initGlviewFragment(
+                        wxglSurfaceViews[it],
+                        it,
+                        wxglRenders,
+                        wxglSurfaceViews,
+                        wxglTextObjects,
+                        changeListener)
             }
         }
         scrollView = view.findViewById(R.id.sv)
