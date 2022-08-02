@@ -539,8 +539,10 @@ class LocationFragment : Fragment() {
             val argsOrig = UtilityHomeScreen.HM_CLASS_ARGS[homeScreenImageCards[ii].product]
             homeScreenImageCards[ii].connect {
                 if (argsOrig != null) {
-                    val args = arrayOfNulls<String>(argsOrig.size)
-                    System.arraycopy(argsOrig, 0, args, 0, argsOrig.size)
+//                    val args = arrayOfNulls<String>(argsOrig.size)
+//                    val args = Array(argsOrig.size) {""}
+                    val args = argsOrig.copyOf(argsOrig.size)
+//                    System.arraycopy(argsOrig, 0, args, 0, argsOrig.size)
                     args.indices.forEach { z ->
                         if (args[z] == "WFO_FOR_SND")
                             args[z] = UtilityLocation.getNearestSoundingSite(LatLon(Location.x, Location.y))
@@ -554,6 +556,7 @@ class LocationFragment : Fragment() {
                             args[z] = Location.rid
                     }
                     if (cl != null && id != null) {
+//                        Route(MyApplication.appContext, cl, id, args)
                         val intent = Intent(MyApplication.appContext, cl)
                         intent.putExtra(id, args)
                         startActivity(intent)
