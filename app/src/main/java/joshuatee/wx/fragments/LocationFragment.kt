@@ -291,10 +291,15 @@ class LocationFragment : Fragment() {
             getForecastData()
         }
         homeScreenTextCards.indices.forEach {
-            getTextProduct(it)
+//            getTextProduct(it)
+            FutureText(MyApplication.appContext, homeScreenTextCards[it].product, homeScreenTextCards[it]::setup)
         }
         homeScreenImageCards.indices.forEach {
-            getImageProduct(it)
+//            getImageProduct(it)
+            FutureBytes2(MyApplication.appContext,
+                    { UtilityDownload.getImageProduct(MyApplication.appContext, homeScreenImageCards[it].product) },
+                    homeScreenImageCards[it]::set
+            )
         }
         homeScreenWebViews.indices.forEach { _ ->
             getWebProduct()
@@ -473,16 +478,16 @@ class LocationFragment : Fragment() {
         homeScreenWebViews.last().loadUrl(forecastUrl)
     }
 
-    private fun getTextProduct(productIndex: Int) {
-        FutureText(MyApplication.appContext, homeScreenTextCards[productIndex].product, homeScreenTextCards[productIndex]::setup)
-    }
+//    private fun getTextProduct(productIndex: Int) {
+//        FutureText(MyApplication.appContext, homeScreenTextCards[productIndex].product, homeScreenTextCards[productIndex]::setup)
+//    }
 
-    private fun getImageProduct(productIndex: Int) {
-        FutureBytes2(MyApplication.appContext,
-                { UtilityDownload.getImageProduct(MyApplication.appContext, homeScreenImageCards[productIndex].product) },
-                homeScreenImageCards[productIndex]::set
-        )
-    }
+//    private fun getImageProduct(productIndex: Int) {
+//        FutureBytes2(MyApplication.appContext,
+//                { UtilityDownload.getImageProduct(MyApplication.appContext, homeScreenImageCards[productIndex].product) },
+//                homeScreenImageCards[productIndex]::set
+//        )
+//    }
 
     private val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
