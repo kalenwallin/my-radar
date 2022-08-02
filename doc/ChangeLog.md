@@ -1,17 +1,15 @@
 ```
-// TODO [FIX] chromeOS: text size for observations in nexrad
-// TODO [FIX] storm reports - having location follow gps breaks the location marker
-// TODO [REF] WXGLRender rename rid to radarSite
-// TODO [FIX] NSSL WRF needs better runtime detection (reference C++ code)
-// TODO [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
-// TODO [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
-// TODO [REF] migrate all to Future* (BackgroundFetch, Nexrad)
-// TODO [ADD] have nexrad long press verbiage match iOS version
-// TODO [REF] replace String.format with stuff in to.kt
-// TODO [FIX] review multipane data usage
-// TODO [ADD] user request for metar homescreen widget
-// TODO [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
-// TODO [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
+// [FIX] chromeOS: text size for observations in nexrad
+// [FIX] storm reports - having location follow gps breaks the location marker
+// [REF] WXGLRender rename rid to radarSite
+// [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
+// [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
+// [REF] migrate all to Future* (BackgroundFetch, Nexrad)
+// [REF] replace String.format with stuff in to.kt
+// [FIX] review multipane data usage
+// [ADD] user request for metar homescreen widget
+// [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
+// [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] SPC HREF radar stuff
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	API 23	Marshmallow
@@ -36,6 +34,9 @@
 ## 55648 2022_08_02
 * [ADD] ImageMap.java - change base class from android.widget.ImageView to androidx.appcompat.widget.AppCompatImageView
 * [FIX] ObjectCurrentConditions.kt - if the heat index and the temp (both rounded) are equal, don't show heat index
+* [ADD] SPC MCD/Watch summary icons in SPC Tab now show only images regardless of how many Watch or MCD there are. This resolves one bug
+          and makes the interface more predictable. Please note that the "Severe Dashboard" accessible on the main screen via octagon icon
+          is the preferred method to see MCD/Watch. When the Navigation drawer is configured as compared to Tabs they are not even visible.
 
 ## 55647 2022_08_02
 * [REF] misc refactor (radar incl)
