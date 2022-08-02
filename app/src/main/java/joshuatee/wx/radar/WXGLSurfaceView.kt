@@ -294,9 +294,9 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
 
     // used only if center on location enabled
     fun resetView() {
-        density = (wxglRender.ortInt * 2).toFloat() / width
-        xMiddle = (width / 2).toFloat()
-        yMiddle = (height / 2).toFloat()
+        density = (wxglRender.ortInt * 2.0f) / width
+        xMiddle = width / 2.0f
+        yMiddle = height / 2.0f
         val zoomFactor = 1.0f
         if (RadarPreferences.wxoglCenterOnLocation) {
             if (RadarPreferences.dualpaneshareposn && !locationFragment) {
@@ -325,11 +325,11 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     }
 
     override fun onDoubleTap(event: MotionEvent): Boolean {
-        density = (wxglRender.ortInt * 2).toFloat() / width
+        density = (wxglRender.ortInt * 2.0f) / width
         xPos = event.x
         yPos = event.y
-        xMiddle = (width / 2).toFloat()
-        yMiddle = (height / 2).toFloat()
+        xMiddle = width / 2.0f
+        yMiddle = height / 2.0f
         if (!RadarPreferences.wxoglCenterOnLocation) {
             if (RadarPreferences.dualpaneshareposn && !locationFragment) {
                 mScaleFactor *= 2.0f
@@ -378,7 +378,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     }
 
     fun zoomInByKey(paneScaleFactor: Float = 1.0f) {
-        density = (wxglRender.ortInt * 2).toFloat() / width
+        density = (wxglRender.ortInt * 2.0f) / width
         mScaleFactor *= 2.0f * paneScaleFactor
         if (RadarPreferences.dualpaneshareposn && !locationFragment) {
             (0 until numPanes).forEach {
