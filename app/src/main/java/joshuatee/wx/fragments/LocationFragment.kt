@@ -575,12 +575,12 @@ class LocationFragment : Fragment() {
 
     private fun getAllRadars() {
         wxglSurfaceViews.indices.forEach {
-            // TODO FIXME cleanup
-            if (!(PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref)) {
-                getRadar(it)
-            } else {
-                getRadar(it)
-            }
+            getRadar(it)
+//            if (!(PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref)) {
+//                getRadar(it)
+//            } else {
+//                getRadar(it)
+//            }
         }
     }
 
