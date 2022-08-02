@@ -160,41 +160,14 @@ class WX : CommonActionBarFragment() {
             DrawerHeaderItem(drawerLayout, headerLayout, R.id.visibleSatelliteButton, R.id.visibleSatelliteText, tint, gravityForDrawer) {
                 Route.vis(this)
             }
-
-            val wfoButton = headerLayout.findViewById<ImageButton>(R.id.wfoButton)
-            val wfoText = headerLayout.findViewById<TextView>(R.id.wfoText)
-            val hourlyButton = headerLayout.findViewById<ImageButton>(R.id.hourlyButton)
-            val hourlyText = headerLayout.findViewById<TextView>(R.id.hourlyText)
-            val settingsButton = headerLayout.findViewById<ImageButton>(R.id.settingsButton)
-            val settingsText = headerLayout.findViewById<TextView>(R.id.settingsText)
-            listOf(wfoButton, hourlyButton, settingsButton).forEach {
-                it.backgroundTintList = tint
-            }
-
-
-            wfoButton.setOnClickListener {
+            DrawerHeaderItem(drawerLayout, headerLayout, R.id.wfoButton, R.id.wfoText, tint, gravityForDrawer) {
                 Route.wfoText(this)
-                drawerLayout.closeDrawer(gravityForDrawer)
             }
-            wfoText.setOnClickListener {
-                Route.wfoText(this)
-                drawerLayout.closeDrawer(gravityForDrawer)
-            }
-            hourlyButton.setOnClickListener {
+            DrawerHeaderItem(drawerLayout, headerLayout, R.id.hourlyButton, R.id.hourlyText, tint, gravityForDrawer) {
                 Route.hourly(this)
-                drawerLayout.closeDrawer(gravityForDrawer)
             }
-            hourlyText.setOnClickListener {
-                Route.hourly(this)
-                drawerLayout.closeDrawer(gravityForDrawer)
-            }
-            settingsButton.setOnClickListener{
+            DrawerHeaderItem(drawerLayout, headerLayout, R.id.settingsButton, R.id.settingsText, tint, gravityForDrawer) {
                 Route.settings(this)
-                drawerLayout.closeDrawer(gravityForDrawer)
-            }
-            settingsText.setOnClickListener{
-                Route.settings(this)
-                drawerLayout.closeDrawer(gravityForDrawer)
             }
             UtilityNavDrawer.hideItems(this, navigationView)
             navigationView.setNavigationItemSelectedListener{ item ->
