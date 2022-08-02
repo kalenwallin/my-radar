@@ -34,6 +34,8 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
+import joshuatee.wx.objects.TextSize
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.VBox
 
@@ -118,7 +120,9 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
         titleString = "$activityLabel " + mcdNumbers.toString().replace("[{}]".toRegex(), "").replace("\\[|\\]".toRegex(), "").replace("w", "")
         title = titleString
         if (mcdList.isEmpty()) {
-            CardText(this, box, toolbar, toolbarBottom, nothingPresentStr)
+            val nothingCard = CardText(this, box.get(), nothingPresentStr, TextSize.MEDIUM)
+            nothingCard.setPaddingAmount(UIPreferences.padding)
+            nothingCard.setTextColor(UIPreferences.textHighlightColor)
         }
     }
 
