@@ -291,10 +291,10 @@ class LocationFragment : Fragment() {
             getForecastData()
         }
         homeScreenTextCards.indices.forEach {
-            getTextProduct(it.toString())
+            getTextProduct(it)
         }
         homeScreenImageCards.indices.forEach {
-            getImageProduct(it.toString())
+            getImageProduct(it)
         }
         homeScreenWebViews.indices.forEach { _ ->
             getWebProduct()
@@ -473,13 +473,11 @@ class LocationFragment : Fragment() {
         homeScreenWebViews.last().loadUrl(forecastUrl)
     }
 
-    private fun getTextProduct(productString: String) {
-        val productIndex = To.int(productString)
+    private fun getTextProduct(productIndex: Int) {
         FutureText(MyApplication.appContext, homeScreenTextCards[productIndex].product, homeScreenTextCards[productIndex]::setup)
     }
 
-    private fun getImageProduct(productString: String) {
-        val productIndex = To.int(productString)
+    private fun getImageProduct(productIndex: Int) {
         FutureBytes2(MyApplication.appContext,
                 { UtilityDownload.getImageProduct(MyApplication.appContext, homeScreenImageCards[productIndex].product) },
                 homeScreenImageCards[productIndex]::set
