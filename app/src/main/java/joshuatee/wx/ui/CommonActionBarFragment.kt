@@ -142,6 +142,9 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
     }
 
     fun openActivity(context: Context, activityName: String) {
-        Route(context, UtilityHomeScreen.HM_CLASS[activityName]!!, UtilityHomeScreen.HM_CLASS_ID[activityName]!!, UtilityHomeScreen.HM_CLASS_ARGS[activityName]!!)
+        Route(context,
+                UtilityHomeScreen.HM_CLASS[activityName]!!,
+                UtilityHomeScreen.HM_CLASS_ID[activityName]!!,
+                UtilityHomeScreen.HM_CLASS_ARGS[activityName]!!)
     }
 }
