@@ -212,5 +212,9 @@ class Route() {
         fun locationEdit(context: Context, array: Array<String>) {
             Route(context, SettingsLocationGenericActivity::class.java, SettingsLocationGenericActivity.LOC_NUM, array)
         }
+
+        fun severeDash(context: Context) {
+            Route(context, SevereDashboardActivity::class.java)
+        }
     }
 }

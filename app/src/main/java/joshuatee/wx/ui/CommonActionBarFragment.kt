@@ -121,7 +121,9 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
         Route.wfoText(this)
     }
 
-    fun openSettings() = Route(this, SettingsMainActivity::class.java)
+    fun openSettings() {
+        Route.settings(this)
+    }
 
     fun openVis() {
         Route.vis(this)
@@ -129,7 +131,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
 
     fun openDashboard() {
         if (Location.isUS) {
-            Route(this, SevereDashboardActivity::class.java)
+            Route.severeDash(this)
         } else {
             Route(this, CanadaAlertsActivity::class.java)
         }

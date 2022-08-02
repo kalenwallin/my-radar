@@ -154,7 +154,7 @@ class WX : CommonActionBarFragment() {
                 GravityCompat.START
             }
             DrawerHeaderItem(drawerLayout, headerLayout, R.id.severeDashboardButton, R.id.severeDashboardText, tint, gravityForDrawer) {
-                Route(this, SevereDashboardActivity::class.java)
+                Route.severeDash(this)
             }
             DrawerHeaderItem(drawerLayout, headerLayout, R.id.visibleSatelliteButton, R.id.visibleSatelliteText, tint, gravityForDrawer) {
                 Route.vis(this)
