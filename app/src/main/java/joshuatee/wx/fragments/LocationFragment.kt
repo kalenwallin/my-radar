@@ -622,8 +622,7 @@ class LocationFragment : Fragment() {
                         activityReference,
                         ::getContent,
                         ::resetAllGlview,
-                        ::getAllRadars
-                )
+                        ::getAllRadars)
             } else {
                 UtilityLocationFragment.handleIconTap(
                         strName,
@@ -631,8 +630,7 @@ class LocationFragment : Fragment() {
                         activityReference,
                         ::getContent,
                         ::resetAllGlview,
-                        ::getAllRadars
-                )
+                        ::getAllRadars)
             }
             dialog.dismiss()
         }
