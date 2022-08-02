@@ -148,40 +148,30 @@ class WX : CommonActionBarFragment() {
             // TODO chunk below needs a lot of refactor , create static Route and pass drawer to close as optional
             val statusText = headerLayout.findViewById<TextView>(R.id.statusText)
             statusText.visibility = View.GONE
-            val severeDashboardButton = headerLayout.findViewById<ImageButton>(R.id.severeDashboardButton)
-            val severeDashboardText = headerLayout.findViewById<TextView>(R.id.severeDashboardText)
-            val visButton = headerLayout.findViewById<ImageButton>(R.id.visibleSatelliteButton)
-            val visText = headerLayout.findViewById<TextView>(R.id.visibleSatelliteText)
+
+            val gravityForDrawer = if (UIPreferences.navDrawerMainScreenOnRight) {
+                GravityCompat.END
+            } else {
+                GravityCompat.START
+            }
+            DrawerHeaderItem(drawerLayout, headerLayout, R.id.severeDashboardButton, R.id.severeDashboardText, tint, gravityForDrawer) {
+                Route(this, SevereDashboardActivity::class.java)
+            }
+            DrawerHeaderItem(drawerLayout, headerLayout, R.id.visibleSatelliteButton, R.id.visibleSatelliteText, tint, gravityForDrawer) {
+                Route.vis(this)
+            }
+
             val wfoButton = headerLayout.findViewById<ImageButton>(R.id.wfoButton)
             val wfoText = headerLayout.findViewById<TextView>(R.id.wfoText)
             val hourlyButton = headerLayout.findViewById<ImageButton>(R.id.hourlyButton)
             val hourlyText = headerLayout.findViewById<TextView>(R.id.hourlyText)
             val settingsButton = headerLayout.findViewById<ImageButton>(R.id.settingsButton)
             val settingsText = headerLayout.findViewById<TextView>(R.id.settingsText)
-            listOf(severeDashboardButton, visButton, wfoButton, hourlyButton, settingsButton).forEach {
+            listOf(wfoButton, hourlyButton, settingsButton).forEach {
                 it.backgroundTintList = tint
             }
-            val gravityForDrawer = if (UIPreferences.navDrawerMainScreenOnRight) {
-                GravityCompat.END
-            } else {
-                GravityCompat.START
-            }
-            severeDashboardButton.setOnClickListener {
-                Route(this, SevereDashboardActivity::class.java)
-                drawerLayout.closeDrawer(gravityForDrawer)
-            }
-            severeDashboardText.setOnClickListener {
-                Route(this, SevereDashboardActivity::class.java)
-                drawerLayout.closeDrawer(gravityForDrawer)
-            }
-            visButton.setOnClickListener {
-                Route.vis(this)
-                drawerLayout.closeDrawer(gravityForDrawer)
-            }
-            visText.setOnClickListener {
-                Route.vis(this)
-                drawerLayout.closeDrawer(gravityForDrawer)
-            }
+
+
             wfoButton.setOnClickListener {
                 Route.wfoText(this)
                 drawerLayout.closeDrawer(gravityForDrawer)
