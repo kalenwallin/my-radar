@@ -33,9 +33,11 @@
 ```
 [[_TOC_]]
 
-TEST: nexrad immersive mode, nexrad transparent status bar
-TEST: nexrad and gps location dot
-TEST: nexrad long press
+TEST 55647: nexrad immersive mode, nexrad transparent status bar
+TEST 55647: nexrad and gps location dot
+TEST 55647: nexrad long press
+
+## 55648 2022_08_02
 
 ## 55647 2022_08_02
 * [REF] misc refactor (radar incl)
