@@ -190,7 +190,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             Jni.genIndex(triangleIndexBuffer, breakSize15, breakSize15)
             Jni.genIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
         }
-        RadarPreferences.radarWarningPolygons.forEach { genericWarningBuffers.add(ObjectOglBuffers(it)) }
+        RadarPreferences.radarWarningPolygons.forEach {
+            genericWarningBuffers.add(ObjectOglBuffers(it))
+        }
         if (UtilityUI.isTablet()) {
             zoomScreenScaleFactor = 2.0
         }
