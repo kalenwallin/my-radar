@@ -46,19 +46,14 @@ import joshuatee.wx.radar.*
 import joshuatee.wx.settings.*
 import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.*
-//import kotlinx.coroutines.Dispatchers
-//import kotlinx.coroutines.GlobalScope
-//import kotlinx.coroutines.launch
-//import kotlinx.coroutines.withContext
 
 class LocationFragment : Fragment() {
 
     //
     // Displays the main content when wX is first opened including current conditions
-    // hazards, 7 days and radar ( option )
+    // hazards, 7 days and radar (settings->homescreen can change this)
     //
 
-//    private val uiDispatcher = Dispatchers.Main
     private lateinit var scrollView: ScrollView
     private lateinit var locationDialogue: ObjectDialogue
     private lateinit var locationLabel: CardText
