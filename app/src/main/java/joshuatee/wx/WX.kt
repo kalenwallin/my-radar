@@ -117,7 +117,6 @@ class WX : CommonActionBarFragment() {
         vpa = ViewPagerAdapter(this)
         viewPager.adapter = vpa
         slidingTabLayout.tabGravity = TabLayout.GRAVITY_FILL
-//        slidingTabLayout.setupWithViewPager(viewPager)
         TabLayoutMediator(slidingTabLayout, viewPager) { tab, position ->
             tab.text = "OBJECT ${(position + 1)}"
         }.attach()
@@ -212,7 +211,6 @@ class WX : CommonActionBarFragment() {
                 when (item.itemId) {
                     R.id.esrl -> Route.model(this, arrayOf("1", "ESRL", "ESRL"))
                     R.id.rainfall_outlook -> Route(this, WpcRainfallForecastSummaryActivity::class.java)
-//                    R.id.glcfs -> Route.model(this, arrayOf("1", "GLCFS", "GLCFS"))
                     R.id.goes_conus_wv -> Route(this, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "09"))
                     R.id.goes_global -> Route(this, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("GOESFD"))
                     R.id.lightning -> {
