@@ -755,7 +755,6 @@ class LocationFragment : Fragment() {
                     boxForecast?.addWidget(objectCard7Day.get())
                     sevenDayCards.add(objectCard7Day)
                 }
-                // sunrise card
                 val cardSunrise = CardText(activityReference)
                 cardSunrise.center()
                 cardSunrise.connect { scrollView.smoothScrollTo(0, 0) }
@@ -766,9 +765,6 @@ class LocationFragment : Fragment() {
                 }
                 boxForecast?.addWidget(cardSunrise.get())
             }
-            //
-            // Canada legal card
-            //
             if (!Location.isUS && homescreenFavLocal.contains("TXT-7DAY2")) {
                 ObjectCALegal(activityReference, boxForecast!!.get(), UtilityCanada.getLocationUrl(Location.x, Location.y))
             }
@@ -820,7 +816,6 @@ class LocationFragment : Fragment() {
 
     // FIXME change to return context and use getContext in API greater then 22
     // FIXME duplicate for 2 other areas
-
     private val activityReference: FragmentActivity
         get() {
             if (mActivity == null) {
