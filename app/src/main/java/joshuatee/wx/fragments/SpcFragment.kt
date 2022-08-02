@@ -166,9 +166,9 @@ class SpcFragment : Fragment() {
                 spcPref += "spchref:"
                 Utility.writePref("FRAGMENT_SPC_ORDER", spcPref)
             }
-            val tileOrderArr = spcPref.split(":").dropLastWhile { it.isEmpty() }
-            return tileOrderArr
+            val tiles = spcPref.split(":").dropLastWhile { it.isEmpty() }
+            return tiles
                     .filterNot { it.contains("modeltt") }.filterNot { it.contains("spcsseo") }
-                    .mapTo(mutableListOf()) { hm[it]!! }
+                    .map { hm[it]!! }.toMutableList()
         }
 }
