@@ -16,11 +16,10 @@
 // [REF] After Oct 2023 - raise minSDK to Android 7.1 API 25 Nougat (update upcoming changes)
 // [REF] WXGLRender should show elements based on pref not buffer size (ca/mx statelines ex.)
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
-// [FIX] SpcMcdWatchShowSummaryActivity - radar icon does not work
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
-// [REF] rationalize multiple MCD activities, onrestart for MCD
+// [REF] onrestart for MCD
 // [REF] ObjectDateTime migration
 // [ADD] explore https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md 
 // [REF] deprecate ExternalDuplicateRemover used in UtilityVtec
