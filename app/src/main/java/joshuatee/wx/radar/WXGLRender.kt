@@ -477,8 +477,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             matrixView[it] = 0.0f
             matrixProjectionAndView[it] = 0.0f
         }
-        Matrix.orthoM(matrixProjection, 0, (-1 * ortInt).toFloat(), ortInt.toFloat(), -1.0f * ortInt.toFloat() * (1 / surfaceRatio),
-                ortInt * (1 / surfaceRatio), 1.0f, -1.0f)
+        Matrix.orthoM(matrixProjection, 0, (-1.0f * ortInt), ortInt.toFloat(), -1.0f * ortInt * (1.0f / surfaceRatio),
+                ortInt * (1.0f / surfaceRatio), 1.0f, -1.0f)
         Matrix.setLookAtM(matrixView, 0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f)
         Matrix.multiplyMM(matrixProjectionAndView, 0, matrixProjection, 0, matrixView, 0)
         Matrix.multiplyMM(matrixProjectionAndViewOrig, 0, matrixProjection, 0, matrixView, 0)
@@ -490,25 +490,43 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
     }
 
-    private fun scaleLength(currentLength: Float) = if (zoom > 1.01f) currentLength / zoom * 2 else currentLength
+    private fun scaleLength(currentLength: Float) = if (zoom > 1.01f) currentLength / zoom * 2.0f else currentLength
 
-    fun constructStateLines() = constructGenericGeographic(stateLineBuffers)
+    fun constructStateLines() {
+        constructGenericGeographic(stateLineBuffers)
+    }
 
-    fun constructHWLines() = constructGenericGeographic(hwBuffers)
+    fun constructHWLines() {
+        constructGenericGeographic(hwBuffers)
+    }
 
-    fun deconstructHWLines() = deconstructGenericGeographic(hwBuffers)
+    fun deconstructHWLines() {
+        deconstructGenericGeographic(hwBuffers)
+    }
 
-    fun constructHWEXTLines() = constructGenericGeographic(hwExtBuffers)
+    fun constructHWEXTLines() {
+        constructGenericGeographic(hwExtBuffers)
+    }
 
-    fun deconstructHWEXTLines() = deconstructGenericGeographic(hwExtBuffers)
+    fun deconstructHWEXTLines() {
+        deconstructGenericGeographic(hwExtBuffers)
+    }
 
-    fun constructLakes() = constructGenericGeographic(lakeBuffers)
+    fun constructLakes() {
+        constructGenericGeographic(lakeBuffers)
+    }
 
-    fun deconstructLakes() = deconstructGenericGeographic(lakeBuffers)
+    fun deconstructLakes() {
+        deconstructGenericGeographic(lakeBuffers)
+    }
 
-    fun constructCounty() = constructGenericGeographic(countyLineBuffers)
+    fun constructCounty() {
+        constructGenericGeographic(countyLineBuffers)
+    }
 
-    fun deconstructCounty() = deconstructGenericGeographic(countyLineBuffers)
+    fun deconstructCounty() {
+        deconstructGenericGeographic(countyLineBuffers)
+    }
 
     // if the rectangular projection is realized.
     private fun constructGenericGeographic(buffers: ObjectOglBuffers) {
@@ -549,7 +567,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.setToPositionZero()
     }
 
-    private fun deconstructGenericGeographic(buffers: ObjectOglBuffers) { buffers.isInitialized = false }
+    private fun deconstructGenericGeographic(buffers: ObjectOglBuffers) {
+        buffers.isInitialized = false
+    }
 
     private fun constructGenericLinesShort(buffers: ObjectOglBuffers, list: List<Double>) {
         val remainder: Int
@@ -592,7 +612,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructGenericLinesShort(stiBuffers, WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers))
     }
 
-    fun deconstructStiLines() { deconstructGenericLines(stiBuffers) }
+    fun deconstructStiLines() {
+        deconstructGenericLines(stiBuffers)
+    }
 
     fun constructWatchMcdLines() {
         constructGenericLines(mcdBuffers)
@@ -663,7 +685,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         if (RadarPreferences.locationDotFollowsGps) {
             locCircleBuffers.lenInit = locationDotBuffers.lenInit
             val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(gpsX, gpsY, projectionNumbers)
-            gpsLatLonTransformed[0] = -gpsCoordinates[0].toFloat()
+            gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
             UtilityWXOGLPerf.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
         }
@@ -723,9 +745,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         tvsBuffers.isInitialized = false
     }
 
-    fun constructMpdLines() = constructGenericLines(mpdBuffers)
+    fun constructMpdLines() {
+        constructGenericLines(mpdBuffers)
+    }
 
-    fun deconstructMpdLines() = deconstructGenericLines(mpdBuffers)
+    fun deconstructMpdLines() {
+        deconstructGenericLines(mpdBuffers)
+    }
 
     private fun constructGenericLines(buffers: ObjectOglBuffers) {
         var list = listOf<Double>()
@@ -733,7 +759,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type).toList()
             PolygonType.TST, PolygonType.TOR, PolygonType.FFW -> list = WXGLPolygonWarnings.add(projectionNumbers, buffers.type).toList()
             PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers).toList()
-            else -> if (buffers.warningType != null) list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!).toList()
+            else -> if (buffers.warningType != null) {
+                list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!).toList()
+            }
         }
         buffers.breakSize = 15000
         buffers.chunkCount = 1

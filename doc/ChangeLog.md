@@ -34,9 +34,11 @@
 [[_TOC_]]
 
 TEST: nexrad immersive mode, nexrad transparent status bar
+TEST: nexrad and gps location dot
+TEST: nexrad long press
 
-## 55647 2022_08_01
-* [REF] misc refactor
+## 55647 2022_08_02
+* [REF] misc refactor (radar incl)
 * [FIX] deprecations in UtilityUI.immersiveMode, Nexrad related to tranparent status bar
 
 ## 55646 2022_08_01
