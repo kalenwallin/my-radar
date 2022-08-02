@@ -30,6 +30,7 @@
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [REF] ImageMap.java: This custom view should extend `androidx.appcompat.widget.AppCompatImageView` instead
+// [REF] remove unecessary toFloat or toDouble
 ```
 [[_TOC_]]
 
