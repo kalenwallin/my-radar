@@ -81,7 +81,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradRadarBackgroundColor)
     private val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
     private val stateLineBuffers = ObjectOglBuffers(GeographyType.STATE_LINES, 0.0f)
-    private val countyLineBuffers = ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f) // was .75
+    private val countyLineBuffers = ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f)
     private val hwBuffers = ObjectOglBuffers(GeographyType.HIGHWAYS, 0.45f)
     private val hwExtBuffers = ObjectOglBuffers(GeographyType.HIGHWAYS_EXTENDED, 3.00f)
     private val lakeBuffers = ObjectOglBuffers(GeographyType.LAKES, zoomToHideMiscFeatures)
@@ -104,7 +104,12 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val genericWarningBuffers = mutableListOf<ObjectOglBuffers>()
     private var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
     private var wpcFrontPaints = mutableListOf<Int>()
-    private val colorSwo = intArrayOf(Color.MAGENTA, Color.RED, Color.rgb(255, 140, 0), Color.YELLOW, Color.rgb(0, 100, 0))
+    private val colorSwo = intArrayOf(
+            Color.MAGENTA,
+            Color.RED,
+            Color.rgb(255, 140, 0),
+            Color.YELLOW,
+            Color.rgb(0, 100, 0))
     private var breakSize15 = 15000
     private val breakSizeRadar = 15000
     private var positionHandle = 0
@@ -130,13 +135,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 UtilityWXOGLPerf.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
             }
         }
-    private var surfaceRatio = 0f
-    var x = 0f
+    private var surfaceRatio = 0.0f
+    var x = 0.0f
         set(x) {
             field = x
             positionXGlobal = x
         }
-    var y = 0f
+    var y = 0.0f
         set(y) {
             field = y
             positionYGlobal = y
@@ -155,11 +160,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     val ortInt = 400
     var zoomScreenScaleFactor = 1.0
     private val projectionType = ProjectionType.WX_OGL
-    // this controls if the projection is mercator (nexrad) or 4326 / rectangular
-    // after you zoom out past a certain point you need to hide the nexrad, show the mosaic
-    // and reconstruct all geometry and warning/watch lines using 4326 projection (set this variable to false to not use mercator transformation )
-    // so far, only the base geometry ( state lines, county, etc ) respect this setting
-//    private var useMercatorProjection = true
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
     private var projectionNumbers = ProjectionNumbers()
