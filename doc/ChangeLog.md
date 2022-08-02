@@ -30,9 +30,6 @@
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
-// [REF] ImageMap.java: This custom view should extend `androidx.appcompat.widget.AppCompatImageView` instead
-// [REF] remove unecessary toFloat or toDouble
-// [REF] move ImageMap.java to external/
 ```
 [[_TOC_]]
 
