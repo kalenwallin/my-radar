@@ -24,6 +24,7 @@
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [REF] rationalize multiple MCD activities, onrestart for MCD
 // [REF] ObjectDateTime migration
+// [ADD] explore https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md 
 // [REF] deprecate ExternalDuplicateRemover used in UtilityVtec
 // [ADD] deprecate launch to radar (add to gitlab page after API25 or lower is deprecated, static pinned launchers supported in API26 Android 8.0)
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
@@ -34,11 +35,8 @@
 ```
 [[_TOC_]]
 
-TEST 55647: nexrad immersive mode, nexrad transparent status bar
-TEST 55647: nexrad and gps location dot
-TEST 55647: nexrad long press
-
 ## 55648 2022_08_02
+* 
 
 ## 55647 2022_08_02
 * [REF] misc refactor (radar incl)

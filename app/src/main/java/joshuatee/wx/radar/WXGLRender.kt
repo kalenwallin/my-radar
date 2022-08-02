@@ -599,9 +599,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
             for (notUsed in 0 until buffers.breakSize) {
                 buffers.putFloat(list[vList].toFloat())
-                buffers.putFloat(list[vList + 1].toFloat() * -1)
+                buffers.putFloat(list[vList + 1].toFloat() * -1.0f)
                 buffers.putFloat(list[vList + 2].toFloat())
-                buffers.putFloat(list[vList + 3].toFloat() * -1)
+                buffers.putFloat(list[vList + 3].toFloat() * -1.0f)
                 vList += 4
             }
         }
