@@ -9,7 +9,6 @@ joshua.tee@gmail.com
 package joshuatee.wx.telecine
 
 import android.annotation.SuppressLint
-import android.annotation.TargetApi
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -69,9 +68,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.util.FileProvider
-import joshuatee.wx.util.UtilityTime
 
-@TargetApi(Build.VERSION_CODES.LOLLIPOP)
 internal class RecordingSession(
     private val context: Context,
     private val listener: Listener,

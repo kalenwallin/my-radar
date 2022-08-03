@@ -24,7 +24,6 @@ import android.os.Build
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.util.UtilityTime
 
 class TelecineService : Service() {
 

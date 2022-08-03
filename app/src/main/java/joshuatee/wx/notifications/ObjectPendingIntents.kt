@@ -27,7 +27,6 @@ import android.content.Context
 import android.content.Intent
 import joshuatee.wx.nhc.ObjectNhcStormDetails
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.util.UtilityTime
 
 class ObjectPendingIntents {
 

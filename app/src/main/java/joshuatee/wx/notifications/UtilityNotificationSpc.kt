@@ -45,7 +45,6 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityTime
 
 internal object UtilityNotificationSpc {
 
