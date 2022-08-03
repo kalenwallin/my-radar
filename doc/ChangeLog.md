@@ -19,7 +19,6 @@
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
-// [REF] onrestart for MCD
 // [REF] ObjectDateTime migration
 // [ADD] explore https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md 
 // [REF] deprecate ExternalDuplicateRemover used in UtilityVtec
