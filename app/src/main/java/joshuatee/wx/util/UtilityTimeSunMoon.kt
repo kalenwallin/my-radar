@@ -26,6 +26,7 @@ import android.text.format.DateFormat
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.external.ExternalSunriseLocation
 import joshuatee.wx.external.ExternalSunriseSunsetCalculator
+import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.radar.RID
 import joshuatee.wx.settings.Location
 import java.util.Calendar
@@ -86,5 +87,6 @@ object UtilityTimeSunMoon {
     }
 
     fun getForHomeScreen(context: Context) =
-        getSunriseSunset(context, Location.currentLocationStr, false) + GlobalVariables.newline + UtilityTime.gmtTime()
+        getSunriseSunset(context, Location.currentLocationStr, false) +
+                GlobalVariables.newline + ObjectDateTime.gmtTime()
 }

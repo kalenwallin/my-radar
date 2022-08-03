@@ -309,7 +309,7 @@ class LocationFragment : Fragment() {
         if (UIPreferences.locDisplayImg) {
             getAllRadars()
         }
-        val currentTime = UtilityTime.currentTimeMillis()
+        val currentTime = ObjectDateTime.currentTimeMillis()
         lastRefresh = currentTime / 1000
         // TODO FIXME what is this for?
         Utility.writePrefLong(MyApplication.appContext, "LOC_LAST_UPDATE", lastRefresh)
@@ -335,7 +335,7 @@ class LocationFragment : Fragment() {
             it.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         }
         // TODO use a Timer class to handle the data refresh stuff
-        val currentTime = UtilityTime.currentTimeMillis()
+        val currentTime = ObjectDateTime.currentTimeMillis()
         val currentTimeSec = currentTime / 1000
         val refreshIntervalSec = (UIPreferences.refreshLocMin * 60).toLong()
         val xOld = x

@@ -9,25 +9,19 @@
 // [FIX] review multipane data usage
 // [ADD] user request for metar homescreen widget
 // [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
-// [ADD] look to replace AWC radar mosaics with normal NWS (looks like AWC website redesign might obsolete)
 // [FIX] SPC HREF radar stuff
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	API 23	Marshmallow
-// [REF] After Oct 2023 - raise minSDK to Android 7.1 API 25 Nougat (update upcoming changes)
 // [REF] WXGLRender should show elements based on pref not buffer size (ca/mx statelines ex.)
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
-// [REF] ObjectDateTime migration
 // [ADD] explore https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md 
-// [REF] deprecate ExternalDuplicateRemover used in UtilityVtec
-// [ADD] deprecate launch to radar (add to gitlab page after API25 or lower is deprecated, static pinned launchers supported in API26 Android 8.0)
+// [REF] deprecate ExternalDuplicateRemover used in ObjectWarning
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
-// [ADD] severe dash indicator when downloads done
-// [REF] move UtilityVtec into ObjectWarning
 ```
 [[_TOC_]]
 
@@ -42,7 +36,8 @@
 * [ADD] SPC MCD/Watch summary - if no watch or mcd is present use a bigger font with a "high light" color
 * [ADD] SPC MCD/Watch summary - add timer and onrestart
 * [ADD] SPC MCD/Watch single - add onrestart
-* [REF] ObjectDateTime migration (wip)
+* [REF] ObjectDateTime migration
+* [ADD] In severe dashboard if no warnings/watch/mcd/mpd are present show "None" in subtitle
 
 ## 55647 2022_08_02
 * [REF] misc refactor (radar incl)

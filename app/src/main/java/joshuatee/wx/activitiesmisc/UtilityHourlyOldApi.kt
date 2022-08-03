@@ -27,7 +27,6 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityIO
-import joshuatee.wx.util.UtilityTime
 import joshuatee.wx.util.UtilityString
 
 object UtilityHourlyOldApi {
@@ -60,7 +59,7 @@ object UtilityHourlyOldApi {
         val temp4List = UtilityString.parseXmlValue(rawData[3])
         val temp5List = UtilityString.parseXmlValue(rawData[4])
         var sb = ""
-        val year = UtilityTime.getYear()
+        val year = ObjectDateTime.getYear()
         val temp2Len = temp2List.size
         val temp3Len = temp3List.size
         val temp4Len = temp4List.size

@@ -27,68 +27,10 @@ import java.util.Date
 import java.util.GregorianCalendar
 import java.util.Locale
 import java.util.TimeZone
-import joshuatee.wx.Extensions.*
 
 object UtilityTime {
 
-    internal fun convertFromUtcForMetar(time: String): String {
-        var returnTime = time
-        val inputFormat = SimpleDateFormat("yyyy.MM.dd' 'HHmm", Locale.US)
-        inputFormat.timeZone = TimeZone.getTimeZone("UTC")
-        val outputFormat = SimpleDateFormat("MM-dd h:mm a", Locale.US)
-        try {
-            val date = inputFormat.parse(time)
-            returnTime = outputFormat.format(date!!)
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return returnTime
-    }
 
-    fun gmtTime(): String {
-        val dateFormatGmt = SimpleDateFormat("MM/dd/yyyy HH:mm", Locale.US)
-        dateFormatGmt.timeZone = TimeZone.getTimeZone("GMT")
-        return "GMT: " + dateFormatGmt.format(Date())
-    }
-
-    fun gmtTime(format: String): String {
-        val dateFormatGmt = SimpleDateFormat(format, Locale.US)
-        dateFormatGmt.timeZone = TimeZone.getTimeZone("GMT")
-        return dateFormatGmt.format(Date())
-    }
-
-    fun getDateAsString(format: String): String {
-        val cal = Calendar.getInstance()
-        val df = SimpleDateFormat(format, Locale.US)
-        return df.format(cal.time)
-    }
-
-    val currentHourIn24: Int
-        get() {
-            val calendar = GregorianCalendar()
-            val time = Date()
-            calendar.time = time
-            return calendar.get(Calendar.HOUR_OF_DAY)
-        }
-
-
-
-    fun getCurrentLocalTimeAsString(): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
-
-    fun getYear() = Calendar.getInstance().get(Calendar.YEAR)
-
-    fun day() = Calendar.getInstance().get(Calendar.DAY_OF_MONTH)
-
-
-
-    val currentHourInUtc: Int
-        get() = Calendar.getInstance(TimeZone.getTimeZone("GMT")).get(Calendar.HOUR_OF_DAY)
-
-
-
-
-
-    fun currentTimeMillis() = System.currentTimeMillis() // Long
 
 
 }

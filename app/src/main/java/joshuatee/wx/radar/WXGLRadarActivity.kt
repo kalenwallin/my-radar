@@ -41,7 +41,6 @@ import androidx.core.view.WindowCompat
 import joshuatee.wx.R
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.telecine.TelecineService
-import joshuatee.wx.settings.SettingsRadarActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
@@ -453,17 +452,15 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
             }
             // FIXME move to method
-            val tstCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
-            val torCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
-            val ffwCount = UtilityVtec.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
+            val tstCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
+            val torCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
+            val ffwCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
             if (RadarPreferences.radarWarnings) {
                 title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
             }
             if (PolygonType.MCD.pref && !archiveMode) {
                 withContext(Dispatchers.IO) {
-//                    UtilityDownloadMcd.get(this@WXGLRadarActivity)
                     ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this@WXGLRadarActivity)
-//                    UtilityDownloadWatch.get(this@WXGLRadarActivity)
                     ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this@WXGLRadarActivity)
                 }
                 if (!wxglRender.product.startsWith("2")) {
@@ -530,11 +527,15 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     animTriggerDownloads = false
                 }
                 for (r in animArray.indices) {
-                    while (inOglAnimPaused) SystemClock.sleep(delay.toLong())
+                    while (inOglAnimPaused) {
+                        SystemClock.sleep(delay.toLong())
+                    }
                     // formerly priorTime was set at the end but that is goofed up with pause
-                    priorTime = UtilityTime.currentTimeMillis()
+                    priorTime = ObjectDateTime.currentTimeMillis()
                     // added because if paused and then another icon life vel/ref it won't load correctly, likely timing issue
-                    if (!inOglAnim) break
+                    if (!inOglAnim) {
+                        break
+                    }
                     // if the first pass has completed, for L2 no longer uncompress, use the existing decomp files
                     if (loopCnt > 0)
                         wxglRender.constructPolygons("nexrad_anim$r", urlStr, false)
@@ -542,7 +543,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         wxglRender.constructPolygons("nexrad_anim$r", urlStr, true)
                     launch(uiDispatcher) { progressUpdate((r + 1).toString(), animArray.size.toString()) }
                     wxglSurfaceView.requestRender()
-                    timeMilli = UtilityTime.currentTimeMillis()
+                    timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
                         SystemClock.sleep(delay - ((timeMilli - priorTime)))
                     }
