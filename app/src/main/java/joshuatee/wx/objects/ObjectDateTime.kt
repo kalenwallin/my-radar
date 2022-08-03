@@ -68,6 +68,15 @@ class ObjectDateTime {
             return duration.toMinutes() > m * -1
         }
 
+        //
+        // Nexrad Radar
+        //
+
+
+        //
+        // Hourly
+        //
+
         // Hourly
         fun translateTimeForHourly(originalTime: String): String {
             val originalTimeComponents = originalTime.replace("T", "-").split("-")
@@ -107,6 +116,9 @@ class ObjectDateTime {
             }
         }
 
+        //
+        // Models
+        //
         // used by SPC HREF and NSSL WRF
         fun genModelRuns(time: String, hours: Int, timeStr: String): List<String> {
             val listRun = mutableListOf<String>()
