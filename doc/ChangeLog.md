@@ -34,7 +34,7 @@
 * [ADD] change SeekBar to AppCompatSeekBar in ObjectNumberPicker
 * [ADD] change Spinner to AppCompatSpinner in ObjectSpinner
 * [ADD] change Spinner to AppCompatSpinner in ObjectSpinner
-* [ADD] change TextView to AppCompatTextView in CardText
+* [ADD] change TextView to MaterialTextView in CardText
 
 ## 55650 2022_08_03
 * [REF] misc refactor
