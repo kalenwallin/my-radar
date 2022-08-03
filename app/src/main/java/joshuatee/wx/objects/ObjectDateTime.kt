@@ -23,6 +23,7 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
+import java.text.SimpleDateFormat
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -87,6 +88,25 @@ class ObjectDateTime {
                 else -> ""
             }
             return "$dayOfTheWeek $hourString"
+        }
+
+        // used by SPC HREF and NSSL WRF
+        fun genModelRuns(time: String, hours: Int, timeStr: String): List<String> {
+            val listRun = mutableListOf<String>()
+            val format = SimpleDateFormat(timeStr, Locale.US)
+            var parsed: Date
+            val oneMinuteInMillis: Long = 60000
+            var t: Long = 0
+            (1 until 4).forEach {
+                try {
+                    parsed = format.parse(time)!!
+                    t = parsed.time
+                } catch (e: Exception) {
+                    UtilityLog.handleException(e)
+                }
+                listRun.add(format.format(Date(t - 60 * oneMinuteInMillis * it.toLong() * hours.toLong())))
+            }
+            return listRun
         }
     }
 }
