@@ -59,7 +59,7 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
     private var polygonType = PolygonType.WATCH
     private lateinit var box: VBox
     private var mcdList = listOf<String>()
-    private var downloadTimer = DownloadTimer("MCD_WATCH_ACTIVITY")
+    private var downloadTimer = DownloadTimer("MCD_WATCH_SUMMARY_ACTIVITY")
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.spcmcdsummary, menu)

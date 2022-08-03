@@ -38,6 +38,7 @@
           is the preferred method to see MCD/Watch. When the Navigation drawer is configured as compared to Tabs they are not even visible.
 * [ADD] SPC MCD/Watch summary - if no watch or mcd is present use a bigger font with a "high light" color
 * [ADD] SPC MCD/Watch summary - add timer and onrestart
+* [ADD] SPC MCD/Watch single - add onrestart
 
 ## 55647 2022_08_02
 * [REF] misc refactor (radar incl)
