@@ -38,6 +38,7 @@
 * [ADD] SPC MCD/Watch summary - if no watch or mcd is present use a bigger font with a "high light" color
 * [ADD] SPC MCD/Watch summary - add timer and onrestart
 * [ADD] SPC MCD/Watch single - add onrestart
+* [REF] ObjectDateTime migration (wip)
 
 ## 55647 2022_08_02
 * [REF] misc refactor (radar incl)
