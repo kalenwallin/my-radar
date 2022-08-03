@@ -103,14 +103,6 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun updateText() {
         cardText.text = Utility.fromHtml(objectWatchProduct.text)
         toolbar.subtitle = objectWatchProduct.textForSubtitle
-//        if (tabletInLandscape) {
-//            image.set(objectWatchProduct.bitmap, 2)
-//        } else {
-//            image.set(objectWatchProduct.bitmap)
-//        }
-//        image.connect {
-//            Route.image(this, arrayOf(objectWatchProduct.imgUrl, objectWatchProduct.title, "true"))
-//        }
         UtilityTts.conditionalPlay(arguments, 1, applicationContext, objectWatchProduct.text, objectWatchProduct.prod)
     }
 
