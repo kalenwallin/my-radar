@@ -144,6 +144,11 @@ class WX : CommonActionBarFragment() {
                 headerLayout.setBackgroundColor(colorForWhite)
                 tint = ColorStateList.valueOf(colorForWhite)
             }
+            // For "Material3" based whiter them
+            if (UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB) {
+                val colorForWhite = ContextCompat.getColor(this, R.color.white)
+                navigationView.setBackgroundColor(colorForWhite)
+            }
             // TODO chunk below needs a lot of refactor , create static Route and pass drawer to close as optional
             val statusText = headerLayout.findViewById<TextView>(R.id.statusText)
             statusText.visibility = View.GONE
@@ -253,7 +258,7 @@ class WX : CommonActionBarFragment() {
     override fun onBackPressed() {
         if (UIPreferences.prefPreventAccidentalExit) {
             if (backButtonCounter < 1) {
-                ObjectPopupMessage(slidingTabLayout, "Please tap the back button one more time to close wX.")
+                ObjectPopupMessage(this, slidingTabLayout, "Please tap the back button one more time to close wX.")
                 backButtonCounter += 1
             } else {
                 finish()
