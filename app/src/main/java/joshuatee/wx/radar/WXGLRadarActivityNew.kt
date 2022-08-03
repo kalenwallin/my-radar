@@ -576,7 +576,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         val items = WXGLNexrad.getRadarInfo(this,"").split(" ")
         if (items.size > 3) {
             toolbar.subtitle = items[3]
-            if (UtilityTime.isRadarTimeOld(items[3]))
+            if (ObjectDateTime.isRadarTimeOld(items[3]))
                 toolbar.setSubtitleTextColor(Color.RED)
             else
                 toolbar.setSubtitleTextColor(Color.LTGRAY)

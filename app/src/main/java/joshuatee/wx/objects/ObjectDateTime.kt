@@ -23,6 +23,7 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.UtilityTime
 import java.text.SimpleDateFormat
 import java.time.Duration
 import java.time.LocalDateTime
@@ -84,6 +85,34 @@ class ObjectDateTime {
             val cal = Calendar.getInstance()
             cal.timeInMillis = sec
             return cal.time
+        }
+
+        fun isRadarTimeOld(radarTime: String): Boolean {
+            val radarTimeComponents = radarTime.split(":")
+            if (radarTimeComponents.size < 3) {
+                return false
+            }
+            val radarTimeHours = radarTimeComponents[0].toIntOrNull() ?: 0
+            val radarTimeMinutes = radarTimeComponents[1].toIntOrNull() ?: 0
+            val radarTimeTotalMinutes = radarTimeHours * 60 + radarTimeMinutes
+            val currentTime = UtilityTime.getCurrentLocalTimeAsString().split(" ")[1]
+            val currentTimeComponents = currentTime.split(":")
+            if (currentTimeComponents.size < 3) {
+                return false
+            }
+            val currentTimeHours = currentTimeComponents[0].toIntOrNull() ?: 0
+            val currentTimeMinutes = currentTimeComponents[1].toIntOrNull() ?: 0
+            val currentTimeTotalMinutes = currentTimeHours * 60 + currentTimeMinutes
+            if (currentTimeTotalMinutes < 30) {
+                return false
+            }
+            if (radarTimeTotalMinutes > currentTimeTotalMinutes) {
+                return true
+            }
+            if (radarTimeTotalMinutes < (currentTimeTotalMinutes - 20)) {
+                return true
+            }
+            return false
         }
 
         //
