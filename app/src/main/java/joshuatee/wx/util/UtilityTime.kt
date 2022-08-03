@@ -71,20 +71,7 @@ object UtilityTime {
             return calendar.get(Calendar.HOUR_OF_DAY)
         }
 
-    fun radarTime(volumeScanDate: Short, volumeScanTime: Int): Date {
-        val sec = ((volumeScanDate - 1) * 60 * 60 * 24 + volumeScanTime).toLong()
-        val milli = sec * 1000
-        val cal = Calendar.getInstance()
-        cal.timeInMillis = milli
-        return cal.time
-    }
 
-    fun radarTimeL2(days: Short, milliSeconds: Int): Date {
-        val sec = (days - 1).toLong() * 24 * 3600 * 1000 + milliSeconds
-        val cal = Calendar.getInstance()
-        cal.timeInMillis = sec
-        return cal.time
-    }
 
     fun getCurrentLocalTimeAsString(): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
 
