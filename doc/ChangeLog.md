@@ -32,6 +32,9 @@
 ## 55651 2022_08_03
 * [ADD] change CheckBox to MaterialCheckBox in ObjectSwitch
 * [ADD] change SeekBar to AppCompatSeekBar in ObjectNumberPicker
+* [ADD] change Spinner to AppCompatSpinner in ObjectSpinner
+* [ADD] change Spinner to AppCompatSpinner in ObjectSpinner
+* [ADD] change TextView to AppCompatTextView in CardText
 
 ## 55650 2022_08_03
 * [REF] misc refactor
