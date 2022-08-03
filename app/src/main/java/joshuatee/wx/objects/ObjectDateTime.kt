@@ -68,6 +68,7 @@ class ObjectDateTime {
             return duration.toMinutes() > m * -1
         }
 
+        // Hourly
         fun translateTimeForHourly(originalTime: String): String {
             val originalTimeComponents = originalTime.replace("T", "-").split("-")
             val year = To.int(originalTimeComponents[0])
@@ -88,6 +89,22 @@ class ObjectDateTime {
                 else -> ""
             }
             return "$dayOfTheWeek $hourString"
+        }
+
+        // Hourly old
+        fun dayOfWeek(year: Int, month: Int, day: Int): String {
+            val calendar = Calendar.getInstance()
+            calendar.set(year - 1900, month - 1, day, 0, 0)
+            return when (calendar.get(Calendar.DAY_OF_WEEK)) {
+                6 -> "Mon"
+                7 -> "Tue"
+                1 -> "Wed"
+                2 -> "Thu"
+                3 -> "Fri"
+                4 -> "Sat"
+                5 -> "Sun"
+                else -> ""
+            }
         }
 
         // used by SPC HREF and NSSL WRF
