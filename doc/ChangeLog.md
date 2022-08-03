@@ -27,6 +27,7 @@
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [ADD] severe dash indicator when downloads done
+// [REF] move UtilityVtec into ObjectWarning
 ```
 [[_TOC_]]
 

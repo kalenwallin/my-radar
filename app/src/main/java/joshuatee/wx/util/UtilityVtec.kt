@@ -25,6 +25,7 @@ package joshuatee.wx.util
 import joshuatee.wx.external.ExternalDuplicateRemover
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.ObjectDateTime
 
 object UtilityVtec {
 
@@ -32,7 +33,7 @@ object UtilityVtec {
         var dashboardString = ""
         val vtecPattern = "([A-Z0]{1}\\.[A-Z]{3}\\.[A-Z]{4}\\.[A-Z]{2}\\.[A-Z]\\.[0-9]{4}\\.[0-9]{6}T[0-9]{4}Z\\-[0-9]{6}T[0-9]{4}Z)"
         data.parseColumn(vtecPattern).forEach { vtec ->
-            val vtecIsCurrent = UtilityTime.isVtecCurrent(vtec)
+            val vtecIsCurrent = ObjectDateTime.isVtecCurrent(vtec)
             if (!vtec.startsWith("O.EXP") && vtecIsCurrent) {
                 dashboardString += vtec
                 val offices = vtec.split(".")

@@ -25,7 +25,6 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityString
-import joshuatee.wx.util.UtilityTime
 
 class ObjectWarning() {
 
@@ -71,7 +70,7 @@ class ObjectWarning() {
         this.polygon = polygon
         this.vtec = vtec
         this.geometry = geometry
-        this.isCurrent = UtilityTime.isVtecCurrent(this.vtec)
+        this.isCurrent = ObjectDateTime.isVtecCurrent(this.vtec)
         if (vtec.startsWith("O.EXP") || vtec.startsWith("O.CAN")) {
             this.isCurrent = false
         }
@@ -87,12 +86,12 @@ class ObjectWarning() {
         return getClosestRadarCompute(points)
     }
 
-    fun getPolygonAsLatLons(mult: Int): List<LatLon> {
+    fun getPolygonAsLatLons(multiplier: Int): List<LatLon> {
         var polygonTmp = polygon
         polygonTmp = polygonTmp.replace("[", "")
         polygonTmp = polygonTmp.replace("]", "")
         polygonTmp = polygonTmp.replace(",", " ")
-        return LatLon.parseStringToLatLons(polygonTmp, mult.toDouble(), true)
+        return LatLon.parseStringToLatLons(polygonTmp, multiplier.toDouble(), true)
     }
 
     companion object {
@@ -115,15 +114,9 @@ class ObjectWarning() {
 
         fun getBulkData(type1: PolygonType): String {
             return when (type1) {
-                PolygonType.TOR -> {
-                    ObjectPolygonWarning.severeDashboardTor.value
-                }
-                PolygonType.TST -> {
-                    ObjectPolygonWarning.severeDashboardTst.value
-                }
-                PolygonType.FFW -> {
-                    ObjectPolygonWarning.severeDashboardFfw.value
-                }
+                PolygonType.TOR -> ObjectPolygonWarning.severeDashboardTor.value
+                PolygonType.TST -> ObjectPolygonWarning.severeDashboardTst.value
+                PolygonType.FFW -> ObjectPolygonWarning.severeDashboardFfw.value
                 else -> {
                     ""
                 }
