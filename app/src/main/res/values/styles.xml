@@ -55,6 +55,7 @@
     </style>
 
     <style name="MyCustomTheme_whiter_NOAB" parent="Theme.MaterialComponents.NoActionBar.Bridge">
+<!--    <style name="MyCustomTheme_whiter_NOAB" parent="Theme.Material3.Dark.NoActionBar">-->
         <item name="colorPrimary">@color/primary_blue</item>
         <item name="android:buttonTint">@color/primary_blue</item>
 
