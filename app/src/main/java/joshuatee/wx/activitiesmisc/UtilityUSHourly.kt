@@ -23,6 +23,7 @@ package joshuatee.wx.activitiesmisc
 
 import joshuatee.wx.Extensions.parseColumn
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.To
@@ -44,7 +45,7 @@ object UtilityUSHourly {
         var windDirData = "WindDir" + GlobalVariables.newline
         var conditionData = "Condition" + GlobalVariables.newline
         startTimes.indices.forEach {
-            val time = UtilityTime.translateTimeForHourly(startTimes[it])
+            val time = ObjectDateTime.translateTimeForHourly(startTimes[it])
             val temperature = Utility.safeGet(temperatures, it).replace("\"","")
             val windSpeed = Utility.safeGet(windSpeeds, it).replace(" to ", "-")
             val windDirection = Utility.safeGet(windDirections, it)
@@ -119,23 +120,18 @@ object UtilityUSHourly {
         val shortForecast = html.parseColumn("\"shortForecast\": \"(.*?)\"")
         var content = ""
         startTime.indices.forEach {
-            val time = UtilityTime.translateTimeForHourly(startTime[it].replace(Regex("-0[0-9]:00"), ""))
-            // content += String.format("%-8s", time)
+            val time = ObjectDateTime.translateTimeForHourly(startTime[it].replace(Regex("-0[0-9]:00"), ""))
             content += To.stringPadLeft(time, 8)
             if (temperature.size > it) {
-                // content += String.format("%-5s", temperature[it].replace("\"",""))
                 content += To.stringPadLeft(temperature[it].replace("\"",""), 5)
             }
             if (windSpeed.size > it) {
-                // content += String.format("%-9s", windSpeed[it])
                 content += To.stringPadLeft(windSpeed[it], 9)
             }
             if (windDirection.size > it) {
-                // content += String.format("%-7s", windDirection[it])
                 content += To.stringPadLeft(windDirection[it], 7)
             }
             if (shortForecast.size > it) {
-                // content += String.format("%-12s", shortenConditions(shortForecast[it]))
                 content += To.stringPadLeft(shortenConditions(shortForecast[it]), 12)
             }
             content += GlobalVariables.newline

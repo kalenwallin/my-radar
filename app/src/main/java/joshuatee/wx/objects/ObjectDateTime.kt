@@ -21,11 +21,13 @@
 
 package joshuatee.wx.objects
 
+import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.util.*
 
 class ObjectDateTime {
 
@@ -63,6 +65,28 @@ class ObjectDateTime {
             val duration = Duration.between(t1, t2)
             // minutes between from and to
             return duration.toMinutes() > m * -1
+        }
+
+        fun translateTimeForHourly(originalTime: String): String {
+            val originalTimeComponents = originalTime.replace("T", "-").split("-")
+            val year = To.int(originalTimeComponents[0])
+            val month = To.int(originalTimeComponents[1])
+            val day = To.int(originalTimeComponents[2])
+            val hour = originalTimeComponents[3].replace(":00:00", "").toIntOrNull() ?: 0
+            val hourString = hour.toString()
+            val calendar = Calendar.getInstance()
+            calendar.set(year - 1900, month - 1, day, 0, 0)
+            val dayOfTheWeek = when (calendar.get(Calendar.DAY_OF_WEEK)) {
+                6 -> "Mon"
+                7 -> "Tue"
+                1 -> "Wed"
+                2 -> "Thu"
+                3 -> "Fri"
+                4 -> "Sat"
+                5 -> "Sun"
+                else -> ""
+            }
+            return "$dayOfTheWeek $hourString"
         }
     }
 }
