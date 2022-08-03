@@ -30,7 +30,7 @@
 [[_TOC_]]
 
 ## 55651 2022_08_03
-*
+* [ADD] change CheckBox to MaterialCheckBox on ObjectSwitch
 
 ## 55650 2022_08_03
 * [REF] misc refactor
