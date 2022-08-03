@@ -26,15 +26,12 @@ import android.graphics.Bitmap
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
-import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.Route
-import joshuatee.wx.objects.TextSize
+import joshuatee.wx.objects.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.VBox
@@ -62,6 +59,7 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
     private var polygonType = PolygonType.WATCH
     private lateinit var box: VBox
     private var mcdList = listOf<String>()
+    private var downloadTimer = DownloadTimer("MCD_WATCH_ACTIVITY")
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.spcmcdsummary, menu)
@@ -92,8 +90,15 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
         getContent()
     }
 
+    override fun onRestart() {
+        getContent()
+        super.onRestart()
+    }
+
     private fun getContent() {
-        FutureVoid(this, ::download, ::update)
+        if (downloadTimer.isRefreshNeeded(this)) {
+            FutureVoid(this, ::download, ::update)
+        }
     }
 
     private fun download() {
@@ -113,6 +118,7 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
     }
 
     private fun update() {
+        box.removeChildren()
         mcdList.indices.forEach { index ->
             val image = Image(this, box, bitmaps[index])
             image.connect { Route.mcd(this, arrayOf(mcdNumbers[index], "", polygonType.toString())) }

@@ -37,6 +37,7 @@
           and makes the interface more predictable. Please note that the "Severe Dashboard" accessible on the main screen via octagon icon
           is the preferred method to see MCD/Watch. When the Navigation drawer is configured as compared to Tabs they are not even visible.
 * [ADD] SPC MCD/Watch summary - if no watch or mcd is present use a bigger font with a "high light" color
+* [ADD] SPC MCD/Watch summary - add timer and onrestart
 
 ## 55647 2022_08_02
 * [REF] misc refactor (radar incl)
