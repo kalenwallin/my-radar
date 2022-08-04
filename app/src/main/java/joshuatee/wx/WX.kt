@@ -250,6 +250,9 @@ class WX : CommonActionBarFragment() {
                 }
                 true
             }
+            //
+            // Navigation drawer - FAB to open
+            //
             ObjectFab(this, R.id.fab2, GlobalVariables.ICON_ADD2) {
                 val headerSize: Float
                 val tabStr = UtilitySpc.checkSpc()
