@@ -75,6 +75,8 @@ class ObjectFab {
     private fun setupFab(icon: Int) {
         if (UIPreferences.themeIsWhite) {
             fab.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
+        } else {
+            fab.backgroundTintList = ColorStateList.valueOf(UtilityTheme.primaryColorFromSelectedTheme)
         }
         setResDrawable(icon)
         fab.elevation = UIPreferences.fabElevation
@@ -84,7 +86,10 @@ class ObjectFab {
     private fun setupFab(context: Context) {
         if (UIPreferences.themeIsWhite) {
             fab.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
+        } else {
+            fab.backgroundTintList = ColorStateList.valueOf(UtilityTheme.primaryColorFromSelectedTheme)
         }
+
         fab.elevation = UIPreferences.fabElevation
         fab.translationZ = UIPreferences.fabElevationDepressed
     }

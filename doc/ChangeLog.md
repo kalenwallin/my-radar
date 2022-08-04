@@ -6,7 +6,6 @@
 // [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 // [REF] migrate all to Future* (BackgroundFetch, Nexrad)
 // [REF] replace String.format with stuff in to.kt
-// [FIX] review multipane data usage
 // [ADD] user request for metar homescreen widget
 // [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // [FIX] SPC HREF radar stuff
@@ -35,6 +34,7 @@
 * [ADD] change Spinner to AppCompatSpinner in ObjectSpinner
 * [ADD] change Spinner to AppCompatSpinner in ObjectSpinner
 * [ADD] change TextView to MaterialTextView in CardText
+* [FIX] how FAB color is handled
 
 ## 55650 2022_08_03
 * [REF] misc refactor
