@@ -26,6 +26,7 @@ import android.content.Context
 import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.CompoundButton
+import androidx.appcompat.widget.AppCompatCheckBox
 import com.google.android.material.checkbox.MaterialCheckBox
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotification
@@ -39,7 +40,7 @@ import joshuatee.wx.util.UtilityAlertDialog
 class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
 
     private val card = Card(context)
-    private val checkBox = MaterialCheckBox(context)
+    private val checkBox = CheckBox(context)
 
     init {
         val text = Text(context)

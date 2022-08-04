@@ -20,7 +20,7 @@
 
 <resources>
 
-    <style name="MyCustomTheme_NOAB" parent="Theme.MaterialComponents.NoActionBar.Bridge">
+    <style name="MyCustomTheme_NOAB" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/primary_blue</item>
         <item name="android:buttonTint">@color/off_white</item>
         <item name="colorPrimaryDark">@color/primary_dark_blue</item>
@@ -30,9 +30,15 @@
         <item name="android:colorBackgroundCacheHint">@color/my_custom_color</item>
         <item name="android:textColor">@color/white</item>
         <item name="windowActionModeOverlay">true</item>
-        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle</item>
         <item name="android:datePickerDialogTheme">@style/PickerDialogTheme</item>
         <item name="android:timePickerDialogTheme">@style/PickerDialogTheme</item>
+
+        <item name="snackbarStyle">@style/MySnackBarStyle</item>
+        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle2</item>
+        <item name="materialAlertDialogTheme">@style/AppCompatAlertDialogStyle2</item>
+        <item name="popupMenuBackground">@color/primary_dark_blue</item>
+        <!-- Navigation drawer background -->
+        <item name="colorSurface">@color/primary_dark_blue</item>
     </style>
 
     <style name="MyCustomTheme_white_NOAB" parent="Theme.MaterialComponents.NoActionBar.Bridge">
@@ -75,6 +81,9 @@
         <item name="materialAlertDialogTheme">@style/AppCompatAlertDialogStyle2</item>
         <item name="android:datePickerDialogTheme">@style/PickerDialogTheme</item>
         <item name="android:timePickerDialogTheme">@style/PickerDialogTheme</item>
+        <!-- Navigation drawer background -->
+        <item name="colorSurface">@color/white</item>
+
     </style>
     <style name="MySnackBarStyle" parent="Widget.MaterialComponents.Snackbar">
         <item name="android:background">@color/black</item>

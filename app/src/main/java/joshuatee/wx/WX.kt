@@ -145,16 +145,23 @@ class WX : CommonActionBarFragment() {
             var tint = ColorStateList.valueOf(color)
             val headerLayout = navigationView.getHeaderView(0)
             headerLayout.setBackgroundColor(color)
-            if (UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB) {
+
+            if (UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_NOAB) {
                 val colorForWhite = ContextCompat.getColor(this, R.color.primary_blue)
                 headerLayout.setBackgroundColor(colorForWhite)
                 tint = ColorStateList.valueOf(colorForWhite)
             }
             // For "Material3" based whiter them
-            if (UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB) {
-                val colorForWhite = ContextCompat.getColor(this, R.color.white)
-                navigationView.setBackgroundColor(colorForWhite)
-            }
+//            if (UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB) {
+//                val colorForWhite = ContextCompat.getColor(this, R.color.white)
+//                navigationView.setBackgroundColor(colorForWhite)
+//            }
+//            if (UIPreferences.themeInt == R.style.MyCustomTheme_NOAB) {
+//                val colorForWhite = ContextCompat.getColor(this, R.color.primary_dark_blue)
+//                navigationView.setBackgroundColor(colorForWhite)
+//            }
+
+
             // TODO chunk below needs a lot of refactor , create static Route and pass drawer to close as optional
             val statusText = headerLayout.findViewById<TextView>(R.id.statusText)
             statusText.visibility = View.GONE

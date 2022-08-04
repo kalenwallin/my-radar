@@ -29,16 +29,16 @@
 [[_TOC_]]
 
 ## 55651 2022_08_04
-* [ADD] change CheckBox to MaterialCheckBox in ObjectSwitch
 * [ADD] change SeekBar to AppCompatSeekBar in ObjectNumberPicker
 * [ADD] change Spinner to AppCompatSpinner in ObjectSpinner
 * [ADD] change Spinner to AppCompatSpinner in ObjectSpinner
 * [ADD] change TextView to MaterialTextView in CardText
 * [FIX] how FAB color is handled
+* [ADD] Material3 "You" attempt for blue theme
 
 ## 55650 2022_08_03
 * [REF] misc refactor
-* [ADD] Material You attempt for default theme
+* [ADD] Material3 "You" attempt for default theme
 
 ## 55649 2022_08_03
 * [REF] misc refactor
