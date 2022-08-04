@@ -60,7 +60,7 @@ class ObjectDialogue {
     private val arrayAdapter: ArrayAdapter<String>
 
     constructor(context: Context, title: String, list: List<String>) {
-        alertDialog = if (UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB) {
+        alertDialog = if (Utility.isThemeMaterial3()) {
             MaterialAlertDialogBuilder(context)
         } else {
             AlertDialog.Builder(context)
@@ -79,7 +79,7 @@ class ObjectDialogue {
     }
 
     constructor(context: Context, list: List<String>) {
-        alertDialog = if (UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB) {
+        alertDialog = if (Utility.isThemeMaterial3()) {
             MaterialAlertDialogBuilder(context)
         } else {
             AlertDialog.Builder(context)
@@ -99,7 +99,7 @@ class ObjectDialogue {
     constructor(context: Context, text: String) {
         arrayAdapter = ArrayAdapter(context, R.layout.simple_spinner_item)
 //        alertDialog = AlertDialog.Builder(context)
-        alertDialog = if (UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB) {
+        alertDialog = if (Utility.isThemeMaterial3()) {
             MaterialAlertDialogBuilder(context)
         } else {
             AlertDialog.Builder(context)
