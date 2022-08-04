@@ -25,7 +25,7 @@
 // [ADD] https://m3.material.io/components/dialogs/implementation/android  https://developer.android.com/jetpack/androidx/releases/compose-material3
 // [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
 // [ADD] com.google.android.material.card.MaterialCardView
-// [FIX] blue them buttons
+// [FIX] blue/white theme notification exclude dialogue
 ```
 [[_TOC_]]
 
