@@ -184,6 +184,12 @@ object Utility {
         else -> R.style.MyCustomTheme_NOAB
     }
 
+    fun isThemeMaterial3() = when (UIPreferences.themeInt) {
+        R.style.MyCustomTheme_whiter_NOAB -> true
+        R.style.MyCustomTheme_NOAB -> true
+        else -> false
+    }
+
     fun isThemeAllBlack() = UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Dark_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Darkest_NOAB
 
     fun isThemeAllWhite() = UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB
