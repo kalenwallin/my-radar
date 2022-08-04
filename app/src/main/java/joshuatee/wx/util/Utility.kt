@@ -187,6 +187,14 @@ object Utility {
     fun isThemeMaterial3() = when (UIPreferences.themeInt) {
         R.style.MyCustomTheme_whiter_NOAB -> true
         R.style.MyCustomTheme_NOAB -> true
+        R.style.MyCustomTheme_Green_NOAB -> true
+        R.style.MyCustomTheme_Gray_NOAB -> true
+        R.style.MyCustomTheme_orange_NOAB -> true
+        R.style.MyCustomTheme_Holo_Dark_NOAB -> true
+        R.style.MyCustomTheme_Holo_Darkest_NOAB -> true
+        R.style.MyCustomTheme_mixedBlue_NOAB -> true
+        R.style.MyCustomTheme_DarkBlue_NOAB -> true
+        R.style.MyCustomTheme_whitest_NOAB -> true
         else -> false
     }
 
