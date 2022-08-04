@@ -54,32 +54,11 @@
         <item name="android:timePickerDialogTheme">@style/PickerDialogTheme</item>
     </style>
 
-<!--    <style name="MyCustomTheme_whiter_NOAB" parent="Theme.MaterialComponents.NoActionBar.Bridge">-->
     <style name="MyCustomTheme_whiter_NOAB" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/primary_blue</item>
         <item name="android:buttonTint">@color/primary_blue</item>
-
         <item name="tabSelectedTextColor">@color/white</item>
         <item name="snackbarStyle">@style/MySnackBarStyle</item>
-<!--        <item name="alertDialogTheme">@style/AlertDialogTheme</item>-->
-<!--        <item name="materialAlertDialogTheme">@style/AlertDialogTheme</item>-->
-
-        <!-- comments below are for reference only, with the update from MDC 1.0.0
-             to 1.1.0 all themes have had .Bridge tacked on to the end of the their names
-             to avoid transitioning to the new theme structure which is non-trivial and of little value add
-             https://medium.com/google-design/material-design-components-for-android-1-1-0-are-now-available-45e1d576037c
-             -->
-        <!-- MDC 1.1.0 FAB icon tint, tab bar inactive tab-->
-        <!--<item name="colorOnSecondary">@color/white</item>-->
-        <!-- <item name="colorOnSurface">@color/white</item> -->
-        <!--<item name="colorPrimaryVariant">@color/black</item>
-        <item name="colorOnPrimary">@color/black</item>
-        <item name="colorSecondary">@color/black</item>
-        <item name="colorSecondaryVariant">@color/black</item>
-        <item name="colorError">@color/black</item>
-        <item name="colorOnError">@color/black</item>
-        <item name="colorSurface">@color/black</item>
-        <item name="colorOnBackground">@color/black</item>-->
 
         <item name="android:progressBackgroundTint">@color/light_blue</item>
         <item name="colorPrimaryDark">@color/white</item>
@@ -100,7 +79,6 @@
     <style name="MySnackBarStyle" parent="Widget.MaterialComponents.Snackbar">
         <item name="android:background">@color/black</item>
     </style>
-<!--    <style name="AppCompatAlertDialogStyle2" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">-->
     <style name="AppCompatAlertDialogStyle2" parent="ThemeOverlay.Material3.MaterialAlertDialog.Centered">
         <item name="colorAccent">@color/yellow</item>
         <item name="colorOnSecondary">@color/yellow</item>
@@ -111,16 +89,13 @@
         <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
         <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyle</item>
     </style>
-<!--    <style name="AlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">-->
-<!--        <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>-->
-<!--        <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyle</item>-->
-<!--    </style>-->
     <style name="NegativeButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textColor">@color/yellow</item>
     </style>
     <style name="PositiveButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textColor">@color/yellow</item>
     </style>
+
 
     <style name="MyCustomTheme_whitest_NOAB" parent="Theme.MaterialComponents.Light.NoActionBar.Bridge">
         <item name="colorPrimary">@color/white</item>
@@ -139,6 +114,7 @@
         <item name="alertDialogTheme">@style/AppCompatAlertDialogStyleWhite</item>
         <item name="android:datePickerDialogTheme">@style/PickerDialogTheme</item>
         <item name="android:timePickerDialogTheme">@style/PickerDialogTheme</item>
+        <item name="tabSelectedTextColor">@color/black</item>
     </style>
 
     <style name="PickerDialogTheme" parent="Theme.MaterialComponents.Light.Dialog.Bridge">
