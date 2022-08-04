@@ -171,6 +171,9 @@ class WX : CommonActionBarFragment() {
             } else {
                 GravityCompat.START
             }
+            //
+            // Navigation drawer routing for main items
+            //
             DrawerHeaderItem(drawerLayout, headerLayout, R.id.severeDashboardButton, R.id.severeDashboardText, tint, gravityForDrawer) {
                 Route.severeDash(this)
             }
@@ -186,6 +189,9 @@ class WX : CommonActionBarFragment() {
             DrawerHeaderItem(drawerLayout, headerLayout, R.id.settingsButton, R.id.settingsText, tint, gravityForDrawer) {
                 Route.settings(this)
             }
+            //
+            // Navigation drawer routing for secondary items
+            //
             UtilityNavDrawer.hideItems(this, navigationView)
             navigationView.setNavigationItemSelectedListener{ item ->
                 when (item.itemId) {
