@@ -27,7 +27,6 @@ import joshuatee.wx.R
 
 class ObjectToolbar(private val toolbar: Toolbar) {
 
-
     fun hide(resId: Int) {
         toolbar.menu.findItem(resId).isVisible = false
     }
