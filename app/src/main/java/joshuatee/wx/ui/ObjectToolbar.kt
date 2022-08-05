@@ -39,6 +39,10 @@ class ObjectToolbar(private val toolbar: Toolbar) {
         return toolbar.menu.findItem(R.id.action_fav)
     }
 
+    fun find(resId: Int): MenuItem {
+        return toolbar.menu.findItem(resId)
+    }
+
     fun connect(fn: Toolbar.OnMenuItemClickListener) {
         toolbar.setOnMenuItemClickListener(fn)
     }
