@@ -24,6 +24,8 @@
 // [ADD] https://m3.material.io/components/dialogs/implementation/android  https://developer.android.com/jetpack/androidx/releases/compose-material3
 // [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
 // [ADD] com.google.android.material.card.MaterialCardView
+// [REF] use ObjectToolbar in VideoRecordActivity and BaseActivity
+// [REF] ObjectToolbar: WpcTextProductsActivity.kt SpcStormReportsActivity.kt LsrByWfoActivity.kt WfoTextActivity.kt TextScreenActivity.kt
 ```
 [[_TOC_]]
 
