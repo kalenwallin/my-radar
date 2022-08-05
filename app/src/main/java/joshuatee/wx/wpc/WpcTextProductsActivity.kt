@@ -92,7 +92,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         cardText = CardText(this, box, toolbar, toolbarBottom)
         UtilityWpcText.create()
         objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcText.groups, UtilityWpcText.longCodes, UtilityWpcText.shortCodes, "")
-        objectNavDrawerCombo.setListener(::changeProduct)
+        objectNavDrawerCombo.connect(::changeProduct)
         getContent()
     }
 
