@@ -89,7 +89,7 @@ class ObjectNavDrawerCombo(
         }
     }
 
-    fun setListener2(fn: ExpandableListView.OnChildClickListener) {
+    fun connect2(fn: ExpandableListView.OnChildClickListener) {
         listView.setOnChildClickListener(fn)
     }
 
