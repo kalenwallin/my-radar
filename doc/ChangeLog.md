@@ -30,6 +30,7 @@
 // [FIX] Day 8-14 Hazard Outlook is to large
 // https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
 // https://developer.android.com/topic/performance/graphics/load-bitmap
+
 ```
 [[_TOC_]]
 
