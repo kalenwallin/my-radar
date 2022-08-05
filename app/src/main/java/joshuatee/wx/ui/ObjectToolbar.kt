@@ -22,12 +22,17 @@
 package joshuatee.wx.ui
 
 import androidx.appcompat.widget.Toolbar
+import joshuatee.wx.R
 
 class ObjectToolbar(private val toolbar: Toolbar) {
 
 
     fun hide(resId: Int) {
         toolbar.menu.findItem(resId).isVisible = false
+    }
+
+    fun hideRadar() {
+        toolbar.menu.findItem(R.id.action_radar).isVisible = false
     }
 
     fun connect(fn: Toolbar.OnMenuItemClickListener) {

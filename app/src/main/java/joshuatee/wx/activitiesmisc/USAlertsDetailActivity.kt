@@ -75,7 +75,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun update() {
         if (capAlert.getClosestRadar() == "") {
-            objectToolbarBottom.hide(R.id.action_radar)
+            objectToolbarBottom.hideRadar()
         }
         objectAlertDetail.updateContent(capAlert, alertUrl)
         setTitle(objectAlertDetail.title, objectAlertDetail.wfoTitle)
