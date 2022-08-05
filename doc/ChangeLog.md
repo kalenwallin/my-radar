@@ -25,6 +25,7 @@
 // [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
 // [ADD] com.google.android.material.card.MaterialCardView
 // [REF] use ObjectToolbar in VideoRecordActivity and BaseActivity
+// [REF] ObjectToolbar make fav(star) handling easier
 // [REF] ObjectToolbar: WpcTextProductsActivity.kt SpcStormReportsActivity.kt LsrByWfoActivity.kt WfoTextActivity.kt TextScreenActivity.kt
 ```
 [[_TOC_]]

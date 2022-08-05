@@ -21,6 +21,7 @@
 
 package joshuatee.wx.ui
 
+import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.R
 
@@ -33,6 +34,10 @@ class ObjectToolbar(private val toolbar: Toolbar) {
 
     fun hideRadar() {
         toolbar.menu.findItem(R.id.action_radar).isVisible = false
+    }
+
+    fun getFavIcon(): MenuItem {
+        return toolbar.menu.findItem(R.id.action_fav)
     }
 
     fun connect(fn: Toolbar.OnMenuItemClickListener) {
