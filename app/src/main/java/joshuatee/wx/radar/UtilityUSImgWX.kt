@@ -85,7 +85,7 @@ object UtilityUSImgWX {
             if (tdwr) radarSite = ridTdwr
             val citySize = 18
             UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, hwLineWidth, citySize, isInteractive)
-            bitmapCanvas = UtilityImg.drawTextToBitmapForNexrad(context, bitmapCanvas)
+            bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
             layers.add(colorDrawable)
             layers.add(BitmapDrawable(context.resources, bitmapCanvas))
         } catch (e: Exception) {
@@ -123,7 +123,7 @@ object UtilityUSImgWX {
         if (tdwr) radarSite = ridTdwr
         val citySize = 18
         UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, hwLineWidth, citySize, isInteractive)
-        bitmapCanvas = UtilityImg.drawTextToBitmapForNexrad(context, bitmapCanvas)
+        bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
         layers.add(colorDrawable)
         layers.add(BitmapDrawable(context.resources, bitmapCanvas))
         return UtilityImg.layerDrawableToBitmap(layers)
