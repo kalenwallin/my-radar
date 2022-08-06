@@ -31,7 +31,6 @@
 // https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
 // https://developer.android.com/topic/performance/graphics/load-bitmap
 // [REF] SettingsColorPaletteEditor.kt move away from deprecated file launcher technique
-
 ```
 [[_TOC_]]
 
