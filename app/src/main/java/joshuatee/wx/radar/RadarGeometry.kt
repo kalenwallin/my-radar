@@ -58,13 +58,7 @@ object RadarGeometry {
     var lakesRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
     var countyRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
 
-    // TODO FIXME move buffer from MyApp here
-    // TODO FIXME rename to initialize
-    fun initRadarGeometryByType(context: Context, type: GeographyType) {
-//        if (!MyApplication.radarHwEnh) {
-//            MyApplication.hwFileResId = R.raw.hw
-//            MyApplication.countHw = 112640
-//        }
+    fun initialize(context: Context, type: GeographyType) {
         var stateLinesFileResId = R.raw.statev2
         countState = 205748
         if (RadarPreferences.radarStateHires) {
