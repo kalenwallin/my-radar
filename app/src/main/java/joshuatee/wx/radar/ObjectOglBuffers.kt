@@ -73,9 +73,13 @@ open class ObjectOglBuffers() {
     var geotype = GeographyType.NONE
     var warningType: ObjectPolygonWarning? = null
 
-    constructor(type: PolygonType) : this() { this.type = type }
+    constructor(type: PolygonType) : this() {
+        this.type = type
+    }
 
-    constructor(warningType: ObjectPolygonWarning) : this() { this.warningType = warningType }
+    constructor(warningType: ObjectPolygonWarning) : this() {
+        this.warningType = warningType
+    }
 
     constructor(geotype: PolygonType, scaleCutOff: Float) : this() {
         this.type = geotype
