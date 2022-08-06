@@ -19,7 +19,7 @@
 
  */
 
-package joshuatee.wx.util
+package joshuatee.wx.radar
 
 import android.content.Context
 import android.content.res.Resources
@@ -28,9 +28,9 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
-import joshuatee.wx.radar.GeometryData
-import joshuatee.wx.radar.UtilityCanvasStormInfo
-import joshuatee.wx.radar.UtilityCanvasWindbarbs
+import joshuatee.wx.util.ProjectionNumbers
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import java.io.BufferedInputStream
 import java.io.DataInputStream
 import java.io.IOException

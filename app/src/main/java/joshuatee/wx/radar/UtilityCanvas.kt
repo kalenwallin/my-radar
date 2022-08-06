@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.util
+package joshuatee.wx.radar
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -31,8 +31,10 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.*
-import joshuatee.wx.radar.UtilityCanvasProjection
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.util.ProjectionNumbers
+import joshuatee.wx.util.UtilityCities
+import joshuatee.wx.util.UtilityString
 
 internal object UtilityCanvas {
 
