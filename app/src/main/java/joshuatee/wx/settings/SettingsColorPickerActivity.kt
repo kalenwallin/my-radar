@@ -33,6 +33,7 @@ import joshuatee.wx.util.Utility
 // was inherited from AppCompatActivity
 class SettingsColorPickerActivity : BaseActivity(), OnColorChangedListener {
 
+    //
     // Used to set a specific color for a radar/mosaic preference
     //
     // arg1: pref token
@@ -45,32 +46,19 @@ class SettingsColorPickerActivity : BaseActivity(), OnColorChangedListener {
 
     private var color = 0
     private var prefVal = ""
-//    private lateinit var toolbar: Toolbar
     private lateinit var colorPicker: ColorPicker
     private lateinit var buttonDefault: Button
     private lateinit var vBar: ValueBar
     private lateinit var sBar: SaturationBar
 
     override fun onCreate(savedInstanceState: Bundle?) {
-//        if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB) {
-//            setTheme(R.style.MyCustomTheme_NOAB)
-//        } else {
-//            setTheme(UIPreferences.themeInt)
-//        }
-//        super.onCreate(savedInstanceState)
-//        setContentView(R.layout.activity_settings_color_picker)
         super.onCreate(savedInstanceState, R.layout.activity_settings_color_picker, null, false)
         val arguments = intent.getStringArrayExtra(INFO)!!
         prefVal = arguments[0]
-//        title = arguments[1]
         colorPicker = findViewById(R.id.colorPicker)
         vBar = findViewById(R.id.vBar)
         sBar = findViewById(R.id.sBar)
         buttonDefault = findViewById(R.id.buttonDefault)
-//        toolbar = findViewById(R.id.toolbar_top)
-//        setSupportActionBar(toolbar)
-//        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
-//        UtilityToolbar.fullScreenMode(toolbar, false)
         color = UtilityColor.setColor(prefVal)
         val currentColor = Utility.readPrefInt(this, prefVal, color)
         buttonDefault.setTextColor(color)
