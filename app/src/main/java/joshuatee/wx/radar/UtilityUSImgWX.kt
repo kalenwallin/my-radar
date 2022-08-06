@@ -82,7 +82,9 @@ object UtilityUSImgWX {
             } else {
                 UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
             }
-            if (tdwr) radarSite = ridTdwr
+            if (tdwr) {
+                radarSite = ridTdwr
+            }
             val citySize = 18
             UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, hwLineWidth, citySize, isInteractive)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
@@ -120,7 +122,9 @@ object UtilityUSImgWX {
         } else {
             UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
         }
-        if (tdwr) radarSite = ridTdwr
+        if (tdwr) {
+            radarSite = ridTdwr
+        }
         val citySize = 18
         UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, hwLineWidth, citySize, isInteractive)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
@@ -170,7 +174,9 @@ object UtilityUSImgWX {
             val layers = arrayOf(cd, BitmapDrawable(context.resources, bitmaps[it]), BitmapDrawable(context.resources, bitmapCanvas))
             animDrawable.addFrame(LayerDrawable(layers), delay)
         }
-        (0 until frameCount).forEach { context.deleteFile(fileList[it]) }
+        (0 until frameCount).forEach {
+            context.deleteFile(fileList[it])
+        }
         return animDrawable
     }
 
