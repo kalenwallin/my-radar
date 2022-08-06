@@ -40,9 +40,7 @@ class SettingsColorPickerActivity : BaseActivity(), OnColorChangedListener {
     // arg2: title
     //
 
-    companion object {
-        const val INFO = ""
-    }
+    companion object { const val INFO = "" }
 
     private var color = 0
     private var prefVal = ""
