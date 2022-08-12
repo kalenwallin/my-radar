@@ -39,6 +39,7 @@ import joshuatee.wx.spc.SpcStormReportsActivity
 import joshuatee.wx.spc.SpcSwoActivity
 import joshuatee.wx.util.Utility
 import joshuatee.wx.vis.GoesActivity
+import joshuatee.wx.wpc.WpcImagesActivity
 import joshuatee.wx.wpc.WpcTextProductsActivity
 
 //
@@ -219,6 +220,10 @@ class Route() {
 
         fun severeDash(context: Context) {
             Route(context, SevereDashboardActivity::class.java)
+        }
+
+        fun wpcImages(context: Context) {
+            Route(context, WpcImagesActivity::class.java, "", arrayOf())
         }
 
         fun wpcText(context: Context) {

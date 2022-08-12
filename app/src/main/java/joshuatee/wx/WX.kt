@@ -187,7 +187,7 @@ class WX : CommonActionBarFragment() {
                         } else {
                             Route(this, LightningActivity::class.java)
                         }
-                    R.id.national_images -> Route(this, WpcImagesActivity::class.java, "", arrayOf())
+                    R.id.national_images -> Route.wpcImages(this)
                     R.id.national_text -> Route.wpcText(this)
                     R.id.ncep_models -> Route.model(this, arrayOf("1", "NCEP", "NCEP"))
                     R.id.nhc -> Route(this, NhcActivity::class.java)
