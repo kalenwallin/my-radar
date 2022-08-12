@@ -116,13 +116,11 @@ class ImageCollectionActivity : VideoRecordActivity() {
         }
         when (item.itemId) {
             R.id.action_animate -> getAnimate()
-            R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
                     UtilityShare.bitmap(this, imageCollection.title, image.bitmap)
                 }
-            }
             else -> return super.onOptionsItemSelected(item)
         }
         return true

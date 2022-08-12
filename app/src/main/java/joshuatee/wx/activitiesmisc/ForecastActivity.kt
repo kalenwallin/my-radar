@@ -123,9 +123,9 @@ class ForecastActivity : BaseActivity() {
     private fun update7Day() {
         boxForecast.removeChildrenAndLayout()
         objectSevenDay.icons.forEachIndexed { index, iconUrl ->
-            val objectCard7Day = SevenDayCard(this, iconUrl, true, index, objectSevenDay.forecastList)
-            objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
-            boxForecast.addWidget(objectCard7Day.get())
+            val sevenDayCard = SevenDayCard(this, iconUrl, true, index, objectSevenDay.forecastList)
+            sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
+            boxForecast.addWidget(sevenDayCard.get())
         }
         val sunriseCard = CardText(this)
         sunriseCard.center()

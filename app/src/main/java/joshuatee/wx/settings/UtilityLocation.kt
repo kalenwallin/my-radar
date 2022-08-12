@@ -91,9 +91,6 @@ object UtilityLocation {
             val labelArr = it.split(":")
             sites.add(RID(labelArr[0], getSiteLocation(labelArr[0], prefToken), LatLon.distance(location, getSiteLocation(labelArr[0], prefToken), DistanceUnit.KM)))
         }
-//        sites.forEach {
-//            it.distance = LatLon.distance(location, it.location, DistanceUnit.KM)
-//        }
         sites.sortBy { it.distance }
         return sites[0].name
     }
@@ -110,9 +107,6 @@ object UtilityLocation {
                 radarSites.add(RID(labels[0], getSiteLocation(labels[0]), LatLon.distance(location, getSiteLocation(labels[0]), DistanceUnit.MILE)))
             }
         }
-//        radarSites.forEach {
-//            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
-//        }
         radarSites.sortBy { it.distance }
         return radarSites.subList(0, count)
     }
