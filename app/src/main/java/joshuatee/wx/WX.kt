@@ -174,19 +174,20 @@ class WX : CommonActionBarFragment() {
             //
             // Navigation drawer routing for main items
             //
-            DrawerHeaderItem(drawerLayout, headerLayout, R.id.severeDashboardButton, R.id.severeDashboardText, tint, gravityForDrawer) {
+            val drawer = Drawer(drawerLayout, headerLayout, tint, gravityForDrawer)
+            drawer.addItem(R.id.severeDashboardButton, R.id.severeDashboardText) {
                 Route.severeDash(this)
             }
-            DrawerHeaderItem(drawerLayout, headerLayout, R.id.visibleSatelliteButton, R.id.visibleSatelliteText, tint, gravityForDrawer) {
+            drawer.addItem(R.id.visibleSatelliteButton, R.id.visibleSatelliteText) {
                 Route.vis(this)
             }
-            DrawerHeaderItem(drawerLayout, headerLayout, R.id.wfoButton, R.id.wfoText, tint, gravityForDrawer) {
+            drawer.addItem(R.id.wfoButton, R.id.wfoText) {
                 Route.wfoText(this)
             }
-            DrawerHeaderItem(drawerLayout, headerLayout, R.id.hourlyButton, R.id.hourlyText, tint, gravityForDrawer) {
+            drawer.addItem(R.id.hourlyButton, R.id.hourlyText) {
                 Route.hourly(this)
             }
-            DrawerHeaderItem(drawerLayout, headerLayout, R.id.settingsButton, R.id.settingsText, tint, gravityForDrawer) {
+            drawer.addItem(R.id.settingsButton, R.id.settingsText) {
                 Route.settings(this)
             }
             //
