@@ -79,12 +79,17 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var gpsY = 0.0
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradRadarBackgroundColor)
+
+
+    private val geographicBuffers = mapOf(
+            GeographyType.STATE_LINES to ObjectOglBuffers(GeographyType.STATE_LINES, 0.0f),
+            GeographyType.COUNTY_LINES to ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f),
+            GeographyType.HIGHWAYS to ObjectOglBuffers(GeographyType.HIGHWAYS, 0.45f),
+            GeographyType.HIGHWAYS_EXTENDED to ObjectOglBuffers(GeographyType.HIGHWAYS_EXTENDED, 3.00f),
+            GeographyType.LAKES to ObjectOglBuffers(GeographyType.LAKES, zoomToHideMiscFeatures)
+    )
+
     private val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
-    private val stateLineBuffers = ObjectOglBuffers(GeographyType.STATE_LINES, 0.0f)
-    private val countyLineBuffers = ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f)
-    private val hwBuffers = ObjectOglBuffers(GeographyType.HIGHWAYS, 0.45f)
-    private val hwExtBuffers = ObjectOglBuffers(GeographyType.HIGHWAYS_EXTENDED, 3.00f)
-    private val lakeBuffers = ObjectOglBuffers(GeographyType.LAKES, zoomToHideMiscFeatures)
     private val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
     private val wbBuffers = ObjectOglBuffers(PolygonType.WIND_BARB, zoomToHideMiscFeatures)
     private val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
@@ -383,10 +388,20 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             } catch (e: Exception) { UtilityLog.handleException(e) }
         }
         GLES20.glLineWidth(defaultLineWidth)
-        listOf(countyLineBuffers, stateLineBuffers, hwBuffers, hwExtBuffers, lakeBuffers).forEach {
-            if (zoom > it.scaleCutOff) {
-                GLES20.glLineWidth(it.geotype.lineWidth.toFloat())
-                drawElement(it)
+
+        //
+        // Geography
+        //
+        listOf(
+                GeographyType.COUNTY_LINES,
+                GeographyType.STATE_LINES,
+                GeographyType.HIGHWAYS,
+                GeographyType.HIGHWAYS_EXTENDED,
+                GeographyType.LAKES
+        ).forEach {
+            if (zoom > geographicBuffers[it]!!.scaleCutOff) {
+                GLES20.glLineWidth(geographicBuffers[it]!!.geotype.lineWidth.toFloat())
+                drawElement(geographicBuffers[it]!!)
             }
         }
         // whether or not to respect the display being touched needs to be stored in object gl buffers
@@ -493,39 +508,39 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private fun scaleLength(currentLength: Float) = if (zoom > 1.01f) currentLength / zoom * 2.0f else currentLength
 
     fun constructStateLines() {
-        constructGenericGeographic(stateLineBuffers)
+        constructGenericGeographic(geographicBuffers[GeographyType.STATE_LINES]!!)
     }
 
     fun constructHWLines() {
-        constructGenericGeographic(hwBuffers)
+        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)
     }
 
     fun deconstructHWLines() {
-        deconstructGenericGeographic(hwBuffers)
+        deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)
     }
 
     fun constructHWEXTLines() {
-        constructGenericGeographic(hwExtBuffers)
+        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
     }
 
     fun deconstructHWEXTLines() {
-        deconstructGenericGeographic(hwExtBuffers)
+        deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
     }
 
     fun constructLakes() {
-        constructGenericGeographic(lakeBuffers)
+        constructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
     }
 
     fun deconstructLakes() {
-        deconstructGenericGeographic(lakeBuffers)
+        deconstructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
     }
 
     fun constructCounty() {
-        constructGenericGeographic(countyLineBuffers)
+        constructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
     }
 
     fun deconstructCounty() {
-        deconstructGenericGeographic(countyLineBuffers)
+        deconstructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
     }
 
     // if the rectangular projection is realized.

@@ -34,8 +34,8 @@
 ```
 [[_TOC_]]
 
-## 55656 2022_08_06
-* 
+## 55656 2022_08_12
+* [REF] wxglrender use maps for geo buffers
 
 ## 55655 2022_08_06
 * [REF] misc refactor
