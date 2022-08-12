@@ -193,7 +193,7 @@ class WX : CommonActionBarFragment() {
             // Navigation drawer routing for secondary items
             //
             UtilityNavDrawer.hideItems(this, navigationView)
-            navigationView.setNavigationItemSelectedListener{ item ->
+            navigationView.setNavigationItemSelectedListener { item ->
                 when (item.itemId) {
                     R.id.esrl -> Route.model(this, arrayOf("1", "ESRL", "ESRL"))
                     R.id.rainfall_outlook -> Route(this, WpcRainfallForecastSummaryActivity::class.java)
