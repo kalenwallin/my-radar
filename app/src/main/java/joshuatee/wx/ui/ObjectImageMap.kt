@@ -61,7 +61,9 @@ class ObjectImageMap(
             }
         } else {
             map.visibility = View.GONE
-            views.forEach { it.visibility = View.VISIBLE }
+            views.forEach {
+                it.visibility = View.VISIBLE
+            }
             if (isRadarWithTransparent) {
                 UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
             }
@@ -96,7 +98,9 @@ class ObjectImageMap(
         addOnImageMapClickedHandler(object : ImageMap.OnImageMapClickedHandler {
             override fun onImageMapClicked(id: Int, im2: ImageMap) {
                 im2.visibility = View.GONE
-                if (isRadarWithTransparent) UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
+                if (isRadarWithTransparent) {
+                    UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
+                }
                 fn(mapFn(id))
             }
 
