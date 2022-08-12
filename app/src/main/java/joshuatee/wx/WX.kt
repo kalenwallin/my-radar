@@ -151,30 +151,12 @@ class WX : CommonActionBarFragment() {
                 headerLayout.setBackgroundColor(colorForWhite)
                 tint = ColorStateList.valueOf(colorForWhite)
             }
-            // For "Material3" based whiter them
-//            if (UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB) {
-//                val colorForWhite = ContextCompat.getColor(this, R.color.white)
-//                navigationView.setBackgroundColor(colorForWhite)
-//            }
-//            if (UIPreferences.themeInt == R.style.MyCustomTheme_NOAB) {
-//                val colorForWhite = ContextCompat.getColor(this, R.color.primary_dark_blue)
-//                navigationView.setBackgroundColor(colorForWhite)
-//            }
-
-
-            // TODO chunk below needs a lot of refactor , create static Route and pass drawer to close as optional
             val statusText = headerLayout.findViewById<TextView>(R.id.statusText)
             statusText.visibility = View.GONE
-
-            val gravityForDrawer = if (UIPreferences.navDrawerMainScreenOnRight) {
-                GravityCompat.END
-            } else {
-                GravityCompat.START
-            }
             //
             // Navigation drawer routing for main items
             //
-            val drawer = Drawer(drawerLayout, headerLayout, tint, gravityForDrawer)
+            val drawer = Drawer(drawerLayout, headerLayout, tint)
             drawer.addItem(R.id.severeDashboardButton, R.id.severeDashboardText) {
                 Route.severeDash(this)
             }

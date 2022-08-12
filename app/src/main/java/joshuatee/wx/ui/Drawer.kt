@@ -25,17 +25,26 @@ import android.content.res.ColorStateList
 import android.view.View
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import joshuatee.wx.R
+import joshuatee.wx.settings.UIPreferences
 
 class Drawer(
         val drawerLayout: DrawerLayout,
         val headerLayout: View,
         val tint: ColorStateList,
-        private val gravityForDrawer: Int,
 ) {
 
     val headerItems = mutableListOf<DrawerHeaderItem>()
+    private val gravityForDrawer = if (UIPreferences.navDrawerMainScreenOnRight) {
+        GravityCompat.END
+    } else {
+        GravityCompat.START
+    }
+
+    init {
+    }
 
     fun addItem(
             buttonId: Int,
