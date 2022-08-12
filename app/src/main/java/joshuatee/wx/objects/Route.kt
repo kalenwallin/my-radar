@@ -126,6 +126,10 @@ class Route() {
             Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf(url, ""))
         }
 
+        fun visWv(context: Context) {
+            Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "09"))
+        }
+
         fun observations(context: Context) {
             if (Location.isUS) {
                 Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("OBSERVATIONS"))

@@ -180,7 +180,7 @@ class WX : CommonActionBarFragment() {
                 when (item.itemId) {
                     R.id.esrl -> Route.model(this, arrayOf("1", "ESRL", "ESRL"))
                     R.id.rainfall_outlook -> Route(this, WpcRainfallForecastSummaryActivity::class.java)
-                    R.id.goes_conus_wv -> Route(this, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "09"))
+                    R.id.goes_conus_wv -> Route.visWv(this)
                     R.id.goes_global -> Route(this, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("GOESFD"))
                     R.id.lightning -> if (UIPreferences.lightningUseGoes) {
                             Route(this, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "23"))
