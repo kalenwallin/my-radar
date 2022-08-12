@@ -36,6 +36,7 @@
 
 ## 55656 2022_08_12
 * [REF] wxglrender use maps for geo buffers
+* [REF] RID.kt takes 3 arguments with no defaults
 
 ## 55655 2022_08_06
 * [REF] misc refactor
