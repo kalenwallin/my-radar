@@ -182,13 +182,11 @@ class WX : CommonActionBarFragment() {
                     R.id.rainfall_outlook -> Route(this, WpcRainfallForecastSummaryActivity::class.java)
                     R.id.goes_conus_wv -> Route(this, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "09"))
                     R.id.goes_global -> Route(this, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("GOESFD"))
-                    R.id.lightning -> {
-                        if (UIPreferences.lightningUseGoes) {
+                    R.id.lightning -> if (UIPreferences.lightningUseGoes) {
                             Route(this, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "23"))
                         } else {
                             Route(this, LightningActivity::class.java)
                         }
-                    }
                     R.id.national_images -> Route(this, WpcImagesActivity::class.java, "", arrayOf())
                     R.id.national_text -> Route(this, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"))
                     R.id.ncep_models -> Route.model(this, arrayOf("1", "NCEP", "NCEP"))
@@ -217,13 +215,11 @@ class WX : CommonActionBarFragment() {
                     R.id.spotters -> Route(this, SpottersActivity::class.java)
                     R.id.twitter_states -> Route(this, WebViewTwitter::class.java)
                     R.id.twitter_tornado -> Route.webView(this, arrayOf("https://mobile.twitter.com/hashtag/tornado", "#tornado"))
-                    R.id.us_alerts -> {
-                        if (Location.isUS) {
+                    R.id.us_alerts -> if (Location.isUS) {
                             Route.usAlerts(this)
                         } else {
                             Route(this, CanadaAlertsActivity::class.java)
                         }
-                    }
                     R.id.wpc_gefs -> Route.model(this, arrayOf("1", "WPCGEFS", "WPC"))
                 }
                 if (UIPreferences.navDrawerMainScreenOnRight) {
