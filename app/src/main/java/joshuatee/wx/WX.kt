@@ -188,7 +188,7 @@ class WX : CommonActionBarFragment() {
                             Route(this, LightningActivity::class.java)
                         }
                     R.id.national_images -> Route(this, WpcImagesActivity::class.java, "", arrayOf())
-                    R.id.national_text -> Route(this, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"))
+                    R.id.national_text -> Route.wpcText(this)
                     R.id.ncep_models -> Route.model(this, arrayOf("1", "NCEP", "NCEP"))
                     R.id.nhc -> Route(this, NhcActivity::class.java)
                     R.id.nssl_wrf -> Route.model(this, arrayOf("1", "NSSL", "NSSL"))

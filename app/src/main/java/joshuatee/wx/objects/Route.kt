@@ -220,5 +220,9 @@ class Route() {
         fun severeDash(context: Context) {
             Route(context, SevereDashboardActivity::class.java)
         }
+
+        fun wpcText(context: Context) {
+            Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"))
+        }
     }
 }
