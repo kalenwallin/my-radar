@@ -89,11 +89,11 @@ object UtilityLocation {
         val sites = mutableListOf<RID>()
         officeArray.forEach {
             val labelArr = it.split(":")
-            sites.add(RID(labelArr[0], getSiteLocation(labelArr[0], prefToken)))
+            sites.add(RID(labelArr[0], getSiteLocation(labelArr[0], prefToken), LatLon.distance(location, getSiteLocation(labelArr[0], prefToken), DistanceUnit.KM)))
         }
-        sites.forEach {
-            it.distance = LatLon.distance(location, it.location, DistanceUnit.KM)
-        }
+//        sites.forEach {
+//            it.distance = LatLon.distance(location, it.location, DistanceUnit.KM)
+//        }
         sites.sortBy { it.distance }
         return sites[0].name
     }
@@ -102,23 +102,25 @@ object UtilityLocation {
         val radarSites = mutableListOf<RID>()
         GlobalArrays.radars.forEach {
             val labels = it.split(":")
-            radarSites.add(RID(labels[0], getSiteLocation(labels[0])))
+            radarSites.add(RID(labels[0], getSiteLocation(labels[0]), LatLon.distance(location, getSiteLocation(labels[0]), DistanceUnit.MILE)))
         }
         if (includeTdwr) {
             GlobalArrays.tdwrRadars.forEach {
                 val labels = it.split(" ")
-                radarSites.add(RID(labels[0], getSiteLocation(labels[0])))
+                radarSites.add(RID(labels[0], getSiteLocation(labels[0]), LatLon.distance(location, getSiteLocation(labels[0]), DistanceUnit.MILE)))
             }
         }
-        radarSites.forEach {
-            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
-        }
+//        radarSites.forEach {
+//            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
+//        }
         radarSites.sortBy { it.distance }
         return radarSites.subList(0, count)
     }
 
     fun getNearestSoundingSite(location: LatLon): String {
-        val sites = GlobalArrays.soundingSites.map { RID(it, getSiteLocation(it, "SND")) } as MutableList<RID>
+        val sites = GlobalArrays.soundingSites.map {
+            RID(it, getSiteLocation(it, "SND"), LatLon.distance(location, getSiteLocation(it, "SND"), DistanceUnit.KM))
+        }.toMutableList()
         GlobalArrays.soundingSites.indices.forEach {
             sites[it].distance = LatLon.distance(location, sites[it].location, DistanceUnit.KM)
         }
