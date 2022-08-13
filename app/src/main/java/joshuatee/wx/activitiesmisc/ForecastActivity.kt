@@ -127,11 +127,13 @@ class ForecastActivity : BaseActivity() {
             sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(sevenDayCard.get())
         }
-        val sunriseCard = CardText(this)
-        sunriseCard.center()
-        sunriseCard.text = UtilityTimeSunMoon.getSunriseSunset(this, Location.currentLocationStr, false) +
-                GlobalVariables.newline + ObjectDateTime.gmtTime()
-        boxForecast.addWidget(sunriseCard.get())
+        val sunRiseCard = SunRiseCard(this)
+        boxForecast.addWidget(sunRiseCard.get())
+//        val sunriseCard = CardText(this)
+//        sunriseCard.center()
+//        sunriseCard.text = UtilityTimeSunMoon.getSunriseSunset(this, Location.currentLocationStr, false) +
+//                GlobalVariables.newline + ObjectDateTime.gmtTime()
+//        boxForecast.addWidget(sunriseCard.get())
     }
 
     private fun setupHazardCards() {
