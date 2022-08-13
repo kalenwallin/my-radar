@@ -88,14 +88,12 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             GeographyType.HIGHWAYS_EXTENDED to ObjectOglBuffers(GeographyType.HIGHWAYS_EXTENDED, 3.00f),
             GeographyType.LAKES to ObjectOglBuffers(GeographyType.LAKES, zoomToHideMiscFeatures)
     )
-
     private val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
     private val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
     private val wbBuffers = ObjectOglBuffers(PolygonType.WIND_BARB, zoomToHideMiscFeatures)
     private val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
     private val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     private val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
-
     private val polygonBuffers = mapOf(
             PolygonType.FFW to ObjectOglBuffers(PolygonType.FFW),
             PolygonType.TST to ObjectOglBuffers(PolygonType.TST),
@@ -105,15 +103,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
             PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
     )
-
-//    private val warningFfwBuffers = ObjectOglBuffers(PolygonType.FFW)
-//    private val warningTstBuffers = ObjectOglBuffers(PolygonType.TST)
-//    private val warningTorBuffers = ObjectOglBuffers(PolygonType.TOR)
-//    private val watchBuffers = ObjectOglBuffers(PolygonType.WATCH)
-//    private val watchTornadoBuffers = ObjectOglBuffers(PolygonType.WATCH_TORNADO)
-//    private val mcdBuffers = ObjectOglBuffers(PolygonType.MCD)
-//    private val mpdBuffers = ObjectOglBuffers(PolygonType.MPD)
-
     private val swoBuffers = ObjectOglBuffers()
     private val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
     private val locCircleBuffers = ObjectOglBuffers()
