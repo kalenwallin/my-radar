@@ -23,6 +23,7 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -70,5 +71,11 @@ class Drawer(
             fn: () -> Unit
     ) {
         headerItems.add(DrawerHeaderItem(drawerLayout, headerLayout, buttonId, textId, tint, gravityForDrawer, fn))
+    }
+
+    fun setHeaderHeight(headerSize: Float) {
+        val layoutParams = headerLayout.layoutParams
+        layoutParams.height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, headerSize, context.resources.displayMetrics).toInt()
+        headerLayout.layoutParams = layoutParams
     }
 }

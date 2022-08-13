@@ -129,12 +129,12 @@ class WX : CommonActionBarFragment() {
             if (!UIPreferences.themeIsWhite) {
                 navigationView.itemTextColor = ColorStateList.valueOf(Color.WHITE)
             }
-            val headerLayout = navigationView.getHeaderView(0)
+            //val headerLayout = navigationView.getHeaderView(0)
 
             //
             // Navigation drawer - add header items
             //
-            val drawer = Drawer(this, drawerLayout, headerLayout)
+            val drawer = Drawer(this, drawerLayout, navigationView.getHeaderView(0))
             drawer.addItem(R.id.severeDashboardButton, R.id.severeDashboardText) { Route.severeDash(this) }
             drawer.addItem(R.id.visibleSatelliteButton, R.id.visibleSatelliteText) { Route.vis(this) }
             drawer.addItem(R.id.wfoButton, R.id.wfoText) { Route.wfoText(this) }
@@ -198,14 +198,15 @@ class WX : CommonActionBarFragment() {
                 if (UIPreferences.checkspc || UIPreferences.checktor || UIPreferences.checkwpc && (tabStr[0] != "SPC" || tabStr[1] != "MISC")) {
                     drawer.statusText.visibility = View.VISIBLE
                     drawer.statusText.text = tabStr[0] + " " + tabStr[1]
-                    headerSize = 280f
+                    headerSize = 280.0f
                 } else {
                     drawer.statusText.visibility = View.GONE
-                    headerSize = 250f
+                    headerSize = 250.0f
                 }
-                val layoutParams = headerLayout.layoutParams
-                layoutParams.height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, headerSize, resources.displayMetrics).toInt()
-                headerLayout.layoutParams = layoutParams
+//                val layoutParams = drawer.headerLayout.layoutParams
+//                layoutParams.height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, headerSize, resources.displayMetrics).toInt()
+//                drawer.headerLayout.layoutParams = layoutParams
+                drawer.setHeaderHeight(headerSize)
                 if (UIPreferences.navDrawerMainScreenOnRight) {
                     drawerLayout.openDrawer(GravityCompat.END)
                 } else {
