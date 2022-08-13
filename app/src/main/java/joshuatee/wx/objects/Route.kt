@@ -34,10 +34,7 @@ import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.ObjectNhcStormDetails
 import joshuatee.wx.radar.*
 import joshuatee.wx.settings.*
-import joshuatee.wx.spc.SpcMcdWatchShowActivity
-import joshuatee.wx.spc.SpcSoundingsActivity
-import joshuatee.wx.spc.SpcStormReportsActivity
-import joshuatee.wx.spc.SpcSwoActivity
+import joshuatee.wx.spc.*
 import joshuatee.wx.util.Utility
 import joshuatee.wx.vis.GoesActivity
 import joshuatee.wx.wpc.WpcImagesActivity
@@ -132,6 +129,10 @@ class Route() {
             }
         }
 
+        fun opc(context: Context) {
+            Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("OPC"))
+        }
+
         fun vis(context: Context) {
             Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf(""))
         }
@@ -170,12 +171,20 @@ class Route() {
 //            ObjectIntent(context, RadarMosaicNwsActivity::class.java, RadarMosaicNwsActivity.URL, arrayOf("CONUS"))
         }
 
+        fun spcMeso(context: Context) {
+            Route(context, SpcMesoActivity::class.java, SpcMesoActivity.INFO, arrayOf("", "1", "SPCMESO"))
+        }
+
         fun spcStormReports(context: Context) {
             Route(context, SpcStormReportsActivity::class.java, SpcStormReportsActivity.DAY, arrayOf("today"))
         }
 
         fun spcSwo(context: Context, array: Array<String>) {
             Route(context, SpcSwoActivity::class.java, SpcSwoActivity.NUMBER, array)
+        }
+
+        fun spcTstorm(context: Context) {
+            Route(context, SpcThunderStormOutlookActivity::class.java)
         }
 
         fun model(context: Context, array: Array<String>) {
