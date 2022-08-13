@@ -23,18 +23,21 @@ package joshuatee.wx.ui
 
 import android.app.Activity
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
+import com.google.android.material.navigation.NavigationView
+import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.settings.UtilityNavDrawer
 
 class Drawer(
         val activity: Activity,
-        val headerLayout: View,
 ) {
 
     val headerItems = mutableListOf<DrawerHeaderItem>()
@@ -46,9 +49,17 @@ class Drawer(
     private var tint: ColorStateList
     val statusText: TextView
     val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
-
+    val navigationView: NavigationView = activity.findViewById(R.id.nav_view)
+    val headerLayout: View
 
     init {
+        navigationView.itemIconTintList = null
+        navigationView.setItemIconSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 40.0f, MyApplication.dm).toInt())
+        if (!UIPreferences.themeIsWhite) {
+            navigationView.itemTextColor = ColorStateList.valueOf(Color.WHITE)
+        }
+        headerLayout = navigationView.getHeaderView(0)
+
         val color = UtilityTheme.getPrimaryColorFromSelectedTheme(activity, 0)
         tint = ColorStateList.valueOf(color)
         headerLayout.setBackgroundColor(color)
@@ -64,6 +75,9 @@ class Drawer(
         //
         statusText = headerLayout.findViewById(R.id.statusText)
         statusText.visibility = View.GONE
+
+
+        UtilityNavDrawer.hideItems(activity, navigationView)
     }
 
     fun addItem(

@@ -25,18 +25,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.KeyEvent
 import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.widget.Toolbar
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.viewpager2.widget.ViewPager2
-import com.google.android.material.navigation.NavigationView
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import joshuatee.wx.common.GlobalVariables
@@ -44,8 +39,7 @@ import joshuatee.wx.fragments.LocationFragment
 import joshuatee.wx.fragments.ViewPagerAdapter
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.settings.UtilityNavDrawer
-import joshuatee.wx.spc.*
+import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 
@@ -55,7 +49,6 @@ class WX : CommonActionBarFragment() {
     private lateinit var vpa: ViewPagerAdapter
     private lateinit var voiceRecognitionIcon: MenuItem
     private var tabIndex = 0
-    private lateinit var navigationView: NavigationView
     private lateinit var slidingTabLayout: TabLayout
     private lateinit var viewPager: ViewPager2
     private lateinit var objectToolbarBottom: ObjectToolbar
@@ -131,16 +124,12 @@ class WX : CommonActionBarFragment() {
         if (UIPreferences.navDrawerMainScreen) {
             toolbarBottom.visibility = View.GONE
             slidingTabLayout.visibility = View.GONE
-            navigationView = findViewById(R.id.nav_view)
-            navigationView.itemIconTintList = null
-            navigationView.setItemIconSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 40.0f, MyApplication.dm).toInt())
-            if (!UIPreferences.themeIsWhite) {
-                navigationView.itemTextColor = ColorStateList.valueOf(Color.WHITE)
-            }
+
+
             //
             // Navigation drawer - add header items
             //
-            val drawer = Drawer(this, navigationView.getHeaderView(0))
+            val drawer = Drawer(this)
             drawer.addItem(R.id.severeDashboardButton, R.id.severeDashboardText) { Route.severeDash(this) }
             drawer.addItem(R.id.visibleSatelliteButton, R.id.visibleSatelliteText) { Route.vis(this) }
             drawer.addItem(R.id.wfoButton, R.id.wfoText) { Route.wfoText(this) }
@@ -149,8 +138,7 @@ class WX : CommonActionBarFragment() {
             //
             // Navigation drawer routing for secondary items
             //
-            UtilityNavDrawer.hideItems(this, navigationView)
-            navigationView.setNavigationItemSelectedListener { item ->
+            drawer.navigationView.setNavigationItemSelectedListener { item ->
                 when (item.itemId) {
                     R.id.esrl -> Route.modelEsrl(this)
                     R.id.rainfall_outlook -> Route.wpcRainfallSummary(this)
