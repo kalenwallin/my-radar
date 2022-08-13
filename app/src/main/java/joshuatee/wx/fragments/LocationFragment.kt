@@ -290,18 +290,15 @@ class LocationFragment : Fragment() {
         if (needForecastData) {
             getForecastData()
         }
-        homeScreenTextCards.indices.forEach {
-//            getTextProduct(it)
-            FutureText(MyApplication.appContext, homeScreenTextCards[it].product, homeScreenTextCards[it]::setup)
+        homeScreenTextCards.forEach {
+            FutureText(MyApplication.appContext, it.product, it::setup)
         }
-        homeScreenImageCards.indices.forEach {
-//            getImageProduct(it)
+        homeScreenImageCards.forEach {
             FutureBytes2(MyApplication.appContext,
-                    { UtilityDownload.getImageProduct(MyApplication.appContext, homeScreenImageCards[it].product) },
-                    homeScreenImageCards[it]::set
-            )
+                    { UtilityDownload.getImageProduct(MyApplication.appContext, it.product) },
+                    it::set)
         }
-        homeScreenWebViews.indices.forEach { _ ->
+        repeat(homeScreenWebViews.size) {
             getWebProduct()
         }
         x = Location.x
