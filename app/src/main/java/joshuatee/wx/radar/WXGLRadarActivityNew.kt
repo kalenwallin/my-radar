@@ -428,40 +428,15 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         animRan = false
         firstRun = false
         FutureVoid(this,
-                { UtilityDownloadWarnings.get(this) },
+                { UtilityDownloadWarnings.get(this) })
                 {
                     if (!wxglRender.product.startsWith("2")) {
                         UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
                     }
                     // FIXME TODO move to layer download with lambda
                     setTitleWithWarningCounts()
-                })
+                }
         NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects)
-//        if (PolygonType.MCD.pref && !archiveMode) {
-//            FutureVoid(this, {
-//                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
-//                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this)
-//            }, {
-//                if (!wxglRender.product.startsWith("2")) {
-//                    UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceView, wxglRender, archiveMode)
-//                }
-//            })
-//        }
-//        if (PolygonType.MPD.pref && !archiveMode) {
-//            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this) }, {
-//                if (!wxglRender.product.startsWith("2")) {
-//                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
-//                }
-//            })
-//        }
-//        if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
-//            FutureVoid(this, { UtilityWpcFronts.get(this) }, {
-//                if (!wxglRender.product.startsWith("2")) {
-//                    UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
-//                }
-//                UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
-//            })
-//        }
     }
 
     private fun initGeom() {
