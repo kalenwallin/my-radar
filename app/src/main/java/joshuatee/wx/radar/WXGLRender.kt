@@ -79,7 +79,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var gpsY = 0.0
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradRadarBackgroundColor)
-    private val geographicBuffers = mapOf(
+    val geographicBuffers = mapOf(
             GeographyType.STATE_LINES to ObjectOglBuffers(GeographyType.STATE_LINES, 0.0f),
             GeographyType.COUNTY_LINES to ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f),
             GeographyType.HIGHWAYS to ObjectOglBuffers(GeographyType.HIGHWAYS, 0.45f),
@@ -543,13 +543,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
     }
 
-    fun constructLakes() {
-        constructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
-    }
+//    fun constructLakes() {
+//        constructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
+//    }
 
-    fun deconstructLakes() {
-        deconstructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
-    }
+//    fun deconstructLakes() {
+//        deconstructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
+//    }
 
     fun constructCounty() {
         constructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
@@ -560,7 +560,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     // if the rectangular projection is realized.
-    private fun constructGenericGeographic(buffers: ObjectOglBuffers) {
+    fun constructGenericGeographic(buffers: ObjectOglBuffers) {
         if (!buffers.isInitialized) {
             buffers.count = buffers.geotype.count
             buffers.breakSize = 30000
@@ -589,7 +589,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.setToPositionZero()
     }
 
-    private fun deconstructGenericGeographic(buffers: ObjectOglBuffers) {
+    fun deconstructGenericGeographic(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
     }
 

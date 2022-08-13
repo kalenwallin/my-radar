@@ -231,7 +231,13 @@ internal object UtilityRadarUI {
                 wxglSurfaceView.requestRender()
             }.start()
             Thread {
-                if (GeographyType.LAKES.pref) wxglRender.constructLakes() else wxglRender.deconstructLakes()
+                if (GeographyType.LAKES.pref) {
+//                    wxglRender.constructLakes()
+                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.LAKES]!!)
+                } else {
+//                    wxglRender.deconstructLakes()
+                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.LAKES]!!)
+                }
             }.start()
             Thread {
                 if (GeographyType.COUNTY_LINES.pref) {
