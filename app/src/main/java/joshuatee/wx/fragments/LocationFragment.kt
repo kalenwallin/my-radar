@@ -437,12 +437,11 @@ class LocationFragment : Fragment() {
         if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
             FutureVoid(MyApplication.appContext, {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
-                if (activityReferenceWithNull != null) {
-                    ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
-                }
+                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
             }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+                    UtilityRadarUI.plotWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+                    UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceViews[idx], wxglRenders[idx], false)
                 }
             }
         }
