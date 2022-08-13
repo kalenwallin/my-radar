@@ -34,7 +34,7 @@
 ```
 [[_TOC_]]
 
-## 55656 2022_08_12
+## 55656 2022_08_13
 * [REF] wxglrender use maps for geo buffers
 * [REF] RID.kt takes 3 arguments with no defaults
 * [ADD] Spc Storm Reports drawer with states used to filter is now sorted

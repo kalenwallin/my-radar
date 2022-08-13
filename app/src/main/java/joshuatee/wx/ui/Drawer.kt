@@ -24,8 +24,6 @@ package joshuatee.wx.ui
 import android.content.Context
 import android.content.res.ColorStateList
 import android.view.View
-import android.widget.ImageButton
-import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout

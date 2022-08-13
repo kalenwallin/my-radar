@@ -165,8 +165,11 @@ class SettingsUIActivity : BaseActivity() {
         if ((UIPreferences.tilesPerRow != tilesPerRowStart)
                 || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
                 || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
-        )
-            UtilityAlertDialog.restart() else super.onBackPressed()
+        ) {
+            UtilityAlertDialog.restart()
+        } else {
+            super.onBackPressed()
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
