@@ -43,7 +43,7 @@ internal object UtilityCanvas {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.STROKE
         val path = Path()
-        val paintList = listOf(RadarPreferences.radarColorFfw, RadarPreferences.radarColorTstorm, RadarPreferences.radarColorTor)
+        val paintList = listOf(RadarPreferences.colorFfw, RadarPreferences.colorTstorm, RadarPreferences.colorTor)
         val dataList = listOf(ObjectPolygonWarning.severeDashboardFfw.value, ObjectPolygonWarning.severeDashboardTst.value, ObjectPolygonWarning.severeDashboardTor.value)
         if (projectionType.needsCanvasShift) {
             canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
@@ -103,7 +103,7 @@ internal object UtilityCanvas {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
         paint.strokeWidth = 1.0f
-        paint.color = RadarPreferences.radarColorLocdot
+        paint.color = RadarPreferences.colorLocdot
         if (projectionType.needsCanvasShift) {
             canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         }
@@ -114,7 +114,7 @@ internal object UtilityCanvas {
         } else {
             UtilityCanvasProjection.compute4326Numbers(x, y, projectionNumbers)
         }
-        paint.color = RadarPreferences.radarColorLocdot
+        paint.color = RadarPreferences.colorLocdot
         canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
     }
 

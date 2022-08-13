@@ -92,26 +92,26 @@ object RadarPreferences {
     var radarAviationSizeDefault = 7
     var radarLocationDotSizeDefault = 8
 
-    var radarColorHw = 0
-    var radarColorHwExt = 0
-    var radarColorState = 0
-    var radarColorTstorm = 0
-    var radarColorTstormWatch = 0
-    var radarColorTor = 0
-    var radarColorTorWatch = 0
-    var radarColorFfw = 0
-    var radarColorMcd = 0
-    var radarColorMpd = 0
-    var radarColorLocdot = 0
-    var radarColorSpotter = 0
-    var radarColorCity = 0
-    var radarColorLakes = 0
-    var radarColorCounty = 0
-    var radarColorSti = 0
-    var radarColorHi = 0
-    var radarColorObs = 0
-    var radarColorObsWindbarbs = 0
-    var radarColorCountyLabels = 0
+    var colorHw = 0
+    var colorHwExt = 0
+    var colorState = 0
+    var colorTstorm = 0
+    var colorTstormWatch = 0
+    var colorTor = 0
+    var colorTorWatch = 0
+    var colorFfw = 0
+    var colorMcd = 0
+    var colorMpd = 0
+    var colorLocdot = 0
+    var colorSpotter = 0
+    var colorCity = 0
+    var colorLakes = 0
+    var colorCounty = 0
+    var colorSti = 0
+    var colorHi = 0
+    var colorObs = 0
+    var colorObsWindbarbs = 0
+    var colorCountyLabels = 0
     var nexradRadarBackgroundColor = 0
 
     var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
@@ -209,26 +209,26 @@ object RadarPreferences {
     }
 
     fun radarGeometrySetColors() {
-        radarColorHw = getInitialPreference("RADAR_COLOR_HW", Color.rgb(135, 135, 135))
-        radarColorHwExt = getInitialPreference("RADAR_COLOR_HW_EXT", Color.rgb(91, 91, 91))
-        radarColorState = getInitialPreference("RADAR_COLOR_STATE", Color.rgb(255, 255, 255))
-        radarColorTstorm = getInitialPreference("RADAR_COLOR_TSTORM", Color.rgb(255, 255, 0))
-        radarColorTstormWatch = getInitialPreference("RADAR_COLOR_TSTORM_WATCH", Color.rgb(255, 187, 0))
-        radarColorTor = getInitialPreference("RADAR_COLOR_TOR", Color.rgb(243, 85, 243))
-        radarColorTorWatch = getInitialPreference("RADAR_COLOR_TOR_WATCH", Color.rgb(255, 0, 0))
-        radarColorFfw = getInitialPreference("RADAR_COLOR_FFW", Color.rgb(0, 255, 0))
-        radarColorMcd = getInitialPreference("RADAR_COLOR_MCD", Color.rgb(153, 51, 255))
-        radarColorMpd = getInitialPreference("RADAR_COLOR_MPD", Color.rgb(0, 255, 0))
-        radarColorLocdot = getInitialPreference("RADAR_COLOR_LOCDOT", Color.rgb(255, 255, 255))
-        radarColorSpotter = getInitialPreference("RADAR_COLOR_SPOTTER", Color.rgb(255, 0, 245))
-        radarColorCity = getInitialPreference("RADAR_COLOR_CITY", Color.rgb(255, 255, 255))
-        radarColorLakes = getInitialPreference("RADAR_COLOR_LAKES", Color.rgb(0, 0, 255))
-        radarColorCounty = getInitialPreference("RADAR_COLOR_COUNTY", Color.rgb(75, 75, 75))
-        radarColorSti = getInitialPreference("RADAR_COLOR_STI", Color.rgb(255, 255, 255))
-        radarColorHi = getInitialPreference("RADAR_COLOR_HI", Color.rgb(0, 255, 0))
-        radarColorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
-        radarColorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
-        radarColorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
+        colorHw = getInitialPreference("RADAR_COLOR_HW", Color.rgb(135, 135, 135))
+        colorHwExt = getInitialPreference("RADAR_COLOR_HW_EXT", Color.rgb(91, 91, 91))
+        colorState = getInitialPreference("RADAR_COLOR_STATE", Color.rgb(255, 255, 255))
+        colorTstorm = getInitialPreference("RADAR_COLOR_TSTORM", Color.rgb(255, 255, 0))
+        colorTstormWatch = getInitialPreference("RADAR_COLOR_TSTORM_WATCH", Color.rgb(255, 187, 0))
+        colorTor = getInitialPreference("RADAR_COLOR_TOR", Color.rgb(243, 85, 243))
+        colorTorWatch = getInitialPreference("RADAR_COLOR_TOR_WATCH", Color.rgb(255, 0, 0))
+        colorFfw = getInitialPreference("RADAR_COLOR_FFW", Color.rgb(0, 255, 0))
+        colorMcd = getInitialPreference("RADAR_COLOR_MCD", Color.rgb(153, 51, 255))
+        colorMpd = getInitialPreference("RADAR_COLOR_MPD", Color.rgb(0, 255, 0))
+        colorLocdot = getInitialPreference("RADAR_COLOR_LOCDOT", Color.rgb(255, 255, 255))
+        colorSpotter = getInitialPreference("RADAR_COLOR_SPOTTER", Color.rgb(255, 0, 245))
+        colorCity = getInitialPreference("RADAR_COLOR_CITY", Color.rgb(255, 255, 255))
+        colorLakes = getInitialPreference("RADAR_COLOR_LAKES", Color.rgb(0, 0, 255))
+        colorCounty = getInitialPreference("RADAR_COLOR_COUNTY", Color.rgb(75, 75, 75))
+        colorSti = getInitialPreference("RADAR_COLOR_STI", Color.rgb(255, 255, 255))
+        colorHi = getInitialPreference("RADAR_COLOR_HI", Color.rgb(0, 255, 0))
+        colorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
+        colorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
+        colorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
         nexradRadarBackgroundColor = getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
 
     }

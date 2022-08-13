@@ -104,7 +104,7 @@ class WXGLTextObject(
                                 UtilityCitiesExtended.cityLat[index],
                                 UtilityCitiesExtended.cityLon[index],
                                 UtilityCitiesExtended.cityLabels[index],
-                                RadarPreferences.radarColorCity
+                                RadarPreferences.colorCity
                         )
                     } else {
                         break
@@ -159,7 +159,7 @@ class WXGLTextObject(
                             UtilityCountyLabels.countyLat[it],
                             UtilityCountyLabels.countyLon[it],
                             UtilityCountyLabels.countyName[it],
-                            RadarPreferences.radarColorCountyLabels
+                            RadarPreferences.colorCountyLabels
                     )
                 }
             } else {
@@ -201,7 +201,7 @@ class WXGLTextObject(
                             spotterListCopy[it].latD,
                             spotterListCopy[it].lonD,
                             spotterListCopy[it].lastName.replace("0FAV ", ""),
-                            RadarPreferences.radarColorSpotter
+                            RadarPreferences.colorSpotter
                     )
                 }
             } else {
@@ -336,7 +336,7 @@ class WXGLTextObject(
                             wxglSurfaceView.spotterTextView,
                             spotterLat,
                             spotterLon * -1,
-                           RadarPreferences.radarColorSpotter,
+                           RadarPreferences.colorSpotter,
                            UIPreferences.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.radarTextSize
                     )
                     if (drawText) {
@@ -459,8 +459,8 @@ class WXGLTextObject(
                         val drawText = checkButDoNotDrawText(
                                 wxglSurfaceView.observations,
                                 spotterLat,
-                                spotterLon * -1,
-                                RadarPreferences.radarColorObs,
+                                spotterLon * -1.0,
+                                RadarPreferences.colorObs,
                                 textSize
                         )
                         if (drawText) {

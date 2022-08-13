@@ -26,24 +26,24 @@ import joshuatee.wx.settings.RadarPreferences
 
 enum class PolygonType constructor(var color: Int, private val typeAsString: String, var pref: Boolean, var size: Float) {
 
-    MCD(RadarPreferences.radarColorMcd, "MCD", RadarPreferences.radarWatMcd, RadarPreferences.radarWatchMcdLineSize),
-    MPD(RadarPreferences.radarColorMpd, "MPD", RadarPreferences.radarMpd, RadarPreferences.radarWatchMcdLineSize),
-    WATCH(RadarPreferences.radarColorTstormWatch, "WATCH", RadarPreferences.radarWatMcd, RadarPreferences.radarWatchMcdLineSize),
-    WATCH_TORNADO(RadarPreferences.radarColorTorWatch, "WATCH_TORNADO", RadarPreferences.radarWatMcd, RadarPreferences.radarWatchMcdLineSize),
-    TST(RadarPreferences.radarColorTstorm, "TST", RadarPreferences.radarWarnings, RadarPreferences.radarWarnLineSize),
-    TOR(RadarPreferences.radarColorTor, "TOR", RadarPreferences.radarWarnings, RadarPreferences.radarWarnLineSize),
-    FFW(RadarPreferences.radarColorFfw, "FFW", RadarPreferences.radarWarnings, RadarPreferences.radarWarnLineSize),
-    SPOTTER(RadarPreferences.radarColorSpotter, "SPOTTER", RadarPreferences.radarSpotters, RadarPreferences.radarSpotterSize.toFloat()),
-    SPOTTER_LABELS(RadarPreferences.radarColorSpotter, "SPOTTER_LABELS", RadarPreferences.radarSpottersLabel, 0.0f),
+    MCD(RadarPreferences.colorMcd, "MCD", RadarPreferences.radarWatMcd, RadarPreferences.radarWatchMcdLineSize),
+    MPD(RadarPreferences.colorMpd, "MPD", RadarPreferences.radarMpd, RadarPreferences.radarWatchMcdLineSize),
+    WATCH(RadarPreferences.colorTstormWatch, "WATCH", RadarPreferences.radarWatMcd, RadarPreferences.radarWatchMcdLineSize),
+    WATCH_TORNADO(RadarPreferences.colorTorWatch, "WATCH_TORNADO", RadarPreferences.radarWatMcd, RadarPreferences.radarWatchMcdLineSize),
+    TST(RadarPreferences.colorTstorm, "TST", RadarPreferences.radarWarnings, RadarPreferences.radarWarnLineSize),
+    TOR(RadarPreferences.colorTor, "TOR", RadarPreferences.radarWarnings, RadarPreferences.radarWarnLineSize),
+    FFW(RadarPreferences.colorFfw, "FFW", RadarPreferences.radarWarnings, RadarPreferences.radarWarnLineSize),
+    SPOTTER(RadarPreferences.colorSpotter, "SPOTTER", RadarPreferences.radarSpotters, RadarPreferences.radarSpotterSize.toFloat()),
+    SPOTTER_LABELS(RadarPreferences.colorSpotter, "SPOTTER_LABELS", RadarPreferences.radarSpottersLabel, 0.0f),
     WIND_BARB_GUSTS(Color.RED, "WIND_BARB_GUSTS", RadarPreferences.radarObsWindbarbs, RadarPreferences.radarWbLineSize.toFloat()),
-    WIND_BARB(RadarPreferences.radarColorObsWindbarbs, "WIND_BARB", RadarPreferences.radarObsWindbarbs, RadarPreferences.radarWbLineSize.toFloat()),
-    WIND_BARB_CIRCLE(RadarPreferences.radarColorObsWindbarbs, "WIND_BARB_CIRCLE", RadarPreferences.radarObsWindbarbs, RadarPreferences.radarAviationSize.toFloat()),
-    LOCDOT(RadarPreferences.radarColorLocdot, "LOCDOT", RadarPreferences.radarLocDot, RadarPreferences.radarLocdotSize.toFloat()),
-    STI(RadarPreferences.radarColorSti, "STI", RadarPreferences.radarSti, RadarPreferences.radarStiLineSize.toFloat()),
-    TVS(RadarPreferences.radarColorTor, "TVS", RadarPreferences.radarTvs, RadarPreferences.radarTvsSize.toFloat()),
-    HI(RadarPreferences.radarColorHi, "HI", RadarPreferences.radarHi, RadarPreferences.radarHiSize.toFloat()),
-    OBS(RadarPreferences.radarColorObs, "OBS", RadarPreferences.radarObs, 0.0f),
-    SWO(RadarPreferences.radarColorHi, "SWO", RadarPreferences.radarSwo, RadarPreferences.radarSwoLineSize.toFloat()),
+    WIND_BARB(RadarPreferences.colorObsWindbarbs, "WIND_BARB", RadarPreferences.radarObsWindbarbs, RadarPreferences.radarWbLineSize.toFloat()),
+    WIND_BARB_CIRCLE(RadarPreferences.colorObsWindbarbs, "WIND_BARB_CIRCLE", RadarPreferences.radarObsWindbarbs, RadarPreferences.radarAviationSize.toFloat()),
+    LOCDOT(RadarPreferences.colorLocdot, "LOCDOT", RadarPreferences.radarLocDot, RadarPreferences.radarLocdotSize.toFloat()),
+    STI(RadarPreferences.colorSti, "STI", RadarPreferences.radarSti, RadarPreferences.radarStiLineSize.toFloat()),
+    TVS(RadarPreferences.colorTor, "TVS", RadarPreferences.radarTvs, RadarPreferences.radarTvsSize.toFloat()),
+    HI(RadarPreferences.colorHi, "HI", RadarPreferences.radarHi, RadarPreferences.radarHiSize.toFloat()),
+    OBS(RadarPreferences.colorObs, "OBS", RadarPreferences.radarObs, 0.0f),
+    SWO(RadarPreferences.colorHi, "SWO", RadarPreferences.radarSwo, RadarPreferences.radarSwoLineSize.toFloat()),
     NONE(0, "", false, 0.0f);
 
     override fun toString() = typeAsString
@@ -70,24 +70,24 @@ enum class PolygonType constructor(var color: Int, private val typeAsString: Str
             HI.pref = RadarPreferences.radarHi
             OBS.pref = RadarPreferences.radarObs
             SWO.pref = RadarPreferences.radarSwo
-            MCD.color = RadarPreferences.radarColorMcd
-            MPD.color = RadarPreferences.radarColorMpd
-            WATCH.color = RadarPreferences.radarColorTstormWatch
-            WATCH_TORNADO.color = RadarPreferences.radarColorTorWatch
-            TST.color = RadarPreferences.radarColorTstorm
-            TOR.color = RadarPreferences.radarColorTor
-            FFW.color = RadarPreferences.radarColorFfw
-            SPOTTER.color = RadarPreferences.radarColorSpotter
+            MCD.color = RadarPreferences.colorMcd
+            MPD.color = RadarPreferences.colorMpd
+            WATCH.color = RadarPreferences.colorTstormWatch
+            WATCH_TORNADO.color = RadarPreferences.colorTorWatch
+            TST.color = RadarPreferences.colorTstorm
+            TOR.color = RadarPreferences.colorTor
+            FFW.color = RadarPreferences.colorFfw
+            SPOTTER.color = RadarPreferences.colorSpotter
             WIND_BARB_GUSTS.color = Color.RED
-            WIND_BARB.color = RadarPreferences.radarColorObsWindbarbs
-            WIND_BARB_CIRCLE.color = RadarPreferences.radarColorObsWindbarbs
-            LOCDOT.color = RadarPreferences.radarColorLocdot
-            STI.color = RadarPreferences.radarColorSti
+            WIND_BARB.color = RadarPreferences.colorObsWindbarbs
+            WIND_BARB_CIRCLE.color = RadarPreferences.colorObsWindbarbs
+            LOCDOT.color = RadarPreferences.colorLocdot
+            STI.color = RadarPreferences.colorSti
             STI.size = RadarPreferences.radarStiLineSize.toFloat()
-            TVS.color = RadarPreferences.radarColorTor
-            HI.color = RadarPreferences.radarColorHi
-            OBS.color = RadarPreferences.radarColorObs
-            SWO.color = RadarPreferences.radarColorHi
+            TVS.color = RadarPreferences.colorTor
+            HI.color = RadarPreferences.colorHi
+            OBS.color = RadarPreferences.colorObs
+            SWO.color = RadarPreferences.colorHi
             SWO.size = RadarPreferences.radarSwoLineSize.toFloat()
             MCD.size = RadarPreferences.radarWatchMcdLineSize
             MPD.size = RadarPreferences.radarWatchMcdLineSize
