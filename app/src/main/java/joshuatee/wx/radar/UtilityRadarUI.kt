@@ -347,13 +347,10 @@ internal object UtilityRadarUI {
     fun plotMpdPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
             if (PolygonType.MPD.pref && !archiveMode) {
-//                wxglRender.constructMpdLines()
                 wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             } else {
-//                wxglRender.deconstructMpdLines()
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             }
-//            wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
     }
