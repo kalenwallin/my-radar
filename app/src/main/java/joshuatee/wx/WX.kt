@@ -32,9 +32,7 @@ import android.util.TypedValue
 import android.view.KeyEvent
 import android.view.MenuItem
 import android.view.View
-import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
-import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.viewpager2.widget.ViewPager2
@@ -198,6 +196,9 @@ class WX : CommonActionBarFragment() {
         refreshDynamicContent()
     }
 
+    //
+    // On the main screen prevent back button from closing app unless user changes pref
+    //
     override fun onBackPressed() {
         if (UIPreferences.prefPreventAccidentalExit) {
             if (backButtonCounter < 1) {
@@ -259,33 +260,27 @@ class WX : CommonActionBarFragment() {
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) findViewById<Toolbar>(R.id.toolbar_bottom).showOverflowMenu()
             KeyEvent.KEYCODE_H -> if (event.isCtrlPressed) openHourly()
             KeyEvent.KEYCODE_O -> if (event.isCtrlPressed) openActivity(this, "NHC")
-            KeyEvent.KEYCODE_L -> {
-                if (event.isCtrlPressed) {
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) {
                     val currentFragment = supportFragmentManager.fragments.first() as LocationFragment
                     currentFragment.showLocations()
                 }
-            }
             KeyEvent.KEYCODE_I -> if (event.isCtrlPressed) openActivity(this, "WPCIMG")
             KeyEvent.KEYCODE_Z -> if (event.isCtrlPressed) openActivity(this, "WPCTEXT")
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showMainScreenShortCuts())
-            KeyEvent.KEYCODE_J -> {
-                if (event.isCtrlPressed) {
+            KeyEvent.KEYCODE_J -> if (event.isCtrlPressed) {
                     tabIndex += -1
                     if (tabIndex < 0) {
                         tabIndex = 2
                     }
                     viewPager.currentItem = tabIndex
                 }
-            }
-            KeyEvent.KEYCODE_K -> {
-                if (event.isCtrlPressed) {
+            KeyEvent.KEYCODE_K -> if (event.isCtrlPressed) {
                     tabIndex += 1
                     if (tabIndex > 2) {
                         tabIndex = 0
                     }
                     viewPager.currentItem = tabIndex
                 }
-            }
             KeyEvent.KEYCODE_REFRESH -> {
                 val currentFragment = supportFragmentManager.fragments.first() as LocationFragment
                 currentFragment.getContent()
