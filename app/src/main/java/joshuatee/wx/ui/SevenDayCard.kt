@@ -70,7 +70,7 @@ class SevenDayCard(context: Context, iconUrl: String, isUS: Boolean, forecast: S
             setBottomLine(items[1])
         }
         if (!UIPreferences.locfragDontShowIcons) {
-            photo.setImage(UtilityForecastIcon.getIcon(context, iconUrl))
+            photo.set(UtilityForecastIcon.getIcon(context, iconUrl))
         }
     }
 
