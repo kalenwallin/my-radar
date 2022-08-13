@@ -100,16 +100,19 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.FFW to ObjectOglBuffers(PolygonType.FFW),
             PolygonType.TST to ObjectOglBuffers(PolygonType.TST),
             PolygonType.TOR to ObjectOglBuffers(PolygonType.TOR),
-
-            )
+            PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
+            PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
+            PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
+            PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
+    )
 
 //    private val warningFfwBuffers = ObjectOglBuffers(PolygonType.FFW)
 //    private val warningTstBuffers = ObjectOglBuffers(PolygonType.TST)
 //    private val warningTorBuffers = ObjectOglBuffers(PolygonType.TOR)
-    private val watchBuffers = ObjectOglBuffers(PolygonType.WATCH)
-    private val watchTornadoBuffers = ObjectOglBuffers(PolygonType.WATCH_TORNADO)
-    private val mcdBuffers = ObjectOglBuffers(PolygonType.MCD)
-    private val mpdBuffers = ObjectOglBuffers(PolygonType.MPD)
+//    private val watchBuffers = ObjectOglBuffers(PolygonType.WATCH)
+//    private val watchTornadoBuffers = ObjectOglBuffers(PolygonType.WATCH_TORNADO)
+//    private val mcdBuffers = ObjectOglBuffers(PolygonType.MCD)
+//    private val mpdBuffers = ObjectOglBuffers(PolygonType.MPD)
 
     private val swoBuffers = ObjectOglBuffers()
     private val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
@@ -450,7 +453,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
 
         GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
-        listOf(mpdBuffers, mcdBuffers, watchBuffers, watchTornadoBuffers).forEach { drawPolygons(it, 8) }
+        listOf(PolygonType.MPD, PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
+            drawPolygons(polygonBuffers[it]!!, 8)
+        }
 
         GLES20.glLineWidth(PolygonType.SWO.size)
         listOf(swoBuffers).forEach { drawPolygons(it, 8) }
@@ -649,15 +654,15 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructWatchMcdLines() {
-        constructGenericLines(mcdBuffers)
-        constructGenericLines(watchBuffers)
-        constructGenericLines(watchTornadoBuffers)
+        constructGenericLines(polygonBuffers[PolygonType.MCD]!!)
+        constructGenericLines(polygonBuffers[PolygonType.WATCH]!!)
+        constructGenericLines(polygonBuffers[PolygonType.WATCH_TORNADO]!!)
     }
 
     fun deconstructWatchMcdLines() {
-        deconstructGenericLines(mcdBuffers)
-        deconstructGenericLines(watchBuffers)
-        deconstructGenericLines(watchTornadoBuffers)
+        deconstructGenericLines(polygonBuffers[PolygonType.MCD]!!)
+        deconstructGenericLines(polygonBuffers[PolygonType.WATCH]!!)
+        deconstructGenericLines(polygonBuffers[PolygonType.WATCH_TORNADO]!!)
     }
 
     @Synchronized fun constructWarningLines() {
@@ -778,11 +783,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructMpdLines() {
-        constructGenericLines(mpdBuffers)
+        constructGenericLines(polygonBuffers[PolygonType.MPD]!!)
     }
 
     fun deconstructMpdLines() {
-        deconstructGenericLines(mpdBuffers)
+        deconstructGenericLines(polygonBuffers[PolygonType.MPD]!!)
     }
 
     private fun constructGenericLines(buffers: ObjectOglBuffers) {
