@@ -62,7 +62,9 @@ open class ObjectOglBuffers() {
     var isInitialized = false
         set(downloaded) {
             field = downloaded
-            if (!isInitialized) chunkCount = 0
+            if (!isInitialized) {
+                chunkCount = 0
+            }
         }
     var lenInit = 7.5f
     var xList = DoubleArray(1)
