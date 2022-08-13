@@ -50,9 +50,9 @@ class ObjectFab {
         connect(fn)
     }
 
-    fun setDrawable(drawable: Drawable?) {
-        fab.setImageDrawable(drawable)
-    }
+//    fun setDrawable(drawable: Drawable?) {
+//        fab.setImageDrawable(drawable)
+//    }
 
     fun connect(fn: View.OnClickListener) {
         fab.setOnClickListener(fn)

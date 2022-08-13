@@ -428,7 +428,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 ::getLatLon
         )
         FutureVoid(this, {
-            UtilityRadarUI.plotRadar(oglr, "", this@WXGLRadarActivityMultiPane, ::getGpsFromDouble, ::getLatLon, false)
+            UtilityRadarUI.plotRadar(oglr, "", this, ::getGpsFromDouble, ::getLatLon, false)
         }) {
             if (!oglInView) {
                 glviewShow()
@@ -473,7 +473,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
         if (PolygonType.MPD.pref) {
-            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this@WXGLRadarActivityMultiPane) }) {
+            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this) }) {
                 if (!oglr.product.startsWith("2")) {
                     UtilityRadarUI.plotMpdPolygons(glview, oglr, false)
                 }
