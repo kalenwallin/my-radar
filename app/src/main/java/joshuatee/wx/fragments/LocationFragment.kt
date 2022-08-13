@@ -440,7 +440,7 @@ class LocationFragment : Fragment() {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
             }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotWatchPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceViews[idx], wxglRenders[idx], false)
                     UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceViews[idx], wxglRenders[idx], false)
                 }
             }

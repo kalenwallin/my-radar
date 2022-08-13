@@ -342,19 +342,19 @@ internal object UtilityRadarUI {
         }.start()
     }
 
-    fun plotWatchPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
-        Thread {
-            if (PolygonType.MCD.pref && !archiveMode) {
-                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
-                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-
-            } else {
-                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
-                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-            }
-            wxglSurfaceView.requestRender()
-        }.start()
-    }
+//    fun plotWatchPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
+//        Thread {
+//            if (PolygonType.MCD.pref && !archiveMode) {
+//                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
+//                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+//
+//            } else {
+//                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
+//                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+//            }
+//            wxglSurfaceView.requestRender()
+//        }.start()
+//    }
 
     fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
@@ -362,6 +362,14 @@ internal object UtilityRadarUI {
                 wxglRender.constructGenericLines(wxglRender.polygonBuffers[polygonType]!!)
             } else {
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[polygonType]!!)
+            }
+            //
+            // PolygonType.WATCH and PolygonType.WATCH_TORNADO need to be handled together
+            //
+            if (polygonType == PolygonType.WATCH && polygonType.pref && !archiveMode) {
+                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+            } else {
+                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
             }
             wxglSurfaceView.requestRender()
         }.start()

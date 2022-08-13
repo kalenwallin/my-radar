@@ -43,7 +43,7 @@ object NexradLayerDownload {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(context)
             }, {
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotWatchPolygons(wxglSurfaceView, wxglRender, archiveMode)
+                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
                     UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             })
