@@ -755,15 +755,18 @@ class LocationFragment : Fragment() {
                     boxForecast?.addWidget(objectCard7Day.get())
                     sevenDayCards.add(objectCard7Day)
                 }
-                val cardSunrise = CardText(activityReference)
-                cardSunrise.center()
-                cardSunrise.connect { scrollView.smoothScrollTo(0, 0) }
-                try {
-                    cardSunrise.text = UtilityTimeSunMoon.getForHomeScreen(activityReference)
-                } catch (e: Exception) {
-                    UtilityLog.handleException(e)
+//                val cardSunrise = CardText(activityReference)
+//                cardSunrise.center()
+//                cardSunrise.connect { scrollView.smoothScrollTo(0, 0) }
+//                try {
+//                    cardSunrise.text = UtilityTimeSunMoon.getForHomeScreen(activityReference)
+//                } catch (e: Exception) {
+//                    UtilityLog.handleException(e)
+//                }
+                if (Location.isUS) {
+                    val sunRiseCard = SunRiseCard(activityReference, Location.latLon, scrollView)
+                    boxForecast?.addWidget(sunRiseCard.get())
                 }
-                boxForecast?.addWidget(cardSunrise.get())
             }
             if (!Location.isUS && homescreenFavLocal.contains("TXT-7DAY2")) {
                 ObjectCALegal(activityReference, boxForecast!!.get(), UtilityCanada.getLocationUrl(Location.x, Location.y))
