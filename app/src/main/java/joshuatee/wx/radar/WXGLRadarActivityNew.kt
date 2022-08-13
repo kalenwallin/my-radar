@@ -346,40 +346,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     @Synchronized private fun getContent() {
-        radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, wxglRender.rid, prefToken)
-        invalidateOptionsMenu()
-        val ridIsTdwr = WXGLNexrad.isRidTdwr(wxglRender.rid)
-        if (ridIsTdwr) {
-            l3Menu.isVisible = false
-            l2Menu.isVisible = false
-            tdwrMenu.isVisible = true
-        } else {
-            l3Menu.isVisible = true
-            l2Menu.isVisible = true
-            tdwrMenu.isVisible = false
-        }
-        if ((wxglRender.product.matches(Regex("N[0-3]Q")) || wxglRender.product == "L2REF") && ridIsTdwr) {
-            if (tilt == "3") {
-                tilt = "2"
-            }
-            wxglRender.product = "TZL"
-        }
-        if ((wxglRender.product == "TZL" || wxglRender.product.startsWith("TZ")) && !ridIsTdwr) {
-            wxglRender.product = "N" + tilt + "Q"
-        }
-        if ((wxglRender.product.matches(Regex("N[0-3]U")) || wxglRender.product == "L2VEL") && ridIsTdwr) {
-            if (tilt == "3") {
-                tilt = "2"
-            }
-            wxglRender.product = "TV$tilt"
-        }
-        if (wxglRender.product.startsWith("TV") && !ridIsTdwr) {
-            wxglRender.product = "N" + tilt + "U"
-        }
-        title = wxglRender.product
-        adjustTiltMenu()
-        setStarButton()
-        toolbar.subtitle = ""
+        getContentPrep()
         initGeom()
         FutureVoid(this, {
             UtilityRadarUI.plotRadar(
@@ -414,15 +381,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                 UtilityRadarUI.updateLastRadarTime(this)
                 setSubTitle()
         })
-        if (legendShown && wxglRender.product != oldProd && wxglRender.product != "DSA" && wxglRender.product != "DAA") {
-            updateLegend()
-        }
-        if (legendShown && (wxglRender.product == "DSA" || wxglRender.product == "DAA" || wxglRender.product == "N0U")) {
-            dspLegendMax = (255.0f / wxglRender.wxglNexradLevel3.halfword3132) * 0.01f
-            velMax = wxglRender.wxglNexradLevel3.halfword48
-            velMin = wxglRender.wxglNexradLevel3.halfword47
-            updateLegend()
-        }
+        updateLegendAfterDownload()
         oldProd = wxglRender.product
         setSubTitle()
         animRan = false
@@ -437,6 +396,43 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                     setTitleWithWarningCounts()
                 }
         NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects)
+    }
+
+    private fun getContentPrep() {
+        radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, wxglRender.rid, prefToken)
+        invalidateOptionsMenu()
+        val ridIsTdwr = WXGLNexrad.isRidTdwr(wxglRender.rid)
+        if (ridIsTdwr) {
+            l3Menu.isVisible = false
+            l2Menu.isVisible = false
+            tdwrMenu.isVisible = true
+        } else {
+            l3Menu.isVisible = true
+            l2Menu.isVisible = true
+            tdwrMenu.isVisible = false
+        }
+        if ((wxglRender.product.matches(Regex("N[0-3]Q")) || wxglRender.product == "L2REF") && ridIsTdwr) {
+            if (tilt == "3") {
+                tilt = "2"
+            }
+            wxglRender.product = "TZL"
+        }
+        if ((wxglRender.product == "TZL" || wxglRender.product.startsWith("TZ")) && !ridIsTdwr) {
+            wxglRender.product = "N" + tilt + "Q"
+        }
+        if ((wxglRender.product.matches(Regex("N[0-3]U")) || wxglRender.product == "L2VEL") && ridIsTdwr) {
+            if (tilt == "3") {
+                tilt = "2"
+            }
+            wxglRender.product = "TV$tilt"
+        }
+        if (wxglRender.product.startsWith("TV") && !ridIsTdwr) {
+            wxglRender.product = "N" + tilt + "U"
+        }
+        title = wxglRender.product
+        adjustTiltMenu()
+        setStarButton()
+        toolbar.subtitle = ""
     }
 
     private fun initGeom() {
@@ -455,6 +451,18 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                     ::getLatLon,
                     archiveMode
             )
+        }
+    }
+
+    private fun updateLegendAfterDownload() {
+        if (legendShown && wxglRender.product != oldProd && wxglRender.product != "DSA" && wxglRender.product != "DAA") {
+            updateLegend()
+        }
+        if (legendShown && (wxglRender.product == "DSA" || wxglRender.product == "DAA" || wxglRender.product == "N0U")) {
+            dspLegendMax = (255.0f / wxglRender.wxglNexradLevel3.halfword3132) * 0.01f
+            velMax = wxglRender.wxglNexradLevel3.halfword48
+            velMin = wxglRender.wxglNexradLevel3.halfword47
+            updateLegend()
         }
     }
 
