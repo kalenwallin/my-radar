@@ -25,7 +25,5 @@ import kotlin.system.exitProcess
 
 object UtilityAlertDialog {
 
-    fun restart() {
-        exitProcess(0)
-    }
+
 }
