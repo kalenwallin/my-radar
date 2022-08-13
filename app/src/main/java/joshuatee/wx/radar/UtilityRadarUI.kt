@@ -339,7 +339,7 @@ internal object UtilityRadarUI {
             } else {
                 wxglRender.deconstructWatchMcdLines()
             }
-            wxglRender.constructGenericWarningLines()
+//            wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
     }
@@ -353,7 +353,7 @@ internal object UtilityRadarUI {
 //                wxglRender.deconstructMpdLines()
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             }
-            wxglRender.constructGenericWarningLines()
+//            wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()
     }
