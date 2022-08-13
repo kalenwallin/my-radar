@@ -31,6 +31,7 @@
 // https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
 // https://developer.android.com/topic/performance/graphics/load-bitmap
 // [REF] SettingsColorPaletteEditor.kt move away from deprecated file launcher technique
+// [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 ```
 [[_TOC_]]
 
