@@ -123,7 +123,7 @@ class ForecastActivity : BaseActivity() {
     private fun update7Day() {
         boxForecast.removeChildrenAndLayout()
         objectSevenDay.icons.forEachIndexed { index, iconUrl ->
-            val sevenDayCard = SevenDayCard(this, iconUrl, true, index, objectSevenDay.forecastList)
+            val sevenDayCard = SevenDayCard(this, iconUrl, true, objectSevenDay.forecastList[index])
             sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(sevenDayCard.get())
         }
@@ -139,10 +139,10 @@ class ForecastActivity : BaseActivity() {
         hazardCards.clear()
         objectHazards.titles.indices.forEach { z ->
             hazardCards.add(CardText(this))
-            hazardCards[z].setupHazard()
-            hazardCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
-            hazardCards[z].connect { Route.hazard(this, arrayOf(objectHazards.urls[z])) }
-            boxHazards.addWidget(hazardCards[z].get())
+            hazardCards.last().setupHazard()
+            hazardCards.last().text = objectHazards.titles[z].uppercase(Locale.US)
+            hazardCards.last().connect { Route.hazard(this, arrayOf(objectHazards.urls[z])) }
+            boxHazards.addWidget(hazardCards.last().get())
         }
     }
 
