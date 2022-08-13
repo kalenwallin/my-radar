@@ -57,8 +57,8 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        UtilityWpcRainfallForecast.urls.indices.forEach {
-            FutureVoid(this, { bitmaps[it] = UtilityWpcRainfallForecast.urls[it].getImage() }) { update(it) }
+        UtilityWpcRainfallForecast.urls.forEachIndexed { index, url ->
+            FutureVoid(this, { bitmaps[index] = url.getImage() }) { update(index) }
         }
     }
 
