@@ -436,7 +436,6 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                     setTitleWithWarningCounts()
                 })
         NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects)
-        // FIXME TODO break up
 //        if (PolygonType.MCD.pref && !archiveMode) {
 //            FutureVoid(this, {
 //                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
