@@ -413,19 +413,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getContent(glview: WXGLSurfaceView, oglr: WXGLRender, z: Int) {
-        if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "TZL"
-        }
-        if (wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "N0Q"
-        }
-        if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "TV0"
-        }
-        if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) wxglRenders[z].product = "N0U"
-        toolbar.subtitle = ""
-        setToolbarTitle()
-        adjustTiltAndProductMenus()
+        getContentPrep(z)
         UtilityRadarUI.initWxOglGeom(
                 glview,
                 oglr,
@@ -496,6 +484,22 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //    if (!oglr.product.startsWith("2")) UtilityRadarUI.plotWpcFronts(glview, oglr, false)
         //    UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
         //}
+    }
+
+    private fun getContentPrep(z: Int) {
+        if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "TZL"
+        }
+        if (wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "N0Q"
+        }
+        if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "TV0"
+        }
+        if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) wxglRenders[z].product = "N0U"
+        toolbar.subtitle = ""
+        setToolbarTitle()
+        adjustTiltAndProductMenus()
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
