@@ -519,7 +519,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
     }
 
-    private fun scaleLength(currentLength: Float) = if (zoom > 1.01f) currentLength / zoom * 2.0f else currentLength
+    private fun scaleLength(currentLength: Float) = if (zoom > 1.01f) {
+        currentLength / zoom * 2.0f
+    } else {
+        currentLength
+    }
 
     fun constructStateLines() {
         constructGenericGeographic(geographicBuffers[GeographyType.STATE_LINES]!!)
