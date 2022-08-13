@@ -127,7 +127,7 @@ class ForecastActivity : BaseActivity() {
             sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(sevenDayCard.get())
         }
-        val sunRiseCard = SunRiseCard(this)
+        val sunRiseCard = SunRiseCard(this, scrollView)
         boxForecast.addWidget(sunRiseCard.get())
 //        val sunriseCard = CardText(this)
 //        sunriseCard.center()

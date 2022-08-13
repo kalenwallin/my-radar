@@ -22,17 +22,19 @@
 package joshuatee.wx.ui
 
 import android.content.Context
+import android.widget.ScrollView
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.UtilityTimeSunMoon
 
-class SunRiseCard(context: Context) {
+class SunRiseCard(context: Context, scrollView: ScrollView) {
 
     val sunriseCard = CardText(context)
 
     init {
         sunriseCard.center()
+        sunriseCard.connect { scrollView.smoothScrollTo(0, 0) }
         sunriseCard.text = UtilityTimeSunMoon.getSunriseSunset(context, Location.currentLocationStr, false) +
                 GlobalVariables.newline + ObjectDateTime.gmtTime()
     }
