@@ -79,8 +79,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var gpsY = 0.0
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradRadarBackgroundColor)
-
-
     private val geographicBuffers = mapOf(
             GeographyType.STATE_LINES to ObjectOglBuffers(GeographyType.STATE_LINES, 0.0f),
             GeographyType.COUNTY_LINES to ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f),
@@ -575,13 +573,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             buffers.isInitialized = true
         }
         if (!RadarPreferences.radarUseJni) {
-//            if (useMercatorProjection) {
             UtilityWXOGLPerf.genMercator(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
-//            } else {
-//                UtilityWXOGLPerf.generate4326Projection(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
-//            }
         } else {
-//            if (useMercatorProjection) {
             Jni.genMercato(
                     buffers.geotype.relativeBuffer,
                     buffers.floatBuffer,
@@ -592,10 +585,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                     projectionNumbers.oneDegreeScaleFactorFloat,
                     buffers.count
             )
-//            } else {
-//                // This is not used at the moment
-//                UtilityWXOGLPerf.generate4326Projection(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
-//            }
         }
         buffers.setToPositionZero()
     }
