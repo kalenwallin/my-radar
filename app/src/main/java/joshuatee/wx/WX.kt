@@ -135,7 +135,7 @@ class WX : CommonActionBarFragment() {
             val statusText = headerLayout.findViewById<TextView>(R.id.statusText)
             statusText.visibility = View.GONE
             //
-            // Navigation drawer routing for main items
+            // Navigation drawer - add header items
             //
             val drawer = Drawer(this, drawerLayout, headerLayout)
             drawer.addItem(R.id.severeDashboardButton, R.id.severeDashboardText) { Route.severeDash(this) }
@@ -149,16 +149,16 @@ class WX : CommonActionBarFragment() {
             UtilityNavDrawer.hideItems(this, navigationView)
             navigationView.setNavigationItemSelectedListener { item ->
                 when (item.itemId) {
-                    R.id.esrl -> Route.model(this, arrayOf("1", "ESRL", "ESRL"))
+                    R.id.esrl -> Route.modelEsrl(this)
                     R.id.rainfall_outlook -> Route.wpcRainfallSummary(this)
                     R.id.goes_conus_wv -> Route.visWv(this)
                     R.id.goes_global -> Route.goesFd(this)
                     R.id.lightning -> Route.lightning(this)
                     R.id.national_images -> Route.wpcImages(this)
                     R.id.national_text -> Route.wpcText(this)
-                    R.id.ncep_models -> Route.model(this, arrayOf("1", "NCEP", "NCEP"))
+                    R.id.ncep_models -> Route.modelNcep(this)
                     R.id.nhc -> Route.nhc(this)
-                    R.id.nssl_wrf -> Route.model(this, arrayOf("1", "NSSL", "NSSL"))
+                    R.id.nssl_wrf -> Route.modelNsslWrf(this)
                     R.id.observations -> Route.observations(this)
                     R.id.observation_sites -> Route(this, NwsObsSitesActivity::class.java)
                     R.id.opc -> Route.opc(this)

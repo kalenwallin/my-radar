@@ -240,6 +240,18 @@ class Route() {
             Route(context, ModelsGenericActivity::class.java, ModelsGenericActivity.INFO, array)
         }
 
+        fun modelEsrl(context: Context) {
+            Route.model(context, arrayOf("1", "ESRL", "ESRL"))
+        }
+
+        fun modelNcep(context: Context) {
+            model(context, arrayOf("1", "NCEP", "NCEP"))
+        }
+
+        fun modelNsslWrf(context: Context) {
+            model(context, arrayOf("1", "NSSL", "NSSL"))
+        }
+
         fun nhc(context: Context) {
             Route(context, NhcActivity::class.java)
         }
