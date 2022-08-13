@@ -29,6 +29,9 @@ import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.models.ModelsGenericActivity
+import joshuatee.wx.models.ModelsSpcHrefActivity
+import joshuatee.wx.models.ModelsSpcHrrrActivity
+import joshuatee.wx.models.ModelsSpcSrefActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.ObjectNhcStormDetails
@@ -171,8 +174,28 @@ class Route() {
 //            ObjectIntent(context, RadarMosaicNwsActivity::class.java, RadarMosaicNwsActivity.URL, arrayOf("CONUS"))
         }
 
+        fun spcCompmap(context: Context) {
+            Route(context, SpcCompmapActivity::class.java)
+        }
+
+        fun spcFireOutlookSummary(context: Context) {
+            Route(context, SpcFireOutlookSummaryActivity::class.java)
+        }
+
+        fun spcHref(context: Context) {
+            Route(context, ModelsSpcHrefActivity::class.java, "", arrayOf("1", "SPCHREF", "SPC HREF"))
+        }
+
+        fun spcHrrr(context: Context) {
+            Route(context, ModelsSpcHrrrActivity::class.java, "", arrayOf("1", "SPCHRRR", "SPC HRRR"))
+        }
+
         fun spcMeso(context: Context) {
             Route(context, SpcMesoActivity::class.java, SpcMesoActivity.INFO, arrayOf("", "1", "SPCMESO"))
+        }
+
+        fun spcSref(context: Context) {
+            Route(context, ModelsSpcSrefActivity::class.java, ModelsSpcSrefActivity.INFO, arrayOf("1", "SPCSREF", "SPCSREF"))
         }
 
         fun spcStormReports(context: Context) {
