@@ -449,7 +449,7 @@ class LocationFragment : Fragment() {
         if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
             FutureVoid(MyApplication.appContext, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(MyApplication.appContext) }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceViews[idx], wxglRenders[idx], false)
                 }
             }
         }

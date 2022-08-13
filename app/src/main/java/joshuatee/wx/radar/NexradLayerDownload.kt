@@ -50,7 +50,7 @@ object NexradLayerDownload {
         if (PolygonType.MPD.pref && !archiveMode) {
             FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(context) }, {
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
+                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             })
         }

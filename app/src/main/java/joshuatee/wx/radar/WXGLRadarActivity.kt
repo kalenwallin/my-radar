@@ -470,7 +470,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             if (PolygonType.MPD.pref && !archiveMode) {
                 withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this@WXGLRadarActivity) }
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
+                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
             if (RadarPreferences.radarShowWpcFronts && !archiveMode) {

@@ -475,7 +475,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if (PolygonType.MPD.pref) {
             FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this) }) {
                 if (!oglr.product.startsWith("2")) {
-                    UtilityRadarUI.plotMpdPolygons(glview, oglr, false)
+                    UtilityRadarUI.plotPolygons(PolygonType.MPD, glview, oglr, false)
                 }
             }
         }
