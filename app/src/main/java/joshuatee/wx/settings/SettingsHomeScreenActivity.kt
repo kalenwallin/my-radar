@@ -29,7 +29,6 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityAlertDialog
 import joshuatee.wx.wpc.UtilityWpcText
 import java.util.*
 
@@ -236,7 +235,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     override fun onBackPressed() {
         if (favoriteString != homeScreenFavOrig) {
-            UtilityAlertDialog.restart()
+            Utility.restart()
         } else {
             super.onBackPressed()
         }

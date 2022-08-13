@@ -31,7 +31,6 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityAlertDialog
 import joshuatee.wx.util.UtilityLog
 
 class SettingsUIActivity : BaseActivity() {
@@ -166,7 +165,7 @@ class SettingsUIActivity : BaseActivity() {
                 || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
                 || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
         ) {
-            UtilityAlertDialog.restart()
+            Utility.restart()
         } else {
             super.onBackPressed()
         }
@@ -182,7 +181,7 @@ class SettingsUIActivity : BaseActivity() {
                         || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
                         || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
                 )
-                    UtilityAlertDialog.restart()
+                    Utility.restart()
                 else
                     NavUtils.navigateUpFromSameTask(this)
             }

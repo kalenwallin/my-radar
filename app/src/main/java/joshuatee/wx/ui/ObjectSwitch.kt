@@ -33,7 +33,6 @@ import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityAlertDialog
 
 class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
 
@@ -90,19 +89,19 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
             if (pref == "SIMPLE_MODE") {
                 if (UIPreferences.simpleMode != Utility.readPref(context, "SIMPLE_MODE", "false").startsWith("t")) {
                     Utility.commitPref(context)
-                    UtilityAlertDialog.restart()
+                    Utility.restart()
                 }
             }
             if (pref == "HIDE_TOP_TOOLBAR") {
                 if (UIPreferences.hideTopToolbar != Utility.readPref(context, "HIDE_TOP_TOOLBAR", "false").startsWith("t")) {
                     Utility.commitPref(context)
-                    UtilityAlertDialog.restart()
+                    Utility.restart()
                 }
             }
             if (pref == "UI_MAIN_SCREEN_RADAR_FAB") {
                 if (UIPreferences.mainScreenRadarFab != Utility.readPref(context, "UI_MAIN_SCREEN_RADAR_FAB", "false").startsWith("t")) {
                     Utility.commitPref(context)
-                    UtilityAlertDialog.restart()
+                    Utility.restart()
                 }
             }
             when (pref) {
