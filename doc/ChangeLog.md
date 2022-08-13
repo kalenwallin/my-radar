@@ -39,6 +39,7 @@
 * [REF] RID.kt takes 3 arguments with no defaults
 * [ADD] Spc Storm Reports drawer with states used to filter is now sorted
 * [FIX] date picker in spc storm reports for some themes
+* [REF] add to Route class
 
 ## 55655 2022_08_06
 * [REF] misc refactor

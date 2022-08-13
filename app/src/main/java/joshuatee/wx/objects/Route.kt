@@ -233,7 +233,7 @@ class Route() {
         }
 
         fun modelEsrl(context: Context) {
-            Route.model(context, arrayOf("1", "ESRL", "ESRL"))
+            model(context, arrayOf("1", "ESRL", "ESRL"))
         }
 
         fun modelNcep(context: Context) {
@@ -299,7 +299,7 @@ class Route() {
         }
 
         fun radarMultiPane4(context: Context) {
-            Route.radarMultiPane(context, arrayOf(Location.rid, "", "4"))
+            radarMultiPane(context, arrayOf(Location.rid, "", "4"))
         }
 
         fun image(context: Context, array: Array<String>) {
