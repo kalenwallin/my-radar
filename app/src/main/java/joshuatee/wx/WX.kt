@@ -190,7 +190,7 @@ class WX : CommonActionBarFragment() {
                     R.id.national_images -> Route.wpcImages(this)
                     R.id.national_text -> Route.wpcText(this)
                     R.id.ncep_models -> Route.model(this, arrayOf("1", "NCEP", "NCEP"))
-                    R.id.nhc -> Route(this, NhcActivity::class.java)
+                    R.id.nhc -> Route.nhc(this)
                     R.id.nssl_wrf -> Route.model(this, arrayOf("1", "NSSL", "NSSL"))
                     R.id.observations -> Route.observations(this)
                     R.id.observation_sites -> Route(this, NwsObsSitesActivity::class.java)

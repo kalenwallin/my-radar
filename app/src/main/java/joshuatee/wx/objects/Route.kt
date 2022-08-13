@@ -29,6 +29,7 @@ import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.models.ModelsGenericActivity
+import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.ObjectNhcStormDetails
 import joshuatee.wx.radar.*
@@ -166,6 +167,10 @@ class Route() {
 
         fun model(context: Context, array: Array<String>) {
             Route(context, ModelsGenericActivity::class.java, ModelsGenericActivity.INFO, array)
+        }
+
+        fun nhc(context: Context) {
+            Route(context, NhcActivity::class.java)
         }
 
         fun settings(context: Context) {
