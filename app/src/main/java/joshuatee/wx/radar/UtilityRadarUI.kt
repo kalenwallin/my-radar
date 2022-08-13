@@ -347,12 +347,10 @@ internal object UtilityRadarUI {
             if (PolygonType.MCD.pref && !archiveMode) {
                 wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
                 wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-//                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
 
             } else {
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-//                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
             }
             wxglSurfaceView.requestRender()
         }.start()
