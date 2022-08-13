@@ -60,13 +60,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_alert -> {
-                if (Location.isUS) {
-                    Route.usAlerts(this)
-                } else {
-                    Route(this, CanadaAlertsActivity::class.java)
-                }
-            }
+            R.id.action_alert -> Route.alerts(this)
             R.id.action_observations -> Route.observations(this)
             R.id.action_playlist -> Route(this, SettingsPlaylistActivity::class.java)
             R.id.action_soundings -> if (Location.isUS) {

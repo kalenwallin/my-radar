@@ -26,6 +26,7 @@ import android.content.Intent
 import android.net.Uri
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.*
+import joshuatee.wx.canada.CanadaAlertsActivity
 import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.models.ModelsGenericActivity
@@ -74,8 +75,12 @@ class Route() {
 
     companion object {
 
-        fun wpcText(context: Context, array: Array<String>) {
-            Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, array)
+        fun alerts(context: Context) {
+            if (Location.isUS) {
+                usAlerts(context)
+            } else {
+                Route(context, CanadaAlertsActivity::class.java)
+            }
         }
 
         fun nhcStorm(context: Context, stormData: ObjectNhcStormDetails) {
@@ -296,6 +301,10 @@ class Route() {
             Route(context, SevereDashboardActivity::class.java)
         }
 
+        fun wpcGefs(context: Context) {
+            Route.model(context, arrayOf("1", "WPCGEFS", "WPC"))
+        }
+
         fun wpcImages(context: Context) {
             Route(context, WpcImagesActivity::class.java, "", arrayOf())
         }
@@ -306,6 +315,10 @@ class Route() {
 
         fun wpcText(context: Context) {
             Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"))
+        }
+
+        fun wpcText(context: Context, array: Array<String>) {
+            Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, array)
         }
     }
 }

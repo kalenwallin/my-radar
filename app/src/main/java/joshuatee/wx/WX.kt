@@ -189,12 +189,8 @@ class WX : CommonActionBarFragment() {
                     R.id.spotters -> Route(this, SpottersActivity::class.java)
                     R.id.twitter_states -> Route(this, WebViewTwitter::class.java)
                     R.id.twitter_tornado -> Route.webView(this, arrayOf("https://mobile.twitter.com/hashtag/tornado", "#tornado"))
-                    R.id.us_alerts -> if (Location.isUS) {
-                            Route.usAlerts(this)
-                        } else {
-                            Route(this, CanadaAlertsActivity::class.java)
-                        }
-                    R.id.wpc_gefs -> Route.model(this, arrayOf("1", "WPCGEFS", "WPC"))
+                    R.id.us_alerts -> Route.alerts(this)
+                    R.id.wpc_gefs -> Route.wpcGefs(this)
                 }
                 if (UIPreferences.navDrawerMainScreenOnRight) {
                     drawerLayout.closeDrawer(GravityCompat.END)
