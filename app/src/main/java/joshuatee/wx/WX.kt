@@ -34,7 +34,6 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
-import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -43,13 +42,9 @@ import com.google.android.material.navigation.NavigationView
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import joshuatee.wx.activitiesmisc.*
-import joshuatee.wx.canada.CanadaAlertsActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.fragments.LocationFragment
 import joshuatee.wx.fragments.ViewPagerAdapter
-import joshuatee.wx.models.ModelsSpcHrefActivity
-import joshuatee.wx.models.ModelsSpcHrrrActivity
-import joshuatee.wx.models.ModelsSpcSrefActivity
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
@@ -57,8 +52,6 @@ import joshuatee.wx.settings.UtilityNavDrawer
 import joshuatee.wx.spc.*
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
-import joshuatee.wx.vis.GoesActivity
-import joshuatee.wx.wpc.WpcRainfallForecastSummaryActivity
 
 class WX : CommonActionBarFragment() {
 

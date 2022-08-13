@@ -34,11 +34,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
-import joshuatee.wx.activitiesmisc.*
-import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.audio.UtilityVoiceCommand
-import joshuatee.wx.canada.*
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.*
 import joshuatee.wx.settings.UtilityHomeScreen
@@ -102,11 +99,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
     }
 
     fun openNexradRadar(context: Context) {
-        if (!UIPreferences.dualpaneRadarIcon) {
-            Route.radar(context, arrayOf(Location.rid, ""))
-        } else {
-            Route.radarMultiPane(context, arrayOf(Location.rid, "", "2"))
-        }
+        Route.radarMainScreen(context)
     }
 
     fun openAfd() {
@@ -122,11 +115,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
     }
 
     fun openDashboard() {
-        if (Location.isUS) {
-            Route.severeDash(this)
-        } else {
-            Route(this, CanadaAlertsActivity::class.java)
-        }
+        Route.severeDashMainScreen(this)
     }
 
     fun openHourly() {

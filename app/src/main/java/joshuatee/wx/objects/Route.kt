@@ -264,6 +264,14 @@ class Route() {
             Route(context, WXGLRadarActivity::class.java, WXGLRadarActivity.RID, array)
         }
 
+        fun radarMainScreen(context: Context) {
+            if (!UIPreferences.dualpaneRadarIcon) {
+                radar(context, arrayOf(Location.rid, ""))
+            } else {
+                radarMultiPane(context, arrayOf(Location.rid, "", "2"))
+            }
+        }
+
         fun radarNew(context: Context, array: Array<String>) {
             Route(context, WXGLRadarActivityNew::class.java, WXGLRadarActivityNew.RID, array)
         }
@@ -304,6 +312,14 @@ class Route() {
 
         fun severeDash(context: Context) {
             Route(context, SevereDashboardActivity::class.java)
+        }
+
+        fun severeDashMainScreen(context: Context) {
+            if (Location.isUS) {
+                severeDash(context)
+            } else {
+                Route(context, CanadaAlertsActivity::class.java)
+            }
         }
 
         fun spotters(context: Context) {
