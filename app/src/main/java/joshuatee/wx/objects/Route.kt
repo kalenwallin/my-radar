@@ -41,6 +41,7 @@ import joshuatee.wx.spc.SpcSwoActivity
 import joshuatee.wx.util.Utility
 import joshuatee.wx.vis.GoesActivity
 import joshuatee.wx.wpc.WpcImagesActivity
+import joshuatee.wx.wpc.WpcRainfallForecastSummaryActivity
 import joshuatee.wx.wpc.WpcTextProductsActivity
 
 //
@@ -115,8 +116,20 @@ class Route() {
             Route(context, USAlertsDetailActivity::class.java, USAlertsDetailActivity.URL, array)
         }
 
+        fun goesFd(context: Context) {
+            Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("GOESFD"))
+        }
+
         fun forecast(context: Context, array: Array<String>) {
             Route(context, ForecastActivity::class.java, ForecastActivity.URL, array)
+        }
+
+        fun lightning(context: Context) {
+            if (UIPreferences.lightningUseGoes) {
+                Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "23"))
+            } else {
+                Route(context, LightningActivity::class.java)
+            }
         }
 
         fun vis(context: Context) {
@@ -233,6 +246,10 @@ class Route() {
 
         fun wpcImages(context: Context) {
             Route(context, WpcImagesActivity::class.java, "", arrayOf())
+        }
+
+        fun wpcRainfallSummary(context: Context) {
+            Route(context, WpcRainfallForecastSummaryActivity::class.java)
         }
 
         fun wpcText(context: Context) {
