@@ -783,11 +783,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private fun constructGenericLines(buffers: ObjectOglBuffers) {
         var list = listOf<Double>()
         when (buffers.type) {
-            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type).toList()
-            PolygonType.TST, PolygonType.TOR, PolygonType.FFW -> list = WXGLPolygonWarnings.add(projectionNumbers, buffers.type).toList()
-            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers).toList()
+            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type)
+            PolygonType.TST, PolygonType.TOR, PolygonType.FFW -> list = WXGLPolygonWarnings.add(projectionNumbers, buffers.type)
+            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers)
             else -> if (buffers.warningType != null) {
-                list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!).toList()
+                list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!)
             }
         }
         buffers.breakSize = 15000
