@@ -205,11 +205,7 @@ class LocationFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         setupAlertDialogStatus()
         setupAlertDialogRadarLongPress()
-        val view: View =
-                if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB)
-                    inflater.inflate(R.layout.fragment_location_white, container, false)
-                else
-                    inflater.inflate(R.layout.fragment_location, container, false)
+        val view = inflater.inflate(R.layout.fragment_location, container, false)
         homescreenFavLocal = UIPreferences.homescreenFav
         if (homescreenFavLocal.contains("TXT-CC") || homescreenFavLocal.contains("TXT-HAZ") || homescreenFavLocal.contains("TXT-7DAY")) {
             needForecastData = true
