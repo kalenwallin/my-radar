@@ -216,7 +216,7 @@ class LocationFragment : Fragment() {
         }
         // The dialogue that opens when the user wants to change location
         locationDialogue = ObjectDialogue(activityReference, "Select location:", Location.listOf)
-        locationDialogue.setSingleChoiceItems { dialog, locationIndex ->
+        locationDialogue.connect { dialog, locationIndex ->
             changeLocation(locationIndex)
             dialog.dismiss()
         }
@@ -612,8 +612,7 @@ class LocationFragment : Fragment() {
 
     private fun setupAlertDialogStatus() {
         alertDialogStatus = ObjectDialogue(activityReference, alertDialogStatusList)
-        alertDialogStatus!!.setNegativeButton { dialog, _ -> dialog.dismiss() }
-        alertDialogStatus!!.setSingleChoiceItems { dialog, which ->
+        alertDialogStatus!!.connect { dialog, which ->
             val strName = alertDialogStatusList[which]
             if (wxglRenders.size > 0) {
                 UtilityLocationFragment.handleIconTap(
@@ -638,10 +637,7 @@ class LocationFragment : Fragment() {
 
     private fun setupAlertDialogRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(activityReference, radarLongPressItems)
-        dialogRadarLongPress?.setNegativeButton { dialog, _ ->
-            dialog.dismiss()
-        }
-        dialogRadarLongPress?.setSingleChoiceItems { dialog, which ->
+        dialogRadarLongPress?.connect { dialog, which ->
             val item = radarLongPressItems[which]
             UtilityRadarUI.doLongPressAction(item, activityReference, wxglSurfaceViews[idxIntG], wxglRenders[idxIntG], ::longPressRadarSiteSwitch)
             dialog.dismiss()

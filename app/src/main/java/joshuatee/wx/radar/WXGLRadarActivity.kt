@@ -866,7 +866,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        dialogRadarLongPress!!.setSingleChoiceItems { dialog, which ->
+        dialogRadarLongPress!!.connect { dialog, which ->
             val strName = dialogStatusList[which]
             UtilityRadarUI.doLongPressAction(
                     strName,
@@ -892,7 +892,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        diaTdwr.setSingleChoiceItems { dialog, which ->
+        diaTdwr.connect { dialog, which ->
             val strName = GlobalArrays.tdwrRadars[which]
             wxglRender.rid = strName.split(" ").getOrNull(0) ?: ""
             wxglRender.product = "TZL"

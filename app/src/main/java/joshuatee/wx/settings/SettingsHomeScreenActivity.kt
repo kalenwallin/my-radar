@@ -58,27 +58,27 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         updateList(true)
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
         dialogueMain = ObjectDialogue(this, "Select text products:", UtilityHomeScreen.localChoicesText + UtilityWpcText.labels)
-        dialogueMain.setSingleChoiceItems { dialog, which ->
+        dialogueMain.connect { dialog, which ->
             alertDialogClicked(dialogueMain, "TXT-", which)
             dialog.dismiss()
         }
         dialogueImages = ObjectDialogue(this, "Select image products:", UtilityHomeScreen.localChoicesImg + GlobalArrays.nwsImageProducts)
-        dialogueImages.setSingleChoiceItems { dialog, which ->
+        dialogueImages.connect { dialog, which ->
             alertDialogClicked(dialogueImages, "", which)
             dialog.dismiss()
         }
         dialogueAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
-        dialogueAfd.setSingleChoiceItems { dialog, which ->
+        dialogueAfd.connect { dialog, which ->
             alertDialogClicked(dialogueAfd, "TXT-" + "AFD", which)
             dialog.dismiss()
         }
         dialogueRadar = ObjectDialogue(this, "Select fixed location Nexrad products:", GlobalArrays.radars + GlobalArrays.tdwrRadarsForHomeScreen)
-        dialogueRadar.setSingleChoiceItems { dialog, which ->
+        dialogueRadar.connect { dialog, which ->
             alertDialogClicked(dialogueRadar, "NXRD-", which)
             dialog.dismiss()
         }
         dialogueWeb = ObjectDialogue(this, "Select Web page:", UtilityHomeScreen.localChoicesWeb)
-        dialogueWeb.setSingleChoiceItems { dialog, which ->
+        dialogueWeb.connect { dialog, which ->
             alertDialogClicked(dialogueWeb, "WEB-", which)
             dialog.dismiss()
         }

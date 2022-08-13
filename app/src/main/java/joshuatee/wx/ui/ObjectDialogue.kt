@@ -47,7 +47,7 @@ class ObjectDialogue {
                 dialog.dismiss()
                 UtilityUI.immersiveMode(context)
             }
-            objectDialogue.setSingleChoiceItems { dialog, which ->
+            objectDialogue.connect { dialog, which ->
                 fn(which)
                 getContent()
                 dialog.dismiss()
@@ -126,7 +126,7 @@ class ObjectDialogue {
         alertDialog.show()
     }
 
-    fun setSingleChoiceItems(listener: DialogInterface.OnClickListener) {
+    fun connect(listener: DialogInterface.OnClickListener) {
         alertDialog.setSingleChoiceItems(arrayAdapter, checkedItem, listener)
     }
 

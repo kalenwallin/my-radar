@@ -66,7 +66,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         }
         fabPause.set(icon)
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
-        diaAfd.setSingleChoiceItems { dialog, which ->
+        diaAfd.connect { dialog, which ->
             val name = diaAfd.getItem(which)
             val product = "AFD" + name.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
             if (!ridFav.contains(product)) {
@@ -83,7 +83,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             }
         }
         diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labels)
-        diaMain.setSingleChoiceItems { dialog, which ->
+        diaMain.connect { dialog, which ->
             val name = diaMain.getItem(which)
             val product = name.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
             if (!ridFav.contains(product)) {
