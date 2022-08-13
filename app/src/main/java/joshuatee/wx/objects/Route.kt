@@ -154,14 +154,6 @@ class Route() {
             Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "09"))
         }
 
-        fun observations(context: Context) {
-            if (Location.isUS) {
-                Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("OBSERVATIONS"))
-            } else {
-                image(context, arrayOf("http://weather.gc.ca/data/wxoimages/wocanmap0_e.jpg", "Observations"))
-            }
-        }
-
         fun usAlerts(context: Context) {
             Route(
                     context,
@@ -256,20 +248,24 @@ class Route() {
             Route(context, NhcActivity::class.java)
         }
 
+        fun observations(context: Context) {
+            if (Location.isUS) {
+                Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("OBSERVATIONS"))
+            } else {
+                image(context, arrayOf("http://weather.gc.ca/data/wxoimages/wocanmap0_e.jpg", "Observations"))
+            }
+        }
+
+        fun obsSites(context: Context) {
+            Route(context, NwsObsSitesActivity::class.java)
+        }
+
         fun settings(context: Context) {
             Route(context, SettingsMainActivity::class.java)
         }
 
         fun settingsRadar(context: Context) {
             Route(context, SettingsRadarActivity::class.java)
-        }
-
-        fun web(context: Context, url: String) {
-            Route(context, Intent.ACTION_VIEW, Uri.parse(url))
-        }
-
-        fun webView(context: Context, array: Array<String>) {
-            Route(context, WebView::class.java, WebView.URL, array)
         }
 
         fun radar(context: Context, array: Array<String>) {
@@ -296,6 +292,14 @@ class Route() {
 
         fun radarMultiPane(context: Context, array: Array<String>) {
             Route(context, WXGLRadarActivityMultiPane::class.java, WXGLRadarActivityMultiPane.RID, array)
+        }
+
+        fun radarMultiPane2(context: Context) {
+            radarMultiPane(context, arrayOf(Location.rid, "", "2"))
+        }
+
+        fun radarMultiPane4(context: Context) {
+            Route.radarMultiPane(context, arrayOf(Location.rid, "", "4"))
         }
 
         fun image(context: Context, array: Array<String>) {
@@ -338,8 +342,20 @@ class Route() {
             Route(context, SpottersActivity::class.java)
         }
 
+        fun web(context: Context, url: String) {
+            Route(context, Intent.ACTION_VIEW, Uri.parse(url))
+        }
+
+        fun webView(context: Context, array: Array<String>) {
+            Route(context, WebView::class.java, WebView.URL, array)
+        }
+
+        fun webViewTwitterTornado(context: Context) {
+            webView(context, arrayOf("https://mobile.twitter.com/hashtag/tornado", "#tornado"))
+        }
+
         fun wpcGefs(context: Context) {
-            Route.model(context, arrayOf("1", "WPCGEFS", "WPC"))
+            model(context, arrayOf("1", "WPCGEFS", "WPC"))
         }
 
         fun wpcImages(context: Context) {
