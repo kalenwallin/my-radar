@@ -21,7 +21,7 @@
 
 package joshuatee.wx.ui
 
-import android.content.Context
+import android.app.Activity
 import android.content.res.ColorStateList
 import android.util.TypedValue
 import android.view.View
@@ -33,7 +33,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 
 class Drawer(
-        val context: Context,
+        val activity: Activity,
         val drawerLayout: DrawerLayout,
         val headerLayout: View,
 ) {
@@ -48,12 +48,12 @@ class Drawer(
     val statusText: TextView
 
     init {
-        val color = UtilityTheme.getPrimaryColorFromSelectedTheme(context, 0)
+        val color = UtilityTheme.getPrimaryColorFromSelectedTheme(activity, 0)
         tint = ColorStateList.valueOf(color)
         headerLayout.setBackgroundColor(color)
 
         if (UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_NOAB) {
-            val colorForWhite = ContextCompat.getColor(context, R.color.primary_blue)
+            val colorForWhite = ContextCompat.getColor(activity, R.color.primary_blue)
             headerLayout.setBackgroundColor(colorForWhite)
             tint = ColorStateList.valueOf(colorForWhite)
         }
@@ -75,7 +75,7 @@ class Drawer(
 
     fun setHeaderHeight(headerSize: Float) {
         val layoutParams = headerLayout.layoutParams
-        layoutParams.height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, headerSize, context.resources.displayMetrics).toInt()
+        layoutParams.height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, headerSize, activity.resources.displayMetrics).toInt()
         headerLayout.layoutParams = layoutParams
     }
 
