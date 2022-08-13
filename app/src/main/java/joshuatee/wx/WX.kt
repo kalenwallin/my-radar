@@ -130,8 +130,7 @@ class WX : CommonActionBarFragment() {
                 navigationView.itemTextColor = ColorStateList.valueOf(Color.WHITE)
             }
             val headerLayout = navigationView.getHeaderView(0)
-            val statusText = headerLayout.findViewById<TextView>(R.id.statusText)
-            statusText.visibility = View.GONE
+
             //
             // Navigation drawer - add header items
             //
@@ -197,11 +196,11 @@ class WX : CommonActionBarFragment() {
                 val headerSize: Float
                 val tabStr = UtilitySpc.checkSpc()
                 if (UIPreferences.checkspc || UIPreferences.checktor || UIPreferences.checkwpc && (tabStr[0] != "SPC" || tabStr[1] != "MISC")) {
-                    statusText.visibility = View.VISIBLE
-                    statusText.text = tabStr[0] + " " + tabStr[1]
+                    drawer.statusText.visibility = View.VISIBLE
+                    drawer.statusText.text = tabStr[0] + " " + tabStr[1]
                     headerSize = 280f
                 } else {
-                    statusText.visibility = View.GONE
+                    drawer.statusText.visibility = View.GONE
                     headerSize = 250f
                 }
                 val layoutParams = headerLayout.layoutParams
