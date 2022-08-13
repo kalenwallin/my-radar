@@ -73,13 +73,13 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         toolbar.setOnClickListener { toolbarBottom.showOverflowMenu() }
         toolbarBottom.setOnClickListener { toolbarBottom.showOverflowMenu() }
         UtilityToolbar.fullScreenMode(toolbar, false)
-        initBottomToolbar()
-        UtilityTts.initTts(this)
         pausePressedIcon = if (Utility.isThemeAllWhite()) {
             GlobalVariables.ICON_PAUSE_PRESSED_BLUE
         } else {
             GlobalVariables.ICON_PAUSE_PRESSED
         }
+        initBottomToolbar()
+        UtilityTts.initTts(this)
     }
 
     fun setTitle(s: String) {

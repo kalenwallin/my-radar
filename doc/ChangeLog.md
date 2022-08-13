@@ -45,6 +45,7 @@
 * [FIX] adhoc forecast via long press in nexrad was not showing correct sunrise/sunset data
 * [REF] add SunRiseCard and use in LocationFragment and ForecastActivity
 * [REF] WXGLRadarActivityMultiPane.kt refactor getContent to use FutureVoid
+* [FIX] If audio was previously paused, going into another activity with text to speech controls shows text "stop button" instead of icon
 
 ## 55655 2022_08_06
 * [REF] misc refactor
