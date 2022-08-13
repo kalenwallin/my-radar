@@ -397,7 +397,7 @@ class LocationFragment : Fragment() {
             //at joshuatee.wx.fragments.LocationFragment.getActivityReference (LocationFragment.kt:783)
             //at joshuatee.wx.fragments.LocationFragment.access$getActivityReference$p (LocationFragment.kt:65)
             //at joshuatee.wx.fragments.LocationFragment$getRadar$1$3.invokeSuspend (LocationFragment.kt:440)
-            if (Location.isUS && mActivity != null ) {
+            if (Location.isUS && mActivity != null) {
                 UtilityRadarUI.plotRadar(
                         wxglRenders[idx],
                         "",
