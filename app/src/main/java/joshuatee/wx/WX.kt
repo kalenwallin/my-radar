@@ -79,8 +79,12 @@ class WX : CommonActionBarFragment() {
         viewPager = findViewById(R.id.viewPager)
 
         UtilityTheme.setPrimaryColor(this)
+        //
+        // Toolbar (bottom) setup
+        //
         val toolbarBottom: Toolbar = findViewById(R.id.toolbar_bottom)
         objectToolbarBottom = ObjectToolbar(toolbarBottom)
+        // used in CommonActionBarFragment
         view = findViewById(android.R.id.content)
         toolbarBottom.elevation = UIPreferences.elevationPref
         if (UIPreferences.iconsEvenSpaced) {
@@ -90,8 +94,14 @@ class WX : CommonActionBarFragment() {
         }
         objectToolbarBottom.connect(this)
         objectToolbarBottom.connectClick { toolbarBottom.showOverflowMenu() }
+        //
+        // optional voice recognition icon
+        //
         voiceRecognitionIcon = objectToolbarBottom.find(R.id.action_vr)
         voiceRecognitionIcon.isVisible = UIPreferences.vrButton
+        //
+        // radar floating action button unless disabled
+        //
         val fab = ObjectFab(this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
         if (UIPreferences.mainScreenRadarFab || UIPreferences.navDrawerMainScreen) {
             objectToolbarBottom.hideRadar()
