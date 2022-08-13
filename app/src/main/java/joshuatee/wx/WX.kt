@@ -182,11 +182,7 @@ class WX : CommonActionBarFragment() {
                     R.id.us_alerts -> Route.alerts(this)
                     R.id.wpc_gefs -> Route.wpcGefs(this)
                 }
-                if (UIPreferences.navDrawerMainScreenOnRight) {
-                    drawerLayout.closeDrawer(GravityCompat.END)
-                } else {
-                    drawerLayout.closeDrawer(GravityCompat.START)
-                }
+                drawer.closeDrawer()
                 true
             }
             //

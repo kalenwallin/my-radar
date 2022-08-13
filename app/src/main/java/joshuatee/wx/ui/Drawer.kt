@@ -87,6 +87,14 @@ class Drawer(
         }
     }
 
+    fun closeDrawer() {
+        if (UIPreferences.navDrawerMainScreenOnRight) {
+            drawerLayout.closeDrawer(GravityCompat.END)
+        } else {
+            drawerLayout.closeDrawer(GravityCompat.START)
+        }
+    }
+
     // TODO FIXME this does not work well if user modified tab headers
     fun setStatusText(spcText: String, miscText: String): Float {
         val headerSize: Float
