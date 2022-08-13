@@ -183,6 +183,26 @@ class Route() {
             Route(context, SpcSwoActivity::class.java, SpcSwoActivity.NUMBER, array)
         }
 
+        fun spcSwoDay1(context: Context) {
+            spcSwo(context, arrayOf("1", ""))
+        }
+
+        fun spcSwoDay2(context: Context) {
+            spcSwo(context, arrayOf("2", ""))
+        }
+
+        fun spcSwoDay3(context: Context) {
+            spcSwo(context, arrayOf("3", ""))
+        }
+
+        fun spcSwoDay48(context: Context) {
+            spcSwo(context, arrayOf("4-8", ""))
+        }
+
+        fun spcSwoSummary(context: Context) {
+            Route(context, SpcSwoSummaryActivity::class.java )
+        }
+
         fun spcTstorm(context: Context) {
             Route(context, SpcThunderStormOutlookActivity::class.java)
         }
