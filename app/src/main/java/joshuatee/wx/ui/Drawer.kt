@@ -33,6 +33,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
+import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
 
@@ -78,6 +79,9 @@ class Drawer(
 
 
         UtilityNavDrawer.hideItems(activity, navigationView)
+
+        addHeaderItems()
+        addSecondaryItems()
     }
 
     fun addItem(
@@ -122,5 +126,60 @@ class Drawer(
             headerSize = 250.0f
         }
         return headerSize
+    }
+
+    private fun addHeaderItems() {
+        addItem(R.id.severeDashboardButton, R.id.severeDashboardText) { Route.severeDash(activity) }
+        addItem(R.id.visibleSatelliteButton, R.id.visibleSatelliteText) { Route.vis(activity) }
+        addItem(R.id.wfoButton, R.id.wfoText) { Route.wfoText(activity) }
+        addItem(R.id.hourlyButton, R.id.hourlyText) { Route.hourly(activity) }
+        addItem(R.id.settingsButton, R.id.settingsText) { Route.settings(activity) }
+    }
+
+    private fun addSecondaryItems() {
+        //
+        // Navigation drawer routing for secondary items
+        //
+        navigationView.setNavigationItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.esrl -> Route.modelEsrl(activity)
+                R.id.rainfall_outlook -> Route.wpcRainfallSummary(activity)
+                R.id.goes_conus_wv -> Route.visWv(activity)
+                R.id.goes_global -> Route.goesFd(activity)
+                R.id.lightning -> Route.lightning(activity)
+                R.id.national_images -> Route.wpcImages(activity)
+                R.id.national_text -> Route.wpcText(activity)
+                R.id.ncep_models -> Route.modelNcep(activity)
+                R.id.nhc -> Route.nhc(activity)
+                R.id.nssl_wrf -> Route.modelNsslWrf(activity)
+                R.id.observations -> Route.observations(activity)
+                R.id.observation_sites -> Route.obsSites(activity)
+                R.id.opc -> Route.opc(activity)
+                R.id.radar_mosaic -> Route.radarMosaic(activity)
+                R.id.radar_dual_pane -> Route.radarMultiPane2(activity)
+                R.id.radar_quad_pane -> Route.radarMultiPane4(activity)
+                R.id.spc_comp_map -> Route.spcCompmap(activity)
+                R.id.spc_convective_outlooks -> Route.spcSwoSummary(activity)
+                R.id.spc_day_1 -> Route.spcSwoDay1(activity)
+                R.id.spc_day_2 -> Route.spcSwoDay2(activity)
+                R.id.spc_day_3 -> Route.spcSwoDay3(activity)
+                R.id.spc_day_4_8 -> Route.spcSwoDay48(activity)
+                R.id.spc_fire_outlooks -> Route.spcFireOutlookSummary(activity)
+                R.id.spc_href -> Route.spcHref(activity)
+                R.id.spc_hrrr -> Route.spcHrrr(activity)
+                R.id.spc_mesoanalysis -> Route.spcMeso(activity)
+                R.id.spc_soundings -> Route.sounding(activity)
+                R.id.spc_sref -> Route.spcSref(activity)
+                R.id.spc_storm_reports -> Route.spcStormReports(activity)
+                R.id.spc_thunderstorm_outlooks -> Route.spcTstorm(activity)
+                R.id.spotters -> Route.spotters(activity)
+                R.id.twitter_states -> Route.webViewTwitterStates(activity)
+                R.id.twitter_tornado -> Route.webViewTwitterTornado(activity)
+                R.id.us_alerts -> Route.alerts(activity)
+                R.id.wpc_gefs -> Route.wpcGefs(activity)
+            }
+            closeDrawer()
+            true
+        }
     }
 }

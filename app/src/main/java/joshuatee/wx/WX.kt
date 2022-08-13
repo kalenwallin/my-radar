@@ -130,55 +130,8 @@ class WX : CommonActionBarFragment() {
             // Navigation drawer - add header items
             //
             val drawer = Drawer(this)
-            drawer.addItem(R.id.severeDashboardButton, R.id.severeDashboardText) { Route.severeDash(this) }
-            drawer.addItem(R.id.visibleSatelliteButton, R.id.visibleSatelliteText) { Route.vis(this) }
-            drawer.addItem(R.id.wfoButton, R.id.wfoText) { Route.wfoText(this) }
-            drawer.addItem(R.id.hourlyButton, R.id.hourlyText) { Route.hourly(this) }
-            drawer.addItem(R.id.settingsButton, R.id.settingsText) { Route.settings(this) }
-            //
-            // Navigation drawer routing for secondary items
-            //
-            drawer.navigationView.setNavigationItemSelectedListener { item ->
-                when (item.itemId) {
-                    R.id.esrl -> Route.modelEsrl(this)
-                    R.id.rainfall_outlook -> Route.wpcRainfallSummary(this)
-                    R.id.goes_conus_wv -> Route.visWv(this)
-                    R.id.goes_global -> Route.goesFd(this)
-                    R.id.lightning -> Route.lightning(this)
-                    R.id.national_images -> Route.wpcImages(this)
-                    R.id.national_text -> Route.wpcText(this)
-                    R.id.ncep_models -> Route.modelNcep(this)
-                    R.id.nhc -> Route.nhc(this)
-                    R.id.nssl_wrf -> Route.modelNsslWrf(this)
-                    R.id.observations -> Route.observations(this)
-                    R.id.observation_sites -> Route.obsSites(this)
-                    R.id.opc -> Route.opc(this)
-                    R.id.radar_mosaic -> Route.radarMosaic(this)
-                    R.id.radar_dual_pane -> Route.radarMultiPane2(this)
-                    R.id.radar_quad_pane -> Route.radarMultiPane4(this)
-                    R.id.spc_comp_map -> Route.spcCompmap(this)
-                    R.id.spc_convective_outlooks -> Route.spcSwoSummary(this)
-                    R.id.spc_day_1 -> Route.spcSwoDay1(this)
-                    R.id.spc_day_2 -> Route.spcSwoDay2(this)
-                    R.id.spc_day_3 -> Route.spcSwoDay3(this)
-                    R.id.spc_day_4_8 -> Route.spcSwoDay48(this)
-                    R.id.spc_fire_outlooks -> Route.spcFireOutlookSummary(this)
-                    R.id.spc_href -> Route.spcHref(this)
-                    R.id.spc_hrrr -> Route.spcHrrr(this)
-                    R.id.spc_mesoanalysis -> Route.spcMeso(this)
-                    R.id.spc_soundings -> Route.sounding(this)
-                    R.id.spc_sref -> Route.spcSref(this)
-                    R.id.spc_storm_reports -> Route.spcStormReports(this)
-                    R.id.spc_thunderstorm_outlooks -> Route.spcTstorm(this)
-                    R.id.spotters -> Route.spotters(this)
-                    R.id.twitter_states -> Route.webViewTwitterStates(this)
-                    R.id.twitter_tornado -> Route.webViewTwitterTornado(this)
-                    R.id.us_alerts -> Route.alerts(this)
-                    R.id.wpc_gefs -> Route.wpcGefs(this)
-                }
-                drawer.closeDrawer()
-                true
-            }
+
+
             //
             // Navigation drawer - FAB to open
             //
