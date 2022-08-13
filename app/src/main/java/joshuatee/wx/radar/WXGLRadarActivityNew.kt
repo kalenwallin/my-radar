@@ -380,22 +380,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         adjustTiltMenu()
         setStarButton()
         toolbar.subtitle = ""
-        if (!wxglRender.product.startsWith("2")) {
-            UtilityRadarUI.initWxOglGeom(
-                    wxglSurfaceView,
-                    wxglRender,
-                    0,
-                    oldRadarSites, // was oldRidArr
-                    wxglRenders,
-                    wxglTextObjects,
-                    paneList,
-                    objectImageMap,
-                    wxglSurfaceViews,
-                    ::getGPSFromDouble,
-                    ::getLatLon,
-                    archiveMode
-            )
-        }
+        initGeom()
         FutureVoid(this, {
             UtilityRadarUI.plotRadar(
                     wxglRender,
@@ -450,31 +435,51 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                     setTitleWithWarningCounts()
                 })
+        NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects)
         // FIXME TODO break up
-        if (PolygonType.MCD.pref && !archiveMode) {
-            FutureVoid(this, {
-                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
-                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this)
-            }, {
-                if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceView, wxglRender, archiveMode)
-                }
-            })
-        }
-        if (PolygonType.MPD.pref && !archiveMode) {
-            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this) }, {
-                if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
-                }
-            })
-        }
-        if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
-            FutureVoid(this, { UtilityWpcFronts.get(this) }, {
-                if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
-                }
-                UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
-            })
+//        if (PolygonType.MCD.pref && !archiveMode) {
+//            FutureVoid(this, {
+//                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
+//                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this)
+//            }, {
+//                if (!wxglRender.product.startsWith("2")) {
+//                    UtilityRadarUI.plotMcdWatchPolygons(wxglSurfaceView, wxglRender, archiveMode)
+//                }
+//            })
+//        }
+//        if (PolygonType.MPD.pref && !archiveMode) {
+//            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this) }, {
+//                if (!wxglRender.product.startsWith("2")) {
+//                    UtilityRadarUI.plotMpdPolygons(wxglSurfaceView, wxglRender, archiveMode)
+//                }
+//            })
+//        }
+//        if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
+//            FutureVoid(this, { UtilityWpcFronts.get(this) }, {
+//                if (!wxglRender.product.startsWith("2")) {
+//                    UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
+//                }
+//                UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
+//            })
+//        }
+    }
+
+    private fun initGeom() {
+        if (!wxglRender.product.startsWith("2")) {
+            UtilityRadarUI.initWxOglGeom(
+                    wxglSurfaceView,
+                    wxglRender,
+                    0,
+                    oldRadarSites, // was oldRidArr
+                    wxglRenders,
+                    wxglTextObjects,
+                    paneList,
+                    objectImageMap,
+                    wxglSurfaceViews,
+                    ::getGPSFromDouble,
+                    ::getLatLon,
+                    archiveMode
+            )
         }
     }
 
