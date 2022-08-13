@@ -40,6 +40,7 @@
 * [ADD] Spc Storm Reports drawer with states used to filter is now sorted
 * [FIX] date picker in spc storm reports for some themes
 * [REF] add to Route class
+* [FIX] if user chose to not use main screen radar floating action button and also chose to use a navigation drawer, the radar FAB would not show
 
 ## 55655 2022_08_06
 * [REF] misc refactor

@@ -59,6 +59,7 @@ class WX : CommonActionBarFragment() {
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var slidingTabLayout: TabLayout
     private lateinit var viewPager: ViewPager2
+    private lateinit var objectToolbarBottom: ObjectToolbar
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(UIPreferences.themeInt)
@@ -79,6 +80,7 @@ class WX : CommonActionBarFragment() {
 
         UtilityTheme.setPrimaryColor(this)
         val toolbarBottom: Toolbar = findViewById(R.id.toolbar_bottom)
+        objectToolbarBottom = ObjectToolbar(toolbarBottom)
         view = findViewById(android.R.id.content)
         toolbarBottom.elevation = UIPreferences.elevationPref
         if (UIPreferences.iconsEvenSpaced) {
@@ -86,15 +88,13 @@ class WX : CommonActionBarFragment() {
         } else {
             toolbarBottom.inflateMenu(R.menu.cab)
         }
-        toolbarBottom.setOnMenuItemClickListener(this)
-        toolbarBottom.setOnClickListener { toolbarBottom.showOverflowMenu() }
-        val menu = toolbarBottom.menu
-        voiceRecognitionIcon = menu.findItem(R.id.action_vr)
+        objectToolbarBottom.connect(this)
+        objectToolbarBottom.connectClick { toolbarBottom.showOverflowMenu() }
+        voiceRecognitionIcon = objectToolbarBottom.find(R.id.action_vr)
         voiceRecognitionIcon.isVisible = UIPreferences.vrButton
         val fab = ObjectFab(this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
-        if (UIPreferences.mainScreenRadarFab) {
-            val radarMi = menu.findItem(R.id.action_radar)
-            radarMi.isVisible = false
+        if (UIPreferences.mainScreenRadarFab || UIPreferences.navDrawerMainScreen) {
+            objectToolbarBottom.hideRadar()
         } else {
             fab.visibility = View.GONE
         }
