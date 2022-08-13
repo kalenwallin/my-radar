@@ -58,7 +58,7 @@ internal object UtilityRadarUI {
                 }
     }
 
-    private fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Activity) {
+    private fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Context) {
         FutureText2(activity,
                 { UtilityMetar.findClosestMetar(activity, wxglSurfaceView.latLon) })
                 { s -> ObjectDialogue(activity, s) }
