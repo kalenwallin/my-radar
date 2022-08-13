@@ -65,10 +65,8 @@ class WX : CommonActionBarFragment() {
             R.layout.activity_main
         }
         setContentView(layoutId)
-
         slidingTabLayout = findViewById(R.id.slidingTabLayout)
         viewPager = findViewById(R.id.viewPager)
-
         UtilityTheme.setPrimaryColor(this)
         //
         // Toolbar (bottom) setup

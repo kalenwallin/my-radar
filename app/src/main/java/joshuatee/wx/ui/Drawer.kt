@@ -70,16 +70,12 @@ class Drawer(
             headerLayout.setBackgroundColor(colorForWhite)
             tint = ColorStateList.valueOf(colorForWhite)
         }
-
         //
         // Status text for Warning/watch count if configured
         //
         statusText = headerLayout.findViewById(R.id.statusText)
         statusText.visibility = View.GONE
-
-
         UtilityNavDrawer.hideItems(activity, navigationView)
-
         addHeaderItems()
         addSecondaryItems()
     }
