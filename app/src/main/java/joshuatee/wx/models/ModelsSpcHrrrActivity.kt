@@ -122,7 +122,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         objectNavDrawer = ObjectNavDrawer(this, UtilityModelSpcHrrrInterface.labels, UtilityModelSpcHrrrInterface.params)
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         objectNavDrawer.connect { _, _, position, _ ->
-            objectNavDrawer.setItemChecked(position, false)
+            objectNavDrawer.setItemChecked(position)
             objectNavDrawer.close()
             om.displayData.param[om.curImg] = objectNavDrawer.tokens[position]
             om.displayData.paramLabel[om.curImg] = objectNavDrawer.getLabel(position)
