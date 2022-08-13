@@ -80,7 +80,11 @@ object UtilityToolbar {
 
     fun showHide(toolbar: Toolbar) {
         if (!UIPreferences.lockToolbars) {
-            if (toolbar.isShown) toolbar.visibility = View.GONE else toolbar.visibility = View.VISIBLE
+            if (toolbar.isShown) {
+                toolbar.visibility = View.GONE
+            } else {
+                toolbar.visibility = View.VISIBLE
+            }
         }
     }
 
