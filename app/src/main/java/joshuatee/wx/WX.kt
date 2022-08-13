@@ -50,7 +50,6 @@ import joshuatee.wx.fragments.ViewPagerAdapter
 import joshuatee.wx.models.ModelsSpcHrefActivity
 import joshuatee.wx.models.ModelsSpcHrrrActivity
 import joshuatee.wx.models.ModelsSpcSrefActivity
-import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
@@ -59,9 +58,7 @@ import joshuatee.wx.spc.*
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
 import joshuatee.wx.vis.GoesActivity
-import joshuatee.wx.wpc.WpcImagesActivity
 import joshuatee.wx.wpc.WpcRainfallForecastSummaryActivity
-import joshuatee.wx.wpc.WpcTextProductsActivity
 
 class WX : CommonActionBarFragment() {
 
@@ -141,22 +138,13 @@ class WX : CommonActionBarFragment() {
             if (!UIPreferences.themeIsWhite) {
                 navigationView.itemTextColor = ColorStateList.valueOf(Color.WHITE)
             }
-            val color = UtilityTheme.getPrimaryColorFromSelectedTheme(this, 0)
-            var tint = ColorStateList.valueOf(color)
             val headerLayout = navigationView.getHeaderView(0)
-            headerLayout.setBackgroundColor(color)
-
-            if (UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_NOAB) {
-                val colorForWhite = ContextCompat.getColor(this, R.color.primary_blue)
-                headerLayout.setBackgroundColor(colorForWhite)
-                tint = ColorStateList.valueOf(colorForWhite)
-            }
             val statusText = headerLayout.findViewById<TextView>(R.id.statusText)
             statusText.visibility = View.GONE
             //
             // Navigation drawer routing for main items
             //
-            val drawer = Drawer(drawerLayout, headerLayout, tint)
+            val drawer = Drawer(this, drawerLayout, headerLayout)
             drawer.addItem(R.id.severeDashboardButton, R.id.severeDashboardText) {
                 Route.severeDash(this)
             }

@@ -21,19 +21,21 @@
 
 package joshuatee.wx.ui
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.view.View
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 
 class Drawer(
+        val context: Context,
         val drawerLayout: DrawerLayout,
         val headerLayout: View,
-        val tint: ColorStateList,
 ) {
 
     val headerItems = mutableListOf<DrawerHeaderItem>()
@@ -42,8 +44,18 @@ class Drawer(
     } else {
         GravityCompat.START
     }
+    private var tint: ColorStateList
 
     init {
+        val color = UtilityTheme.getPrimaryColorFromSelectedTheme(context, 0)
+        tint = ColorStateList.valueOf(color)
+        headerLayout.setBackgroundColor(color)
+
+        if (UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_NOAB) {
+            val colorForWhite = ContextCompat.getColor(context, R.color.primary_blue)
+            headerLayout.setBackgroundColor(colorForWhite)
+            tint = ColorStateList.valueOf(colorForWhite)
+        }
     }
 
     fun addItem(
