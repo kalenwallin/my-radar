@@ -313,7 +313,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
         if (RadarPreferences.dualpaneshareposn) {
-                (1 until numberOfPanes).forEach { wxglRenders[it].rid = wxglRenders[0].rid }
+                (1 until numberOfPanes).forEach {
+                    wxglRenders[it].rid = wxglRenders[0].rid
+                }
         }
         val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
         panesList.forEach {
@@ -651,7 +653,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
             // otherwise the new selection might overwrite in the OGLR object - hack
             // (revert) 2016_08 have this apply to Level 3 in addition to Level 2
-            if (wxglRenders[0].product.contains("L2") || wxglRenders[1].product.contains("L2")) SystemClock.sleep(2000)
+            if (wxglRenders[0].product.contains("L2") || wxglRenders[1].product.contains("L2")) {
+                SystemClock.sleep(2000)
+            }
             animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
             animateButton.title = animateButtonPlayString
             // spotter code is serialized for now
@@ -770,9 +774,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
             R.id.action_radar_4 -> {
                 if (!doNotSavePref) {
-                    panesList.forEach { WXGLNexrad.savePrefs(this, prefPrefix, it + 1, wxglRenders[it]) }
+                    panesList.forEach {
+                        WXGLNexrad.savePrefs(this, prefPrefix, it + 1, wxglRenders[it])
+                    }
                 } else {
-                    panesList.forEach { WXGLNexrad.saveProductPrefs(this, prefPrefix, it + 1, wxglRenders[it]) }
+                    panesList.forEach {
+                        WXGLNexrad.saveProductPrefs(this, prefPrefix, it + 1, wxglRenders[it])
+                    }
                 }
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
@@ -868,9 +876,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     override fun onStop() {
         super.onStop()
         if (!doNotSavePref) {
-            panesList.forEach { WXGLNexrad.savePrefs(this, prefPrefix, it + 1, wxglRenders[it]) }
+            panesList.forEach {
+                WXGLNexrad.savePrefs(this, prefPrefix, it + 1, wxglRenders[it])
+            }
         } else {
-            panesList.forEach { WXGLNexrad.saveProductPrefs(this, prefPrefix, it + 1, wxglRenders[it]) }
+            panesList.forEach {
+                WXGLNexrad.saveProductPrefs(this, prefPrefix, it + 1, wxglRenders[it])
+            }
         }
         // otherwise cpu will spin with no fix but to kill app
         inOglAnim = false
@@ -897,7 +909,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         dialogRadarLongPress!!
                 )
             } else {
-                panesList.forEach { wxglTextObjects[it].addLabels() }
+                panesList.forEach {
+                    wxglTextObjects[it].addLabels()
+                }
             }
         }
     }
@@ -920,7 +934,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    private fun startRepeatingTask() { mStatusChecker.run() }
+    private fun startRepeatingTask() {
+        mStatusChecker.run()
+    }
 
     private fun stopRepeatingTask() {
         mHandler!!.removeCallbacks(mStatusChecker)
@@ -929,13 +945,17 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onPause() {
         mHandler?.let { stopRepeatingTask() }
-        panesList.forEach { wxglSurfaceViews[it].onPause() }
+        panesList.forEach {
+            wxglSurfaceViews[it].onPause()
+        }
         super.onPause()
     }
 
     override fun onResume() {
         checkForAutoRefresh()
-        panesList.forEach { wxglSurfaceViews[it].onResume() }
+        panesList.forEach {
+            wxglSurfaceViews[it].onResume()
+        }
         super.onResume()
     }
 
@@ -1009,7 +1029,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun longPressRadarSiteSwitch(string: String) {
         val newRadarSite = string.parse(UtilityRadarUI.longPressRadarSiteRegex)
         if (RadarPreferences.dualpaneshareposn) {
-            panesList.forEach { wxglRenders[it].rid = newRadarSite }
+            panesList.forEach {
+                wxglRenders[it].rid = newRadarSite
+            }
             ridChanged = true
             ridMapSwitch(wxglRenders[curRadar].rid)
         } else {
@@ -1043,7 +1065,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun getContentSerial() {
         if (!isGetContentInProgress) {
             isGetContentInProgress = true
-            panesList.forEach { getContentSingleThreaded(wxglSurfaceViews[it], wxglRenders[it], it) }
+            panesList.forEach {
+                getContentSingleThreaded(wxglSurfaceViews[it], wxglRenders[it], it)
+            }
             isGetContentInProgress = false
         }
     }
@@ -1051,7 +1075,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun getContentParallel() {
         if (!isGetContentInProgress) {
             isGetContentInProgress = true
-            panesList.forEach { getContent(wxglSurfaceViews[it], wxglRenders[it], it) }
+            panesList.forEach {
+                getContent(wxglSurfaceViews[it], wxglRenders[it], it)
+            }
             isGetContentInProgress = false
         }
     }
@@ -1065,7 +1091,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun getContentIntelligent() {
         if (RadarPreferences.dualpaneshareposn) {
-            if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) getContentSerial() else getContentParallel()
+            if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
+                getContentSerial()
+            } else {
+                getContentParallel()
+            }
         } else {
             getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)
         }
@@ -1074,7 +1104,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun setSubTitle() {
         val infoArr = Array(numberOfPanes) { "" }
         if (numberOfPanes == 4) {
-            panesList.forEach { infoArr[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+            panesList.forEach {
+                infoArr[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
+            }
             val tmpArr1 = infoArr[0].split(" ")
             val tmpArr2 = infoArr[1].split(" ")
             val tmpArr3 = infoArr[2].split(" ")
@@ -1085,7 +1117,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 toolbar.subtitle = ""
             }
         } else if (numberOfPanes == 2) {
-            panesList.forEach { infoArr[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+            panesList.forEach {
+                infoArr[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
+            }
             val tmpArr1 = infoArr[0].split(" ")
             val tmpArr2 = infoArr[1].split(" ")
             if (tmpArr1.size > 3 && tmpArr2.size > 3) {
@@ -1100,7 +1134,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun setSubTitle(a: String, b: String) {
         val infoAnim = Array(numberOfPanes) { "" }
         if (numberOfPanes == 4) {
-            panesList.forEach { infoAnim[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+            panesList.forEach {
+                infoAnim[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
+            }
             val tmpArr1 = infoAnim[0].split(" ")
             val tmpArr2 = infoAnim[1].split(" ")
             val tmpArr3 = infoAnim[2].split(" ")
@@ -1111,7 +1147,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 toolbar.subtitle = ""
             }
         } else if (numberOfPanes == 2) {
-            panesList.forEach { infoAnim[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+            panesList.forEach {
+                infoAnim[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
+            }
             val tmpArr1 = infoAnim[0].split(" ")
             val tmpArr2 = infoAnim[1].split(" ")
             if (tmpArr1.size > 3 && tmpArr2.size > 3) {
@@ -1137,53 +1175,24 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
-            KeyEvent.KEYCODE_L -> {
-                if (event.isCtrlPressed) {
-                    showMap()
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_M -> {
-                if (event.isCtrlPressed) {
-                    toolbarBottom.showOverflowMenu()
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_SLASH -> {
-                if (event.isAltPressed) {
-                    ObjectDialogue(this, Utility.showRadarShortCuts())
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_REFRESH -> {
-                getContentIntelligent()
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_UP -> {
-                if (event.isCtrlPressed) {
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) showMap()
+            KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
+            KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showRadarShortCuts())
+            KeyEvent.KEYCODE_REFRESH -> getContentIntelligent()
+            KeyEvent.KEYCODE_DPAD_UP -> if (event.isCtrlPressed) {
                     //wxglSurfaceViews.forEach{ it.zoomOutByKey(numberOfPanes.toFloat()) }
                 } else {
                     wxglSurfaceViews.forEach{ it.onScrollByKeyboard(0.0f, -20.0f) }
                 }
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_DOWN -> {
-                if (event.isCtrlPressed) {
+            KeyEvent.KEYCODE_DPAD_DOWN -> if (event.isCtrlPressed) {
                     //wxglSurfaceViews.forEach{ it.zoomInByKey(numberOfPanes.toFloat()) }
                 } else {
                     wxglSurfaceViews.forEach{ it.onScrollByKeyboard(0.0f, 20.0f) }
                 }
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_LEFT -> {
-                wxglSurfaceViews.forEach{ it.onScrollByKeyboard(-20.0f, 0.0f) }
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                wxglSurfaceViews.forEach{ it.onScrollByKeyboard(20.0f, 0.0f) }
-                return true
-            }
+            KeyEvent.KEYCODE_DPAD_LEFT -> wxglSurfaceViews.forEach{ it.onScrollByKeyboard(-20.0f, 0.0f) }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> wxglSurfaceViews.forEach{ it.onScrollByKeyboard(20.0f, 0.0f) }
             else -> return super.onKeyUp(keyCode, event)
         }
+        return true
     }
 }

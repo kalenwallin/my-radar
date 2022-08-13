@@ -426,15 +426,14 @@ class LocationFragment : Fragment() {
                 wxglSurfaceViews[idx].resetView()
             }
         }
-        // recent adds Jan 2020
-        if (RadarPreferences.radarWarnings && activityReferenceWithNull != null) {
+        if (RadarPreferences.radarWarnings) {
             FutureVoid(MyApplication.appContext, { UtilityDownloadWarnings.get(MyApplication.appContext) }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
                     UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
                 }
             }
         }
-        if (PolygonType.MCD.pref && activityReferenceWithNull != null) {
+        if (PolygonType.MCD.pref) {
             FutureVoid(MyApplication.appContext, {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
                 ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
@@ -445,7 +444,7 @@ class LocationFragment : Fragment() {
                 }
             }
         }
-        if (PolygonType.MPD.pref && activityReferenceWithNull != null) {
+        if (PolygonType.MPD.pref) {
             FutureVoid(MyApplication.appContext, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(MyApplication.appContext) }) {
                 if (!wxglRenders[idx].product.startsWith("2")) {
                     UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceViews[idx], wxglRenders[idx], false)
