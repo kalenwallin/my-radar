@@ -54,7 +54,7 @@ internal object UtilityRadarUI {
                     if (radarStatus == "") {
                         radarStatus = "The current radar status for " + wxglRender.rid + " is not available."
                     }
-                    ObjectDialogue(activity, Utility.fromHtml(radarStatus))
+                    ObjectDialogue(activity, radarStatus)
                 }
         )
     }
