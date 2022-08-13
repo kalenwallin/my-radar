@@ -51,7 +51,7 @@ class SettingsMainActivity : BaseActivity() {
         CardText(this, box, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
         CardText(this, box, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
         CardText(this, box, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
-        CardText(this, box, "PlayList", textSize, SettingsPlaylistActivity::class.java, padding)
+        CardText(this, box, "PlayList", textSize, { Route.playlist(this) }, padding)
         CardText(this, box, "Radar", textSize, SettingsRadarActivity::class.java, padding)
         CardText(this, box, "User Interface", textSize, SettingsUIActivity::class.java, padding)
         CardText(this, box, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
