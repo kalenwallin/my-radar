@@ -193,17 +193,8 @@ class WX : CommonActionBarFragment() {
             // Navigation drawer - FAB to open
             //
             ObjectFab(this, R.id.fab2, GlobalVariables.ICON_ADD2) {
-                val headerSize: Float
-                val tabStr = UtilitySpc.checkSpc()
-                // TODO FIXME this does not work well if user modified tab headers
-                if (UIPreferences.checkspc || UIPreferences.checktor || UIPreferences.checkwpc && (tabStr[0] != "SPC" || tabStr[1] != "MISC")) {
-                    drawer.statusText.visibility = View.VISIBLE
-                    drawer.statusText.text = tabStr[0] + " " + tabStr[1]
-                    headerSize = 280.0f
-                } else {
-                    drawer.statusText.visibility = View.GONE
-                    headerSize = 250.0f
-                }
+                val statusList = UtilitySpc.checkSpc()
+                val headerSize = drawer.setStatusText(statusList[0], statusList[1])
                 drawer.setHeaderHeight(headerSize)
                 drawer.openDrawer()
             }

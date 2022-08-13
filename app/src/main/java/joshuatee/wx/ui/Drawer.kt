@@ -86,4 +86,18 @@ class Drawer(
             drawerLayout.openDrawer(GravityCompat.START)
         }
     }
+
+    // TODO FIXME this does not work well if user modified tab headers
+    fun setStatusText(spcText: String, miscText: String): Float {
+        val headerSize: Float
+        if (UIPreferences.checkspc || UIPreferences.checktor || UIPreferences.checkwpc && (spcText != "SPC" || miscText != "MISC")) {
+            statusText.visibility = View.VISIBLE
+            statusText.text = "$spcText $miscText"
+            headerSize = 280.0f
+        } else {
+            statusText.visibility = View.GONE
+            headerSize = 250.0f
+        }
+        return headerSize
+    }
 }
