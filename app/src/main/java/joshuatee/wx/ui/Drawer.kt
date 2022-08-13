@@ -78,4 +78,12 @@ class Drawer(
         layoutParams.height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, headerSize, context.resources.displayMetrics).toInt()
         headerLayout.layoutParams = layoutParams
     }
+
+    fun openDrawer() {
+        if (UIPreferences.navDrawerMainScreenOnRight) {
+            drawerLayout.openDrawer(GravityCompat.END)
+        } else {
+            drawerLayout.openDrawer(GravityCompat.START)
+        }
+    }
 }
