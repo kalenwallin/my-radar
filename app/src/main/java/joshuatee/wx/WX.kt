@@ -108,6 +108,9 @@ class WX : CommonActionBarFragment() {
         } else {
             fab.visibility = View.GONE
         }
+        //
+        // Tab setup
+        //
         viewPager.offscreenPageLimit = 4
         vpa = ViewPagerAdapter(this)
         viewPager.adapter = vpa
@@ -115,17 +118,16 @@ class WX : CommonActionBarFragment() {
         TabLayoutMediator(slidingTabLayout, viewPager) { tab, position ->
             tab.text = "OBJECT ${(position + 1)}"
         }.attach()
-
         slidingTabLayout.elevation = UIPreferences.elevationPref
         if (UIPreferences.simpleMode || UIPreferences.hideTopToolbar || UIPreferences.navDrawerMainScreen) {
             slidingTabLayout.visibility = View.GONE
         }
         //
-        // tab indicator color
+        // Tab indicator color
         //
         slidingTabLayout.setSelectedTabIndicatorColor(UtilityTheme.getPrimaryColorFromSelectedTheme(this, 0))
         //
-        // Navigation Drawer setup (if enabled)
+        // Navigation Drawer (if enabled) setup
         //
         if (UIPreferences.navDrawerMainScreen) {
             toolbarBottom.visibility = View.GONE
@@ -137,8 +139,6 @@ class WX : CommonActionBarFragment() {
             if (!UIPreferences.themeIsWhite) {
                 navigationView.itemTextColor = ColorStateList.valueOf(Color.WHITE)
             }
-            //val headerLayout = navigationView.getHeaderView(0)
-
             //
             // Navigation drawer - add header items
             //
