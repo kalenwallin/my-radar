@@ -523,9 +523,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         currentLength
     }
 
-    fun constructStateLines() {
-        constructGenericGeographic(geographicBuffers[GeographyType.STATE_LINES]!!)
-    }
+//    fun constructStateLines() {
+//        constructGenericGeographic(geographicBuffers[GeographyType.STATE_LINES]!!)
+//    }
 
 //    fun constructHWLines() {
 //        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)

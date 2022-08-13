@@ -227,7 +227,7 @@ internal object UtilityRadarUI {
             wxglRender.setHiInit(false)
             wxglRender.setTvsInit(false)
             Thread {
-                wxglRender.constructStateLines()
+                wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.STATE_LINES]!!)
                 wxglSurfaceView.requestRender()
             }.start()
             Thread {
