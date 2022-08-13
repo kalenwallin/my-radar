@@ -293,9 +293,11 @@ internal object UtilityRadarUI {
                 wxglRender.deconstructWatchMcdLines()
             }
             if (PolygonType.MPD.pref && !archiveMode) {
-                wxglRender.constructMpdLines()
+//                wxglRender.constructMpdLines()
+                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             } else {
-                wxglRender.deconstructMpdLines()
+//                wxglRender.deconstructMpdLines()
+                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             }
             wxglRender.constructGenericWarningLines()
             try {
@@ -345,9 +347,11 @@ internal object UtilityRadarUI {
     fun plotMpdPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
             if (PolygonType.MPD.pref && !archiveMode) {
-                wxglRender.constructMpdLines()
+//                wxglRender.constructMpdLines()
+                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             } else {
-                wxglRender.deconstructMpdLines()
+//                wxglRender.deconstructMpdLines()
+                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             }
             wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()

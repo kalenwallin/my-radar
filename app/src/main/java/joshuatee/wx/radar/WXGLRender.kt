@@ -92,7 +92,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
     private val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     private val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
-    private val polygonBuffers = mapOf(
+    val polygonBuffers = mapOf(
             PolygonType.FFW to ObjectOglBuffers(PolygonType.FFW),
             PolygonType.TST to ObjectOglBuffers(PolygonType.TST),
             PolygonType.TOR to ObjectOglBuffers(PolygonType.TOR),
@@ -772,15 +772,15 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         tvsBuffers.isInitialized = false
     }
 
-    fun constructMpdLines() {
-        constructGenericLines(polygonBuffers[PolygonType.MPD]!!)
-    }
+//    fun constructMpdLines() {
+//        constructGenericLines(polygonBuffers[PolygonType.MPD]!!)
+//    }
+//
+//    fun deconstructMpdLines() {
+//        deconstructGenericLines(polygonBuffers[PolygonType.MPD]!!)
+//    }
 
-    fun deconstructMpdLines() {
-        deconstructGenericLines(polygonBuffers[PolygonType.MPD]!!)
-    }
-
-    private fun constructGenericLines(buffers: ObjectOglBuffers) {
+    fun constructGenericLines(buffers: ObjectOglBuffers) {
         var list = listOf<Double>()
         when (buffers.type) {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type)
@@ -831,7 +831,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
-    private fun deconstructGenericLines(buffers: ObjectOglBuffers) {
+    fun deconstructGenericLines(buffers: ObjectOglBuffers) {
         buffers.chunkCount = 0
         buffers.isInitialized = false
     }
