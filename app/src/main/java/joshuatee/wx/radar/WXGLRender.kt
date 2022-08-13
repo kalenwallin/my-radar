@@ -527,21 +527,21 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructGenericGeographic(geographicBuffers[GeographyType.STATE_LINES]!!)
     }
 
-    fun constructHWLines() {
-        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)
-    }
+//    fun constructHWLines() {
+//        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)
+//    }
+//
+//    fun deconstructHWLines() {
+//        deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)
+//    }
 
-    fun deconstructHWLines() {
-        deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)
-    }
-
-    fun constructHWEXTLines() {
-        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
-    }
-
-    fun deconstructHWEXTLines() {
-        deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
-    }
+//    fun constructHWEXTLines() {
+//        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
+//    }
+//
+//    fun deconstructHWEXTLines() {
+//        deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
+//    }
 
 //    fun constructLakes() {
 //        constructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
@@ -551,13 +551,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //        deconstructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
 //    }
 
-    fun constructCounty() {
-        constructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
-    }
-
-    fun deconstructCounty() {
-        deconstructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
-    }
+//    fun constructCounty() {
+//        constructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
+//    }
+//
+//    fun deconstructCounty() {
+//        deconstructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
+//    }
 
     // if the rectangular projection is realized.
     fun constructGenericGeographic(buffers: ObjectOglBuffers) {
