@@ -26,6 +26,7 @@ import android.content.Intent
 import android.net.Uri
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.*
+import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.canada.CanadaAlertsActivity
 import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.CanadaTextActivity
@@ -297,8 +298,16 @@ class Route() {
             Route(context, SettingsLocationGenericActivity::class.java, SettingsLocationGenericActivity.LOC_NUM, array)
         }
 
+        fun playlist(context: Context) {
+            Route(context, SettingsPlaylistActivity::class.java)
+        }
+
         fun severeDash(context: Context) {
             Route(context, SevereDashboardActivity::class.java)
+        }
+
+        fun spotters(context: Context) {
+            Route(context, SpottersActivity::class.java)
         }
 
         fun wpcGefs(context: Context) {

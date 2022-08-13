@@ -62,16 +62,14 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
         when (item.itemId) {
             R.id.action_alert -> Route.alerts(this)
             R.id.action_observations -> Route.observations(this)
-            R.id.action_playlist -> Route(this, SettingsPlaylistActivity::class.java)
-            R.id.action_soundings -> if (Location.isUS) {
-                Route.sounding(this)
-            }
+            R.id.action_playlist -> Route.playlist(this)
+            R.id.action_soundings -> Route.sounding(this)
             R.id.action_cloud -> openVis()
             R.id.action_radar -> openNexradRadar(this)
             R.id.action_forecast -> openHourly()
             R.id.action_afd -> openAfd()
             R.id.action_dashboard -> openDashboard()
-            R.id.action_spotters -> Route(this, SpottersActivity::class.java)
+            R.id.action_spotters -> Route.spotters(this)
             R.id.action_settings -> openSettings()
             R.id.action_radar_mosaic -> Route.radarMosaic(this)
             R.id.action_vr -> {
