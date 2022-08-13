@@ -226,42 +226,58 @@ internal object UtilityRadarUI {
             wxglRender.setChunkCountSti(0)
             wxglRender.setHiInit(false)
             wxglRender.setTvsInit(false)
-            Thread {
-                wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.STATE_LINES]!!)
-                wxglSurfaceView.requestRender()
-            }.start()
-            Thread {
-                if (GeographyType.LAKES.pref) {
-                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.LAKES]!!)
-                } else {
-                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.LAKES]!!)
-                }
-            }.start()
-            Thread {
-                if (GeographyType.COUNTY_LINES.pref) {
-                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.COUNTY_LINES]!!)
-                    wxglSurfaceView.requestRender()
-                } else {
-                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.COUNTY_LINES]!!)
-                }
-            }.start()
-            Thread {
-                if (GeographyType.HIGHWAYS.pref) {
-                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.HIGHWAYS]!!)
-                    wxglSurfaceView.requestRender()
-                } else {
-                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.HIGHWAYS]!!)
-                }
-            }.start()
-            Thread {
-//                if (RadarPreferences.radarHwEnhExt) {
-                if (GeographyType.HIGHWAYS_EXTENDED.pref) {
-                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
-                    wxglSurfaceView.requestRender()
-                } else {
-                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
-                }
-            }.start()
+//            Thread {
+//                wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.STATE_LINES]!!)
+//                wxglSurfaceView.requestRender()
+//            }.start()
+            listOf(
+                    GeographyType.STATE_LINES,
+                    GeographyType.LAKES,
+                    GeographyType.COUNTY_LINES,
+                    GeographyType.HIGHWAYS,
+                    GeographyType.HIGHWAYS_EXTENDED
+            ).forEach {
+                Thread {
+                    if (it.pref) {
+                        wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[it]!!)
+                        wxglSurfaceView.requestRender()
+                    } else {
+                        wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[it]!!)
+                    }
+                }.start()
+            }
+//            Thread {
+//                if (GeographyType.LAKES.pref) {
+//                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.LAKES]!!)
+//                } else {
+//                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.LAKES]!!)
+//                }
+//            }.start()
+//            Thread {
+//                if (GeographyType.COUNTY_LINES.pref) {
+//                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.COUNTY_LINES]!!)
+//                    wxglSurfaceView.requestRender()
+//                } else {
+//                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.COUNTY_LINES]!!)
+//                }
+//            }.start()
+//            Thread {
+//                if (GeographyType.HIGHWAYS.pref) {
+//                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.HIGHWAYS]!!)
+//                    wxglSurfaceView.requestRender()
+//                } else {
+//                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.HIGHWAYS]!!)
+//                }
+//            }.start()
+//            Thread {
+////                if (RadarPreferences.radarHwEnhExt) {
+//                if (GeographyType.HIGHWAYS_EXTENDED.pref) {
+//                    wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
+//                    wxglSurfaceView.requestRender()
+//                } else {
+//                    wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
+//                }
+//            }.start()
             wxglTextObjects[index].addLabels()
             oldRadarSites[index] = wxglRenders[index].rid
         }
