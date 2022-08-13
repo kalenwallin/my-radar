@@ -412,90 +412,91 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         super.onRestart()
     }
 
-    private fun getContent(glview: WXGLSurfaceView, oglr: WXGLRender, z: Int) =
-            GlobalScope.launch(uiDispatcher) {
-                if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-                    wxglRenders[z].product = "TZL"
-                }
-                if (wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-                    wxglRenders[z].product = "N0Q"
-                }
-                if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-                    wxglRenders[z].product = "TV0"
-                }
-                if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) wxglRenders[z].product = "N0U"
-                toolbar.subtitle = ""
-                setToolbarTitle()
-                adjustTiltAndProductMenus()
-                UtilityRadarUI.initWxOglGeom(
-                        glview,
-                        oglr,
-                        z,
-                        oldRadarSites,
-                        wxglRenders,
-                        wxglTextObjects,
-                        panesList,
-                        objectImageMap,
-                        wxglSurfaceViews,
-                        ::getGpsFromDouble,
-                        ::getLatLon
-                )
-                withContext(Dispatchers.IO) {
-                    UtilityRadarUI.plotRadar(oglr, "", this@WXGLRadarActivityMultiPane, ::getGpsFromDouble, ::getLatLon, false)
-                }
-                if (!oglInView) {
-                    glviewShow()
-                    oglInView = true
-                }
-                if (ridChanged && !restartedZoom) {
-                    ridChanged = false
-                }
-                if (restartedZoom) {
-                    restartedZoom = false
-                    ridChanged = false
-                }
-                if (PolygonType.SPOTTER_LABELS.pref) {
-                    UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
-                }
-                if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
-                    UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
-                }
-                glview.requestRender()
-                setSubTitle()
-                animRan = false
-                withContext(Dispatchers.IO) { UtilityDownloadWarnings.get(this@WXGLRadarActivityMultiPane) }
+    private fun getContent(glview: WXGLSurfaceView, oglr: WXGLRender, z: Int) {
+        if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "TZL"
+        }
+        if (wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "N0Q"
+        }
+        if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "TV0"
+        }
+        if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) wxglRenders[z].product = "N0U"
+        toolbar.subtitle = ""
+        setToolbarTitle()
+        adjustTiltAndProductMenus()
+        UtilityRadarUI.initWxOglGeom(
+                glview,
+                oglr,
+                z,
+                oldRadarSites,
+                wxglRenders,
+                wxglTextObjects,
+                panesList,
+                objectImageMap,
+                wxglSurfaceViews,
+                ::getGpsFromDouble,
+                ::getLatLon
+        )
+        FutureVoid(this, {
+            UtilityRadarUI.plotRadar(oglr, "", this@WXGLRadarActivityMultiPane, ::getGpsFromDouble, ::getLatLon, false)
+        }) {
+            if (!oglInView) {
+                glviewShow()
+                oglInView = true
+            }
+            if (ridChanged && !restartedZoom) {
+                ridChanged = false
+            }
+            if (restartedZoom) {
+                restartedZoom = false
+                ridChanged = false
+            }
+            if (PolygonType.SPOTTER_LABELS.pref) {
+                UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
+            }
+            if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
+                UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
+            }
+            glview.requestRender()
+            setSubTitle()
+            animRan = false
+            UtilityRadarUI.updateLastRadarTime(this)
+            if (RadarPreferences.wxoglCenterOnLocation) {
+                wxglSurfaceViews[z].resetView()
+            }
+        }
+
+        FutureVoid(this, { UtilityDownloadWarnings.get(this) }) {
+            if (!oglr.product.startsWith("2")) {
+                UtilityRadarUI.plotWarningPolygons(glview, oglr, false)
+            }
+        }
+
+        if (PolygonType.MCD.pref) {
+            FutureVoid(this, {
+                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
+                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this)
+            }) {
                 if (!oglr.product.startsWith("2")) {
-                    UtilityRadarUI.plotWarningPolygons(glview, oglr, false)
-                }
-                if (PolygonType.MCD.pref) {
-                    withContext(Dispatchers.IO) {
-                        ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this@WXGLRadarActivityMultiPane)
-//                        UtilityDownloadMcd.get(this@WXGLRadarActivityMultiPane)
-                        ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this@WXGLRadarActivityMultiPane)
-//                        UtilityDownloadWatch.get(this@WXGLRadarActivityMultiPane)
-                    }
-                    if (!oglr.product.startsWith("2")) {
-                        UtilityRadarUI.plotMcdWatchPolygons(glview, oglr, false)
-                    }
-                }
-                if (PolygonType.MPD.pref) {
-                    withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this@WXGLRadarActivityMultiPane) }
-                    if (!oglr.product.startsWith("2")) {
-                        UtilityRadarUI.plotMpdPolygons(glview, oglr, false)
-                    }
-                }
-                //if (MyApplication.radarShowWpcFronts) {
-                //    withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivityMultiPane) }
-                //    if (!oglr.product.startsWith("2")) UtilityRadarUI.plotWpcFronts(glview, oglr, false)
-                //    UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
-                //}
-                UtilityRadarUI.updateLastRadarTime(this@WXGLRadarActivityMultiPane)
-                if (RadarPreferences.wxoglCenterOnLocation) {
-                    wxglSurfaceViews[z].resetView()
-                    //UtilityWXGLTextObject.hideLabels(it, wxglTextObjects)
-                    //UtilityWXGLTextObject.showLabels(it, wxglTextObjects)
+                    UtilityRadarUI.plotMcdWatchPolygons(glview, oglr, false)
                 }
             }
+        }
+        if (PolygonType.MPD.pref) {
+            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this@WXGLRadarActivityMultiPane) }) {
+                if (!oglr.product.startsWith("2")) {
+                    UtilityRadarUI.plotMpdPolygons(glview, oglr, false)
+                }
+            }
+        }
+        //if (MyApplication.radarShowWpcFronts) {
+        //    withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivityMultiPane) }
+        //    if (!oglr.product.startsWith("2")) UtilityRadarUI.plotWpcFronts(glview, oglr, false)
+        //    UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
+        //}
+    }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         if (!oglInView) {

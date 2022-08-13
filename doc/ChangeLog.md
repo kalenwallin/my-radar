@@ -43,6 +43,7 @@
 * [FIX] if user chose to not use main screen radar floating action button and also chose to use a navigation drawer, the radar FAB would not show
 * [FIX] adhoc forecast via long press in nexrad was not showing correct sunrise/sunset data
 * [REF] add SunRiseCard and use in LocationFragment and ForecastActivity
+* [REF] WXGLRadarActivityMultiPane.kt refactor getContent to use FutureVoid
 
 ## 55655 2022_08_06
 * [REF] misc refactor
