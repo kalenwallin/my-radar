@@ -643,17 +643,23 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         deconstructGenericLines(stiBuffers)
     }
 
-    fun constructWatchMcdLines() {
-        constructGenericLines(polygonBuffers[PolygonType.MCD]!!)
-        constructGenericLines(polygonBuffers[PolygonType.WATCH]!!)
-        constructGenericLines(polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-    }
+//    fun constructWatchLines() {
+//        constructGenericLines(polygonBuffers[PolygonType.WATCH]!!)
+//        constructGenericLines(polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+//    }
+//
+//    fun deconstructWatchLines() {
+//        deconstructGenericLines(polygonBuffers[PolygonType.WATCH]!!)
+//        deconstructGenericLines(polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+//    }
 
-    fun deconstructWatchMcdLines() {
-        deconstructGenericLines(polygonBuffers[PolygonType.MCD]!!)
-        deconstructGenericLines(polygonBuffers[PolygonType.WATCH]!!)
-        deconstructGenericLines(polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-    }
+//    fun constructMcdLines() {
+//        constructGenericLines(polygonBuffers[PolygonType.MCD]!!)
+//    }
+//
+//    fun deconstructMcdLines() {
+//        deconstructGenericLines(polygonBuffers[PolygonType.MCD]!!)
+//    }
 
     @Synchronized fun constructWarningLines() {
         constructGenericLines(polygonBuffers[PolygonType.TST]!!)
