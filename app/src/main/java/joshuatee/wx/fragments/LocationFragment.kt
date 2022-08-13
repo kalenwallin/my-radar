@@ -65,7 +65,7 @@ class LocationFragment : Fragment() {
     private var glviewInitialized = false
     private var sevenDayExtShown = false
     private var objectCardCurrentConditions: ObjectCardCurrentConditions? = null
-    private lateinit var linearLayout: LinearLayout
+    private lateinit var box: VBox
     private var homescreenFavLocal = ""
     private val sevenDayCards = mutableListOf<SevenDayCard>()
     private val homeScreenTextCards = mutableListOf<CardHSText>()
@@ -116,15 +116,15 @@ class LocationFragment : Fragment() {
             val numPanes = 1
             if (token == "TXT-CC" || token == "TXT-CC2") {
                 if (!currentConditionsAdded && objectCardCurrentConditions != null) {
-                    linearLayout.addView(objectCardCurrentConditions!!.get())
+                    box.addWidget(objectCardCurrentConditions!!.get())
                     currentConditionsAdded = true
                 }
             } else if (token == "TXT-HAZ") {
                 boxHazards = VBox(activityReference)
-                linearLayout.addView(boxHazards!!.get())
+                box.addWidget(boxHazards!!.get())
             } else if (token == "TXT-7DAY" || token == "TXT-7DAY2") {
                 if (!sevenDayAdded) {
-                    linearLayout.addView(boxForecast?.get())
+                    box.addLayout(boxForecast!!.get())
                     sevenDayAdded = true
                 }
             } else if (token == "OGL-RADAR") {
@@ -151,16 +151,16 @@ class LocationFragment : Fragment() {
                 cardViews.last().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
-                linearLayout.addView(cardViews.last())
+                box.addWidget(cardViews.last())
                 index += 1
             } else if (token.contains("TXT-")) {
                 val hsTextTmp = CardHSText(activityReference, token.replace("TXT-", ""))
-                linearLayout.addView(hsTextTmp.get())
+                box.addWidget(hsTextTmp.get())
                 homeScreenTextCards.add(hsTextTmp)
                 hsTextTmp.connect { hsTextTmp.toggleText() }
             } else if (token.contains("IMG-")) {
                 val hsImageTmp = CardHSImage(activityReference, token.replace("IMG-", ""))
-                linearLayout.addView(hsImageTmp.get())
+                box.addWidget(hsImageTmp.get())
                 homeScreenImageCards.add(hsImageTmp)
                 setImageOnClick()
             } else if (token.contains("NXRD-")) {
@@ -187,7 +187,7 @@ class LocationFragment : Fragment() {
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt()
                 )
-                linearLayout.addView(cardViews.last())
+                box.addWidget(cardViews.last())
                 index += 1
             } else if (token.contains("WEB-")) {
                 if (token == "WEB-7DAY") {
@@ -195,7 +195,7 @@ class LocationFragment : Fragment() {
                     homeScreenWebCards.add(Card(activityReference))
                     homeScreenWebViews.add(wv)
                     homeScreenWebCards.last().addWidget(homeScreenWebViews.last())
-                    linearLayout.addView(homeScreenWebCards.last().get())
+                    box.addWidget(homeScreenWebCards.last().get())
                 }
             }
         } // end of loop over HM tokens
@@ -221,9 +221,9 @@ class LocationFragment : Fragment() {
             dialog.dismiss()
         }
         // The main LinearLayout that holds all content
-        linearLayout = view.findViewById(R.id.linearLayout)
+        box = VBox.fromViewResource(view) //view.findViewById(R.id.linearLayout)
         // The button the user will tap to change the current location
-        locationLabel = CardText(activityReference, linearLayout, Location.name, TextSize.MEDIUM)
+        locationLabel = CardText(activityReference, box.get(), Location.name, TextSize.MEDIUM)
         val locationLabelPadding = if (UtilityUI.isTablet()) {
             10
         } else {
