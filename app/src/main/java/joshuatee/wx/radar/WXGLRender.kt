@@ -405,11 +405,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
         // whether or not to respect the display being touched needs to be stored in object gl buffers
         if (!displayHold) {
-            listOf(spotterBuffers, hiBuffers, tvsBuffers).forEach {
-                if (zoom > it.scaleCutOff) {
-                    drawTriangles(it)
-                }
-            }
+//            listOf(spotterBuffers, hiBuffers, tvsBuffers, wbCircleBuffers).forEach {
+//                if (zoom > it.scaleCutOff) {
+//                    drawTriangles(it)
+//                }
+//            }
             GLES20.glLineWidth(3.0f)
             listOf(stiBuffers, wbGustsBuffers, wbBuffers).forEach {
                 if (zoom > it.scaleCutOff) {
@@ -417,11 +417,16 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                     drawPolygons(it, 16)
                 }
             }
-            listOf(wbCircleBuffers).forEach {
+            listOf(spotterBuffers, hiBuffers, tvsBuffers, wbCircleBuffers).forEach {
                 if (zoom > it.scaleCutOff) {
                     drawTriangles(it)
                 }
             }
+//            listOf(wbCircleBuffers).forEach {
+//                if (zoom > it.scaleCutOff) {
+//                    drawTriangles(it)
+//                }
+//            }
         }
         GLES20.glLineWidth(RadarPreferences.radarGpsCircleLineSize.toFloat())
         drawTriangles(locationDotBuffers)
