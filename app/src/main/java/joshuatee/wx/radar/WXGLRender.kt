@@ -445,12 +445,15 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         listOf(PolygonType.MPD, PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
             drawPolygons(polygonBuffers[it]!!, 8)
         }
-
         GLES20.glLineWidth(PolygonType.SWO.size)
-        listOf(swoBuffers).forEach { drawPolygons(it, 8) }
+        listOf(swoBuffers).forEach {
+            drawPolygons(it, 8)
+        }
         if (zoom < (0.50 / zoomScreenScaleFactor)) {
             GLES20.glLineWidth(RadarPreferences.radarWatchMcdLineSize)
-            wpcFrontBuffersList.forEach { drawElement(it) }
+            wpcFrontBuffersList.forEach {
+                drawElement(it)
+            }
         }
     }
 
