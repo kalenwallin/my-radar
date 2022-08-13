@@ -401,7 +401,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 GeographyType.LAKES
         ).forEach {
             if (zoom > geographicBuffers[it]!!.scaleCutOff) {
-                GLES20.glLineWidth(geographicBuffers[it]!!.geotype.lineWidth.toFloat())
+                GLES20.glLineWidth(geographicBuffers[it]!!.geotype.lineWidth)
                 drawElement(geographicBuffers[it]!!)
             }
         }

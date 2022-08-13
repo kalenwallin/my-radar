@@ -25,46 +25,46 @@ import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.settings.RadarPreferences
 import java.nio.ByteBuffer
 
-enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: Int, var color: Int, var pref: Boolean, var lineWidth: Int) {
+enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: Int, var color: Int, var pref: Boolean, var lineWidth: Float) {
 
     STATE_LINES(
             RadarGeometry.stateRelativeBuffer,
             RadarGeometry.countState,
             RadarPreferences.radarColorState,
             true,
-            RadarPreferences.radarStateLineSize
+            RadarPreferences.radarStateLineSize.toFloat()
     ),
     COUNTY_LINES(
             RadarGeometry.countyRelativeBuffer,
             RadarGeometry.countCounty,
             RadarPreferences.radarColorCounty,
             RadarPreferences.radarCounty,
-            RadarPreferences.radarCountyLineSize
+            RadarPreferences.radarCountyLineSize.toFloat()
     ),
     LAKES(
             RadarGeometry.lakesRelativeBuffer,
             RadarGeometry.countLakes,
             RadarPreferences.radarColorLakes,
             RadarPreferences.radarLakes,
-            RadarPreferences.radarLakeLineSize
+            RadarPreferences.radarLakeLineSize.toFloat()
     ),
     HIGHWAYS(
             RadarGeometry.hwRelativeBuffer,
             RadarGeometry.countHw,
             RadarPreferences.radarColorHw,
             RadarPreferences.radarHw,
-            RadarPreferences.radarHwLineSize
+            RadarPreferences.radarHwLineSize.toFloat()
     ),
     HIGHWAYS_EXTENDED(
             RadarGeometry.hwExtRelativeBuffer,
             RadarGeometry.countHwExt,
             RadarPreferences.radarColorHwExt,
             RadarPreferences.radarHwEnhExt,
-            RadarPreferences.radarHwExtLineSize
+            RadarPreferences.radarHwExtLineSize.toFloat()
     ),
-    CITIES(ByteBuffer.allocate(0), 0, RadarPreferences.radarColorCity, RadarPreferences.radarCities, 0),
-    COUNTY_LABELS(ByteBuffer.allocate(0), 0, RadarPreferences.radarColorCountyLabels, RadarPreferences.radarCountyLabels, 0),
-    NONE(ByteBuffer.allocateDirect(0), 0, 0, false, 0);
+    CITIES(ByteBuffer.allocate(0), 0, RadarPreferences.radarColorCity, RadarPreferences.radarCities, 0.0f),
+    COUNTY_LABELS(ByteBuffer.allocate(0), 0, RadarPreferences.radarColorCountyLabels, RadarPreferences.radarCountyLabels, 0.0f),
+    NONE(ByteBuffer.allocateDirect(0), 0, 0, false, 0.0f);
 
     // FIXME refresh rest of values
     companion object {
@@ -92,11 +92,11 @@ enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: 
             CITIES.pref = RadarPreferences.radarCities
             COUNTY_LABELS.pref = RadarPreferences.radarCountyLabels
 
-            STATE_LINES.lineWidth = RadarPreferences.radarStateLineSize
-            COUNTY_LINES.lineWidth = RadarPreferences.radarCountyLineSize
-            LAKES.lineWidth = RadarPreferences.radarLakeLineSize
-            HIGHWAYS.lineWidth = RadarPreferences.radarHwLineSize
-            HIGHWAYS_EXTENDED.lineWidth = RadarPreferences.radarHwExtLineSize
+            STATE_LINES.lineWidth = RadarPreferences.radarStateLineSize.toFloat()
+            COUNTY_LINES.lineWidth = RadarPreferences.radarCountyLineSize.toFloat()
+            LAKES.lineWidth = RadarPreferences.radarLakeLineSize.toFloat()
+            HIGHWAYS.lineWidth = RadarPreferences.radarHwLineSize.toFloat()
+            HIGHWAYS_EXTENDED.lineWidth = RadarPreferences.radarHwExtLineSize.toFloat()
         }
     }
 }
