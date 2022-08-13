@@ -48,7 +48,7 @@ internal object UtilityRadarUI {
 
     private fun getRadarStatus(activity: Activity, wxglRender: WXGLRender) {
         FutureText2(activity,
-                { UtilityDownload.getRadarStatusMessage(activity, wxglRender.rid) },
+                { UtilityDownload.getRadarStatusMessage(activity, wxglRender.rid) })
                 { s ->
                     var radarStatus = s
                     if (radarStatus == "") {
@@ -56,14 +56,12 @@ internal object UtilityRadarUI {
                     }
                     ObjectDialogue(activity, radarStatus)
                 }
-        )
     }
 
     private fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Activity) {
         FutureText2(activity,
-                { UtilityMetar.findClosestMetar(activity, wxglSurfaceView.latLon) },
+                { UtilityMetar.findClosestMetar(activity, wxglSurfaceView.latLon) })
                 { s -> ObjectDialogue(activity, s) }
-        )
     }
 
     private fun showNearestForecast(context: Context, wxglSurfaceView: WXGLSurfaceView) {
