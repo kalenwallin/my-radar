@@ -56,7 +56,6 @@ class WX : CommonActionBarFragment() {
     private lateinit var voiceRecognitionIcon: MenuItem
     private var tabIndex = 0
     private lateinit var navigationView: NavigationView
-    private lateinit var drawerLayout: DrawerLayout
     private lateinit var slidingTabLayout: TabLayout
     private lateinit var viewPager: ViewPager2
     private lateinit var objectToolbarBottom: ObjectToolbar
@@ -133,7 +132,6 @@ class WX : CommonActionBarFragment() {
             toolbarBottom.visibility = View.GONE
             slidingTabLayout.visibility = View.GONE
             navigationView = findViewById(R.id.nav_view)
-            drawerLayout = findViewById(R.id.drawer_layout)
             navigationView.itemIconTintList = null
             navigationView.setItemIconSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 40.0f, MyApplication.dm).toInt())
             if (!UIPreferences.themeIsWhite) {
@@ -142,7 +140,7 @@ class WX : CommonActionBarFragment() {
             //
             // Navigation drawer - add header items
             //
-            val drawer = Drawer(this, drawerLayout, navigationView.getHeaderView(0))
+            val drawer = Drawer(this, navigationView.getHeaderView(0))
             drawer.addItem(R.id.severeDashboardButton, R.id.severeDashboardText) { Route.severeDash(this) }
             drawer.addItem(R.id.visibleSatelliteButton, R.id.visibleSatelliteText) { Route.vis(this) }
             drawer.addItem(R.id.wfoButton, R.id.wfoText) { Route.wfoText(this) }

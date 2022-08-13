@@ -34,7 +34,6 @@ import joshuatee.wx.settings.UIPreferences
 
 class Drawer(
         val activity: Activity,
-        val drawerLayout: DrawerLayout,
         val headerLayout: View,
 ) {
 
@@ -46,6 +45,8 @@ class Drawer(
     }
     private var tint: ColorStateList
     val statusText: TextView
+    val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
+
 
     init {
         val color = UtilityTheme.getPrimaryColorFromSelectedTheme(activity, 0)
