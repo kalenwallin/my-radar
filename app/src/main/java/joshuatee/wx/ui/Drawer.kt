@@ -50,7 +50,7 @@ class Drawer(
     private var tint: ColorStateList
     val statusText: TextView
     val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
-    val navigationView: NavigationView = activity.findViewById(R.id.nav_view)
+    private val navigationView: NavigationView = activity.findViewById(R.id.nav_view)
     val headerLayout: View
 
     init {

@@ -37,7 +37,6 @@ import com.google.android.material.tabs.TabLayoutMediator
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.fragments.LocationFragment
 import joshuatee.wx.fragments.ViewPagerAdapter
-import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.ui.*
@@ -124,17 +123,7 @@ class WX : CommonActionBarFragment() {
         if (UIPreferences.navDrawerMainScreen) {
             toolbarBottom.visibility = View.GONE
             slidingTabLayout.visibility = View.GONE
-
-
-            //
-            // Navigation drawer - add header items
-            //
             val drawer = Drawer(this)
-
-
-            //
-            // Navigation drawer - FAB to open
-            //
             ObjectFab(this, R.id.fab2, GlobalVariables.ICON_ADD2) {
                 val statusList = UtilitySpc.checkSpc()
                 val headerSize = drawer.setStatusText(statusList[0], statusList[1])
