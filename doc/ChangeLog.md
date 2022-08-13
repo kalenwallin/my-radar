@@ -38,6 +38,7 @@
 * [REF] wxglrender use maps for geo buffers
 * [REF] RID.kt takes 3 arguments with no defaults
 * [ADD] Spc Storm Reports drawer with states used to filter is now sorted
+* [FIX] date picker in spc storm reports for some themes
 
 ## 55655 2022_08_06
 * [REF] misc refactor
