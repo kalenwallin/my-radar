@@ -129,11 +129,6 @@ class ForecastActivity : BaseActivity() {
         }
         val sunRiseCard = SunRiseCard(this, scrollView)
         boxForecast.addWidget(sunRiseCard.get())
-//        val sunriseCard = CardText(this)
-//        sunriseCard.center()
-//        sunriseCard.text = UtilityTimeSunMoon.getSunriseSunset(this, Location.currentLocationStr, false) +
-//                GlobalVariables.newline + ObjectDateTime.gmtTime()
-//        boxForecast.addWidget(sunriseCard.get())
     }
 
     private fun setupHazardCards() {
