@@ -219,7 +219,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
-            R.id.action_help -> showHelpTextDialog()
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -254,10 +253,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         objectNavDrawerCombo.onConfigurationChanged(newConfig)
-    }
-
-    private fun showHelpTextDialog() {
-        UtilityAlertDialog.showHelpTextWeb("${GlobalVariables.nwsSPCwebsitePrefix}/exper/sref/about_sref.html", this)
     }
 
     private fun toggleFavorite() {

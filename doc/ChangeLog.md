@@ -39,6 +39,7 @@
 ## 55657 2022_08_13
 * [REF] misc refactor
 * [REF] RadarPreferences - change var naming radarColor* to color*
+* [FIX] SPC SREF - remove help from submenu as it doesn't add value
 
 ## 55656 2022_08_13
 * [REF] wxglrender use maps for geo buffers
