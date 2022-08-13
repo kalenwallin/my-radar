@@ -342,20 +342,6 @@ internal object UtilityRadarUI {
         }.start()
     }
 
-//    fun plotWatchPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
-//        Thread {
-//            if (PolygonType.MCD.pref && !archiveMode) {
-//                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
-//                wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-//
-//            } else {
-//                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
-//                wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-//            }
-//            wxglSurfaceView.requestRender()
-//        }.start()
-//    }
-
     fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
             if (polygonType.pref && !archiveMode) {
