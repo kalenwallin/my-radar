@@ -800,6 +800,7 @@ class LocationFragment : Fragment() {
         }
     }
 
+    // used in WX.kt keyboard shortcut
     fun showLocations() {
         locationDialogue.show()
     }
