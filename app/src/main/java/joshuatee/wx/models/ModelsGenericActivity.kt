@@ -351,22 +351,12 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        return when (keyCode) {
-            KeyEvent.KEYCODE_J -> {
-                if (event.isCtrlPressed) om.leftClick()
-                true
-            }
-            KeyEvent.KEYCODE_K -> {
-                if (event.isCtrlPressed) om.rightClick()
-                true
-            }
-            KeyEvent.KEYCODE_D -> {
-                if (event.isCtrlPressed) {
-                    objectNavDrawer.openGravity(GravityCompat.START)
-                }
-                true
-            }
+        when (keyCode) {
+            KeyEvent.KEYCODE_J -> if (event.isCtrlPressed) om.leftClick()
+            KeyEvent.KEYCODE_K -> if (event.isCtrlPressed) om.rightClick()
+            KeyEvent.KEYCODE_D -> if (event.isCtrlPressed) objectNavDrawer.openGravity(GravityCompat.START)
             else -> super.onKeyUp(keyCode, event)
         }
+        return true
     }
 }
