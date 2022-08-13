@@ -120,7 +120,6 @@ class WX : CommonActionBarFragment() {
         //
         if (UIPreferences.navDrawerMainScreen) {
             toolbarBottom.visibility = View.GONE
-            slidingTabLayout.visibility = View.GONE
             val drawer = Drawer(this)
             ObjectFab(this, R.id.fab2, GlobalVariables.ICON_ADD2) {
                 val statusList = UtilitySpc.checkSpc()
