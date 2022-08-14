@@ -428,18 +428,27 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //                }
 //            }
         }
+        //
+        // location dots
+        //
         GLES20.glLineWidth(RadarPreferences.radarGpsCircleLineSize.toFloat())
         drawTriangles(locationDotBuffers)
         if (RadarPreferences.locationDotFollowsGps && locCircleBuffers.floatBuffer.capacity() != 0 && locCircleBuffers.indexBuffer.capacity() != 0 && locCircleBuffers.colorBuffer.capacity() != 0) {
             locCircleBuffers.chunkCount = 1
             drawPolygons(locCircleBuffers, 16)
         }
+        //
+        // warnings
+        //
         GLES20.glLineWidth(PolygonType.TOR.size)
         genericWarningBuffers.values.forEach {
             if (it.warningType!!.isEnabled) {
                 drawPolygons(it, 8)
             }
         }
+        //
+        // mpd, mcd, watch
+        //
         GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
         listOf(PolygonType.MPD, PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
             drawPolygons(polygonBuffers[it]!!, 8)
@@ -706,19 +715,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         tvsBuffers.isInitialized = false
     }
 
-//    fun constructMpdLines() {
-//        constructGenericLines(polygonBuffers[PolygonType.MPD]!!)
-//    }
-//
-//    fun deconstructMpdLines() {
-//        deconstructGenericLines(polygonBuffers[PolygonType.MPD]!!)
-//    }
-
     fun constructGenericLines(buffers: ObjectOglBuffers) {
         var list = listOf<Double>()
         when (buffers.type) {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type)
-//            PolygonType.TST, PolygonType.TOR, PolygonType.FFW -> list = WXGLPolygonWarnings.add(projectionNumbers, buffers.type)
             PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers)
             else -> if (buffers.warningType != null) {
                 list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!)
