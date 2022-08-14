@@ -603,33 +603,12 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         deconstructGenericLines(stiBuffers)
     }
 
-//    @Synchronized fun constructWarningLines() {
-//        constructGenericLines(polygonBuffers[PolygonType.TST]!!)
-//        constructGenericLines(polygonBuffers[PolygonType.TOR]!!)
-//        constructGenericLines(polygonBuffers[PolygonType.FFW]!!)
-//    }
-
-//    fun deconstructWarningLines() {
-//        deconstructGenericLines(polygonBuffers[PolygonType.TST]!!)
-//        deconstructGenericLines(polygonBuffers[PolygonType.TOR]!!)
-//        deconstructGenericLines(polygonBuffers[PolygonType.FFW]!!)
-//    }
-
     fun constructGenericWarningLines(polygonWarningType: PolygonWarningType) {
-
         if (genericWarningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
             constructGenericLines(genericWarningBuffers[polygonWarningType]!!)
         } else {
             deconstructGenericLines(genericWarningBuffers[polygonWarningType]!!)
         }
-
-//        genericWarningBuffers.forEach {
-//            if (it.warningType!!.isEnabled) {
-//                constructGenericLines(it)
-//            } else {
-//                deconstructGenericLines(it)
-//            }
-//        }
     }
 
     fun constructLocationDot(locXCurrent: String, locYCurrentF: String, archiveMode: Boolean) {
