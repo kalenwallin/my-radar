@@ -40,6 +40,8 @@
 
 ## 55658 2022_08_14
 * [REF] misc refactor
+* [ADD] Nexrad radar option "Show radar during a pan/drag motion" which is enabled by default to mimic historic behavior
+* [FIX] download warnings in NexradLayerDownload which is now used by LocationFragment, Multipane, and Nexrad new
 
 ## 55657 2022_08_13
 * [REF] misc refactor

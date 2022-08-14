@@ -30,7 +30,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebView
-import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.ScrollView
 import androidx.fragment.app.Fragment
@@ -426,8 +425,6 @@ class LocationFragment : Fragment() {
                 wxglSurfaceViews[idx].resetView()
             }
         }
-
-
         NexradLayerDownload.download(MyApplication.appContext, 1, false, wxglRenders[idx], wxglSurfaceViews[idx], wxglTextObjects, false)
 
 //        if (RadarPreferences.radarWarnings) {
@@ -798,15 +795,15 @@ class LocationFragment : Fragment() {
             return mActivity!!
         }
 
-    private val activityReferenceWithNull: FragmentActivity?
-        get() {
-            if (mActivity == null) {
-                mActivity = if (android.os.Build.VERSION.SDK_INT >= 23 ) {
-                    activity
-                } else {
-                    activity
-                }
-            }
-            return mActivity
-        }
+//    private val activityReferenceWithNull: FragmentActivity?
+//        get() {
+//            if (mActivity == null) {
+//                mActivity = if (android.os.Build.VERSION.SDK_INT >= 23 ) {
+//                    activity
+//                } else {
+//                    activity
+//                }
+//            }
+//            return mActivity
+//        }
 }

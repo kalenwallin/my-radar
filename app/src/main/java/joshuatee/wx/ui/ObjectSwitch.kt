@@ -66,6 +66,7 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
                 "USE_NWS_API_HOURLY",
                 "LIGHTNING_USE_GOES",
                 "USE_AWC_MOSAIC",
+                "SHOW_RADAR_WHEN_PAN",
         )
         checkBox.isChecked = Utility.readPref(context, pref, java.lang.Boolean.toString(truePrefs.contains(pref))) == "true"
              || ( pref.startsWith(UtilityNavDrawer.getPrefVar("")) && Utility.readPref(context, pref, "") != "false")

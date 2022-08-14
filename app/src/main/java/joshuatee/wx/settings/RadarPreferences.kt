@@ -39,6 +39,7 @@ object RadarPreferences {
     //
     // Radar Preferences
     //
+    var showRadarWhenPan = true
     var radarWarnings = false
     var locationDotFollowsGps = false
     var dualpaneshareposn = false
@@ -135,6 +136,7 @@ object RadarPreferences {
     var wxoglY = 0.0f
 
     fun initRadarPreferences() {
+        showRadarWhenPan = getInitialPreference("SHOW_RADAR_WHEN_PAN", "true")
         radarShowWpcFronts = getInitialPreference("RADAR_SHOW_WPC_FRONTS", "false")
         radarLocationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
         radarWarnings = getInitialPreference("COD_WARNINGS_DEFAULT", "false")

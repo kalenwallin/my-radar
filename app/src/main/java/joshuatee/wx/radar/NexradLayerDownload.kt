@@ -38,6 +38,17 @@ object NexradLayerDownload {
             wxglTextObjects: List<WXGLTextObject>,
             showWpcFronts: Boolean = true
     ) {
+        //
+        // Warnings
+        //
+        FutureVoid(context, { UtilityDownloadWarnings.get(context) }) {
+            if (!wxglRender.product.startsWith("2")) {
+                UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, false)
+            }
+        }
+        //
+        // MCD / Watch download/update
+        //
         if (PolygonType.MCD.pref && !archiveMode) {
             FutureVoid(context, {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(context)
@@ -54,6 +65,9 @@ object NexradLayerDownload {
                 }
             }
         }
+        //
+        // MPD download/update
+        //
         if (PolygonType.MPD.pref && !archiveMode) {
             FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(context) }, {
                 if (!wxglRender.product.startsWith("2")) {
@@ -61,6 +75,9 @@ object NexradLayerDownload {
                 }
             })
         }
+        //
+        // WPC Fronts download/update
+        //
         if (showWpcFronts) {
             if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
                 FutureVoid(context, { UtilityWpcFronts.get(context) }, {
@@ -72,5 +89,4 @@ object NexradLayerDownload {
             }
         }
     }
-
 }
