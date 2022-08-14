@@ -41,6 +41,7 @@
 * [REF] RadarPreferences - change var naming radarColor* to color*
 * [FIX] SPC SREF - remove help from submenu as it doesn't add value
 * [FIX] SPC SREF - correct formatting for status of current model run in submenu
+* [ADD] Multi-pane nexrad now shows WPC Fronts if configured
 
 ## 55656 2022_08_13
 * [REF] wxglrender use maps for geo buffers

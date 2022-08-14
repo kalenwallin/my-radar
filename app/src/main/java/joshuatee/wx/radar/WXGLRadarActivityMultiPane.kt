@@ -458,30 +458,35 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
 
-        FutureVoid(this, { UtilityDownloadWarnings.get(this) }) {
-            if (!oglr.product.startsWith("2")) {
-                UtilityRadarUI.plotWarningPolygons(glview, oglr, false)
-            }
-        }
+        NexradLayerDownload.download(this, numberOfPanes, false, oglr, glview, wxglTextObjects)
 
-        if (PolygonType.MCD.pref) {
-            FutureVoid(this, {
-                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
-                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this)
-            }) {
-                if (!oglr.product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, glview, oglr, false)
-                    UtilityRadarUI.plotPolygons(PolygonType.MCD, glview, oglr, false)
-                }
-            }
-        }
-        if (PolygonType.MPD.pref) {
-            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this) }) {
-                if (!oglr.product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.MPD, glview, oglr, false)
-                }
-            }
-        }
+
+//        FutureVoid(this, { UtilityDownloadWarnings.get(this) }) {
+//            if (!oglr.product.startsWith("2")) {
+//                UtilityRadarUI.plotWarningPolygons(glview, oglr, false)
+//            }
+//        }
+//
+//        if (PolygonType.MCD.pref) {
+//            FutureVoid(this, {
+//                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)
+//                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this)
+//            }) {
+//                if (!oglr.product.startsWith("2")) {
+//                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, glview, oglr, false)
+//                    UtilityRadarUI.plotPolygons(PolygonType.MCD, glview, oglr, false)
+//                }
+//            }
+//        }
+//        if (PolygonType.MPD.pref) {
+//            FutureVoid(this, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this) }) {
+//                if (!oglr.product.startsWith("2")) {
+//                    UtilityRadarUI.plotPolygons(PolygonType.MPD, glview, oglr, false)
+//                }
+//            }
+//        }
+
+
         //if (MyApplication.radarShowWpcFronts) {
         //    withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivityMultiPane) }
         //    if (!oglr.product.startsWith("2")) UtilityRadarUI.plotWpcFronts(glview, oglr, false)
