@@ -286,7 +286,7 @@ internal object UtilityRadarUI {
         }
     }
 
-    fun plotWarningPolygons(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
+    fun plotWarningPolygon(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         Thread {
             wxglRender.constructGenericWarningLines(polygonWarningType)
             wxglSurfaceView.requestRender()

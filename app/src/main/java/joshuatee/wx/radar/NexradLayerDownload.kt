@@ -47,7 +47,7 @@ object NexradLayerDownload {
             if (it.isEnabled) {
                 FutureVoid(context, it::download) {
                     if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender)
+                        UtilityRadarUI.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
                     }
                     radarUpdateFn()
                 }
