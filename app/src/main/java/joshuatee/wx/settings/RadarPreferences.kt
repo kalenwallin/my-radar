@@ -114,13 +114,10 @@ object RadarPreferences {
     var colorCountyLabels = 0
     var nexradRadarBackgroundColor = 0
 
-//    var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
-
     var uiAnimIconFrames = "rid"
     var radarUseJni = false
     var drawToolColor = 0
     var blackBg = false
-
 
     var wxoglSize = 0
     var wxoglSizeDefault = 13

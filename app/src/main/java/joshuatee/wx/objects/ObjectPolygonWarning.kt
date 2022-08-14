@@ -84,10 +84,6 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     companion object {
 
-//        val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
-//        val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
-//        val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
-
         var polygonDataByType = mutableMapOf<PolygonWarningType, ObjectPolygonWarning>()
 
         private val polygonList = listOf(
