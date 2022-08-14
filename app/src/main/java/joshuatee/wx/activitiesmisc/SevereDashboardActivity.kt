@@ -56,9 +56,9 @@ class SevereDashboardActivity : BaseActivity() {
             PolygonType.MPD to SevereNotice(PolygonType.MPD),
     )
     private val warningsByType = mapOf(
-            PolygonType.TOR to SevereWarning(PolygonWarningType.TornadoWarning),
-            PolygonType.TST to SevereWarning(PolygonWarningType.ThunderstormWarning),
-            PolygonType.FFW to SevereWarning(PolygonWarningType.FlashFloodWarning),
+            PolygonWarningType.TornadoWarning to SevereWarning(PolygonWarningType.TornadoWarning),
+            PolygonWarningType.ThunderstormWarning to SevereWarning(PolygonWarningType.ThunderstormWarning),
+            PolygonWarningType.FlashFloodWarning to SevereWarning(PolygonWarningType.FlashFloodWarning),
     )
     private var watchDownloadDone = false
     private var warningDownloadDone = false
@@ -130,7 +130,7 @@ class SevereDashboardActivity : BaseActivity() {
     private fun updateWarnings() {
         warningDownloadDone = true
         boxWarnings.removeChildrenAndLayout()
-        listOf(PolygonType.TOR, PolygonType.TST, PolygonType.FFW).forEach {
+        listOf(PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning, PolygonWarningType.FlashFloodWarning).forEach {
             val severeWarning = warningsByType[it]!!
             if (severeWarning.getCount() > 0) {
                 ObjectCardBlackHeaderText(this, boxWarnings, "(" + severeWarning.getCount() + ") " + severeWarning.getName())
@@ -157,10 +157,10 @@ class SevereDashboardActivity : BaseActivity() {
                 }
             }
         }
-        if (warningsByType[PolygonType.TOR]!!.getCount() > 0
-                || warningsByType[PolygonType.TST]!!.getCount() > 0
-                || warningsByType[PolygonType.FFW]!!.getCount() > 0) {
-            subTitle += " (${warningsByType[PolygonType.TST]!!.getCount()},${warningsByType[PolygonType.TOR]!!.getCount()},${warningsByType[PolygonType.FFW]!!.getCount()})"
+        if (warningsByType[PolygonWarningType.TornadoWarning]!!.getCount() > 0
+                || warningsByType[PolygonWarningType.ThunderstormWarning]!!.getCount() > 0
+                || warningsByType[PolygonWarningType.FlashFloodWarning]!!.getCount() > 0) {
+            subTitle += " (${warningsByType[PolygonWarningType.ThunderstormWarning]!!.getCount()},${warningsByType[PolygonWarningType.TornadoWarning]!!.getCount()},${warningsByType[PolygonWarningType.FlashFloodWarning]!!.getCount()})"
         }
         if (subTitle == "" && watchDownloadDone && warningDownloadDone) {
             subTitle = "None"
