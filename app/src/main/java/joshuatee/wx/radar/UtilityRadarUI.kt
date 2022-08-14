@@ -315,7 +315,11 @@ internal object UtilityRadarUI {
     fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
             if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
-                wxglRender.constructWpcFronts()
+                try {
+                    wxglRender.constructWpcFronts()
+                } catch (e: Exception) {
+                    UtilityLog.handleException(e)
+                }
             } else {
                 wxglRender.deconstructWpcFronts()
             }
