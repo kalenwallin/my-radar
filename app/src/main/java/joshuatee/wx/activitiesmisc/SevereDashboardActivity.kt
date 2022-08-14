@@ -60,6 +60,8 @@ class SevereDashboardActivity : BaseActivity() {
             PolygonType.TST to SevereWarning(PolygonType.TST),
             PolygonType.FFW to SevereWarning(PolygonType.FFW),
     )
+    private var watchDownloadDone = false
+    private var warningDownloadDone = false
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.severe_dashboard, menu)
@@ -113,6 +115,7 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun updateWatch() {
+        watchDownloadDone = true
         boxImages.removeChildrenAndLayout()
         boxRows.clear()
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
@@ -127,6 +130,7 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun updateWarnings() {
+        warningDownloadDone = true
         boxWarnings.removeChildrenAndLayout()
         listOf(PolygonType.TOR, PolygonType.TST, PolygonType.FFW).forEach {
             val severeWarning = warningsByType[it]!!
@@ -160,7 +164,7 @@ class SevereDashboardActivity : BaseActivity() {
                 || warningsByType[PolygonType.FFW]!!.getCount() > 0) {
             subTitle += " (${warningsByType[PolygonType.TST]!!.getCount()},${warningsByType[PolygonType.TOR]!!.getCount()},${warningsByType[PolygonType.FFW]!!.getCount()})"
         }
-        if (subTitle == "") {
+        if (subTitle == "" && watchDownloadDone && warningDownloadDone) {
             subTitle = "None"
         }
         return subTitle

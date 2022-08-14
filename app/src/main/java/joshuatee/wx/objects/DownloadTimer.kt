@@ -23,7 +23,6 @@ package joshuatee.wx.objects
 
 import android.content.Context
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 
 //
 // Used as an object to determine when data should be downloaded again
@@ -50,7 +49,7 @@ class DownloadTimer(private val identifier: String) {
             initialized = true
             lastRefresh = currentTime / 1000
         }
-        UtilityLog.d("wxWARN2_DEBUG", "TIMER: $identifier $refreshNeeded")
+//        UtilityLog.d("wxWARN2_DEBUG", "TIMER: $identifier $refreshNeeded")
         return refreshNeeded
     }
 
