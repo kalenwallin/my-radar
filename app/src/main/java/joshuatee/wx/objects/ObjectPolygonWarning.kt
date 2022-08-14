@@ -23,7 +23,7 @@ package joshuatee.wx.objects
 
 import android.content.Context
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityIO
+import joshuatee.wx.util.UtilityDownloadNws
 
 class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
@@ -36,13 +36,20 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
         storage.update(context)
         color = Utility.readPrefInt(context, prefTokenColor, type.initialColor)
         isEnabled = Utility.readPref(context, prefTokenEnabled, "false").startsWith("t")
+//        if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
+//            isEnabled = RadarPreferences.radarWarnings
+//        }
         timer = DownloadTimer("WARNINGS_" + getTypeName())
     }
 
     // Not currently used
     fun download() {
         if (timer.isRefreshNeeded(context)) {
-            val html = UtilityIO.getHtml(getUrl())
+//            val html = UtilityIO.getHtml(getUrl())
+//            if (html != "") {
+//                storage.valueSet(context, html)
+//            }
+            val html = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(getUrl())
             if (html != "") {
                 storage.valueSet(context, html)
             }
@@ -79,7 +86,10 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
             PolygonWarningType.SpecialMarineWarning,
             PolygonWarningType.SnowSquallWarning,
             PolygonWarningType.DustStormWarning,
-            PolygonWarningType.SpecialWeatherStatement
+            PolygonWarningType.SpecialWeatherStatement,
+//            PolygonWarningType.TornadoWarning,
+//            PolygonWarningType.ThunderstormWarning,
+//            PolygonWarningType.FlashFloodWarning,
         )
 
         val longName = mapOf(
@@ -87,9 +97,9 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
             PolygonWarningType.SnowSquallWarning to "Snow%20Squall%20Warning",
             PolygonWarningType.DustStormWarning to "Dust%20Storm%20Warning",
             PolygonWarningType.SpecialWeatherStatement to "Special%20Weather%20Statement",
-//            PolygonType.tor: "Tornado%20Warning",
-//            PolygonType.tst: "Severe%20Thunderstorm%20Warning",
-//            PolygonType.ffw: "Flash%20Flood%20Warning",
+//            PolygonWarningType.TornadoWarning to "Tornado%20Warning",
+//            PolygonWarningType.ThunderstormWarning to "Severe%20Thunderstorm%20Warning",
+//            PolygonWarningType.FlashFloodWarning to "Flash%20Flood%20Warning",
         )
 
         const val baseUrl = "https://api.weather.gov/alerts/active?event="
