@@ -457,16 +457,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglSurfaceViews[z].resetView()
             }
         }
+        NexradLayerDownload.download(this, numberOfPanes, false, oglr, glview, wxglTextObjects, {})
 
 //        FutureVoid(this, { UtilityDownloadWarnings.get(this) }) {
 //            if (!oglr.product.startsWith("2")) {
 //                UtilityRadarUI.plotWarningPolygons(glview, oglr, false)
 //            }
 //        }
-        NexradLayerDownload.download(this, numberOfPanes, false, oglr, glview, wxglTextObjects)
-
-
-
 //        if (PolygonType.MCD.pref) {
 //            FutureVoid(this, {
 //                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this)

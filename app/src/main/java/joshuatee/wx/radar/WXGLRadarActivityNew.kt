@@ -396,8 +396,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
 //                    setTitleWithWarningCounts()
 //                }
 
-        // TODO FIXME must accept lambda which in this case is setTitleWithWarningCounts()
-        NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects)
+        NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects, ::setTitleWithWarningCounts)
     }
 
     private fun getContentPrep() {

@@ -425,7 +425,15 @@ class LocationFragment : Fragment() {
                 wxglSurfaceViews[idx].resetView()
             }
         }
-        NexradLayerDownload.download(MyApplication.appContext, 1, false, wxglRenders[idx], wxglSurfaceViews[idx], wxglTextObjects, false)
+        NexradLayerDownload.download(
+                MyApplication.appContext,
+                1,
+                false,
+                wxglRenders[idx],
+                wxglSurfaceViews[idx],
+                wxglTextObjects,
+                {},
+                false)
 
 //        if (RadarPreferences.radarWarnings) {
 //            FutureVoid(MyApplication.appContext, { UtilityDownloadWarnings.get(MyApplication.appContext) }) {

@@ -36,6 +36,7 @@ object NexradLayerDownload {
             wxglRender: WXGLRender,
             wxglSurfaceView: WXGLSurfaceView,
             wxglTextObjects: List<WXGLTextObject>,
+            radarUpdateFn: () -> Unit,
             showWpcFronts: Boolean = true
     ) {
         //
@@ -45,6 +46,7 @@ object NexradLayerDownload {
             if (!wxglRender.product.startsWith("2")) {
                 UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, false)
             }
+            radarUpdateFn()
         }
         //
         // MCD / Watch download/update
