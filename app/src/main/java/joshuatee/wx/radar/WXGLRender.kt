@@ -91,9 +91,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     private val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
     val polygonBuffers = mapOf(
-//            PolygonType.FFW to ObjectOglBuffers(PolygonType.FFW),
-//            PolygonType.TST to ObjectOglBuffers(PolygonType.TST),
-//            PolygonType.TOR to ObjectOglBuffers(PolygonType.TOR),
             PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
             PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
             PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
@@ -389,7 +386,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 } catch (e: Exception) { UtilityLog.handleException(e) }
             }
         }
-
         // TODO FIXME below line not needed?
         GLES20.glLineWidth(defaultLineWidth)
         //
@@ -439,15 +435,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             drawPolygons(locCircleBuffers, 16)
         }
         GLES20.glLineWidth(PolygonType.TOR.size)
-//        listOf(PolygonType.TST, PolygonType.FFW, PolygonType.TOR).forEach {
-//            drawPolygons(polygonBuffers[it]!!, 8)
-//        }
         genericWarningBuffers.values.forEach {
             if (it.warningType!!.isEnabled) {
                 drawPolygons(it, 8)
             }
         }
-
         GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
         listOf(PolygonType.MPD, PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
             drawPolygons(polygonBuffers[it]!!, 8)
@@ -531,42 +523,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     } else {
         currentLength
     }
-
-//    fun constructStateLines() {
-//        constructGenericGeographic(geographicBuffers[GeographyType.STATE_LINES]!!)
-//    }
-
-//    fun constructHWLines() {
-//        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)
-//    }
-//
-//    fun deconstructHWLines() {
-//        deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS]!!)
-//    }
-
-//    fun constructHWEXTLines() {
-//        constructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
-//    }
-//
-//    fun deconstructHWEXTLines() {
-//        deconstructGenericGeographic(geographicBuffers[GeographyType.HIGHWAYS_EXTENDED]!!)
-//    }
-
-//    fun constructLakes() {
-//        constructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
-//    }
-
-//    fun deconstructLakes() {
-//        deconstructGenericGeographic(geographicBuffers[GeographyType.LAKES]!!)
-//    }
-
-//    fun constructCounty() {
-//        constructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
-//    }
-//
-//    fun deconstructCounty() {
-//        deconstructGenericGeographic(geographicBuffers[GeographyType.COUNTY_LINES]!!)
-//    }
 
     // if the rectangular projection is realized.
     fun constructGenericGeographic(buffers: ObjectOglBuffers) {
