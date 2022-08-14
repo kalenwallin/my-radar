@@ -42,7 +42,6 @@ class CardText(context: Context) {
     private var padding = UIPreferences.padding
 
     init {
-        //textViewSetup(this)
         tv.setPadding(padding)
         tv.gravity = Gravity.START
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
@@ -255,14 +254,4 @@ class CardText(context: Context) {
         setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         setTextColor(UIPreferences.textHighlightColor)
     }
-
-//    companion object {
-//
-//        fun textViewSetup(cardText: CardText) {
-//            cardText.tv.setPadding(cardText.padding)
-//            cardText.tv.gravity = Gravity.START
-//            cardText.tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
-//            cardText.tv.setTextColor(UIPreferences.backgroundColor)
-//        }
-//    }
 }
