@@ -42,7 +42,15 @@ object NexradLayerDownload {
         //
         // Warnings
         //
-        FutureVoid(context, { UtilityDownloadWarnings.get(context) }) {
+        // TODO FIXME break this apart
+        FutureVoid(context, {
+//            UtilityDownloadWarnings.get(context)
+            RadarPreferences.radarWarningPolygons.forEach {
+                if (it.isEnabled) {
+                    it.download()
+                }
+            }
+        }) {
             if (!wxglRender.product.startsWith("2")) {
                 UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, false)
             }

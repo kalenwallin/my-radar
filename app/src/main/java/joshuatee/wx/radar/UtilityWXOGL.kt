@@ -132,7 +132,8 @@ object UtilityWXOGL {
     }
 
     fun showTextProducts(latLon: LatLon): String {
-        var html = ObjectPolygonWarning.severeDashboardTor.value + ObjectPolygonWarning.severeDashboardTst.value + ObjectPolygonWarning.severeDashboardFfw.value
+//        var html = ObjectPolygonWarning.severeDashboardTor.value + ObjectPolygonWarning.severeDashboardTst.value + ObjectPolygonWarning.severeDashboardFfw.value
+        var html = ""
         RadarPreferences.radarWarningPolygons.forEach {
             if (it.isEnabled) {
                 html += it.storage.value

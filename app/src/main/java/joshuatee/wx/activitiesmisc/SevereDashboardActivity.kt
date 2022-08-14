@@ -26,7 +26,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
-import joshuatee.wx.radar.*
 import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.ui.*
 import joshuatee.wx.R
@@ -105,10 +104,11 @@ class SevereDashboardActivity : BaseActivity() {
         }
     }
 
+    // TODO FIXME make arg of PolygonWarningType
     private fun downloadWarnings() {
-        UtilityDownloadWarnings.getForSevereDashboard(this)
+//        UtilityDownloadWarnings.getForSevereDashboard(this)
         warningsByType.forEach { (_, severeWarning) ->
-            severeWarning.generateString()
+            severeWarning.download()
         }
     }
 

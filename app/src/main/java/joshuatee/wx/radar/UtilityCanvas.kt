@@ -44,7 +44,15 @@ internal object UtilityCanvas {
         paint.style = Style.STROKE
         val path = Path()
         val paintList = listOf(RadarPreferences.colorFfw, RadarPreferences.colorTstorm, RadarPreferences.colorTor)
-        val dataList = listOf(ObjectPolygonWarning.severeDashboardFfw.value, ObjectPolygonWarning.severeDashboardTst.value, ObjectPolygonWarning.severeDashboardTor.value)
+        val dataList = listOf(
+//                ObjectPolygonWarning.severeDashboardFfw.value,
+//                ObjectPolygonWarning.severeDashboardTst.value,
+//                ObjectPolygonWarning.severeDashboardTor.value
+
+                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.FlashFloodWarning]!!.getData(),
+                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.getData(),
+                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.ThunderstormWarning]!!.getData(),
+        )
         if (projectionType.needsCanvasShift) {
             canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         }

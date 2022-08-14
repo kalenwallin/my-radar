@@ -32,6 +32,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.telecine.SettingsTelecineActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
@@ -54,9 +55,11 @@ class SettingsRadarActivity : BaseActivity() {
                 ObjectSwitch(this, "Warnings (TST/TOR/FFW)", "COD_WARNINGS_DEFAULT", R.string.cod_warnings_default_label).get()
         )
         RadarPreferences.radarWarningPolygons.forEach {
-            box.addWidget(
-                    ObjectSwitch(this, it.name, it.prefTokenEnabled, R.string.cod_warnings_default_label).get()
-            )
+            if (it.type != PolygonWarningType.FlashFloodWarning &&  it.type != PolygonWarningType.ThunderstormWarning && it.type != PolygonWarningType.TornadoWarning) {
+                box.addWidget(
+                        ObjectSwitch(this, it.name, it.prefTokenEnabled, R.string.cod_warnings_default_label).get()
+                )
+            }
         }
         val configs1 = listOf(
             ObjectSwitch(this, "SPC MCD/Watches", "RADAR_SHOW_WATCH", R.string.radar_show_watch_default_label),

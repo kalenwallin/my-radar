@@ -30,7 +30,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityDownloadNws
 import joshuatee.wx.util.UtilityLog
 
-internal object UtilityDownloadWarnings {
+internal object UtilityDownloadWarningsOLD {
 
     const val type = "WARNINGS"
     val timer = DownloadTimer(type)
@@ -73,19 +73,19 @@ internal object UtilityDownloadWarnings {
 
     private fun getPolygonVtec(context: Context) {
         // FIXME improve structure
-        val tstData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(tStormUrl)
-        if (tstData != "") {
-            ObjectPolygonWarning.severeDashboardTst.valueSet(context, tstData)
-        }
-        val ffwData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(ffwUrl)
-//        UtilityLog.d("wxWARN", ffwData)
-        if (ffwData != "") {
-            ObjectPolygonWarning.severeDashboardFfw.valueSet(context, ffwData)
-        }
-        val torData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(tornadoUrl)
-        if (torData != "") {
-            ObjectPolygonWarning.severeDashboardTor.valueSet(context, torData)
-        }
+//        val tstData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(tStormUrl)
+//        if (tstData != "") {
+//            ObjectPolygonWarning.severeDashboardTst.valueSet(context, tstData)
+//        }
+//        val ffwData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(ffwUrl)
+////        UtilityLog.d("wxWARN", ffwData)
+//        if (ffwData != "") {
+//            ObjectPolygonWarning.severeDashboardFfw.valueSet(context, ffwData)
+//        }
+//        val torData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(tornadoUrl)
+//        if (torData != "") {
+//            ObjectPolygonWarning.severeDashboardTor.valueSet(context, torData)
+//        }
     }
 
     fun getVtecByType(type: PolygonWarningType) = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(baseUrl + type.urlToken)

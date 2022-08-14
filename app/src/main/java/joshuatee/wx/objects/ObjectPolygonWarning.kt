@@ -22,8 +22,10 @@
 package joshuatee.wx.objects
 
 import android.content.Context
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownloadNws
+import joshuatee.wx.util.UtilityLog
 
 class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
@@ -36,15 +38,16 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
         storage.update(context)
         color = Utility.readPrefInt(context, prefTokenColor, type.initialColor)
         isEnabled = Utility.readPref(context, prefTokenEnabled, "false").startsWith("t")
-//        if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
-//            isEnabled = RadarPreferences.radarWarnings
-//        }
+        if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
+            isEnabled = RadarPreferences.radarWarnings
+        }
         timer = DownloadTimer("WARNINGS_" + getTypeName())
     }
 
-    // Not currently used
     fun download() {
+        UtilityLog.d("wxWARN1_DEBUG", type.toString() + " " + getTypeName())
         if (timer.isRefreshNeeded(context)) {
+            UtilityLog.d("wxWARN2_DEBUG", type.toString() + " " + getTypeName())
             val html = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(getUrl())
             if (html != "") {
                 storage.valueSet(context, html)
@@ -52,9 +55,9 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
         }
     }
 
-//    fun getData(): String {
-//        return storage.value
-//    }
+    fun getData(): String {
+        return storage.value
+    }
 
     fun getUrlToken() = longName[type] ?: ""
 
@@ -72,20 +75,20 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     companion object {
 
-        val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
-        val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
-        val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
+//        val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
+//        val severeDashboardTst = DataStorage("SEVERE_DASHBOARD_TST")
+//        val severeDashboardFfw = DataStorage("SEVERE_DASHBOARD_FFW")
 
-        private var polygonDataByType = mutableMapOf<PolygonWarningType, ObjectPolygonWarning>()
+        var polygonDataByType = mutableMapOf<PolygonWarningType, ObjectPolygonWarning>()
 
         private val polygonList = listOf(
             PolygonWarningType.SpecialMarineWarning,
             PolygonWarningType.SnowSquallWarning,
             PolygonWarningType.DustStormWarning,
             PolygonWarningType.SpecialWeatherStatement,
-//            PolygonWarningType.TornadoWarning,
-//            PolygonWarningType.ThunderstormWarning,
-//            PolygonWarningType.FlashFloodWarning,
+            PolygonWarningType.TornadoWarning,
+            PolygonWarningType.ThunderstormWarning,
+            PolygonWarningType.FlashFloodWarning,
         )
 
         val longName = mapOf(
@@ -93,9 +96,9 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
             PolygonWarningType.SnowSquallWarning to "Snow%20Squall%20Warning",
             PolygonWarningType.DustStormWarning to "Dust%20Storm%20Warning",
             PolygonWarningType.SpecialWeatherStatement to "Special%20Weather%20Statement",
-//            PolygonWarningType.TornadoWarning to "Tornado%20Warning",
-//            PolygonWarningType.ThunderstormWarning to "Severe%20Thunderstorm%20Warning",
-//            PolygonWarningType.FlashFloodWarning to "Flash%20Flood%20Warning",
+            PolygonWarningType.TornadoWarning to "Tornado%20Warning",
+            PolygonWarningType.ThunderstormWarning to "Severe%20Thunderstorm%20Warning",
+            PolygonWarningType.FlashFloodWarning to "Flash%20Flood%20Warning",
         )
 
         const val baseUrl = "https://api.weather.gov/alerts/active?event="
@@ -112,20 +115,21 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
         fun load(context: Context) {
             println("ObjectPolygonWarning load")
-            severeDashboardTor.update(context)
-            severeDashboardTst.update(context)
-            severeDashboardFfw.update(context)
+//            severeDashboardTor.update(context)
+//            severeDashboardTst.update(context)
+//            severeDashboardFfw.update(context)
 
             polygonList.forEach {
                 polygonDataByType[it] = ObjectPolygonWarning(context, it)
             }
         }
-
+        // ObjectPolygonWarning.polygonDataByType[convertedType]!!.getData()
         fun isCountNonZero(): Boolean {
-            val tstCount = ObjectWarning.getStormCount(severeDashboardTst.value)
-            val torCount = ObjectWarning.getStormCount(severeDashboardTor.value)
-            val ffwCount = ObjectWarning.getStormCount(severeDashboardFfw.value)
-            var count = tstCount + torCount + ffwCount
+//            val tstCount = ObjectWarning.getStormCount(severeDashboardTst.value)
+//            val torCount = ObjectWarning.getStormCount(severeDashboardTor.value)
+//            val ffwCount = ObjectWarning.getStormCount(severeDashboardFfw.value)
+//            var count = tstCount + torCount + ffwCount
+            var count = 0
             polygonList.forEach {
                 if (polygonDataByType[it]!!.isEnabled) {
                     count += ObjectWarning.getStormCountGeneric(polygonDataByType[it]!!.storage.value)

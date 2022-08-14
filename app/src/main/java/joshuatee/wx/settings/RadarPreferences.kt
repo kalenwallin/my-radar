@@ -29,7 +29,6 @@ import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.*
-import joshuatee.wx.radar.UtilityDownloadWarnings
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.radar.UtilitySwoDayOne
 import joshuatee.wx.ui.UtilityUI
@@ -249,8 +248,8 @@ object RadarPreferences {
         ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]?.timer?.resetTimer()
         ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]?.timer?.resetTimer()
         ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]?.timer?.resetTimer()
-        UtilityDownloadWarnings.timer.resetTimer()
-        UtilityDownloadWarnings.timerSevereDashboard.resetTimer()
+//        UtilityDownloadWarnings.timer.resetTimer()
+//        UtilityDownloadWarnings.timerSevereDashboard.resetTimer()
 //        UtilityDownloadWatch.timer.resetTimer()
         UtilityMetar.timer.resetTimer()
         UtilitySpotter.timer.resetTimer()

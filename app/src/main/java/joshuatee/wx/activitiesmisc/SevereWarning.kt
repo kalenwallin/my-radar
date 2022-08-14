@@ -21,8 +21,11 @@
 
 package joshuatee.wx.activitiesmisc
 
+import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarningType
+
 
 class SevereWarning(private val type: PolygonType) {
 
@@ -39,8 +42,26 @@ class SevereWarning(private val type: PolygonType) {
         else -> ""
     }
 
-    fun generateString() {
-        val html = ObjectWarning.getBulkData(type)
+    fun download() {
+        val convertedType = when (type) {
+            PolygonType.TOR -> PolygonWarningType.TornadoWarning
+            PolygonType.TST -> PolygonWarningType.ThunderstormWarning
+            PolygonType.FFW -> PolygonWarningType.FlashFloodWarning
+            else -> PolygonWarningType.ThunderstormWarning
+        }
+        ObjectPolygonWarning.polygonDataByType[convertedType]!!.download()
+        generateString()
+    }
+
+    private fun generateString() {
+//        val html = ObjectWarning.getBulkData(type)
+        val convertedType = when (type) {
+            PolygonType.TOR -> PolygonWarningType.TornadoWarning
+            PolygonType.TST -> PolygonWarningType.ThunderstormWarning
+            PolygonType.FFW -> PolygonWarningType.FlashFloodWarning
+            else -> PolygonWarningType.ThunderstormWarning
+        }
+        val html = ObjectPolygonWarning.polygonDataByType[convertedType]!!.getData()
         warningList = ObjectWarning.parseJson(html)
     }
 

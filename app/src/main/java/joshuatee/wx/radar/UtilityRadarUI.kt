@@ -280,11 +280,12 @@ internal object UtilityRadarUI {
             oldRadarSites[index] = wxglRenders[index].rid
         }
         Thread {
-            if (PolygonType.TST.pref && !archiveMode) {
-                wxglRender.constructWarningLines()
-            } else {
-                wxglRender.deconstructWarningLines()
-            }
+//            if (PolygonType.TST.pref && !archiveMode) {
+//                wxglRender.constructWarningLines()
+//            } else {
+//                wxglRender.deconstructWarningLines()
+//            }
+            wxglRender.constructGenericWarningLines()
             if (PolygonType.MCD.pref && !archiveMode) {
                 wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
                 wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
@@ -301,7 +302,6 @@ internal object UtilityRadarUI {
             } else {
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             }
-            wxglRender.constructGenericWarningLines()
             try {
                 wxglSurfaceView.requestRender()
             } catch (e: Exception) {
@@ -324,11 +324,11 @@ internal object UtilityRadarUI {
 
     fun plotWarningPolygons(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
-            if (PolygonType.TST.pref && !archiveMode) {
-                wxglRender.constructWarningLines()
-            } else {
-                wxglRender.deconstructWarningLines()
-            }
+//            if (PolygonType.TST.pref && !archiveMode) {
+//                wxglRender.constructWarningLines()
+//            } else {
+//                wxglRender.deconstructWarningLines()
+//            }
             wxglRender.constructGenericWarningLines()
             wxglSurfaceView.requestRender()
         }.start()

@@ -93,9 +93,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     private val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
     val polygonBuffers = mapOf(
-            PolygonType.FFW to ObjectOglBuffers(PolygonType.FFW),
-            PolygonType.TST to ObjectOglBuffers(PolygonType.TST),
-            PolygonType.TOR to ObjectOglBuffers(PolygonType.TOR),
+//            PolygonType.FFW to ObjectOglBuffers(PolygonType.FFW),
+//            PolygonType.TST to ObjectOglBuffers(PolygonType.TST),
+//            PolygonType.TOR to ObjectOglBuffers(PolygonType.TOR),
             PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
             PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
             PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
@@ -441,9 +441,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             drawPolygons(locCircleBuffers, 16)
         }
         GLES20.glLineWidth(PolygonType.TOR.size)
-        listOf(PolygonType.TST, PolygonType.FFW, PolygonType.TOR).forEach {
-            drawPolygons(polygonBuffers[it]!!, 8)
-        }
+//        listOf(PolygonType.TST, PolygonType.FFW, PolygonType.TOR).forEach {
+//            drawPolygons(polygonBuffers[it]!!, 8)
+//        }
         genericWarningBuffers.forEach {
             if (it.warningType!!.isEnabled) {
                 drawPolygons(it, 8)
@@ -649,17 +649,17 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         deconstructGenericLines(stiBuffers)
     }
 
-    @Synchronized fun constructWarningLines() {
-        constructGenericLines(polygonBuffers[PolygonType.TST]!!)
-        constructGenericLines(polygonBuffers[PolygonType.TOR]!!)
-        constructGenericLines(polygonBuffers[PolygonType.FFW]!!)
-    }
+//    @Synchronized fun constructWarningLines() {
+//        constructGenericLines(polygonBuffers[PolygonType.TST]!!)
+//        constructGenericLines(polygonBuffers[PolygonType.TOR]!!)
+//        constructGenericLines(polygonBuffers[PolygonType.FFW]!!)
+//    }
 
-    fun deconstructWarningLines() {
-        deconstructGenericLines(polygonBuffers[PolygonType.TST]!!)
-        deconstructGenericLines(polygonBuffers[PolygonType.TOR]!!)
-        deconstructGenericLines(polygonBuffers[PolygonType.FFW]!!)
-    }
+//    fun deconstructWarningLines() {
+//        deconstructGenericLines(polygonBuffers[PolygonType.TST]!!)
+//        deconstructGenericLines(polygonBuffers[PolygonType.TOR]!!)
+//        deconstructGenericLines(polygonBuffers[PolygonType.FFW]!!)
+//    }
 
     fun constructGenericWarningLines() {
         genericWarningBuffers.forEach {
@@ -778,7 +778,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         var list = listOf<Double>()
         when (buffers.type) {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type)
-            PolygonType.TST, PolygonType.TOR, PolygonType.FFW -> list = WXGLPolygonWarnings.add(projectionNumbers, buffers.type)
+//            PolygonType.TST, PolygonType.TOR, PolygonType.FFW -> list = WXGLPolygonWarnings.add(projectionNumbers, buffers.type)
             PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers)
             else -> if (buffers.warningType != null) {
                 list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!)

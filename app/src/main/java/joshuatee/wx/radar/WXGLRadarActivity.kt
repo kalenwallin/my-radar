@@ -447,14 +447,26 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             setSubTitle()
             animRan = false
             firstRun = false
-            withContext(Dispatchers.IO) { UtilityDownloadWarnings.get(this@WXGLRadarActivity) }
+            withContext(Dispatchers.IO) {
+//                UtilityDownloadWarnings.get(this@WXGLRadarActivity)
+                RadarPreferences.radarWarningPolygons.forEach {
+                    if (it.isEnabled) {
+                        it.download()
+                    }
+                }
+            }
             if (!wxglRender.product.startsWith("2")) {
                 UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
             }
             // FIXME move to method
-            val tstCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
-            val torCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
-            val ffwCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
+//            val tstCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
+//            val torCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
+//            val ffwCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
+
+            val tstCount = WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning)
+            val torCount = WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning)
+            val ffwCount = WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning)
+
             if (RadarPreferences.radarWarnings) {
                 title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
             }
