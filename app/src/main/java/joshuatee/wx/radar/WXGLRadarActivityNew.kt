@@ -546,7 +546,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun progressUpdate(vararg values: String) {
         if ((values[1].toIntOrNull() ?: 0) > 1) {
-            val list = WXGLNexrad.getRadarInfo(this,"").split(" ")
+            val list = WXGLNexrad.getRadarInfo(this, "").split(" ")
             if (list.size > 3)
                 toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
             else
