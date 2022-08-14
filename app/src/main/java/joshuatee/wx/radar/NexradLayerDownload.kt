@@ -58,14 +58,14 @@ object NexradLayerDownload {
         //
         if (PolygonType.MCD.pref && !archiveMode) {
             FutureVoid(context, {
-                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(context)
+                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(context)
             }) {
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
             FutureVoid(context, {
-                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(context)
+                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.download(context)
             }) {
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
@@ -76,7 +76,7 @@ object NexradLayerDownload {
         // MPD download/update
         //
         if (PolygonType.MPD.pref && !archiveMode) {
-            FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(context) }, {
+            FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(context) }, {
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
                 }

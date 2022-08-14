@@ -503,8 +503,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
             if (PolygonType.MCD.pref && !archiveMode) {
                 withContext(Dispatchers.IO) {
-                    ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(this@WXGLRadarActivity)
-                    ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(this@WXGLRadarActivity)
+                    ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.download(this@WXGLRadarActivity)
+                    ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(this@WXGLRadarActivity)
                 }
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
@@ -512,7 +512,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             if (PolygonType.MPD.pref && !archiveMode) {
-                withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(this@WXGLRadarActivity) }
+                withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(this@WXGLRadarActivity) }
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
                 }

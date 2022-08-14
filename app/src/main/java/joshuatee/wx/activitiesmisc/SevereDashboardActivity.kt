@@ -101,7 +101,7 @@ class SevereDashboardActivity : BaseActivity() {
         types.add("")
         types.add("")
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
-            ObjectPolygonWatch.polygonDataByType[it]!!.get(this)
+            ObjectPolygonWatch.polygonDataByType[it]!!.download(this)
             watchesByType[it]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[it]!!.storage.value)
         }
     }
