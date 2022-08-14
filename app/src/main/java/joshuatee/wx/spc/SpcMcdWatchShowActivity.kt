@@ -76,7 +76,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
             "MCD" -> objectWatchProduct = ObjectWatchProduct(PolygonType.MCD, number)
             "WATCH" -> objectWatchProduct = ObjectWatchProduct(PolygonType.WATCH, number)
             "MPD" -> objectWatchProduct = ObjectWatchProduct(PolygonType.MPD, number)
-            else -> {}
+            else -> objectWatchProduct = ObjectWatchProduct(PolygonType.MPD, number)
         }
         getContent()
     }
