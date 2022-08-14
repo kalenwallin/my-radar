@@ -390,7 +390,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         })
         updateLegendAfterDownload()
         oldProd = wxglRender.product
-        setSubTitle()
         animRan = false
         firstRun = false
         NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects, ::setTitleWithWarningCounts)
