@@ -661,7 +661,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //        deconstructGenericLines(polygonBuffers[PolygonType.FFW]!!)
 //    }
 
-    fun constructGenericWarningLines() {
+    @Synchronized fun constructGenericWarningLines() {
         genericWarningBuffers.forEach {
             if (it.warningType!!.isEnabled) {
                 constructGenericLines(it)
