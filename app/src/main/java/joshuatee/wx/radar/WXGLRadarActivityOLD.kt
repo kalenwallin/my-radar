@@ -21,6 +21,7 @@
 
 package joshuatee.wx.radar
 
+import android.annotation.SuppressLint
 import java.io.File
 import android.content.Context
 import android.content.Intent
@@ -50,7 +51,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
 
-class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
+class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
 
     //
     // This activity is a general purpose viewer of nexrad and mosaic content
@@ -88,7 +89,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
     private var archiveMode = false
     private var ridChanged = true
     private var restartedZoom = false
-    private lateinit var touchImage: TouchImageView2
+    private lateinit var img: TouchImageView2
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
@@ -127,6 +128,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
     private var paneList = listOf<Int>()
     private var wxglTextObjects = mutableListOf<WXGLTextObject>()
     private var dialogRadarLongPress: ObjectDialogue? = null
+    private var isGetContentInProgress = false
     private val animateButtonPlayString = "Animate Frames"
     private val animateButtonStopString = "Stop animation"
     private val pauseButtonString = "Pause animation"
@@ -143,6 +145,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         return super.onPrepareOptionsMenu(menu)
     }
 
+    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         if (Utility.isThemeAllWhite()) {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl_white, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
@@ -151,29 +154,11 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         }
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
-        val arguments = intent.getStringArrayExtra(RID)!!
-        if (arguments.size > 6) {
-            urlStr = arguments[4]
-            locXCurrent = arguments[5]
-            locYCurrent = arguments[6]
-            archiveMode = true
-        } else if (arguments.size > 4) {
-            spotterId = arguments[4]
-            spotterShowSelected = true
-        }
-        if (arguments.size > 3) {
-            fixedSite = true
-        }
-        if (arguments.size < 7) {
-            archiveMode = false
-        }
         UtilityUI.immersiveMode(this)
         if (UIPreferences.radarStatusBarTransparent) {
 //            This constant was deprecated in API level 30.
 //            Use Window#setStatusBarColor(int) with a half-translucent color instead.
 //            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-//            window.statusBarColor = Color.TRANSPARENT
-
             if (Build.VERSION.SDK_INT >= 30) {
                 window.statusBarColor = Color.TRANSPARENT
                 WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -182,10 +167,30 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         spotterShowSelected = false
+        isGetContentInProgress = false
         locXCurrent = joshuatee.wx.settings.Location.x
         locYCurrent = joshuatee.wx.settings.Location.y
+        val arguments = intent.getStringArrayExtra(RID)
         paneList = (0 until numberOfPanes).toList()
         UtilityFileManagement.deleteCacheFiles(this)
+        // for L2 archive called from storm reports
+        if (arguments != null) {
+            if (arguments.size > 6) {
+                urlStr = arguments[4]
+                locXCurrent = arguments[5]
+                locYCurrent = arguments[6]
+                archiveMode = true
+            } else if (arguments.size > 4) {
+                spotterId = arguments[4]
+                spotterShowSelected = true
+            }
+            if (arguments.size > 3) {
+                fixedSite = true
+            }
+            if (arguments.size < 7) {
+                archiveMode = false
+            }
+        }
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
@@ -195,13 +200,33 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         val latLonArrD = UtilityLocation.getGps(this)
         latD = latLonArrD[0]
         lonD = latLonArrD[1]
-        setupMenu()
+        val menu = toolbarBottom.menu
+        starButton = menu.findItem(R.id.action_fav)
+        animateButton = menu.findItem(R.id.action_a)
+        tiltMenu = menu.findItem(R.id.action_tilt)
+        tiltMenuOption4 = menu.findItem(R.id.action_tilt4)
+        l3Menu = menu.findItem(R.id.action_l3)
+        l2Menu = menu.findItem(R.id.action_l2)
+        tdwrMenu = menu.findItem(R.id.action_tdwr)
+        if (!UIPreferences.radarImmersiveMode) {
+            menu.findItem(R.id.action_blank).isVisible = false
+            menu.findItem(R.id.action_level3_blank).isVisible = false
+            menu.findItem(R.id.action_level2_blank).isVisible = false
+            menu.findItem(R.id.action_animate_blank).isVisible = false
+            menu.findItem(R.id.action_tilt_blank).isVisible = false
+            menu.findItem(R.id.action_tools_blank).isVisible = false
+        }
+        menu.findItem(R.id.action_jellybean_drawtools).isVisible = false
+
+        // disable new Level3 super-res until NWS is past deployment phase
+        menu.findItem(R.id.action_n0b).isVisible = false
+        menu.findItem(R.id.action_n0g).isVisible = false
 
         delay = UtilityImg.animInterval(this)
-        touchImage = findViewById(R.id.iv)
-        touchImage.maxZoom = 6.0f
+        img = findViewById(R.id.iv)
+        img.maxZoom = 6.0f
         wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
-        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(touchImage, wxglSurfaceView))
+        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(img, wxglSurfaceView))
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         rl = findViewById(R.id.rl)
         rl.addView(wxglSurfaceView)
@@ -222,12 +247,16 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         )
         wxglRender.product = "N0Q"
         oglInView = true
-        wxglRender.rid = arguments[0]
+        if (arguments == null) {
+            wxglRender.rid = joshuatee.wx.settings.Location.rid
+        } else {
+            wxglRender.rid = arguments[0]
+        }
         // hack, in rare cases a user will save a location that doesn't pick up RID
         if (wxglRender.rid == "") {
             wxglRender.rid = "TLX"
         }
-        if (arguments.size > 2) {
+        if (arguments != null && arguments.size > 2) {
             wxglRender.product = arguments[2]
             if (wxglRender.product == "N0R") {
                 wxglRender.product = "N0Q"
@@ -255,29 +284,6 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         title = wxglRender.product
         checkForAutoRefresh()
         getContent()
-    }
-
-    fun setupMenu() {
-        val menu = toolbarBottom.menu
-        starButton = menu.findItem(R.id.action_fav)
-        animateButton = menu.findItem(R.id.action_a)
-        tiltMenu = menu.findItem(R.id.action_tilt)
-        tiltMenuOption4 = menu.findItem(R.id.action_tilt4)
-        l3Menu = menu.findItem(R.id.action_l3)
-        l2Menu = menu.findItem(R.id.action_l2)
-        tdwrMenu = menu.findItem(R.id.action_tdwr)
-        if (!UIPreferences.radarImmersiveMode) {
-            menu.findItem(R.id.action_blank).isVisible = false
-            menu.findItem(R.id.action_level3_blank).isVisible = false
-            menu.findItem(R.id.action_level2_blank).isVisible = false
-            menu.findItem(R.id.action_animate_blank).isVisible = false
-            menu.findItem(R.id.action_tilt_blank).isVisible = false
-            menu.findItem(R.id.action_tools_blank).isVisible = false
-        }
-        menu.findItem(R.id.action_jellybean_drawtools).isVisible = false
-        // disable new Level3 super-res until NWS is past deployment phase
-        menu.findItem(R.id.action_n0b).isVisible = false
-        menu.findItem(R.id.action_n0g).isVisible = false
     }
 
     private fun adjustTiltMenu() {
@@ -345,150 +351,203 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    @Synchronized private fun getContent() {
-        getContentPrep()
-        initGeom()
-        FutureVoid(this, {
-            UtilityRadarUI.plotRadar(
-                    wxglRender,
-                    urlStr,
-                    this,
-                    ::getGPSFromDouble,
-                    ::getLatLon,
-                    true,
-                    archiveMode
-            )
-        }, {
-                if (!oglInView) {
-                    touchImage.visibility = View.GONE
-                    wxglSurfaceView.visibility = View.VISIBLE
-                    oglInView = true
-                }
-                if (ridChanged && !restartedZoom) {
-                    ridChanged = false
-                }
-                if (restartedZoom) {
-                    restartedZoom = false
-                    ridChanged = false
-                }
-                if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
-                    UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
-                }
-                if (PolygonType.SPOTTER_LABELS.pref && !archiveMode) {
-                    UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
-                }
-                wxglSurfaceView.requestRender()
-                UtilityRadarUI.updateLastRadarTime(this)
-                setSubTitle()
-        })
-        updateLegendAfterDownload()
-        oldProd = wxglRender.product
-        setSubTitle()
-        animRan = false
-        firstRun = false
-        NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects, ::setTitleWithWarningCounts)
-    }
-
-    private fun getContentPrep() {
-        radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, wxglRender.rid, prefToken)
+    private fun getContent() = GlobalScope.launch(uiDispatcher) {
+        radarSitesForFavorites = UtilityFavorites.setupMenu(this@WXGLRadarActivityOLD, UIPreferences.ridFav, wxglRender.rid, prefToken)
         invalidateOptionsMenu()
-        val ridIsTdwr = WXGLNexrad.isRidTdwr(wxglRender.rid)
-        if (ridIsTdwr) {
-            l3Menu.isVisible = false
-            l2Menu.isVisible = false
-            tdwrMenu.isVisible = true
-        } else {
-            l3Menu.isVisible = true
-            l2Menu.isVisible = true
-            tdwrMenu.isVisible = false
-        }
-        if ((wxglRender.product.matches(Regex("N[0-3]Q")) || wxglRender.product == "L2REF") && ridIsTdwr) {
-            if (tilt == "3") {
-                tilt = "2"
+        if (!isGetContentInProgress) {
+            isGetContentInProgress = true
+            val ridIsTdwr = WXGLNexrad.isRidTdwr(wxglRender.rid)
+            if (ridIsTdwr) {
+                l3Menu.isVisible = false
+                l2Menu.isVisible = false
+                tdwrMenu.isVisible = true
+            } else {
+                l3Menu.isVisible = true
+                l2Menu.isVisible = true
+                tdwrMenu.isVisible = false
             }
-            wxglRender.product = "TZL"
-        }
-        if ((wxglRender.product == "TZL" || wxglRender.product.startsWith("TZ")) && !ridIsTdwr) {
-            wxglRender.product = "N" + tilt + "Q"
-        }
-        if ((wxglRender.product.matches(Regex("N[0-3]U")) || wxglRender.product == "L2VEL") && ridIsTdwr) {
-            if (tilt == "3") {
-                tilt = "2"
+            if ((wxglRender.product.matches(Regex("N[0-3]Q")) || wxglRender.product == "L2REF") && ridIsTdwr) {
+                if (tilt == "3") {
+                    tilt = "2"
+                }
+                wxglRender.product = "TZL"
             }
-            wxglRender.product = "TV$tilt"
-        }
-        if (wxglRender.product.startsWith("TV") && !ridIsTdwr) {
-            wxglRender.product = "N" + tilt + "U"
-        }
-        title = wxglRender.product
-        adjustTiltMenu()
-        setStarButton()
-        toolbar.subtitle = ""
-    }
+            if ((wxglRender.product == "TZL" || wxglRender.product.startsWith("TZ")) && !ridIsTdwr) {
+                wxglRender.product = "N" + tilt + "Q"
+            }
+            if ((wxglRender.product.matches(Regex("N[0-3]U")) || wxglRender.product == "L2VEL") && ridIsTdwr) {
+                if (tilt == "3") {
+                    tilt = "2"
+                }
+                wxglRender.product = "TV$tilt"
+            }
+            if (wxglRender.product.startsWith("TV") && !ridIsTdwr) {
+                wxglRender.product = "N" + tilt + "U"
+            }
+            title = wxglRender.product
+            adjustTiltMenu()
+            setStarButton()
+            toolbar.subtitle = ""
+            if (!wxglRender.product.startsWith("2")) {
+                UtilityRadarUI.initWxOglGeom(
+                        wxglSurfaceView,
+                        wxglRender,
+                        0,
+                        oldRadarSites, // was oldRidArr
+                        wxglRenders,
+                        wxglTextObjects,
+                        paneList,
+                        objectImageMap,
+                        wxglSurfaceViews,
+                        ::getGPSFromDouble,
+                        ::getLatLon,
+                        archiveMode
+                )
+            }
+            withContext(Dispatchers.IO) {
+                UtilityRadarUI.plotRadar(
+                        wxglRender,
+                        urlStr,
+                        this@WXGLRadarActivityOLD,
+                        ::getGPSFromDouble,
+                        ::getLatLon,
+                        true,
+                        archiveMode
+                )
+            }
+            if (!oglInView) {
+                img.visibility = View.GONE
+                wxglSurfaceView.visibility = View.VISIBLE
+                oglInView = true
+            }
+            if (ridChanged && !restartedZoom) {
+                ridChanged = false
+            }
+            if (restartedZoom) {
+                restartedZoom = false
+                ridChanged = false
+            }
+            if (PolygonType.SPOTTER_LABELS.pref && !archiveMode) {
+                UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
+            }
+            if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
+                UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
+            }
+            wxglSurfaceView.requestRender()
+            if (legendShown && wxglRender.product != oldProd && wxglRender.product != "DSA" && wxglRender.product != "DAA") {
+                updateLegend()
+            }
+            if (legendShown && (wxglRender.product == "DSA" || wxglRender.product == "DAA" || wxglRender.product == "N0U")) {
+                dspLegendMax = (255.0f / wxglRender.wxglNexradLevel3.halfword3132) * 0.01f
+                velMax = wxglRender.wxglNexradLevel3.halfword48
+                velMin = wxglRender.wxglNexradLevel3.halfword47
+                updateLegend()
+            }
+            oldProd = wxglRender.product
+            setSubTitle()
+            animRan = false
+            firstRun = false
 
-    private fun initGeom() {
-        if (!wxglRender.product.startsWith("2")) {
-            UtilityRadarUI.initWxOglGeom(
-                    wxglSurfaceView,
-                    wxglRender,
-                    0,
-                    oldRadarSites, // was oldRidArr
-                    wxglRenders,
-                    wxglTextObjects,
-                    paneList,
-                    objectImageMap,
-                    wxglSurfaceViews,
-                    ::getGPSFromDouble,
-                    ::getLatLon,
-                    archiveMode
-            )
-        }
-    }
+            //
+            // Warnings
+            //
+            ObjectPolygonWarning.polygonDataByType.values.forEach {
+                if (it.isEnabled) {
+                    withContext(Dispatchers.IO) {
+                        it.download()
+                    }
+                    if (!wxglRender.product.startsWith("2")) {
+                        UtilityRadarUI.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
+                    }
+                }
+            }
 
-    private fun updateLegendAfterDownload() {
-        if (legendShown && wxglRender.product != oldProd && wxglRender.product != "DSA" && wxglRender.product != "DAA") {
-            updateLegend()
-        }
-        if (legendShown && (wxglRender.product == "DSA" || wxglRender.product == "DAA" || wxglRender.product == "N0U")) {
-            dspLegendMax = (255.0f / wxglRender.wxglNexradLevel3.halfword3132) * 0.01f
-            velMax = wxglRender.wxglNexradLevel3.halfword48
-            velMin = wxglRender.wxglNexradLevel3.halfword47
-            updateLegend()
-        }
-    }
 
-    private fun setTitleWithWarningCounts() {
-//        val tstCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
-//        val torCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
-//        val ffwCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
-        val tstCount = WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning)
-        val torCount = WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning)
-        val ffwCount = WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning)
-        if (RadarPreferences.radarWarnings) {
-            title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
-        }
+//            withContext(Dispatchers.IO) {
+//                RadarPreferences.radarWarningPolygons.forEach {
+//                    if (it.isEnabled) {
+//                        it.download()
+//                    }
+//                }
+//            }
+//            if (!wxglRender.product.startsWith("2")) {
+//                UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
+//            }
+
+            //
+            // Warnings
+            //
+//            ObjectPolygonWarning.polygonDataByType.values.forEach {
+//                if (it.isEnabled) {
+//                    FutureVoid(context, it::download) {
+//                        if (!wxglRender.product.startsWith("2")) {
+//                            UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender, false)
+//                        }
+//                        radarUpdateFn()
+//                    }
+//                }
+//            }
+
+
+            // FIXME move to method
+//            val tstCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
+//            val torCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
+//            val ffwCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
+
+            val tstCount = WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning)
+            val torCount = WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning)
+            val ffwCount = WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning)
+
+            if (RadarPreferences.radarWarnings) {
+                title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
+            }
+            if (PolygonType.MCD.pref && !archiveMode) {
+                withContext(Dispatchers.IO) {
+                    ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.download(this@WXGLRadarActivityOLD)
+                    ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(this@WXGLRadarActivityOLD)
+                }
+                if (!wxglRender.product.startsWith("2")) {
+                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
+                    UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
+                }
+            }
+            if (PolygonType.MPD.pref && !archiveMode) {
+                withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(this@WXGLRadarActivityOLD) }
+                if (!wxglRender.product.startsWith("2")) {
+                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
+                }
+            }
+            if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
+                withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivityOLD) }
+                if (!wxglRender.product.startsWith("2")) {
+                    UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
+                }
+                UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
+            }
+            UtilityRadarUI.updateLastRadarTime(this@WXGLRadarActivityOLD)
+            isGetContentInProgress = false
+        } // end check is get content in progress
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         if (!oglInView) {
-            touchImage.visibility = View.GONE
+            img.visibility = View.GONE
             wxglSurfaceView.visibility = View.VISIBLE
             oglInView = true
         }
         inOglAnim = true
         animRan = true
-        // TODO FIXME
         withContext(Dispatchers.IO) {
             frameCountGlobal = frameCount
-            var animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityNew, frameCount, wxglRender.rid, wxglRender.product)
+            var animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityOLD, frameCount, wxglRender.rid, wxglRender.product)
             var file: File
             var timeMilli: Long
             var priorTime: Long
             try {
                 animArray.indices.forEach {
-                    file = File(this@WXGLRadarActivityNew.filesDir, animArray[it])
-                    this@WXGLRadarActivityNew.deleteFile("nexrad_anim$it")
-                    if (!file.renameTo(File(this@WXGLRadarActivityNew.filesDir, "nexrad_anim$it")))
+                    file = File(this@WXGLRadarActivityOLD.filesDir, animArray[it])
+                    this@WXGLRadarActivityOLD.deleteFile("nexrad_anim$it")
+                    if (!file.renameTo(File(this@WXGLRadarActivityOLD.filesDir, "nexrad_anim$it")))
                         UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
                 }
             } catch (e: Exception) {
@@ -498,12 +557,12 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
             while (inOglAnim) {
                 if (animTriggerDownloads) {
                     // TODO pass wxglRender only
-                    animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityNew, frameCount, wxglRender.rid, wxglRender.product)
+                    animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityOLD, frameCount, wxglRender.rid, wxglRender.product)
                     try {
                         animArray.indices.forEach {
-                            file = File(this@WXGLRadarActivityNew.filesDir, animArray[it])
-                            this@WXGLRadarActivityNew.deleteFile("nexrad_anim$it")
-                            if (!file.renameTo(File(this@WXGLRadarActivityNew.filesDir, "nexrad_anim$it")))
+                            file = File(this@WXGLRadarActivityOLD.filesDir, animArray[it])
+                            this@WXGLRadarActivityOLD.deleteFile("nexrad_anim$it")
+                            if (!file.renameTo(File(this@WXGLRadarActivityOLD.filesDir, "nexrad_anim$it")))
                                 UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
                         }
                     } catch (e: Exception) {
@@ -546,7 +605,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun progressUpdate(vararg values: String) {
         if ((values[1].toIntOrNull() ?: 0) > 1) {
-            val list = WXGLNexrad.getRadarInfo(this, "").split(" ")
+            val list = WXGLNexrad.getRadarInfo(this,"").split(" ")
             if (list.size > 3)
                 toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
             else
@@ -615,7 +674,16 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                     showDistanceTool = "true"
                     checkOverlayPerms()
                 } else {
-                    getImageForShare()
+//                    if (animRan) {
+//                        val animDrawable = UtilityUSImgWX.animationFromFiles(this, wxglRender.rid, wxglRender.product, frameCountGlobal, "", true)
+//                        UtilityShare.animGif(
+//                                this,
+//                                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
+//                                animDrawable
+//                        )
+//                    } else {
+                        getImageForShare()
+//                    }
                 }
             }
             R.id.action_settings -> Route.settingsRadar(this)
@@ -670,14 +738,14 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getImageForShare() = GlobalScope.launch(uiDispatcher) {
         val bitmapForShare = withContext(Dispatchers.IO) { UtilityUSImgWX.layeredImgFromFile(
-                this@WXGLRadarActivityNew,
+                this@WXGLRadarActivityOLD,
                 wxglRender.rid,
                 wxglRender.product,
                 "0",
                 true
         ) }
         UtilityShare.bitmap(
-                this@WXGLRadarActivityNew,
+                this@WXGLRadarActivityOLD,
                 wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
                 bitmapForShare
         )
@@ -754,15 +822,13 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                         dialogStatusList,
                         locXCurrent,
                         locYCurrent,
-                        this@WXGLRadarActivityNew,
+                        this@WXGLRadarActivityOLD,
                         wxglSurfaceView,
                         wxglRender,
                         dialogRadarLongPress!!
                 )
             } else {
-                paneList.forEach {
-                    wxglTextObjects[it].addLabels()
-                }
+                paneList.forEach { wxglTextObjects[it].addLabels() }
             }
         }
     }
@@ -773,11 +839,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         override fun run() {
             if (mHandler != null) {
                 if (loopCount > 0) {
-                    if (inOglAnim) {
-                        animTriggerDownloads = true
-                    } else {
-                        getContent()
-                    }
+                    if (inOglAnim) animTriggerDownloads = true else getContent()
                 }
                 loopCount += 1
                 handler.postDelayed(this, mInterval.toLong())
@@ -942,6 +1004,7 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
                                     wxglRender.rid = radarSitesForFavorites[it].split(" ").getOrNull(0) ?: ""
                                 }
                                 mapSwitch(wxglRender.rid)
+                                //getContent()
                             }
                         }
                         if (firstTime) {
@@ -973,10 +1036,9 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun getContentVwp() {
-        FutureText2(this,
-                { UtilityWXOGL.getVwp(this, wxglRender.rid) })
-                { data -> Route.text(this, arrayOf(data, wxglRender.rid + " VAD Wind Profile")) }
+    private fun getContentVwp() = GlobalScope.launch(uiDispatcher) {
+        val data = withContext(Dispatchers.IO) { UtilityWXOGL.getVwp(this@WXGLRadarActivityOLD, wxglRender.rid) }
+        Route.text(this@WXGLRadarActivityOLD, arrayOf(data, wxglRender.rid + " VAD Wind Profile"))
     }
 
     private fun getReflectivity() {

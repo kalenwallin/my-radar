@@ -47,6 +47,7 @@
 * [REF] misc refactor
 * [FIX] MCD/MPD/Watch viewer won't crash if text product is not yet available
 * [FIX] SevereDashboard will now only show "Done" in title if all downloads are done
+* [ADD] Move new Nexrad Radar file into place
 
 ## 55659 2022_08_14
 * [REF] misc refactor

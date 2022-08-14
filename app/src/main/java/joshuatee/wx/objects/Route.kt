@@ -282,9 +282,9 @@ class Route() {
             }
         }
 
-        fun radarNew(context: Context, array: Array<String>) {
-            Route(context, WXGLRadarActivityNew::class.java, WXGLRadarActivityNew.RID, array)
-        }
+//        fun radarNew(context: Context, array: Array<String>) {
+//            Route(context, WXGLRadarActivityNew::class.java, WXGLRadarActivityNew.RID, array)
+//        }
 
         fun radarBySite(context: Context, radarSite: String) {
             val radarLabel = Utility.getRadarSiteName(radarSite)
