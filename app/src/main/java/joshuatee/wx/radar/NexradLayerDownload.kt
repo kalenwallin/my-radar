@@ -39,14 +39,19 @@ object NexradLayerDownload {
     ) {
         if (PolygonType.MCD.pref && !archiveMode) {
             FutureVoid(context, {
-                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(context)
                 ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(context)
-            }, {
+            }) {
                 if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
+                }
+            }
+            FutureVoid(context, {
+                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(context)
+            }) {
+                if (!wxglRender.product.startsWith("2")) {
                     UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
                 }
-            })
+            }
         }
         if (PolygonType.MPD.pref && !archiveMode) {
             FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(context) }, {

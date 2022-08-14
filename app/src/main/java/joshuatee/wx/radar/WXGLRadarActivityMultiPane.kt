@@ -1182,15 +1182,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             KeyEvent.KEYCODE_DPAD_UP -> if (event.isCtrlPressed) {
                     //wxglSurfaceViews.forEach{ it.zoomOutByKey(numberOfPanes.toFloat()) }
                 } else {
-                    wxglSurfaceViews.forEach{ it.onScrollByKeyboard(0.0f, -20.0f) }
+                    wxglSurfaceViews.forEach { it.onScrollByKeyboard(0.0f, -20.0f) }
                 }
             KeyEvent.KEYCODE_DPAD_DOWN -> if (event.isCtrlPressed) {
                     //wxglSurfaceViews.forEach{ it.zoomInByKey(numberOfPanes.toFloat()) }
                 } else {
-                    wxglSurfaceViews.forEach{ it.onScrollByKeyboard(0.0f, 20.0f) }
+                    wxglSurfaceViews.forEach { it.onScrollByKeyboard(0.0f, 20.0f) }
                 }
-            KeyEvent.KEYCODE_DPAD_LEFT -> wxglSurfaceViews.forEach{ it.onScrollByKeyboard(-20.0f, 0.0f) }
-            KeyEvent.KEYCODE_DPAD_RIGHT -> wxglSurfaceViews.forEach{ it.onScrollByKeyboard(20.0f, 0.0f) }
+            KeyEvent.KEYCODE_DPAD_LEFT -> wxglSurfaceViews.forEach { it.onScrollByKeyboard(-20.0f, 0.0f) }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> wxglSurfaceViews.forEach { it.onScrollByKeyboard(20.0f, 0.0f) }
             else -> return super.onKeyUp(keyCode, event)
         }
         return true
