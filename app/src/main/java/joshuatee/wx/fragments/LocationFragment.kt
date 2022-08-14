@@ -535,10 +535,7 @@ class LocationFragment : Fragment() {
             val argsOrig = UtilityHomeScreen.HM_CLASS_ARGS[homeScreenImageCards[ii].product]
             homeScreenImageCards[ii].connect {
                 if (argsOrig != null) {
-//                    val args = arrayOfNulls<String>(argsOrig.size)
-//                    val args = Array(argsOrig.size) {""}
                     val args = argsOrig.copyOf(argsOrig.size)
-//                    System.arraycopy(argsOrig, 0, args, 0, argsOrig.size)
                     args.indices.forEach { z ->
                         if (args[z] == "WFO_FOR_SND")
                             args[z] = UtilityLocation.getNearestSoundingSite(LatLon(Location.x, Location.y))
@@ -567,11 +564,6 @@ class LocationFragment : Fragment() {
     private fun getAllRadars() {
         wxglSurfaceViews.indices.forEach {
             getRadar(it)
-//            if (!(PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref)) {
-//                getRadar(it)
-//            } else {
-//                getRadar(it)
-//            }
         }
     }
 
