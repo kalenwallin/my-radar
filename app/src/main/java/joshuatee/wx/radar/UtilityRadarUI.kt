@@ -258,7 +258,6 @@ internal object UtilityRadarUI {
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
                 wxglRender.deconstructGenericLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
-
             }
             if (PolygonType.MPD.pref && !archiveMode) {
                 wxglRender.constructGenericLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
@@ -281,17 +280,14 @@ internal object UtilityRadarUI {
             wxglRender.deconstructLocationDot()
         }
         if (imageMap != null && imageMap.visibility != View.VISIBLE) {
-            paneList.forEach { wxglSurfaceViews[it].visibility = View.VISIBLE }
+            paneList.forEach {
+                wxglSurfaceViews[it].visibility = View.VISIBLE
+            }
         }
     }
 
-    fun plotWarningPolygons(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
+    fun plotWarningPolygons(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         Thread {
-//            if (PolygonType.TST.pref && !archiveMode) {
-//                wxglRender.constructWarningLines()
-//            } else {
-//                wxglRender.deconstructWarningLines()
-//            }
             wxglRender.constructGenericWarningLines(polygonWarningType)
             wxglSurfaceView.requestRender()
         }.start()

@@ -47,26 +47,12 @@ object NexradLayerDownload {
             if (it.isEnabled) {
                 FutureVoid(context, it::download) {
                     if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender, false)
+                        UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender)
                     }
                     radarUpdateFn()
                 }
             }
         }
-
-//        FutureVoid(context, {
-//            RadarPreferences.radarWarningPolygons.forEach {
-//                if (it.isEnabled) {
-//                    it.download()
-//                }
-//            }
-//        }) {
-//            if (!wxglRender.product.startsWith("2")) {
-//                UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, false)
-//            }
-//            radarUpdateFn()
-//        }
-
         //
         // MCD / Watch download/update
         //

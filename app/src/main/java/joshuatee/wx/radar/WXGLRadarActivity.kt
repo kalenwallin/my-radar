@@ -457,7 +457,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         it.download()
                     }
                     if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender, false)
+                        UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender)
                     }
                 }
             }
