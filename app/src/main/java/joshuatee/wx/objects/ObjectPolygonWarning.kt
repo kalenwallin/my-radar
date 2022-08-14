@@ -45,10 +45,6 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
     // Not currently used
     fun download() {
         if (timer.isRefreshNeeded(context)) {
-//            val html = UtilityIO.getHtml(getUrl())
-//            if (html != "") {
-//                storage.valueSet(context, html)
-//            }
             val html = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(getUrl())
             if (html != "") {
                 storage.valueSet(context, html)
