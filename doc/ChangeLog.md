@@ -38,6 +38,9 @@
 ```
 [[_TOC_]]
 
+## 55659 2022_08_14
+* [REF] misc refactor
+
 ## 55658 2022_08_14
 * [REF] misc refactor
 * [ADD] Nexrad radar option "Show radar during a pan/drag motion" which is enabled by default to mimic historic behavior
