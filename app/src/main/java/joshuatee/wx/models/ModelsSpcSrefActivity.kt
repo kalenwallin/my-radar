@@ -159,7 +159,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     false
             )
         }
-        miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
+        miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr.replace("</a>&nbsp in through <b>", " ")
         om.run = om.rtd.listRun.safeGet(0)
         om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
         getContent()
