@@ -45,6 +45,7 @@
 
 ## 55661 2022_08_14
 * [REF] misc refactor
+* [FIX] new radar was not launching via static shortcut
 
 ## 55660 2022_08_14
 * [REF] misc refactor

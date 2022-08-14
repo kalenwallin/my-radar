@@ -151,21 +151,23 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
-        val arguments = intent.getStringArrayExtra(RID)!!
-        if (arguments.size > 6) {
-            urlStr = arguments[4]
-            locXCurrent = arguments[5]
-            locYCurrent = arguments[6]
-            archiveMode = true
-        } else if (arguments.size > 4) {
-            spotterId = arguments[4]
-            spotterShowSelected = true
-        }
-        if (arguments.size > 3) {
-            fixedSite = true
-        }
-        if (arguments.size < 7) {
-            archiveMode = false
+        val arguments = intent.getStringArrayExtra(RID)
+        if (arguments != null) {
+            if (arguments.size > 6) {
+                urlStr = arguments[4]
+                locXCurrent = arguments[5]
+                locYCurrent = arguments[6]
+                archiveMode = true
+            } else if (arguments.size > 4) {
+                spotterId = arguments[4]
+                spotterShowSelected = true
+            }
+            if (arguments.size > 3) {
+                fixedSite = true
+            }
+            if (arguments.size < 7) {
+                archiveMode = false
+            }
         }
         UtilityUI.immersiveMode(this)
         if (UIPreferences.radarStatusBarTransparent) {
@@ -222,12 +224,17 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         )
         wxglRender.product = "N0Q"
         oglInView = true
-        wxglRender.rid = arguments[0]
+//        wxglRender.rid = arguments[0]
+        if (arguments == null) {
+            wxglRender.rid = joshuatee.wx.settings.Location.rid
+        } else {
+            wxglRender.rid = arguments[0]
+        }
         // hack, in rare cases a user will save a location that doesn't pick up RID
         if (wxglRender.rid == "") {
             wxglRender.rid = "TLX"
         }
-        if (arguments.size > 2) {
+        if (arguments != null && arguments.size > 2) {
             wxglRender.product = arguments[2]
             if (wxglRender.product == "N0R") {
                 wxglRender.product = "N0Q"
