@@ -28,6 +28,7 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityDownloadNws
+import joshuatee.wx.util.UtilityLog
 
 internal object UtilityDownloadWarnings {
 
@@ -77,6 +78,7 @@ internal object UtilityDownloadWarnings {
             ObjectPolygonWarning.severeDashboardTst.valueSet(context, tstData)
         }
         val ffwData = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(ffwUrl)
+//        UtilityLog.d("wxWARN", ffwData)
         if (ffwData != "") {
             ObjectPolygonWarning.severeDashboardFfw.valueSet(context, ffwData)
         }
