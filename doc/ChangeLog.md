@@ -47,6 +47,7 @@
 ## 55661 2022_08_14
 * [REF] misc refactor
 * [FIX] new radar was not launching via static shortcut
+* [FIX] nexrad - long press and select the "Beam Height" entry changed the radar site, it should do nothing
 
 ## 55660 2022_08_14
 * [REF] misc refactor

@@ -158,6 +158,7 @@ internal object UtilityRadarUI {
             s.contains("Nearest forecast") -> showNearestForecast(activity, wxglSurfaceView)
             s.contains("Nearest meteogram") -> showNearestMeteogram(activity, wxglSurfaceView)
             s.contains("Radar status message") -> getRadarStatus(activity, wxglRender)
+            s.startsWith("Beam") -> {}
             else -> function(s)
         }
     }
