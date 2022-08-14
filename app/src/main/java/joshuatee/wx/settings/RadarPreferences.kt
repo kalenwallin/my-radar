@@ -239,13 +239,12 @@ object RadarPreferences {
     }
 
     private fun resetTimerOnRadarPolygons() {
-//        UtilityDownloadMcd.timer.resetTimer()
         ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]?.timer?.resetTimer()
         ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]?.timer?.resetTimer()
         ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]?.timer?.resetTimer()
-//        UtilityDownloadWarnings.timer.resetTimer()
-//        UtilityDownloadWarnings.timerSevereDashboard.resetTimer()
-//        UtilityDownloadWatch.timer.resetTimer()
+        ObjectPolygonWarning.polygonDataByType.values.forEach {
+            it.timer.resetTimer()
+        }
         UtilityMetar.timer.resetTimer()
         UtilitySpotter.timer.resetTimer()
         UtilitySwoDayOne.timer.resetTimer()
