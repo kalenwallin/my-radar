@@ -32,6 +32,7 @@
 // [REF] check for one line forEach: grep -R forEach app|grep "}"
 // [REF] reduce usage of dropLastWhile { it.isEmpty() }
 // [ADD] WPC Fronts line size as config
+// [REF] add ObjectScrollView
 // [FIX] Day 8-14 Hazard Outlook is to large
 // https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
 // https://developer.android.com/topic/performance/graphics/load-bitmap
