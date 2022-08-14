@@ -272,20 +272,11 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        return when (keyCode) {
-            KeyEvent.KEYCODE_J -> {
-                if (event.isCtrlPressed) {
-                    om.leftClick()
-                }
-                true
-            }
-            KeyEvent.KEYCODE_K -> {
-                if (event.isCtrlPressed) {
-                    om.rightClick()
-                }
-                true
-            }
+        when (keyCode) {
+            KeyEvent.KEYCODE_J -> if (event.isCtrlPressed) om.leftClick()
+            KeyEvent.KEYCODE_K -> if (event.isCtrlPressed) om.rightClick()
             else -> super.onKeyUp(keyCode, event)
         }
+        return true
     }
 }
