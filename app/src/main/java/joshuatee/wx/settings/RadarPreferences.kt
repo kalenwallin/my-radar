@@ -27,7 +27,6 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.*
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.radar.UtilitySwoDayOne
@@ -254,5 +253,4 @@ object RadarPreferences {
     private fun getInitialPreference(pref: String, initValue: String) = (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
 
     private fun getInitialPreferenceString(pref: String, initValue: String) = MyApplication.preferences.getString(pref, initValue) ?: initValue
-
 }
