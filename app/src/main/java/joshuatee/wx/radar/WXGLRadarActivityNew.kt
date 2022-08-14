@@ -386,16 +386,6 @@ class WXGLRadarActivityNew : VideoRecordActivity(), OnMenuItemClickListener {
         setSubTitle()
         animRan = false
         firstRun = false
-//        FutureVoid(this,
-//                { UtilityDownloadWarnings.get(this) })
-//                {
-//                    if (!wxglRender.product.startsWith("2")) {
-//                        UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
-//                    }
-//                    // FIXME TODO move to layer download with lambda
-//                    setTitleWithWarningCounts()
-//                }
-
         NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects, ::setTitleWithWarningCounts)
     }
 
