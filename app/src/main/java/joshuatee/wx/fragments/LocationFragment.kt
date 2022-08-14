@@ -426,31 +426,37 @@ class LocationFragment : Fragment() {
                 wxglSurfaceViews[idx].resetView()
             }
         }
-        if (RadarPreferences.radarWarnings) {
-            FutureVoid(MyApplication.appContext, { UtilityDownloadWarnings.get(MyApplication.appContext) }) {
-                if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
-                }
-            }
-        }
-        if (PolygonType.MCD.pref) {
-            FutureVoid(MyApplication.appContext, {
-                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
-                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
-            }) {
-                if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceViews[idx], wxglRenders[idx], false)
-                    UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceViews[idx], wxglRenders[idx], false)
-                }
-            }
-        }
-        if (PolygonType.MPD.pref) {
-            FutureVoid(MyApplication.appContext, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(MyApplication.appContext) }) {
-                if (!wxglRenders[idx].product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceViews[idx], wxglRenders[idx], false)
-                }
-            }
-        }
+
+
+        NexradLayerDownload.download(MyApplication.appContext, 1, false, wxglRenders[idx], wxglSurfaceViews[idx], wxglTextObjects, false)
+
+//        if (RadarPreferences.radarWarnings) {
+//            FutureVoid(MyApplication.appContext, { UtilityDownloadWarnings.get(MyApplication.appContext) }) {
+//                if (!wxglRenders[idx].product.startsWith("2")) {
+//                    UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
+//                }
+//            }
+//        }
+//        if (PolygonType.MCD.pref) {
+//            FutureVoid(MyApplication.appContext, {
+//                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
+//                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
+//            }) {
+//                if (!wxglRenders[idx].product.startsWith("2")) {
+//                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceViews[idx], wxglRenders[idx], false)
+//                    UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceViews[idx], wxglRenders[idx], false)
+//                }
+//            }
+//        }
+//        if (PolygonType.MPD.pref) {
+//            FutureVoid(MyApplication.appContext, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(MyApplication.appContext) }) {
+//                if (!wxglRenders[idx].product.startsWith("2")) {
+//                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceViews[idx], wxglRenders[idx], false)
+//                }
+//            }
+//        }
+
+
         // end recent adds Jan 2020
         // don't enable until more stable
         /*if (MyApplication.radarShowWpcFronts) {

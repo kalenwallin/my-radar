@@ -35,7 +35,8 @@ object NexradLayerDownload {
             archiveMode: Boolean,
             wxglRender: WXGLRender,
             wxglSurfaceView: WXGLSurfaceView,
-            wxglTextObjects: List<WXGLTextObject>
+            wxglTextObjects: List<WXGLTextObject>,
+            showWpcFronts: Boolean = true
     ) {
         if (PolygonType.MCD.pref && !archiveMode) {
             FutureVoid(context, {
@@ -60,13 +61,15 @@ object NexradLayerDownload {
                 }
             })
         }
-        if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
-            FutureVoid(context, { UtilityWpcFronts.get(context) }, {
-                if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
-                }
-                UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
-            })
+        if (showWpcFronts) {
+            if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
+                FutureVoid(context, { UtilityWpcFronts.get(context) }, {
+                    if (!wxglRender.product.startsWith("2")) {
+                        UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
+                    }
+                    UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
+                })
+            }
         }
     }
 
