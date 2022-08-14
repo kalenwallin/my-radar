@@ -371,23 +371,29 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
         Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
         GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(OpenGLShader.sp_SolidColor, "uMVPMatrix"), 1, false, matrixProjectionAndView, 0)
-        (0 until chunkCount).forEach {
-            radarChunkCnt = if (it < chunkCount - 1) {
-                breakSizeRadar * 6
-            } else {
-                6 * (totalBinsOgl - it * breakSizeRadar)
+        //
+        // Draw Nexrad radar
+        //
+        if (!(displayHold && !RadarPreferences.showRadarWhenPan)) {
+            (0 until chunkCount).forEach {
+                radarChunkCnt = if (it < chunkCount - 1) {
+                    breakSizeRadar * 6
+                } else {
+                    6 * (totalBinsOgl - it * breakSizeRadar)
+                }
+                try {
+                    radarBuffers.floatBuffer.position(it * breakSizeRadar * 32)
+                    GLES20.glVertexAttribPointer(positionHandle, 2, GLES20.GL_FLOAT, false, 0, radarBuffers.floatBuffer.slice().asFloatBuffer())
+                    radarBuffers.colorBuffer.position(it * breakSizeRadar * 12)
+                    GLES20.glVertexAttribPointer(colorHandle, 3, GLES20.GL_UNSIGNED_BYTE, true, 0, radarBuffers.colorBuffer.slice())
+                    triangleIndexBuffer.position(0)
+                    GLES20.glDrawElements(GLES20.GL_TRIANGLES, radarChunkCnt, GLES20.GL_UNSIGNED_SHORT, triangleIndexBuffer.slice().asShortBuffer())
+                } catch (e: Exception) { UtilityLog.handleException(e) }
             }
-            try {
-                radarBuffers.floatBuffer.position(it * breakSizeRadar * 32)
-                GLES20.glVertexAttribPointer(positionHandle, 2, GLES20.GL_FLOAT, false, 0, radarBuffers.floatBuffer.slice().asFloatBuffer())
-                radarBuffers.colorBuffer.position(it * breakSizeRadar * 12)
-                GLES20.glVertexAttribPointer(colorHandle, 3, GLES20.GL_UNSIGNED_BYTE, true, 0, radarBuffers.colorBuffer.slice())
-                triangleIndexBuffer.position(0)
-                GLES20.glDrawElements(GLES20.GL_TRIANGLES, radarChunkCnt, GLES20.GL_UNSIGNED_SHORT, triangleIndexBuffer.slice().asShortBuffer())
-            } catch (e: Exception) { UtilityLog.handleException(e) }
         }
-        GLES20.glLineWidth(defaultLineWidth)
 
+        // TODO FIXME below line not needed?
+        GLES20.glLineWidth(defaultLineWidth)
         //
         // Geography
         //
