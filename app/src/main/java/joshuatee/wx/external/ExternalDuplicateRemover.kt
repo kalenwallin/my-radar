@@ -6,7 +6,7 @@ package joshuatee.wx.external
 
 import java.util.LinkedHashSet
 
-class ExternalDuplicateRemover {
+class  ExternalDuplicateRemover {
 
     fun stripDuplicates(aHunk: String): String {
         val result = StringBuilder()

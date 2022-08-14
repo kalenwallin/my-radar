@@ -132,17 +132,11 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
             }
         }
 
-        // ObjectPolygonWarning.polygonDataByType[convertedType]!!.getData()
         fun isCountNonZero(): Boolean {
-//            val tstCount = ObjectWarning.getStormCount(severeDashboardTst.value)
-//            val torCount = ObjectWarning.getStormCount(severeDashboardTor.value)
-//            val ffwCount = ObjectWarning.getStormCount(severeDashboardFfw.value)
-//            var count = tstCount + torCount + ffwCount
             var count = 0
             polygonList.forEach {
                 if (polygonDataByType[it]!!.isEnabled) {
                     count += WXGLPolygonWarnings.getCount(it)
-//                    count += ObjectWarning.getStormCountGeneric(polygonDataByType[it]!!.storage.value)
                 }
             }
             return count > 0
