@@ -56,9 +56,9 @@ class SevereDashboardActivity : BaseActivity() {
             PolygonType.MPD to SevereNotice(PolygonType.MPD),
     )
     private val warningsByType = mapOf(
-            PolygonType.TOR to SevereWarning(PolygonType.TOR),
-            PolygonType.TST to SevereWarning(PolygonType.TST),
-            PolygonType.FFW to SevereWarning(PolygonType.FFW),
+            PolygonType.TOR to SevereWarning(PolygonWarningType.TornadoWarning),
+            PolygonType.TST to SevereWarning(PolygonWarningType.ThunderstormWarning),
+            PolygonType.FFW to SevereWarning(PolygonWarningType.FlashFloodWarning),
     )
     private var watchDownloadDone = false
     private var warningDownloadDone = false
@@ -106,9 +106,7 @@ class SevereDashboardActivity : BaseActivity() {
         }
     }
 
-    // TODO FIXME make arg of PolygonWarningType
     private fun downloadWarnings() {
-//        UtilityDownloadWarnings.getForSevereDashboard(this)
         warningsByType.forEach { (_, severeWarning) ->
             severeWarning.download()
         }

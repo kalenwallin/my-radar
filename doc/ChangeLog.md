@@ -34,8 +34,6 @@
 // [FIX] secondary roads don't enable immediately in nexrad
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] RadarPref - remove leading "radar"
-// [REF] RadarPref - migrate away from colors for watch/warn
-// [REF] convert SevereDash/SevereWarning to use PolygonWarningType
 ```
 [[_TOC_]]
 
