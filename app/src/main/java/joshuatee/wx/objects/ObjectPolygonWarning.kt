@@ -73,6 +73,14 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     private val prefTokenStorage get() = "SEVERE_DASHBOARD_" + type.productCode
 
+    private fun update() {
+        color = Utility.readPrefInt(context, prefTokenColor, type.initialColor)
+        isEnabled = Utility.readPref(context, prefTokenEnabled, "false").startsWith("t")
+        if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
+            isEnabled = RadarPreferences.radarWarnings
+        }
+    }
+
     companion object {
 
 //        val severeDashboardTor = DataStorage("SEVERE_DASHBOARD_TOR")
@@ -114,15 +122,15 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
         }
 
         fun load(context: Context) {
-            println("ObjectPolygonWarning load")
-//            severeDashboardTor.update(context)
-//            severeDashboardTst.update(context)
-//            severeDashboardFfw.update(context)
-
             polygonList.forEach {
-                polygonDataByType[it] = ObjectPolygonWarning(context, it)
+                if (!polygonDataByType.containsKey(it)) {
+                    polygonDataByType[it] = ObjectPolygonWarning(context, it)
+                } else {
+                    polygonDataByType[it]!!.update()
+                }
             }
         }
+
         // ObjectPolygonWarning.polygonDataByType[convertedType]!!.getData()
         fun isCountNonZero(): Boolean {
 //            val tstCount = ObjectWarning.getStormCount(severeDashboardTst.value)
