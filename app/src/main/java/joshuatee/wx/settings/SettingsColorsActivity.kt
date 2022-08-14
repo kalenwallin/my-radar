@@ -28,6 +28,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectColorLabel
 import joshuatee.wx.ui.VBox
@@ -70,7 +71,9 @@ class SettingsColorsActivity : BaseActivity() {
             "Nexrad Radar Background color" to "NEXRAD_RADAR_BACKGROUND_COLOR"
         )
         ObjectPolygonWarning.polygonDataByType.values.forEach {
-            mapColorToPref[it.name + " color"] = it.prefTokenColor
+            if (it.type != PolygonWarningType.FlashFloodWarning &&  it.type != PolygonWarningType.ThunderstormWarning && it.type != PolygonWarningType.TornadoWarning) {
+                mapColorToPref[it.name + " color"] = it.prefTokenColor
+            }
         }
         objectSettingsColorLabels = mapColorToPref.keys.sorted().map {
             ObjectColorLabel(this, box, it, mapColorToPref[it]!!)
