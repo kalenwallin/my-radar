@@ -51,7 +51,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
 
-class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
+class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
 
     //
     // This activity is a general purpose viewer of nexrad and mosaic content
