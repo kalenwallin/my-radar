@@ -23,6 +23,7 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.RadarPreferences
@@ -42,20 +43,30 @@ object NexradLayerDownload {
         //
         // Warnings
         //
-        // TODO FIXME break this apart
-        FutureVoid(context, {
-//            UtilityDownloadWarnings.get(context)
-            RadarPreferences.radarWarningPolygons.forEach {
-                if (it.isEnabled) {
-                    it.download()
+        ObjectPolygonWarning.polygonDataByType.values.forEach {
+            if (it.isEnabled) {
+                FutureVoid(context, it::download) {
+                    if (!wxglRender.product.startsWith("2")) {
+                        UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender, false)
+                    }
+                    radarUpdateFn()
                 }
             }
-        }) {
-            if (!wxglRender.product.startsWith("2")) {
-                UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, false)
-            }
-            radarUpdateFn()
         }
+
+//        FutureVoid(context, {
+//            RadarPreferences.radarWarningPolygons.forEach {
+//                if (it.isEnabled) {
+//                    it.download()
+//                }
+//            }
+//        }) {
+//            if (!wxglRender.product.startsWith("2")) {
+//                UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, false)
+//            }
+//            radarUpdateFn()
+//        }
+
         //
         // MCD / Watch download/update
         //

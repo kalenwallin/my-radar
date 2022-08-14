@@ -42,20 +42,20 @@ internal object UtilityDownloadWarningsOLD {
     private const val tornadoUrl = baseUrl + "Tornado%20Warning"
     //val ffwUrl = baseUrl + "Flood%20Warning"
 
-    fun get(context: Context) {
-        if (timer.isRefreshNeeded(context)) {
-            if (PolygonType.TST.pref) {
-                getPolygonVtec(context)
-            }
-            RadarPreferences.radarWarningPolygons.forEach {
-                if (it.isEnabled) {
-                    it.storage.valueSet(context, getVtecByType(it.type))
-                } else {
-                    it.storage.valueSet(context, "")
-                }
-            }
-        }
-    }
+//    fun get(context: Context) {
+//        if (timer.isRefreshNeeded(context)) {
+//            if (PolygonType.TST.pref) {
+//                getPolygonVtec(context)
+//            }
+//            RadarPreferences.radarWarningPolygons.forEach {
+//                if (it.isEnabled) {
+//                    it.storage.valueSet(context, getVtecByType(it.type))
+//                } else {
+//                    it.storage.valueSet(context, "")
+//                }
+//            }
+//        }
+//    }
 
     fun getForSevereDashboard(context: Context) {
         if (timerSevereDashboard.isRefreshNeeded(context)) {

@@ -447,17 +447,48 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             setSubTitle()
             animRan = false
             firstRun = false
-            withContext(Dispatchers.IO) {
-//                UtilityDownloadWarnings.get(this@WXGLRadarActivity)
-                RadarPreferences.radarWarningPolygons.forEach {
-                    if (it.isEnabled) {
+
+            //
+            // Warnings
+            //
+            ObjectPolygonWarning.polygonDataByType.values.forEach {
+                if (it.isEnabled) {
+                    withContext(Dispatchers.IO) {
                         it.download()
+                    }
+                    if (!wxglRender.product.startsWith("2")) {
+                        UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender, false)
                     }
                 }
             }
-            if (!wxglRender.product.startsWith("2")) {
-                UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
-            }
+
+
+//            withContext(Dispatchers.IO) {
+//                RadarPreferences.radarWarningPolygons.forEach {
+//                    if (it.isEnabled) {
+//                        it.download()
+//                    }
+//                }
+//            }
+//            if (!wxglRender.product.startsWith("2")) {
+//                UtilityRadarUI.plotWarningPolygons(wxglSurfaceView, wxglRender, archiveMode)
+//            }
+
+            //
+            // Warnings
+            //
+//            ObjectPolygonWarning.polygonDataByType.values.forEach {
+//                if (it.isEnabled) {
+//                    FutureVoid(context, it::download) {
+//                        if (!wxglRender.product.startsWith("2")) {
+//                            UtilityRadarUI.plotWarningPolygons(it.type, wxglSurfaceView, wxglRender, false)
+//                        }
+//                        radarUpdateFn()
+//                    }
+//                }
+//            }
+
+
             // FIXME move to method
 //            val tstCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
 //            val torCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)

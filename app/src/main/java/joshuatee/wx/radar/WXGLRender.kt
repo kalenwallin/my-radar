@@ -32,9 +32,7 @@ import android.opengl.GLES20
 import android.opengl.Matrix
 import joshuatee.wx.Extensions.isEven
 import joshuatee.wx.Jni
-import joshuatee.wx.objects.GeographyType
-import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.objects.ProjectionType
+import joshuatee.wx.objects.*
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
@@ -105,7 +103,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
     private val locCircleBuffers = ObjectOglBuffers()
     private val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
-    private val genericWarningBuffers = mutableListOf<ObjectOglBuffers>()
+    private val genericWarningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
     private var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
     private var wpcFrontPaints = mutableListOf<Int>()
     private val colorSwo = intArrayOf(
@@ -194,8 +192,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             Jni.genIndex(triangleIndexBuffer, breakSize15, breakSize15)
             Jni.genIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
         }
-        RadarPreferences.radarWarningPolygons.forEach {
-            genericWarningBuffers.add(ObjectOglBuffers(it))
+        PolygonWarningType.values().forEach {
+            genericWarningBuffers[it] = ObjectOglBuffers(ObjectPolygonWarning.polygonDataByType[it]!!)
         }
         if (UtilityUI.isTablet()) {
             zoomScreenScaleFactor = 2.0
@@ -444,7 +442,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //        listOf(PolygonType.TST, PolygonType.FFW, PolygonType.TOR).forEach {
 //            drawPolygons(polygonBuffers[it]!!, 8)
 //        }
-        genericWarningBuffers.forEach {
+        genericWarningBuffers.values.forEach {
             if (it.warningType!!.isEnabled) {
                 drawPolygons(it, 8)
             }
@@ -661,14 +659,21 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //        deconstructGenericLines(polygonBuffers[PolygonType.FFW]!!)
 //    }
 
-    @Synchronized fun constructGenericWarningLines() {
-        genericWarningBuffers.forEach {
-            if (it.warningType!!.isEnabled) {
-                constructGenericLines(it)
-            } else {
-                deconstructGenericLines(it)
-            }
+    fun constructGenericWarningLines(polygonWarningType: PolygonWarningType) {
+
+        if (genericWarningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
+            constructGenericLines(genericWarningBuffers[polygonWarningType]!!)
+        } else {
+            deconstructGenericLines(genericWarningBuffers[polygonWarningType]!!)
         }
+
+//        genericWarningBuffers.forEach {
+//            if (it.warningType!!.isEnabled) {
+//                constructGenericLines(it)
+//            } else {
+//                deconstructGenericLines(it)
+//            }
+//        }
     }
 
     fun constructLocationDot(locXCurrent: String, locYCurrentF: String, archiveMode: Boolean) {

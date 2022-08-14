@@ -31,6 +31,7 @@ import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.GeographyType
+import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.telecine.SettingsTelecineActivity
@@ -54,7 +55,7 @@ class SettingsRadarActivity : BaseActivity() {
         box.addWidget(
                 ObjectSwitch(this, "Warnings (TST/TOR/FFW)", "COD_WARNINGS_DEFAULT", R.string.cod_warnings_default_label).get()
         )
-        RadarPreferences.radarWarningPolygons.forEach {
+        ObjectPolygonWarning.polygonDataByType.values.forEach {
             if (it.type != PolygonWarningType.FlashFloodWarning &&  it.type != PolygonWarningType.ThunderstormWarning && it.type != PolygonWarningType.TornadoWarning) {
                 box.addWidget(
                         ObjectSwitch(this, it.name, it.prefTokenEnabled, R.string.cod_warnings_default_label).get()

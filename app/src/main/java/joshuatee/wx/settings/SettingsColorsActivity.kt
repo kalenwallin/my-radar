@@ -26,6 +26,7 @@ import android.os.Bundle
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
+import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectColorLabel
@@ -68,7 +69,7 @@ class SettingsColorsActivity : BaseActivity() {
             "NWS Forecast Icon Bottom color" to "NWS_ICON_BOTTOM_COLOR",
             "Nexrad Radar Background color" to "NEXRAD_RADAR_BACKGROUND_COLOR"
         )
-        RadarPreferences.radarWarningPolygons.forEach {
+        ObjectPolygonWarning.polygonDataByType.values.forEach {
             mapColorToPref[it.name + " color"] = it.prefTokenColor
         }
         objectSettingsColorLabels = mapColorToPref.keys.sorted().map {

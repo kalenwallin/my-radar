@@ -114,7 +114,7 @@ object RadarPreferences {
     var colorCountyLabels = 0
     var nexradRadarBackgroundColor = 0
 
-    var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
+//    var radarWarningPolygons = mutableListOf<ObjectPolygonWarning>()
 
     var uiAnimIconFrames = "rid"
     var radarUseJni = false
@@ -237,10 +237,10 @@ object RadarPreferences {
     fun initGenericRadarWarnings(context: Context) {
         // FIXME don't need both, prefer top one shared with iOS
         ObjectPolygonWarning.load(context)
-        radarWarningPolygons.clear()
-        PolygonWarningType.values().forEach {
-            radarWarningPolygons.add(ObjectPolygonWarning(context, it))
-        }
+//        radarWarningPolygons.clear()
+//        PolygonWarningType.values().forEach {
+//            radarWarningPolygons.add(ObjectPolygonWarning(context, it))
+//        }
     }
 
     private fun resetTimerOnRadarPolygons() {
