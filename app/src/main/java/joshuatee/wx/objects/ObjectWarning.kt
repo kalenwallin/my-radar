@@ -180,7 +180,7 @@ class ObjectWarning() {
 //            return dashboardString.split(GlobalVariables.newline).dropLastWhile { it.isEmpty() }.size
 //        }
 
-        fun getStormCountGeneric(data: String) = data.parseColumn("(\"id\": \"https://api.weather.gov/alerts/urn:oid)").size
+//        fun getStormCountGeneric(data: String) = data.parseColumn("(\"id\": \"https://api.weather.gov/alerts/urn:oid)").size
 
     }
 }
