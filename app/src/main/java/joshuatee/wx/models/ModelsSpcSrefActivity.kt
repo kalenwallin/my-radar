@@ -87,13 +87,13 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 box.makeHorizontal()
             }
         }
-        toolbarBottom.setOnMenuItemClickListener(this)
-        val menu = toolbarBottom.menu
-        timeMenuItem = menu.findItem(R.id.action_time)
-        runMenuItem = menu.findItem(R.id.action_run)
-        miStatusParam1 = menu.findItem(R.id.action_status_param1)
-        miStatusParam2 = menu.findItem(R.id.action_status_param2)
-        star = menu.findItem(R.id.action_fav)
+        objectToolbarBottom = ObjectToolbar(toolbarBottom)
+        objectToolbarBottom.connect(this)
+        timeMenuItem = objectToolbarBottom.find(R.id.action_time)
+        runMenuItem = objectToolbarBottom.find(R.id.action_run)
+        miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
+        miStatusParam2 = objectToolbarBottom.find(R.id.action_status_param2)
+        star = objectToolbarBottom.getFavIcon()
         star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         title = arguments[2]
         if (om.numPanes < 2) {
@@ -105,19 +105,19 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.rightClick()
                 getContent()
             }
-            menu.findItem(R.id.action_img1).isVisible = false
-            menu.findItem(R.id.action_img2).isVisible = false
+            objectToolbarBottom.hide(R.id.action_img1)
+            objectToolbarBottom.hide(R.id.action_img2)
             if (UIPreferences.fabInModels) {
-                menu.findItem(R.id.action_back).isVisible = false
-                menu.findItem(R.id.action_forward).isVisible = false
+                objectToolbarBottom.hide(R.id.action_back)
+                objectToolbarBottom.hide(R.id.action_forward)
             }
             fab1?.visibility = View.GONE
             fab2?.visibility = View.GONE
             miStatusParam2.isVisible = false
         } else {
-            menu.findItem(R.id.action_multipane).isVisible = false
+            objectToolbarBottom.hide(R.id.action_multipane)
         }
-        miStatus = menu.findItem(R.id.action_status)
+        miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
         om.displayData = DisplayData(this, this, om.numPanes, om)
         setupModel()

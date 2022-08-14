@@ -94,29 +94,29 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
                 box.makeHorizontal()
             }
         }
-        toolbarBottom.setOnMenuItemClickListener(this)
+        objectToolbarBottom = ObjectToolbar(toolbarBottom)
+        objectToolbarBottom.connect(this)
         overlayImg.addAll(listOf(*TextUtils.split(Utility.readPref(this, "SPCHRRR_OVERLAY", ""), ":")))
-        val menu = toolbarBottom.menu
-        timeMenuItem = menu.findItem(R.id.action_time)
-        runMenuItem = menu.findItem(R.id.action_run)
-        miStatusParam1 = menu.findItem(R.id.action_status_param1)
-        miStatusParam2 = menu.findItem(R.id.action_status_param2)
+        timeMenuItem = objectToolbarBottom.find(R.id.action_time)
+        runMenuItem = objectToolbarBottom.find(R.id.action_run)
+        miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
+        miStatusParam2 = objectToolbarBottom.find(R.id.action_status_param2)
         if (om.numPanes < 2) {
             fab1 = ObjectFab(this, R.id.fab1) { om.leftClick() }
             fab2 = ObjectFab(this, R.id.fab2) { om.rightClick() }
-            menu.findItem(R.id.action_img1).isVisible = false
-            menu.findItem(R.id.action_img2).isVisible = false
+            objectToolbarBottom.hide(R.id.action_img1)
+            objectToolbarBottom.hide(R.id.action_img2)
             if (UIPreferences.fabInModels) {
-                menu.findItem(R.id.action_back).isVisible = false
-                menu.findItem(R.id.action_forward).isVisible = false
+                objectToolbarBottom.hide(R.id.action_back)
+                objectToolbarBottom.hide(R.id.action_forward)
             }
             fab1?.visibility = View.GONE
             fab2?.visibility = View.GONE
             miStatusParam2.isVisible = false
         } else {
-            menu.findItem(R.id.action_multipane).isVisible = false
+            objectToolbarBottom.hide(R.id.action_multipane)
         }
-        miStatus = menu.findItem(R.id.action_status)
+        miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
         om.displayData = DisplayData(this, this, om.numPanes, om)
         objectNavDrawer = ObjectNavDrawer(this, UtilityModelSpcHrrrInterface.labels, UtilityModelSpcHrrrInterface.params)
