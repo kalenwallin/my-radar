@@ -27,6 +27,8 @@
 // [REF] use ObjectToolbar in VideoRecordActivity and BaseActivity
 // [REF] ObjectToolbar make fav(star) handling easier
 // [REF] ObjectToolbar
+// [REF] Standardize activity argument const object
+// [REF] Don't use idx, use index
 // [FIX] Day 8-14 Hazard Outlook is to large
 // https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
 // https://developer.android.com/topic/performance/graphics/load-bitmap
