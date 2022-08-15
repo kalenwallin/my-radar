@@ -106,7 +106,7 @@ internal object NexradDraw {
                         wxglRender.constructGeographic(wxglRender.geographicBuffers[it]!!)
                         wxglSurfaceView.requestRender()
                     } else {
-                        wxglRender.deconstructGeographic(wxglRender.geographicBuffers[it]!!)
+                        //wxglRender.deconstructGeographic(wxglRender.geographicBuffers[it]!!)
                     }
                 }.start()
             }
@@ -125,14 +125,14 @@ internal object NexradDraw {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
 
             } else {
-                wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
-                wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-                wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
+//                wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
+//                wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+//                wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
             }
             if (PolygonType.MPD.pref && !archiveMode) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             } else {
-                wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
+                //wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             }
             try {
                 wxglSurfaceView.requestRender()

@@ -575,9 +575,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.setToPositionZero()
     }
 
-    fun deconstructGeographic(buffers: ObjectOglBuffers) {
-        buffers.isInitialized = false
-    }
+//    fun deconstructGeographic(buffers: ObjectOglBuffers) {
+//        buffers.isInitialized = false
+//    }
 
     private fun constructLinesShort(buffers: ObjectOglBuffers, list: List<Double>) {
         val remainder: Int
@@ -620,15 +620,15 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructLinesShort(stiBuffers, WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers))
     }
 
-    fun deconstructStiLines() {
-        deconstructLines(stiBuffers)
-    }
+//    fun deconstructStiLines() {
+//        deconstructLines(stiBuffers)
+//    }
 
     fun constructWarningLines(polygonWarningType: PolygonWarningType) {
         if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
             constructLines(warningBuffers[polygonWarningType]!!)
         } else {
-            deconstructLines(warningBuffers[polygonWarningType]!!)
+            //deconstructLines(warningBuffers[polygonWarningType]!!)
         }
     }
 
@@ -778,10 +778,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
-    fun deconstructLines(buffers: ObjectOglBuffers) {
-        buffers.chunkCount = 0
-        buffers.isInitialized = false
-    }
+//    fun deconstructLines(buffers: ObjectOglBuffers) {
+//        buffers.chunkCount = 0
+//        buffers.isInitialized = false
+//    }
 
     fun constructWBLines() {
         constructLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
@@ -904,9 +904,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         swoBuffers.isInitialized = true
     }
 
-    fun deconstructSwoLines() {
-        swoBuffers.isInitialized = false
-    }
+//    fun deconstructSwoLines() {
+//        swoBuffers.isInitialized = false
+//    }
 
     fun setHiInit(hiInit: Boolean) {
         hiBuffers.isInitialized = hiInit

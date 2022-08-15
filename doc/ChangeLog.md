@@ -41,12 +41,13 @@
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
-// [ADD] wxglrender remove deconstruct stuff
+// 
 ```
 [[_TOC_]]
 
 ## 55665 2022_08_15
 * [ADD] WPC Fronts to PolygonType
+* [ADD] wxglrender remove deconstruct stuff
 
 ## 55664 2022_08_15
 * [REF] radarPref - remove leading "radar" in vars

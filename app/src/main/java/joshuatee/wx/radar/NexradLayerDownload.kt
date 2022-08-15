@@ -26,7 +26,6 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.settings.RadarPreferences
 
 object NexradLayerDownload {
 
@@ -104,7 +103,7 @@ object NexradLayerDownload {
                 wxglSurfaceView.requestRender()
             })
         } else {
-            wxglRender.deconstructSwoLines()
+            //wxglRender.deconstructSwoLines()
         }
         //
         // Wind barbs and observations
@@ -152,7 +151,7 @@ object NexradLayerDownload {
                 wxglSurfaceView.requestRender()
             }
         } else {
-            wxglRender.deconstructStiLines()
+            //wxglRender.deconstructStiLines()
         }
         //
         // Spotters
