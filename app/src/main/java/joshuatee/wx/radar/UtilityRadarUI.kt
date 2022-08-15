@@ -104,7 +104,7 @@ internal object UtilityRadarUI {
         val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree.toDouble(), distRidKm)
         val heightMsl = wxglRender.wxglNexradLevel3.radarHeight + heightAgl
         longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
-        if (RadarPreferences.showWpcFronts) {
+        if (PolygonType.WPC_FRONTS.pref) {
             var wpcFrontsTimeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
             wpcFrontsTimeStamp = wpcFrontsTimeStamp.replace(ObjectDateTime.getYear().toString(), "")
             if (wpcFrontsTimeStamp.length > 6) {

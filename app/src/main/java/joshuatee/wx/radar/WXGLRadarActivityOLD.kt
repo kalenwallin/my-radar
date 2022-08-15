@@ -515,7 +515,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                     NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
-            if (RadarPreferences.showWpcFronts && !archiveMode) {
+            if (PolygonType.WPC_FRONTS.pref && !archiveMode) {
                 withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivityOLD) }
                 if (!wxglRender.product.startsWith("2")) {
                     NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)

@@ -398,7 +398,7 @@ class WXGLTextObject(
     }
 
     fun addWpcPressureCenters() {
-        if (RadarPreferences.showWpcFronts) {
+        if (PolygonType.WPC_FRONTS.pref) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             hideWpcPressureCenters()
             wxglSurfaceView.pressureCenterLabels.clear()

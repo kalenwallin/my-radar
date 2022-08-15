@@ -86,7 +86,7 @@ object RadarPreferences {
     var swoLineSize = 0
     var wbLineSize = 0
     var wxoglCenterOnLocation = false
-    var showWpcFronts = false
+    var wpcFronts = false
     var spotterSizeDefault = 4
     var aviationSizeDefault = 7
     var locationDotSizeDefault = 8
@@ -132,7 +132,7 @@ object RadarPreferences {
 
     fun initRadarPreferences() {
         showRadarWhenPan = getInitialPreference("SHOW_RADAR_WHEN_PAN", "true")
-        showWpcFronts = getInitialPreference("RADAR_SHOW_WPC_FRONTS", "false")
+        wpcFronts = getInitialPreference("RADAR_SHOW_WPC_FRONTS", "false")
         locationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
         warnings = getInitialPreference("COD_WARNINGS_DEFAULT", "false")
         locationDotFollowsGps = getInitialPreference("LOCDOT_FOLLOWS_GPS", "false")

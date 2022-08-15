@@ -44,11 +44,11 @@
 // [ADD] wxglrender remove deconstruct stuff
 // [REF] Settings -> Radar - rename SWO, add leading SPC
 // [FIX] MPD flickers at time on reload
-// [ADD] WPC Fronts to PolygonType
 ```
 [[_TOC_]]
 
 ## 55665 2022_08_15
+* [ADD] WPC Fronts to PolygonType
 
 ## 55664 2022_08_15
 * [REF] radarPref - remove leading "radar" in vars

@@ -44,6 +44,7 @@ enum class PolygonType constructor(var color: Int, private val typeAsString: Str
     HI(RadarPreferences.colorHi, "HI", RadarPreferences.hi, RadarPreferences.hiSize.toFloat()),
     OBS(RadarPreferences.colorObs, "OBS", RadarPreferences.obs, 0.0f),
     SWO(RadarPreferences.colorHi, "SWO", RadarPreferences.swo, RadarPreferences.swoLineSize.toFloat()),
+    WPC_FRONTS(RadarPreferences.colorHi, "WPC_FRONTS", RadarPreferences.wpcFronts, RadarPreferences.watchMcdLineSize),
     NONE(0, "", false, 0.0f);
 
     override fun toString() = typeAsString
@@ -54,6 +55,7 @@ enum class PolygonType constructor(var color: Int, private val typeAsString: Str
             MPD.pref = RadarPreferences.mpd
             WATCH.pref = RadarPreferences.watMcd
             WATCH_TORNADO.pref = RadarPreferences.watMcd
+            WPC_FRONTS.pref = RadarPreferences.wpcFronts
             TST.pref = RadarPreferences.warnings
             TOR.pref = RadarPreferences.warnings
             FFW.pref = RadarPreferences.warnings
@@ -93,6 +95,7 @@ enum class PolygonType constructor(var color: Int, private val typeAsString: Str
             MPD.size = RadarPreferences.watchMcdLineSize
             WATCH.size = RadarPreferences.watchMcdLineSize
             WATCH_TORNADO.size = RadarPreferences.watchMcdLineSize
+            WPC_FRONTS.size = RadarPreferences.watchMcdLineSize
             TST.size = RadarPreferences.warnLineSize
             TOR.size = RadarPreferences.warnLineSize
             FFW.size = RadarPreferences.warnLineSize
