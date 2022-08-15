@@ -114,7 +114,7 @@ object RadarPreferences {
     var nexradRadarBackgroundColor = 0
 
     var uiAnimIconFrames = "rid"
-    var radarUseJni = false
+    var useJni = false
     var drawToolColor = 0
     var blackBg = false
 
@@ -186,7 +186,7 @@ object RadarPreferences {
         wbLineSize = getInitialPreference("RADAR_WB_LINESIZE", 3)
 
         uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
-        radarUseJni = getInitialPreference("RADAR_USE_JNI", "false")
+        useJni = getInitialPreference("RADAR_USE_JNI", "false")
         drawToolColor = getInitialPreference("DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
         blackBg = getInitialPreference("NWS_RADAR_BG_BLACK", "")
 

@@ -178,7 +178,7 @@ open class ObjectOglBuffers() {
     companion object {
         // TVS
         private fun redrawTriangle(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
-            if (!RadarPreferences.radarUseJni) {
+            if (!RadarPreferences.useJni) {
                 UtilityWXOGLPerf.genTriangle(buffers, projectionNumbers)
             } else {
                 Jni.genTriangle(
@@ -201,7 +201,7 @@ open class ObjectOglBuffers() {
 
         // HI
         private fun redrawTriangleUp(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
-            if (!RadarPreferences.radarUseJni) {
+            if (!RadarPreferences.useJni) {
                 UtilityWXOGLPerf.genTriangleUp(buffers, projectionNumbers)
             } else {
                 Jni.genTriangleUp(
@@ -224,7 +224,7 @@ open class ObjectOglBuffers() {
 
         // LOCDOT, SPOTTER
         private fun redrawCircle(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
-            if (!RadarPreferences.radarUseJni) {
+            if (!RadarPreferences.useJni) {
                 UtilityWXOGLPerf.genCircle(buffers, projectionNumbers)
             } else {
                 Jni.genCircle(
@@ -248,7 +248,7 @@ open class ObjectOglBuffers() {
 
         // WIND BARB CIRCLE
         private fun redrawCircleWithColor(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
-            if (!RadarPreferences.radarUseJni) {
+            if (!RadarPreferences.useJni) {
                 UtilityWXOGLPerf.genCircleWithColor(buffers, projectionNumbers)
             } else {
                 Jni.genCircleWithColor(

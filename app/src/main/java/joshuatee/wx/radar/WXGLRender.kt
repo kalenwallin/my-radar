@@ -182,7 +182,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         triangleIndexBuffer.position(0)
         lineIndexBuffer.order(ByteOrder.nativeOrder())
         lineIndexBuffer.position(0)
-        if (!RadarPreferences.radarUseJni) {
+        if (!RadarPreferences.useJni) {
             UtilityWXOGLPerf.generateIndex(triangleIndexBuffer, breakSize15, breakSize15)
             UtilityWXOGLPerf.generateIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
         } else {
@@ -284,7 +284,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 totalBins = UtilityWXOGLPerfRaster.generate(radarBuffers, wxglNexradLevel3.binWord)
             } else if (!product.contains("L2")) {
                 totalBins = if (!fourBitProducts.contains(radarBuffers.productCode)) {
-                    if (!RadarPreferences.radarUseJni || radarBuffers.productCode.toInt() == 2153 || radarBuffers.productCode.toInt() == 2154)
+                    if (!RadarPreferences.useJni || radarBuffers.productCode.toInt() == 2153 || radarBuffers.productCode.toInt() == 2154)
                         UtilityWXOGLPerf.decode8BitAndGenRadials(context, radarBuffers)
                     else {
                         Jni.decode8BitAndGenRadials(
@@ -310,7 +310,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 }
             } else {
                 wxglNexradLevel2.binWord.position(0)
-                totalBins = if (RadarPreferences.radarUseJni)
+                totalBins = if (RadarPreferences.useJni)
                     Jni.level2GenRadials(
                             radarBuffers.floatBuffer,
                             radarBuffers.colorBuffer,
@@ -551,14 +551,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             buffers.count = buffers.geotype.count
             buffers.breakSize = 30000
             buffers.initialize(4 * buffers.count, 0, 3 * buffers.breakSize * 2, buffers.geotype.color)
-            if (RadarPreferences.radarUseJni) {
+            if (RadarPreferences.useJni) {
                 Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             } else {
                 UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }
             buffers.isInitialized = true
         }
-        if (!RadarPreferences.radarUseJni) {
+        if (!RadarPreferences.useJni) {
             UtilityWXOGLPerf.genMercator(buffers.geotype.relativeBuffer, buffers.floatBuffer, projectionNumbers, buffers.count)
         } else {
             Jni.genMercato(
@@ -583,7 +583,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         val remainder: Int
         buffers.initialize(4 * 4 * list.size, 0, 3 * 4 * list.size, buffers.type.color)
         try {
-            if (RadarPreferences.radarUseJni) {
+            if (RadarPreferences.useJni) {
                 Jni.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
             } else {
                 UtilityWXOGLPerf.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
@@ -659,7 +659,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 6 * locCircleBuffers.triangleCount,
                 RadarPreferences.colorLocdot
         )
-        if (RadarPreferences.radarUseJni) {
+        if (RadarPreferences.useJni) {
             Jni.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
         } else {
             UtilityWXOGLPerf.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
@@ -754,7 +754,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         } else {
             buffers.initialize(4 * 4 * totalBinsGeneric, 0, 3 * 4 * totalBinsGeneric, buffers.warningType!!.color)
         }
-        if (RadarPreferences.radarUseJni) {
+        if (RadarPreferences.useJni) {
             Jni.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
         } else {
             UtilityWXOGLPerf.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
