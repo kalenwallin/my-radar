@@ -49,6 +49,7 @@
 
 ## 55663 2022_08_15
 * [REF] misc refactor
+* [FIX] wpc mpd as viewed in playlist has HTML tags showing (changed WpcTextProductsActivity.kt)
 
 ## 55662 2022_08_15
 * [REF] misc refactor
