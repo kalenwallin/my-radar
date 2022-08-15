@@ -471,11 +471,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setTitleWithWarningCounts() {
-        val tstCount = WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning)
-        val torCount = WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning)
-        val ffwCount = WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning)
         if (RadarPreferences.radarWarnings) {
-            title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
+            title = wxglRender.product + " (" +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
         }
     }
 
