@@ -609,14 +609,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun deconstructStiLines() {
-        deconstructGenericLines(stiBuffers)
+        deconstructLines(stiBuffers)
     }
 
     fun constructGenericWarningLines(polygonWarningType: PolygonWarningType) {
         if (genericWarningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
-            constructGenericLines(genericWarningBuffers[polygonWarningType]!!)
+            constructLines(genericWarningBuffers[polygonWarningType]!!)
         } else {
-            deconstructGenericLines(genericWarningBuffers[polygonWarningType]!!)
+            deconstructLines(genericWarningBuffers[polygonWarningType]!!)
         }
     }
 
@@ -715,7 +715,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         tvsBuffers.isInitialized = false
     }
 
-    fun constructGenericLines(buffers: ObjectOglBuffers) {
+    fun constructLines(buffers: ObjectOglBuffers) {
         var list = listOf<Double>()
         when (buffers.type) {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type)
@@ -765,7 +765,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
-    fun deconstructGenericLines(buffers: ObjectOglBuffers) {
+    fun deconstructLines(buffers: ObjectOglBuffers) {
         buffers.chunkCount = 0
         buffers.isInitialized = false
     }
