@@ -44,6 +44,7 @@
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [ADD] more config checks in wxglrender ondraw (remove deconstruct stuff)
 // [REF] Settings -> Radar - rename SWO, add leading SPC
+// [FIX] MPD flickers at time on reload
 // [ADD] WPC Fronts to PolygonType
 ```
 [[_TOC_]]
