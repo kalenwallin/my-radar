@@ -95,5 +95,77 @@ object NexradLayerDownload {
                 })
             }
         }
+        //
+        // SPC Convective Outlook
+        //
+        if (PolygonType.SWO.pref) {
+            FutureVoid(context, { UtilitySwoDayOne.get(context) }, {
+                wxglRender.constructSwoLines()
+                wxglSurfaceView.requestRender()
+            })
+        } else {
+            wxglRender.deconstructSwoLines()
+        }
+        //
+        // Wind barbs and observations
+        //
+        if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref)) {
+            FutureVoid(context, { UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber) }, {
+                if (PolygonType.WIND_BARB.pref) {
+                    wxglRender.constructWBLines()
+                } else {
+                    wxglRender.deconstructWBLines()
+                }
+                if (PolygonType.OBS.pref) {
+                    UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
+                }
+                wxglSurfaceView.requestRender()
+            })
+        } else if (!PolygonType.WIND_BARB.pref) {
+            wxglRender.deconstructWBLines()
+        }
+        //
+        // TVS
+        //
+        if (PolygonType.TVS.pref) {
+            FutureVoid(context, { wxglRender.constructTvs() }) {
+                wxglSurfaceView.requestRender()
+            }
+        } else {
+            wxglRender.deconstructTvs()
+        }
+        //
+        // Hail Index (HI)
+        //
+        if (PolygonType.HI.pref) {
+            FutureVoid(context, { wxglRender.constructHi() }) {
+                wxglSurfaceView.requestRender()
+            }
+        } else {
+            wxglRender.deconstructHi()
+        }
+        //
+        // Storm Tracks (STI)
+        //
+        if (PolygonType.STI.pref) {
+            FutureVoid(context, { wxglRender.constructStiLines() }) {
+                wxglSurfaceView.requestRender()
+            }
+        } else {
+            wxglRender.deconstructStiLines()
+        }
+        //
+        // Spotters
+        //
+        if ((PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref)) {
+            FutureVoid(context, { wxglRender.constructSpotters() }) {
+                wxglSurfaceView.requestRender()
+                if (PolygonType.SPOTTER_LABELS.pref) {
+                    UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
+                }
+            }
+        } else {
+            wxglRender.deconstructSpotters()
+        }
     }
 }

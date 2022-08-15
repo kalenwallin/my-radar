@@ -40,16 +40,14 @@
 // [FIX] secondary roads don't enable immediately in nexrad
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] RadarPref - remove leading "radar"
-// [FIX] Nexrad new - wpc fronts exceptions
-// [REF] move some of radarUI into NexradDraw
 // [REF] remove archive mode flag
-// [FIX] wpc fronts on, animate then hit ref icon causes crash
 ```
 [[_TOC_]]
 
 ## 55663 2022_08_15
 * [REF] misc refactor
 * [FIX] wpc mpd as viewed in playlist has HTML tags showing (changed WpcTextProductsActivity.kt)
+* [REF] move SPC SWO, Obs, Windbarbs, tvs, hi, sti, and spotters into NexradLayerDownload
 
 ## 55662 2022_08_15
 * [REF] misc refactor

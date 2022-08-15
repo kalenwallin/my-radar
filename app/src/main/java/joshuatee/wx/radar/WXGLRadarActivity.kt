@@ -359,7 +359,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             NexradDraw.plotRadar(
                     wxglRender,
                     urlStr,
-                    this,
                     ::getGPSFromDouble,
                     ::getLatLon,
                     archiveMode
@@ -376,12 +375,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 if (restartedZoom) {
                     restartedZoom = false
                     ridChanged = false
-                }
-                if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
-                    UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
-                }
-                if (PolygonType.SPOTTER_LABELS.pref && !archiveMode) {
-                    UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
                 }
                 wxglSurfaceView.requestRender()
                 UtilityRadarUI.updateLastRadarTime(this)

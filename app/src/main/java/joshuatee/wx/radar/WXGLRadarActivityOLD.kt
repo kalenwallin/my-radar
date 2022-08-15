@@ -408,7 +408,6 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                 NexradDraw.plotRadar(
                         wxglRender,
                         urlStr,
-                        this@WXGLRadarActivityOLD,
                         ::getGPSFromDouble,
                         ::getLatLon,
                         archiveMode

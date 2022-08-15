@@ -22,7 +22,6 @@
 package joshuatee.wx.radar
 
 import android.app.Activity
-import android.content.Context
 import android.opengl.GLSurfaceView
 import android.view.View
 import androidx.appcompat.widget.Toolbar
@@ -201,7 +200,6 @@ internal object NexradDraw {
     fun plotRadar(
             wxglRender: WXGLRender,
             urlString: String,
-            context: Context,
             fnGps: () -> Unit,
             fnGetLatLon: () -> LatLon,
             archiveMode: Boolean
@@ -212,26 +210,6 @@ internal object NexradDraw {
         if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") {
             wxglRender.constructPolygons("", urlString, true)
         }
-        if ((PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref)) {
-            wxglRender.constructSpotters()
-        } else {
-            wxglRender.deconstructSpotters()
-        }
-        if (PolygonType.STI.pref) {
-            wxglRender.constructStiLines()
-        } else {
-            wxglRender.deconstructStiLines()
-        }
-        if (PolygonType.HI.pref) {
-            wxglRender.constructHi()
-        } else {
-            wxglRender.deconstructHi()
-        }
-        if (PolygonType.TVS.pref) {
-            wxglRender.constructTvs()
-        } else {
-            wxglRender.deconstructTvs()
-        }
         if (RadarPreferences.locationDotFollowsGps) {
             fnGps()
         }
@@ -240,20 +218,6 @@ internal object NexradDraw {
             wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archiveMode)
         } else {
             wxglRender.deconstructLocationDot()
-        }
-        if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref)) {
-            UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber)
-        }
-        if (PolygonType.WIND_BARB.pref) {
-            wxglRender.constructWBLines()
-        } else {
-            wxglRender.deconstructWBLines()
-        }
-        if (PolygonType.SWO.pref) {
-            UtilitySwoDayOne.get(context)
-            wxglRender.constructSwoLines()
-        } else {
-            wxglRender.deconstructSwoLines()
         }
     }
 

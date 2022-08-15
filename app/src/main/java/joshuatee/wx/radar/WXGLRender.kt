@@ -151,7 +151,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             ridGlobal = rid
         }
     private var prod = "N0Q"
-    private val defaultLineWidth = 2.0f
+//    private val defaultLineWidth = 2.0f
     private var ridPrefixGlobal = ""
     private var bgColorFRed = 0.0f
     private var bgColorFGreen = 0.0f
@@ -395,8 +395,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 } catch (e: Exception) { UtilityLog.handleException(e) }
             }
         }
-        // TODO FIXME below line not needed?
-//        GLES20.glLineWidth(defaultLineWidth)
         //
         // Geography
         //

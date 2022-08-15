@@ -393,7 +393,6 @@ class LocationFragment : Fragment() {
                 NexradDraw.plotRadar(
                         wxglRenders[idx],
                         "",
-                        MyApplication.appContext,
                         ::getGPSFromDouble,
                         ::getLatLon,
                         false)
@@ -408,14 +407,11 @@ class LocationFragment : Fragment() {
             // some time ago there were crashes caused by this additional content but I don't recall the details
             // guess it's worth another try to see if the issue back then was fixed in the various re-writes that have
             // occurred since
-            if (Location.isUS && idx == 0) {
-                if (PolygonType.SPOTTER_LABELS.pref) {
-                    UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
-                }
-            }
-            if (PolygonType.OBS.pref) {
-                UtilityWXGLTextObject.updateObservationsSinglePane(idx, wxglTextObjects)
-            }
+//            if (Location.isUS && idx == 0) {
+//                if (PolygonType.SPOTTER_LABELS.pref) {
+//                    UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
+//                }
+//            }
             wxglSurfaceViews[idx].requestRender()
             if (idx == oglrIdx) {
                 radarTime = radarTimeStampLocal
