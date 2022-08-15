@@ -47,7 +47,10 @@
 ```
 [[_TOC_]]
 
-## 55662 2022_08_14
+## 55663 2022_08_15
+* [REF] misc refactor
+
+## 55662 2022_08_15
 * [REF] misc refactor
 * [ADD] Nexrad on main screen and multipane nexrad now show SPC Convective Outlooks if configured to do so
 * [ADD] NexradDraw and move content from UtilityRadarUI
