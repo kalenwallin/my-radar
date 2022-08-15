@@ -21,8 +21,8 @@
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="joshuatee.wx"
-    android:versionCode="55663"
-    android:versionName="55663"
+    android:versionCode="55664"
+    android:versionName="55664"
     >
 
  <uses-permission android:name="android.permission.INTERNET" />
@@ -540,10 +540,6 @@
   </activity>
   <activity
       android:name=".radar.WXGLRadarActivity"
-      android:parentActivityName="WX" >
-  </activity>
-  <activity
-      android:name=".radar.WXGLRadarActivityNew"
       android:parentActivityName="WX" >
   </activity>
   <activity
