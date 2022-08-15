@@ -176,7 +176,7 @@ internal object NexradDraw {
             if (polygonType == PolygonType.WATCH && polygonType.pref && !archiveMode) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
             } else {
-                wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+                //wxglRender.deconstructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
             }
             wxglSurfaceView.requestRender()
         }.start()
