@@ -434,7 +434,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun initGeom() {
         if (!wxglRender.product.startsWith("2")) {
-            UtilityRadarUI.initWxOglGeom(
+            UtilityRadarUI.initGeom(
                     wxglSurfaceView,
                     wxglRender,
                     0,

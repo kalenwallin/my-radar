@@ -205,7 +205,7 @@ internal object UtilityRadarUI {
         wxglSurfaceView.archiveMode = archiveMode
     }
 
-    fun initWxOglGeom(
+    fun initGeom(
             wxglSurfaceView: WXGLSurfaceView,
             wxglRender: WXGLRender,
             index: Int,

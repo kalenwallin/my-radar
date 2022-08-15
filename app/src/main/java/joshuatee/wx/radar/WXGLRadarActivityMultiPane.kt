@@ -416,7 +416,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun getContent(glview: WXGLSurfaceView, oglr: WXGLRender, z: Int) {
         getContentPrep(z)
-        UtilityRadarUI.initWxOglGeom(
+        UtilityRadarUI.initGeom(
                 glview,
                 oglr,
                 z,

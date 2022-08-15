@@ -371,7 +371,7 @@ class LocationFragment : Fragment() {
         if (wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
             wxglRenders[idx].product = "N0U"
         }
-        UtilityRadarUI.initWxOglGeom(
+        UtilityRadarUI.initGeom(
                 wxglSurfaceViews[idx],
                 wxglRenders[idx],
                 idx,
