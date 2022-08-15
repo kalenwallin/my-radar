@@ -51,7 +51,8 @@
 * [REF] misc refactor
 * [ADD] Nexrad on main screen and multipane nexrad now show SPC Convective Outlooks if configured to do so
 * [ADD] NexradDraw and move content from UtilityRadarUI
-* [FIX] Nexrad long press observation diagloue was not respecting the text size setting
+* [FIX] Nexrad long press observation dialogue was not respecting the text size setting
+* [FIX] Nexrad new - wpc fronts exceptions (@Synchronized fun constructWpcFronts())
 
 ## 55661 2022_08_14
 * [REF] misc refactor

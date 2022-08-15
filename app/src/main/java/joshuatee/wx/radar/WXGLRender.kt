@@ -802,7 +802,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         deconstructWBCircle()
     }
 
-    fun constructWpcFronts() {
+    @Synchronized fun constructWpcFronts() {
         wpcFrontBuffersList = mutableListOf()
         wpcFrontPaints = mutableListOf()
         var coordinates: DoubleArray
