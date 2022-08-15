@@ -36,11 +36,12 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     init {
         storage.update(context)
-        color = Utility.readPrefInt(context, prefTokenColor, type.initialColor)
-        isEnabled = Utility.readPref(context, prefTokenEnabled, "false").startsWith("t")
-        if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
-            isEnabled = RadarPreferences.radarWarnings
-        }
+        update()
+//        color = Utility.readPrefInt(context, prefTokenColor, type.initialColor)
+//        isEnabled = Utility.readPref(context, prefTokenEnabled, "false").startsWith("t")
+//        if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
+//            isEnabled = RadarPreferences.warnings
+//        }
         timer = DownloadTimer("WARNINGS_" + getTypeName())
     }
 
@@ -77,7 +78,7 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
         color = Utility.readPrefInt(context, prefTokenColor, type.initialColor)
         isEnabled = Utility.readPref(context, prefTokenEnabled, "false").startsWith("t")
         if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
-            isEnabled = RadarPreferences.radarWarnings
+            isEnabled = RadarPreferences.warnings
         }
     }
 

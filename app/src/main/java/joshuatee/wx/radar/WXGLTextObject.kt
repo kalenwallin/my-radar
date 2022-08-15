@@ -93,7 +93,7 @@ class WXGLTextObject(
             if (wxglRender.zoom < 1.00f) {
                 oglrZoom = wxglRender.zoom * 0.8f
             }
-            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.radarTextSize
+            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.textSize
             val cityMinZoom = 0.50
             if (wxglRender.zoom > cityMinZoom) {
                 val cityExtLength = UtilityCitiesExtended.cities.size
@@ -133,7 +133,7 @@ class WXGLTextObject(
     }
 
     private fun initializeCountyLabels(context: Context) {
-        if (RadarPreferences.radarCountyLabels) {
+        if (RadarPreferences.countyLabels) {
             UtilityCountyLabels.create(context)
             countyLabelsInitialized = true
         }
@@ -142,7 +142,7 @@ class WXGLTextObject(
     private fun getScale() = 8.1f * wxglRender.zoom / UIPreferences.deviceScale * (glviewWidth / 800.0f * UIPreferences.deviceScale) / textViewFudgeFactor
 
     private fun addCountyLabels() {
-        if (RadarPreferences.radarCountyLabels && countyLabelsInitialized) {
+        if (RadarPreferences.countyLabels && countyLabelsInitialized) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             hideCountyLabels()
             wxglSurfaceView.countyLabels.clear()
@@ -151,7 +151,7 @@ class WXGLTextObject(
             if (wxglRender.zoom < 1.00f) {
                 oglrZoom = wxglRender.zoom * 0.8f
             }
-            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.65f * RadarPreferences.radarTextSize
+            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.65f * RadarPreferences.textSize
             if (wxglRender.zoom > 1.50) {
                 UtilityCountyLabels.countyName.indices.forEach {
                     checkAndDrawText(
@@ -189,7 +189,7 @@ class WXGLTextObject(
             if (wxglRender.zoom < 1.00f) {
                 oglrZoom = wxglRender.zoom * 0.8f
             }
-            textSize = UIPreferences.textSizeSmall * oglrZoom * RadarPreferences.radarTextSize * 0.75f
+            textSize = UIPreferences.textSizeSmall * oglrZoom * RadarPreferences.textSize * 0.75f
             if (wxglRender.zoom > 0.5) {
                 // spotter list make copy first
                 // multiple bug reports against this
@@ -337,7 +337,7 @@ class WXGLTextObject(
                             spotterLat,
                             spotterLon * -1,
                            RadarPreferences.colorSpotter,
-                           UIPreferences.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.radarTextSize
+                           UIPreferences.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.textSize
                     )
                     if (drawText) {
                         if (!report) {
@@ -398,7 +398,7 @@ class WXGLTextObject(
     }
 
     fun addWpcPressureCenters() {
-        if (RadarPreferences.radarShowWpcFronts) {
+        if (RadarPreferences.showWpcFronts) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             hideWpcPressureCenters()
             wxglSurfaceView.pressureCenterLabels.clear()
@@ -407,7 +407,7 @@ class WXGLTextObject(
             if (wxglRender.zoom < 1.00f) {
                 oglrZoom = wxglRender.zoom * 0.8f
             }
-            textSize = UIPreferences.textSizeNormal * RadarPreferences.radarTextSize
+            textSize = UIPreferences.textSizeNormal * RadarPreferences.textSize
             if (wxglRender.zoom < (0.5 / wxglRender.zoomScreenScaleFactor)) {
                 UtilityWpcFronts.pressureCenters.indices.forEach {
                     var color = Color.rgb(0,127,225)
@@ -432,7 +432,7 @@ class WXGLTextObject(
 
     fun addObservations() {
         if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && observationsInitialized) {
-            val obsExtZoom = RadarPreferences.radarObsExtZoom.toDouble()
+            val obsExtZoom = RadarPreferences.obsExtZoom.toDouble()
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             spotterLat = 0.0
             spotterLon = 0.0
@@ -444,7 +444,7 @@ class WXGLTextObject(
             if (wxglRender.zoom < 1.0f) {
                 oglrZoom = wxglRender.zoom * 0.8f
             }
-            textSize = UIPreferences.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.radarTextSize
+            textSize = UIPreferences.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.textSize
             val obsArr = UtilityMetar.metarDataList[paneNumber].obsArr.toList()
             val obsArrExt = UtilityMetar.metarDataList[paneNumber].obsArrExt.toList()
             if (wxglRender.zoom > 0.5) {

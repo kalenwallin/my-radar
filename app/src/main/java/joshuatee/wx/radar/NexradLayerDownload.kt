@@ -86,7 +86,7 @@ object NexradLayerDownload {
         // WPC Fronts download/update
         //
         if (showWpcFronts) {
-            if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
+            if (RadarPreferences.showWpcFronts && !archiveMode) {
                 FutureVoid(context, { UtilityWpcFronts.get(context) }, {
                     if (!wxglRender.product.startsWith("2")) {
                         NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)

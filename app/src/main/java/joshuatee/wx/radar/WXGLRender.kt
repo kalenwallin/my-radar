@@ -412,33 +412,24 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
         // whether or not to respect the display being touched needs to be stored in object gl buffers
         if (!displayHold) {
-//            listOf(spotterBuffers, hiBuffers, tvsBuffers, wbCircleBuffers).forEach {
-//                if (zoom > it.scaleCutOff) {
-//                    drawTriangles(it)
-//                }
-//            }
             GLES20.glLineWidth(3.0f)
             listOf(stiBuffers, wbGustsBuffers, wbBuffers).forEach {
-                if (zoom > it.scaleCutOff) {
+                if (it.type.pref && zoom > it.scaleCutOff) {
                     GLES20.glLineWidth(it.type.size)
                     drawPolygons(it, 16)
                 }
             }
             listOf(spotterBuffers, hiBuffers, tvsBuffers, wbCircleBuffers).forEach {
-                if (zoom > it.scaleCutOff) {
+                if (it.type.pref && zoom > it.scaleCutOff) {
                     drawTriangles(it)
                 }
             }
-//            listOf(wbCircleBuffers).forEach {
-//                if (zoom > it.scaleCutOff) {
-//                    drawTriangles(it)
-//                }
-//            }
         }
         //
         // location dots
         //
-        GLES20.glLineWidth(RadarPreferences.radarGpsCircleLineSize.toFloat())
+        // TODO FIXME convert pref to Float
+        GLES20.glLineWidth(RadarPreferences.gpsCircleLineSize.toFloat())
         drawTriangles(locationDotBuffers)
         if (RadarPreferences.locationDotFollowsGps && locCircleBuffers.floatBuffer.capacity() != 0 && locCircleBuffers.indexBuffer.capacity() != 0 && locCircleBuffers.colorBuffer.capacity() != 0) {
             locCircleBuffers.chunkCount = 1
@@ -457,22 +448,29 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // MPD, MCD, Watch
         //
         GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
-        listOf(PolygonType.MPD, PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
-            drawPolygons(polygonBuffers[it]!!, 8)
+        if (PolygonType.MCD.pref) {
+            listOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
+                drawPolygons(polygonBuffers[it]!!, 8)
+            }
+        }
+        if (PolygonType.MPD.pref) {
+            drawPolygons(polygonBuffers[PolygonType.MPD]!!, 8)
         }
         //
         // SPC Convective Outlook
         //
-        GLES20.glLineWidth(PolygonType.SWO.size)
-        listOf(swoBuffers).forEach {
-            drawPolygons(it, 8)
+        if (PolygonType.SWO.pref) {
+            GLES20.glLineWidth(PolygonType.SWO.size)
+            listOf(swoBuffers).forEach {
+                drawPolygons(it, 8)
+            }
         }
         //
         // WPC Fronts
         //
-        if (zoom < (0.50 / zoomScreenScaleFactor)) {
+        if (RadarPreferences.showWpcFronts && zoom < (0.50 / zoomScreenScaleFactor)) {
             // FIXME TODO custom size
-            GLES20.glLineWidth(RadarPreferences.radarWatchMcdLineSize)
+            GLES20.glLineWidth(RadarPreferences.watchMcdLineSize)
             wpcFrontBuffersList.forEach {
                 drawElement(it)
             }
@@ -637,7 +635,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     fun constructLocationDot(locXCurrent: String, locYCurrentF: String, archiveMode: Boolean) {
         var locYCurrent = locYCurrentF
         var locationMarkers = mutableListOf<Double>()
-        locationDotBuffers.lenInit = RadarPreferences.radarLocdotSize.toFloat()
+        locationDotBuffers.lenInit = PolygonType.LOCDOT.size
         locYCurrent = locYCurrent.replace("-", "")
         val x = locXCurrent.toDoubleOrNull() ?: 0.0
         val y = locYCurrent.toDoubleOrNull() ?: 0.0
@@ -683,7 +681,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     fun constructSpotters() {
         spotterBuffers.isInitialized = false
-        spotterBuffers.lenInit = RadarPreferences.radarSpotterSize.toFloat()
+        spotterBuffers.lenInit = PolygonType.SPOTTER.size
         spotterBuffers.triangleCount = 6
         UtilitySpotter.get(context)
         spotterBuffers.xList = UtilitySpotter.x
@@ -696,7 +694,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructHi() {
-        hiBuffers.lenInit = RadarPreferences.radarHiSize.toFloat()
+        hiBuffers.lenInit = PolygonType.HI.size
         val stormList = WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString)
         hiBuffers.setXYList(stormList)
         constructTriangles(hiBuffers)
@@ -720,7 +718,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructTvs() {
-        tvsBuffers.lenInit = RadarPreferences.radarTvsSize.toFloat()
+        tvsBuffers.lenInit = PolygonType.TVS.size
         tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
         constructTriangles(tvsBuffers)
     }
@@ -852,7 +850,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     private fun constructWBCircle() {
-        wbCircleBuffers.lenInit = RadarPreferences.radarAviationSize.toFloat()
+        wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
         wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
         wbCircleBuffers.yList = UtilityMetar.metarDataList[paneNumber].y
         wbCircleBuffers.colorIntArray = UtilityMetar.metarDataList[paneNumber].obsArrAviationColor

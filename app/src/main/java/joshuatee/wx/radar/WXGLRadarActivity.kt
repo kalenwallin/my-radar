@@ -256,7 +256,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
             wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
-        if (RadarPreferences.radarShowLegend) {
+        if (RadarPreferences.showLegend) {
             showLegend()
         }
         title = wxglRender.product
@@ -463,7 +463,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setTitleWithWarningCounts() {
-        if (RadarPreferences.radarWarnings) {
+        if (RadarPreferences.warnings) {
             title = wxglRender.product + " (" +
                     WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
                     WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
@@ -899,12 +899,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
             legend = ViewColorLegend(this, wxglRender.product)
             relativeLayout.addView(legend, layoutParams)
-            RadarPreferences.radarShowLegend = true
+            RadarPreferences.showLegend = true
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "true")
         } else {
             relativeLayout.removeView(legend)
             legendShown = false
-            RadarPreferences.radarShowLegend = false
+            RadarPreferences.showLegend = false
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "false")
         }
     }
@@ -979,7 +979,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getReflectivity() {
-        if (RadarPreferences.radarIconsLevel2 && wxglRender.product.matches("N[0-3]Q".toRegex())) {
+        if (RadarPreferences.iconsLevel2 && wxglRender.product.matches("N[0-3]Q".toRegex())) {
             wxglRender.product = "L2REF"
             tiltOption = false
         } else {
@@ -995,7 +995,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getVelocity() {
-        if (RadarPreferences.radarIconsLevel2 && wxglRender.product.matches("N[0-3]U".toRegex())) {
+        if (RadarPreferences.iconsLevel2 && wxglRender.product.matches("N[0-3]U".toRegex())) {
             wxglRender.product = "L2VEL"
             tiltOption = false
         } else {

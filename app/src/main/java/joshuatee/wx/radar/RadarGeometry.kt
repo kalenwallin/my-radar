@@ -61,15 +61,15 @@ object RadarGeometry {
     fun initialize(context: Context, type: GeographyType) {
         var stateLinesFileResId = R.raw.statev2
         countState = 205748
-        if (RadarPreferences.radarStateHires) {
+        if (RadarPreferences.stateHires) {
             stateLinesFileResId = R.raw.statev3
             countState = 1166552
             countStateUs = 1166552
         }
-        if (RadarPreferences.radarCamxBorders) {
+        if (RadarPreferences.camxBorders) {
             countState += caCnt + mxCnt
         }
-        if (RadarPreferences.radarCountyHires) {
+        if (RadarPreferences.countyHires) {
             countyFileResId = R.raw.countyv2
             countCounty = 820852
         }
@@ -83,7 +83,7 @@ object RadarGeometry {
                 hwExtFileResId
         )
         val countArr = listOf(countLakes, countHw, countCounty, countStateUs, caCnt, mxCnt, countHwExt)
-        val prefArr = listOf(true, true, true, true, RadarPreferences.radarCamxBorders, RadarPreferences.radarCamxBorders, RadarPreferences.radarHwEnhExt)
+        val prefArr = listOf(true, true, true, true, RadarPreferences.camxBorders, RadarPreferences.camxBorders, RadarPreferences.hwEnhExt)
         when (type) {
             GeographyType.STATE_LINES -> {
                 stateRelativeBuffer = ByteBuffer.allocateDirect(4 * countState)
@@ -101,8 +101,9 @@ object RadarGeometry {
                     loadBuffer(context, fileIds[s], hwRelativeBuffer, countArr[s], prefArr[s])
                 }
             }
+            // TODO FIXME Use GeographyType
             GeographyType.HIGHWAYS_EXTENDED -> {
-                if (RadarPreferences.radarHwEnhExt) {
+                if (RadarPreferences.hwEnhExt) {
                     hwExtRelativeBuffer = ByteBuffer.allocateDirect(4 * countHwExt)
                     hwExtRelativeBuffer.order(ByteOrder.nativeOrder())
                     hwExtRelativeBuffer.position(0)

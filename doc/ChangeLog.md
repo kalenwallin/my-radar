@@ -41,16 +41,21 @@
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] RadarPref - remove leading "radar"
 // [REF] remove archive mode flag
+// [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
+// [ADD] more config checks in wxglrender ondraw (remove deconstruct stuff)
+// [REF] Settings -> Radar - rename SWO, add leading SPC
+// [ADD] WPC Fronts to PolygonType
 ```
 [[_TOC_]]
 
 ## 55664 2022_08_15
-*
+* [REF] radarPref - remove leading "radar" in vars
 
 ## 55663 2022_08_15
 * [REF] misc refactor
 * [FIX] wpc mpd as viewed in playlist has HTML tags showing (changed WpcTextProductsActivity.kt)
 * [REF] move SPC SWO, Obs, Windbarbs, tvs, hi, sti, and spotters into NexradLayerDownload
+* [ADD] wxglrender - ondraw, check if enabled before drawing
 
 ## 55662 2022_08_15
 * [REF] misc refactor

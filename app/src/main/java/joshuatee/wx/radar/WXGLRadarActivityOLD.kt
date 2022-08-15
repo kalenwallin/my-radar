@@ -278,7 +278,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
             wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
             wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
-        if (RadarPreferences.radarShowLegend) {
+        if (RadarPreferences.showLegend) {
             showLegend()
         }
         title = wxglRender.product
@@ -496,7 +496,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
             val torCount = WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning)
             val ffwCount = WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning)
 
-            if (RadarPreferences.radarWarnings) {
+            if (RadarPreferences.warnings) {
                 title = wxglRender.product + " (" + tstCount.toString() + "," + torCount.toString() + "," + ffwCount.toString() + ")"
             }
             if (PolygonType.MCD.pref && !archiveMode) {
@@ -515,7 +515,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                     NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
-            if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
+            if (RadarPreferences.showWpcFronts && !archiveMode) {
                 withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivityOLD) }
                 if (!wxglRender.product.startsWith("2")) {
                     NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
@@ -960,12 +960,12 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
             layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
             legend = ViewColorLegend(this, wxglRender.product)
             rl.addView(legend, layoutParams)
-            RadarPreferences.radarShowLegend = true
+            RadarPreferences.showLegend = true
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "true")
         } else {
             rl.removeView(legend)
             legendShown = false
-            RadarPreferences.radarShowLegend = false
+            RadarPreferences.showLegend = false
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "false")
         }
     }
@@ -1040,7 +1040,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getReflectivity() {
-        if (RadarPreferences.radarIconsLevel2 && wxglRender.product.matches("N[0-3]Q".toRegex())) {
+        if (RadarPreferences.iconsLevel2 && wxglRender.product.matches("N[0-3]Q".toRegex())) {
             wxglRender.product = "L2REF"
             tiltOption = false
         } else {
@@ -1056,7 +1056,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getVelocity() {
-        if (RadarPreferences.radarIconsLevel2 && wxglRender.product.matches("N[0-3]U".toRegex())) {
+        if (RadarPreferences.iconsLevel2 && wxglRender.product.matches("N[0-3]U".toRegex())) {
             wxglRender.product = "L2VEL"
             tiltOption = false
         } else {

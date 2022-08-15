@@ -184,7 +184,7 @@ internal object NexradDraw {
 
     fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
         Thread {
-            if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
+            if (RadarPreferences.showWpcFronts && !archiveMode) {
                 try {
                     wxglRender.constructWpcFronts()
                 } catch (e: Exception) {
