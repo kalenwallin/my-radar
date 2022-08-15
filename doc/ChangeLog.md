@@ -39,7 +39,6 @@
 // [REF] SettingsColorPaletteEditor.kt move away from deprecated file launcher technique
 // [FIX] secondary roads don't enable immediately in nexrad
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
-// [REF] RadarPref - remove leading "radar"
 // [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [ADD] wxglrender remove deconstruct stuff
