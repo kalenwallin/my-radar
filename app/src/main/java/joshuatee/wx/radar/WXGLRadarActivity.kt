@@ -116,7 +116,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var locYCurrent = ""
     private var urlStr = ""
     private var fixedSite = false
-    private lateinit var rl: RelativeLayout
+    private lateinit var relativeLayout: RelativeLayout
     private var latD = 0.0
     private var lonD = 0.0
     private var locationManager: LocationManager? = null
@@ -205,9 +205,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(touchImage, wxglSurfaceView))
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
-        rl = findViewById(R.id.rl)
-        rl.addView(wxglSurfaceView)
-        val relativeLayouts = arrayOf(rl)
+        relativeLayout = findViewById(R.id.rl)
+        relativeLayout.addView(wxglSurfaceView)
+        val relativeLayouts = arrayOf(relativeLayout)
         wxglRender = WXGLRender(this, 0)
         wxglRenders.add(wxglRender)
         wxglSurfaceViews.add(wxglSurfaceView)
@@ -906,11 +906,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
             layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
             legend = ViewColorLegend(this, wxglRender.product)
-            rl.addView(legend, layoutParams)
+            relativeLayout.addView(legend, layoutParams)
             RadarPreferences.radarShowLegend = true
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "true")
         } else {
-            rl.removeView(legend)
+            relativeLayout.removeView(legend)
             legendShown = false
             RadarPreferences.radarShowLegend = false
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "false")
@@ -918,11 +918,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun updateLegend() {
-        rl.removeView(legend)
+        relativeLayout.removeView(legend)
         val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
         layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
         legend = ViewColorLegend(this, wxglRender.product)
-        rl.addView(legend, layoutParams)
+        relativeLayout.addView(legend, layoutParams)
     }
 
     private fun stopAnimation() {
