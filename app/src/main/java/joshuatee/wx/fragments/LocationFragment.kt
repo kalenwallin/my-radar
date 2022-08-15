@@ -396,7 +396,7 @@ class LocationFragment : Fragment() {
                         MyApplication.appContext,
                         ::getGPSFromDouble,
                         ::getLatLon,
-                        true)
+                        false)
             }
         }) {
             if (idx == oglrIdx) {

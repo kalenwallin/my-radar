@@ -362,7 +362,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     this,
                     ::getGPSFromDouble,
                     ::getLatLon,
-                    true,
                     archiveMode
             )
         }, {

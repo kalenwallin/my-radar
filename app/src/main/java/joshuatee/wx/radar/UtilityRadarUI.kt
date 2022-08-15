@@ -334,8 +334,7 @@ internal object UtilityRadarUI {
             context: Context,
             fnGps: () -> Unit,
             fnGetLatLon: () -> LatLon,
-            showExtras: Boolean,
-            archiveMode: Boolean = false
+            archiveMode: Boolean
     ) {
         // TODO FIXME break up - spotters, getStateMetarArrayForWXOGL
         wxglRender.constructPolygons("", urlString, true)
@@ -343,58 +342,48 @@ internal object UtilityRadarUI {
         if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") {
             wxglRender.constructPolygons("", urlString, true)
         }
-        if ((PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) && !archiveMode) {
+        if ((PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref)) {
             wxglRender.constructSpotters()
         } else {
             wxglRender.deconstructSpotters()
         }
-        if (PolygonType.STI.pref && !archiveMode) {
+        if (PolygonType.STI.pref) {
             wxglRender.constructStiLines()
         } else {
             wxglRender.deconstructStiLines()
         }
-        if (PolygonType.HI.pref && !archiveMode) {
+        if (PolygonType.HI.pref) {
             wxglRender.constructHi()
         } else {
             wxglRender.deconstructHi()
         }
-        if (PolygonType.TVS.pref && !archiveMode) {
+        if (PolygonType.TVS.pref) {
             wxglRender.constructTvs()
         } else {
             wxglRender.deconstructTvs()
         }
-        if (RadarPreferences.locationDotFollowsGps && !archiveMode) {
+        if (RadarPreferences.locationDotFollowsGps) {
             fnGps()
         }
-        if (PolygonType.LOCDOT.pref || archiveMode || RadarPreferences.locationDotFollowsGps) {
+        if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
             wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archiveMode)
         } else {
             wxglRender.deconstructLocationDot()
         }
-        if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
+        if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref)) {
             UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber)
         }
-        if (PolygonType.WIND_BARB.pref && !archiveMode) {
+        if (PolygonType.WIND_BARB.pref) {
             wxglRender.constructWBLines()
         } else {
             wxglRender.deconstructWBLines()
         }
-        if (showExtras) {
-            /*if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && !archiveMode) {
-                UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber)
-            }
-            if (PolygonType.WIND_BARB.pref && !archiveMode) {
-                wxglRender.constructWBLines()
-            } else {
-                wxglRender.deconstructWBLines()
-            }*/
-            if (PolygonType.SWO.pref && !archiveMode) {
-                UtilitySwoDayOne.get(context)
-                wxglRender.constructSwoLines()
-            } else {
-                wxglRender.deconstructSwoLines()
-            }
+        if (PolygonType.SWO.pref) {
+            UtilitySwoDayOne.get(context)
+            wxglRender.constructSwoLines()
+        } else {
+            wxglRender.deconstructSwoLines()
         }
     }
 

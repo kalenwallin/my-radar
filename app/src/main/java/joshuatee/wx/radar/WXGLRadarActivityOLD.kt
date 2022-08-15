@@ -411,7 +411,6 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                         this@WXGLRadarActivityOLD,
                         ::getGPSFromDouble,
                         ::getLatLon,
-                        true,
                         archiveMode
                 )
             }
