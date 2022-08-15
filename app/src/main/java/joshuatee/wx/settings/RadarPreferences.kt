@@ -122,7 +122,7 @@ object RadarPreferences {
     var wxoglSizeDefault = 13
     var wxoglRememberLocation = false
     var wxoglRadarAutoRefresh = false
-    var radarLocationUpdateInterval = 10
+    var locationUpdateInterval = 10
 
     var wxoglZoom = 0.0f
     var wxoglRid = ""
@@ -133,7 +133,7 @@ object RadarPreferences {
     fun initRadarPreferences() {
         showRadarWhenPan = getInitialPreference("SHOW_RADAR_WHEN_PAN", "true")
         showWpcFronts = getInitialPreference("RADAR_SHOW_WPC_FRONTS", "false")
-        radarLocationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
+        locationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
         warnings = getInitialPreference("COD_WARNINGS_DEFAULT", "false")
         locationDotFollowsGps = getInitialPreference("LOCDOT_FOLLOWS_GPS", "false")
         dualpaneshareposn = getInitialPreference("DUALPANE_SHARE_POSN", "true")
@@ -227,7 +227,6 @@ object RadarPreferences {
         colorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
         colorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
         nexradBackgroundColor = getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
-
     }
 
     fun initGenericRadarWarnings(context: Context) {

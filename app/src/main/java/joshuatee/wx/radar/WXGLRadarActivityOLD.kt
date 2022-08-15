@@ -339,7 +339,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                     locationManager?.requestLocationUpdates(
                             LocationManager.GPS_PROVIDER,
                             //20000.toLong(),
-                            (RadarPreferences.radarLocationUpdateInterval * 1000).toLong(),
+                            (RadarPreferences.locationUpdateInterval * 1000).toLong(),
                             WXGLNexrad.radarLocationUpdateDistanceInMeters,
                             locationListener
                     )
