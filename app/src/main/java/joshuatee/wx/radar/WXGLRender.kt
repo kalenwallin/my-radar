@@ -730,10 +730,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     fun constructLines(buffers: ObjectOglBuffers) {
         var list = listOf<Double>()
         when (buffers.type) {
-            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type)
-            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers)
+            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type).toList()
+            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers).toList()
             else -> if (buffers.warningType != null) {
-                list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!)
+                list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!).toList()
             }
         }
         buffers.breakSize = 15000
