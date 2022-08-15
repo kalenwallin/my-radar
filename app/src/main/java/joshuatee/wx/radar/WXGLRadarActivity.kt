@@ -392,7 +392,14 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         oldProd = wxglRender.product
         animRan = false
         firstRun = false
-        NexradLayerDownload.download(this, numberOfPanes, archiveMode, wxglRender, wxglSurfaceView, wxglTextObjects, ::setTitleWithWarningCounts)
+        NexradLayerDownload.download(
+                this,
+                numberOfPanes,
+                archiveMode,
+                wxglRender,
+                wxglSurfaceView,
+                wxglTextObjects,
+                ::setTitleWithWarningCounts)
     }
 
     private fun getContentPrep() {
