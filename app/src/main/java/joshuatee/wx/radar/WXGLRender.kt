@@ -213,7 +213,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     // final arg is whether or not to perform decompression
-    fun constructPolygons(fileName: String, urlStr: String, performDecomp: Boolean) {
+    @Synchronized fun constructPolygons(fileName: String, urlStr: String, performDecomp: Boolean) {
         radarBuffers.fileName = fileName
         totalBins = 0
         // added to allow animations to skip a frame and continue
