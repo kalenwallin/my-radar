@@ -100,7 +100,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
     private val locCircleBuffers = ObjectOglBuffers()
     private val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
-    private val genericWarningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
+    private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
     private var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
     private var wpcFrontPaints = mutableListOf<Int>()
     private val colorSwo = intArrayOf(
@@ -190,7 +190,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             Jni.genIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
         }
         PolygonWarningType.values().forEach {
-            genericWarningBuffers[it] = ObjectOglBuffers(ObjectPolygonWarning.polygonDataByType[it]!!)
+            warningBuffers[it] = ObjectOglBuffers(ObjectPolygonWarning.polygonDataByType[it]!!)
         }
         if (UtilityUI.isTablet()) {
             zoomScreenScaleFactor = 2.0
@@ -441,7 +441,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // warnings
         //
         GLES20.glLineWidth(PolygonType.TOR.size)
-        genericWarningBuffers.values.forEach {
+        warningBuffers.values.forEach {
             if (it.warningType!!.isEnabled) {
                 drawPolygons(it, 8)
             }
@@ -613,10 +613,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructWarningLines(polygonWarningType: PolygonWarningType) {
-        if (genericWarningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
-            constructLines(genericWarningBuffers[polygonWarningType]!!)
+        if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
+            constructLines(warningBuffers[polygonWarningType]!!)
         } else {
-            deconstructLines(genericWarningBuffers[polygonWarningType]!!)
+            deconstructLines(warningBuffers[polygonWarningType]!!)
         }
     }
 
