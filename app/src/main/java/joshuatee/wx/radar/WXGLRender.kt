@@ -226,8 +226,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 product = "N0Q"
             }
         }
+        //
+        // Download the radar file
         // if fn is empty string then we need to fetch the radar file
         // if set, its part of an anim sequence
+        //
         if (radarBuffers.fileName == "") {
             ridPrefixGlobal = WXGLDownload.getRadarFile(context, urlStr, this.rid, prod, indexString, tdwr)
             radarBuffers.fileName = if (!product.contains("L2")) {
@@ -238,6 +241,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
         }
         radarBuffers.setProductCodeFromString(product)
+        //
+        // extract information from the header
+        //
         try {
             when {
                 // Level 2
@@ -263,6 +269,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
         radarBuffers.initialize()
         radarBuffers.setToPositionZero()
+        //
+        // decode the radar file
+        //
         val objectColorPalette =
                 if (ObjectColorPalette.colorMap.containsKey(radarBuffers.productCode.toInt())) {
                     ObjectColorPalette.colorMap[radarBuffers.productCode.toInt()]!!
