@@ -842,9 +842,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
     }
 
-    fun deconstructWpcFronts() {
-        wpcFrontBuffersList = mutableListOf()
-    }
+//    fun deconstructWpcFronts() {
+//        wpcFrontBuffersList = mutableListOf()
+//    }
 
     private fun deconstructWBLinesGusts() {
         wbGustsBuffers.isInitialized = false
