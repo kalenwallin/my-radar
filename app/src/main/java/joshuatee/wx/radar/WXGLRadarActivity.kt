@@ -211,7 +211,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         wxglRender = WXGLRender(this, 0)
         wxglRenders.add(wxglRender)
         wxglSurfaceViews.add(wxglSurfaceView)
-        UtilityRadarUI.initGlView(
+        NexradDraw.initGlView(
                 wxglSurfaceView,
                 wxglSurfaceViews,
                 wxglRender,
@@ -356,7 +356,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContentPrep()
         initGeom()
         FutureVoid(this, {
-            UtilityRadarUI.plotRadar(
+            NexradDraw.plotRadar(
                     wxglRender,
                     urlStr,
                     this,
@@ -440,7 +440,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun initGeom() {
         if (!wxglRender.product.startsWith("2")) {
-            UtilityRadarUI.initGeom(
+            NexradDraw.initGeom(
                     wxglSurfaceView,
                     wxglRender,
                     0,

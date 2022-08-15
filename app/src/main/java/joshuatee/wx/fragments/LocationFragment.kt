@@ -240,7 +240,7 @@ class LocationFragment : Fragment() {
         getContent()
         if (UIPreferences.locDisplayImg) {
             wxglSurfaceViews.indices.forEach {
-                glviewInitialized = UtilityRadarUI.initGlviewFragment(
+                glviewInitialized = NexradDraw.initGlviewFragment(
                         wxglSurfaceViews[it],
                         it,
                         wxglRenders,
@@ -335,7 +335,7 @@ class LocationFragment : Fragment() {
         if (UIPreferences.locDisplayImg) {
             if (!glviewInitialized) {
                 wxglSurfaceViews.indices.forEach {
-                    glviewInitialized = UtilityRadarUI.initGlviewFragment(
+                    glviewInitialized = NexradDraw.initGlviewFragment(
                             wxglSurfaceViews[it],
                             it,
                             wxglRenders,
@@ -371,7 +371,7 @@ class LocationFragment : Fragment() {
         if (wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
             wxglRenders[idx].product = "N0U"
         }
-        UtilityRadarUI.initGeom(
+        NexradDraw.initGeom(
                 wxglSurfaceViews[idx],
                 wxglRenders[idx],
                 idx,
@@ -390,7 +390,7 @@ class LocationFragment : Fragment() {
             //at joshuatee.wx.fragments.LocationFragment.access$getActivityReference$p (LocationFragment.kt:65)
             //at joshuatee.wx.fragments.LocationFragment$getRadar$1$3.invokeSuspend (LocationFragment.kt:440)
             if (Location.isUS && mActivity != null) {
-                UtilityRadarUI.plotRadar(
+                NexradDraw.plotRadar(
                         wxglRenders[idx],
                         "",
                         MyApplication.appContext,
@@ -576,7 +576,7 @@ class LocationFragment : Fragment() {
 
     private fun resetAllGlview() {
         wxglSurfaceViews.indices.forEach {
-            UtilityRadarUI.resetGlview(wxglSurfaceViews[it], wxglRenders[it])
+            NexradDraw.resetGlview(wxglSurfaceViews[it], wxglRenders[it])
             wxglTextObjects[it].addLabels()
         }
     }

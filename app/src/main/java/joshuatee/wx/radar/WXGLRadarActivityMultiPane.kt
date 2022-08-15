@@ -281,7 +281,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // UtilityLog.d("wx", "DEBUG2: " + resources.displayMetrics.heightPixels.toString())
         //UtilityLog.d("wx", "DEBUG2: " + this.resources.configuration.screenHeightDp)
         panesList.forEach {
-            UtilityRadarUI.initGlView(
+            NexradDraw.initGlView(
                     wxglSurfaceViews[it],
                     wxglSurfaceViews,
                     wxglRenders[it],
@@ -416,7 +416,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun getContent(glview: WXGLSurfaceView, oglr: WXGLRender, z: Int) {
         getContentPrep(z)
-        UtilityRadarUI.initGeom(
+        NexradDraw.initGeom(
                 glview,
                 oglr,
                 z,
@@ -430,7 +430,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 ::getLatLon
         )
         FutureVoid(this, {
-            UtilityRadarUI.plotRadar(oglr, "", this, ::getGpsFromDouble, ::getLatLon, false)
+            NexradDraw.plotRadar(oglr, "", this, ::getGpsFromDouble, ::getLatLon, false)
         }) {
             if (!oglInView) {
                 glviewShow()

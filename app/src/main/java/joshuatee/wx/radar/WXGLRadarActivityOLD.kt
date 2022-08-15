@@ -234,7 +234,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
         wxglRender = WXGLRender(this, 0)
         wxglRenders.add(wxglRender)
         wxglSurfaceViews.add(wxglSurfaceView)
-        UtilityRadarUI.initGlView(
+        NexradDraw.initGlView(
                 wxglSurfaceView,
                 wxglSurfaceViews,
                 wxglRender,
@@ -389,7 +389,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
             setStarButton()
             toolbar.subtitle = ""
             if (!wxglRender.product.startsWith("2")) {
-                UtilityRadarUI.initGeom(
+                NexradDraw.initGeom(
                         wxglSurfaceView,
                         wxglRender,
                         0,
@@ -405,7 +405,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                 )
             }
             withContext(Dispatchers.IO) {
-                UtilityRadarUI.plotRadar(
+                NexradDraw.plotRadar(
                         wxglRender,
                         urlStr,
                         this@WXGLRadarActivityOLD,
@@ -456,7 +456,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                         it.download()
                     }
                     if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
+                        NexradDraw.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
                     }
                 }
             }
@@ -506,20 +506,20 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                     ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(this@WXGLRadarActivityOLD)
                 }
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
-                    UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
             if (PolygonType.MPD.pref && !archiveMode) {
                 withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(this@WXGLRadarActivityOLD) }
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
             if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
                 withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivityOLD) }
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
                 }
                 UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
             }

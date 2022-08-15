@@ -47,7 +47,7 @@ object NexradLayerDownload {
             if (it.isEnabled) {
                 FutureVoid(context, it::download) {
                     if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
+                        NexradDraw.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
                     }
                     radarUpdateFn()
                 }
@@ -61,14 +61,14 @@ object NexradLayerDownload {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(context)
             }) {
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
             FutureVoid(context, {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.download(context)
             }) {
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             }
         }
@@ -78,7 +78,7 @@ object NexradLayerDownload {
         if (PolygonType.MPD.pref && !archiveMode) {
             FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(context) }, {
                 if (!wxglRender.product.startsWith("2")) {
-                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
                 }
             })
         }
@@ -89,7 +89,7 @@ object NexradLayerDownload {
             if (RadarPreferences.radarShowWpcFronts && !archiveMode) {
                 FutureVoid(context, { UtilityWpcFronts.get(context) }, {
                     if (!wxglRender.product.startsWith("2")) {
-                        UtilityRadarUI.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
+                        NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
                     }
                     UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
                 })
