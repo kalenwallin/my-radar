@@ -534,7 +534,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     // if the rectangular projection is realized.
-    fun constructGenericGeographic(buffers: ObjectOglBuffers) {
+    fun constructGeographic(buffers: ObjectOglBuffers) {
         if (!buffers.isInitialized) {
             buffers.count = buffers.geotype.count
             buffers.breakSize = 30000
@@ -563,11 +563,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.setToPositionZero()
     }
 
-    fun deconstructGenericGeographic(buffers: ObjectOglBuffers) {
+    fun deconstructGeographic(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
     }
 
-    private fun constructGenericLinesShort(buffers: ObjectOglBuffers, list: List<Double>) {
+    private fun constructLinesShort(buffers: ObjectOglBuffers, list: List<Double>) {
         val remainder: Int
         buffers.initialize(4 * 4 * list.size, 0, 3 * 4 * list.size, buffers.type.color)
         try {
@@ -605,14 +605,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructStiLines() {
-        constructGenericLinesShort(stiBuffers, WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers))
+        constructLinesShort(stiBuffers, WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers))
     }
 
     fun deconstructStiLines() {
         deconstructLines(stiBuffers)
     }
 
-    fun constructGenericWarningLines(polygonWarningType: PolygonWarningType) {
+    fun constructWarningLines(polygonWarningType: PolygonWarningType) {
         if (genericWarningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
             constructLines(genericWarningBuffers[polygonWarningType]!!)
         } else {
@@ -771,13 +771,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructWBLines() {
-        constructGenericLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
+        constructLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
         constructWBLinesGusts()
         constructWBCircle()
     }
 
     private fun constructWBLinesGusts() {
-        constructGenericLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
+        constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
     }
 
     fun deconstructWBLines() {

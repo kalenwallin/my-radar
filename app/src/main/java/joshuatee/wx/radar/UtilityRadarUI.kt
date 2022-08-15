@@ -234,10 +234,10 @@ internal object UtilityRadarUI {
             ).forEach {
                 Thread {
                     if (it.pref) {
-                        wxglRender.constructGenericGeographic(wxglRender.geographicBuffers[it]!!)
+                        wxglRender.constructGeographic(wxglRender.geographicBuffers[it]!!)
                         wxglSurfaceView.requestRender()
                     } else {
-                        wxglRender.deconstructGenericGeographic(wxglRender.geographicBuffers[it]!!)
+                        wxglRender.deconstructGeographic(wxglRender.geographicBuffers[it]!!)
                     }
                 }.start()
             }
@@ -247,7 +247,7 @@ internal object UtilityRadarUI {
         Thread {
             ObjectPolygonWarning.polygonDataByType.values.forEach {
                 if (it.isEnabled) {
-                    wxglRender.constructGenericWarningLines(it.type)
+                    wxglRender.constructWarningLines(it.type)
                 }
             }
             if (PolygonType.MCD.pref && !archiveMode) {
@@ -289,7 +289,7 @@ internal object UtilityRadarUI {
 
     fun plotWarningPolygon(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         Thread {
-            wxglRender.constructGenericWarningLines(polygonWarningType)
+            wxglRender.constructWarningLines(polygonWarningType)
             wxglSurfaceView.requestRender()
         }.start()
     }
