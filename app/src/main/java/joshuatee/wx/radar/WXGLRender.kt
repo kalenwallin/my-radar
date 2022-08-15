@@ -396,7 +396,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
         }
         // TODO FIXME below line not needed?
-        GLES20.glLineWidth(defaultLineWidth)
+//        GLES20.glLineWidth(defaultLineWidth)
         //
         // Geography
         //
@@ -456,16 +456,22 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
         }
         //
-        // mpd, mcd, watch
+        // MPD, MCD, Watch
         //
         GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
         listOf(PolygonType.MPD, PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
             drawPolygons(polygonBuffers[it]!!, 8)
         }
+        //
+        // SPC Convective Outlook
+        //
         GLES20.glLineWidth(PolygonType.SWO.size)
         listOf(swoBuffers).forEach {
             drawPolygons(it, 8)
         }
+        //
+        // WPC Fronts
+        //
         if (zoom < (0.50 / zoomScreenScaleFactor)) {
             GLES20.glLineWidth(RadarPreferences.radarWatchMcdLineSize)
             wpcFrontBuffersList.forEach {
