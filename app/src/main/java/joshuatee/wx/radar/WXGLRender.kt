@@ -869,6 +869,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     @Synchronized fun constructSwoLines() {
+        swoBuffers.isInitialized = false
         val hashSwo = UtilitySwoDayOne.hashSwo.toMap()
         var coordinates: DoubleArray
         val fSize = (0..4).filter { hashSwo[it] != null }.sumOf { hashSwo.getOrElse(it) { listOf() }.size }
@@ -882,7 +883,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             swoBuffers.chunkCount = totalBinsSwo / swoBuffers.breakSize
             swoBuffers.chunkCount = swoBuffers.chunkCount + 1
         }
-        swoBuffers.isInitialized = true
         (0..4).forEach {
             if (hashSwo[it] != null) {
                 for (j in hashSwo.getOrElse(it) { listOf() }.indices step 4) {
@@ -901,6 +901,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 }
             }
         }
+        swoBuffers.isInitialized = true
     }
 
     fun deconstructSwoLines() {
