@@ -26,7 +26,6 @@ import joshuatee.wx.radar.WXGLPolygonWarnings
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownloadNws
-import joshuatee.wx.util.UtilityLog
 
 class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
@@ -46,9 +45,9 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
     }
 
     fun download() {
-        UtilityLog.d("wxWARN1_DEBUG", type.toString() + " " + getTypeName())
+//        UtilityLog.d("wxWARN1_DEBUG", type.toString() + " " + getTypeName())
         if (timer.isRefreshNeeded(context)) {
-            UtilityLog.d("wxWARN2_DEBUG", type.toString() + " " + getTypeName())
+//            UtilityLog.d("wxWARN2_DEBUG", type.toString() + " " + getTypeName())
             val html = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(getUrl())
             if (html != "") {
                 storage.valueSet(context, html)

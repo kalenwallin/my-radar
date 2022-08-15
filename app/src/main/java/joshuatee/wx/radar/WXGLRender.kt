@@ -473,6 +473,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // WPC Fronts
         //
         if (zoom < (0.50 / zoomScreenScaleFactor)) {
+            // FIXME TODO custom size
             GLES20.glLineWidth(RadarPreferences.radarWatchMcdLineSize)
             wpcFrontBuffersList.forEach {
                 drawElement(it)
