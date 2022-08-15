@@ -43,6 +43,7 @@
 // [FIX] Nexrad new - wpc fronts exceptions
 // [REF] move some of radarUI into NexradDraw
 // [REF] remove archive mode flag
+// [FIX] Long press obs text size
 // [FIX] wpc fronts on, animate then hit ref icon causes crash
 ```
 [[_TOC_]]
