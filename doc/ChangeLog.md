@@ -42,7 +42,6 @@
 // [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [ADD] wxglrender remove deconstruct stuff
-// [FIX] MPD flickers at time on reload
 ```
 [[_TOC_]]
 
