@@ -110,6 +110,8 @@ class ObjectDialogue {
         val ad = alertDialog.create()
         ad.setCanceledOnTouchOutside(true)
         ad.show()
+        val textView: TextView = ad.findViewById(android.R.id.message)!!
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
     }
 
     fun setupTextView(textView: TextView) {
