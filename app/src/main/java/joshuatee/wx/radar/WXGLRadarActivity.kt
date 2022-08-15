@@ -487,7 +487,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         inOglAnim = true
         animRan = true
-        // TODO FIXME
         withContext(Dispatchers.IO) {
             frameCountGlobal = frameCount
             var animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, wxglRender.rid, wxglRender.product)
@@ -507,7 +506,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
-                    // TODO pass wxglRender only
                     animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, wxglRender.rid, wxglRender.product)
                     try {
                         animArray.indices.forEach {
