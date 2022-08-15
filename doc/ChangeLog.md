@@ -41,7 +41,7 @@
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] RadarPref - remove leading "radar"
 // [FIX] Nexrad new - wpc fronts exceptions
-
+// [REF] move some of radarUI into NexradDraw
 ```
 [[_TOC_]]
 
