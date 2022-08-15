@@ -471,9 +471,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setTitleWithWarningCounts() {
-//        val tstCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTst.value)
-//        val torCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardTor.value)
-//        val ffwCount = ObjectWarning.getStormCount(ObjectPolygonWarning.severeDashboardFfw.value)
         val tstCount = WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning)
         val torCount = WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning)
         val ffwCount = WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning)
