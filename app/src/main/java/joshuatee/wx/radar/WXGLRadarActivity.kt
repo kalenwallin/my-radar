@@ -602,7 +602,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 return true
             }
         }
-        // TODO mark begin of menu stuff
         when (item.itemId) {
             R.id.action_help -> ObjectDialogue( this,
                     resources.getString(R.string.help_radar)
@@ -1053,32 +1052,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
-            KeyEvent.KEYCODE_2 -> {
-                if (event.isCtrlPressed) {
-                    showMultipaneRadar("2")
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_4 -> {
-                if (event.isCtrlPressed) {
-                    showMultipaneRadar("4")
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_L -> {
-                if (event.isCtrlPressed) {
-                    showMap()
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_M -> {
-                if (event.isCtrlPressed) {
-                    toolbarBottom.showOverflowMenu()
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_A -> {
-                if (event.isCtrlPressed) {
+            KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar("2")
+            KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) showMultipaneRadar("4")
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) showMap()
+            KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
+            KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) {
                     if (inOglAnim) {
                         inOglAnim = false
                         inOglAnimPaused = false
@@ -1094,61 +1072,25 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
                     }
                 }
-                return true
-            }
-            KeyEvent.KEYCODE_F -> {
-                if (event.isCtrlPressed) {
-                    actionToggleFavorite()
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_R -> {
-                if (event.isCtrlPressed) {
-                    getReflectivity()
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_V -> {
-                if (event.isCtrlPressed) {
-                    getVelocity()
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_SLASH -> {
-                if (event.isAltPressed) {
-                    ObjectDialogue(this, Utility.showRadarShortCuts())
-                }
-                return true
-            }
-            KeyEvent.KEYCODE_REFRESH -> {
-                getContent()
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_UP -> {
-                if (event.isCtrlPressed) {
+            KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) actionToggleFavorite()
+            KeyEvent.KEYCODE_R -> if (event.isCtrlPressed) getReflectivity()
+            KeyEvent.KEYCODE_V -> if (event.isCtrlPressed) getVelocity()
+            KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showRadarShortCuts())
+            KeyEvent.KEYCODE_REFRESH -> getContent()
+            KeyEvent.KEYCODE_DPAD_UP -> if (event.isCtrlPressed) {
                     wxglSurfaceView.zoomOutByKey()
                 } else {
                     wxglSurfaceView.onScrollByKeyboard(0.0f, -20.0f)
                 }
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_DOWN -> {
-                if (event.isCtrlPressed) {
+            KeyEvent.KEYCODE_DPAD_DOWN -> if (event.isCtrlPressed) {
                     wxglSurfaceView.zoomInByKey()
                 } else {
                     wxglSurfaceView.onScrollByKeyboard(0.0f, 20.0f)
                 }
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_LEFT -> {
-                wxglSurfaceView.onScrollByKeyboard(-20.0f, 0.0f)
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                wxglSurfaceView.onScrollByKeyboard(20.0f, 0.0f)
-                return true
-            }
+            KeyEvent.KEYCODE_DPAD_LEFT -> wxglSurfaceView.onScrollByKeyboard(-20.0f, 0.0f)
+            KeyEvent.KEYCODE_DPAD_RIGHT -> wxglSurfaceView.onScrollByKeyboard(20.0f, 0.0f)
             else -> return super.onKeyUp(keyCode, event)
         }
+        return true
     }
 }
