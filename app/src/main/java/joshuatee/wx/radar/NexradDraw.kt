@@ -168,7 +168,7 @@ internal object NexradDraw {
             if (polygonType.pref && !archiveMode) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[polygonType]!!)
             } else {
-                wxglRender.deconstructLines(wxglRender.polygonBuffers[polygonType]!!)
+                // wxglRender.deconstructLines(wxglRender.polygonBuffers[polygonType]!!)
             }
             //
             // PolygonType.WATCH and PolygonType.WATCH_TORNADO need to be handled together
@@ -191,7 +191,7 @@ internal object NexradDraw {
                     UtilityLog.handleException(e)
                 }
             } else {
-                wxglRender.deconstructWpcFronts()
+                // wxglRender.deconstructWpcFronts()
             }
             wxglSurfaceView.requestRender()
         }.start()
