@@ -484,7 +484,14 @@ class LocationFragment : Fragment() {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             if (progress != 50000) {
                 idxIntG = idx
-                UtilityRadarUI.addItemsToLongPress(radarLongPressItems, Location.x, Location.y, activityReference, wxglSurfaceViews[idx], wxglRenders[idx], dialogRadarLongPress!!)
+                UtilityRadarUI.setupContextMenu(
+                        radarLongPressItems,
+                        Location.x,
+                        Location.y,
+                        activityReference,
+                        wxglSurfaceViews[idx],
+                        wxglRenders[idx],
+                        dialogRadarLongPress!!)
             } else {
                 (0 until numberOfRadars).forEach {
                     wxglTextObjects[it].addLabels()

@@ -82,7 +82,7 @@ internal object UtilityRadarUI {
         }
     }
 
-    fun addItemsToLongPress(
+    fun setupContextMenu(
             longPressList: MutableList<String>,
             lat: String,
             lon: String,

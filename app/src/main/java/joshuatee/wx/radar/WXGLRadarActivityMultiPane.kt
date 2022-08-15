@@ -901,7 +901,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             idxIntAl = idxInt
             if (progress != 50000) {
-                UtilityRadarUI.addItemsToLongPress(
+                UtilityRadarUI.setupContextMenu(
                         alertDialogStatusAl,
                         locXCurrent,
                         locYCurrent,
