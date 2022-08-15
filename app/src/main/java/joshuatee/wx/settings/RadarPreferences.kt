@@ -111,7 +111,7 @@ object RadarPreferences {
     var colorObs = 0
     var colorObsWindbarbs = 0
     var colorCountyLabels = 0
-    var nexradRadarBackgroundColor = 0
+    var nexradBackgroundColor = 0
 
     var uiAnimIconFrames = "rid"
     var useJni = false
@@ -226,7 +226,7 @@ object RadarPreferences {
         colorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
         colorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
         colorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
-        nexradRadarBackgroundColor = getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
+        nexradBackgroundColor = getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
 
     }
 
