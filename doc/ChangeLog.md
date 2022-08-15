@@ -42,11 +42,13 @@
 // [REF] RadarPref - remove leading "radar"
 // [FIX] Nexrad new - wpc fronts exceptions
 // [REF] move some of radarUI into NexradDraw
+// [REF] remove archive mode flag
 ```
 [[_TOC_]]
 
 ## 55662 2022_08_14
 * [REF] misc refactor
+* [ADD] Nexrad on main screen and multipane nexrad now show SPC Convective Outlooks if configured to do so
 
 ## 55661 2022_08_14
 * [REF] misc refactor

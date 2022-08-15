@@ -430,7 +430,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 ::getLatLon
         )
         FutureVoid(this, {
-            UtilityRadarUI.plotRadar(oglr, "", this, ::getGpsFromDouble, ::getLatLon, false)
+            UtilityRadarUI.plotRadar(oglr, "", this, ::getGpsFromDouble, ::getLatLon, true)
         }) {
             if (!oglInView) {
                 glviewShow()
