@@ -23,8 +23,6 @@ usAlerts - if landscape do 2 cols
 
 wxglrender - why does drawPolygons exist, could drawElement be used?
 
-WXGLRender, why does swo buffer not have polygon type as arg?
-
 UtilityLocation (one line if above this)
         val sites = GlobalArrays.soundingSites.map { RID(it, getSiteLocation(it, "SND")) } as MutableList<RID>
 

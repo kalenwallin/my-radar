@@ -96,7 +96,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
             PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
     )
-    private val swoBuffers = ObjectOglBuffers()
+    private val swoBuffers = ObjectOglBuffers(PolygonType.SWO)
     private val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
     private val locCircleBuffers = ObjectOglBuffers()
     private val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
