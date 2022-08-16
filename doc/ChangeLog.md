@@ -50,7 +50,6 @@
 * [ADD] Nexrad radar has had a large chunk of it re-written to modernize the code and to help improve performance
 *       by doing more work in parallel. Please do email me if any bugs are encountered.
 
-
 ## 55665 2022_08_16
 * [ADD] WPC Fronts to PolygonType
 * [ADD] wxglrender remove deconstruct stuff
