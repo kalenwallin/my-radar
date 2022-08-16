@@ -7,8 +7,6 @@ move somewhere else? UtilityImg.getBlankBitmap() - Image?
 
 https://stackoverflow.com/questions/44170028/android-how-to-detect-if-night-mode-is-on-when-using-appcompatdelegate-mode-ni
 
-if using new radar mosaic, misc tab should show last saved
-
 look to replace all title = with call to setSubTitle, rename method
 setTitleWithWarningCounts
 

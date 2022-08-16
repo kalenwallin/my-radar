@@ -33,7 +33,7 @@ import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityString
 
-class ObjectAlertSummary(private val context: Context, private val mainBox: VBox, private val scrollView: ScrollView) {
+class ObjectAlertSummary(private val context: Context, mainBox: VBox, private val scrollView: ScrollView) {
 
     private var totalAlertsCnt = 0
     var navList = listOf<String>()

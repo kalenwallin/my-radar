@@ -40,8 +40,7 @@
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
-// [REF] change to ObjectPolygonWarning.polygonDataByType.values.forEach { from PolygonWarningType.values().forEach {
-//                 ObjectPolygonWarning.polygonList
+// [REF] RadarGeometry use map based off GeographyType
 ```
 [[_TOC_]]
 
@@ -50,6 +49,7 @@
 * [ADD] Us Alerts - if in landscape do 2 columns
 * [ADD] Nexrad radar has had a large chunk of it re-written to modernize the code and to help improve performance
 *       by doing more work in parallel. Please do email me if any bugs are encountered.
+* [ADD] For new NWS radar mosaic, tile icon in MISC tab will show the last viewed location. Main submenu will continue to show nearest image.
 
 ## 55665 2022_08_16
 * [ADD] WPC Fronts to PolygonType

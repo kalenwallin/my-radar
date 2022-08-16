@@ -107,7 +107,7 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 //                PolygonType.SMW to "SMW"
         )
 
-        private val polygonList = listOf(
+        val polygonList = listOf(
             PolygonWarningType.SpecialMarineWarning,
             PolygonWarningType.SnowSquallWarning,
             PolygonWarningType.DustStormWarning,

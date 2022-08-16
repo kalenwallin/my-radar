@@ -58,6 +58,14 @@ object RadarGeometry {
     var lakesRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
     var countyRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
 
+    val dataByType = mapOf(
+            GeographyType.STATE_LINES to ByteBuffer.allocateDirect(0),
+            GeographyType.HIGHWAYS to ByteBuffer.allocateDirect(0),
+            GeographyType.HIGHWAYS_EXTENDED to ByteBuffer.allocateDirect(0),
+            GeographyType.LAKES to ByteBuffer.allocateDirect(0),
+            GeographyType.COUNTY_LINES to ByteBuffer.allocateDirect(0),
+    )
+
     fun initialize(context: Context, type: GeographyType) {
         var stateLinesFileResId = R.raw.statev2
         countState = 205748
@@ -146,3 +154,25 @@ object RadarGeometry {
         }
     }
 }
+
+/*
+
+from wxc2 (aka wxqt)
+
+unordered_map<RadarGeometryTypeEnum, RadarGeomInfo> RadarGeometry::dataByType;
+
+void RadarGeometry::initialize() {
+    for (auto t : {
+        StateLines,
+        CountyLines,
+        HwLines,
+        HwExtLines,
+        LakeLines,
+        CaLines,
+        MxLines,
+    }) {
+        dataByType[t] = RadarGeomInfo{t};
+    }
+}
+
+ */
