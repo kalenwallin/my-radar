@@ -51,10 +51,10 @@ object NexradLayerDownload {
             }
         }
         //
-        // MCD / Watch download/update
+        // MPD, MCD / Watch download/update
         //
-        if (PolygonType.MCD.pref && !archiveMode) {
-            listOf(PolygonType.WATCH, PolygonType.MCD).forEach {
+        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
+            if (it.pref && !archiveMode) {
                 FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[it]!!.download(context) }) {
                     NexradDraw.plotPolygons(it, wxglSurfaceView, wxglRender, archiveMode)
                 }
@@ -63,11 +63,11 @@ object NexradLayerDownload {
         //
         // MPD download/update
         //
-        if (PolygonType.MPD.pref && !archiveMode) {
-            FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(context) }, {
-                NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
-            })
-        }
+//        if (PolygonType.MPD.pref && !archiveMode) {
+//            FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(context) }, {
+//                NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
+//            })
+//        }
         //
         // WPC Fronts download/update
         //
