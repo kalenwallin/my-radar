@@ -54,16 +54,23 @@ object NexradLayerDownload {
         // MCD / Watch download/update
         //
         if (PolygonType.MCD.pref && !archiveMode) {
-            FutureVoid(context, {
-                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(context)
-            }) {
-                NexradDraw.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
+            listOf(PolygonType.WATCH, PolygonType.MCD).forEach {
+                FutureVoid(context, {
+                    ObjectPolygonWatch.polygonDataByType[it]!!.download(context)
+                }) {
+                    NexradDraw.plotPolygons(it, wxglSurfaceView, wxglRender, archiveMode)
+                }
             }
-            FutureVoid(context, {
-                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.download(context)
-            }) {
-                NexradDraw.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
-            }
+//            FutureVoid(context, {
+//                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(context)
+//            }) {
+//                NexradDraw.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
+//            }
+//            FutureVoid(context, {
+//                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.download(context)
+//            }) {
+//                NexradDraw.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
+//            }
         }
         //
         // MPD download/update
