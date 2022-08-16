@@ -102,8 +102,6 @@ object NexradLayerDownload {
                 wxglRender.constructSwoLines()
                 wxglSurfaceView.requestRender()
             })
-        } else {
-            //wxglRender.deconstructSwoLines()
         }
         //
         // Wind barbs and observations
@@ -112,16 +110,12 @@ object NexradLayerDownload {
             FutureVoid(context, { UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber) }, {
                 if (PolygonType.WIND_BARB.pref) {
                     wxglRender.constructWBLines()
-                } else {
-//                    wxglRender.deconstructWBLines()
                 }
                 if (PolygonType.OBS.pref) {
                     UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
                 }
                 wxglSurfaceView.requestRender()
             })
-        } else if (!PolygonType.WIND_BARB.pref) {
-//            wxglRender.deconstructWBLines()
         }
         //
         // TVS
@@ -130,8 +124,6 @@ object NexradLayerDownload {
             FutureVoid(context, { wxglRender.constructTvs() }) {
                 wxglSurfaceView.requestRender()
             }
-        } else {
-//            wxglRender.deconstructTvs()
         }
         //
         // Hail Index (HI)
@@ -140,8 +132,6 @@ object NexradLayerDownload {
             FutureVoid(context, { wxglRender.constructHi() }) {
                 wxglSurfaceView.requestRender()
             }
-        } else {
-//            wxglRender.deconstructHi()
         }
         //
         // Storm Tracks (STI)
@@ -150,8 +140,6 @@ object NexradLayerDownload {
             FutureVoid(context, { wxglRender.constructStiLines() }) {
                 wxglSurfaceView.requestRender()
             }
-        } else {
-            //wxglRender.deconstructStiLines()
         }
         //
         // Spotters
@@ -163,8 +151,6 @@ object NexradLayerDownload {
                     UtilityWXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
                 }
             }
-        } else {
-//            wxglRender.deconstructSpotters()
         }
     }
 }
