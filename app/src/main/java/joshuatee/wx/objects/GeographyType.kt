@@ -25,59 +25,53 @@ import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.settings.RadarPreferences
 import java.nio.ByteBuffer
 
-enum class GeographyType constructor(var relativeBuffer: ByteBuffer, var count: Int, var color: Int, var pref: Boolean, var lineWidth: Float) {
+enum class GeographyType constructor(var count: Int, var color: Int, var pref: Boolean, var lineWidth: Float) {
 
     STATE_LINES(
-            RadarGeometry.stateRelativeBuffer,
+//            RadarGeometry.dataByType[STATE_LINES]!!,
             RadarGeometry.countState,
             RadarPreferences.colorState,
             true,
             RadarPreferences.stateLineSize.toFloat()
     ),
     COUNTY_LINES(
-            RadarGeometry.countyRelativeBuffer,
+//            RadarGeometry.dataByType[COUNTY_LINES]!!,
             RadarGeometry.countCounty,
             RadarPreferences.colorCounty,
             RadarPreferences.county,
             RadarPreferences.countyLineSize.toFloat()
     ),
     LAKES(
-            RadarGeometry.lakesRelativeBuffer,
+//            RadarGeometry.dataByType[LAKES]!!,
             RadarGeometry.countLakes,
             RadarPreferences.colorLakes,
             RadarPreferences.lakes,
             RadarPreferences.lakeLineSize.toFloat()
     ),
     HIGHWAYS(
-            RadarGeometry.hwRelativeBuffer,
+//            RadarGeometry.dataByType[HIGHWAYS]!!,
             RadarGeometry.countHw,
             RadarPreferences.colorHw,
             RadarPreferences.hw,
             RadarPreferences.hwLineSize.toFloat()
     ),
     HIGHWAYS_EXTENDED(
-            RadarGeometry.hwExtRelativeBuffer,
+//            RadarGeometry.dataByType[HIGHWAYS_EXTENDED]!!,
             RadarGeometry.countHwExt,
             RadarPreferences.colorHwExt,
             RadarPreferences.hwEnhExt,
             RadarPreferences.hwExtLineSize.toFloat()
     ),
-    CITIES(ByteBuffer.allocate(0), 0, RadarPreferences.colorCity, RadarPreferences.cities, 0.0f),
-    COUNTY_LABELS(ByteBuffer.allocate(0), 0, RadarPreferences.colorCountyLabels, RadarPreferences.countyLabels, 0.0f),
-    NONE(ByteBuffer.allocateDirect(0), 0, 0, false, 0.0f);
+    CITIES(0, RadarPreferences.colorCity, RadarPreferences.cities, 0.0f),
+    COUNTY_LABELS(0, RadarPreferences.colorCountyLabels, RadarPreferences.countyLabels, 0.0f),
+    NONE(0, 0, false, 0.0f);
 
     // FIXME refresh rest of values
     companion object {
         fun refresh() {
-            HIGHWAYS_EXTENDED.relativeBuffer = RadarGeometry.hwExtRelativeBuffer
-            STATE_LINES.relativeBuffer = RadarGeometry.stateRelativeBuffer
             STATE_LINES.count = RadarGeometry.countState
-            COUNTY_LINES.relativeBuffer = RadarGeometry.countyRelativeBuffer
             COUNTY_LINES.count = RadarGeometry.countCounty
-            HIGHWAYS.relativeBuffer = RadarGeometry.hwRelativeBuffer
             HIGHWAYS.count = RadarGeometry.countHw
-            HIGHWAYS_EXTENDED.relativeBuffer = RadarGeometry.hwExtRelativeBuffer
-            LAKES.relativeBuffer = RadarGeometry.lakesRelativeBuffer
             STATE_LINES.color = RadarPreferences.colorState
             COUNTY_LINES.color = RadarPreferences.colorCounty
             LAKES.color = RadarPreferences.colorLakes

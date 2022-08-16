@@ -130,7 +130,7 @@ class MyApplication : Application() {
             loadedBuffers = true
             ColorPalettes.initialize(context)
             RadarPreferences.initGenericRadarWarnings(context)
-            GeographyType.values().forEach {
+            RadarGeometry.dataByType.keys.forEach {
                 RadarGeometry.initialize(context, it)
             }
             GeographyType.refresh()
