@@ -61,14 +61,6 @@ object NexradLayerDownload {
             }
         }
         //
-        // MPD download/update
-        //
-//        if (PolygonType.MPD.pref && !archiveMode) {
-//            FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(context) }, {
-//                NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
-//            })
-//        }
-        //
         // WPC Fronts download/update
         //
         if (showWpcFronts) {
@@ -83,16 +75,16 @@ object NexradLayerDownload {
         // SPC Convective Outlook
         //
         if (PolygonType.SWO.pref) {
-            FutureVoid(context, { UtilitySwoDayOne.get(context) }, {
+            FutureVoid(context, { UtilitySwoDayOne.get(context) }) {
                 wxglRender.constructSwoLines()
                 wxglSurfaceView.requestRender()
-            })
+            }
         }
         //
         // Wind barbs and observations
         //
-        if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref)) {
-            FutureVoid(context, { UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber) }, {
+        if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
+            FutureVoid(context, { UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber) }) {
                 if (PolygonType.WIND_BARB.pref) {
                     wxglRender.constructWBLines()
                 }
@@ -100,7 +92,7 @@ object NexradLayerDownload {
                     UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
                 }
                 wxglSurfaceView.requestRender()
-            })
+            }
         }
         //
         // TVS
@@ -129,7 +121,7 @@ object NexradLayerDownload {
         //
         // Spotters
         //
-        if ((PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref)) {
+        if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
             FutureVoid(context, { wxglRender.constructSpotters() }) {
                 wxglSurfaceView.requestRender()
                 if (PolygonType.SPOTTER_LABELS.pref) {
