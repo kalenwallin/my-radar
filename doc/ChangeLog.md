@@ -40,7 +40,8 @@
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
-// 
+// [REF] change to ObjectPolygonWarning.polygonDataByType.values.forEach { from PolygonWarningType.values().forEach {
+//                 ObjectPolygonWarning.polygonList
 ```
 [[_TOC_]]
 
