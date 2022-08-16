@@ -446,6 +446,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         //
         // MCD, Watch
         //
+        // TODO FIXME move if inside loop and fold in MPD
         GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
         if (PolygonType.MCD.pref) {
             listOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
