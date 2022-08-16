@@ -190,7 +190,6 @@ internal object NexradDraw {
             fnGetLatLon: () -> LatLon,
             archiveMode: Boolean
     ) {
-        //  TODO FIXME break up - spotters, getStateMetarArrayForWXOGL
         wxglRender.constructPolygons("", urlString, true)
         // work-around for a bug in which raster doesn't show on first launch
         if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") {
