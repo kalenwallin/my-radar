@@ -33,16 +33,15 @@ import android.webkit.WebView
 import android.widget.RelativeLayout
 import android.widget.ScrollView
 import androidx.fragment.app.Fragment
+import joshuatee.wx.Extensions.parse
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.util.*
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.notifications.UtilityNotificationTools
 import joshuatee.wx.objects.*
 import joshuatee.wx.radar.*
 import joshuatee.wx.settings.*
-import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.*
 
 class LocationFragment : Fragment() {
