@@ -831,10 +831,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun showRadarScanInfo() {
         var scanInfo = ""
-        val infoArr = Array(numberOfPanes) { "" }
         panesList.forEach {
-            infoArr[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
-            scanInfo += infoArr[it] + GlobalVariables.newline + GlobalVariables.newline
+            scanInfo += WXGLNexrad.getRadarInfo(this,(it + 1).toString()) + GlobalVariables.newline + GlobalVariables.newline
         }
         ObjectDialogue(this, scanInfo)
     }

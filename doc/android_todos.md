@@ -21,8 +21,6 @@ in Radar , move pref to top of method
 
 usAlerts - if landscape do 2 cols
 
-wxglrender - why does drawPolygons exist, could drawElement be used?
-
 UtilityLocation (one line if above this)
         val sites = GlobalArrays.soundingSites.map { RID(it, getSiteLocation(it, "SND")) } as MutableList<RID>
 
@@ -39,17 +37,6 @@ UtilityToolbar, rename
     fun fullScreenMode(toolbar: Toolbar, blank: Boolean) {
         toolbar.elevation = UIPreferences.elevationPref
     }
-
-nexrad multipane 
-- use map
-    private fun showRadarScanInfo() {
-        var scanInfo = ""
-        val infoArr = Array(numberOfPanes) { "" }
-        panesList.forEach {
-            infoArr[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
-            scanInfo += infoArr[it] + GlobalVariables.newline + GlobalVariables.newline
-        }
-        ObjectDialogue(this, scanInfo)
 
 LocationFragments - cardViews is list of type CardView not Card
 
