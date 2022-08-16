@@ -576,10 +576,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.setToPositionZero()
     }
 
-//    fun deconstructGeographic(buffers: ObjectOglBuffers) {
-//        buffers.isInitialized = false
-//    }
-
     private fun constructLinesShort(buffers: ObjectOglBuffers, list: List<Double>) {
         val remainder: Int
         buffers.initialize(4 * 4 * list.size, 0, 3 * 4 * list.size, buffers.type.color)
@@ -620,10 +616,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     fun constructStiLines() {
         constructLinesShort(stiBuffers, WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers))
     }
-
-//    fun deconstructStiLines() {
-//        deconstructLines(stiBuffers)
-//    }
 
     fun constructWarningLines(polygonWarningType: PolygonWarningType) {
         if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
@@ -690,10 +682,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructTriangles(spotterBuffers)
     }
 
-//    fun deconstructSpotters() {
-//        spotterBuffers.isInitialized = false
-//    }
-
     fun constructHi() {
         hiBuffers.lenInit = PolygonType.HI.size
         val stormList = WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString)
@@ -714,19 +702,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
-//    fun deconstructHi() {
-//        hiBuffers.isInitialized = false
-//    }
-
     fun constructTvs() {
         tvsBuffers.lenInit = PolygonType.TVS.size
         tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
         constructTriangles(tvsBuffers)
     }
-
-//    fun deconstructTvs() {
-//        tvsBuffers.isInitialized = false
-//    }
 
     fun constructLines(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
@@ -779,11 +759,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
-//    fun deconstructLines(buffers: ObjectOglBuffers) {
-//        buffers.chunkCount = 0
-//        buffers.isInitialized = false
-//    }
-
     fun constructWBLines() {
         constructLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
         constructWBLinesGusts()
@@ -793,12 +768,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private fun constructWBLinesGusts() {
         constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
     }
-
-//    fun deconstructWBLines() {
-//        wbBuffers.isInitialized = false
-//        deconstructWBLinesGusts()
-//        deconstructWBCircle()
-//    }
 
     @Synchronized fun constructWpcFronts() {
         wpcFrontBuffersList = mutableListOf()
@@ -843,14 +812,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
     }
 
-//    fun deconstructWpcFronts() {
-//        wpcFrontBuffersList = mutableListOf()
-//    }
-
-//    private fun deconstructWBLinesGusts() {
-//        wbGustsBuffers.isInitialized = false
-//    }
-
     private fun constructWBCircle() {
         wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
         wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
@@ -864,10 +825,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         wbCircleBuffers.draw(projectionNumbers)
         wbCircleBuffers.isInitialized = true
     }
-
-//    private fun deconstructWBCircle() {
-//        wbCircleBuffers.isInitialized = false
-//    }
 
     @Synchronized fun constructSwoLines() {
         swoBuffers.isInitialized = false
@@ -904,10 +861,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
         swoBuffers.isInitialized = true
     }
-
-//    fun deconstructSwoLines() {
-//        swoBuffers.isInitialized = false
-//    }
 
     fun setHiInit(hiInit: Boolean) {
         hiBuffers.isInitialized = hiInit
