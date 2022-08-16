@@ -86,7 +86,7 @@ internal object NexradDraw {
             wxglSurfaceViews: List<WXGLSurfaceView>,
             fnGps: () -> Unit,
             fnGetLatLon: () -> LatLon,
-            archiveMode: Boolean = false
+            archiveMode: Boolean
     ) {
         wxglRender.initializeGeometry()
         if (oldRadarSites[index] != wxglRenders[index].rid) {

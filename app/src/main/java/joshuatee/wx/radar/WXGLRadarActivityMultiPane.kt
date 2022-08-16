@@ -427,7 +427,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 objectImageMap,
                 wxglSurfaceViews,
                 ::getGpsFromDouble,
-                ::getLatLon
+                ::getLatLon,
+                false
         )
         FutureVoid(this, {
             NexradDraw.plotRadar(oglr, "", ::getGpsFromDouble, ::getLatLon, false)

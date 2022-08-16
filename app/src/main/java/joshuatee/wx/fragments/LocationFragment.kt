@@ -382,7 +382,8 @@ class LocationFragment : Fragment() {
                 null,
                 wxglSurfaceViews,
                 ::getGPSFromDouble,
-                ::getLatLon)
+                ::getLatLon,
+                false)
         FutureVoid(MyApplication.appContext, {
             // attempted bugfix for most plentiful crash
             //kotlin.KotlinNullPointerException:
