@@ -26,7 +26,6 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.util.UtilityLog
 
 object NexradLayerDownload {
 
@@ -40,16 +39,13 @@ object NexradLayerDownload {
             radarUpdateFn: () -> Unit,
             showWpcFronts: Boolean = true
     ) {
-        UtilityLog.d("WXPROD", wxglRender.product)
         //
         // Warnings
         //
         ObjectPolygonWarning.polygonDataByType.values.forEach {
             if (it.isEnabled) {
                 FutureVoid(context, it::download) {
-                    if (!wxglRender.product.startsWith("2")) {
-                        NexradDraw.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
-                    }
+                    NexradDraw.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
                     radarUpdateFn()
                 }
             }
@@ -61,16 +57,12 @@ object NexradLayerDownload {
             FutureVoid(context, {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(context)
             }) {
-                if (!wxglRender.product.startsWith("2")) {
-                    NexradDraw.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
-                }
+                NexradDraw.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
             }
             FutureVoid(context, {
                 ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.download(context)
             }) {
-                if (!wxglRender.product.startsWith("2")) {
-                    NexradDraw.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
-                }
+                NexradDraw.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
             }
         }
         //
@@ -78,9 +70,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.MPD.pref && !archiveMode) {
             FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(context) }, {
-                if (!wxglRender.product.startsWith("2")) {
-                    NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
-                }
+                NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
             })
         }
         //
@@ -89,9 +79,7 @@ object NexradLayerDownload {
         if (showWpcFronts) {
             if (PolygonType.WPC_FRONTS.pref && !archiveMode) {
                 FutureVoid(context, { UtilityWpcFronts.get(context) }, {
-                    if (!wxglRender.product.startsWith("2")) {
-                        NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
-                    }
+                    NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
                     UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
                 })
             }
