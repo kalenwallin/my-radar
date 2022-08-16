@@ -33,7 +33,6 @@ import android.webkit.WebView
 import android.widget.RelativeLayout
 import android.widget.ScrollView
 import androidx.fragment.app.Fragment
-import androidx.cardview.widget.CardView
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.canada.UtilityCanada
@@ -102,7 +101,7 @@ class LocationFragment : Fragment() {
     private fun addDynamicCards() {
         var currentConditionsAdded = false
         var sevenDayAdded = false
-        val cardViews = mutableListOf<CardView>()
+        val cards = mutableListOf<Card>()
         val homeScreenTokens = homescreenFavLocal.split(":").dropLastWhile { it.isEmpty() }
         numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
         oldRadarSites = Array(numberOfRadars) { "" }
@@ -130,7 +129,7 @@ class LocationFragment : Fragment() {
                 wxglRenders.add(WXGLRender(MyApplication.appContext, 4))
                 oglrIdx = oglrCount
                 oglrCount += 1
-                cardViews.add(Card(activityReference).get())
+                cards.add(Card(activityReference))
                 wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, widthDivider, numPanes, 1))
                 wxglRenders[index].rid = ""
                 oldRadarSites[index] = ""
@@ -146,11 +145,11 @@ class LocationFragment : Fragment() {
                 wxglSurfaceViews[index].locationFragment = true
                 wxglTextObjects[index].initializeLabels(activityReference)
                 relativeLayouts[index].addView(wxglSurfaceViews[index])
-                cardViews.last().addView(relativeLayouts[index])
-                cardViews.last().layoutParams = RelativeLayout.LayoutParams(
+                cards.last().addWidget(relativeLayouts[index])
+                cards.last().get().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
-                box.addWidget(cardViews.last())
+                box.addWidget(cards.last().get())
                 index += 1
             } else if (token.contains("TXT-")) {
                 val hsTextTmp = CardHSText(activityReference, token.replace("TXT-", ""))
@@ -165,7 +164,7 @@ class LocationFragment : Fragment() {
             } else if (token.contains("NXRD-")) {
                 wxglRenders.add(WXGLRender(activityReference, 4))
                 oglrCount += 1
-                cardViews.add(Card(activityReference).get())
+                cards.add(Card(activityReference))
                 wxglSurfaceViews.add(WXGLSurfaceView(activityReference, widthDivider, numPanes, 1))
                 wxglSurfaceViews[index].index = index
                 wxglRenders[index].rid = token.replace("NXRD-", "")
@@ -181,12 +180,12 @@ class LocationFragment : Fragment() {
                 wxglSurfaceViews[index].locationFragment = true
                 wxglTextObjects[index].initializeLabels(activityReference)
                 relativeLayouts[index].addView(wxglSurfaceViews[index])
-                cardViews.last().addView(relativeLayouts[index])
-                cardViews.last().layoutParams = RelativeLayout.LayoutParams(
+                cards.last().addWidget(relativeLayouts[index])
+                cards.last().get().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt()
                 )
-                box.addWidget(cardViews.last())
+                box.addWidget(cards.last().get())
                 index += 1
             } else if (token.contains("WEB-")) {
                 if (token == "WEB-7DAY") {

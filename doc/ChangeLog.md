@@ -46,6 +46,7 @@
 [[_TOC_]]
 
 ## 55666 2022_08_16
+* [REF] LocationFragment.kt: val cardViews = mutableListOf<CardView>() -> val cards = mutableListOf<Card>()
 
 ## 55665 2022_08_16
 * [ADD] WPC Fronts to PolygonType
