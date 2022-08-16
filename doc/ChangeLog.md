@@ -20,7 +20,6 @@
 // [REF] deprecate ExternalDuplicateRemover used in ObjectWarning
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
-// [REF] migrate UtilityDownloadWarnings.kt -> ObjectPolygonWarning.kt
 // [ADD] https://m3.material.io/components/dialogs/implementation/android  https://developer.android.com/jetpack/androidx/releases/compose-material3
 // [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
 // [ADD] com.google.android.material.card.MaterialCardView
@@ -47,6 +46,10 @@
 
 ## 55666 2022_08_16
 * [REF] LocationFragment.kt: val cardViews = mutableListOf<CardView>() -> val cards = mutableListOf<Card>()
+* [ADD] Us Alerts - if in landscape do 2 columns
+* [ADD] Nexrad radar has had a large chunk of it re-written to modernize the code and to help improve performance
+*       by doing more work in parallel. Please do email me if any bugs are encountered.
+
 
 ## 55665 2022_08_16
 * [ADD] WPC Fronts to PolygonType

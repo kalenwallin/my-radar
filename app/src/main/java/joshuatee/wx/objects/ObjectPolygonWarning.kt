@@ -22,6 +22,7 @@
 package joshuatee.wx.objects
 
 import android.content.Context
+import android.graphics.Color
 import joshuatee.wx.radar.WXGLPolygonWarnings
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
@@ -85,6 +86,26 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
     companion object {
 
         var polygonDataByType = mutableMapOf<PolygonWarningType, ObjectPolygonWarning>()
+
+        private val defaultColors = mapOf(
+                PolygonType.TOR to Color.rgb(243, 85, 243),
+                PolygonType.TST to Color.rgb(255, 255, 0),
+                PolygonType.FFW to Color.rgb(0, 255, 0),
+//                PolygonType.SMW to Color.rgb(255, 165, 0),
+//                PolygonType.SQW to Color.rgb(199, 21, 133),
+//                PolygonType.DSW to Color.rgb(255, 228, 196),
+//                PolygonType.SPS to Color.rgb(255, 228, 181)
+        )
+
+        val namesByEnumId = mapOf(
+                PolygonType.TST to "TSTORM",
+                PolygonType.TOR to "TOR",
+                PolygonType.FFW to "FFW",
+//                PolygonType.SQW to "SQW",
+//                PolygonType.DSW to "DSW",
+//                PolygonType.SPS to "SPS",
+//                PolygonType.SMW to "SMW"
+        )
 
         private val polygonList = listOf(
             PolygonWarningType.SpecialMarineWarning,

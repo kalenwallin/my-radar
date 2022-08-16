@@ -1,8 +1,3 @@
-obssiteactvity
-siteDisplay = false in onCreate is redundant
-
-spotters activity - modernize how it's sorted
-
 SettingsPlaylistActivity
 updateList* look the same
 
@@ -18,8 +13,6 @@ look to replace all title = with call to setSubTitle, rename method
 setTitleWithWarningCounts
 
 in Radar , move pref to top of method
-
-usAlerts - if landscape do 2 cols
 
 UtilityLocation (one line if above this)
         val sites = GlobalArrays.soundingSites.map { RID(it, getSiteLocation(it, "SND")) } as MutableList<RID>
@@ -37,8 +30,6 @@ UtilityToolbar, rename
     fun fullScreenMode(toolbar: Toolbar, blank: Boolean) {
         toolbar.elevation = UIPreferences.elevationPref
     }
-
-LocationFragments - cardViews is list of type CardView not Card
 
 location fragment, remove LOC_LAST_UPDATE
 app/src/main/java/joshuatee/wx/fragments/LocationFragment.kt:        Utility.writePrefLong(MyApplication.appContext, "LOC_LAST_UPDATE", lastRefresh)

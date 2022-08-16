@@ -87,7 +87,7 @@ object UtilityTimeSunMoon {
         }
     }
 
-    fun getSunriseSunset(context: Context, latLon: LatLon, shortFormat: Boolean): String {
+    private fun getSunriseSunset(context: Context, latLon: LatLon, shortFormat: Boolean): String {
         val lat = latLon.latString
         val lon = latLon.lonString
         val location = ExternalSunriseLocation(lat, lon)
@@ -118,9 +118,9 @@ object UtilityTimeSunMoon {
         }
     }
 
-    fun getForHomeScreen(context: Context) =
-        getSunriseSunset(context, Location.currentLocationStr, false) +
-                GlobalVariables.newline + ObjectDateTime.gmtTime()
+//    fun getForHomeScreen(context: Context) =
+//        getSunriseSunset(context, Location.currentLocationStr, false) +
+//                GlobalVariables.newline + ObjectDateTime.gmtTime()
 
     fun getForHomeScreen(context: Context, latLon: LatLon) =
             getSunriseSunset(context, latLon, false) +

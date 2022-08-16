@@ -29,16 +29,13 @@ import android.view.View
 import android.widget.ScrollView
 import java.util.Locale
 import joshuatee.wx.R
-import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.ObjectCurrentConditions
 import joshuatee.wx.util.ObjectHazards
 import joshuatee.wx.util.ObjectSevenDay
-import joshuatee.wx.util.UtilityTimeSunMoon
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.ui.*
 
 class ForecastActivity : BaseActivity() {

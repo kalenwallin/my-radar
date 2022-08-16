@@ -23,7 +23,6 @@ package joshuatee.wx.settings
 
 import android.os.Bundle
 import joshuatee.wx.R
-import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.Route
