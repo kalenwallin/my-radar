@@ -445,7 +445,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
         }
         //
-        // MPD, MCD, Watch
+        // MCD, Watch
         //
         GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
         if (PolygonType.MCD.pref) {
@@ -453,6 +453,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 drawPolygons(polygonBuffers[it]!!, 8)
             }
         }
+        //
+        // MPD
+        //
         if (PolygonType.MPD.pref) {
             drawPolygons(polygonBuffers[PolygonType.MPD]!!, 8)
         }
@@ -461,9 +464,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         //
         if (PolygonType.SWO.pref) {
             GLES20.glLineWidth(PolygonType.SWO.size)
-            listOf(swoBuffers).forEach {
-                drawPolygons(it, 8)
-            }
+            drawPolygons(swoBuffers, 8)
         }
         //
         // WPC Fronts
@@ -689,9 +690,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructTriangles(spotterBuffers)
     }
 
-    fun deconstructSpotters() {
-        spotterBuffers.isInitialized = false
-    }
+//    fun deconstructSpotters() {
+//        spotterBuffers.isInitialized = false
+//    }
 
     fun constructHi() {
         hiBuffers.lenInit = PolygonType.HI.size
@@ -713,9 +714,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
-    fun deconstructHi() {
-        hiBuffers.isInitialized = false
-    }
+//    fun deconstructHi() {
+//        hiBuffers.isInitialized = false
+//    }
 
     fun constructTvs() {
         tvsBuffers.lenInit = PolygonType.TVS.size
@@ -723,9 +724,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructTriangles(tvsBuffers)
     }
 
-    fun deconstructTvs() {
-        tvsBuffers.isInitialized = false
-    }
+//    fun deconstructTvs() {
+//        tvsBuffers.isInitialized = false
+//    }
 
     fun constructLines(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
@@ -793,11 +794,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
     }
 
-    fun deconstructWBLines() {
-        wbBuffers.isInitialized = false
-        deconstructWBLinesGusts()
-        deconstructWBCircle()
-    }
+//    fun deconstructWBLines() {
+//        wbBuffers.isInitialized = false
+//        deconstructWBLinesGusts()
+//        deconstructWBCircle()
+//    }
 
     @Synchronized fun constructWpcFronts() {
         wpcFrontBuffersList = mutableListOf()
@@ -846,9 +847,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //        wpcFrontBuffersList = mutableListOf()
 //    }
 
-    private fun deconstructWBLinesGusts() {
-        wbGustsBuffers.isInitialized = false
-    }
+//    private fun deconstructWBLinesGusts() {
+//        wbGustsBuffers.isInitialized = false
+//    }
 
     private fun constructWBCircle() {
         wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
@@ -864,9 +865,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         wbCircleBuffers.isInitialized = true
     }
 
-    private fun deconstructWBCircle() {
-        wbCircleBuffers.isInitialized = false
-    }
+//    private fun deconstructWBCircle() {
+//        wbCircleBuffers.isInitialized = false
+//    }
 
     @Synchronized fun constructSwoLines() {
         swoBuffers.isInitialized = false

@@ -113,7 +113,7 @@ object NexradLayerDownload {
                 if (PolygonType.WIND_BARB.pref) {
                     wxglRender.constructWBLines()
                 } else {
-                    wxglRender.deconstructWBLines()
+//                    wxglRender.deconstructWBLines()
                 }
                 if (PolygonType.OBS.pref) {
                     UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
@@ -121,7 +121,7 @@ object NexradLayerDownload {
                 wxglSurfaceView.requestRender()
             })
         } else if (!PolygonType.WIND_BARB.pref) {
-            wxglRender.deconstructWBLines()
+//            wxglRender.deconstructWBLines()
         }
         //
         // TVS
@@ -131,7 +131,7 @@ object NexradLayerDownload {
                 wxglSurfaceView.requestRender()
             }
         } else {
-            wxglRender.deconstructTvs()
+//            wxglRender.deconstructTvs()
         }
         //
         // Hail Index (HI)
@@ -141,7 +141,7 @@ object NexradLayerDownload {
                 wxglSurfaceView.requestRender()
             }
         } else {
-            wxglRender.deconstructHi()
+//            wxglRender.deconstructHi()
         }
         //
         // Storm Tracks (STI)
@@ -164,7 +164,7 @@ object NexradLayerDownload {
                 }
             }
         } else {
-            wxglRender.deconstructSpotters()
+//            wxglRender.deconstructSpotters()
         }
     }
 }
