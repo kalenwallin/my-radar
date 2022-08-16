@@ -26,6 +26,7 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.util.UtilityLog
 
 object NexradLayerDownload {
 
@@ -39,6 +40,7 @@ object NexradLayerDownload {
             radarUpdateFn: () -> Unit,
             showWpcFronts: Boolean = true
     ) {
+        UtilityLog.d("WXPROD", wxglRender.product)
         //
         // Warnings
         //

@@ -45,9 +45,10 @@
 ```
 [[_TOC_]]
 
-## 55665 2022_08_15
+## 55665 2022_08_16
 * [ADD] WPC Fronts to PolygonType
 * [ADD] wxglrender remove deconstruct stuff
+* [REF] remove checks in NexradLayerDownload: if (!wxglRender.product.startsWith("2")) {
 
 ## 55664 2022_08_15
 * [REF] radarPref - remove leading "radar" in vars
