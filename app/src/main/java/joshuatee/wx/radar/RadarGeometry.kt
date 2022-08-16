@@ -81,33 +81,34 @@ object RadarGeometry {
             countyFileResId = R.raw.countyv2
             countCounty = 820852
         }
-        val fileIds = listOf(
-                lakesFileResId,
-                hwFileResId,
-                countyFileResId,
-                stateLinesFileResId,
-                canadaResId,
-                mexicoResId,
-                hwExtFileResId
-        )
-        val countArr = listOf(countLakes, countHw, countCounty, countStateUs, caCnt, mxCnt, countHwExt)
-        val prefArr = listOf(true, true, true, true, RadarPreferences.camxBorders, RadarPreferences.camxBorders, RadarPreferences.hwEnhExt)
+//        val fileIds = listOf(
+//                lakesFileResId,
+//                hwFileResId,
+//                countyFileResId,
+//                stateLinesFileResId,
+//                canadaResId,
+//                mexicoResId,
+//                hwExtFileResId
+//        )
+//        val countArr = listOf(countLakes, countHw, countCounty, countStateUs, caCnt, mxCnt, countHwExt)
+//        val prefArr = listOf(true, true, true, true, RadarPreferences.camxBorders, RadarPreferences.camxBorders, RadarPreferences.hwEnhExt)
         when (type) {
             GeographyType.STATE_LINES -> {
                 dataByType[type] = ByteBuffer.allocateDirect(4 * countState)
                 dataByType[type]!!.order(ByteOrder.nativeOrder())
                 dataByType[type]!!.position(0)
-                listOf(3, 4, 5).forEach {
-                    loadBuffer(context, fileIds[it], dataByType[type]!!, countArr[it], prefArr[it])
-                }
+//                listOf(3, 4, 5).forEach {
+//                    loadBuffer(context, fileIds[it], dataByType[type]!!, countArr[it], prefArr[it])
+//                }
+                loadBuffer(context, stateLinesFileResId, dataByType[type]!!, countStateUs, true)
+                loadBuffer(context, canadaResId, dataByType[type]!!, caCnt, RadarPreferences.camxBorders)
+                loadBuffer(context, mexicoResId, dataByType[type]!!, mxCnt, RadarPreferences.camxBorders)
             }
             GeographyType.HIGHWAYS -> {
                 dataByType[type] = ByteBuffer.allocateDirect(4 * countHw)
                 dataByType[type]!!.order(ByteOrder.nativeOrder())
                 dataByType[type]!!.position(0)
-                for (s in intArrayOf(1)) {
-                    loadBuffer(context, fileIds[s], dataByType[type]!!, countArr[s], prefArr[s])
-                }
+                loadBuffer(context, hwFileResId, dataByType[type]!!, countHw, true)
             }
             GeographyType.HIGHWAYS_EXTENDED -> {
                 if (type.pref) {
@@ -115,23 +116,19 @@ object RadarGeometry {
                     dataByType[type]!!.order(ByteOrder.nativeOrder())
                     dataByType[type]!!.position(0)
                 }
-                for (s in intArrayOf(6)) {
-                    loadBuffer(context, fileIds[s], dataByType[type]!!, countArr[s], prefArr[s])
-                }
+                loadBuffer(context, hwExtFileResId, dataByType[type]!!, countHwExt, RadarPreferences.hwEnhExt)
             }
             GeographyType.LAKES -> {
                 dataByType[type] = ByteBuffer.allocateDirect(4 * countLakes)
                 dataByType[type]!!.order(ByteOrder.nativeOrder())
                 dataByType[type]!!.position(0)
-                val s = 0
-                loadBuffer(context, fileIds[s], dataByType[type]!!, countArr[s], prefArr[s])
+                loadBuffer(context, lakesFileResId, dataByType[type]!!, countLakes, true)
             }
             GeographyType.COUNTY_LINES -> {
                 dataByType[type] = ByteBuffer.allocateDirect(4 * countCounty)
                 dataByType[type]!!.order(ByteOrder.nativeOrder())
                 dataByType[type]!!.position(0)
-                val s = 2
-                loadBuffer(context, fileIds[s], dataByType[type]!!, countArr[s], prefArr[s])
+                loadBuffer(context, countyFileResId, dataByType[type]!!, countCounty, true)
             }
             else -> {}
         }
