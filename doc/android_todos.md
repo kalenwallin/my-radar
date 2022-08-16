@@ -46,22 +46,3 @@ app/src/main/java/joshuatee/wx/fragments/LocationFragment.kt:        Utility.wri
 line 335 location fragment, can this be refreshTextSize
             it.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
 
-location fragment, around line 620 improve this
-if (wxglRenders.size > 0) {
-                UtilityLocationFragment.handleIconTap(
-                        strName,
-                        wxglRenders[0],
-                        activityReference,
-                        ::getContent,
-                        ::resetAllGlview,
-                        ::getAllRadars)
-            } else {
-                UtilityLocationFragment.handleIconTap(
-                        strName,
-                        null,
-                        activityReference,
-                        ::getContent,
-                        ::resetAllGlview,
-                        ::getAllRadars)
-            }
-

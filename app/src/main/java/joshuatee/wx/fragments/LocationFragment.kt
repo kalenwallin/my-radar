@@ -599,23 +599,18 @@ class LocationFragment : Fragment() {
         alertDialogStatus = ObjectDialogue(activityReference, alertDialogStatusList)
         alertDialogStatus!!.connect { dialog, which ->
             val strName = alertDialogStatusList[which]
-            if (wxglRenders.size > 0) {
-                UtilityLocationFragment.handleIconTap(
-                        strName,
-                        wxglRenders[0],
-                        activityReference,
-                        ::getContent,
-                        ::resetAllGlview,
-                        ::getAllRadars)
+            val renderOrNull = if (wxglRenders.size > 0) {
+                wxglRenders[0]
             } else {
-                UtilityLocationFragment.handleIconTap(
-                        strName,
-                        null,
-                        activityReference,
-                        ::getContent,
-                        ::resetAllGlview,
-                        ::getAllRadars)
+                null
             }
+            UtilityLocationFragment.handleIconTap(
+                    strName,
+                    renderOrNull,
+                    activityReference,
+                    ::getContent,
+                    ::resetAllGlview,
+                    ::getAllRadars)
             dialog.dismiss()
         }
     }
