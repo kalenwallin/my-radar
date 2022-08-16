@@ -109,9 +109,8 @@ object RadarGeometry {
                     loadBuffer(context, fileIds[s], dataByType[type]!!, countArr[s], prefArr[s])
                 }
             }
-            // TODO FIXME Use GeographyType
             GeographyType.HIGHWAYS_EXTENDED -> {
-                if (RadarPreferences.hwEnhExt) {
+                if (type.pref) {
                     dataByType[type] = ByteBuffer.allocateDirect(4 * countHwExt)
                     dataByType[type]!!.order(ByteOrder.nativeOrder())
                     dataByType[type]!!.position(0)
