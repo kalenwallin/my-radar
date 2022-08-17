@@ -24,7 +24,6 @@
 // [REF] Standardize activity argument const object
 // [REF] check for one line forEach: grep -R forEach app|grep "}"
 // [ADD] WPC Fronts line size as config
-// [FIX] Day 8-14 Hazard Outlook is to large
 // https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
 // https://developer.android.com/topic/performance/graphics/load-bitmap
 // [REF] SettingsColorPaletteEditor.kt move away from deprecated file launcher technique
@@ -36,6 +35,7 @@
 
 ## 55667 2022_08_17
 * [REF] remove some dependence on PolygonWarningType
+* [FIX] Day 8-14 Hazard Outlook is to large to display via default options
 
 ## 55666 2022_08_17
 * [REF] LocationFragment.kt: val cardViews = mutableListOf<CardView>() -> val cards = mutableListOf<Card>()
