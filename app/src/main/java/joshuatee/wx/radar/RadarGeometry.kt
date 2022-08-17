@@ -84,26 +84,11 @@ object RadarGeometry {
         if (RadarPreferences.stateHires) {
             stateLinesFileResId = R.raw.statev3
             countState = 1166552
-//            countStateUs = 1166552
         }
-//        if (RadarPreferences.camxBorders) {
-//            countState += caCnt + mxCnt
-//        }
         if (RadarPreferences.countyHires) {
             countyFileResId = R.raw.countyv2
             countCounty = 820852
         }
-//        val fileIds = listOf(
-//                lakesFileResId,
-//                hwFileResId,
-//                countyFileResId,
-//                stateLinesFileResId,
-//                canadaResId,
-//                mexicoResId,
-//                hwExtFileResId
-//        )
-//        val countArr = listOf(countLakes, countHw, countCounty, countStateUs, caCnt, mxCnt, countHwExt)
-//        val prefArr = listOf(true, true, true, true, RadarPreferences.camxBorders, RadarPreferences.camxBorders, RadarPreferences.hwEnhExt)
         when (type) {
             GeographyType.STATE_LINES -> {
                 dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countState)
