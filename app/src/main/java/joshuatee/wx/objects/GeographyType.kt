@@ -23,7 +23,7 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.settings.RadarPreferences
 
-enum class GeographyType constructor(var color1: Int, var pref1: Boolean, var lineWidth: Float) {
+enum class GeographyType constructor(var color1: Int, var pref1: Boolean, var lineWidth1: Float) {
 
     CA_LINES(
             RadarPreferences.colorState,
@@ -88,13 +88,13 @@ enum class GeographyType constructor(var color1: Int, var pref1: Boolean, var li
             CITIES.pref1 = RadarPreferences.cities
             COUNTY_LABELS.pref1 = RadarPreferences.countyLabels
 
-            STATE_LINES.lineWidth = RadarPreferences.stateLineSize.toFloat()
-            CA_LINES.lineWidth = RadarPreferences.stateLineSize.toFloat()
-            MX_LINES.lineWidth = RadarPreferences.stateLineSize.toFloat()
-            COUNTY_LINES.lineWidth = RadarPreferences.countyLineSize.toFloat()
-            LAKES.lineWidth = RadarPreferences.lakeLineSize.toFloat()
-            HIGHWAYS.lineWidth = RadarPreferences.hwLineSize.toFloat()
-            HIGHWAYS_EXTENDED.lineWidth = RadarPreferences.hwExtLineSize.toFloat()
+            STATE_LINES.lineWidth1 = RadarPreferences.stateLineSize.toFloat()
+            CA_LINES.lineWidth1 = RadarPreferences.stateLineSize.toFloat()
+            MX_LINES.lineWidth1 = RadarPreferences.stateLineSize.toFloat()
+            COUNTY_LINES.lineWidth1 = RadarPreferences.countyLineSize.toFloat()
+            LAKES.lineWidth1 = RadarPreferences.lakeLineSize.toFloat()
+            HIGHWAYS.lineWidth1 = RadarPreferences.hwLineSize.toFloat()
+            HIGHWAYS_EXTENDED.lineWidth1 = RadarPreferences.hwExtLineSize.toFloat()
         }
     }
 }

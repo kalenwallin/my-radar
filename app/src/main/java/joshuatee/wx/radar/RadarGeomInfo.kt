@@ -40,7 +40,7 @@ class RadarGeomInfo(val context: Context, private val typeEnum: GeographyType) {
 
     var isEnabled = Utility.readPref(prefToken[typeEnum]!!, defaultPref[typeEnum]!!).startsWith("t")
     private val lineSizeDefault = 2
-    var lineSize = Utility.readPrefInt(context, prefTokenLineSize[typeEnum]!!, lineSizeDefault)
+    var lineSize = Utility.readPrefInt(context, prefTokenLineSize[typeEnum]!!, lineSizeDefault).toFloat()
     var colorInt = Utility.readPrefInt(context, prefTokenColorInt[typeEnum]!!, prefTokenColorIntDefault[typeEnum]!!)
     var lineData: ByteBuffer = ByteBuffer.allocateDirect(0)
     var count = typeToCount[typeEnum]!!
@@ -48,7 +48,7 @@ class RadarGeomInfo(val context: Context, private val typeEnum: GeographyType) {
 
     fun update() {
         isEnabled = Utility.readPref(prefToken[typeEnum]!!, defaultPref[typeEnum]!!).startsWith("t")
-        lineSize = Utility.readPrefInt(context, prefTokenLineSize[typeEnum]!!, lineSizeDefault)
+        lineSize = Utility.readPrefInt(context, prefTokenLineSize[typeEnum]!!, lineSizeDefault).toFloat()
         colorInt = Utility.readPrefInt(context, prefTokenColorInt[typeEnum]!!, prefTokenColorIntDefault[typeEnum]!!)
     }
 
