@@ -130,10 +130,10 @@ class MyApplication : Application() {
             loadedBuffers = true
             ColorPalettes.initialize(context)
             RadarPreferences.initGenericRadarWarnings(context)
-            RadarGeometry.dataByType.keys.forEach {
+            GeographyType.refresh()
+            RadarGeometry.orderedTypes.forEach {
                 RadarGeometry.initialize(context, it)
             }
-            GeographyType.refresh()
         }
 
         private fun getInitialPreferenceString(pref: String, initValue: String) = preferences.getString(pref, initValue) ?: initValue
