@@ -560,10 +560,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             buffers.isInitialized = true
         }
         if (!RadarPreferences.useJni) {
-            UtilityWXOGLPerf.genMercator(RadarGeometry.dataByType[buffers.geotype]!!, buffers.floatBuffer, projectionNumbers, buffers.count)
+            UtilityWXOGLPerf.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.buffer, buffers.floatBuffer, projectionNumbers, buffers.count)
         } else {
             Jni.genMercato(
-                    RadarGeometry.dataByType[buffers.geotype]!!,
+                    RadarGeometry.dataByType[buffers.geotype]!!.buffer,
                     buffers.floatBuffer,
                     projectionNumbers.xFloat,
                     projectionNumbers.yFloat,

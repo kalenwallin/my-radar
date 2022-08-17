@@ -21,13 +21,15 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.LatLon
+import java.nio.ByteBuffer
 
 //
 // Future Use
 //
 
-class RadarGeomInfo(typeEnum: RadarGeometryTypeEnum) {
+class RadarGeomInfo(typeEnum: GeographyType) {
 
 
     /*
@@ -46,6 +48,7 @@ class RadarGeomInfo(typeEnum: RadarGeometryTypeEnum) {
     var isEnabled = false
     var lineSize = 0.0f
     var colorInt = 0
+    var buffer: ByteBuffer = ByteBuffer.allocateDirect(0)
 
     init {
 

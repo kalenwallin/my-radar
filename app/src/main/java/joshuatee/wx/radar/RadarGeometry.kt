@@ -59,11 +59,11 @@ object RadarGeometry {
 //    var countyRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
 
     val dataByType = mutableMapOf(
-            GeographyType.STATE_LINES to ByteBuffer.allocateDirect(0),
-            GeographyType.HIGHWAYS to ByteBuffer.allocateDirect(0),
-            GeographyType.HIGHWAYS_EXTENDED to ByteBuffer.allocateDirect(0),
-            GeographyType.LAKES to ByteBuffer.allocateDirect(0),
-            GeographyType.COUNTY_LINES to ByteBuffer.allocateDirect(0),
+            GeographyType.STATE_LINES to RadarGeomInfo(GeographyType.STATE_LINES),
+            GeographyType.HIGHWAYS to RadarGeomInfo(GeographyType.HIGHWAYS),
+            GeographyType.HIGHWAYS_EXTENDED to RadarGeomInfo(GeographyType.HIGHWAYS_EXTENDED),
+            GeographyType.LAKES to RadarGeomInfo(GeographyType.LAKES),
+            GeographyType.COUNTY_LINES to RadarGeomInfo(GeographyType.COUNTY_LINES),
     )
 
     fun initialize(context: Context, type: GeographyType) {
@@ -94,41 +94,41 @@ object RadarGeometry {
 //        val prefArr = listOf(true, true, true, true, RadarPreferences.camxBorders, RadarPreferences.camxBorders, RadarPreferences.hwEnhExt)
         when (type) {
             GeographyType.STATE_LINES -> {
-                dataByType[type] = ByteBuffer.allocateDirect(4 * countState)
-                dataByType[type]!!.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.position(0)
+                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countState)
+                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
+                dataByType[type]!!.buffer.position(0)
 //                listOf(3, 4, 5).forEach {
 //                    loadBuffer(context, fileIds[it], dataByType[type]!!, countArr[it], prefArr[it])
 //                }
-                loadBuffer(context, stateLinesFileResId, dataByType[type]!!, countStateUs, true)
-                loadBuffer(context, canadaResId, dataByType[type]!!, caCnt, RadarPreferences.camxBorders)
-                loadBuffer(context, mexicoResId, dataByType[type]!!, mxCnt, RadarPreferences.camxBorders)
+                loadBuffer(context, stateLinesFileResId, dataByType[type]!!.buffer, countStateUs, true)
+                loadBuffer(context, canadaResId, dataByType[type]!!.buffer, caCnt, RadarPreferences.camxBorders)
+                loadBuffer(context, mexicoResId, dataByType[type]!!.buffer, mxCnt, RadarPreferences.camxBorders)
             }
             GeographyType.HIGHWAYS -> {
-                dataByType[type] = ByteBuffer.allocateDirect(4 * countHw)
-                dataByType[type]!!.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.position(0)
-                loadBuffer(context, hwFileResId, dataByType[type]!!, countHw, true)
+                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countHw)
+                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
+                dataByType[type]!!.buffer.position(0)
+                loadBuffer(context, hwFileResId, dataByType[type]!!.buffer, countHw, true)
             }
             GeographyType.HIGHWAYS_EXTENDED -> {
                 if (type.pref) {
-                    dataByType[type] = ByteBuffer.allocateDirect(4 * countHwExt)
-                    dataByType[type]!!.order(ByteOrder.nativeOrder())
-                    dataByType[type]!!.position(0)
+                    dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countHwExt)
+                    dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
+                    dataByType[type]!!.buffer.position(0)
                 }
-                loadBuffer(context, hwExtFileResId, dataByType[type]!!, countHwExt, RadarPreferences.hwEnhExt)
+                loadBuffer(context, hwExtFileResId, dataByType[type]!!.buffer, countHwExt, RadarPreferences.hwEnhExt)
             }
             GeographyType.LAKES -> {
-                dataByType[type] = ByteBuffer.allocateDirect(4 * countLakes)
-                dataByType[type]!!.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.position(0)
-                loadBuffer(context, lakesFileResId, dataByType[type]!!, countLakes, true)
+                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countLakes)
+                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
+                dataByType[type]!!.buffer.position(0)
+                loadBuffer(context, lakesFileResId, dataByType[type]!!.buffer, countLakes, true)
             }
             GeographyType.COUNTY_LINES -> {
-                dataByType[type] = ByteBuffer.allocateDirect(4 * countCounty)
-                dataByType[type]!!.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.position(0)
-                loadBuffer(context, countyFileResId, dataByType[type]!!, countCounty, true)
+                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countCounty)
+                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
+                dataByType[type]!!.buffer.position(0)
+                loadBuffer(context, countyFileResId, dataByType[type]!!.buffer, countCounty, true)
             }
             else -> {}
         }
