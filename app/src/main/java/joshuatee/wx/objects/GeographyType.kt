@@ -23,48 +23,41 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.settings.RadarPreferences
 
-enum class GeographyType constructor(var color1: Int, var pref1: Boolean, var lineWidth1: Float) {
+enum class GeographyType constructor(var color1: Int, var pref1: Boolean) {
 
     CA_LINES(
             RadarPreferences.colorState,
             RadarPreferences.camxBorders,
-            RadarPreferences.stateLineSize.toFloat()
     ),
 
     MX_LINES(
             RadarPreferences.colorState,
             RadarPreferences.camxBorders,
-            RadarPreferences.stateLineSize.toFloat()
     ),
 
     STATE_LINES(
             RadarPreferences.colorState,
             true,
-            RadarPreferences.stateLineSize.toFloat()
     ),
     COUNTY_LINES(
             RadarPreferences.colorCounty,
             RadarPreferences.county,
-            RadarPreferences.countyLineSize.toFloat()
     ),
     LAKES(
             RadarPreferences.colorLakes,
             RadarPreferences.lakes,
-            RadarPreferences.lakeLineSize.toFloat()
     ),
     HIGHWAYS(
             RadarPreferences.colorHw,
             RadarPreferences.hw,
-            RadarPreferences.hwLineSize.toFloat()
     ),
     HIGHWAYS_EXTENDED(
             RadarPreferences.colorHwExt,
             RadarPreferences.hwEnhExt,
-            RadarPreferences.hwExtLineSize.toFloat()
     ),
-    CITIES(RadarPreferences.colorCity, RadarPreferences.cities, 0.0f),
-    COUNTY_LABELS(RadarPreferences.colorCountyLabels, RadarPreferences.countyLabels, 0.0f),
-    NONE(0, false, 0.0f);
+    CITIES(RadarPreferences.colorCity, RadarPreferences.cities),
+    COUNTY_LABELS(RadarPreferences.colorCountyLabels, RadarPreferences.countyLabels),
+    NONE(0, false);
 
     // FIXME refresh rest of values
     companion object {
@@ -87,14 +80,6 @@ enum class GeographyType constructor(var color1: Int, var pref1: Boolean, var li
             HIGHWAYS_EXTENDED.pref1 = RadarPreferences.hwEnhExt
             CITIES.pref1 = RadarPreferences.cities
             COUNTY_LABELS.pref1 = RadarPreferences.countyLabels
-
-            STATE_LINES.lineWidth1 = RadarPreferences.stateLineSize.toFloat()
-            CA_LINES.lineWidth1 = RadarPreferences.stateLineSize.toFloat()
-            MX_LINES.lineWidth1 = RadarPreferences.stateLineSize.toFloat()
-            COUNTY_LINES.lineWidth1 = RadarPreferences.countyLineSize.toFloat()
-            LAKES.lineWidth1 = RadarPreferences.lakeLineSize.toFloat()
-            HIGHWAYS.lineWidth1 = RadarPreferences.hwLineSize.toFloat()
-            HIGHWAYS_EXTENDED.lineWidth1 = RadarPreferences.hwExtLineSize.toFloat()
         }
     }
 }
