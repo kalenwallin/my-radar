@@ -40,7 +40,6 @@
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
-// [REF] RadarGeometry use map based off GeographyType
 ```
 [[_TOC_]]
 
