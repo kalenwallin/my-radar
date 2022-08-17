@@ -565,6 +565,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             if (RadarPreferences.useJni) {
                 // TODO FIXME
                 //Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+                UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             } else {
                 UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }

@@ -40,11 +40,9 @@ object RadarGeometry {
     )
 
     fun initialize(context: Context) {
-
         orderedTypes.forEach {
             dataByType[it] = RadarGeomInfo(context, it)
         }
-
         if (RadarPreferences.stateHires) {
             dataByType[RadarGeometryTypeEnum.STATE_LINES]!!.count = 1166552
             dataByType[RadarGeometryTypeEnum.STATE_LINES]!!.fileId = R.raw.statev3
@@ -53,7 +51,6 @@ object RadarGeometry {
             dataByType[RadarGeometryTypeEnum.COUNTY_LINES]!!.count = 820852
             dataByType[RadarGeometryTypeEnum.COUNTY_LINES]!!.fileId = R.raw.countyv2
         }
-
         orderedTypes.forEach {
             when (it) {
                 RadarGeometryTypeEnum.STATE_LINES -> dataByType[it]!!.loadData(context, true)
@@ -63,6 +60,7 @@ object RadarGeometry {
                 RadarGeometryTypeEnum.HIGHWAYS_EXTENDED -> dataByType[it]!!.loadData(context, RadarPreferences.hwEnhExt)
                 RadarGeometryTypeEnum.LAKES -> dataByType[it]!!.loadData(context, true)
                 RadarGeometryTypeEnum.COUNTY_LINES -> dataByType[it]!!.loadData(context, true)
+                else -> {}
             }
         }
     }
