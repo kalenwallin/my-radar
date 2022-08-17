@@ -543,7 +543,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         currentLength
     }
 
-    // if the rectangular projection is realized.
+    //
+    // for types RadarGeometryTypeEnum
+    //   initialize the ObjectOglBuffers object for things like color and size
+    //
     fun constructGeographic(buffers: ObjectOglBuffers) {
         if (!buffers.isInitialized) {
             buffers.count = RadarGeometry.dataByType[buffers.geotype]!!.count
