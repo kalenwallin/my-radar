@@ -86,10 +86,12 @@ internal object NexradDraw {
             wxglSurfaceViews: List<WXGLSurfaceView>,
             fnGps: () -> Unit,
             fnGetLatLon: () -> LatLon,
-            archiveMode: Boolean
+            archiveMode: Boolean,
+            forceReset: Boolean
     ) {
         wxglRender.initializeGeometry()
-        if (oldRadarSites[index] != wxglRenders[index].rid) {
+        if (forceReset || (oldRadarSites[index] != wxglRenders[index].rid)) {
+            UtilityLog.d("WXRADAR", "init GEOM")
             wxglRender.setChunkCount(0)
             wxglRender.setChunkCountSti(0)
             wxglRender.setHiInit(false)

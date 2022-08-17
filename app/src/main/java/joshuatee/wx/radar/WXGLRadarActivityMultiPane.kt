@@ -428,6 +428,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglSurfaceViews,
                 ::getGpsFromDouble,
                 ::getLatLon,
+                false,
                 false
         )
         FutureVoid(this, {

@@ -401,7 +401,8 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                         wxglSurfaceViews,
                         ::getGPSFromDouble,
                         ::getLatLon,
-                        archiveMode
+                        archiveMode,
+                        false
                 )
             }
             withContext(Dispatchers.IO) {
