@@ -16,7 +16,7 @@
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [ADD] explore https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md 
-// [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
+// [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [ADD] https://m3.material.io/components/dialogs/implementation/android  https://developer.android.com/jetpack/androidx/releases/compose-material3
 // [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
