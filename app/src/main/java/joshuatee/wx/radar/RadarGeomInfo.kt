@@ -22,8 +22,10 @@
 package joshuatee.wx.radar
 
 import android.content.Context
+import android.graphics.Color
 import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
+import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import java.io.BufferedInputStream
 import java.io.DataInputStream
@@ -31,17 +33,24 @@ import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-class RadarGeomInfo(typeEnum: GeographyType) {
+class RadarGeomInfo(val context: Context, private val typeEnum: GeographyType) {
 
     // radar geometry files are in: ./app/src/main/res/raw/
     // count values below are file size in bytes divided by 4 as these files contain binary packed floats
 
-    var isEnabled = typeEnum.pref
-    var lineSize = typeEnum.lineWidth
-    var colorInt = typeEnum.color
+    var isEnabled = Utility.readPref(prefToken[typeEnum]!!, defaultPref[typeEnum]!!).startsWith("t")
+    private val lineSizeDefault = 2
+    var lineSize = Utility.readPrefInt(context, prefTokenLineSize[typeEnum]!!, lineSizeDefault)
+    var colorInt = Utility.readPrefInt(context, prefTokenColorInt[typeEnum]!!, prefTokenColorIntDefault[typeEnum]!!)
     var lineData: ByteBuffer = ByteBuffer.allocateDirect(0)
     var count = typeToCount[typeEnum]!!
     var fileId = typeToFileName[typeEnum]!!
+
+    fun update() {
+        isEnabled = Utility.readPref(prefToken[typeEnum]!!, defaultPref[typeEnum]!!).startsWith("t")
+        lineSize = Utility.readPrefInt(context, prefTokenLineSize[typeEnum]!!, lineSizeDefault)
+        colorInt = Utility.readPrefInt(context, prefTokenColorInt[typeEnum]!!, prefTokenColorIntDefault[typeEnum]!!)
+    }
 
     private fun initBuffer() {
         lineData = ByteBuffer.allocateDirect(4 * count)
@@ -86,6 +95,57 @@ class RadarGeomInfo(typeEnum: GeographyType) {
                 GeographyType.HIGHWAYS_EXTENDED to R.raw.hwv4ext,
                 GeographyType.LAKES to R.raw.lakesv3,
         )
+
+        val prefToken = mapOf(
+                GeographyType.CA_LINES to "RADAR_CAMX_BORDERS",
+                GeographyType.MX_LINES to "RADAR_CAMX_BORDERS",
+                GeographyType.STATE_LINES to "RADAR_SHOW_STATELINES",
+                GeographyType.COUNTY_LINES to "RADAR_SHOW_COUNTY",
+                GeographyType.HIGHWAYS to "COD_HW_DEFAULT",
+                GeographyType.HIGHWAYS_EXTENDED to "RADAR_HW_ENH_EXT",
+                GeographyType.LAKES to "COD_LAKES_DEFAULT",
+        )
+
+        val defaultPref = mapOf(
+                GeographyType.CA_LINES to "false",
+                GeographyType.MX_LINES to "false",
+                GeographyType.STATE_LINES to "true",
+                GeographyType.COUNTY_LINES to "true",
+                GeographyType.HIGHWAYS to "true",
+                GeographyType.HIGHWAYS_EXTENDED to "false",
+                GeographyType.LAKES to "false",
+        )
+
+        // TODO FIXME no separate config for CAMX
+        val prefTokenLineSize = mapOf(
+                GeographyType.CA_LINES to "RADAR_STATE_LINESIZE",
+                GeographyType.MX_LINES to "RADAR_STATE_LINESIZE",
+                GeographyType.STATE_LINES to "RADAR_STATE_LINESIZE",
+                GeographyType.COUNTY_LINES to "RADAR_COUNTY_LINESIZE",
+                GeographyType.HIGHWAYS to "RADAR_HW_LINESIZE",
+                GeographyType.HIGHWAYS_EXTENDED to "RADAR_HWEXT_LINESIZE",
+                GeographyType.LAKES to "RADAR_LAKE_LINESIZE",
+        )
+
+        val prefTokenColorInt = mapOf(
+                GeographyType.CA_LINES to "RADAR_COLOR_STATE",
+                GeographyType.MX_LINES to "RADAR_COLOR_STATE",
+                GeographyType.STATE_LINES to "RADAR_COLOR_STATE",
+                GeographyType.COUNTY_LINES to "RADAR_COLOR_COUNTY",
+                GeographyType.HIGHWAYS to "RADAR_COLOR_HW",
+                GeographyType.HIGHWAYS_EXTENDED to "RADAR_COLOR_HW_EXT",
+                GeographyType.LAKES to "RADAR_COLOR_LAKES",
+        )
+
+        val prefTokenColorIntDefault = mapOf(
+                GeographyType.CA_LINES to Color.rgb(255, 255, 255),
+                GeographyType.MX_LINES to Color.rgb(255, 255, 255),
+                GeographyType.STATE_LINES to Color.rgb(255, 255, 255),
+                GeographyType.COUNTY_LINES to Color.rgb(75, 75, 75),
+                GeographyType.HIGHWAYS to Color.rgb(135, 135, 135),
+                GeographyType.HIGHWAYS_EXTENDED to Color.rgb(91, 91, 91),
+                GeographyType.LAKES to Color.rgb(0, 0, 255),
+        )
     }
 }
 
@@ -108,54 +168,8 @@ RadarGeomInfo::RadarGeomInfo(RadarGeometryTypeEnum type)
     lineSize = Utility::readPrefInt(prefTokenLineSize.at(type), lineSizeDefault) / lineFactor;
 }
 
-const unordered_map<RadarGeometryTypeEnum, string> RadarGeomInfo::prefToken{
-    {StateLines, "RADAR_SHOW_STATELINES"},
-    {CountyLines, "RADAR_SHOW_COUNTY"},
-    {HwLines, "COD_HW_DEFAULT"},
-    {HwExtLines, "RADAR_HW_ENH_EXT"},
-    {LakeLines, "COD_LAKES_DEFAULT"},
-    {CaLines, "RADARCANADALINES"},
-    {MxLines, "RADARMEXICOLINES"},
-};
 
-const unordered_map<RadarGeometryTypeEnum, string> RadarGeomInfo::defaultPref{
-    {StateLines, "true"},
-    {CountyLines, "true"},
-    {HwLines, "false"},
-    {HwExtLines, "false"},
-    {LakeLines, "false"},
-    {CaLines, "false"},
-    {MxLines, "false"},
-};
 
-const unordered_map<RadarGeometryTypeEnum, string> RadarGeomInfo::prefTokenLineSize{
-    {StateLines, "RADAR_STATE_LINESIZE"},
-    {CountyLines, "RADAR_COUNTY_LINESIZE"},
-    {HwLines, "RADAR_HW_LINESIZE"},
-    {HwExtLines, "RADAR_HWEXT_LINESIZE"},
-    {LakeLines, "RADAR_LAKE_LINESIZE"},
-    {CaLines, "RADAR_STATE_LINESIZE"},
-    {MxLines, "RADAR_STATE_LINESIZE"},
-};
 
-const unordered_map<RadarGeometryTypeEnum, string> RadarGeomInfo::prefTokenColorInt{
-    {StateLines, "RADAR_COLOR_STATE"},
-    {CountyLines, "RADAR_COLOR_COUNTY"},
-    {HwLines, "RADAR_COLOR_HW"},
-    {HwExtLines, "RADAR_COLOR_HW_EXT"},
-    {LakeLines, "RADAR_COLOR_LAKES"},
-    {CaLines, "RADAR_COLOR_STATE"},
-    {MxLines, "RADAR_COLOR_STATE"},
-};
-
-const unordered_map<RadarGeometryTypeEnum, int> RadarGeomInfo::prefTokenColorIntDefault{
-    {StateLines, Color::rgb(255, 255, 255)},
-    {CountyLines, Color::rgb(75, 75, 75)},
-    {HwLines, Color::rgb(135, 135, 135)},
-    {HwExtLines, Color::rgb(91, 91, 91)},
-    {LakeLines, Color::rgb(0, 0, 255)},
-    {CaLines, Color::rgb(255, 255, 255)},
-    {MxLines, Color::rgb(255, 255, 255)},
-};
 
 */

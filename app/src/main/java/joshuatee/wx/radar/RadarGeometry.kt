@@ -28,15 +28,14 @@ import joshuatee.wx.settings.RadarPreferences
 
 object RadarGeometry {
 
-    val dataByType = mutableMapOf(
-            GeographyType.STATE_LINES to RadarGeomInfo(GeographyType.STATE_LINES),
-            GeographyType.HIGHWAYS to RadarGeomInfo(GeographyType.HIGHWAYS),
-            GeographyType.HIGHWAYS_EXTENDED to RadarGeomInfo(GeographyType.HIGHWAYS_EXTENDED),
-            GeographyType.LAKES to RadarGeomInfo(GeographyType.LAKES),
-            GeographyType.COUNTY_LINES to RadarGeomInfo(GeographyType.COUNTY_LINES),
-            GeographyType.CA_LINES to RadarGeomInfo(GeographyType.CA_LINES),
-            GeographyType.MX_LINES to RadarGeomInfo(GeographyType.MX_LINES),
-    )
+    val dataByType = mutableMapOf<GeographyType, RadarGeomInfo>()
+//            GeographyType.STATE_LINES to RadarGeomInfo(GeographyType.STATE_LINES),
+//            GeographyType.HIGHWAYS to RadarGeomInfo(GeographyType.HIGHWAYS),
+//            GeographyType.HIGHWAYS_EXTENDED to RadarGeomInfo(GeographyType.HIGHWAYS_EXTENDED),
+//            GeographyType.LAKES to RadarGeomInfo(GeographyType.LAKES),
+//            GeographyType.COUNTY_LINES to RadarGeomInfo(GeographyType.COUNTY_LINES),
+//            GeographyType.CA_LINES to RadarGeomInfo(GeographyType.CA_LINES),
+//            GeographyType.MX_LINES to RadarGeomInfo(GeographyType.MX_LINES),
 
     val orderedTypes = listOf(
             GeographyType.COUNTY_LINES,
@@ -48,7 +47,12 @@ object RadarGeometry {
             GeographyType.LAKES,
     )
 
-    fun initialize(context: Context, type: GeographyType) {
+    fun initialize(context: Context) {
+
+        orderedTypes.forEach {
+            dataByType[it] = RadarGeomInfo(context, it)
+        }
+
         if (RadarPreferences.stateHires) {
             dataByType[GeographyType.STATE_LINES]!!.count = 1166552
             dataByType[GeographyType.STATE_LINES]!!.fileId = R.raw.statev3
@@ -57,15 +61,28 @@ object RadarGeometry {
             dataByType[GeographyType.COUNTY_LINES]!!.count = 820852
             dataByType[GeographyType.COUNTY_LINES]!!.fileId = R.raw.countyv2
         }
-        when (type) {
-            GeographyType.STATE_LINES -> dataByType[type]!!.loadData(context, true)
-            GeographyType.CA_LINES -> dataByType[type]!!.loadData(context, RadarPreferences.camxBorders)
-            GeographyType.MX_LINES -> dataByType[type]!!.loadData(context, RadarPreferences.camxBorders)
-            GeographyType.HIGHWAYS -> dataByType[type]!!.loadData(context, true)
-            GeographyType.HIGHWAYS_EXTENDED -> dataByType[type]!!.loadData(context, RadarPreferences.hwEnhExt)
-            GeographyType.LAKES -> dataByType[type]!!.loadData(context, true)
-            GeographyType.COUNTY_LINES -> dataByType[type]!!.loadData(context, true)
-            else -> {}
+
+        orderedTypes.forEach {
+            when (it) {
+                GeographyType.STATE_LINES -> dataByType[it]!!.loadData(context, true)
+                GeographyType.CA_LINES -> dataByType[it]!!.loadData(context, RadarPreferences.camxBorders)
+                GeographyType.MX_LINES -> dataByType[it]!!.loadData(context, RadarPreferences.camxBorders)
+                GeographyType.HIGHWAYS -> dataByType[it]!!.loadData(context, true)
+                GeographyType.HIGHWAYS_EXTENDED -> dataByType[it]!!.loadData(context, RadarPreferences.hwEnhExt)
+                GeographyType.LAKES -> dataByType[it]!!.loadData(context, true)
+                GeographyType.COUNTY_LINES -> dataByType[it]!!.loadData(context, true)
+                else -> {}
+            }
         }
     }
+
+    fun updateConfig() {
+        dataByType.values.forEach {
+            it.update()
+        }
+    }
+
+//    fun reloadBuffer(type: GeographyType) {
+//        dataByType[it] = RadarGeomInfo(context, it)
+//    }
 }
