@@ -124,9 +124,10 @@ object UtilityLocation {
 
     fun getSiteLocation(site: String, officeType: String = "RID"): LatLon {
         // SND, NWS, or RID
-        var addChar = "-"
-        if (officeType == "NWS") {
-            addChar = ""
+        val addChar = if (officeType == "NWS") {
+            ""
+        } else {
+            "-"
         }
         val x: String
         val y: String

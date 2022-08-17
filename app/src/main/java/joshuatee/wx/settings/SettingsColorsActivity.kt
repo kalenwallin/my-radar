@@ -25,7 +25,6 @@ import android.graphics.Color
 import android.os.Bundle
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
@@ -88,7 +87,6 @@ class SettingsColorsActivity : BaseActivity() {
 
     override fun onStop() {
         RadarGeometry.updateConfig()
-        GeographyType.refresh()
         PolygonType.refresh()
         super.onStop()
     }

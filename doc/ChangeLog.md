@@ -36,16 +36,15 @@
 // https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
 // https://developer.android.com/topic/performance/graphics/load-bitmap
 // [REF] SettingsColorPaletteEditor.kt move away from deprecated file launcher technique
-// [FIX] secondary roads don't enable immediately in nexrad
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [REF] remove GeographyType
-// [REF] rename in RadarGeometryTypeEnum
+// [FIX] color change in nexrad (counts for colorgen) and odd results when CA/MX turned on
 ```
 [[_TOC_]]
 
-## 55666 2022_08_16
+## 55666 2022_08_17
 * [REF] LocationFragment.kt: val cardViews = mutableListOf<CardView>() -> val cards = mutableListOf<Card>()
 * [ADD] Us Alerts - if in landscape do 2 columns
 * [ADD] Nexrad radar has had a large chunk of it re-written to modernize the code and to help improve performance

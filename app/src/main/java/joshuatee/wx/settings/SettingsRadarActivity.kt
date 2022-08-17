@@ -30,7 +30,6 @@ import androidx.core.content.ContextCompat
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
-import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
@@ -161,7 +160,7 @@ class SettingsRadarActivity : BaseActivity() {
             Utility.writePref(this, "RESTART_NOTIF", "false")
         }
         RadarGeometry.updateConfig()
-        GeographyType.refresh()
+//        GeographyType.refresh()
         PolygonType.refresh()
         RadarPreferences.initGenericRadarWarnings(this)
         super.onPause()

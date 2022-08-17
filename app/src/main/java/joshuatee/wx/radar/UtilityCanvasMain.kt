@@ -25,9 +25,9 @@ import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
 import joshuatee.wx.R
-import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
@@ -104,10 +104,10 @@ object UtilityCanvasMain {
         // if a widget or notification load the GEOM data in real-time
         val geometryData = if (isInteractive) {
             GeometryData(
-                    RadarGeometry.dataByType[RadarGeometryTypeEnum.HIGHWAYS]!!.lineData,
-                    RadarGeometry.dataByType[RadarGeometryTypeEnum.COUNTY_LINES]!!.lineData,
-                    RadarGeometry.dataByType[RadarGeometryTypeEnum.STATE_LINES]!!.lineData,
-                    RadarGeometry.dataByType[RadarGeometryTypeEnum.LAKES]!!.lineData
+                    RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.lineData,
+                    RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.lineData,
+                    RadarGeometry.dataByType[RadarGeometryTypeEnum.StateLines]!!.lineData,
+                    RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.lineData
             )
         } else {
             getLocalGeometryData(context)
@@ -115,17 +115,17 @@ object UtilityCanvasMain {
         if (PolygonType.TST.pref) {
             UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
         }
-        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HIGHWAYS]!!.isEnabled && highwayProvider) {
+        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.isEnabled && highwayProvider) {
             UtilityCanvasGeneric.draw(
                     projectionType,
                     bitmapCanvas,
                     radarSite,
                     hwLineWidth,
-                    RadarGeometryTypeEnum.HIGHWAYS,
+                    RadarGeometryTypeEnum.HwLines,
                     geometryData.highways
             )
         }
-        if (GeographyType.CITIES.pref1 && cityProvider) {
+        if (RadarPreferences.cities && cityProvider) {
             UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
         }
         if (stateLinesProvider) {
@@ -134,28 +134,28 @@ object UtilityCanvasMain {
                     bitmapCanvas,
                     radarSite,
                     1,
-                    RadarGeometryTypeEnum.STATE_LINES,
+                    RadarGeometryTypeEnum.StateLines,
                     geometryData.stateLines
             )
-            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LAKES]!!.isEnabled) {
+            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.isEnabled) {
                 UtilityCanvasGeneric.draw(
                         projectionType,
                         bitmapCanvas,
                         radarSite,
                         hwLineWidth,
-                        RadarGeometryTypeEnum.LAKES,
+                        RadarGeometryTypeEnum.LakeLines,
                         geometryData.lakes
                 )
             }
         }
         if (countyProvider) {
-            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.COUNTY_LINES]!!.isEnabled) {
+            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
                 UtilityCanvasGeneric.draw(
                         projectionType,
                         bitmapCanvas,
                         radarSite,
                         hwLineWidth,
-                        RadarGeometryTypeEnum.COUNTY_LINES,
+                        RadarGeometryTypeEnum.CountyLines,
                         geometryData.counties
                 )
             }
@@ -217,35 +217,41 @@ object UtilityCanvasMain {
         val countArr = listOf(countLakes, countHw, countCounty, countState, caCnt, mxCnt, countHwExt)
         try {
             for (type in listOf(
-                    RadarGeometryTypeEnum.HIGHWAYS,
-                    RadarGeometryTypeEnum.COUNTY_LINES,
-                    RadarGeometryTypeEnum.STATE_LINES,
-                    RadarGeometryTypeEnum.LAKES
+                    RadarGeometryTypeEnum.HwLines,
+                    RadarGeometryTypeEnum.CountyLines,
+                    RadarGeometryTypeEnum.StateLines,
+                    RadarGeometryTypeEnum.LakeLines
             )) {
                 when (type) {
-                    RadarGeometryTypeEnum.STATE_LINES -> {
+                    RadarGeometryTypeEnum.StateLines -> {
                         stateRelativeBuffer = ByteBuffer.allocateDirect(4 * countState)
                         stateRelativeBuffer.order(ByteOrder.nativeOrder())
                         stateRelativeBuffer.position(0)
-                        listOf(3).forEach { loadBuffer(context.resources, fileIds[it], stateRelativeBuffer, countArr[it]) }
+                        listOf(3).forEach {
+                            loadBuffer(context.resources, fileIds[it], stateRelativeBuffer, countArr[it])
+                        }
                     }
-                    RadarGeometryTypeEnum.HIGHWAYS -> {
+                    RadarGeometryTypeEnum.HwLines -> {
                         hwRelativeBuffer = ByteBuffer.allocateDirect(4 * countHw)
                         hwRelativeBuffer.order(ByteOrder.nativeOrder())
                         hwRelativeBuffer.position(0)
-                        for (s in intArrayOf(1)) { loadBuffer(context.resources, fileIds[s], hwRelativeBuffer, countArr[s]) }
+                        for (s in intArrayOf(1)) {
+                            loadBuffer(context.resources, fileIds[s], hwRelativeBuffer, countArr[s])
+                        }
                     }
-                    RadarGeometryTypeEnum.HIGHWAYS_EXTENDED -> {
-                        for (s in intArrayOf(6)) { loadBuffer(context.resources, fileIds[s], hwExtRelativeBuffer, countArr[s]) }
+                    RadarGeometryTypeEnum.HwExtLines -> {
+                        for (s in intArrayOf(6)) {
+                            loadBuffer(context.resources, fileIds[s], hwExtRelativeBuffer, countArr[s])
+                        }
                     }
-                    RadarGeometryTypeEnum.LAKES -> {
+                    RadarGeometryTypeEnum.LakeLines -> {
                         lakesRelativeBuffer = ByteBuffer.allocateDirect(4 * countLakes)
                         lakesRelativeBuffer.order(ByteOrder.nativeOrder())
                         lakesRelativeBuffer.position(0)
                         val s = 0
                         loadBuffer(context.resources, fileIds[s], lakesRelativeBuffer, countArr[s])
                     }
-                    RadarGeometryTypeEnum.COUNTY_LINES -> {
+                    RadarGeometryTypeEnum.CountyLines -> {
                         countyRelativeBuffer = ByteBuffer.allocateDirect(4 * countCounty)
                         countyRelativeBuffer.order(ByteOrder.nativeOrder())
                         countyRelativeBuffer.position(0)

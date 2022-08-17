@@ -79,13 +79,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
     // TODO FIXME dynamic
     val geographicBuffers = mapOf(
-            RadarGeometryTypeEnum.STATE_LINES to ObjectOglBuffers(RadarGeometryTypeEnum.STATE_LINES, 0.0f),
-            RadarGeometryTypeEnum.CA_LINES to ObjectOglBuffers(RadarGeometryTypeEnum.CA_LINES, 0.0f),
-            RadarGeometryTypeEnum.MX_LINES to ObjectOglBuffers(RadarGeometryTypeEnum.MX_LINES, 0.0f),
-            RadarGeometryTypeEnum.COUNTY_LINES to ObjectOglBuffers(RadarGeometryTypeEnum.COUNTY_LINES, 0.75f),
-            RadarGeometryTypeEnum.HIGHWAYS to ObjectOglBuffers(RadarGeometryTypeEnum.HIGHWAYS, 0.45f),
-            RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to ObjectOglBuffers(RadarGeometryTypeEnum.HIGHWAYS_EXTENDED, 3.00f),
-            RadarGeometryTypeEnum.LAKES to ObjectOglBuffers(RadarGeometryTypeEnum.LAKES, zoomToHideMiscFeatures)
+            RadarGeometryTypeEnum.StateLines to ObjectOglBuffers(RadarGeometryTypeEnum.StateLines, 0.0f),
+            RadarGeometryTypeEnum.CaLines to ObjectOglBuffers(RadarGeometryTypeEnum.CaLines, 0.0f),
+            RadarGeometryTypeEnum.MxLines to ObjectOglBuffers(RadarGeometryTypeEnum.MxLines, 0.0f),
+            RadarGeometryTypeEnum.CountyLines to ObjectOglBuffers(RadarGeometryTypeEnum.CountyLines, 0.75f),
+            RadarGeometryTypeEnum.HwLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwLines, 0.45f),
+            RadarGeometryTypeEnum.HwExtLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.00f),
+            RadarGeometryTypeEnum.LakeLines to ObjectOglBuffers(RadarGeometryTypeEnum.LakeLines, zoomToHideMiscFeatures)
     )
     private val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
     private val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
@@ -554,6 +554,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             buffers.count = RadarGeometry.dataByType[buffers.geotype]!!.count
             buffers.breakSize = 30000
             buffers.initialize(4 * buffers.count, 0, 3 * buffers.breakSize * 2, RadarGeometry.dataByType[buffers.geotype]!!.colorInt)
+            // TODO FIXME should be?  3 * buffers.breakSize * 2
             if (RadarPreferences.useJni) {
                 Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             } else {
@@ -565,9 +566,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             buffers.setToPositionZero()
             buffers.breakSize = 30000
             if (RadarPreferences.useJni) {
-                // TODO FIXME
+                // TODO FIXME should be?  3 * buffers.breakSize * 2
                 //Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
-                UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+                UtilityWXOGLPerf.colorGen(buffers.colorBuffer,  buffers.breakSize * 2, buffers.colorArray)
             } else {
                 UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }

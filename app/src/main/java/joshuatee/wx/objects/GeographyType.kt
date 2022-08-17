@@ -23,7 +23,7 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.settings.RadarPreferences
 
-enum class GeographyType constructor(var color1: Int, var pref1: Boolean) {
+enum class GeographyType1 constructor(var color1: Int, var pref1: Boolean) {
     CITIES(RadarPreferences.colorCity, RadarPreferences.cities),
     COUNTY_LABELS(RadarPreferences.colorCountyLabels, RadarPreferences.countyLabels),
     NONE(0, false);

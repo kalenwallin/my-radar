@@ -10,18 +10,6 @@ https://stackoverflow.com/questions/44170028/android-how-to-detect-if-night-mode
 look to replace all title = with call to setSubTitle, rename method
 setTitleWithWarningCounts
 
-in Radar , move pref to top of method
-
-UtilityLocation (one line if above this)
-        val sites = GlobalArrays.soundingSites.map { RID(it, getSiteLocation(it, "SND")) } as MutableList<RID>
-
-UtiliytLocation
-    fun getSiteLocation(site: String, officeType: String = "RID"): LatLon {
-        // SND, NWS, or RID
-        var addChar = "-"
-        if (officeType == "NWS") {
-            addChar = ""
-        }
 
 UtilityToolbar, rename
     // overload to simply set elevation

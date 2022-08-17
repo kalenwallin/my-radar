@@ -57,9 +57,11 @@ class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnu
         lineData.position(0)
     }
 
-    fun loadData(context: Context, isEnabled: Boolean) {
-        initBuffer()
+    fun loadData(context: Context) {
+//    fun loadData(context: Context, isEnabled: Boolean) {
+//        initBuffer()
         if (isEnabled) {
+            initBuffer()
             try {
                 val inputStream = context.resources.openRawResource(fileId)
                 val dataInputStream = DataInputStream(BufferedInputStream(inputStream))
@@ -76,99 +78,74 @@ class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnu
 
     companion object {
         val typeToCount = mapOf(
-                RadarGeometryTypeEnum.CA_LINES to 161792,
-                RadarGeometryTypeEnum.MX_LINES to 151552,
-                RadarGeometryTypeEnum.STATE_LINES to 205748,
-                RadarGeometryTypeEnum.COUNTY_LINES to 212992,
-                RadarGeometryTypeEnum.HIGHWAYS to 862208,
-                RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to 770048,
-                RadarGeometryTypeEnum.LAKES to 503808,
+                RadarGeometryTypeEnum.CaLines to 161792,
+                RadarGeometryTypeEnum.MxLines to 151552,
+                RadarGeometryTypeEnum.StateLines to 205748,
+                RadarGeometryTypeEnum.CountyLines to 212992,
+                RadarGeometryTypeEnum.HwLines to 862208,
+                RadarGeometryTypeEnum.HwExtLines to 770048,
+                RadarGeometryTypeEnum.LakeLines to 503808,
         )
 
         val typeToFileName = mapOf(
-                RadarGeometryTypeEnum.CA_LINES to R.raw.ca,
-                RadarGeometryTypeEnum.MX_LINES to R.raw.mx,
-                RadarGeometryTypeEnum.STATE_LINES to R.raw.statev2,
-                RadarGeometryTypeEnum.COUNTY_LINES to R.raw.county,
-                RadarGeometryTypeEnum.HIGHWAYS to R.raw.hwv4,
-                RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to R.raw.hwv4ext,
-                RadarGeometryTypeEnum.LAKES to R.raw.lakesv3,
+                RadarGeometryTypeEnum.CaLines to R.raw.ca,
+                RadarGeometryTypeEnum.MxLines to R.raw.mx,
+                RadarGeometryTypeEnum.StateLines to R.raw.statev2,
+                RadarGeometryTypeEnum.CountyLines to R.raw.county,
+                RadarGeometryTypeEnum.HwLines to R.raw.hwv4,
+                RadarGeometryTypeEnum.HwExtLines to R.raw.hwv4ext,
+                RadarGeometryTypeEnum.LakeLines to R.raw.lakesv3,
         )
 
         val prefToken = mapOf(
-                RadarGeometryTypeEnum.CA_LINES to "RADAR_CAMX_BORDERS",
-                RadarGeometryTypeEnum.MX_LINES to "RADAR_CAMX_BORDERS",
-                RadarGeometryTypeEnum.STATE_LINES to "RADAR_SHOW_STATELINES",
-                RadarGeometryTypeEnum.COUNTY_LINES to "RADAR_SHOW_COUNTY",
-                RadarGeometryTypeEnum.HIGHWAYS to "COD_HW_DEFAULT",
-                RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to "RADAR_HW_ENH_EXT",
-                RadarGeometryTypeEnum.LAKES to "COD_LAKES_DEFAULT",
+                RadarGeometryTypeEnum.CaLines to "RADAR_CAMX_BORDERS",
+                RadarGeometryTypeEnum.MxLines to "RADAR_CAMX_BORDERS",
+                RadarGeometryTypeEnum.StateLines to "RADAR_SHOW_STATELINES",
+                RadarGeometryTypeEnum.CountyLines to "RADAR_SHOW_COUNTY",
+                RadarGeometryTypeEnum.HwLines to "COD_HW_DEFAULT",
+                RadarGeometryTypeEnum.HwExtLines to "RADAR_HW_ENH_EXT",
+                RadarGeometryTypeEnum.LakeLines to "COD_LAKES_DEFAULT",
         )
 
         val defaultPref = mapOf(
-                RadarGeometryTypeEnum.CA_LINES to "false",
-                RadarGeometryTypeEnum.MX_LINES to "false",
-                RadarGeometryTypeEnum.STATE_LINES to "true",
-                RadarGeometryTypeEnum.COUNTY_LINES to "true",
-                RadarGeometryTypeEnum.HIGHWAYS to "true",
-                RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to "false",
-                RadarGeometryTypeEnum.LAKES to "false",
+                RadarGeometryTypeEnum.CaLines to "false",
+                RadarGeometryTypeEnum.MxLines to "false",
+                RadarGeometryTypeEnum.StateLines to "true",
+                RadarGeometryTypeEnum.CountyLines to "true",
+                RadarGeometryTypeEnum.HwLines to "true",
+                RadarGeometryTypeEnum.HwExtLines to "false",
+                RadarGeometryTypeEnum.LakeLines to "false",
         )
 
         // TODO FIXME no separate config for CAMX
         val prefTokenLineSize = mapOf(
-                RadarGeometryTypeEnum.CA_LINES to "RADAR_STATE_LINESIZE",
-                RadarGeometryTypeEnum.MX_LINES to "RADAR_STATE_LINESIZE",
-                RadarGeometryTypeEnum.STATE_LINES to "RADAR_STATE_LINESIZE",
-                RadarGeometryTypeEnum.COUNTY_LINES to "RADAR_COUNTY_LINESIZE",
-                RadarGeometryTypeEnum.HIGHWAYS to "RADAR_HW_LINESIZE",
-                RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to "RADAR_HWEXT_LINESIZE",
-                RadarGeometryTypeEnum.LAKES to "RADAR_LAKE_LINESIZE",
+                RadarGeometryTypeEnum.CaLines to "RADAR_STATE_LINESIZE",
+                RadarGeometryTypeEnum.MxLines to "RADAR_STATE_LINESIZE",
+                RadarGeometryTypeEnum.StateLines to "RADAR_STATE_LINESIZE",
+                RadarGeometryTypeEnum.CountyLines to "RADAR_COUNTY_LINESIZE",
+                RadarGeometryTypeEnum.HwLines to "RADAR_HW_LINESIZE",
+                RadarGeometryTypeEnum.HwExtLines to "RADAR_HWEXT_LINESIZE",
+                RadarGeometryTypeEnum.LakeLines to "RADAR_LAKE_LINESIZE",
         )
 
         val prefTokenColorInt = mapOf(
-                RadarGeometryTypeEnum.CA_LINES to "RADAR_COLOR_STATE",
-                RadarGeometryTypeEnum.MX_LINES to "RADAR_COLOR_STATE",
-                RadarGeometryTypeEnum.STATE_LINES to "RADAR_COLOR_STATE",
-                RadarGeometryTypeEnum.COUNTY_LINES to "RADAR_COLOR_COUNTY",
-                RadarGeometryTypeEnum.HIGHWAYS to "RADAR_COLOR_HW",
-                RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to "RADAR_COLOR_HW_EXT",
-                RadarGeometryTypeEnum.LAKES to "RADAR_COLOR_LAKES",
+                RadarGeometryTypeEnum.CaLines to "RADAR_COLOR_STATE",
+                RadarGeometryTypeEnum.MxLines to "RADAR_COLOR_STATE",
+                RadarGeometryTypeEnum.StateLines to "RADAR_COLOR_STATE",
+                RadarGeometryTypeEnum.CountyLines to "RADAR_COLOR_COUNTY",
+                RadarGeometryTypeEnum.HwLines to "RADAR_COLOR_HW",
+                RadarGeometryTypeEnum.HwExtLines to "RADAR_COLOR_HW_EXT",
+                RadarGeometryTypeEnum.LakeLines to "RADAR_COLOR_LAKES",
         )
 
         val prefTokenColorIntDefault = mapOf(
-                RadarGeometryTypeEnum.CA_LINES to Color.rgb(255, 255, 255),
-                RadarGeometryTypeEnum.MX_LINES to Color.rgb(255, 255, 255),
-                RadarGeometryTypeEnum.STATE_LINES to Color.rgb(255, 255, 255),
-                RadarGeometryTypeEnum.COUNTY_LINES to Color.rgb(75, 75, 75),
-                RadarGeometryTypeEnum.HIGHWAYS to Color.rgb(135, 135, 135),
-                RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to Color.rgb(91, 91, 91),
-                RadarGeometryTypeEnum.LAKES to Color.rgb(0, 0, 255),
+                RadarGeometryTypeEnum.CaLines to Color.rgb(255, 255, 255),
+                RadarGeometryTypeEnum.MxLines to Color.rgb(255, 255, 255),
+                RadarGeometryTypeEnum.StateLines to Color.rgb(255, 255, 255),
+                RadarGeometryTypeEnum.CountyLines to Color.rgb(75, 75, 75),
+                RadarGeometryTypeEnum.HwLines to Color.rgb(135, 135, 135),
+                RadarGeometryTypeEnum.HwExtLines to Color.rgb(91, 91, 91),
+                RadarGeometryTypeEnum.LakeLines to Color.rgb(0, 0, 255),
         )
     }
 }
-
-/*
-from wxc2 (aka wxqt)
-
-RadarGeomInfo::RadarGeomInfo(RadarGeometryTypeEnum type)
-: isEnabled{ WString::startsWith(Utility::readPref(prefToken.at(type), defaultPref.at(type)), "t") }
-{
-    if (isEnabled) {
-        loadData(typeToFileName.at(type), lineData);
-        // colorInt = Utility::readPrefInt(prefTokenColorInt.at(type), prefTokenColorIntDefault.at(type));
-        // qcolor = Color::intToQColor(colorInt);
-        // lineSize = Utility::readPrefInt(prefTokenLineSize.at(type), lineSizeDefault) / lineFactor;
-    } else {
-        lineData.clear();
-    }
-    colorInt = Utility::readPrefInt(prefTokenColorInt.at(type), prefTokenColorIntDefault.at(type));
-    qcolor = Color::intToQColor(colorInt);
-    lineSize = Utility::readPrefInt(prefTokenLineSize.at(type), lineSizeDefault) / lineFactor;
-}
-
-
-
-
-
-*/

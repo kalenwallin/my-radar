@@ -100,6 +100,7 @@ internal object NexradDraw {
                 Thread {
                     if (RadarGeometry.dataByType[it]!!.isEnabled) {
                         wxglRender.constructGeographic(wxglRender.geographicBuffers[it]!!, forceReset)
+                        UtilityLog.d("WXRADAR", it.toString())
                         wxglSurfaceView.requestRender()
                     }
                 }.start()

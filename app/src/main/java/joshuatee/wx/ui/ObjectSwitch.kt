@@ -28,7 +28,6 @@ import android.widget.CheckBox
 import android.widget.CompoundButton
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotification
-import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
@@ -120,7 +119,7 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
                         "RADAR_HW_ENH_EXT" -> RadarGeometry.initialize(context)
                         "RADAR_CAMX_BORDERS" -> RadarGeometry.initialize(context)
                     }
-                    GeographyType.refresh()
+//                    GeographyType.refresh()
                 }
             }
         }

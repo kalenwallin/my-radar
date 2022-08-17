@@ -31,7 +31,6 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
@@ -84,7 +83,7 @@ class WXGLTextObject(
     }
 
     private fun addCities() {
-        if (GeographyType.CITIES.pref1 && citiesInitialized) {
+        if (RadarPreferences.cities && citiesInitialized) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             hideCities()
             wxglSurfaceView.cities.clear()
@@ -126,7 +125,7 @@ class WXGLTextObject(
     }
 
     private fun initializeCities(context: Context) {
-        if (GeographyType.CITIES.pref1) {
+        if (RadarPreferences.cities) {
             citiesInitialized = true
             UtilityCitiesExtended.create(context)
         }
