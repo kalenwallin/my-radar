@@ -21,7 +21,6 @@
 // [ADD] https://m3.material.io/components/dialogs/implementation/android  https://developer.android.com/jetpack/androidx/releases/compose-material3
 // [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
 // [ADD] com.google.android.material.card.MaterialCardView
-// [REF] Standardize activity argument const object
 // [ADD] WPC Fronts line size as config
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
