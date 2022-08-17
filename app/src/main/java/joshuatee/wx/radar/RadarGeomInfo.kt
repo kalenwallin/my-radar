@@ -63,13 +63,14 @@ class RadarGeomInfo(typeEnum: GeographyType) {
 
     }
 
-    fun initBuffer() {
+    private fun initBuffer() {
         buffer = ByteBuffer.allocateDirect(4 * count)
         buffer.order(ByteOrder.nativeOrder())
         buffer.position(0)
     }
 
-    fun loadBuffer(context: Context, isEnabled: Boolean) {
+    fun loadData(context: Context, isEnabled: Boolean) {
+        initBuffer()
         if (isEnabled) {
             try {
                 val inputStream = context.resources.openRawResource(fileId)

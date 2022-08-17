@@ -94,14 +94,7 @@ object RadarGeometry {
             dataByType[GeographyType.COUNTY_LINES]!!.fileId = R.raw.countyv2
         }
         when (type) {
-            GeographyType.STATE_LINES -> {
-//                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countState)
-//                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
-//                dataByType[type]!!.buffer.position(0)
-                dataByType[type]!!.initBuffer()
-                dataByType[type]!!.loadBuffer(context, true)
-//                loadBuffer(context, stateLinesFileResId, dataByType[type]!!.buffer, countState, true)
-            }
+            GeographyType.STATE_LINES -> dataByType[type]!!.loadData(context, true)
             GeographyType.CA_LINES -> {
                 dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * caCnt)
                 dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
