@@ -401,7 +401,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // Geography
         //
         RadarGeometry.orderedTypes.forEach {
-            if (geographicBuffers[it]!!.geotype.pref && zoom > geographicBuffers[it]!!.scaleCutOff) {
+            if (RadarGeometry.dataByType[it]!!.isEnabled && zoom > geographicBuffers[it]!!.scaleCutOff) {
                 GLES20.glLineWidth(geographicBuffers[it]!!.geotype.lineWidth)
                 drawElement(geographicBuffers[it]!!)
             }

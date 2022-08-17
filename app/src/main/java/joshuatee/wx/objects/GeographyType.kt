@@ -23,7 +23,7 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.settings.RadarPreferences
 
-enum class GeographyType constructor(var color: Int, var pref: Boolean, var lineWidth: Float) {
+enum class GeographyType constructor(var color: Int, var pref1: Boolean, var lineWidth: Float) {
 
     CA_LINES(
             RadarPreferences.colorState,
@@ -78,15 +78,15 @@ enum class GeographyType constructor(var color: Int, var pref: Boolean, var line
             HIGHWAYS_EXTENDED.color = RadarPreferences.colorHwExt
             HIGHWAYS.color = RadarPreferences.colorHw
 
-            STATE_LINES.pref = true
-            CA_LINES.pref = RadarPreferences.camxBorders
-            MX_LINES.pref = RadarPreferences.camxBorders
-            COUNTY_LINES.pref = RadarPreferences.county
-            LAKES.pref = RadarPreferences.lakes
-            HIGHWAYS.pref = RadarPreferences.hw
-            HIGHWAYS_EXTENDED.pref = RadarPreferences.hwEnhExt
-            CITIES.pref = RadarPreferences.cities
-            COUNTY_LABELS.pref = RadarPreferences.countyLabels
+            STATE_LINES.pref1 = true
+            CA_LINES.pref1 = RadarPreferences.camxBorders
+            MX_LINES.pref1 = RadarPreferences.camxBorders
+            COUNTY_LINES.pref1 = RadarPreferences.county
+            LAKES.pref1 = RadarPreferences.lakes
+            HIGHWAYS.pref1 = RadarPreferences.hw
+            HIGHWAYS_EXTENDED.pref1 = RadarPreferences.hwEnhExt
+            CITIES.pref1 = RadarPreferences.cities
+            COUNTY_LABELS.pref1 = RadarPreferences.countyLabels
 
             STATE_LINES.lineWidth = RadarPreferences.stateLineSize.toFloat()
             CA_LINES.lineWidth = RadarPreferences.stateLineSize.toFloat()

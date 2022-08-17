@@ -96,7 +96,7 @@ internal object NexradDraw {
             wxglRender.setTvsInit(false)
             RadarGeometry.orderedTypes.forEach {
                 Thread {
-                    if (it.pref) {
+                    if (RadarGeometry.dataByType[it]!!.isEnabled) {
                         wxglRender.constructGeographic(wxglRender.geographicBuffers[it]!!)
                         wxglSurfaceView.requestRender()
                     }

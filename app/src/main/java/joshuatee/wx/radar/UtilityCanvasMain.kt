@@ -115,7 +115,7 @@ object UtilityCanvasMain {
         if (PolygonType.TST.pref) {
             UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
         }
-        if (GeographyType.HIGHWAYS.pref && highwayProvider) {
+        if (RadarGeometry.dataByType[GeographyType.HIGHWAYS]!!.isEnabled && highwayProvider) {
             UtilityCanvasGeneric.draw(
                     projectionType,
                     bitmapCanvas,
@@ -125,7 +125,7 @@ object UtilityCanvasMain {
                     geometryData.highways
             )
         }
-        if (GeographyType.CITIES.pref && cityProvider) {
+        if (GeographyType.CITIES.pref1 && cityProvider) {
             UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
         }
         if (stateLinesProvider) {
@@ -137,7 +137,7 @@ object UtilityCanvasMain {
                     GeographyType.STATE_LINES,
                     geometryData.stateLines
             )
-            if (GeographyType.LAKES.pref) {
+            if (RadarGeometry.dataByType[GeographyType.LAKES]!!.isEnabled) {
                 UtilityCanvasGeneric.draw(
                         projectionType,
                         bitmapCanvas,
@@ -149,7 +149,7 @@ object UtilityCanvasMain {
             }
         }
         if (countyProvider) {
-            if (GeographyType.COUNTY_LINES.pref) {
+            if (RadarGeometry.dataByType[GeographyType.COUNTY_LINES]!!.isEnabled) {
                 UtilityCanvasGeneric.draw(
                         projectionType,
                         bitmapCanvas,

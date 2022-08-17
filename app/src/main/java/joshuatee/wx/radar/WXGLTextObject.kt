@@ -84,7 +84,7 @@ class WXGLTextObject(
     }
 
     private fun addCities() {
-        if (GeographyType.CITIES.pref && citiesInitialized) {
+        if (GeographyType.CITIES.pref1 && citiesInitialized) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
             hideCities()
             wxglSurfaceView.cities.clear()
@@ -126,7 +126,7 @@ class WXGLTextObject(
     }
 
     private fun initializeCities(context: Context) {
-        if (GeographyType.CITIES.pref) {
+        if (GeographyType.CITIES.pref1) {
             citiesInitialized = true
             UtilityCitiesExtended.create(context)
         }
