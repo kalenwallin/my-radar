@@ -46,7 +46,6 @@ class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnu
     var fileId = typeToFileName[type]!!
 
     fun update() {
-        UtilityLog.d("WXRADAR", type.toString() + " updateConfig")
         isEnabled = Utility.readPref(prefToken[type]!!, defaultPref[type]!!).startsWith("t")
         lineSize = Utility.readPrefInt(context, prefTokenLineSize[type]!!, lineSizeDefault).toFloat()
         colorInt = Utility.readPrefInt(context, prefTokenColorInt[type]!!, prefTokenColorIntDefault[type]!!)

@@ -41,6 +41,7 @@
 // [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [REF] remove GeographyType
+// [REF] rename in RadarGeometryTypeEnum
 ```
 [[_TOC_]]
 
