@@ -34,6 +34,7 @@ import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
+import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.telecine.SettingsTelecineActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
@@ -159,6 +160,7 @@ class SettingsRadarActivity : BaseActivity() {
             UtilityWXJobService.startService(this)
             Utility.writePref(this, "RESTART_NOTIF", "false")
         }
+        RadarGeometry.updateConfig()
         GeographyType.refresh()
         PolygonType.refresh()
         RadarPreferences.initGenericRadarWarnings(this)

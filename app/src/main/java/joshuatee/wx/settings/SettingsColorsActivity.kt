@@ -29,6 +29,7 @@ import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
+import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectColorLabel
 import joshuatee.wx.ui.VBox
@@ -86,6 +87,7 @@ class SettingsColorsActivity : BaseActivity() {
     }
 
     override fun onStop() {
+        RadarGeometry.updateConfig()
         GeographyType.refresh()
         PolygonType.refresh()
         super.onStop()

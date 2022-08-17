@@ -132,9 +132,6 @@ class MyApplication : Application() {
             RadarPreferences.initGenericRadarWarnings(context)
             GeographyType.refresh()
             RadarGeometry.initialize(context)
-//            RadarGeometry.orderedTypes.forEach {
-//                RadarGeometry.initialize(context, it)
-//            }
         }
 
         private fun getInitialPreferenceString(pref: String, initValue: String) = preferences.getString(pref, initValue) ?: initValue

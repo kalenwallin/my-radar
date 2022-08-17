@@ -29,13 +29,6 @@ import joshuatee.wx.settings.RadarPreferences
 object RadarGeometry {
 
     val dataByType = mutableMapOf<GeographyType, RadarGeomInfo>()
-//            GeographyType.STATE_LINES to RadarGeomInfo(GeographyType.STATE_LINES),
-//            GeographyType.HIGHWAYS to RadarGeomInfo(GeographyType.HIGHWAYS),
-//            GeographyType.HIGHWAYS_EXTENDED to RadarGeomInfo(GeographyType.HIGHWAYS_EXTENDED),
-//            GeographyType.LAKES to RadarGeomInfo(GeographyType.LAKES),
-//            GeographyType.COUNTY_LINES to RadarGeomInfo(GeographyType.COUNTY_LINES),
-//            GeographyType.CA_LINES to RadarGeomInfo(GeographyType.CA_LINES),
-//            GeographyType.MX_LINES to RadarGeomInfo(GeographyType.MX_LINES),
 
     val orderedTypes = listOf(
             GeographyType.COUNTY_LINES,
@@ -81,8 +74,4 @@ object RadarGeometry {
             it.update()
         }
     }
-
-//    fun reloadBuffer(type: GeographyType) {
-//        dataByType[it] = RadarGeomInfo(context, it)
-//    }
 }
