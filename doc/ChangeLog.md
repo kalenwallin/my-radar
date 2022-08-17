@@ -22,10 +22,7 @@
 // [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
 // [ADD] com.google.android.material.card.MaterialCardView
 // [REF] Standardize activity argument const object
-// [REF] check for one line forEach: grep -R forEach app|grep "}"
 // [ADD] WPC Fronts line size as config
-// https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
-// https://developer.android.com/topic/performance/graphics/load-bitmap
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [FIX] warnings do not change color dynamically
