@@ -42,6 +42,7 @@
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [REF] remove GeographyType
 // [REF] rename in RadarGeometryTypeEnum
+// [ADD] nexrad multipane force reset after return from settings
 ```
 [[_TOC_]]
 
@@ -52,7 +53,7 @@
 *       by doing more work in parallel. Please do email me if any bugs are encountered.
 * [ADD] For new NWS radar mosaic, tile icon in MISC tab will show the last viewed location. Main submenu will continue to show nearest image.
 * [REF] add RadarGeomInfo and revamp RadarGeometry
-* [ADD] 
+* [ADD] in Nexrad single pane some settings changes that previously required restarting the nexrad view no longer require (like adding CA/MX borders)
 
 ## 55665 2022_08_16
 * [ADD] WPC Fronts to PolygonType
