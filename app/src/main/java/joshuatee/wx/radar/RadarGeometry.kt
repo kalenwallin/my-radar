@@ -121,18 +121,8 @@ object RadarGeometry {
                 }
                 loadBuffer(context, hwExtFileResId, dataByType[type]!!.buffer, countHwExt, RadarPreferences.hwEnhExt)
             }
-            GeographyType.LAKES -> {
-                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countLakes)
-                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.buffer.position(0)
-                loadBuffer(context, lakesFileResId, dataByType[type]!!.buffer, countLakes, true)
-            }
-            GeographyType.COUNTY_LINES -> {
-                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countCounty)
-                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.buffer.position(0)
-                loadBuffer(context, countyFileResId, dataByType[type]!!.buffer, countCounty, true)
-            }
+            GeographyType.LAKES -> dataByType[type]!!.loadData(context, true)
+            GeographyType.COUNTY_LINES -> dataByType[type]!!.loadData(context, true)
             else -> {}
         }
     }
