@@ -38,18 +38,11 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
     init {
         storage.update(context)
         update()
-//        color = Utility.readPrefInt(context, prefTokenColor, type.initialColor)
-//        isEnabled = Utility.readPref(context, prefTokenEnabled, "false").startsWith("t")
-//        if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
-//            isEnabled = RadarPreferences.warnings
-//        }
         timer = DownloadTimer("WARNINGS_" + getTypeName())
     }
 
     fun download() {
-//        UtilityLog.d("wxWARN1_DEBUG", type.toString() + " " + getTypeName())
         if (timer.isRefreshNeeded(context)) {
-//            UtilityLog.d("wxWARN2_DEBUG", type.toString() + " " + getTypeName())
             val html = UtilityDownloadNws.getStringFromUrlNoAcceptHeader(getUrl())
             if (html != "") {
                 storage.valueSet(context, html)
