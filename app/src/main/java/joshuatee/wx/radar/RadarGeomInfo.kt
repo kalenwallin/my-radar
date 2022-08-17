@@ -49,6 +49,7 @@ class RadarGeomInfo(typeEnum: GeographyType) {
     var lineSize = 0.0f
     var colorInt = 0
     var buffer: ByteBuffer = ByteBuffer.allocateDirect(0)
+    var count = 0
 
     init {
 
