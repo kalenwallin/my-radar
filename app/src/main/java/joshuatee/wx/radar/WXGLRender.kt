@@ -549,7 +549,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     //
     // TODO FIXME force a way to regen color
     //
-    fun constructGeographic(buffers: ObjectOglBuffers) {
+    fun constructGeographic(buffers: ObjectOglBuffers, forceColorReset: Boolean = false) {
         if (!buffers.isInitialized) {
             buffers.count = RadarGeometry.dataByType[buffers.geotype]!!.count
             buffers.breakSize = 30000
@@ -560,6 +560,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }
             buffers.isInitialized = true
+        } else if (forceColorReset) {
+            buffers.initializeColor(RadarGeometry.dataByType[buffers.geotype]!!.colorInt)
+            if (RadarPreferences.useJni) {
+                // TODO FIXME
+                //Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+            } else {
+                UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+            }
         }
         if (!RadarPreferences.useJni) {
             UtilityWXOGLPerf.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, projectionNumbers, buffers.count)

@@ -108,6 +108,13 @@ open class ObjectOglBuffers() {
 
     fun initialize(floatCount: Int, indexCount: Int, colorCount: Int, solidColor: Int) {
         this.initialize(floatCount, indexCount, colorCount)
+        initializeColor(solidColor)
+//        solidColorRed = Color.red(solidColor).toByte()
+//        solidColorGreen = Color.green(solidColor).toByte()
+//        solidColorBlue = Color.blue(solidColor).toByte()
+    }
+
+    fun initializeColor(solidColor: Int) {
         solidColorRed = Color.red(solidColor).toByte()
         solidColorGreen = Color.green(solidColor).toByte()
         solidColorBlue = Color.blue(solidColor).toByte()
