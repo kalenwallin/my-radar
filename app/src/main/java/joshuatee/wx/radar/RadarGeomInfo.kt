@@ -41,7 +41,7 @@ class RadarGeomInfo(typeEnum: GeographyType) {
     var colorInt = typeEnum.color
     var lineData: ByteBuffer = ByteBuffer.allocateDirect(0)
     var count = typeToCount[typeEnum]!!
-    var fileId = typeToFileId[typeEnum]!!
+    var fileId = typeToFileName[typeEnum]!!
 
     private fun initBuffer() {
         lineData = ByteBuffer.allocateDirect(4 * count)
@@ -77,7 +77,7 @@ class RadarGeomInfo(typeEnum: GeographyType) {
                 GeographyType.LAKES to 503808,
         )
 
-        val typeToFileId = mapOf(
+        val typeToFileName = mapOf(
                 GeographyType.CA_LINES to R.raw.ca,
                 GeographyType.MX_LINES to R.raw.mx,
                 GeographyType.STATE_LINES to R.raw.statev2,
@@ -86,16 +86,10 @@ class RadarGeomInfo(typeEnum: GeographyType) {
                 GeographyType.HIGHWAYS_EXTENDED to R.raw.hwv4ext,
                 GeographyType.LAKES to R.raw.lakesv3,
         )
-
-
     }
-
 }
 
-
-
 /*
-
 from wxc2 (aka wxqt)
 
 RadarGeomInfo::RadarGeomInfo(RadarGeometryTypeEnum type)
@@ -113,16 +107,6 @@ RadarGeomInfo::RadarGeomInfo(RadarGeometryTypeEnum type)
     qcolor = Color::intToQColor(colorInt);
     lineSize = Utility::readPrefInt(prefTokenLineSize.at(type), lineSizeDefault) / lineFactor;
 }
-
-const unordered_map<RadarGeometryTypeEnum, string> RadarGeomInfo::typeToFileName{
-    {StateLines, "statev2.bin"},
-    {CountyLines, "county.bin"},
-    {HwLines, "hwv4.bin"},
-    {HwExtLines, "hwv4ext.bin"},
-    {LakeLines, "lakesv3.bin"},
-    {CaLines, "ca.bin"},
-    {MxLines, "mx.bin"},
-};
 
 const unordered_map<RadarGeometryTypeEnum, string> RadarGeomInfo::prefToken{
     {StateLines, "RADAR_SHOW_STATELINES"},
@@ -174,20 +158,4 @@ const unordered_map<RadarGeometryTypeEnum, int> RadarGeomInfo::prefTokenColorInt
     {MxLines, Color::rgb(255, 255, 255)},
 };
 
-void RadarGeomInfo::loadData(const string& fileName, vector<float>& ba) {
-    const auto data = UtilityIO::readBinaryFileFromResource(GlobalVariables::resDir + fileName);
-    ba.resize(data.size() / 4);
-    auto j = 0;
-    std::array<unsigned char, 4> c;
-    for (int index = 0; index + 3 < data.size(); index += 4) {
-        c[0] = data[index + 3];
-        c[1] = data[index + 2];
-        c[2] = data[index + 1];
-        c[3] = data[index];
-        // auto f = 0.0f;
-        memcpy(&ba[j], c.data(), 4);
-        // ba[j] = f;
-        j += 1;
-    }
-}
 */
