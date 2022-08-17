@@ -21,11 +21,8 @@
 
 package joshuatee.wx.settings
 
-import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.graphics.Color
-import android.net.Uri
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.MenuItem
@@ -71,7 +68,6 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
                 it.setHintTextColor(Color.GRAY)
             }
         }
-        showLoadFromFileMenuItem()
         arguments = intent.getStringArrayExtra(URL)!!
         type = arguments[0]
         typeAsInt = type.toIntOrNull() ?: 94
@@ -160,9 +156,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_reset -> palContent.setText(UtilityColorPalette.getColorMapStringFromDisk(this, typeAsInt, arguments[1]))
             R.id.action_clear -> palContent.setText("")
-            R.id.action_help -> ObjectDialogue(this,"Not implemented yet.")
             R.id.action_share -> UtilityShare.textAsAttachment(this, palTitle.text.toString(), palContent.text.toString(), "wX_colormap_" + palTitle.text.toString() + ".txt")
-            R.id.action_load -> loadSettings()
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -171,14 +165,6 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
     override fun onBackPressed() {
         UtilityFileManagement.deleteFile(this, "colormap" + type + palTitle.text.toString())
         super.onBackPressed()
-    }
-
-    private fun showLoadFromFileMenuItem() {
-        toolbarBottom.menu.findItem(R.id.action_load).isVisible = true
-    }
-
-    private fun loadSettings() {
-        performFileSearch()
     }
 
     private fun displaySettings(txt: String) {
@@ -202,56 +188,5 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         txtLocal = txtLocal.replace("ND", GlobalVariables.newline + "#ND")
         txtLocal = txtLocal.replace("RF", GlobalVariables.newline + "#RF")
         return txtLocal
-    }
-
-    // TODO FIXME deprecation
-    private fun performFileSearch() {
-        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-        intent.addCategory(Intent.CATEGORY_OPENABLE)
-        intent.type = "*/*"
-        startActivityForResult(intent, READ_REQUEST_CODE)
-//        startForResult.launch(intent)
-    }
-
-//    private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-//        result: ActivityResult ->
-//        if (result.resultCode == Activity.RESULT_OK) {
-////            val uri = result.data
-////            displaySettings(readTextFromUri(uri!!))
-//            result?.let {
-//                val uri = it.data
-//                displaySettings(readTextFromUri(uri!!))
-//            }
-//        }
-//    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
-//        super.onActivityResult(requestCode, resultCode, resultData)
-        // The ACTION_OPEN_DOCUMENT intent was sent with the request code
-        // READ_REQUEST_CODE. If the request code seen here doesn't match, it's the
-        // response to some other intent, and the code below shouldn't run at all.
-        if (requestCode == READ_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            // The document selected by the user won't be returned in the intent.
-            // Instead, a URI to that document will be contained in the return intent
-            // provided to this method as a parameter.
-            // Pull that URI using resultData.getData().
-            resultData?.let {
-                val uri = it.data
-                displaySettings(readTextFromUri(uri!!))
-            }
-        }
-    }
-
-    private fun readTextFromUri(uri: Uri): String {
-        val content = UtilityIO.readTextFromUri(this, uri)
-        val uriArr = uri.lastPathSegment!!.split("/".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-        var fileName = "map"
-        if (uriArr.isNotEmpty()) {
-            fileName = uriArr.last()
-        }
-        fileName = fileName.replace(".txt", "").replace(".pal", "")
-        name = fileName + "_" + formattedDate
-        palTitle.setText(name)
-        return convertPalette(content)
     }
 }

@@ -33,14 +33,6 @@
         android:id="@+id/action_reset"
         android:title="@string/label_reset"
         app:showAsAction="never" />
-    <item
-        android:id="@+id/action_load"
-        android:title="@string/load_from_file"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_help"
-        android:title="@string/help_menu_item"
-        app:showAsAction="never" />
 </menu>
 
 
