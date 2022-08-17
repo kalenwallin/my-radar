@@ -42,7 +42,6 @@
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [REF] remove GeographyType
 // [REF] rename in RadarGeometryTypeEnum
-// [ADD] nexrad multipane force reset after return from settings
 ```
 [[_TOC_]]
 
