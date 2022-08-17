@@ -10,16 +10,13 @@
 // [FIX] SPC HREF radar stuff
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [REF] After Oct 2022 - raise minSDK to Android 6	API 23	Marshmallow
-// [REF] WXGLRender should show elements based on pref not buffer size (ca/mx statelines ex.)
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
-// [ADD] explore https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md 
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [ADD] WPC Fronts line size as config
-// [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 ```
 [[_TOC_]]
