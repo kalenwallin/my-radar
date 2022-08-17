@@ -21,10 +21,16 @@
 
 package joshuatee.wx.radar
 
+import android.content.Context
 import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.util.UtilityLog
+import java.io.BufferedInputStream
+import java.io.DataInputStream
+import java.io.IOException
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 //
 // Future Use
@@ -50,11 +56,33 @@ class RadarGeomInfo(typeEnum: GeographyType) {
     var lineSize = 0.0f
     var colorInt = 0
     var buffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-    var count = typeToCount[typeEnum]
-    var fileId = typeToFileId[typeEnum]
+    var count = typeToCount[typeEnum]!!
+    var fileId = typeToFileId[typeEnum]!!
 
     init {
 
+    }
+
+    fun initBuffer() {
+        buffer = ByteBuffer.allocateDirect(4 * count)
+        buffer.order(ByteOrder.nativeOrder())
+        buffer.position(0)
+    }
+
+    fun loadBuffer(context: Context, isEnabled: Boolean) {
+        if (isEnabled) {
+            try {
+                val inputStream = context.resources.openRawResource(fileId)
+                val dataInputStream = DataInputStream(BufferedInputStream(inputStream))
+                repeat(count) {
+                    buffer.putFloat(dataInputStream.readFloat())
+                }
+                dataInputStream.close()
+                inputStream.close()
+            } catch (e: IOException) {
+                UtilityLog.handleException(e)
+            }
+        }
     }
 
     companion object {
@@ -77,6 +105,8 @@ class RadarGeomInfo(typeEnum: GeographyType) {
                 GeographyType.HIGHWAYS_EXTENDED to R.raw.hwv4ext,
                 GeographyType.LAKES to R.raw.lakesv3,
         )
+
+
     }
 
 }

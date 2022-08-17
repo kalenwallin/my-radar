@@ -95,10 +95,12 @@ object RadarGeometry {
         }
         when (type) {
             GeographyType.STATE_LINES -> {
-                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countState)
-                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.buffer.position(0)
-                loadBuffer(context, stateLinesFileResId, dataByType[type]!!.buffer, countState, true)
+//                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countState)
+//                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
+//                dataByType[type]!!.buffer.position(0)
+                dataByType[type]!!.initBuffer()
+                dataByType[type]!!.loadBuffer(context, true)
+//                loadBuffer(context, stateLinesFileResId, dataByType[type]!!.buffer, countState, true)
             }
             GeographyType.CA_LINES -> {
                 dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * caCnt)
