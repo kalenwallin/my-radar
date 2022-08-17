@@ -24,7 +24,6 @@ package joshuatee.wx.radar
 import android.content.Context
 import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
-import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.UtilityLog
 import java.io.BufferedInputStream
 import java.io.DataInputStream
@@ -32,26 +31,7 @@ import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-//
-// Future Use
-//
-
 class RadarGeomInfo(typeEnum: GeographyType) {
-
-
-    /*
-        from wxc2 (aka wxqt)
-    vector<float> lineData;
-    vector<unsigned char> colorData;
-    int colorInt{};
-    QColor qcolor;
-    bool isEnabled{};
-    int lineSizeDefault{10};
-    double lineSize{};
-    double lineFactor{20.0};
-
-     */
-
 
     // radar geometry files are in: ./app/src/main/res/raw/
     // count values below are file size in bytes divided by 4 as these files contain binary packed floats
@@ -59,7 +39,7 @@ class RadarGeomInfo(typeEnum: GeographyType) {
     var isEnabled = typeEnum.pref
     var lineSize = typeEnum.lineWidth
     var colorInt = typeEnum.color
-    var buffer: ByteBuffer = ByteBuffer.allocateDirect(0)
+    var lineData: ByteBuffer = ByteBuffer.allocateDirect(0)
     var count = typeToCount[typeEnum]!!
     var fileId = typeToFileId[typeEnum]!!
 
@@ -68,9 +48,9 @@ class RadarGeomInfo(typeEnum: GeographyType) {
     }
 
     private fun initBuffer() {
-        buffer = ByteBuffer.allocateDirect(4 * count)
-        buffer.order(ByteOrder.nativeOrder())
-        buffer.position(0)
+        lineData = ByteBuffer.allocateDirect(4 * count)
+        lineData.order(ByteOrder.nativeOrder())
+        lineData.position(0)
     }
 
     fun loadData(context: Context, isEnabled: Boolean) {
@@ -80,7 +60,7 @@ class RadarGeomInfo(typeEnum: GeographyType) {
                 val inputStream = context.resources.openRawResource(fileId)
                 val dataInputStream = DataInputStream(BufferedInputStream(inputStream))
                 repeat(count) {
-                    buffer.putFloat(dataInputStream.readFloat())
+                    lineData.putFloat(dataInputStream.readFloat())
                 }
                 dataInputStream.close()
                 inputStream.close()

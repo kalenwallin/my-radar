@@ -69,25 +69,3 @@ object RadarGeometry {
         }
     }
 }
-
-/*
-
-from wxc2 (aka wxqt)
-
-unordered_map<RadarGeometryTypeEnum, RadarGeomInfo> RadarGeometry::dataByType;
-
-void RadarGeometry::initialize() {
-    for (auto t : {
-        StateLines,
-        CountyLines,
-        HwLines,
-        HwExtLines,
-        LakeLines,
-        CaLines,
-        MxLines,
-    }) {
-        dataByType[t] = RadarGeomInfo{t};
-    }
-}
-
- */

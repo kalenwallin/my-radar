@@ -50,6 +50,7 @@
 * [ADD] Nexrad radar has had a large chunk of it re-written to modernize the code and to help improve performance
 *       by doing more work in parallel. Please do email me if any bugs are encountered.
 * [ADD] For new NWS radar mosaic, tile icon in MISC tab will show the last viewed location. Main submenu will continue to show nearest image.
+* [REF] add RadarGeomInfo and revamp RadarGeometry
 
 ## 55665 2022_08_16
 * [ADD] WPC Fronts to PolygonType

@@ -104,10 +104,10 @@ object UtilityCanvasMain {
         // if a widget or notification load the GEOM data in real-time
         val geometryData = if (isInteractive) {
             GeometryData(
-                    RadarGeometry.dataByType[GeographyType.HIGHWAYS]!!.buffer,
-                    RadarGeometry.dataByType[GeographyType.COUNTY_LINES]!!.buffer,
-                    RadarGeometry.dataByType[GeographyType.STATE_LINES]!!.buffer,
-                    RadarGeometry.dataByType[GeographyType.LAKES]!!.buffer
+                    RadarGeometry.dataByType[GeographyType.HIGHWAYS]!!.lineData,
+                    RadarGeometry.dataByType[GeographyType.COUNTY_LINES]!!.lineData,
+                    RadarGeometry.dataByType[GeographyType.STATE_LINES]!!.lineData,
+                    RadarGeometry.dataByType[GeographyType.LAKES]!!.lineData
             )
         } else {
             getLocalGeometryData(context)
