@@ -26,11 +26,20 @@ package joshuatee.wx.radar
 //
 
 enum class RadarGeometryTypeEnum {
-    StateLines,
-    CountyLines,
-    HwLines,
-    HwExtLines,
-    LakeLines,
-    CaLines,
-    MxLines,
+//    StateLines,
+//    CountyLines,
+//    HwLines,
+//    HwExtLines,
+//    LakeLines,
+//    CaLines,
+//    MxLines,
+// TODO FIXME rename to above
+    CA_LINES,
+    MX_LINES,
+    STATE_LINES,
+    COUNTY_LINES,
+    HIGHWAYS,
+    HIGHWAYS_EXTENDED,
+    LAKES,
+    NONE,
 }

@@ -27,7 +27,6 @@ import java.nio.ByteOrder
 import joshuatee.wx.Jni
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityLog
-import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.RadarPreferences
@@ -72,7 +71,7 @@ open class ObjectOglBuffers() {
     var triangleCount = 0
     var scaleCutOff = 0.0f
     var type = PolygonType.NONE
-    var geotype = GeographyType.NONE
+    var geotype = RadarGeometryTypeEnum.NONE
     var warningType: ObjectPolygonWarning? = null
 
     constructor(type: PolygonType) : this() {
@@ -88,7 +87,7 @@ open class ObjectOglBuffers() {
         this.scaleCutOff = scaleCutOff
     }
 
-    constructor(geotype: GeographyType, scaleCutOff: Float) : this() {
+    constructor(geotype: RadarGeometryTypeEnum, scaleCutOff: Float) : this() {
         this.geotype = geotype
         this.scaleCutOff = scaleCutOff
     }

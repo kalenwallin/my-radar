@@ -79,13 +79,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
     // TODO FIXME dynamic
     val geographicBuffers = mapOf(
-            GeographyType.STATE_LINES to ObjectOglBuffers(GeographyType.STATE_LINES, 0.0f),
-            GeographyType.CA_LINES to ObjectOglBuffers(GeographyType.CA_LINES, 0.0f),
-            GeographyType.MX_LINES to ObjectOglBuffers(GeographyType.MX_LINES, 0.0f),
-            GeographyType.COUNTY_LINES to ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f),
-            GeographyType.HIGHWAYS to ObjectOglBuffers(GeographyType.HIGHWAYS, 0.45f),
-            GeographyType.HIGHWAYS_EXTENDED to ObjectOglBuffers(GeographyType.HIGHWAYS_EXTENDED, 3.00f),
-            GeographyType.LAKES to ObjectOglBuffers(GeographyType.LAKES, zoomToHideMiscFeatures)
+            RadarGeometryTypeEnum.STATE_LINES to ObjectOglBuffers(RadarGeometryTypeEnum.STATE_LINES, 0.0f),
+            RadarGeometryTypeEnum.CA_LINES to ObjectOglBuffers(RadarGeometryTypeEnum.CA_LINES, 0.0f),
+            RadarGeometryTypeEnum.MX_LINES to ObjectOglBuffers(RadarGeometryTypeEnum.MX_LINES, 0.0f),
+            RadarGeometryTypeEnum.COUNTY_LINES to ObjectOglBuffers(RadarGeometryTypeEnum.COUNTY_LINES, 0.75f),
+            RadarGeometryTypeEnum.HIGHWAYS to ObjectOglBuffers(RadarGeometryTypeEnum.HIGHWAYS, 0.45f),
+            RadarGeometryTypeEnum.HIGHWAYS_EXTENDED to ObjectOglBuffers(RadarGeometryTypeEnum.HIGHWAYS_EXTENDED, 3.00f),
+            RadarGeometryTypeEnum.LAKES to ObjectOglBuffers(RadarGeometryTypeEnum.LAKES, zoomToHideMiscFeatures)
     )
     private val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
     private val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)

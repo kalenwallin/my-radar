@@ -104,10 +104,10 @@ object UtilityCanvasMain {
         // if a widget or notification load the GEOM data in real-time
         val geometryData = if (isInteractive) {
             GeometryData(
-                    RadarGeometry.dataByType[GeographyType.HIGHWAYS]!!.lineData,
-                    RadarGeometry.dataByType[GeographyType.COUNTY_LINES]!!.lineData,
-                    RadarGeometry.dataByType[GeographyType.STATE_LINES]!!.lineData,
-                    RadarGeometry.dataByType[GeographyType.LAKES]!!.lineData
+                    RadarGeometry.dataByType[RadarGeometryTypeEnum.HIGHWAYS]!!.lineData,
+                    RadarGeometry.dataByType[RadarGeometryTypeEnum.COUNTY_LINES]!!.lineData,
+                    RadarGeometry.dataByType[RadarGeometryTypeEnum.STATE_LINES]!!.lineData,
+                    RadarGeometry.dataByType[RadarGeometryTypeEnum.LAKES]!!.lineData
             )
         } else {
             getLocalGeometryData(context)
@@ -115,13 +115,13 @@ object UtilityCanvasMain {
         if (PolygonType.TST.pref) {
             UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
         }
-        if (RadarGeometry.dataByType[GeographyType.HIGHWAYS]!!.isEnabled && highwayProvider) {
+        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HIGHWAYS]!!.isEnabled && highwayProvider) {
             UtilityCanvasGeneric.draw(
                     projectionType,
                     bitmapCanvas,
                     radarSite,
                     hwLineWidth,
-                    GeographyType.HIGHWAYS,
+                    RadarGeometryTypeEnum.HIGHWAYS,
                     geometryData.highways
             )
         }
@@ -134,28 +134,28 @@ object UtilityCanvasMain {
                     bitmapCanvas,
                     radarSite,
                     1,
-                    GeographyType.STATE_LINES,
+                    RadarGeometryTypeEnum.STATE_LINES,
                     geometryData.stateLines
             )
-            if (RadarGeometry.dataByType[GeographyType.LAKES]!!.isEnabled) {
+            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LAKES]!!.isEnabled) {
                 UtilityCanvasGeneric.draw(
                         projectionType,
                         bitmapCanvas,
                         radarSite,
                         hwLineWidth,
-                        GeographyType.LAKES,
+                        RadarGeometryTypeEnum.LAKES,
                         geometryData.lakes
                 )
             }
         }
         if (countyProvider) {
-            if (RadarGeometry.dataByType[GeographyType.COUNTY_LINES]!!.isEnabled) {
+            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.COUNTY_LINES]!!.isEnabled) {
                 UtilityCanvasGeneric.draw(
                         projectionType,
                         bitmapCanvas,
                         radarSite,
                         hwLineWidth,
-                        GeographyType.COUNTY_LINES,
+                        RadarGeometryTypeEnum.COUNTY_LINES,
                         geometryData.counties
                 )
             }
