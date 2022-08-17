@@ -132,6 +132,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val pauseButtonString = "Pause animation"
     private val starButtonString = "Toggle favorite"
     private val resumeButtonString = "Resume animation"
+    private var settingsVisited = false
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswxoglradar_top, menu)
@@ -446,9 +447,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     ::getGPSFromDouble,
                     ::getLatLon,
                     archiveMode,
-                    false
+                    settingsVisited
             )
         }
+        settingsVisited = false
     }
 
     private fun updateLegendAfterDownload() {
@@ -618,7 +620,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     getImageForShare()
                 }
             }
-            R.id.action_settings -> Route.settingsRadar(this)
+            R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
             R.id.action_radar_2 -> showMultipaneRadar("2")
             R.id.action_radar_4 -> showMultipaneRadar("4")

@@ -547,6 +547,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // for types RadarGeometryTypeEnum
     //   initialize the ObjectOglBuffers object for things like color and size
     //
+    // TODO FIXME force a way to regen color
+    //
     fun constructGeographic(buffers: ObjectOglBuffers) {
         if (!buffers.isInitialized) {
             buffers.count = RadarGeometry.dataByType[buffers.geotype]!!.count
