@@ -433,23 +433,23 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun initGeom() {
-        if (!wxglRender.product.startsWith("2")) {
-            NexradDraw.initGeom(
-                    wxglSurfaceView,
-                    wxglRender,
-                    0,
-                    oldRadarSites, // was oldRidArr
-                    wxglRenders,
-                    wxglTextObjects,
-                    paneList,
-                    objectImageMap,
-                    wxglSurfaceViews,
-                    ::getGPSFromDouble,
-                    ::getLatLon,
-                    archiveMode,
-                    settingsVisited
-            )
-        }
+        //if (!wxglRender.product.startsWith("2")) {
+        NexradDraw.initGeom(
+                wxglSurfaceView,
+                wxglRender,
+                0,
+                oldRadarSites,
+                wxglRenders,
+                wxglTextObjects,
+                paneList,
+                objectImageMap,
+                wxglSurfaceViews,
+                ::getGPSFromDouble,
+                ::getLatLon,
+                archiveMode,
+                settingsVisited
+        )
+        //}
         settingsVisited = false
     }
 
