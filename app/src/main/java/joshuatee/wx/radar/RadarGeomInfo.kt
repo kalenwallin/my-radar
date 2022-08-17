@@ -52,9 +52,9 @@ class RadarGeomInfo(typeEnum: GeographyType) {
 
      */
 
-    var isEnabled = false
-    var lineSize = 0.0f
-    var colorInt = 0
+    var isEnabled = typeEnum.pref
+    var lineSize = typeEnum.lineWidth
+    var colorInt = typeEnum.color
     var buffer: ByteBuffer = ByteBuffer.allocateDirect(0)
     var count = typeToCount[typeEnum]!!
     var fileId = typeToFileId[typeEnum]!!
