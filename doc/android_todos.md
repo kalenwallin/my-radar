@@ -3,13 +3,10 @@ updateList* look the same
 
 tabletInLandscape - move into base class
 
-move somewhere else? UtilityImg.getBlankBitmap() - Image?
-
 https://stackoverflow.com/questions/44170028/android-how-to-detect-if-night-mode-is-on-when-using-appcompatdelegate-mode-ni
 
 look to replace all title = with call to setSubTitle, rename method
 setTitleWithWarningCounts
-
 
 UtilityToolbar, rename
     // overload to simply set elevation

@@ -67,16 +67,16 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     private fun getTypeName() = type.toString().replace("PolygonType.", "")
 
-    val name get() = type.urlToken.replace("%20", " ")
+    val name get() = longName[type]!!.replace("%20", " ")
 
-    val prefTokenEnabled get() = "RADAR_SHOW_" + type.productCode
+    val prefTokenEnabled get() = "RADAR_SHOW_" + namesByEnumId[type]!!
 
-    val prefTokenColor get() = "RADAR_COLOR_" + type.productCode
+    val prefTokenColor get() = "RADAR_COLOR_" + namesByEnumId[type]!!
 
-    private val prefTokenStorage get() = "SEVERE_DASHBOARD_" + type.productCode
+    private val prefTokenStorage get() = "SEVERE_DASHBOARD_" + namesByEnumId[type]!!
 
     private fun update() {
-        color = Utility.readPrefInt(context, prefTokenColor, type.initialColor)
+        color = Utility.readPrefInt(context, prefTokenColor, defaultColors[type]!!)
         isEnabled = Utility.readPref(context, prefTokenEnabled, "false").startsWith("t")
         if (type == PolygonWarningType.TornadoWarning || type == PolygonWarningType.FlashFloodWarning || type == PolygonWarningType.ThunderstormWarning) {
             isEnabled = RadarPreferences.warnings
@@ -87,24 +87,25 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
         var polygonDataByType = mutableMapOf<PolygonWarningType, ObjectPolygonWarning>()
 
+        // NWS default colors: https://www.weather.gov/help-map
         private val defaultColors = mapOf(
-                PolygonType.TOR to Color.rgb(243, 85, 243),
-                PolygonType.TST to Color.rgb(255, 255, 0),
-                PolygonType.FFW to Color.rgb(0, 255, 0),
-//                PolygonType.SMW to Color.rgb(255, 165, 0),
-//                PolygonType.SQW to Color.rgb(199, 21, 133),
-//                PolygonType.DSW to Color.rgb(255, 228, 196),
-//                PolygonType.SPS to Color.rgb(255, 228, 181)
+                PolygonWarningType.TornadoWarning to Color.rgb(243, 85, 243),
+                PolygonWarningType.ThunderstormWarning to Color.rgb(255, 255, 0),
+                PolygonWarningType.FlashFloodWarning to Color.rgb(0, 255, 0),
+                PolygonWarningType.SpecialMarineWarning to Color.rgb(255, 165, 0),
+                PolygonWarningType.SnowSquallWarning to Color.rgb(199, 21, 133),
+                PolygonWarningType.DustStormWarning to Color.rgb(255, 228, 196),
+                PolygonWarningType.SpecialWeatherStatement to Color.rgb(255, 228, 181)
         )
 
         val namesByEnumId = mapOf(
-                PolygonType.TST to "TSTORM",
-                PolygonType.TOR to "TOR",
-                PolygonType.FFW to "FFW",
-//                PolygonType.SQW to "SQW",
-//                PolygonType.DSW to "DSW",
-//                PolygonType.SPS to "SPS",
-//                PolygonType.SMW to "SMW"
+                PolygonWarningType.ThunderstormWarning to "TSTORM",
+                PolygonWarningType.TornadoWarning to "TOR",
+                PolygonWarningType.FlashFloodWarning to "FFW",
+                PolygonWarningType.SnowSquallWarning to "SQW",
+                PolygonWarningType.DustStormWarning to "DSW",
+                PolygonWarningType.SpecialWeatherStatement to "SPS",
+                PolygonWarningType.SpecialMarineWarning to "SMW"
         )
 
         val polygonList = listOf(

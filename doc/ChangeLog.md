@@ -1,7 +1,6 @@
 ```
 // [FIX] chromeOS: text size for observations in nexrad
 // [FIX] storm reports - having location follow gps breaks the location marker
-// [REF] WXGLRender rename rid to radarSite
 // [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 // [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 // [REF] migrate all to Future* (BackgroundFetch, Nexrad)
@@ -17,33 +16,26 @@
 // [FIX] USAlerts state count is not accurate
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [ADD] explore https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md 
-// [REF] deprecate ExternalDuplicateRemover used in ObjectWarning
 // [FIX] dual/quad pane radar don't take up the entire screen on chromeOS and pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [ADD] https://m3.material.io/components/dialogs/implementation/android  https://developer.android.com/jetpack/androidx/releases/compose-material3
 // [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
 // [ADD] com.google.android.material.card.MaterialCardView
-// [REF] use ObjectToolbar in VideoRecordActivity and BaseActivity
-// [REF] ObjectToolbar make fav(star) handling easier
-// [REF] ObjectToolbar
 // [REF] Standardize activity argument const object
-// [REF] Don't use idx, use index
 // [REF] check for one line forEach: grep -R forEach app|grep "}"
-// [REF] reduce usage of dropLastWhile { it.isEmpty() }
 // [ADD] WPC Fronts line size as config
-// [REF] add ObjectScrollView
 // [FIX] Day 8-14 Hazard Outlook is to large
 // https://stackoverflow.com/questions/40835514/android-canvas-drawing-too-large-bitmap
 // https://developer.android.com/topic/performance/graphics/load-bitmap
 // [REF] SettingsColorPaletteEditor.kt move away from deprecated file launcher technique
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
-// [REF] remove archive mode flag
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
-// [FIX] color change in nexrad (counts for colorgen) and odd results when CA/MX turned on
+// [FIX] warnings do not change color dynamically
 ```
 [[_TOC_]]
 
 ## 55667 2022_08_17
+* [REF] remove some dependence on PolygonWarningType
 
 ## 55666 2022_08_17
 * [REF] LocationFragment.kt: val cardViews = mutableListOf<CardView>() -> val cards = mutableListOf<Card>()

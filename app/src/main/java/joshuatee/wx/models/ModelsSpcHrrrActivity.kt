@@ -94,7 +94,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
                 box.makeHorizontal()
             }
         }
-        objectToolbarBottom = ObjectToolbar(toolbarBottom)
         objectToolbarBottom.connect(this)
         overlayImg.addAll(listOf(*TextUtils.split(Utility.readPref(this, "SPCHRRR_OVERLAY", ""), ":")))
         timeMenuItem = objectToolbarBottom.find(R.id.action_time)

@@ -58,8 +58,6 @@ class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnu
     }
 
     fun loadData(context: Context) {
-//    fun loadData(context: Context, isEnabled: Boolean) {
-//        initBuffer()
         if (isEnabled) {
             initBuffer()
             try {

@@ -53,18 +53,6 @@ object RadarGeometry {
         }
         orderedTypes.forEach {
             dataByType[it]!!.loadData(context)
-            // TODO FIXME, remove 2nd arg - handle in method
-            // TODO FIXME remove when
-//            when (it) {
-//                RadarGeometryTypeEnum.STATE_LINES -> dataByType[it]!!.loadData(context, true)
-//                RadarGeometryTypeEnum.CA_LINES -> dataByType[it]!!.loadData(context, RadarPreferences.camxBorders)
-//                RadarGeometryTypeEnum.MX_LINES -> dataByType[it]!!.loadData(context, RadarPreferences.camxBorders)
-//                RadarGeometryTypeEnum.HIGHWAYS -> dataByType[it]!!.loadData(context, true)
-//                RadarGeometryTypeEnum.HIGHWAYS_EXTENDED -> dataByType[it]!!.loadData(context, RadarPreferences.hwEnhExt)
-//                RadarGeometryTypeEnum.LAKES -> dataByType[it]!!.loadData(context, true)
-//                RadarGeometryTypeEnum.COUNTY_LINES -> dataByType[it]!!.loadData(context, true)
-//                else -> {}
-//            }
         }
     }
 

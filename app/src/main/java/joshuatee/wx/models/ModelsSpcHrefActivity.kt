@@ -81,7 +81,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 box.makeHorizontal()
             }
         }
-        objectToolbarBottom = ObjectToolbar(toolbarBottom)
         objectToolbarBottom.connect(this)
         title = arguments!![2]
         timeMenuItem = objectToolbarBottom.find(R.id.action_time)
