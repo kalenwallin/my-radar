@@ -18,9 +18,6 @@
 // [ADD] explore https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md 
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
-// [ADD] https://m3.material.io/components/dialogs/implementation/android  https://developer.android.com/jetpack/androidx/releases/compose-material3
-// [ADD] https://developer.android.com/reference/com/google/android/material/card/MaterialCardView
-// [ADD] com.google.android.material.card.MaterialCardView
 // [ADD] WPC Fronts line size as config
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
