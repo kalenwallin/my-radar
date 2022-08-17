@@ -52,6 +52,10 @@ class RadarGeomInfo(typeEnum: GeographyType) {
 
      */
 
+
+    // radar geometry files are in: ./app/src/main/res/raw/
+    // count values below are file size in bytes divided by 4 as these files contain binary packed floats
+
     var isEnabled = typeEnum.pref
     var lineSize = typeEnum.lineWidth
     var colorInt = typeEnum.color
