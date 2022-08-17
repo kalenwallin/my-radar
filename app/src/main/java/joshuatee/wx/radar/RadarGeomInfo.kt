@@ -32,23 +32,24 @@ import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-class RadarGeomInfo(val context: Context, private val typeEnum: RadarGeometryTypeEnum) {
+class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnum) {
 
     // radar geometry files are in: ./app/src/main/res/raw/
     // count values below are file size in bytes divided by 4 as these files contain binary packed floats
 
-    var isEnabled = Utility.readPref(prefToken[typeEnum]!!, defaultPref[typeEnum]!!).startsWith("t")
+    var isEnabled = Utility.readPref(prefToken[type]!!, defaultPref[type]!!).startsWith("t")
     private val lineSizeDefault = 2
-    var lineSize = Utility.readPrefInt(context, prefTokenLineSize[typeEnum]!!, lineSizeDefault).toFloat()
-    var colorInt = Utility.readPrefInt(context, prefTokenColorInt[typeEnum]!!, prefTokenColorIntDefault[typeEnum]!!)
+    var lineSize = Utility.readPrefInt(context, prefTokenLineSize[type]!!, lineSizeDefault).toFloat()
+    var colorInt = Utility.readPrefInt(context, prefTokenColorInt[type]!!, prefTokenColorIntDefault[type]!!)
     var lineData: ByteBuffer = ByteBuffer.allocateDirect(0)
-    var count = typeToCount[typeEnum]!!
-    var fileId = typeToFileName[typeEnum]!!
+    var count = typeToCount[type]!!
+    var fileId = typeToFileName[type]!!
 
     fun update() {
-        isEnabled = Utility.readPref(prefToken[typeEnum]!!, defaultPref[typeEnum]!!).startsWith("t")
-        lineSize = Utility.readPrefInt(context, prefTokenLineSize[typeEnum]!!, lineSizeDefault).toFloat()
-        colorInt = Utility.readPrefInt(context, prefTokenColorInt[typeEnum]!!, prefTokenColorIntDefault[typeEnum]!!)
+        UtilityLog.d("WXRADAR", type.toString() + " updateConfig")
+        isEnabled = Utility.readPref(prefToken[type]!!, defaultPref[type]!!).startsWith("t")
+        lineSize = Utility.readPrefInt(context, prefTokenLineSize[type]!!, lineSizeDefault).toFloat()
+        colorInt = Utility.readPrefInt(context, prefTokenColorInt[type]!!, prefTokenColorIntDefault[type]!!)
     }
 
     private fun initBuffer() {
