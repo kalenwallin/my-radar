@@ -44,6 +44,8 @@
 ```
 [[_TOC_]]
 
+## 55667 2022_08_17
+
 ## 55666 2022_08_17
 * [REF] LocationFragment.kt: val cardViews = mutableListOf<CardView>() -> val cards = mutableListOf<Card>()
 * [ADD] Us Alerts - if in landscape do 2 columns
