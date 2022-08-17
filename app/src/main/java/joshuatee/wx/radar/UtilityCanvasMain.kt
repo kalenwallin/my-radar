@@ -184,6 +184,7 @@ object UtilityCanvasMain {
         }
     }
 
+    // TODO FIXME Refactor or get rid of, should not be needed
     private fun getLocalGeometryData(context: Context): GeometryData {
         val canadaResId = R.raw.ca
         val mexicoResId = R.raw.mx
@@ -216,35 +217,35 @@ object UtilityCanvasMain {
         val countArr = listOf(countLakes, countHw, countCounty, countState, caCnt, mxCnt, countHwExt)
         try {
             for (type in listOf(
-                    GeographyType.HIGHWAYS,
-                    GeographyType.COUNTY_LINES,
-                    GeographyType.STATE_LINES,
-                    GeographyType.LAKES
+                    RadarGeometryTypeEnum.HIGHWAYS,
+                    RadarGeometryTypeEnum.COUNTY_LINES,
+                    RadarGeometryTypeEnum.STATE_LINES,
+                    RadarGeometryTypeEnum.LAKES
             )) {
                 when (type) {
-                    GeographyType.STATE_LINES -> {
+                    RadarGeometryTypeEnum.STATE_LINES -> {
                         stateRelativeBuffer = ByteBuffer.allocateDirect(4 * countState)
                         stateRelativeBuffer.order(ByteOrder.nativeOrder())
                         stateRelativeBuffer.position(0)
                         listOf(3).forEach { loadBuffer(context.resources, fileIds[it], stateRelativeBuffer, countArr[it]) }
                     }
-                    GeographyType.HIGHWAYS -> {
+                    RadarGeometryTypeEnum.HIGHWAYS -> {
                         hwRelativeBuffer = ByteBuffer.allocateDirect(4 * countHw)
                         hwRelativeBuffer.order(ByteOrder.nativeOrder())
                         hwRelativeBuffer.position(0)
                         for (s in intArrayOf(1)) { loadBuffer(context.resources, fileIds[s], hwRelativeBuffer, countArr[s]) }
                     }
-                    GeographyType.HIGHWAYS_EXTENDED -> {
+                    RadarGeometryTypeEnum.HIGHWAYS_EXTENDED -> {
                         for (s in intArrayOf(6)) { loadBuffer(context.resources, fileIds[s], hwExtRelativeBuffer, countArr[s]) }
                     }
-                    GeographyType.LAKES -> {
+                    RadarGeometryTypeEnum.LAKES -> {
                         lakesRelativeBuffer = ByteBuffer.allocateDirect(4 * countLakes)
                         lakesRelativeBuffer.order(ByteOrder.nativeOrder())
                         lakesRelativeBuffer.position(0)
                         val s = 0
                         loadBuffer(context.resources, fileIds[s], lakesRelativeBuffer, countArr[s])
                     }
-                    GeographyType.COUNTY_LINES -> {
+                    RadarGeometryTypeEnum.COUNTY_LINES -> {
                         countyRelativeBuffer = ByteBuffer.allocateDirect(4 * countCounty)
                         countyRelativeBuffer.order(ByteOrder.nativeOrder())
                         countyRelativeBuffer.position(0)
