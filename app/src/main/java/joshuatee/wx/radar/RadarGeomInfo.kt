@@ -43,10 +43,6 @@ class RadarGeomInfo(typeEnum: GeographyType) {
     var count = typeToCount[typeEnum]!!
     var fileId = typeToFileId[typeEnum]!!
 
-    init {
-
-    }
-
     private fun initBuffer() {
         lineData = ByteBuffer.allocateDirect(4 * count)
         lineData.order(ByteOrder.nativeOrder())
