@@ -562,6 +562,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             buffers.isInitialized = true
         } else if (forceColorReset) {
             buffers.initializeColor(RadarGeometry.dataByType[buffers.geotype]!!.colorInt)
+            buffers.setToPositionZero()
+            buffers.breakSize = 30000
             if (RadarPreferences.useJni) {
                 // TODO FIXME
                 //Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)

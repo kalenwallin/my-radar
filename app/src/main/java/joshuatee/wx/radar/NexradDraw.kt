@@ -91,7 +91,7 @@ internal object NexradDraw {
     ) {
         wxglRender.initializeGeometry()
         if (forceReset || (oldRadarSites[index] != wxglRenders[index].rid)) {
-            UtilityLog.d("WXRADAR", "init GEOM")
+            UtilityLog.d("WXRADAR", "init GEOM " + forceReset.toString())
             wxglRender.setChunkCount(0)
             wxglRender.setChunkCountSti(0)
             wxglRender.setHiInit(false)
