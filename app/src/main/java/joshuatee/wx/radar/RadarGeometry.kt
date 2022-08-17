@@ -84,10 +84,14 @@ object RadarGeometry {
         if (RadarPreferences.stateHires) {
             stateLinesFileResId = R.raw.statev3
             countState = 1166552
+            dataByType[GeographyType.STATE_LINES]!!.count = 1166552
+            dataByType[GeographyType.STATE_LINES]!!.fileId = R.raw.statev3
         }
         if (RadarPreferences.countyHires) {
             countyFileResId = R.raw.countyv2
             countCounty = 820852
+            dataByType[GeographyType.COUNTY_LINES]!!.count = 820852
+            dataByType[GeographyType.COUNTY_LINES]!!.fileId = R.raw.countyv2
         }
         when (type) {
             GeographyType.STATE_LINES -> {

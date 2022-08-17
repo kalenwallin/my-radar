@@ -21,6 +21,7 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.LatLon
 import java.nio.ByteBuffer
@@ -49,13 +50,38 @@ class RadarGeomInfo(typeEnum: GeographyType) {
     var lineSize = 0.0f
     var colorInt = 0
     var buffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-    var count = 0
+    var count = typeToCount[typeEnum]
+    var fileId = typeToFileId[typeEnum]
 
     init {
 
     }
 
+    companion object {
+        val typeToCount = mapOf(
+                GeographyType.CA_LINES to 161792,
+                GeographyType.MX_LINES to 151552,
+                GeographyType.STATE_LINES to 205748,
+                GeographyType.COUNTY_LINES to 212992,
+                GeographyType.HIGHWAYS to 862208,
+                GeographyType.HIGHWAYS_EXTENDED to 770048,
+                GeographyType.LAKES to 503808,
+        )
+
+        val typeToFileId = mapOf(
+                GeographyType.CA_LINES to R.raw.ca,
+                GeographyType.MX_LINES to R.raw.mx,
+                GeographyType.STATE_LINES to R.raw.statev2,
+                GeographyType.COUNTY_LINES to R.raw.county,
+                GeographyType.HIGHWAYS to R.raw.hwv4,
+                GeographyType.HIGHWAYS_EXTENDED to R.raw.hwv4ext,
+                GeographyType.LAKES to R.raw.lakesv3,
+        )
+    }
+
 }
+
+
 
 /*
 
