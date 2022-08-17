@@ -25,7 +25,6 @@
 // [ADD] WPC Fronts line size as config
 // [REF] add notice that use FAB in models option will be deprecated (FAB will be used all the time)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
-// [FIX] warnings do not change color dynamically
 ```
 [[_TOC_]]
 
