@@ -77,8 +77,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var gpsY = 0.0
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
+    // TODO FIXME dynamic
     val geographicBuffers = mapOf(
             GeographyType.STATE_LINES to ObjectOglBuffers(GeographyType.STATE_LINES, 0.0f),
+            GeographyType.CA_LINES to ObjectOglBuffers(GeographyType.CA_LINES, 0.0f),
+            GeographyType.MX_LINES to ObjectOglBuffers(GeographyType.MX_LINES, 0.0f),
             GeographyType.COUNTY_LINES to ObjectOglBuffers(GeographyType.COUNTY_LINES, 0.75f),
             GeographyType.HIGHWAYS to ObjectOglBuffers(GeographyType.HIGHWAYS, 0.45f),
             GeographyType.HIGHWAYS_EXTENDED to ObjectOglBuffers(GeographyType.HIGHWAYS_EXTENDED, 3.00f),
@@ -397,13 +400,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         //
         // Geography
         //
-        listOf(
-                GeographyType.COUNTY_LINES,
-                GeographyType.STATE_LINES,
-                GeographyType.HIGHWAYS,
-                GeographyType.HIGHWAYS_EXTENDED,
-                GeographyType.LAKES
-        ).forEach {
+        RadarGeometry.orderedTypes.forEach {
             if (geographicBuffers[it]!!.geotype.pref && zoom > geographicBuffers[it]!!.scaleCutOff) {
                 GLES20.glLineWidth(geographicBuffers[it]!!.geotype.lineWidth)
                 drawElement(geographicBuffers[it]!!)

@@ -94,13 +94,7 @@ internal object NexradDraw {
             wxglRender.setChunkCountSti(0)
             wxglRender.setHiInit(false)
             wxglRender.setTvsInit(false)
-            listOf(
-                    GeographyType.STATE_LINES,
-                    GeographyType.LAKES,
-                    GeographyType.COUNTY_LINES,
-                    GeographyType.HIGHWAYS,
-                    GeographyType.HIGHWAYS_EXTENDED
-            ).forEach {
+            RadarGeometry.orderedTypes.forEach {
                 Thread {
                     if (it.pref) {
                         wxglRender.constructGeographic(wxglRender.geographicBuffers[it]!!)

@@ -27,36 +27,45 @@ import java.nio.ByteBuffer
 
 enum class GeographyType constructor(var count: Int, var color: Int, var pref: Boolean, var lineWidth: Float) {
 
+    CA_LINES(
+            RadarGeometry.caCnt,
+            RadarPreferences.colorState,
+            RadarPreferences.camxBorders,
+            RadarPreferences.stateLineSize.toFloat()
+    ),
+
+    MX_LINES(
+            RadarGeometry.mxCnt,
+            RadarPreferences.colorState,
+            RadarPreferences.camxBorders,
+            RadarPreferences.stateLineSize.toFloat()
+    ),
+
     STATE_LINES(
-//            RadarGeometry.dataByType[STATE_LINES]!!,
             RadarGeometry.countState,
             RadarPreferences.colorState,
             true,
             RadarPreferences.stateLineSize.toFloat()
     ),
     COUNTY_LINES(
-//            RadarGeometry.dataByType[COUNTY_LINES]!!,
             RadarGeometry.countCounty,
             RadarPreferences.colorCounty,
             RadarPreferences.county,
             RadarPreferences.countyLineSize.toFloat()
     ),
     LAKES(
-//            RadarGeometry.dataByType[LAKES]!!,
             RadarGeometry.countLakes,
             RadarPreferences.colorLakes,
             RadarPreferences.lakes,
             RadarPreferences.lakeLineSize.toFloat()
     ),
     HIGHWAYS(
-//            RadarGeometry.dataByType[HIGHWAYS]!!,
             RadarGeometry.countHw,
             RadarPreferences.colorHw,
             RadarPreferences.hw,
             RadarPreferences.hwLineSize.toFloat()
     ),
     HIGHWAYS_EXTENDED(
-//            RadarGeometry.dataByType[HIGHWAYS_EXTENDED]!!,
             RadarGeometry.countHwExt,
             RadarPreferences.colorHwExt,
             RadarPreferences.hwEnhExt,
@@ -70,15 +79,22 @@ enum class GeographyType constructor(var count: Int, var color: Int, var pref: B
     companion object {
         fun refresh() {
             STATE_LINES.count = RadarGeometry.countState
+            CA_LINES.count = RadarGeometry.caCnt
+            MX_LINES.count = RadarGeometry.mxCnt
             COUNTY_LINES.count = RadarGeometry.countCounty
             HIGHWAYS.count = RadarGeometry.countHw
+
             STATE_LINES.color = RadarPreferences.colorState
+            CA_LINES.color = RadarPreferences.colorState
+            MX_LINES.color = RadarPreferences.colorState
             COUNTY_LINES.color = RadarPreferences.colorCounty
             LAKES.color = RadarPreferences.colorLakes
             HIGHWAYS_EXTENDED.color = RadarPreferences.colorHwExt
             HIGHWAYS.color = RadarPreferences.colorHw
 
             STATE_LINES.pref = true
+            CA_LINES.pref = RadarPreferences.camxBorders
+            MX_LINES.pref = RadarPreferences.camxBorders
             COUNTY_LINES.pref = RadarPreferences.county
             LAKES.pref = RadarPreferences.lakes
             HIGHWAYS.pref = RadarPreferences.hw
@@ -87,6 +103,8 @@ enum class GeographyType constructor(var count: Int, var color: Int, var pref: B
             COUNTY_LABELS.pref = RadarPreferences.countyLabels
 
             STATE_LINES.lineWidth = RadarPreferences.stateLineSize.toFloat()
+            CA_LINES.lineWidth = RadarPreferences.stateLineSize.toFloat()
+            MX_LINES.lineWidth = RadarPreferences.stateLineSize.toFloat()
             COUNTY_LINES.lineWidth = RadarPreferences.countyLineSize.toFloat()
             LAKES.lineWidth = RadarPreferences.lakeLineSize.toFloat()
             HIGHWAYS.lineWidth = RadarPreferences.hwLineSize.toFloat()
