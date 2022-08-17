@@ -46,7 +46,7 @@ internal object UtilityCanvasGeneric {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.STROKE
         paint.strokeWidth = lineWidth.toFloat()
-        paint.color = geographyType.color
+        paint.color = RadarGeometry.dataByType[geographyType]!!.colorInt
         if (projectionType.needsCanvasShift) {
             canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         }

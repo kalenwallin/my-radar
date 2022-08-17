@@ -23,7 +23,7 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.settings.RadarPreferences
 
-enum class GeographyType constructor(var color: Int, var pref1: Boolean, var lineWidth: Float) {
+enum class GeographyType constructor(var color1: Int, var pref1: Boolean, var lineWidth: Float) {
 
     CA_LINES(
             RadarPreferences.colorState,
@@ -70,13 +70,13 @@ enum class GeographyType constructor(var color: Int, var pref1: Boolean, var lin
     companion object {
         fun refresh() {
 
-            STATE_LINES.color = RadarPreferences.colorState
-            CA_LINES.color = RadarPreferences.colorState
-            MX_LINES.color = RadarPreferences.colorState
-            COUNTY_LINES.color = RadarPreferences.colorCounty
-            LAKES.color = RadarPreferences.colorLakes
-            HIGHWAYS_EXTENDED.color = RadarPreferences.colorHwExt
-            HIGHWAYS.color = RadarPreferences.colorHw
+            STATE_LINES.color1 = RadarPreferences.colorState
+            CA_LINES.color1 = RadarPreferences.colorState
+            MX_LINES.color1 = RadarPreferences.colorState
+            COUNTY_LINES.color1 = RadarPreferences.colorCounty
+            LAKES.color1 = RadarPreferences.colorLakes
+            HIGHWAYS_EXTENDED.color1 = RadarPreferences.colorHwExt
+            HIGHWAYS.color1 = RadarPreferences.colorHw
 
             STATE_LINES.pref1 = true
             CA_LINES.pref1 = RadarPreferences.camxBorders
