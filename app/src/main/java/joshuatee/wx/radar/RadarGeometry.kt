@@ -95,32 +95,10 @@ object RadarGeometry {
         }
         when (type) {
             GeographyType.STATE_LINES -> dataByType[type]!!.loadData(context, true)
-            GeographyType.CA_LINES -> {
-                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * caCnt)
-                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.buffer.position(0)
-                loadBuffer(context, canadaResId, dataByType[type]!!.buffer, caCnt, RadarPreferences.camxBorders)
-            }
-            GeographyType.MX_LINES -> {
-                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * mxCnt)
-                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.buffer.position(0)
-                loadBuffer(context, mexicoResId, dataByType[type]!!.buffer, mxCnt, RadarPreferences.camxBorders)
-            }
-            GeographyType.HIGHWAYS -> {
-                dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countHw)
-                dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
-                dataByType[type]!!.buffer.position(0)
-                loadBuffer(context, hwFileResId, dataByType[type]!!.buffer, countHw, true)
-            }
-            GeographyType.HIGHWAYS_EXTENDED -> {
-                if (type.pref) {
-                    dataByType[type]!!.buffer = ByteBuffer.allocateDirect(4 * countHwExt)
-                    dataByType[type]!!.buffer.order(ByteOrder.nativeOrder())
-                    dataByType[type]!!.buffer.position(0)
-                }
-                loadBuffer(context, hwExtFileResId, dataByType[type]!!.buffer, countHwExt, RadarPreferences.hwEnhExt)
-            }
+            GeographyType.CA_LINES -> dataByType[type]!!.loadData(context, RadarPreferences.camxBorders)
+            GeographyType.MX_LINES -> dataByType[type]!!.loadData(context, RadarPreferences.camxBorders)
+            GeographyType.HIGHWAYS -> dataByType[type]!!.loadData(context, true)
+            GeographyType.HIGHWAYS_EXTENDED -> dataByType[type]!!.loadData(context, RadarPreferences.hwEnhExt)
             GeographyType.LAKES -> dataByType[type]!!.loadData(context, true)
             GeographyType.COUNTY_LINES -> dataByType[type]!!.loadData(context, true)
             else -> {}
