@@ -21,68 +21,54 @@
 
 package joshuatee.wx.objects
 
-import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.settings.RadarPreferences
-import java.nio.ByteBuffer
 
-enum class GeographyType constructor(var count: Int, var color: Int, var pref: Boolean, var lineWidth: Float) {
+enum class GeographyType constructor(var color: Int, var pref: Boolean, var lineWidth: Float) {
 
     CA_LINES(
-            RadarGeometry.caCnt,
             RadarPreferences.colorState,
             RadarPreferences.camxBorders,
             RadarPreferences.stateLineSize.toFloat()
     ),
 
     MX_LINES(
-            RadarGeometry.mxCnt,
             RadarPreferences.colorState,
             RadarPreferences.camxBorders,
             RadarPreferences.stateLineSize.toFloat()
     ),
 
     STATE_LINES(
-            RadarGeometry.countState,
             RadarPreferences.colorState,
             true,
             RadarPreferences.stateLineSize.toFloat()
     ),
     COUNTY_LINES(
-            RadarGeometry.countCounty,
             RadarPreferences.colorCounty,
             RadarPreferences.county,
             RadarPreferences.countyLineSize.toFloat()
     ),
     LAKES(
-            RadarGeometry.countLakes,
             RadarPreferences.colorLakes,
             RadarPreferences.lakes,
             RadarPreferences.lakeLineSize.toFloat()
     ),
     HIGHWAYS(
-            RadarGeometry.countHw,
             RadarPreferences.colorHw,
             RadarPreferences.hw,
             RadarPreferences.hwLineSize.toFloat()
     ),
     HIGHWAYS_EXTENDED(
-            RadarGeometry.countHwExt,
             RadarPreferences.colorHwExt,
             RadarPreferences.hwEnhExt,
             RadarPreferences.hwExtLineSize.toFloat()
     ),
-    CITIES(0, RadarPreferences.colorCity, RadarPreferences.cities, 0.0f),
-    COUNTY_LABELS(0, RadarPreferences.colorCountyLabels, RadarPreferences.countyLabels, 0.0f),
-    NONE(0, 0, false, 0.0f);
+    CITIES(RadarPreferences.colorCity, RadarPreferences.cities, 0.0f),
+    COUNTY_LABELS(RadarPreferences.colorCountyLabels, RadarPreferences.countyLabels, 0.0f),
+    NONE(0, false, 0.0f);
 
     // FIXME refresh rest of values
     companion object {
         fun refresh() {
-            STATE_LINES.count = RadarGeometry.countState
-            CA_LINES.count = RadarGeometry.caCnt
-            MX_LINES.count = RadarGeometry.mxCnt
-            COUNTY_LINES.count = RadarGeometry.countCounty
-            HIGHWAYS.count = RadarGeometry.countHw
 
             STATE_LINES.color = RadarPreferences.colorState
             CA_LINES.color = RadarPreferences.colorState

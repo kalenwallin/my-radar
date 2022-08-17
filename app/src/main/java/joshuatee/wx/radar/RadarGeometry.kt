@@ -25,31 +25,24 @@ import android.content.Context
 import joshuatee.wx.R
 import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.UtilityLog
-import java.io.BufferedInputStream
-import java.io.DataInputStream
-import java.io.IOException
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 
 object RadarGeometry {
 
     // radar geometry files are in: ./app/src/main/res/raw/
     // count values below are file size in bytes divided by 4 as these files contain binary packed floats
     // TODO FIXME lots of room for improvement including how it's structured and reading file size dynamically
-    const val canadaResId = R.raw.ca
-    const val mexicoResId = R.raw.mx
-    const val caCnt = 161792
-    const val mxCnt = 151552
-//    private var countStateUs = 205748
+//    const val canadaResId = R.raw.ca
+//    const val mexicoResId = R.raw.mx
+//    const val caCnt = 161792
+//    const val mxCnt = 151552
     var countState = 205748
-    var countHw = 862208
-    const val countHwExt = 770048
-    private const val hwExtFileResId = R.raw.hwv4ext
-    const val countLakes = 503808
+//    var countHw = 862208
+//    const val countHwExt = 770048
+//    private const val hwExtFileResId = R.raw.hwv4ext
+//    const val countLakes = 503808
     var countCounty = 212992
-    private var hwFileResId = R.raw.hwv4
-    private const val lakesFileResId = R.raw.lakesv3
+//    private var hwFileResId = R.raw.hwv4
+//    private const val lakesFileResId = R.raw.lakesv3
     private var countyFileResId = R.raw.county
 
 //    var stateRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
@@ -102,22 +95,6 @@ object RadarGeometry {
             GeographyType.LAKES -> dataByType[type]!!.loadData(context, true)
             GeographyType.COUNTY_LINES -> dataByType[type]!!.loadData(context, true)
             else -> {}
-        }
-    }
-
-    private fun loadBuffer(context: Context, fileID: Int, byteBuffer: ByteBuffer, count: Int, isEnabled: Boolean) {
-        if (isEnabled) {
-            try {
-                val inputStream = context.resources.openRawResource(fileID)
-                val dataInputStream = DataInputStream(BufferedInputStream(inputStream))
-                repeat(count) {
-                    byteBuffer.putFloat(dataInputStream.readFloat())
-                }
-                dataInputStream.close()
-                inputStream.close()
-            } catch (e: IOException) {
-                UtilityLog.handleException(e)
-            }
         }
     }
 }
