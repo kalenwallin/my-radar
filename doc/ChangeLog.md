@@ -15,7 +15,8 @@
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
-// [REF] After Oct 2022 - raise minSDK to Android 6	API 23	Marshmallow
+// [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
+// [REF] After Oct 2022 - raise minSDK to Android 6	API 23 from API 21
 ```
 [[_TOC_]]
 
