@@ -93,6 +93,12 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
     private val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     private val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
+    // FIXME TODO FUTURE USE
+    val triangleBuffers = mapOf(
+            PolygonType.HI to ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures),
+            PolygonType.TVS to ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures),
+            PolygonType.SPOTTER to ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures),
+    )
     val polygonBuffers = mapOf(
             PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
             PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
@@ -703,6 +709,23 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         hiBuffers.lenInit = PolygonType.HI.size
         hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
         constructTriangles(hiBuffers)
+    }
+
+    // FIXME TODO future use for HI/TVS/Spotter
+    private fun constructTrianglesGeneric(type: PolygonType) {
+        triangleBuffers[type]!!.lenInit = type.size
+        when (type) {
+            PolygonType.HI -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
+            PolygonType.SPOTTER -> {
+                triangleBuffers[type]!!.isInitialized = false
+                triangleBuffers[type]!!.triangleCount = 6
+                UtilitySpotter.get(context)
+                triangleBuffers[type]!!.xList = UtilitySpotter.x
+                triangleBuffers[type]!!.yList = UtilitySpotter.y
+            }
+            PolygonType.TVS -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
+        }
+        constructTriangles(triangleBuffers[type]!!)
     }
 
     private fun constructTriangles(buffers: ObjectOglBuffers) {
