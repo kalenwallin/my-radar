@@ -62,8 +62,6 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
         arguments = intent.getStringArrayExtra(NUMBER)!!
-//        textProduct = arguments[0]
-//        imageUrl = arguments[1]
         val dayIndex = To.int(arguments[0])
         textProduct = UtilityWpcRainfallForecast.productCode[dayIndex]
         imageUrl = UtilityWpcRainfallForecast.urls[dayIndex]
