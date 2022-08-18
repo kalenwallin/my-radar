@@ -799,7 +799,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
-    fun constructWBLines() {
+    fun constructWindBarbs() {
         constructLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
         constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
         //constructWBLinesGusts()

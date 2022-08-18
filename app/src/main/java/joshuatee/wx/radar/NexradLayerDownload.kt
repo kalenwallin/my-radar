@@ -86,7 +86,7 @@ object NexradLayerDownload {
         if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
             FutureVoid(context, { UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber) }) {
                 if (PolygonType.WIND_BARB.pref) {
-                    wxglRender.constructWBLines()
+                    wxglRender.constructWindBarbs()
                 }
                 if (PolygonType.OBS.pref) {
                     UtilityWXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
