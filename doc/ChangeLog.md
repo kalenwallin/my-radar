@@ -21,7 +21,7 @@
 
 ## 55668 2022_08_18
 * [ADD] severe dashboard - warnings are downloaded in parallel
-* [REF] WXGLRender.constructStiLines - use constructLines and not constructLinesShort
+* [REF] WXGLRender.constructStiLines - use constructLines and not constructLinesShort (and change in NexradLayerDownload)
 
 ## 55667 2022_08_17
 * [REF] remove some dependence on PolygonWarningType
