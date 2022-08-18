@@ -91,7 +91,6 @@ internal object NexradDraw {
     ) {
         wxglRender.initializeGeometry()
         if (forceReset || (oldRadarSites[index] != wxglRenders[index].rid)) {
-            UtilityLog.d("WXRADAR", "init GEOM " + forceReset.toString())
             wxglRender.setChunkCount(0)
             wxglRender.setChunkCountSti(0)
             wxglRender.setHiInit(false)
@@ -100,7 +99,6 @@ internal object NexradDraw {
                 Thread {
                     if (RadarGeometry.dataByType[it]!!.isEnabled) {
                         wxglRender.constructGeographic(wxglRender.geographicBuffers[it]!!, forceReset)
-                        UtilityLog.d("WXRADAR", it.toString())
                         wxglSurfaceView.requestRender()
                     }
                 }.start()
