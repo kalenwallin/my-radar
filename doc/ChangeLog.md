@@ -17,7 +17,7 @@
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
 // [REF] ObjectToolbar in nexrad single/multipane
-// [ADD] dedicated class to handle nexrad arguments
+
 ```
 [[_TOC_]]
 
@@ -28,6 +28,7 @@
 * [REF] Nexrad - remove some archiveMode used at granular level
 * [ADD] to meet the Oct 2022 announcement - raise minSDK to Android 6 API 23 from API 21
 * [REF] nexrad remove var touchImage: TouchImageView2
+* [ADD] NexradArguments - dedicated class to handle nexrad arguments
 
 ## 55667 2022_08_17
 * [REF] remove some dependence on PolygonWarningType

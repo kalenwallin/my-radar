@@ -85,7 +85,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var mInterval = 180000 // 180 seconds by default
     private var loopCount = 0
     private var animRan = false
-//    private var archiveMode = false
     private var ridChanged = true
     private var restartedZoom = false
     private var firstTime = true
@@ -111,10 +110,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var delay = 0
     private val prefToken = "RID_FAV"
     private var frameCountGlobal = 0
-//    private var locXCurrent = ""
-//    private var locYCurrent = ""
-//    private var urlStr = ""
-//    private var fixedSite = false
     private lateinit var relativeLayout: RelativeLayout
     private var latD = 0.0
     private var lonD = 0.0
