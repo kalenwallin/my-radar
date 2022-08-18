@@ -88,8 +88,6 @@ class SevereDashboardActivity : BaseActivity() {
             bitmaps.clear()
             bitmaps.add(UtilityImg.getBlankBitmap())
             bitmaps.add(UtilityImg.getBlankBitmap())
-//            numbers.clear()
-//            types.clear()
             listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
                 FutureVoid(this, { downloadWatch(it) }, ::showItems)
             }
@@ -105,10 +103,6 @@ class SevereDashboardActivity : BaseActivity() {
             ObjectPolygonWatch.polygonDataByType[type]!!.download(this)
             watchesByType[type]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[type]!!.storage.value)
     }
-
-//    private fun downloadWarnings(severeWarning: SevereWarning) {
-//        severeWarning.download()
-//    }
 
     @Synchronized private fun updateWarnings() {
         boxWarnings.removeChildrenAndLayout()
