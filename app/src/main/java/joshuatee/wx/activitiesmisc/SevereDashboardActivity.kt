@@ -158,8 +158,6 @@ class SevereDashboardActivity : BaseActivity() {
                 types.add(watchesByType[type]!!.toString())
             }
         }
-
-
         bitmaps.indices.forEach {
             if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImages.get()))
