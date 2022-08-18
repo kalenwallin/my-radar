@@ -266,7 +266,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     fun setupMenu() {
-//        val menu = toolbarBottom.menu
         starButton = objectToolbarBottom.getFavIcon()
         animateButton = objectToolbarBottom.find(R.id.action_a)
         tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
@@ -275,14 +274,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         l2Menu = objectToolbarBottom.find(R.id.action_l2)
         tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
         if (!UIPreferences.radarImmersiveMode) {
-            // FIXME TODO use ObjectToolbar here and above
-//            menu.findItem(R.id.action_blank).isVisible = false
-//            menu.findItem(R.id.action_level3_blank).isVisible = false
-//            menu.findItem(R.id.action_level2_blank).isVisible = false
-//            menu.findItem(R.id.action_animate_blank).isVisible = false
-//            menu.findItem(R.id.action_tilt_blank).isVisible = false
-//            menu.findItem(R.id.action_tools_blank).isVisible = false
-
             objectToolbarBottom.hide(R.id.action_blank)
             objectToolbarBottom.hide(R.id.action_level3_blank)
             objectToolbarBottom.hide(R.id.action_level2_blank)
@@ -290,11 +281,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             objectToolbarBottom.hide(R.id.action_tilt_blank)
             objectToolbarBottom.hide(R.id.action_tools_blank)
         }
-//        menu.findItem(R.id.action_jellybean_drawtools).isVisible = false
         objectToolbarBottom.hide(R.id.action_jellybean_drawtools)
         // FIXME TODO disable new Level3 super-res until NWS is past deployment phase
-//        menu.findItem(R.id.action_n0b).isVisible = false
-//        menu.findItem(R.id.action_n0g).isVisible = false
         objectToolbarBottom.hide(R.id.action_n0b)
         objectToolbarBottom.hide(R.id.action_n0g)
     }
@@ -622,14 +610,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 intent.putExtra("show_recording_tools", "false")
                 startService(intent)
             }
-            R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     showDistanceTool = "true"
                     checkOverlayPerms()
                 } else {
                     getImageForShare()
                 }
-            }
             R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
             R.id.action_radar_2 -> showMultipaneRadar("2")
@@ -680,19 +666,32 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         return true
     }
 
-    private fun getImageForShare() = GlobalScope.launch(uiDispatcher) {
-        val bitmapForShare = withContext(Dispatchers.IO) { UtilityUSImgWX.layeredImgFromFile(
-                this@WXGLRadarActivity,
+//    private fun getImageForShare() = GlobalScope.launch(uiDispatcher) {
+//        val bitmapForShare = withContext(Dispatchers.IO) { UtilityUSImgWX.layeredImgFromFile(
+//                this@WXGLRadarActivity,
+//                wxglRender.rid,
+//                wxglRender.product,
+//                "0",
+//                true
+//        ) }
+//        UtilityShare.bitmap(
+//                this@WXGLRadarActivity,
+//                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
+//                bitmapForShare
+//        )
+//    }
+
+    private fun getImageForShare() {
+         FutureBytes2(this, { UtilityUSImgWX.layeredImgFromFile(
+                this,
                 wxglRender.rid,
                 wxglRender.product,
                 "0",
-                true
-        ) }
-        UtilityShare.bitmap(
-                this@WXGLRadarActivity,
+                true)
+         }) { bitmapForShare -> UtilityShare.bitmap(this,
                 wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
                 bitmapForShare
-        )
+        )}
     }
 
     private fun animateRadar(frameCount: Int) {

@@ -21,6 +21,7 @@
 [[_TOC_]]
 
 ## 55669 2022_08_18
+* [ADD] additional download threads to "Severe Dashboard"
 
 ## 55668 2022_08_18
 * [ADD] severe dashboard - warnings are downloaded in parallel

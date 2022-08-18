@@ -88,9 +88,17 @@ class SevereDashboardActivity : BaseActivity() {
     private fun getContent() {
         if (downloadTimer.isRefreshNeeded(this)) {
             bitmaps.clear()
+            bitmaps.add(UtilityImg.getBlankBitmap())
+            bitmaps.add(UtilityImg.getBlankBitmap())
             numbers.clear()
             types.clear()
+            numbers.add("USWARN")
+            numbers.add("STORM_REPORTS")
+            types.add("")
+            types.add("")
             FutureVoid(this, ::downloadWatch, ::updateWatch)
+            FutureVoid(this, { bitmaps[0] = UtilityDownload.getImageProduct(this, "USWARN") }, ::showItems)
+            FutureVoid(this, { bitmaps[1] = UtilitySpc.getStormReportsTodayUrl().getImage() }, ::showItems)
             warningsByType.forEach { (_, severeWarning) ->
                 FutureVoid(this, { downloadWarnings(severeWarning) }, ::updateWarnings)
             }
@@ -98,12 +106,12 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun downloadWatch() {
-        bitmaps.add(UtilityDownload.getImageProduct(this, "USWARN"))
-        bitmaps.add(UtilitySpc.getStormReportsTodayUrl().getImage())
-        numbers.add("USWARN")
-        numbers.add("STORM_REPORTS")
-        types.add("")
-        types.add("")
+//        bitmaps.add(UtilityDownload.getImageProduct(this, "USWARN"))
+//        bitmaps.add(UtilitySpc.getStormReportsTodayUrl().getImage())
+//        numbers.add("USWARN")
+//        numbers.add("STORM_REPORTS")
+//        types.add("")
+//        types.add("")
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
             ObjectPolygonWatch.polygonDataByType[it]!!.download(this)
             watchesByType[it]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[it]!!.storage.value)
@@ -114,10 +122,10 @@ class SevereDashboardActivity : BaseActivity() {
         severeWarning.download()
     }
 
-    private fun updateWatch() {
+    @Synchronized private fun updateWatch() {
         watchDownloadDone = true
-        boxImages.removeChildrenAndLayout()
-        boxRows.clear()
+//        boxImages.removeChildrenAndLayout()
+//        boxRows.clear()
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
             bitmaps.addAll(watchesByType[type]!!.bitmaps)
             numbers.addAll(watchesByType[type]!!.numbers)
@@ -170,7 +178,9 @@ class SevereDashboardActivity : BaseActivity() {
         return subTitle
     }
 
-    private fun showItems() {
+    @Synchronized private fun showItems() {
+        boxImages.removeChildrenAndLayout()
+        boxRows.clear()
         bitmaps.indices.forEach {
             if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImages.get()))

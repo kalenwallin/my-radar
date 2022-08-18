@@ -24,7 +24,6 @@ package joshuatee.wx.radar
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.graphics.Color
 import android.location.Location
 import android.location.LocationListener
@@ -185,7 +184,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
             super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
         }
-        toolbarBottom.setOnMenuItemClickListener(this)
+        objectToolbarBottom.connect(this)
         UtilityUI.immersiveMode(this)
         locXCurrent = joshuatee.wx.settings.Location.x
         locYCurrent = joshuatee.wx.settings.Location.y
@@ -196,45 +195,16 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         } else if (numberOfPanes == 2 && landScape) {
             widthDivider = 2
         }
-        if (useSinglePanePref) prefPrefix = "WXOGL"
+        if (useSinglePanePref) {
+            prefPrefix = "WXOGL"
+        }
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
         val latLonListAsDoubles = UtilityLocation.getGps(this)
         latD = latLonListAsDoubles[0]
         lonD = latLonListAsDoubles[1]
-        val menu = toolbarBottom.menu
-        pauseButton = menu.findItem(R.id.action_fav)
-        pauseButton.title = pauseButtonString
-        animateButton = menu.findItem(R.id.action_a)
-        tiltMenu = menu.findItem(R.id.action_tilt)
-        tiltMenuOption4 = menu.findItem(R.id.action_tilt4)
-        l3Menu = menu.findItem(R.id.action_l3)
-        l2Menu = menu.findItem(R.id.action_l2)
-        tdwrMenu = menu.findItem(R.id.action_tdwr)
-        val rad3 = menu.findItem(R.id.action_radar3)
-        val rad4 = menu.findItem(R.id.action_radar4)
-        val quadPaneJump = menu.findItem(R.id.action_radar_4)
-        if (numberOfPanes == 2) {
-            rad3.isVisible = false
-            rad4.isVisible = false
-        } else {
-            quadPaneJump.isVisible = false
-        }
-        if (!UIPreferences.radarImmersiveMode) {
-            // TODO FIXME use ObjectToolbar here and above
-            menu.findItem(R.id.action_blank).isVisible = false
-            menu.findItem(R.id.action_level3_blank).isVisible = false
-            menu.findItem(R.id.action_level2_blank).isVisible = false
-            menu.findItem(R.id.action_animate_blank).isVisible = false
-            menu.findItem(R.id.action_tilt_blank).isVisible = false
-            menu.findItem(R.id.action_tools_blank).isVisible = false
-        }
-
-        // disable new Level3 super-res until NWS is past deployment phase
-        menu.findItem(R.id.action_n0b).isVisible = false
-        menu.findItem(R.id.action_n0g).isVisible = false
-
+        setupMenu()
         delay = UtilityImg.animInterval(this)
         panesList.forEach {
             wxglSurfaceViews.add(WXGLSurfaceView(this, widthDivider, numberOfPanes, heightDivider))
@@ -365,6 +335,37 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             getContentParallel()
         }
         checkForAutoRefresh()
+    }
+
+    private fun setupMenu() {
+        pauseButton = objectToolbarBottom.getFavIcon()
+        pauseButton.title = pauseButtonString
+        animateButton = objectToolbarBottom.find(R.id.action_a)
+        tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
+        tiltMenuOption4 = objectToolbarBottom.find(R.id.action_tilt4)
+        l3Menu = objectToolbarBottom.find(R.id.action_l3)
+        l2Menu = objectToolbarBottom.find(R.id.action_l2)
+        tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
+        val rad3 = objectToolbarBottom.find(R.id.action_radar3)
+        val rad4 = objectToolbarBottom.find(R.id.action_radar4)
+        val quadPaneJump = objectToolbarBottom.find(R.id.action_radar_4)
+        if (numberOfPanes == 2) {
+            rad3.isVisible = false
+            rad4.isVisible = false
+        } else {
+            quadPaneJump.isVisible = false
+        }
+        if (!UIPreferences.radarImmersiveMode) {
+            objectToolbarBottom.hide(R.id.action_blank)
+            objectToolbarBottom.hide(R.id.action_level3_blank)
+            objectToolbarBottom.hide(R.id.action_level2_blank)
+            objectToolbarBottom.hide(R.id.action_animate_blank)
+            objectToolbarBottom.hide(R.id.action_tilt_blank)
+            objectToolbarBottom.hide(R.id.action_tools_blank)
+        }
+        // disable new Level3 super-res until NWS is past deployment phase
+        objectToolbarBottom.hide(R.id.action_n0b)
+        objectToolbarBottom.hide(R.id.action_n0g)
     }
 
     // TODO method for ContextCompat
@@ -594,29 +595,17 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun isTdwr(product: String) = product in WXGLNexrad.tdwrProductList
 
-    /*var shareBitmap = UtilityImg.getBlankBitmap()
-
-    private fun getBitmapForShare() = GlobalScope.launch(uiDispatcher) {
-        val bitmap = async(Dispatchers.IO) {
-            UtilityUSImgWX.layeredImgFromFile(
-                    applicationContext,
-                    wxglRenders[curRadar].rid,
-                    wxglRenders[curRadar].product,
-                    "0",
-                    true
-            )
-        }
-        shareBitmap = bitmap.await()
-    }*/
-
-    private fun getBitmapForShare(): Bitmap {
-        return UtilityUSImgWX.layeredImgFromFile(
-                applicationContext,
+    private fun getImageForShare() {
+        FutureBytes2(this, { UtilityUSImgWX.layeredImgFromFile(
+                this,
                 wxglRenders[curRadar].rid,
                 wxglRenders[curRadar].product,
                 "1",
-                true
-        )
+                true)
+        }) { bitmapForShare -> UtilityShare.bitmap(this,
+                wxglRenders[curRadar].rid + " (" + Utility.getRadarSiteName(wxglRenders[curRadar].rid) + ") " + wxglRenders[curRadar].product,
+                bitmapForShare
+        )}
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
@@ -651,35 +640,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                             + resources.getString(R.string.help_radar_recording)
                             + GlobalVariables.newline + GlobalVariables.newline
             )
-            R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-//                    if (animRan) {
-//                        val animDrawable = UtilityUSImgWX.animationFromFiles(
-//                                this,
-//                                wxglRenders[curRadar].rid,
-//                                wxglRenders[curRadar].product,
-//                                frameCountGlobal,
-//                                (curRadar + 1).toString(),
-//                                true
-//                        )
-//                        UtilityShare.animGif(
-//                                this,
-//                                wxglRenders[curRadar].rid + " (" + Utility.getRadarSiteName(wxglRenders[curRadar].rid)
-//                                        + ") " + wxglRenders[curRadar].product, animDrawable
-//                        )
-//                    } else {
-                        UtilityShare.bitmap(
-                                this,
-                                wxglRenders[curRadar].rid +
-                                        " (" + Utility.getRadarSiteName(wxglRenders[curRadar].rid) + ") "
-                                        + wxglRenders[curRadar].product,
-                                getBitmapForShare()
-                        )
-//                    }
+                    getImageForShare()
                 }
-            }
             R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
             R.id.action_radar_site_status_l3 -> Route.webView(this, arrayOf("http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended"))
