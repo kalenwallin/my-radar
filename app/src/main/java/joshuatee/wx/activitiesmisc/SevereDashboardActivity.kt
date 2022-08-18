@@ -89,7 +89,9 @@ class SevereDashboardActivity : BaseActivity() {
         if (downloadTimer.isRefreshNeeded(this)) {
             bitmaps.clear()
             FutureVoid(this, ::downloadWatch, ::updateWatch)
-            FutureVoid(this, ::downloadWarnings, ::updateWarnings)
+            warningsByType.forEach { (_, severeWarning) ->
+                FutureVoid(this, { downloadWarnings(severeWarning) }, ::updateWarnings)
+            }
         }
     }
 
@@ -106,10 +108,8 @@ class SevereDashboardActivity : BaseActivity() {
         }
     }
 
-    private fun downloadWarnings() {
-        warningsByType.forEach { (_, severeWarning) ->
-            severeWarning.download()
-        }
+    private fun downloadWarnings(severeWarning: SevereWarning) {
+        severeWarning.download()
     }
 
     private fun updateWatch() {
@@ -127,7 +127,7 @@ class SevereDashboardActivity : BaseActivity() {
         toolbar.subtitle = getSubTitle()
     }
 
-    private fun updateWarnings() {
+    @Synchronized private fun updateWarnings() {
         warningDownloadDone = true
         boxWarnings.removeChildrenAndLayout()
         listOf(PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning, PolygonWarningType.FlashFloodWarning).forEach {
