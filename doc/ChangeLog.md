@@ -26,7 +26,7 @@
 * [ADD] additional download threads to "Severe Dashboard"
 
 ## 55668 2022_08_18
-* [ADD] severe dashboard - warnings are downloaded in parallel
+* [ADD] severe dashboard - warnings/watch/mcd/mpd are downloaded in parallel
 * [REF] WXGLRender.constructStiLines - use constructLines and not constructLinesShort (and change in NexradLayerDownload)
 * [REF] WXGLRender - changes in wind barbs layout
 * [REF] Nexrad - remove some archiveMode used at granular level

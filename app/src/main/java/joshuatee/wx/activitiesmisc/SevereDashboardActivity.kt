@@ -41,7 +41,7 @@ class SevereDashboardActivity : BaseActivity() {
     // All data items can be tapped on for further exploration
     //
 
-    private val bitmaps = mutableListOf<Bitmap>()
+    private var bitmaps = mutableListOf<Bitmap>()
     private val numbers = mutableListOf<String>()
     private val types = mutableListOf<String>()
     private val boxRows = mutableListOf<HBox>()
@@ -60,8 +60,6 @@ class SevereDashboardActivity : BaseActivity() {
             PolygonWarningType.ThunderstormWarning to SevereWarning(PolygonWarningType.ThunderstormWarning),
             PolygonWarningType.FlashFloodWarning to SevereWarning(PolygonWarningType.FlashFloodWarning),
     )
-    private var watchDownloadDone = false
-    private var warningDownloadDone = false
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.severe_dashboard, menu)
@@ -92,11 +90,13 @@ class SevereDashboardActivity : BaseActivity() {
             bitmaps.add(UtilityImg.getBlankBitmap())
             numbers.clear()
             types.clear()
-            numbers.add("USWARN")
-            numbers.add("STORM_REPORTS")
-            types.add("")
-            types.add("")
-            FutureVoid(this, ::downloadWatch, ::updateWatch)
+//            numbers.add("USWARN")
+//            numbers.add("STORM_REPORTS")
+//            types.add("")
+//            types.add("")
+            listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
+                FutureVoid(this, { downloadWatch(it) }, ::showItems)
+            }
             FutureVoid(this, { bitmaps[0] = UtilityDownload.getImageProduct(this, "USWARN") }, ::showItems)
             FutureVoid(this, { bitmaps[1] = UtilitySpc.getStormReportsTodayUrl().getImage() }, ::showItems)
             warningsByType.forEach { (_, severeWarning) ->
@@ -105,40 +105,36 @@ class SevereDashboardActivity : BaseActivity() {
         }
     }
 
-    private fun downloadWatch() {
+    private fun downloadWatch(type: PolygonType) {
 //        bitmaps.add(UtilityDownload.getImageProduct(this, "USWARN"))
 //        bitmaps.add(UtilitySpc.getStormReportsTodayUrl().getImage())
 //        numbers.add("USWARN")
 //        numbers.add("STORM_REPORTS")
 //        types.add("")
 //        types.add("")
-        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
-            ObjectPolygonWatch.polygonDataByType[it]!!.download(this)
-            watchesByType[it]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[it]!!.storage.value)
-        }
+            ObjectPolygonWatch.polygonDataByType[type]!!.download(this)
+            watchesByType[type]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[type]!!.storage.value)
     }
 
     private fun downloadWarnings(severeWarning: SevereWarning) {
         severeWarning.download()
     }
 
-    @Synchronized private fun updateWatch() {
-        watchDownloadDone = true
-//        boxImages.removeChildrenAndLayout()
-//        boxRows.clear()
-        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
-            bitmaps.addAll(watchesByType[type]!!.bitmaps)
-            numbers.addAll(watchesByType[type]!!.numbers)
-            repeat(watchesByType[type]!!.bitmaps.size) {
-                types.add(watchesByType[type]!!.toString())
-            }
-        }
-        showItems()
-        toolbar.subtitle = getSubTitle()
-    }
+//    @Synchronized private fun updateWatch() {
+////        boxImages.removeChildrenAndLayout()
+////        boxRows.clear()
+//        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
+//            bitmaps.addAll(watchesByType[type]!!.bitmaps)
+//            numbers.addAll(watchesByType[type]!!.numbers)
+//            repeat(watchesByType[type]!!.bitmaps.size) {
+//                types.add(watchesByType[type]!!.toString())
+//            }
+//        }
+//        showItems()
+//        toolbar.subtitle = getSubTitle()
+//    }
 
     @Synchronized private fun updateWarnings() {
-        warningDownloadDone = true
         boxWarnings.removeChildrenAndLayout()
         listOf(PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning, PolygonWarningType.FlashFloodWarning).forEach {
             val severeWarning = warningsByType[it]!!
@@ -172,15 +168,28 @@ class SevereDashboardActivity : BaseActivity() {
                 || warningsByType[PolygonWarningType.FlashFloodWarning]!!.getCount() > 0) {
             subTitle += " (${warningsByType[PolygonWarningType.ThunderstormWarning]!!.getCount()},${warningsByType[PolygonWarningType.TornadoWarning]!!.getCount()},${warningsByType[PolygonWarningType.FlashFloodWarning]!!.getCount()})"
         }
-        if (subTitle == "" && watchDownloadDone && warningDownloadDone) {
-            subTitle = "None"
-        }
         return subTitle
     }
 
     @Synchronized private fun showItems() {
         boxImages.removeChildrenAndLayout()
         boxRows.clear()
+        numbers.clear()
+        types.clear()
+        numbers.add("USWARN")
+        numbers.add("STORM_REPORTS")
+        types.add("")
+        types.add("")
+        bitmaps = bitmaps.subList(0, 2)
+        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
+            bitmaps.addAll(watchesByType[type]!!.bitmaps)
+            numbers.addAll(watchesByType[type]!!.numbers)
+            repeat(watchesByType[type]!!.bitmaps.size) {
+                types.add(watchesByType[type]!!.toString())
+            }
+        }
+
+
         bitmaps.indices.forEach {
             if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImages.get()))
@@ -200,6 +209,7 @@ class SevereDashboardActivity : BaseActivity() {
                 }
             }
         }
+        toolbar.subtitle = getSubTitle()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
