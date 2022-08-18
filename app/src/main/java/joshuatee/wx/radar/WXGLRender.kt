@@ -801,13 +801,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     fun constructWBLines() {
         constructLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
-        constructWBLinesGusts()
+        constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
+        //constructWBLinesGusts()
         constructWBCircle()
     }
 
-    private fun constructWBLinesGusts() {
-        constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
-    }
+//    private fun constructWBLinesGusts() {
+//        constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
+//    }
 
     @Synchronized fun constructWpcFronts() {
         wpcFrontBuffersList = mutableListOf()
