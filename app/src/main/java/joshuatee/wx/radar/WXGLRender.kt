@@ -639,7 +639,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructStiLines() {
-        constructLinesShort(stiBuffers, WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers))
+//        constructLinesShort(stiBuffers, WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers))
+        constructLines(stiBuffers)
     }
 
     fun constructWarningLines(polygonWarningType: PolygonWarningType) {
