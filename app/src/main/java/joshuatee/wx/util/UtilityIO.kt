@@ -25,15 +25,11 @@ import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.net.Uri
-import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.bzip2.Compression
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
-import java.io.BufferedReader
 import java.io.BufferedInputStream
 import java.io.ByteArrayInputStream
-import java.io.InputStreamReader
 import java.io.DataInputStream
 
 object UtilityIO {
@@ -138,21 +134,21 @@ object UtilityIO {
         }
     }
 
-    fun readTextFromUri(context: Context, uri: Uri): String {
-        var content = ""
-        try {
-            val inputStream = context.contentResolver.openInputStream(uri)
-            val reader = BufferedReader(InputStreamReader(inputStream!!))
-            var line = reader.readLine()
-            while (line != null) {
-                content += line + GlobalVariables.newline
-                line = reader.readLine()
-            }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return content
-    }
+//    fun readTextFromUri(context: Context, uri: Uri): String {
+//        var content = ""
+//        try {
+//            val inputStream = context.contentResolver.openInputStream(uri)
+//            val reader = BufferedReader(InputStreamReader(inputStream!!))
+//            var line = reader.readLine()
+//            while (line != null) {
+//                content += line + GlobalVariables.newline
+//                line = reader.readLine()
+//            }
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return content
+//    }
 
     fun getHtml(url: String) = UtilityNetworkIO.getStringFromUrl(url)
 }
