@@ -9,13 +9,13 @@
 // [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // [FIX] SPC HREF radar stuff
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
-// [REF] After Oct 2022 - raise minSDK to Android 6	API 23	Marshmallow
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [FIX] USAlerts state count is not accurate
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
+// [REF] After Oct 2022 - raise minSDK to Android 6	API 23	Marshmallow
 ```
 [[_TOC_]]
 
