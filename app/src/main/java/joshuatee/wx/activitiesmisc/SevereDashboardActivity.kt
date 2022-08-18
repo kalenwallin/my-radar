@@ -88,50 +88,26 @@ class SevereDashboardActivity : BaseActivity() {
             bitmaps.clear()
             bitmaps.add(UtilityImg.getBlankBitmap())
             bitmaps.add(UtilityImg.getBlankBitmap())
-            numbers.clear()
-            types.clear()
-//            numbers.add("USWARN")
-//            numbers.add("STORM_REPORTS")
-//            types.add("")
-//            types.add("")
+//            numbers.clear()
+//            types.clear()
             listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
                 FutureVoid(this, { downloadWatch(it) }, ::showItems)
             }
             FutureVoid(this, { bitmaps[0] = UtilityDownload.getImageProduct(this, "USWARN") }, ::showItems)
             FutureVoid(this, { bitmaps[1] = UtilitySpc.getStormReportsTodayUrl().getImage() }, ::showItems)
             warningsByType.forEach { (_, severeWarning) ->
-                FutureVoid(this, { downloadWarnings(severeWarning) }, ::updateWarnings)
+                FutureVoid(this, { severeWarning.download() }, ::updateWarnings)
             }
         }
     }
 
     private fun downloadWatch(type: PolygonType) {
-//        bitmaps.add(UtilityDownload.getImageProduct(this, "USWARN"))
-//        bitmaps.add(UtilitySpc.getStormReportsTodayUrl().getImage())
-//        numbers.add("USWARN")
-//        numbers.add("STORM_REPORTS")
-//        types.add("")
-//        types.add("")
             ObjectPolygonWatch.polygonDataByType[type]!!.download(this)
             watchesByType[type]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[type]!!.storage.value)
     }
 
-    private fun downloadWarnings(severeWarning: SevereWarning) {
-        severeWarning.download()
-    }
-
-//    @Synchronized private fun updateWatch() {
-////        boxImages.removeChildrenAndLayout()
-////        boxRows.clear()
-//        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
-//            bitmaps.addAll(watchesByType[type]!!.bitmaps)
-//            numbers.addAll(watchesByType[type]!!.numbers)
-//            repeat(watchesByType[type]!!.bitmaps.size) {
-//                types.add(watchesByType[type]!!.toString())
-//            }
-//        }
-//        showItems()
-//        toolbar.subtitle = getSubTitle()
+//    private fun downloadWarnings(severeWarning: SevereWarning) {
+//        severeWarning.download()
 //    }
 
     @Synchronized private fun updateWarnings() {
