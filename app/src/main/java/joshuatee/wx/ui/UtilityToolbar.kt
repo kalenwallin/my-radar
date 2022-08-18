@@ -61,8 +61,7 @@ object UtilityToolbar {
         }
     }
 
-    // overload to simply set elevation
-    fun fullScreenMode(toolbar: Toolbar, blank: Boolean) {
+    fun setElevation(toolbar: Toolbar) {
         toolbar.elevation = UIPreferences.elevationPref
     }
 

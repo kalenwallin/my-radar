@@ -52,7 +52,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         favoriteString = UIPreferences.homescreenFav
         homeScreenFavOrig = favoriteString
         setTitle("Manage Home Screen", "Tap item to delete or move.")
-        UtilityToolbar.fullScreenMode(toolbar, false)
         ObjectFab(this, R.id.fab, GlobalVariables.ICON_ADD) { dialogueMain.show() }
         updateList(true)
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
