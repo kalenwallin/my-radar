@@ -16,7 +16,6 @@
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
-// [REF] After Oct 2022 - raise minSDK to Android 6	API 23 from API 21
 ```
 [[_TOC_]]
 
@@ -25,6 +24,7 @@
 * [REF] WXGLRender.constructStiLines - use constructLines and not constructLinesShort (and change in NexradLayerDownload)
 * [REF] WXGLRender - changes in wind barbs layout
 * [REF] Nexrad - remove some archiveMode used at granular level
+* [ADD] to meet the Oct 2022 announcement - raise minSDK to Android 6 API 23 from API 21
 
 ## 55667 2022_08_17
 * [REF] remove some dependence on PolygonWarningType
