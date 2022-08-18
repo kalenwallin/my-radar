@@ -65,8 +65,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
     private fun update(index: Int) {
         objectImageSummary.set(index, bitmaps[index])
         objectImageSummary.connect(index) {
-            val day = index.toString()
-            Route(this, WpcRainfallForecastActivity::class.java, WpcRainfallForecastActivity.NUMBER, arrayOf(day))
+            Route.wpcRainfallByDay(this, index.toString())
         }
     }
 

@@ -43,6 +43,7 @@ import joshuatee.wx.spc.*
 import joshuatee.wx.util.Utility
 import joshuatee.wx.vis.GoesActivity
 import joshuatee.wx.wpc.WpcImagesActivity
+import joshuatee.wx.wpc.WpcRainfallForecastActivity
 import joshuatee.wx.wpc.WpcRainfallForecastSummaryActivity
 import joshuatee.wx.wpc.WpcTextProductsActivity
 
@@ -370,6 +371,10 @@ class Route() {
 
         fun wpcRainfallSummary(context: Context) {
             Route(context, WpcRainfallForecastSummaryActivity::class.java)
+        }
+
+        fun wpcRainfallByDay(context: Context, dayIndex: String) {
+            Route(context, WpcRainfallForecastActivity::class.java, WpcRainfallForecastActivity.NUMBER, arrayOf(dayIndex))
         }
 
         fun wpcText(context: Context) {
