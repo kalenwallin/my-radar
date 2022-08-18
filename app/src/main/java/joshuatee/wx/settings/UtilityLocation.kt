@@ -47,9 +47,17 @@ object UtilityLocation {
                 lon = joshuatee.wx.settings.Location.getY(it).replace("-", "")
             } else {
                 val tmpXArr = joshuatee.wx.settings.Location.getX(it).split(":")
-                lat = if (tmpXArr.size > 2) tmpXArr[2] else ""
+                lat = if (tmpXArr.size > 2) {
+                    tmpXArr[2]
+                } else {
+                    ""
+                }
                 val tmpYArr = joshuatee.wx.settings.Location.getY(it).replace("-", "").split(":")
-                lon = if (tmpYArr.size > 1) tmpYArr[1] else ""
+                lon = if (tmpYArr.size > 1) {
+                    tmpYArr[1]
+                } else {
+                    ""
+                }
             }
             latLon.add(To.double(lat))
             latLon.add(To.double(lon))
