@@ -150,24 +150,24 @@ internal object NexradDraw {
         }.start()
     }
 
-    fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archived: Boolean = false) {
+    fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         Thread {
-            if (polygonType.pref && !archived) {
+            if (polygonType.pref) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[polygonType]!!)
             }
             //
             // PolygonType.WATCH and PolygonType.WATCH_TORNADO need to be handled together
             //
-            if (polygonType == PolygonType.WATCH && polygonType.pref && !archived) {
+            if (polygonType == PolygonType.WATCH && polygonType.pref) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
             }
             wxglSurfaceView.requestRender()
         }.start()
     }
 
-    fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archived: Boolean = false) {
+    fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         Thread {
-            if (PolygonType.WPC_FRONTS.pref && !archived) {
+            if (PolygonType.WPC_FRONTS.pref) {
                 try {
                     wxglRender.constructWpcFronts()
                     wxglSurfaceView.requestRender()

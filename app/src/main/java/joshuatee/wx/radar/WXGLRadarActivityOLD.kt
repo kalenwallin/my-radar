@@ -506,20 +506,20 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                     ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.download(this@WXGLRadarActivityOLD)
                 }
                 if (!wxglRender.product.startsWith("2")) {
-                    NexradDraw.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender, archiveMode)
-                    NexradDraw.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotPolygons(PolygonType.WATCH, wxglSurfaceView, wxglRender)
+                    NexradDraw.plotPolygons(PolygonType.MCD, wxglSurfaceView, wxglRender)
                 }
             }
             if (PolygonType.MPD.pref && !archiveMode) {
                 withContext(Dispatchers.IO) { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.download(this@WXGLRadarActivityOLD) }
                 if (!wxglRender.product.startsWith("2")) {
-                    NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotPolygons(PolygonType.MPD, wxglSurfaceView, wxglRender)
                 }
             }
             if (PolygonType.WPC_FRONTS.pref && !archiveMode) {
                 withContext(Dispatchers.IO) { UtilityWpcFronts.get(this@WXGLRadarActivityOLD) }
                 if (!wxglRender.product.startsWith("2")) {
-                    NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
+                    NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender)
                 }
                 UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
             }
