@@ -428,45 +428,6 @@ class LocationFragment : Fragment() {
                 wxglTextObjects,
                 {},
                 false)
-
-//        if (RadarPreferences.radarWarnings) {
-//            FutureVoid(MyApplication.appContext, { UtilityDownloadWarnings.get(MyApplication.appContext) }) {
-//                if (!wxglRenders[idx].product.startsWith("2")) {
-//                    UtilityRadarUI.plotWarningPolygons(wxglSurfaceViews[idx], wxglRenders[idx], false)
-//                }
-//            }
-//        }
-//        if (PolygonType.MCD.pref) {
-//            FutureVoid(MyApplication.appContext, {
-//                ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.get(MyApplication.appContext)
-//                ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.get(MyApplication.appContext)
-//            }) {
-//                if (!wxglRenders[idx].product.startsWith("2")) {
-//                    UtilityRadarUI.plotPolygons(PolygonType.WATCH, wxglSurfaceViews[idx], wxglRenders[idx], false)
-//                    UtilityRadarUI.plotPolygons(PolygonType.MCD, wxglSurfaceViews[idx], wxglRenders[idx], false)
-//                }
-//            }
-//        }
-//        if (PolygonType.MPD.pref) {
-//            FutureVoid(MyApplication.appContext, { ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.get(MyApplication.appContext) }) {
-//                if (!wxglRenders[idx].product.startsWith("2")) {
-//                    UtilityRadarUI.plotPolygons(PolygonType.MPD, wxglSurfaceViews[idx], wxglRenders[idx], false)
-//                }
-//            }
-//        }
-
-
-        // end recent adds Jan 2020
-        // don't enable until more stable
-        /*if (MyApplication.radarShowWpcFronts) {
-            withContext(Dispatchers.IO) {
-                UtilityWpcFronts.get(activityReference)
-            }
-            if (!oglrArr[idx].product.startsWith("2")) {
-                UtilityRadarUI.plotWpcFronts(glviewArr[idx], oglrArr[idx], false)
-            }
-            UtilityWXGLTextObject.updateWpcFronts(numPanesArr.size, wxgltextArr)
-        }*/
     }
 
     private fun getWebProduct() {
