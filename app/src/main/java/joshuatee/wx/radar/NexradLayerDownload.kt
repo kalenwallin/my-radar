@@ -54,7 +54,7 @@ object NexradLayerDownload {
         // MPD, MCD / Watch download/update
         //
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
-            if (it.pref && !archiveMode) {
+            if (it.pref) {
                 FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[it]!!.download(context) }) {
                     NexradDraw.plotPolygons(it, wxglSurfaceView, wxglRender, archiveMode)
                 }
@@ -64,7 +64,7 @@ object NexradLayerDownload {
         // WPC Fronts download/update
         //
         if (showWpcFronts) {
-            if (PolygonType.WPC_FRONTS.pref && !archiveMode) {
+            if (PolygonType.WPC_FRONTS.pref) {
                 FutureVoid(context, { UtilityWpcFronts.get(context) }, {
                     NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender, archiveMode)
                     UtilityWXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
