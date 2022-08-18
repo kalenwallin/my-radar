@@ -88,6 +88,8 @@ class SevereDashboardActivity : BaseActivity() {
     private fun getContent() {
         if (downloadTimer.isRefreshNeeded(this)) {
             bitmaps.clear()
+            numbers.clear()
+            types.clear()
             FutureVoid(this, ::downloadWatch, ::updateWatch)
             warningsByType.forEach { (_, severeWarning) ->
                 FutureVoid(this, { downloadWarnings(severeWarning) }, ::updateWarnings)
