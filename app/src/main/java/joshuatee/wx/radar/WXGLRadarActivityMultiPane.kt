@@ -112,7 +112,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var doNotSavePref = false
     private var useSinglePanePref = false
     private var landScape = false
-    private var isGetContentInProgress = false
     private lateinit var l3Menu: MenuItem
     private lateinit var l2Menu: MenuItem
     private lateinit var tdwrMenu: MenuItem
@@ -137,7 +136,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         numberOfPanes = arguments!![2].toIntOrNull() ?: 0
         panesList = (0 until numberOfPanes).toList()
         UtilityFileManagement.deleteCacheFiles(this)
-        isGetContentInProgress = false
         var widthDivider = 1
         var heightDivider = 2
         val layoutType: Int
@@ -329,11 +327,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects[it].initializeLabels(this)
         }
-        if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
-            getContentSerial()
-        } else {
-            getContentParallel()
-        }
+        getContentParallel()
         checkForAutoRefresh()
     }
 
@@ -405,12 +399,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglTextObjects[it].addLabels()
             }
         }
-        // TODO FIXME spotter code is serialized for now
-        if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
-            getContentSerial()
-        } else {
-            getContentParallel()
-        }
+//        if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
+//            getContentSerial()
+//        } else {
+        getContentParallel()
+//        }
         checkForAutoRefresh()
         super.onRestart()
     }
@@ -621,12 +614,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
             animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
             animateButton.title = animateButtonPlayString
-            // spotter code is serialized for now
-            if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
-                getContentSerial()
-            } else {
-                getContentParallel()
-            }
+            getContentParallel()
             if (item.itemId == R.id.action_a) {
                 return true
             }
@@ -795,11 +783,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             wxglSurfaceViews[idxIntAl].scaleFactor = RadarPreferences.wxoglSize / 10.0f
             wxglRenders[idxIntAl].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
-        if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
-            getContentSerial()
-        } else {
-            getContentParallel()
-        }
+        getContentParallel()
     }
 
     private fun showRadarScanInfo() {
@@ -862,7 +846,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     if (inOglAnim) {
                         animTriggerDownloads = true
                     } else {
-                        getContentSerial()
+                        getContentParallel()
                     }
                 }
                 loopCount += 1
@@ -999,23 +983,19 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         objectDialogue.show()
     }
 
-    private fun getContentSerial() {
-        if (!isGetContentInProgress) {
-            isGetContentInProgress = true
-            panesList.forEach {
-                getContentSingleThreaded(wxglSurfaceViews[it], wxglRenders[it], it)
-            }
-            isGetContentInProgress = false
-        }
-    }
+//    private fun getContentSerial() {
+//        if (!isGetContentInProgress) {
+//            isGetContentInProgress = true
+//            panesList.forEach {
+//                getContentSingleThreaded(wxglSurfaceViews[it], wxglRenders[it], it)
+//            }
+//            isGetContentInProgress = false
+//        }
+//    }
 
-    private fun getContentParallel() {
-        if (!isGetContentInProgress) {
-            isGetContentInProgress = true
-            panesList.forEach {
-                getContent(wxglSurfaceViews[it], wxglRenders[it], it)
-            }
-            isGetContentInProgress = false
+    @Synchronized private fun getContentParallel() {
+        panesList.forEach {
+            getContent(wxglSurfaceViews[it], wxglRenders[it], it)
         }
     }
 
@@ -1028,11 +1008,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun getContentIntelligent() {
         if (RadarPreferences.dualpaneshareposn) {
-            if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
-                getContentSerial()
-            } else {
-                getContentParallel()
-            }
+//            if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
+//                getContentSerial()
+//            } else {
+            getContentParallel()
+//            }
         } else {
             getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)
         }

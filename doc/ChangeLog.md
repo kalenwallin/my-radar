@@ -17,12 +17,12 @@
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
 // [REF] ObjectToolbar in nexrad single/multipane
-// [ADD] nexrad multi-pane, remove single threaded getContent, use @Synchronize for spotters if needed (or other)
 ```
 [[_TOC_]]
 
 ## 55669 2022_08_18
 * [ADD] additional download threads to "Severe Dashboard"
+* [ADD] nexrad multi-pane, remove single threaded getContent, use @Synchronize for spotters if needed (or other)
 
 ## 55668 2022_08_18
 * [ADD] severe dashboard - warnings/watch/mcd/mpd are downloaded in parallel
