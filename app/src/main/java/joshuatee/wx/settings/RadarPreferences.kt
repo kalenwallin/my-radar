@@ -47,7 +47,7 @@ object RadarPreferences {
     var obsWindbarbs = false
     var swo = false
     var cities = false
-    var hw = false
+//    var hw = false
     var locDot = false
     var lakes = false
     var county = false
@@ -73,14 +73,14 @@ object RadarPreferences {
     const val warnLineSizeDefault = 5
     var watchMcdLineSize = 4.0f
     var watchMcdLineSizeDefault = 4
-    var hwEnhExt = false
-    var camxBorders = false
+//    var hwEnhExt = false
+//    var camxBorders = false
     var iconsLevel2 = false
-    var stateLineSize = 0
-    var countyLineSize = 0
-    var hwLineSize = 0
-    var hwExtLineSize = 0
-    var lakeLineSize = 0
+//    var stateLineSize = 0
+//    var countyLineSize = 0
+//    var hwLineSize = 0
+//    var hwExtLineSize = 0
+//    var lakeLineSize = 0
     var gpsCircleLineSize = 0
     var stiLineSize = 0
     var swoLineSize = 0
@@ -92,8 +92,8 @@ object RadarPreferences {
     var aviationSizeDefault = 7
     var locationDotSizeDefault = 8
 
-    var colorHw = 0
-    var colorHwExt = 0
+//    var colorHw = 0
+//    var colorHwExt = 0
     var colorState = 0
     var colorTstorm = 0
     var colorTstormWatch = 0
@@ -144,7 +144,7 @@ object RadarPreferences {
         obsWindbarbs = getInitialPreference("WXOGL_OBS_WINDBARBS", "false")
         swo = getInitialPreference("RADAR_SHOW_SWO", "false")
         cities = getInitialPreference("COD_CITIES_DEFAULT", "")
-        hw = getInitialPreference("COD_HW_DEFAULT", "true")
+//        hw = getInitialPreference("COD_HW_DEFAULT", "true")
         locDot = getInitialPreference("COD_LOCDOT_DEFAULT", "true")
         lakes = getInitialPreference("COD_LAKES_DEFAULT", "false")
         county = getInitialPreference("RADAR_SHOW_COUNTY", "true")
@@ -153,8 +153,8 @@ object RadarPreferences {
         sti = getInitialPreference("RADAR_SHOW_STI", "false")
         hi = getInitialPreference("RADAR_SHOW_HI", "false")
         tvs = getInitialPreference("RADAR_SHOW_TVS", "false")
-        hwEnhExt = getInitialPreference("RADAR_HW_ENH_EXT", "false")
-        camxBorders = getInitialPreference("RADAR_CAMX_BORDERS", "false")
+//        hwEnhExt = getInitialPreference("RADAR_HW_ENH_EXT", "false")
+//        camxBorders = getInitialPreference("RADAR_CAMX_BORDERS", "false")
         countyLabels = getInitialPreference("RADAR_COUNTY_LABELS", "false")
         countyHires = getInitialPreference("RADAR_COUNTY_HIRES", "false")
         stateHires = getInitialPreference("RADAR_STATE_HIRES", "false")
@@ -176,11 +176,11 @@ object RadarPreferences {
         tvsSize = getInitialPreference("RADAR_TVS_SIZE", 8)
         warnLineSize = getInitialPreference("RADAR_WARN_LINESIZE", warnLineSizeDefault).toFloat()
         watchMcdLineSize = getInitialPreference("RADAR_WATMCD_LINESIZE", watchMcdLineSizeDefault).toFloat()
-        stateLineSize = getInitialPreference("RADAR_STATE_LINESIZE", 2)
-        countyLineSize = getInitialPreference("RADAR_COUNTY_LINESIZE", 2)
-        hwLineSize = getInitialPreference("RADAR_HW_LINESIZE", 2)
-        hwExtLineSize = getInitialPreference("RADAR_HWEXT_LINESIZE", 2)
-        lakeLineSize = getInitialPreference("RADAR_LAKE_LINESIZE", 2)
+//        stateLineSize = getInitialPreference("RADAR_STATE_LINESIZE", 2)
+//        countyLineSize = getInitialPreference("RADAR_COUNTY_LINESIZE", 2)
+//        hwLineSize = getInitialPreference("RADAR_HW_LINESIZE", 2)
+//        hwExtLineSize = getInitialPreference("RADAR_HWEXT_LINESIZE", 2)
+//        lakeLineSize = getInitialPreference("RADAR_LAKE_LINESIZE", 2)
         gpsCircleLineSize = getInitialPreference("RADAR_GPSCIRCLE_LINESIZE", 5)
         stiLineSize = getInitialPreference("RADAR_STI_LINESIZE", 3)
         swoLineSize = getInitialPreference("RADAR_SWO_LINESIZE", 3)
@@ -208,8 +208,8 @@ object RadarPreferences {
     }
 
     fun radarGeometrySetColors() {
-        colorHw = getInitialPreference("RADAR_COLOR_HW", Color.rgb(135, 135, 135))
-        colorHwExt = getInitialPreference("RADAR_COLOR_HW_EXT", Color.rgb(91, 91, 91))
+//        colorHw = getInitialPreference("RADAR_COLOR_HW", Color.rgb(135, 135, 135))
+//        colorHwExt = getInitialPreference("RADAR_COLOR_HW_EXT", Color.rgb(91, 91, 91))
         colorState = getInitialPreference("RADAR_COLOR_STATE", Color.rgb(255, 255, 255))
         colorTstorm = getInitialPreference("RADAR_COLOR_TSTORM", Color.rgb(255, 255, 0))
         colorTstormWatch = getInitialPreference("RADAR_COLOR_TSTORM_WATCH", Color.rgb(255, 187, 0))
