@@ -100,8 +100,8 @@ class SevereDashboardActivity : BaseActivity() {
     }
 
     private fun downloadWatch(type: PolygonType) {
-            ObjectPolygonWatch.polygonDataByType[type]!!.download(this)
-            watchesByType[type]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[type]!!.storage.value)
+        ObjectPolygonWatch.polygonDataByType[type]!!.download(this)
+        watchesByType[type]!!.getBitmaps(ObjectPolygonWatch.polygonDataByType[type]!!.storage.value)
     }
 
     @Synchronized private fun updateWarnings() {
