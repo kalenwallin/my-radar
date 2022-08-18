@@ -701,8 +701,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     fun constructHi() {
         hiBuffers.lenInit = PolygonType.HI.size
-        val stormList = WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString)
-        hiBuffers.setXYList(stormList)
+        hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
         constructTriangles(hiBuffers)
     }
 
