@@ -222,6 +222,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             quadPaneJump.isVisible = false
         }
         if (!UIPreferences.radarImmersiveMode) {
+            // TODO FIXME use ObjectToolbar here and above
             menu.findItem(R.id.action_blank).isVisible = false
             menu.findItem(R.id.action_level3_blank).isVisible = false
             menu.findItem(R.id.action_level2_blank).isVisible = false
@@ -403,7 +404,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglTextObjects[it].addLabels()
             }
         }
-        // spotter code is serialized for now
+        // TODO FIXME spotter code is serialized for now
         if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
             getContentSerial()
         } else {
@@ -438,7 +439,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglSurfaceViews[z].resetView()
             }
         }
-        NexradLayerDownload.download(this, numberOfPanes, false, oglr, glview, wxglTextObjects, {})
+        NexradLayerDownload.download(this, numberOfPanes, oglr, glview, wxglTextObjects, {})
     }
 
     private fun getContentPrep(z: Int) {
@@ -451,7 +452,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
             wxglRenders[z].product = "TV0"
         }
-        if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) wxglRenders[z].product = "N0U"
+        if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "N0U"
+        }
         toolbar.subtitle = ""
         setToolbarTitle()
         adjustTiltAndProductMenus()

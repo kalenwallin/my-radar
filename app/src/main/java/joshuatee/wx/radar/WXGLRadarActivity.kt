@@ -387,7 +387,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         NexradLayerDownload.download(
                 this,
                 numberOfPanes,
-                archiveMode,
                 wxglRender,
                 wxglSurfaceView,
                 wxglTextObjects,

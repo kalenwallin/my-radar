@@ -423,7 +423,6 @@ class LocationFragment : Fragment() {
         NexradLayerDownload.download(
                 MyApplication.appContext,
                 1,
-                false,
                 wxglRenders[idx],
                 wxglSurfaceViews[idx],
                 wxglTextObjects,
