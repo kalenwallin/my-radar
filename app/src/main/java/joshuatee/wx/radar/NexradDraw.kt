@@ -112,13 +112,13 @@ internal object NexradDraw {
                     wxglRender.constructWarningLines(it.type)
                 }
             }
-            if (PolygonType.MCD.pref && !archived) {
+            if (PolygonType.MCD.pref) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
 
             }
-            if (PolygonType.MPD.pref && !archived) {
+            if (PolygonType.MPD.pref) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             }
             try {
