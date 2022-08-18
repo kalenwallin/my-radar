@@ -712,7 +712,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     // FIXME TODO future use for HI/TVS/Spotter
-    private fun constructTrianglesGeneric(type: PolygonType) {
+    fun constructTrianglesGeneric(type: PolygonType) {
         triangleBuffers[type]!!.lenInit = type.size
         when (type) {
             PolygonType.HI -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
