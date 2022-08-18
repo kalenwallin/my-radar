@@ -210,13 +210,11 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_fav -> toggleFavorite()
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
-            R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    UtilityModels.legacyShare(this, om.animRan, om)
+                    UtilityModels.legacyShare(this, om)
                 }
-            }
             R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
             else -> return super.onOptionsItemSelected(item)
         }

@@ -279,7 +279,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             updateList()
             recyclerView.notifyDataSetChanged()
         } else {
-            ObjectPopupMessage(this, recyclerView.get(), "$textProduct is already in home screen.")
+            ObjectPopupMessage(recyclerView.get(), "$textProduct is already in home screen.")
         }
     }
 }

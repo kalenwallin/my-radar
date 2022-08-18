@@ -137,7 +137,7 @@ class WX : CommonActionBarFragment() {
     override fun onBackPressed() {
         if (UIPreferences.prefPreventAccidentalExit) {
             if (backButtonCounter < 1) {
-                ObjectPopupMessage(this, slidingTabLayout, "Please tap the back button one more time to close wX.")
+                ObjectPopupMessage(slidingTabLayout, "Please tap the back button one more time to close wX.")
                 backButtonCounter += 1
             } else {
                 finish()

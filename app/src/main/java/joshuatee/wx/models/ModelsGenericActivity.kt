@@ -156,13 +156,11 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 )
             }
             R.id.action_multipane -> Route.model(this, arrayOf("2", arguments!![1], arguments!![2]))
-            R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    UtilityModels.legacyShare(this, om.animRan, om)
+                    UtilityModels.legacyShare(this, om)
                 }
-            }
             else -> return super.onOptionsItemSelected(item)
         }
         return true
