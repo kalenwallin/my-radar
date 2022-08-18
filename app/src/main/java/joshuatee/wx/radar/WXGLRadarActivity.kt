@@ -274,6 +274,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         l2Menu = menu.findItem(R.id.action_l2)
         tdwrMenu = menu.findItem(R.id.action_tdwr)
         if (!UIPreferences.radarImmersiveMode) {
+            // FIXME TODO use ObjectToolbar here and above
             menu.findItem(R.id.action_blank).isVisible = false
             menu.findItem(R.id.action_level3_blank).isVisible = false
             menu.findItem(R.id.action_level2_blank).isVisible = false

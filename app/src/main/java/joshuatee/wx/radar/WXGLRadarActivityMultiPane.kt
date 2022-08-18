@@ -200,7 +200,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
-        val latLonListAsDoubles = UtilityLocation.getGps(this as Context)
+        val latLonListAsDoubles = UtilityLocation.getGps(this)
         latD = latLonListAsDoubles[0]
         lonD = latLonListAsDoubles[1]
         val menu = toolbarBottom.menu
