@@ -145,8 +145,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
         }
-        toolbarBottom.setOnMenuItemClickListener(this)
+        objectToolbarBottom.connect(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
+        // set static var to false on start of activity
         spotterShowSelected = false
 
         val arguments = intent.getStringArrayExtra(RID)
@@ -202,8 +203,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         lonD = latLonArrD[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
-//        touchImage = findViewById(R.id.iv)
-//        touchImage.maxZoom = 6.0f
         wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(wxglSurfaceView))
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
@@ -268,26 +267,36 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     fun setupMenu() {
         val menu = toolbarBottom.menu
-        starButton = menu.findItem(R.id.action_fav)
-        animateButton = menu.findItem(R.id.action_a)
-        tiltMenu = menu.findItem(R.id.action_tilt)
-        tiltMenuOption4 = menu.findItem(R.id.action_tilt4)
-        l3Menu = menu.findItem(R.id.action_l3)
-        l2Menu = menu.findItem(R.id.action_l2)
-        tdwrMenu = menu.findItem(R.id.action_tdwr)
+        starButton = objectToolbarBottom.getFavIcon()
+        animateButton = objectToolbarBottom.find(R.id.action_a)
+        tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
+        tiltMenuOption4 = objectToolbarBottom.find(R.id.action_tilt4)
+        l3Menu = objectToolbarBottom.find(R.id.action_l3)
+        l2Menu = objectToolbarBottom.find(R.id.action_l2)
+        tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
         if (!UIPreferences.radarImmersiveMode) {
             // FIXME TODO use ObjectToolbar here and above
-            menu.findItem(R.id.action_blank).isVisible = false
-            menu.findItem(R.id.action_level3_blank).isVisible = false
-            menu.findItem(R.id.action_level2_blank).isVisible = false
-            menu.findItem(R.id.action_animate_blank).isVisible = false
-            menu.findItem(R.id.action_tilt_blank).isVisible = false
-            menu.findItem(R.id.action_tools_blank).isVisible = false
+//            menu.findItem(R.id.action_blank).isVisible = false
+//            menu.findItem(R.id.action_level3_blank).isVisible = false
+//            menu.findItem(R.id.action_level2_blank).isVisible = false
+//            menu.findItem(R.id.action_animate_blank).isVisible = false
+//            menu.findItem(R.id.action_tilt_blank).isVisible = false
+//            menu.findItem(R.id.action_tools_blank).isVisible = false
+
+            objectToolbarBottom.hide(R.id.action_blank)
+            objectToolbarBottom.hide(R.id.action_level3_blank)
+            objectToolbarBottom.hide(R.id.action_level2_blank)
+            objectToolbarBottom.hide(R.id.action_animate_blank)
+            objectToolbarBottom.hide(R.id.action_tilt_blank)
+            objectToolbarBottom.hide(R.id.action_tools_blank)
         }
-        menu.findItem(R.id.action_jellybean_drawtools).isVisible = false
+//        menu.findItem(R.id.action_jellybean_drawtools).isVisible = false
+        objectToolbarBottom.hide(R.id.action_jellybean_drawtools)
         // FIXME TODO disable new Level3 super-res until NWS is past deployment phase
-        menu.findItem(R.id.action_n0b).isVisible = false
-        menu.findItem(R.id.action_n0g).isVisible = false
+//        menu.findItem(R.id.action_n0b).isVisible = false
+//        menu.findItem(R.id.action_n0g).isVisible = false
+        objectToolbarBottom.hide(R.id.action_n0b)
+        objectToolbarBottom.hide(R.id.action_n0g)
     }
 
     private fun adjustTiltMenu() {
