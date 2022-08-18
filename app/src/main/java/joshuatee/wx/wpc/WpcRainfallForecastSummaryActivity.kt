@@ -65,10 +65,8 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
     private fun update(index: Int) {
         objectImageSummary.set(index, bitmaps[index])
         objectImageSummary.connect(index) {
-            val textProduct = UtilityWpcRainfallForecast.productCode[index]
-            val imageUrl = UtilityWpcRainfallForecast.urls[index]
-            val day = (index + 1).toString()
-            Route(this, WpcRainfallForecastActivity::class.java, WpcRainfallForecastActivity.NUMBER, arrayOf(textProduct, imageUrl, day))
+            val day = index.toString()
+            Route(this, WpcRainfallForecastActivity::class.java, WpcRainfallForecastActivity.NUMBER, arrayOf(day))
         }
     }
 
