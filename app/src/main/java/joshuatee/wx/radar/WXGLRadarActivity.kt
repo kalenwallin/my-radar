@@ -198,7 +198,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         latD = latLonArrD[0]
         lonD = latLonArrD[1]
         setupMenu()
-
         delay = UtilityImg.animInterval(this)
         touchImage = findViewById(R.id.iv)
         touchImage.maxZoom = 6.0f
@@ -283,7 +282,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             menu.findItem(R.id.action_tools_blank).isVisible = false
         }
         menu.findItem(R.id.action_jellybean_drawtools).isVisible = false
-        // disable new Level3 super-res until NWS is past deployment phase
+        // FIXME TODO disable new Level3 super-res until NWS is past deployment phase
         menu.findItem(R.id.action_n0b).isVisible = false
         menu.findItem(R.id.action_n0g).isVisible = false
     }
