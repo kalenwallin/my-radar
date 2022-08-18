@@ -409,12 +409,18 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // whether or not to respect the display being touched needs to be stored in object gl buffers
         if (!displayHold) {
             GLES20.glLineWidth(3.0f)
+            //
+            // storm tracks, wind barbs
+            //
             listOf(stiBuffers, wbGustsBuffers, wbBuffers).forEach {
                 if (it.type.pref && zoom > it.scaleCutOff) {
                     GLES20.glLineWidth(it.type.size)
                     drawPolygons(it, 16)
                 }
             }
+            //
+            // spotters, hail index, tvs, wb circles
+            //
             listOf(spotterBuffers, hiBuffers, tvsBuffers, wbCircleBuffers).forEach {
                 if (it.type.pref && zoom > it.scaleCutOff) {
                     drawTriangles(it)
@@ -467,7 +473,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // WPC Fronts
         //
         if (PolygonType.WPC_FRONTS.pref && zoom < (0.50 / zoomScreenScaleFactor)) {
-            // FIXME TODO custom size
             GLES20.glLineWidth(PolygonType.WPC_FRONTS.size)
             wpcFrontBuffersList.forEach {
                 drawElement(it)

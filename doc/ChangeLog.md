@@ -16,7 +16,6 @@
 // [REF] VBox removeChildren* - https://stackoverflow.com/questions/11952598/whats-difference-between-removeallviews-and-removeallviewsinlayout
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
-// [ADD] WPC Fronts line size as config
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 ```
 [[_TOC_]]
@@ -26,6 +25,7 @@
 * [FIX] Day 8-14 Hazard Outlook is to large to display via default options
 * [FIX] in Color Palette Editor remove the unimplemented "help" option
 * [FIX] in Color Palette Editor remove the "load from file" option - please use copy/paste instead. It is not worth the complexity to leave this in place
+* [ADD] in settings->radar WPC Fronts line size is now a configurable item
 
 ## 55666 2022_08_17
 * [REF] LocationFragment.kt: val cardViews = mutableListOf<CardView>() -> val cards = mutableListOf<Card>()

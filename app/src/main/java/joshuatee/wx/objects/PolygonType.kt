@@ -44,7 +44,7 @@ enum class PolygonType constructor(var color: Int, private val typeAsString: Str
     HI(RadarPreferences.colorHi, "HI", RadarPreferences.hi, RadarPreferences.hiSize.toFloat()),
     OBS(RadarPreferences.colorObs, "OBS", RadarPreferences.obs, 0.0f),
     SWO(RadarPreferences.colorHi, "SWO", RadarPreferences.swo, RadarPreferences.swoLineSize.toFloat()),
-    WPC_FRONTS(RadarPreferences.colorHi, "WPC_FRONTS", RadarPreferences.wpcFronts, RadarPreferences.watchMcdLineSize),
+    WPC_FRONTS(RadarPreferences.colorHi, "WPC_FRONTS", RadarPreferences.wpcFronts, RadarPreferences.wpcFrontLineSize.toFloat()),
     NONE(0, "", false, 0.0f);
 
     override fun toString() = typeAsString

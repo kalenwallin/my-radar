@@ -345,6 +345,9 @@ Thickness of lines for storm tracks. Smaller number is thinner.
     <string name="swo_linesize_np">
 Thickness of lines for the SPC Convective Outlooks. Smaller number is thinner.
 </string>
+    <string name="wpc_fronts_linesize_np">
+Thickness of lines for WPC Fronts. Smaller number is thinner.
+</string>
     <string name="wb_linesize_np">
 Thickness of lines for wind barbs. Smaller number is thinner.
 </string>

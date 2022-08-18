@@ -85,6 +85,7 @@ object RadarPreferences {
     var stiLineSize = 0
     var swoLineSize = 0
     var wbLineSize = 0
+    var wpcFrontLineSize = 0
     var wxoglCenterOnLocation = false
     var wpcFronts = false
     var spotterSizeDefault = 4
@@ -184,6 +185,7 @@ object RadarPreferences {
         stiLineSize = getInitialPreference("RADAR_STI_LINESIZE", 3)
         swoLineSize = getInitialPreference("RADAR_SWO_LINESIZE", 3)
         wbLineSize = getInitialPreference("RADAR_WB_LINESIZE", 3)
+        wpcFrontLineSize = getInitialPreference("RADAR_WPC_FRONT_LINESIZE", 4)
 
         uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
         useJni = getInitialPreference("RADAR_USE_JNI", "false")
