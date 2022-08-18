@@ -85,10 +85,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var mInterval = 180000 // 180 seconds by default
     private var loopCount = 0
     private var animRan = false
-    private var archiveMode = false
+//    private var archiveMode = false
     private var ridChanged = true
     private var restartedZoom = false
-//    private lateinit var touchImage: TouchImageView2
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
@@ -112,10 +111,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var delay = 0
     private val prefToken = "RID_FAV"
     private var frameCountGlobal = 0
-    private var locXCurrent = ""
-    private var locYCurrent = ""
-    private var urlStr = ""
-    private var fixedSite = false
+//    private var locXCurrent = ""
+//    private var locYCurrent = ""
+//    private var urlStr = ""
+//    private var fixedSite = false
     private lateinit var relativeLayout: RelativeLayout
     private var latD = 0.0
     private var lonD = 0.0
@@ -154,28 +153,31 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
         spotterShowSelected = false
-        locXCurrent = joshuatee.wx.settings.Location.x
-        locYCurrent = joshuatee.wx.settings.Location.y
+
         val arguments = intent.getStringArrayExtra(RID)
         nexradArguments.processArguments(arguments)
+        nexradArguments.locXCurrent = joshuatee.wx.settings.Location.x
+        nexradArguments.locYCurrent = joshuatee.wx.settings.Location.y
+
         // TODO FIXME remove if below and member vars, rely on new class
-        if (arguments != null) {
-            if (arguments.size > 6) {
-                urlStr = arguments[4]
-                locXCurrent = arguments[5]
-                locYCurrent = arguments[6]
-                archiveMode = true
-            } else if (arguments.size > 4) {
-                spotterId = arguments[4]
-                spotterShowSelected = true
-            }
-            if (arguments.size > 3) {
-                fixedSite = true
-            }
-            if (arguments.size < 7) {
-                archiveMode = false
-            }
-        }
+//        if (arguments != null) {
+//            if (arguments.size > 6) {
+//                urlStr = arguments[4]
+//                locXCurrent = arguments[5]
+//                locYCurrent = arguments[6]
+//                archiveMode = true
+//            } else if (arguments.size > 4) {
+//                spotterId = arguments[4]
+//                spotterShowSelected = true
+//            }
+//            if (arguments.size > 3) {
+//                fixedSite = true
+//            }
+//            if (arguments.size < 7) {
+//                archiveMode = false
+//            }
+//        }
+
         UtilityUI.immersiveMode(this)
         if (UIPreferences.radarStatusBarTransparent) {
 //            This constant was deprecated in API level 30.
@@ -197,7 +199,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
-        if (archiveMode && !spotterShowSelected) {
+        if (nexradArguments.archiveMode && !spotterShowSelected) {
             toolbarBottom.visibility = View.GONE
         }
         val latLonArrD = UtilityLocation.getGps(this)
@@ -225,7 +227,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 toolbar,
                 toolbarBottom,
                 changeListener,
-                archiveMode
+                nexradArguments.archiveMode
         )
         wxglRender.product = "N0Q"
         oglInView = true
@@ -250,7 +252,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects[it].initializeLabels(this)
         }
-        if (RadarPreferences.wxoglRememberLocation && !archiveMode && !fixedSite) {
+        if (RadarPreferences.wxoglRememberLocation && !nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             wxglSurfaceView.scaleFactor = RadarPreferences.wxoglZoom
             if (RadarPreferences.wxoglRid != "") {
                 wxglRender.rid = RadarPreferences.wxoglRid
@@ -364,10 +366,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         FutureVoid(this, {
             NexradDraw.plotRadar(
                     wxglRender,
-                    urlStr,
+                    nexradArguments.urlStr,
                     ::getGPSFromDouble,
                     ::getLatLon,
-                    archiveMode
+                    nexradArguments.archiveMode
             )
         }, {
                 if (!oglInView) {
@@ -450,7 +452,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 wxglSurfaceViews,
                 ::getGPSFromDouble,
                 ::getLatLon,
-                archiveMode,
+                nexradArguments.archiveMode,
                 settingsVisited
         )
         //}
@@ -530,9 +532,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                     // if the first pass has completed, for L2 no longer uncompress, use the existing decomp files
                     if (loopCnt > 0)
-                        wxglRender.constructPolygons("nexrad_anim$r", urlStr, false)
+                        wxglRender.constructPolygons("nexrad_anim$r", nexradArguments.urlStr, false)
                     else
-                        wxglRender.constructPolygons("nexrad_anim$r", urlStr, true)
+                        wxglRender.constructPolygons("nexrad_anim$r", nexradArguments.urlStr, true)
                     launch(uiDispatcher) { progressUpdate((r + 1).toString(), animArray.size.toString()) }
                     wxglSurfaceView.requestRender()
                     timeMilli = ObjectDateTime.currentTimeMillis()
@@ -739,7 +741,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onStop() {
         super.onStop()
-        if (!archiveMode && !fixedSite) {
+        if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             WXGLNexrad.savePrefs(this, "WXOGL", wxglRender)
         }
         // otherwise cpu will spin with no fix but to kill app
@@ -758,8 +760,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             if (progress != 50000) {
                 UtilityRadarUI.setupContextMenu(
                         dialogStatusList,
-                        locXCurrent,
-                        locYCurrent,
+                        nexradArguments.locXCurrent,
+                        nexradArguments.locYCurrent,
                         this@WXGLRadarActivity,
                         wxglSurfaceView,
                         wxglRender,
@@ -815,7 +817,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private val locationListener: LocationListener = object : LocationListener {
         override fun onLocationChanged(location: Location) {
-            if (RadarPreferences.locationDotFollowsGps && !archiveMode) {
+            if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
                 makeUseOfNewLocation(location)
             }
         }
@@ -831,7 +833,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         latD = location.latitude
         lonD = location.longitude
         getGPSFromDouble()
-        wxglRender.constructLocationDot(locXCurrent, locYCurrent, archiveMode)
+        wxglRender.constructLocationDot(nexradArguments.locXCurrent, nexradArguments.locYCurrent, nexradArguments.archiveMode)
         wxglSurfaceView.requestRender()
         if (RadarPreferences.wxoglCenterOnLocation) {
             UtilityWXGLTextObject.hideLabels(1, wxglTextObjects)
@@ -840,13 +842,13 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getGPSFromDouble() {
-        if (!archiveMode) {
-            locXCurrent = latD.toString()
-            locYCurrent = lonD.toString()
+        if (!nexradArguments.archiveMode) {
+            nexradArguments.locXCurrent = latD.toString()
+            nexradArguments.locYCurrent = lonD.toString()
         }
     }
 
-    private fun getLatLon() = LatLon(locXCurrent, locYCurrent)
+    private fun getLatLon() = LatLon(nexradArguments.locXCurrent, nexradArguments.locYCurrent)
 
     private fun setupAlertDialogRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)
@@ -1043,7 +1045,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun showMultipaneRadar(numberOfPanes: String) {
-        if (!archiveMode && !fixedSite) {
+        if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             WXGLNexrad.savePrefs(this, "WXOGL", wxglRender)
         }
         Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes, "true"))
