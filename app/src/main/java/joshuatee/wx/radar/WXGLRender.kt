@@ -806,6 +806,20 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructWBCircle()
     }
 
+    private fun constructWBCircle() {
+        wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
+        wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
+        wbCircleBuffers.yList = UtilityMetar.metarDataList[paneNumber].y
+        wbCircleBuffers.colorIntArray = UtilityMetar.metarDataList[paneNumber].obsArrAviationColor
+        wbCircleBuffers.count = wbCircleBuffers.xList.size
+        wbCircleBuffers.triangleCount = 6
+        val count = wbCircleBuffers.count * wbCircleBuffers.triangleCount
+        wbCircleBuffers.initialize(24 * count, 12 * count, 9 * count)
+        wbCircleBuffers.lenInit = scaleLength(wbCircleBuffers.lenInit)
+        wbCircleBuffers.draw(projectionNumbers)
+        wbCircleBuffers.isInitialized = true
+    }
+
 //    private fun constructWBLinesGusts() {
 //        constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
 //    }
@@ -851,20 +865,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 }
             }
         }
-    }
-
-    private fun constructWBCircle() {
-        wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
-        wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
-        wbCircleBuffers.yList = UtilityMetar.metarDataList[paneNumber].y
-        wbCircleBuffers.colorIntArray = UtilityMetar.metarDataList[paneNumber].obsArrAviationColor
-        wbCircleBuffers.count = wbCircleBuffers.xList.size
-        wbCircleBuffers.triangleCount = 6
-        val count = wbCircleBuffers.count * wbCircleBuffers.triangleCount
-        wbCircleBuffers.initialize(24 * count, 12 * count, 9 * count)
-        wbCircleBuffers.lenInit = scaleLength(wbCircleBuffers.lenInit)
-        wbCircleBuffers.draw(projectionNumbers)
-        wbCircleBuffers.isInitialized = true
     }
 
     @Synchronized fun constructSwoLines() {
