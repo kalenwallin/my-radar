@@ -16,11 +16,11 @@
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
-// [ADD] severedash parallel download warnings
 ```
 [[_TOC_]]
 
-## 55668 2022_08_17
+## 55668 2022_08_18
+* [ADD] severe dashboard - warnings are downloaded in parallel
 
 ## 55667 2022_08_17
 * [REF] remove some dependence on PolygonWarningType
