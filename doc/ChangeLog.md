@@ -23,6 +23,7 @@
 * [ADD] severe dashboard - warnings are downloaded in parallel
 * [REF] WXGLRender.constructStiLines - use constructLines and not constructLinesShort (and change in NexradLayerDownload)
 * [REF] WXGLRender - changes in wind barbs layout
+* [REF] Nexrad - remove some archiveMode used at granular level
 
 ## 55667 2022_08_17
 * [REF] remove some dependence on PolygonWarningType
