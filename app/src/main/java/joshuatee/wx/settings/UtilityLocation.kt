@@ -37,7 +37,7 @@ import java.util.*
 
 object UtilityLocation {
 
-    fun latLonAsDouble(): MutableList<Double> {
+    fun latLonAsDouble(): List<Double> {
         val latLon = mutableListOf<Double>()
         (0 until joshuatee.wx.settings.Location.numLocations).forEach {
             val lat: String
