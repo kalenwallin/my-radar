@@ -61,7 +61,7 @@ internal object NexradDraw {
             toolbar: Toolbar,
             toolbarBottom: Toolbar,
             changeListener: WXGLSurfaceView.OnProgressChangeListener,
-            archiveMode: Boolean = false
+            archived: Boolean = false
     ) {
         wxglSurfaceView.setEGLContextClientVersion(2)
         wxglSurfaceView.setRenderer(wxglRender)
@@ -71,7 +71,7 @@ internal object NexradDraw {
         wxglSurfaceView.renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
         wxglSurfaceView.toolbar = toolbar
         wxglSurfaceView.toolbarBottom = toolbarBottom
-        wxglSurfaceView.archiveMode = archiveMode
+        wxglSurfaceView.archiveMode = archived
     }
 
     fun initGeom(
@@ -86,7 +86,7 @@ internal object NexradDraw {
             wxglSurfaceViews: List<WXGLSurfaceView>,
             fnGps: () -> Unit,
             fnGetLatLon: () -> LatLon,
-            archiveMode: Boolean,
+            archived: Boolean,
             forceReset: Boolean
     ) {
         wxglRender.initializeGeometry()
@@ -112,13 +112,13 @@ internal object NexradDraw {
                     wxglRender.constructWarningLines(it.type)
                 }
             }
-            if (PolygonType.MCD.pref && !archiveMode) {
+            if (PolygonType.MCD.pref && !archived) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
 
             }
-            if (PolygonType.MPD.pref && !archiveMode) {
+            if (PolygonType.MPD.pref && !archived) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
             }
             try {
@@ -132,7 +132,7 @@ internal object NexradDraw {
         }
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
-            wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archiveMode)
+            wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archived)
         } else {
             wxglRender.deconstructLocationDot()
         }
@@ -150,24 +150,24 @@ internal object NexradDraw {
         }.start()
     }
 
-    fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
+    fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archived: Boolean = false) {
         Thread {
-            if (polygonType.pref && !archiveMode) {
+            if (polygonType.pref && !archived) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[polygonType]!!)
             }
             //
             // PolygonType.WATCH and PolygonType.WATCH_TORNADO need to be handled together
             //
-            if (polygonType == PolygonType.WATCH && polygonType.pref && !archiveMode) {
+            if (polygonType == PolygonType.WATCH && polygonType.pref && !archived) {
                 wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
             }
             wxglSurfaceView.requestRender()
         }.start()
     }
 
-    fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archiveMode: Boolean = false) {
+    fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender, archived: Boolean = false) {
         Thread {
-            if (PolygonType.WPC_FRONTS.pref && !archiveMode) {
+            if (PolygonType.WPC_FRONTS.pref && !archived) {
                 try {
                     wxglRender.constructWpcFronts()
                     wxglSurfaceView.requestRender()
