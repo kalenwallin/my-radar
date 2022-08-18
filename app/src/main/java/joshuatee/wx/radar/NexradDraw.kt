@@ -180,22 +180,22 @@ internal object NexradDraw {
 
     fun plotRadar(
             wxglRender: WXGLRender,
-            urlString: String,
+            url: String,
             fnGps: () -> Unit,
             fnGetLatLon: () -> LatLon,
-            archiveMode: Boolean
+            archived: Boolean
     ) {
-        wxglRender.constructPolygons("", urlString, true)
+        wxglRender.constructPolygons("", url, true)
         // work-around for a bug in which raster doesn't show on first launch
         if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") {
-            wxglRender.constructPolygons("", urlString, true)
+            wxglRender.constructPolygons("", url, true)
         }
         if (RadarPreferences.locationDotFollowsGps) {
             fnGps()
         }
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
-            wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archiveMode)
+            wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archived)
         } else {
             wxglRender.deconstructLocationDot()
         }
