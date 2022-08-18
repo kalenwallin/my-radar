@@ -42,10 +42,7 @@ import joshuatee.wx.util.*
 
 class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
 
-    companion object {
-        const val URL = ""
-        private const val READ_REQUEST_CODE = 42
-    }
+    companion object { const val URL = "" }
 
     private lateinit var arguments: Array<String>
     private var formattedDate = ""
@@ -165,10 +162,6 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
     override fun onBackPressed() {
         UtilityFileManagement.deleteFile(this, "colormap" + type + palTitle.text.toString())
         super.onBackPressed()
-    }
-
-    private fun displaySettings(txt: String) {
-        palContent.setText(txt)
     }
 
     private fun convertPalette(txt: String): String {

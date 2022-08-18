@@ -27,6 +27,7 @@
 * [REF] WXGLRender - changes in wind barbs layout
 * [REF] Nexrad - remove some archiveMode used at granular level
 * [ADD] to meet the Oct 2022 announcement - raise minSDK to Android 6 API 23 from API 21
+* [REF] nexrad remove var touchImage: TouchImageView2
 
 ## 55667 2022_08_17
 * [REF] remove some dependence on PolygonWarningType

@@ -88,7 +88,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var archiveMode = false
     private var ridChanged = true
     private var restartedZoom = false
-    private lateinit var touchImage: TouchImageView2
+//    private lateinit var touchImage: TouchImageView2
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
@@ -133,6 +133,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val starButtonString = "Toggle favorite"
     private val resumeButtonString = "Resume animation"
     private var settingsVisited = false
+    private var nexradArguments = NexradArguments()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswxoglradar_top, menu)
@@ -152,7 +153,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         toolbarBottom.setOnMenuItemClickListener(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
+        spotterShowSelected = false
+        locXCurrent = joshuatee.wx.settings.Location.x
+        locYCurrent = joshuatee.wx.settings.Location.y
         val arguments = intent.getStringArrayExtra(RID)
+        nexradArguments.processArguments(arguments)
+        // TODO FIXME remove if below and member vars, rely on new class
         if (arguments != null) {
             if (arguments.size > 6) {
                 urlStr = arguments[4]
@@ -183,9 +189,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
             }
         }
-        spotterShowSelected = false
-        locXCurrent = joshuatee.wx.settings.Location.x
-        locYCurrent = joshuatee.wx.settings.Location.y
+//        spotterShowSelected = false
+//        locXCurrent = joshuatee.wx.settings.Location.x
+//        locYCurrent = joshuatee.wx.settings.Location.y
         paneList = (0 until numberOfPanes).toList()
         UtilityFileManagement.deleteCacheFiles(this)
         setupAlertDialogRadarLongPress()
@@ -199,10 +205,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         lonD = latLonArrD[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
-        touchImage = findViewById(R.id.iv)
-        touchImage.maxZoom = 6.0f
+//        touchImage = findViewById(R.id.iv)
+//        touchImage.maxZoom = 6.0f
         wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
-        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(touchImage, wxglSurfaceView))
+        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(wxglSurfaceView))
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         relativeLayout = findViewById(R.id.rl)
         relativeLayout.addView(wxglSurfaceView)
@@ -365,7 +371,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             )
         }, {
                 if (!oglInView) {
-                    touchImage.visibility = View.GONE
+//                    touchImage.visibility = View.GONE
                     wxglSurfaceView.visibility = View.VISIBLE
                     oglInView = true
                 }
@@ -474,7 +480,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         if (!oglInView) {
-            touchImage.visibility = View.GONE
+//            touchImage.visibility = View.GONE
             wxglSurfaceView.visibility = View.VISIBLE
             oglInView = true
         }
