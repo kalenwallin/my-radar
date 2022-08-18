@@ -266,7 +266,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     fun setupMenu() {
-        val menu = toolbarBottom.menu
+//        val menu = toolbarBottom.menu
         starButton = objectToolbarBottom.getFavIcon()
         animateButton = objectToolbarBottom.find(R.id.action_a)
         tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
