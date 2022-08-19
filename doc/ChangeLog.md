@@ -24,6 +24,7 @@
 * [ADD] additional download threads to "Severe Dashboard"
 * [ADD] nexrad multi-pane, remove single threaded getContent, use @Synchronize for spotters if needed (or other)
 * [REF] move getImageForShare in nexrad* into utilRadarUI
+* [REF] nexrad work, objectImageMap, getContent
 
 ## 55668 2022_08_18
 * [ADD] severe dashboard - warnings/watch/mcd/mpd are downloaded in parallel

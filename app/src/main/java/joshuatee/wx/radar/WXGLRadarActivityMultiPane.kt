@@ -425,12 +425,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         super.onRestart()
     }
 
-    // TODO FIXME don't pass 3 args, pass only the index, rename index
-    private fun getContent(glview: WXGLSurfaceView, oglr: WXGLRender, z: Int) {
+    private fun getContent(z: Int) {
         getContentPrep(z)
-        initGeom(glview, oglr, z)
+        initGeom(wxglSurfaceViews[z], wxglRenders[z], z)
         FutureVoid(this, {
-            NexradDraw.plotRadar(oglr, "", ::getGpsFromDouble, ::getLatLon, false)
+            NexradDraw.plotRadar(wxglRenders[z], "", ::getGpsFromDouble, ::getLatLon, false)
         }) {
             if (!oglInView) {
                 glviewShow()
@@ -443,7 +442,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 restartedZoom = false
                 ridChanged = false
             }
-            glview.requestRender()
+            wxglSurfaceViews[z].requestRender()
             setSubTitle()
             animRan = false
             UtilityRadarUI.updateLastRadarTime(this)
@@ -451,7 +450,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglSurfaceViews[z].resetView()
             }
         }
-        NexradLayerDownload.download(this, numberOfPanes, oglr, glview, wxglTextObjects, {})
+        NexradLayerDownload.download(this, numberOfPanes, wxglRenders[z], wxglSurfaceViews[z], wxglTextObjects, {})
     }
 
     private fun getContentPrep(z: Int) {
@@ -731,7 +730,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         tilt = tiltStr
         wxglRenders[curRadar].product = wxglRenders[curRadar].product.replace("N[0-3]".toRegex(), "N$tilt")
         title = wxglRenders[curRadar].product
-        getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)
+        getContent(curRadar)
     }
 
     private fun changeProd(product: String) {
@@ -968,7 +967,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglRenders[curRadar].product = "TV0"
             }
             mapSwitch(wxglRenders[curRadar].rid)
-            getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)
+            getContent(curRadar)
             dialog.dismiss()
         }
         objectDialogue.show()
@@ -976,7 +975,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     @Synchronized private fun getContentParallel() {
         panesList.forEach {
-            getContent(wxglSurfaceViews[it], wxglRenders[it], it)
+            getContent(it)
         }
     }
 
@@ -991,7 +990,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if (RadarPreferences.dualpaneshareposn) {
             getContentParallel()
         } else {
-            getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)
+            getContent(curRadar)
         }
     }
 
