@@ -146,25 +146,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradArguments.locXCurrent = joshuatee.wx.settings.Location.x
         nexradArguments.locYCurrent = joshuatee.wx.settings.Location.y
 
-        // TODO FIXME remove if below and member vars, rely on new class
-//        if (arguments != null) {
-//            if (arguments.size > 6) {
-//                urlStr = arguments[4]
-//                locXCurrent = arguments[5]
-//                locYCurrent = arguments[6]
-//                archiveMode = true
-//            } else if (arguments.size > 4) {
-//                spotterId = arguments[4]
-//                spotterShowSelected = true
-//            }
-//            if (arguments.size > 3) {
-//                fixedSite = true
-//            }
-//            if (arguments.size < 7) {
-//                archiveMode = false
-//            }
-//        }
-
         UtilityUI.immersiveMode(this)
         if (UIPreferences.radarStatusBarTransparent) {
 //            This constant was deprecated in API level 30.
@@ -178,9 +159,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
             }
         }
-//        spotterShowSelected = false
-//        locXCurrent = joshuatee.wx.settings.Location.x
-//        locYCurrent = joshuatee.wx.settings.Location.y
         UtilityFileManagement.deleteCacheFiles(this)
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
@@ -350,21 +328,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             )
         }, {
                 wxglSurfaceView.visibility = View.VISIBLE
-//                if (ridChanged && !restartedZoom) {
-//                    ridChanged = false
-//                }
-//                if (restartedZoom) {
-//                    restartedZoom = false
-////                    ridChanged = false
-//                }
                 wxglSurfaceView.requestRender()
                 UtilityRadarUI.updateLastRadarTime(this)
                 setSubTitle()
         })
         updateLegendAfterDownload()
         oldProd = wxglRender.product
-//        animRan = false
-//        firstRun = false
         NexradLayerDownload.download(
                 this,
                 numberOfPanes,
@@ -412,7 +381,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun initGeom() {
-        //if (!wxglRender.product.startsWith("2")) {
         NexradDraw.initGeom(
                 wxglSurfaceView,
                 wxglRender,
@@ -427,7 +395,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradArguments.archiveMode,
                 settingsVisited
         )
-        //}
         settingsVisited = false
     }
 
@@ -455,7 +422,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         wxglSurfaceView.visibility = View.VISIBLE
         inOglAnim = true
-//        animRan = true
         withContext(Dispatchers.IO) {
             frameCountGlobal = frameCount
             var animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, wxglRender.rid, wxglRender.product)
@@ -674,7 +640,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun mapSwitch(radarSite: String) {
         objectImageMap.hideMap()
         wxglRender.rid = radarSite
-//        mapShown = false
         wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
         wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         adjustTiltMenu()
@@ -821,7 +786,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun longPressRadarSiteSwitch(strName: String) {
         wxglRender.rid = strName.parse(UtilityRadarUI.longPressRadarSiteRegex)
-//        ridChanged = true
         stopAnimation()
         mapSwitch(wxglRender.rid)
     }
@@ -940,14 +904,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getReflectivity() {
         if (RadarPreferences.iconsLevel2 && wxglRender.product.matches("N[0-3]Q".toRegex())) {
             wxglRender.product = "L2REF"
-//            tiltOption = false
         } else {
             if (!WXGLNexrad.isRidTdwr(wxglRender.rid)) {
                 wxglRender.product = "N" + tilt + "Q"
-//                tiltOption = true
             } else {
                 wxglRender.product = "TZL"
-//                tiltOption = false
             }
         }
         getContent()
@@ -956,14 +917,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getVelocity() {
         if (RadarPreferences.iconsLevel2 && wxglRender.product.matches("N[0-3]U".toRegex())) {
             wxglRender.product = "L2VEL"
-//            tiltOption = false
         } else {
             if (!WXGLNexrad.isRidTdwr(wxglRender.rid)) {
                 wxglRender.product = "N" + tilt + "U"
-//                tiltOption = true
             } else {
                 wxglRender.product = "TV$tilt"
-//                tiltOption = true
             }
         }
         getContent()
