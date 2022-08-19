@@ -1011,11 +1011,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         val tmpArray = infoArr.map { it.split(" ") }
         if (tmpArray.all { it.size > 3}) {
             val tmpArray2 = tmpArray.map { it[3] }
-            toolbar.subtitle = tmpArray2.joinToString("/")
+            val s = tmpArray2.joinToString("/")
+            toolbar.subtitle = s
         } else {
             toolbar.subtitle = ""
         }
     }
+
+    // FIXME TODO enhance method above to take , a: String = "", b: String = ""
+    // if (a != "" && b != "") { s += "(" + a + "/" + b + ")" }
 
     // used for animations - BUG: code is not used as animations are not working across all 4 ( commented out code not working )
     private fun setSubTitle(a: String, b: String) {
