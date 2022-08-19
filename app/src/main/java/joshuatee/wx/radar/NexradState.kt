@@ -25,6 +25,8 @@ import android.app.Activity
 import android.content.Context
 import android.widget.RelativeLayout
 
+// NOT CURRENTLY USED
+
 // FIXME TODO tasks remaining:
 // add methods to restore/save prefs
 // cut-over for single pane
@@ -36,7 +38,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     val wxglRenders = mutableListOf<WXGLRender>()
     val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
     var wxglTextObjects = mutableListOf<WXGLTextObject>()
-    private val relativeLayouts = mutableListOf<RelativeLayout>()
+    val relativeLayouts = mutableListOf<RelativeLayout>()
     var oldRadarSites = Array(1) { "" }
     var tilt = "0"
     var latD = 0.0
