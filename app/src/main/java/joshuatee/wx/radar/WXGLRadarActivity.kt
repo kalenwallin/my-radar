@@ -222,11 +222,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 wxglRender.product = "N0Q"
             }
         }
-//        wxglSurfaceViews.indices.forEach {
-//            wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
-//            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
-//            wxglTextObjects[it].initializeLabels(this)
-//        }
+
         if (RadarPreferences.wxoglRememberLocation && !nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             wxglSurfaceView.scaleFactor = RadarPreferences.wxoglZoom
             if (RadarPreferences.wxoglRid != "") {
