@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -59,8 +58,8 @@ import java.io.File
 class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListener {
 
     //
-    // This activity is a general purpose viewer of nexrad and mosaic content
-    // nexrad data is downloaded from NWS FTP, decoded and drawn using OpenGL ES
+    // This activity is a general purpose viewer of nexrad
+    // nexrad data is downloaded from NWS TGFTP, decoded and drawn using OpenGL ES
     // Unlike the traditional viewer this one shows multiple nexrad radars at the same time
     // nexrad sites, products, zoom and x/y are saved on stop and restored on start
     //
@@ -123,7 +122,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private val resumeButtonString = "Resume animation"
     private var settingsVisited = false
 
-    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(RID)
         if (arguments != null && arguments.size > 3 ) {
@@ -139,6 +137,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         var widthDivider = 1
         var heightDivider = 2
         val layoutType: Int
+        //
+        // determine correct layout to use
+        //
         if (numberOfPanes == 2) {
             if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent) {
                 if (landScape) {
