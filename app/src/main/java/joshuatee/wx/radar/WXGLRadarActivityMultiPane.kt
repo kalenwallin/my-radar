@@ -425,6 +425,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         super.onRestart()
     }
 
+    // TODO FIXME don't pass 3 args, pass only the index, rename index
     private fun getContent(glview: WXGLSurfaceView, oglr: WXGLRender, z: Int) {
         getContentPrep(z)
         initGeom(glview, oglr, z)
