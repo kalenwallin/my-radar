@@ -14,7 +14,6 @@
 // [FIX] USAlerts state count is not accurate
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
-// [REF] ObjectPolygonWarning - use PolygonType instead of PolygonWarningType
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
 // [REF] move getImageForShare in nexrad* into utilRadarUI
 ```
