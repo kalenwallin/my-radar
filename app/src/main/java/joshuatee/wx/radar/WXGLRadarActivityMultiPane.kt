@@ -1036,6 +1036,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         val infoAnim = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
         if (numberOfPanes == 4) {
             val infoAnim = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+            // TODO FIXME use list and all
             val tmpArr1 = infoAnim[0].split(" ")
             val tmpArr2 = infoAnim[1].split(" ")
             val tmpArr3 = infoAnim[2].split(" ")
