@@ -1005,7 +1005,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun setSubTitle() {
         val infoArr = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
         if (numberOfPanes == 4) {
-            // FIXME TODO use list and all
+            // FIXME TODO use list and all, joinToString("/")
             val tmpArr1 = infoArr[0].split(" ")
             val tmpArr2 = infoArr[1].split(" ")
             val tmpArr3 = infoArr[2].split(" ")
@@ -1016,10 +1016,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 toolbar.subtitle = ""
             }
         } else if (numberOfPanes == 2) {
-            val tmpArr1 = infoArr[0].split(" ")
-            val tmpArr2 = infoArr[1].split(" ")
-            if (tmpArr1.size > 3 && tmpArr2.size > 3) {
-                toolbar.subtitle = tmpArr1[3] + "/" + tmpArr2[3]
+            val tmpArray = infoArr.map { it.split(" ") }
+//            val tmpArr1 = infoArr[0].split(" ")
+//            val tmpArr2 = infoArr[1].split(" ")
+            if (tmpArray.all { it.size > 3}) {
+                val tmpArray2 = tmpArray.map { it[3] }
+                toolbar.subtitle = tmpArray2.joinToString("/")
             } else {
                 toolbar.subtitle = ""
             }
