@@ -92,7 +92,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var mapShown = false
     private lateinit var pauseButton: MenuItem
     private lateinit var animateButton: MenuItem
-    // TODO remove this global var
     private var delay = 0
     private var frameCountGlobal = 0
     private var locXCurrent = ""
@@ -102,7 +101,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private var curRadar = 0
-    private val alertDialogStatusAl = mutableListOf<String>()
+    private val alertDialogStatusList = mutableListOf<String>()
     private var idxIntAl = 0
     private var prefPrefix = "WXOGL_DUALPANE"
     private var relativeLayouts = mutableListOf<RelativeLayout>()
@@ -843,7 +842,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             idxIntAl = idxInt
             if (progress != 50000) {
                 UtilityRadarUI.setupContextMenu(
-                        alertDialogStatusAl,
+                        alertDialogStatusList,
                         locXCurrent,
                         locYCurrent,
                         this@WXGLRadarActivityMultiPane,
@@ -951,13 +950,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun getLatLon() = LatLon(locXCurrent, locYCurrent)
 
     private fun setupAlertDialogRadarLongPress() {
-        dialogRadarLongPress = ObjectDialogue(this, alertDialogStatusAl)
+        dialogRadarLongPress = ObjectDialogue(this, alertDialogStatusList)
         dialogRadarLongPress!!.setNegativeButton { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
         dialogRadarLongPress!!.connect { dialog, which ->
-            val strName = alertDialogStatusAl[which]
+            val strName = alertDialogStatusList[which]
             UtilityRadarUI.doLongPressAction(
                     strName,
                     this,
