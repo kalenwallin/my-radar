@@ -474,7 +474,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         glviewShow()
         inOglAnim = true
-//        animRan = true
         withContext(Dispatchers.IO) {
             var file: File
             var timeMilli: Long
@@ -690,7 +689,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
             R.id.action_TDWR -> alertDialogTdwr()
-//            R.id.action_ridmap -> oglInView = objectImageMap.showMap(numberOfPanes, wxglTextObjects)
             R.id.action_ridmap -> objectImageMap.showMap(numberOfPanes, wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -726,7 +724,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun mapSwitch(newRadar: String) {
         objectImageMap.hideMap()
-//        mapShown = false
         UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
         if (inOglAnim) {
             inOglAnim = false
@@ -799,8 +796,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         dialogRadarLongPress!!
                 )
             } else {
-                panesList.forEach {
-                    wxglTextObjects[it].addLabels()
+                wxglTextObjects.forEach {
+                    it.addLabels()
                 }
             }
         }
@@ -922,11 +919,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             panesList.forEach {
                 wxglRenders[it].rid = newRadarSite
             }
-//            ridChanged = true
             mapSwitch(wxglRenders[curRadar].rid)
         } else {
             wxglRenders[idxIntAl].rid = newRadarSite
-//            ridChanged = true
             mapSwitch(wxglRenders[idxIntAl].rid)
         }
     }
