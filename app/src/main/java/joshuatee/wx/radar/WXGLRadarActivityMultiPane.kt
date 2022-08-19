@@ -260,6 +260,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     changeListener
             )
         }
+        //
+        // clickable map setup
+        //
         objectImageMap = ObjectImageMap(
                 this,
                 R.id.map,
@@ -269,6 +272,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         )
         objectImageMap.connect(::ridMapSwitch, UtilityImageMap::mapToRid)
         oglInView = true
+        //
+        // set radar sites
+        //
         panesList.forEach {
             var initialRadarSite = arguments[0]
             if (arguments[0] == "") {
@@ -285,6 +291,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     wxglRenders[it].rid = wxglRenders[0].rid
                 }
         }
+        //
+        // restore last product used
+        //
         val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
         panesList.forEach {
             oldRadarSites[it] = ""
@@ -298,15 +307,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             xPref = "_X"
             yPref = "_Y"
         }
+        //
+        // restore session (x, y, zoom)
+        //
         wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
         wxglRenders[0].setViewInitial(
                 Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
                 Utility.readPrefFloat(this, prefPrefix + xPref, 0.0f),
                 Utility.readPrefFloat(this, prefPrefix + yPref, 0.0f)
         )
-        //
-        // restore session (x, y, zoom)
-        //
         if (RadarPreferences.dualpaneshareposn) {
             (1 until numberOfPanes).forEach {
                 wxglSurfaceViews[it].scaleFactor = wxglSurfaceViews[0].scaleFactor
