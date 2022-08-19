@@ -246,7 +246,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 }
             }
         }
-        panesList.forEach {
+        wxglRenders.indices.forEach {
             NexradDraw.initGlView(
                     wxglSurfaceViews[it],
                     wxglSurfaceViews,
@@ -292,7 +292,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // restore last product used
         //
         val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
-        panesList.forEach {
+        wxglRenders.indices.forEach {
             oldRadarSites[it] = ""
             wxglRenders[it].product = Utility.readPref(this, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
         }
@@ -334,7 +334,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // text label object setup
         //
-        panesList.forEach {
+        wxglSurfaceViews.indices.forEach {
             wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects[it].initializeLabels(this)
@@ -403,10 +403,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         inOglAnimPaused = false
         animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
         animateButton.title = animateButtonPlayString
-        panesList.forEach {
-            if (objectImageMap.visibility == View.GONE) {
-                wxglTextObjects[it].initializeLabels(this)
-                wxglTextObjects[it].addLabels()
+        if (objectImageMap.visibility == View.GONE) {
+            wxglTextObjects.forEach {
+                it.initializeLabels(this)
+                it.addLabels()
             }
         }
 //        if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
@@ -532,8 +532,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         }
                     }
                     launch(uiDispatcher) { progressUpdate((r + 1).toString(), (animArray[0].size).toString()) }
-                    panesList.forEach {
-                        wxglSurfaceViews[it].requestRender()
+                    wxglSurfaceViews.forEach {
+                        it.requestRender()
                     }
                     timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
@@ -739,7 +739,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if (RadarPreferences.dualpaneshareposn) {
             // if one long presses change the currently active radar as well
             curRadar = idxIntAl
-            panesList.forEach {
+            wxglRenders.indices.forEach {
                 wxglRenders[it].rid = newRadar
                 wxglSurfaceViews[it].scaleFactor = RadarPreferences.wxoglSize / 10.0f
                 wxglRenders[it].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
@@ -755,7 +755,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun showRadarScanInfo() {
-        val scanInfoList = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+        val scanInfoList = wxglRenders.indices.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
         ObjectDialogue(this, scanInfoList.joinToString(GlobalVariables.newline + GlobalVariables.newline))
     }
 
@@ -832,16 +832,16 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onPause() {
         mHandler?.let { stopRepeatingTask() }
-        panesList.forEach {
-            wxglSurfaceViews[it].onPause()
+        wxglSurfaceViews.forEach {
+            it.onPause()
         }
         super.onPause()
     }
 
     override fun onResume() {
         checkForAutoRefresh()
-        panesList.forEach {
-            wxglSurfaceViews[it].onResume()
+        wxglSurfaceViews.forEach {
+            it.onResume()
         }
         super.onResume()
     }
@@ -876,7 +876,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         latD = location.latitude
         lonD = location.longitude
         getGpsFromDouble()
-        panesList.forEach {
+        wxglRenders.indices.forEach {
             wxglRenders[it].constructLocationDot(locXCurrent, locYCurrent, false)
             wxglSurfaceViews[it].requestRender()
             if (RadarPreferences.wxoglCenterOnLocation) {
@@ -916,8 +916,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun longPressRadarSiteSwitch(s: String) {
         val newRadarSite = s.parse(UtilityRadarUI.longPressRadarSiteRegex)
         if (RadarPreferences.dualpaneshareposn) {
-            panesList.forEach {
-                wxglRenders[it].rid = newRadarSite
+            wxglRenders.forEach {
+                it.rid = newRadarSite
             }
             mapSwitch(wxglRenders[curRadar].rid)
         } else {
@@ -947,13 +947,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     @Synchronized private fun getContentParallel() {
-        panesList.forEach {
+        wxglRenders.indices.forEach {
             getContent(it)
         }
     }
 
     private fun glviewShow() {
-        panesList.forEach {
+        wxglSurfaceViews.indices.forEach {
             wxglSurfaceViews[it].visibility = View.VISIBLE
             relativeLayouts[it].visibility = View.VISIBLE
         }
@@ -972,7 +972,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // make sure the list is the correct size (more then 3 elements)
         // create another list consisting of the 4th item of each list (the HH:MM:SS)
         // set the subtitle to a string which is the new list joined by "/"
-        val radarInfoList = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+        val radarInfoList = wxglRenders.indices.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
         val tmpArray = radarInfoList.map { it.split(" ") }
         if (tmpArray.all { it.size > 3}) {
             val tmpArray2 = tmpArray.map { it[3] }
