@@ -251,9 +251,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 }
             }
         }
-        // UtilityLog.d("wx", "DEBUG1: " + MyApplication.dm.heightPixels.toString())
-        // UtilityLog.d("wx", "DEBUG2: " + resources.displayMetrics.heightPixels.toString())
-        //UtilityLog.d("wx", "DEBUG2: " + this.resources.configuration.screenHeightDp)
         panesList.forEach {
             NexradDraw.initGlView(
                     wxglSurfaceViews[it],
@@ -592,7 +589,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun adjustTiltAndProductMenus() {
-        if (isTdwr(wxglRenders[curRadar].product)) {
+        if (WXGLNexrad.isTdwr(wxglRenders[curRadar].product)) {
             l3Menu.isVisible = false
             l2Menu.isVisible = false
             tdwrMenu.isVisible = true
@@ -604,8 +601,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             tiltMenu.isVisible = wxglRenders[curRadar].product.matches(Regex("[A-Z][0-3][A-Z]"))
         }
     }
-
-    private fun isTdwr(product: String) = product in WXGLNexrad.tdwrProductList
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)

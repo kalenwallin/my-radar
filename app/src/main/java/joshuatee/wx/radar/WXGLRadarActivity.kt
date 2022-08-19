@@ -288,7 +288,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun adjustTiltMenu() {
-        if (isTdwr()) {
+        if (WXGLNexrad.isTdwr(wxglRender.product )) {
             tiltMenuOption4.isVisible = false
             tiltMenu.isVisible = wxglRender.product.matches(Regex("[A-Z][A-Z][0-2]"))
         } else {
@@ -296,8 +296,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             tiltMenu.isVisible = wxglRender.product.matches(Regex("[A-Z][0-3][A-Z]"))
         }
     }
-
-    private fun isTdwr() = wxglRender.product in WXGLNexrad.tdwrProductList
 
     private fun setStarButton() {
         if (UIPreferences.ridFav.contains(":" + wxglRender.rid + ":")) {
