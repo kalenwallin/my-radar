@@ -79,25 +79,19 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private lateinit var wxglRender: WXGLRender
     private var oldProd = ""
-//    private var firstRun = true
     private var oldRadarSites = Array(1) { "" }
     private var mHandler: Handler? = null
     private var mInterval = 180000 // 180 seconds by default
     private var loopCount = 0
-//    private var animRan = false
-//    private var restartedZoom = false
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private var wxglRenders = mutableListOf<WXGLRender>()
     private var wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
-//    private var restarted = false
-//    private var tiltOption = true
     private lateinit var wxglSurfaceView: WXGLSurfaceView
     private var tilt = "0"
     private var radarSitesForFavorites = listOf<String>()
     private lateinit var objectImageMap: ObjectImageMap
-//    private var mapShown = false
     private lateinit var starButton: MenuItem
     private lateinit var animateButton: MenuItem
     private lateinit var tiltMenu: MenuItem
@@ -116,7 +110,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val dialogStatusList = mutableListOf<String>()
     private var legendShown = false
     private val numberOfPanes = 1
-    private var paneList = listOf<Int>()
     private var wxglTextObjects = mutableListOf<WXGLTextObject>()
     private var dialogRadarLongPress: ObjectDialogue? = null
     private val animateButtonPlayString = "Animate Frames"
@@ -188,7 +181,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 //        spotterShowSelected = false
 //        locXCurrent = joshuatee.wx.settings.Location.x
 //        locYCurrent = joshuatee.wx.settings.Location.y
-        paneList = (0 until numberOfPanes).toList()
         UtilityFileManagement.deleteCacheFiles(this)
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
@@ -608,27 +600,27 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_radar_site_status_l2 -> Route.webView(this, arrayOf("http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended"))
             R.id.action_n0q, R.id.action_n0q_menu  -> getReflectivity()
             R.id.action_n0u, R.id.action_n0u_menu -> getVelocity()
-            R.id.action_n0b -> changeProd("N" + tilt + "B", true)
-            R.id.action_n0g -> changeProd("N" + tilt + "G", true)
-            R.id.action_tz0 -> changeProd("TZ$tilt", true)
-            R.id.action_tv0 -> changeProd("TV$tilt", true)
-            R.id.action_tzl -> changeProd("TZL", true)
-            R.id.action_n0s -> changeProd("N" + tilt + "S", true)
-            R.id.action_net -> changeProd("EET", false)
-            R.id.action_N0X -> changeProd("N" + tilt + "X", true)
-            R.id.action_N0C -> changeProd("N" + tilt + "C", true)
-            R.id.action_N0K -> changeProd("N" + tilt + "K", true)
-            R.id.action_H0C -> changeProd("H" + tilt + "C", true)
+            R.id.action_n0b -> changeProd("N" + tilt + "B")
+            R.id.action_n0g -> changeProd("N" + tilt + "G")
+            R.id.action_tz0 -> changeProd("TZ$tilt")
+            R.id.action_tv0 -> changeProd("TV$tilt")
+            R.id.action_tzl -> changeProd("TZL")
+            R.id.action_n0s -> changeProd("N" + tilt + "S")
+            R.id.action_net -> changeProd("EET")
+            R.id.action_N0X -> changeProd("N" + tilt + "X")
+            R.id.action_N0C -> changeProd("N" + tilt + "C")
+            R.id.action_N0K -> changeProd("N" + tilt + "K")
+            R.id.action_H0C -> changeProd("H" + tilt + "C")
             R.id.action_legend -> showLegend()
             R.id.action_about -> showRadarScanInfo()
-            R.id.action_dvl -> changeProd("DVL", false)
-            R.id.action_dsp -> changeProd("DSA", false)
-            R.id.action_daa -> changeProd("DAA", false)
-            R.id.action_nsw -> changeProd("NSW", false)
-            R.id.action_ncr -> changeProd("NCR", false)
-            R.id.action_ncz -> changeProd("NCZ", false)
-            R.id.action_l2vel -> changeProd("L2VEL", false)
-            R.id.action_l2ref -> changeProd("L2REF", false)
+            R.id.action_dvl -> changeProd("DVL")
+            R.id.action_dsp -> changeProd("DSA")
+            R.id.action_daa -> changeProd("DAA")
+            R.id.action_nsw -> changeProd("NSW")
+            R.id.action_ncr -> changeProd("NCR")
+            R.id.action_ncz -> changeProd("NCZ")
+            R.id.action_l2vel -> changeProd("L2VEL")
+            R.id.action_l2ref -> changeProd("L2REF")
             R.id.action_tilt1 -> changeTilt("0")
             R.id.action_tilt2 -> changeTilt("1")
             R.id.action_tilt3 -> changeTilt("2")
@@ -658,10 +650,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getAnimate(frameCount)
     }
 
-    private fun changeProd(product: String, canTilt: Boolean) {
+    private fun changeProd(product: String) {
         wxglRender.product = product
         adjustTiltMenu()
-//        tiltOption = canTilt
         getContent()
     }
 
