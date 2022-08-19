@@ -370,8 +370,6 @@ class LocationFragment : Fragment() {
             wxglRenders[idx].product = "N0U"
         }
         NexradDraw.initGeom(
-                wxglSurfaceViews[idx],
-                wxglRenders[idx],
                 idx,
                 oldRadarSites,
                 wxglRenders,

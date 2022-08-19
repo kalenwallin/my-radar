@@ -75,8 +75,6 @@ internal object NexradDraw {
     }
 
     fun initGeom(
-            wxglSurfaceView: WXGLSurfaceView,
-            wxglRender: WXGLRender,
             index: Int,
             oldRadarSites: Array<String>,
             wxglRenders: List<WXGLRender>,
@@ -88,18 +86,18 @@ internal object NexradDraw {
             archived: Boolean,
             forceReset: Boolean
     ) {
-        wxglRender.initializeGeometry()
+        wxglRenders[index].initializeGeometry()
         if (forceReset || (oldRadarSites[index] != wxglRenders[index].rid)) {
-            wxglRender.setChunkCount(0)
-            wxglRender.setChunkCountSti(0)
-            wxglRender.setHiInit(false)
-            wxglRender.setTvsInit(false)
+            wxglRenders[index].setChunkCount(0)
+            wxglRenders[index].setChunkCountSti(0)
+            wxglRenders[index].setHiInit(false)
+            wxglRenders[index].setTvsInit(false)
             RadarGeometry.orderedTypes.forEach {
                 Thread {
                     if (RadarGeometry.dataByType[it]!!.isEnabled) {
-                        wxglRender.constructGeographic(wxglRender.geographicBuffers[it]!!, forceReset)
+                        wxglRenders[index].constructGeographic(wxglRenders[index].geographicBuffers[it]!!, forceReset)
                         try {
-                            wxglSurfaceView.requestRender()
+                            wxglSurfaceViews[index].requestRender()
                         } catch (e: Exception) {
                             UtilityLog.handleException(e)
                         }
@@ -112,20 +110,20 @@ internal object NexradDraw {
         Thread {
             ObjectPolygonWarning.polygonDataByType.values.forEach {
                 if (it.isEnabled) {
-                    wxglRender.constructWarningLines(it.type)
+                    wxglRenders[index].constructWarningLines(it.type)
                 }
             }
             if (PolygonType.MCD.pref) {
-                wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH]!!)
-                wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-                wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.MCD]!!)
+                wxglRenders[index].constructLines(wxglRenders[index].polygonBuffers[PolygonType.WATCH]!!)
+                wxglRenders[index].constructLines(wxglRenders[index].polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+                wxglRenders[index].constructLines(wxglRenders[index].polygonBuffers[PolygonType.MCD]!!)
 
             }
             if (PolygonType.MPD.pref) {
-                wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.MPD]!!)
+                wxglRenders[index].constructLines(wxglRenders[index].polygonBuffers[PolygonType.MPD]!!)
             }
             try {
-                wxglSurfaceView.requestRender()
+                wxglSurfaceViews[index].requestRender()
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
@@ -135,9 +133,9 @@ internal object NexradDraw {
         }
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
-            wxglRender.constructLocationDot(latLon.latString, latLon.lonString, archived)
+            wxglRenders[index].constructLocationDot(latLon.latString, latLon.lonString, archived)
         } else {
-            wxglRender.deconstructLocationDot()
+            wxglRenders[index].deconstructLocationDot()
         }
         if ((imageMap != null) && (imageMap.visibility != View.VISIBLE)) {
             wxglSurfaceViews.forEach {

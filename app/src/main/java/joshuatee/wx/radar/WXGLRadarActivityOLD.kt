@@ -390,8 +390,6 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
             toolbar.subtitle = ""
             if (!wxglRender.product.startsWith("2")) {
                 NexradDraw.initGeom(
-                        wxglSurfaceView,
-                        wxglRender,
                         0,
                         oldRadarSites, // was oldRidArr
                         wxglRenders,

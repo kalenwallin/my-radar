@@ -396,8 +396,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun initGeom() {
         NexradDraw.initGeom(
-                wxglSurfaceView,
-                wxglRender,
                 0,
                 oldRadarSites,
                 wxglRenders,

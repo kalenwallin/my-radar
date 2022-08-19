@@ -418,7 +418,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun getContent(z: Int) {
         getContentPrep(z)
-        initGeom(wxglSurfaceViews[z], wxglRenders[z], z)
+        initGeom(z)
         FutureVoid(this, {
             NexradDraw.plotRadar(wxglRenders[z], "", ::getGpsFromDouble, ::getLatLon, false)
         }) {
@@ -451,10 +451,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         adjustTiltAndProductMenus()
     }
 
-    private fun initGeom(glview: WXGLSurfaceView, oglr: WXGLRender, z: Int) {
+    private fun initGeom(z: Int) {
         NexradDraw.initGeom(
-                glview,
-                oglr,
                 z,
                 oldRadarSites,
                 wxglRenders,
