@@ -273,7 +273,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 toolbarBottom,
                 relativeLayouts.toList() as List<View> + wxglSurfaceViews.toList() as List<View>
         )
-        objectImageMap.connect(::ridMapSwitch, UtilityImageMap::mapToRid)
+        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         oglInView = true
         //
         // set radar sites
@@ -755,7 +755,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         adjustTiltAndProductMenus()
     }
 
-    private fun ridMapSwitch(newRadar: String) {
+    private fun mapSwitch(newRadar: String) {
         objectImageMap.hideMap()
         mapShown = false
         UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
@@ -954,11 +954,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglRenders[it].rid = newRadarSite
             }
             ridChanged = true
-            ridMapSwitch(wxglRenders[curRadar].rid)
+            mapSwitch(wxglRenders[curRadar].rid)
         } else {
             wxglRenders[idxIntAl].rid = newRadarSite
             ridChanged = true
-            ridMapSwitch(wxglRenders[idxIntAl].rid)
+            mapSwitch(wxglRenders[idxIntAl].rid)
         }
     }
 
@@ -976,7 +976,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             } else {
                 wxglRenders[curRadar].product = "TV0"
             }
-            ridMapSwitch(wxglRenders[curRadar].rid)
+            mapSwitch(wxglRenders[curRadar].rid)
             getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)
             dialog.dismiss()
         }
@@ -1023,18 +1023,18 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    private fun showMap() {
-        objectImageMap.toggleMap()
-        if (objectImageMap.visibility != View.GONE) {
-            UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
-        } else {
-            UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
-        }
-    }
+//    private fun showMap() {
+//        objectImageMap.toggleMap()
+//        if (objectImageMap.visibility != View.GONE) {
+//            UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
+//        } else {
+//            UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
+//        }
+//    }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
-            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) showMap()
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(numberOfPanes, wxglTextObjects)
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showRadarShortCuts())
             KeyEvent.KEYCODE_REFRESH -> getContentIntelligent()
