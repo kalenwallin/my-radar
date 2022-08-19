@@ -165,4 +165,17 @@ internal object UtilityRadarUI {
             Route.mcd(context, arrayOf(text, "", polygonType.toString()))
         }
     }
+
+    fun getImageForShare(activity: Activity, wxglRender: WXGLRender, indexString: String) {
+        FutureBytes2(activity, { UtilityUSImgWX.layeredImgFromFile(
+                activity,
+                wxglRender.rid,
+                wxglRender.product,
+                indexString,
+                true)
+        }) { bitmapForShare -> UtilityShare.bitmap(activity,
+                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
+                bitmapForShare
+        )}
+    }
 }

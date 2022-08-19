@@ -614,7 +614,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     showDistanceTool = "true"
                     checkOverlayPerms()
                 } else {
-                    getImageForShare()
+                    UtilityRadarUI.getImageForShare(this, wxglRender, "0")
                 }
             R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
@@ -664,34 +664,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-//    private fun getImageForShare() = GlobalScope.launch(uiDispatcher) {
-//        val bitmapForShare = withContext(Dispatchers.IO) { UtilityUSImgWX.layeredImgFromFile(
-//                this@WXGLRadarActivity,
-//                wxglRender.rid,
-//                wxglRender.product,
-//                "0",
-//                true
-//        ) }
-//        UtilityShare.bitmap(
-//                this@WXGLRadarActivity,
-//                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
-//                bitmapForShare
-//        )
-//    }
-
-    private fun getImageForShare() {
-         FutureBytes2(this, { UtilityUSImgWX.layeredImgFromFile(
-                this,
-                wxglRender.rid,
-                wxglRender.product,
-                "0",
-                true)
-         }) { bitmapForShare -> UtilityShare.bitmap(this,
-                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
-                bitmapForShare
-        )}
     }
 
     private fun animateRadar(frameCount: Int) {
