@@ -1033,12 +1033,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     // used for animations - BUG: code is not used as animations are not working across all 4 ( commented out code not working )
     private fun setSubTitle(a: String, b: String) {
-        //val infoAnim = Array(numberOfPanes) { "" }
         val infoAnim = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
         if (numberOfPanes == 4) {
-//            panesList.forEach {
-//                infoAnim[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
-//            }
             val infoAnim = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
             val tmpArr1 = infoAnim[0].split(" ")
             val tmpArr2 = infoAnim[1].split(" ")
@@ -1050,9 +1046,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 toolbar.subtitle = ""
             }
         } else if (numberOfPanes == 2) {
-//            panesList.forEach {
-//                infoAnim[it] = WXGLNexrad.getRadarInfo(this,(it + 1).toString())
-//            }
             val tmpArr1 = infoAnim[0].split(" ")
             val tmpArr2 = infoAnim[1].split(" ")
             if (tmpArr1.size > 3 && tmpArr2.size > 3) {
