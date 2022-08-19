@@ -16,15 +16,14 @@
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
 // [REF] consolidate single and multipane as much as possible
-// [FIX] nexrad - why does xvar need to be there?
-// [REF] nexrad single pane - remove use of wxglrenders and rely on single element list to mimic multipane
-// [REF] nexrad migrate away from paneList
-// [REF] class to bundle wxglrender, surfaceview and textobject?
+// [REF] nexrad single pane - remove use of wxglRender, wxglSurfaceView and rely on single element list to mimic multipane
+// [REF] NexradState class to bundle wxglrender, surfaceview, textobject, radarSite, prod, old* and methods to restore/save prefs
 ```
 [[_TOC_]]
 
 ## 55671 2022_08_19
-* [REF] nexrad
+* [REF] nexrad - migrate away from paneList
+* [ADD] NexradState and starting migrating to it
 
 ## 55670 2022_08_19
 * [REF] nexrad work, objectImageMap, getContent, remove: restartedZoom, oglInView, firstRun, mapShown, restarted, tiltOption, animRan

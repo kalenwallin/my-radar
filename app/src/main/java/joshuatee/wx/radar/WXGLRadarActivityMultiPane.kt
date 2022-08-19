@@ -74,7 +74,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private var numberOfPanes = 4
-    private var panesList = listOf<Int>()
     private var mHandler: Handler? = null
     private var mInterval = 180000
     private var loopCount = 0
@@ -126,7 +125,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
         landScape = UtilityUI.isLandScape(this)
         numberOfPanes = arguments!![2].toIntOrNull() ?: 0
-        panesList = (0 until numberOfPanes).toList()
         UtilityFileManagement.deleteCacheFiles(this)
         var widthDivider = 1
         var heightDivider = 2
@@ -200,9 +198,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         setupMenu()
         delay = UtilityImg.animInterval(this)
         //
-        // setup WXGLSurfaceViews
+        // setup WXGLSurfaceViews, WXGLRenders
         //
-        panesList.forEach {
+        repeat(numberOfPanes) {
             wxglSurfaceViews.add(WXGLSurfaceView(this, widthDivider, numberOfPanes, heightDivider))
             wxglSurfaceViews[it].idxInt = it
             wxglRenders.add(WXGLRender(this, it))
@@ -214,7 +212,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         val elementIds = listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4)
         if (numberOfPanes == 4) {
-            panesList.forEach {
+            wxglRenders.indices.forEach {
                 relativeLayouts.add(findViewById(elementIds[it]))
                 relativeLayouts[it].addView(wxglSurfaceViews[it])
                 val params = relativeLayouts[it].layoutParams
@@ -231,7 +229,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 params.width = MyApplication.dm.widthPixels / 2
             }
         } else if (numberOfPanes == 2) {
-            panesList.forEach {
+            wxglRenders.indices.forEach {
                 relativeLayouts.add(findViewById(elementIds[it]))
                 relativeLayouts[it].addView(wxglSurfaceViews[it])
                 val params = relativeLayouts[it].layoutParams
@@ -272,15 +270,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // set radar sites
         //
-        panesList.forEach {
+        wxglRenders.forEachIndexed { index, wxglRender ->
             var initialRadarSite = arguments[0]
             if (arguments[0] == "") {
                 initialRadarSite = joshuatee.wx.settings.Location.rid
             }
             if (!useSinglePanePref) {
-                wxglRenders[it].rid = Utility.readPref(this, prefPrefix + "_RID" + (it + 1).toString(), initialRadarSite)
+                wxglRender.rid = Utility.readPref(this, prefPrefix + "_RID" + (index + 1).toString(), initialRadarSite)
             } else {
-                wxglRenders[it].rid = Utility.readPref(this, prefPrefix + "_RID", initialRadarSite)
+                wxglRender.rid = Utility.readPref(this, prefPrefix + "_RID", initialRadarSite)
             }
         }
         if (RadarPreferences.dualpaneshareposn) {
@@ -480,14 +478,14 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             var priorTime: Long
             frameCountGlobal = frameCount
             val animArray = Array(numberOfPanes) { Array(frameCount) { "" } }
-            panesList.forEach { z ->
-                animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRenders[z].rid, wxglRenders[z].product).toTypedArray()
+            wxglRenders.forEachIndexed { z, wxglRender ->
+                animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
                 try {
-                    (animArray[z].indices).forEach { r ->
+                    animArray[z].indices.forEach { r ->
                         file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
-                        this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRenders[z].product + "nexrad_anim" + r.toString())
-                        if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRenders[z].product + "nexrad_anim" + r.toString())))
-                            UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRenders[z].product + "nexrad_anim" + r.toString())
+                        this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                        if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
+                            UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
                     }
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
@@ -496,14 +494,14 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
-                    panesList.forEach { z ->
-                        animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRenders[z].rid, wxglRenders[z].product).toTypedArray()
+                    wxglRenders.forEachIndexed { z, wxglRender ->
+                        animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
                         try {
-                            (animArray[z].indices).forEach { r ->
+                            animArray[z].indices.forEach { r ->
                                 file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
-                                this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRenders[z].product + "nexrad_anim" + r.toString())
-                                if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRenders[z].product + "nexrad_anim" + r.toString())))
-                                    UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRenders[z].product + "nexrad_anim" + r.toString())
+                                this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                                if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
+                                    UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
                             }
                         } catch (e: Exception) {
                             UtilityLog.handleException(e)
@@ -523,12 +521,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         break
                     }
                     if (loopCnt > 0) {
-                        panesList.forEach { z ->
-                            wxglRenders[z].constructPolygons((z + 1).toString() + wxglRenders[z].product + "nexrad_anim" + r.toString(), "", false)
+                        wxglRenders.forEachIndexed { z, wxglRender ->
+                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", false)
                         }
                     } else {
-                        panesList.forEach { z ->
-                            wxglRenders[z].constructPolygons((z + 1).toString() + wxglRenders[z].product + "nexrad_anim" + r.toString(), "", true)
+                        wxglRenders.forEachIndexed { z, wxglRender ->
+                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", true)
                         }
                     }
                     launch(uiDispatcher) { progressUpdate((r + 1).toString(), (animArray[0].size).toString()) }
@@ -678,12 +676,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
             R.id.action_radar_4 -> {
                 if (!doNotSavePref) {
-                    panesList.forEach {
-                        WXGLNexrad.savePrefs(this, prefPrefix, it + 1, wxglRenders[it])
+                    wxglRenders.forEachIndexed { index, wxglRender ->
+                        WXGLNexrad.savePrefs(this, prefPrefix, index + 1, wxglRender)
                     }
                 } else {
-                    panesList.forEach {
-                        WXGLNexrad.saveProductPrefs(this, prefPrefix, it + 1, wxglRenders[it])
+                    wxglRenders.forEachIndexed { index, wxglRender ->
+                        WXGLNexrad.saveProductPrefs(this, prefPrefix, index + 1, wxglRender)
                     }
                 }
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
@@ -762,13 +760,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     override fun onStop() {
         super.onStop()
         if (!doNotSavePref) {
-            panesList.forEach {
-                WXGLNexrad.savePrefs(this, prefPrefix, it + 1, wxglRenders[it])
+            wxglRenders.forEachIndexed { index, wxglRender ->
+                WXGLNexrad.savePrefs(this, prefPrefix, index + 1, wxglRender)
             }
         } else {
             // TODO FIXME why is this here?
-            panesList.forEach {
-                WXGLNexrad.saveProductPrefs(this, prefPrefix, it + 1, wxglRenders[it])
+            wxglRenders.forEachIndexed { index, wxglRender ->
+                WXGLNexrad.saveProductPrefs(this, prefPrefix, index + 1, wxglRender)
             }
         }
         // otherwise cpu will spin with no fix but to kill app

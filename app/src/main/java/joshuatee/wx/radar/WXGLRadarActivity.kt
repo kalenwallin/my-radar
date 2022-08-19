@@ -86,8 +86,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
-    private var wxglRenders = mutableListOf<WXGLRender>()
-    private var wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
+    private val wxglRenders = mutableListOf<WXGLRender>()
+    private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
     private lateinit var wxglSurfaceView: WXGLSurfaceView
     private var tilt = "0"
     private var radarSitesForFavorites = listOf<String>()
@@ -119,6 +119,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val resumeButtonString = "Resume animation"
     private var settingsVisited = false
     private var nexradArguments = NexradArguments()
+    private var nexradState: NexradState? = null
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswxoglradar_top, menu)
@@ -171,15 +172,28 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         lonD = latLonArrD[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
+
+//        nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
+
         wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
-        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(wxglSurfaceView))
-        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
+        wxglSurfaceViews.add(wxglSurfaceView)
+
+        wxglRender = WXGLRender(this, 0)
+        wxglRenders.add(wxglRender)
+
         relativeLayout = findViewById(R.id.rl)
         relativeLayout.addView(wxglSurfaceView)
         val relativeLayouts = arrayOf(relativeLayout)
-        wxglRender = WXGLRender(this, 0)
-        wxglRenders.add(wxglRender)
-        wxglSurfaceViews.add(wxglSurfaceView)
+
+        wxglSurfaceViews.indices.forEach {
+            wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
+            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
+            wxglTextObjects[it].initializeLabels(this)
+        }
+
+        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf(wxglSurfaceView))
+        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
+
         NexradDraw.initGlView(
                 wxglSurfaceView,
                 wxglSurfaceViews,
@@ -208,11 +222,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 wxglRender.product = "N0Q"
             }
         }
-        wxglSurfaceViews.indices.forEach {
-            wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
-            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
-            wxglTextObjects[it].initializeLabels(this)
-        }
+//        wxglSurfaceViews.indices.forEach {
+//            wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
+//            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
+//            wxglTextObjects[it].initializeLabels(this)
+//        }
         if (RadarPreferences.wxoglRememberLocation && !nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             wxglSurfaceView.scaleFactor = RadarPreferences.wxoglZoom
             if (RadarPreferences.wxoglRid != "") {
