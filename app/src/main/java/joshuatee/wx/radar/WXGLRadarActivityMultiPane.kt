@@ -1002,7 +1002,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    private fun setSubTitle() {
+    private fun setSubTitle(a: String = "", b: String = "") {
         // take each radar timestamp and split into a list
         // make sure the list is the correct size (more then 3 elements)
         // create another list consisting of the 4th item of each list (the HH:MM:SS)
@@ -1011,7 +1011,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         val tmpArray = infoArr.map { it.split(" ") }
         if (tmpArray.all { it.size > 3}) {
             val tmpArray2 = tmpArray.map { it[3] }
-            val s = tmpArray2.joinToString("/")
+            var s = tmpArray2.joinToString("/")
+            if (a != "" && b != "") {
+                s += "($a/$b)"
+            }
             toolbar.subtitle = s
         } else {
             toolbar.subtitle = ""
@@ -1022,7 +1025,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     // if (a != "" && b != "") { s += "(" + a + "/" + b + ")" }
 
     // used for animations - BUG: code is not used as animations are not working across all 4 ( commented out code not working )
-    private fun setSubTitle(a: String, b: String) {
+    private fun setSubTitleOld(a: String, b: String) {
         val infoAnim = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
         if (numberOfPanes == 4) {
             val infoAnim = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
