@@ -304,6 +304,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 Utility.readPrefFloat(this, prefPrefix + xPref, 0.0f),
                 Utility.readPrefFloat(this, prefPrefix + yPref, 0.0f)
         )
+        //
+        // restore session (x, y, zoom)
+        //
         if (RadarPreferences.dualpaneshareposn) {
             (1 until numberOfPanes).forEach {
                 wxglSurfaceViews[it].scaleFactor = wxglSurfaceViews[0].scaleFactor
@@ -322,6 +325,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 )
             }
         }
+        //
+        // text label object setup
+        //
         panesList.forEach {
             wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
