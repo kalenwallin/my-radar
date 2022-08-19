@@ -999,8 +999,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // make sure the list is the correct size (more then 3 elements)
         // create another list consisting of the 4th item of each list (the HH:MM:SS)
         // set the subtitle to a string which is the new list joined by "/"
-        val infoArr = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
-        val tmpArray = infoArr.map { it.split(" ") }
+        val radarInfoList = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+        val tmpArray = radarInfoList.map { it.split(" ") }
         if (tmpArray.all { it.size > 3}) {
             val tmpArray2 = tmpArray.map { it[3] }
             var s = tmpArray2.joinToString("/")
@@ -1012,6 +1012,22 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             toolbar.subtitle = ""
         }
     }
+    // infoArr will look like the following for 2 panes
+    /*
+    [Fri Aug 19 07:22:51 EDT 2022
+    Radar Mode: 2
+    VCP: 12
+    Product Code: 94
+    Radar height: 776
+    Radar Lat: 32.573
+    Radar Lon: -97.303, Fri Aug 19 07:22:51 EDT 2022
+    Radar Mode: 2
+    VCP: 12
+    Product Code: 99
+    Radar height: 776
+    Radar Lat: 32.573
+    Radar Lon: -97.303]
+     */
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
