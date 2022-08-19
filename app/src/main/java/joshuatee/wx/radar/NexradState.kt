@@ -46,6 +46,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     // single pane only
     var radarSitesForFavorites = listOf<String>()
     var oldProd = ""
+    var curRadar = 0
 
     init {
         repeat(numberOfPanes) {
@@ -62,4 +63,16 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
             wxglTextObjects.last().initializeLabels(activity)
         }
     }
+
+    var product: String
+        get() = wxglRenders[curRadar].product
+        set(prod) {
+            wxglRenders[curRadar].product = prod
+        }
+
+    var radarSite: String
+        get() = wxglRenders[curRadar].rid
+        set(rid) {
+            wxglRenders[curRadar].rid = rid
+        }
 }
