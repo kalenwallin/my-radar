@@ -79,27 +79,25 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private lateinit var wxglRender: WXGLRender
     private var oldProd = ""
-    private var firstRun = true
+//    private var firstRun = true
     private var oldRadarSites = Array(1) { "" }
     private var mHandler: Handler? = null
     private var mInterval = 180000 // 180 seconds by default
     private var loopCount = 0
-    private var animRan = false
-    private var ridChanged = true
-    private var restartedZoom = false
+//    private var animRan = false
+//    private var restartedZoom = false
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
-    private var oglInView = true
     private var wxglRenders = mutableListOf<WXGLRender>()
     private var wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
-    private var restarted = false
-    private var tiltOption = true
+//    private var restarted = false
+//    private var tiltOption = true
     private lateinit var wxglSurfaceView: WXGLSurfaceView
     private var tilt = "0"
     private var radarSitesForFavorites = listOf<String>()
     private lateinit var objectImageMap: ObjectImageMap
-    private var mapShown = false
+//    private var mapShown = false
     private lateinit var starButton: MenuItem
     private lateinit var animateButton: MenuItem
     private lateinit var tiltMenu: MenuItem
@@ -224,7 +222,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradArguments.archiveMode
         )
         wxglRender.product = "N0Q"
-        oglInView = true
 //        wxglRender.rid = arguments[0]
         if (arguments == null) {
             wxglRender.rid = joshuatee.wx.settings.Location.rid
@@ -241,7 +238,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 wxglRender.product = "N0Q"
             }
         }
-        paneList.forEach {
+        wxglSurfaceViews.indices.forEach {
             wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects[it].initializeLabels(this)
@@ -313,12 +310,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setStarButton()
         animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
         animateButton.title = animateButtonPlayString
-        restarted = true
-        restartedZoom = true
-        paneList.forEach {
-            if (objectImageMap.visibility == View.GONE) {
-                wxglTextObjects[it].initializeLabels(this)
-                wxglTextObjects[it].addLabels()
+        if (objectImageMap.visibility == View.GONE) {
+            wxglTextObjects.forEach {
+                it.initializeLabels(this)
+                it.addLabels()
             }
         }
         getContent()
@@ -362,26 +357,22 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     nexradArguments.archiveMode
             )
         }, {
-                if (!oglInView) {
-//                    touchImage.visibility = View.GONE
-                    wxglSurfaceView.visibility = View.VISIBLE
-                    oglInView = true
-                }
-                if (ridChanged && !restartedZoom) {
-                    ridChanged = false
-                }
-                if (restartedZoom) {
-                    restartedZoom = false
-                    ridChanged = false
-                }
+                wxglSurfaceView.visibility = View.VISIBLE
+//                if (ridChanged && !restartedZoom) {
+//                    ridChanged = false
+//                }
+//                if (restartedZoom) {
+//                    restartedZoom = false
+////                    ridChanged = false
+//                }
                 wxglSurfaceView.requestRender()
                 UtilityRadarUI.updateLastRadarTime(this)
                 setSubTitle()
         })
         updateLegendAfterDownload()
         oldProd = wxglRender.product
-        animRan = false
-        firstRun = false
+//        animRan = false
+//        firstRun = false
         NexradLayerDownload.download(
                 this,
                 numberOfPanes,
@@ -437,7 +428,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 oldRadarSites,
                 wxglRenders,
                 wxglTextObjects,
-                paneList,
                 objectImageMap,
                 wxglSurfaceViews,
                 ::getGPSFromDouble,
@@ -471,13 +461,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
-        if (!oglInView) {
-//            touchImage.visibility = View.GONE
-            wxglSurfaceView.visibility = View.VISIBLE
-            oglInView = true
-        }
+        wxglSurfaceView.visibility = View.VISIBLE
         inOglAnim = true
-        animRan = true
+//        animRan = true
         withContext(Dispatchers.IO) {
             frameCountGlobal = frameCount
             var animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, wxglRender.rid, wxglRender.product)
@@ -675,7 +661,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun changeProd(product: String, canTilt: Boolean) {
         wxglRender.product = product
         adjustTiltMenu()
-        tiltOption = canTilt
+//        tiltOption = canTilt
         getContent()
     }
 
@@ -697,7 +683,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun mapSwitch(radarSite: String) {
         objectImageMap.hideMap()
         wxglRender.rid = radarSite
-        mapShown = false
+//        mapShown = false
         wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
         wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         adjustTiltMenu()
@@ -741,8 +727,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         dialogRadarLongPress!!
                 )
             } else {
-                paneList.forEach {
-                    wxglTextObjects[it].addLabels()
+                wxglTextObjects.forEach {
+                    it.addLabels()
                 }
             }
         }
@@ -844,7 +830,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun longPressRadarSiteSwitch(strName: String) {
         wxglRender.rid = strName.parse(UtilityRadarUI.longPressRadarSiteRegex)
-        ridChanged = true
+//        ridChanged = true
         stopAnimation()
         mapSwitch(wxglRender.rid)
     }
@@ -963,14 +949,14 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getReflectivity() {
         if (RadarPreferences.iconsLevel2 && wxglRender.product.matches("N[0-3]Q".toRegex())) {
             wxglRender.product = "L2REF"
-            tiltOption = false
+//            tiltOption = false
         } else {
             if (!WXGLNexrad.isRidTdwr(wxglRender.rid)) {
                 wxglRender.product = "N" + tilt + "Q"
-                tiltOption = true
+//                tiltOption = true
             } else {
                 wxglRender.product = "TZL"
-                tiltOption = false
+//                tiltOption = false
             }
         }
         getContent()
@@ -979,14 +965,14 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getVelocity() {
         if (RadarPreferences.iconsLevel2 && wxglRender.product.matches("N[0-3]U".toRegex())) {
             wxglRender.product = "L2VEL"
-            tiltOption = false
+//            tiltOption = false
         } else {
             if (!WXGLNexrad.isRidTdwr(wxglRender.rid)) {
                 wxglRender.product = "N" + tilt + "U"
-                tiltOption = true
+//                tiltOption = true
             } else {
                 wxglRender.product = "TV$tilt"
-                tiltOption = true
+//                tiltOption = true
             }
         }
         getContent()

@@ -396,7 +396,6 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
                         oldRadarSites, // was oldRidArr
                         wxglRenders,
                         wxglTextObjects,
-                        paneList,
                         objectImageMap,
                         wxglSurfaceViews,
                         ::getGPSFromDouble,

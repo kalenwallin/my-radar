@@ -21,7 +21,7 @@
 
 package joshuatee.wx.radar
 
-class NexradArguments() {
+class NexradArguments {
 
     var urlStr = ""
     var fixedSite = false

@@ -84,16 +84,13 @@ class ObjectImageMap(
         }
     }
 
-    fun showMap(numberOfPanes: Int, wxglTextObjects: List<WXGLTextObject>): Boolean {
+    fun showMap(numberOfPanes: Int, wxglTextObjects: List<WXGLTextObject>) {
         toggleMap()
-        val oglInView = if (visibility != View.GONE) {
+        if (visibility != View.GONE) {
             UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
-            false
         } else {
             UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
-            true
         }
-        return oglInView
     }
 
     private fun setupMap() {

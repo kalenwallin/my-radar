@@ -78,18 +78,17 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var mHandler: Handler? = null
     private var mInterval = 180000
     private var loopCount = 0
-    private var animRan = false
-    private var ridChanged = true
-    private var restartedZoom = false
+//    private var animRan = false
+//    private var ridChanged = true
+//    private var restartedZoom = false
     private var inOglAnim = false
     private var inOglAnimPaused = false
-    private var oglInView = true
     private var wxglRenders = mutableListOf<WXGLRender>()
     private var wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
     private var tilt = "0"
     private var oldRadarSites = Array(2) { "" }
     private lateinit var objectImageMap: ObjectImageMap
-    private var mapShown = false
+//    private var mapShown = false
     private lateinit var pauseButton: MenuItem
     private lateinit var animateButton: MenuItem
     private var delay = 0
@@ -274,7 +273,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 relativeLayouts.toList() as List<View> + wxglSurfaceViews.toList() as List<View>
         )
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
-        oglInView = true
         //
         // set radar sites
         //
@@ -409,7 +407,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         inOglAnimPaused = false
         animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
         animateButton.title = animateButtonPlayString
-        restartedZoom = true
+//        restartedZoom = true
         panesList.forEach {
             if (objectImageMap.visibility == View.GONE) {
                 wxglTextObjects[it].initializeLabels(this)
@@ -431,20 +429,21 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         FutureVoid(this, {
             NexradDraw.plotRadar(wxglRenders[z], "", ::getGpsFromDouble, ::getLatLon, false)
         }) {
-            if (!oglInView) {
-                glviewShow()
-                oglInView = true
-            }
-            if (ridChanged && !restartedZoom) {
-                ridChanged = false
-            }
-            if (restartedZoom) {
-                restartedZoom = false
-                ridChanged = false
-            }
+//            if (!oglInView) {
+//                glviewShow()
+//                oglInView = true
+//            }
+            glviewShow()
+//            if (ridChanged && !restartedZoom) {
+//                ridChanged = false
+//            }
+//            if (restartedZoom) {
+//                restartedZoom = false
+////                ridChanged = false
+//            }
             wxglSurfaceViews[z].requestRender()
             setSubTitle()
-            animRan = false
+//            animRan = false
             UtilityRadarUI.updateLastRadarTime(this)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 wxglSurfaceViews[z].resetView()
@@ -479,7 +478,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 oldRadarSites,
                 wxglRenders,
                 wxglTextObjects,
-                panesList,
                 objectImageMap,
                 wxglSurfaceViews,
                 ::getGpsFromDouble,
@@ -491,12 +489,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
-        if (!oglInView) {
-            glviewShow()
-            oglInView = true
-        }
+        glviewShow()
         inOglAnim = true
-        animRan = true
+//        animRan = true
         withContext(Dispatchers.IO) {
             var file: File
             var timeMilli: Long
@@ -712,7 +707,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
             R.id.action_TDWR -> alertDialogTdwr()
-            R.id.action_ridmap -> oglInView = objectImageMap.showMap(numberOfPanes, wxglTextObjects)
+//            R.id.action_ridmap -> oglInView = objectImageMap.showMap(numberOfPanes, wxglTextObjects)
+            R.id.action_ridmap -> objectImageMap.showMap(numberOfPanes, wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -747,7 +743,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun mapSwitch(newRadar: String) {
         objectImageMap.hideMap()
-        mapShown = false
+//        mapShown = false
         UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
         if (inOglAnim) {
             inOglAnim = false
@@ -943,11 +939,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             panesList.forEach {
                 wxglRenders[it].rid = newRadarSite
             }
-            ridChanged = true
+//            ridChanged = true
             mapSwitch(wxglRenders[curRadar].rid)
         } else {
             wxglRenders[idxIntAl].rid = newRadarSite
-            ridChanged = true
+//            ridChanged = true
             mapSwitch(wxglRenders[idxIntAl].rid)
         }
     }
@@ -967,7 +963,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 wxglRenders[curRadar].product = "TV0"
             }
             mapSwitch(wxglRenders[curRadar].rid)
-            getContent(curRadar)
             dialog.dismiss()
         }
         objectDialogue.show()

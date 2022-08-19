@@ -376,7 +376,6 @@ class LocationFragment : Fragment() {
                 oldRadarSites,
                 wxglRenders,
                 wxglTextObjects,
-                paneList,
                 null,
                 wxglSurfaceViews,
                 ::getGPSFromDouble,

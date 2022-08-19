@@ -81,7 +81,6 @@ internal object NexradDraw {
             oldRadarSites: Array<String>,
             wxglRenders: List<WXGLRender>,
             wxglTextObjects: List<WXGLTextObject>,
-            paneList: List<Int>,
             imageMap: ObjectImageMap?,
             wxglSurfaceViews: List<WXGLSurfaceView>,
             fnGps: () -> Unit,
@@ -137,8 +136,8 @@ internal object NexradDraw {
             wxglRender.deconstructLocationDot()
         }
         if ((imageMap != null) && (imageMap.visibility != View.VISIBLE)) {
-            paneList.forEach {
-                wxglSurfaceViews[it].visibility = View.VISIBLE
+            wxglSurfaceViews.forEach {
+                it.visibility = View.VISIBLE
             }
         }
     }

@@ -16,7 +16,9 @@
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
 // [REF] consolidate single and multipane as much as possible
-// [FIX] nexrad multipane - why does oglInView need to change related to ImageMap tap
+// [FIX] nexrad - why does xvar need to be there?
+// [REF] nexrad single pane - remove use of wxglrenders and rely on single element list to mimic multipane
+// [REF] nexrad migrate away from paneList
 ```
 [[_TOC_]]
 
@@ -26,7 +28,7 @@
 * [ADD] additional download threads to "Severe Dashboard"
 * [ADD] nexrad multi-pane, remove single threaded getContent, use @Synchronize for spotters if needed (or other)
 * [REF] move getImageForShare in nexrad* into utilRadarUI
-* [REF] nexrad work, objectImageMap, getContent
+* [REF] nexrad work, objectImageMap, getContent, remove: restartedZoom, oglInView, firstRun, mapShown, restarted, tiltOption, animRan
 
 ## 55668 2022_08_18
 * [ADD] severe dashboard - warnings/watch/mcd/mpd are downloaded in parallel
