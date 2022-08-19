@@ -1,0 +1,63 @@
+/*
+
+    Copyright 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022  joshua.tee@gmail.com
+
+    This file is part of wX.
+
+    wX is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    wX is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with wX.  If not, see <http://www.gnu.org/licenses/>.
+
+*/
+
+package joshuatee.wx.radar
+
+import android.app.Activity
+import android.content.Context
+import android.widget.RelativeLayout
+
+// FIXME TODO tasks remaining:
+// add methods to restore/save prefs
+// cut-over for single pane
+// cut-over for multi-pane
+// cut-over for location fragment
+
+class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResIdList: List<Int>, widthDivider: Int, heightDivider: Int) {
+
+    val wxglRenders = mutableListOf<WXGLRender>()
+    val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
+    var wxglTextObjects = mutableListOf<WXGLTextObject>()
+    private val relativeLayouts = mutableListOf<RelativeLayout>()
+    var oldRadarSites = Array(1) { "" }
+    var tilt = "0"
+    var latD = 0.0
+    var lonD = 0.0
+    // single pane only
+    var radarSitesForFavorites = listOf<String>()
+    var oldProd = ""
+
+    init {
+        repeat(numberOfPanes) {
+            wxglSurfaceViews.add(WXGLSurfaceView(activity, widthDivider, numberOfPanes, heightDivider))
+            wxglRenders.add(WXGLRender(activity, it))
+        }
+        wxglRenders.indices.forEach {
+            relativeLayouts.add(activity.findViewById(relativeLayoutResIdList[it]))
+            relativeLayouts.last().addView(wxglSurfaceViews[it])
+        }
+        wxglSurfaceViews.indices.forEach {
+            wxglTextObjects.add(WXGLTextObject(activity, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
+            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
+            wxglTextObjects.last().initializeLabels(activity)
+        }
+    }
+}
