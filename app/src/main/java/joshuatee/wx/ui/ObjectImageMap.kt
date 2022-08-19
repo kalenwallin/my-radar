@@ -27,6 +27,8 @@ import android.view.View
 import joshuatee.wx.util.ImageMap
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.MyApplication
+import joshuatee.wx.radar.UtilityWXGLTextObject
+import joshuatee.wx.radar.WXGLTextObject
 import joshuatee.wx.util.Utility
 
 class ObjectImageMap(
@@ -80,6 +82,18 @@ class ObjectImageMap(
                 UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
             }
         }
+    }
+
+    fun showMap(numberOfPanes: Int, wxglTextObjects: List<WXGLTextObject>): Boolean {
+        toggleMap()
+        val oglInView = if (visibility != View.GONE) {
+            UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
+            false
+        } else {
+            UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
+            true
+        }
+        return oglInView
     }
 
     private fun setupMap() {

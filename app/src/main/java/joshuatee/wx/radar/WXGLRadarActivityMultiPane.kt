@@ -712,16 +712,17 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
             R.id.action_TDWR -> alertDialogTdwr()
-            R.id.action_ridmap -> {
-                objectImageMap.toggleMap()
-                oglInView = if (objectImageMap.visibility != View.GONE) {
-                    UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
-                    false
-                } else {
-                    UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
-                    true
-                }
-            }
+            R.id.action_ridmap -> oglInView = objectImageMap.showMap(numberOfPanes, wxglTextObjects)
+//            {
+//                objectImageMap.toggleMap()
+//                oglInView = if (objectImageMap.visibility != View.GONE) {
+//                    UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
+//                    false
+//                } else {
+//                    UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
+//                    true
+//                }
+//            }
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -755,6 +756,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun ridMapSwitch(newRadar: String) {
+        objectImageMap.hideMap()
         mapShown = false
         UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
         if (inOglAnim) {
