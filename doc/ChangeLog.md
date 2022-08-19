@@ -15,6 +15,7 @@
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
+// [REF] ObjectNhc (activity) and UtilityNhc (notification) should share code
 // [REF] consolidate single and multipane as much as possible
 // [REF] nexrad single pane - remove use of wxglRender, wxglSurfaceView and rely on single element list to mimic multipane
 // [REF] NexradState class to bundle wxglrender, surfaceview, textobject, radarSite, prod, old* and methods to restore/save prefs
@@ -24,6 +25,7 @@
 ## 55671 2022_08_19
 * [REF] nexrad - migrate away from paneList
 * [ADD] NexradState and starting migrating to it
+* [FIX] tap on any NHC notification would cause a crash
 
 ## 55670 2022_08_19
 * [REF] nexrad work, objectImageMap, getContent, remove: restartedZoom, oglInView, firstRun, mapShown, restarted, tiltOption, animRan
