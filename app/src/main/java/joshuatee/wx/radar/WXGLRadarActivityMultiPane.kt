@@ -798,6 +798,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 WXGLNexrad.savePrefs(this, prefPrefix, it + 1, wxglRenders[it])
             }
         } else {
+            // TODO FIXME why is this here?
             panesList.forEach {
                 WXGLNexrad.saveProductPrefs(this, prefPrefix, it + 1, wxglRenders[it])
             }
@@ -995,11 +996,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun getContentIntelligent() {
         if (RadarPreferences.dualpaneshareposn) {
-//            if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
-//                getContentSerial()
-//            } else {
             getContentParallel()
-//            }
         } else {
             getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)
         }
