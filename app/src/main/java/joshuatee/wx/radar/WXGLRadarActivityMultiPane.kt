@@ -761,8 +761,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         getContent(wxglSurfaceViews[curRadar], wxglRenders[curRadar], curRadar)
     }
 
-    private fun changeProd(prodF: String) {
-        wxglRenders[curRadar].product = prodF
+    private fun changeProd(product: String) {
+        wxglRenders[curRadar].product = product
         getContentIntelligent()
     }
 
@@ -966,8 +966,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    private fun longPressRadarSiteSwitch(string: String) {
-        val newRadarSite = string.parse(UtilityRadarUI.longPressRadarSiteRegex)
+    private fun longPressRadarSiteSwitch(s: String) {
+        val newRadarSite = s.parse(UtilityRadarUI.longPressRadarSiteRegex)
         if (RadarPreferences.dualpaneshareposn) {
             panesList.forEach {
                 wxglRenders[it].rid = newRadarSite
@@ -1001,16 +1001,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
         objectDialogue.show()
     }
-
-//    private fun getContentSerial() {
-//        if (!isGetContentInProgress) {
-//            isGetContentInProgress = true
-//            panesList.forEach {
-//                getContentSingleThreaded(wxglSurfaceViews[it], wxglRenders[it], it)
-//            }
-//            isGetContentInProgress = false
-//        }
-//    }
 
     @Synchronized private fun getContentParallel() {
         panesList.forEach {
