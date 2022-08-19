@@ -609,7 +609,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             inOglAnimPaused = false
             // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
             // otherwise the new selection might overwrite in the OGLR object - hack
-            // (revert) 2016_08 have this apply to Level 3 in addition to Level 2
             if (wxglRenders[0].product.contains("L2") || wxglRenders[1].product.contains("L2")) {
                 SystemClock.sleep(2000)
             }
@@ -761,7 +760,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if (inOglAnim) {
             inOglAnim = false
             inOglAnimPaused = false
-            // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
+            // if an L2 anim is in process sleep for a bit to let the current decode/render finish
             // otherwise the new selection might overwrite in the OGLR object - hack
             if (wxglRenders[0].product.contains("L2") || wxglRenders[1].product.contains("L2")) {
                 SystemClock.sleep(2000)
@@ -788,11 +787,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun showRadarScanInfo() {
-        var scanInfo = ""
-        panesList.forEach {
-            scanInfo += WXGLNexrad.getRadarInfo(this,(it + 1).toString()) + GlobalVariables.newline + GlobalVariables.newline
-        }
-        ObjectDialogue(this, scanInfo)
+        val scanInfoList = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+        ObjectDialogue(this, scanInfoList.joinToString(GlobalVariables.newline + GlobalVariables.newline))
     }
 
     override fun onStop() {
