@@ -713,16 +713,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
             R.id.action_TDWR -> alertDialogTdwr()
             R.id.action_ridmap -> oglInView = objectImageMap.showMap(numberOfPanes, wxglTextObjects)
-//            {
-//                objectImageMap.toggleMap()
-//                oglInView = if (objectImageMap.visibility != View.GONE) {
-//                    UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
-//                    false
-//                } else {
-//                    UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
-//                    true
-//                }
-//            }
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -1022,15 +1012,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             toolbar.subtitle = ""
         }
     }
-
-//    private fun showMap() {
-//        objectImageMap.toggleMap()
-//        if (objectImageMap.visibility != View.GONE) {
-//            UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
-//        } else {
-//            UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
-//        }
-//    }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {

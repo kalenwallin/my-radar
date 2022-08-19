@@ -658,7 +658,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_NVW -> getContentVwp()
             R.id.action_fav -> actionToggleFavorite()
             R.id.action_TDWR -> alertDialogTdwr()
-            R.id.action_ridmap -> showMap()
+            R.id.action_ridmap -> objectImageMap.showMap(numberOfPanes, wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -1008,15 +1008,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun showMap() {
-        objectImageMap.toggleMap()
-        if (objectImageMap.visibility != View.GONE) {
-            UtilityWXGLTextObject.hideLabels(numberOfPanes, wxglTextObjects)
-        } else {
-            UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
-        }
-    }
-
     private fun showMultipaneRadar(numberOfPanes: String) {
         if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             WXGLNexrad.savePrefs(this, "WXOGL", wxglRender)
@@ -1028,7 +1019,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (keyCode) {
             KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar("2")
             KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) showMultipaneRadar("4")
-            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) showMap()
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(numberOfPanes, wxglTextObjects)
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) {
                     if (inOglAnim) {

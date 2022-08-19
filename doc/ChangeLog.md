@@ -15,6 +15,7 @@
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
+// [REF] consolidate single and multipane as much as possible
 // [FIX] nexrad multipane - why does oglInView need to change related to ImageMap tap
 ```
 [[_TOC_]]
