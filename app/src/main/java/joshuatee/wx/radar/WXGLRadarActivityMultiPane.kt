@@ -1021,35 +1021,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    // FIXME TODO enhance method above to take , a: String = "", b: String = ""
-    // if (a != "" && b != "") { s += "(" + a + "/" + b + ")" }
-
-    // used for animations - BUG: code is not used as animations are not working across all 4 ( commented out code not working )
-    private fun setSubTitleOld(a: String, b: String) {
-        val infoAnim = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
-        if (numberOfPanes == 4) {
-            val infoAnim = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
-            // TODO FIXME use list and all
-            val tmpArr1 = infoAnim[0].split(" ")
-            val tmpArr2 = infoAnim[1].split(" ")
-            val tmpArr3 = infoAnim[2].split(" ")
-            val tmpArr4 = infoAnim[3].split(" ")
-            if (tmpArr1.size > 3 && tmpArr2.size > 3 && tmpArr3.size > 3 && tmpArr4.size > 3) {
-                toolbar.subtitle = tmpArr1[3] + "/" + tmpArr2[3] + "/" + tmpArr3[3] + "/" + tmpArr4[3] + "(" + a + "/" + b + ")"
-            } else {
-                toolbar.subtitle = ""
-            }
-        } else if (numberOfPanes == 2) {
-            val tmpArr1 = infoAnim[0].split(" ")
-            val tmpArr2 = infoAnim[1].split(" ")
-            if (tmpArr1.size > 3 && tmpArr2.size > 3) {
-                toolbar.subtitle = tmpArr1[3] + "/" + tmpArr2[3] + "/" + "(" + a + "/" + b + ")"
-            } else {
-                toolbar.subtitle = ""
-            }
-        }
-    }
-
     private fun showMap() {
         objectImageMap.toggleMap()
         if (objectImageMap.visibility != View.GONE) {
