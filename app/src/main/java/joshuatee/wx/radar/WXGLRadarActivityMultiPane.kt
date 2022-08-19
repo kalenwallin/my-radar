@@ -204,6 +204,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         lonD = latLonListAsDoubles[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
+        //
+        // setup WXGLSurfaceViews
+        //
         panesList.forEach {
             wxglSurfaceViews.add(WXGLSurfaceView(this, widthDivider, numberOfPanes, heightDivider))
             wxglSurfaceViews[it].idxInt = it
@@ -211,6 +214,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             wxglRenders[it].radarStatusStr = (it + 1).toString()
             wxglRenders[it].indexString = (it + 1).toString()
         }
+        //
+        // set dimensions of layouts
+        //
         val elementIds = listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4)
         if (numberOfPanes == 4) {
             panesList.forEach {
