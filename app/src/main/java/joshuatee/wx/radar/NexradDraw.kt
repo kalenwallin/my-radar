@@ -98,7 +98,11 @@ internal object NexradDraw {
                 Thread {
                     if (RadarGeometry.dataByType[it]!!.isEnabled) {
                         wxglRender.constructGeographic(wxglRender.geographicBuffers[it]!!, forceReset)
-                        wxglSurfaceView.requestRender()
+                        try {
+                            wxglSurfaceView.requestRender()
+                        } catch (e: Exception) {
+                            UtilityLog.handleException(e)
+                        }
                     }
                 }.start()
             }
