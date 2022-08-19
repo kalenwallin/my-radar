@@ -1004,27 +1004,29 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun setSubTitle() {
         val infoArr = panesList.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
-        if (numberOfPanes == 4) {
-            // FIXME TODO use list and all, joinToString("/")
-            val tmpArr1 = infoArr[0].split(" ")
-            val tmpArr2 = infoArr[1].split(" ")
-            val tmpArr3 = infoArr[2].split(" ")
-            val tmpArr4 = infoArr[3].split(" ")
-            if (tmpArr1.size > 3 && tmpArr2.size > 3 && tmpArr3.size > 3 && tmpArr4.size > 3) {
-                toolbar.subtitle = tmpArr1[3] + "/" + tmpArr2[3] + "/" + tmpArr3[3] + "/" + tmpArr4[3]
-            } else {
-                toolbar.subtitle = ""
-            }
-        } else if (numberOfPanes == 2) {
-            val tmpArray = infoArr.map { it.split(" ") }
+//        if (numberOfPanes == 4) {
+//            // FIXME TODO use list and all, joinToString("/")
 //            val tmpArr1 = infoArr[0].split(" ")
 //            val tmpArr2 = infoArr[1].split(" ")
-            if (tmpArray.all { it.size > 3}) {
-                val tmpArray2 = tmpArray.map { it[3] }
-                toolbar.subtitle = tmpArray2.joinToString("/")
-            } else {
-                toolbar.subtitle = ""
-            }
+//            val tmpArr3 = infoArr[2].split(" ")
+//            val tmpArr4 = infoArr[3].split(" ")
+//            if (tmpArr1.size > 3 && tmpArr2.size > 3 && tmpArr3.size > 3 && tmpArr4.size > 3) {
+//                toolbar.subtitle = tmpArr1[3] + "/" + tmpArr2[3] + "/" + tmpArr3[3] + "/" + tmpArr4[3]
+//            } else {
+//                toolbar.subtitle = ""
+//            }
+//        } else if (numberOfPanes == 2) {
+
+        // take each radar timestamp and split into a list
+        // make sure the list is the correct size (more then 3 elements)
+        // create another list consisting of the 4th item of each list (the HH:MM:SS)
+        // set the subtitle to a string which is the new list joined by "/"
+        val tmpArray = infoArr.map { it.split(" ") }
+        if (tmpArray.all { it.size > 3}) {
+            val tmpArray2 = tmpArray.map { it[3] }
+            toolbar.subtitle = tmpArray2.joinToString("/")
+        } else {
+            toolbar.subtitle = ""
         }
     }
 
