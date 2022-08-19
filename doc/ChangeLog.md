@@ -15,13 +15,13 @@
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
-// [REF] move getImageForShare in nexrad* into utilRadarUI
 ```
 [[_TOC_]]
 
-## 55669 2022_08_18
+## 55669 2022_08_19
 * [ADD] additional download threads to "Severe Dashboard"
 * [ADD] nexrad multi-pane, remove single threaded getContent, use @Synchronize for spotters if needed (or other)
+* [REF] move getImageForShare in nexrad* into utilRadarUI
 
 ## 55668 2022_08_18
 * [ADD] severe dashboard - warnings/watch/mcd/mpd are downloaded in parallel

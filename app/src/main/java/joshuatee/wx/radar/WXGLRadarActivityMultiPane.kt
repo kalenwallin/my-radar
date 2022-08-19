@@ -607,19 +607,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun isTdwr(product: String) = product in WXGLNexrad.tdwrProductList
 
-    private fun getImageForShare() {
-        FutureBytes2(this, { UtilityUSImgWX.layeredImgFromFile(
-                this,
-                wxglRenders[curRadar].rid,
-                wxglRenders[curRadar].product,
-                "1",
-                true)
-        }) { bitmapForShare -> UtilityShare.bitmap(this,
-                wxglRenders[curRadar].rid + " (" + Utility.getRadarSiteName(wxglRenders[curRadar].rid) + ") " + wxglRenders[curRadar].product,
-                bitmapForShare
-        )}
-    }
-
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
         if (inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
@@ -650,7 +637,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    getImageForShare()
+                    UtilityRadarUI.getImageForShare(this, wxglRenders[curRadar], "1")
                 }
             R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
