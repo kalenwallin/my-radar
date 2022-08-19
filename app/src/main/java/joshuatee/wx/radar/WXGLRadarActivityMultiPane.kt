@@ -78,9 +78,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var mHandler: Handler? = null
     private var mInterval = 180000
     private var loopCount = 0
-//    private var animRan = false
-//    private var ridChanged = true
-//    private var restartedZoom = false
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private var wxglRenders = mutableListOf<WXGLRender>()
@@ -88,7 +85,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var tilt = "0"
     private var oldRadarSites = Array(2) { "" }
     private lateinit var objectImageMap: ObjectImageMap
-//    private var mapShown = false
     private lateinit var pauseButton: MenuItem
     private lateinit var animateButton: MenuItem
     private var delay = 0
@@ -407,7 +403,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         inOglAnimPaused = false
         animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
         animateButton.title = animateButtonPlayString
-//        restartedZoom = true
         panesList.forEach {
             if (objectImageMap.visibility == View.GONE) {
                 wxglTextObjects[it].initializeLabels(this)
@@ -429,21 +424,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         FutureVoid(this, {
             NexradDraw.plotRadar(wxglRenders[z], "", ::getGpsFromDouble, ::getLatLon, false)
         }) {
-//            if (!oglInView) {
-//                glviewShow()
-//                oglInView = true
-//            }
             glviewShow()
-//            if (ridChanged && !restartedZoom) {
-//                ridChanged = false
-//            }
-//            if (restartedZoom) {
-//                restartedZoom = false
-////                ridChanged = false
-//            }
             wxglSurfaceViews[z].requestRender()
             setSubTitle()
-//            animRan = false
             UtilityRadarUI.updateLastRadarTime(this)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 wxglSurfaceViews[z].resetView()
