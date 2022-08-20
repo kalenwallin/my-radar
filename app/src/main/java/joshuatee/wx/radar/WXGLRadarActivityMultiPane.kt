@@ -656,11 +656,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             animateButton.title = animateButtonPlayString
         }
         if (RadarPreferences.dualpaneshareposn) {
-            // if one long presses change the currently active radar as well
             nexradState.curRadar = idxIntAl
             nexradState.adjustAllPanesTo(newRadarSite)
         } else {
-            // if one long presses change the currently active radar as well
             nexradState.curRadar = idxIntAl
             nexradState.adjustOnePaneTo(nexradState.curRadar, newRadarSite)
         }
