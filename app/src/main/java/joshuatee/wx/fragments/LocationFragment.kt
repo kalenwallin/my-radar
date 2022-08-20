@@ -69,10 +69,10 @@ class LocationFragment : Fragment() {
     private val homeScreenImageCards = mutableListOf<CardHSImage>()
     private val homeScreenWebCards = mutableListOf<Card>()
     private val homeScreenWebViews = mutableListOf<WebView>()
-    private val wxglRenders = mutableListOf<WXGLRender>() // comment out
-    private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>() // comment out
-    private val wxglTextObjects = mutableListOf<WXGLTextObject>() // comment out
-    private var oldRadarSites = Array(2) { "" } // comment out
+//    private val wxglRenders = mutableListOf<WXGLRender>() // comment out
+//    private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>() // comment out
+//    private val wxglTextObjects = mutableListOf<WXGLTextObject>() // comment out
+//    private var oldRadarSites = Array(2) { "" } // comment out
     private val radarLocationChangedAl = mutableListOf<Boolean>()
     // used to track the wxogl # for the wxogl that is tied to current location
     private var oglrIdx = -1
@@ -94,6 +94,7 @@ class LocationFragment : Fragment() {
     private var locationChangedSevenDay = false
     private var locationChangedHazards = false
     private var objectCurrentConditions = ObjectCurrentConditions()
+    private lateinit var nexradState: NexradStateMainScreen
 
     private fun addDynamicCards() {
         var currentConditionsAdded = false
@@ -101,10 +102,11 @@ class LocationFragment : Fragment() {
         val cards = mutableListOf<Card>()
         val homeScreenTokens = homescreenFavLocal.split(":").dropLastWhile { it.isEmpty() }
         val numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
-        oldRadarSites = Array(numberOfRadars) { "" }
-        val relativeLayouts = mutableListOf<RelativeLayout>()
-        wxglSurfaceViews.clear()
-        wxglTextObjects.clear()
+        nexradState = NexradStateMainScreen(MyApplication.appContext, numberOfRadars, homeScreenTokens)
+//        oldRadarSites = Array(numberOfRadars) { "" }
+//        val relativeLayouts = mutableListOf<RelativeLayout>()
+//        wxglSurfaceViews.clear()
+//        wxglTextObjects.clear()
         var index = 0
         homeScreenTokens.forEach { token ->
             if (token == "TXT-CC" || token == "TXT-CC2") {
@@ -121,32 +123,32 @@ class LocationFragment : Fragment() {
                     sevenDayAdded = true
                 }
             } else if (token == "OGL-RADAR" || token.contains("NXRD-")) {
-                wxglRenders.add(WXGLRender(MyApplication.appContext, 4))
+//                wxglRenders.add(WXGLRender(MyApplication.appContext, 4))
                 if (token == "OGL-RADAR") {
                     oglrIdx = oglrCount
                 }
                 oglrCount += 1
                 cards.add(Card(activityReference))
-                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, 1, 1, 1))
-                wxglSurfaceViews[index].index = index
-                if (token.contains("NXRD-")) {
-                    wxglRenders[index].rid = token.replace("NXRD-", "")
-                } else {
-                    wxglRenders[index].rid = ""
-                }
-                oldRadarSites[index] = ""
+//                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, 1, 1, 1))
+//                wxglSurfaceViews[index].index = index
+//                if (token.contains("NXRD-")) {
+//                    wxglRenders[index].rid = token.replace("NXRD-", "")
+//                } else {
+//                    wxglRenders[index].rid = ""
+//                }
+//                oldRadarSites[index] = ""
                 radarLocationChangedAl.add(false)
-                relativeLayouts.add(RelativeLayout(activityReference))
-                wxglTextObjects.add(WXGLTextObject(activityReference,
-                        relativeLayouts[index],
-                        wxglSurfaceViews[index],
-                        wxglRenders[index],
-                        1, 4))
-                wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
-                wxglSurfaceViews[index].locationFragment = true
-                wxglTextObjects[index].initializeLabels(activityReference)
-                relativeLayouts[index].addView(wxglSurfaceViews[index])
-                cards.last().addWidget(relativeLayouts[index])
+//                relativeLayouts.add(RelativeLayout(activityReference))
+//                wxglTextObjects.add(WXGLTextObject(activityReference,
+//                        relativeLayouts[index],
+//                        wxglSurfaceViews[index],
+//                        wxglRenders[index],
+//                        1, 4))
+//                wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
+//                wxglSurfaceViews[index].locationFragment = true
+//                wxglTextObjects[index].initializeLabels(activityReference)
+//                relativeLayouts[index].addView(wxglSurfaceViews[index])
+                cards.last().addWidget(nexradState.relativeLayouts[index])
                 cards.last().get().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
@@ -212,13 +214,13 @@ class LocationFragment : Fragment() {
         addDynamicCards()
         getContent()
         if (UIPreferences.locDisplayImg) {
-            wxglSurfaceViews.indices.forEach {
+            nexradState.wxglSurfaceViews.indices.forEach {
                 glviewInitialized = NexradDraw.initGlviewFragment(
-                        wxglSurfaceViews[it],
+                        nexradState.wxglSurfaceViews[it],
                         it,
-                        wxglRenders,
-                        wxglSurfaceViews,
-                        wxglTextObjects,
+                        nexradState.wxglRenders,
+                        nexradState.wxglSurfaceViews,
+                        nexradState.wxglTextObjects,
                         changeListener)
             }
         }
@@ -238,8 +240,8 @@ class LocationFragment : Fragment() {
                 radarLocationChangedAl[oglrIdx] = false
             }
             if (UIPreferences.locDisplayImg && oglrIdx != -1) {
-                wxglSurfaceViews[oglrIdx].scaleFactor = RadarPreferences.wxoglSize / 10.0f
-                wxglRenders[oglrIdx].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+                nexradState.wxglSurfaceViews[oglrIdx].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+                nexradState.wxglRenders[oglrIdx].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
             }
             homeScreenImageCards.forEach {
                 it.resetZoom()
@@ -283,9 +285,7 @@ class LocationFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         if (glviewInitialized) {
-            wxglSurfaceViews.forEach {
-                it.onResume()
-            }
+            nexradState.onResume()
         }
         objectCardCurrentConditions?.refreshTextSize()
         locationLabel.refreshTextSize(TextSize.MEDIUM)
@@ -307,13 +307,13 @@ class LocationFragment : Fragment() {
         val yOld = y
         if (UIPreferences.locDisplayImg) {
             if (!glviewInitialized) {
-                wxglSurfaceViews.indices.forEach {
+                nexradState.wxglSurfaceViews.indices.forEach {
                     glviewInitialized = NexradDraw.initGlviewFragment(
-                            wxglSurfaceViews[it],
+                            nexradState.wxglSurfaceViews[it],
                             it,
-                            wxglRenders,
-                            wxglSurfaceViews,
-                            wxglTextObjects,
+                            nexradState.wxglRenders,
+                            nexradState.wxglSurfaceViews,
+                            nexradState.wxglTextObjects,
                             changeListener)
                 }
             }
@@ -330,27 +330,28 @@ class LocationFragment : Fragment() {
         var radarTimeStampLocal = ""
         if (oglrIdx != -1)
             if (!radarLocationChangedAl[oglrIdx]) {
-                wxglRenders[oglrIdx].rid = Location.rid
+                nexradState.wxglRenders[oglrIdx].rid = Location.rid
             }
-        if (wxglRenders[idx].product == "N0Q" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "TZL"
+        // TODO FIXME NexradState
+        if (nexradState.wxglRenders[idx].product == "N0Q" && WXGLNexrad.isRidTdwr(nexradState.wxglRenders[idx].rid)) {
+            nexradState.wxglRenders[idx].product = "TZL"
         }
-        if (wxglRenders[idx].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "N0Q"
+        if (nexradState.wxglRenders[idx].product == "TZL" && !WXGLNexrad.isRidTdwr(nexradState.wxglRenders[idx].rid)) {
+            nexradState.wxglRenders[idx].product = "N0Q"
         }
-        if (wxglRenders[idx].product == "N0U" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "TV0"
+        if (nexradState.wxglRenders[idx].product == "N0U" && WXGLNexrad.isRidTdwr(nexradState.wxglRenders[idx].rid)) {
+            nexradState.wxglRenders[idx].product = "TV0"
         }
-        if (wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "N0U"
+        if (nexradState.wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(nexradState.wxglRenders[idx].rid)) {
+            nexradState.wxglRenders[idx].product = "N0U"
         }
         NexradDraw.initGeom(
                 idx,
-                oldRadarSites,
-                wxglRenders,
-                wxglTextObjects,
+                nexradState.oldRadarSites,
+                nexradState.wxglRenders,
+                nexradState.wxglTextObjects,
                 null,
-                wxglSurfaceViews,
+                nexradState.wxglSurfaceViews,
                 ::getGPSFromDouble,
                 ::getLatLon,
                 false, false)
@@ -362,7 +363,7 @@ class LocationFragment : Fragment() {
             //at joshuatee.wx.fragments.LocationFragment$getRadar$1$3.invokeSuspend (LocationFragment.kt:440)
             if (Location.isUS && mActivity != null) {
                 NexradDraw.plotRadar(
-                        wxglRenders[idx],
+                        nexradState.wxglRenders[idx],
                         "",
                         ::getGPSFromDouble,
                         ::getLatLon,
@@ -370,7 +371,7 @@ class LocationFragment : Fragment() {
             }
         }) {
             if (idx == oglrIdx) {
-                radarTimeStampLocal = getRadarTimeStampForHomescreen(wxglRenders[oglrIdx].rid)
+                radarTimeStampLocal = getRadarTimeStampForHomescreen(nexradState.wxglRenders[oglrIdx].rid)
             }
             // NOTE: below was backed out, data structures for these features only support one radar site
             // so locfrag and multi-pane don't current support. Would be nice to fix someday.
@@ -383,21 +384,21 @@ class LocationFragment : Fragment() {
 //                    UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
 //                }
 //            }
-            wxglSurfaceViews[idx].requestRender()
+            nexradState.wxglSurfaceViews[idx].requestRender()
             if (idx == oglrIdx) {
                 radarTime = radarTimeStampLocal
                 objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
             }
             if (RadarPreferences.wxoglCenterOnLocation) {
-                wxglSurfaceViews[idx].resetView()
+                nexradState.wxglSurfaceViews[idx].resetView()
             }
         }
         NexradLayerDownload.download(
                 MyApplication.appContext,
                 1,
-                wxglRenders[idx],
-                wxglSurfaceViews[idx],
-                wxglTextObjects,
+                nexradState.wxglRenders[idx],
+                nexradState.wxglSurfaceViews[idx],
+                nexradState.wxglTextObjects,
                 {},
                 false)
     }
@@ -416,11 +417,11 @@ class LocationFragment : Fragment() {
                         Location.x,
                         Location.y,
                         activityReference,
-                        wxglSurfaceViews[idx],
-                        wxglRenders[idx],
+                        nexradState.wxglSurfaceViews[idx],
+                        nexradState.wxglRenders[idx],
                         dialogRadarLongPress!!)
             } else {
-                wxglTextObjects.forEach {
+                nexradState.wxglTextObjects.forEach {
                     it.addLabels()
                 }
             }
@@ -434,7 +435,7 @@ class LocationFragment : Fragment() {
             timestamp = tokens[3]
         }
         return if (oglrIdx != -1) {
-            " " + wxglRenders[idxIntG].rid + ": " + timestamp
+            " " + nexradState.wxglRenders[idxIntG].rid + ": " + timestamp
         } else {
             ""
         }
@@ -446,7 +447,7 @@ class LocationFragment : Fragment() {
         if (tokens.size > 3) {
             timestamp = tokens[3]
         }
-        return wxglRenders[j].rid + ": " + timestamp + " (" + Utility.getRadarSiteName(wxglRenders[j].rid) + ")"
+        return nexradState.wxglRenders[j].rid + ": " + timestamp + " (" + Utility.getRadarSiteName(nexradState.wxglRenders[j].rid) + ")"
     }
 
     private fun getGPSFromDouble() {}
@@ -455,9 +456,7 @@ class LocationFragment : Fragment() {
 
     override fun onPause() {
         if (glviewInitialized) {
-            wxglSurfaceViews.forEach {
-                it.onPause()
-            }
+            nexradState.onPause()
         }
         super.onPause()
     }
@@ -496,20 +495,20 @@ class LocationFragment : Fragment() {
     }
 
     private fun getAllRadars() {
-        wxglSurfaceViews.indices.forEach {
+        nexradState.wxglSurfaceViews.indices.forEach {
             getRadar(it)
         }
     }
 
     private fun resetAllGlview() {
-        wxglSurfaceViews.indices.forEach {
-            NexradDraw.resetGlview(wxglSurfaceViews[it], wxglRenders[it])
-            wxglTextObjects[it].addLabels()
+        nexradState.wxglSurfaceViews.indices.forEach {
+            NexradDraw.resetGlview(nexradState.wxglSurfaceViews[it], nexradState.wxglRenders[it])
+            nexradState.wxglTextObjects[it].addLabels()
         }
     }
 
     private fun radarTimestamps(): List<String> {
-        return (0 until wxglSurfaceViews.size).map { getRadarTimeStamp(wxglRenders[it].wxglNexradLevel3.timestamp, it) }
+        return (0 until nexradState.wxglSurfaceViews.size).map { getRadarTimeStamp(nexradState.wxglRenders[it].wxglNexradLevel3.timestamp, it) }
     }
 
     private fun setupHazardCardsCA(hazUrl: String) {
@@ -531,8 +530,8 @@ class LocationFragment : Fragment() {
         alertDialogStatus = ObjectDialogue(activityReference, alertDialogStatusList)
         alertDialogStatus!!.connect { dialog, which ->
             val strName = alertDialogStatusList[which]
-            val renderOrNull = if (wxglRenders.size > 0) {
-                wxglRenders[0]
+            val renderOrNull = if (nexradState.wxglRenders.size > 0) {
+                nexradState.wxglRenders[0]
             } else {
                 null
             }
@@ -551,22 +550,23 @@ class LocationFragment : Fragment() {
         dialogRadarLongPress = ObjectDialogue(activityReference, radarLongPressItems)
         dialogRadarLongPress?.connect { dialog, which ->
             val item = radarLongPressItems[which]
-            UtilityRadarUI.doLongPressAction(item, activityReference, wxglSurfaceViews[idxIntG], wxglRenders[idxIntG], ::longPressRadarSiteSwitch)
+            UtilityRadarUI.doLongPressAction(item, activityReference, nexradState.wxglSurfaceViews[idxIntG], nexradState.wxglRenders[idxIntG], ::longPressRadarSiteSwitch)
             dialog.dismiss()
         }
     }
 
     private fun longPressRadarSiteSwitch(strName: String) {
         val ridNew = strName.parse(UtilityRadarUI.longPressRadarSiteRegex)
-        val oldRidIdx = wxglRenders[idxIntG].rid
-        wxglRenders[idxIntG].rid = ridNew
+        val oldRidIdx = nexradState.wxglRenders[idxIntG].rid
+        nexradState.wxglRenders[idxIntG].rid = ridNew
         if (idxIntG != oglrIdx) {
-            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + wxglRenders[idxIntG].rid)
+            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + nexradState.wxglRenders[idxIntG].rid)
             Utility.writePref(activityReference, "HOMESCREEN_FAV", UIPreferences.homescreenFav)
         }
         radarLocationChangedAl[idxIntG] = true
-        wxglSurfaceViews[idxIntG].scaleFactor = RadarPreferences.wxoglSize / 10.0f
-        wxglRenders[idxIntG].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+        // TODO FIXME move to NexradState in this and one other spot
+        nexradState.wxglSurfaceViews[idxIntG].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+        nexradState.wxglRenders[idxIntG].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         getRadar(idxIntG)
     }
 
