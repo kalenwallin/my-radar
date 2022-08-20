@@ -35,12 +35,10 @@ import android.view.KeyEvent
 import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
-import android.widget.RelativeLayout
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.content.ContextCompat
 import joshuatee.wx.Extensions.parse
 import joshuatee.wx.common.GlobalArrays
-import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
@@ -79,10 +77,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
-//    private var wxglRenders = mutableListOf<WXGLRender>() // comment out
-//    private var wxglSurfaceViews = mutableListOf<WXGLSurfaceView>() // comment out
     private var tilt = "0" // comment out
-//    private var oldRadarSites = Array(2) { "" } // comment out
     private lateinit var objectImageMap: ObjectImageMap
     private lateinit var pauseButton: MenuItem
     private lateinit var animateButton: MenuItem
@@ -90,16 +85,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var frameCountGlobal = 0
     private var locXCurrent = ""
     private var locYCurrent = ""
-//    private var latD = 0.0 // comment out
-//    private var lonD = 0.0 // comment out
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
-//    private var curRadar = 0 // comment out
     private val alertDialogStatusList = mutableListOf<String>()
     private var idxIntAl = 0
     private var prefPrefix = "WXOGL_DUALPANE"
-//    private var relativeLayouts = mutableListOf<RelativeLayout>() // comment out
-//    private var wxglTextObjects = mutableListOf<WXGLTextObject>() // comment out
     private var dialogRadarLongPress: ObjectDialogue? = null
     private var doNotSavePref = false
     private var useSinglePanePref = false
