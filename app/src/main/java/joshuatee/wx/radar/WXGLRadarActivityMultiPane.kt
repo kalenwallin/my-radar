@@ -606,16 +606,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
             R.id.action_radar_4 -> {
                 nexradState.writePreferencesMultipane(this, doNotSavePref, prefPrefix)
-                // FIXME TODO move to NexradState
-//                if (!doNotSavePref) {
-//                    nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
-//                        WXGLNexrad.savePrefs(this, prefPrefix, index + 1, wxglRender)
-//                    }
-//                } else {
-//                    nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
-//                        WXGLNexrad.saveProductPrefs(this, prefPrefix, index + 1, wxglRender)
-//                    }
-//                }
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
             R.id.action_TDWR -> alertDialogTdwr()
@@ -694,17 +684,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     override fun onStop() {
         super.onStop()
         nexradState.writePreferencesMultipaneOnStop(this, doNotSavePref, prefPrefix)
-//        // FIXME TODO move to NexradState
-//        if (!doNotSavePref) {
-//            nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
-//                WXGLNexrad.savePrefs(this, prefPrefix, index + 1, wxglRender)
-//            }
-//        } else {
-//            // TODO FIXME why is this here?
-//            nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
-//                WXGLNexrad.saveProductPrefs(this, prefPrefix, index + 1, wxglRender)
-//            }
-//        }
         // otherwise cpu will spin with no fix but to kill app
         inOglAnim = false
         mHandler?.let { stopRepeatingTask() }
