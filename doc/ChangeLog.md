@@ -21,7 +21,6 @@
 // [REF] nexrad getLatLon is not optimal
 // [REF] NexradArguments for multipane
 // [REF] nexrad - adjustTilt* are called in various spots but also called in getContentPrep - only need to call once
-// [REF] nexrad single alertDialogTdwr calls getContent after mapSwitch - remove and test - should not be needed
 // [REF] nexrad - move changeTilt to NexradState (multipane is using a non-optimal soln)
 ```
 [[_TOC_]]
