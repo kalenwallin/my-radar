@@ -201,6 +201,20 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    fun adjustAllPanesTo(newRadarSite: String) {
+        wxglRenders.indices.forEach {
+            wxglRenders[it].rid = newRadarSite
+            wxglSurfaceViews[it].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+            wxglRenders[it].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+        }
+    }
+
+    fun adjustOnePaneTo(index: Int, newRadarSite: String) {
+        wxglRenders[index].rid = newRadarSite
+        wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+        wxglRenders[index].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+    }
+
     // TODO FIXME constructLocationDot should not take String
     fun updateLocationDotsMultipane(locXCurrent: String, locYCurrent: String) {
         wxglRenders.indices.forEach {
