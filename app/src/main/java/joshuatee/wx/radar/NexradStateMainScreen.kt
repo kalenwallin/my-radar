@@ -24,6 +24,7 @@ package joshuatee.wx.radar
 import android.content.Context
 import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
+import joshuatee.wx.settings.RadarPreferences
 
 class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, homeScreenTokens: List<String>) {
 
@@ -61,12 +62,14 @@ class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, home
         }
     }
 
-    // single pane
-    fun adjustPaneTo(newRadarSite: String) {
-        // TODO FIXME
+    fun adjustPaneTo(index: Int, newRadarSite: String) {
 //        radarSite = newRadarSite
 //        surface.scaleFactor = RadarPreferences.wxoglSize / 10.0f
 //        render.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+
+        wxglRenders[index].rid = newRadarSite
+        wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+        wxglRenders[index].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
     }
 
     fun onPause() {
