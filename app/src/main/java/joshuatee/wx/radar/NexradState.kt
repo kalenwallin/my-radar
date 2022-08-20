@@ -138,7 +138,10 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
-    fun readPreferencesMultipaneRadarSite(context: Context, arguments: Array<String>?, useSinglePanePref: Boolean, prefPrefix: String) {
+    fun readPreferencesMultipane(context: Context, arguments: Array<String>?, useSinglePanePref: Boolean, prefPrefix: String) {
+        //
+        // radar site
+        //
         wxglRenders.forEachIndexed { index, wxglRender ->
             var initialRadarSite = arguments!![0]
             if (arguments[0] == "") {
@@ -155,7 +158,9 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
                 wxglRenders[it].rid = wxglRenders[0].rid
             }
         }
-
+        //
+        // product
+        //
         val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
         wxglRenders.indices.forEach {
             oldRadarSites[it] = ""

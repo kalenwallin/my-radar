@@ -215,7 +215,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // set config
         //
-        nexradState.readPreferencesMultipaneRadarSite(this, arguments, useSinglePanePref, prefPrefix)
+        nexradState.readPreferencesMultipane(this, arguments, useSinglePanePref, prefPrefix)
 
         var zoomPref = "_ZOOM1"
         var xPref = "_X1"
