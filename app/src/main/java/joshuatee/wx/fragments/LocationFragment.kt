@@ -69,11 +69,11 @@ class LocationFragment : Fragment() {
     private val homeScreenImageCards = mutableListOf<CardHSImage>()
     private val homeScreenWebCards = mutableListOf<Card>()
     private val homeScreenWebViews = mutableListOf<WebView>()
-    private val wxglRenders = mutableListOf<WXGLRender>()
-    private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
-    private val wxglTextObjects = mutableListOf<WXGLTextObject>()
+    private val wxglRenders = mutableListOf<WXGLRender>() // comment out
+    private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>() // comment out
+    private val wxglTextObjects = mutableListOf<WXGLTextObject>() // comment out
     private var numberOfRadars = 0
-    private var oldRadarSites = Array(2) { "" }
+    private var oldRadarSites = Array(2) { "" } // comment out
     private val radarLocationChangedAl = mutableListOf<Boolean>()
     // used to track the wxogl # for the wxogl that is tied to current location
     private var oglrIdx = -1
@@ -94,7 +94,7 @@ class LocationFragment : Fragment() {
     private var objectSevenDay = ObjectSevenDay()
     private var locationChangedSevenDay = false
     private var locationChangedHazards = false
-    private var paneList = listOf<Int>()
+    private var paneList = listOf<Int>() // comment out
     private var objectCurrentConditions = ObjectCurrentConditions()
 
     private fun addDynamicCards() {
