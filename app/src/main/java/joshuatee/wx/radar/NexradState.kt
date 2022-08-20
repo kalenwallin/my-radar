@@ -48,11 +48,11 @@ class NexradState(activity: Activity, private val numberOfPanes: Int, relativeLa
     var tilt = "0"
     var latD = 0.0
     var lonD = 0.0
+    var curRadar = 0
+    private val landScape = UtilityUI.isLandScape(activity)
     // single pane only
     var radarSitesForFavorites = listOf<String>()
     var oldProd = ""
-    var curRadar = 0
-    private val landScape = UtilityUI.isLandScape(activity)
 
     init {
         repeat(numberOfPanes) {
