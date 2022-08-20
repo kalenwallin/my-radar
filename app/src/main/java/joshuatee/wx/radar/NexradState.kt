@@ -170,12 +170,43 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         //
         // restore session (x, y, zoom)
         //
-
-
+        var zoomPref = "_ZOOM1"
+        var xPref = "_X1"
+        var yPref = "_Y1"
+        if (useSinglePanePref) {
+            zoomPref = "_ZOOM"
+            xPref = "_X"
+            yPref = "_Y"
+        }
+        wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(context, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
+        wxglRenders[0].setViewInitial(
+                Utility.readPrefFloat(context, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
+                Utility.readPrefFloat(context, prefPrefix + xPref, 0.0f),
+                Utility.readPrefFloat(context, prefPrefix + yPref, 0.0f)
+        )
+        if (RadarPreferences.dualpaneshareposn) {
+            (1 until numberOfPanes).forEach {
+                wxglSurfaceViews[it].scaleFactor = wxglSurfaceViews[0].scaleFactor
+                wxglRenders[it].setViewInitial(
+                        Utility.readPrefFloat(context, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
+                        wxglRenders[0].x, wxglRenders[0].y
+                )
+            }
+        } else {
+            (1 until numberOfPanes).forEach {
+                wxglSurfaceViews[it].scaleFactor = Utility.readPrefFloat(context, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f)
+                wxglRenders[it].setViewInitial(
+                        Utility.readPrefFloat(context, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f),
+                        Utility.readPrefFloat(context, prefPrefix + "_X" + (it + 1).toString(), 0.0f),
+                        Utility.readPrefFloat(context, prefPrefix + "_Y" + (it + 1).toString(), 0.0f)
+                )
+            }
+        }
     }
 
     fun writePreferences(context: Context, nexradArguments: NexradArguments) {
         if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
+            // TODO FIXME move this from WXGLNexrad
             WXGLNexrad.savePrefs(context, "WXOGL", render)
         }
     }

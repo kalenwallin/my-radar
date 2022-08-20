@@ -217,38 +217,38 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         nexradState.readPreferencesMultipane(this, arguments, useSinglePanePref, prefPrefix)
 
-        var zoomPref = "_ZOOM1"
-        var xPref = "_X1"
-        var yPref = "_Y1"
-        if (useSinglePanePref) {
-            zoomPref = "_ZOOM"
-            xPref = "_X"
-            yPref = "_Y"
-        }
-        nexradState.wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
-        nexradState.wxglRenders[0].setViewInitial(
-                Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
-                Utility.readPrefFloat(this, prefPrefix + xPref, 0.0f),
-                Utility.readPrefFloat(this, prefPrefix + yPref, 0.0f)
-        )
-        if (RadarPreferences.dualpaneshareposn) {
-            (1 until nexradState.numberOfPanes).forEach {
-                nexradState.wxglSurfaceViews[it].scaleFactor = nexradState.wxglSurfaceViews[0].scaleFactor
-                nexradState.wxglRenders[it].setViewInitial(
-                        Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
-                        nexradState.wxglRenders[0].x, nexradState.wxglRenders[0].y
-                )
-            }
-        } else {
-            (1 until nexradState.numberOfPanes).forEach {
-                nexradState.wxglSurfaceViews[it].scaleFactor = Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f)
-                nexradState.wxglRenders[it].setViewInitial(
-                        Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f),
-                        Utility.readPrefFloat(this, prefPrefix + "_X" + (it + 1).toString(), 0.0f),
-                        Utility.readPrefFloat(this, prefPrefix + "_Y" + (it + 1).toString(), 0.0f)
-                )
-            }
-        }
+//        var zoomPref = "_ZOOM1"
+//        var xPref = "_X1"
+//        var yPref = "_Y1"
+//        if (useSinglePanePref) {
+//            zoomPref = "_ZOOM"
+//            xPref = "_X"
+//            yPref = "_Y"
+//        }
+//        nexradState.wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
+//        nexradState.wxglRenders[0].setViewInitial(
+//                Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
+//                Utility.readPrefFloat(this, prefPrefix + xPref, 0.0f),
+//                Utility.readPrefFloat(this, prefPrefix + yPref, 0.0f)
+//        )
+//        if (RadarPreferences.dualpaneshareposn) {
+//            (1 until nexradState.numberOfPanes).forEach {
+//                nexradState.wxglSurfaceViews[it].scaleFactor = nexradState.wxglSurfaceViews[0].scaleFactor
+//                nexradState.wxglRenders[it].setViewInitial(
+//                        Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
+//                        nexradState.wxglRenders[0].x, nexradState.wxglRenders[0].y
+//                )
+//            }
+//        } else {
+//            (1 until nexradState.numberOfPanes).forEach {
+//                nexradState.wxglSurfaceViews[it].scaleFactor = Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f)
+//                nexradState.wxglRenders[it].setViewInitial(
+//                        Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f),
+//                        Utility.readPrefFloat(this, prefPrefix + "_X" + (it + 1).toString(), 0.0f),
+//                        Utility.readPrefFloat(this, prefPrefix + "_Y" + (it + 1).toString(), 0.0f)
+//                )
+//            }
+//        }
 
 
         getContentParallel()
