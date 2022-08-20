@@ -225,10 +225,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             xPref = "_X"
             yPref = "_Y"
         }
-        //
-        // restore session (x, y, zoom)
-        //
-        // FIXME TODO move to NexradState
         nexradState.wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
         nexradState.wxglRenders[0].setViewInitial(
                 Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
@@ -253,6 +249,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 )
             }
         }
+
+        
         getContentParallel()
         checkForAutoRefresh()
     }

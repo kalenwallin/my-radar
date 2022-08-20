@@ -166,6 +166,10 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
             oldRadarSites[it] = ""
             wxglRenders[it].product = Utility.readPref(context, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
         }
+        //
+        // restore session (x, y, zoom)
+        //
+
 
     }
 
