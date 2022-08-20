@@ -653,7 +653,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
             animateButton.title = animateButtonPlayString
         }
-        // TODO FIXME why is idxIntAl assigned to curRadar at this point?
         if (RadarPreferences.dualpaneshareposn) {
             nexradState.adjustAllPanesTo(newRadarSite)
         } else {
