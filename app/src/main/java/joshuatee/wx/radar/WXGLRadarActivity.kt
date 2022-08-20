@@ -171,7 +171,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (RadarPreferences.showLegend) {
             showLegend()
         }
-        title = nexradState.product
+//        title = nexradState.product
         checkForAutoRefresh()
         getContent()
     }
