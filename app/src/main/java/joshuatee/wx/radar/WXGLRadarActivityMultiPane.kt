@@ -541,7 +541,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 nexradState.writePreferencesMultipane(this, doNotSavePref, prefPrefix)
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
-            R.id.action_TDWR -> alertDialogTdwr()
+            R.id.action_TDWR -> showTdwrDialog()
             R.id.action_ridmap -> objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -733,7 +733,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    private fun alertDialogTdwr() {
+    private fun showTdwrDialog() {
         val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
         objectDialogue.setNegativeButton { dialog, _ ->
             dialog.dismiss()

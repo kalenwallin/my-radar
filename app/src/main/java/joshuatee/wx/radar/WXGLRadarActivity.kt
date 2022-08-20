@@ -496,27 +496,27 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_radar_site_status_l2 -> Route.webView(this, arrayOf("http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended"))
             R.id.action_n0q, R.id.action_n0q_menu  -> getReflectivity()
             R.id.action_n0u, R.id.action_n0u_menu -> getVelocity()
-            R.id.action_n0b -> changeProd("N" + nexradState.tilt + "B")
-            R.id.action_n0g -> changeProd("N" + nexradState.tilt + "G")
-            R.id.action_tz0 -> changeProd("TZ$nexradState.tilt")
-            R.id.action_tv0 -> changeProd("TV$nexradState.tilt")
-            R.id.action_tzl -> changeProd("TZL")
-            R.id.action_n0s -> changeProd("N" + nexradState.tilt + "S")
-            R.id.action_net -> changeProd("EET")
-            R.id.action_N0X -> changeProd("N" + nexradState.tilt + "X")
-            R.id.action_N0C -> changeProd("N" + nexradState.tilt + "C")
-            R.id.action_N0K -> changeProd("N" + nexradState.tilt + "K")
-            R.id.action_H0C -> changeProd("H" + nexradState.tilt + "C")
+            R.id.action_n0b -> changeProduct("N" + nexradState.tilt + "B")
+            R.id.action_n0g -> changeProduct("N" + nexradState.tilt + "G")
+            R.id.action_tz0 -> changeProduct("TZ$nexradState.tilt")
+            R.id.action_tv0 -> changeProduct("TV$nexradState.tilt")
+            R.id.action_tzl -> changeProduct("TZL")
+            R.id.action_n0s -> changeProduct("N" + nexradState.tilt + "S")
+            R.id.action_net -> changeProduct("EET")
+            R.id.action_N0X -> changeProduct("N" + nexradState.tilt + "X")
+            R.id.action_N0C -> changeProduct("N" + nexradState.tilt + "C")
+            R.id.action_N0K -> changeProduct("N" + nexradState.tilt + "K")
+            R.id.action_H0C -> changeProduct("H" + nexradState.tilt + "C")
             R.id.action_legend -> showLegend()
             R.id.action_about -> showRadarScanInfo()
-            R.id.action_dvl -> changeProd("DVL")
-            R.id.action_dsp -> changeProd("DSA")
-            R.id.action_daa -> changeProd("DAA")
-            R.id.action_nsw -> changeProd("NSW")
-            R.id.action_ncr -> changeProd("NCR")
-            R.id.action_ncz -> changeProd("NCZ")
-            R.id.action_l2vel -> changeProd("L2VEL")
-            R.id.action_l2ref -> changeProd("L2REF")
+            R.id.action_dvl -> changeProduct("DVL")
+            R.id.action_dsp -> changeProduct("DSA")
+            R.id.action_daa -> changeProduct("DAA")
+            R.id.action_nsw -> changeProduct("NSW")
+            R.id.action_ncr -> changeProduct("NCR")
+            R.id.action_ncz -> changeProduct("NCZ")
+            R.id.action_l2vel -> changeProduct("L2VEL")
+            R.id.action_l2ref -> changeProduct("L2REF")
             R.id.action_tilt1 -> changeTilt("0")
             R.id.action_tilt2 -> changeTilt("1")
             R.id.action_tilt3 -> changeTilt("2")
@@ -531,7 +531,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a3 -> animateRadar(3)
             R.id.action_NVW -> getContentVwp()
             R.id.action_fav -> actionToggleFavorite()
-            R.id.action_TDWR -> alertDialogTdwr()
+            R.id.action_TDWR -> showTdwrDialog()
             R.id.action_ridmap -> objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -546,7 +546,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getAnimate(frameCount)
     }
 
-    private fun changeProd(product: String) {
+    private fun changeProduct(product: String) {
         nexradState.product = product
         adjustTiltMenu()
         getContent()
@@ -711,7 +711,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         mapSwitch(nexradState.radarSite)
     }
 
-    private fun alertDialogTdwr() {
+    private fun showTdwrDialog() {
         val diaTdwr = ObjectDialogue(this, GlobalArrays.tdwrRadars)
         diaTdwr.setNegativeButton { dialog, _ ->
             dialog.dismiss()
@@ -722,8 +722,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             nexradState.radarSite = strName.split(" ").getOrNull(0) ?: ""
             nexradState.product = "TZL"
             mapSwitch(nexradState.radarSite)
-            title = nexradState.product
-            getContent()
             dialog.dismiss()
         }
         diaTdwr.show()
