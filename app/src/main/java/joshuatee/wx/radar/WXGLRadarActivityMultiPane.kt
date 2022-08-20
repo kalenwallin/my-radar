@@ -816,9 +816,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         val newRadarSite = s.parse(UtilityRadarUI.longPressRadarSiteRegex)
         if (RadarPreferences.dualpaneshareposn) {
             // FIXME TODO move to NexradState
-            nexradState.wxglRenders.forEach {
-                it.rid = newRadarSite
-            }
+//            nexradState.wxglRenders.forEach {
+//                it.rid = newRadarSite
+//            }
+            nexradState.setAllPanesTo(newRadarSite)
             mapSwitch(nexradState.radarSite)
         } else {
             nexradState.wxglRenders[idxIntAl].rid = newRadarSite

@@ -195,6 +195,12 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         return title
     }
 
+    fun setAllPanesTo(newRadarSite: String) {
+        wxglRenders.forEach {
+            it.rid = newRadarSite
+        }
+    }
+
     fun draw() {
         surface.requestRender()
     }
