@@ -553,17 +553,18 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun changeTilt(tiltStr: String) {
-        nexradState.tilt = tiltStr
-        nexradState.product = nexradState.product.replace("N[0-3]".toRegex(), "N$nexradState.tilt")
-        if (nexradState.product.startsWith("TR")) {
-            nexradState.product = nexradState.product.replace("TR[0-3]".toRegex(), "TR$nexradState.tilt")
-        }
-        if (nexradState.product.startsWith("TZ")) {
-            nexradState.product = nexradState.product.replace("TZ[0-3]".toRegex(), "TZ$nexradState.tilt")
-        }
-        if (nexradState.product.startsWith("TV")) {
-            nexradState.product = nexradState.product.replace("TV[0-3]".toRegex(), "TV$nexradState.tilt")
-        }
+        nexradState.changeTilt(tiltStr)
+//        nexradState.tilt = tiltStr
+//        nexradState.product = nexradState.product.replace("N[0-3]".toRegex(), "N$nexradState.tilt")
+//        if (nexradState.product.startsWith("TR")) {
+//            nexradState.product = nexradState.product.replace("TR[0-3]".toRegex(), "TR$nexradState.tilt")
+//        }
+//        if (nexradState.product.startsWith("TZ")) {
+//            nexradState.product = nexradState.product.replace("TZ[0-3]".toRegex(), "TZ$nexradState.tilt")
+//        }
+//        if (nexradState.product.startsWith("TV")) {
+//            nexradState.product = nexradState.product.replace("TV[0-3]".toRegex(), "TV$nexradState.tilt")
+//        }
         getContent()
     }
 

@@ -327,6 +327,20 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    fun changeTilt(tiltStr: String) {
+        tilt = tiltStr
+        product = product.replace("N[0-3]".toRegex(), "N$tilt")
+        if (product.startsWith("TR")) {
+            product = product.replace("TR[0-3]".toRegex(), "TR$tilt")
+        }
+        if (product.startsWith("TZ")) {
+            product = product.replace("TZ[0-3]".toRegex(), "TZ$tilt")
+        }
+        if (product.startsWith("TV")) {
+            product = product.replace("TV[0-3]".toRegex(), "TV$tilt")
+        }
+    }
+
     fun draw() {
         surface.requestRender()
     }
