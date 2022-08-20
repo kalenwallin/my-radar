@@ -756,7 +756,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun setToolbarTitle(updateWithWarnings: Boolean = false) {
         title = nexradState.setToolbarTitleMultipane(updateWithWarnings)
-        // FIXME TODO remove method, caller should call directly
     }
 
     private val locationListener: LocationListener = object : LocationListener {
