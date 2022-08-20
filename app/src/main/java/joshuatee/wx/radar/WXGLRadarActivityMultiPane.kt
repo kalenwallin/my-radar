@@ -86,7 +86,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var locYCurrent = ""
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
-    private val alertDialogStatusList = mutableListOf<String>()
+    private val dialogStatusList = mutableListOf<String>()
     private var prefPrefix = "WXOGL_DUALPANE"
     private var dialogRadarLongPress: ObjectDialogue? = null
     private var doNotSavePref = false
@@ -621,7 +621,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             nexradState.curRadar = idxInt
             if (progress != 50000) {
                 UtilityRadarUI.setupContextMenu(
-                        alertDialogStatusList,
+                        dialogStatusList,
                         locXCurrent,
                         locYCurrent,
                         this@WXGLRadarActivityMultiPane,
@@ -705,13 +705,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun getLatLon() = LatLon(locXCurrent, locYCurrent)
 
     private fun setupAlertDialogRadarLongPress() {
-        dialogRadarLongPress = ObjectDialogue(this, alertDialogStatusList)
+        dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)
         dialogRadarLongPress!!.setNegativeButton { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
         dialogRadarLongPress!!.connect { dialog, which ->
-            val strName = alertDialogStatusList[which]
+            val strName = dialogStatusList[which]
             UtilityRadarUI.doLongPressAction(
                     strName,
                     this,
