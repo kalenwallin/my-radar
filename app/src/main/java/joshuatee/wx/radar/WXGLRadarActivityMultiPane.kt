@@ -79,10 +79,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
-    private var wxglRenders = mutableListOf<WXGLRender>() // comment out
-    private var wxglSurfaceViews = mutableListOf<WXGLSurfaceView>() // comment out
+//    private var wxglRenders = mutableListOf<WXGLRender>() // comment out
+//    private var wxglSurfaceViews = mutableListOf<WXGLSurfaceView>() // comment out
     private var tilt = "0" // comment out
-    private var oldRadarSites = Array(2) { "" } // comment out
+//    private var oldRadarSites = Array(2) { "" } // comment out
     private lateinit var objectImageMap: ObjectImageMap
     private lateinit var pauseButton: MenuItem
     private lateinit var animateButton: MenuItem
@@ -90,16 +90,16 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var frameCountGlobal = 0
     private var locXCurrent = ""
     private var locYCurrent = ""
-    private var latD = 0.0 // comment out
-    private var lonD = 0.0 // comment out
+//    private var latD = 0.0 // comment out
+//    private var lonD = 0.0 // comment out
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
-    private var curRadar = 0 // comment out
+//    private var curRadar = 0 // comment out
     private val alertDialogStatusList = mutableListOf<String>()
     private var idxIntAl = 0
     private var prefPrefix = "WXOGL_DUALPANE"
-    private var relativeLayouts = mutableListOf<RelativeLayout>() // comment out
-    private var wxglTextObjects = mutableListOf<WXGLTextObject>() // comment out
+//    private var relativeLayouts = mutableListOf<RelativeLayout>() // comment out
+//    private var wxglTextObjects = mutableListOf<WXGLTextObject>() // comment out
     private var dialogRadarLongPress: ObjectDialogue? = null
     private var doNotSavePref = false
     private var useSinglePanePref = false
@@ -180,7 +180,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityUI.immersiveMode(this)
         locXCurrent = joshuatee.wx.settings.Location.x
         locYCurrent = joshuatee.wx.settings.Location.y
-        oldRadarSites = Array(numberOfPanes) { "" }
+//        oldRadarSites = Array(numberOfPanes) { "" }
         if (numberOfPanes == 4) {
             widthDivider = 2
             prefPrefix = "WXOGL_QUADPANE"
@@ -193,68 +193,68 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
-        // nexradState = NexradState(this, numberOfPanes, listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4), widthDivider, heightDivider)
-        // nexradState.setupMultiPaneObjects()
+        nexradState = NexradState(this, numberOfPanes, listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4), widthDivider, heightDivider)
+        nexradState.setupMultiPaneObjects()
         val latLonListAsDoubles = UtilityLocation.getGps(this)
-        latD = latLonListAsDoubles[0]
-        lonD = latLonListAsDoubles[1]
+        nexradState.latD = latLonListAsDoubles[0]
+        nexradState.lonD = latLonListAsDoubles[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
         //
         // setup WXGLSurfaceViews, WXGLRenders
         //
-        repeat(numberOfPanes) {
-            wxglSurfaceViews.add(WXGLSurfaceView(this, widthDivider, numberOfPanes, heightDivider))
-            wxglRenders.add(WXGLRender(this, it))
-        }
-        repeat(numberOfPanes) {
-            wxglSurfaceViews[it].idxInt = it
-            wxglRenders[it].radarStatusStr = (it + 1).toString()
-            wxglRenders[it].indexString = (it + 1).toString()
-        }
+//        repeat(numberOfPanes) {
+//            wxglSurfaceViews.add(WXGLSurfaceView(this, widthDivider, numberOfPanes, heightDivider))
+//            wxglRenders.add(WXGLRender(this, it))
+//        }
+//        repeat(numberOfPanes) {
+//            wxglSurfaceViews[it].idxInt = it
+//            wxglRenders[it].radarStatusStr = (it + 1).toString()
+//            wxglRenders[it].indexString = (it + 1).toString()
+//        }
         //
         // set dimensions of layouts
         //
-        val elementIds = listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4)
-        if (numberOfPanes == 4) {
-            wxglRenders.indices.forEach {
-                relativeLayouts.add(findViewById(elementIds[it]))
-                relativeLayouts[it].addView(wxglSurfaceViews[it])
-                val params = relativeLayouts[it].layoutParams
-                if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)
-                    params.height = MyApplication.dm.heightPixels / 2 + UtilityUI.statusBarHeight(this)
-                else
-                    params.height = MyApplication.dm.heightPixels /
-                            2 - UIPreferences.actionBarHeight /
-                            2 - UtilityUI.statusBarHeight(this) / 2 -
-                            (UtilityUI.navigationBarHeight(this) / 2.0).toInt()
-                if (UIPreferences.radarToolbarTransparent && !UIPreferences.radarImmersiveMode && numberOfPanes == 4) {
-                    params.height = MyApplication.dm.heightPixels / 2 - UtilityUI.statusBarHeight(this) / 2
-                }
-                params.width = MyApplication.dm.widthPixels / 2
-            }
-        } else if (numberOfPanes == 2) {
-            wxglRenders.indices.forEach {
-                relativeLayouts.add(findViewById(elementIds[it]))
-                relativeLayouts[it].addView(wxglSurfaceViews[it])
-                val params = relativeLayouts[it].layoutParams
-                if (!landScape) {
-                    params.height = MyApplication.dm.heightPixels / 2 -
-                            (UIPreferences.actionBarHeight / 2) - UtilityUI.statusBarHeight(this) / 2 -
-                            (UtilityUI.navigationBarHeight(this) / 2.0).toInt()
-                    params.width = MyApplication.dm.widthPixels
-                } else {
-                    params.width = MyApplication.dm.widthPixels
-                    params.height = MyApplication.dm.heightPixels
-                }
-            }
-        }
-        wxglRenders.indices.forEach {
+//        val elementIds = listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4)
+//        if (numberOfPanes == 4) {
+//            wxglRenders.indices.forEach {
+//                relativeLayouts.add(findViewById(elementIds[it]))
+//                relativeLayouts[it].addView(wxglSurfaceViews[it])
+//                val params = relativeLayouts[it].layoutParams
+//                if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)
+//                    params.height = MyApplication.dm.heightPixels / 2 + UtilityUI.statusBarHeight(this)
+//                else
+//                    params.height = MyApplication.dm.heightPixels /
+//                            2 - UIPreferences.actionBarHeight /
+//                            2 - UtilityUI.statusBarHeight(this) / 2 -
+//                            (UtilityUI.navigationBarHeight(this) / 2.0).toInt()
+//                if (UIPreferences.radarToolbarTransparent && !UIPreferences.radarImmersiveMode && numberOfPanes == 4) {
+//                    params.height = MyApplication.dm.heightPixels / 2 - UtilityUI.statusBarHeight(this) / 2
+//                }
+//                params.width = MyApplication.dm.widthPixels / 2
+//            }
+//        } else if (numberOfPanes == 2) {
+//            wxglRenders.indices.forEach {
+//                relativeLayouts.add(findViewById(elementIds[it]))
+//                relativeLayouts[it].addView(wxglSurfaceViews[it])
+//                val params = relativeLayouts[it].layoutParams
+//                if (!landScape) {
+//                    params.height = MyApplication.dm.heightPixels / 2 -
+//                            (UIPreferences.actionBarHeight / 2) - UtilityUI.statusBarHeight(this) / 2 -
+//                            (UtilityUI.navigationBarHeight(this) / 2.0).toInt()
+//                    params.width = MyApplication.dm.widthPixels
+//                } else {
+//                    params.width = MyApplication.dm.widthPixels
+//                    params.height = MyApplication.dm.heightPixels
+//                }
+//            }
+//        }
+        nexradState.wxglRenders.indices.forEach {
             NexradDraw.initGlView(
-                    wxglSurfaceViews[it],
-                    wxglSurfaceViews,
-                    wxglRenders[it],
-                    wxglRenders,
+                    nexradState.wxglSurfaceViews[it],
+                    nexradState.wxglSurfaceViews,
+                    nexradState.wxglRenders[it],
+                    nexradState.wxglRenders,
                     this,
                     toolbar,
                     toolbarBottom,
@@ -269,14 +269,14 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 R.id.map,
                 toolbar,
                 toolbarBottom,
-                relativeLayouts.toList() as List<View> + wxglSurfaceViews.toList() as List<View>
+                nexradState.relativeLayouts.toList() as List<View> + nexradState.wxglSurfaceViews.toList() as List<View>
         )
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         //
         // set radar sites
         //
         // FIXME TODO move to NexradState
-        wxglRenders.forEachIndexed { index, wxglRender ->
+        nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
             var initialRadarSite = arguments[0]
             if (arguments[0] == "") {
                 initialRadarSite = joshuatee.wx.settings.Location.rid
@@ -289,7 +289,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
         if (RadarPreferences.dualpaneshareposn) {
                 (1 until numberOfPanes).forEach {
-                    wxglRenders[it].rid = wxglRenders[0].rid
+                    nexradState.wxglRenders[it].rid = nexradState.wxglRenders[0].rid
                 }
         }
         //
@@ -297,9 +297,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // FIXME TODO move to NexradState
         val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
-        wxglRenders.indices.forEach {
-            oldRadarSites[it] = ""
-            wxglRenders[it].product = Utility.readPref(this, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
+        nexradState.wxglRenders.indices.forEach {
+            nexradState.oldRadarSites[it] = ""
+            nexradState.wxglRenders[it].product = Utility.readPref(this, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
         }
         var zoomPref = "_ZOOM1"
         var xPref = "_X1"
@@ -313,24 +313,24 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // restore session (x, y, zoom)
         //
         // FIXME TODO move to NexradState
-        wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
-        wxglRenders[0].setViewInitial(
+        nexradState.wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
+        nexradState.wxglRenders[0].setViewInitial(
                 Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
                 Utility.readPrefFloat(this, prefPrefix + xPref, 0.0f),
                 Utility.readPrefFloat(this, prefPrefix + yPref, 0.0f)
         )
         if (RadarPreferences.dualpaneshareposn) {
             (1 until numberOfPanes).forEach {
-                wxglSurfaceViews[it].scaleFactor = wxglSurfaceViews[0].scaleFactor
-                wxglRenders[it].setViewInitial(
+                nexradState.wxglSurfaceViews[it].scaleFactor = nexradState.wxglSurfaceViews[0].scaleFactor
+                nexradState.wxglRenders[it].setViewInitial(
                         Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
-                        wxglRenders[0].x, wxglRenders[0].y
+                        nexradState.wxglRenders[0].x, nexradState.wxglRenders[0].y
                 )
             }
         } else {
             (1 until numberOfPanes).forEach {
-                wxglSurfaceViews[it].scaleFactor = Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f)
-                wxglRenders[it].setViewInitial(
+                nexradState.wxglSurfaceViews[it].scaleFactor = Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f)
+                nexradState.wxglRenders[it].setViewInitial(
                         Utility.readPrefFloat(this, prefPrefix + "_ZOOM" + (it + 1).toString(), RadarPreferences.wxoglSize.toFloat() / 10.0f),
                         Utility.readPrefFloat(this, prefPrefix + "_X" + (it + 1).toString(), 0.0f),
                         Utility.readPrefFloat(this, prefPrefix + "_Y" + (it + 1).toString(), 0.0f)
@@ -341,11 +341,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // text label object setup
         //
         // FIXME TODO remove after using NexradState
-        wxglSurfaceViews.indices.forEach {
-            wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
-            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
-            wxglTextObjects[it].initializeLabels(this)
-        }
+//        wxglSurfaceViews.indices.forEach {
+//            wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
+//            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
+//            wxglTextObjects[it].initializeLabels(this)
+//        }
         getContentParallel()
         checkForAutoRefresh()
     }
@@ -411,7 +411,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
         animateButton.title = animateButtonPlayString
         if (objectImageMap.visibility == View.GONE) {
-            wxglTextObjects.forEach {
+            nexradState.wxglTextObjects.forEach {
                 it.initializeLabels(this)
                 it.addLabels()
             }
@@ -429,32 +429,32 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         getContentPrep(z)
         initGeom(z)
         FutureVoid(this, {
-            NexradDraw.plotRadar(wxglRenders[z], "", ::getGpsFromDouble, ::getLatLon, false)
+            NexradDraw.plotRadar(nexradState.wxglRenders[z], "", ::getGpsFromDouble, ::getLatLon, false)
         }) {
             glviewShow()
-            wxglSurfaceViews[z].requestRender()
+            nexradState.draw(z)
             setSubTitle()
             UtilityRadarUI.updateLastRadarTime(this)
             if (RadarPreferences.wxoglCenterOnLocation) {
-                wxglSurfaceViews[z].resetView()
+                nexradState.wxglSurfaceViews[z].resetView()
             }
         }
-        NexradLayerDownload.download(this, numberOfPanes, wxglRenders[z], wxglSurfaceViews[z], wxglTextObjects, {})
+        NexradLayerDownload.download(this, numberOfPanes, nexradState.wxglRenders[z], nexradState.wxglSurfaceViews[z], nexradState.wxglTextObjects, {})
     }
 
     private fun getContentPrep(z: Int) {
         // FIXME TODO move into NexradState adjustTdwr
-        if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "TZL"
+        if ((nexradState.wxglRenders[z].product.matches(Regex("N[0-3]Q")) || nexradState.wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(nexradState.wxglRenders[z].rid)) {
+            nexradState.wxglRenders[z].product = "TZL"
         }
-        if (wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "N0Q"
+        if (nexradState.wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(nexradState.wxglRenders[z].rid)) {
+            nexradState.wxglRenders[z].product = "N0Q"
         }
-        if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "TV0"
+        if ((nexradState.wxglRenders[z].product.matches(Regex("N[0-3]U")) || nexradState.wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(nexradState.wxglRenders[z].rid)) {
+            nexradState.wxglRenders[z].product = "TV0"
         }
-        if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "N0U"
+        if (nexradState.wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(nexradState.wxglRenders[z].rid)) {
+            nexradState.wxglRenders[z].product = "N0U"
         }
         toolbar.subtitle = ""
         setToolbarTitle()
@@ -464,11 +464,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun initGeom(z: Int) {
         NexradDraw.initGeom(
                 z,
-                oldRadarSites,
-                wxglRenders,
-                wxglTextObjects,
+                nexradState.oldRadarSites,
+                nexradState.wxglRenders,
+                nexradState.wxglTextObjects,
                 objectImageMap,
-                wxglSurfaceViews,
+                nexradState.wxglSurfaceViews,
                 ::getGpsFromDouble,
                 ::getLatLon,
                 false,
@@ -486,7 +486,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             var priorTime: Long
             frameCountGlobal = frameCount
             val animArray = Array(numberOfPanes) { Array(frameCount) { "" } }
-            wxglRenders.forEachIndexed { z, wxglRender ->
+            nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
                 animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
                 try {
                     animArray[z].indices.forEach { r ->
@@ -502,7 +502,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
-                    wxglRenders.forEachIndexed { z, wxglRender ->
+                    nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
                         animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
                         try {
                             animArray[z].indices.forEach { r ->
@@ -529,18 +529,19 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         break
                     }
                     if (loopCnt > 0) {
-                        wxglRenders.forEachIndexed { z, wxglRender ->
+                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
                             wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", false)
                         }
                     } else {
-                        wxglRenders.forEachIndexed { z, wxglRender ->
+                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
                             wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", true)
                         }
                     }
                     launch(uiDispatcher) { progressUpdate((r + 1).toString(), (animArray[0].size).toString()) }
-                    wxglSurfaceViews.forEach {
-                        it.requestRender()
-                    }
+                    nexradState.drawAll()
+//                    wxglSurfaceViews.forEach {
+//                        it.requestRender()
+//                    }
                     timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
                         SystemClock.sleep(delay - ((timeMilli - priorTime)))
@@ -572,16 +573,16 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun adjustTiltAndProductMenus() {
-        if (WXGLNexrad.isTdwr(wxglRenders[curRadar].product)) {
+        if (WXGLNexrad.isTdwr(nexradState.product)) {
             l3Menu.isVisible = false
             l2Menu.isVisible = false
             tdwrMenu.isVisible = true
-            tiltMenu.isVisible = wxglRenders[curRadar].product.matches(Regex("[A-Z][A-Z][0-2]"))
+            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
         } else {
             l3Menu.isVisible = true
             l2Menu.isVisible = true
             tdwrMenu.isVisible = false
-            tiltMenu.isVisible = wxglRenders[curRadar].product.matches(Regex("[A-Z][0-3][A-Z]"))
+            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][0-3][A-Z]"))
         }
     }
 
@@ -592,7 +593,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             inOglAnimPaused = false
             // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
             // otherwise the new selection might overwrite in the OGLR object - hack
-            if (wxglRenders[0].product.contains("L2") || wxglRenders[1].product.contains("L2")) {
+            if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
                 SystemClock.sleep(2000)
             }
             animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
@@ -614,7 +615,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
-                    UtilityRadarUI.getImageForShare(this, wxglRenders[curRadar], "1")
+                    UtilityRadarUI.getImageForShare(this, nexradState.render, "1")
                 }
             R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers", "false"))
@@ -625,18 +626,18 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_radar3 -> switchRadar(2)
             R.id.action_radar4 -> switchRadar(3)
             R.id.action_n0q, R.id.action_n0q_menu -> {
-                if (!WXGLNexrad.isRidTdwr(wxglRenders[curRadar].rid)) {
-                    wxglRenders[curRadar].product = "N" + tilt + "Q"
+                if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
+                    nexradState.product = "N" + tilt + "Q"
                 } else {
-                    wxglRenders[curRadar].product = "TZL"
+                    nexradState.product = "TZL"
                 }
                 getContentIntelligent()
             }
             R.id.action_n0u, R.id.action_n0u_menu -> {
-                if (!WXGLNexrad.isRidTdwr(wxglRenders[curRadar].rid)) {
-                    wxglRenders[curRadar].product = "N" + tilt + "U"
+                if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
+                    nexradState.product = "N" + tilt + "U"
                 } else {
-                    wxglRenders[curRadar].product = "TV$tilt"
+                    nexradState.product = "TV$tilt"
                 }
                 getContentIntelligent()
             }
@@ -685,18 +686,18 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_radar_4 -> {
                 // FIXME TODO move to NexradState
                 if (!doNotSavePref) {
-                    wxglRenders.forEachIndexed { index, wxglRender ->
+                    nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
                         WXGLNexrad.savePrefs(this, prefPrefix, index + 1, wxglRender)
                     }
                 } else {
-                    wxglRenders.forEachIndexed { index, wxglRender ->
+                    nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
                         WXGLNexrad.saveProductPrefs(this, prefPrefix, index + 1, wxglRender)
                     }
                 }
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
             R.id.action_TDWR -> alertDialogTdwr()
-            R.id.action_ridmap -> objectImageMap.showMap(numberOfPanes, wxglTextObjects)
+            R.id.action_ridmap -> objectImageMap.showMap(numberOfPanes, nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -712,19 +713,19 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun changeTilt(tiltStr: String) {
         tilt = tiltStr
-        wxglRenders[curRadar].product = wxglRenders[curRadar].product.replace("N[0-3]".toRegex(), "N$tilt")
-        title = wxglRenders[curRadar].product
-        getContent(curRadar)
+        nexradState.product = nexradState.product.replace("N[0-3]".toRegex(), "N$tilt")
+        title = nexradState.product
+        getContent(nexradState.curRadar)
     }
 
     // FIXME TODO rename changeProduct
     private fun changeProd(product: String) {
-        wxglRenders[curRadar].product = product
+        nexradState.product = product
         getContentIntelligent()
     }
 
     private fun switchRadar(radarNumber: Int) {
-        curRadar = radarNumber
+        nexradState.curRadar = radarNumber
         idxIntAl = radarNumber
         setToolbarTitle()
         adjustTiltAndProductMenus()
@@ -732,13 +733,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun mapSwitch(newRadar: String) {
         objectImageMap.hideMap()
-        UtilityWXGLTextObject.showLabels(numberOfPanes, wxglTextObjects)
+        UtilityWXGLTextObject.showLabels(numberOfPanes, nexradState.wxglTextObjects)
         if (inOglAnim) {
             inOglAnim = false
             inOglAnimPaused = false
             // if an L2 anim is in process sleep for a bit to let the current decode/render finish
             // otherwise the new selection might overwrite in the OGLR object - hack
-            if (wxglRenders[0].product.contains("L2") || wxglRenders[1].product.contains("L2")) {
+            if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
                 SystemClock.sleep(2000)
             }
             animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
@@ -746,26 +747,26 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
         if (RadarPreferences.dualpaneshareposn) {
             // if one long presses change the currently active radar as well
-            curRadar = idxIntAl
+            nexradState.curRadar = idxIntAl
             // FIXME TODO move to NexradState
-            wxglRenders.indices.forEach {
-                wxglRenders[it].rid = newRadar
-                wxglSurfaceViews[it].scaleFactor = RadarPreferences.wxoglSize / 10.0f
-                wxglRenders[it].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+            nexradState.wxglRenders.indices.forEach {
+                nexradState.wxglRenders[it].rid = newRadar
+                nexradState.wxglSurfaceViews[it].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+                nexradState.wxglRenders[it].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
             }
         } else {
             // if one long presses change the currently active radar as well
-            curRadar = idxIntAl
+            nexradState.curRadar = idxIntAl
             // FIXME TODO move to NexradState
-            wxglRenders[idxIntAl].rid = newRadar
-            wxglSurfaceViews[idxIntAl].scaleFactor = RadarPreferences.wxoglSize / 10.0f
-            wxglRenders[idxIntAl].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+            nexradState.wxglRenders[idxIntAl].rid = newRadar
+            nexradState.wxglSurfaceViews[idxIntAl].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+            nexradState.wxglRenders[idxIntAl].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
         getContentParallel()
     }
 
     private fun showRadarScanInfo() {
-        val scanInfoList = wxglRenders.indices.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+        val scanInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
         ObjectDialogue(this, scanInfoList.joinToString(GlobalVariables.newline + GlobalVariables.newline))
     }
 
@@ -773,12 +774,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         super.onStop()
         // FIXME TODO move to NexradState
         if (!doNotSavePref) {
-            wxglRenders.forEachIndexed { index, wxglRender ->
+            nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
                 WXGLNexrad.savePrefs(this, prefPrefix, index + 1, wxglRender)
             }
         } else {
             // TODO FIXME why is this here?
-            wxglRenders.forEachIndexed { index, wxglRender ->
+            nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
                 WXGLNexrad.saveProductPrefs(this, prefPrefix, index + 1, wxglRender)
             }
         }
@@ -802,12 +803,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         locXCurrent,
                         locYCurrent,
                         this@WXGLRadarActivityMultiPane,
-                        wxglSurfaceViews[idxInt],
-                        wxglRenders[idxIntAl],
+                        nexradState.wxglSurfaceViews[idxInt],
+                        nexradState.wxglRenders[idxIntAl],
                         dialogRadarLongPress!!
                 )
             } else {
-                wxglTextObjects.forEach {
+                nexradState.wxglTextObjects.forEach {
                     it.addLabels()
                 }
             }
@@ -843,17 +844,19 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onPause() {
         mHandler?.let { stopRepeatingTask() }
-        wxglSurfaceViews.forEach {
-            it.onPause()
-        }
+        nexradState.onPause()
+//        wxglSurfaceViews.forEach {
+//            it.onPause()
+//        }
         super.onPause()
     }
 
     override fun onResume() {
         checkForAutoRefresh()
-        wxglSurfaceViews.forEach {
-            it.onResume()
-        }
+        nexradState.onResume()
+//        wxglSurfaceViews.forEach {
+//            it.onResume()
+//        }
         super.onResume()
     }
 
@@ -861,15 +864,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // FIXME TODO move to NexradState
         if (numberOfPanes == 4) {
             title = if (RadarPreferences.dualpaneshareposn) {
-                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + "," + wxglRenders[2].product + "," + wxglRenders[3].product + ")"
+                (nexradState.curRadar + 1).toString() + ":" + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + "," + nexradState.wxglRenders[1].product + "," + nexradState.wxglRenders[2].product + "," + nexradState.wxglRenders[3].product + ")"
             } else {
-                (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") " + wxglRenders[2].rid + "(" + wxglRenders[2].product + ") " + wxglRenders[3].rid + "(" + wxglRenders[3].product + ")"
+                (nexradState.curRadar + 1).toString() + ": " + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + ") " + nexradState.wxglRenders[1].rid + "(" + nexradState.wxglRenders[1].product + ") " + nexradState.wxglRenders[2].rid + "(" + nexradState.wxglRenders[2].product + ") " + nexradState.wxglRenders[3].rid + "(" + nexradState.wxglRenders[3].product + ")"
             }
         } else if (numberOfPanes == 2) {
             title = if (RadarPreferences.dualpaneshareposn) {
-                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + ")"
+                (nexradState.curRadar + 1).toString() + ":" + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + "," + nexradState.wxglRenders[1].product + ")"
             } else {
-                (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") "
+                (nexradState.curRadar + 1).toString() + ": " + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + ") " + nexradState.wxglRenders[1].rid + "(" + nexradState.wxglRenders[1].product + ") "
             }
         }
     }
@@ -885,24 +888,24 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun makeUseOfNewLocation(location: Location) {
-        latD = location.latitude
-        lonD = location.longitude
+        nexradState.latD = location.latitude
+        nexradState.lonD = location.longitude
         getGpsFromDouble()
         // FIXME TODO move to NexradState
-        wxglRenders.indices.forEach {
-            wxglRenders[it].constructLocationDot(locXCurrent, locYCurrent, false)
-            wxglSurfaceViews[it].requestRender()
+        nexradState.wxglRenders.indices.forEach {
+            nexradState.wxglRenders[it].constructLocationDot(locXCurrent, locYCurrent, false)
+            nexradState.draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {
-                wxglSurfaceViews[it].resetView()
-                UtilityWXGLTextObject.hideLabels(it, wxglTextObjects)
-                UtilityWXGLTextObject.showLabels(it, wxglTextObjects)
+                nexradState.wxglSurfaceViews[it].resetView()
+                UtilityWXGLTextObject.hideLabels(it, nexradState.wxglTextObjects)
+                UtilityWXGLTextObject.showLabels(it, nexradState.wxglTextObjects)
             }
         }
     }
 
     private fun getGpsFromDouble() {
-        locXCurrent = latD.toString()
-        locYCurrent = lonD.toString()
+        locXCurrent = nexradState.latD.toString()
+        locYCurrent = nexradState.lonD.toString()
     }
 
     private fun getLatLon() = LatLon(locXCurrent, locYCurrent)
@@ -918,8 +921,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             UtilityRadarUI.doLongPressAction(
                     strName,
                     this,
-                    wxglSurfaceViews[idxIntAl],
-                    wxglRenders[idxIntAl],
+                    nexradState.wxglSurfaceViews[idxIntAl],
+                    nexradState.wxglRenders[idxIntAl],
                     ::longPressRadarSiteSwitch
             )
             dialog.dismiss()
@@ -930,13 +933,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         val newRadarSite = s.parse(UtilityRadarUI.longPressRadarSiteRegex)
         if (RadarPreferences.dualpaneshareposn) {
             // FIXME TODO move to NexradState
-            wxglRenders.forEach {
+            nexradState.wxglRenders.forEach {
                 it.rid = newRadarSite
             }
-            mapSwitch(wxglRenders[curRadar].rid)
+            mapSwitch(nexradState.radarSite)
         } else {
-            wxglRenders[idxIntAl].rid = newRadarSite
-            mapSwitch(wxglRenders[idxIntAl].rid)
+            nexradState.wxglRenders[idxIntAl].rid = newRadarSite
+            mapSwitch(nexradState.wxglRenders[idxIntAl].rid)
         }
     }
 
@@ -948,37 +951,38 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
         objectDialogue.connect { dialog, which ->
             val radarFullName = GlobalArrays.tdwrRadars[which]
-            wxglRenders[curRadar].rid = radarFullName.split(" ")[0]
-            if (wxglRenders[curRadar].product.matches(Regex("N[0-3]Q"))) {
-                wxglRenders[curRadar].product = "TZL"
+            nexradState.radarSite = radarFullName.split(" ")[0]
+            if (nexradState.product.matches(Regex("N[0-3]Q"))) {
+                nexradState.product = "TZL"
             } else {
-                wxglRenders[curRadar].product = "TV0"
+                nexradState.product = "TV0"
             }
-            mapSwitch(wxglRenders[curRadar].rid)
+            mapSwitch(nexradState.radarSite)
             dialog.dismiss()
         }
         objectDialogue.show()
     }
 
     @Synchronized private fun getContentParallel() {
-        wxglRenders.indices.forEach {
+        nexradState.wxglRenders.indices.forEach {
             getContent(it)
         }
     }
 
     private fun glviewShow() {
+        nexradState.showViews()
         // FIXME TODO move to NexradState.showViews
-        wxglSurfaceViews.indices.forEach {
-            wxglSurfaceViews[it].visibility = View.VISIBLE
-            relativeLayouts[it].visibility = View.VISIBLE
-        }
+//        wxglSurfaceViews.indices.forEach {
+//            wxglSurfaceViews[it].visibility = View.VISIBLE
+//            relativeLayouts[it].visibility = View.VISIBLE
+//        }
     }
 
     private fun getContentIntelligent() {
         if (RadarPreferences.dualpaneshareposn) {
             getContentParallel()
         } else {
-            getContent(curRadar)
+            getContent(nexradState.curRadar)
         }
     }
 
@@ -987,7 +991,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // make sure the list is the correct size (more then 3 elements)
         // create another list consisting of the 4th item of each list (the HH:MM:SS)
         // set the subtitle to a string which is the new list joined by "/"
-        val radarInfoList = wxglRenders.indices.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
+        val radarInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
         val tmpArray = radarInfoList.map { it.split(" ") }
         if (tmpArray.all { it.size > 3}) {
             val tmpArray2 = tmpArray.map { it[3] }
@@ -1019,22 +1023,22 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
-            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(numberOfPanes, wxglTextObjects)
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(numberOfPanes, nexradState.wxglTextObjects)
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showRadarShortCuts())
             KeyEvent.KEYCODE_REFRESH -> getContentIntelligent()
             KeyEvent.KEYCODE_DPAD_UP -> if (event.isCtrlPressed) {
                     //wxglSurfaceViews.forEach{ it.zoomOutByKey(numberOfPanes.toFloat()) }
                 } else {
-                    wxglSurfaceViews.forEach { it.onScrollByKeyboard(0.0f, -20.0f) }
+                    nexradState.wxglSurfaceViews.forEach { it.onScrollByKeyboard(0.0f, -20.0f) }
                 }
             KeyEvent.KEYCODE_DPAD_DOWN -> if (event.isCtrlPressed) {
                     //wxglSurfaceViews.forEach{ it.zoomInByKey(numberOfPanes.toFloat()) }
                 } else {
-                    wxglSurfaceViews.forEach { it.onScrollByKeyboard(0.0f, 20.0f) }
+                    nexradState.wxglSurfaceViews.forEach { it.onScrollByKeyboard(0.0f, 20.0f) }
                 }
-            KeyEvent.KEYCODE_DPAD_LEFT -> wxglSurfaceViews.forEach { it.onScrollByKeyboard(-20.0f, 0.0f) }
-            KeyEvent.KEYCODE_DPAD_RIGHT -> wxglSurfaceViews.forEach { it.onScrollByKeyboard(20.0f, 0.0f) }
+            KeyEvent.KEYCODE_DPAD_LEFT -> nexradState.wxglSurfaceViews.forEach { it.onScrollByKeyboard(-20.0f, 0.0f) }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> nexradState.wxglSurfaceViews.forEach { it.onScrollByKeyboard(20.0f, 0.0f) }
             else -> return super.onKeyUp(keyCode, event)
         }
         return true

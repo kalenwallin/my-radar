@@ -19,10 +19,13 @@
 // [REF] consolidate single and multipane as much as possible
 // [REF] nexrad single pane - remove use of wxglRender, wxglSurfaceView and rely on single element list to mimic multipane
 // [REF] NexradState class to bundle wxglrender, surfaceview, textobject, radarSite, prod, old* and methods to restore/save prefs
+// [REF] remove numberOfPanes as nexrad member var
+// [ADD] multipane radar should show warnings in title and tap should go to severe dash
 ```
 [[_TOC_]]
 
 ## 55672 2022_08_19
+* [REF] use NexradState in multi pane Nexrad
 
 ## 55671 2022_08_19
 * [REF] nexrad - migrate away from paneList
