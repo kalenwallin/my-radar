@@ -198,7 +198,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
 
     fun writePreferences(context: Context, nexradArguments: NexradArguments) {
         if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
-            savePrefs(context, "WXOGL", render)
+            savePrefs(context, render)
         }
     }
 
@@ -228,7 +228,8 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
-    private fun savePrefs(context: Context, prefPrefix: String, wxglRender: WXGLRender) {
+    private fun savePrefs(context: Context, wxglRender: WXGLRender) {
+        val prefPrefix = "WXOGL"
         Utility.writePref(context, prefPrefix + "_RID", wxglRender.rid)
         Utility.writePref(context, prefPrefix + "_PROD", wxglRender.product)
         Utility.writePrefFloat(context, prefPrefix + "_ZOOM", wxglRender.zoom)
