@@ -312,25 +312,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             tdwrMenu.isVisible = false
         }
         nexradState.adjustForTdwrSinglePane()
-        // FIXME TODO move into NexradState adjustTdwr
-//        if ((nexradState.product.matches(Regex("N[0-3]Q")) || nexradState.product == "L2REF") && ridIsTdwr) {
-//            if (nexradState.tilt == "3") {
-//                nexradState.tilt = "2"
-//            }
-//            nexradState.product = "TZL"
-//        }
-//        if ((nexradState.product == "TZL" || nexradState.product.startsWith("TZ")) && !ridIsTdwr) {
-//            nexradState.product = "N" + nexradState.tilt + "Q"
-//        }
-//        if ((nexradState.product.matches(Regex("N[0-3]U")) || nexradState.product == "L2VEL") && ridIsTdwr) {
-//            if (nexradState.tilt == "3") {
-//                nexradState.tilt = "2"
-//            }
-//            nexradState.product = "TV${nexradState.tilt}"
-//        }
-//        if (nexradState.product.startsWith("TV") && !ridIsTdwr) {
-//            nexradState.product = "N" + nexradState.tilt + "U"
-//        }
         title = nexradState.product
         adjustTiltMenu()
         setStarButton()
