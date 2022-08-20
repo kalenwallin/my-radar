@@ -17,9 +17,7 @@
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
 // [REF] ObjectNhc (activity) and UtilityNhc (notification) should share code
 // [REF] consolidate single and multipane as much as possible
-// [REF] nexrad single pane - remove use of wxglRender, wxglSurfaceView and rely on single element list to mimic multipane
-// [REF] NexradState class to bundle wxglrender, surfaceview, textobject, radarSite, prod, old* and methods to restore/save prefs
-// [REF] remove numberOfPanes as nexrad member var
+// [REF] NexradState class for locationFragment
 ```
 [[_TOC_]]
 

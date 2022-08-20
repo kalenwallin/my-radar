@@ -99,7 +99,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
     private var legendShown = false
-    private val numberOfPanes = 1
+//    private val numberOfPanes = 1
     private var dialogRadarLongPress: ObjectDialogue? = null
     private val animateButtonPlayString = "Animate Frames"
     private val animateButtonStopString = "Stop animation"
@@ -291,7 +291,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         // TODO FIXME download should take NexradState only
         NexradLayerDownload.download(
                 this,
-                numberOfPanes,
+                nexradState.numberOfPanes,
                 nexradState.render,
                 nexradState.surface,
                 nexradState.wxglTextObjects,
@@ -556,7 +556,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_NVW -> getContentVwp()
             R.id.action_fav -> actionToggleFavorite()
             R.id.action_TDWR -> alertDialogTdwr()
-            R.id.action_ridmap -> objectImageMap.showMap(numberOfPanes, nexradState.wxglTextObjects)
+            R.id.action_ridmap -> objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -909,7 +909,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (keyCode) {
             KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar("2")
             KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) showMultipaneRadar("4")
-            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(numberOfPanes, nexradState.wxglTextObjects)
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) {
                     if (inOglAnim) {
