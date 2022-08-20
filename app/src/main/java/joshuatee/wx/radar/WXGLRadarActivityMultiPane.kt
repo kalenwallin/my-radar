@@ -275,6 +275,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // set radar sites
         //
+        // FIXME TODO move to NexradState
         wxglRenders.forEachIndexed { index, wxglRender ->
             var initialRadarSite = arguments[0]
             if (arguments[0] == "") {
@@ -294,6 +295,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // restore last product used
         //
+        // FIXME TODO move to NexradState
         val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
         wxglRenders.indices.forEach {
             oldRadarSites[it] = ""
@@ -310,6 +312,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // restore session (x, y, zoom)
         //
+        // FIXME TODO move to NexradState
         wxglSurfaceViews[0].scaleFactor = Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f)
         wxglRenders[0].setViewInitial(
                 Utility.readPrefFloat(this, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
@@ -337,6 +340,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // text label object setup
         //
+        // FIXME TODO remove after using NexradState
         wxglSurfaceViews.indices.forEach {
             wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
