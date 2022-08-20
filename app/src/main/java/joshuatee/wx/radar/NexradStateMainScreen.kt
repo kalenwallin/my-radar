@@ -94,22 +94,4 @@ class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, home
             wxglRenders[idx].product = "N0U"
         }
     }
-
-//    var product: String
-//        get() = wxglRenders[curRadar].product
-//        set(prod) {
-//            wxglRenders[curRadar].product = prod
-//        }
-//
-//    var radarSite: String
-//        get() = wxglRenders[curRadar].rid
-//        set(rid) {
-//            wxglRenders[curRadar].rid = rid
-//        }
-//
-//    val surface: WXGLSurfaceView
-//        get() = wxglSurfaceViews[curRadar]
-//
-//    val render: WXGLRender
-//        get() = wxglRenders[curRadar]
 }
