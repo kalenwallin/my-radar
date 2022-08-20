@@ -25,7 +25,6 @@ import android.content.Context
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.R
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
 
 object WXGLNexrad {
