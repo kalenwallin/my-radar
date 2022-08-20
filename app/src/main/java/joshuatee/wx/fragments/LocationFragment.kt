@@ -517,19 +517,14 @@ class LocationFragment : Fragment() {
     }
 
     private fun longPressRadarSiteSwitch(strName: String) {
-        val ridNew = strName.parse(UtilityRadarUI.longPressRadarSiteRegex)
+        val newRadarSite = strName.parse(UtilityRadarUI.longPressRadarSiteRegex)
         val oldRidIdx = nexradState.wxglRenders[idxIntG].rid
-        nexradState.adjustPaneTo(idxIntG, ridNew)
-//        nexradState.wxglRenders[idxIntG].rid = ridNew
-//        nexradState.wxglSurfaceViews[idxIntG].scaleFactor = RadarPreferences.wxoglSize / 10.0f
-//        nexradState.wxglRenders[idxIntG].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+        nexradState.adjustPaneTo(idxIntG, newRadarSite)
         if (idxIntG != oglrIdx) {
             UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + nexradState.wxglRenders[idxIntG].rid)
             Utility.writePref(activityReference, "HOMESCREEN_FAV", UIPreferences.homescreenFav)
         }
         radarLocationChangedAl[idxIntG] = true
-        // TODO FIXME move to NexradState in this and one other spot
-
         getRadar(idxIntG)
     }
 

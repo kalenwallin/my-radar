@@ -63,10 +63,6 @@ class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, home
     }
 
     fun adjustPaneTo(index: Int, newRadarSite: String) {
-//        radarSite = newRadarSite
-//        surface.scaleFactor = RadarPreferences.wxoglSize / 10.0f
-//        render.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
-
         wxglRenders[index].rid = newRadarSite
         wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
         wxglRenders[index].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
