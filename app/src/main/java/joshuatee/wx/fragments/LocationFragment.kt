@@ -108,8 +108,6 @@ class LocationFragment : Fragment() {
         wxglTextObjects.clear()
         var index = 0
         homeScreenTokens.forEach { token ->
-//            val widthDivider = 1
-//            val numPanes = 1
             if (token == "TXT-CC" || token == "TXT-CC2") {
                 if (!currentConditionsAdded && objectCardCurrentConditions != null) {
                     box.addWidget(objectCardCurrentConditions!!.get())
