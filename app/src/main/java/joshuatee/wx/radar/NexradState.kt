@@ -175,6 +175,28 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    fun adjustForTdwrSinglePane() {
+        val ridIsTdwr = WXGLNexrad.isRidTdwr(radarSite)
+        if ((product.matches(Regex("N[0-3]Q")) || product == "L2REF") && ridIsTdwr) {
+            if (tilt == "3") {
+                tilt = "2"
+            }
+            product = "TZL"
+        }
+        if ((product == "TZL" || product.startsWith("TZ")) && !ridIsTdwr) {
+            product = "N" + tilt + "Q"
+        }
+        if ((product.matches(Regex("N[0-3]U")) || product == "L2VEL") && ridIsTdwr) {
+            if (tilt == "3") {
+                tilt = "2"
+            }
+            product = "TV${tilt}"
+        }
+        if (product.startsWith("TV") && !ridIsTdwr) {
+            product = "N" + tilt + "U"
+        }
+    }
+
     var product: String
         get() = wxglRenders[curRadar].product
         set(prod) {
