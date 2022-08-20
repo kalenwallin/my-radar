@@ -41,7 +41,6 @@ import joshuatee.wx.telecine.TelecineService
 import joshuatee.wx.ui.ObjectToolbar
 import joshuatee.wx.ui.UtilityToolbar
 
-@TargetApi(Build.VERSION_CODES.LOLLIPOP)
 abstract class VideoRecordActivity : AppCompatActivity() {
 
     companion object {
@@ -92,7 +91,7 @@ abstract class VideoRecordActivity : AppCompatActivity() {
 
     protected fun checkOverlayPerms() {
         if (isStoragePermissionGranted) {
-            if (Build.VERSION.SDK_INT > 22) checkDrawOverlayPermission() else fireScreenCaptureIntent()
+            checkDrawOverlayPermission()
         }
     }
 
