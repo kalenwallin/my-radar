@@ -23,6 +23,7 @@
 
 ## 55674 2022_08_20
 * [REF] more work on NexradState
+* [REF] LocationFragment, remove paneList and SDK check 23 related to activity
 
 ## 55673 2022_08_20
 * [REF] more work on NexradState

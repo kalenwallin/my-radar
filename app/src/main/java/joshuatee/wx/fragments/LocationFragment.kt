@@ -741,29 +741,12 @@ class LocationFragment : Fragment() {
         locationDialogue.show()
     }
 
-    // FIXME change to return context and use getContext in API greater then 22
     // FIXME duplicate for 2 other areas
     private val activityReference: FragmentActivity
         get() {
             if (mActivity == null) {
-                mActivity = if (android.os.Build.VERSION.SDK_INT >= 23 ) {
-                    activity
-                } else {
-                    activity
-                }
+                mActivity = activity
             }
             return mActivity!!
         }
-
-//    private val activityReferenceWithNull: FragmentActivity?
-//        get() {
-//            if (mActivity == null) {
-//                mActivity = if (android.os.Build.VERSION.SDK_INT >= 23 ) {
-//                    activity
-//                } else {
-//                    activity
-//                }
-//            }
-//            return mActivity
-//        }
 }
