@@ -24,6 +24,7 @@ package joshuatee.wx.radar
 import android.app.Activity
 import android.content.Context
 import android.widget.RelativeLayout
+import joshuatee.wx.settings.RadarPreferences
 
 // NOT CURRENTLY USED
 
@@ -61,6 +62,36 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
             wxglTextObjects.add(WXGLTextObject(activity, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects.last().initializeLabels(activity)
+        }
+    }
+
+    fun readPreferences(arguments: Array<String>?, nexradArguments: NexradArguments) {
+        product = "N0Q"
+        if (arguments == null) {
+            radarSite = joshuatee.wx.settings.Location.rid
+        } else {
+            radarSite = arguments[0]
+        }
+        // hack, in rare cases a user will save a location that doesn't pick up RID
+        if (radarSite == "") {
+            radarSite = "TLX"
+        }
+        if (arguments != null && arguments.size > 2) {
+            product = arguments[2]
+            if (product == "N0R") {
+                product = "N0Q"
+            }
+        }
+        if (RadarPreferences.wxoglRememberLocation && !nexradArguments.archiveMode && !nexradArguments.fixedSite) {
+            surface.scaleFactor = RadarPreferences.wxoglZoom
+            if (RadarPreferences.wxoglRid != "") {
+                radarSite = RadarPreferences.wxoglRid
+            }
+            product = RadarPreferences.wxoglProd
+            render.setViewInitial(RadarPreferences.wxoglZoom, RadarPreferences.wxoglX, RadarPreferences.wxoglY)
+        } else {
+            surface.scaleFactor = RadarPreferences.wxoglSize / 10.0f
+            render.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
     }
 
