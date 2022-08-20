@@ -576,10 +576,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun mapSwitch(newRadarSite: String) {
         objectImageMap.hideMap()
         nexradState.adjustPaneTo(newRadarSite)
-        // FIXME TODO move to NexradState
-//        nexradState.radarSite = radarSite
-//        nexradState.surface.scaleFactor = RadarPreferences.wxoglSize / 10.0f
-//        nexradState.render.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         adjustTiltMenu()
         getContent()
     }
