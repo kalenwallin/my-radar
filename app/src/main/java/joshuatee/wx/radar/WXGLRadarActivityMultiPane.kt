@@ -87,7 +87,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val alertDialogStatusList = mutableListOf<String>()
-    private var idxIntAl = 0
     private var prefPrefix = "WXOGL_DUALPANE"
     private var dialogRadarLongPress: ObjectDialogue? = null
     private var doNotSavePref = false
@@ -636,7 +635,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun switchRadar(radarNumber: Int) {
         nexradState.curRadar = radarNumber
-        idxIntAl = radarNumber
         setToolbarTitle()
         adjustTiltAndProductMenus()
     }
@@ -657,10 +655,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
         // TODO FIXME why is idxIntAl assigned to curRadar at this point?
         if (RadarPreferences.dualpaneshareposn) {
-            nexradState.curRadar = idxIntAl
             nexradState.adjustAllPanesTo(newRadarSite)
         } else {
-            nexradState.curRadar = idxIntAl
             nexradState.adjustOnePaneTo(nexradState.curRadar, newRadarSite)
         }
         getContentParallel()
@@ -687,15 +683,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
-            idxIntAl = idxInt
+            nexradState.curRadar = idxInt
             if (progress != 50000) {
                 UtilityRadarUI.setupContextMenu(
                         alertDialogStatusList,
                         locXCurrent,
                         locYCurrent,
                         this@WXGLRadarActivityMultiPane,
-                        nexradState.wxglSurfaceViews[idxInt],
-                        nexradState.wxglRenders[idxIntAl],
+                        nexradState.surface,
+                        nexradState.render,
                         dialogRadarLongPress!!
                 )
             } else {
@@ -784,8 +780,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             UtilityRadarUI.doLongPressAction(
                     strName,
                     this,
-                    nexradState.wxglSurfaceViews[idxIntAl],
-                    nexradState.wxglRenders[idxIntAl],
+                    nexradState.surface,
+                    nexradState.render,
                     ::longPressRadarSiteSwitch
             )
             dialog.dismiss()
@@ -798,8 +794,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             nexradState.setAllPanesTo(newRadarSite)
             mapSwitch(nexradState.radarSite)
         } else {
-            nexradState.wxglRenders[idxIntAl].rid = newRadarSite
-            mapSwitch(nexradState.wxglRenders[idxIntAl].rid)
+            nexradState.radarSite = newRadarSite
+            mapSwitch(nexradState.radarSite)
         }
     }
 
