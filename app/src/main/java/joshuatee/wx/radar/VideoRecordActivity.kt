@@ -116,16 +116,14 @@ abstract class VideoRecordActivity : AppCompatActivity() {
     }
 
     private fun checkDrawOverlayPermission() {
-        if (Build.VERSION.SDK_INT >= 23) {
-            /** check if we already  have permission to draw over other apps  */
-            if (!Settings.canDrawOverlays(this)) {
-                /** if not construct intent to request permission  */
-                val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
-                /** request permission via start activity for result  */
-                startActivityForResult(intent, REQUEST_CODE_PERM)
-            } else {
-                fireScreenCaptureIntent()
-            }
+        /** check if we already  have permission to draw over other apps  */
+        if (!Settings.canDrawOverlays(this)) {
+            /** if not construct intent to request permission  */
+            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+            /** request permission via start activity for result  */
+            startActivityForResult(intent, REQUEST_CODE_PERM)
+        } else {
+            fireScreenCaptureIntent()
         }
     }
 
