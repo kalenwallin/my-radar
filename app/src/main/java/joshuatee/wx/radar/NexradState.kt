@@ -38,7 +38,7 @@ import joshuatee.wx.ui.UtilityUI
 // cut-over for multi-pane
 // cut-over for location fragment
 
-class NexradState(activity: Activity, private val numberOfPanes: Int, relativeLayoutResIdList: List<Int>, widthDivider: Int, heightDivider: Int) {
+class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResIdList: List<Int>, widthDivider: Int, heightDivider: Int) {
 
     val wxglRenders = mutableListOf<WXGLRender>()
     val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
