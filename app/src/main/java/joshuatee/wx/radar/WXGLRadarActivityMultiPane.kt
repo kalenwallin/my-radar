@@ -362,7 +362,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         FutureVoid(this, {
             NexradDraw.plotRadar(nexradState.wxglRenders[z], "", ::getGpsFromDouble, ::getLatLon, false)
         }) {
-            glviewShow()
+            nexradState.showViews()
             nexradState.draw(z)
             setSubTitle()
             UtilityRadarUI.updateLastRadarTime(this)
@@ -409,7 +409,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
-        glviewShow()
+        nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
             var file: File
@@ -888,11 +888,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.wxglRenders.indices.forEach {
             getContent(it)
         }
-    }
-
-    // TODO FIXME no need for a method, use statement directly
-    private fun glviewShow() {
-        nexradState.showViews()
     }
 
     private fun getContentIntelligent() {
