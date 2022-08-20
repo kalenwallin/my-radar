@@ -162,16 +162,19 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.lonD = latLonArrD[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
-
+        NexradDraw.initGlView(nexradState.curRadar, nexradState,this, changeListener, nexradArguments.archiveMode)
+        //
+        // clickable map setup
+        //
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
-
-        NexradDraw.initGlView(nexradState.curRadar, nexradState,this, changeListener, nexradArguments.archiveMode)
+        //
+        // set config, show color palette legend, get content, and check for auto refresh
+        //
         nexradState.readPreferences(arguments, nexradArguments)
         if (RadarPreferences.showLegend) {
             showLegend()
         }
-//        title = nexradState.product
         checkForAutoRefresh()
         getContent()
     }
