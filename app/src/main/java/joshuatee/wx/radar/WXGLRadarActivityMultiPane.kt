@@ -569,23 +569,23 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 }
                 getContentIntelligent()
             }
-            R.id.action_n0b -> changeProd("N" + tilt + "B")
-            R.id.action_n0g -> changeProd("N" + tilt + "G")
-            R.id.action_n0s -> changeProd("N" + tilt + "S")
-            R.id.action_net -> changeProd("EET")
-            R.id.action_N0X -> changeProd("N" + tilt + "X")
-            R.id.action_N0C -> changeProd("N" + tilt + "C")
-            R.id.action_N0K -> changeProd("N" + tilt + "K")
-            R.id.action_H0C -> changeProd("H" + tilt + "C")
+            R.id.action_n0b -> changeProduct("N" + tilt + "B")
+            R.id.action_n0g -> changeProduct("N" + tilt + "G")
+            R.id.action_n0s -> changeProduct("N" + tilt + "S")
+            R.id.action_net -> changeProduct("EET")
+            R.id.action_N0X -> changeProduct("N" + tilt + "X")
+            R.id.action_N0C -> changeProduct("N" + tilt + "C")
+            R.id.action_N0K -> changeProduct("N" + tilt + "K")
+            R.id.action_H0C -> changeProduct("H" + tilt + "C")
             R.id.action_about -> showRadarScanInfo()
-            R.id.action_vil -> changeProd("DVL")
-            R.id.action_dsp -> changeProd("DSA")
-            R.id.action_daa -> changeProd("DAA")
-            R.id.action_nsw -> changeProd("NSW")
-            R.id.action_ncr -> changeProd("NCR")
-            R.id.action_ncz -> changeProd("NCZ")
-            R.id.action_l2vel -> changeProd("L2VEL")
-            R.id.action_l2ref -> changeProd("L2REF")
+            R.id.action_vil -> changeProduct("DVL")
+            R.id.action_dsp -> changeProduct("DSA")
+            R.id.action_daa -> changeProduct("DAA")
+            R.id.action_nsw -> changeProduct("NSW")
+            R.id.action_ncr -> changeProduct("NCR")
+            R.id.action_ncz -> changeProduct("NCZ")
+            R.id.action_l2vel -> changeProduct("L2VEL")
+            R.id.action_l2ref -> changeProduct("L2REF")
             R.id.action_tilt1 -> changeTilt("0")
             R.id.action_tilt2 -> changeTilt("1")
             R.id.action_tilt3 -> changeTilt("2")
@@ -646,8 +646,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         getContent(nexradState.curRadar)
     }
 
-    // FIXME TODO rename changeProduct
-    private fun changeProd(product: String) {
+    private fun changeProduct(product: String) {
         nexradState.product = product
         getContentIntelligent()
     }
