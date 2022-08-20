@@ -170,8 +170,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradState.curRadar,
                 nexradState,
                 this,
-                toolbar,
-                toolbarBottom,
                 changeListener,
                 nexradArguments.archiveMode
         )

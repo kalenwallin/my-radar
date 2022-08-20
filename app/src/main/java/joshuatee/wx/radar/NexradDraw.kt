@@ -52,9 +52,7 @@ internal object NexradDraw {
     fun initGlView(
             index: Int,
             nexradState: NexradState,
-            activity: Activity,
-            toolbar: Toolbar,
-            toolbarBottom: Toolbar,
+            activity: VideoRecordActivity,
             changeListener: WXGLSurfaceView.OnProgressChangeListener,
             archived: Boolean = false
     ) {
@@ -64,8 +62,8 @@ internal object NexradDraw {
         nexradState.wxglSurfaceViews[index].fullScreen = true
         nexradState.wxglSurfaceViews[index].setOnProgressChangeListener(changeListener)
         nexradState.wxglSurfaceViews[index].renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
-        nexradState.wxglSurfaceViews[index].toolbar = toolbar
-        nexradState.wxglSurfaceViews[index].toolbarBottom = toolbarBottom
+        nexradState.wxglSurfaceViews[index].toolbar = activity.toolbar
+        nexradState.wxglSurfaceViews[index].toolbarBottom = activity.toolbarBottom
         nexradState.wxglSurfaceViews[index].archiveMode = archived
     }
 
