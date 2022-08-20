@@ -99,7 +99,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
     private var legendShown = false
-//    private val numberOfPanes = 1
     private var dialogRadarLongPress: ObjectDialogue? = null
     private val animateButtonPlayString = "Animate Frames"
     private val animateButtonStopString = "Stop animation"
