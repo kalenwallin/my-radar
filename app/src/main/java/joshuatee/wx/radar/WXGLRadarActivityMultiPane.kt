@@ -215,32 +215,33 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // set radar sites
         //
+        nexradState.readPreferencesMultipaneRadarSite(this, arguments, useSinglePanePref, prefPrefix)
         // FIXME TODO move to NexradState
-        nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
-            var initialRadarSite = arguments[0]
-            if (arguments[0] == "") {
-                initialRadarSite = joshuatee.wx.settings.Location.rid
-            }
-            if (!useSinglePanePref) {
-                wxglRender.rid = Utility.readPref(this, prefPrefix + "_RID" + (index + 1).toString(), initialRadarSite)
-            } else {
-                wxglRender.rid = Utility.readPref(this, prefPrefix + "_RID", initialRadarSite)
-            }
-        }
-        if (RadarPreferences.dualpaneshareposn) {
-                (1 until nexradState.numberOfPanes).forEach {
-                    nexradState.wxglRenders[it].rid = nexradState.wxglRenders[0].rid
-                }
-        }
+//        nexradState.wxglRenders.forEachIndexed { index, wxglRender ->
+//            var initialRadarSite = arguments[0]
+//            if (arguments[0] == "") {
+//                initialRadarSite = joshuatee.wx.settings.Location.rid
+//            }
+//            if (!useSinglePanePref) {
+//                wxglRender.rid = Utility.readPref(this, prefPrefix + "_RID" + (index + 1).toString(), initialRadarSite)
+//            } else {
+//                wxglRender.rid = Utility.readPref(this, prefPrefix + "_RID", initialRadarSite)
+//            }
+//        }
+//        if (RadarPreferences.dualpaneshareposn) {
+//                (1 until nexradState.numberOfPanes).forEach {
+//                    nexradState.wxglRenders[it].rid = nexradState.wxglRenders[0].rid
+//                }
+//        }
         //
         // restore last product used
         //
         // FIXME TODO move to NexradState
-        val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
-        nexradState.wxglRenders.indices.forEach {
-            nexradState.oldRadarSites[it] = ""
-            nexradState.wxglRenders[it].product = Utility.readPref(this, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
-        }
+//        val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
+//        nexradState.wxglRenders.indices.forEach {
+//            nexradState.oldRadarSites[it] = ""
+//            nexradState.wxglRenders[it].product = Utility.readPref(this, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
+//        }
         var zoomPref = "_ZOOM1"
         var xPref = "_X1"
         var yPref = "_Y1"

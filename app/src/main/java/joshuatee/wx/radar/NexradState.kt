@@ -30,6 +30,7 @@ import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.util.Utility
 
 // NOT CURRENTLY USED
 
@@ -135,6 +136,32 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
             surface.scaleFactor = RadarPreferences.wxoglSize / 10.0f
             render.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
+    }
+
+    fun readPreferencesMultipaneRadarSite(context: Context, arguments: Array<String>?, useSinglePanePref: Boolean, prefPrefix: String) {
+        wxglRenders.forEachIndexed { index, wxglRender ->
+            var initialRadarSite = arguments!![0]
+            if (arguments[0] == "") {
+                initialRadarSite = joshuatee.wx.settings.Location.rid
+            }
+            if (!useSinglePanePref) {
+                wxglRender.rid = Utility.readPref(context, prefPrefix + "_RID" + (index + 1).toString(), initialRadarSite)
+            } else {
+                wxglRender.rid = Utility.readPref(context, prefPrefix + "_RID", initialRadarSite)
+            }
+        }
+        if (RadarPreferences.dualpaneshareposn) {
+            (1 until numberOfPanes).forEach {
+                wxglRenders[it].rid = wxglRenders[0].rid
+            }
+        }
+
+        val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
+        wxglRenders.indices.forEach {
+            oldRadarSites[it] = ""
+            wxglRenders[it].product = Utility.readPref(context, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
+        }
+
     }
 
     fun writePreferences(context: Context, nexradArguments: NexradArguments) {
