@@ -117,54 +117,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityFileManagement.deleteCacheFiles(this)
         var widthDivider = 1
         var heightDivider = 2
-        val layoutType: Int
         //
         // determine correct layout to use
         //
-        // TODO FIXME move layout determination and super call to method if possible
-        if (numberOfPanes == 2) {
-            if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent) {
-                if (landScape) {
-                    layoutType = if (Utility.isThemeAllWhite())
-                        R.layout.activity_uswxoglmultipane_immersive_landscape_white
-                    else
-                        R.layout.activity_uswxoglmultipane_immersive_landscape
-                    heightDivider = 1
-                } else {
-                    layoutType = if (Utility.isThemeAllWhite())
-                        R.layout.activity_uswxoglmultipane_immersive_white
-                    else
-                        R.layout.activity_uswxoglmultipane_immersive
-                }
-            } else {
-                if (landScape) {
-                    layoutType = if (Utility.isThemeAllWhite())
-                        R.layout.activity_uswxoglmultipane_immersive_landscape_white
-                    else
-                        R.layout.activity_uswxoglmultipane_immersive_landscape
-                    heightDivider = 1
-                } else {
-                    layoutType = if (Utility.isThemeAllWhite())
-                        R.layout.activity_uswxoglmultipane_white
-                    else
-                        R.layout.activity_uswxoglmultipane
-                }
-            }
-            super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
-        } else {
-            layoutType = if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent) {
-                if (Utility.isThemeAllWhite())
-                    R.layout.activity_uswxoglmultipane_quad_immersive_white
-                else
-                    R.layout.activity_uswxoglmultipane_quad_immersive
-            } else {
-                if (Utility.isThemeAllWhite())
-                    R.layout.activity_uswxoglmultipane_quad_white
-                else
-                    R.layout.activity_uswxoglmultipane_quad
-            }
-            super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
-        }
+        heightDivider = setupLayout(savedInstanceState, numberOfPanes, heightDivider)
         objectToolbarBottom.connect(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
         UtilityUI.immersiveMode(this)
@@ -218,6 +174,55 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.readPreferencesMultipane(this, arguments, useSinglePanePref, prefPrefix)
         getContentParallel()
         checkForAutoRefresh()
+    }
+
+    private fun setupLayout(savedInstanceState: Bundle?, numberOfPanes: Int, heightDividerF: Int): Int {
+        var heightDivider = heightDividerF
+        val layoutType: Int
+        if (numberOfPanes == 2) {
+            if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent) {
+                if (landScape) {
+                    layoutType = if (Utility.isThemeAllWhite())
+                        R.layout.activity_uswxoglmultipane_immersive_landscape_white
+                    else
+                        R.layout.activity_uswxoglmultipane_immersive_landscape
+                    heightDivider = 1
+                } else {
+                    layoutType = if (Utility.isThemeAllWhite())
+                        R.layout.activity_uswxoglmultipane_immersive_white
+                    else
+                        R.layout.activity_uswxoglmultipane_immersive
+                }
+            } else {
+                if (landScape) {
+                    layoutType = if (Utility.isThemeAllWhite())
+                        R.layout.activity_uswxoglmultipane_immersive_landscape_white
+                    else
+                        R.layout.activity_uswxoglmultipane_immersive_landscape
+                    heightDivider = 1
+                } else {
+                    layoutType = if (Utility.isThemeAllWhite())
+                        R.layout.activity_uswxoglmultipane_white
+                    else
+                        R.layout.activity_uswxoglmultipane
+                }
+            }
+            super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
+        } else {
+            layoutType = if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent) {
+                if (Utility.isThemeAllWhite())
+                    R.layout.activity_uswxoglmultipane_quad_immersive_white
+                else
+                    R.layout.activity_uswxoglmultipane_quad_immersive
+            } else {
+                if (Utility.isThemeAllWhite())
+                    R.layout.activity_uswxoglmultipane_quad_white
+                else
+                    R.layout.activity_uswxoglmultipane_quad
+            }
+            super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
+        }
+        return heightDivider
     }
 
     private fun setupMenu() {
