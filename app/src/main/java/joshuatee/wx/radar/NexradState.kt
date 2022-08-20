@@ -26,6 +26,7 @@ import android.content.Context
 import android.view.View
 import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.UtilityUI
@@ -166,6 +167,32 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
                 WXGLNexrad.saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
             }
         }
+    }
+
+    fun setToolbarTitleMultipane(updateWithWarnings: Boolean): String {
+        // TODO FIXME refactor this mess
+        var title = ""
+        if (numberOfPanes == 4) {
+            title = if (RadarPreferences.dualpaneshareposn) {
+                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + "," + wxglRenders[2].product + "," + wxglRenders[3].product + ")"
+            } else {
+                (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") " + wxglRenders[2].rid + "(" + wxglRenders[2].product + ") " + wxglRenders[3].rid + "(" + wxglRenders[3].product + ")"
+            }
+        } else if (numberOfPanes == 2) {
+            title = if (RadarPreferences.dualpaneshareposn) {
+                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + ")"
+            } else {
+                (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") "
+            }
+        }
+        if (updateWithWarnings) {
+            val existingTitle = title.toString()
+            title = existingTitle + " (" +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
+        }
+        return title
     }
 
     fun draw() {

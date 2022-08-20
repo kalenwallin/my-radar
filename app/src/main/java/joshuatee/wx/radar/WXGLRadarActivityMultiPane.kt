@@ -756,27 +756,28 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun setToolbarTitle(updateWithWarnings: Boolean = false) {
-        // FIXME TODO move to NexradState
-        if (nexradState.numberOfPanes == 4) {
-            title = if (RadarPreferences.dualpaneshareposn) {
-                (nexradState.curRadar + 1).toString() + ":" + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + "," + nexradState.wxglRenders[1].product + "," + nexradState.wxglRenders[2].product + "," + nexradState.wxglRenders[3].product + ")"
-            } else {
-                (nexradState.curRadar + 1).toString() + ": " + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + ") " + nexradState.wxglRenders[1].rid + "(" + nexradState.wxglRenders[1].product + ") " + nexradState.wxglRenders[2].rid + "(" + nexradState.wxglRenders[2].product + ") " + nexradState.wxglRenders[3].rid + "(" + nexradState.wxglRenders[3].product + ")"
-            }
-        } else if (nexradState.numberOfPanes == 2) {
-            title = if (RadarPreferences.dualpaneshareposn) {
-                (nexradState.curRadar + 1).toString() + ":" + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + "," + nexradState.wxglRenders[1].product + ")"
-            } else {
-                (nexradState.curRadar + 1).toString() + ": " + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + ") " + nexradState.wxglRenders[1].rid + "(" + nexradState.wxglRenders[1].product + ") "
-            }
-        }
-        if (updateWithWarnings) {
-            val existingTitle = title.toString()
-            title = existingTitle + " (" +
-                    WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
-                    WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
-                    WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
-        }
+        title = nexradState.setToolbarTitleMultipane(updateWithWarnings)
+        // FIXME TODO remove method, caller should call directly
+//        if (nexradState.numberOfPanes == 4) {
+//            title = if (RadarPreferences.dualpaneshareposn) {
+//                (nexradState.curRadar + 1).toString() + ":" + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + "," + nexradState.wxglRenders[1].product + "," + nexradState.wxglRenders[2].product + "," + nexradState.wxglRenders[3].product + ")"
+//            } else {
+//                (nexradState.curRadar + 1).toString() + ": " + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + ") " + nexradState.wxglRenders[1].rid + "(" + nexradState.wxglRenders[1].product + ") " + nexradState.wxglRenders[2].rid + "(" + nexradState.wxglRenders[2].product + ") " + nexradState.wxglRenders[3].rid + "(" + nexradState.wxglRenders[3].product + ")"
+//            }
+//        } else if (nexradState.numberOfPanes == 2) {
+//            title = if (RadarPreferences.dualpaneshareposn) {
+//                (nexradState.curRadar + 1).toString() + ":" + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + "," + nexradState.wxglRenders[1].product + ")"
+//            } else {
+//                (nexradState.curRadar + 1).toString() + ": " + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + ") " + nexradState.wxglRenders[1].rid + "(" + nexradState.wxglRenders[1].product + ") "
+//            }
+//        }
+//        if (updateWithWarnings) {
+//            val existingTitle = title.toString()
+//            title = existingTitle + " (" +
+//                    WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
+//                    WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
+//                    WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
+//        }
     }
 
     private val locationListener: LocationListener = object : LocationListener {
