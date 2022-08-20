@@ -294,6 +294,14 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    // single pane
+    fun adjustPaneTo(newRadarSite: String) {
+        radarSite = newRadarSite
+        surface.scaleFactor = RadarPreferences.wxoglSize / 10.0f
+        render.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+    }
+
+    // multi pane
     fun adjustAllPanesTo(newRadarSite: String) {
         wxglRenders.indices.forEach {
             wxglRenders[it].rid = newRadarSite
