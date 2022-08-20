@@ -72,7 +72,6 @@ class LocationFragment : Fragment() {
     private val wxglRenders = mutableListOf<WXGLRender>() // comment out
     private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>() // comment out
     private val wxglTextObjects = mutableListOf<WXGLTextObject>() // comment out
-    private var numberOfRadars = 0
     private var oldRadarSites = Array(2) { "" } // comment out
     private val radarLocationChangedAl = mutableListOf<Boolean>()
     // used to track the wxogl # for the wxogl that is tied to current location
@@ -101,7 +100,7 @@ class LocationFragment : Fragment() {
         var sevenDayAdded = false
         val cards = mutableListOf<Card>()
         val homeScreenTokens = homescreenFavLocal.split(":").dropLastWhile { it.isEmpty() }
-        numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
+        val numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
         oldRadarSites = Array(numberOfRadars) { "" }
         val relativeLayouts = mutableListOf<RelativeLayout>()
         wxglSurfaceViews.clear()
@@ -421,8 +420,8 @@ class LocationFragment : Fragment() {
                         wxglRenders[idx],
                         dialogRadarLongPress!!)
             } else {
-                (0 until numberOfRadars).forEach {
-                    wxglTextObjects[it].addLabels()
+                wxglTextObjects.forEach {
+                    it.addLabels()
                 }
             }
         }
