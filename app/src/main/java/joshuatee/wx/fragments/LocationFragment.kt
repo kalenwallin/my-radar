@@ -94,7 +94,6 @@ class LocationFragment : Fragment() {
     private var objectSevenDay = ObjectSevenDay()
     private var locationChangedSevenDay = false
     private var locationChangedHazards = false
-    private var paneList = listOf<Int>() // comment out
     private var objectCurrentConditions = ObjectCurrentConditions()
 
     private fun addDynamicCards() {
@@ -196,7 +195,6 @@ class LocationFragment : Fragment() {
                 }
             }
         } // end of loop over HM tokens
-        paneList = (0 until wxglSurfaceViews.size).toList()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
