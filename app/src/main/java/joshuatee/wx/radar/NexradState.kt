@@ -279,8 +279,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
             }
         }
         if (updateWithWarnings) {
-            val existingTitle = title.toString()
-            title = existingTitle + " (" +
+            title += " (" +
                     WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
                     WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
                     WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
