@@ -108,8 +108,8 @@ class LocationFragment : Fragment() {
         wxglTextObjects.clear()
         var index = 0
         homeScreenTokens.forEach { token ->
-            val widthDivider = 1
-            val numPanes = 1
+//            val widthDivider = 1
+//            val numPanes = 1
             if (token == "TXT-CC" || token == "TXT-CC2") {
                 if (!currentConditionsAdded && objectCardCurrentConditions != null) {
                     box.addWidget(objectCardCurrentConditions!!.get())
@@ -130,7 +130,7 @@ class LocationFragment : Fragment() {
                 }
                 oglrCount += 1
                 cards.add(Card(activityReference))
-                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, widthDivider, numPanes, 1))
+                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, 1, 1, 1))
                 wxglSurfaceViews[index].index = index
                 if (token.contains("NXRD-")) {
                     wxglRenders[index].rid = token.replace("NXRD-", "")
@@ -144,7 +144,7 @@ class LocationFragment : Fragment() {
                         relativeLayouts[index],
                         wxglSurfaceViews[index],
                         wxglRenders[index],
-                        numPanes, 4))
+                        1, 4))
                 wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
                 wxglSurfaceViews[index].locationFragment = true
                 wxglTextObjects[index].initializeLabels(activityReference)
