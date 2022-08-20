@@ -103,8 +103,8 @@ abstract class VideoRecordActivity : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == REQUEST_CODE_PERM) {
-            if (Build.VERSION.SDK_INT >= 23) {
-                if (Settings.canDrawOverlays(this)) fireScreenCaptureIntent()
+            if (Settings.canDrawOverlays(this)) {
+                fireScreenCaptureIntent()
             }
         }
         if (requestCode == CREATE_SCREEN_CAPTURE && resultCode == Activity.RESULT_OK) {
@@ -129,8 +129,7 @@ abstract class VideoRecordActivity : AppCompatActivity() {
         }
     }
 
-    private //permission is automatically granted on sdk<23 upon installation
-    val isStoragePermissionGranted: Boolean
+    private val isStoragePermissionGranted: Boolean
         get() {
             return if (Build.VERSION.SDK_INT >= 23) {
                 if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
