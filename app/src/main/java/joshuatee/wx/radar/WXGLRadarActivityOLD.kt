@@ -234,17 +234,17 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
         wxglRender = WXGLRender(this, 0)
         wxglRenders.add(wxglRender)
         wxglSurfaceViews.add(wxglSurfaceView)
-        NexradDraw.initGlView(
-                wxglSurfaceView,
-                wxglSurfaceViews,
-                wxglRender,
-                wxglRenders,
-                this,
-                toolbar,
-                toolbarBottom,
-                changeListener,
-                archiveMode
-        )
+//        NexradDraw.initGlView(
+//                wxglSurfaceView,
+//                wxglSurfaceViews,
+//                wxglRender,
+//                wxglRenders,
+//                this,
+//                toolbar,
+//                toolbarBottom,
+//                changeListener,
+//                archiveMode
+//        )
         wxglRender.product = "N0Q"
         oglInView = true
         if (arguments == null) {

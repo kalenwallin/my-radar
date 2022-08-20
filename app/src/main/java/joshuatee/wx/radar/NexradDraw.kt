@@ -50,25 +50,23 @@ internal object NexradDraw {
     }
 
     fun initGlView(
-            wxglSurfaceView: WXGLSurfaceView,
-            wxglSurfaceViews: List<WXGLSurfaceView>,
-            wxglRender: WXGLRender,
-            wxglRenders: List<WXGLRender>,
+            index: Int,
+            nexradState: NexradState,
             activity: Activity,
             toolbar: Toolbar,
             toolbarBottom: Toolbar,
             changeListener: WXGLSurfaceView.OnProgressChangeListener,
             archived: Boolean = false
     ) {
-        wxglSurfaceView.setEGLContextClientVersion(2)
-        wxglSurfaceView.setRenderer(wxglRender)
-        wxglSurfaceView.setRenderVar(wxglRender, wxglRenders, wxglSurfaceViews, activity)
-        wxglSurfaceView.fullScreen = true
-        wxglSurfaceView.setOnProgressChangeListener(changeListener)
-        wxglSurfaceView.renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
-        wxglSurfaceView.toolbar = toolbar
-        wxglSurfaceView.toolbarBottom = toolbarBottom
-        wxglSurfaceView.archiveMode = archived
+        nexradState.wxglSurfaceViews[index].setEGLContextClientVersion(2)
+        nexradState.wxglSurfaceViews[index].setRenderer(nexradState.wxglRenders[index])
+        nexradState.wxglSurfaceViews[index].setRenderVar(nexradState.wxglRenders[index], nexradState.wxglRenders, nexradState.wxglSurfaceViews, activity)
+        nexradState.wxglSurfaceViews[index].fullScreen = true
+        nexradState.wxglSurfaceViews[index].setOnProgressChangeListener(changeListener)
+        nexradState.wxglSurfaceViews[index].renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
+        nexradState.wxglSurfaceViews[index].toolbar = toolbar
+        nexradState.wxglSurfaceViews[index].toolbarBottom = toolbarBottom
+        nexradState.wxglSurfaceViews[index].archiveMode = archived
     }
 
     fun initGeom(

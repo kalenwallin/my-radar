@@ -167,10 +167,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
 
         NexradDraw.initGlView(
-                nexradState.surface,
-                nexradState.wxglSurfaceViews,
-                nexradState.render,
-                nexradState.wxglRenders,
+                nexradState.curRadar,
+                nexradState,
                 this,
                 toolbar,
                 toolbarBottom,

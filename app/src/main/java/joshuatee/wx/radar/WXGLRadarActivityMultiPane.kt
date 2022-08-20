@@ -146,16 +146,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         setupMenu()
         delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {
-            NexradDraw.initGlView(
-                    nexradState.wxglSurfaceViews[it],
-                    nexradState.wxglSurfaceViews,
-                    nexradState.wxglRenders[it],
-                    nexradState.wxglRenders,
-                    this,
-                    toolbar,
-                    toolbarBottom,
-                    changeListener
-            )
+            NexradDraw.initGlView(it, nexradState,this, toolbar, toolbarBottom, changeListener)
         }
         //
         // clickable map setup
