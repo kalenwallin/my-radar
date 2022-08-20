@@ -193,10 +193,6 @@ object WXGLNexrad {
 
     fun getTdwrFromRid(rid: String) = closestTdwrToNexrad[rid] ?: ""
 
-
-
-
-
     fun getRadarInfo(context: Context, pane: String) = Utility.readPref(context, "WX_RADAR_CURRENT_INFO$pane", "")
 
     // for Location Fragment as there seem to be quite a few
