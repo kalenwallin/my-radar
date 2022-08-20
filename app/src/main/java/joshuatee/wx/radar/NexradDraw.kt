@@ -187,6 +187,7 @@ internal object NexradDraw {
         }
     }
 
+    // TODO FIXME move to NexradState
     fun resetGlview(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
         wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
