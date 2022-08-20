@@ -156,6 +156,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (nexradArguments.archiveMode && !spotterShowSelected) {
             toolbarBottom.visibility = View.GONE
         }
+
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
         val latLonArrD = UtilityLocation.getGps(this)
         nexradState.latD = latLonArrD[0]
