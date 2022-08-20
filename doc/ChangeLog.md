@@ -22,6 +22,7 @@
 // [REF] nexrad single alertDialogTdwr calls getContent after mapSwitch - remove and test - should not be needed
 // [REF] nexrad - rename alertDialogTdwr to showTdwrDialog
 // [REF] nexrad single - rename changeProd
+// [REF] nexrad - move changeTilt to NexradState (multipane is using a non-optimal soln)
 ```
 [[_TOC_]]
 
