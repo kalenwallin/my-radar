@@ -81,8 +81,19 @@ class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, home
         }
     }
 
-    fun adjustForTdwr() {
-        // TODO FIXME
+    fun adjustForTdwr(idx: Int) {
+        if (wxglRenders[idx].product == "N0Q" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+            wxglRenders[idx].product = "TZL"
+        }
+        if (wxglRenders[idx].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+            wxglRenders[idx].product = "N0Q"
+        }
+        if (wxglRenders[idx].product == "N0U" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+            wxglRenders[idx].product = "TV0"
+        }
+        if (wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+            wxglRenders[idx].product = "N0U"
+        }
     }
 
 //    var product: String

@@ -305,19 +305,7 @@ class LocationFragment : Fragment() {
             if (!radarLocationChangedAl[oglrIdx]) {
                 nexradState.wxglRenders[oglrIdx].rid = Location.rid
             }
-        // TODO FIXME NexradState
-        if (nexradState.wxglRenders[idx].product == "N0Q" && WXGLNexrad.isRidTdwr(nexradState.wxglRenders[idx].rid)) {
-            nexradState.wxglRenders[idx].product = "TZL"
-        }
-        if (nexradState.wxglRenders[idx].product == "TZL" && !WXGLNexrad.isRidTdwr(nexradState.wxglRenders[idx].rid)) {
-            nexradState.wxglRenders[idx].product = "N0Q"
-        }
-        if (nexradState.wxglRenders[idx].product == "N0U" && WXGLNexrad.isRidTdwr(nexradState.wxglRenders[idx].rid)) {
-            nexradState.wxglRenders[idx].product = "TV0"
-        }
-        if (nexradState.wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(nexradState.wxglRenders[idx].rid)) {
-            nexradState.wxglRenders[idx].product = "N0U"
-        }
+        nexradState.adjustForTdwr(idx)
         NexradDraw.initGeom(
                 idx,
                 nexradState.oldRadarSites,
