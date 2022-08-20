@@ -166,13 +166,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
 
-        NexradDraw.initGlView(
-                nexradState.curRadar,
-                nexradState,
-                this,
-                changeListener,
-                nexradArguments.archiveMode
-        )
+        NexradDraw.initGlView(nexradState.curRadar, nexradState,this, changeListener, nexradArguments.archiveMode)
         nexradState.readPreferences(arguments, nexradArguments)
         if (RadarPreferences.showLegend) {
             showLegend()

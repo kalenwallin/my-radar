@@ -145,6 +145,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.lonD = latLonListAsDoubles[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
+
         nexradState.wxglRenders.indices.forEach {
             NexradDraw.initGlView(it, nexradState,this, changeListener)
         }
