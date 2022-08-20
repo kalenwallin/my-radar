@@ -236,12 +236,13 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
-    fun savePrefs(context: Context, prefPrefix: String, wxglRender: WXGLRender) {
+    private fun savePrefs(context: Context, prefPrefix: String, wxglRender: WXGLRender) {
         Utility.writePref(context, prefPrefix + "_RID", wxglRender.rid)
         Utility.writePref(context, prefPrefix + "_PROD", wxglRender.product)
         Utility.writePrefFloat(context, prefPrefix + "_ZOOM", wxglRender.zoom)
         Utility.writePrefFloat(context, prefPrefix + "_X", wxglRender.x)
         Utility.writePrefFloat(context, prefPrefix + "_Y", wxglRender.y)
+        // TODO FIXME deprecate
         RadarPreferences.wxoglRid = wxglRender.rid
         RadarPreferences.wxoglProd = wxglRender.product
         RadarPreferences.wxoglZoom = wxglRender.zoom
@@ -249,7 +250,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         RadarPreferences.wxoglY = wxglRender.y
     }
 
-    fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {
+    private fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {
         Utility.writePref(context, prefPrefix + "_RID" + idx.toString(), wxglRender.rid)
         Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.product)
         Utility.writePrefFloat(context, prefPrefix + "_ZOOM" + idx.toString(), wxglRender.zoom)
