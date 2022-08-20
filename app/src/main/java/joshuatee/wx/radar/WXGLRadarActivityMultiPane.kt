@@ -94,7 +94,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var lonD = 0.0 // comment out
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
-    private var curRadar = 0
+    private var curRadar = 0 // comment out
     private val alertDialogStatusList = mutableListOf<String>()
     private var idxIntAl = 0
     private var prefPrefix = "WXOGL_DUALPANE"
@@ -443,6 +443,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getContentPrep(z: Int) {
+        // FIXME TODO move into NexradState adjustTdwr
         if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
             wxglRenders[z].product = "TZL"
         }
@@ -682,6 +683,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 }
             }
             R.id.action_radar_4 -> {
+                // FIXME TODO move to NexradState
                 if (!doNotSavePref) {
                     wxglRenders.forEachIndexed { index, wxglRender ->
                         WXGLNexrad.savePrefs(this, prefPrefix, index + 1, wxglRender)
@@ -715,6 +717,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         getContent(curRadar)
     }
 
+    // FIXME TODO rename changeProduct
     private fun changeProd(product: String) {
         wxglRenders[curRadar].product = product
         getContentIntelligent()
@@ -744,6 +747,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if (RadarPreferences.dualpaneshareposn) {
             // if one long presses change the currently active radar as well
             curRadar = idxIntAl
+            // FIXME TODO move to NexradState
             wxglRenders.indices.forEach {
                 wxglRenders[it].rid = newRadar
                 wxglSurfaceViews[it].scaleFactor = RadarPreferences.wxoglSize / 10.0f
@@ -752,6 +756,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         } else {
             // if one long presses change the currently active radar as well
             curRadar = idxIntAl
+            // FIXME TODO move to NexradState
             wxglRenders[idxIntAl].rid = newRadar
             wxglSurfaceViews[idxIntAl].scaleFactor = RadarPreferences.wxoglSize / 10.0f
             wxglRenders[idxIntAl].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
@@ -766,6 +771,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onStop() {
         super.onStop()
+        // FIXME TODO move to NexradState
         if (!doNotSavePref) {
             wxglRenders.forEachIndexed { index, wxglRender ->
                 WXGLNexrad.savePrefs(this, prefPrefix, index + 1, wxglRender)
@@ -852,6 +858,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun setToolbarTitle() {
+        // FIXME TODO move to NexradState
         if (numberOfPanes == 4) {
             title = if (RadarPreferences.dualpaneshareposn) {
                 (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + "," + wxglRenders[2].product + "," + wxglRenders[3].product + ")"
@@ -881,6 +888,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         latD = location.latitude
         lonD = location.longitude
         getGpsFromDouble()
+        // FIXME TODO move to NexradState
         wxglRenders.indices.forEach {
             wxglRenders[it].constructLocationDot(locXCurrent, locYCurrent, false)
             wxglSurfaceViews[it].requestRender()
@@ -921,6 +929,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun longPressRadarSiteSwitch(s: String) {
         val newRadarSite = s.parse(UtilityRadarUI.longPressRadarSiteRegex)
         if (RadarPreferences.dualpaneshareposn) {
+            // FIXME TODO move to NexradState
             wxglRenders.forEach {
                 it.rid = newRadarSite
             }
@@ -958,6 +967,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun glviewShow() {
+        // FIXME TODO move to NexradState.showViews
         wxglSurfaceViews.indices.forEach {
             wxglSurfaceViews[it].visibility = View.VISIBLE
             relativeLayouts[it].visibility = View.VISIBLE

@@ -23,6 +23,7 @@ package joshuatee.wx.radar
 
 import android.app.Activity
 import android.content.Context
+import android.view.View
 import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.RadarPreferences
@@ -145,6 +146,16 @@ class NexradState(activity: Activity, private val numberOfPanes: Int, relativeLa
         surface.requestRender()
     }
 
+    fun draw(index: Int) {
+        wxglSurfaceViews[index].requestRender()
+    }
+
+    fun drawAll() {
+        wxglSurfaceViews.forEach {
+            it.requestRender()
+        }
+    }
+
     fun onPause() {
         wxglSurfaceViews.forEach {
             it.onPause()
@@ -154,6 +165,13 @@ class NexradState(activity: Activity, private val numberOfPanes: Int, relativeLa
     fun onResume() {
         wxglSurfaceViews.forEach {
             it.onResume()
+        }
+    }
+
+    fun showViews() {
+        wxglSurfaceViews.indices.forEach {
+            wxglSurfaceViews[it].visibility = View.VISIBLE
+            relativeLayouts[it].visibility = View.VISIBLE
         }
     }
 

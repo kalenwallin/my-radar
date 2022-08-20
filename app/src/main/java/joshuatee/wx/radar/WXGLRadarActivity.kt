@@ -311,6 +311,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             l2Menu.isVisible = true
             tdwrMenu.isVisible = false
         }
+        // FIXME TODO move into NexradState adjustTdwr
         if ((nexradState.product.matches(Regex("N[0-3]Q")) || nexradState.product == "L2REF") && ridIsTdwr) {
             if (nexradState.tilt == "3") {
                 nexradState.tilt = "2"
@@ -592,6 +593,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun mapSwitch(radarSite: String) {
         objectImageMap.hideMap()
+        // FIXME TODO move to NexradState
         nexradState.radarSite = radarSite
         nexradState.surface.scaleFactor = RadarPreferences.wxoglSize / 10.0f
         nexradState.render.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
@@ -699,6 +701,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.latD = location.latitude
         nexradState.lonD = location.longitude
         getGPSFromDouble()
+        // FIXME TODO move to NexradState
         nexradState.render.constructLocationDot(nexradArguments.locXCurrent, nexradArguments.locYCurrent, nexradArguments.archiveMode)
         nexradState.draw()
         if (RadarPreferences.wxoglCenterOnLocation) {
