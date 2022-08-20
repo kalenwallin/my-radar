@@ -321,6 +321,15 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    fun updateLocationDots(nexradArguments: NexradArguments) {
+        render.constructLocationDot(nexradArguments.locXCurrent, nexradArguments.locYCurrent, nexradArguments.archiveMode)
+        draw()
+        if (RadarPreferences.wxoglCenterOnLocation) {
+            UtilityWXGLTextObject.hideLabels(1, wxglTextObjects)
+            UtilityWXGLTextObject.showLabels(1, wxglTextObjects)
+        }
+    }
+
     fun draw() {
         surface.requestRender()
     }

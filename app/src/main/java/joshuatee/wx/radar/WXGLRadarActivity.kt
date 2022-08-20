@@ -683,13 +683,14 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.latD = location.latitude
         nexradState.lonD = location.longitude
         getGPSFromDouble()
+        nexradState.updateLocationDots(nexradArguments)
         // FIXME TODO move to NexradState
-        nexradState.render.constructLocationDot(nexradArguments.locXCurrent, nexradArguments.locYCurrent, nexradArguments.archiveMode)
-        nexradState.draw()
-        if (RadarPreferences.wxoglCenterOnLocation) {
-            UtilityWXGLTextObject.hideLabels(1, nexradState.wxglTextObjects)
-            UtilityWXGLTextObject.showLabels(1, nexradState.wxglTextObjects)
-        }
+//        nexradState.render.constructLocationDot(nexradArguments.locXCurrent, nexradArguments.locYCurrent, nexradArguments.archiveMode)
+//        nexradState.draw()
+//        if (RadarPreferences.wxoglCenterOnLocation) {
+//            UtilityWXGLTextObject.hideLabels(1, nexradState.wxglTextObjects)
+//            UtilityWXGLTextObject.showLabels(1, nexradState.wxglTextObjects)
+//        }
     }
 
     private fun getGPSFromDouble() {
