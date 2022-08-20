@@ -375,19 +375,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getContentPrep(z: Int) {
-        // FIXME TODO move into NexradState adjustTdwr
-        if ((nexradState.wxglRenders[z].product.matches(Regex("N[0-3]Q")) || nexradState.wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(nexradState.wxglRenders[z].rid)) {
-            nexradState.wxglRenders[z].product = "TZL"
-        }
-        if (nexradState.wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(nexradState.wxglRenders[z].rid)) {
-            nexradState.wxglRenders[z].product = "N0Q"
-        }
-        if ((nexradState.wxglRenders[z].product.matches(Regex("N[0-3]U")) || nexradState.wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(nexradState.wxglRenders[z].rid)) {
-            nexradState.wxglRenders[z].product = "TV0"
-        }
-        if (nexradState.wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(nexradState.wxglRenders[z].rid)) {
-            nexradState.wxglRenders[z].product = "N0U"
-        }
+        nexradState.adjustForTdwrMultiPane(z)
         toolbar.subtitle = ""
         setToolbarTitle()
         adjustTiltAndProductMenus()

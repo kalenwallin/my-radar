@@ -197,6 +197,21 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    fun adjustForTdwrMultiPane(z: Int) {
+        if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "TZL"
+        }
+        if (wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "N0Q"
+        }
+        if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "TV0"
+        }
+        if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+            wxglRenders[z].product = "N0U"
+        }
+    }
+
     var product: String
         get() = wxglRenders[curRadar].product
         set(prod) {
