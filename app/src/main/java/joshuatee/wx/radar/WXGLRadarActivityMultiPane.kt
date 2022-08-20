@@ -371,7 +371,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 nexradState.wxglSurfaceViews[z].resetView()
             }
         }
-        NexradLayerDownload.download(this, numberOfPanes, nexradState.wxglRenders[z], nexradState.wxglSurfaceViews[z], nexradState.wxglTextObjects, {})
+        NexradLayerDownload.download(this, numberOfPanes, nexradState.wxglRenders[z], nexradState.wxglSurfaceViews[z], nexradState.wxglTextObjects, ::setTitleWithWarningCounts)
     }
 
     private fun getContentPrep(z: Int) {
@@ -407,6 +407,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 settingsVisited
         )
         settingsVisited = false
+    }
+
+    private fun setTitleWithWarningCounts() {
+        setToolbarTitle(RadarPreferences.warnings)
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
@@ -643,7 +647,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun changeTilt(tiltStr: String) {
         tilt = tiltStr
         nexradState.product = nexradState.product.replace("N[0-3]".toRegex(), "N$tilt")
-        title = nexradState.product
+//        title = nexradState.product
         getContent(nexradState.curRadar)
     }
 
@@ -782,7 +786,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         super.onResume()
     }
 
-    private fun setToolbarTitle() {
+    private fun setToolbarTitle(updateWithWarnings: Boolean = false) {
         // FIXME TODO move to NexradState
         if (numberOfPanes == 4) {
             title = if (RadarPreferences.dualpaneshareposn) {
@@ -796,6 +800,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             } else {
                 (nexradState.curRadar + 1).toString() + ": " + nexradState.wxglRenders[0].rid + "(" + nexradState.wxglRenders[0].product + ") " + nexradState.wxglRenders[1].rid + "(" + nexradState.wxglRenders[1].product + ") "
             }
+        }
+        if (updateWithWarnings) {
+            val existingTitle = title.toString()
+            title = existingTitle + " (" +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
+                    WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
         }
     }
 
