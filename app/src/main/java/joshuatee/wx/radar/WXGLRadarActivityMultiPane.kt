@@ -151,9 +151,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // clickable map setup
         //
-        objectImageMap = ObjectImageMap(
-                this,
-                R.id.map,
+        objectImageMap = ObjectImageMap(this, R.id.map,
                 toolbar,
                 toolbarBottom,
                 nexradState.relativeLayouts.toList() as List<View> + nexradState.wxglSurfaceViews.toList() as List<View>
