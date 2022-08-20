@@ -77,20 +77,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-//    private lateinit var wxglRender: WXGLRender
-//    private var oldProd = ""
-//    private var oldRadarSites = Array(1) { "" }
     private var mHandler: Handler? = null
     private var mInterval = 180000 // 180 seconds by default
     private var loopCount = 0
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
-//    private val wxglRenders = mutableListOf<WXGLRender>()
-//    private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
-//    private lateinit var wxglSurfaceView: WXGLSurfaceView
-//    private var tilt = "0"
-//    private var radarSitesForFavorites = listOf<String>()
     private lateinit var objectImageMap: ObjectImageMap
     private lateinit var starButton: MenuItem
     private lateinit var animateButton: MenuItem
@@ -103,14 +95,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val prefToken = "RID_FAV"
     private var frameCountGlobal = 0
     private lateinit var relativeLayout: RelativeLayout
-//    private var latD = 0.0
-//    private var lonD = 0.0
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
     private var legendShown = false
     private val numberOfPanes = 1
-//    private var wxglTextObjects = mutableListOf<WXGLTextObject>()
     private var dialogRadarLongPress: ObjectDialogue? = null
     private val animateButtonPlayString = "Animate Frames"
     private val animateButtonStopString = "Stop animation"
@@ -174,23 +163,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupMenu()
         delay = UtilityImg.animInterval(this)
 
-
-//        wxglSurfaceView = WXGLSurfaceView(this, 1, numberOfPanes, 1)
-//        wxglSurfaceViews.add(wxglSurfaceView)
-//
-//        wxglRender = WXGLRender(this, 0)
-//        wxglRenders.add(wxglRender)
-//
-//        relativeLayout = findViewById(R.id.rl)
-//        relativeLayout.addView(wxglSurfaceView)
-//        val relativeLayouts = arrayOf(relativeLayout)
-//
-//        wxglSurfaceViews.indices.forEach {
-//            wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
-//            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
-//            wxglTextObjects[it].initializeLabels(this)
-//        }
-
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
 
@@ -206,7 +178,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradArguments.archiveMode
         )
         nexradState.product = "N0Q"
-//        wxglRender.rid = arguments[0]
         if (arguments == null) {
             nexradState.radarSite = joshuatee.wx.settings.Location.rid
         } else {
