@@ -129,10 +129,10 @@ class LocationFragment : Fragment() {
                 oglrCount += 1
                 cards.add(Card(activityReference))
                 wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, widthDivider, numPanes, 1))
+                wxglSurfaceViews[index].index = index
                 wxglRenders[index].rid = ""
                 oldRadarSites[index] = ""
                 radarLocationChangedAl.add(false)
-                wxglSurfaceViews[index].index = index
                 relativeLayouts.add(RelativeLayout(activityReference))
                 wxglTextObjects.add(WXGLTextObject(activityReference,
                         relativeLayouts[index],
@@ -163,7 +163,7 @@ class LocationFragment : Fragment() {
                 wxglRenders.add(WXGLRender(activityReference, 4))
                 oglrCount += 1
                 cards.add(Card(activityReference))
-                wxglSurfaceViews.add(WXGLSurfaceView(activityReference, widthDivider, numPanes, 1))
+                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, widthDivider, numPanes, 1))
                 wxglSurfaceViews[index].index = index
                 wxglRenders[index].rid = token.replace("NXRD-", "")
                 oldRadarSites[index] = ""
@@ -181,8 +181,7 @@ class LocationFragment : Fragment() {
                 cards.last().addWidget(relativeLayouts[index])
                 cards.last().get().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
-                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt()
-                )
+                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
                 box.addWidget(cards.last().get())
                 index += 1
             } else if (token.contains("WEB-")) {
