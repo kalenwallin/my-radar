@@ -71,7 +71,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     companion object { const val RID = "" }
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-//    private var numberOfPanes = 4
     private var mHandler: Handler? = null
     private var mInterval = 180000
     private var loopCount = 0
@@ -774,16 +773,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.latD = location.latitude
         nexradState.lonD = location.longitude
         getGpsFromDouble()
-        // FIXME TODO move to NexradState
-        nexradState.wxglRenders.indices.forEach {
-            nexradState.wxglRenders[it].constructLocationDot(locXCurrent, locYCurrent, false)
-            nexradState.draw(it)
-            if (RadarPreferences.wxoglCenterOnLocation) {
-                nexradState.wxglSurfaceViews[it].resetView()
-                UtilityWXGLTextObject.hideLabels(it, nexradState.wxglTextObjects)
-                UtilityWXGLTextObject.showLabels(it, nexradState.wxglTextObjects)
-            }
-        }
+        nexradState.updateLocationDotsMultipane(locXCurrent, locYCurrent)
     }
 
     private fun getGpsFromDouble() {

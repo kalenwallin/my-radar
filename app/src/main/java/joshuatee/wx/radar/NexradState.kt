@@ -201,6 +201,19 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    // TODO FIXME constructLocationDot should not take String
+    fun updateLocationDotsMultipane(locXCurrent: String, locYCurrent: String) {
+        wxglRenders.indices.forEach {
+            wxglRenders[it].constructLocationDot(locXCurrent, locYCurrent, false)
+            draw(it)
+            if (RadarPreferences.wxoglCenterOnLocation) {
+                wxglSurfaceViews[it].resetView()
+                UtilityWXGLTextObject.hideLabels(it, wxglTextObjects)
+                UtilityWXGLTextObject.showLabels(it, wxglTextObjects)
+            }
+        }
+    }
+
     fun draw() {
         surface.requestRender()
     }
