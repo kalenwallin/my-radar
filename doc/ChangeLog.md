@@ -20,6 +20,7 @@
 // [REF] look for methods that take top/bottom toolbars and can instead pass custom activity
 // [REF] nexrad - adjustTilt* are called in various spots but also called in getContentPrep - only need to call once
 // [REF] nexrad single alertDialogTdwr calls getContent after mapSwitch - remove and test - should not be needed
+// [REF] nexrad - rename alertDialogTdwr to showTdwrDialog
 ```
 [[_TOC_]]
 
