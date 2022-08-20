@@ -178,36 +178,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradArguments.archiveMode
         )
         nexradState.readPreferences(arguments, nexradArguments)
-
-//        nexradState.product = "N0Q"
-//        if (arguments == null) {
-//            nexradState.radarSite = joshuatee.wx.settings.Location.rid
-//        } else {
-//            nexradState.radarSite = arguments[0]
-//        }
-//        // hack, in rare cases a user will save a location that doesn't pick up RID
-//        if (nexradState.radarSite == "") {
-//            nexradState.radarSite = "TLX"
-//        }
-//        if (arguments != null && arguments.size > 2) {
-//            nexradState.product = arguments[2]
-//            if (nexradState.product == "N0R") {
-//                nexradState.product = "N0Q"
-//            }
-//        }
-//
-//        // FIXME TODO move inside NexradState
-//        if (RadarPreferences.wxoglRememberLocation && !nexradArguments.archiveMode && !nexradArguments.fixedSite) {
-//            nexradState.surface.scaleFactor = RadarPreferences.wxoglZoom
-//            if (RadarPreferences.wxoglRid != "") {
-//                nexradState.radarSite = RadarPreferences.wxoglRid
-//            }
-//            nexradState.product = RadarPreferences.wxoglProd
-//            nexradState.render.setViewInitial(RadarPreferences.wxoglZoom, RadarPreferences.wxoglX, RadarPreferences.wxoglY)
-//        } else {
-//            nexradState.surface.scaleFactor = RadarPreferences.wxoglSize / 10.0f
-//            nexradState.render.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
-//        }
         if (RadarPreferences.showLegend) {
             showLegend()
         }
