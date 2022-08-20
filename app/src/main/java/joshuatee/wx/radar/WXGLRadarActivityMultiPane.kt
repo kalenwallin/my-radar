@@ -170,7 +170,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityUI.immersiveMode(this)
         locXCurrent = joshuatee.wx.settings.Location.x
         locYCurrent = joshuatee.wx.settings.Location.y
-//        oldRadarSites = Array(numberOfPanes) { "" }
         if (numberOfPanes == 4) {
             widthDivider = 2
             prefPrefix = "WXOGL_QUADPANE"
@@ -190,55 +189,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.lonD = latLonListAsDoubles[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
-        //
-        // setup WXGLSurfaceViews, WXGLRenders
-        //
-//        repeat(numberOfPanes) {
-//            wxglSurfaceViews.add(WXGLSurfaceView(this, widthDivider, numberOfPanes, heightDivider))
-//            wxglRenders.add(WXGLRender(this, it))
-//        }
-//        repeat(numberOfPanes) {
-//            wxglSurfaceViews[it].idxInt = it
-//            wxglRenders[it].radarStatusStr = (it + 1).toString()
-//            wxglRenders[it].indexString = (it + 1).toString()
-//        }
-        //
-        // set dimensions of layouts
-        //
-//        val elementIds = listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4)
-//        if (numberOfPanes == 4) {
-//            wxglRenders.indices.forEach {
-//                relativeLayouts.add(findViewById(elementIds[it]))
-//                relativeLayouts[it].addView(wxglSurfaceViews[it])
-//                val params = relativeLayouts[it].layoutParams
-//                if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)
-//                    params.height = MyApplication.dm.heightPixels / 2 + UtilityUI.statusBarHeight(this)
-//                else
-//                    params.height = MyApplication.dm.heightPixels /
-//                            2 - UIPreferences.actionBarHeight /
-//                            2 - UtilityUI.statusBarHeight(this) / 2 -
-//                            (UtilityUI.navigationBarHeight(this) / 2.0).toInt()
-//                if (UIPreferences.radarToolbarTransparent && !UIPreferences.radarImmersiveMode && numberOfPanes == 4) {
-//                    params.height = MyApplication.dm.heightPixels / 2 - UtilityUI.statusBarHeight(this) / 2
-//                }
-//                params.width = MyApplication.dm.widthPixels / 2
-//            }
-//        } else if (numberOfPanes == 2) {
-//            wxglRenders.indices.forEach {
-//                relativeLayouts.add(findViewById(elementIds[it]))
-//                relativeLayouts[it].addView(wxglSurfaceViews[it])
-//                val params = relativeLayouts[it].layoutParams
-//                if (!landScape) {
-//                    params.height = MyApplication.dm.heightPixels / 2 -
-//                            (UIPreferences.actionBarHeight / 2) - UtilityUI.statusBarHeight(this) / 2 -
-//                            (UtilityUI.navigationBarHeight(this) / 2.0).toInt()
-//                    params.width = MyApplication.dm.widthPixels
-//                } else {
-//                    params.width = MyApplication.dm.widthPixels
-//                    params.height = MyApplication.dm.heightPixels
-//                }
-//            }
-//        }
         nexradState.wxglRenders.indices.forEach {
             NexradDraw.initGlView(
                     nexradState.wxglSurfaceViews[it],
@@ -327,15 +277,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 )
             }
         }
-        //
-        // text label object setup
-        //
-        // FIXME TODO remove after using NexradState
-//        wxglSurfaceViews.indices.forEach {
-//            wxglTextObjects.add(WXGLTextObject(this, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
-//            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
-//            wxglTextObjects[it].initializeLabels(this)
-//        }
         getContentParallel()
         checkForAutoRefresh()
     }
