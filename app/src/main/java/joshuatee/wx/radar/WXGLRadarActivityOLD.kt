@@ -798,7 +798,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onStop() {
         super.onStop()
         if (!archiveMode && !fixedSite) {
-            WXGLNexrad.savePrefs(this, "WXOGL", wxglRender)
+           // WXGLNexrad.savePrefs(this, "WXOGL", wxglRender)
         }
         // otherwise cpu will spin with no fix but to kill app
         inOglAnim = false
@@ -1096,7 +1096,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun showMultipaneRadar(numberOfPanes: String) {
         if (!archiveMode && !fixedSite) {
-            WXGLNexrad.savePrefs(this, "WXOGL", wxglRender)
+            //WXGLNexrad.savePrefs(this, "WXOGL", wxglRender)
         }
         Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes, "true"))
     }

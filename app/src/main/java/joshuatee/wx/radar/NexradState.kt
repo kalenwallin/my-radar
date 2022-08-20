@@ -206,19 +206,18 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
 
     fun writePreferences(context: Context, nexradArguments: NexradArguments) {
         if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
-            // TODO FIXME move this from WXGLNexrad
-            WXGLNexrad.savePrefs(context, "WXOGL", render)
+            savePrefs(context, "WXOGL", render)
         }
     }
 
     fun writePreferencesMultipane(context: Context, doNotSavePref: Boolean, prefPrefix: String) {
         if (!doNotSavePref) {
             wxglRenders.forEachIndexed { index, wxglRender ->
-                WXGLNexrad.savePrefs(context, prefPrefix, index + 1, wxglRender)
+                savePrefs(context, prefPrefix, index + 1, wxglRender)
             }
         } else {
             wxglRenders.forEachIndexed { index, wxglRender ->
-                WXGLNexrad.saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
+                saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
             }
         }
     }
@@ -227,14 +226,39 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         // FIXME TODO move to NexradState
         if (!doNotSavePref) {
             wxglRenders.forEachIndexed { index, wxglRender ->
-                WXGLNexrad.savePrefs(context, prefPrefix, index + 1, wxglRender)
+                savePrefs(context, prefPrefix, index + 1, wxglRender)
             }
         } else {
             // TODO FIXME why is this here?
             wxglRenders.forEachIndexed { index, wxglRender ->
-                WXGLNexrad.saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
+                saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
             }
         }
+    }
+
+    fun savePrefs(context: Context, prefPrefix: String, wxglRender: WXGLRender) {
+        Utility.writePref(context, prefPrefix + "_RID", wxglRender.rid)
+        Utility.writePref(context, prefPrefix + "_PROD", wxglRender.product)
+        Utility.writePrefFloat(context, prefPrefix + "_ZOOM", wxglRender.zoom)
+        Utility.writePrefFloat(context, prefPrefix + "_X", wxglRender.x)
+        Utility.writePrefFloat(context, prefPrefix + "_Y", wxglRender.y)
+        RadarPreferences.wxoglRid = wxglRender.rid
+        RadarPreferences.wxoglProd = wxglRender.product
+        RadarPreferences.wxoglZoom = wxglRender.zoom
+        RadarPreferences.wxoglX = wxglRender.x
+        RadarPreferences.wxoglY = wxglRender.y
+    }
+
+    fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {
+        Utility.writePref(context, prefPrefix + "_RID" + idx.toString(), wxglRender.rid)
+        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.product)
+        Utility.writePrefFloat(context, prefPrefix + "_ZOOM" + idx.toString(), wxglRender.zoom)
+        Utility.writePrefFloat(context, prefPrefix + "_X" + idx.toString(), wxglRender.x)
+        Utility.writePrefFloat(context, prefPrefix + "_Y" + idx.toString(), wxglRender.y)
+    }
+
+    private fun saveProductPrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {
+        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.product)
     }
 
     fun setToolbarTitleMultipane(updateWithWarnings: Boolean): String {
