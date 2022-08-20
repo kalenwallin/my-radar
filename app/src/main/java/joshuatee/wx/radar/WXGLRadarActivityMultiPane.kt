@@ -659,20 +659,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             // if one long presses change the currently active radar as well
             nexradState.curRadar = idxIntAl
             nexradState.adjustAllPanesTo(newRadarSite)
-            // FIXME TODO move to NexradState
-//            nexradState.wxglRenders.indices.forEach {
-//                nexradState.wxglRenders[it].rid = newRadar
-//                nexradState.wxglSurfaceViews[it].scaleFactor = RadarPreferences.wxoglSize / 10.0f
-//                nexradState.wxglRenders[it].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
-//            }
         } else {
             // if one long presses change the currently active radar as well
             nexradState.curRadar = idxIntAl
             nexradState.adjustOnePaneTo(nexradState.curRadar, newRadarSite)
-            // FIXME TODO move to NexradState
-//            nexradState.wxglRenders[idxIntAl].rid = newRadarSite
-//            nexradState.wxglSurfaceViews[idxIntAl].scaleFactor = RadarPreferences.wxoglSize / 10.0f
-//            nexradState.wxglRenders[idxIntAl].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
         getContentParallel()
     }
