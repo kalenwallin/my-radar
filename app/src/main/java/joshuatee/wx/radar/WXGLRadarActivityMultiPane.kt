@@ -250,7 +250,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
 
-        
+
         getContentParallel()
         checkForAutoRefresh()
     }

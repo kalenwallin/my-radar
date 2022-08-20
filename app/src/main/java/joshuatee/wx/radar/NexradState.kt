@@ -125,6 +125,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
                 product = "N0Q"
             }
         }
+        // TODO FIXME get rid of RadarPreferences.wxoglX RadarPreferences.wxoglY RadarPreferences.wxoglRid
         if (RadarPreferences.wxoglRememberLocation && !nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             surface.scaleFactor = RadarPreferences.wxoglZoom
             if (RadarPreferences.wxoglRid != "") {
