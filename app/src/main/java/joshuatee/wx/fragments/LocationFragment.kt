@@ -69,10 +69,6 @@ class LocationFragment : Fragment() {
     private val homeScreenImageCards = mutableListOf<CardHSImage>()
     private val homeScreenWebCards = mutableListOf<Card>()
     private val homeScreenWebViews = mutableListOf<WebView>()
-//    private val wxglRenders = mutableListOf<WXGLRender>() // comment out
-//    private val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>() // comment out
-//    private val wxglTextObjects = mutableListOf<WXGLTextObject>() // comment out
-//    private var oldRadarSites = Array(2) { "" } // comment out
     private val radarLocationChangedAl = mutableListOf<Boolean>()
     // used to track the wxogl # for the wxogl that is tied to current location
     private var oglrIdx = -1
@@ -103,10 +99,6 @@ class LocationFragment : Fragment() {
         val homeScreenTokens = homescreenFavLocal.split(":").dropLastWhile { it.isEmpty() }
         val numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
         nexradState = NexradStateMainScreen(MyApplication.appContext, numberOfRadars, homeScreenTokens)
-//        oldRadarSites = Array(numberOfRadars) { "" }
-//        val relativeLayouts = mutableListOf<RelativeLayout>()
-//        wxglSurfaceViews.clear()
-//        wxglTextObjects.clear()
         var index = 0
         homeScreenTokens.forEach { token ->
             if (token == "TXT-CC" || token == "TXT-CC2") {
@@ -123,31 +115,12 @@ class LocationFragment : Fragment() {
                     sevenDayAdded = true
                 }
             } else if (token == "OGL-RADAR" || token.contains("NXRD-")) {
-//                wxglRenders.add(WXGLRender(MyApplication.appContext, 4))
                 if (token == "OGL-RADAR") {
                     oglrIdx = oglrCount
                 }
                 oglrCount += 1
                 cards.add(Card(activityReference))
-//                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, 1, 1, 1))
-//                wxglSurfaceViews[index].index = index
-//                if (token.contains("NXRD-")) {
-//                    wxglRenders[index].rid = token.replace("NXRD-", "")
-//                } else {
-//                    wxglRenders[index].rid = ""
-//                }
-//                oldRadarSites[index] = ""
                 radarLocationChangedAl.add(false)
-//                relativeLayouts.add(RelativeLayout(activityReference))
-//                wxglTextObjects.add(WXGLTextObject(activityReference,
-//                        relativeLayouts[index],
-//                        wxglSurfaceViews[index],
-//                        wxglRenders[index],
-//                        1, 4))
-//                wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
-//                wxglSurfaceViews[index].locationFragment = true
-//                wxglTextObjects[index].initializeLabels(activityReference)
-//                relativeLayouts[index].addView(wxglSurfaceViews[index])
                 cards.last().addWidget(nexradState.relativeLayouts[index])
                 cards.last().get().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
