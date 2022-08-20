@@ -609,10 +609,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onStop() {
         super.onStop()
-        // TODO FIXME move to NexradState
-        if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
-            WXGLNexrad.savePrefs(this, "WXOGL", nexradState.render)
-        }
+        nexradState.writePreferences(this, nexradArguments)
         // otherwise cpu will spin with no fix but to kill app
         inOglAnim = false
         mHandler?.let { stopRepeatingTask() }

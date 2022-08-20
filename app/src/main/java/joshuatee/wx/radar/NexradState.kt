@@ -95,6 +95,12 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    fun writePreferences(context: Context, nexradArguments: NexradArguments) {
+        if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
+            WXGLNexrad.savePrefs(context, "WXOGL", render)
+        }
+    }
+
     fun draw() {
         surface.requestRender()
     }
