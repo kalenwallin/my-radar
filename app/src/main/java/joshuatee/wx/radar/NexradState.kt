@@ -214,7 +214,6 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     }
 
     fun writePreferencesMultipaneOnStop(context: Context, doNotSavePref: Boolean, prefPrefix: String) {
-        // FIXME TODO move to NexradState
         if (!doNotSavePref) {
             wxglRenders.forEachIndexed { index, wxglRender ->
                 savePrefs(context, prefPrefix, index + 1, wxglRender)
