@@ -470,9 +470,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     }
                     launch(uiDispatcher) { progressUpdate((r + 1).toString(), (animArray[0].size).toString()) }
                     nexradState.drawAll()
-//                    wxglSurfaceViews.forEach {
-//                        it.requestRender()
-//                    }
                     timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
                         SystemClock.sleep(delay - ((timeMilli - priorTime)))
@@ -776,18 +773,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     override fun onPause() {
         mHandler?.let { stopRepeatingTask() }
         nexradState.onPause()
-//        wxglSurfaceViews.forEach {
-//            it.onPause()
-//        }
         super.onPause()
     }
 
     override fun onResume() {
         checkForAutoRefresh()
         nexradState.onResume()
-//        wxglSurfaceViews.forEach {
-//            it.onResume()
-//        }
         super.onResume()
     }
 
@@ -900,13 +891,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
+    // TODO FIXME no need for a method, use statement directly
     private fun glviewShow() {
         nexradState.showViews()
-        // FIXME TODO move to NexradState.showViews
-//        wxglSurfaceViews.indices.forEach {
-//            wxglSurfaceViews[it].visibility = View.VISIBLE
-//            relativeLayouts[it].visibility = View.VISIBLE
-//        }
     }
 
     private fun getContentIntelligent() {
