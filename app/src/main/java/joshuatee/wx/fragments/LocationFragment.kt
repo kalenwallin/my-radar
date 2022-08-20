@@ -165,33 +165,7 @@ class LocationFragment : Fragment() {
                 box.addWidget(hsImageTmp.get())
                 homeScreenImageCards.add(hsImageTmp)
                 setImageOnClick()
-            }
-//            else if (token.contains("NXRD-")) {
-//                wxglRenders.add(WXGLRender(MyApplication.appContext, 4))
-//                oglrCount += 1
-//                cards.add(Card(activityReference))
-//                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, widthDivider, numPanes, 1))
-//                wxglSurfaceViews[index].index = index
-//                wxglRenders[index].rid = token.replace("NXRD-", "")
-//                oldRadarSites[index] = ""
-//                radarLocationChangedAl.add(false)
-//                relativeLayouts.add(RelativeLayout(activityReference))
-//                wxglTextObjects.add(WXGLTextObject(activityReference,
-//                        relativeLayouts[index],
-//                        wxglSurfaceViews[index],
-//                        wxglRenders[index],
-//                        numPanes, 4))
-//                wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
-//                wxglSurfaceViews[index].locationFragment = true
-//                wxglTextObjects[index].initializeLabels(activityReference)
-//                relativeLayouts[index].addView(wxglSurfaceViews[index])
-//                cards.last().addWidget(relativeLayouts[index])
-//                cards.last().get().layoutParams = RelativeLayout.LayoutParams(
-//                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
-//                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
-//                box.addWidget(cards.last().get())
-//                index += 1}
-             else if (token.contains("WEB-")) {
+            } else if (token.contains("WEB-")) {
                 if (token == "WEB-7DAY") {
                     val wv = WebView(activityReference)
                     homeScreenWebCards.add(Card(activityReference))
