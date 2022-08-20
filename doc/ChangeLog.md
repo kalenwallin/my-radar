@@ -21,6 +21,8 @@
 ```
 [[_TOC_]]
 
+## 55675 2022_08_20
+
 ## 55674 2022_08_20
 * [REF] more work on NexradState for LocationFragment
 * [REF] LocationFragment, remove paneList and SDK check 23 related to activity
