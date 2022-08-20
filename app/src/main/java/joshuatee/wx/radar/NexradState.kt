@@ -117,7 +117,6 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
                 product = "N0Q"
             }
         }
-        // TODO FIXME get rid of RadarPreferences.wxoglX RadarPreferences.wxoglY RadarPreferences.wxoglRid
         if (RadarPreferences.wxoglRememberLocation && !nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             surface.scaleFactor = RadarPreferences.wxoglZoom
             if (RadarPreferences.wxoglRid != "") {
@@ -235,7 +234,6 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         Utility.writePrefFloat(context, prefPrefix + "_ZOOM", wxglRender.zoom)
         Utility.writePrefFloat(context, prefPrefix + "_X", wxglRender.x)
         Utility.writePrefFloat(context, prefPrefix + "_Y", wxglRender.y)
-        // TODO FIXME deprecate
         RadarPreferences.wxoglRid = wxglRender.rid
         RadarPreferences.wxoglProd = wxglRender.product
         RadarPreferences.wxoglZoom = wxglRender.zoom
