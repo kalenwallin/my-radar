@@ -32,27 +32,6 @@ import joshuatee.wx.util.UtilityLog
 
 internal object NexradDraw {
 
-//    fun initGlviewFragment(
-//            wxglSurfaceView: WXGLSurfaceView,
-//            index: Int,
-//            nexradState: NexradState,
-//            wxglRenders: List<WXGLRender>,
-//            wxglSurfaceViews: List<WXGLSurfaceView>,
-//            wxglTextObjects: List<WXGLTextObject>,
-//            changeListener: WXGLSurfaceView.OnProgressChangeListener
-//    ): Boolean {
-//        wxglSurfaceView.setEGLContextClientVersion(2)
-//        wxglTextObjects[index].setWXGLRender(wxglRenders[index])
-//        wxglRenders[index].indexString = index.toString()
-//        wxglSurfaceView.setRenderer(wxglRenders[index])
-//        wxglSurfaceView.setRenderVar(wxglRenders[index], wxglRenders, wxglSurfaceViews)
-//        wxglSurfaceView.renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
-//        wxglSurfaceView.setOnProgressChangeListener(changeListener)
-//        wxglRenders[index].zoom = RadarPreferences.wxoglSize / 10.0f
-//        wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
-//        return true
-//    }
-
     fun initGlviewMainScreen(
             index: Int,
             nexradState: NexradStateMainScreen,
