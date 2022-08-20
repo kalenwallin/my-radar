@@ -21,10 +21,8 @@
 
 package joshuatee.wx.radar
 
-import android.app.Activity
 import android.opengl.GLSurfaceView
 import android.view.View
-import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.objects.*
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.settings.RadarPreferences
