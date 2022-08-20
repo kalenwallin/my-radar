@@ -17,12 +17,11 @@
 // [REF] After Oct 2022 - raise targetSdkVersion to Android 13 API 33 from API 32
 // [REF] ObjectNhc (activity) and UtilityNhc (notification) should share code
 // [REF] consolidate single and multipane as much as possible
-// [REF] NexradState class for locationFragment
 ```
 [[_TOC_]]
 
 ## 55674 2022_08_20
-* [REF] more work on NexradState
+* [REF] more work on NexradState for LocationFragment
 * [REF] LocationFragment, remove paneList and SDK check 23 related to activity
 
 ## 55673 2022_08_20

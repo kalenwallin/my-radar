@@ -32,14 +32,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 
-// NOT CURRENTLY USED
-
-// FIXME TODO tasks remaining:
-// add methods to restore/save prefs
-// cut-over for single pane
-// cut-over for multi-pane
-// cut-over for location fragment
-
 class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResIdList: List<Int>, widthDivider: Int, heightDivider: Int) {
 
     val wxglRenders = mutableListOf<WXGLRender>()
