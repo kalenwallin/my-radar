@@ -142,6 +142,32 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    fun writePreferencesMultipane(context: Context, doNotSavePref: Boolean, prefPrefix: String) {
+        if (!doNotSavePref) {
+            wxglRenders.forEachIndexed { index, wxglRender ->
+                WXGLNexrad.savePrefs(context, prefPrefix, index + 1, wxglRender)
+            }
+        } else {
+            wxglRenders.forEachIndexed { index, wxglRender ->
+                WXGLNexrad.saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
+            }
+        }
+    }
+
+    fun writePreferencesMultipaneOnStop(context: Context, doNotSavePref: Boolean, prefPrefix: String) {
+        // FIXME TODO move to NexradState
+        if (!doNotSavePref) {
+            wxglRenders.forEachIndexed { index, wxglRender ->
+                WXGLNexrad.savePrefs(context, prefPrefix, index + 1, wxglRender)
+            }
+        } else {
+            // TODO FIXME why is this here?
+            wxglRenders.forEachIndexed { index, wxglRender ->
+                WXGLNexrad.saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
+            }
+        }
+    }
+
     fun draw() {
         surface.requestRender()
     }
