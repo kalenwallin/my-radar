@@ -188,13 +188,7 @@ class LocationFragment : Fragment() {
         getContent()
         if (UIPreferences.locDisplayImg) {
             nexradState.wxglSurfaceViews.indices.forEach {
-                glviewInitialized = NexradDraw.initGlviewFragment(
-                        nexradState.wxglSurfaceViews[it],
-                        it,
-                        nexradState.wxglRenders,
-                        nexradState.wxglSurfaceViews,
-                        nexradState.wxglTextObjects,
-                        changeListener)
+                glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, changeListener)
             }
         }
         scrollView = view.findViewById(R.id.sv)
@@ -281,13 +275,7 @@ class LocationFragment : Fragment() {
         if (UIPreferences.locDisplayImg) {
             if (!glviewInitialized) {
                 nexradState.wxglSurfaceViews.indices.forEach {
-                    glviewInitialized = NexradDraw.initGlviewFragment(
-                            nexradState.wxglSurfaceViews[it],
-                            it,
-                            nexradState.wxglRenders,
-                            nexradState.wxglSurfaceViews,
-                            nexradState.wxglTextObjects,
-                            changeListener)
+                    glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, changeListener)
                 }
             }
         }
