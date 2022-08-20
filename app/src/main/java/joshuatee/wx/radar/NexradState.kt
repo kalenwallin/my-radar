@@ -24,7 +24,10 @@ package joshuatee.wx.radar
 import android.app.Activity
 import android.content.Context
 import android.widget.RelativeLayout
+import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.ui.UtilityUI
 
 // NOT CURRENTLY USED
 
@@ -34,7 +37,7 @@ import joshuatee.wx.settings.RadarPreferences
 // cut-over for multi-pane
 // cut-over for location fragment
 
-class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResIdList: List<Int>, widthDivider: Int, heightDivider: Int) {
+class NexradState(activity: Activity, private val numberOfPanes: Int, relativeLayoutResIdList: List<Int>, widthDivider: Int, heightDivider: Int) {
 
     val wxglRenders = mutableListOf<WXGLRender>()
     val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
@@ -48,6 +51,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     var radarSitesForFavorites = listOf<String>()
     var oldProd = ""
     var curRadar = 0
+    private val landScape = UtilityUI.isLandScape(activity)
 
     init {
         repeat(numberOfPanes) {
@@ -57,11 +61,47 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         wxglRenders.indices.forEach {
             relativeLayouts.add(activity.findViewById(relativeLayoutResIdList[it]))
             relativeLayouts.last().addView(wxglSurfaceViews[it])
+            //
+            // setup special sizing for multipane
+            //
+            if (numberOfPanes == 4) {
+                val params = relativeLayouts[it].layoutParams
+                if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)
+                    params.height = MyApplication.dm.heightPixels / 2 + UtilityUI.statusBarHeight(activity)
+                else
+                    params.height = MyApplication.dm.heightPixels /
+                            2 - UIPreferences.actionBarHeight /
+                            2 - UtilityUI.statusBarHeight(activity) / 2 -
+                            (UtilityUI.navigationBarHeight(activity) / 2.0).toInt()
+                if (UIPreferences.radarToolbarTransparent && !UIPreferences.radarImmersiveMode && numberOfPanes == 4) {
+                    params.height = MyApplication.dm.heightPixels / 2 - UtilityUI.statusBarHeight(activity) / 2
+                }
+                params.width = MyApplication.dm.widthPixels / 2
+            } else if (numberOfPanes == 2) {
+                val params = relativeLayouts[it].layoutParams
+                if (!landScape) {
+                    params.height = MyApplication.dm.heightPixels / 2 -
+                            (UIPreferences.actionBarHeight / 2) - UtilityUI.statusBarHeight(activity) / 2 -
+                            (UtilityUI.navigationBarHeight(activity) / 2.0).toInt()
+                    params.width = MyApplication.dm.widthPixels
+                } else {
+                    params.width = MyApplication.dm.widthPixels
+                    params.height = MyApplication.dm.heightPixels
+                }
+            }
         }
         wxglSurfaceViews.indices.forEach {
             wxglTextObjects.add(WXGLTextObject(activity, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects.last().initializeLabels(activity)
+        }
+    }
+
+    fun setupMultiPaneObjects() {
+        repeat(numberOfPanes) {
+            wxglSurfaceViews[it].idxInt = it
+            wxglRenders[it].radarStatusStr = (it + 1).toString()
+            wxglRenders[it].indexString = (it + 1).toString()
         }
     }
 

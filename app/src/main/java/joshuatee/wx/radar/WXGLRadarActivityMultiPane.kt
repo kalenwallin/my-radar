@@ -114,6 +114,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private val pauseButtonString = "Pause animation"
     private val resumeButtonString = "Resume animation"
     private var settingsVisited = false
+    private lateinit var nexradState: NexradState
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(RID)
@@ -192,6 +193,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         setupAlertDialogRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
+        // nexradState = NexradState(this, numberOfPanes, listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4), widthDivider, heightDivider)
+        // nexradState.setupMultiPaneObjects()
         val latLonListAsDoubles = UtilityLocation.getGps(this)
         latD = latLonListAsDoubles[0]
         lonD = latLonListAsDoubles[1]
@@ -202,8 +205,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         repeat(numberOfPanes) {
             wxglSurfaceViews.add(WXGLSurfaceView(this, widthDivider, numberOfPanes, heightDivider))
-            wxglSurfaceViews[it].idxInt = it
             wxglRenders.add(WXGLRender(this, it))
+        }
+        repeat(numberOfPanes) {
+            wxglSurfaceViews[it].idxInt = it
             wxglRenders[it].radarStatusStr = (it + 1).toString()
             wxglRenders[it].indexString = (it + 1).toString()
         }
