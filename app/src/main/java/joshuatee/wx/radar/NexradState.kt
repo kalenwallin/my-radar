@@ -43,7 +43,7 @@ class NexradState(activity: Activity, private val numberOfPanes: Int, relativeLa
     val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
     var wxglTextObjects = mutableListOf<WXGLTextObject>()
     val relativeLayouts = mutableListOf<RelativeLayout>()
-    var oldRadarSites = Array(1) { "" }
+    var oldRadarSites = Array(numberOfPanes) { "" }
     var tilt = "0"
     var latD = 0.0
     var lonD = 0.0
