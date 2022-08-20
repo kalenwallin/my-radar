@@ -64,6 +64,22 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    fun draw() {
+        surface.requestRender()
+    }
+
+    fun onPause() {
+        wxglSurfaceViews.forEach {
+            it.onPause()
+        }
+    }
+
+    fun onResume() {
+        wxglSurfaceViews.forEach {
+            it.onResume()
+        }
+    }
+
     var product: String
         get() = wxglRenders[curRadar].product
         set(prod) {
@@ -75,4 +91,10 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         set(rid) {
             wxglRenders[curRadar].rid = rid
         }
+
+    val surface: WXGLSurfaceView
+        get() = wxglSurfaceViews[curRadar]
+
+    val render: WXGLRender
+        get() = wxglRenders[curRadar]
 }

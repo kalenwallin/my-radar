@@ -24,10 +24,10 @@
 
 ## 55671 2022_08_19
 * [REF] nexrad - migrate away from paneList
-* [ADD] NexradState and starting migrating to it
 * [FIX] tap on any NHC notification would cause a crash (user reported)
 * [FIX] NHC graphics for ATL storms
 * [FIX] wxglrender     @Synchronized fun constructWarningLines(polygonWarningType: PolygonWarningType) {
+* [REF] use NexradState in single pane Nexrad
 
 ## 55670 2022_08_19
 * [REF] nexrad work, objectImageMap, getContent, remove: restartedZoom, oglInView, firstRun, mapShown, restarted, tiltOption, animRan
