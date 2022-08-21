@@ -162,7 +162,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupWindowOptions() {
         UtilityUI.immersiveMode(this)
-        // TODO FIXME move to a method
         if (UIPreferences.radarStatusBarTransparent) {
 //            This constant was deprecated in API level 30.
 //            Use Window#setStatusBarColor(int) with a half-translucent color instead.
