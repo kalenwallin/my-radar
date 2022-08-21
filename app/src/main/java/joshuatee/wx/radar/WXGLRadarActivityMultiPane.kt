@@ -82,15 +82,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private lateinit var animateButton: MenuItem
     private var delay = 0
     private var frameCountGlobal = 0
-//    private var locXCurrent = 0.0
-//    private var locYCurrent = 0.0
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
     private var prefPrefix = "WXOGL_DUALPANE"
     private var dialogRadarLongPress: ObjectDialogue? = null
-//    private var doNotSavePref = false
-//    private var useSinglePanePref = false
     private var landScape = false
     private lateinit var l3Menu: MenuItem
     private lateinit var l2Menu: MenuItem
