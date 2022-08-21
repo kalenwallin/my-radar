@@ -18,7 +18,6 @@
 // [REF] ObjectNhc (activity) and UtilityNhc (notification) should share code
 // [REF] consolidate single and multipane as much as possible
 // [REF] look for methods that take top/bottom toolbars and can instead pass custom activity
-// [REF] nexrad getLatLon is not optimal
 // [REF] NexradArguments for multipane
 // [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
 ```
