@@ -27,6 +27,7 @@ class NexradArgumentsMultipane {
     var useSinglePanePref = false
     var locXCurrent = 0.0
     var locYCurrent = 0.0
+    var numberOfPanes = 0
 
     fun processArguments(arguments: Array<String>?) {
         if (arguments != null && arguments.size > 3 ) {
@@ -35,5 +36,6 @@ class NexradArgumentsMultipane {
                 useSinglePanePref = true
             }
         }
+        numberOfPanes = arguments!![2].toIntOrNull() ?: 0
     }
 }

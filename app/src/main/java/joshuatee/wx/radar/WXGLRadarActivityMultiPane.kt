@@ -115,22 +115,21 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 //            }
 //        }
         landScape = UtilityUI.isLandScape(this)
-        val numberOfPanes = arguments!![2].toIntOrNull() ?: 0
         UtilityFileManagement.deleteCacheFiles(this)
         var widthDivider = 1
         var heightDivider = 2
         //
         // determine correct layout to use
         //
-        heightDivider = setupLayout(savedInstanceState, numberOfPanes, heightDivider)
+        heightDivider = setupLayout(savedInstanceState, nexradArguments.numberOfPanes, heightDivider)
         objectToolbarBottom.connect(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
         nexradArguments.locXCurrent = joshuatee.wx.settings.Location.latLon.lat
         nexradArguments.locYCurrent = joshuatee.wx.settings.Location.latLon.lon
-        if (numberOfPanes == 4) {
+        if (nexradArguments.numberOfPanes == 4) {
             widthDivider = 2
             prefPrefix = "WXOGL_QUADPANE"
-        } else if (numberOfPanes == 2 && landScape) {
+        } else if (nexradArguments.numberOfPanes == 2 && landScape) {
             widthDivider = 2
         }
         if (nexradArguments.useSinglePanePref) {
@@ -138,7 +137,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
         setupWindowOptions()
         setupRadarLongPress()
-        nexradState = NexradState(this, numberOfPanes, listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4), widthDivider, heightDivider)
+        nexradState = NexradState(this,
+                nexradArguments.numberOfPanes,
+                listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4),
+                widthDivider,
+                heightDivider)
         nexradState.setupMultiPaneObjects()
         val latLonListAsDoubles = UtilityLocation.getGps(this)
         nexradState.latD = latLonListAsDoubles[0]
