@@ -101,8 +101,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private lateinit var nexradState: NexradState
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val arguments = intent.getStringArrayExtra(RID)
-        nexradArguments.processArguments(arguments)
+        //val arguments = intent.getStringArrayExtra(RID)
+        nexradArguments.processArguments(intent.getStringArrayExtra(RID))
         landScape = UtilityUI.isLandScape(this)
         var widthDivider = 1
         var heightDivider = 2
@@ -142,7 +142,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // set config, get content, and check for auto refresh
         //
-        nexradState.readPreferencesMultipane(this, arguments, nexradArguments.useSinglePanePref)
+        nexradState.readPreferencesMultipane(this, nexradArguments)
         checkForAutoRefresh()
         getContentParallel()
     }

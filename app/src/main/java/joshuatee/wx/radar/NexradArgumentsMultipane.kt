@@ -30,8 +30,10 @@ class NexradArgumentsMultipane {
     var locXCurrent = 0.0
     var locYCurrent = 0.0
     var numberOfPanes = 0
+    var arguments: Array<String>? = null
 
     fun processArguments(arguments: Array<String>?) {
+        this.arguments = arguments
         if (arguments != null && arguments.size > 3 ) {
             if (arguments[3] == "true") { // invoked from single pane radar
                 doNotSavePref = true

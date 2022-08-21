@@ -139,16 +139,16 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
-    fun readPreferencesMultipane(context: Context, arguments: Array<String>?, useSinglePanePref: Boolean) {
+    fun readPreferencesMultipane(context: Context, nexradArguments: NexradArgumentsMultipane) {
         //
         // radar site
         //
         wxglRenders.forEachIndexed { index, wxglRender ->
-            var initialRadarSite = arguments!![0]
-            if (arguments[0] == "") {
+            var initialRadarSite = nexradArguments.arguments!![0]
+            if (nexradArguments.arguments!![0] == "") {
                 initialRadarSite = joshuatee.wx.settings.Location.rid
             }
-            if (!useSinglePanePref) {
+            if (!nexradArguments.useSinglePanePref) {
                 wxglRender.rid = Utility.readPref(context, prefPrefix + "_RID" + (index + 1).toString(), initialRadarSite)
             } else {
                 wxglRender.rid = Utility.readPref(context, prefPrefix + "_RID", initialRadarSite)
@@ -173,7 +173,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         var zoomPref = "_ZOOM1"
         var xPref = "_X1"
         var yPref = "_Y1"
-        if (useSinglePanePref) {
+        if (nexradArguments.useSinglePanePref) {
             zoomPref = "_ZOOM"
             xPref = "_X"
             yPref = "_Y"
