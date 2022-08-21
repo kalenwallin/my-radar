@@ -33,7 +33,6 @@ import joshuatee.wx.settings.RadarPreferences
 
 internal object UtilityRadarUI {
 
-    const val longPressRadarSiteRegex = "\\) ([A-Z]{3,4}) "
     private const val lastRadarTimePref = "NEXRADDOWNLOAD_TIME_LAST_RAN"
 
     fun updateLastRadarTime(context: Context) {
@@ -111,7 +110,8 @@ internal object UtilityRadarUI {
             longPressList.add(GlobalVariables.newline + "WPC Fronts: " + wpcFrontsTimeStamp)
         }
         longPressList += wxglRender.ridNewList.map {
-            "Radar: (" + it.distance.roundToInt() + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name)
+            // "Radar: (" + it.distance.roundToInt() + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name)
+            it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
         }
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
         if ((RadarPreferences.warnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {

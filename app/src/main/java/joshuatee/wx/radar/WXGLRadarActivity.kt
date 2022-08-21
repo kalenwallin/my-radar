@@ -686,7 +686,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun longPressRadarSiteSwitch(s: String) {
-        nexradState.radarSite = s.parse(UtilityRadarUI.longPressRadarSiteRegex)
+        nexradState.radarSite = s.split(" ")[0]
         stopAnimation()
         mapSwitch(nexradState.radarSite)
     }

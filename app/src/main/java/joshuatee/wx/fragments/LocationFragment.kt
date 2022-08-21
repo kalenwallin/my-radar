@@ -507,8 +507,8 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun longPressRadarSiteSwitch(strName: String) {
-        val newRadarSite = strName.parse(UtilityRadarUI.longPressRadarSiteRegex)
+    private fun longPressRadarSiteSwitch(s: String) {
+        val newRadarSite = s.split(" ")[0]
         val oldRidIdx = nexradState.wxglRenders[idxIntG].rid
         nexradState.adjustPaneTo(idxIntG, newRadarSite)
         if (idxIntG != oglrIdx) {
