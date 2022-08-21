@@ -557,9 +557,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun changeTilt(tiltStr: String) {
-        tilt = tiltStr
-        nexradState.product = nexradState.product.replace("N[0-3]".toRegex(), "N$tilt")
-//        title = nexradState.product
+//        tilt = tiltStr
+//        nexradState.product = nexradState.product.replace("N[0-3]".toRegex(), "N$tilt")
+        nexradState.changeTilt(tiltStr)
         getContent(nexradState.curRadar)
     }
 
