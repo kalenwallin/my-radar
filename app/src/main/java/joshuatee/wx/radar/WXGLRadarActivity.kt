@@ -548,7 +548,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun changeProduct(product: String) {
         nexradState.product = product
-        adjustTiltMenu()
         getContent()
     }
 
@@ -560,7 +559,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun mapSwitch(newRadarSite: String) {
         objectImageMap.hideMap()
         nexradState.adjustPaneTo(newRadarSite)
-        adjustTiltMenu()
         getContent()
     }
 
