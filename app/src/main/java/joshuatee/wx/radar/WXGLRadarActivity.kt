@@ -287,8 +287,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getContentPrep() {
         nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, prefToken)
         invalidateOptionsMenu()
-        val ridIsTdwr = WXGLNexrad.isRidTdwr(nexradState.radarSite)
-        if (ridIsTdwr) {
+        if (WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
             l3Menu.isVisible = false
             l2Menu.isVisible = false
             tdwrMenu.isVisible = true
