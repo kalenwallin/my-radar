@@ -141,16 +141,8 @@ object UtilitySpc {
         }
         // US Warn
         var usWarnPresent = false
-        var torCount = 0
-        var tStormCount = 0
-        var floodCount = 0
         if (UIPreferences.checktor) {
-            tStormCount = WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning)
-            torCount = WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning)
-            floodCount = WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning)
-            if (tStormCount > 0 || torCount > 0 || floodCount > 0) {
-                usWarnPresent = true
-            }
+            usWarnPresent = WXGLPolygonWarnings.areWarningsPresent()
         }
         val tabStr = if (usWarnPresent) {
             UIPreferences.tabHeaders[2] + " W" + WXGLPolygonWarnings.getCountString()
