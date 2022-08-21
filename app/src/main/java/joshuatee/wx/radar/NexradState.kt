@@ -44,9 +44,13 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     var lonD = 0.0
     var curRadar = 0
     private val landScape = UtilityUI.isLandScape(activity)
+
     // single pane only
     var radarSitesForFavorites = listOf<String>()
     var oldProd = ""
+
+    // multipane only, single pane is "WXOGL" harcoded in methods
+    // var prefPrefix = "WXOGL_DUALPANE"
 
     init {
         repeat(numberOfPanes) {
@@ -226,13 +230,14 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
+    // single pane
     private fun savePrefs(context: Context, wxglRender: WXGLRender) {
-        val prefPrefix = "WXOGL"
-        Utility.writePref(context, prefPrefix + "_RID", wxglRender.rid)
-        Utility.writePref(context, prefPrefix + "_PROD", wxglRender.product)
-        Utility.writePrefFloat(context, prefPrefix + "_ZOOM", wxglRender.zoom)
-        Utility.writePrefFloat(context, prefPrefix + "_X", wxglRender.x)
-        Utility.writePrefFloat(context, prefPrefix + "_Y", wxglRender.y)
+        val prefToken = "WXOGL"
+        Utility.writePref(context, prefToken + "_RID", wxglRender.rid)
+        Utility.writePref(context, prefToken + "_PROD", wxglRender.product)
+        Utility.writePrefFloat(context, prefToken + "_ZOOM", wxglRender.zoom)
+        Utility.writePrefFloat(context, prefToken + "_X", wxglRender.x)
+        Utility.writePrefFloat(context, prefToken + "_Y", wxglRender.y)
         RadarPreferences.wxoglRid = wxglRender.rid
         RadarPreferences.wxoglProd = wxglRender.product
         RadarPreferences.wxoglZoom = wxglRender.zoom
