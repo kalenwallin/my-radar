@@ -813,19 +813,19 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
 
     private val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
-            if (progress != 50000) {
-                UtilityRadarUI.setupContextMenu(
-                        dialogStatusList,
-                        locXCurrent,
-                        locYCurrent,
-                        this@WXGLRadarActivityOLD,
-                        wxglSurfaceView,
-                        wxglRender,
-                        dialogRadarLongPress!!
-                )
-            } else {
-                paneList.forEach { wxglTextObjects[it].addLabels() }
-            }
+//            if (progress != 50000) {
+//                UtilityRadarUI.setupContextMenu(
+//                        dialogStatusList,
+//                        locXCurrent,
+//                        locYCurrent,
+//                        this@WXGLRadarActivityOLD,
+//                        wxglSurfaceView,
+//                        wxglRender,
+//                        dialogRadarLongPress!!
+//                )
+//            } else {
+//                paneList.forEach { wxglTextObjects[it].addLabels() }
+//            }
         }
     }
 

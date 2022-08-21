@@ -21,13 +21,13 @@
 // [REF] nexrad getLatLon is not optimal
 // [REF] NexradArguments for multipane
 // [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
-// [REF] nexrad convert locXCurrent to double
 ```
 [[_TOC_]]
 
 ## 55675 2022_08_21
 * [REF] NexradDraw, reduce arg count with NexradState
 * [REF] VideoRecordActivity.kt, remove obsolete SDK checks after going to 23
+* [REF] nexrad convert locXCurrent to double
 
 ## 55674 2022_08_20
 * [REF] more work on NexradState for LocationFragment

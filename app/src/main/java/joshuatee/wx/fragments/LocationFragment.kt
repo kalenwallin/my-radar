@@ -363,8 +363,8 @@ class LocationFragment : Fragment() {
                 idxIntG = idx
                 UtilityRadarUI.setupContextMenu(
                         radarLongPressItems,
-                        Location.x,
-                        Location.y,
+                        Location.latLon.lat,
+                        Location.latLon.lon,
                         activityReference,
                         nexradState.wxglSurfaceViews[idx],
                         nexradState.wxglRenders[idx],

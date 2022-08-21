@@ -80,16 +80,16 @@ internal object UtilityRadarUI {
 
     fun setupContextMenu(
             longPressList: MutableList<String>,
-            lat: String,
-            lon: String,
+            locX: Double,
+            locY: Double,
             context: Context,
             wxglSurfaceView: WXGLSurfaceView,
             wxglRender: WXGLRender,
             longPressDialogue: ObjectDialogue
     ) {
         longPressList.clear()
-        val locX = To.double(lat)
-        val locY = To.double(lon)
+//        val locX = To.double(lat)
+//        val locY = To.double(lon)
         val pointX = wxglSurfaceView.newY
         val pointY = wxglSurfaceView.newX * -1.0
         val dist = LatLon.distance(LatLon(locX, locY), LatLon(pointX, pointY), DistanceUnit.MILE)

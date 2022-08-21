@@ -82,8 +82,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private lateinit var animateButton: MenuItem
     private var delay = 0
     private var frameCountGlobal = 0
-    private var locXCurrent = ""
-    private var locYCurrent = ""
+    private var locXCurrent = 0.0
+    private var locYCurrent = 0.0
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
@@ -123,8 +123,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         heightDivider = setupLayout(savedInstanceState, numberOfPanes, heightDivider)
         objectToolbarBottom.connect(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
-        locXCurrent = joshuatee.wx.settings.Location.x
-        locYCurrent = joshuatee.wx.settings.Location.y
+        locXCurrent = joshuatee.wx.settings.Location.latLon.lat
+        locYCurrent = joshuatee.wx.settings.Location.latLon.lon
         if (numberOfPanes == 4) {
             widthDivider = 2
             prefPrefix = "WXOGL_QUADPANE"
@@ -700,8 +700,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getGpsFromDouble() {
-        locXCurrent = nexradState.latD.toString()
-        locYCurrent = nexradState.lonD.toString()
+        locXCurrent = nexradState.latD
+        locYCurrent = nexradState.lonD
     }
 
     private fun getLatLon() = LatLon(nexradState.latD, nexradState.lonD)

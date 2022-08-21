@@ -21,12 +21,14 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.util.To
+
 class NexradArguments {
 
     var urlStr = ""
     var fixedSite = false
-    var locXCurrent = ""
-    var locYCurrent = ""
+    var locXCurrent = 0.0
+    var locYCurrent = 0.0
     var archiveMode = false
 
     fun processArguments(arguments: Array<String>?) {
@@ -35,8 +37,8 @@ class NexradArguments {
             // example: arrayOf(radarSite, "", prod, "", patternL2, x, y)
             if (arguments.size > 6) {
                 urlStr = arguments[4]
-                locXCurrent = arguments[5]
-                locYCurrent = arguments[6]
+                locXCurrent = To.double(arguments[5])
+                locYCurrent = To.double(arguments[6])
                 archiveMode = true
             } else if (arguments.size > 4) {
                 // Invoked from spotters activity, show nearest radar and spotter text for one

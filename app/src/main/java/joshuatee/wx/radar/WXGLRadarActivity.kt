@@ -132,8 +132,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
         val arguments = intent.getStringArrayExtra(RID)
         nexradArguments.processArguments(arguments)
-        nexradArguments.locXCurrent = joshuatee.wx.settings.Location.x
-        nexradArguments.locYCurrent = joshuatee.wx.settings.Location.y
+        nexradArguments.locXCurrent = joshuatee.wx.settings.Location.latLon.lat
+        nexradArguments.locYCurrent = joshuatee.wx.settings.Location.latLon.lon
 
         setupWindowOptions()
         setupRadarLongPress()
@@ -669,8 +669,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getGPSFromDouble() {
         if (!nexradArguments.archiveMode) {
-            nexradArguments.locXCurrent = nexradState.latD.toString()
-            nexradArguments.locYCurrent = nexradState.lonD.toString()
+            nexradArguments.locXCurrent = nexradState.latD
+            nexradArguments.locYCurrent = nexradState.lonD
         }
     }
 
