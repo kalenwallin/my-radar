@@ -139,7 +139,7 @@ object UtilitySpc {
         } else {
             tabStrSpc = UIPreferences.tabHeaders[1]
         }
-        // US Warn
+        // US Warnings
         var usWarnPresent = false
         if (UIPreferences.checktor) {
             usWarnPresent = WXGLPolygonWarnings.areWarningsPresent()
