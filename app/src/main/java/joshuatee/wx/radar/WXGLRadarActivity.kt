@@ -38,7 +38,6 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.*
 import androidx.core.view.WindowCompat
 import joshuatee.wx.R
-import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.telecine.TelecineService
 import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
@@ -55,7 +54,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     //
     // This activity is a general purpose viewer of nexrad and mosaic content
     // nexrad data is downloaded from NWS FTP, decoded and drawn using OpenGL ES
-    //
     //
     // Arguments
     // 1: RID
