@@ -468,6 +468,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                             + GlobalVariables.newline + GlobalVariables.newline
             )
             R.id.action_jellybean_drawtools -> {
+                // TODO FIXME Route?
                 val intent = TelecineService.newIntent(this, 1, Intent())
                 intent.putExtra("show_distance_tool", showDistanceTool)
                 intent.putExtra("show_recording_tools", "false")
