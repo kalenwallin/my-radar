@@ -29,6 +29,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 
@@ -94,6 +95,10 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects.last().initializeLabels(activity)
         }
+
+        val latLonListAsDoubles = UtilityLocation.getGps(activity)
+        latD = latLonListAsDoubles[0]
+        lonD = latLonListAsDoubles[1]
     }
 
     fun setupMultiPaneObjects() {

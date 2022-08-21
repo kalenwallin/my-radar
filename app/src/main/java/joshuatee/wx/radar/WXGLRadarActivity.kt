@@ -136,9 +136,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupWindowOptions()
         setupRadarLongPress()
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
-        val latLonArrD = UtilityLocation.getGps(this)
-        nexradState.latD = latLonArrD[0]
-        nexradState.lonD = latLonArrD[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {

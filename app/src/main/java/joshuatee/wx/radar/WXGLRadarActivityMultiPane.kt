@@ -133,9 +133,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             nexradState.prefPrefix = "WXOGL"
         }
         nexradState.setupMultiPaneObjects()
-        val latLonListAsDoubles = UtilityLocation.getGps(this)
-        nexradState.latD = latLonListAsDoubles[0]
-        nexradState.lonD = latLonListAsDoubles[1]
         setupMenu()
         delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {
