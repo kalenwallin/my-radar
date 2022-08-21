@@ -108,6 +108,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(RID)
         nexradArguments.processArguments(arguments)
+        nexradArguments.locXCurrent = joshuatee.wx.settings.Location.latLon.lat
+        nexradArguments.locYCurrent = joshuatee.wx.settings.Location.latLon.lon
+
         landScape = UtilityUI.isLandScape(this)
         UtilityFileManagement.deleteCacheFiles(this)
         var widthDivider = 1
@@ -118,8 +121,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         heightDivider = setupLayout(savedInstanceState, nexradArguments.numberOfPanes, heightDivider)
         objectToolbarBottom.connect(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
-        nexradArguments.locXCurrent = joshuatee.wx.settings.Location.latLon.lat
-        nexradArguments.locYCurrent = joshuatee.wx.settings.Location.latLon.lon
+
         if (nexradArguments.numberOfPanes == 4) {
             widthDivider = 2
             prefPrefix = "WXOGL_QUADPANE"
