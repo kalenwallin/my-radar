@@ -258,7 +258,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     @Synchronized private fun getContent() {
         getContentPrep()
         initGeom()
-        UtilityLog.d("WXRADAR", nexradState.product + " " + nexradState.radarSite)
         FutureVoid(this, {
             NexradDraw.plotRadar(
                     nexradState.render,
