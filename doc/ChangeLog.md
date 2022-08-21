@@ -25,6 +25,7 @@
 [[_TOC_]]
 
 ## 55676 2022_08_21
+* [REF] misc refactor
 
 ## 55675 2022_08_21
 * [REF] NexradDraw, reduce arg count with NexradState
