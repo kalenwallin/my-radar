@@ -23,6 +23,7 @@
 // [FIX] nexrad single and multi use differents way to adjust menus for tilt and tdwr
 // [FIX] nexrad.setTitleWithWarningCounts - move helper to WXGLPolygonWarnings
 // [FIX] longpress Radar verbiage match IOS
+// [REF] objectDialogue.setNegativeButton "connectCancel"
 ```
 [[_TOC_]]
 
