@@ -108,7 +108,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradArguments.locYCurrent = joshuatee.wx.settings.Location.latLon.lon
 
         landScape = UtilityUI.isLandScape(this)
-        UtilityFileManagement.deleteCacheFiles(this)
         var widthDivider = 1
         var heightDivider = 2
         //
@@ -213,6 +212,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun setupWindowOptions() {
         UtilityUI.immersiveMode(this)
+        UtilityFileManagement.deleteCacheFiles(this)
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
     }
