@@ -672,8 +672,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        dialogRadarLongPress!!.connect { dialog, which ->
-            val strName = dialogStatusList[which]
+        dialogRadarLongPress!!.connect { dialog, itemNumber ->
+            val strName = dialogStatusList[itemNumber]
             UtilityRadarUI.doLongPressAction(
                     strName,
                     this,
