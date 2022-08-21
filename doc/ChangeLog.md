@@ -33,6 +33,7 @@
 * [REF] VideoRecordActivity.kt, remove obsolete SDK checks after going to 23
 * [REF] nexrad convert locXCurrent to double
 * [ADD] Nexrad long press - shorten (since large text goes off screen) and make verbiage consistent with iOS port wXL23
+* [FIX] adhoc location forecast activity (via nexrad long-press) had to many digits for lat/lon
 
 ## 55674 2022_08_20
 * [REF] more work on NexradState for LocationFragment

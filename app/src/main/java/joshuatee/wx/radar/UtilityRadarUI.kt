@@ -148,10 +148,10 @@ internal object UtilityRadarUI {
             s.contains("Show Watch") -> showNearestProduct(activity, PolygonType.WATCH, wxglSurfaceView)
             s.contains("Show MCD") -> showNearestProduct(activity, PolygonType.MCD, wxglSurfaceView)
             s.contains("Show MPD") -> showNearestProduct(activity, PolygonType.MPD, wxglSurfaceView)
-            s.contains("Observation") -> getMetar(wxglSurfaceView, activity)
-            s.contains("Forecast") -> showNearestForecast(activity, wxglSurfaceView)
-            s.contains("Meteogram") -> showNearestMeteogram(activity, wxglSurfaceView)
-            s.contains("Radar status message") -> getRadarStatus(activity, wxglRender)
+            s.startsWith("Observation") -> getMetar(wxglSurfaceView, activity)
+            s.startsWith("Forecast") -> showNearestForecast(activity, wxglSurfaceView)
+            s.startsWith("Meteogram") -> showNearestMeteogram(activity, wxglSurfaceView)
+            s.startsWith("Radar status message") -> getRadarStatus(activity, wxglRender)
             s.startsWith("Beam") -> {}
             else -> function(s)
         }
