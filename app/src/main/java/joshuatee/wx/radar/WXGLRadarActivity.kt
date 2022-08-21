@@ -697,8 +697,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        objectDialogue.connect { dialog, which ->
-            val s = GlobalArrays.tdwrRadars[which]
+        objectDialogue.connect { dialog, index ->
+            val s = GlobalArrays.tdwrRadars[index]
             nexradState.radarSite = s.split(" ")[0]
             nexradState.product = "TZL"
             mapSwitch(nexradState.radarSite)
