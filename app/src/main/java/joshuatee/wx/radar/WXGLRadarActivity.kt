@@ -130,8 +130,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
         }
-        objectToolbarBottom.connect(this)
-        toolbar.setOnClickListener { Route.severeDash(this) }
         // set static var to false on start of activity
         spotterShowSelected = false
 
@@ -161,6 +159,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupWindowOptions() {
+        objectToolbarBottom.connect(this)
+        toolbar.setOnClickListener { Route.severeDash(this) }
         UtilityUI.immersiveMode(this)
         if (UIPreferences.radarStatusBarTransparent) {
 //            This constant was deprecated in API level 30.

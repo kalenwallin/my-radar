@@ -85,7 +85,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
-//    private var prefPrefix = "WXOGL_DUALPANE"
     private var dialogRadarLongPress: ObjectDialogue? = null
     private var landScape = false
     private lateinit var l3Menu: MenuItem
@@ -114,14 +113,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // determine correct layout to use
         //
         heightDivider = setupLayout(savedInstanceState, nexradArguments.numberOfPanes, heightDivider)
-        objectToolbarBottom.connect(this)
-        toolbar.setOnClickListener { Route.severeDash(this) }
 
         if (nexradArguments.numberOfPanes == 4) {
             widthDivider = 2
         } else if (nexradArguments.numberOfPanes == 2 && landScape) {
             widthDivider = 2
         }
+
         setupWindowOptions()
         setupRadarLongPress()
         nexradState = NexradState(this,
@@ -211,6 +209,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun setupWindowOptions() {
+        objectToolbarBottom.connect(this)
+        toolbar.setOnClickListener { Route.severeDash(this) }
         UtilityUI.immersiveMode(this)
         UtilityFileManagement.deleteCacheFiles(this)
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
