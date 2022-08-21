@@ -696,7 +696,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.latD = location.latitude
         nexradState.lonD = location.longitude
         getGpsFromDouble()
-        nexradState.updateLocationDotsMultipane(locXCurrent, locYCurrent)
+        nexradState.updateLocationDotsMultipane()
     }
 
     private fun getGpsFromDouble() {

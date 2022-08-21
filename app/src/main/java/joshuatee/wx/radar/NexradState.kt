@@ -306,9 +306,9 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     }
 
     // TODO FIXME constructLocationDot should not take String
-    fun updateLocationDotsMultipane(locXCurrent: String, locYCurrent: String) {
+    fun updateLocationDotsMultipane() {
         wxglRenders.indices.forEach {
-            wxglRenders[it].constructLocationDot(locXCurrent, locYCurrent, false)
+            wxglRenders[it].constructLocationDot(latD, lonD, false)
             draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 wxglSurfaceViews[it].resetView()
@@ -319,7 +319,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     }
 
     fun updateLocationDots(nexradArguments: NexradArguments) {
-        render.constructLocationDot(nexradArguments.locXCurrent, nexradArguments.locYCurrent, nexradArguments.archiveMode)
+        render.constructLocationDot(latD, lonD, nexradArguments.archiveMode)
         draw()
         if (RadarPreferences.wxoglCenterOnLocation) {
             UtilityWXGLTextObject.hideLabels(1, wxglTextObjects)

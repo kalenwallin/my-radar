@@ -674,7 +674,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun getLatLon() = LatLon(nexradArguments.locXCurrent, nexradArguments.locYCurrent)
+    private fun getLatLon() = LatLon(nexradState.latD, nexradState.lonD)
 
     private fun setupRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)

@@ -883,7 +883,7 @@ class WXGLRadarActivityOLD : VideoRecordActivity(), OnMenuItemClickListener {
         latD = location.latitude
         lonD = location.longitude
         getGPSFromDouble()
-        wxglRender.constructLocationDot(locXCurrent, locYCurrent, archiveMode)
+//        wxglRender.constructLocationDot(locXCurrent, locYCurrent, archiveMode)
         wxglSurfaceView.requestRender()
         if (RadarPreferences.wxoglCenterOnLocation) {
             UtilityWXGLTextObject.hideLabels(1, wxglTextObjects)
