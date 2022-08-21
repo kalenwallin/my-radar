@@ -88,8 +88,6 @@ internal object UtilityRadarUI {
             longPressDialogue: ObjectDialogue
     ) {
         longPressList.clear()
-//        val locX = To.double(lat)
-//        val locY = To.double(lon)
         val pointX = wxglSurfaceView.newY
         val pointY = wxglSurfaceView.newX * -1.0
         val dist = LatLon.distance(LatLon(locX, locY), LatLon(pointX, pointY), DistanceUnit.MILE)
