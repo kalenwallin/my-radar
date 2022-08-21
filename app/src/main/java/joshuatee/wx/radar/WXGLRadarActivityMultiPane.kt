@@ -82,15 +82,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private lateinit var animateButton: MenuItem
     private var delay = 0
     private var frameCountGlobal = 0
-    private var locXCurrent = 0.0
-    private var locYCurrent = 0.0
+//    private var locXCurrent = 0.0
+//    private var locYCurrent = 0.0
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
     private var prefPrefix = "WXOGL_DUALPANE"
     private var dialogRadarLongPress: ObjectDialogue? = null
-    private var doNotSavePref = false
-    private var useSinglePanePref = false
+//    private var doNotSavePref = false
+//    private var useSinglePanePref = false
     private var landScape = false
     private lateinit var l3Menu: MenuItem
     private lateinit var l2Menu: MenuItem
@@ -102,16 +102,18 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private val pauseButtonString = "Pause animation"
     private val resumeButtonString = "Resume animation"
     private var settingsVisited = false
+    private var nexradArguments = NexradArgumentsMultipane()
     private lateinit var nexradState: NexradState
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(RID)
-        if (arguments != null && arguments.size > 3 ) {
-            if (arguments[3] == "true") { // invoked from single pane radar
-                doNotSavePref = true
-                useSinglePanePref = true
-            }
-        }
+        nexradArguments.processArguments(arguments)
+//        if (arguments != null && arguments.size > 3 ) {
+//            if (arguments[3] == "true") { // invoked from single pane radar
+//                doNotSavePref = true
+//                useSinglePanePref = true
+//            }
+//        }
         landScape = UtilityUI.isLandScape(this)
         val numberOfPanes = arguments!![2].toIntOrNull() ?: 0
         UtilityFileManagement.deleteCacheFiles(this)
@@ -123,15 +125,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         heightDivider = setupLayout(savedInstanceState, numberOfPanes, heightDivider)
         objectToolbarBottom.connect(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
-        locXCurrent = joshuatee.wx.settings.Location.latLon.lat
-        locYCurrent = joshuatee.wx.settings.Location.latLon.lon
+        nexradArguments.locXCurrent = joshuatee.wx.settings.Location.latLon.lat
+        nexradArguments.locYCurrent = joshuatee.wx.settings.Location.latLon.lon
         if (numberOfPanes == 4) {
             widthDivider = 2
             prefPrefix = "WXOGL_QUADPANE"
         } else if (numberOfPanes == 2 && landScape) {
             widthDivider = 2
         }
-        if (useSinglePanePref) {
+        if (nexradArguments.useSinglePanePref) {
             prefPrefix = "WXOGL"
         }
         setupWindowOptions()
@@ -158,7 +160,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // set config, get content, and check for auto refresh
         //
-        nexradState.readPreferencesMultipane(this, arguments, useSinglePanePref, prefPrefix)
+        nexradState.readPreferencesMultipane(this, arguments, nexradArguments.useSinglePanePref, prefPrefix)
         getContentParallel()
         checkForAutoRefresh()
     }
@@ -541,7 +543,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 }
             }
             R.id.action_radar_4 -> {
-                nexradState.writePreferencesMultipane(this, doNotSavePref, prefPrefix)
+                nexradState.writePreferencesMultipane(this, nexradArguments.doNotSavePref, prefPrefix)
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
             R.id.action_TDWR -> showTdwrDialog()
@@ -606,7 +608,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onStop() {
         super.onStop()
-        nexradState.writePreferencesMultipaneOnStop(this, doNotSavePref, prefPrefix)
+        nexradState.writePreferencesMultipaneOnStop(this, nexradArguments.doNotSavePref, prefPrefix)
         // otherwise cpu will spin with no fix but to kill app
         inOglAnim = false
         mHandler?.let { stopRepeatingTask() }
@@ -624,8 +626,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             if (progress != 50000) {
                 UtilityRadarUI.setupContextMenu(
                         dialogStatusList,
-                        locXCurrent,
-                        locYCurrent,
+                        nexradArguments.locXCurrent,
+                        nexradArguments.locYCurrent,
                         this@WXGLRadarActivityMultiPane,
                         nexradState.surface,
                         nexradState.render,
@@ -700,8 +702,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getGpsFromDouble() {
-        locXCurrent = nexradState.latD
-        locYCurrent = nexradState.lonD
+        nexradArguments.locXCurrent = nexradState.latD
+        nexradArguments.locYCurrent = nexradState.lonD
     }
 
     private fun getLatLon() = LatLon(nexradState.latD, nexradState.lonD)

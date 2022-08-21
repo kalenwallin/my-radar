@@ -23,7 +23,17 @@ package joshuatee.wx.radar
 
 class NexradArgumentsMultipane {
 
-    fun processArguments(arguments: Array<String>?) {
+    var doNotSavePref = false
+    var useSinglePanePref = false
+    var locXCurrent = 0.0
+    var locYCurrent = 0.0
 
+    fun processArguments(arguments: Array<String>?) {
+        if (arguments != null && arguments.size > 3 ) {
+            if (arguments[3] == "true") { // invoked from single pane radar
+                doNotSavePref = true
+                useSinglePanePref = true
+            }
+        }
     }
 }
