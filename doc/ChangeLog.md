@@ -20,6 +20,7 @@
 // [REF] look for methods that take top/bottom toolbars and can instead pass custom activity
 // [REF] nexrad getLatLon is not optimal
 // [REF] NexradArguments for multipane
+// [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
 // [REF] nexrad - adjustTilt* are called in various spots but also called in getContentPrep - only need to call once
 ```
 [[_TOC_]]
