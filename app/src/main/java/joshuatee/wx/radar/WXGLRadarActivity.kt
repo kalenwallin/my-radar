@@ -92,7 +92,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var delay = 0
     private val prefToken = "RID_FAV"
     private var frameCountGlobal = 0
-    private lateinit var relativeLayout: RelativeLayout
+//    private lateinit var relativeLayout: RelativeLayout
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
@@ -717,11 +717,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
             layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
             legend = ViewColorLegend(this, nexradState.product)
-            relativeLayout.addView(legend, layoutParams)
+            nexradState.relativeLayouts[0].addView(legend, layoutParams)
             RadarPreferences.showLegend = true
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "true")
         } else {
-            relativeLayout.removeView(legend)
+            nexradState.relativeLayouts[0].removeView(legend)
             legendShown = false
             RadarPreferences.showLegend = false
             Utility.writePref(this, "RADAR_SHOW_LEGEND", "false")
@@ -729,11 +729,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun updateLegend() {
-        relativeLayout.removeView(legend)
+        nexradState.relativeLayouts[0].removeView(legend)
         val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
         layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
         legend = ViewColorLegend(this, nexradState.product)
-        relativeLayout.addView(legend, layoutParams)
+        nexradState.relativeLayouts[0].addView(legend, layoutParams)
     }
 
     private fun stopAnimation() {
