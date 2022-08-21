@@ -20,6 +20,7 @@
 // [REF] look for methods that take top/bottom toolbars and can instead pass custom activity
 // [REF] NexradArguments for multipane
 // [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
+// [FIX] nexrad single and multi use differents way to adjust menus for tilt and tdwr
 ```
 [[_TOC_]]
 
