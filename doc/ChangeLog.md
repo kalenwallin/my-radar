@@ -21,6 +21,7 @@
 // [REF] nexrad getLatLon is not optimal
 // [REF] NexradArguments for multipane
 // [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
+// [REF] nexrad convert locXCurrent to double
 ```
 [[_TOC_]]
 
