@@ -92,7 +92,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var delay = 0
     private val prefToken = "RID_FAV"
     private var frameCountGlobal = 0
-//    private lateinit var relativeLayout: RelativeLayout
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
