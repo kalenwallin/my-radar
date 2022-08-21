@@ -333,7 +333,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setTitleWithWarningCounts() {
         if (RadarPreferences.warnings) {
-            title = nexradState.product + WXGLPolygonWarnings.getCountString()
+            title = nexradState.product + " " + WXGLPolygonWarnings.getCountString()
         }
     }
 

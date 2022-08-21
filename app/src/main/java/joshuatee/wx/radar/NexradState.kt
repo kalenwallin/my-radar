@@ -285,7 +285,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
             }
         }
         if (updateWithWarnings) {
-            title += WXGLPolygonWarnings.getCountString()
+            title += " " + WXGLPolygonWarnings.getCountString()
         }
         return title
     }

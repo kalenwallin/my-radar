@@ -158,7 +158,7 @@ object UtilitySpc {
             }
         }
         val tabStr = if (usWarnPresent) {
-            UIPreferences.tabHeaders[2] + " W(" + tStormCount + "," + torCount + "," + floodCount + ")"
+            UIPreferences.tabHeaders[2] + " W" + WXGLPolygonWarnings.getCountString()
         } else {
             UIPreferences.tabHeaders[2]
         }

@@ -51,8 +51,8 @@ internal object WXGLPolygonWarnings {
         return i
     }
 
-    fun getCountString() = " (" +
-                WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
-                WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
-                WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
+    fun getCountString() = "(" +
+                getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
+                getCount(PolygonWarningType.TornadoWarning).toString() + "," +
+                getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
 }
