@@ -144,11 +144,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // clickable map setup
         //
-        objectImageMap = ObjectImageMap(this, R.id.map,
-                toolbar,
-                toolbarBottom,
-                nexradState.relativeLayouts.toList() as List<View> + nexradState.wxglSurfaceViews.toList() as List<View>
-        )
+        objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         //
         // set config, get content, and check for auto refresh
