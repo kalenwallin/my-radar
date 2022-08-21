@@ -692,19 +692,19 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun showTdwrDialog() {
-        val diaTdwr = ObjectDialogue(this, GlobalArrays.tdwrRadars)
-        diaTdwr.setNegativeButton { dialog, _ ->
+        val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
+        objectDialogue.setNegativeButton { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        diaTdwr.connect { dialog, which ->
-            val strName = GlobalArrays.tdwrRadars[which]
-            nexradState.radarSite = strName.split(" ").getOrNull(0) ?: ""
+        objectDialogue.connect { dialog, which ->
+            val s = GlobalArrays.tdwrRadars[which]
+            nexradState.radarSite = s.split(" ")[0]
             nexradState.product = "TZL"
             mapSwitch(nexradState.radarSite)
             dialog.dismiss()
         }
-        diaTdwr.show()
+        objectDialogue.show()
     }
 
     private var legend: ViewColorLegend? = null
