@@ -113,7 +113,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // determine correct layout to use
         //
         heightDivider = setupLayout(savedInstanceState, nexradArguments.numberOfPanes, heightDivider)
-
         if (nexradArguments.numberOfPanes == 4) {
             widthDivider = 2
         } else if (nexradArguments.numberOfPanes == 2 && landScape) {
@@ -155,8 +154,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // set config, get content, and check for auto refresh
         //
         nexradState.readPreferencesMultipane(this, arguments, nexradArguments.useSinglePanePref)
-        getContentParallel()
         checkForAutoRefresh()
+        getContentParallel()
     }
 
     private fun setupLayout(savedInstanceState: Bundle?, numberOfPanes: Int, heightDividerF: Int): Int {
