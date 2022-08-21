@@ -27,7 +27,6 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
-import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.Route
@@ -53,7 +52,6 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private var textProduct = ""
     private var imageUrl = ""
-    private lateinit var arguments: Array<String>
     private lateinit var image: Image
     private lateinit var cardText: CardText
     private lateinit var box: VBox
@@ -61,7 +59,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
-        arguments = intent.getStringArrayExtra(NUMBER)!!
+        val arguments = intent.getStringArrayExtra(NUMBER)!!
         val dayIndex = To.int(arguments[0])
         textProduct = UtilitySpcFireOutlook.textProducts[dayIndex]
         imageUrl = UtilitySpcFireOutlook.urls[dayIndex]
@@ -96,7 +94,6 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun showText(html: String) {
         cardText.text = html
-        UtilityTts.conditionalPlay(arguments, 1, applicationContext, cardText.text, textProduct)
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
