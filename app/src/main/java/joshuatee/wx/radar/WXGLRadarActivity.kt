@@ -97,7 +97,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
     private var legendShown = false
-    private var dialogRadarLongPress: ObjectDialogue? = null
+    private var longPressDialogue: ObjectDialogue? = null
     private val animateButtonPlayString = "Animate Frames"
     private val animateButtonStopString = "Stop animation"
     private val pauseButtonString = "Pause animation"
@@ -586,7 +586,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         this@WXGLRadarActivity,
                         nexradState.surface,
                         nexradState.render,
-                        dialogRadarLongPress!!
+                        longPressDialogue!!
                 )
             } else {
                 nexradState.wxglTextObjects.forEach {
@@ -667,12 +667,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getLatLon() = LatLon(nexradState.latD, nexradState.lonD)
 
     private fun setupRadarLongPress() {
-        dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)
-        dialogRadarLongPress!!.setNegativeButton { dialog, _ ->
+        longPressDialogue = ObjectDialogue(this, dialogStatusList)
+        longPressDialogue!!.setNegativeButton { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        dialogRadarLongPress!!.connect { dialog, itemNumber ->
+        longPressDialogue!!.connect { dialog, itemNumber ->
             val strName = dialogStatusList[itemNumber]
             UtilityRadarUI.doLongPressAction(
                     strName,
