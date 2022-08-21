@@ -108,12 +108,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(RID)
         nexradArguments.processArguments(arguments)
-//        if (arguments != null && arguments.size > 3 ) {
-//            if (arguments[3] == "true") { // invoked from single pane radar
-//                doNotSavePref = true
-//                useSinglePanePref = true
-//            }
-//        }
         landScape = UtilityUI.isLandScape(this)
         UtilityFileManagement.deleteCacheFiles(this)
         var widthDivider = 1
