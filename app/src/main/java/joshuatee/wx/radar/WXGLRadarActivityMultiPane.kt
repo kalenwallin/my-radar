@@ -686,12 +686,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun setupRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)
-        dialogRadarLongPress!!.setNegativeButton { dialog, _ ->
+        dialogRadarLongPress!!.connectCancel { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        dialogRadarLongPress!!.connect { dialog, which ->
-            val strName = dialogStatusList[which]
+        dialogRadarLongPress!!.connect { dialog, itemIndex ->
+            val strName = dialogStatusList[itemIndex]
             UtilityRadarUI.doLongPressAction(
                     strName,
                     this,
@@ -716,12 +716,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun showTdwrDialog() {
         val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
-        objectDialogue.setNegativeButton { dialog, _ ->
+        objectDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        objectDialogue.connect { dialog, index ->
-            val s = GlobalArrays.tdwrRadars[index]
+        objectDialogue.connect { dialog, itemIndex ->
+            val s = GlobalArrays.tdwrRadars[itemIndex]
             nexradState.radarSite = s.split(" ")[0]
             // TODO FIXME single pane does not have this
             if (nexradState.product.matches(Regex("N[0-3]Q"))) {

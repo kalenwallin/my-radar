@@ -668,7 +668,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupRadarLongPress() {
         longPressDialogue = ObjectDialogue(this, dialogStatusList)
-        longPressDialogue!!.setNegativeButton { dialog, _ ->
+        longPressDialogue!!.connectCancel { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
@@ -693,12 +693,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun showTdwrDialog() {
         val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
-        objectDialogue.setNegativeButton { dialog, _ ->
+        objectDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        objectDialogue.connect { dialog, index ->
-            val s = GlobalArrays.tdwrRadars[index]
+        objectDialogue.connect { dialog, itemIndex ->
+            val s = GlobalArrays.tdwrRadars[itemIndex]
             nexradState.radarSite = s.split(" ")[0]
             nexradState.product = "TZL"
             mapSwitch(nexradState.radarSite)

@@ -497,11 +497,11 @@ class LocationFragment : Fragment() {
 
     private fun setupRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(activityReference, radarLongPressItems)
-        dialogRadarLongPress?.setNegativeButton { dialog, _ ->
+        dialogRadarLongPress?.connectCancel { dialog, _ ->
             dialog.dismiss()
         }
-        dialogRadarLongPress?.connect { dialog, which ->
-            val item = radarLongPressItems[which]
+        dialogRadarLongPress?.connect { dialog, itemIndex ->
+            val item = radarLongPressItems[itemIndex]
             UtilityRadarUI.doLongPressAction(item, activityReference, nexradState.wxglSurfaceViews[idxIntG], nexradState.wxglRenders[idxIntG], ::longPressRadarSiteSwitch)
             dialog.dismiss()
         }

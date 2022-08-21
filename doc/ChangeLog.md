@@ -22,7 +22,6 @@
 // [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
 // [FIX] nexrad single and multi use differents way to adjust menus for tilt and tdwr
 // [FIX] nexrad.setTitleWithWarningCounts - move helper to WXGLPolygonWarnings (use mainscreen tab, nexrad single/multi)
-// [REF] objectDialogue.setNegativeButton "connectCancel"
 ```
 [[_TOC_]]
 
