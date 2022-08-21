@@ -855,29 +855,31 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes, "true"))
     }
 
+    fun toggleAnimate() {
+        if (inOglAnim) {
+            inOglAnim = false
+            inOglAnimPaused = false
+            // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
+            // otherwise the new selection might overwrite in the OGLR object - hack
+            if (nexradState.product.contains("L2")) {
+                SystemClock.sleep(2000)
+            }
+            setStarButton()
+            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+            animateButton.title = animateButtonPlayString
+            getContent()
+        } else {
+            animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
+        }
+    }
+
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
             KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar("2")
             KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) showMultipaneRadar("4")
             KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
-            KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) {
-                    if (inOglAnim) {
-                        inOglAnim = false
-                        inOglAnimPaused = false
-                        // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
-                        // otherwise the new selection might overwrite in the OGLR object - hack
-                        if (nexradState.product.contains("L2")) {
-                            SystemClock.sleep(2000)
-                        }
-                        setStarButton()
-                        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-                        animateButton.title = animateButtonPlayString
-                        getContent()
-                    } else {
-                        animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
-                    }
-                }
+            KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) toggleAnimate()
             KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) actionToggleFavorite()
             KeyEvent.KEYCODE_R -> if (event.isCtrlPressed) getReflectivity()
             KeyEvent.KEYCODE_V -> if (event.isCtrlPressed) getVelocity()
