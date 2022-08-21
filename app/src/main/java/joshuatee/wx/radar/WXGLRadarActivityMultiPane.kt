@@ -570,6 +570,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun switchRadar(radarNumber: Int) {
         nexradState.curRadar = radarNumber
+        adjustTiltAndProductMenus()
         setToolbarTitle()
     }
 
