@@ -24,7 +24,7 @@
 // [FIX] nexrad.setTitleWithWarningCounts - move helper to WXGLPolygonWarnings
 // [FIX] longpress Radar verbiage match IOS
 // [REF] objectDialogue.setNegativeButton "connectCancel"
-// [FIX] terminal TVO not working in single pane
+// [FIX] terminal TVO/TZ0 not working in single pane
 ```
 [[_TOC_]]
 

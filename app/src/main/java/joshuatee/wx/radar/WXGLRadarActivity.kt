@@ -258,6 +258,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     @Synchronized private fun getContent() {
         getContentPrep()
         initGeom()
+        UtilityLog.d("WXRADAR", nexradState.product + " " + nexradState.radarSite)
         FutureVoid(this, {
             NexradDraw.plotRadar(
                     nexradState.render,
@@ -490,8 +491,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_n0u, R.id.action_n0u_menu -> getVelocity()
             R.id.action_n0b -> changeProduct("N" + nexradState.tilt + "B")
             R.id.action_n0g -> changeProduct("N" + nexradState.tilt + "G")
-            R.id.action_tz0 -> changeProduct("TZ$nexradState.tilt")
-            R.id.action_tv0 -> changeProduct("TV$nexradState.tilt")
+            R.id.action_tz0 -> changeProduct("TZ${nexradState.tilt}")
+            R.id.action_tv0 -> changeProduct("TV${nexradState.tilt}")
             R.id.action_tzl -> changeProduct("TZL")
             R.id.action_n0s -> changeProduct("N" + nexradState.tilt + "S")
             R.id.action_net -> changeProduct("EET")
@@ -820,7 +821,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
                 nexradState.product = "N" + nexradState.tilt + "U"
             } else {
-                nexradState.product = "TV$nexradState.tilt"
+                nexradState.product = "TV${nexradState.tilt}"
             }
         }
         getContent()
