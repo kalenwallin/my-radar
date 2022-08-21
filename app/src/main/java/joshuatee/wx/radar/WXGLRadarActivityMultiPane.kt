@@ -720,9 +720,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        objectDialogue.connect { dialog, which ->
-            val radarFullName = GlobalArrays.tdwrRadars[which]
-            nexradState.radarSite = radarFullName.split(" ")[0]
+        objectDialogue.connect { dialog, index ->
+            val s = GlobalArrays.tdwrRadars[index]
+            nexradState.radarSite = s.split(" ")[0]
+            // TODO FIXME single pane does not have this
             if (nexradState.product.matches(Regex("N[0-3]Q"))) {
                 nexradState.product = "TZL"
             } else {
