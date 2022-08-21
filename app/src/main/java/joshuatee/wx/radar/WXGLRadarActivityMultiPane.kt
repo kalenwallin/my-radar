@@ -123,7 +123,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         heightDivider = setupLayout(savedInstanceState, numberOfPanes, heightDivider)
         objectToolbarBottom.connect(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
-        UtilityUI.immersiveMode(this)
         locXCurrent = joshuatee.wx.settings.Location.x
         locYCurrent = joshuatee.wx.settings.Location.y
         if (numberOfPanes == 4) {
@@ -135,10 +134,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if (useSinglePanePref) {
             prefPrefix = "WXOGL"
         }
+        setupWindowOptions()
         setupRadarLongPress()
-        UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
-        toolbar.setTitleTextColor(Color.WHITE)
-
         nexradState = NexradState(this, numberOfPanes, listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4), widthDivider, heightDivider)
         nexradState.setupMultiPaneObjects()
         val latLonListAsDoubles = UtilityLocation.getGps(this)
@@ -213,6 +210,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
         }
         return heightDivider
+    }
+
+    private fun setupWindowOptions() {
+        UtilityUI.immersiveMode(this)
+        UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
+        toolbar.setTitleTextColor(Color.WHITE)
     }
 
     private fun setupMenu() {
