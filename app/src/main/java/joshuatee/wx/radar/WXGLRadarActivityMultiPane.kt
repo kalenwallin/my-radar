@@ -85,7 +85,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
-    private var prefPrefix = "WXOGL_DUALPANE"
+//    private var prefPrefix = "WXOGL_DUALPANE"
     private var dialogRadarLongPress: ObjectDialogue? = null
     private var landScape = false
     private lateinit var l3Menu: MenuItem
@@ -120,12 +120,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
         if (nexradArguments.numberOfPanes == 4) {
             widthDivider = 2
-            prefPrefix = "WXOGL_QUADPANE"
         } else if (nexradArguments.numberOfPanes == 2 && landScape) {
             widthDivider = 2
-        }
-        if (nexradArguments.useSinglePanePref) {
-            prefPrefix = "WXOGL"
         }
         setupWindowOptions()
         setupRadarLongPress()
@@ -134,6 +130,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4),
                 widthDivider,
                 heightDivider)
+        if (nexradArguments.numberOfPanes == 4) {
+            nexradState.prefPrefix = "WXOGL_QUADPANE"
+        }
+        if (nexradArguments.useSinglePanePref) {
+            nexradState.prefPrefix = "WXOGL"
+        }
         nexradState.setupMultiPaneObjects()
         val latLonListAsDoubles = UtilityLocation.getGps(this)
         nexradState.latD = latLonListAsDoubles[0]
@@ -155,7 +157,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         //
         // set config, get content, and check for auto refresh
         //
-        nexradState.readPreferencesMultipane(this, arguments, nexradArguments.useSinglePanePref, prefPrefix)
+        nexradState.readPreferencesMultipane(this, arguments, nexradArguments.useSinglePanePref)
         getContentParallel()
         checkForAutoRefresh()
     }
@@ -538,7 +540,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 }
             }
             R.id.action_radar_4 -> {
-                nexradState.writePreferencesMultipane(this, nexradArguments.doNotSavePref, prefPrefix)
+                nexradState.writePreferencesMultipane(this, nexradArguments.doNotSavePref)
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
             }
             R.id.action_TDWR -> showTdwrDialog()
@@ -603,7 +605,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onStop() {
         super.onStop()
-        nexradState.writePreferencesMultipaneOnStop(this, nexradArguments.doNotSavePref, prefPrefix)
+        nexradState.writePreferencesMultipaneOnStop(this, nexradArguments.doNotSavePref)
         // otherwise cpu will spin with no fix but to kill app
         inOglAnim = false
         mHandler?.let { stopRepeatingTask() }

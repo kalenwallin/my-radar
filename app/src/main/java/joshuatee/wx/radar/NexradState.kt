@@ -50,7 +50,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     var oldProd = ""
 
     // multipane only, single pane is "WXOGL" harcoded in methods
-    // var prefPrefix = "WXOGL_DUALPANE"
+    var prefPrefix = "WXOGL_DUALPANE"
 
     init {
         repeat(numberOfPanes) {
@@ -134,7 +134,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
-    fun readPreferencesMultipane(context: Context, arguments: Array<String>?, useSinglePanePref: Boolean, prefPrefix: String) {
+    fun readPreferencesMultipane(context: Context, arguments: Array<String>?, useSinglePanePref: Boolean) {
         //
         // radar site
         //
@@ -205,7 +205,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
-    fun writePreferencesMultipane(context: Context, doNotSavePref: Boolean, prefPrefix: String) {
+    fun writePreferencesMultipane(context: Context, doNotSavePref: Boolean) {
         if (!doNotSavePref) {
             wxglRenders.forEachIndexed { index, wxglRender ->
                 savePrefs(context, prefPrefix, index + 1, wxglRender)
@@ -217,7 +217,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
-    fun writePreferencesMultipaneOnStop(context: Context, doNotSavePref: Boolean, prefPrefix: String) {
+    fun writePreferencesMultipaneOnStop(context: Context, doNotSavePref: Boolean) {
         if (!doNotSavePref) {
             wxglRenders.forEachIndexed { index, wxglRender ->
                 savePrefs(context, prefPrefix, index + 1, wxglRender)
