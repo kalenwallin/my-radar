@@ -80,7 +80,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun getContent() {
         FutureBytes(this, imageUrl, ::showImage)
-        FutureText(this, textProduct, ::showText)
+        FutureText(this, textProduct, cardText::setText1)
     }
 
     private fun showImage(bitmap: Bitmap) {
@@ -90,10 +90,6 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
             image.set(bitmap)
         }
         image.connect { Route.image(this, arrayOf(imageUrl, textProduct, "true")) }
-    }
-
-    private fun showText(html: String) {
-        cardText.text = html
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
