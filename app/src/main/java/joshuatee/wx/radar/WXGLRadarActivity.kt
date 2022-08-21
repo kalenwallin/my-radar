@@ -128,7 +128,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         // set static var to false on start of activity
         spotterShowSelected = false
-
         setupWindowOptions()
         setupRadarLongPress()
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
