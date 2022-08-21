@@ -333,10 +333,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setTitleWithWarningCounts() {
         if (RadarPreferences.warnings) {
-            title = nexradState.product + " (" +
-                    WXGLPolygonWarnings.getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
-                    WXGLPolygonWarnings.getCount(PolygonWarningType.TornadoWarning).toString() + "," +
-                    WXGLPolygonWarnings.getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
+            title = nexradState.product + WXGLPolygonWarnings.getCountString()
         }
     }
 
