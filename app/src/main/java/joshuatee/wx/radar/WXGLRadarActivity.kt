@@ -853,8 +853,13 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun showMultipaneRadar(numberOfPanes: String) {
-        nexradState.writePreferences(this, nexradArguments)
-        Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes, "true"))
+        if (!nexradArguments.fixedSite) {
+            nexradState.writePreferences(this, nexradArguments)
+            Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes, "true"))
+        } else {
+            // FIXME TODO this is not yet working
+            Route.radarMultiPane(this, arrayOf(nexradArguments.originalRadarSite, "", numberOfPanes, "true"))
+        }
     }
 
     fun toggleAnimate() {

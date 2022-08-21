@@ -30,6 +30,8 @@ class NexradArguments {
     var locXCurrent = 0.0
     var locYCurrent = 0.0
     var archiveMode = false
+    // set when fixedSite is true
+    var originalRadarSite = ""
 
     fun processArguments(arguments: Array<String>?) {
         if (arguments != null) {
@@ -49,6 +51,7 @@ class NexradArguments {
             // invoked from an alert, example: arrayOf(radarSite, state, "N0Q", "")
             if (arguments.size > 3) {
                 fixedSite = true
+                originalRadarSite = arguments[0]
             }
             if (arguments.size < 7) {
                 archiveMode = false
