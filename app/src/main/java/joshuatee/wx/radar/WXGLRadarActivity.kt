@@ -135,28 +135,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradArguments.locXCurrent = joshuatee.wx.settings.Location.x
         nexradArguments.locYCurrent = joshuatee.wx.settings.Location.y
 
-        UtilityUI.immersiveMode(this)
-        // TODO FIXME move to a method
-        if (UIPreferences.radarStatusBarTransparent) {
-//            This constant was deprecated in API level 30.
-//            Use Window#setStatusBarColor(int) with a half-translucent color instead.
-//            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-//            window.statusBarColor = Color.TRANSPARENT
-            if (Build.VERSION.SDK_INT >= 30) {
-                window.statusBarColor = Color.TRANSPARENT
-                WindowCompat.setDecorFitsSystemWindows(window, false)
-            } else {
-                window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            }
-        }
-        UtilityFileManagement.deleteCacheFiles(this)
+        setupWindowOptions()
         setupRadarLongPress()
-        UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
-        toolbar.setTitleTextColor(Color.WHITE)
-        if (nexradArguments.archiveMode && !spotterShowSelected) {
-            toolbarBottom.visibility = View.GONE
-        }
-
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
         val latLonArrD = UtilityLocation.getGps(this)
         nexradState.latD = latLonArrD[0]
@@ -178,6 +158,29 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         checkForAutoRefresh()
         getContent()
+    }
+
+    private fun setupWindowOptions() {
+        UtilityUI.immersiveMode(this)
+        // TODO FIXME move to a method
+        if (UIPreferences.radarStatusBarTransparent) {
+//            This constant was deprecated in API level 30.
+//            Use Window#setStatusBarColor(int) with a half-translucent color instead.
+//            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+//            window.statusBarColor = Color.TRANSPARENT
+            if (Build.VERSION.SDK_INT >= 30) {
+                window.statusBarColor = Color.TRANSPARENT
+                WindowCompat.setDecorFitsSystemWindows(window, false)
+            } else {
+                window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+            }
+        }
+        UtilityFileManagement.deleteCacheFiles(this)
+        UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
+        toolbar.setTitleTextColor(Color.WHITE)
+        if (nexradArguments.archiveMode && !spotterShowSelected) {
+            toolbarBottom.visibility = View.GONE
+        }
     }
 
     fun setupMenu() {
