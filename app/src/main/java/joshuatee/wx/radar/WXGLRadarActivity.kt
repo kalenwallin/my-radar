@@ -120,7 +120,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        //val arguments = intent.getStringArrayExtra(RID)
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
         if (Utility.isThemeAllWhite()) {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl_white, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)

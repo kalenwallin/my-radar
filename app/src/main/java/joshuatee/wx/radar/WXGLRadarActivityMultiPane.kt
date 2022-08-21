@@ -101,7 +101,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private lateinit var nexradState: NexradState
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        //val arguments = intent.getStringArrayExtra(RID)
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
         landScape = UtilityUI.isLandScape(this)
         var widthDivider = 1
