@@ -195,7 +195,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun adjustTiltMenu() {
-        if (WXGLNexrad.isTdwr(nexradState.product )) {
+        if (WXGLNexrad.isTdwr(nexradState.product)) {
             tiltMenuOption4.isVisible = false
             tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
         } else {
