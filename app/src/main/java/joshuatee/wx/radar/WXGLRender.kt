@@ -650,12 +650,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun constructLocationDot(locXCurrent: Double, locYCurrent: Double, archiveMode: Boolean) {
-//        var locYCurrent = locYCurrentF
         var locationMarkers = mutableListOf<Double>()
         locationDotBuffers.lenInit = PolygonType.LOCDOT.size
-//        locYCurrent = locYCurrent.replace("-", "")
-//        val x = locXCurrent.toDoubleOrNull() ?: 0.0
-//        val y = locYCurrent.toDoubleOrNull() ?: 0.0
         if (PolygonType.LOCDOT.pref) {
             locationMarkers = UtilityLocation.latLonAsDouble().toMutableList()
         }
