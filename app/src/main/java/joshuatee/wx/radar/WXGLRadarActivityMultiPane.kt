@@ -44,7 +44,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.UtilityToolbar
@@ -76,7 +75,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
-    private var tilt = "0" // comment out
     private lateinit var objectImageMap: ObjectImageMap
     private lateinit var pauseButton: MenuItem
     private lateinit var animateButton: MenuItem
@@ -464,7 +462,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_radar4 -> switchRadar(3)
             R.id.action_n0q, R.id.action_n0q_menu -> {
                 if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
-                    nexradState.product = "N" + tilt + "Q"
+                    nexradState.product = "N" + nexradState.tilt + "Q"
                 } else {
                     nexradState.product = "TZL"
                 }
@@ -472,20 +470,20 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
             R.id.action_n0u, R.id.action_n0u_menu -> {
                 if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
-                    nexradState.product = "N" + tilt + "U"
+                    nexradState.product = "N" + nexradState.tilt + "U"
                 } else {
-                    nexradState.product = "TV$tilt"
+                    nexradState.product = "TV$nexradState.tilt"
                 }
                 getContentIntelligent()
             }
-            R.id.action_n0b -> changeProduct("N" + tilt + "B")
-            R.id.action_n0g -> changeProduct("N" + tilt + "G")
-            R.id.action_n0s -> changeProduct("N" + tilt + "S")
+            R.id.action_n0b -> changeProduct("N" + nexradState.tilt + "B")
+            R.id.action_n0g -> changeProduct("N" + nexradState.tilt + "G")
+            R.id.action_n0s -> changeProduct("N" + nexradState.tilt + "S")
             R.id.action_net -> changeProduct("EET")
-            R.id.action_N0X -> changeProduct("N" + tilt + "X")
-            R.id.action_N0C -> changeProduct("N" + tilt + "C")
-            R.id.action_N0K -> changeProduct("N" + tilt + "K")
-            R.id.action_H0C -> changeProduct("H" + tilt + "C")
+            R.id.action_N0X -> changeProduct("N" + nexradState.tilt + "X")
+            R.id.action_N0C -> changeProduct("N" + nexradState.tilt + "C")
+            R.id.action_N0K -> changeProduct("N" + nexradState.tilt + "K")
+            R.id.action_H0C -> changeProduct("H" + nexradState.tilt + "C")
             R.id.action_about -> showRadarScanInfo()
             R.id.action_vil -> changeProduct("DVL")
             R.id.action_dsp -> changeProduct("DSA")
