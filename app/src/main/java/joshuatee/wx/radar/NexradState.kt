@@ -109,19 +109,19 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         }
     }
 
-    fun readPreferences(arguments: Array<String>?, nexradArguments: NexradArguments) {
+    fun readPreferences(nexradArguments: NexradArguments) {
         product = "N0Q"
-        radarSite = if (arguments == null) {
+        radarSite = if (nexradArguments.arguments == null) {
             joshuatee.wx.settings.Location.rid
         } else {
-            arguments[0]
+            nexradArguments.arguments!![0]
         }
         // hack, in rare cases a user will save a location that doesn't pick up RID
         if (radarSite == "") {
             radarSite = "TLX"
         }
-        if (arguments != null && arguments.size > 2) {
-            product = arguments[2]
+        if (nexradArguments.arguments != null && nexradArguments.arguments!!.size > 2) {
+            product = nexradArguments.arguments!![2]
             if (product == "N0R") {
                 product = "N0Q"
             }

@@ -33,8 +33,10 @@ class NexradArguments {
     var archiveMode = false
     // set when fixedSite is true
     var originalRadarSite = ""
+    var arguments: Array<String>? = null
 
     fun processArguments(arguments: Array<String>?) {
+        this.arguments = arguments
         if (arguments != null) {
             // SPC Storm reports Level 2 archived radar
             // example: arrayOf(radarSite, "", prod, "", patternL2, x, y)
