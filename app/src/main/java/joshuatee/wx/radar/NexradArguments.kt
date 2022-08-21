@@ -37,6 +37,8 @@ class NexradArguments {
 
     fun processArguments(arguments: Array<String>?) {
         this.arguments = arguments
+        // set static var to false on start of activity
+        WXGLRadarActivity.spotterShowSelected = false
         if (arguments != null) {
             // SPC Storm reports Level 2 archived radar
             // example: arrayOf(radarSite, "", prod, "", patternL2, x, y)

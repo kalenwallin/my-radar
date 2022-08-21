@@ -126,8 +126,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
         }
-        // set static var to false on start of activity
-        spotterShowSelected = false
         setupWindowOptions()
         setupRadarLongPress()
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
