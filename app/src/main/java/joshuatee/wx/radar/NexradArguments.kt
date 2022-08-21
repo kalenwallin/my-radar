@@ -21,6 +21,7 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.settings.Location
 import joshuatee.wx.util.To
 
 class NexradArguments {
@@ -57,5 +58,7 @@ class NexradArguments {
                 archiveMode = false
             }
         }
+        locXCurrent = Location.latLon.lat
+        locYCurrent = Location.latLon.lon
     }
 }

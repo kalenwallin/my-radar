@@ -21,6 +21,8 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.settings.Location
+
 class NexradArgumentsMultipane {
 
     var doNotSavePref = false
@@ -37,5 +39,7 @@ class NexradArgumentsMultipane {
             }
         }
         numberOfPanes = arguments!![2].toIntOrNull() ?: 0
+        locXCurrent = Location.latLon.lat
+        locYCurrent = Location.latLon.lon
     }
 }

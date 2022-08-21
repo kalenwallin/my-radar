@@ -103,9 +103,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(RID)
         nexradArguments.processArguments(arguments)
-        nexradArguments.locXCurrent = joshuatee.wx.settings.Location.latLon.lat
-        nexradArguments.locYCurrent = joshuatee.wx.settings.Location.latLon.lon
-
         landScape = UtilityUI.isLandScape(this)
         var widthDivider = 1
         var heightDivider = 2
@@ -118,7 +115,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         } else if (nexradArguments.numberOfPanes == 2 && landScape) {
             widthDivider = 2
         }
-
         setupWindowOptions()
         setupRadarLongPress()
         nexradState = NexradState(this,
