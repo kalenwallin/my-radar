@@ -101,7 +101,13 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         lonD = latLonListAsDoubles[1]
     }
 
-    fun setupMultiPaneObjects() {
+    fun setupMultiPaneObjects(nexradArguments: NexradArgumentsMultipane) {
+        if (nexradArguments.numberOfPanes == 4) {
+            prefPrefix = "WXOGL_QUADPANE"
+        }
+        if (nexradArguments.useSinglePanePref) {
+            prefPrefix = "WXOGL"
+        }
         repeat(numberOfPanes) {
             wxglSurfaceViews[it].idxInt = it
             wxglRenders[it].radarStatusStr = (it + 1).toString()

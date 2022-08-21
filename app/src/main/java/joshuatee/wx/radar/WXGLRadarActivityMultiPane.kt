@@ -121,13 +121,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4),
                 widthDivider,
                 heightDivider)
-        if (nexradArguments.numberOfPanes == 4) {
-            nexradState.prefPrefix = "WXOGL_QUADPANE"
-        }
-        if (nexradArguments.useSinglePanePref) {
-            nexradState.prefPrefix = "WXOGL"
-        }
-        nexradState.setupMultiPaneObjects()
+        nexradState.setupMultiPaneObjects(nexradArguments)
         setupMenu()
         delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {
