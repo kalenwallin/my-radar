@@ -135,7 +135,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if (useSinglePanePref) {
             prefPrefix = "WXOGL"
         }
-        setupAlertDialogRadarLongPress()
+        setupRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
 
@@ -703,7 +703,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun getLatLon() = LatLon(locXCurrent, locYCurrent)
 
-    private fun setupAlertDialogRadarLongPress() {
+    private fun setupRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)
         dialogRadarLongPress!!.setNegativeButton { dialog, _ ->
             dialog.dismiss()

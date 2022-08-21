@@ -151,7 +151,7 @@ class LocationFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         setupAlertDialogStatus()
-        setupAlertDialogRadarLongPress()
+        setupRadarLongPress()
         val view = inflater.inflate(R.layout.fragment_location, container, false)
         homescreenFavLocal = UIPreferences.homescreenFav
         if (homescreenFavLocal.contains("TXT-CC") || homescreenFavLocal.contains("TXT-HAZ") || homescreenFavLocal.contains("TXT-7DAY")) {
@@ -495,7 +495,7 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun setupAlertDialogRadarLongPress() {
+    private fun setupRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(activityReference, radarLongPressItems)
         dialogRadarLongPress?.connect { dialog, which ->
             val item = radarLongPressItems[which]

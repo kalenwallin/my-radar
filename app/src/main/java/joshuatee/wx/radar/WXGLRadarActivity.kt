@@ -150,7 +150,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         UtilityFileManagement.deleteCacheFiles(this)
-        setupAlertDialogRadarLongPress()
+        setupRadarLongPress()
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
         if (nexradArguments.archiveMode && !spotterShowSelected) {
@@ -676,7 +676,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getLatLon() = LatLon(nexradArguments.locXCurrent, nexradArguments.locYCurrent)
 
-    private fun setupAlertDialogRadarLongPress() {
+    private fun setupRadarLongPress() {
         dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)
         dialogRadarLongPress!!.setNegativeButton { dialog, _ ->
             dialog.dismiss()
