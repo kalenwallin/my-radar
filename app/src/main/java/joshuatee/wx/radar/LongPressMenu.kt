@@ -22,32 +22,25 @@
 package joshuatee.wx.radar
 
 import android.app.Activity
-import joshuatee.wx.objects.LatLon
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
 
-class LongPressMenu(activity: Activity) {
+class LongPressMenu(
+        val activity: Activity,
+        val nexradState: NexradState,
+        nexradArguments: NexradArguments,
+        longPressRadarSiteSwitch: (String) -> Unit
+) {
 
     private val dialogStatusList = mutableListOf<String>()
-    private var longPressDialogue: ObjectDialogue? = null
+    private var longPressDialogue = ObjectDialogue(activity, dialogStatusList)
 
     init {
-        longPressDialogue = ObjectDialogue(activity, dialogStatusList)
-    }
-
-    private fun setupRadarLongPress(
-            activity: Activity,
-            nexradState: NexradState,
-            longPressDialogue: ObjectDialogue,
-            dialogStatusList: MutableList<String>,
-            longPressRadarSiteSwitch: (String) -> Unit
-    ) {
-
-        longPressDialogue!!.connectCancel { dialog, _ ->
+        longPressDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(activity)
         }
-        longPressDialogue!!.connect { dialog, itemNumber ->
+        longPressDialogue.connect { dialog, itemNumber ->
             val strName = dialogStatusList[itemNumber]
             UtilityRadarUI.doLongPressAction(
                     strName,
@@ -57,6 +50,26 @@ class LongPressMenu(activity: Activity) {
                     longPressRadarSiteSwitch
             )
             dialog.dismiss()
+        }
+    }
+
+    val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
+        override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
+            if (progress != 50000) {
+                UtilityRadarUI.setupContextMenu(
+                        dialogStatusList,
+                        nexradArguments.locXCurrent,
+                        nexradArguments.locYCurrent,
+                        activity,
+                        nexradState.surface,
+                        nexradState.render,
+                        longPressDialogue!!
+                )
+            } else {
+                nexradState.wxglTextObjects.forEach {
+                    it.addLabels()
+                }
+            }
         }
     }
 }
