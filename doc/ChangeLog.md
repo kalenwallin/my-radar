@@ -25,6 +25,7 @@
 
 ## 55676 2022_08_21
 * [REF] misc refactor
+* [FIX] In single pane nexrad, if animating, switching radars via the map was not working
 
 ## 55675 2022_08_21
 * [REF] NexradDraw, reduce arg count with NexradState
