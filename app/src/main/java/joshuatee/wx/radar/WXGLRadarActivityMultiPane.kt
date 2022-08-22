@@ -37,7 +37,6 @@ import android.view.View
 import android.view.WindowManager
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.content.ContextCompat
-import joshuatee.wx.Extensions.parse
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
