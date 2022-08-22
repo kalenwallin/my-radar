@@ -75,8 +75,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private lateinit var objectImageMap: ObjectImageMap
-    private lateinit var pauseButton: MenuItem
-    private lateinit var animateButton: MenuItem
+//    private lateinit var pauseButton: MenuItem
+//    private lateinit var animateButton: MenuItem
     private var delay = 0
     private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
@@ -84,18 +84,19 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private val dialogStatusList = mutableListOf<String>()
     private var dialogRadarLongPress: ObjectDialogue? = null
     private var landScape = false
-    private lateinit var l3Menu: MenuItem
-    private lateinit var l2Menu: MenuItem
-    private lateinit var tdwrMenu: MenuItem
-    private lateinit var tiltMenu: MenuItem
-    private lateinit var tiltMenuOption4: MenuItem
-    private val animateButtonPlayString = "Animate Frames"
-    private val animateButtonStopString = "Stop animation"
-    private val pauseButtonString = "Pause animation"
-    private val resumeButtonString = "Resume animation"
+//    private lateinit var l3Menu: MenuItem
+//    private lateinit var l2Menu: MenuItem
+//    private lateinit var tdwrMenu: MenuItem
+//    private lateinit var tiltMenu: MenuItem
+//    private lateinit var tiltMenuOption4: MenuItem
+//    private val animateButtonPlayString = "Animate Frames"
+//    private val animateButtonStopString = "Stop animation"
+//    private val pauseButtonString = "Pause animation"
+//    private val resumeButtonString = "Resume animation"
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsMultipane()
     private lateinit var nexradState: NexradState
+    private lateinit var nexradSubmenu: NexradSubmenu
 
     override fun onCreate(savedInstanceState: Bundle?) {
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
@@ -119,7 +120,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 widthDivider,
                 heightDivider)
         nexradState.setupMultiPaneObjects(nexradArguments)
-        setupMenu()
+        nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
+//        setupMenu()
         delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {
             NexradDraw.initGlView(it, nexradState,this, changeListener)
@@ -195,37 +197,37 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         toolbar.setTitleTextColor(Color.WHITE)
     }
 
-    private fun setupMenu() {
-        pauseButton = objectToolbarBottom.getFavIcon()
-        pauseButton.title = pauseButtonString
-        animateButton = objectToolbarBottom.find(R.id.action_a)
-        tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
-        tiltMenuOption4 = objectToolbarBottom.find(R.id.action_tilt4)
-        l3Menu = objectToolbarBottom.find(R.id.action_l3)
-        l2Menu = objectToolbarBottom.find(R.id.action_l2)
-        tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
-
-        if (nexradState.numberOfPanes == 2) {
-            val rad3 = objectToolbarBottom.find(R.id.action_radar3)
-            val rad4 = objectToolbarBottom.find(R.id.action_radar4)
-            rad3.isVisible = false
-            rad4.isVisible = false
-        } else if (nexradState.numberOfPanes == 4) {
-            val quadPaneJump = objectToolbarBottom.find(R.id.action_radar_4)
-            quadPaneJump.isVisible = false
-        }
-        if (!UIPreferences.radarImmersiveMode) {
-            objectToolbarBottom.hide(R.id.action_blank)
-            objectToolbarBottom.hide(R.id.action_level3_blank)
-            objectToolbarBottom.hide(R.id.action_level2_blank)
-            objectToolbarBottom.hide(R.id.action_animate_blank)
-            objectToolbarBottom.hide(R.id.action_tilt_blank)
-            objectToolbarBottom.hide(R.id.action_tools_blank)
-        }
-        // disable new Level3 super-res until NWS is past deployment phase
-        objectToolbarBottom.hide(R.id.action_n0b)
-        objectToolbarBottom.hide(R.id.action_n0g)
-    }
+//    private fun setupMenu() {
+//        pauseButton = objectToolbarBottom.getFavIcon()
+//        pauseButton.title = pauseButtonString
+//        animateButton = objectToolbarBottom.find(R.id.action_a)
+//        tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
+//        tiltMenuOption4 = objectToolbarBottom.find(R.id.action_tilt4)
+//        l3Menu = objectToolbarBottom.find(R.id.action_l3)
+//        l2Menu = objectToolbarBottom.find(R.id.action_l2)
+//        tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
+//
+//        if (nexradState.numberOfPanes == 2) {
+//            val rad3 = objectToolbarBottom.find(R.id.action_radar3)
+//            val rad4 = objectToolbarBottom.find(R.id.action_radar4)
+//            rad3.isVisible = false
+//            rad4.isVisible = false
+//        } else if (nexradState.numberOfPanes == 4) {
+//            val quadPaneJump = objectToolbarBottom.find(R.id.action_radar_4)
+//            quadPaneJump.isVisible = false
+//        }
+//        if (!UIPreferences.radarImmersiveMode) {
+//            objectToolbarBottom.hide(R.id.action_blank)
+//            objectToolbarBottom.hide(R.id.action_level3_blank)
+//            objectToolbarBottom.hide(R.id.action_level2_blank)
+//            objectToolbarBottom.hide(R.id.action_animate_blank)
+//            objectToolbarBottom.hide(R.id.action_tilt_blank)
+//            objectToolbarBottom.hide(R.id.action_tools_blank)
+//        }
+//        // disable new Level3 super-res until NWS is past deployment phase
+//        objectToolbarBottom.hide(R.id.action_n0b)
+//        objectToolbarBottom.hide(R.id.action_n0g)
+//    }
 
     private fun checkForAutoRefresh() {
         if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
@@ -254,8 +256,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         delay = UtilityImg.animInterval(this)
         inOglAnim = false
         inOglAnimPaused = false
-        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-        animateButton.title = animateButtonPlayString
+        nexradSubmenu.setAnimateToPlay()
         if (objectImageMap.visibility == View.GONE) {
             nexradState.wxglTextObjects.forEach {
                 it.initializeLabels(this)
@@ -294,7 +295,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.adjustForTdwrMultiPane(z)
         toolbar.subtitle = ""
         setToolbarTitle()
-        adjustTiltAndProductMenus()
+        nexradSubmenu.adjustTiltAndProductMenus()
         invalidateOptionsMenu()
     }
 
@@ -409,24 +410,24 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityUI.immersiveMode(this)
     }
 
-    private fun adjustTiltAndProductMenus() {
-        if (nexradState.isTdwr) {
-            l3Menu.isVisible = false
-            l2Menu.isVisible = false
-            tdwrMenu.isVisible = true
-        } else {
-            l3Menu.isVisible = true
-            l2Menu.isVisible = true
-            tdwrMenu.isVisible = false
-        }
-        if (nexradState.isTdwr) {
-            tiltMenuOption4.isVisible = false
-            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
-        } else {
-            tiltMenuOption4.isVisible = true
-            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][0-3][A-Z]"))
-        }
-    }
+//    private fun adjustTiltAndProductMenus() {
+//        if (nexradState.isTdwr) {
+//            l3Menu.isVisible = false
+//            l2Menu.isVisible = false
+//            tdwrMenu.isVisible = true
+//        } else {
+//            l3Menu.isVisible = true
+//            l2Menu.isVisible = true
+//            tdwrMenu.isVisible = false
+//        }
+//        if (nexradState.isTdwr) {
+//            tiltMenuOption4.isVisible = false
+//            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
+//        } else {
+//            tiltMenuOption4.isVisible = true
+//            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][0-3][A-Z]"))
+//        }
+//    }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
@@ -438,8 +439,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
                 SystemClock.sleep(2000)
             }
-            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-            animateButton.title = animateButtonPlayString
+            nexradSubmenu.setAnimateToPlay()
             getContentParallel()
             if (item.itemId == R.id.action_a) {
                 return true
@@ -532,22 +532,22 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun pauseButtonTapped() {
         if (inOglAnim) {
             inOglAnimPaused = if (!inOglAnimPaused) {
-                pauseButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-                pauseButton.title = resumeButtonString
+                nexradSubmenu.setAnimateToResume()
                 true
             } else {
-                pauseButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
-                pauseButton.title = pauseButtonString
+                nexradSubmenu.setAnimateToPause()
                 false
             }
         }
     }
 
     private fun animateRadar(frameCount: Int) {
-        animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
-        animateButton.title = animateButtonStopString
-        pauseButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
-        pauseButton.title = pauseButtonString
+        nexradSubmenu.setAnimateToStop()
+        nexradSubmenu.setAnimateToPause()
+//        animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
+//        animateButton.title = animateButtonStopString
+//        pauseButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
+//        pauseButton.title = pauseButtonString
         getAnimate(frameCount)
     }
 
@@ -564,7 +564,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     // user can select which radar # they want to control from the submenu
     private fun switchRadar(radarNumber: Int) {
         nexradState.curRadar = radarNumber
-        adjustTiltAndProductMenus()
+        nexradSubmenu.adjustTiltAndProductMenus()
         setToolbarTitle()
     }
 
