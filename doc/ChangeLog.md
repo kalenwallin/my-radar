@@ -26,7 +26,9 @@
 ```
 [[_TOC_]]
 
-## 55676 2022_08_21
+## 55677 2022_08_22
+
+## 55676 2022_08_22
 * [REF] misc refactor
 * [FIX] In single pane nexrad, if animating, switching radars via the map was not working
 * [FIX] nexrad help in submenu needed to be freshened up a bit
