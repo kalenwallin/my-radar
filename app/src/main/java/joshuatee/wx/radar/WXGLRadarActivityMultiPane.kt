@@ -110,7 +110,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.setupMultiPaneObjects(nexradArguments)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
 //        setupMenu()
-        delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {
             NexradDraw.initGlView(it, nexradState,this, changeListener)
         }
@@ -183,6 +182,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityFileManagement.deleteCacheFiles(this)
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
+        delay = UtilityImg.animInterval(this)
         setupRadarLongPress()
     }
 

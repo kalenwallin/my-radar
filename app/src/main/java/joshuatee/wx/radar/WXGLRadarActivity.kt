@@ -112,7 +112,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupWindowOptions()
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
-        delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {
             NexradDraw.initGlView(it, nexradState,this, changeListener)
         }
@@ -150,6 +149,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (nexradArguments.archiveMode && !spotterShowSelected) {
             toolbarBottom.visibility = View.GONE
         }
+        delay = UtilityImg.animInterval(this)
         setupRadarLongPress()
     }
 
