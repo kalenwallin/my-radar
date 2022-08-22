@@ -204,13 +204,14 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         l3Menu = objectToolbarBottom.find(R.id.action_l3)
         l2Menu = objectToolbarBottom.find(R.id.action_l2)
         tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
-        val rad3 = objectToolbarBottom.find(R.id.action_radar3)
-        val rad4 = objectToolbarBottom.find(R.id.action_radar4)
-        val quadPaneJump = objectToolbarBottom.find(R.id.action_radar_4)
+
         if (nexradState.numberOfPanes == 2) {
+            val rad3 = objectToolbarBottom.find(R.id.action_radar3)
+            val rad4 = objectToolbarBottom.find(R.id.action_radar4)
             rad3.isVisible = false
             rad4.isVisible = false
-        } else {
+        } else if (nexradState.numberOfPanes == 4) {
+            val quadPaneJump = objectToolbarBottom.find(R.id.action_radar_4)
             quadPaneJump.isVisible = false
         }
         if (!UIPreferences.radarImmersiveMode) {

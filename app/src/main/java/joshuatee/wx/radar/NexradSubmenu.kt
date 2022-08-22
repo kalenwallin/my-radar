@@ -50,6 +50,15 @@ class NexradSubmenu(objectToolbarBottom: ObjectToolbar, private val nexradState:
         l3Menu = objectToolbarBottom.find(R.id.action_l3)
         l2Menu = objectToolbarBottom.find(R.id.action_l2)
         tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
+        if (nexradState.numberOfPanes == 2) {
+            val rad3 = objectToolbarBottom.find(R.id.action_radar3)
+            val rad4 = objectToolbarBottom.find(R.id.action_radar4)
+            rad3.isVisible = false
+            rad4.isVisible = false
+        } else if (nexradState.numberOfPanes == 4) {
+            val quadPaneJump = objectToolbarBottom.find(R.id.action_radar_4)
+            quadPaneJump.isVisible = false
+        }
         if (!UIPreferences.radarImmersiveMode) {
             objectToolbarBottom.hide(R.id.action_blank)
             objectToolbarBottom.hide(R.id.action_level3_blank)
