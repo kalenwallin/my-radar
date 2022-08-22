@@ -109,18 +109,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 heightDivider)
         nexradState.setupMultiPaneObjects(nexradArguments)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
-//        setupMenu()
         nexradState.wxglRenders.indices.forEach {
             NexradDraw.initGlView(it, nexradState,this, changeListener)
         }
-        //
-        // clickable map setup
-        //
+
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
-        //
-        // set config, get content, and check for auto refresh
-        //
+
         nexradState.readPreferencesMultipane(this, nexradArguments)
         checkForAutoRefresh()
         getContentParallel()
