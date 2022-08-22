@@ -41,7 +41,6 @@ import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalArrays
-import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
@@ -80,15 +79,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private lateinit var objectImageMap: ObjectImageMap
-    // FIXME TODO move
-    private lateinit var starButton: MenuItem
-    private lateinit var animateButton: MenuItem
-    private lateinit var tiltMenu: MenuItem
-    private lateinit var tiltMenuOption4: MenuItem
-    private lateinit var l3Menu: MenuItem
-    private lateinit var l2Menu: MenuItem
-    private lateinit var tdwrMenu: MenuItem
-    // FIXME TODO move end
     private var delay = 0
     private val prefToken = "RID_FAV"
     private var frameCountGlobal = 0
@@ -97,13 +87,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val dialogStatusList = mutableListOf<String>()
     private var legendShown = false
     private var longPressDialogue: ObjectDialogue? = null
-    // FIXME TODO move
-    private val animateButtonPlayString = "Animate Frames"
-    private val animateButtonStopString = "Stop animation"
-    private val pauseButtonString = "Pause animation"
-    private val starButtonString = "Toggle favorite"
-    private val resumeButtonString = "Resume animation"
-    // FIXME TODO move end
     private var settingsVisited = false
     private var nexradArguments = NexradArguments()
     private lateinit var nexradState: NexradState
@@ -129,8 +112,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupWindowOptions()
         setupRadarLongPress()
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
-        nexradSubmenu = NexradSubmenu(this, objectToolbarBottom, nexradState)
-        setupMenu()
+        nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {
             NexradDraw.initGlView(it, nexradState,this, changeListener)
@@ -175,62 +157,14 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    fun setupMenu() {
-        starButton = objectToolbarBottom.getFavIcon()
-        animateButton = objectToolbarBottom.find(R.id.action_a)
-        tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
-        tiltMenuOption4 = objectToolbarBottom.find(R.id.action_tilt4)
-        l3Menu = objectToolbarBottom.find(R.id.action_l3)
-        l2Menu = objectToolbarBottom.find(R.id.action_l2)
-        tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
-        if (!UIPreferences.radarImmersiveMode) {
-            objectToolbarBottom.hide(R.id.action_blank)
-            objectToolbarBottom.hide(R.id.action_level3_blank)
-            objectToolbarBottom.hide(R.id.action_level2_blank)
-            objectToolbarBottom.hide(R.id.action_animate_blank)
-            objectToolbarBottom.hide(R.id.action_tilt_blank)
-            objectToolbarBottom.hide(R.id.action_tools_blank)
-        }
-        // FIXME TODO disable new Level3 super-res until NWS is past deployment phase
-        objectToolbarBottom.hide(R.id.action_n0b)
-        objectToolbarBottom.hide(R.id.action_n0g)
-    }
 
-    private fun adjustTiltAndProductMenus() {
-        if (nexradState.isTdwr) {
-            l3Menu.isVisible = false
-            l2Menu.isVisible = false
-            tdwrMenu.isVisible = true
-        } else {
-            l3Menu.isVisible = true
-            l2Menu.isVisible = true
-            tdwrMenu.isVisible = false
-        }
-        if (nexradState.isTdwr) {
-            tiltMenuOption4.isVisible = false
-            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
-        } else {
-            tiltMenuOption4.isVisible = true
-            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][0-3][A-Z]"))
-        }
-    }
-
-    private fun setStarButton() {
-        if (UIPreferences.ridFav.contains(":" + nexradState.radarSite + ":")) {
-            starButton.setIcon(GlobalVariables.STAR_ICON_WHITE)
-        } else {
-            starButton.setIcon(GlobalVariables.STAR_OUTLINE_ICON_WHITE)
-        }
-        starButton.title = starButtonString
-    }
 
     override fun onRestart() {
         delay = UtilityImg.animInterval(this)
         inOglAnim = false
         inOglAnimPaused = false
-        setStarButton()
-        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-        animateButton.title = animateButtonPlayString
+        nexradSubmenu.setStarButton()
+        nexradSubmenu.setAnimateToPlay()
         if (objectImageMap.visibility == View.GONE) {
             nexradState.wxglTextObjects.forEach {
                 it.initializeLabels(this)
@@ -304,8 +238,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         invalidateOptionsMenu()
         nexradState.adjustForTdwrSinglePane()
         title = nexradState.product
-        adjustTiltAndProductMenus()
-        setStarButton()
+        nexradSubmenu.adjustTiltAndProductMenus()
+        nexradSubmenu.setStarButton()
         toolbar.subtitle = ""
     }
 
@@ -453,9 +387,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             if (nexradState.product.contains("L2")) {
                 SystemClock.sleep(2000)
             }
-            setStarButton()
-            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-            animateButton.title = animateButtonPlayString
+            nexradSubmenu.setStarButton()
+            nexradSubmenu.setAnimateToPlay()
             getContent()
             if (item.itemId == R.id.action_a) {
                 return true
@@ -524,10 +457,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun animateRadar(frameCount: Int) {
-        animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
-        animateButton.title = animateButtonStopString
-        starButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
-        starButton.title = pauseButtonString
+        nexradSubmenu.setAnimateToStop()
+        nexradSubmenu.setAnimateToPause()
         getAnimate(frameCount)
     }
 
@@ -548,7 +479,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, nexradState.radarSite, starButton, prefToken)
+        UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, prefToken)
     }
 
     private fun showRadarScanInfo() {
@@ -735,8 +666,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun stopAnimation() {
         inOglAnim = false
         inOglAnimPaused = false
-        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-        animateButton.title = animateButtonPlayString
+        nexradSubmenu.setAnimateToPlay()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -822,12 +752,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun actionToggleFavorite() {
         if (inOglAnim) {
             inOglAnimPaused = if (!inOglAnimPaused) {
-                starButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-                starButton.title = resumeButtonString
+                nexradSubmenu.setAnimateToResume()
                 true
             } else {
-                starButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
-                starButton.title = pauseButtonString
+                nexradSubmenu.setAnimateToPause()
                 false
             }
         } else {
@@ -854,9 +782,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             if (nexradState.product.contains("L2")) {
                 SystemClock.sleep(2000)
             }
-            setStarButton()
-            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-            animateButton.title = animateButtonPlayString
+            nexradSubmenu.setStarButton()
+            nexradSubmenu.setAnimateToPlay()
             getContent()
         } else {
             animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)

@@ -22,11 +22,93 @@
 package joshuatee.wx.radar
 
 import android.app.Activity
+import android.view.MenuItem
+import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectToolbar
 
-class NexradSubmenu(activity: Activity, objectToolbar: ObjectToolbar, nexradState: NexradState) {
+class NexradSubmenu(objectToolbarBottom: ObjectToolbar, private val nexradState: NexradState) {
+
+    var starButton: MenuItem
+    var animateButton: MenuItem
+    var tiltMenu: MenuItem
+    var tiltMenuOption4: MenuItem
+    var l3Menu: MenuItem
+    var l2Menu: MenuItem
+    var tdwrMenu: MenuItem
+    private val animateButtonPlayString = "Animate Frames"
+    private val animateButtonStopString = "Stop animation"
+    private val pauseButtonString = "Pause animation"
+    private val starButtonString = "Toggle favorite"
+    private val resumeButtonString = "Resume animation"
 
     init {
+        starButton = objectToolbarBottom.getFavIcon()
+        animateButton = objectToolbarBottom.find(R.id.action_a)
+        tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
+        tiltMenuOption4 = objectToolbarBottom.find(R.id.action_tilt4)
+        l3Menu = objectToolbarBottom.find(R.id.action_l3)
+        l2Menu = objectToolbarBottom.find(R.id.action_l2)
+        tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
+        if (!UIPreferences.radarImmersiveMode) {
+            objectToolbarBottom.hide(R.id.action_blank)
+            objectToolbarBottom.hide(R.id.action_level3_blank)
+            objectToolbarBottom.hide(R.id.action_level2_blank)
+            objectToolbarBottom.hide(R.id.action_animate_blank)
+            objectToolbarBottom.hide(R.id.action_tilt_blank)
+            objectToolbarBottom.hide(R.id.action_tools_blank)
+        }
+        // FIXME TODO disable new Level3 super-res until NWS is past deployment phase
+        objectToolbarBottom.hide(R.id.action_n0b)
+        objectToolbarBottom.hide(R.id.action_n0g)
+    }
 
+    fun adjustTiltAndProductMenus() {
+        if (nexradState.isTdwr) {
+            l3Menu.isVisible = false
+            l2Menu.isVisible = false
+            tdwrMenu.isVisible = true
+        } else {
+            l3Menu.isVisible = true
+            l2Menu.isVisible = true
+            tdwrMenu.isVisible = false
+        }
+        if (nexradState.isTdwr) {
+            tiltMenuOption4.isVisible = false
+            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
+        } else {
+            tiltMenuOption4.isVisible = true
+            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][0-3][A-Z]"))
+        }
+    }
+
+    fun setStarButton() {
+        if (UIPreferences.ridFav.contains(":" + nexradState.radarSite + ":")) {
+            starButton.setIcon(GlobalVariables.STAR_ICON_WHITE)
+        } else {
+            starButton.setIcon(GlobalVariables.STAR_OUTLINE_ICON_WHITE)
+        }
+        starButton.title = starButtonString
+    }
+
+    fun setAnimateToPlay() {
+        animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+        animateButton.title = animateButtonPlayString
+    }
+
+    fun setAnimateToStop() {
+        animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
+        animateButton.title = animateButtonStopString
+    }
+
+    fun setAnimateToPause() {
+        starButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
+        starButton.title = pauseButtonString
+    }
+
+    fun setAnimateToResume() {
+        starButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+        starButton.title = resumeButtonString
     }
 }
