@@ -78,16 +78,16 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
-    private lateinit var objectImageMap: ObjectImageMap
+    private var animTriggerDownloads = false
     private var delay = 0
     private val prefToken = "RID_FAV"
     private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
-    private var animTriggerDownloads = false
+    private lateinit var objectImageMap: ObjectImageMap
     private val dialogStatusList = mutableListOf<String>()
-    private var legendShown = false
     private var longPressDialogue: ObjectDialogue? = null
     private var settingsVisited = false
+    private var legendShown = false
     private var nexradArguments = NexradArguments()
     private lateinit var nexradState: NexradState
     private lateinit var nexradSubmenu: NexradSubmenu
