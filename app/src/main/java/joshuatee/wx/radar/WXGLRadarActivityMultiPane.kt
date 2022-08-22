@@ -304,7 +304,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
-//            var file: File
             var timeMilli: Long
             var priorTime: Long
             val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
