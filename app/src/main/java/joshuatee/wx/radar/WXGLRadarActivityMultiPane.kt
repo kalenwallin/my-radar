@@ -294,6 +294,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         toolbar.subtitle = ""
         setToolbarTitle()
         adjustTiltAndProductMenus()
+        invalidateOptionsMenu()
     }
 
     private fun initGeom(z: Int) {
@@ -408,15 +409,20 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun adjustTiltAndProductMenus() {
-        if (WXGLNexrad.isTdwr(nexradState.product)) {
+        if (nexradState.isTdwr) {
             l3Menu.isVisible = false
             l2Menu.isVisible = false
             tdwrMenu.isVisible = true
-            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
         } else {
             l3Menu.isVisible = true
             l2Menu.isVisible = true
             tdwrMenu.isVisible = false
+        }
+        if (nexradState.isTdwr) {
+            tiltMenuOption4.isVisible = false
+            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
+        } else {
+            tiltMenuOption4.isVisible = true
             tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][0-3][A-Z]"))
         }
     }
@@ -461,7 +467,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_radar3 -> switchRadar(2)
             R.id.action_radar4 -> switchRadar(3)
             R.id.action_n0q, R.id.action_n0q_menu -> {
-                if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
+                // TODO FIXME single pane uses method
+                if (!nexradState.isTdwr) {
                     nexradState.product = "N" + nexradState.tilt + "Q"
                 } else {
                     nexradState.product = "TZL"
@@ -469,7 +476,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 getContentIntelligent()
             }
             R.id.action_n0u, R.id.action_n0u_menu -> {
-                if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
+                // TODO FIXME single pane uses method
+                if (!nexradState.isTdwr) {
                     nexradState.product = "N" + nexradState.tilt + "U"
                 } else {
                     nexradState.product = "TV$nexradState.tilt"
