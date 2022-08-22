@@ -497,19 +497,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_a72 -> animateRadar(72)
             R.id.action_a144 -> animateRadar(144)
             R.id.action_a3 -> animateRadar(3)
-            R.id.action_fav -> {
-                if (inOglAnim) {
-                    inOglAnimPaused = if (!inOglAnimPaused) {
-                        pauseButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-                        pauseButton.title = resumeButtonString
-                        true
-                    } else {
-                        pauseButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
-                        pauseButton.title = pauseButtonString
-                        false
-                    }
-                }
-            }
+            R.id.action_fav -> pauseButtonTapped()
             R.id.action_radar_4 -> {
                 nexradState.writePreferencesMultipane(this, nexradArguments.doNotSavePref)
                 Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
@@ -537,6 +525,20 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             nexradState.product = "TV${nexradState.tilt}"
         }
         getContentIntelligent()
+    }
+
+    private fun pauseButtonTapped() {
+        if (inOglAnim) {
+            inOglAnimPaused = if (!inOglAnimPaused) {
+                pauseButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+                pauseButton.title = resumeButtonString
+                true
+            } else {
+                pauseButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
+                pauseButton.title = pauseButtonString
+                false
+            }
+        }
     }
 
     private fun animateRadar(frameCount: Int) {
