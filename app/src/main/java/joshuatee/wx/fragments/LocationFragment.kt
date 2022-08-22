@@ -400,7 +400,10 @@ class LocationFragment : Fragment() {
 
     private fun getGPSFromDouble() {}
 
-    private fun getLatLon() = LatLon(Location.x, Location.y)
+//    private fun getLatLon() = LatLon(Location.x, Location.y)
+
+    // main screen will not show GPS so if configured just show it off the screen
+    private fun getLatLon() = LatLon(0.0, 0.0)
 
     override fun onPause() {
         if (glviewInitialized) {
