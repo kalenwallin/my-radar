@@ -269,35 +269,24 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
-//            frameCountGlobal = frameCount
-            var animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, nexradState.radarSite, nexradState.product)
-            var file: File
+            var animArray = animateDownloadFiles(frameCount)
             var timeMilli: Long
             var priorTime: Long
-            try {
-                animArray.indices.forEach {
-                    file = File(this@WXGLRadarActivity.filesDir, animArray[it])
-                    this@WXGLRadarActivity.deleteFile("nexrad_anim$it")
-                    if (!file.renameTo(File(this@WXGLRadarActivity.filesDir, "nexrad_anim$it")))
-                        UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
-                }
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
-            }
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
-                    animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, nexradState.radarSite, nexradState.product)
-                    try {
-                        animArray.indices.forEach {
-                            file = File(this@WXGLRadarActivity.filesDir, animArray[it])
-                            this@WXGLRadarActivity.deleteFile("nexrad_anim$it")
-                            if (!file.renameTo(File(this@WXGLRadarActivity.filesDir, "nexrad_anim$it")))
-                                UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
-                        }
-                    } catch (e: Exception) {
-                        UtilityLog.handleException(e)
-                    }
+                    animArray = animateDownloadFiles(frameCount)
+//                    animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, nexradState.radarSite, nexradState.product)
+//                    try {
+//                        animArray.indices.forEach {
+//                            val file = File(this@WXGLRadarActivity.filesDir, animArray[it])
+//                            this@WXGLRadarActivity.deleteFile("nexrad_anim$it")
+//                            if (!file.renameTo(File(this@WXGLRadarActivity.filesDir, "nexrad_anim$it")))
+//                                UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
+//                        }
+//                    } catch (e: Exception) {
+//                        UtilityLog.handleException(e)
+//                    }
                     animTriggerDownloads = false
                 }
                 for (r in animArray.indices) {
@@ -331,6 +320,21 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 loopCnt += 1
             }
         }
+    }
+
+    fun animateDownloadFiles(frameCount: Int): List<String> {
+        val animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, nexradState.radarSite, nexradState.product)
+        try {
+            animArray.indices.forEach {
+                val file = File(this@WXGLRadarActivity.filesDir, animArray[it])
+                this@WXGLRadarActivity.deleteFile("nexrad_anim$it")
+                if (!file.renameTo(File(this@WXGLRadarActivity.filesDir, "nexrad_anim$it")))
+                    UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
+            }
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
+        return animArray
     }
 
     private fun progressUpdate(vararg values: String) {
