@@ -77,8 +77,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var delay = 0
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
-//    private val dialogStatusList = mutableListOf<String>()
-//    private var longPressDialogue: ObjectDialogue? = null
     private lateinit var objectImageMap: ObjectImageMap
     private var landScape = false
     private var settingsVisited = false
@@ -112,10 +110,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
-
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
-
         nexradState.readPreferencesMultipane(this, nexradArguments)
         checkForAutoRefresh()
         getContentParallel()
@@ -380,25 +376,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityUI.immersiveMode(this)
     }
 
-//    private fun adjustTiltAndProductMenus() {
-//        if (nexradState.isTdwr) {
-//            l3Menu.isVisible = false
-//            l2Menu.isVisible = false
-//            tdwrMenu.isVisible = true
-//        } else {
-//            l3Menu.isVisible = true
-//            l2Menu.isVisible = true
-//            tdwrMenu.isVisible = false
-//        }
-//        if (nexradState.isTdwr) {
-//            tiltMenuOption4.isVisible = false
-//            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
-//        } else {
-//            tiltMenuOption4.isVisible = true
-//            tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][0-3][A-Z]"))
-//        }
-//    }
-
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
         if (inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
@@ -563,27 +540,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-//    private val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
-//        override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
-//            nexradState.curRadar = idxInt
-//            if (progress != 50000) {
-//                UtilityRadarUI.setupContextMenu(
-//                        dialogStatusList,
-//                        nexradArguments.locXCurrent,
-//                        nexradArguments.locYCurrent,
-//                        this@WXGLRadarActivityMultiPane,
-//                        nexradState.surface,
-//                        nexradState.render,
-//                        longPressDialogue!!
-//                )
-//            } else {
-//                nexradState.wxglTextObjects.forEach {
-//                    it.addLabels()
-//                }
-//            }
-//        }
-//    }
-
     private val handler = Handler(Looper.getMainLooper())
 
     private val mStatusChecker: Runnable = object : Runnable {
@@ -650,25 +606,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getLatLon() = LatLon(nexradState.latD, nexradState.lonD)
-
-//    private fun setupRadarLongPress() {
-//        longPressDialogue = ObjectDialogue(this, dialogStatusList)
-//        longPressDialogue!!.connectCancel { dialog, _ ->
-//            dialog.dismiss()
-//            UtilityUI.immersiveMode(this)
-//        }
-//        longPressDialogue!!.connect { dialog, itemIndex ->
-//            val strName = dialogStatusList[itemIndex]
-//            UtilityRadarUI.doLongPressAction(
-//                    strName,
-//                    this,
-//                    nexradState.surface,
-//                    nexradState.render,
-//                    ::longPressRadarSiteSwitch
-//            )
-//            dialog.dismiss()
-//        }
-//    }
 
     private fun longPressRadarSiteSwitch(s: String) {
         val newRadarSite = s.split(" ")[0]
