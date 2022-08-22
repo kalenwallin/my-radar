@@ -75,13 +75,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var mHandler: Handler? = null
     private var mInterval = 180000 // 180 seconds by default
     private var loopCount = 0
-//    private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private var animTriggerDownloads = false
     private var delay = 0
     private val prefToken = "RID_FAV"
-//    private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
     private val dialogStatusList = mutableListOf<String>()
     private var longPressDialogue: ObjectDialogue? = null
@@ -104,12 +102,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
-        if (Utility.isThemeAllWhite()) {
-            super.onCreate(savedInstanceState, R.layout.activity_uswxogl_white, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
-        } else {
-            super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
-        }
-        setupWindowOptions()
+        setupWindowOptions(savedInstanceState)
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradState.wxglRenders.indices.forEach {
@@ -127,7 +120,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
-    private fun setupWindowOptions() {
+    private fun setupWindowOptions(savedInstanceState: Bundle?) {
+        if (Utility.isThemeAllWhite()) {
+            super.onCreate(savedInstanceState, R.layout.activity_uswxogl_white, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
+        } else {
+            super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
+        }
         objectToolbarBottom.connect(this)
         toolbar.setOnClickListener { Route.severeDash(this) }
         UtilityUI.immersiveMode(this)
