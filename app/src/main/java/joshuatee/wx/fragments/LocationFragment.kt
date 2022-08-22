@@ -81,7 +81,7 @@ class LocationFragment : Fragment() {
     private var dataNotInitialized = true
     private var alertDialogStatus: ObjectDialogue? = null
     private val alertDialogStatusList = mutableListOf<String>()
-    private var idxIntG = 0
+//    private var idxIntG = 0
     private var longPressDialogue: ObjectDialogue? = null
     private val radarLongPressItems = mutableListOf<String>()
     private var objectHazards = ObjectHazards()
@@ -359,14 +359,14 @@ class LocationFragment : Fragment() {
     private val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             if (progress != 50000) {
-                idxIntG = idx
+                nexradState.curRadar = idx
                 UtilityRadarUI.setupContextMenu(
                         radarLongPressItems,
                         Location.latLon.lat,
                         Location.latLon.lon,
                         activityReference,
-                        nexradState.wxglSurfaceViews[idx],
-                        nexradState.wxglRenders[idx],
+                        nexradState.surface,
+                        nexradState.render,
                         longPressDialogue!!)
             } else {
                 nexradState.wxglTextObjects.forEach {
@@ -383,7 +383,7 @@ class LocationFragment : Fragment() {
             timestamp = tokens[3]
         }
         return if (oglrIdx != -1) {
-            " " + nexradState.wxglRenders[idxIntG].rid + ": " + timestamp
+            " " + nexradState.radarSite + ": " + timestamp
         } else {
             ""
         }
@@ -507,8 +507,8 @@ class LocationFragment : Fragment() {
             UtilityRadarUI.doLongPressAction(
                     item,
                     activityReference,
-                    nexradState.wxglSurfaceViews[idxIntG],
-                    nexradState.wxglRenders[idxIntG],
+                    nexradState.surface,
+                    nexradState.render,
                     ::longPressRadarSiteSwitch)
             dialog.dismiss()
         }
@@ -516,14 +516,14 @@ class LocationFragment : Fragment() {
 
     private fun longPressRadarSiteSwitch(s: String) {
         val newRadarSite = s.split(" ")[0]
-        val oldRidIdx = nexradState.wxglRenders[idxIntG].rid
-        nexradState.adjustPaneTo(idxIntG, newRadarSite)
-        if (idxIntG != oglrIdx) {
-            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + nexradState.wxglRenders[idxIntG].rid)
+        val oldRidIdx = nexradState.radarSite
+        nexradState.adjustPaneTo(nexradState.curRadar, newRadarSite)
+        if (nexradState.curRadar != oglrIdx) {
+            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + nexradState.radarSite)
             Utility.writePref(activityReference, "HOMESCREEN_FAV", UIPreferences.homescreenFav)
         }
-        radarLocationChangedAl[idxIntG] = true
-        getRadar(idxIntG)
+        radarLocationChangedAl[nexradState.curRadar] = true
+        getRadar(nexradState.curRadar)
     }
 
     private var mActivity: FragmentActivity? = null

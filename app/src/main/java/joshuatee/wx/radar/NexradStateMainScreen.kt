@@ -34,6 +34,7 @@ class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, home
     var wxglTextObjects = mutableListOf<WXGLTextObject>()
     val relativeLayouts = mutableListOf<RelativeLayout>()
     var oldRadarSites = Array(numberOfPanes) { "" }
+    var curRadar = 0
 
     init {
         var index = 0
@@ -97,4 +98,22 @@ class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, home
     }
 
     private fun isRidTdwr(rid: String) = GlobalArrays.tdwrRadars.any { rid == it.split(" ")[0] }
+
+    val product: String
+        get() = wxglRenders[curRadar].product
+//        set(prod) {
+//            wxglRenders[curRadar].product = prod
+//        }
+
+    val radarSite: String
+        get() = wxglRenders[curRadar].rid
+//        set(rid) {
+//            wxglRenders[curRadar].rid = rid
+//        }
+
+    val surface: WXGLSurfaceView
+        get() = wxglSurfaceViews[curRadar]
+
+    val render: WXGLRender
+        get() = wxglRenders[curRadar]
 }
