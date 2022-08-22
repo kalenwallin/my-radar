@@ -75,8 +75,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private lateinit var objectImageMap: ObjectImageMap
-//    private lateinit var pauseButton: MenuItem
-//    private lateinit var animateButton: MenuItem
     private var delay = 0
     private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
@@ -84,15 +82,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private val dialogStatusList = mutableListOf<String>()
     private var dialogRadarLongPress: ObjectDialogue? = null
     private var landScape = false
-//    private lateinit var l3Menu: MenuItem
-//    private lateinit var l2Menu: MenuItem
-//    private lateinit var tdwrMenu: MenuItem
-//    private lateinit var tiltMenu: MenuItem
-//    private lateinit var tiltMenuOption4: MenuItem
-//    private val animateButtonPlayString = "Animate Frames"
-//    private val animateButtonStopString = "Stop animation"
-//    private val pauseButtonString = "Pause animation"
-//    private val resumeButtonString = "Resume animation"
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsMultipane()
     private lateinit var nexradState: NexradState
@@ -544,10 +533,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun animateRadar(frameCount: Int) {
         nexradSubmenu.setAnimateToStop()
         nexradSubmenu.setAnimateToPause()
-//        animateButton.setIcon(GlobalVariables.ICON_STOP_WHITE)
-//        animateButton.title = animateButtonStopString
-//        pauseButton.setIcon(GlobalVariables.ICON_PAUSE_WHITE)
-//        pauseButton.title = pauseButtonString
         getAnimate(frameCount)
     }
 
