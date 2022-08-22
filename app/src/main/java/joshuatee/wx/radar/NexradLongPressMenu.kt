@@ -24,7 +24,6 @@ package joshuatee.wx.radar
 import android.app.Activity
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.UtilityLog
 
 class NexradLongPressMenu(
         val activity: Activity,
