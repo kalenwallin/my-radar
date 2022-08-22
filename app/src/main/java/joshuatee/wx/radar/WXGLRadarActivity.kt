@@ -105,9 +105,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupWindowOptions(savedInstanceState)
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
-        nexradState.wxglRenders.indices.forEach {
-            NexradDraw.initGlView(it, nexradState,this, changeListener)
-        }
+        nexradState.initGlView(changeListener)
 
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)

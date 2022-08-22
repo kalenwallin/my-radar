@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.app.Activity
 import android.content.Context
 import android.view.View
 import android.widget.RelativeLayout
@@ -33,7 +32,7 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 
-class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResIdList: List<Int>, widthDivider: Int, heightDivider: Int) {
+class NexradState(val activity: VideoRecordActivity, val numberOfPanes: Int, relativeLayoutResIdList: List<Int>, widthDivider: Int, heightDivider: Int) {
 
     val wxglRenders = mutableListOf<WXGLRender>()
     val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
@@ -101,8 +100,10 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         lonD = latLonListAsDoubles[1]
     }
 
-    fun initGlView() {
-
+    fun initGlView(changeListener: WXGLSurfaceView.OnProgressChangeListener) {
+        wxglRenders.indices.forEach {
+            NexradDraw.initGlView(it, this, activity, changeListener)
+        }
     }
 
     fun setupMultiPaneObjects(nexradArguments: NexradArgumentsMultipane) {
