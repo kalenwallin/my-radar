@@ -31,6 +31,7 @@ import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.ui.UtilityUI
 
 internal object UtilityRadarUI {
 

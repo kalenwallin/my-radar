@@ -78,7 +78,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
-    private var dialogRadarLongPress: ObjectDialogue? = null
+    private var longPressDialogue: ObjectDialogue? = null
     private lateinit var objectImageMap: ObjectImageMap
     private var landScape = false
     private var settingsVisited = false
@@ -572,7 +572,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         this@WXGLRadarActivityMultiPane,
                         nexradState.surface,
                         nexradState.render,
-                        dialogRadarLongPress!!
+                        longPressDialogue!!
                 )
             } else {
                 nexradState.wxglTextObjects.forEach {
@@ -650,12 +650,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun getLatLon() = LatLon(nexradState.latD, nexradState.lonD)
 
     private fun setupRadarLongPress() {
-        dialogRadarLongPress = ObjectDialogue(this, dialogStatusList)
-        dialogRadarLongPress!!.connectCancel { dialog, _ ->
+        longPressDialogue = ObjectDialogue(this, dialogStatusList)
+        longPressDialogue!!.connectCancel { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(this)
         }
-        dialogRadarLongPress!!.connect { dialog, itemIndex ->
+        longPressDialogue!!.connect { dialog, itemIndex ->
             val strName = dialogStatusList[itemIndex]
             UtilityRadarUI.doLongPressAction(
                     strName,
