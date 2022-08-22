@@ -50,7 +50,7 @@ class NexradLongPressMenu(
         }
         longPressDialogue.connect { dialog, itemIndex ->
             val item = radarLongPressItems[itemIndex]
-            UtilityRadarUI.doLongPressAction(
+            doLongPressAction(
                     item,
                     activity,
                     nexradState.surface,
@@ -88,6 +88,7 @@ class NexradLongPressMenu(
     }
 
     companion object {
+
         fun setupContextMenu(
                 longPressList: MutableList<String>,
                 locX: Double,
@@ -144,6 +145,28 @@ class NexradLongPressMenu(
             longPressList.add("Meteogram: " + obsSite.name)
             longPressList.add("Radar status message: " + wxglRender.rid)
             longPressDialogue.show()
+        }
+
+        fun doLongPressAction(
+                s: String,
+                activity: Activity,
+                wxglSurfaceView: WXGLSurfaceView,
+                wxglRender: WXGLRender,
+                function: (String) -> Unit
+        ) {
+            when {
+                s.contains("miles from") -> {}
+                s.contains("Show Warning") -> UtilityRadarUI.showNearestWarning(activity, wxglSurfaceView)
+                s.contains("Show Watch") -> UtilityRadarUI.showNearestProduct(activity, PolygonType.WATCH, wxglSurfaceView)
+                s.contains("Show MCD") -> UtilityRadarUI.showNearestProduct(activity, PolygonType.MCD, wxglSurfaceView)
+                s.contains("Show MPD") -> UtilityRadarUI.showNearestProduct(activity, PolygonType.MPD, wxglSurfaceView)
+                s.startsWith("Observation") -> UtilityRadarUI.getMetar(wxglSurfaceView, activity)
+                s.startsWith("Forecast") -> UtilityRadarUI.showNearestForecast(activity, wxglSurfaceView)
+                s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, wxglSurfaceView)
+                s.startsWith("Radar status message") -> UtilityRadarUI.getRadarStatus(activity, wxglRender)
+                s.startsWith("Beam") -> {}
+                else -> function(s)
+            }
         }
     }
 }

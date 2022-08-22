@@ -39,7 +39,7 @@ internal object UtilityRadarUI {
 
     fun getLastRadarTime(context: Context) = Utility.readPref(context, lastRadarTimePref, "")
 
-    private fun getRadarStatus(activity: Activity, wxglRender: WXGLRender) {
+    fun getRadarStatus(activity: Activity, wxglRender: WXGLRender) {
         FutureText2(activity,
                 { UtilityDownload.getRadarStatusMessage(activity, wxglRender.rid) })
                 { s ->
@@ -51,53 +51,31 @@ internal object UtilityRadarUI {
                 }
     }
 
-    private fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Context) {
+    fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Context) {
         FutureText2(activity,
                 { UtilityMetar.findClosestMetar(activity, wxglSurfaceView.latLon) })
                 { s -> ObjectDialogue(activity, s) }
     }
 
-    private fun showNearestForecast(context: Context, wxglSurfaceView: WXGLSurfaceView) {
+    fun showNearestForecast(context: Context, wxglSurfaceView: WXGLSurfaceView) {
         Route.forecast(context, arrayOf(wxglSurfaceView.newY.toString(), "-" + wxglSurfaceView.newX.toString()))
     }
 
-    private fun showNearestMeteogram(context: Context, wxglSurfaceView: WXGLSurfaceView) {
+    fun showNearestMeteogram(context: Context, wxglSurfaceView: WXGLSurfaceView) {
         // http://www.nws.noaa.gov/mdl/gfslamp/meteoform.php
         // http://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=KTEW
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
         Route.image(context, arrayOf(UtilityWXOGL.getMeteogramUrl(obsSite.name), obsSite.name + " Meteogram"))
     }
 
-    private fun showNearestWarning(context: Context, wxglSurfaceView: WXGLSurfaceView) {
+    fun showNearestWarning(context: Context, wxglSurfaceView: WXGLSurfaceView) {
         val url = UtilityWXOGL.showTextProducts(wxglSurfaceView.latLon)
         if (url != "") {
             Route.hazard(context, arrayOf(url, ""))
         }
     }
 
-    fun doLongPressAction(
-            s: String,
-            activity: Activity,
-            wxglSurfaceView: WXGLSurfaceView,
-            wxglRender: WXGLRender,
-            function: (String) -> Unit
-    ) {
-        when {
-            s.contains("miles from") -> {}
-            s.contains("Show Warning") -> showNearestWarning(activity, wxglSurfaceView)
-            s.contains("Show Watch") -> showNearestProduct(activity, PolygonType.WATCH, wxglSurfaceView)
-            s.contains("Show MCD") -> showNearestProduct(activity, PolygonType.MCD, wxglSurfaceView)
-            s.contains("Show MPD") -> showNearestProduct(activity, PolygonType.MPD, wxglSurfaceView)
-            s.startsWith("Observation") -> getMetar(wxglSurfaceView, activity)
-            s.startsWith("Forecast") -> showNearestForecast(activity, wxglSurfaceView)
-            s.startsWith("Meteogram") -> showNearestMeteogram(activity, wxglSurfaceView)
-            s.startsWith("Radar status message") -> getRadarStatus(activity, wxglRender)
-            s.startsWith("Beam") -> {}
-            else -> function(s)
-        }
-    }
-
-    private fun showNearestProduct(context: Context, polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView) {
+    fun showNearestProduct(context: Context, polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView) {
         val text = UtilityWatch.show(wxglSurfaceView.latLon, polygonType)
         if (text != "") {
             Route.mcd(context, arrayOf(text, "", polygonType.toString()))
