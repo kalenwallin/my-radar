@@ -76,7 +76,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var inOglAnimPaused = false
     private lateinit var objectImageMap: ObjectImageMap
     private var delay = 0
-    private var frameCountGlobal = 0
+//    private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
@@ -314,7 +314,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             var file: File
             var timeMilli: Long
             var priorTime: Long
-            frameCountGlobal = frameCount
+//            frameCountGlobal = frameCount
             val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
             nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
                 animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()

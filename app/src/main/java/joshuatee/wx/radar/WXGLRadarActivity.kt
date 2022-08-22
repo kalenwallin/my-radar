@@ -81,7 +81,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var animTriggerDownloads = false
     private var delay = 0
     private val prefToken = "RID_FAV"
-    private var frameCountGlobal = 0
+//    private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
     private lateinit var objectImageMap: ObjectImageMap
     private val dialogStatusList = mutableListOf<String>()
@@ -281,7 +281,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
-            frameCountGlobal = frameCount
+//            frameCountGlobal = frameCount
             var animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, nexradState.radarSite, nexradState.product)
             var file: File
             var timeMilli: Long
