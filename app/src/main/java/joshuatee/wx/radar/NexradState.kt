@@ -442,6 +442,6 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     val render: WXGLRender
         get() = wxglRenders[curRadar]
 
-    val isRidTdwr: Boolean
+    val isTdwr: Boolean
         get() = WXGLNexrad.isRidTdwr(radarSite)
 }

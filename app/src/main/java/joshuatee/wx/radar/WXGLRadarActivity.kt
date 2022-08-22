@@ -194,7 +194,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun adjustTiltAndProductMenus() {
-        if (WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
+        if (nexradState.isTdwr) {
             l3Menu.isVisible = false
             l2Menu.isVisible = false
             tdwrMenu.isVisible = true
@@ -203,7 +203,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             l2Menu.isVisible = true
             tdwrMenu.isVisible = false
         }
-        if (nexradState.isRidTdwr) {
+        if (nexradState.isTdwr) {
             tiltMenuOption4.isVisible = false
             tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
         } else {
