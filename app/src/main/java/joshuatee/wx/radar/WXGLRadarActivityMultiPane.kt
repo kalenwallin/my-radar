@@ -74,13 +74,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
-    private lateinit var objectImageMap: ObjectImageMap
     private var delay = 0
 //    private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
     private var dialogRadarLongPress: ObjectDialogue? = null
+    private lateinit var objectImageMap: ObjectImageMap
     private var landScape = false
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsMultipane()

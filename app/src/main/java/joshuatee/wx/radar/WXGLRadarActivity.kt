@@ -83,9 +83,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val prefToken = "RID_FAV"
 //    private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
-    private lateinit var objectImageMap: ObjectImageMap
     private val dialogStatusList = mutableListOf<String>()
     private var longPressDialogue: ObjectDialogue? = null
+    private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
     private var legendShown = false
     private var nexradArguments = NexradArguments()
