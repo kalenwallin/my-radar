@@ -459,12 +459,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         when (item.itemId) {
             R.id.action_help -> UtilityRadarUI.showHelp(this)
-            R.id.action_share -> if (UIPreferences.recordScreenShare) {
-                    showDistanceTool = "true"
-                    checkOverlayPerms()
-                } else {
-                    UtilityRadarUI.getImageForShare(this, nexradState.render, "0")
-                }
+            R.id.action_share -> startScreenRecord()
             R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers"))
             R.id.action_radar_2 -> showMultipaneRadar("2")
@@ -513,6 +508,15 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
+    }
+
+    private fun startScreenRecord() {
+        if (UIPreferences.recordScreenShare) {
+            showDistanceTool = "true"
+            checkOverlayPerms()
+        } else {
+            UtilityRadarUI.getImageForShare(this, nexradState.render, "0")
+        }
     }
 
     private fun animateRadar(frameCount: Int) {
