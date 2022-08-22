@@ -24,6 +24,7 @@ package joshuatee.wx.radar
 import android.app.Activity
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.util.UtilityLog
 
 class NexradLongPressMenu(
         val activity: Activity,
@@ -58,7 +59,8 @@ class NexradLongPressMenu(
             if (progress != 50000) {
                 if (nexradState.numberOfPanes > 1) {
                     nexradState.curRadar = idxInt
-                } else if (nexradState.isHomeScreen) {
+                }
+                if (nexradState.isHomeScreen) {
                     nexradState.curRadar = idx
                 }
                 UtilityRadarUI.setupContextMenu(

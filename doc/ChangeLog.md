@@ -32,6 +32,7 @@
 * [FIX] nexrad help in submenu needed to be freshened up a bit
 * [FIX] The main screen will no longer show the primary "location dot" surrounded by a circle as this shape is reserved from the dedicated
          nexrad viewer which if configured does use active GPS location
+* [ADD] NexradLongPressMenu and changes in NexradState* and NexradArguments* to make it happen
 
 ## 55675 2022_08_21
 * [REF] NexradDraw, reduce arg count with NexradState

@@ -82,14 +82,16 @@ class LocationFragment : Fragment() {
     private var alertDialogStatus: ObjectDialogue? = null
     private val alertDialogStatusList = mutableListOf<String>()
 //    private var idxIntG = 0
-    private var longPressDialogue: ObjectDialogue? = null
-    private val radarLongPressItems = mutableListOf<String>()
+//    private var longPressDialogue: ObjectDialogue? = null
+//    private val radarLongPressItems = mutableListOf<String>()
     private var objectHazards = ObjectHazards()
     private var objectSevenDay = ObjectSevenDay()
     private var locationChangedSevenDay = false
     private var locationChangedHazards = false
     private var objectCurrentConditions = ObjectCurrentConditions()
     private lateinit var nexradState: NexradStateMainScreen
+    private lateinit var nexradLongPressMenu: NexradLongPressMenu
+    private lateinit var nexradArguments: NexradArguments
 
     private fun addDynamicCards() {
         var currentConditionsAdded = false
@@ -97,7 +99,11 @@ class LocationFragment : Fragment() {
         val cards = mutableListOf<Card>()
         val homeScreenTokens = homescreenFavLocal.split(":").dropLastWhile { it.isEmpty() }
         val numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
+        nexradArguments = NexradArguments()
+        nexradArguments.locXCurrent = Location.latLon.lat
+        nexradArguments.locYCurrent = Location.latLon.lon
         nexradState = NexradStateMainScreen(MyApplication.appContext, numberOfRadars, homeScreenTokens)
+        nexradLongPressMenu = NexradLongPressMenu(activityReference, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
         var index = 0
         homeScreenTokens.forEach { token ->
             if (token == "TXT-CC" || token == "TXT-CC2") {
@@ -150,7 +156,7 @@ class LocationFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         setupAlertDialogStatus()
-        setupRadarLongPress()
+        //setupRadarLongPress()
         val view = inflater.inflate(R.layout.fragment_location, container, false)
         homescreenFavLocal = UIPreferences.homescreenFav
         if (homescreenFavLocal.contains("TXT-CC") || homescreenFavLocal.contains("TXT-HAZ") || homescreenFavLocal.contains("TXT-7DAY")) {
@@ -187,7 +193,8 @@ class LocationFragment : Fragment() {
         getContent()
         if (UIPreferences.locDisplayImg) {
             nexradState.wxglSurfaceViews.indices.forEach {
-                glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, changeListener)
+                nexradState.wxglSurfaceViews[it].index = it
+                glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)
             }
         }
         scrollView = view.findViewById(R.id.sv)
@@ -274,7 +281,7 @@ class LocationFragment : Fragment() {
         if (UIPreferences.locDisplayImg) {
             if (!glviewInitialized) {
                 nexradState.wxglSurfaceViews.indices.forEach {
-                    glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, changeListener)
+                    glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)
                 }
             }
         }
@@ -302,7 +309,7 @@ class LocationFragment : Fragment() {
                 nexradState.wxglSurfaceViews,
                 ::getGPSFromDouble,
                 ::getLatLon,
-                false, false)
+                archived = false, forceReset = false)
         FutureVoid(MyApplication.appContext, {
             // attempted bugfix for most plentiful crash
             //kotlin.KotlinNullPointerException:
@@ -356,25 +363,25 @@ class LocationFragment : Fragment() {
         homeScreenWebViews.last().loadUrl(forecastUrl)
     }
 
-    private val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
-        override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
-            if (progress != 50000) {
-                nexradState.curRadar = idx
-                UtilityRadarUI.setupContextMenu(
-                        radarLongPressItems,
-                        Location.latLon.lat,
-                        Location.latLon.lon,
-                        activityReference,
-                        nexradState.surface,
-                        nexradState.render,
-                        longPressDialogue!!)
-            } else {
-                nexradState.wxglTextObjects.forEach {
-                    it.addLabels()
-                }
-            }
-        }
-    }
+//    private val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
+//        override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
+//            if (progress != 50000) {
+//                nexradState.curRadar = idx
+//                UtilityRadarUI.setupContextMenu(
+//                        radarLongPressItems,
+//                        Location.latLon.lat,
+//                        Location.latLon.lon,
+//                        activityReference,
+//                        nexradState.surface,
+//                        nexradState.render,
+//                        longPressDialogue!!)
+//            } else {
+//                nexradState.wxglTextObjects.forEach {
+//                    it.addLabels()
+//                }
+//            }
+//        }
+//    }
 
     private fun getRadarTimeStampForHomescreen(radarSite: String): String {
         var timestamp = ""
@@ -497,22 +504,22 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun setupRadarLongPress() {
-        longPressDialogue = ObjectDialogue(activityReference, radarLongPressItems)
-        longPressDialogue?.connectCancel { dialog, _ ->
-            dialog.dismiss()
-        }
-        longPressDialogue?.connect { dialog, itemIndex ->
-            val item = radarLongPressItems[itemIndex]
-            UtilityRadarUI.doLongPressAction(
-                    item,
-                    activityReference,
-                    nexradState.surface,
-                    nexradState.render,
-                    ::longPressRadarSiteSwitch)
-            dialog.dismiss()
-        }
-    }
+//    private fun setupRadarLongPress() {
+//        longPressDialogue = ObjectDialogue(activityReference, radarLongPressItems)
+//        longPressDialogue?.connectCancel { dialog, _ ->
+//            dialog.dismiss()
+//        }
+//        longPressDialogue?.connect { dialog, itemIndex ->
+//            val item = radarLongPressItems[itemIndex]
+//            UtilityRadarUI.doLongPressAction(
+//                    item,
+//                    activityReference,
+//                    nexradState.surface,
+//                    nexradState.render,
+//                    ::longPressRadarSiteSwitch)
+//            dialog.dismiss()
+//        }
+//    }
 
     private fun longPressRadarSiteSwitch(s: String) {
         val newRadarSite = s.split(" ")[0]
