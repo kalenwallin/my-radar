@@ -27,7 +27,6 @@ import android.view.View
 import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.common.GlobalArrays
-import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityLocation
@@ -52,7 +51,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     var oldProd = ""
 
     // multipane only, single pane is "WXOGL" harcoded in methods
-    var prefPrefix = "WXOGL_DUALPANE"
+    private var prefPrefix = "WXOGL_DUALPANE"
 
     init {
         repeat(numberOfPanes) {

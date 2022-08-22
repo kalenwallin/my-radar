@@ -25,7 +25,6 @@ import android.content.Context
 import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.common.GlobalArrays
-import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.RadarPreferences
 
 class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, homeScreenTokens: List<String>) {

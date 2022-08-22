@@ -23,7 +23,6 @@ package joshuatee.wx.radar
 
 import java.io.File
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.location.Location
@@ -38,7 +37,6 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.*
 import androidx.core.view.WindowCompat
 import joshuatee.wx.R
-import joshuatee.wx.telecine.TelecineService
 import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
