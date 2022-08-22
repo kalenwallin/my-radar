@@ -187,7 +187,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             objectToolbarBottom.hide(R.id.action_tilt_blank)
             objectToolbarBottom.hide(R.id.action_tools_blank)
         }
-        objectToolbarBottom.hide(R.id.action_jellybean_drawtools)
         // FIXME TODO disable new Level3 super-res until NWS is past deployment phase
         objectToolbarBottom.hide(R.id.action_n0b)
         objectToolbarBottom.hide(R.id.action_n0g)
@@ -460,13 +459,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         when (item.itemId) {
             R.id.action_help -> UtilityRadarUI.showHelp(this)
-            R.id.action_jellybean_drawtools -> {
-                // TODO FIXME Route?
-                val intent = TelecineService.newIntent(this, 1, Intent())
-                intent.putExtra("show_distance_tool", showDistanceTool)
-                intent.putExtra("show_recording_tools", "false")
-                startService(intent)
-            }
             R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     showDistanceTool = "true"
                     checkOverlayPerms()
