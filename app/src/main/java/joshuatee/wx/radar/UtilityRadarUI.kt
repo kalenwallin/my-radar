@@ -25,12 +25,9 @@ import android.app.Activity
 import android.content.Context
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.util.*
-import kotlin.math.roundToInt
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
-import joshuatee.wx.settings.RadarPreferences
 
 internal object UtilityRadarUI {
 
