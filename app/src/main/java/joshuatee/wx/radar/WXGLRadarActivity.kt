@@ -89,7 +89,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var nexradArguments = NexradArguments()
     private lateinit var nexradState: NexradState
     private lateinit var nexradSubmenu: NexradSubmenu
-    private lateinit var longPressMenu: LongPressMenu
+    private lateinit var nexradLongPressMenu: NexradLongPressMenu
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswxoglradar_top, menu)
@@ -106,8 +106,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupWindowOptions(savedInstanceState)
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
-        longPressMenu = LongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradState.initGlView(longPressMenu.changeListener)
+        nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
+        nexradState.initGlView(nexradLongPressMenu.changeListener)
 
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)

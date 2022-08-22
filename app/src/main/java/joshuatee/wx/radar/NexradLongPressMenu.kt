@@ -25,7 +25,7 @@ import android.app.Activity
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
 
-class LongPressMenu(
+class NexradLongPressMenu(
         val activity: Activity,
         val nexradState: NexradState,
         nexradArguments: NexradArguments,

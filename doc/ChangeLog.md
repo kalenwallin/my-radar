@@ -21,6 +21,7 @@
 // [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
 // [FIX] nexrad single and multi use differents way to adjust menus for tilt and tdwr
 // [ADD] nexrad - show map, phone off, onrestart observations show with map still up
+// [REF] NexradLongPressMenu - multipane and location fragment
 ```
 [[_TOC_]]
 
