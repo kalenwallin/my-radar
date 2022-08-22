@@ -487,15 +487,17 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_a144 -> animateRadar(144)
             R.id.action_a3 -> animateRadar(3)
             R.id.action_fav -> pauseButtonTapped()
-            R.id.action_radar_4 -> {
-                nexradState.writePreferencesMultipane(this, nexradArguments.doNotSavePref)
-                Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
-            }
+            R.id.action_radar_4 -> startFourPaneNexrad()
             R.id.action_TDWR -> showTdwrDialog()
             R.id.action_ridmap -> objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
+    }
+
+    private fun startFourPaneNexrad() {
+        nexradState.writePreferencesMultipane(this, nexradArguments.doNotSavePref)
+        Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", "4", "true"))
     }
 
     private fun startScreenRecord() {
