@@ -26,6 +26,7 @@ import android.content.Context
 import android.view.View
 import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
@@ -388,38 +389,37 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
     }
 
     fun adjustForTdwrSinglePane() {
-        val ridIsTdwr = WXGLNexrad.isRidTdwr(radarSite)
-        if ((product.matches(Regex("N[0-3]Q")) || product == "L2REF") && ridIsTdwr) {
+        if ((product.matches(Regex("N[0-3]Q")) || product == "L2REF") && isTdwr) {
             if (tilt == "3") {
                 tilt = "2"
             }
             product = "TZL"
         }
-        if ((product == "TZL" || product.startsWith("TZ")) && !ridIsTdwr) {
+        if ((product == "TZL" || product.startsWith("TZ")) && !isTdwr) {
             product = "N" + tilt + "Q"
         }
-        if ((product.matches(Regex("N[0-3]U")) || product == "L2VEL") && ridIsTdwr) {
+        if ((product.matches(Regex("N[0-3]U")) || product == "L2VEL") && isTdwr) {
             if (tilt == "3") {
                 tilt = "2"
             }
             product = "TV${tilt}"
         }
-        if (product.startsWith("TV") && !ridIsTdwr) {
+        if (product.startsWith("TV") && !isTdwr) {
             product = "N" + tilt + "U"
         }
     }
 
     fun adjustForTdwrMultiPane(z: Int) {
-        if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+        if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && isRidTdwr(wxglRenders[z].rid)) {
             wxglRenders[z].product = "TZL"
         }
-        if (wxglRenders[z].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+        if (wxglRenders[z].product == "TZL" && !isRidTdwr(wxglRenders[z].rid)) {
             wxglRenders[z].product = "N0Q"
         }
-        if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+        if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && isRidTdwr(wxglRenders[z].rid)) {
             wxglRenders[z].product = "TV0"
         }
-        if (wxglRenders[z].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[z].rid)) {
+        if (wxglRenders[z].product == "TV0" && !isRidTdwr(wxglRenders[z].rid)) {
             wxglRenders[z].product = "N0U"
         }
     }
@@ -443,5 +443,7 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         get() = wxglRenders[curRadar]
 
     val isTdwr: Boolean
-        get() = WXGLNexrad.isRidTdwr(radarSite)
+        get() = isRidTdwr(radarSite)
+
+    private fun isRidTdwr(rid: String) = GlobalArrays.tdwrRadars.any { rid == it.split(" ")[0] }
 }

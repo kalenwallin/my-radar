@@ -24,6 +24,8 @@ package joshuatee.wx.radar
 import android.content.Context
 import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalArrays
+import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.RadarPreferences
 
 class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, homeScreenTokens: List<String>) {
@@ -81,17 +83,19 @@ class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, home
     }
 
     fun adjustForTdwr(idx: Int) {
-        if (wxglRenders[idx].product == "N0Q" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+        if (wxglRenders[idx].product == "N0Q" && isRidTdwr(wxglRenders[idx].rid)) {
             wxglRenders[idx].product = "TZL"
         }
-        if (wxglRenders[idx].product == "TZL" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+        if (wxglRenders[idx].product == "TZL" && !isRidTdwr(wxglRenders[idx].rid)) {
             wxglRenders[idx].product = "N0Q"
         }
-        if (wxglRenders[idx].product == "N0U" && WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+        if (wxglRenders[idx].product == "N0U" && isRidTdwr(wxglRenders[idx].rid)) {
             wxglRenders[idx].product = "TV0"
         }
-        if (wxglRenders[idx].product == "TV0" && !WXGLNexrad.isRidTdwr(wxglRenders[idx].rid)) {
+        if (wxglRenders[idx].product == "TV0" && !isRidTdwr(wxglRenders[idx].rid)) {
             wxglRenders[idx].product = "N0U"
         }
     }
+
+    private fun isRidTdwr(rid: String) = GlobalArrays.tdwrRadars.any { rid == it.split(" ")[0] }
 }
