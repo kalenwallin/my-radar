@@ -159,7 +159,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         inOglAnimPaused = false
         nexradSubmenu.setStarButton()
         nexradSubmenu.setAnimateToPlay()
-        if (objectImageMap.visibility == View.GONE) {
+        if (objectImageMap.isHidden) {
             nexradState.wxglTextObjects.forEach {
                 it.initializeLabels(this)
                 it.addLabels()
