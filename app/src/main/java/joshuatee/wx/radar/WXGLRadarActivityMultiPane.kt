@@ -307,7 +307,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             var file: File
             var timeMilli: Long
             var priorTime: Long
-//            frameCountGlobal = frameCount
             val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
             nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
                 animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
