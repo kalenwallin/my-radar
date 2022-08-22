@@ -202,7 +202,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     nexradArguments.archiveMode
             )
         }, {
-//            nexradState.showViews()
             nexradState.draw()
             setSubTitle()
             UtilityRadarUI.updateLastRadarTime(this)
@@ -213,7 +212,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         })
         updateLegendAfterDownload()
         nexradState.oldProd = nexradState.product
-        // TODO FIXME download should take NexradState only
         NexradLayerDownload.download(
                 this,
                 nexradState.numberOfPanes,

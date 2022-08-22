@@ -89,16 +89,17 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     override fun onCreate(savedInstanceState: Bundle?) {
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
         landScape = UtilityUI.isLandScape(this)
-        var widthDivider = 1
         var heightDivider = 2
         //
         // determine correct layout to use
         //
         heightDivider = setupLayout(savedInstanceState, nexradArguments.numberOfPanes, heightDivider)
-        if (nexradArguments.numberOfPanes == 4) {
-            widthDivider = 2
+        var widthDivider = if (nexradArguments.numberOfPanes == 4) {
+            2
         } else if (nexradArguments.numberOfPanes == 2 && landScape) {
-            widthDivider = 2
+            2
+        } else {
+            1
         }
         setupWindowOptions()
         nexradState = NexradState(this,
