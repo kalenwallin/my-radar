@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.app.Activity
 import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
@@ -31,12 +30,12 @@ import joshuatee.wx.ui.ObjectToolbar
 class NexradSubmenu(objectToolbarBottom: ObjectToolbar, private val nexradState: NexradState) {
 
     var starButton: MenuItem
-    var animateButton: MenuItem
-    var tiltMenu: MenuItem
-    var tiltMenuOption4: MenuItem
-    var l3Menu: MenuItem
-    var l2Menu: MenuItem
-    var tdwrMenu: MenuItem
+    private var animateButton: MenuItem
+    private var tiltMenu: MenuItem
+    private var tiltMenuOption4: MenuItem
+    private var l3Menu: MenuItem
+    private var l2Menu: MenuItem
+    private var tdwrMenu: MenuItem
     private val animateButtonPlayString = "Animate Frames"
     private val animateButtonStopString = "Stop animation"
     private val pauseButtonString = "Pause animation"
