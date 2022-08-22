@@ -102,7 +102,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             widthDivider = 2
         }
         setupWindowOptions()
-        setupRadarLongPress()
         nexradState = NexradState(this,
                 nexradArguments.numberOfPanes,
                 listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4),
@@ -184,6 +183,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityFileManagement.deleteCacheFiles(this)
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
+        setupRadarLongPress()
     }
 
 //    private fun setupMenu() {
