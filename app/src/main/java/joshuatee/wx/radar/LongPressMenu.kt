@@ -26,10 +26,13 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
 
-class LongPressMenu {
+class LongPressMenu(activity: Activity) {
+
+    private val dialogStatusList = mutableListOf<String>()
+    private var longPressDialogue: ObjectDialogue? = null
 
     init {
-
+        longPressDialogue = ObjectDialogue(activity, dialogStatusList)
     }
 
     private fun setupRadarLongPress(
@@ -39,7 +42,7 @@ class LongPressMenu {
             dialogStatusList: MutableList<String>,
             longPressRadarSiteSwitch: (String) -> Unit
     ) {
-        longPressDialogue = ObjectDialogue(activity, dialogStatusList)
+
         longPressDialogue!!.connectCancel { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(activity)
