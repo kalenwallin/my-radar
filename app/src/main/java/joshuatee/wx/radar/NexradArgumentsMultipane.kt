@@ -23,12 +23,10 @@ package joshuatee.wx.radar
 
 import joshuatee.wx.settings.Location
 
-class NexradArgumentsMultipane {
+class NexradArgumentsMultipane : NexradArguments() {
 
     var doNotSavePref = false
     var useSinglePanePref = false
-    var locXCurrent = 0.0
-    var locYCurrent = 0.0
     var numberOfPanes = 0
     var arguments: Array<String>? = null
 

@@ -120,7 +120,7 @@ class NexradState(val activity: VideoRecordActivity, val numberOfPanes: Int, rel
         }
     }
 
-    fun readPreferences(nexradArguments: NexradArguments) {
+    fun readPreferences(nexradArguments: NexradArgumentsSinglePane) {
         product = "N0Q"
         radarSite = if (nexradArguments.arguments == null) {
             joshuatee.wx.settings.Location.rid
@@ -215,7 +215,7 @@ class NexradState(val activity: VideoRecordActivity, val numberOfPanes: Int, rel
         }
     }
 
-    fun writePreferences(context: Context, nexradArguments: NexradArguments) {
+    fun writePreferences(context: Context, nexradArguments: NexradArgumentsSinglePane) {
         if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
             savePrefs(context, render)
         }
@@ -336,7 +336,7 @@ class NexradState(val activity: VideoRecordActivity, val numberOfPanes: Int, rel
         }
     }
 
-    fun updateLocationDots(nexradArguments: NexradArguments) {
+    fun updateLocationDots(nexradArguments: NexradArgumentsSinglePane) {
         render.constructLocationDot(latD, lonD, nexradArguments.archiveMode)
         draw()
         if (RadarPreferences.wxoglCenterOnLocation) {

@@ -56,6 +56,9 @@ class NexradLongPressMenu(
     val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             if (progress != 50000) {
+                if (nexradState.numberOfPanes > 1) {
+                    nexradState.curRadar = idxInt
+                }
                 UtilityRadarUI.setupContextMenu(
                         dialogStatusList,
                         nexradArguments.locXCurrent,

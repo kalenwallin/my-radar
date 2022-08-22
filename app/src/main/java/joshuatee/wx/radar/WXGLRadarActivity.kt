@@ -86,7 +86,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
     private var legendShown = false
-    private var nexradArguments = NexradArguments()
+    private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradState
     private lateinit var nexradSubmenu: NexradSubmenu
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
