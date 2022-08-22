@@ -78,64 +78,6 @@ internal object UtilityRadarUI {
         }
     }
 
-    fun setupContextMenu(
-            longPressList: MutableList<String>,
-            locX: Double,
-            locY: Double,
-            context: Context,
-            wxglSurfaceView: WXGLSurfaceView,
-            wxglRender: WXGLRender,
-            longPressDialogue: ObjectDialogue
-    ) {
-        longPressList.clear()
-        val pointX = wxglSurfaceView.newY
-        val pointY = wxglSurfaceView.newX * -1.0
-        val dist = LatLon.distance(LatLon(locX, locY), LatLon(pointX, pointY), DistanceUnit.MILE)
-        val ridX = To.double(Utility.getRadarSiteX(wxglRender.rid))
-        val ridY = -1.0 * To.double(Utility.getRadarSiteY(wxglRender.rid))
-        val distRid = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.MILE)
-        val distRidKm = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.KM)
-        val latLonTitle = wxglSurfaceView.newY.toString().take(6) + ", -" + wxglSurfaceView.newX.toString().take(6)
-        longPressDialogue.setTitle(latLonTitle)
-        longPressList.add(dist.toString().take(6) + " miles from location")
-        longPressList.add(distRid.toString().take(6) + " miles from " + wxglRender.rid)
-        val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree.toDouble(), distRidKm)
-        val heightMsl = wxglRender.wxglNexradLevel3.radarHeight + heightAgl
-        longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
-        if (PolygonType.WPC_FRONTS.pref) {
-            var wpcFrontsTimeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
-            wpcFrontsTimeStamp = wpcFrontsTimeStamp.replace(ObjectDateTime.getYear().toString(), "")
-            if (wpcFrontsTimeStamp.length > 6) {
-                wpcFrontsTimeStamp = wpcFrontsTimeStamp.insert(4, " ")
-            }
-            longPressList.add("WPC Fronts: $wpcFrontsTimeStamp")
-        }
-        longPressList += wxglRender.ridNewList.map {
-            // "Radar: (" + it.distance.roundToInt() + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name)
-            it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
-        }
-        val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
-        if ((RadarPreferences.warnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
-            longPressList.add("Show Warning")
-        }
-        // Thanks to Ely
-        if (RadarPreferences.watMcd && ObjectPolygonWatch.watchLatlonCombined.value != "") {
-            longPressList.add("Show Watch")
-        }
-        if (RadarPreferences.watMcd && ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value != "") {
-            longPressList.add("Show MCD")
-        }
-        if (RadarPreferences.mpd && ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value != "") {
-            longPressList.add("Show MPD")
-        }
-        // end Thanks to Ely
-        longPressList.add("Observation: " + obsSite.name + " (" + obsSite.distance.roundToInt() + " mi)")
-        longPressList.add("Forecast: $latLonTitle")
-        longPressList.add("Meteogram: " + obsSite.name)
-        longPressList.add("Radar status message: " + wxglRender.rid)
-        longPressDialogue.show()
-    }
-
     fun doLongPressAction(
             s: String,
             activity: Activity,
