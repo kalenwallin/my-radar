@@ -83,7 +83,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var landScape = false
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsMultipane()
-    private lateinit var nexradState: NexradState
+    private lateinit var nexradState: NexradStatePane
     private lateinit var nexradSubmenu: NexradSubmenu
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
 
@@ -103,7 +103,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             1
         }
         setupWindowOptions()
-        nexradState = NexradState(this,
+        nexradState = NexradStatePane(this,
                 nexradArguments.numberOfPanes,
                 listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4),
                 widthDivider,

@@ -58,6 +58,8 @@ class NexradLongPressMenu(
             if (progress != 50000) {
                 if (nexradState.numberOfPanes > 1) {
                     nexradState.curRadar = idxInt
+                } else if (nexradState.isHomeScreen) {
+                    nexradState.curRadar = idx
                 }
                 UtilityRadarUI.setupContextMenu(
                         radarLongPressItems,

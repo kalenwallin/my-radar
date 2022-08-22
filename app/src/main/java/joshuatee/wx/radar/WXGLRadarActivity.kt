@@ -87,7 +87,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var settingsVisited = false
     private var legendShown = false
     private var nexradArguments = NexradArgumentsSinglePane()
-    private lateinit var nexradState: NexradState
+    private lateinit var nexradState: NexradStatePane
     private lateinit var nexradSubmenu: NexradSubmenu
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
 
@@ -104,7 +104,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
         setupWindowOptions(savedInstanceState)
-        nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
+        nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)

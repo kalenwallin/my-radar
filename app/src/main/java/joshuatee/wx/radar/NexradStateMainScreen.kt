@@ -24,20 +24,19 @@ package joshuatee.wx.radar
 import android.content.Context
 import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
-import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.RadarPreferences
 
-class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, homeScreenTokens: List<String>) {
+class NexradStateMainScreen(
+        activityReference: Context,
+        numberOfPanes: Int,
+        homeScreenTokens: List<String>
+) : NexradState(numberOfPanes) {
 
-    val wxglRenders = mutableListOf<WXGLRender>()
-    val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
-    var wxglTextObjects = mutableListOf<WXGLTextObject>()
-    val relativeLayouts = mutableListOf<RelativeLayout>()
     var oldRadarSites = Array(numberOfPanes) { "" }
-    var curRadar = 0
 
     init {
         var index = 0
+        isHomeScreen = true
         homeScreenTokens.forEach { token ->
             if (token == "OGL-RADAR" || token.contains("NXRD-")) {
                 wxglRenders.add(WXGLRender(MyApplication.appContext, 4))
@@ -96,24 +95,4 @@ class NexradStateMainScreen(activityReference: Context, numberOfPanes: Int, home
             wxglRenders[idx].product = "N0U"
         }
     }
-
-    private fun isRidTdwr(rid: String) = GlobalArrays.tdwrRadars.any { rid == it.split(" ")[0] }
-
-    val product: String
-        get() = wxglRenders[curRadar].product
-//        set(prod) {
-//            wxglRenders[curRadar].product = prod
-//        }
-
-    val radarSite: String
-        get() = wxglRenders[curRadar].rid
-//        set(rid) {
-//            wxglRenders[curRadar].rid = rid
-//        }
-
-    val surface: WXGLSurfaceView
-        get() = wxglSurfaceViews[curRadar]
-
-    val render: WXGLRender
-        get() = wxglRenders[curRadar]
 }
