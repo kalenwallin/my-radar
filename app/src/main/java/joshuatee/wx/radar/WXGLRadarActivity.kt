@@ -82,6 +82,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private lateinit var objectImageMap: ObjectImageMap
+    // FIXME TODO move
     private lateinit var starButton: MenuItem
     private lateinit var animateButton: MenuItem
     private lateinit var tiltMenu: MenuItem
@@ -89,6 +90,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var l3Menu: MenuItem
     private lateinit var l2Menu: MenuItem
     private lateinit var tdwrMenu: MenuItem
+    // FIXME TODO move end
     private var delay = 0
     private val prefToken = "RID_FAV"
     private var frameCountGlobal = 0
@@ -97,11 +99,13 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val dialogStatusList = mutableListOf<String>()
     private var legendShown = false
     private var longPressDialogue: ObjectDialogue? = null
+    // FIXME TODO move
     private val animateButtonPlayString = "Animate Frames"
     private val animateButtonStopString = "Stop animation"
     private val pauseButtonString = "Pause animation"
     private val starButtonString = "Toggle favorite"
     private val resumeButtonString = "Resume animation"
+    // FIXME TODO move end
     private var settingsVisited = false
     private var nexradArguments = NexradArguments()
     private lateinit var nexradState: NexradState
