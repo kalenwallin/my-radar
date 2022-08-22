@@ -82,7 +82,7 @@ class LocationFragment : Fragment() {
     private var alertDialogStatus: ObjectDialogue? = null
     private val alertDialogStatusList = mutableListOf<String>()
     private var idxIntG = 0
-    private var dialogRadarLongPress: ObjectDialogue? = null
+    private var longPressDialogue: ObjectDialogue? = null
     private val radarLongPressItems = mutableListOf<String>()
     private var objectHazards = ObjectHazards()
     private var objectSevenDay = ObjectSevenDay()
@@ -367,7 +367,7 @@ class LocationFragment : Fragment() {
                         activityReference,
                         nexradState.wxglSurfaceViews[idx],
                         nexradState.wxglRenders[idx],
-                        dialogRadarLongPress!!)
+                        longPressDialogue!!)
             } else {
                 nexradState.wxglTextObjects.forEach {
                     it.addLabels()
@@ -498,13 +498,18 @@ class LocationFragment : Fragment() {
     }
 
     private fun setupRadarLongPress() {
-        dialogRadarLongPress = ObjectDialogue(activityReference, radarLongPressItems)
-        dialogRadarLongPress?.connectCancel { dialog, _ ->
+        longPressDialogue = ObjectDialogue(activityReference, radarLongPressItems)
+        longPressDialogue?.connectCancel { dialog, _ ->
             dialog.dismiss()
         }
-        dialogRadarLongPress?.connect { dialog, itemIndex ->
+        longPressDialogue?.connect { dialog, itemIndex ->
             val item = radarLongPressItems[itemIndex]
-            UtilityRadarUI.doLongPressAction(item, activityReference, nexradState.wxglSurfaceViews[idxIntG], nexradState.wxglRenders[idxIntG], ::longPressRadarSiteSwitch)
+            UtilityRadarUI.doLongPressAction(
+                    item,
+                    activityReference,
+                    nexradState.wxglSurfaceViews[idxIntG],
+                    nexradState.wxglRenders[idxIntG],
+                    ::longPressRadarSiteSwitch)
             dialog.dismiss()
         }
     }

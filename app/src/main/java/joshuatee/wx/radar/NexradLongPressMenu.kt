@@ -32,18 +32,18 @@ class NexradLongPressMenu(
         longPressRadarSiteSwitch: (String) -> Unit
 ) {
 
-    private val dialogStatusList = mutableListOf<String>()
-    private var longPressDialogue = ObjectDialogue(activity, dialogStatusList)
+    private val radarLongPressItems = mutableListOf<String>()
+    private var longPressDialogue = ObjectDialogue(activity, radarLongPressItems)
 
     init {
         longPressDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
             UtilityUI.immersiveMode(activity)
         }
-        longPressDialogue.connect { dialog, itemNumber ->
-            val strName = dialogStatusList[itemNumber]
+        longPressDialogue.connect { dialog, itemIndex ->
+            val item = radarLongPressItems[itemIndex]
             UtilityRadarUI.doLongPressAction(
-                    strName,
+                    item,
                     activity,
                     nexradState.surface,
                     nexradState.render,
@@ -60,7 +60,7 @@ class NexradLongPressMenu(
                     nexradState.curRadar = idxInt
                 }
                 UtilityRadarUI.setupContextMenu(
-                        dialogStatusList,
+                        radarLongPressItems,
                         nexradArguments.locXCurrent,
                         nexradArguments.locYCurrent,
                         activity,
