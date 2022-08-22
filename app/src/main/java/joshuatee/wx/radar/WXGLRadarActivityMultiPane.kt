@@ -445,14 +445,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
         when (item.itemId) {
-            R.id.action_help -> ObjectDialogue(this,
-                    resources.getString(R.string.help_radar)
-                            + GlobalVariables.newline + GlobalVariables.newline
-                            + resources.getString(R.string.help_radar_drawingtools)
-                            + GlobalVariables.newline + GlobalVariables.newline
-                            + resources.getString(R.string.help_radar_recording)
-                            + GlobalVariables.newline + GlobalVariables.newline
-            )
+            R.id.action_help -> UtilityRadarUI.showHelp(this)
             R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {

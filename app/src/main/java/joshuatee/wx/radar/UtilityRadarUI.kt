@@ -27,6 +27,7 @@ import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.util.*
 import kotlin.math.roundToInt
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
@@ -175,5 +176,16 @@ internal object UtilityRadarUI {
                 wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
                 bitmapForShare
         )}
+    }
+
+    fun showHelp(activity: Activity) {
+        ObjectDialogue(activity,
+                activity.resources.getString(R.string.help_radar)
+                        + GlobalVariables.newline + GlobalVariables.newline
+                        + activity.resources.getString(R.string.help_radar_drawingtools)
+                        + GlobalVariables.newline + GlobalVariables.newline
+                        + activity.resources.getString(R.string.help_radar_recording)
+                        + GlobalVariables.newline + GlobalVariables.newline
+        )
     }
 }
