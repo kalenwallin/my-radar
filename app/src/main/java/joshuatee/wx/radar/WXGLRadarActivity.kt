@@ -75,7 +75,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var mHandler: Handler? = null
     private var mInterval = 180000 // 180 seconds by default
     private var loopCount = 0
-    private var firstTime = true
+//    private var firstTime = true
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private var animTriggerDownloads = false
@@ -688,10 +688,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 mapSwitch(nexradState.radarSite)
                             }
                         }
-                        if (firstTime) {
-                            UtilityToolbar.fullScreenMode(toolbar, toolbarBottom)
-                            firstTime = false
-                        }
+//                        if (firstTime) {
+//                            UtilityToolbar.fullScreenMode(toolbar, toolbarBottom)
+//                            firstTime = false
+//                        }
                     }
                     UtilityUI.immersiveMode(this)
                 }
