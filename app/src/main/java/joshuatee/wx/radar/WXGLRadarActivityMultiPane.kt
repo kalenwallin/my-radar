@@ -285,7 +285,13 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 nexradState.wxglSurfaceViews[z].resetView()
             }
         }
-        NexradLayerDownload.download(this, nexradState.numberOfPanes, nexradState.wxglRenders[z], nexradState.wxglSurfaceViews[z], nexradState.wxglTextObjects, ::setTitleWithWarningCounts)
+        NexradLayerDownload.download(
+                this,
+                nexradState.numberOfPanes,
+                nexradState.wxglRenders[z],
+                nexradState.wxglSurfaceViews[z],
+                nexradState.wxglTextObjects,
+                ::setTitleWithWarningCounts)
     }
 
     private fun getContentPrep(z: Int) {

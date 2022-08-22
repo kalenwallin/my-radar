@@ -193,7 +193,16 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectToolbarBottom.hide(R.id.action_n0g)
     }
 
-    private fun adjustTiltMenu() {
+    private fun adjustTiltAndProductMenus() {
+        if (WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
+            l3Menu.isVisible = false
+            l2Menu.isVisible = false
+            tdwrMenu.isVisible = true
+        } else {
+            l3Menu.isVisible = true
+            l2Menu.isVisible = true
+            tdwrMenu.isVisible = false
+        }
         if (WXGLNexrad.isTdwr(nexradState.product)) {
             tiltMenuOption4.isVisible = false
             tiltMenu.isVisible = nexradState.product.matches(Regex("[A-Z][A-Z][0-2]"))
@@ -266,10 +275,14 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     nexradArguments.archiveMode
             )
         }, {
-                nexradState.surface.visibility = View.VISIBLE
-                nexradState.draw()
-                UtilityRadarUI.updateLastRadarTime(this)
-                setSubTitle()
+            nexradState.showViews()
+            nexradState.draw()
+            setSubTitle()
+            UtilityRadarUI.updateLastRadarTime(this)
+            // TODO FIXME multipane has below
+//            if (RadarPreferences.wxoglCenterOnLocation) {
+//                nexradState.wxglSurfaceViews[z].resetView()
+//            }
         })
         updateLegendAfterDownload()
         nexradState.oldProd = nexradState.product
@@ -286,18 +299,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getContentPrep() {
         nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, prefToken)
         invalidateOptionsMenu()
-        if (WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
-            l3Menu.isVisible = false
-            l2Menu.isVisible = false
-            tdwrMenu.isVisible = true
-        } else {
-            l3Menu.isVisible = true
-            l2Menu.isVisible = true
-            tdwrMenu.isVisible = false
-        }
         nexradState.adjustForTdwrSinglePane()
         title = nexradState.product
-        adjustTiltMenu()
+        adjustTiltAndProductMenus()
         setStarButton()
         toolbar.subtitle = ""
     }
