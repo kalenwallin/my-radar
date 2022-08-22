@@ -105,6 +105,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var settingsVisited = false
     private var nexradArguments = NexradArguments()
     private lateinit var nexradState: NexradState
+    private lateinit var nexradSubmenu: NexradSubmenu
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswxoglradar_top, menu)
@@ -126,6 +127,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupWindowOptions()
         setupRadarLongPress()
         nexradState = NexradState(this, 1, listOf(R.id.rl), 1, 1)
+        nexradSubmenu = NexradSubmenu(this)
         setupMenu()
         delay = UtilityImg.animInterval(this)
         nexradState.wxglRenders.indices.forEach {
