@@ -304,7 +304,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
-            var file: File
+//            var file: File
             var timeMilli: Long
             var priorTime: Long
             val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
@@ -312,7 +312,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
                 try {
                     animArray[z].indices.forEach { r ->
-                        file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
+                        val file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
                         this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
                         if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
                             UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
@@ -328,7 +328,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
                         try {
                             animArray[z].indices.forEach { r ->
-                                file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
+                                val file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
                                 this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
                                 if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
                                     UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
