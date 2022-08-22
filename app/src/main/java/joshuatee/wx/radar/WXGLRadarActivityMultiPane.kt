@@ -179,38 +179,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         setupRadarLongPress()
     }
 
-//    private fun setupMenu() {
-//        pauseButton = objectToolbarBottom.getFavIcon()
-//        pauseButton.title = pauseButtonString
-//        animateButton = objectToolbarBottom.find(R.id.action_a)
-//        tiltMenu = objectToolbarBottom.find(R.id.action_tilt)
-//        tiltMenuOption4 = objectToolbarBottom.find(R.id.action_tilt4)
-//        l3Menu = objectToolbarBottom.find(R.id.action_l3)
-//        l2Menu = objectToolbarBottom.find(R.id.action_l2)
-//        tdwrMenu = objectToolbarBottom.find(R.id.action_tdwr)
-//
-//        if (nexradState.numberOfPanes == 2) {
-//            val rad3 = objectToolbarBottom.find(R.id.action_radar3)
-//            val rad4 = objectToolbarBottom.find(R.id.action_radar4)
-//            rad3.isVisible = false
-//            rad4.isVisible = false
-//        } else if (nexradState.numberOfPanes == 4) {
-//            val quadPaneJump = objectToolbarBottom.find(R.id.action_radar_4)
-//            quadPaneJump.isVisible = false
-//        }
-//        if (!UIPreferences.radarImmersiveMode) {
-//            objectToolbarBottom.hide(R.id.action_blank)
-//            objectToolbarBottom.hide(R.id.action_level3_blank)
-//            objectToolbarBottom.hide(R.id.action_level2_blank)
-//            objectToolbarBottom.hide(R.id.action_animate_blank)
-//            objectToolbarBottom.hide(R.id.action_tilt_blank)
-//            objectToolbarBottom.hide(R.id.action_tools_blank)
-//        }
-//        // disable new Level3 super-res until NWS is past deployment phase
-//        objectToolbarBottom.hide(R.id.action_n0b)
-//        objectToolbarBottom.hide(R.id.action_n0g)
-//    }
-
     private fun checkForAutoRefresh() {
         if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
             mInterval = 60000 * Utility.readPrefInt(this, "RADAR_REFRESH_INTERVAL", 3)
