@@ -69,6 +69,7 @@ class ImageShowActivity : BaseActivity() {
         setTitle("Image Viewer", shareTitle)
         image = TouchImage(this, toolbar, R.id.iv)
         when {
+            // TODO FIXME is "file:" used anymore, think not
             url.contains("file:") -> {
                 urls = url.split(":")
                 getContentFromStorage()
