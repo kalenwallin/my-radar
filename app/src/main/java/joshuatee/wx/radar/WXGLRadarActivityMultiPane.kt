@@ -261,11 +261,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 it.addLabels()
             }
         }
-//        if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
-//            getContentSerial()
-//        } else {
         getContentParallel()
-//        }
         checkForAutoRefresh()
         super.onRestart()
     }
@@ -301,8 +297,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun initGeom(z: Int) {
-        NexradDraw.initGeom(
-                z,
+        NexradDraw.initGeom(z,
                 nexradState.oldRadarSites,
                 nexradState.wxglRenders,
                 nexradState.wxglTextObjects,
