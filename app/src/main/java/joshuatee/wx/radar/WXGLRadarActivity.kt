@@ -275,7 +275,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     nexradArguments.archiveMode
             )
         }, {
-            nexradState.showViews()
+//            nexradState.showViews()
             nexradState.draw()
             setSubTitle()
             UtilityRadarUI.updateLastRadarTime(this)
@@ -341,7 +341,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
-        nexradState.surface.visibility = View.VISIBLE
+        nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
             frameCountGlobal = frameCount
@@ -538,13 +538,13 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getAnimate(frameCount)
     }
 
-    private fun changeProduct(product: String) {
-        nexradState.product = product
+    private fun changeTilt(tiltStr: String) {
+        nexradState.changeTilt(tiltStr)
         getContent()
     }
 
-    private fun changeTilt(tiltStr: String) {
-        nexradState.changeTilt(tiltStr)
+    private fun changeProduct(product: String) {
+        nexradState.product = product
         getContent()
     }
 

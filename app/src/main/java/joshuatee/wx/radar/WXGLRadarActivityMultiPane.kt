@@ -544,8 +544,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun changeTilt(tiltStr: String) {
-//        tilt = tiltStr
-//        nexradState.product = nexradState.product.replace("N[0-3]".toRegex(), "N$tilt")
         nexradState.changeTilt(tiltStr)
         getContent(nexradState.curRadar)
     }
@@ -555,6 +553,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         getContentIntelligent()
     }
 
+    // user can select which radar # they want to control from the submenu
     private fun switchRadar(radarNumber: Int) {
         nexradState.curRadar = radarNumber
         adjustTiltAndProductMenus()
@@ -563,18 +562,18 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun mapSwitch(newRadarSite: String) {
         objectImageMap.hideMap()
-        UtilityWXGLTextObject.showLabels(nexradState.numberOfPanes, nexradState.wxglTextObjects)
-        if (inOglAnim) {
-            inOglAnim = false
-            inOglAnimPaused = false
-            // if an L2 anim is in process sleep for a bit to let the current decode/render finish
-            // otherwise the new selection might overwrite in the OGLR object - hack
-            if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
-                SystemClock.sleep(2000)
-            }
-            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
-            animateButton.title = animateButtonPlayString
-        }
+//        UtilityWXGLTextObject.showLabels(nexradState.numberOfPanes, nexradState.wxglTextObjects)
+//        if (inOglAnim) {
+//            inOglAnim = false
+//            inOglAnimPaused = false
+//            // if an L2 anim is in process sleep for a bit to let the current decode/render finish
+//            // otherwise the new selection might overwrite in the OGLR object - hack
+//            if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
+//                SystemClock.sleep(2000)
+//            }
+//            animateButton.setIcon(GlobalVariables.ICON_PLAY_WHITE)
+//            animateButton.title = animateButtonPlayString
+//        }
         if (RadarPreferences.dualpaneshareposn) {
             nexradState.adjustAllPanesTo(newRadarSite)
         } else {
