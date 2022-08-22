@@ -804,7 +804,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (RadarPreferences.iconsLevel2 && nexradState.product.matches("N[0-3]Q".toRegex())) {
             nexradState.product = "L2REF"
         } else {
-            if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
+            if (!nexradState.isTdwr) {
                 nexradState.product = "N" + nexradState.tilt + "Q"
             } else {
                 nexradState.product = "TZL"
@@ -817,7 +817,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (RadarPreferences.iconsLevel2 && nexradState.product.matches("N[0-3]U".toRegex())) {
             nexradState.product = "L2VEL"
         } else {
-            if (!WXGLNexrad.isRidTdwr(nexradState.radarSite)) {
+            if (!nexradState.isTdwr) {
                 nexradState.product = "N" + nexradState.tilt + "U"
             } else {
                 nexradState.product = "TV${nexradState.tilt}"
