@@ -108,7 +108,7 @@ internal object UtilityRadarUI {
             if (wpcFrontsTimeStamp.length > 6) {
                 wpcFrontsTimeStamp = wpcFrontsTimeStamp.insert(4, " ")
             }
-            longPressList.add(GlobalVariables.newline + "WPC Fronts: " + wpcFrontsTimeStamp)
+            longPressList.add("WPC Fronts: $wpcFrontsTimeStamp")
         }
         longPressList += wxglRender.ridNewList.map {
             // "Radar: (" + it.distance.roundToInt() + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name)

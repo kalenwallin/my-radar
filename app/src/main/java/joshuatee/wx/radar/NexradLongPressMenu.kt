@@ -66,7 +66,7 @@ class NexradLongPressMenu(
                         activity,
                         nexradState.surface,
                         nexradState.render,
-                        longPressDialogue!!
+                        longPressDialogue
                 )
             } else {
                 nexradState.wxglTextObjects.forEach {
