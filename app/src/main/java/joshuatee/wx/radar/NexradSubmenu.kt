@@ -22,8 +22,9 @@
 package joshuatee.wx.radar
 
 import android.app.Activity
+import joshuatee.wx.ui.ObjectToolbar
 
-class NexradSubmenu(activity: Activity) {
+class NexradSubmenu(activity: Activity, objectToolbar: ObjectToolbar, nexradState: NexradState) {
 
     init {
 
