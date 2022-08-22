@@ -101,6 +101,10 @@ class NexradState(activity: Activity, val numberOfPanes: Int, relativeLayoutResI
         lonD = latLonListAsDoubles[1]
     }
 
+    fun initGlView() {
+
+    }
+
     fun setupMultiPaneObjects(nexradArguments: NexradArgumentsMultipane) {
         if (nexradArguments.numberOfPanes == 4) {
             prefPrefix = "WXOGL_QUADPANE"

@@ -75,7 +75,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private var delay = 0
-//    private var frameCountGlobal = 0
     private var locationManager: LocationManager? = null
     private var animTriggerDownloads = false
     private val dialogStatusList = mutableListOf<String>()
