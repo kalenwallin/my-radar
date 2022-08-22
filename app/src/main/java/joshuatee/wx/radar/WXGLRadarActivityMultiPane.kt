@@ -306,20 +306,21 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         withContext(Dispatchers.IO) {
             var timeMilli: Long
             var priorTime: Long
-            val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
-            nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-                animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
-                try {
-                    animArray[z].indices.forEach { r ->
-                        val file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
-                        this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-                        if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
-                            UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-                    }
-                } catch (e: Exception) {
-                    UtilityLog.handleException(e)
-                }
-            }
+            val animArray = animateDownloadFiles(frameCount)
+//            val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
+//            nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+//                animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
+//                try {
+//                    animArray[z].indices.forEach { r ->
+//                        val file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
+//                        this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+//                        if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
+//                            UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+//                    }
+//                } catch (e: Exception) {
+//                    UtilityLog.handleException(e)
+//                }
+//            }
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
@@ -375,6 +376,24 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
         UtilityFileManagement.deleteCacheFiles(this@WXGLRadarActivityMultiPane)
+    }
+
+    fun animateDownloadFiles(frameCount: Int): Array<Array<String>> {
+        val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
+        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+            animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
+            try {
+                animArray[z].indices.forEach { r ->
+                    val file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
+                    this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                    if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
+                        UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                }
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+            }
+        }
+        return animArray
     }
 
     private fun progressUpdate(vararg values: String) {
