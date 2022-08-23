@@ -114,7 +114,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         nexradState.readPreferencesMultipane(this, nexradArguments)
-//        checkForAutoRefresh()
         getContentParallel()
     }
 
@@ -175,7 +174,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
         toolbar.setTitleTextColor(Color.WHITE)
         delay = UtilityImg.animInterval(this)
-        // setupRadarLongPress()
     }
 
     private fun checkForAutoRefresh() {
