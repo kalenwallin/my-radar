@@ -89,6 +89,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var nexradState: NexradStatePane
     private lateinit var nexradSubmenu: NexradSubmenu
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
+    private lateinit var nexradUI: NexradUI
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswxoglradar_top, menu)
@@ -106,6 +107,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
+        nexradUI = NexradUI(this)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
@@ -201,7 +203,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             )
         }, {
             nexradState.draw()
-            setSubTitle()
+            nexradUI.setSubTitle()
             UtilityRadarUI.updateLastRadarTime(this)
             // TODO FIXME multipane has below
 //            if (RadarPreferences.wxoglCenterOnLocation) {
@@ -339,18 +341,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     // TODO FIXME move out
-    private fun setSubTitle() {
-        val items = WXGLNexrad.getRadarInfo(this,"").split(" ")
-        if (items.size > 3) {
-            toolbar.subtitle = items[3]
-            if (ObjectDateTime.isRadarTimeOld(items[3]))
-                toolbar.setSubtitleTextColor(Color.RED)
-            else
-                toolbar.setSubtitleTextColor(Color.LTGRAY)
-        } else {
-            toolbar.subtitle = ""
-        }
-    }
+
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)

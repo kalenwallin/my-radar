@@ -21,6 +21,23 @@
 
 package joshuatee.wx.radar
 
-class NexradUI {
+import android.graphics.Color
+import joshuatee.wx.objects.ObjectDateTime
 
+class NexradUI(val activity: VideoRecordActivity) {
+
+
+
+    fun setSubTitle() {
+        val items = WXGLNexrad.getRadarInfo(activity,"").split(" ")
+        if (items.size > 3) {
+            activity.toolbar.subtitle = items[3]
+            if (ObjectDateTime.isRadarTimeOld(items[3]))
+                activity.toolbar.setSubtitleTextColor(Color.RED)
+            else
+                activity.toolbar.setSubtitleTextColor(Color.LTGRAY)
+        } else {
+            activity.toolbar.subtitle = ""
+        }
+    }
 }
