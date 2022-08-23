@@ -485,6 +485,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.updateLocationDots(nexradArguments)
     }
 
+    // FIXME TODO in NexradArgumentsSinglePane, move archivedMode to parent class
+    // move this method to NexradUI
     private fun getGPSFromDouble() {
         if (!nexradArguments.archiveMode) {
             nexradArguments.locXCurrent = nexradState.latD
