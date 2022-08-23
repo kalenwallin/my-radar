@@ -496,22 +496,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         mapSwitch(nexradState.radarSite)
     }
 
-//    private fun showTdwrDialog() {
-//        val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
-//        objectDialogue.connectCancel { dialog, _ ->
-//            dialog.dismiss()
-//            UtilityUI.immersiveMode(this)
-//        }
-//        objectDialogue.connect { dialog, itemIndex ->
-//            val s = GlobalArrays.tdwrRadars[itemIndex]
-//            nexradState.radarSite = s.split(" ")[0]
-//            nexradState.product = "TZL"
-//            mapSwitch(nexradState.radarSite)
-//            dialog.dismiss()
-//        }
-//        objectDialogue.show()
-//    }
-
     private fun showLegend() {
         if (!legendShown) {
             if (nexradState.product == "DSA" || nexradState.product == "DAA") {
