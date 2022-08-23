@@ -381,8 +381,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_radar_4 -> showMultipaneRadar("4")
             R.id.action_radar_site_status_l3 -> Route.webView(this, arrayOf("http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended"))
             R.id.action_radar_site_status_l2 -> Route.webView(this, arrayOf("http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended"))
-            R.id.action_n0q, R.id.action_n0q_menu  -> getReflectivity()
-            R.id.action_n0u, R.id.action_n0u_menu -> getVelocity()
+            R.id.action_n0q, R.id.action_n0q_menu  -> nexradState.getReflectivity(::getContent)
+            R.id.action_n0u, R.id.action_n0u_menu -> nexradState.getVelocity(::getContent)
             R.id.action_n0b -> changeProduct("N" + nexradState.tilt + "B")
             R.id.action_n0g -> changeProduct("N" + nexradState.tilt + "G")
             R.id.action_tz0 -> changeProduct("TZ${nexradState.tilt}")
@@ -662,31 +662,31 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 { data -> Route.text(this, arrayOf(data, nexradState.radarSite + " VAD Wind Profile")) }
     }
 
-    private fun getReflectivity() {
-        if (RadarPreferences.iconsLevel2 && nexradState.product.matches("N[0-3]Q".toRegex())) {
-            nexradState.product = "L2REF"
-        } else {
-            if (!nexradState.isTdwr) {
-                nexradState.product = "N" + nexradState.tilt + "Q"
-            } else {
-                nexradState.product = "TZL"
-            }
-        }
-        getContent()
-    }
-
-    private fun getVelocity() {
-        if (RadarPreferences.iconsLevel2 && nexradState.product.matches("N[0-3]U".toRegex())) {
-            nexradState.product = "L2VEL"
-        } else {
-            if (!nexradState.isTdwr) {
-                nexradState.product = "N" + nexradState.tilt + "U"
-            } else {
-                nexradState.product = "TV${nexradState.tilt}"
-            }
-        }
-        getContent()
-    }
+//    private fun getReflectivity() {
+//        if (RadarPreferences.iconsLevel2 && nexradState.product.matches("N[0-3]Q".toRegex())) {
+//            nexradState.product = "L2REF"
+//        } else {
+//            if (!nexradState.isTdwr) {
+//                nexradState.product = "N" + nexradState.tilt + "Q"
+//            } else {
+//                nexradState.product = "TZL"
+//            }
+//        }
+//        getContent()
+//    }
+//
+//    private fun getVelocity() {
+//        if (RadarPreferences.iconsLevel2 && nexradState.product.matches("N[0-3]U".toRegex())) {
+//            nexradState.product = "L2VEL"
+//        } else {
+//            if (!nexradState.isTdwr) {
+//                nexradState.product = "N" + nexradState.tilt + "U"
+//            } else {
+//                nexradState.product = "TV${nexradState.tilt}"
+//            }
+//        }
+//        getContent()
+//    }
 
     private fun actionToggleFavorite() {
         if (inOglAnim) {
@@ -737,8 +737,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) toggleAnimate()
             KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) actionToggleFavorite()
-            KeyEvent.KEYCODE_R -> if (event.isCtrlPressed) getReflectivity()
-            KeyEvent.KEYCODE_V -> if (event.isCtrlPressed) getVelocity()
+            KeyEvent.KEYCODE_R -> if (event.isCtrlPressed) nexradState.getReflectivity(::getContent)
+            KeyEvent.KEYCODE_V -> if (event.isCtrlPressed) nexradState.getVelocity(::getContent)
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showRadarShortCuts())
             KeyEvent.KEYCODE_REFRESH -> getContent()
             KeyEvent.KEYCODE_DPAD_UP -> if (event.isCtrlPressed) {

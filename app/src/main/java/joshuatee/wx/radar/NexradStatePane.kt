@@ -23,9 +23,7 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.view.View
-import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
-import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityLocation
@@ -427,5 +425,31 @@ class NexradStatePane(
         if (wxglRenders[z].product == "TV0" && !isRidTdwr(wxglRenders[z].rid)) {
             wxglRenders[z].product = "N0U"
         }
+    }
+
+    fun getReflectivity(getContent: () -> Unit) {
+        product = if (RadarPreferences.iconsLevel2 && product.matches("N[0-3]Q".toRegex())) {
+            "L2REF"
+        } else {
+            if (!isTdwr) {
+                "N" + tilt + "Q"
+            } else {
+                "TZL"
+            }
+        }
+        getContent()
+    }
+
+    fun getVelocity(getContent: () -> Unit) {
+        product = if (RadarPreferences.iconsLevel2 && product.matches("N[0-3]U".toRegex())) {
+            "L2VEL"
+        } else {
+            if (!isTdwr) {
+                "N" + tilt + "U"
+            } else {
+                "TV${tilt}"
+            }
+        }
+        getContent()
     }
 }
