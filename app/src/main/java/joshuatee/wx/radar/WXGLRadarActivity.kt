@@ -107,7 +107,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this)
+        nexradUI = NexradUI(this, nexradState)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
@@ -269,13 +269,13 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
-            var animArray = animateDownloadFiles(frameCount)
+            var animArray = nexradUI.animateDownloadFiles(frameCount)
             var timeMilli: Long
             var priorTime: Long
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
-                    animArray = animateDownloadFiles(frameCount)
+                    animArray = nexradUI.animateDownloadFiles(frameCount)
                     animTriggerDownloads = false
                 }
                 for (r in animArray.indices) {
@@ -311,21 +311,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    // TODO FIXME move out
-    fun animateDownloadFiles(frameCount: Int): List<String> {
-        val animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, nexradState.radarSite, nexradState.product)
-        try {
-            animArray.indices.forEach {
-                val file = File(this@WXGLRadarActivity.filesDir, animArray[it])
-                this@WXGLRadarActivity.deleteFile("nexrad_anim$it")
-                if (!file.renameTo(File(this@WXGLRadarActivity.filesDir, "nexrad_anim$it")))
-                    UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
-            }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return animArray
-    }
+
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)

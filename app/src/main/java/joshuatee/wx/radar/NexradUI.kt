@@ -23,10 +23,10 @@ package joshuatee.wx.radar
 
 import android.graphics.Color
 import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.util.UtilityLog
+import java.io.File
 
-class NexradUI(val activity: VideoRecordActivity) {
-
-
+class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradState) {
 
     fun setSubTitle() {
         val items = WXGLNexrad.getRadarInfo(activity,"").split(" ")
@@ -52,5 +52,21 @@ class NexradUI(val activity: VideoRecordActivity) {
         } else {
             activity.toolbar.subtitle = "Problem downloading"
         }
+    }
+
+    // TODO FIXME move out
+    fun animateDownloadFiles(frameCount: Int): List<String> {
+        val animArray = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, nexradState.radarSite, nexradState.product)
+        try {
+            animArray.indices.forEach {
+                val file = File(activity.filesDir, animArray[it])
+                activity.deleteFile("nexrad_anim$it")
+                if (!file.renameTo(File(activity.filesDir, "nexrad_anim$it")))
+                    UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
+            }
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
+        return animArray
     }
 }
