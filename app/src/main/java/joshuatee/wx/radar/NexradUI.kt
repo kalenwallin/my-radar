@@ -27,7 +27,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityLog
 import java.io.File
 
-class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradState) {
+class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane) {
 
     fun setTitleWithWarningCounts() {
         if (RadarPreferences.warnings) {
@@ -47,6 +47,20 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradState) 
             activity.toolbar.subtitle = ""
         }
     }
+
+    //
+    // multipane
+    //
+    fun setToolbarTitle(updateWithWarnings: Boolean = false) {
+        activity.title = nexradState.setToolbarTitleMultipane(updateWithWarnings)
+    }
+
+    fun setTitleWithWarningCountsMultiPane() {
+        setToolbarTitle(RadarPreferences.warnings)
+    }
+    //
+    // multipane end
+    //
 
     // used by animation
     fun progressUpdate(vararg values: String) {

@@ -94,7 +94,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         // determine correct layout to use
         //
         heightDivider = setupLayout(savedInstanceState, nexradArguments.numberOfPanes, heightDivider)
-        var widthDivider = if (nexradArguments.numberOfPanes == 4) {
+        val widthDivider = if (nexradArguments.numberOfPanes == 4) {
             2
         } else if (nexradArguments.numberOfPanes == 2 && landScape) {
             2
@@ -237,13 +237,14 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 nexradState.wxglRenders[z],
                 nexradState.wxglSurfaceViews[z],
                 nexradState.wxglTextObjects,
-                ::setTitleWithWarningCounts)
+                nexradUI::setTitleWithWarningCountsMultiPane)
     }
 
+    // TODO FIXME move to NexradUI
     private fun getContentPrep(z: Int) {
         nexradState.adjustForTdwrMultiPane(z)
         toolbar.subtitle = ""
-        setToolbarTitle()
+        nexradUI.setToolbarTitle()
         nexradSubmenu.adjustTiltAndProductMenus()
         invalidateOptionsMenu()
     }
@@ -261,10 +262,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 settingsVisited
         )
         settingsVisited = false
-    }
-
-    private fun setTitleWithWarningCounts() {
-        setToolbarTitle(RadarPreferences.warnings)
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
@@ -477,7 +474,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun switchRadar(radarNumber: Int) {
         nexradState.curRadar = radarNumber
         nexradSubmenu.adjustTiltAndProductMenus()
-        setToolbarTitle()
+        nexradUI.setToolbarTitle()
     }
 
     private fun mapSwitch(newRadarSite: String) {
@@ -543,10 +540,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         checkForAutoRefresh()
         nexradState.onResume()
         super.onResume()
-    }
-
-    private fun setToolbarTitle(updateWithWarnings: Boolean = false) {
-        title = nexradState.setToolbarTitleMultipane(updateWithWarnings)
     }
 
     private val locationListener: LocationListener = object : LocationListener {
