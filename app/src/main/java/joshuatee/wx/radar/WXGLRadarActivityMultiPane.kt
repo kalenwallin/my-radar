@@ -217,7 +217,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         getContentPrep(z)
         initGeom(z)
         FutureVoid(this, {
-            NexradDraw.plotRadar(nexradState.wxglRenders[z], "", ::getGpsFromDouble, ::getLatLon, false)
+            NexradDraw.plotRadar(nexradState.wxglRenders[z], "", ::getGpsFromDouble, nexradState::getLatLon, false)
         }) {
             nexradState.showViews()
             nexradState.draw(z)
@@ -253,7 +253,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 objectImageMap,
                 nexradState.wxglSurfaceViews,
                 ::getGpsFromDouble,
-                ::getLatLon,
+                nexradState::getLatLon,
                 false,
                 settingsVisited
         )
@@ -504,7 +504,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private val locationListener: LocationListener = object : LocationListener {
-        override fun onLocationChanged(location: Location) { makeUseOfNewLocation(location) }
+        override fun onLocationChanged(location: Location) {
+            makeUseOfNewLocation(location)
+        }
 
         override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {}
 
@@ -524,8 +526,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradArguments.locXCurrent = nexradState.latD
         nexradArguments.locYCurrent = nexradState.lonD
     }
-
-    private fun getLatLon() = LatLon(nexradState.latD, nexradState.lonD)
 
     private fun longPressRadarSiteSwitch(s: String) {
         val newRadarSite = s.split(" ")[0]

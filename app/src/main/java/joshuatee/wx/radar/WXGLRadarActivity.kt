@@ -197,7 +197,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     nexradState.render,
                     nexradArguments.urlStr,
                     ::getGPSFromDouble,
-                    ::getLatLon,
+                    nexradState::getLatLon,
                     nexradArguments.archiveMode
             )
         }, {
@@ -240,7 +240,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 objectImageMap,
                 nexradState.wxglSurfaceViews,
                 ::getGPSFromDouble,
-                ::getLatLon,
+                nexradState::getLatLon,
                 nexradArguments.archiveMode,
                 settingsVisited
         )
@@ -491,8 +491,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             nexradArguments.locYCurrent = nexradState.lonD
         }
     }
-
-    private fun getLatLon() = LatLon(nexradState.latD, nexradState.lonD)
 
     private fun longPressRadarSiteSwitch(s: String) {
         nexradState.radarSite = s.split(" ")[0]
