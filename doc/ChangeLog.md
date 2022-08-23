@@ -27,10 +27,13 @@
 ```
 [[_TOC_]]
 
-## 55678 2022_08_22
+## 55679 2022_08_23
+
+## 55678 2022_08_23
 * [FIX] nexrad autorefresh fix related to onresume/pause or restart (use onresume and not both)
 * [ADD] nexrad multipane "ctrl-a" will now toggle an animation on/off (similar to how single pane has been)
 * [ADD] nexrad multipane "ctrl-r" (ref) and "ctrl-v" (vel) added (similar to how single pane has been) (use alt-? on main screen and nexrad to show shortcuts)
+* [ADD] additional helper Nexrad* classes
 
 ## 55677 2022_08_22
 * [REF] misc refactor
