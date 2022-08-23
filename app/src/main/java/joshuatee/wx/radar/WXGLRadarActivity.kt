@@ -31,7 +31,6 @@ import android.os.*
 import androidx.core.app.NavUtils
 import androidx.core.app.TaskStackBuilder
 import androidx.core.content.ContextCompat
-import android.widget.RelativeLayout
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.*
 import androidx.core.view.WindowCompat
