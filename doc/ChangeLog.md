@@ -27,6 +27,7 @@
 
 ## 55677 2022_08_22
 * [REF] misc refactor
+* [FIX] nexrad autorefresh fix related to onresume/pause or restart
 
 ## 55676 2022_08_22
 * [REF] misc refactor

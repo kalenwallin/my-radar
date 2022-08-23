@@ -72,7 +72,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-    private var mHandler: Handler? = null
+//    private var mHandler: Handler? = null
     private var mInterval = 180000 // 180 seconds by default
     private var loopCount = 0
     private var inOglAnim = false
@@ -183,7 +183,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            mHandler = Handler(Looper.getMainLooper())
+            //mHandler = Handler(Looper.getMainLooper())
             startRepeatingTask()
         }
     }
@@ -481,7 +481,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.writePreferences(this, nexradArguments)
         // otherwise cpu will spin with no fix but to kill app
         inOglAnim = false
-        mHandler?.let { stopRepeatingTask() }
+        stopRepeatingTask()
         locationManager?.let {
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
                     || ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -494,32 +494,32 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private val mStatusChecker: Runnable = object : Runnable {
         override fun run() {
-            if (mHandler != null) {
-                if (loopCount > 0) {
-                    if (inOglAnim) {
-                        animTriggerDownloads = true
-                    } else {
-                        getContent()
-                    }
+            if (loopCount > 0) {
+                if (inOglAnim) {
+                    animTriggerDownloads = true
+                } else {
+                    getContent()
+//                        val currentTime = ObjectDateTime.currentTimeMillis()
+//                        lastRefresh = currentTime / 1000
                 }
-                loopCount += 1
-                handler.postDelayed(this, mInterval.toLong())
             }
+            loopCount += 1
+            handler.postDelayed(this, mInterval.toLong())
         }
     }
 
     private fun startRepeatingTask() {
-        mHandler!!.removeCallbacks(mStatusChecker)
+        loopCount = 0
+        handler.removeCallbacks(mStatusChecker)
         mStatusChecker.run()
     }
 
     private fun stopRepeatingTask() {
-        mHandler!!.removeCallbacks(mStatusChecker)
-        mHandler = null
+        handler.removeCallbacks(mStatusChecker)
     }
 
     override fun onPause() {
-        mHandler?.let { stopRepeatingTask() }
+        stopRepeatingTask()
         nexradState.onPause()
         super.onPause()
     }
