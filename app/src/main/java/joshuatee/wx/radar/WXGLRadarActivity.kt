@@ -496,6 +496,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         mapSwitch(nexradState.radarSite)
     }
 
+    // FIXME TODO move to NexradColorMapLegend
     private fun showLegend() {
         if (!legendShown) {
             if (nexradState.product == "DSA" || nexradState.product == "DAA") {
