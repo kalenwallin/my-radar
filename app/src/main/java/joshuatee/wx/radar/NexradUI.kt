@@ -90,4 +90,25 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         }
         return animArray
     }
+
+    //
+    // multipane
+    //
+    fun animateDownloadFilesMultiPane(frameCount: Int): Array<Array<String>> {
+        val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
+        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+            animArray[z] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
+            try {
+                animArray[z].indices.forEach { r ->
+                    val file = File(activity.filesDir, animArray[z][r])
+                    activity.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                    if (!file.renameTo(File(activity.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
+                        UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                }
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+            }
+        }
+        return animArray
+    }
 }
