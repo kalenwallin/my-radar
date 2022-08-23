@@ -39,7 +39,6 @@ import joshuatee.wx.R
 import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
