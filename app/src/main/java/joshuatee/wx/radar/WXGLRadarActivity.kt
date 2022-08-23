@@ -341,7 +341,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_N0K -> changeProduct("N" + nexradState.tilt + "K")
             R.id.action_H0C -> changeProduct("H" + nexradState.tilt + "C")
             R.id.action_legend -> showLegend()
-            R.id.action_about -> showRadarScanInfo()
+            R.id.action_about -> nexradUI.showRadarScanInfo()
             R.id.action_dvl -> changeProduct("DVL")
             R.id.action_dsp -> changeProduct("DSA")
             R.id.action_daa -> changeProduct("DAA")
@@ -404,10 +404,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun toggleFavorite() {
         UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, prefToken)
-    }
-
-    private fun showRadarScanInfo() {
-        ObjectDialogue(this, WXGLNexrad.getRadarInfo(this,""))
     }
 
     override fun onStop() {

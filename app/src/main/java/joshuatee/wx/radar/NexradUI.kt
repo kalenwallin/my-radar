@@ -23,6 +23,7 @@ package joshuatee.wx.radar
 
 import android.graphics.Color
 import joshuatee.wx.common.GlobalArrays
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.ObjectDialogue
@@ -46,6 +47,15 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
             dialog.dismiss()
         }
         objectDialogue.show()
+    }
+
+    fun showRadarScanInfo() {
+        ObjectDialogue(activity, WXGLNexrad.getRadarInfo(activity,""))
+    }
+
+    fun showRadarScanInfoMultiPane() {
+        val scanInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(activity, (it + 1).toString()) }
+        ObjectDialogue(activity, scanInfoList.joinToString(GlobalVariables.newline + GlobalVariables.newline))
     }
 
     fun setTitleWithWarningCounts() {
