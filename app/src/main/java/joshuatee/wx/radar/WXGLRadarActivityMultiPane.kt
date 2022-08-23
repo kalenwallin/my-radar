@@ -49,7 +49,6 @@ import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
-import java.io.File
 
 class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListener {
 
@@ -225,7 +224,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }) {
             nexradState.showViews()
             nexradState.draw(z)
-            setSubTitle()
+            nexradUI.setSubTitleMultiPane()
             UtilityRadarUI.updateLastRadarTime(this)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 nexradState.wxglSurfaceViews[z].resetView()
@@ -297,7 +296,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                             wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", true)
                         }
                     }
-                    launch(uiDispatcher) { progressUpdate((r + 1).toString(), (animArray[0].size).toString()) }
+                    launch(uiDispatcher) { nexradUI.progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString()) }
                     nexradState.drawAll()
                     timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
@@ -314,16 +313,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
         UtilityFileManagement.deleteCacheFiles(this@WXGLRadarActivityMultiPane)
-    }
-
-
-
-    private fun progressUpdate(vararg values: String) {
-        if ((values[1].toIntOrNull() ?: 0) > 1) {
-            setSubTitle(values[0], values[1])
-        } else {
-            toolbar.subtitle = "Problem downloading"
-        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -595,41 +584,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             getContent(nexradState.curRadar)
         }
     }
-
-    private fun setSubTitle(a: String = "", b: String = "") {
-        // take each radar timestamp and split into a list
-        // make sure the list is the correct size (more then 3 elements)
-        // create another list consisting of the 4th item of each list (the HH:MM:SS)
-        // set the subtitle to a string which is the new list joined by "/"
-        val radarInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(this,(it + 1).toString()) }
-        val tmpArray = radarInfoList.map { it.split(" ") }
-        if (tmpArray.all { it.size > 3}) {
-            val tmpArray2 = tmpArray.map { it[3] }
-            var s = tmpArray2.joinToString("/")
-            if (a != "" && b != "") {
-                s += "($a/$b)"
-            }
-            toolbar.subtitle = s
-        } else {
-            toolbar.subtitle = ""
-        }
-    }
-    // infoArr will look like the following for 2 panes
-    /*
-    [Fri Aug 19 07:22:51 EDT 2022
-    Radar Mode: 2
-    VCP: 12
-    Product Code: 94
-    Radar height: 776
-    Radar Lat: 32.573
-    Radar Lon: -97.303, Fri Aug 19 07:22:51 EDT 2022
-    Radar Mode: 2
-    VCP: 12
-    Product Code: 99
-    Radar height: 776
-    Radar Lat: 32.573
-    Radar Lon: -97.303]
-     */
 
     private fun toggleAnimate() {
         if (inOglAnim) {

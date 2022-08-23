@@ -111,4 +111,47 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         }
         return animArray
     }
+
+    fun progressUpdateMultiPane(vararg values: String) {
+        if ((values[1].toIntOrNull() ?: 0) > 1) {
+            setSubTitleMultiPane(values[0], values[1])
+        } else {
+            activity.toolbar.subtitle = "Problem downloading"
+        }
+    }
+
+    fun setSubTitleMultiPane(a: String = "", b: String = "") {
+        // take each radar timestamp and split into a list
+        // make sure the list is the correct size (more then 3 elements)
+        // create another list consisting of the 4th item of each list (the HH:MM:SS)
+        // set the subtitle to a string which is the new list joined by "/"
+        val radarInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(activity, (it + 1).toString()) }
+        val tmpArray = radarInfoList.map { it.split(" ") }
+        if (tmpArray.all { it.size > 3}) {
+            val tmpArray2 = tmpArray.map { it[3] }
+            var s = tmpArray2.joinToString("/")
+            if (a != "" && b != "") {
+                s += "($a/$b)"
+            }
+            activity.toolbar.subtitle = s
+        } else {
+            activity.toolbar.subtitle = ""
+        }
+    }
+    // infoArr will look like the following for 2 panes
+    /*
+    [Fri Aug 19 07:22:51 EDT 2022
+    Radar Mode: 2
+    VCP: 12
+    Product Code: 94
+    Radar height: 776
+    Radar Lat: 32.573
+    Radar Lon: -97.303, Fri Aug 19 07:22:51 EDT 2022
+    Radar Mode: 2
+    VCP: 12
+    Product Code: 99
+    Radar height: 776
+    Radar Lat: 32.573
+    Radar Lon: -97.303]
+     */
 }
