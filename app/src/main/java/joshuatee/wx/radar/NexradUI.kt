@@ -23,10 +23,17 @@ package joshuatee.wx.radar
 
 import android.graphics.Color
 import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityLog
 import java.io.File
 
 class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradState) {
+
+    fun setTitleWithWarningCounts() {
+        if (RadarPreferences.warnings) {
+            activity.title = nexradState.product + " " + WXGLPolygonWarnings.getCountString()
+        }
+    }
 
     fun setSubTitle() {
         val items = WXGLNexrad.getRadarInfo(activity,"").split(" ")

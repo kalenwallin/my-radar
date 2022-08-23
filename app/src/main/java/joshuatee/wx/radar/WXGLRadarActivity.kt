@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import java.io.File
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -218,9 +217,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradState.render,
                 nexradState.surface,
                 nexradState.wxglTextObjects,
-                ::setTitleWithWarningCounts)
+                nexradUI::setTitleWithWarningCounts)
     }
 
+    // TODO FIXME NexradUI
     private fun getContentPrep() {
         nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, prefToken)
         invalidateOptionsMenu()
@@ -256,12 +256,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             velMax = nexradState.render.wxglNexradLevel3.halfword48
             velMin = nexradState.render.wxglNexradLevel3.halfword47
             updateLegend()
-        }
-    }
-
-    private fun setTitleWithWarningCounts() {
-        if (RadarPreferences.warnings) {
-            title = nexradState.product + " " + WXGLPolygonWarnings.getCountString()
         }
     }
 
