@@ -160,7 +160,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         getContent()
-//        checkForAutoRefresh()
         super.onRestart()
     }
 
