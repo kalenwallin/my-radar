@@ -327,11 +327,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         return animArray
     }
 
-
-
-    // TODO FIXME move out
-
-
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         UtilityUI.immersiveMode(this)
