@@ -538,6 +538,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
+    // TODO FIXME move to NexradUI
     private fun showTdwrDialog() {
         val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
         objectDialogue.connectCancel { dialog, _ ->
@@ -548,11 +549,11 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             val s = GlobalArrays.tdwrRadars[itemIndex]
             nexradState.radarSite = s.split(" ")[0]
             // TODO FIXME single pane does not have this
-            if (nexradState.product.matches(Regex("N[0-3]Q"))) {
-                nexradState.product = "TZL"
-            } else {
-                nexradState.product = "TV0"
-            }
+//            if (nexradState.product.matches(Regex("N[0-3]Q"))) {
+//                nexradState.product = "TZL"
+//            } else {
+//                nexradState.product = "TV0"
+//            }
             mapSwitch(nexradState.radarSite)
             dialog.dismiss()
         }
