@@ -27,7 +27,7 @@
 [[_TOC_]]
 
 ## 55678 2022_08_22
-
+* [FIX] nexrad autorefresh fix related to onresume/pause or restart (use onresume and not both)
 
 ## 55677 2022_08_22
 * [REF] misc refactor
