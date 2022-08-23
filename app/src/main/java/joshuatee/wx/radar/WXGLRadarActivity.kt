@@ -355,19 +355,19 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
-        // This code is mostly duplicated below in the keyboard shortcut area
         if (inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
-            inOglAnim = false
-            inOglAnimPaused = false
-            // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
-            // otherwise the new selection might overwrite in the OGLR object - hack
-            // (revert) 2016_08 have this apply to Level 3 in addition to Level 2
-            if (nexradState.product.contains("L2")) {
-                SystemClock.sleep(2000)
-            }
-            nexradSubmenu.setStarButton()
-            nexradSubmenu.setAnimateToPlay()
-            getContent()
+//            inOglAnim = false
+//            inOglAnimPaused = false
+//            // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
+//            // otherwise the new selection might overwrite in the OGLR object - hack
+//            if (nexradState.product.contains("L2")) {
+//                SystemClock.sleep(2000)
+//            }
+//            nexradSubmenu.setStarButton()
+//            nexradSubmenu.setAnimateToPlay()
+//            getContent()
+
+            stopAnimationAndGetContent()
             if (item.itemId == R.id.action_a) {
                 return true
             }
@@ -377,8 +377,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_share -> startScreenRecord()
             R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers"))
-            R.id.action_radar_2 -> showMultipaneRadar("2")
-            R.id.action_radar_4 -> showMultipaneRadar("4")
+            R.id.action_radar_2 -> showMultipaneRadar(2)
+            R.id.action_radar_4 -> showMultipaneRadar(4)
             R.id.action_radar_site_status_l3 -> Route.webView(this, arrayOf("http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended"))
             R.id.action_radar_site_status_l2 -> Route.webView(this, arrayOf("http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended"))
             R.id.action_n0q, R.id.action_n0q_menu  -> nexradState.getReflectivity(::getContent)
@@ -676,37 +676,51 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun showMultipaneRadar(numberOfPanes: String) {
+    private fun showMultipaneRadar(numberOfPanes: Int) {
         if (!nexradArguments.fixedSite) {
             nexradState.writePreferences(this, nexradArguments)
-            Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes, "true"))
+            Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes.toString(), "true"))
         } else {
             // FIXME TODO this is not yet working
-            Route.radarMultiPane(this, arrayOf(nexradArguments.originalRadarSite, "", numberOfPanes, "true"))
+            Route.radarMultiPane(this, arrayOf(nexradArguments.originalRadarSite, "", numberOfPanes.toString(), "true"))
         }
     }
 
-    fun toggleAnimate() {
+    private fun toggleAnimate() {
         if (inOglAnim) {
-            inOglAnim = false
-            inOglAnimPaused = false
-            // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
-            // otherwise the new selection might overwrite in the OGLR object - hack
-            if (nexradState.product.contains("L2")) {
-                SystemClock.sleep(2000)
-            }
-            nexradSubmenu.setStarButton()
-            nexradSubmenu.setAnimateToPlay()
-            getContent()
+//            inOglAnim = false
+//            inOglAnimPaused = false
+//            // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
+//            // otherwise the new selection might overwrite in the OGLR object - hack
+//            if (nexradState.product.contains("L2")) {
+//                SystemClock.sleep(2000)
+//            }
+//            nexradSubmenu.setStarButton()
+//            nexradSubmenu.setAnimateToPlay()
+//            getContent()
+            stopAnimationAndGetContent()
         } else {
             animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
         }
     }
 
+    private fun stopAnimationAndGetContent() {
+        inOglAnim = false
+        inOglAnimPaused = false
+        // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
+        // otherwise the new selection might overwrite in the OGLR object - hack
+        if (nexradState.product.contains("L2")) {
+            SystemClock.sleep(2000)
+        }
+        nexradSubmenu.setStarButton()
+        nexradSubmenu.setAnimateToPlay()
+        getContent()
+    }
+
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
-            KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar("2")
-            KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) showMultipaneRadar("4")
+            KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar(2)
+            KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) showMultipaneRadar(4)
             KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) toggleAnimate()
