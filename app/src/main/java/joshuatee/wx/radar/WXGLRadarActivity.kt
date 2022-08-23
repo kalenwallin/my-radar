@@ -82,6 +82,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var locationManager: LocationManager? = null
     private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
+    // FIXME TODO move next 2 to NexradColorLegend
     private var legendShown = false
     private var legend: ViewColorLegend? = null
     private var nexradArguments = NexradArgumentsSinglePane()
@@ -89,6 +90,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var nexradSubmenu: NexradSubmenu
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
     private lateinit var nexradUI: NexradUI
+    private lateinit var nexradColorLegend: NexradColorLegend
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswxoglradar_top, menu)
@@ -107,6 +109,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
         nexradUI = NexradUI(this, nexradState)
+        nexradColorLegend = NexradColorLegend(this, nexradState)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
@@ -496,7 +499,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         mapSwitch(nexradState.radarSite)
     }
 
-    // FIXME TODO move to NexradColorMapLegend
+    // FIXME TODO move to NexradColorLegend
     private fun showLegend() {
         if (!legendShown) {
             if (nexradState.product == "DSA" || nexradState.product == "DAA") {
@@ -519,6 +522,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
+    // FIXME TODO move to NexradColorLegend
     private fun updateLegend() {
         nexradState.relativeLayouts[0].removeView(legend)
         val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
