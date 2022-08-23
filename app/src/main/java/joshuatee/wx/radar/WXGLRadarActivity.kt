@@ -73,6 +73,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private var interval = 180000 // 180 seconds by default
+    private val handler = Handler(Looper.getMainLooper())
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
@@ -111,7 +112,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (RadarPreferences.showLegend) {
             showLegend()
         }
-        checkForAutoRefresh()
+//        checkForAutoRefresh()
         getContent()
     }
 
@@ -143,10 +144,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             toolbarBottom.visibility = View.GONE
         }
         delay = UtilityImg.animInterval(this)
-        // setupRadarLongPress()
     }
 
     override fun onRestart() {
+        UtilityLog.d("WXRADAR", "onRestart")
         delay = UtilityImg.animInterval(this)
         inOglAnim = false
         inOglAnimPaused = false
@@ -159,7 +160,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         getContent()
-        checkForAutoRefresh()
+//        checkForAutoRefresh()
         super.onRestart()
     }
 
@@ -273,17 +274,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             while (inOglAnim) {
                 if (animTriggerDownloads) {
                     animArray = animateDownloadFiles(frameCount)
-//                    animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, nexradState.radarSite, nexradState.product)
-//                    try {
-//                        animArray.indices.forEach {
-//                            val file = File(this@WXGLRadarActivity.filesDir, animArray[it])
-//                            this@WXGLRadarActivity.deleteFile("nexrad_anim$it")
-//                            if (!file.renameTo(File(this@WXGLRadarActivity.filesDir, "nexrad_anim$it")))
-//                                UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
-//                        }
-//                    } catch (e: Exception) {
-//                        UtilityLog.handleException(e)
-//                    }
                     animTriggerDownloads = false
                 }
                 for (r in animArray.indices) {
@@ -489,9 +479,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    private val handler = Handler(Looper.getMainLooper())
-
-    private val mStatusChecker: Runnable = object : Runnable {
+    private val runnable: Runnable = object : Runnable {
         override fun run() {
             if (loopCount > 0) {
                 if (inOglAnim) {
@@ -509,12 +497,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun startRepeatingTask() {
         loopCount = 0
-        handler.removeCallbacks(mStatusChecker)
-        mStatusChecker.run()
+        handler.removeCallbacks(runnable)
+        runnable.run()
     }
 
     private fun stopRepeatingTask() {
-        handler.removeCallbacks(mStatusChecker)
+        handler.removeCallbacks(runnable)
     }
 
     override fun onPause() {
@@ -523,7 +511,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         super.onPause()
     }
 
+    // https://developer.android.com/reference/android/app/Activity
     override fun onResume() {
+        UtilityLog.d("WXRADAR", "onResume")
         checkForAutoRefresh()
         nexradState.onResume()
         super.onResume()

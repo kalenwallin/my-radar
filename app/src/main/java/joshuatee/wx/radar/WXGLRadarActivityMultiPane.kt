@@ -70,6 +70,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private var interval = 180000
+    private val handler = Handler(Looper.getMainLooper())
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
@@ -112,7 +113,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         nexradState.readPreferencesMultipane(this, nexradArguments)
-        checkForAutoRefresh()
+//        checkForAutoRefresh()
         getContentParallel()
     }
 
@@ -211,7 +212,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
         getContentParallel()
-        checkForAutoRefresh()
+//        checkForAutoRefresh()
         super.onRestart()
     }
 
@@ -272,37 +273,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             var timeMilli: Long
             var priorTime: Long
             var animArray = animateDownloadFiles(frameCount)
-//            val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
-//            nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-//                animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
-//                try {
-//                    animArray[z].indices.forEach { r ->
-//                        val file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
-//                        this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-//                        if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
-//                            UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-//                    }
-//                } catch (e: Exception) {
-//                    UtilityLog.handleException(e)
-//                }
-//            }
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
                     animArray = animateDownloadFiles(frameCount)
-//                    nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-//                        animArray[z] = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivityMultiPane, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
-//                        try {
-//                            animArray[z].indices.forEach { r ->
-//                                val file = File(this@WXGLRadarActivityMultiPane.filesDir, animArray[z][r])
-//                                this@WXGLRadarActivityMultiPane.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-//                                if (!file.renameTo(File(this@WXGLRadarActivityMultiPane.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
-//                                    UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-//                            }
-//                        } catch (e: Exception) {
-//                            UtilityLog.handleException(e)
-//                        }
-//                    }
                     animTriggerDownloads = false
                 }
                 for (r in animArray[0].indices) {
@@ -539,9 +513,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    private val handler = Handler(Looper.getMainLooper())
-
-    private val mStatusChecker: Runnable = object : Runnable {
+    private val runnable: Runnable = object : Runnable {
         override fun run() {
             if (loopCount > 0) {
                 if (inOglAnim) {
@@ -557,12 +529,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun startRepeatingTask() {
         loopCount = 0
-        handler.removeCallbacks(mStatusChecker)
-        mStatusChecker.run()
+        handler.removeCallbacks(runnable)
+        runnable.run()
     }
 
     private fun stopRepeatingTask() {
-        handler.removeCallbacks(mStatusChecker)
+        handler.removeCallbacks(runnable)
     }
 
     override fun onPause() {
