@@ -375,8 +375,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_radar2 -> switchRadar(1)
             R.id.action_radar3 -> switchRadar(2)
             R.id.action_radar4 -> switchRadar(3)
-            R.id.action_n0q, R.id.action_n0q_menu -> getReflectivity()
-            R.id.action_n0u, R.id.action_n0u_menu -> getVelocity()
+            R.id.action_n0q, R.id.action_n0q_menu -> nexradState.getReflectivity(::getContentIntelligent)
+            R.id.action_n0u, R.id.action_n0u_menu -> nexradState.getVelocity(::getContentIntelligent)
             R.id.action_n0b -> changeProduct("N" + nexradState.tilt + "B")
             R.id.action_n0g -> changeProduct("N" + nexradState.tilt + "G")
             R.id.action_n0s -> changeProduct("N" + nexradState.tilt + "S")
@@ -430,23 +430,23 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    private fun getReflectivity() {
-        if (!nexradState.isTdwr) {
-            nexradState.product = "N" + nexradState.tilt + "Q"
-        } else {
-            nexradState.product = "TZL"
-        }
-        getContentIntelligent()
-    }
-
-    private fun getVelocity() {
-        if (!nexradState.isTdwr) {
-            nexradState.product = "N" + nexradState.tilt + "U"
-        } else {
-            nexradState.product = "TV${nexradState.tilt}"
-        }
-        getContentIntelligent()
-    }
+//    private fun getReflectivity() {
+//        if (!nexradState.isTdwr) {
+//            nexradState.product = "N" + nexradState.tilt + "Q"
+//        } else {
+//            nexradState.product = "TZL"
+//        }
+//        getContentIntelligent()
+//    }
+//
+//    private fun getVelocity() {
+//        if (!nexradState.isTdwr) {
+//            nexradState.product = "N" + nexradState.tilt + "U"
+//        } else {
+//            nexradState.product = "TV${nexradState.tilt}"
+//        }
+//        getContentIntelligent()
+//    }
 
     private fun pauseButtonTapped() {
         if (inOglAnim) {

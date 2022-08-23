@@ -662,32 +662,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 { data -> Route.text(this, arrayOf(data, nexradState.radarSite + " VAD Wind Profile")) }
     }
 
-//    private fun getReflectivity() {
-//        if (RadarPreferences.iconsLevel2 && nexradState.product.matches("N[0-3]Q".toRegex())) {
-//            nexradState.product = "L2REF"
-//        } else {
-//            if (!nexradState.isTdwr) {
-//                nexradState.product = "N" + nexradState.tilt + "Q"
-//            } else {
-//                nexradState.product = "TZL"
-//            }
-//        }
-//        getContent()
-//    }
-//
-//    private fun getVelocity() {
-//        if (RadarPreferences.iconsLevel2 && nexradState.product.matches("N[0-3]U".toRegex())) {
-//            nexradState.product = "L2VEL"
-//        } else {
-//            if (!nexradState.isTdwr) {
-//                nexradState.product = "N" + nexradState.tilt + "U"
-//            } else {
-//                nexradState.product = "TV${nexradState.tilt}"
-//            }
-//        }
-//        getContent()
-//    }
-
     private fun actionToggleFavorite() {
         if (inOglAnim) {
             inOglAnimPaused = if (!inOglAnimPaused) {
