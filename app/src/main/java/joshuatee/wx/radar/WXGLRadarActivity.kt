@@ -568,16 +568,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun toggleAnimate() {
         if (inOglAnim) {
-//            inOglAnim = false
-//            inOglAnimPaused = false
-//            // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
-//            // otherwise the new selection might overwrite in the OGLR object - hack
-//            if (nexradState.product.contains("L2")) {
-//                SystemClock.sleep(2000)
-//            }
-//            nexradSubmenu.setStarButton()
-//            nexradSubmenu.setAnimateToPlay()
-//            getContent()
             stopAnimationAndGetContent()
         } else {
             animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
