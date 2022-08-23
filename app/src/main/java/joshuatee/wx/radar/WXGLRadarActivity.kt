@@ -84,6 +84,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
     private var legendShown = false
+    private var legend: ViewColorLegend? = null
     private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradStatePane
     private lateinit var nexradSubmenu: NexradSubmenu
@@ -569,8 +570,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         objectDialogue.show()
     }
-
-    private var legend: ViewColorLegend? = null
 
     private fun showLegend() {
         if (!legendShown) {
