@@ -22,7 +22,7 @@
 // [FIX] nexrad single and multi use differents way to adjust menus for tilt and tdwr
 // [ADD] nexrad - show map, phone off, onrestart observations show with map still up
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
-
+// [ADD] debug option with circular log for downloads
 ```
 [[_TOC_]]
 
