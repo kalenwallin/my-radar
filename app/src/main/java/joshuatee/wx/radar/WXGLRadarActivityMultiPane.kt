@@ -69,7 +69,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     companion object { const val RID = "" }
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-//    private var mHandler: Handler? = null
     private var mInterval = 180000
     private var loopCount = 0
     private var inOglAnim = false
