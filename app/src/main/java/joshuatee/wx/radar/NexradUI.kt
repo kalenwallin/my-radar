@@ -50,12 +50,12 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
     }
 
     fun showRadarScanInfo() {
-        ObjectDialogue(activity, WXGLNexrad.getRadarInfo(activity,""))
-    }
-
-    fun showRadarScanInfoMultiPane() {
-        val scanInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(activity, (it + 1).toString()) }
-        ObjectDialogue(activity, scanInfoList.joinToString(GlobalVariables.newline + GlobalVariables.newline))
+        if (nexradState.numberOfPanes == 1) {
+            ObjectDialogue(activity, WXGLNexrad.getRadarInfo(activity, ""))
+        } else {
+            val scanInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(activity, (it + 1).toString()) }
+            ObjectDialogue(activity, scanInfoList.joinToString(GlobalVariables.newline + GlobalVariables.newline))
+        }
     }
 
     fun setTitleWithWarningCounts() {
