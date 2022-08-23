@@ -364,7 +364,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a3 -> animateRadar(3)
             R.id.action_NVW -> getContentVwp()
             R.id.action_fav -> actionToggleFavorite()
-            R.id.action_TDWR -> showTdwrDialog()
+            R.id.action_TDWR -> nexradUI.showTdwrDialog(::mapSwitch)
             R.id.action_ridmap -> objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -500,21 +500,21 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         mapSwitch(nexradState.radarSite)
     }
 
-    private fun showTdwrDialog() {
-        val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
-        objectDialogue.connectCancel { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.connect { dialog, itemIndex ->
-            val s = GlobalArrays.tdwrRadars[itemIndex]
-            nexradState.radarSite = s.split(" ")[0]
-            nexradState.product = "TZL"
-            mapSwitch(nexradState.radarSite)
-            dialog.dismiss()
-        }
-        objectDialogue.show()
-    }
+//    private fun showTdwrDialog() {
+//        val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
+//        objectDialogue.connectCancel { dialog, _ ->
+//            dialog.dismiss()
+//            UtilityUI.immersiveMode(this)
+//        }
+//        objectDialogue.connect { dialog, itemIndex ->
+//            val s = GlobalArrays.tdwrRadars[itemIndex]
+//            nexradState.radarSite = s.split(" ")[0]
+//            nexradState.product = "TZL"
+//            mapSwitch(nexradState.radarSite)
+//            dialog.dismiss()
+//        }
+//        objectDialogue.show()
+//    }
 
     private fun showLegend() {
         if (!legendShown) {

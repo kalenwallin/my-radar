@@ -22,12 +22,31 @@
 package joshuatee.wx.radar
 
 import android.graphics.Color
+import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.UtilityLog
 import java.io.File
 
 class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane) {
+
+    fun showTdwrDialog(mapSwitch: (String) -> Unit) {
+        val objectDialogue = ObjectDialogue(activity, GlobalArrays.tdwrRadars)
+        objectDialogue.connectCancel { dialog, _ ->
+            dialog.dismiss()
+            UtilityUI.immersiveMode(activity)
+        }
+        objectDialogue.connect { dialog, itemIndex ->
+            val s = GlobalArrays.tdwrRadars[itemIndex]
+            nexradState.radarSite = s.split(" ")[0]
+            nexradState.product = "TZL"
+            mapSwitch(nexradState.radarSite)
+            dialog.dismiss()
+        }
+        objectDialogue.show()
+    }
 
     fun setTitleWithWarningCounts() {
         if (RadarPreferences.warnings) {
