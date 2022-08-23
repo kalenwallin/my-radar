@@ -40,4 +40,17 @@ class NexradUI(val activity: VideoRecordActivity) {
             activity.toolbar.subtitle = ""
         }
     }
+
+    // used by animation
+    fun progressUpdate(vararg values: String) {
+        if ((values[1].toIntOrNull() ?: 0) > 1) {
+            val list = WXGLNexrad.getRadarInfo(activity, "").split(" ")
+            if (list.size > 3)
+                activity.toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
+            else
+                activity.toolbar.subtitle = ""
+        } else {
+            activity.toolbar.subtitle = "Problem downloading"
+        }
+    }
 }

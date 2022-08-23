@@ -293,7 +293,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         nexradState.render.constructPolygons("nexrad_anim$r", nexradArguments.urlStr, false)
                     else
                         nexradState.render.constructPolygons("nexrad_anim$r", nexradArguments.urlStr, true)
-                    launch(uiDispatcher) { progressUpdate((r + 1).toString(), animArray.size.toString()) }
+                    launch(uiDispatcher) { nexradUI.progressUpdate((r + 1).toString(), animArray.size.toString()) }
                     nexradState.draw()
                     timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
@@ -327,18 +327,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         return animArray
     }
 
-    // TODO FIXME move out
-    private fun progressUpdate(vararg values: String) {
-        if ((values[1].toIntOrNull() ?: 0) > 1) {
-            val list = WXGLNexrad.getRadarInfo(this, "").split(" ")
-            if (list.size > 3)
-                toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
-            else
-                toolbar.subtitle = ""
-        } else {
-            toolbar.subtitle = "Problem downloading"
-        }
-    }
+
 
     // TODO FIXME move out
 
