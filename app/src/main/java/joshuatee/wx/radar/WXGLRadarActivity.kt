@@ -309,6 +309,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
+    // TODO FIXME move out
     fun animateDownloadFiles(frameCount: Int): List<String> {
         val animArray = WXGLDownload.getRadarFilesForAnimation(this@WXGLRadarActivity, frameCount, nexradState.radarSite, nexradState.product)
         try {
@@ -324,6 +325,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         return animArray
     }
 
+    // TODO FIXME move out
     private fun progressUpdate(vararg values: String) {
         if ((values[1].toIntOrNull() ?: 0) > 1) {
             val list = WXGLNexrad.getRadarInfo(this, "").split(" ")
@@ -336,6 +338,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
+    // TODO FIXME move out
     private fun setSubTitle() {
         val items = WXGLNexrad.getRadarInfo(this,"").split(" ")
         if (items.size > 3) {
