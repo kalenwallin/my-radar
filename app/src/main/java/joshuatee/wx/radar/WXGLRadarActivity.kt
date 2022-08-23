@@ -305,8 +305,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-
-
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         UtilityUI.immersiveMode(this)
@@ -315,17 +313,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
         if (inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
-//            inOglAnim = false
-//            inOglAnimPaused = false
-//            // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
-//            // otherwise the new selection might overwrite in the OGLR object - hack
-//            if (nexradState.product.contains("L2")) {
-//                SystemClock.sleep(2000)
-//            }
-//            nexradSubmenu.setStarButton()
-//            nexradSubmenu.setAnimateToPlay()
-//            getContent()
-
             stopAnimationAndGetContent()
             if (item.itemId == R.id.action_a) {
                 return true
