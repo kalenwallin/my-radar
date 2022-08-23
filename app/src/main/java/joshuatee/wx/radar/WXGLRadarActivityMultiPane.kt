@@ -430,24 +430,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-//    private fun getReflectivity() {
-//        if (!nexradState.isTdwr) {
-//            nexradState.product = "N" + nexradState.tilt + "Q"
-//        } else {
-//            nexradState.product = "TZL"
-//        }
-//        getContentIntelligent()
-//    }
-//
-//    private fun getVelocity() {
-//        if (!nexradState.isTdwr) {
-//            nexradState.product = "N" + nexradState.tilt + "U"
-//        } else {
-//            nexradState.product = "TV${nexradState.tilt}"
-//        }
-//        getContentIntelligent()
-//    }
-
     private fun pauseButtonTapped() {
         if (inOglAnim) {
             inOglAnimPaused = if (!inOglAnimPaused) {
