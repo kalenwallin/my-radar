@@ -81,9 +81,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var locationManager: LocationManager? = null
     private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
-    // FIXME TODO move next 2 to NexradColorLegend
-    private var legendShown = false
-    private var legend: ViewColorLegend? = null
     private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradStatePane
     private lateinit var nexradSubmenu: NexradSubmenu
@@ -113,10 +110,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         nexradState.readPreferences(nexradArguments)
+        // TODO FIXME move to helper class
         if (RadarPreferences.showLegend) {
-            showLegend()
+            nexradColorLegend.showLegend()
         }
-//        checkForAutoRefresh()
         getContent()
     }
 
@@ -211,7 +208,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 //                nexradState.wxglSurfaceViews[z].resetView()
 //            }
         })
-        updateLegendAfterDownload()
+        nexradColorLegend.updateLegendAfterDownload()
         nexradState.oldProd = nexradState.product
         NexradLayerDownload.download(
                 this,
@@ -247,18 +244,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 settingsVisited
         )
         settingsVisited = false
-    }
-
-    private fun updateLegendAfterDownload() {
-        if (legendShown && nexradState.product != nexradState.oldProd && nexradState.product != "DSA" && nexradState.product != "DAA") {
-            updateLegend()
-        }
-        if (legendShown && (nexradState.product == "DSA" || nexradState.product == "DAA" || nexradState.product == "N0U")) {
-            dspLegendMax = (255.0f / nexradState.render.wxglNexradLevel3.halfword3132) * 0.01f
-            velMax = nexradState.render.wxglNexradLevel3.halfword48
-            velMin = nexradState.render.wxglNexradLevel3.halfword47
-            updateLegend()
-        }
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
@@ -342,7 +327,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_N0C -> changeProduct("N" + nexradState.tilt + "C")
             R.id.action_N0K -> changeProduct("N" + nexradState.tilt + "K")
             R.id.action_H0C -> changeProduct("H" + nexradState.tilt + "C")
-            R.id.action_legend -> showLegend()
+            R.id.action_legend -> nexradColorLegend.showLegend()
             R.id.action_about -> nexradUI.showRadarScanInfo()
             R.id.action_dvl -> changeProduct("DVL")
             R.id.action_dsp -> changeProduct("DSA")
@@ -496,38 +481,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.radarSite = s.split(" ")[0]
         stopAnimation()
         mapSwitch(nexradState.radarSite)
-    }
-
-    // FIXME TODO move to NexradColorLegend
-    private fun showLegend() {
-        if (!legendShown) {
-            if (nexradState.product == "DSA" || nexradState.product == "DAA") {
-                dspLegendMax = (255.0f / nexradState.render.wxglNexradLevel3.halfword3132) * 0.01f
-            }
-            velMax = nexradState.render.wxglNexradLevel3.halfword48
-            velMin = nexradState.render.wxglNexradLevel3.halfword47
-            legendShown = true
-            val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
-            layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
-            legend = ViewColorLegend(this, nexradState.product)
-            nexradState.relativeLayouts[0].addView(legend, layoutParams)
-            RadarPreferences.showLegend = true
-            Utility.writePref(this, "RADAR_SHOW_LEGEND", "true")
-        } else {
-            nexradState.relativeLayouts[0].removeView(legend)
-            legendShown = false
-            RadarPreferences.showLegend = false
-            Utility.writePref(this, "RADAR_SHOW_LEGEND", "false")
-        }
-    }
-
-    // FIXME TODO move to NexradColorLegend
-    private fun updateLegend() {
-        nexradState.relativeLayouts[0].removeView(legend)
-        val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
-        layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 1)
-        legend = ViewColorLegend(this, nexradState.product)
-        nexradState.relativeLayouts[0].addView(legend, layoutParams)
     }
 
     private fun stopAnimation() {
