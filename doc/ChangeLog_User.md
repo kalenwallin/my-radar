@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55XXX 2022_0X_XX (BETA)
+## 556XX 2022_08_24 (BETA)
 This beta is the 2nd beta release that has been impacted by a significant re-write (ie refactor) of many parts of the program.
 This was necessary to make the code base easier to understand/maintain and be more consistent with newer versions such as the
 desktop versions. As a result, in some areas the program should appear faster and be efficient with respect data data download.
