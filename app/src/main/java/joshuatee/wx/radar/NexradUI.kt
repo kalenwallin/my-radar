@@ -33,7 +33,7 @@ import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.UtilityLog
 import java.io.File
 
-class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, val nexradSubmenu: NexradSubmenu) {
+class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, private val nexradSubmenu: NexradSubmenu) {
 
     val prefToken = "RID_FAV"
 
@@ -126,7 +126,6 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         }
     }
 
-    // TODO FIXME move out
     fun animateDownloadFiles(frameCount: Int): List<String> {
         val animArray = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, nexradState.radarSite, nexradState.product)
         try {
