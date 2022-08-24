@@ -292,7 +292,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     if (!inOglAnim) {
                         break
                     }
-                    if (r == (animArray[0].lastIndex)) {
+                    if (r == animArray[0].lastIndex) {
                         SystemClock.sleep(delay.toLong() * 2)
                     }
                 }
