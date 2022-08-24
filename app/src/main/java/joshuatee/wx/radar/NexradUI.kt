@@ -47,6 +47,14 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         activity.toolbar.subtitle = ""
     }
 
+    fun getContentPrepMultiPane(z: Int) {
+        nexradState.adjustForTdwrMultiPane(z)
+        activity.toolbar.subtitle = ""
+        setToolbarTitle()
+        nexradSubmenu.adjustTiltAndProductMenus()
+        activity.invalidateOptionsMenu()
+    }
+
     fun showTdwrDialog(mapSwitch: (String) -> Unit) {
         val objectDialogue = ObjectDialogue(activity, GlobalArrays.tdwrRadars)
         objectDialogue.connectCancel { dialog, _ ->

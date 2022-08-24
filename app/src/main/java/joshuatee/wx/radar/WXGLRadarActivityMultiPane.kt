@@ -214,7 +214,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun getContent(z: Int) {
-        getContentPrep(z)
+        nexradUI.getContentPrepMultiPane(z)
         initGeom(z)
         FutureVoid(this, {
             NexradDraw.plotRadar(nexradState.wxglRenders[z], "", ::getGpsFromDouble, nexradState::getLatLon, false)
@@ -234,15 +234,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 nexradState.wxglSurfaceViews[z],
                 nexradState.wxglTextObjects,
                 nexradUI::setTitleWithWarningCountsMultiPane)
-    }
-
-    // TODO FIXME move to NexradUI
-    private fun getContentPrep(z: Int) {
-        nexradState.adjustForTdwrMultiPane(z)
-        toolbar.subtitle = ""
-        nexradUI.setToolbarTitle()
-        nexradSubmenu.adjustTiltAndProductMenus()
-        invalidateOptionsMenu()
     }
 
     private fun initGeom(z: Int) {
