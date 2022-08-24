@@ -256,11 +256,14 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         break
                     }
                     // if the first pass has completed, for L2 no longer uncompress, use the existing decomp files
-                    if (loopCnt > 0)
+                    if (loopCnt > 0) {
                         nexradState.render.constructPolygons("nexrad_anim$r", nexradArguments.urlStr, false)
-                    else
+                    } else {
                         nexradState.render.constructPolygons("nexrad_anim$r", nexradArguments.urlStr, true)
-                    launch(uiDispatcher) { nexradUI.progressUpdate((r + 1).toString(), animArray.size.toString()) }
+                    }
+                    launch(uiDispatcher) {
+                        nexradUI.progressUpdate((r + 1).toString(), animArray.size.toString())
+                    }
                     nexradState.draw()
                     timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {

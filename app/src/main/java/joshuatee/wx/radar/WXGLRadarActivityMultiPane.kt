@@ -283,7 +283,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                             wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", true)
                         }
                     }
-                    launch(uiDispatcher) { nexradUI.progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString()) }
+                    launch(uiDispatcher) {
+                        nexradUI.progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
+                    }
                     nexradState.drawAll()
                     timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
