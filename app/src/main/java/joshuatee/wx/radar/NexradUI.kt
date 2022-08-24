@@ -33,6 +33,8 @@ import java.io.File
 
 class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane) {
 
+    val prefToken = "RID_FAV"
+
     fun showTdwrDialog(mapSwitch: (String) -> Unit) {
         val objectDialogue = ObjectDialogue(activity, GlobalArrays.tdwrRadars)
         objectDialogue.connectCancel { dialog, _ ->

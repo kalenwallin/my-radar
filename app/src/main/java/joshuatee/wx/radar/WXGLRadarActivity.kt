@@ -76,7 +76,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var inOglAnimPaused = false
     private var animTriggerDownloads = false
     private var delay = 0
-    private val prefToken = "RID_FAV"
     private var locationManager: LocationManager? = null
     private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
@@ -219,7 +218,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     // TODO FIXME NexradUI
     private fun getContentPrep() {
-        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, prefToken)
+        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, nexradUI.prefToken)
         invalidateOptionsMenu()
         nexradState.adjustForTdwrSinglePane()
         title = nexradState.product
@@ -388,7 +387,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, prefToken)
+        UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, nexradUI.prefToken)
     }
 
     override fun onStop() {
@@ -488,7 +487,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, prefToken)
+        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, nexradUI.prefToken)
         when (item.itemId) {
             R.id.action_sector -> {
                 ObjectDialogue.generic(this, nexradState.radarSitesForFavorites, ::getContent) {
