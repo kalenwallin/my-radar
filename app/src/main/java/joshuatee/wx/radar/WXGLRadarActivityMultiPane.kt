@@ -287,7 +287,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     nexradState.drawAll()
                     timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
-                        SystemClock.sleep(delay - ((timeMilli - priorTime)))
+                        SystemClock.sleep(delay - (timeMilli - priorTime))
                     }
                     if (!inOglAnim) {
                         break
