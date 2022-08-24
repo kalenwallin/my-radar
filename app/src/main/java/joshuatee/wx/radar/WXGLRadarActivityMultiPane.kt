@@ -72,12 +72,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
+    private var animTriggerDownloads = false
     private var delay = 0
     private var locationManager: LocationManager? = null
-    private var animTriggerDownloads = false
     private lateinit var objectImageMap: ObjectImageMap
-    private var landScape = false
     private var settingsVisited = false
+    private var landScape = false
     private var nexradArguments = NexradArgumentsMultipane()
     private lateinit var nexradState: NexradStatePane
     private lateinit var nexradSubmenu: NexradSubmenu
