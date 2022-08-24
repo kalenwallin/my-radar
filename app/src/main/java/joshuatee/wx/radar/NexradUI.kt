@@ -26,14 +26,26 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.UtilityLog
 import java.io.File
 
-class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane) {
+class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, val nexradSubmenu: NexradSubmenu) {
 
     val prefToken = "RID_FAV"
+
+    fun getContentPrep() {
+        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(activity, UIPreferences.ridFav, nexradState.radarSite, prefToken)
+        activity.invalidateOptionsMenu()
+        nexradState.adjustForTdwrSinglePane()
+        activity.title = nexradState.product
+        nexradSubmenu.adjustTiltAndProductMenus()
+        nexradSubmenu.setStarButton()
+        activity.toolbar.subtitle = ""
+    }
 
     fun showTdwrDialog(mapSwitch: (String) -> Unit) {
         val objectDialogue = ObjectDialogue(activity, GlobalArrays.tdwrRadars)

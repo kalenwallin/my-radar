@@ -102,7 +102,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this, nexradState)
+        nexradUI = NexradUI(this, nexradState, nexradSubmenu)
         nexradColorLegend = NexradColorLegend(this, nexradState)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
@@ -186,7 +186,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     @Synchronized private fun getContent() {
-        getContentPrep()
+        nexradUI.getContentPrep()
         initGeom()
         FutureVoid(this, {
             NexradDraw.plotRadar(
@@ -214,17 +214,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradState.surface,
                 nexradState.wxglTextObjects,
                 nexradUI::setTitleWithWarningCounts)
-    }
-
-    // TODO FIXME NexradUI
-    private fun getContentPrep() {
-        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, nexradUI.prefToken)
-        invalidateOptionsMenu()
-        nexradState.adjustForTdwrSinglePane()
-        title = nexradState.product
-        nexradSubmenu.adjustTiltAndProductMenus()
-        nexradSubmenu.setStarButton()
-        toolbar.subtitle = ""
     }
 
     private fun initGeom() {
