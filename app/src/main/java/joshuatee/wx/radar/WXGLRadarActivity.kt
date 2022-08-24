@@ -269,7 +269,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     if (!inOglAnim) {
                         break
                     }
-                    if (r == (animArray.lastIndex)) {
+                    if (r == animArray.lastIndex) {
                         SystemClock.sleep(delay.toLong() * 2)
                     }
                 }
