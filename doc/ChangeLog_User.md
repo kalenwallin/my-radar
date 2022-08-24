@@ -13,11 +13,20 @@ desktop versions. As a result, in some areas the program should appear faster an
 This especially holds true with Nexrad radar and the "Severe Dashboard". In addition, limitations present for many years have been
 fixed. As with any major work, new bugs might have been introduced.
 Please email me if something seems not right.
--- updates through 55674:
+-- updates through 55678:
 * [ADD] Nexrad multipane, if you tap on the text in the upper left that lists radar site/product it will take you to severe dashboard (similar to single pane)
 * [ADD] Nexrad multipane, if warnings(tor/ffw/tst) enabled, show in top toolbar similar to single pane
 * [FIX] tap on any NHC notification would cause a crash (user reported)
 * [FIX] NHC graphics for ATL storms were not working
+* [ADD] Nexrad long press - shorten (since large text goes off screen) and make verbiage consistent with iOS port wXL23
+* [FIX] adhoc location forecast activity (via nexrad long-press) had to many digits for lat/lon
+* [FIX] In single pane nexrad, if animating, switching radars via the map was not working
+* [FIX] nexrad help in submenu needed to be freshened up a bit
+* [FIX] nexrad autorefresh fix related to onresume/pause or restart
+* [ADD] nexrad multipane "ctrl-a" will now toggle an animation on/off (similar to how single pane has been)
+* [ADD] nexrad multipane "ctrl-r" (ref) and "ctrl-v" (vel) added (similar to how single pane has been) (use alt-? on main screen and nexrad to show shortcuts)
+* [FIX] The main screen will no longer show the primary "location dot" surrounded by a circle as this shape is reserved from the dedicated
+    nexrad viewer which if configured does use active GPS location
 * [ADD] severe dashboard - warnings/watch/mcd/mpd are downloaded in parallel
 * [ADD] to meet the Oct 2022 announcement - raise minSDK to Android 6 API 23 from API 21
 * [FIX] Day 8-14 Hazard Outlook is to large to display via default options
