@@ -141,9 +141,9 @@ class LocationFragment : Fragment() {
                 setImageOnClick()
             } else if (token.contains("WEB-")) {
                 if (token == "WEB-7DAY") {
-                    val wv = WebView(activityReference)
+                    val webView = WebView(activityReference)
                     homeScreenWebCards.add(Card(activityReference))
-                    homeScreenWebViews.add(wv)
+                    homeScreenWebViews.add(webView)
                     homeScreenWebCards.last().addWidget(homeScreenWebViews.last())
                     box.addWidget(homeScreenWebCards.last().get())
                 }
