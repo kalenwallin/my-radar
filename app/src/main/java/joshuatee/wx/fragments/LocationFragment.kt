@@ -77,7 +77,7 @@ class LocationFragment : Fragment() {
     private var boxForecast: VBox? = null
     private var boxHazards: VBox? = null
     private val hazardsCards = mutableListOf<CardText>()
-    private val hazardsExpandedAl = mutableListOf<Boolean>()
+    private val hazardsExpandedList = mutableListOf<Boolean>()
     private var dataNotInitialized = true
     private var alertDialogStatus: ObjectDialogue? = null
     private val alertDialogStatusList = mutableListOf<String>()
@@ -426,9 +426,9 @@ class LocationFragment : Fragment() {
 
     private fun setupHazardCardsCA(hazUrl: String) {
         boxHazards?.removeChildrenAndLayout()
-        hazardsExpandedAl.clear()
+        hazardsExpandedList.clear()
         hazardsCards.clear()
-        hazardsExpandedAl.add(false)
+        hazardsExpandedList.add(false)
         hazardsCards.add(CardText(activityReference))
         hazardsCards[0].setupHazard()
         hazardsCards[0].text = hazUrl
@@ -473,7 +473,7 @@ class LocationFragment : Fragment() {
 
     private var mActivity: FragmentActivity? = null
 
-    override fun onAttach(context: Context) { // was Context? before 'androidx.preference:preference:1.1.0' // was 1.0.0
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         if (context is FragmentActivity) {
             mActivity = context
@@ -487,18 +487,18 @@ class LocationFragment : Fragment() {
 
     private fun setupHazardCards() {
         boxHazards?.removeChildrenAndLayout()
-        hazardsExpandedAl.clear()
+        hazardsExpandedList.clear()
         hazardsCards.clear()
         objectHazards.titles.indices.forEach { z ->
             if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, objectHazards.titles[z])) {
-                hazardsExpandedAl.add(false)
+                hazardsExpandedList.add(false)
                 hazardsCards.add(CardText(activityReference))
                 hazardsCards[z].setupHazard()
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
                 hazardsCards[z].connect { Route.hazard(activityReference, arrayOf(objectHazards.urls[z])) }
                 boxHazards?.addWidget(hazardsCards[z].get())
             } else {
-                hazardsExpandedAl.add(false)
+                hazardsExpandedList.add(false)
                 hazardsCards.add(CardText(activityReference))
             }
         }
