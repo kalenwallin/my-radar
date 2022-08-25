@@ -103,15 +103,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
         nexradUI = NexradUI(this, nexradState, nexradSubmenu)
-        nexradColorLegend = NexradColorLegend(this, nexradState)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         objectImageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, nexradState.wxglSurfaceViews)
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         nexradState.readPreferences(nexradArguments)
-        // TODO FIXME move to helper class
-        if (RadarPreferences.showLegend) {
-            nexradColorLegend.showLegend()
-        }
+        nexradColorLegend = NexradColorLegend(this, nexradState)
         getContent()
     }
 
