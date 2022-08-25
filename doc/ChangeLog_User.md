@@ -13,7 +13,6 @@ desktop versions. As a result, in some areas the program should appear faster an
 This especially holds true with Nexrad radar and the "Severe Dashboard". In addition, limitations present for many years have been
 fixed. As with any major work, new bugs might have been introduced.
 Please email me if something seems not right.
--- updates through 55678:
 * [ADD] Nexrad multipane, if you tap on the text in the upper left that lists radar site/product it will take you to severe dashboard (similar to single pane)
 * [ADD] Nexrad multipane, if warnings(tor/ffw/tst) enabled, show in top toolbar similar to single pane
 * [FIX] tap on any NHC notification would cause a crash (user reported)
