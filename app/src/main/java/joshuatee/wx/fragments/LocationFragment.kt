@@ -153,7 +153,6 @@ class LocationFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         setupAlertDialogStatus()
-        //setupRadarLongPress()
         val view = inflater.inflate(R.layout.fragment_location, container, false)
         homescreenFavLocal = UIPreferences.homescreenFav
         if (homescreenFavLocal.contains("TXT-CC") || homescreenFavLocal.contains("TXT-HAZ") || homescreenFavLocal.contains("TXT-7DAY")) {
@@ -166,7 +165,7 @@ class LocationFragment : Fragment() {
             dialog.dismiss()
         }
         // The main LinearLayout that holds all content
-        box = VBox.fromViewResource(view) //view.findViewById(R.id.linearLayout)
+        box = VBox.fromViewResource(view)
         // The button the user will tap to change the current location
         locationLabel = CardText(activityReference, box.get(), Location.name, TextSize.MEDIUM)
         val locationLabelPadding = if (UtilityUI.isTablet()) {
@@ -325,17 +324,6 @@ class LocationFragment : Fragment() {
             if (idx == oglrIdx) {
                 radarTimeStampLocal = getRadarTimeStampForHomescreen(nexradState.wxglRenders[oglrIdx].rid)
             }
-            // NOTE: below was backed out, data structures for these features only support one radar site
-            // so locfrag and multi-pane don't current support. Would be nice to fix someday.
-            // Show extras a few lines above was changed from false to true along with few lines added below
-            // some time ago there were crashes caused by this additional content but I don't recall the details
-            // guess it's worth another try to see if the issue back then was fixed in the various re-writes that have
-            // occurred since
-//            if (Location.isUS && idx == 0) {
-//                if (PolygonType.SPOTTER_LABELS.pref) {
-//                    UtilityWXGLTextObject.updateSpotterLabels(numberOfRadars, wxglTextObjects)
-//                }
-//            }
             nexradState.wxglSurfaceViews[idx].requestRender()
             if (idx == oglrIdx) {
                 radarTime = radarTimeStampLocal
