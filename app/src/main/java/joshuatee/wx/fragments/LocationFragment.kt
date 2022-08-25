@@ -459,23 +459,6 @@ class LocationFragment : Fragment() {
         }
     }
 
-//    private fun setupRadarLongPress() {
-//        longPressDialogue = ObjectDialogue(activityReference, radarLongPressItems)
-//        longPressDialogue?.connectCancel { dialog, _ ->
-//            dialog.dismiss()
-//        }
-//        longPressDialogue?.connect { dialog, itemIndex ->
-//            val item = radarLongPressItems[itemIndex]
-//            UtilityRadarUI.doLongPressAction(
-//                    item,
-//                    activityReference,
-//                    nexradState.surface,
-//                    nexradState.render,
-//                    ::longPressRadarSiteSwitch)
-//            dialog.dismiss()
-//        }
-//    }
-
     private fun longPressRadarSiteSwitch(s: String) {
         val newRadarSite = s.split(" ")[0]
         val oldRidIdx = nexradState.radarSite
