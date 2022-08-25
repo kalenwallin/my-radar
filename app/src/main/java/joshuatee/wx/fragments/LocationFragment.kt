@@ -403,7 +403,6 @@ class LocationFragment : Fragment() {
                             args[z] = Location.rid
                     }
                     if (cl != null && id != null) {
-//                        Route(MyApplication.appContext, cl, id, args)
                         val intent = Intent(MyApplication.appContext, cl)
                         intent.putExtra(id, args)
                         startActivity(intent)
