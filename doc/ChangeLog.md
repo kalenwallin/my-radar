@@ -23,12 +23,12 @@
 // [ADD] nexrad - show map, phone off, onrestart observations show with map still up
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
-// [ADD] long press radar status message show to nearest radar
 ```
 [[_TOC_]]
 
 ## 55680 2022_08_24
 * [REF] misc refactor
+* [ADD] long press radar status message shows nearest radar to where long press occured - not radar currently selected
 
 ## 55679 2022_08_24
 * [REF] misc refactor

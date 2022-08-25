@@ -143,7 +143,7 @@ class NexradLongPressMenu(
             longPressList.add("Observation: " + obsSite.name + " (" + obsSite.distance.roundToInt() + " mi)")
             longPressList.add("Forecast: $latLonTitle")
             longPressList.add("Meteogram: " + obsSite.name)
-            longPressList.add("Radar status message: " + wxglRender.rid)
+            longPressList.add("Radar status message: " + wxglRender.ridNewList[0].name)
             longPressDialogue.show()
         }
 

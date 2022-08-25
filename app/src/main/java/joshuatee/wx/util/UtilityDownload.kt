@@ -410,6 +410,15 @@ object UtilityDownload {
                 val textUrl = GlobalVariables.tgftpSitePrefix + "/data/raw/fx/fxus06.kwbc.pmd.mrd.txt"
                 text = textUrl.getHtmlWithNewLine().removeLineBreaks()
             }
+            prod.startsWith("FTM") -> {
+                val product = prod.substring(0, 3)
+                val radarSite = prod.substring(3, 6)
+                // https://forecast.weather.gov/product.php?site=NWS&product=FTM&issuedby=SDF
+                val url = "https://forecast.weather.gov/product.php?site=NWS&product=FTM&issuedby=$radarSite"
+                text = url.getHtmlSep()
+                text = UtilityString.extractPreLsr(text)
+                text = text.replace("<br>", "\n")
+            }
             prod.startsWith("RWR") -> {
                 val product = prod.substring(0, 3)
                 val location = prod.substring(3).replace("%", "")
