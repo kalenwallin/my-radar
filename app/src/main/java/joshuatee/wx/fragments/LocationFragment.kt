@@ -130,14 +130,14 @@ class LocationFragment : Fragment() {
                 box.addWidget(cards.last().get())
                 index += 1
             } else if (token.contains("TXT-")) {
-                val hsTextTmp = CardHSText(activityReference, token.replace("TXT-", ""))
-                box.addWidget(hsTextTmp.get())
-                homeScreenTextCards.add(hsTextTmp)
-                hsTextTmp.connect { hsTextTmp.toggleText() }
+                val hsText = CardHSText(activityReference, token.replace("TXT-", ""))
+                box.addWidget(hsText.get())
+                homeScreenTextCards.add(hsText)
+                hsText.connect { hsText.toggleText() }
             } else if (token.contains("IMG-")) {
-                val hsImageTmp = CardHSImage(activityReference, token.replace("IMG-", ""))
-                box.addWidget(hsImageTmp.get())
-                homeScreenImageCards.add(hsImageTmp)
+                val hsImage = CardHSImage(activityReference, token.replace("IMG-", ""))
+                box.addWidget(hsImage.get())
+                homeScreenImageCards.add(hsImage)
                 setImageOnClick()
             } else if (token.contains("WEB-")) {
                 if (token == "WEB-7DAY") {
