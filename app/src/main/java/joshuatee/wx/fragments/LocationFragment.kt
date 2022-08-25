@@ -348,26 +348,6 @@ class LocationFragment : Fragment() {
         homeScreenWebViews.last().loadUrl(forecastUrl)
     }
 
-//    private val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
-//        override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
-//            if (progress != 50000) {
-//                nexradState.curRadar = idx
-//                UtilityRadarUI.setupContextMenu(
-//                        radarLongPressItems,
-//                        Location.latLon.lat,
-//                        Location.latLon.lon,
-//                        activityReference,
-//                        nexradState.surface,
-//                        nexradState.render,
-//                        longPressDialogue!!)
-//            } else {
-//                nexradState.wxglTextObjects.forEach {
-//                    it.addLabels()
-//                }
-//            }
-//        }
-//    }
-
     private fun getRadarTimeStampForHomescreen(radarSite: String): String {
         var timestamp = ""
         val tokens = WXGLNexrad.getRadarInfo(radarSite).split(" ")
