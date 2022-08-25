@@ -420,13 +420,6 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun resetAllGlview() {
-        nexradState.wxglSurfaceViews.indices.forEach {
-            NexradDraw.resetGlview(nexradState.wxglSurfaceViews[it], nexradState.wxglRenders[it])
-            nexradState.wxglTextObjects[it].addLabels()
-        }
-    }
-
     private fun radarTimestamps(): List<String> {
         return (0 until nexradState.wxglSurfaceViews.size).map { getRadarTimeStamp(nexradState.wxglRenders[it].wxglNexradLevel3.timestamp, it) }
     }
@@ -460,7 +453,7 @@ class LocationFragment : Fragment() {
                     renderOrNull,
                     activityReference,
                     ::getContent,
-                    ::resetAllGlview,
+                    nexradState::resetAllGlview,
                     ::getAllRadars)
             dialog.dismiss()
         }
