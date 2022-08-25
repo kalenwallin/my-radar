@@ -129,8 +129,8 @@ class Route() {
             Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("GOESFD"))
         }
 
-        fun forecast(context: Context, array: Array<String>) {
-            Route(context, ForecastActivity::class.java, ForecastActivity.URL, array)
+        fun forecast(context: Context, wxglSurfaceView: WXGLSurfaceView) {
+            Route(context, ForecastActivity::class.java, ForecastActivity.URL, arrayOf(wxglSurfaceView.newY.toString(), "-" + wxglSurfaceView.newX.toString()))
         }
 
         fun lightning(context: Context) {
