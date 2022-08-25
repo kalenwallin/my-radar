@@ -36,6 +36,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.ui.ObjectToolbar
 import joshuatee.wx.ui.UtilityToolbar
+import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 
@@ -54,6 +55,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
     private var ttsTxt = ""
     private lateinit var view: View
     private var pausePressedIcon = 0
+    protected var tabletInLandscape = false
 
     protected fun onCreate(savedInstanceState: Bundle?, layoutResId: Int, menuResId: Int) {
         setTheme(UIPreferences.themeInt)
@@ -80,6 +82,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         }
         initBottomToolbar()
         UtilityTts.initTts(this)
+        tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
     }
 
     fun setTitle(s: String) {

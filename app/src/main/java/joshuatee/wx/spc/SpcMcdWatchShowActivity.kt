@@ -56,13 +56,11 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var cardText: CardText
     private lateinit var objectWatchProduct: ObjectWatchProduct
     private lateinit var box: VBox
-    private var tabletInLandscape = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
-        tabletInLandscape = UtilityUI.isTablet() && UtilityUI.isLandScape(this)
         image = if (tabletInLandscape) {
             box.makeHorizontal()
             Image(this, box, UtilityImg.getBlankBitmap(), 2)
