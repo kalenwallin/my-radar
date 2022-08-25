@@ -81,9 +81,6 @@ class LocationFragment : Fragment() {
     private var dataNotInitialized = true
     private var alertDialogStatus: ObjectDialogue? = null
     private val alertDialogStatusList = mutableListOf<String>()
-//    private var idxIntG = 0
-//    private var longPressDialogue: ObjectDialogue? = null
-//    private val radarLongPressItems = mutableListOf<String>()
     private var objectHazards = ObjectHazards()
     private var objectSevenDay = ObjectSevenDay()
     private var locationChangedSevenDay = false
