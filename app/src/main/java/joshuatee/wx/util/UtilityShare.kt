@@ -37,13 +37,13 @@ object UtilityShare {
 
     fun prepTextForShare(text: String) = text.replace(GlobalVariables.newline, GlobalVariables.newline + GlobalVariables.newline)
 
-    fun textAsAttachment(activity: Activity, subject: String, text: String, filename: String) {
-        val dir = File(activity.filesDir.toString() + "/shared")
+    fun textAsAttachment(context: Context, subject: String, text: String, filename: String) {
+        val dir = File(context.filesDir.toString() + "/shared")
         if (!dir.mkdirs()) {
-            UtilityLog.d("wx", "failed to mkdir: " + activity.filesDir + "/shared")
+            UtilityLog.d("wx", "failed to mkdir: " + context.filesDir + "/shared")
         }
         val file = File(dir, filename)
-        val imgUri = FileProvider.getUriForFile(activity, "${GlobalVariables.packageNameAsString}.fileprovider", file)
+        val imgUri = FileProvider.getUriForFile(context, "${GlobalVariables.packageNameAsString}.fileprovider", file)
         var fos: FileOutputStream? = null
         try {
             fos = FileOutputStream(file)
@@ -61,7 +61,7 @@ object UtilityShare {
                 }
         }
         val formattedDate = ObjectDateTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
-        val intentBuilder = IntentBuilder(activity)
+        val intentBuilder = IntentBuilder(context)
         intentBuilder.setSubject("$subject $formattedDate")
         intentBuilder.addEmailTo("")
         intentBuilder.setText(text)
@@ -69,7 +69,7 @@ object UtilityShare {
         val sharingIntent = intentBuilder.intent
         sharingIntent.data = imgUri
         sharingIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        activity.startActivity(Intent.createChooser(sharingIntent, "Share via"))
+        context.startActivity(Intent.createChooser(sharingIntent, "Share via"))
     }
 
     fun text(context: Context, subject: String, text: String) {
