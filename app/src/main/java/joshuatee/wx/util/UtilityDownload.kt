@@ -411,7 +411,6 @@ object UtilityDownload {
                 text = textUrl.getHtmlWithNewLine().removeLineBreaks()
             }
             prod.startsWith("FTM") -> {
-                val product = prod.substring(0, 3)
                 val radarSite = prod.substring(3, 6)
                 // https://forecast.weather.gov/product.php?site=NWS&product=FTM&issuedby=SDF
                 val url = "https://forecast.weather.gov/product.php?site=NWS&product=FTM&issuedby=$radarSite"
