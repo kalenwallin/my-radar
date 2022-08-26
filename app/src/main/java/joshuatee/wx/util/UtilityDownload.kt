@@ -412,7 +412,6 @@ object UtilityDownload {
             }
             prod.startsWith("FTM") -> {
                 val radarSite = prod.substring(3, 6)
-                // https://forecast.weather.gov/product.php?site=NWS&product=FTM&issuedby=SDF
                 val url = "https://forecast.weather.gov/product.php?site=NWS&product=FTM&issuedby=$radarSite"
                 text = url.getHtmlSep()
                 text = UtilityString.extractPreLsr(text)
