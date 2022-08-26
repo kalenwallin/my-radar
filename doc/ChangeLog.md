@@ -26,7 +26,7 @@
 ```
 [[_TOC_]]
 
-## 55680 2022_08_24
+## 55680 2022_08_26
 * [REF] misc refactor
 * [ADD] long press radar status message shows nearest radar to where long press occurred - not radar currently selected
 * [FIX] handle RSM (radar status message) better for terminal radars
