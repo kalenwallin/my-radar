@@ -30,6 +30,8 @@ import java.io.File
 import java.io.FileOutputStream
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.ui.Image
+import joshuatee.wx.ui.TouchImage
 
 object UtilityShare {
 
@@ -82,6 +84,14 @@ object UtilityShare {
     fun text(activity: Activity, subject: String, text: String, bitmaps: List<Bitmap>) {
         val bitmap = UtilityImg.mergeImagesVertically(bitmaps)
         bitmap(activity, subject, bitmap, text)
+    }
+
+    fun bitmap(activity: Activity, subject: String, image: Image, text: String = "") {
+        bitmap(activity, subject, image.bitmap, text)
+    }
+
+    fun bitmap(activity: Activity, subject: String, image: TouchImage, text: String = "") {
+        bitmap(activity, subject, image.bitmap, text)
     }
 
     fun bitmap(activity: Activity, subject: String, bitmap: Bitmap, text: String = "") {

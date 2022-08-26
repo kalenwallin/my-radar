@@ -97,7 +97,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
                 image.setZoom(1.0f)
                 state = GlobalArrays.states[it].split(":")[0]
             }
-            R.id.action_share -> UtilityShare.bitmap(this, "$state SWO D$day", image.bitmap)
+            R.id.action_share -> UtilityShare.bitmap(this, "$state SWO D$day", image)
             else -> return super.onOptionsItemSelected(item)
         }
         return true

@@ -94,10 +94,10 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
             return true
         }
         when (item.itemId) {
-            R.id.action_share_all -> UtilityShare.bitmap(this, textProduct, image.bitmap, cardText.text)
+            R.id.action_share_all -> UtilityShare.bitmap(this, textProduct, image, cardText.text)
             R.id.action_share_text -> UtilityShare.text(this, textProduct, cardText.text)
             R.id.action_share_url -> UtilityShare.text(this, textProduct, textProduct)
-            R.id.action_share_image -> UtilityShare.bitmap(this, textProduct, image.bitmap)
+            R.id.action_share_image -> UtilityShare.bitmap(this, textProduct, image)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
