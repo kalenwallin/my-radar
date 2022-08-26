@@ -24,7 +24,6 @@ package joshuatee.wx.settings
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
 import android.view.*
 import android.widget.*
@@ -420,22 +419,16 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun actionGps() {
-        if (Build.VERSION.SDK_INT < 23) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             val xy = UtilityLocation.getGps(this)
             locXEt.setText(xy[0].toString())
             locYEt.setText(xy[1].toString())
+            fabSaveLocation()
         } else {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-                val xy = UtilityLocation.getGps(this)
-                locXEt.setText(xy[0].toString())
-                locYEt.setText(xy[1].toString())
-                fabSaveLocation()
-            } else {
-                // The ACCESS_FINE_LOCATION is denied, then I request it and manage the result in
-                // onRequestPermissionsResult() using the constant myPermissionAccessFineLocation
-                if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), myPermissionAccessFineLocation)
-                }
+            // The ACCESS_FINE_LOCATION is denied, then I request it and manage the result in
+            // onRequestPermissionsResult() using the constant myPermissionAccessFineLocation
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), myPermissionAccessFineLocation)
             }
         }
     }
