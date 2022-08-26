@@ -82,8 +82,7 @@ object UtilityShare {
     }
 
     fun text(activity: Activity, subject: String, text: String, bitmaps: List<Bitmap>) {
-        val bitmap = UtilityImg.mergeImagesVertically(bitmaps)
-        bitmap(activity, subject, bitmap, text)
+        bitmap(activity, subject, UtilityImg.mergeImagesVertically(bitmaps), text)
     }
 
     fun bitmap(activity: Activity, subject: String, image: Image, text: String = "") {
@@ -94,11 +93,13 @@ object UtilityShare {
         bitmap(activity, subject, image.bitmap, text)
     }
 
-    fun bitmap(activity: Activity, subject: String, bitmap: Bitmap, text: String = "") {
-        val dir = File(activity.filesDir.toString() + "/shared")
-        if (!dir.mkdirs()) UtilityLog.d("wx", "failed to mkdir: " + activity.filesDir + "/shared")
+    fun bitmap(context: Context, subject: String, bitmap: Bitmap, text: String = "") {
+        val dir = File(context.filesDir.toString() + "/shared")
+        if (!dir.mkdirs()) {
+            UtilityLog.d("wx", "failed to mkdir: " + context.filesDir + "/shared")
+        }
         val file = File(dir, "img1.png")
-        val imgUri = FileProvider.getUriForFile(activity, "${GlobalVariables.packageNameAsString}.fileprovider", file)
+        val imgUri = FileProvider.getUriForFile(context, "${GlobalVariables.packageNameAsString}.fileprovider", file)
         try {
             val fos = FileOutputStream(file)
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos)
@@ -107,7 +108,7 @@ object UtilityShare {
             UtilityLog.handleException(e)
         }
         val formattedDate = ObjectDateTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
-        val intentBuilder = IntentBuilder(activity)
+        val intentBuilder = IntentBuilder(context)
         intentBuilder.setSubject("$subject $formattedDate")
         intentBuilder.addEmailTo("")
         intentBuilder.setText(text)
@@ -116,8 +117,8 @@ object UtilityShare {
         val sharingIntent = intentBuilder.intent
         sharingIntent.data = imgUri
         sharingIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        if (sharingIntent.resolveActivity(activity.packageManager) != null) {
-            activity.startActivity(Intent.createChooser(sharingIntent, "Share via"))
+        if (sharingIntent.resolveActivity(context.packageManager) != null) {
+            context.startActivity(Intent.createChooser(sharingIntent, "Share via"))
         }
     }
 }
