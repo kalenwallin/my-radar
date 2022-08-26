@@ -84,16 +84,8 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureVoid(this, ::downloadText, ::updateText)
-        FutureVoid(this, ::downloadImage, ::updateImage)
-    }
-
-    private fun downloadText() {
-        objectWatchProduct.getText(this)
-    }
-
-    private fun downloadImage() {
-        objectWatchProduct.getImage()
+        FutureVoid(this, { objectWatchProduct.getText(this) }, ::updateText)
+        FutureVoid(this, { objectWatchProduct.getImage() }, ::updateImage)
     }
 
     private fun updateText() {
