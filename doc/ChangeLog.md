@@ -30,6 +30,7 @@
 * [REF] misc refactor
 * [ADD] long press radar status message shows nearest radar to where long press occurred - not radar currently selected
 * [FIX] handle RSM (radar status message) better for terminal radars
+* [FIX] SPC SWO Day X State graphic - don't like AK/HI in menu as SPC only covers CONUS
 
 ## 55679 2022_08_24
 * [REF] misc refactor
