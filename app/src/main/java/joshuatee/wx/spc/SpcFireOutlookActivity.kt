@@ -49,7 +49,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     companion object { const val NUMBER = "" }
 
-    private var textProduct = ""
+    private var product = ""
     private var imageUrl = ""
     private lateinit var image: Image
     private lateinit var cardText: CardText
@@ -59,9 +59,9 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
         val arguments = intent.getStringArrayExtra(NUMBER)!!
         val dayIndex = To.int(arguments[0])
-        textProduct = UtilitySpcFireOutlook.textProducts[dayIndex]
+        product = UtilitySpcFireOutlook.textProducts[dayIndex]
         imageUrl = UtilitySpcFireOutlook.urls[dayIndex]
-        setTitle("Fire Weather Outlook", "SPC $textProduct")
+        setTitle("Fire Weather Outlook", "SPC $product")
         box = VBox.fromResource(this)
         objectToolbarBottom.hideRadar()
         objectToolbarBottom.connect(this)
@@ -77,7 +77,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun getContent() {
         FutureBytes(this, imageUrl, ::showImage)
-        FutureText(this, textProduct, cardText::setText1)
+        FutureText(this, product, cardText::setText1)
     }
 
     private fun showImage(bitmap: Bitmap) {
@@ -86,18 +86,18 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         } else {
             image.set(bitmap)
         }
-        image.connect { Route.image(this, arrayOf(imageUrl, textProduct, "true")) }
+        image.connect { Route.image(this, arrayOf(imageUrl, product, "true")) }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (audioPlayMenu(item.itemId, cardText.text, textProduct, textProduct)) {
+        if (audioPlayMenu(item.itemId, cardText.text, product, product)) {
             return true
         }
         when (item.itemId) {
-            R.id.action_share_all -> UtilityShare.bitmap(this, textProduct, image, cardText.text)
-            R.id.action_share_text -> UtilityShare.text(this, textProduct, cardText.text)
-            R.id.action_share_url -> UtilityShare.text(this, textProduct, textProduct)
-            R.id.action_share_image -> UtilityShare.bitmap(this, textProduct, image)
+            R.id.action_share_all -> UtilityShare.bitmap(this, product, image, cardText.text)
+            R.id.action_share_text -> UtilityShare.text(this, product, cardText.text)
+            R.id.action_share_url -> UtilityShare.text(this, product, product)
+            R.id.action_share_image -> UtilityShare.bitmap(this, product, image)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
