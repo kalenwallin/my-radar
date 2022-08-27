@@ -124,8 +124,7 @@ class ForecastActivity : BaseActivity() {
             sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(sevenDayCard.get())
         }
-        val sunRiseCard = SunRiseCard(this, latLon, scrollView)
-        boxForecast.addWidget(sunRiseCard.get())
+        boxForecast.addWidget(SunRiseCard(this, latLon, scrollView).get())
     }
 
     private fun setupHazardCards() {

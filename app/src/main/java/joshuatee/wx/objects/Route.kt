@@ -313,6 +313,10 @@ class Route() {
             Route(context, ImageShowActivity::class.java, ImageShowActivity.URL, array)
         }
 
+        fun image(context: Context, url: String, title: String) {
+            Route(context, ImageShowActivity::class.java, ImageShowActivity.URL, arrayOf(url, title))
+        }
+
         fun favoriteAdd(context: Context, array: Array<String>) {
             Route(context, FavAddActivity::class.java, FavAddActivity.TYPE, array)
         }
