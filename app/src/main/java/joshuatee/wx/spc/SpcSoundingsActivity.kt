@@ -33,6 +33,7 @@ import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.*
@@ -160,8 +161,8 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
                         firstTime = false
                     }
                     when (it) {
-                        1 -> Route.favoriteAdd(this, "SND")
-                        2 -> Route.favoriteRemove(this, "SND")
+                        1 -> Route.favoriteAdd(this, FavoriteType.SND)
+                        2 -> Route.favoriteRemove(this, FavoriteType.SND)
                         else -> {
                             office = locations[it].split(" ").getOrNull(0) ?: ""
                             //getContent()

@@ -34,10 +34,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.models.ObjectModel
 import joshuatee.wx.models.UtilityModels
-import joshuatee.wx.objects.DisplayData
-import joshuatee.wx.objects.FutureText2
-import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.Route
+import joshuatee.wx.objects.*
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.*
@@ -387,8 +384,8 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_product -> ObjectDialogue.generic(this, favListParm, {}) {
                 when (it) {
-                    1 -> Route.favoriteAdd(this, "SPCMESO")
-                    2 -> Route.favoriteRemove(this, "SPCMESO")
+                    1 -> Route.favoriteAdd(this, FavoriteType.SPCMESO)
+                    2 -> Route.favoriteRemove(this, FavoriteType.SPCMESO)
                     else -> showProductInFavList(it)
                 }
             }

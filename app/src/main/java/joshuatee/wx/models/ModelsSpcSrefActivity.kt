@@ -34,6 +34,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DisplayData
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
@@ -229,8 +230,8 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_param -> ObjectDialogue.generic(this, favList, ::getContent) {
                 when (it) {
-                    1 -> Route.favoriteAdd(this, "SREF")
-                    2 -> Route.favoriteRemove(this, "SREF")
+                    1 -> Route.favoriteAdd(this, FavoriteType.SREF)
+                    2 -> Route.favoriteRemove(this, FavoriteType.SREF)
                     else -> {
                         om.displayData.param[om.curImg] = favList[it].split(" ").safeGet(0)
                         getContent()

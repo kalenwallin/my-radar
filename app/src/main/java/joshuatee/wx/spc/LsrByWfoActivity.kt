@@ -33,6 +33,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
@@ -129,8 +130,8 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             R.id.action_sector -> ObjectDialogue.generic(this, locations, ::getContent) {
                 if (locations.isNotEmpty()) {
                     when (it) {
-                        1 -> Route.favoriteAdd(this, "WFO")
-                        2 -> Route.favoriteRemove(this, "WFO")
+                        1 -> Route.favoriteAdd(this, FavoriteType.WFO)
+                        2 -> Route.favoriteRemove(this, FavoriteType.WFO)
                         else -> wfo = locations[it].split(" ").getOrNull(0) ?: ""
                     }
                     if (firstTime) {

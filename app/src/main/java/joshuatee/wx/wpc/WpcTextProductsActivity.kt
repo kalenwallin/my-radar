@@ -35,6 +35,7 @@ import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.UtilityNotificationTextProduct
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
@@ -154,8 +155,8 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             R.id.action_product -> {
                 ObjectDialogue.generic(this, products, ::getContent) {
                     when (it) {
-                        1 -> Route.favoriteAdd(this, "NWSTEXT")
-                        2 -> Route.favoriteRemove(this, "NWSTEXT")
+                        1 -> Route.favoriteAdd(this, FavoriteType.NWSTEXT)
+                        2 -> Route.favoriteRemove(this, FavoriteType.NWSTEXT)
                         else -> {
                             product = products[it].split(" ").getOrNull(0) ?: ""
                             getContent()
