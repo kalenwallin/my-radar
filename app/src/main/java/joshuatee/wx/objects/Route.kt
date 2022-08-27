@@ -173,7 +173,6 @@ class Route() {
             } else {
                 Route(context, RadarMosaicNwsActivity::class.java, RadarMosaicNwsActivity.URL, arrayOf(""))
             }
-//            ObjectIntent(context, RadarMosaicNwsActivity::class.java, RadarMosaicNwsActivity.URL, arrayOf("CONUS"))
         }
 
         fun spcCompmap(context: Context) {
@@ -208,24 +207,24 @@ class Route() {
             Route(context, SpcStormReportsActivity::class.java, SpcStormReportsActivity.DAY, arrayOf("today"))
         }
 
-        fun spcSwo(context: Context, array: Array<String>) {
-            Route(context, SpcSwoActivity::class.java, SpcSwoActivity.NUMBER, array)
+        fun spcSwo(context: Context, day: String, sound: String = "") {
+            Route(context, SpcSwoActivity::class.java, SpcSwoActivity.NUMBER, arrayOf(day, sound))
         }
 
         fun spcSwoDay1(context: Context) {
-            spcSwo(context, arrayOf("1", ""))
+            spcSwo(context, "1")
         }
 
         fun spcSwoDay2(context: Context) {
-            spcSwo(context, arrayOf("2", ""))
+            spcSwo(context, "2")
         }
 
         fun spcSwoDay3(context: Context) {
-            spcSwo(context, arrayOf("3", ""))
+            spcSwo(context, "3")
         }
 
         fun spcSwoDay48(context: Context) {
-            spcSwo(context, arrayOf("4-8", ""))
+            spcSwo(context, "4-8")
         }
 
         fun spcSwoSummary(context: Context) {

@@ -63,22 +63,22 @@ object UtilityVoiceCommand {
         } else if (vrString.uppercase(Locale.US).contains("SPC")) {
             if (tokens.size > 1) {
                 when {
-                    vrString.contains("1") -> Route.spcSwo(context, arrayOf("1", "sound"))
-                    vrString.contains("2") -> Route.spcSwo(context, arrayOf("2", "sound"))
-                    vrString.contains("3") -> Route.spcSwo(context, arrayOf("3", "sound"))
-                    else -> Route.spcSwo(context, arrayOf("4-8", "sound"))
+                    vrString.contains("1") -> Route.spcSwo(context, "1", "sound")
+                    vrString.contains("2") -> Route.spcSwo(context, "2", "sound")
+                    vrString.contains("3") -> Route.spcSwo(context, "3", "sound")
+                    else -> Route.spcSwo(context, "4-8", "sound")
                 }
             } else {
-                Route.spcSwo(context, arrayOf("1", "sound"))
+                Route.spcSwo(context, "1", "sound")
             }
         } else if (vrString.contains("day one")) {
-            Route.spcSwo(context, arrayOf("1", "sound"))
+            Route.spcSwo(context, "1", "sound")
         } else if (vrString.contains("day 2")) {
-            Route.spcSwo(context, arrayOf("2", "sound"))
+            Route.spcSwo(context, "2", "sound")
         } else if (vrString.contains("day 3")) {
-            Route.spcSwo(context, arrayOf("3", "sound"))
+            Route.spcSwo(context, "3", "sound")
         } else if (vrString.contains("day 4")) {
-            Route.spcSwo(context, arrayOf("4-8", "sound"))
+            Route.spcSwo(context, "4-8", "sound")
         } else if (vrString.contains("add")) {
             vrString = vrString.replace("add location", "")
             Route.locationEdit(context, arrayOf((Location.numLocations + 1).toString(), vrString))
