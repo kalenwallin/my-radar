@@ -31,9 +31,9 @@ import joshuatee.wx.wpc.UtilityWpcText
 
 object UtilityFavorites {
 
-    private const val DELIM_TOKEN = " "
-    private const val ADD_STR = "Add..."
-    private const val MODIFY_STR = "Modify..."
+    private const val delimToken = " "
+    private const val addString = "Add..."
+    private const val modifyString = "Modify..."
     const val initialValue = " : : :"
 
     // TODO refactor method/var names
@@ -60,8 +60,8 @@ object UtilityFavorites {
             favorites = MutableList(3) { "" }
         }
         favorites[0] = value
-        favorites[1] = ADD_STR
-        favorites[2] = MODIFY_STR
+        favorites[1] = addString
+        favorites[2] = modifyString
         val returnList = MutableList(favorites.size) { "" }
         favorites.indices.forEach { k ->
             val name = when (type) {
@@ -75,10 +75,10 @@ object UtilityFavorites {
             if (k == 1 || k == 2) {
                 returnList[k] = favorites[k]
             } else {
-                returnList[k] = favorites[k] + DELIM_TOKEN + name
+                returnList[k] = favorites[k] + delimToken + name
             }
         }
-        return returnList.toList()
+        return returnList
     }
 
     fun toggle(context: Context, value: String, star: MenuItem, type: FavoriteType) {
