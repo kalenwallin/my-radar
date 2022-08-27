@@ -23,7 +23,6 @@
 // [ADD] nexrad - show map, phone off, onrestart observations show with map still up
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
-// [FIX] use Route.image with String args
 // [FIX] look for other Route.* that do not need Array as arg
 // [REF] reorg canvas drawing since it's mostly used for nexrad widget (to many files, poor naming, etc)
 // [FIX] compare geo layering in nexrad widget as compared to main program nexrad

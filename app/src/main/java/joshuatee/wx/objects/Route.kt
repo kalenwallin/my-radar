@@ -259,7 +259,7 @@ class Route() {
             if (Location.isUS) {
                 Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("OBSERVATIONS"))
             } else {
-                image(context, arrayOf("http://weather.gc.ca/data/wxoimages/wocanmap0_e.jpg", "Observations"))
+                image(context, "http://weather.gc.ca/data/wxoimages/wocanmap0_e.jpg", "Observations")
             }
         }
 
@@ -307,10 +307,6 @@ class Route() {
 
         fun radarMultiPane4(context: Context) {
             radarMultiPane(context, arrayOf(Location.rid, "", "4"))
-        }
-
-        fun image(context: Context, array: Array<String>) {
-            Route(context, ImageShowActivity::class.java, ImageShowActivity.URL, array)
         }
 
         fun image(context: Context, url: String, title: String) {
