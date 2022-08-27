@@ -86,7 +86,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         } else {
             image.set(bitmap)
         }
-        image.connect { Route.image(this, arrayOf(imageUrl, product, "true")) }
+        image.connect { Route.image(this, imageUrl, product) }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
