@@ -54,7 +54,7 @@ class FavRemoveActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
 //        val arguments = intent.getStringArrayExtra(TYPE)!!
-        val type = intent.getStringArrayExtra(TYPE)!![0]
+        type = intent.getStringArrayExtra(TYPE)!![0]
         var verboseTitle = ""
         when (type) {
             "SND" -> {
