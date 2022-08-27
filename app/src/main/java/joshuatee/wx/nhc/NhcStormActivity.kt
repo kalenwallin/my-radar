@@ -126,7 +126,7 @@ class NhcStormActivity : BaseActivity() {
                     url = url.dropLast(2)
                 }
                 val fullUrl = url + imageUrls[index]
-                Route.image(this, arrayOf(fullUrl, ""))
+                Route.image(this, fullUrl, "")
             }
         }
     }

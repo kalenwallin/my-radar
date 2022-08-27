@@ -294,7 +294,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_help -> UtilityRadarUI.showHelp(this)
             R.id.action_share -> startScreenRecord()
             R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
-            R.id.action_radar_markers -> Route.image(this, arrayOf("raw:radar_legend", "Radar Markers"))
+            R.id.action_radar_markers -> Route.image(this,"raw:radar_legend", "Radar Markers")
             R.id.action_radar_2 -> showMultipaneRadar(2)
             R.id.action_radar_4 -> showMultipaneRadar(4)
             R.id.action_radar_site_status_l3 -> Route.webView(this, arrayOf("http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended"))
