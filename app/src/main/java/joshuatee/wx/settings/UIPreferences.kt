@@ -223,12 +223,14 @@ object UIPreferences {
         homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", HOMESCREEN_FAV_DEFAULT)
         locDisplayImg = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
 
+        // Favorites with activities TODO FIXME use map on FavoriteType
         wfoFav = getInitialPreferenceString("WFO_FAV", GlobalVariables.prefSeparator)
         ridFav = getInitialPreferenceString("RID_FAV", GlobalVariables.prefSeparator)
         sndFav = getInitialPreferenceString("SND_FAV", GlobalVariables.prefSeparator)
         srefFav = getInitialPreferenceString("SREF_FAV", GlobalVariables.prefSeparator)
         spcMesoFav = getInitialPreferenceString("SPCMESO_FAV", GlobalVariables.prefSeparator)
         nwsTextFav = getInitialPreferenceString("NWS_TEXT_FAV", GlobalVariables.prefSeparator)
+
         spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")
         wfoTextFav = getInitialPreferenceString("WFO_TEXT_FAV", "AFD")
         wpcTextFav = getInitialPreferenceString("WPC_TEXT_FAV", "pmdspd")
