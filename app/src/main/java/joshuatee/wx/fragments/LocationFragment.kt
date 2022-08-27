@@ -498,7 +498,7 @@ class LocationFragment : Fragment() {
                 hazardsCards.add(CardText(activityReference))
                 hazardsCards[z].setupHazard()
                 hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
-                hazardsCards[z].connect { Route.hazard(activityReference, arrayOf(objectHazards.urls[z])) }
+                hazardsCards[z].connect { Route.hazard(activityReference, objectHazards.urls[z]) }
                 boxHazards?.addWidget(hazardsCards[z].get())
             } else {
                 hazardsExpandedList.add(false)

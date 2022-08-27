@@ -134,7 +134,7 @@ class ForecastActivity : BaseActivity() {
             hazardCards.add(CardText(this))
             hazardCards.last().setupHazard()
             hazardCards.last().text = objectHazards.titles[z].uppercase(Locale.US)
-            hazardCards.last().connect { Route.hazard(this, arrayOf(objectHazards.urls[z])) }
+            hazardCards.last().connect { Route.hazard(this, objectHazards.urls[z]) }
             boxHazards.addWidget(hazardCards.last().get())
         }
     }

@@ -122,8 +122,8 @@ class Route() {
             }
         }
 
-        fun hazard(context: Context, array: Array<String>) {
-            Route(context, USAlertsDetailActivity::class.java, USAlertsDetailActivity.URL, array)
+        fun hazard(context: Context, url: String) {
+            Route(context, USAlertsDetailActivity::class.java, USAlertsDetailActivity.URL, arrayOf(url))
         }
 
         fun goesFd(context: Context) {

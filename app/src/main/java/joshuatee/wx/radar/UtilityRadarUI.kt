@@ -68,7 +68,7 @@ internal object UtilityRadarUI {
     fun showNearestWarning(context: Context, wxglSurfaceView: WXGLSurfaceView) {
         val url = UtilityWXOGL.showTextProducts(wxglSurfaceView.latLon)
         if (url != "") {
-            Route.hazard(context, arrayOf(url, ""))
+            Route.hazard(context, url)
         }
     }
 
