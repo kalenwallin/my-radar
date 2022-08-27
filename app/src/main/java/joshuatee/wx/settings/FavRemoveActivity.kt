@@ -49,14 +49,11 @@ class FavRemoveActivity : BaseActivity() {
     private var labels = mutableListOf<String>()
     private lateinit var objectRecyclerView: ObjectRecyclerView
     private lateinit var type: FavoriteType
-//    private var type = ""
     private val initialValue = " : : "
     private val startIndex = 3
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
-//        val arguments = intent.getStringArrayExtra(TYPE)!!
-//        type = intent.getStringArrayExtra(TYPE)!![0]
         type = FavoriteType.stringToType(intent.getStringArrayExtra(TYPE)!![0])
         var verboseTitle = ""
         when (type) {
