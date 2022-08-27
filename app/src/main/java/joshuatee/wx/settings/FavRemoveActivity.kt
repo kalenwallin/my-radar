@@ -36,7 +36,7 @@ class FavRemoveActivity : BaseActivity() {
     // called from various activities that need favorite management,
     // allows one to remove from list of favorite sites and reorder
     //
-    // arg1: type such as SND WFO RID
+    // arg1: type such as "SND", "WFO", and "RID" (among others)
     //
 
     companion object { const val TYPE = "" }
@@ -53,8 +53,8 @@ class FavRemoveActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
-        val arguments = intent.getStringArrayExtra(TYPE)!!
-        type = arguments[0]
+//        val arguments = intent.getStringArrayExtra(TYPE)!!
+        val type = intent.getStringArrayExtra(TYPE)!![0]
         var verboseTitle = ""
         when (type) {
             "SND" -> {
