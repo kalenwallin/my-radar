@@ -92,7 +92,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun updateText() {
         cardText.text = Utility.fromHtml(objectWatchProduct.text)
         setTitle(objectWatchProduct.title, objectWatchProduct.textForSubtitle)
-        UtilityTts.conditionalPlay(arguments, 1, applicationContext, objectWatchProduct.text, objectWatchProduct.prod)
+        UtilityTts.conditionalPlay(arguments, 2, applicationContext, objectWatchProduct.text, objectWatchProduct.prod)
     }
 
     private fun updateImage() {
