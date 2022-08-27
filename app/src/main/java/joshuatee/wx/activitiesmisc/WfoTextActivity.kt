@@ -149,13 +149,13 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     override fun onRestart() {
         if (ridFavOld != UIPreferences.wfoFav) {
-            locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
+            locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
         }
         super.onRestart()
     }
 
     private fun getContent() {
-        locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
+        locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
         updateSubmenuNotificationText()
         invalidateOptionsMenu()
         if (UIPreferences.wfoFav.contains(":$wfo:")) {
@@ -330,7 +330,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (objectNavDrawer.onOptionsItemSelected(item)) {
             return true
         }
-        locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
+        locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
         when (item.itemId) {
             R.id.action_sector -> ObjectDialogue.generic(this, locationList, ::getContent) {
                 if (locationList.isNotEmpty()) {

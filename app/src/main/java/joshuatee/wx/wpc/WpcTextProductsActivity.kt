@@ -98,7 +98,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, prefToken)
+        products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, FavoriteType.NWS_TEXT)
         invalidateOptionsMenu()
         updateSubmenuNotificationText()
         scrollView.smoothScrollTo(0, 0)
@@ -150,7 +150,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
-        products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, prefToken)
+        products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, FavoriteType.NWS_TEXT)
         when (item.itemId) {
             R.id.action_product -> {
                 ObjectDialogue.generic(this, products, ::getContent) {

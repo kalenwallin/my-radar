@@ -25,6 +25,7 @@ import android.content.Context
 import android.view.MenuItem
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.wpc.UtilityWpcText
 
@@ -36,31 +37,31 @@ object UtilityFavorites {
     const val initialValue = " : : :"
 
     // TODO refactor method/var names
-    private fun checkAndCorrect(context: Context, value: String, prefToken: String) {
+    private fun checkAndCorrect(context: Context, value: String, type: FavoriteType) {
         if (value.contains("::")) {
             val newFav = value.replace(":{2,}".toRegex(), ":")
-            savePref(context, newFav, prefToken)
+            savePref(context, newFav, type)
         }
         if (!value.contains(GlobalVariables.prefSeparator)) {
             val newFav = GlobalVariables.prefSeparator + value.trimStart()
-            savePref(context, newFav, prefToken)
+            savePref(context, newFav, type)
         }
     }
 
-    private fun savePref(context: Context, value: String, prefToken: String) {
-        Utility.writePref(context, prefToken, value)
-        when (prefToken) {
-            "WFO_FAV" -> UIPreferences.wfoFav = value
-            "RID_FAV" -> UIPreferences.ridFav = value
-            "SND_FAV" -> UIPreferences.sndFav = value
-            "SREF_FAV" -> UIPreferences.srefFav = value
-            "NWS_TEXT_FAV" -> UIPreferences.nwsTextFav = value
-            "SPCMESO_FAV" -> UIPreferences.spcMesoFav = value
+    private fun savePref(context: Context, value: String, type: FavoriteType) {
+        Utility.writePref(context, type.name + "_FAV", value)
+        when (type) {
+            FavoriteType.WFO -> UIPreferences.wfoFav = value
+            FavoriteType.RID -> UIPreferences.ridFav = value
+            FavoriteType.SND -> UIPreferences.sndFav = value
+            FavoriteType.SREF -> UIPreferences.srefFav = value
+            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = value
+            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = value
         }
     }
 
-    fun setupMenu(context: Context, favoriteString: String, value: String, prefToken: String): List<String> {
-        checkAndCorrect(context, favoriteString, prefToken)
+    fun setupMenu(context: Context, favoriteString: String, value: String, type: FavoriteType): List<String> {
+        checkAndCorrect(context, favoriteString, type)
         var favorites = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
         if (favorites.size < 3) {
             favorites = MutableList(3) { "" }
@@ -70,14 +71,13 @@ object UtilityFavorites {
         favorites[2] = MODIFY_STR
         val returnList = MutableList(favorites.size) { "" }
         favorites.indices.forEach { k ->
-            val name = when (prefToken) {
-                "RID_FAV" -> Utility.getRadarSiteName(favorites[k])
-                "WFO_FAV" -> Utility.getWfoSiteName(favorites[k])
-                "SND_FAV" -> Utility.getSoundingSiteName(favorites[k])
-                "NWS_TEXT_FAV" -> UtilityWpcText.getLabel(favorites[k])
-                "SPCMESO_FAV" -> UtilitySpcMeso.getLabelFromParam(favorites[k])
-                "SPCSREF_FAV" -> ""
-                else -> "FIXME"
+            val name = when (type) {
+                FavoriteType.RID -> Utility.getRadarSiteName(favorites[k])
+                FavoriteType.WFO -> Utility.getWfoSiteName(favorites[k])
+                FavoriteType.SND -> Utility.getSoundingSiteName(favorites[k])
+                FavoriteType.NWS_TEXT -> UtilityWpcText.getLabel(favorites[k])
+                FavoriteType.SPCMESO -> UtilitySpcMeso.getLabelFromParam(favorites[k])
+                FavoriteType.SREF -> ""
             }
             if (k == 1 || k == 2) {
                 returnList[k] = favorites[k]

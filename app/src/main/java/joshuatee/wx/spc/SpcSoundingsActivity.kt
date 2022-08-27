@@ -82,7 +82,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.sndFav, office, prefToken)
+        locations = UtilityFavorites.setupMenu(this, UIPreferences.sndFav, office, FavoriteType.SND)
         invalidateOptionsMenu()
         if (UIPreferences.sndFav.contains(":$office:")) {
             star.setIcon(GlobalVariables.STAR_ICON)
@@ -152,7 +152,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.sndFav, office, prefToken)
+        locations = UtilityFavorites.setupMenu(this, UIPreferences.sndFav, office, FavoriteType.SND)
         when (item.itemId) {
             R.id.action_sector -> ObjectDialogue.generic(this, locations, ::getContent) {
                 if (locations.isNotEmpty()) {

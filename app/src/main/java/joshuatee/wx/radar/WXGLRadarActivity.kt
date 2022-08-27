@@ -475,7 +475,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, nexradUI.prefToken)
+        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, UIPreferences.ridFav, nexradState.radarSite, FavoriteType.RID)
         when (item.itemId) {
             R.id.action_sector -> {
                 ObjectDialogue.generic(this, nexradState.radarSitesForFavorites, ::getContent) {

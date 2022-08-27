@@ -86,7 +86,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
         star = objectToolbarBottom.getFavIcon()
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
+        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
         imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(scrollView))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
@@ -94,7 +94,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     override fun onRestart() {
         if (ridFavOld != UIPreferences.wfoFav) {
-            locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
+            locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
         }
         super.onRestart()
     }
@@ -116,7 +116,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         scrollView.visibility = View.VISIBLE
         wfo = loc.uppercase(Locale.US)
         mapShown = false
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
+        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
         getContent()
     }
 
@@ -125,7 +125,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
+        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
         when (item.itemId) {
             R.id.action_sector -> ObjectDialogue.generic(this, locations, ::getContent) {
                 if (locations.isNotEmpty()) {
@@ -146,7 +146,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, prefToken)
+        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
         invalidateOptionsMenu()
         if (UIPreferences.wfoFav.contains(":$wfo:")) {
             star.setIcon(GlobalVariables.STAR_ICON)

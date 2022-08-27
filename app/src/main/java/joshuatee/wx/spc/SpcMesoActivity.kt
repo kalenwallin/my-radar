@@ -202,7 +202,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         displayData.objectAnimates.forEach {
             it.stop()
         }
-        favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], prefToken)
+        favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], FavoriteType.SPCMESO)
         invalidateOptionsMenu()
         if (UIPreferences.spcMesoFav.contains(":" + displayData.param[curImg] + ":"))
             star.setIcon(GlobalVariables.STAR_ICON)
@@ -380,7 +380,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
-        favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], prefToken)
+        favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], FavoriteType.SPCMESO)
         when (item.itemId) {
             R.id.action_product -> ObjectDialogue.generic(this, favListParm, {}) {
                 when (it) {

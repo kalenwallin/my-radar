@@ -24,6 +24,7 @@ package joshuatee.wx.radar
 import android.graphics.Color
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
@@ -38,7 +39,7 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
     val prefToken = "RID_FAV"
 
     fun getContentPrep() {
-        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(activity, UIPreferences.ridFav, nexradState.radarSite, prefToken)
+        nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(activity, UIPreferences.ridFav, nexradState.radarSite, FavoriteType.RID)
         activity.invalidateOptionsMenu()
         nexradState.adjustForTdwrSinglePane()
         activity.title = nexradState.product
