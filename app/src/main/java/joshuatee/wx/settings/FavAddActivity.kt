@@ -44,7 +44,6 @@ class FavAddActivity : BaseActivity() {
 
     companion object { const val TYPE = "" }
 
-    private var prefToken = ""
     private var data = listOf<String>()
     private var dataTokens = listOf<String>()
     private lateinit var type: FavoriteType
@@ -55,32 +54,26 @@ class FavAddActivity : BaseActivity() {
         var verboseTitle = ""
         when (type) {
             FavoriteType.SND -> {
-                prefToken = "SND_FAV"
                 data = GlobalArrays.soundingSites.map { "$it " + Utility.getSoundingSiteName(it) }
                 verboseTitle = "sounding site"
             }
             FavoriteType.WFO -> {
-                prefToken = "WFO_FAV"
                 data = GlobalArrays.wfos
                 verboseTitle = "NWS office"
             }
             FavoriteType.RID -> {
-                prefToken = "RID_FAV"
                 data = GlobalArrays.radars + GlobalArrays.tdwrRadars
                 verboseTitle = "radar site"
             }
             FavoriteType.NWS_TEXT -> {
-                prefToken = "NWS_TEXT_FAV"
                 data = UtilityWpcText.labels
                 verboseTitle = "text product"
             }
             FavoriteType.SREF -> {
-                prefToken = "SREF_FAV"
                 data = UtilityModelSpcSrefInterface.params
                 verboseTitle = "parameter"
             }
             FavoriteType.SPCMESO -> {
-                prefToken = "SPCMESO_FAV"
                 data = UtilitySpcMeso.labels
                 dataTokens = UtilitySpcMeso.params
                 verboseTitle = "parameter"
@@ -92,7 +85,7 @@ class FavAddActivity : BaseActivity() {
 
     private fun itemClicked(position: Int) {
         val item = data[position]
-        var favoriteString = Utility.readPref(this, prefToken, UtilityFavorites.initialValue)
+        var favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
         val tmpArr = when (type) {
             FavoriteType.SPCMESO -> {
                 if (dataTokens[position].contains(":")) {
@@ -121,15 +114,11 @@ class FavAddActivity : BaseActivity() {
                 FavoriteType.SPCMESO -> UtilitySpcMeso.params[position] + ":"
                 else -> tmpArr[0] + ":"
             }
-            Utility.writePref(this, prefToken, favoriteString)
-            saveMyApp(favoriteString)
+            Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
+            UIPreferences.favorites[type] = favoriteString
             toolbar.subtitle = "Last added: $item"
         } else {
             toolbar.subtitle = "Already added: $item"
         }
-    }
-
-    private fun saveMyApp(favorite: String) {
-        UIPreferences.favorites[type] = favorite
     }
 }

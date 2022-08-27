@@ -44,7 +44,6 @@ class FavRemoveActivity : BaseActivity() {
 
     private var favorites = mutableListOf<String>()
     private var favoriteString = ""
-    private var prefToken = ""
     private var prefTokenLocation = ""
     private var labels = mutableListOf<String>()
     private lateinit var objectRecyclerView: ObjectRecyclerView
@@ -58,34 +57,28 @@ class FavRemoveActivity : BaseActivity() {
         var verboseTitle = ""
         when (type) {
             FavoriteType.SND -> {
-                prefToken = "SND_FAV"
                 prefTokenLocation = "NWS_LOCATION_"
                 verboseTitle = "sounding sites"
             }
             FavoriteType.WFO -> {
-                prefToken = "WFO_FAV"
                 prefTokenLocation = "NWS_LOCATION_"
                 verboseTitle = "NWS offices"
             }
             FavoriteType.RID -> {
-                prefToken = "RID_FAV"
                 prefTokenLocation = "RID_LOC_"
                 verboseTitle = "radar sites"
             }
             FavoriteType.NWS_TEXT -> {
-                prefToken = "NWS_TEXT_FAV"
                 verboseTitle = "text products"
             }
             FavoriteType.SREF -> {
-                prefToken = "SREF_FAV"
                 verboseTitle = "parameters"
             }
             FavoriteType.SPCMESO -> {
-                prefToken = "SPCMESO_FAV"
                 verboseTitle = "parameters"
             }
         }
-        favoriteString = Utility.readPref(this, prefToken, UtilityFavorites.initialValue)
+        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
         title = "Modify $verboseTitle"
         toolbar.subtitle = "Tap item to delete or move."
         updateList()
@@ -109,7 +102,7 @@ class FavRemoveActivity : BaseActivity() {
     }
 
     private fun moveUp(position: Int) {
-        favoriteString = Utility.readPref(this, prefToken, "")
+        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
         favorites.clear()
         favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
@@ -128,13 +121,13 @@ class FavRemoveActivity : BaseActivity() {
         favorites.forEach {
             favoriteString += ":$it"
         }
-        Utility.writePref(this, prefToken, "$favoriteString:")
+        Utility.writePref(this, UtilityFavorites.getPrefToken(type), "$favoriteString:")
         updateList()
         objectRecyclerView.notifyDataSetChanged()
     }
 
     private fun moveDown(pos: Int) {
-        favoriteString = Utility.readPref(this, prefToken, "")
+        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
         favorites.clear()
         favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
@@ -150,7 +143,7 @@ class FavRemoveActivity : BaseActivity() {
         }
         favoriteString = initialValue
         favorites.forEach { favoriteString += ":$it" }
-        Utility.writePref(this, prefToken, "$favoriteString:")
+        Utility.writePref(this, UtilityFavorites.getPrefToken(type), "$favoriteString:")
         updateList()
         objectRecyclerView.notifyDataSetChanged()
     }
@@ -166,8 +159,8 @@ class FavRemoveActivity : BaseActivity() {
         }
     }
 
-    private fun saveMyApp(favorite: String) {
-        UIPreferences.favorites[type] = favorite
+    private fun saveMyApp(s: String) {
+        UIPreferences.favorites[type] = s
     }
 
     private fun findSpcMesoLabel(rid: String): String {
@@ -189,17 +182,17 @@ class FavRemoveActivity : BaseActivity() {
     private fun deleteItem(position: Int) {
         when (type) {
             FavoriteType.SPCMESO -> {
-                favoriteString = Utility.readPref(this, prefToken, " : :")
+                favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
                 favoriteString = favoriteString.replace(favorites[position] + ":", "")
                 objectRecyclerView.deleteItem(position)
-                Utility.writePref(this, prefToken, favoriteString)
+                Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
                 saveMyApp(favoriteString)
             }
             else -> {
-                favoriteString = Utility.readPref(this, prefToken, " : :")
+                favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
                 favoriteString = favoriteString.replace(favorites[position] + ":", "")
                 objectRecyclerView.deleteItem(position)
-                Utility.writePref(this, prefToken, favoriteString)
+                Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
                 saveMyApp(favoriteString)
             }
         }
