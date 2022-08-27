@@ -27,11 +27,12 @@
 ```
 [[_TOC_]]
 
-## 55680 2022_08_26
+## 55680 2022_08_27
 * [REF] misc refactor
 * [ADD] long press radar status message shows nearest radar to where long press occurred - not radar currently selected
 * [FIX] handle RSM (radar status message) better for terminal radars
 * [FIX] SPC SWO Day X State graphic - don't like AK/HI in menu as SPC only covers CONUS
+* [FIX] Revert this change as it breaks the radar on the main screen when "center on location" is enabled: location dot on main screen will continue to be dot with circle around it (for now)
 
 ## 55679 2022_08_24
 * [REF] misc refactor
