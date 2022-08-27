@@ -173,7 +173,7 @@ class SevereDashboardActivity : BaseActivity() {
                 if (it < numbers.size) {
                     val number = numbers[it]
                     val type = types[it]
-                    card.connect { Route.mcd(this, arrayOf(number, "", type)) }
+                    card.connect { Route.mcd(this, number, type) }
                 }
             }
         }

@@ -93,8 +93,8 @@ class Route() {
             context.startActivity(intent)
         }
 
-        fun mcd(context: Context, array: Array<String>) {
-            Route(context, SpcMcdWatchShowActivity::class.java, SpcMcdWatchShowActivity.NUMBER, array)
+        fun mcd(context: Context, number: String, type: String) {
+            Route(context, SpcMcdWatchShowActivity::class.java, SpcMcdWatchShowActivity.NUMBER, arrayOf(number, type))
         }
 
         fun sounding(context: Context) {

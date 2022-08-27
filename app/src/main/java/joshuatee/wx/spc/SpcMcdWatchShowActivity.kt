@@ -44,7 +44,8 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     //
     // Arguments
     //
-    // 1: number of MCD, WAT, or MPD such as 0403
+    // 1: number of MCD, WAT, or MPD such as "0403"
+    // 2: type such as "MCD", "WATCH", "MPD"
     //
 
     companion object { const val NUMBER = "" }
@@ -69,7 +70,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
         cardText = CardText(this, box, toolbar, toolbarBottom)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         number = arguments[0]
-        objectWatchProduct = when (arguments[2]) {
+        objectWatchProduct = when (arguments[1]) {
             "MCD" -> ObjectWatchProduct(PolygonType.MCD, number)
             "WATCH" -> ObjectWatchProduct(PolygonType.WATCH, number)
             "MPD" -> ObjectWatchProduct(PolygonType.MPD, number)
