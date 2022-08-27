@@ -30,7 +30,7 @@
 [[_TOC_]]
 
 ## 55682 2022_08_27
-* [REF] misc refactor
+* [REF] misc refactor - remove Route.image that fills background to white (test NHC)
 * [ADD] In US Alerts submenu, show Alaska instead of AK (and same for HI)
 
 ## 55681 2022_08_27
