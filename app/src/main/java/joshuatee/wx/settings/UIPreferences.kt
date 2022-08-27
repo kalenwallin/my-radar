@@ -28,8 +28,10 @@ import androidx.core.content.ContextCompat
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFavorites
 
 object UIPreferences {
 
@@ -113,6 +115,7 @@ object UIPreferences {
     var homescreenFav = ""
     var locDisplayImg = false
 
+    var favorites = mutableMapOf<FavoriteType, String>()
     var wfoFav = ""
     var ridFav = ""
     var sndFav = ""
@@ -224,6 +227,9 @@ object UIPreferences {
         locDisplayImg = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
 
         // Favorites with activities TODO FIXME use map on FavoriteType
+        FavoriteType.values().forEach {
+            favorites[it] = getInitialPreferenceString(UtilityFavorites.getPrefToken(it), GlobalVariables.prefSeparator)
+        }
         wfoFav = getInitialPreferenceString("WFO_FAV", GlobalVariables.prefSeparator)
         ridFav = getInitialPreferenceString("RID_FAV", GlobalVariables.prefSeparator)
         sndFav = getInitialPreferenceString("SND_FAV", GlobalVariables.prefSeparator)

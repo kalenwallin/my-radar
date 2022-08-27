@@ -109,5 +109,5 @@ object UtilityFavorites {
         }
     }
 
-    private fun getPrefToken(type: FavoriteType) = type.name + "_FAV"
+    fun getPrefToken(type: FavoriteType) = type.name + "_FAV"
 }
