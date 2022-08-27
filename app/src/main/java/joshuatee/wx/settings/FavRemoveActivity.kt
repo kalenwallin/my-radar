@@ -36,7 +36,7 @@ class FavRemoveActivity : BaseActivity() {
     // called from various activities that need favorite management,
     // allows one to remove from list of favorite sites and reorder
     //
-    // arg1: type such as "SND", "WFO", and "RID" (among others)
+    // arg1: type such as "SND", "WFO", "SREF", "SPCMESO", "NWSTEXT", and "RID"
     //
 
     companion object { const val TYPE = "" }

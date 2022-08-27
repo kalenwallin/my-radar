@@ -34,6 +34,7 @@
 * [REF] misc refactor - remove Route.image that fills background to white (test NHC)
 * [ADD] In US Alerts submenu, show Alaska instead of AK (and same for HI)
 * [FIX] In nexrad widget, draw county line below stateline
+* [ADD] use enum for fav mgmt
 
 ## 55681 2022_08_27
 * [REF] misc refactor
