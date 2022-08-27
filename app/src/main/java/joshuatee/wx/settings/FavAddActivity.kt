@@ -25,6 +25,7 @@ import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.models.UtilityModelSpcSrefInterface
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.ui.ObjectRecyclerView
@@ -46,39 +47,39 @@ class FavAddActivity : BaseActivity() {
     private var prefToken = ""
     private var data = listOf<String>()
     private var dataTokens = listOf<String>()
-    private var type = ""
+    private lateinit var type: FavoriteType
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
-        type = intent.getStringArrayExtra(TYPE)!![0]
+        type = FavoriteType.stringToType(intent.getStringArrayExtra(TYPE)!![0])
         var verboseTitle = ""
         when (type) {
-            "SND" -> {
+            FavoriteType.SND -> {
                 prefToken = "SND_FAV"
                 data = GlobalArrays.soundingSites.map { "$it " + Utility.getSoundingSiteName(it) }
                 verboseTitle = "sounding site"
             }
-            "WFO" -> {
+            FavoriteType.WFO -> {
                 prefToken = "WFO_FAV"
                 data = GlobalArrays.wfos
                 verboseTitle = "NWS office"
             }
-            "RID" -> {
+            FavoriteType.RID -> {
                 prefToken = "RID_FAV"
                 data = GlobalArrays.radars + GlobalArrays.tdwrRadars
                 verboseTitle = "radar site"
             }
-            "NWSTEXT" -> {
+            FavoriteType.NWSTEXT -> {
                 prefToken = "NWS_TEXT_FAV"
                 data = UtilityWpcText.labels
                 verboseTitle = "text product"
             }
-            "SREF" -> {
+            FavoriteType.SREF -> {
                 prefToken = "SREF_FAV"
                 data = UtilityModelSpcSrefInterface.params
                 verboseTitle = "parameter"
             }
-            "SPCMESO" -> {
+            FavoriteType.SPCMESO -> {
                 prefToken = "SPCMESO_FAV"
                 data = UtilitySpcMeso.labels
                 dataTokens = UtilitySpcMeso.params
@@ -93,14 +94,14 @@ class FavAddActivity : BaseActivity() {
         val item = data[position]
         var favoriteString = Utility.readPref(this, prefToken, UtilityFavorites.initialValue)
         val tmpArr = when (type) {
-            "SPCMESO" -> {
+            FavoriteType.SPCMESO -> {
                 if (dataTokens[position].contains(":")) {
                     dataTokens[position].split(":").dropLastWhile { it.isEmpty() }
                 } else {
                     dataTokens[position].split(" ").dropLastWhile { it.isEmpty() }
                 }
             }
-            "SND" -> {
+            FavoriteType.SND -> {
                 if (GlobalArrays.soundingSites[position].contains(":")) {
                     GlobalArrays.soundingSites[position].split(":").dropLastWhile { it.isEmpty() }
                 } else {
@@ -117,7 +118,7 @@ class FavAddActivity : BaseActivity() {
         }
         if (!favoriteString.contains(tmpArr[0])) {
             favoriteString += when (type) {
-                "SPCMESO" -> UtilitySpcMeso.params[position] + ":"
+                FavoriteType.SPCMESO -> UtilitySpcMeso.params[position] + ":"
                 else -> tmpArr[0] + ":"
             }
             Utility.writePref(this, prefToken, favoriteString)
@@ -130,12 +131,12 @@ class FavAddActivity : BaseActivity() {
 
     private fun saveMyApp(favorite: String) {
         when (type) {
-            "SND" -> UIPreferences.sndFav = favorite
-            "WFO" -> UIPreferences.wfoFav = favorite
-            "RID" -> UIPreferences.ridFav = favorite
-            "NWSTEXT" -> UIPreferences.nwsTextFav = favorite
-            "SREF" -> UIPreferences.srefFav = favorite
-            "SPCMESO" -> UIPreferences.spcMesoFav = favorite
+            FavoriteType.SND -> UIPreferences.sndFav = favorite
+            FavoriteType.WFO -> UIPreferences.wfoFav = favorite
+            FavoriteType.RID -> UIPreferences.ridFav = favorite
+            FavoriteType.NWSTEXT -> UIPreferences.nwsTextFav = favorite
+            FavoriteType.SREF -> UIPreferences.srefFav = favorite
+            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favorite
         }
     }
 }
