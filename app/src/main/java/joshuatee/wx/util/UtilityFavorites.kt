@@ -31,10 +31,8 @@ import joshuatee.wx.wpc.UtilityWpcText
 
 object UtilityFavorites {
 
-    private const val delimToken = " "
     const val initialValue = " : : :"
 
-    // TODO refactor method/var names
     private fun checkAndCorrect(context: Context, type: FavoriteType) {
         if (UIPreferences.favorites[type]!!.contains("::")) {
             val newFav = UIPreferences.favorites[type]!!.replace(":{2,}".toRegex(), ":")
@@ -73,7 +71,7 @@ object UtilityFavorites {
             if (k == 1 || k == 2) {
                 returnList[k] = favorites[k]
             } else {
-                returnList[k] = favorites[k] + delimToken + name
+                returnList[k] = favorites[k] + " " + name
             }
         }
         return returnList
