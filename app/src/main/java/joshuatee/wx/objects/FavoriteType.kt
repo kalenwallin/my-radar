@@ -27,5 +27,19 @@ enum class FavoriteType {
     SREF,
     SPCMESO,
     NWSTEXT,
-    RID
+    RID;
+
+    companion object {
+        fun stringToType(typeAsString: String): FavoriteType {
+            return when (typeAsString) {
+                "SND" -> SND
+                "WFO" -> WFO
+                "SREF" -> SREF
+                "SPCMESO" -> SPCMESO
+                "NWSTEXT" -> NWSTEXT
+                "RID" -> RID
+                else -> RID
+            }
+        }
+    }
 }
