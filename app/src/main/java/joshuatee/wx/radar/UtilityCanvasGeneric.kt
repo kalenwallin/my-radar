@@ -29,6 +29,7 @@ import android.graphics.Paint.Style
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityLog
+import java.lang.Math.ceil
 import java.nio.ByteBuffer
 
 internal object UtilityCanvasGeneric {
@@ -37,14 +38,14 @@ internal object UtilityCanvasGeneric {
             projectionType: ProjectionType,
             bitmap: Bitmap,
             radarSite: String,
-            lineWidth: Int,
             geographyType: RadarGeometryTypeEnum,
             genericByteBuffer: ByteBuffer
     ) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.STROKE
-        paint.strokeWidth = lineWidth.toFloat()
+//        paint.strokeWidth = lineWidth.toFloat()
+        paint.strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
         paint.color = RadarGeometry.dataByType[geographyType]!!.colorInt
         if (projectionType.needsCanvasShift) {
             canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)

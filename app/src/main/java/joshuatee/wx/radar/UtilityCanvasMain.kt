@@ -89,7 +89,6 @@ object UtilityCanvasMain {
             bitmapCanvas: Bitmap,
             projectionType: ProjectionType,
             radarSite: String,
-            hwLineWidth: Int,
             citySize: Int,
             isInteractive: Boolean
     ) {
@@ -120,7 +119,6 @@ object UtilityCanvasMain {
                     projectionType,
                     bitmapCanvas,
                     radarSite,
-                    hwLineWidth,
                     RadarGeometryTypeEnum.HwLines,
                     geometryData.highways
             )
@@ -133,7 +131,6 @@ object UtilityCanvasMain {
                     projectionType,
                     bitmapCanvas,
                     radarSite,
-                    1,
                     RadarGeometryTypeEnum.StateLines,
                     geometryData.stateLines
             )
@@ -142,7 +139,6 @@ object UtilityCanvasMain {
                         projectionType,
                         bitmapCanvas,
                         radarSite,
-                        hwLineWidth,
                         RadarGeometryTypeEnum.LakeLines,
                         geometryData.lakes
                 )
@@ -154,7 +150,6 @@ object UtilityCanvasMain {
                         projectionType,
                         bitmapCanvas,
                         radarSite,
-                        hwLineWidth,
                         RadarGeometryTypeEnum.CountyLines,
                         geometryData.counties
                 )

@@ -49,7 +49,6 @@ object UtilityUSImgWX {
         var tdwr = false
         var ridTdwr = ""
         var scaleType = ProjectionType.WX_RENDER
-        val hwLineWidth = 1
         if (WXGLNexrad.isProductTdwr(product)) {
             ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
             tdwr = true
@@ -86,7 +85,7 @@ object UtilityUSImgWX {
                 radarSite = ridTdwr
             }
             val citySize = 18
-            UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, hwLineWidth, citySize, isInteractive)
+            UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, isInteractive)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
             layers.add(colorDrawable)
             layers.add(BitmapDrawable(context.resources, bitmapCanvas))
@@ -126,7 +125,7 @@ object UtilityUSImgWX {
             radarSite = ridTdwr
         }
         val citySize = 18
-        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, hwLineWidth, citySize, isInteractive)
+        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, isInteractive)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
         layers.add(colorDrawable)
         layers.add(BitmapDrawable(context.resources, bitmapCanvas))
@@ -168,7 +167,7 @@ object UtilityUSImgWX {
             }
         }
         val citySize = 20
-        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, hwLineWidth, citySize, isInteractive)
+        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, isInteractive)
         val delay = UtilityImg.animInterval(context)
         (0 until frameCount).forEach {
             val layers = arrayOf(cd, BitmapDrawable(context.resources, bitmaps[it]), BitmapDrawable(context.resources, bitmapCanvas))

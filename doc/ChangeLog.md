@@ -29,6 +29,7 @@
 
 ## 55681 2022_08_27
 * [REF] misc refactor
+* [ADD] Nexrad radar widget now respects geographic line size setting as used for the main program Nexrad
 
 ## 55680 2022_08_27
 * [REF] misc refactor
