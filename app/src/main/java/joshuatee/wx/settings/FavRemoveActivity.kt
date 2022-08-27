@@ -23,6 +23,7 @@ package joshuatee.wx.settings
 
 import android.os.Bundle
 import joshuatee.wx.R
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.spc.UtilitySpcMeso
@@ -47,40 +48,42 @@ class FavRemoveActivity : BaseActivity() {
     private var prefTokenLocation = ""
     private var labels = mutableListOf<String>()
     private lateinit var objectRecyclerView: ObjectRecyclerView
-    private var type = ""
+    private lateinit var type: FavoriteType
+//    private var type = ""
     private val initialValue = " : : "
     private val startIndex = 3
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
 //        val arguments = intent.getStringArrayExtra(TYPE)!!
-        type = intent.getStringArrayExtra(TYPE)!![0]
+//        type = intent.getStringArrayExtra(TYPE)!![0]
+        type = FavoriteType.stringToType(intent.getStringArrayExtra(TYPE)!![0])
         var verboseTitle = ""
         when (type) {
-            "SND" -> {
+            FavoriteType.SND -> {
                 prefToken = "SND_FAV"
                 prefTokenLocation = "NWS_LOCATION_"
                 verboseTitle = "sounding sites"
             }
-            "WFO" -> {
+            FavoriteType.WFO -> {
                 prefToken = "WFO_FAV"
                 prefTokenLocation = "NWS_LOCATION_"
                 verboseTitle = "NWS offices"
             }
-            "RID" -> {
+            FavoriteType.RID -> {
                 prefToken = "RID_FAV"
                 prefTokenLocation = "RID_LOC_"
                 verboseTitle = "radar sites"
             }
-            "NWSTEXT" -> {
+            FavoriteType.NWSTEXT -> {
                 prefToken = "NWS_TEXT_FAV"
                 verboseTitle = "text products"
             }
-            "SREF" -> {
+            FavoriteType.SREF -> {
                 prefToken = "SREF_FAV"
                 verboseTitle = "parameters"
             }
-            "SPCMESO" -> {
+            FavoriteType.SPCMESO -> {
                 prefToken = "SPCMESO_FAV"
                 verboseTitle = "parameters"
             }
@@ -100,9 +103,9 @@ class FavRemoveActivity : BaseActivity() {
         labels.clear()
         favorites.forEach {
             when (type) {
-                "NWSTEXT" -> labels.add(getFullString(it))
-                "SREF" -> labels.add(it)
-                "SPCMESO" -> labels.add(findSpcMesoLabel(it))
+                FavoriteType.NWSTEXT -> labels.add(getFullString(it))
+                FavoriteType.SREF -> labels.add(it)
+                FavoriteType.SPCMESO -> labels.add(findSpcMesoLabel(it))
                 else -> labels.add(getFullString(it))
             }
         }
@@ -157,24 +160,23 @@ class FavRemoveActivity : BaseActivity() {
 
     private fun getFullString(shortCode: String): String {
         return when (type) {
-            "SND" -> Utility.getSoundingSiteName(shortCode)
-            "WFO" -> shortCode + ": " + Utility.getWfoSiteName(shortCode)
-            "RID" -> shortCode + ": " + Utility.getRadarSiteName(shortCode)
-            "NWSTEXT" -> shortCode + ": " + UtilityWpcText.getLabel(shortCode)
-            "SREF" -> shortCode
-            "SPCMESO" -> findSpcMesoLabel(shortCode)
-            else -> ""
+            FavoriteType.SND -> Utility.getSoundingSiteName(shortCode)
+            FavoriteType.WFO -> shortCode + ": " + Utility.getWfoSiteName(shortCode)
+            FavoriteType.RID -> shortCode + ": " + Utility.getRadarSiteName(shortCode)
+            FavoriteType.NWSTEXT -> shortCode + ": " + UtilityWpcText.getLabel(shortCode)
+            FavoriteType.SREF -> shortCode
+            FavoriteType.SPCMESO -> findSpcMesoLabel(shortCode)
         }
     }
 
     private fun saveMyApp(favorite: String) {
         when (type) {
-            "SND" -> UIPreferences.sndFav = favorite
-            "WFO" -> UIPreferences.wfoFav = favorite
-            "RID" -> UIPreferences.ridFav = favorite
-            "NWSTEXT" -> UIPreferences.nwsTextFav = favorite
-            "SREF" -> UIPreferences.srefFav = favorite
-            "SPCMESO" -> UIPreferences.spcMesoFav = favorite
+            FavoriteType.SND -> UIPreferences.sndFav = favorite
+            FavoriteType.WFO -> UIPreferences.wfoFav = favorite
+            FavoriteType.RID -> UIPreferences.ridFav = favorite
+            FavoriteType.NWSTEXT -> UIPreferences.nwsTextFav = favorite
+            FavoriteType.SREF -> UIPreferences.srefFav = favorite
+            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favorite
         }
     }
 
@@ -196,7 +198,7 @@ class FavRemoveActivity : BaseActivity() {
 
     private fun deleteItem(position: Int) {
         when (type) {
-            "SPCMESO" -> {
+            FavoriteType.SPCMESO -> {
                 favoriteString = Utility.readPref(this, prefToken, " : :")
                 favoriteString = favoriteString.replace(favorites[position] + ":", "")
                 objectRecyclerView.deleteItem(position)
