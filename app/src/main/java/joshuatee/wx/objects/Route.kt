@@ -228,13 +228,14 @@ class Route() {
         }
 
         fun spcSwoSummary(context: Context) {
-            Route(context, SpcSwoSummaryActivity::class.java )
+            Route(context, SpcSwoSummaryActivity::class.java)
         }
 
         fun spcTstorm(context: Context) {
             Route(context, SpcThunderStormOutlookActivity::class.java)
         }
 
+        // TODO FIXME
         fun model(context: Context, array: Array<String>) {
             Route(context, ModelsGenericActivity::class.java, ModelsGenericActivity.INFO, array)
         }
