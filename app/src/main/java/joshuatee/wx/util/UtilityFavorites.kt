@@ -32,8 +32,6 @@ import joshuatee.wx.wpc.UtilityWpcText
 object UtilityFavorites {
 
     private const val delimToken = " "
-    private const val addString = "Add..."
-    private const val modifyString = "Modify..."
     const val initialValue = " : : :"
 
     // TODO refactor method/var names
@@ -60,8 +58,8 @@ object UtilityFavorites {
             favorites = MutableList(3) { "" }
         }
         favorites[0] = value
-        favorites[1] = addString
-        favorites[2] = modifyString
+        favorites[1] = "Add..."
+        favorites[2] = "Modify..."
         val returnList = MutableList(favorites.size) { "" }
         favorites.indices.forEach { k ->
             val name = when (type) {
