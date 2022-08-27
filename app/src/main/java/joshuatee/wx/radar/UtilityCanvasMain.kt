@@ -126,6 +126,17 @@ object UtilityCanvasMain {
         if (RadarPreferences.cities && cityProvider) {
             UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
         }
+        if (countyProvider) {
+            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
+                UtilityCanvasGeneric.draw(
+                        projectionType,
+                        bitmapCanvas,
+                        radarSite,
+                        RadarGeometryTypeEnum.CountyLines,
+                        geometryData.counties
+                )
+            }
+        }
         if (stateLinesProvider) {
             UtilityCanvasGeneric.draw(
                     projectionType,
@@ -141,17 +152,6 @@ object UtilityCanvasMain {
                         radarSite,
                         RadarGeometryTypeEnum.LakeLines,
                         geometryData.lakes
-                )
-            }
-        }
-        if (countyProvider) {
-            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
-                UtilityCanvasGeneric.draw(
-                        projectionType,
-                        bitmapCanvas,
-                        radarSite,
-                        RadarGeometryTypeEnum.CountyLines,
-                        geometryData.counties
                 )
             }
         }
