@@ -51,14 +51,6 @@ object UtilityFavorites {
     private fun savePref(context: Context, value: String, type: FavoriteType) {
         Utility.writePref(context, getPrefToken(type), value)
         UIPreferences.favorites[type] = value
-//        when (type) {
-//            FavoriteType.WFO -> UIPreferences.wfoFav = value
-//            FavoriteType.RID -> UIPreferences.ridFav = value
-//            FavoriteType.SND -> UIPreferences.sndFav = value
-//            FavoriteType.SREF -> UIPreferences.srefFav = value
-//            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = value
-//            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = value
-//        }
     }
 
     fun setupMenu(context: Context, value: String, type: FavoriteType): List<String> {
@@ -101,14 +93,6 @@ object UtilityFavorites {
         // TODO FIXME savePref ?
         Utility.writePref(context, getPrefToken(type), favoriteString)
         UIPreferences.favorites[type] = favoriteString
-//        when (type) {
-//            FavoriteType.RID -> UIPreferences.ridFav = favoriteString
-//            FavoriteType.WFO -> UIPreferences.wfoFav = favoriteString
-//            FavoriteType.SND -> UIPreferences.sndFav = favoriteString
-//            FavoriteType.SREF -> UIPreferences.srefFav = favoriteString
-//            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = favoriteString
-//            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favoriteString
-//        }
     }
 
     fun getPrefToken(type: FavoriteType) = type.name + "_FAV"

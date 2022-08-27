@@ -131,13 +131,5 @@ class FavAddActivity : BaseActivity() {
 
     private fun saveMyApp(favorite: String) {
         UIPreferences.favorites[type] = favorite
-//        when (type) {
-//            FavoriteType.SND -> UIPreferences.sndFav = favorite
-//            FavoriteType.WFO -> UIPreferences.wfoFav = favorite
-//            FavoriteType.RID -> UIPreferences.ridFav = favorite
-//            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = favorite
-//            FavoriteType.SREF -> UIPreferences.srefFav = favorite
-//            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favorite
-//        }
     }
 }
