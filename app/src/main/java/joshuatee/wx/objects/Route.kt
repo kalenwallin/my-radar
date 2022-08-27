@@ -310,12 +310,12 @@ class Route() {
             Route(context, ImageShowActivity::class.java, ImageShowActivity.URL, arrayOf(url, title))
         }
 
-        fun favoriteAdd(context: Context, array: Array<String>) {
-            Route(context, FavAddActivity::class.java, FavAddActivity.TYPE, array)
+        fun favoriteAdd(context: Context, type: String) {
+            Route(context, FavAddActivity::class.java, FavAddActivity.TYPE, arrayOf(type))
         }
 
-        fun favoriteRemove(context: Context, array: Array<String>) {
-            Route(context, FavRemoveActivity::class.java, FavRemoveActivity.TYPE, array)
+        fun favoriteRemove(context: Context, type: String) {
+            Route(context, FavRemoveActivity::class.java, FavRemoveActivity.TYPE, arrayOf(type))
         }
 
         fun text(context: Context, array: Array<String>) {

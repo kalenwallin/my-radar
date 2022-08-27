@@ -387,8 +387,8 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_product -> ObjectDialogue.generic(this, favListParm, {}) {
                 when (it) {
-                    1 -> Route.favoriteAdd(this, arrayOf("SPCMESO"))
-                    2 -> Route.favoriteRemove(this, arrayOf("SPCMESO"))
+                    1 -> Route.favoriteAdd(this, "SPCMESO")
+                    2 -> Route.favoriteRemove(this, "SPCMESO")
                     else -> showProductInFavList(it)
                 }
             }

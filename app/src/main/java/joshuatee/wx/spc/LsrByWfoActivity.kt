@@ -129,8 +129,8 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             R.id.action_sector -> ObjectDialogue.generic(this, locations, ::getContent) {
                 if (locations.isNotEmpty()) {
                     when (it) {
-                        1 -> Route.favoriteAdd(this, arrayOf("WFO"))
-                        2 -> Route.favoriteRemove(this, arrayOf("WFO"))
+                        1 -> Route.favoriteAdd(this, "WFO")
+                        2 -> Route.favoriteRemove(this, "WFO")
                         else -> wfo = locations[it].split(" ").getOrNull(0) ?: ""
                     }
                     if (firstTime) {

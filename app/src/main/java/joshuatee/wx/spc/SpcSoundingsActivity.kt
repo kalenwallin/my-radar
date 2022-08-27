@@ -160,8 +160,8 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
                         firstTime = false
                     }
                     when (it) {
-                        1 -> Route.favoriteAdd(this, arrayOf("SND"))
-                        2 -> Route.favoriteRemove(this, arrayOf("SND"))
+                        1 -> Route.favoriteAdd(this, "SND")
+                        2 -> Route.favoriteRemove(this, "SND")
                         else -> {
                             office = locations[it].split(" ").getOrNull(0) ?: ""
                             //getContent()

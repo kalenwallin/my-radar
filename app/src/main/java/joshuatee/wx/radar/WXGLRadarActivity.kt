@@ -482,8 +482,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     if (nexradState.radarSitesForFavorites.size > 2) {
                         stopAnimation()
                         when (it) {
-                            1 -> Route.favoriteAdd(this, arrayOf("RID"))
-                            2 -> Route.favoriteRemove(this, arrayOf("RID"))
+                            1 -> Route.favoriteAdd(this, "RID")
+                            2 -> Route.favoriteRemove(this, "RID")
                             else -> {
                                 if (nexradState.radarSitesForFavorites[it] == " ") {
                                     nexradState.radarSite = joshuatee.wx.settings.Location.rid

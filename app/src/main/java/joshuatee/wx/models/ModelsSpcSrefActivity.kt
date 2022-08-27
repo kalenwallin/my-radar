@@ -229,8 +229,8 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_param -> ObjectDialogue.generic(this, favList, ::getContent) {
                 when (it) {
-                    1 -> Route.favoriteAdd(this, arrayOf("SREF"))
-                    2 -> Route.favoriteRemove(this, arrayOf("SREF"))
+                    1 -> Route.favoriteAdd(this, "SREF")
+                    2 -> Route.favoriteRemove(this, "SREF")
                     else -> {
                         om.displayData.param[om.curImg] = favList[it].split(" ").safeGet(0)
                         getContent()

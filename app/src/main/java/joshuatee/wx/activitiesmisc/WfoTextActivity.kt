@@ -334,8 +334,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             R.id.action_sector -> ObjectDialogue.generic(this, locationList, ::getContent) {
                 if (locationList.isNotEmpty()) {
                     when (it) {
-                        1 -> Route.favoriteAdd(this, arrayOf("WFO"))
-                        2 -> Route.favoriteRemove(this, arrayOf("WFO"))
+                        1 -> Route.favoriteAdd(this, "WFO")
+                        2 -> Route.favoriteRemove(this, "WFO")
                         else -> {
                             wfo = locationList[it].split(" ").getOrNull(0) ?: ""
                             originalWfo = wfo

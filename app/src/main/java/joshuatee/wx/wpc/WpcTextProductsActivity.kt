@@ -154,8 +154,8 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             R.id.action_product -> {
                 ObjectDialogue.generic(this, products, ::getContent) {
                     when (it) {
-                        1 -> Route.favoriteAdd(this, arrayOf("NWSTEXT"))
-                        2 -> Route.favoriteRemove(this, arrayOf("NWSTEXT"))
+                        1 -> Route.favoriteAdd(this, "NWSTEXT")
+                        2 -> Route.favoriteRemove(this, "NWSTEXT")
                         else -> {
                             product = products[it].split(" ").getOrNull(0) ?: ""
                             getContent()

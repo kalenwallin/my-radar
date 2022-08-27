@@ -38,7 +38,7 @@ class FavAddActivity : BaseActivity() {
     // called from various activities that need favorite management,
     // allows one to add from list of favorite sites
     //
-    // arg1: type such as "SND", "WFO", and "RID" (among others)
+    // arg1: type such as "SND", "WFO", "SREF", "SPCMESO", "NWSTEXT", and "RID" (among others)
     //
 
     companion object { const val TYPE = "" }
