@@ -311,6 +311,7 @@ class Route() {
         }
 
         fun favoriteAdd(context: Context, type: String) {
+            // type should be FavoriteType, get String with type.name
             Route(context, FavAddActivity::class.java, FavAddActivity.TYPE, arrayOf(type))
         }
 
