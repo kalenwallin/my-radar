@@ -150,14 +150,10 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun showImageProduct(imageUrl: String, title: String) {
-        Route.image(this, arrayOf(imageUrl, title))
-    }
-
     private fun showImage(index: Int) {
         images[index].visibility = View.VISIBLE
         images[index].set(bitmaps[index], imagesPerRow)
-        images[index].connect { showImageProduct(urls[index], imageLabel) }
+        images[index].connect { Route.image(this, urls[index], imageLabel) }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
