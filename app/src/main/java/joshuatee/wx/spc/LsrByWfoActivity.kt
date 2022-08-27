@@ -121,7 +121,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, wfo, star, prefToken)
+        UtilityFavorites.toggle(this, wfo, star, FavoriteType.WFO)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

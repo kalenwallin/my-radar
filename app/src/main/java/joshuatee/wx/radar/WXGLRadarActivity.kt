@@ -375,7 +375,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, nexradUI.prefToken)
+        UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, FavoriteType.RID)
     }
 
     override fun onStop() {

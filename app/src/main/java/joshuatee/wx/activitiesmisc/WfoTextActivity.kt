@@ -270,7 +270,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, wfo, star, prefToken)
+        UtilityFavorites.toggle(this, wfo, star, FavoriteType.WFO)
     }
 
     private fun updateSubmenuNotificationText() {

@@ -468,6 +468,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, displayData.param[curImg], star, prefToken)
+        UtilityFavorites.toggle(this, displayData.param[curImg], star, FavoriteType.SPCMESO)
     }
 }

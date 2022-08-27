@@ -49,7 +49,7 @@ object UtilityFavorites {
     }
 
     private fun savePref(context: Context, value: String, type: FavoriteType) {
-        Utility.writePref(context, type.name + "_FAV", value)
+        Utility.writePref(context, getPrefToken(type), value)
         when (type) {
             FavoriteType.WFO -> UIPreferences.wfoFav = value
             FavoriteType.RID -> UIPreferences.ridFav = value
@@ -88,8 +88,8 @@ object UtilityFavorites {
         return returnList.toList()
     }
 
-    fun toggle(context: Context, value: String, star: MenuItem, prefToken: String) {
-        var favoriteString = Utility.readPref(context, prefToken, initialValue)
+    fun toggle(context: Context, value: String, star: MenuItem, type: FavoriteType) {
+        var favoriteString = Utility.readPref(context, getPrefToken(type), initialValue)
         if (favoriteString.contains(value)) {
             favoriteString = favoriteString.replace("$value:", "")
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
@@ -97,14 +97,17 @@ object UtilityFavorites {
             favoriteString = "$favoriteString$value:"
             star.setIcon(GlobalVariables.STAR_ICON)
         }
-        Utility.writePref(context, prefToken, favoriteString)
-        when (prefToken) {
-            "RID_FAV" -> UIPreferences.ridFav = favoriteString
-            "WFO_FAV" -> UIPreferences.wfoFav = favoriteString
-            "SND_FAV" -> UIPreferences.sndFav = favoriteString
-            "SREF_FAV" -> UIPreferences.srefFav = favoriteString
-            "NWS_TEXT_FAV" -> UIPreferences.nwsTextFav = favoriteString
-            "SPCMESO_FAV" -> UIPreferences.spcMesoFav = favoriteString
+        // TODO FIXME savePref ?
+        Utility.writePref(context, getPrefToken(type), favoriteString)
+        when (type) {
+            FavoriteType.RID -> UIPreferences.ridFav = favoriteString
+            FavoriteType.WFO -> UIPreferences.wfoFav = favoriteString
+            FavoriteType.SND -> UIPreferences.sndFav = favoriteString
+            FavoriteType.SREF -> UIPreferences.srefFav = favoriteString
+            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = favoriteString
+            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favoriteString
         }
     }
+
+    private fun getPrefToken(type: FavoriteType) = type.name + "_FAV"
 }

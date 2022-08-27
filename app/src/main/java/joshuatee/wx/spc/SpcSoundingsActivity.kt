@@ -148,7 +148,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, office, star, prefToken)
+        UtilityFavorites.toggle(this, office, star, FavoriteType.SND)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

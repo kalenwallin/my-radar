@@ -254,7 +254,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, "SREF_FAV")
+        UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, FavoriteType.SREF)
     }
 
     private fun refreshSpinner() {

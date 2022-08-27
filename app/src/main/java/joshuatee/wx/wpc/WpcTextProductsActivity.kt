@@ -64,7 +64,6 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
-    private val prefToken = "NWS_TEXT_FAV"
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.wpctext_products_top, menu)
@@ -170,7 +169,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, product, star, prefToken)
+        UtilityFavorites.toggle(this, product, star, FavoriteType.NWS_TEXT)
     }
 
     private fun changeProduct() {
