@@ -100,9 +100,7 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
         } else {
             image.set(objectWatchProduct.bitmap)
         }
-        image.connect {
-            Route.image(this, arrayOf(objectWatchProduct.imgUrl, objectWatchProduct.title, "true"))
-        }
+        image.connect { Route.image(this, objectWatchProduct.imgUrl, objectWatchProduct.title) }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
