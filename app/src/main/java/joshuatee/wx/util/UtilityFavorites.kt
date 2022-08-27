@@ -37,32 +37,33 @@ object UtilityFavorites {
     const val initialValue = " : : :"
 
     // TODO refactor method/var names
-    private fun checkAndCorrect(context: Context, value: String, type: FavoriteType) {
-        if (value.contains("::")) {
-            val newFav = value.replace(":{2,}".toRegex(), ":")
+    private fun checkAndCorrect(context: Context, type: FavoriteType) {
+        if (UIPreferences.favorites[type]!!.contains("::")) {
+            val newFav = UIPreferences.favorites[type]!!.replace(":{2,}".toRegex(), ":")
             savePref(context, newFav, type)
         }
-        if (!value.contains(GlobalVariables.prefSeparator)) {
-            val newFav = GlobalVariables.prefSeparator + value.trimStart()
+        if (!UIPreferences.favorites[type]!!.contains(GlobalVariables.prefSeparator)) {
+            val newFav = GlobalVariables.prefSeparator + UIPreferences.favorites[type]!!.trimStart()
             savePref(context, newFav, type)
         }
     }
 
     private fun savePref(context: Context, value: String, type: FavoriteType) {
         Utility.writePref(context, getPrefToken(type), value)
-        when (type) {
-            FavoriteType.WFO -> UIPreferences.wfoFav = value
-            FavoriteType.RID -> UIPreferences.ridFav = value
-            FavoriteType.SND -> UIPreferences.sndFav = value
-            FavoriteType.SREF -> UIPreferences.srefFav = value
-            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = value
-            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = value
-        }
+        UIPreferences.favorites[type] = value
+//        when (type) {
+//            FavoriteType.WFO -> UIPreferences.wfoFav = value
+//            FavoriteType.RID -> UIPreferences.ridFav = value
+//            FavoriteType.SND -> UIPreferences.sndFav = value
+//            FavoriteType.SREF -> UIPreferences.srefFav = value
+//            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = value
+//            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = value
+//        }
     }
 
-    fun setupMenu(context: Context, favoriteString: String, value: String, type: FavoriteType): List<String> {
-        checkAndCorrect(context, favoriteString, type)
-        var favorites = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
+    fun setupMenu(context: Context, value: String, type: FavoriteType): List<String> {
+        checkAndCorrect(context, type)
+        var favorites = UIPreferences.favorites[type]!!.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
         if (favorites.size < 3) {
             favorites = MutableList(3) { "" }
         }
@@ -99,14 +100,15 @@ object UtilityFavorites {
         }
         // TODO FIXME savePref ?
         Utility.writePref(context, getPrefToken(type), favoriteString)
-        when (type) {
-            FavoriteType.RID -> UIPreferences.ridFav = favoriteString
-            FavoriteType.WFO -> UIPreferences.wfoFav = favoriteString
-            FavoriteType.SND -> UIPreferences.sndFav = favoriteString
-            FavoriteType.SREF -> UIPreferences.srefFav = favoriteString
-            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = favoriteString
-            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favoriteString
-        }
+        UIPreferences.favorites[type] = favoriteString
+//        when (type) {
+//            FavoriteType.RID -> UIPreferences.ridFav = favoriteString
+//            FavoriteType.WFO -> UIPreferences.wfoFav = favoriteString
+//            FavoriteType.SND -> UIPreferences.sndFav = favoriteString
+//            FavoriteType.SREF -> UIPreferences.srefFav = favoriteString
+//            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = favoriteString
+//            FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favoriteString
+//        }
     }
 
     fun getPrefToken(type: FavoriteType) = type.name + "_FAV"

@@ -97,16 +97,16 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, FavoriteType.NWS_TEXT)
+        products = UtilityFavorites.setupMenu(this, product, FavoriteType.NWS_TEXT)
         invalidateOptionsMenu()
         updateSubmenuNotificationText()
         scrollView.smoothScrollTo(0, 0)
-        if (UIPreferences.nwsTextFav.contains(":$product:")) {
+        if (UIPreferences.favorites[FavoriteType.NWS_TEXT]!!.contains(":$product:")) {
             star.setIcon(GlobalVariables.STAR_ICON)
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
-        ridFavOld = UIPreferences.nwsTextFav
+        ridFavOld = UIPreferences.favorites[FavoriteType.NWS_TEXT]!!
         FutureText(this, product, ::showText)
     }
 
@@ -149,7 +149,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
-        products = UtilityFavorites.setupMenu(this, UIPreferences.nwsTextFav, product, FavoriteType.NWS_TEXT)
+        products = UtilityFavorites.setupMenu(this, product, FavoriteType.NWS_TEXT)
         when (item.itemId) {
             R.id.action_product -> {
                 ObjectDialogue.generic(this, products, ::getContent) {

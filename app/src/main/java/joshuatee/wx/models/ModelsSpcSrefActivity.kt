@@ -64,7 +64,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var om: ObjectModel
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
-    private val prefToken = "SPCSREF_FAV"
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.models_spcsref_top, menu)
@@ -121,7 +120,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatus.title = "in through"
         om.displayData = DisplayData(this, this, om.numPanes, om)
         setupModel()
-        favList = UtilityFavorites.setupMenu(this, UIPreferences.srefFav, om.displayData.param[om.curImg], FavoriteType.SREF)
+        favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         UtilityModelSpcSrefInterface.createData()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         objectNavDrawerCombo = ObjectNavDrawerCombo(
@@ -136,7 +135,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun updateStarIcon() {
-        if (UIPreferences.srefFav.contains(":" + om.displayData.param[om.curImg] + ":"))
+        if (UIPreferences.favorites[FavoriteType.SREF]!!.contains(":" + om.displayData.param[om.curImg] + ":"))
             star.setIcon(GlobalVariables.STAR_ICON)
         else
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
@@ -166,7 +165,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        favList = UtilityFavorites.setupMenu(this, UIPreferences.srefFav, om.displayData.param[om.curImg], FavoriteType.SREF)
+        favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         updateMenuTitles()
         updateStarIcon()
         UtilityModels.getContent(this, om, listOf(""))
@@ -226,7 +225,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
-        favList = UtilityFavorites.setupMenu(this, UIPreferences.srefFav, om.displayData.param[om.curImg], FavoriteType.SREF)
+        favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         when (item.itemId) {
             R.id.action_param -> ObjectDialogue.generic(this, favList, ::getContent) {
                 when (it) {

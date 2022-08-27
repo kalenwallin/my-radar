@@ -58,7 +58,6 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
     private var locations = listOf<String>()
-    private val prefToken = "WFO_FAV"
     private var ridFavOld = ""
     private var lsrList = mutableListOf<String>()
     private var textList = mutableListOf<CardText>()
@@ -86,15 +85,15 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
         star = objectToolbarBottom.getFavIcon()
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
+        locations = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(scrollView))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
     }
 
     override fun onRestart() {
-        if (ridFavOld != UIPreferences.wfoFav) {
-            locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
+        if (ridFavOld != UIPreferences.favorites[FavoriteType.WFO]) {
+            locations = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         }
         super.onRestart()
     }
@@ -116,7 +115,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         scrollView.visibility = View.VISIBLE
         wfo = loc.uppercase(Locale.US)
         mapShown = false
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
+        locations = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         getContent()
     }
 
@@ -125,7 +124,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
+        locations = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         when (item.itemId) {
             R.id.action_sector -> ObjectDialogue.generic(this, locations, ::getContent) {
                 if (locations.isNotEmpty()) {
@@ -146,15 +145,15 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
+        locations = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         invalidateOptionsMenu()
-        if (UIPreferences.wfoFav.contains(":$wfo:")) {
+        if (UIPreferences.favorites[FavoriteType.WFO]!!.contains(":$wfo:")) {
             star.setIcon(GlobalVariables.STAR_ICON)
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
         scrollView.smoothScrollTo(0, 0)
-        ridFavOld = UIPreferences.wfoFav
+        ridFavOld = UIPreferences.favorites[FavoriteType.WFO]!!
         box.removeChildren()
         FutureVoid(this, ::downloadFirst, ::getLsrFromWfo)
     }

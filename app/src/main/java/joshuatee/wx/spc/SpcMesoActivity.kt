@@ -79,7 +79,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var prefParamLabel: String
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var displayData: DisplayData
-    private val prefToken = "SPCMESO_FAV"
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.spcmeso_top, menu)
@@ -202,9 +201,9 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         displayData.objectAnimates.forEach {
             it.stop()
         }
-        favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], FavoriteType.SPCMESO)
+        favListParm = UtilityFavorites.setupMenu(this, displayData.param[curImg], FavoriteType.SPCMESO)
         invalidateOptionsMenu()
-        if (UIPreferences.spcMesoFav.contains(":" + displayData.param[curImg] + ":"))
+        if (UIPreferences.favorites[FavoriteType.SPCMESO]!!.contains(":" + displayData.param[curImg] + ":"))
             star.setIcon(GlobalVariables.STAR_ICON)
         else
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
@@ -380,7 +379,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
-        favListParm = UtilityFavorites.setupMenu(this, UIPreferences.spcMesoFav, displayData.param[curImg], FavoriteType.SPCMESO)
+        favListParm = UtilityFavorites.setupMenu(this, displayData.param[curImg], FavoriteType.SPCMESO)
         when (item.itemId) {
             R.id.action_product -> ObjectDialogue.generic(this, favListParm, {}) {
                 when (it) {

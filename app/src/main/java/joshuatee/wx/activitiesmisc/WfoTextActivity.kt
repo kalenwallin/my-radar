@@ -78,7 +78,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var notificationToggle: MenuItem
     private lateinit var star: MenuItem
     private lateinit var locationList: List<String>
-    private val prefToken = "WFO_FAV"
     private var ridFavOld = ""
     private var version = 1
     private var oldProduct = ""
@@ -148,23 +147,23 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onRestart() {
-        if (ridFavOld != UIPreferences.wfoFav) {
-            locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
+        if (ridFavOld != UIPreferences.favorites[FavoriteType.WFO]) {
+            locationList = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         }
         super.onRestart()
     }
 
     private fun getContent() {
-        locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
+        locationList = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         updateSubmenuNotificationText()
         invalidateOptionsMenu()
-        if (UIPreferences.wfoFav.contains(":$wfo:")) {
+        if (UIPreferences.favorites[FavoriteType.WFO]!!.contains(":$wfo:")) {
             star.setIcon(GlobalVariables.STAR_ICON)
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
         scrollView.smoothScrollTo(0, 0)
-        ridFavOld = UIPreferences.wfoFav
+        ridFavOld = UIPreferences.favorites[FavoriteType.WFO]!!
         if (product != oldProduct) {
             version = 1
         }
@@ -292,7 +291,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun getContentByState() {
         scrollView.smoothScrollTo(0, 0)
-        ridFavOld = UIPreferences.wfoFav
+        ridFavOld = UIPreferences.favorites[FavoriteType.WFO]!!
         if (product != oldProduct) {
             version = 1
         }
@@ -330,7 +329,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (objectNavDrawer.onOptionsItemSelected(item)) {
             return true
         }
-        locationList = UtilityFavorites.setupMenu(this, UIPreferences.wfoFav, wfo, FavoriteType.WFO)
+        locationList = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         when (item.itemId) {
             R.id.action_sector -> ObjectDialogue.generic(this, locationList, ::getContent) {
                 if (locationList.isNotEmpty()) {

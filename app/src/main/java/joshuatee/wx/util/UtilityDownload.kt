@@ -33,6 +33,7 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.spc.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.UtilityAwcRadarMosaic
 import joshuatee.wx.radar.UtilityNwsRadarMosaic
@@ -150,7 +151,7 @@ object UtilityDownload {
             }
             "SPCMESO1" -> {
                 var param = "500mb"
-                val items = UIPreferences.spcMesoFav.split(":").dropLastWhile { it.isEmpty() }
+                val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":").dropLastWhile { it.isEmpty() }
                 if (items.size > 3) param = items[3]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -161,7 +162,7 @@ object UtilityDownload {
             }
             "SPCMESO2" -> {
                 var param = "pmsl"
-                val items = UIPreferences.spcMesoFav.split(":")
+                val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
                 if (items.size > 4) param = items[4]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -172,7 +173,7 @@ object UtilityDownload {
             }
             "SPCMESO3" -> {
                 var param = "ttd"
-                val items = UIPreferences.spcMesoFav.split(":")
+                val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
                 if (items.size > 5) param = items[5]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -183,7 +184,7 @@ object UtilityDownload {
             }
             "SPCMESO4" -> {
                 var param = "rgnlrad"
-                val items = UIPreferences.spcMesoFav.split(":")
+                val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
                 if (items.size > 6) param = items[6]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -194,7 +195,7 @@ object UtilityDownload {
             }
             "SPCMESO5" -> {
                 var param = "lllr"
-                val items = UIPreferences.spcMesoFav.split(":")
+                val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
                 if (items.size > 7) param = items[7]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
@@ -205,7 +206,7 @@ object UtilityDownload {
             }
             "SPCMESO6" -> {
                 var param = "laps"
-                val items = UIPreferences.spcMesoFav.split(":")
+                val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
                 if (items.size > 8) param = items[8]
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(

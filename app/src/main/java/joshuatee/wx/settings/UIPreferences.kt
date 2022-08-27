@@ -116,12 +116,12 @@ object UIPreferences {
     var locDisplayImg = false
 
     var favorites = mutableMapOf<FavoriteType, String>()
-    var wfoFav = ""
-    var ridFav = ""
-    var sndFav = ""
-    var srefFav = ""
-    var spcMesoFav = ""
-    var nwsTextFav = ""
+//    var wfoFav = ""
+//    var ridFav = ""
+//    var sndFav = ""
+//    var srefFav = ""
+//    var spcMesoFav = ""
+//    var nwsTextFav = ""
     var wfoTextFav = ""
     var wpcTextFav = ""
     var spotterFav = ""
@@ -230,12 +230,12 @@ object UIPreferences {
         FavoriteType.values().forEach {
             favorites[it] = getInitialPreferenceString(UtilityFavorites.getPrefToken(it), GlobalVariables.prefSeparator)
         }
-        wfoFav = getInitialPreferenceString("WFO_FAV", GlobalVariables.prefSeparator)
-        ridFav = getInitialPreferenceString("RID_FAV", GlobalVariables.prefSeparator)
-        sndFav = getInitialPreferenceString("SND_FAV", GlobalVariables.prefSeparator)
-        srefFav = getInitialPreferenceString("SREF_FAV", GlobalVariables.prefSeparator)
-        spcMesoFav = getInitialPreferenceString("SPCMESO_FAV", GlobalVariables.prefSeparator)
-        nwsTextFav = getInitialPreferenceString("NWS_TEXT_FAV", GlobalVariables.prefSeparator)
+//        wfoFav = getInitialPreferenceString("WFO_FAV", GlobalVariables.prefSeparator)
+//        ridFav = getInitialPreferenceString("RID_FAV", GlobalVariables.prefSeparator)
+//        sndFav = getInitialPreferenceString("SND_FAV", GlobalVariables.prefSeparator)
+//        srefFav = getInitialPreferenceString("SREF_FAV", GlobalVariables.prefSeparator)
+//        spcMesoFav = getInitialPreferenceString("SPCMESO_FAV", GlobalVariables.prefSeparator)
+//        nwsTextFav = getInitialPreferenceString("NWS_TEXT_FAV", GlobalVariables.prefSeparator)
 
         spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")
         wfoTextFav = getInitialPreferenceString("WFO_TEXT_FAV", "AFD")

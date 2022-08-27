@@ -27,6 +27,7 @@
 // [REF] reorg canvas drawing since it's mostly used for nexrad widget (to many files, poor naming, etc)
 // [FIX] compare geo layering in nexrad widget as compared to main program nexrad
 // [ADD] use enum for fav mgmt (wfoFav ridFav in UIPreferences if possible) - remove prefToken from activities
+
 ```
 [[_TOC_]]
 

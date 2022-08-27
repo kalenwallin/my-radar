@@ -52,7 +52,6 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     private var firstTime = true
     private lateinit var star: MenuItem
     private var locations = listOf<String>()
-    private val prefToken = "SND_FAV"
     private var upperAir = ""
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -82,9 +81,9 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.sndFav, office, FavoriteType.SND)
+        locations = UtilityFavorites.setupMenu(this, office, FavoriteType.SND)
         invalidateOptionsMenu()
-        if (UIPreferences.sndFav.contains(":$office:")) {
+        if (UIPreferences.favorites[FavoriteType.SND]!!.contains(":$office:")) {
             star.setIcon(GlobalVariables.STAR_ICON)
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
@@ -152,7 +151,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        locations = UtilityFavorites.setupMenu(this, UIPreferences.sndFav, office, FavoriteType.SND)
+        locations = UtilityFavorites.setupMenu(this, office, FavoriteType.SND)
         when (item.itemId) {
             R.id.action_sector -> ObjectDialogue.generic(this, locations, ::getContent) {
                 if (locations.isNotEmpty()) {
