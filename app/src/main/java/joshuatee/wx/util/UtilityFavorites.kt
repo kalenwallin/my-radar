@@ -86,9 +86,7 @@ object UtilityFavorites {
             favoriteString = "$favoriteString$value:"
             star.setIcon(GlobalVariables.STAR_ICON)
         }
-        // TODO FIXME savePref ?
-        Utility.writePref(context, getPrefToken(type), favoriteString)
-        UIPreferences.favorites[type] = favoriteString
+        savePref(context, favoriteString, type)
     }
 
     fun getPrefToken(type: FavoriteType) = type.name + "_FAV"
