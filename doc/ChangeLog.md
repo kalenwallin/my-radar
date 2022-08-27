@@ -29,6 +29,7 @@
 
 ## 55682 2022_08_27
 * [REF] misc refactor
+* [ADD] In US Alerts submenu, show Alaska instead of AK (and same for HI)
 
 ## 55681 2022_08_27
 * [REF] misc refactor
