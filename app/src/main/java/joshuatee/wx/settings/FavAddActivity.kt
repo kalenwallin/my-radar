@@ -69,7 +69,7 @@ class FavAddActivity : BaseActivity() {
                 data = GlobalArrays.radars + GlobalArrays.tdwrRadars
                 verboseTitle = "radar site"
             }
-            FavoriteType.NWSTEXT -> {
+            FavoriteType.NWS_TEXT -> {
                 prefToken = "NWS_TEXT_FAV"
                 data = UtilityWpcText.labels
                 verboseTitle = "text product"
@@ -134,7 +134,7 @@ class FavAddActivity : BaseActivity() {
             FavoriteType.SND -> UIPreferences.sndFav = favorite
             FavoriteType.WFO -> UIPreferences.wfoFav = favorite
             FavoriteType.RID -> UIPreferences.ridFav = favorite
-            FavoriteType.NWSTEXT -> UIPreferences.nwsTextFav = favorite
+            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = favorite
             FavoriteType.SREF -> UIPreferences.srefFav = favorite
             FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favorite
         }

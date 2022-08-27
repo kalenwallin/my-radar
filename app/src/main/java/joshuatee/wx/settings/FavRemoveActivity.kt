@@ -72,7 +72,7 @@ class FavRemoveActivity : BaseActivity() {
                 prefTokenLocation = "RID_LOC_"
                 verboseTitle = "radar sites"
             }
-            FavoriteType.NWSTEXT -> {
+            FavoriteType.NWS_TEXT -> {
                 prefToken = "NWS_TEXT_FAV"
                 verboseTitle = "text products"
             }
@@ -100,7 +100,7 @@ class FavRemoveActivity : BaseActivity() {
         labels.clear()
         favorites.forEach {
             when (type) {
-                FavoriteType.NWSTEXT -> labels.add(getFullString(it))
+                FavoriteType.NWS_TEXT -> labels.add(getFullString(it))
                 FavoriteType.SREF -> labels.add(it)
                 FavoriteType.SPCMESO -> labels.add(findSpcMesoLabel(it))
                 else -> labels.add(getFullString(it))
@@ -160,7 +160,7 @@ class FavRemoveActivity : BaseActivity() {
             FavoriteType.SND -> Utility.getSoundingSiteName(shortCode)
             FavoriteType.WFO -> shortCode + ": " + Utility.getWfoSiteName(shortCode)
             FavoriteType.RID -> shortCode + ": " + Utility.getRadarSiteName(shortCode)
-            FavoriteType.NWSTEXT -> shortCode + ": " + UtilityWpcText.getLabel(shortCode)
+            FavoriteType.NWS_TEXT -> shortCode + ": " + UtilityWpcText.getLabel(shortCode)
             FavoriteType.SREF -> shortCode
             FavoriteType.SPCMESO -> findSpcMesoLabel(shortCode)
         }
@@ -171,7 +171,7 @@ class FavRemoveActivity : BaseActivity() {
             FavoriteType.SND -> UIPreferences.sndFav = favorite
             FavoriteType.WFO -> UIPreferences.wfoFav = favorite
             FavoriteType.RID -> UIPreferences.ridFav = favorite
-            FavoriteType.NWSTEXT -> UIPreferences.nwsTextFav = favorite
+            FavoriteType.NWS_TEXT -> UIPreferences.nwsTextFav = favorite
             FavoriteType.SREF -> UIPreferences.srefFav = favorite
             FavoriteType.SPCMESO -> UIPreferences.spcMesoFav = favorite
         }

@@ -26,7 +26,7 @@ enum class FavoriteType {
     WFO,
     SREF,
     SPCMESO,
-    NWSTEXT,
+    NWS_TEXT,
     RID;
 
     companion object {
@@ -36,7 +36,7 @@ enum class FavoriteType {
                 "WFO" -> WFO
                 "SREF" -> SREF
                 "SPCMESO" -> SPCMESO
-                "NWSTEXT" -> NWSTEXT
+                "NWS_TEXT" -> NWS_TEXT
                 "RID" -> RID
                 else -> RID
             }
