@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55680 2022_08_27 (BETA)
+## 55681 2022_08_27 (BETA)
 This beta is the 3rd beta release that has been impacted by a significant re-write (ie refactor) of many parts of the program.
 This was necessary to make the code base easier to understand/maintain and be more consistent with newer versions such as the
 desktop versions. As a result, in some areas the program should appear faster and be efficient with respect data data download.
@@ -17,6 +17,7 @@ Please email me if something seems not right.
 * [FIX] handle RSM (radar status message) better for terminal radars
 * [FIX] SPC SWO Day X State graphic - don't like AK/HI in menu as SPC only covers CONUS
 * [FIX] Revert this change as it breaks the radar on the main screen when "center on location" is enabled: location dot on main screen will continue to be dot with circle around it (for now)
+* [ADD] Nexrad radar widget now respects geographic line size setting as used for the main program Nexrad
 
 ## 55679 2022_08_25 (BETA)
 * [ADD] Nexrad multipane, if you tap on the text in the upper left that lists radar site/product it will take you to severe dashboard (similar to single pane)
