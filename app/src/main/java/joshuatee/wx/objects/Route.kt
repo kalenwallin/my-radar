@@ -109,6 +109,7 @@ class Route() {
             }
         }
 
+        // used by voice recognition for sound on activity invokation
         fun wfoText(context: Context, array: Array<String>) {
             Route(context, WfoTextActivity::class.java, WfoTextActivity.URL, array)
         }
