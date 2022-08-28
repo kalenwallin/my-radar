@@ -28,7 +28,6 @@
 // [FIX] compare geo layering in nexrad widget as compared to main program nexrad
 // [ADD] use enum for fav mgmt (wfoFav ridFav in UIPreferences if possible) - remove prefToken from activities
 // [FIX] SPC SREF arrow downloads twice
-// [ADD] Settings -> Radar , move all line size choices into new activity
 ```
 [[_TOC_]]
 
