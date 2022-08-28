@@ -34,39 +34,5 @@ import java.nio.ByteBuffer
 
 internal object UtilityCanvasGeneric {
 
-    fun drawGeometry(
-            projectionType: ProjectionType,
-            bitmap: Bitmap,
-            radarSite: String,
-            geographyType: RadarGeometryTypeEnum,
-            genericByteBuffer: ByteBuffer
-    ) {
-        val canvas = Canvas(bitmap)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.style = Style.STROKE
-        paint.strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
-        paint.color = RadarGeometry.dataByType[geographyType]!!.colorInt
-        if (projectionType.needsCanvasShift) {
-            canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
-        }
-        val path = Path()
-        val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
-        genericByteBuffer.position(0)
-        try {
-            val tmpBuffer = ByteBuffer.allocateDirect(genericByteBuffer.capacity())
-            if (projectionType.isMercator) {
-                UtilityCanvasProjection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
-            } else {
-                UtilityCanvasProjection.compute4326NumbersFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
-            }
-            tmpBuffer.position(0)
-            while (tmpBuffer.position() < tmpBuffer.capacity()) {
-                path.moveTo(tmpBuffer.float, tmpBuffer.float)
-                path.lineTo(tmpBuffer.float, tmpBuffer.float)
-            }
-            canvas.drawPath(path, paint)
-        } catch (e: OutOfMemoryError) {
-            UtilityLog.handleException(e)
-        }
-    }
+
 }
