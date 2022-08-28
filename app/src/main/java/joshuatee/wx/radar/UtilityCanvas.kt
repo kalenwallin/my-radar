@@ -85,11 +85,12 @@ internal object UtilityCanvas {
         }
         paint.textSize = textSize.toFloat()
         UtilityCities.list.indices.forEach {
-            val coordinates = if (projectionType.isMercator) {
-                UtilityCanvasProjection.computeMercatorNumbers(UtilityCities.list[it].x, UtilityCities.list[it].y, projectionNumbers)
-            } else {
-                UtilityCanvasProjection.compute4326Numbers(UtilityCities.list[it].x, UtilityCities.list[it].y, projectionNumbers)
-            }
+//            val coordinates = if (projectionType.isMercator) {
+//                UtilityCanvasProjection.computeMercatorNumbers(UtilityCities.list[it].x, UtilityCities.list[it].y, projectionNumbers)
+//            } else {
+//                UtilityCanvasProjection.compute4326Numbers(UtilityCities.list[it].x, UtilityCities.list[it].y, projectionNumbers)
+//            }
+            val coordinates = UtilityCanvasProjection.computeMercatorNumbers(UtilityCities.list[it].x, UtilityCities.list[it].y, projectionNumbers)
             if (textSize > 0) {
                 canvas.drawText(
                         RegExp.comma.split(UtilityCities.list[it].city)[0],
@@ -115,11 +116,12 @@ internal object UtilityCanvas {
         }
         val x = Location.x.toDoubleOrNull() ?: 0.0
         val y = Location.y.replace("-", "").toDoubleOrNull() ?: 0.0
-        val coordinates = if (projectionType.isMercator) {
-            UtilityCanvasProjection.computeMercatorNumbers(x, y, projectionNumbers)
-        } else {
-            UtilityCanvasProjection.compute4326Numbers(x, y, projectionNumbers)
-        }
+//        val coordinates = if (projectionType.isMercator) {
+//            UtilityCanvasProjection.computeMercatorNumbers(x, y, projectionNumbers)
+//        } else {
+//            UtilityCanvasProjection.compute4326Numbers(x, y, projectionNumbers)
+//        }
+        val coordinates = UtilityCanvasProjection.computeMercatorNumbers(x, y, projectionNumbers)
         paint.color = RadarPreferences.colorLocdot
         canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
     }

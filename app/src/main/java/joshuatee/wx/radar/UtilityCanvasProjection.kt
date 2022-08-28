@@ -30,11 +30,11 @@ import kotlin.math.*
 
 object UtilityCanvasProjection {
 
-    fun compute4326Numbers(x: Double, y: Double, pn: ProjectionNumbers) =
-        doubleArrayOf(
-            (-1.0 * ((y - pn.yDbl) * pn.scale) + pn.xCenter),
-            (-1.0 * ((x - pn.xDbl) * pn.scale) + pn.yCenter)
-        )
+//    fun compute4326Numbers(x: Double, y: Double, pn: ProjectionNumbers) =
+//        doubleArrayOf(
+//            (-1.0 * ((y - pn.yDbl) * pn.scale) + pn.xCenter),
+//            (-1.0 * ((x - pn.xDbl) * pn.scale) + pn.yCenter)
+//        )
 
 //    fun compute4326Numbers(latLon: LatLon, projectionNumbers: ProjectionNumbers) = compute4326Numbers(latLon.lat, latLon.lon, projectionNumbers)
 
