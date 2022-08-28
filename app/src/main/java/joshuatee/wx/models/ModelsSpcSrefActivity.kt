@@ -98,11 +98,11 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (om.numPanes < 2) {
             fab1 = ObjectFab(this, R.id.fab1) {
                 om.leftClick()
-                getContent()
+                //getContent()
             }
             fab2 = ObjectFab(this, R.id.fab2) {
                 om.rightClick()
-                getContent()
+                //getContent()
             }
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)

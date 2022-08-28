@@ -26,8 +26,6 @@
 // [FIX] look for other Route.* that do not need Array as arg
 // [REF] reorg canvas drawing since it's mostly used for nexrad widget (to many files, poor naming, etc)
 // [FIX] compare geo layering in nexrad widget as compared to main program nexrad
-// [ADD] use enum for fav mgmt (wfoFav ridFav in UIPreferences if possible) - remove prefToken from activities
-// [FIX] SPC SREF arrow downloads twice
 ```
 [[_TOC_]]
 
@@ -36,6 +34,7 @@
 * [REF] remove unused ProjectionType.WX_OGL_48
 * [ADD] Settings->Radar has been split it two activities. The line/marker (tvs/hail) size settings can now be accessed
         via a second activity accessible from the "Line / Marker sizes" button 3rd from the top
+* [FIX] SPC SREF - when using left/right button to move through model images, image was download twice instead of just once
 
 ## 55683 2022_08_28
 * [REF] misc refactor - cleanup in canvas nexrad and projection type
