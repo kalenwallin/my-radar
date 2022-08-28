@@ -53,9 +53,7 @@ object UtilityCanvasStormInfo {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
         paint.strokeWidth = 2.0f
-        if (projectionType === ProjectionType.WX_RENDER || projectionType === ProjectionType.WX_RENDER_48) {
-            canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
-        }
+        canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         if (projectionType.needsBlackPaint) {
             paint.color = Color.rgb(0, 0, 0)
         }

@@ -44,10 +44,8 @@ object UtilityCanvasWindbarbs {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
-        paint.strokeWidth = 2f
-        if (projectionType === ProjectionType.WX_RENDER || projectionType === ProjectionType.WX_RENDER_48) {
-            canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
-        }
+        paint.strokeWidth = 2.0f
+        canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         if (isGust) {
             paint.color = Color.RED
         } else {
@@ -121,7 +119,9 @@ object UtilityCanvasWindbarbs {
             UtilityLog.handleException(e)
         }
         val stormListArr = FloatArray(stormList.size)
-        stormList.indices.forEach { stormListArr[it] = stormList[it].toFloat() }
+        stormList.indices.forEach {
+            stormListArr[it] = stormList[it].toFloat()
+        }
         canvas.drawLines(stormListArr, paint)
         // draw aviation circle on top
         wbCircleXArr.indices.forEach { k ->
