@@ -282,8 +282,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val inflater = menuInflater
         inflater.inflate(R.menu.settings_location_generic, menu)
         val searchView = menu.findItem(R.id.ab_search).actionView as ArrayAdapterSearchView
-//        UtilityCitiesExtended.create(this)
-//        UtilityCitiesCanada.initialize()
         val combinedCitiesList = UtilityCitiesExtended.cityLabels.toList()
         val cityArrayAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, combinedCitiesList)
         cityArrayAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
@@ -499,20 +497,12 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        return when (keyCode) {
-            KeyEvent.KEYCODE_G -> {
-                if (event.isCtrlPressed) actionGps()
-                true
-            }
-            KeyEvent.KEYCODE_M -> {
-                if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
-                true
-            }
-            KeyEvent.KEYCODE_SLASH -> {
-                if (event.isAltPressed) ObjectDialogue(this, Utility.showLocationEditShortCuts())
-                true
-            }
+        when (keyCode) {
+            KeyEvent.KEYCODE_G -> if (event.isCtrlPressed) actionGps()
+            KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
+            KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showLocationEditShortCuts())
             else -> super.onKeyUp(keyCode, event)
         }
+        return true
     }
 }
