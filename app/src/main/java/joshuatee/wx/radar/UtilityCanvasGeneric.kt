@@ -34,7 +34,7 @@ import java.nio.ByteBuffer
 
 internal object UtilityCanvasGeneric {
 
-    fun draw(
+    fun drawGeometry(
             projectionType: ProjectionType,
             bitmap: Bitmap,
             radarSite: String,

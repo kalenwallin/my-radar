@@ -115,7 +115,7 @@ object UtilityCanvasMain {
             UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
         }
         if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.isEnabled && highwayProvider) {
-            UtilityCanvasGeneric.draw(
+            UtilityCanvasGeneric.drawGeometry(
                     projectionType,
                     bitmapCanvas,
                     radarSite,
@@ -128,7 +128,7 @@ object UtilityCanvasMain {
         }
         if (countyProvider) {
             if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
-                UtilityCanvasGeneric.draw(
+                UtilityCanvasGeneric.drawGeometry(
                         projectionType,
                         bitmapCanvas,
                         radarSite,
@@ -138,7 +138,7 @@ object UtilityCanvasMain {
             }
         }
         if (stateLinesProvider) {
-            UtilityCanvasGeneric.draw(
+            UtilityCanvasGeneric.drawGeometry(
                     projectionType,
                     bitmapCanvas,
                     radarSite,
@@ -146,7 +146,7 @@ object UtilityCanvasMain {
                     geometryData.stateLines
             )
             if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.isEnabled) {
-                UtilityCanvasGeneric.draw(
+                UtilityCanvasGeneric.drawGeometry(
                         projectionType,
                         bitmapCanvas,
                         radarSite,
