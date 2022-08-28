@@ -109,9 +109,9 @@ object UtilityCanvasMain {
 //        }
 
         listOf(
-                RadarGeometryTypeEnum.HwLines,
                 RadarGeometryTypeEnum.CountyLines,
                 RadarGeometryTypeEnum.StateLines,
+                RadarGeometryTypeEnum.HwLines,
                 RadarGeometryTypeEnum.LakeLines
         ).forEach {
             UtilityCanvas.drawGeometry(

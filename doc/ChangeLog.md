@@ -25,7 +25,6 @@
 // [ADD] debug option with circular log for downloads
 // [FIX] look for other Route.* that do not need Array as arg
 // [REF] reorg canvas drawing since it's mostly used for nexrad widget (to many files, poor naming, etc)
-// [FIX] compare geo layering in nexrad widget as compared to main program nexrad
 ```
 [[_TOC_]]
 
