@@ -94,12 +94,6 @@ object UtilityCanvasMain {
     ) {
         // FIXME use this instead of radarSite and projectionType
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
-//        val highwayProvider = projectionType.isCanvas
-//        val stateLinesProvider = projectionType.isCanvas
-//        val countyProvider = projectionType === ProjectionType.WX_RENDER_48 || projectionType === ProjectionType.WX_RENDER
-//        val cityProvider = true
-//        val windBarbProvider = projectionType.isMercator
-//        val stormMotionProvider = projectionType.isMercator
         // if a widget or notification load the GEOM data in real-time
         val geometryData = if (isInteractive) {
             GeometryData(

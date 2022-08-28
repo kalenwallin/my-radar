@@ -33,7 +33,8 @@
 ```
 [[_TOC_]]
 
-## 55683 2022_08_27
+## 55683 2022_08_28
+* [REF] misc refactor - cleanup in canvas nexrad and projection type
 
 ## 55682 2022_08_27
 * [REF] misc refactor - remove Route.image that fills background to white (test NHC)
