@@ -35,6 +35,8 @@
 ## 55684 2022_08_28
 * [REF] nexrad widget, refactor and re-order some of the drawing
 * [REF] remove unused ProjectionType.WX_OGL_48
+* [ADD] Settings->Radar has been split it two activities. The line/marker (tvs/hail) size settings can now be accessed
+        via a second activity accessible from the "Line / Marker sizes" button 3rd from the top
 
 ## 55683 2022_08_28
 * [REF] misc refactor - cleanup in canvas nexrad and projection type

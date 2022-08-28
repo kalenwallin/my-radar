@@ -529,6 +529,11 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
+      android:name=".settings.SettingsRadarSizesActivity"
+      android:label="Radar Line Size Settings"
+      android:parentActivityName="WX" >
+  </activity>
+  <activity
       android:name=".settings.SettingsAboutActivity"
       android:label="About wX"
       android:parentActivityName="WX" >
