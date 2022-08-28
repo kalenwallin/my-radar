@@ -34,7 +34,7 @@
 [[_TOC_]]
 
 ## 55684 2022_08_28
-* [REF] misc refactor
+* [REF] nexrad widget, refactor and re-order some of the drawing
 
 ## 55683 2022_08_28
 * [REF] misc refactor - cleanup in canvas nexrad and projection type

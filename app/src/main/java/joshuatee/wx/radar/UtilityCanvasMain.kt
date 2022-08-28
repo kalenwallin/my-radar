@@ -94,60 +94,69 @@ object UtilityCanvasMain {
             citySize: Int,
             isInteractive1: Boolean
     ) {
-        // FIXME use this instead of radarSite and projectionType
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         // if a widget or notification load the GEOM data in real-time
         // TODO FIXME changed 2022-08-28, after 3 months remove
-        val geometryData = //if (isInteractive) {
-            GeometryData(
-                    RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.lineData,
-                    RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.lineData,
-                    RadarGeometry.dataByType[RadarGeometryTypeEnum.StateLines]!!.lineData,
-                    RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.lineData
-            )
+//        val geometryData = //if (isInteractive) {
+//            GeometryData(
+//                    RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.lineData,
+//                    RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.lineData,
+//                    RadarGeometry.dataByType[RadarGeometryTypeEnum.StateLines]!!.lineData,
+//                    RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.lineData
+//            )
 //        } else {
 //            getLocalGeometryData(context)
 //        }
-        if (PolygonType.TST.pref) {
-            UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
-        }
-        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.isEnabled) {
+
+        listOf(
+                RadarGeometryTypeEnum.HwLines,
+                RadarGeometryTypeEnum.CountyLines,
+                RadarGeometryTypeEnum.StateLines,
+                RadarGeometryTypeEnum.LakeLines
+        ).forEach {
             UtilityCanvas.drawGeometry(
-                    projectionType,
-                    bitmapCanvas,
-                    radarSite,
-                    RadarGeometryTypeEnum.HwLines,
-                    geometryData.highways
-            )
-        }
-        if (RadarPreferences.cities) {
-            UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
-        }
-        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
-            UtilityCanvas.drawGeometry(
-                    projectionType,
-                    bitmapCanvas,
-                    radarSite,
-                    RadarGeometryTypeEnum.CountyLines,
-                    geometryData.counties
-            )
-        }
-        UtilityCanvas.drawGeometry(
                 projectionType,
                 bitmapCanvas,
                 radarSite,
-                RadarGeometryTypeEnum.StateLines,
-                geometryData.stateLines
-        )
-        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.isEnabled) {
-            UtilityCanvas.drawGeometry(
-                    projectionType,
-                    bitmapCanvas,
-                    radarSite,
-                    RadarGeometryTypeEnum.LakeLines,
-                    geometryData.lakes
+                it, RadarGeometry.dataByType[it]!!.lineData
             )
         }
+//        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.isEnabled) {
+//            UtilityCanvas.drawGeometry(
+//                    projectionType,
+//                    bitmapCanvas,
+//                    radarSite,
+//                    RadarGeometryTypeEnum.HwLines,
+//                    geometryData.highways
+//            )
+//        }
+//        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
+//            UtilityCanvas.drawGeometry(
+//                    projectionType,
+//                    bitmapCanvas,
+//                    radarSite,
+//                    RadarGeometryTypeEnum.CountyLines,
+//                    geometryData.counties
+//            )
+//        }
+//        UtilityCanvas.drawGeometry(
+//                projectionType,
+//                bitmapCanvas,
+//                radarSite,
+//                RadarGeometryTypeEnum.StateLines,
+//                geometryData.stateLines
+//        )
+//        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.isEnabled) {
+//            UtilityCanvas.drawGeometry(
+//                    projectionType,
+//                    bitmapCanvas,
+//                    radarSite,
+//                    RadarGeometryTypeEnum.LakeLines,
+//                    geometryData.lakes
+//            )
+//        }
+//
+
         if (PolygonType.LOCDOT.pref) {
             UtilityCanvas.addLocationDotForCurrentLocation(projectionType, bitmapCanvas, projectionNumbers)
         }
@@ -169,6 +178,12 @@ object UtilityCanvasMain {
         }
         if (PolygonType.MPD.pref) {
             UtilityCanvas.addMcd(projectionType, bitmapCanvas, projectionNumbers, PolygonType.MPD)
+        }
+        if (PolygonType.TST.pref) {
+            UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
+        }
+        if (RadarPreferences.cities) {
+            UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
         }
     }
 
