@@ -30,6 +30,7 @@
 // [FIX] SPC SREF arrow downloads twice
 // [ADD] Settings -> Radar , move all line size choices into new activity
 // [REF] ProjectionType - are WX_OGL_48 needed anymore?
+
 ```
 [[_TOC_]]
 
