@@ -29,42 +29,6 @@ import kotlin.math.*
 
 object UtilityCanvasProjection {
 
-//    fun compute4326Numbers(x: Double, y: Double, pn: ProjectionNumbers) =
-//        doubleArrayOf(
-//            (-1.0 * ((y - pn.yDbl) * pn.scale) + pn.xCenter),
-//            (-1.0 * ((x - pn.xDbl) * pn.scale) + pn.yCenter)
-//        )
-
-//    fun compute4326Numbers(latLon: LatLon, projectionNumbers: ProjectionNumbers) = compute4326Numbers(latLon.lat, latLon.lon, projectionNumbers)
-
-//    fun compute4326NumbersFloatToBuffer(numBuffer: ByteBuffer, tmpBuffer: ByteBuffer, projectionNumbers: ProjectionNumbers) {
-//        numBuffer.position(0)
-//        tmpBuffer.position(0)
-//        var x: Float
-//        var y: Float
-//        var xTmp: Float
-//        var yTmp: Float
-//        val pnXFloat = projectionNumbers.xFloat
-//        val pnYFloat = projectionNumbers.yFloat
-//        val pnScaleFloat = projectionNumbers.scaleFloat
-//        val pnXCenter = projectionNumbers.xCenter
-//        val pnYCenter = projectionNumbers.yCenter
-//        try {
-//            while (numBuffer.position() < numBuffer.capacity()) {
-//                xTmp = numBuffer.float
-//                yTmp = numBuffer.float
-//                x = (-((yTmp - pnYFloat) * pnScaleFloat) + pnXCenter.toFloat())
-//                y = (-((xTmp - pnXFloat) * pnScaleFloat) + pnYCenter.toFloat())
-//                if (tmpBuffer.position() < (tmpBuffer.capacity() - 7)) {
-//                    tmpBuffer.putFloat(x)
-//                    tmpBuffer.putFloat(y)
-//                }
-//            }
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
-//    }
-
     fun computeMercatorFloatToBuffer(numBuffer: ByteBuffer, tmpBuffer: ByteBuffer, projectionNumbers: ProjectionNumbers) {
         numBuffer.position(0)
         tmpBuffer.position(0)
