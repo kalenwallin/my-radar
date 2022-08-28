@@ -71,7 +71,7 @@ class ProjectionNumbers {
                 yCenter = 0.0
                 polygonWidth = 1.0
             }
-            ProjectionType.WX_OGL_48 -> {
+            ProjectionType.WX_OGL_48 -> { // TODO FIXME not needed?
                 scale = 450.00
                 xCenter = 0.0
                 yCenter = 0.0

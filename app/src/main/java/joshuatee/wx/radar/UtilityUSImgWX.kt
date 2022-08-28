@@ -26,11 +26,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Bitmap.Config
 import android.graphics.Color
-import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
-import android.graphics.drawable.LayerDrawable
 import joshuatee.wx.Extensions.getInputStream
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.util.UtilityIO
@@ -73,6 +71,7 @@ object UtilityUSImgWX {
         try {
             var bitmapCanvas = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
             if (!product.startsWith("L2")) {
+                // TODO FIXME method to detect 4bit project?
                 if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
                     UtilityNexradRadial4Bit.decodeAndPlot(context, bitmapCanvas, "nids", product)
                 } else {
@@ -112,6 +111,7 @@ object UtilityUSImgWX {
         val colorDrawable = ColorDrawable(RadarPreferences.nexradBackgroundColor)
         var bitmapCanvas = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
         if (!product.startsWith("L2")) {
+            // TODO FIXME method to detect 4bit project?
             if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
                 UtilityNexradRadial4Bit.decodeAndPlot(context, bitmapCanvas, "nids$idxStr", product)
             } else {
@@ -131,51 +131,51 @@ object UtilityUSImgWX {
         return UtilityImg.layerDrawableToBitmap(layers)
     }
 
-    fun animationFromFiles(context: Context, radarSiteOriginal: String, product: String, frameCount: Int, idxStr: String, isInteractive: Boolean): AnimationDrawable {
-        var radarSite = radarSiteOriginal
-        var scaleType = ProjectionType.WX_RENDER
-        val ridTdwr: String
-        if (WXGLNexrad.isProductTdwr(product)) {
-            ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
-            radarSite = ridTdwr
-            scaleType = ProjectionType.WX_RENDER_48
-        }
-        val fileList = Array(frameCount) { "" }
-        (0 until frameCount).forEach {
-            if (idxStr == "") {
-                fileList[it] = "nexrad_anim$it"
-            } else {
-                fileList[it] = idxStr + product + "nexrad_anim" + it.toString()
-            }
-        }
-        val animDrawable = AnimationDrawable()
-        val bitmapCanvas = Bitmap.createBitmap(1000, 1000, Config.ARGB_8888)
-        val cd = if (RadarPreferences.blackBg) {
-            ColorDrawable(Color.BLACK)
-        } else {
-            ColorDrawable(Color.WHITE)
-        }
-        val bitmaps = Array(frameCount) { UtilityImg.getBlankBitmap() }
-        (0 until frameCount).forEach {
-            bitmaps[it] = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
-            if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
-                UtilityNexradRadial4Bit.decodeAndPlot(context, bitmaps[it], fileList[it], product)
-            } else {
-                UtilityNexradRadial8Bit.decodeAndPlot(context, bitmaps[it], fileList[it], product)
-            }
-        }
-        val citySize = 20
-        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, isInteractive)
-        val delay = UtilityImg.animInterval(context)
-        (0 until frameCount).forEach {
-            val layers = arrayOf(cd, BitmapDrawable(context.resources, bitmaps[it]), BitmapDrawable(context.resources, bitmapCanvas))
-            animDrawable.addFrame(LayerDrawable(layers), delay)
-        }
-        (0 until frameCount).forEach {
-            context.deleteFile(fileList[it])
-        }
-        return animDrawable
-    }
+//    fun animationFromFiles(context: Context, radarSiteOriginal: String, product: String, frameCount: Int, idxStr: String, isInteractive: Boolean): AnimationDrawable {
+//        var radarSite = radarSiteOriginal
+//        var scaleType = ProjectionType.WX_RENDER
+//        val ridTdwr: String
+//        if (WXGLNexrad.isProductTdwr(product)) {
+//            ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
+//            radarSite = ridTdwr
+//            scaleType = ProjectionType.WX_RENDER_48
+//        }
+//        val fileList = Array(frameCount) { "" }
+//        (0 until frameCount).forEach {
+//            if (idxStr == "") {
+//                fileList[it] = "nexrad_anim$it"
+//            } else {
+//                fileList[it] = idxStr + product + "nexrad_anim" + it.toString()
+//            }
+//        }
+//        val animDrawable = AnimationDrawable()
+//        val bitmapCanvas = Bitmap.createBitmap(1000, 1000, Config.ARGB_8888)
+//        val cd = if (RadarPreferences.blackBg) {
+//            ColorDrawable(Color.BLACK)
+//        } else {
+//            ColorDrawable(Color.WHITE)
+//        }
+//        val bitmaps = Array(frameCount) { UtilityImg.getBlankBitmap() }
+//        (0 until frameCount).forEach {
+//            bitmaps[it] = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
+//            if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
+//                UtilityNexradRadial4Bit.decodeAndPlot(context, bitmaps[it], fileList[it], product)
+//            } else {
+//                UtilityNexradRadial8Bit.decodeAndPlot(context, bitmaps[it], fileList[it], product)
+//            }
+//        }
+//        val citySize = 20
+//        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, isInteractive)
+//        val delay = UtilityImg.animInterval(context)
+//        (0 until frameCount).forEach {
+//            val layers = arrayOf(cd, BitmapDrawable(context.resources, bitmaps[it]), BitmapDrawable(context.resources, bitmapCanvas))
+//            animDrawable.addFrame(LayerDrawable(layers), delay)
+//        }
+//        (0 until frameCount).forEach {
+//            context.deleteFile(fileList[it])
+//        }
+//        return animDrawable
+//    }
 
     fun bitmapForColorPalette(context: Context, product: Int): Bitmap {
         val fileName = "nids_dvn_" + product + "_archive"
