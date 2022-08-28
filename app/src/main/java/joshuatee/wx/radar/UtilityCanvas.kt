@@ -55,7 +55,7 @@ internal object UtilityCanvas {
         dataList.forEachIndexed { index, it ->
             paint.color = paintList[index]
             val data = it.replace("\n", "").replace(" ", "")
-            // TODO FIXME use ObjectWarning
+            // TODO FIXME use ObjectWarning - see WXGLPolygonWarnings.kt
             val warnings = UtilityString.parseColumnMutable(data, RegExp.warningLatLonPattern)
             val warningsFiltered = mutableListOf<String>()
             val vtecs = data.parseColumn(RegExp.warningVtecPattern)
