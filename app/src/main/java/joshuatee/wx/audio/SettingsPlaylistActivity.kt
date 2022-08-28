@@ -225,7 +225,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun viewItem(position: Int) {
-        Route.wpcText(this, arrayOf(playListItems[position].split(";")[0].lowercase(Locale.US)))
+        Route.wpcText(this, playListItems[position].split(";")[0].lowercase(Locale.US))
     }
 
     private fun playItem(position: Int) {

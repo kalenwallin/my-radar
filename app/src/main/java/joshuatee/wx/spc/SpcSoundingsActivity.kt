@@ -128,7 +128,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
             R.id.action_sfc -> setPlotAndGet("sfc")
             R.id.action_map -> imageMap.toggleMap()
             R.id.action_fav -> toggleFavorite()
-            R.id.action_spc_help -> Route.webView(this, arrayOf("${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/help/begin.html", office))
+            R.id.action_spc_help -> Route.webView(this, "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/help/begin.html", office)
             else -> return super.onOptionsItemSelected(item)
         }
         return true

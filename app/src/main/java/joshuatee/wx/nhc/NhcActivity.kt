@@ -64,7 +64,7 @@ class NhcActivity : BaseActivity() {
     }
 
     private fun showTextProduct(prod: String) {
-        Route.wpcText(this, arrayOf(prod.lowercase(Locale.US), ""))
+        Route.wpcText(this, prod.lowercase(Locale.US))
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

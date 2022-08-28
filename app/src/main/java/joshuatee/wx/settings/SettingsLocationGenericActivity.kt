@@ -376,10 +376,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val yStr = locYEt.text.toString()
         if (xStr.isNotEmpty() && yStr.isNotEmpty()) {
             if (Location.us(xStr)) {
-                Route.webView(this, arrayOf(UtilityMap.getUrl(xStr, yStr, "9"), Location.name))
+                Route.webView(this, UtilityMap.getUrl(xStr, yStr, "9"), Location.name)
             } else {
                 val addressForMap = locLabelEt.text.toString()
-                Route.webView(this, arrayOf(UtilityMap.getUrlFromAddress(addressForMap), Location.name))
+                Route.webView(this, UtilityMap.getUrlFromAddress(addressForMap), Location.name)
             }
         }
     }

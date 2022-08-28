@@ -351,8 +351,12 @@ class Route() {
             Route(context, Intent.ACTION_VIEW, Uri.parse(url))
         }
 
-        fun webView(context: Context, array: Array<String>) {
-            Route(context, WebView::class.java, WebView.URL, array)
+        fun webView(context: Context, url: String, title: String) {
+            Route(context, WebView::class.java, WebView.URL, arrayOf(url, title))
+        }
+
+        fun webView(context: Context, url: String, title: String, extended: String) {
+            Route(context, WebView::class.java, WebView.URL, arrayOf(url, title, extended))
         }
 
         fun webViewTwitterStates(context: Context) {
@@ -360,7 +364,7 @@ class Route() {
         }
 
         fun webViewTwitterTornado(context: Context) {
-            webView(context, arrayOf("https://mobile.twitter.com/hashtag/tornado", "#tornado"))
+            webView(context, "https://mobile.twitter.com/hashtag/tornado", "#tornado")
         }
 
         fun wpcGefs(context: Context) {
@@ -383,8 +387,8 @@ class Route() {
             Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"))
         }
 
-        fun wpcText(context: Context, array: Array<String>) {
-            Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, array)
+        fun wpcText(context: Context, product: String) {
+            Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf(product))
         }
     }
 }
