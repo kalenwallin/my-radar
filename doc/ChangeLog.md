@@ -29,12 +29,12 @@
 // [ADD] use enum for fav mgmt (wfoFav ridFav in UIPreferences if possible) - remove prefToken from activities
 // [FIX] SPC SREF arrow downloads twice
 // [ADD] Settings -> Radar , move all line size choices into new activity
-// [REF] ProjectionType - are WX_OGL_48 needed anymore?
 ```
 [[_TOC_]]
 
 ## 55684 2022_08_28
 * [REF] nexrad widget, refactor and re-order some of the drawing
+* [REF] remove unused ProjectionType.WX_OGL_48
 
 ## 55683 2022_08_28
 * [REF] misc refactor - cleanup in canvas nexrad and projection type

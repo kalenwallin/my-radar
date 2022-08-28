@@ -23,7 +23,6 @@ package joshuatee.wx.objects
 
 //
 // WX_OGL is used by the main Nexrad OpenGL based radar
-// WX_OGL_48 is not used? TODO FIXME
 // WX_RENDER is used by the Nexrad Canvas based radar (widget)
 // WX_RENDER_48 is used by the Nexrad Canvas based radar for TDWR radar
 //
@@ -37,5 +36,4 @@ enum class ProjectionType constructor(
     WX_RENDER(true, false, true, true),
     WX_RENDER_48(true, false, true, true),
     WX_OGL(true, false, false, false),
-    WX_OGL_48(true, false, false, false),
 }
