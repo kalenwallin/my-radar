@@ -44,7 +44,6 @@ internal object UtilityCanvasGeneric {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.STROKE
-//        paint.strokeWidth = lineWidth.toFloat()
         paint.strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
         paint.color = RadarGeometry.dataByType[geographyType]!!.colorInt
         if (projectionType.needsCanvasShift) {
