@@ -108,7 +108,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     }
 
     private fun edit(position: Int) {
-        Route.locationEdit(this, arrayOf((position + 1).toString(), ""))
+        Route.locationEdit(this, (position + 1).toString())
     }
 
     private fun delete(position: Int) {
@@ -154,6 +154,6 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     }
 
     private fun addLocation() {
-        Route.locationEdit(this, arrayOf((locations.size + 1).toString(), ""))
+        Route.locationEdit(this, (locations.size + 1).toString())
     }
 }

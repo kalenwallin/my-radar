@@ -323,8 +323,8 @@ class Route() {
             Route(context, TextScreenActivity::class.java, TextScreenActivity.URL, arrayOf(url, title))
         }
 
-        fun locationEdit(context: Context, array: Array<String>) {
-            Route(context, SettingsLocationGenericActivity::class.java, SettingsLocationGenericActivity.LOC_NUM, array)
+        fun locationEdit(context: Context, locationNumber: String) {
+            Route(context, SettingsLocationGenericActivity::class.java, SettingsLocationGenericActivity.LOC_NUM, arrayOf(locationNumber))
         }
 
         fun playlist(context: Context) {

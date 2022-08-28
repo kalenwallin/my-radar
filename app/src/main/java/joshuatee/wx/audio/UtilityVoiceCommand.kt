@@ -81,10 +81,10 @@ object UtilityVoiceCommand {
             Route.spcSwo(context, "4-8", "sound")
         } else if (vrString.contains("add")) {
             vrString = vrString.replace("add location", "")
-            Route.locationEdit(context, arrayOf((Location.numLocations + 1).toString(), vrString))
+            Route.locationEdit(context, (Location.numLocations + 1).toString())
         } else if (vrString.contains("edit")) {
             vrString = vrString.replace("edit location", "")
-            Route.locationEdit(context, arrayOf(Location.currentLocationStr, vrString))
+            Route.locationEdit(context, Location.currentLocationStr)
         } else if (vrString.contains("mosaic")) {
             Route.radarMosaic(context)
         } else if (vrString.contains("map")) {

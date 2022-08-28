@@ -218,7 +218,7 @@ class LocationFragment : Fragment() {
             setImageOnClick()
             getContent()
         } else {
-            Route.locationEdit(activityReference, arrayOf((position + 1).toString(), ""))
+            Route.locationEdit(activityReference, (position + 1).toString())
         }
         locationLabel.text = Location.name
     }
