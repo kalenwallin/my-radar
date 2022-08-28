@@ -721,6 +721,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 triangleBuffers[type]!!.yList = UtilitySpotter.y
             }
             PolygonType.TVS -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
+            else -> {}
         }
         constructTriangles(triangleBuffers[type]!!)
     }

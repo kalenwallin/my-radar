@@ -30,11 +30,6 @@
 // [FIX] SPC SREF arrow downloads twice
 // [ADD] Settings -> Radar , move all line size choices into new activity
 // [REF] ProjectionType - are WX_OGL_48 needed anymore?
-
-w: /Users/josh/StudioProjects/wX/app/src/main/java/joshuatee/wx/radar/WXGLRender.kt: (714, 9):
-Non exhaustive 'when' statements on enum will be prohibited in 1.7, add
-'MCD', 'MPD', 'WATCH', 'WATCH_TORNADO', 'TST', 'TOR', 'FFW', ... branches or 'else' branch instead
-
 ```
 [[_TOC_]]
 
