@@ -76,20 +76,16 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
-        //val locNumArr = intent.getStringArrayExtra(LOC_NUM)
         locNum = intent.getStringArrayExtra(LOC_NUM)!![0]
         val locNumInt = locNum.toIntOrNull() ?: 0
         title = "Location $locNum"
-
         locLabelEt = findViewById(R.id.locLabelEt)
         locXEt = findViewById(R.id.locXEt)
         locYEt = findViewById(R.id.locYEt)
         box = VBox.fromResource(this)
         rl = findViewById(R.id.rl)
-
         UtilityCitiesExtended.create(this)
         UtilityCitiesCanada.initialize()
-
         toolbarBottom.setOnMenuItemClickListener(this)
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
         Utility.writePref(this, "LOCATION_CANADA_CITY", "")
