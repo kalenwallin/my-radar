@@ -21,6 +21,12 @@
 
 package joshuatee.wx.objects
 
+//
+// WX_OGL is used by the main Nexrad OpenGL based radar
+// WX_RENDER is used by the Nexrad Canvas based radar (widget)
+// WX_RENDER_48 is used by the Nexrad Canvas based radar for TDWR radar
+//
+
 enum class ProjectionType constructor(
     val isMercator: Boolean,
     internal val needsBlackPaint: Boolean,

@@ -28,6 +28,7 @@
 // [FIX] compare geo layering in nexrad widget as compared to main program nexrad
 // [ADD] use enum for fav mgmt (wfoFav ridFav in UIPreferences if possible) - remove prefToken from activities
 // [FIX] SPC SREF arrow downloads twice
+// [REF] ProjectionType - are WX_OGL_48 needed anymore?
 ```
 [[_TOC_]]
 

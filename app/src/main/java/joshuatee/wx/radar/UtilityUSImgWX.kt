@@ -102,7 +102,6 @@ object UtilityUSImgWX {
         var tdwr = false
         var ridTdwr = ""
         var scaleType = ProjectionType.WX_RENDER
-        val hwLineWidth = 1
         if (WXGLNexrad.isProductTdwr(product)) {
             ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
             tdwr = true
