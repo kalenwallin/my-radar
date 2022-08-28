@@ -41,8 +41,8 @@ import joshuatee.wx.settings.RadarPreferences
 
 object UtilityUSImgWX {
 
-    private const val CANVAS_X = 1000
-    private const val CANVAS_Y = 1000
+    private const val imageWidth = 1000
+    private const val imageHeight = 1000
 
     fun layeredImg(context: Context, radarSiteArg: String, product: String, isInteractive: Boolean): Bitmap {
         var radarSite = radarSiteArg
@@ -71,7 +71,7 @@ object UtilityUSImgWX {
         val layers = mutableListOf<Drawable>()
         val colorDrawable = ColorDrawable(RadarPreferences.nexradBackgroundColor)
         try {
-            var bitmapCanvas = Bitmap.createBitmap(CANVAS_X, CANVAS_Y, Config.ARGB_8888)
+            var bitmapCanvas = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
             if (!product.startsWith("L2")) {
                 if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
                     UtilityNexradRadial4Bit.decodeAndPlot(context, bitmapCanvas, "nids", product)
@@ -110,7 +110,7 @@ object UtilityUSImgWX {
         }
         val layers = mutableListOf<Drawable>()
         val colorDrawable = ColorDrawable(RadarPreferences.nexradBackgroundColor)
-        var bitmapCanvas = Bitmap.createBitmap(CANVAS_X, CANVAS_Y, Config.ARGB_8888)
+        var bitmapCanvas = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
         if (!product.startsWith("L2")) {
             if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
                 UtilityNexradRadial4Bit.decodeAndPlot(context, bitmapCanvas, "nids$idxStr", product)
@@ -148,7 +148,6 @@ object UtilityUSImgWX {
                 fileList[it] = idxStr + product + "nexrad_anim" + it.toString()
             }
         }
-        val hwLineWidth = 1
         val animDrawable = AnimationDrawable()
         val bitmapCanvas = Bitmap.createBitmap(1000, 1000, Config.ARGB_8888)
         val cd = if (RadarPreferences.blackBg) {
@@ -158,7 +157,7 @@ object UtilityUSImgWX {
         }
         val bitmaps = Array(frameCount) { UtilityImg.getBlankBitmap() }
         (0 until frameCount).forEach {
-            bitmaps[it] = Bitmap.createBitmap(CANVAS_X, CANVAS_Y, Config.ARGB_8888)
+            bitmaps[it] = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
             if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
                 UtilityNexradRadial4Bit.decodeAndPlot(context, bitmaps[it], fileList[it], product)
             } else {
@@ -188,7 +187,7 @@ object UtilityUSImgWX {
             ColorDrawable(Color.WHITE)
         }
         try {
-            val bitmapCanvas = Bitmap.createBitmap(CANVAS_X, CANVAS_Y, Config.ARGB_8888)
+            val bitmapCanvas = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
             UtilityNexradRadial8Bit.decodeAndPlot(context, bitmapCanvas, fileName, WXGLNexrad.productCodeStringToCode[product] ?: "N0Q")
             layers.add(colorDrawable)
             layers.add(BitmapDrawable(context.resources, bitmapCanvas))
