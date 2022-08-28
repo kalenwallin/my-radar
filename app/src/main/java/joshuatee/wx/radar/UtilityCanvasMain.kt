@@ -94,12 +94,12 @@ object UtilityCanvasMain {
     ) {
         // FIXME use this instead of radarSite and projectionType
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
-        val highwayProvider = projectionType.isCanvas
-        val stateLinesProvider = projectionType.isCanvas
-        val countyProvider = projectionType === ProjectionType.WX_RENDER_48 || projectionType === ProjectionType.WX_RENDER
-        val cityProvider = true
-        val windBarbProvider = projectionType.isMercator
-        val stormMotionProvider = projectionType.isMercator
+//        val highwayProvider = projectionType.isCanvas
+//        val stateLinesProvider = projectionType.isCanvas
+//        val countyProvider = projectionType === ProjectionType.WX_RENDER_48 || projectionType === ProjectionType.WX_RENDER
+//        val cityProvider = true
+//        val windBarbProvider = projectionType.isMercator
+//        val stormMotionProvider = projectionType.isMercator
         // if a widget or notification load the GEOM data in real-time
         val geometryData = if (isInteractive) {
             GeometryData(
@@ -114,7 +114,7 @@ object UtilityCanvasMain {
         if (PolygonType.TST.pref) {
             UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
         }
-        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.isEnabled && highwayProvider) {
+        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.isEnabled) {
             UtilityCanvas.drawGeometry(
                     projectionType,
                     bitmapCanvas,
@@ -123,46 +123,42 @@ object UtilityCanvasMain {
                     geometryData.highways
             )
         }
-        if (RadarPreferences.cities && cityProvider) {
+        if (RadarPreferences.cities) {
             UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
         }
-        if (countyProvider) {
-            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
-                UtilityCanvas.drawGeometry(
-                        projectionType,
-                        bitmapCanvas,
-                        radarSite,
-                        RadarGeometryTypeEnum.CountyLines,
-                        geometryData.counties
-                )
-            }
-        }
-        if (stateLinesProvider) {
+        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
             UtilityCanvas.drawGeometry(
                     projectionType,
                     bitmapCanvas,
                     radarSite,
-                    RadarGeometryTypeEnum.StateLines,
-                    geometryData.stateLines
+                    RadarGeometryTypeEnum.CountyLines,
+                    geometryData.counties
             )
-            if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.isEnabled) {
-                UtilityCanvas.drawGeometry(
-                        projectionType,
-                        bitmapCanvas,
-                        radarSite,
-                        RadarGeometryTypeEnum.LakeLines,
-                        geometryData.lakes
-                )
-            }
+        }
+        UtilityCanvas.drawGeometry(
+                projectionType,
+                bitmapCanvas,
+                radarSite,
+                RadarGeometryTypeEnum.StateLines,
+                geometryData.stateLines
+        )
+        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.isEnabled) {
+            UtilityCanvas.drawGeometry(
+                    projectionType,
+                    bitmapCanvas,
+                    radarSite,
+                    RadarGeometryTypeEnum.LakeLines,
+                    geometryData.lakes
+            )
         }
         if (PolygonType.LOCDOT.pref) {
             UtilityCanvas.addLocationDotForCurrentLocation(projectionType, bitmapCanvas, projectionNumbers)
         }
-        if (PolygonType.WIND_BARB.pref && windBarbProvider) {
+        if (PolygonType.WIND_BARB.pref) {
             UtilityCanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, true, 5)
             UtilityCanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, false, 5)
         }
-        if (PolygonType.STI.pref && stormMotionProvider) {
+        if (PolygonType.STI.pref) {
             try {
                 UtilityCanvasStormInfo.drawNexRadStormMotion(context, projectionType, bitmapCanvas, radarSite)
             } catch (e: Exception) {

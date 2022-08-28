@@ -25,7 +25,6 @@ import java.nio.ByteBuffer
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.ProjectionNumbers
-import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
 object UtilityCanvasProjection {
@@ -81,8 +80,8 @@ object UtilityCanvasProjection {
         while (numBuffer.position() < numBuffer.capacity()) {
             xTmp = numBuffer.float
             yTmp = numBuffer.float
-            x = (-((yTmp - pnYFloat) * oneDegreeScaleFactor)) + pnXCenter.toFloat()
-            y = (-((180.0 / PI * log(
+            x = (-1.0f * ((yTmp - pnYFloat) * oneDegreeScaleFactor)) + pnXCenter.toFloat()
+            y = (-1.0 * ((180.0 / PI * log(
                 tan(PI / 4.0 + xTmp * (PI / 180.0) / 2.0),
                 E
             ) - 180.0 / PI * log(
@@ -100,8 +99,8 @@ object UtilityCanvasProjection {
 
     fun computeMercatorNumbers(x: Double, y: Double, pn: ProjectionNumbers) =
         doubleArrayOf(
-            (-((y - pn.yDbl) * pn.oneDegreeScaleFactor)) + pn.xCenter.toFloat(),
-            (-((180.0 / PI * log(
+            (-1.0 * ((y - pn.yDbl) * pn.oneDegreeScaleFactor)) + pn.xCenter.toFloat(),
+            (-1.0 * ((180.0 / PI * log(
                 tan(PI / 4.0 + x * (PI / 180.0) / 2.0),
                 E
             ) - 180.0 / PI * log(
