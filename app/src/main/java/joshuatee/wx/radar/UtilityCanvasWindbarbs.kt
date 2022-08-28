@@ -41,10 +41,7 @@ object UtilityCanvasWindbarbs {
         UtilityMetar.getStateMetarArrayForWXOGL(context, radarSite, 5)
         val wbCircleXArr = UtilityMetar.metarDataList[index].x
         val wbCircleYArr = UtilityMetar.metarDataList[index].y
-        var mercator = false
-        if (projectionType !== ProjectionType.NWS_MOSAIC) {
-            mercator = true
-        }
+        val mercator = true
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
@@ -131,11 +128,12 @@ object UtilityCanvasWindbarbs {
         wbCircleXArr.indices.forEach { k ->
             if (UtilityMetar.metarDataList[index].obsArrAviationColor.size > k) {
                 paint.color = UtilityMetar.metarDataList[index].obsArrAviationColor[k]
-                val list = if (mercator) {
-                    UtilityCanvasProjection.computeMercatorNumbers(wbCircleXArr[k], wbCircleYArr[k], projectionNumbers).toList()
-                } else {
-                    UtilityCanvasProjection.compute4326Numbers(wbCircleXArr[k], wbCircleYArr[k], projectionNumbers).toList()
-                }
+                val list = UtilityCanvasProjection.computeMercatorNumbers(wbCircleXArr[k], wbCircleYArr[k], projectionNumbers).toList()
+//                val list = if (mercator) {
+//                    UtilityCanvasProjection.computeMercatorNumbers(wbCircleXArr[k], wbCircleYArr[k], projectionNumbers).toList()
+//                } else {
+//                    UtilityCanvasProjection.compute4326Numbers(wbCircleXArr[k], wbCircleYArr[k], projectionNumbers).toList()
+//                }
                 pixXInit = list[0]
                 pixYInit = list[1]
                 canvas.drawCircle(pixXInit.toFloat(), pixYInit.toFloat(), 5f, paint)

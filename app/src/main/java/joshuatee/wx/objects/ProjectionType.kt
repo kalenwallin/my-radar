@@ -27,8 +27,6 @@ enum class ProjectionType constructor(
     internal val needsCanvasShift: Boolean,
     val isCanvas: Boolean
 ) {
-    NWS_MOSAIC(false, false, false, true),
-    NWS_MOSAIC_SECTOR(false, false, false, true),
     WX_RENDER(true, false, true, true),
     WX_RENDER_48(true, false, true, true),
     WX_OGL(true, false, false, false),

@@ -53,20 +53,6 @@ class ProjectionNumbers {
         xCenter = 0.0
         yCenter = 0.0
         when (projectionType) {
-            ProjectionType.NWS_MOSAIC -> {
-                scale = 55.50
-                xCenter = 1700.0
-                yCenter = 800.0
-            }
-            ProjectionType.NWS_MOSAIC_SECTOR -> if (radarSite == "hawaii") {
-                scale = 62.00
-                xCenter = 300.0
-                yCenter = 285.0
-            } else {
-                scale = 55.50
-                xCenter = 420.0
-                yCenter = 400.0
-            }
             ProjectionType.WX_RENDER -> {
                 scale = 38.00 * UIPreferences.widgetNexradSize
                 xCenter = 500.0
