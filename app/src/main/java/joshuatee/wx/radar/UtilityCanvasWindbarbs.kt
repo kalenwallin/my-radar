@@ -53,8 +53,6 @@ object UtilityCanvasWindbarbs {
         }
         paint.textSize = textSize.toFloat()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
-        var pixXInit: Double
-        var pixYInit: Double
         val stormList = mutableListOf<Double>()
         val arrWb = if (!isGust) {
             UtilityMetar.metarDataList[index].obsArrWb
@@ -128,8 +126,8 @@ object UtilityCanvasWindbarbs {
             if (UtilityMetar.metarDataList[index].obsArrAviationColor.size > k) {
                 paint.color = UtilityMetar.metarDataList[index].obsArrAviationColor[k]
                 val list = UtilityCanvasProjection.computeMercatorNumbers(wbCircleXArr[k], wbCircleYArr[k], projectionNumbers).toList()
-                pixXInit = list[0]
-                pixYInit = list[1]
+                val pixXInit = list[0]
+                val pixYInit = list[1]
                 canvas.drawCircle(pixXInit.toFloat(), pixYInit.toFloat(), 5f, paint)
             }
         }

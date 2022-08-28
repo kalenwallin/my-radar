@@ -79,7 +79,6 @@ object UtilityCanvasStormInfo {
                 }
             val posnNumbers = posnStr.parseColumnAll(pattern3)
             val motNumbers = motionStr.parseColumnAll(pattern3)
-            var endPoint: DoubleArray
             val degreeShift = 180.00
             val arrowLength = 2.0
             val arrowBend = 20.0
@@ -104,7 +103,7 @@ object UtilityCanvasStormInfo {
                         latLons.add(LatLon(UtilityCanvasProjection.computeMercatorNumbers(ecList[z], projectionNumbers)))
                     }
                     stormList += list
-                    endPoint = list.toDoubleArray()
+                    val endPoint = list.toDoubleArray()
                     if (nm2 > 0.01) {
                         start = ExternalGlobalCoordinates(ec)
                         drawLine(stormList, endPoint, projectionNumbers, start, degree2 + arrowBend, arrowLength * 1852.0)
