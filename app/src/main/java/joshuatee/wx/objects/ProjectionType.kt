@@ -23,6 +23,7 @@ package joshuatee.wx.objects
 
 //
 // WX_OGL is used by the main Nexrad OpenGL based radar
+// WX_OGL_48 is not used? TODO FIXME
 // WX_RENDER is used by the Nexrad Canvas based radar (widget)
 // WX_RENDER_48 is used by the Nexrad Canvas based radar for TDWR radar
 //

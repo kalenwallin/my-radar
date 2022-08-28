@@ -67,7 +67,7 @@ internal object UtilityCanvas {
                     warningsFiltered.add(warnings[i])
                 }
             }
-            canvasDrawWarnings(warningsFiltered, vtecs, canvas, path, paint, projectionType.isMercator, projectionNumbers)
+            canvasDrawWarnings(warningsFiltered, vtecs, canvas, path, paint, projectionNumbers)
         }
     }
 
@@ -144,28 +144,30 @@ internal object UtilityCanvas {
             else -> ""
         }
         val list = prefToken.split(":").dropLastWhile { it.isEmpty() }
-        canvasDrawWatchMcdMpd(list, canvas, path, paint, projectionType.isMercator, projectionNumbers)
+        canvasDrawMcd(list, canvas, path, paint, projectionNumbers)
     }
 
-    private fun canvasDrawWatchMcdMpd(warnings: List<String>, canvas: Canvas, path: Path, paint: Paint, isMercator: Boolean, projectionNumbers: ProjectionNumbers) {
+    private fun canvasDrawMcd(warnings: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
         warnings.forEach { warning ->
             val latLons = LatLon.parseStringToLatLons(warning, 1.0, false)
             path.reset()
             if (latLons.isNotEmpty()) {
-                val startCoordinates = if (isMercator) {
-                    UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
-                } else {
-                    UtilityCanvasProjection.compute4326Numbers(latLons[0], projectionNumbers)
-                }
+//                val startCoordinates = if (isMercator) {
+//                    UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
+//                } else {
+//                    UtilityCanvasProjection.compute4326Numbers(latLons[0], projectionNumbers)
+//                }
+                val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
                 val firstX = startCoordinates[0]
                 val firstY = startCoordinates[1]
                 path.moveTo(firstX.toFloat(), firstY.toFloat())
                 (1 until latLons.size).forEach { index ->
-                    val coordinates = if (isMercator) {
-                        UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
-                    } else {
-                        UtilityCanvasProjection.compute4326Numbers(latLons[index], projectionNumbers)
-                    }
+//                    val coordinates = if (isMercator) {
+//                        UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
+//                    } else {
+//                        UtilityCanvasProjection.compute4326Numbers(latLons[index], projectionNumbers)
+//                    }
+                    val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
                     path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
                 }
                 path.lineTo(firstX.toFloat(), firstY.toFloat())
@@ -174,26 +176,28 @@ internal object UtilityCanvas {
         }
     }
 
-    private fun canvasDrawWarnings(warnings: List<String>, vtecs: List<String>, canvas: Canvas, path: Path, paint: Paint, isMercator: Boolean, projectionNumbers: ProjectionNumbers) {
+    private fun canvasDrawWarnings(warnings: List<String>, vtecs: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
         warnings.forEachIndexed { polygonCount, warning ->
             if (vtecs.isNotEmpty() && vtecs.size > polygonCount && !vtecs[polygonCount].startsWith("0.EXP") && !vtecs[polygonCount].startsWith("0.CAN")) {
                 val latLons = LatLon.parseStringToLatLons(warning)
                 path.reset()
                 if (latLons.isNotEmpty()) {
-                    val startCoordinates = if (isMercator) {
-                        UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
-                    } else {
-                        UtilityCanvasProjection.compute4326Numbers(latLons[0], projectionNumbers)
-                    }
+//                    val startCoordinates = if (isMercator) {
+//                        UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
+//                    } else {
+//                        UtilityCanvasProjection.compute4326Numbers(latLons[0], projectionNumbers)
+//                    }
+                    val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
                     val firstX = startCoordinates[0].toFloat()
                     val firstY = startCoordinates[1].toFloat()
                     path.moveTo(firstX, firstY)
                     (1 until latLons.size).forEach { index ->
-                        val coordinates = if (isMercator) {
-                            UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
-                        } else {
-                            UtilityCanvasProjection.compute4326Numbers(latLons[index], projectionNumbers)
-                        }
+//                        val coordinates = if (isMercator) {
+//                            UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
+//                        } else {
+//                            UtilityCanvasProjection.compute4326Numbers(latLons[index], projectionNumbers)
+//                        }
+                        val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
                         path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
                     }
                     path.lineTo(firstX, firstY)
@@ -223,11 +227,12 @@ internal object UtilityCanvas {
         genericByteBuffer.position(0)
         try {
             val tmpBuffer = ByteBuffer.allocateDirect(genericByteBuffer.capacity())
-            if (projectionType.isMercator) {
-                UtilityCanvasProjection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
-            } else {
-                UtilityCanvasProjection.compute4326NumbersFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
-            }
+//            if (projectionType.isMercator) {
+//                UtilityCanvasProjection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
+//            } else {
+//                UtilityCanvasProjection.compute4326NumbersFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
+//            }
+            UtilityCanvasProjection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
             tmpBuffer.position(0)
             while (tmpBuffer.position() < tmpBuffer.capacity()) {
                 path.moveTo(tmpBuffer.float, tmpBuffer.float)
