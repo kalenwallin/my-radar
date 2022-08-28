@@ -318,8 +318,9 @@ class Route() {
             Route(context, FavRemoveActivity::class.java, FavRemoveActivity.TYPE, arrayOf(type.name))
         }
 
-        fun text(context: Context, array: Array<String>) {
-            Route(context, TextScreenActivity::class.java, TextScreenActivity.URL, array)
+        // url could be a chunk of text
+        fun text(context: Context, url: String, title: String) {
+            Route(context, TextScreenActivity::class.java, TextScreenActivity.URL, arrayOf(url, title))
         }
 
         fun locationEdit(context: Context, array: Array<String>) {

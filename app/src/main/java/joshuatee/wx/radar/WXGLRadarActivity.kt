@@ -525,7 +525,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getContentVwp() {
         FutureText2(this,
                 { UtilityWXOGL.getVwp(this, nexradState.radarSite) })
-                { data -> Route.text(this, arrayOf(data, nexradState.radarSite + " VAD Wind Profile")) }
+                { data -> Route.text(this, data, nexradState.radarSite + " VAD Wind Profile") }
     }
 
     private fun actionToggleFavorite() {
