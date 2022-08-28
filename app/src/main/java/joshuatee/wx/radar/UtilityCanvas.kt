@@ -32,10 +32,7 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.ProjectionNumbers
-import joshuatee.wx.util.UtilityCities
-import joshuatee.wx.util.UtilityLog
-import joshuatee.wx.util.UtilityString
+import joshuatee.wx.util.*
 import java.nio.ByteBuffer
 
 internal object UtilityCanvas {
@@ -58,6 +55,7 @@ internal object UtilityCanvas {
         dataList.forEachIndexed { index, it ->
             paint.color = paintList[index]
             val data = it.replace("\n", "").replace(" ", "")
+            // TODO FIXME use ObjectWarning
             val warnings = UtilityString.parseColumnMutable(data, RegExp.warningLatLonPattern)
             val warningsFiltered = mutableListOf<String>()
             val vtecs = data.parseColumn(RegExp.warningVtecPattern)
@@ -89,8 +87,8 @@ internal object UtilityCanvas {
             if (textSize > 0) {
                 canvas.drawText(
                         RegExp.comma.split(UtilityCities.list[it].city)[0],
-                        coordinates[0].toFloat() + 4,
-                        coordinates[1].toFloat() - 4,
+                        coordinates[0].toFloat() + 4.0f,
+                        coordinates[1].toFloat() - 4.0f,
                         paint
                 )
                 canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
@@ -109,8 +107,8 @@ internal object UtilityCanvas {
         if (projectionType.needsCanvasShift) {
             canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         }
-        val x = Location.x.toDoubleOrNull() ?: 0.0
-        val y = Location.y.replace("-", "").toDoubleOrNull() ?: 0.0
+        val x = To.double(Location.x)
+        val y = To.double(Location.y.replace("-", ""))
         val coordinates = UtilityCanvasProjection.computeMercatorNumbers(x, y, projectionNumbers)
         paint.color = RadarPreferences.colorLocdot
         canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
@@ -127,14 +125,14 @@ internal object UtilityCanvas {
         }
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
         paint.color = polygonType.color
-        // TODO FIXME refactor
-        val prefToken = when (polygonType) {
-            PolygonType.MCD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
-            PolygonType.MPD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
-            PolygonType.WATCH -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.latLonList.value
-            PolygonType.WATCH_TORNADO -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.value
-            else -> ""
-        }
+        val prefToken = ObjectPolygonWatch.polygonDataByType[polygonType]!!.latLonList.value
+//        val prefToken = when (polygonType) {
+//            PolygonType.MCD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
+//            PolygonType.MPD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
+//            PolygonType.WATCH -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.latLonList.value
+//            PolygonType.WATCH_TORNADO -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.value
+//            else -> ""
+//        }
         val list = prefToken.split(":").dropLastWhile { it.isEmpty() }
         canvasDrawMcd(list, canvas, path, paint, projectionNumbers)
     }
