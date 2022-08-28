@@ -33,6 +33,7 @@ import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.ProjectionNumbers
+import joshuatee.wx.util.To
 
 object UtilityCanvasWindbarbs {
 
@@ -75,10 +76,10 @@ object UtilityCanvasWindbarbs {
                 var locXDbl = 0.0
                 var locYDbl = 0.0
                 if (metarArr.size > 3) {
-                    locXDbl = metarArr[0].toDoubleOrNull() ?: 0.0
-                    locYDbl = metarArr[1].toDoubleOrNull() ?: 0.0
-                    angle = metarArr[2].toIntOrNull() ?: 0
-                    length = metarArr[3].toIntOrNull() ?: 0
+                    locXDbl = To.double(metarArr[0])
+                    locYDbl = To.double(metarArr[1])
+                    angle = To.int(metarArr[2])
+                    length = To.int(metarArr[3])
                 }
                 if (length > 4) {
                     val degree2 = angle.toDouble()
@@ -125,10 +126,10 @@ object UtilityCanvasWindbarbs {
         wbCircleXArr.indices.forEach { k ->
             if (UtilityMetar.metarDataList[index].obsArrAviationColor.size > k) {
                 paint.color = UtilityMetar.metarDataList[index].obsArrAviationColor[k]
-                val list = UtilityCanvasProjection.computeMercatorNumbers(wbCircleXArr[k], wbCircleYArr[k], projectionNumbers).toList()
+                val list = UtilityCanvasProjection.computeMercatorNumbers(wbCircleXArr[k].toFloat(), wbCircleYArr[k].toFloat(), projectionNumbers)
                 val pixXInit = list[0]
                 val pixYInit = list[1]
-                canvas.drawCircle(pixXInit.toFloat(), pixYInit.toFloat(), 5f, paint)
+                canvas.drawCircle(pixXInit, pixYInit, 5.0f, paint)
             }
         }
     }

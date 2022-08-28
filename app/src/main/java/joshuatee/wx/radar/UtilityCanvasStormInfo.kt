@@ -85,10 +85,10 @@ object UtilityCanvasStormInfo {
             val sti15IncrementLength = 0.40
             if (posnNumbers.size == motNumbers.size && posnNumbers.size > 1) {
                 for (s in posnNumbers.indices step 2) {
-                    val degree = posnNumbers[s].toDouble()
-                    val nm = posnNumbers[s + 1].toDouble()
-                    val degree2 = motNumbers[s].toDouble()
-                    val nm2 = motNumbers[s + 1].toDouble()
+                    val degree = To.double(posnNumbers[s])
+                    val nm = To.double(posnNumbers[s + 1])
+                    val degree2 = To.double(motNumbers[s])
+                    val nm2 = To.double(motNumbers[s + 1])
                     var start = ExternalGlobalCoordinates(location)
                     var ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
                     stormList += UtilityCanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toList()
@@ -133,18 +133,18 @@ object UtilityCanvasStormInfo {
         val wallPath = Path()
         wallPath.reset()
         for (i in 0 until stormList.size step 4) {
-            val list: List<Double>
-            val list2: List<Double>
+            val list: List<Float>
+            val list2: List<Float>
             if (projectionType.isMercator) {
-                list = UtilityCanvasProjection.computeMercatorNumbers(stormLists[i].toDouble(), stormLists[i + 1].toDouble(), projectionNumbers).toList()
-                list2 = UtilityCanvasProjection.computeMercatorNumbers(stormLists[i + 2].toDouble(), stormLists[i + 3].toDouble(), projectionNumbers).toList()
+                list = UtilityCanvasProjection.computeMercatorNumbers(stormLists[i], stormLists[i + 1], projectionNumbers)
+                list2 = UtilityCanvasProjection.computeMercatorNumbers(stormLists[i + 2], stormLists[i + 3], projectionNumbers)
             } else {
-                list = UtilityCanvasProjection.computeMercatorNumbers(stormLists[i].toDouble(), stormLists[i + 1].toDouble(), projectionNumbers).toList()
-                list2 = UtilityCanvasProjection.computeMercatorNumbers(stormLists[i + 2].toDouble(), stormLists[i + 3].toDouble(), projectionNumbers).toList()
+                list = UtilityCanvasProjection.computeMercatorNumbers(stormLists[i], stormLists[i + 1], projectionNumbers)
+                list2 = UtilityCanvasProjection.computeMercatorNumbers(stormLists[i + 2], stormLists[i + 3], projectionNumbers)
             }
             wallPath.reset()
-            wallPath.moveTo(list[0].toFloat(), list[1].toFloat())
-            wallPath.lineTo(list2[0].toFloat(), list2[1].toFloat())
+            wallPath.moveTo(list[0], list[1])
+            wallPath.lineTo(list2[0], list2[1])
             canvas.drawPath(wallPath, paint)
         }
     }
