@@ -267,7 +267,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         hideNonUSNotifications()
     }
 
-    private fun saveLocation(locationNumberString: String, lat: String, lon: String, label: String) {
+    private fun saveLocation(locationNumberString: String) {
+        val lat = editTextLat.text.toString()
+        val lon = editTextLon.text.toString()
+        val label = editTextLabel.text.toString()
         FutureText2(
                 this,
                 { Location.save(this, locationNumberString, lat, lon, label) })
@@ -319,7 +322,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 val searchViewLocal = menuLocal!!.findItem(R.id.ab_search).actionView as SearchView
                 searchViewLocal.onActionViewCollapsed()
                 searchViewLocal.isIconified = true
-                saveLocation(locNum, editTextLat.text.toString(), editTextLon.text.toString(), editTextLabel.text.toString())
+                saveLocation(locNum)
             }
         }
 
@@ -491,8 +494,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         }
     }
 
+    // TODO FIXME
     private fun fabSaveLocation() {
-        saveLocation(locNum, editTextLat.text.toString(), editTextLon.text.toString(), editTextLabel.text.toString())
+        saveLocation(locNum)
     }
 
     private fun openCanadaMap(s: String) {
