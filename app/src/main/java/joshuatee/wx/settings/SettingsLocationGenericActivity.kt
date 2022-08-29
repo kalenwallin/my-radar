@@ -265,15 +265,15 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         hideNonUSNotifications()
     }
 
-    private fun saveLocation(locNum: String, xStr: String, yStr: String, labelStr: String) {
+    private fun saveLocation(locationNumberString: String, lat: String, lon: String, label: String) {
         FutureText2(
                 this,
-                { Location.save(this, locNum, xStr, yStr, labelStr) })
-                { toastStr ->
-                    showMessage(toastStr)
+                { Location.save(this, locationNumberString, lat, lon, label) })
+                { saveStatus ->
+                    ObjectPopupMessage(rl, saveStatus)
                     updateTitle = true
                     updateSubTitle()
-                    if (xStr.startsWith("CANADA:")) {
+                    if (lat.startsWith("CANADA:")) {
                         notificationsCanada(true)
                     } else {
                         notificationsCanada(false)
@@ -358,7 +358,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private fun delete() {
         Location.delete(this, locNum)
         afterDelete()
-        showMessage("Deleted location: $locNum ($locLabelCurrent)")
+        ObjectPopupMessage(rl, "Deleted location: $locNum ($locLabelCurrent)")
         UtilityWXJobService.startService(this)
         var locNumIntCurrent = Location.numLocations
         locNumIntCurrent += 1
@@ -506,9 +506,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     // TODO FIXME remove method create object directly
-    private fun showMessage(string: String) {
-        ObjectPopupMessage(rl, string)
-    }
+//    private fun showMessage(string: String) {
+//        ObjectPopupMessage(rl, string)
+//    }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
