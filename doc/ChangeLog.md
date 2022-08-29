@@ -25,13 +25,11 @@
 // [ADD] debug option with circular log for downloads
 // [FIX] look for other Route.* that do not need Array as arg
 // [REF] reorg canvas drawing since it's mostly used for nexrad widget (to many files, poor naming, etc)
-// [REF] make SettingsLocationGenericActivity easier to maintain
-
 ```
 [[_TOC_]]
 
-## 55685 2022_08_28
-
+## 55685 2022_08_29
+* [REF] misc refactor - SettingsLocationGenericActivity.kt
 
 ## 55684 2022_08_28
 * [REF] nexrad widget, refactor and re-order some of the drawing

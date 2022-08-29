@@ -39,6 +39,7 @@ import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.UtilityCitiesExtended
 import joshuatee.wx.ui.*
+import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMap
 
@@ -77,7 +78,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
         locNum = intent.getStringArrayExtra(LOC_NUM)!![0]
-        val locNumInt = locNum.toIntOrNull() ?: 0
+
         title = "Location $locNum"
         locLabelEt = findViewById(R.id.locLabelEt)
         locXEt = findViewById(R.id.locXEt)
@@ -86,15 +87,40 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         rl = findViewById(R.id.rl)
         UtilityCitiesExtended.create(this)
         UtilityCitiesCanada.initialize()
-        toolbarBottom.setOnMenuItemClickListener(this)
+        objectToolbarBottom.connect(this)
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
         Utility.writePref(this, "LOCATION_CANADA_CITY", "")
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
         ObjectFab(this, R.id.fab) { fabSaveLocation() }
-        val me = toolbarBottom.menu
+        //val me = toolbarBottom.menu
         Card(this, R.id.cv1)
         locXStr = Utility.readPref(this, "LOC" + locNum + "_X", "")
         locYStr = Utility.readPref(this, "LOC" + locNum + "_Y", "")
+
+        addSwitches()
+        updateSubTitle()
+        objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
+        locLabelEt.setText(locLabelCurrent)
+        locXEt.setText(locXStr)
+        locYEt.setText(locYStr)
+        adjustIfWhiteTheme()
+
+        hideNonUSNotifications()
+    }
+
+    private fun adjustIfWhiteTheme() {
+        if (UIPreferences.themeIsWhite) {
+            locLabelEt.setTextColor(Color.BLACK)
+            locXEt.setTextColor(Color.BLACK)
+            locYEt.setTextColor(Color.BLACK)
+            locLabelEt.setHintTextColor(Color.GRAY)
+            locXEt.setHintTextColor(Color.GRAY)
+            locYEt.setHintTextColor(Color.GRAY)
+        }
+    }
+
+    private fun addSwitches() {
+        val locNumInt = To.int(locNum)
         var alertNotificationCurrent = Utility.readPref(this, "ALERT" + locNum + "_NOTIFICATION", "false")
         var alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locNum", "false")
         var alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locNum + "_NOTIFICATION", "false")
@@ -124,19 +150,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             alertNotificationSwoCurrent = "false"
             alertNotificationSpcfwCurrent = "false"
             alertNotificationWpcmpdCurrent = "false"
-        }
-        updateSubTitle()
-        me.findItem(R.id.action_delete).isVisible = Location.numLocations > 1
-        locLabelEt.setText(locLabelCurrent)
-        locXEt.setText(locXStr)
-        locYEt.setText(locYStr)
-        if (UIPreferences.themeIsWhite) {
-            locLabelEt.setTextColor(Color.BLACK)
-            locXEt.setTextColor(Color.BLACK)
-            locYEt.setTextColor(Color.BLACK)
-            locLabelEt.setHintTextColor(Color.GRAY)
-            locXEt.setHintTextColor(Color.GRAY)
-            locYEt.setHintTextColor(Color.GRAY)
         }
         alertSw = ObjectSwitch(this,
                 "Alert",
@@ -198,7 +211,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         ).forEach{
             box.addWidget(it.get())
         }
-        hideNonUSNotifications()
     }
 
     override fun onRestart() {
