@@ -78,7 +78,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
         locNum = intent.getStringArrayExtra(LOC_NUM)!![0]
-        title = "Location $locNum"
+        title = "Location $locNum" // TODO FIXME move into updateSubTitle and rename method
         locLabelEt = findViewById(R.id.locLabelEt)
         locXEt = findViewById(R.id.locXEt)
         locYEt = findViewById(R.id.locYEt)
