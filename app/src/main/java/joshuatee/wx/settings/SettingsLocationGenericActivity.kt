@@ -151,6 +151,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             alertNotificationSpcfwCurrent = "false"
             alertNotificationWpcmpdCurrent = "false"
         }
+        // FIXME TODO refactor this, use a map based off key
         alertSw = ObjectSwitch(this,
                 "Alert",
                 "ALERT" + locNum + "_NOTIFICATION",
