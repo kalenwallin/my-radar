@@ -297,8 +297,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        val inflater = menuInflater
-        inflater.inflate(R.menu.settings_location_generic, menu)
+        menuInflater.inflate(R.menu.settings_location_generic, menu)
         val searchView = menu.findItem(R.id.ab_search).actionView as ArrayAdapterSearchView
         val combinedCitiesList = UtilityCitiesExtended.cityLabels.toList()
         val cityArrayAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, combinedCitiesList)
@@ -317,8 +316,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 searchView.setText(cityArrayAdapter.getItem(position)!!)
                 editTextLabel.setText(cityArrayAdapter.getItem(position))
                 editTextLat.setText(UtilityCitiesExtended.cityLat[k].toString())
-                val longitudeLabel = "-" + UtilityCitiesExtended.cityLon[k].toString()
-                editTextLon.setText(longitudeLabel)
+                editTextLon.setText("-" + UtilityCitiesExtended.cityLon[k].toString())
                 val searchViewLocal = menuLocal!!.findItem(R.id.ab_search).actionView as SearchView
                 searchViewLocal.onActionViewCollapsed()
                 searchViewLocal.isIconified = true
@@ -455,9 +453,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun notificationsCanada(hide: Boolean) {
-        var visibility = View.VISIBLE
-        if (hide) {
-            visibility = View.GONE
+        val visibility = if (hide) {
+            View.GONE
+        } else {
+            View.VISIBLE
         }
         listOf(alertMcdSw,
                 alertSwoSw,

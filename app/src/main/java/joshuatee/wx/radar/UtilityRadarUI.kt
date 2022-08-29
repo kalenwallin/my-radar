@@ -84,8 +84,7 @@ internal object UtilityRadarUI {
                 activity,
                 wxglRender.rid,
                 wxglRender.product,
-                indexString,
-                true)
+                indexString)
         }) { bitmapForShare -> UtilityShare.bitmap(activity,
                 wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
                 bitmapForShare

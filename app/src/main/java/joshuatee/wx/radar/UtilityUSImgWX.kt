@@ -42,7 +42,7 @@ object UtilityUSImgWX {
     private const val imageWidth = 1000
     private const val imageHeight = 1000
 
-    fun layeredImg(context: Context, radarSiteArg: String, product: String, isInteractive: Boolean): Bitmap {
+    fun layeredImg(context: Context, radarSiteArg: String, product: String): Bitmap {
         var radarSite = radarSiteArg
         var tdwr = false
         var ridTdwr = ""
@@ -84,7 +84,7 @@ object UtilityUSImgWX {
                 radarSite = ridTdwr
             }
             val citySize = 18
-            UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, isInteractive)
+            UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
             layers.add(colorDrawable)
             layers.add(BitmapDrawable(context.resources, bitmapCanvas))
@@ -96,7 +96,7 @@ object UtilityUSImgWX {
         return UtilityImg.layerDrawableToBitmap(layers)
     }
 
-    fun layeredImgFromFile(context: Context, radarSiteArg: String, product: String, idxStr: String, isInteractive: Boolean): Bitmap {
+    fun layeredImgFromFile(context: Context, radarSiteArg: String, product: String, idxStr: String): Bitmap {
         var radarSite = radarSiteArg
         var tdwr = false
         var ridTdwr = ""
@@ -124,7 +124,7 @@ object UtilityUSImgWX {
             radarSite = ridTdwr
         }
         val citySize = 18
-        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, isInteractive)
+        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
         layers.add(colorDrawable)
         layers.add(BitmapDrawable(context.resources, bitmapCanvas))

@@ -91,23 +91,9 @@ object UtilityCanvasMain {
             bitmapCanvas: Bitmap,
             projectionType: ProjectionType,
             radarSite: String,
-            citySize: Int,
-            isInteractive1: Boolean
+            citySize: Int
     ) {
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
-        // if a widget or notification load the GEOM data in real-time
-        // TODO FIXME changed 2022-08-28, after 3 months remove
-//        val geometryData = //if (isInteractive) {
-//            GeometryData(
-//                    RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.lineData,
-//                    RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.lineData,
-//                    RadarGeometry.dataByType[RadarGeometryTypeEnum.StateLines]!!.lineData,
-//                    RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.lineData
-//            )
-//        } else {
-//            getLocalGeometryData(context)
-//        }
-
         listOf(
                 RadarGeometryTypeEnum.CountyLines,
                 RadarGeometryTypeEnum.StateLines,
@@ -121,42 +107,6 @@ object UtilityCanvasMain {
                 it, RadarGeometry.dataByType[it]!!.lineData
             )
         }
-//        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.HwLines]!!.isEnabled) {
-//            UtilityCanvas.drawGeometry(
-//                    projectionType,
-//                    bitmapCanvas,
-//                    radarSite,
-//                    RadarGeometryTypeEnum.HwLines,
-//                    geometryData.highways
-//            )
-//        }
-//        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.CountyLines]!!.isEnabled) {
-//            UtilityCanvas.drawGeometry(
-//                    projectionType,
-//                    bitmapCanvas,
-//                    radarSite,
-//                    RadarGeometryTypeEnum.CountyLines,
-//                    geometryData.counties
-//            )
-//        }
-//        UtilityCanvas.drawGeometry(
-//                projectionType,
-//                bitmapCanvas,
-//                radarSite,
-//                RadarGeometryTypeEnum.StateLines,
-//                geometryData.stateLines
-//        )
-//        if (RadarGeometry.dataByType[RadarGeometryTypeEnum.LakeLines]!!.isEnabled) {
-//            UtilityCanvas.drawGeometry(
-//                    projectionType,
-//                    bitmapCanvas,
-//                    radarSite,
-//                    RadarGeometryTypeEnum.LakeLines,
-//                    geometryData.lakes
-//            )
-//        }
-//
-
         if (PolygonType.LOCDOT.pref) {
             UtilityCanvas.addLocationDotForCurrentLocation(projectionType, bitmapCanvas, projectionNumbers)
         }
@@ -186,100 +136,4 @@ object UtilityCanvasMain {
             UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
         }
     }
-
-//    private fun getLocalGeometryData(context: Context): GeometryData {
-//        val canadaResId = R.raw.ca
-//        val mexicoResId = R.raw.mx
-//        val caCnt = 161792
-//        val mxCnt = 151552
-//        val stateLinesFileResId = R.raw.statev2
-//        var stateRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-//        val countState = 200000 // v3 205748
-//        var hwRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-//        val countHw = 862208 // on disk size 3448832 yields  862208
-//        val hwExtRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-//        val countHwExt = 770048 // on disk 3080192 yields 770048
-//        val hwExtFileResId = R.raw.hwv4ext // 2016_04_06
-//        var lakesRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-//        val countLakes = 503808 // was 14336 + 489476
-//        var countyRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
-//        val countCounty = 212992 // file on disk is 851968, should be
-//        val hwFileResId = R.raw.hwv4
-//        val lakesFileResId = R.raw.lakesv3
-//        val countyFileResId = R.raw.county
-//        val fileIds = listOf(
-//                lakesFileResId,
-//                hwFileResId,
-//                countyFileResId,
-//                stateLinesFileResId,
-//                canadaResId,
-//                mexicoResId,
-//                hwExtFileResId
-//        )
-//        val countArr = listOf(countLakes, countHw, countCounty, countState, caCnt, mxCnt, countHwExt)
-//        try {
-//            for (type in listOf(
-//                    RadarGeometryTypeEnum.HwLines,
-//                    RadarGeometryTypeEnum.CountyLines,
-//                    RadarGeometryTypeEnum.StateLines,
-//                    RadarGeometryTypeEnum.LakeLines
-//            )) {
-//                when (type) {
-//                    RadarGeometryTypeEnum.StateLines -> {
-//                        stateRelativeBuffer = ByteBuffer.allocateDirect(4 * countState)
-//                        stateRelativeBuffer.order(ByteOrder.nativeOrder())
-//                        stateRelativeBuffer.position(0)
-//                        listOf(3).forEach {
-//                            loadBuffer(context.resources, fileIds[it], stateRelativeBuffer, countArr[it])
-//                        }
-//                    }
-//                    RadarGeometryTypeEnum.HwLines -> {
-//                        hwRelativeBuffer = ByteBuffer.allocateDirect(4 * countHw)
-//                        hwRelativeBuffer.order(ByteOrder.nativeOrder())
-//                        hwRelativeBuffer.position(0)
-//                        for (s in intArrayOf(1)) {
-//                            loadBuffer(context.resources, fileIds[s], hwRelativeBuffer, countArr[s])
-//                        }
-//                    }
-//                    RadarGeometryTypeEnum.HwExtLines -> {
-//                        for (s in intArrayOf(6)) {
-//                            loadBuffer(context.resources, fileIds[s], hwExtRelativeBuffer, countArr[s])
-//                        }
-//                    }
-//                    RadarGeometryTypeEnum.LakeLines -> {
-//                        lakesRelativeBuffer = ByteBuffer.allocateDirect(4 * countLakes)
-//                        lakesRelativeBuffer.order(ByteOrder.nativeOrder())
-//                        lakesRelativeBuffer.position(0)
-//                        val s = 0
-//                        loadBuffer(context.resources, fileIds[s], lakesRelativeBuffer, countArr[s])
-//                    }
-//                    RadarGeometryTypeEnum.CountyLines -> {
-//                        countyRelativeBuffer = ByteBuffer.allocateDirect(4 * countCounty)
-//                        countyRelativeBuffer.order(ByteOrder.nativeOrder())
-//                        countyRelativeBuffer.position(0)
-//                        val s = 2
-//                        loadBuffer(context.resources, fileIds[s], countyRelativeBuffer, countArr[s])
-//                    }
-//                    else -> {}
-//                }
-//            }
-//        } catch (e: OutOfMemoryError) {
-//            UtilityLog.handleException(e)
-//        }
-//        return GeometryData(hwRelativeBuffer, countyRelativeBuffer, stateRelativeBuffer, lakesRelativeBuffer)
-//    }
-
-//    private fun loadBuffer(resources: Resources, fileId: Int, byteBuffer: ByteBuffer, count: Int) {
-//        try {
-//            val inputStream = resources.openRawResource(fileId)
-//            val dataInputStream = DataInputStream(BufferedInputStream(inputStream))
-//            repeat(count) {
-//                byteBuffer.putFloat(dataInputStream.readFloat())
-//            }
-//            dataInputStream.close()
-//            inputStream.close()
-//        } catch (e: IOException) {
-//            UtilityLog.handleException(e)
-//        }
-//    }
 }

@@ -25,14 +25,19 @@
 // [ADD] debug option with circular log for downloads
 // [FIX] look for other Route.* that do not need Array as arg
 // [REF] reorg canvas drawing since it's mostly used for nexrad widget (to many files, poor naming, etc)
-// [FIX] settings -> location truncates lat / lon to much
-// [ADD] settings -> location add # of locations in title
-// [FIX] add location, delete, add again - lat/lon is not zeroed
 ```
 [[_TOC_]]
 
 ## 55685 2022_08_29
 * [REF] misc refactor - SettingsLocationGenericActivity.kt
+* [FIX] In activity to add/modify location, if you delete location, add new location - lat/lon is not blank and shows for the deleted location
+* [ADD] Settings -> location add # of locations in title
+* [FIX] settings -> location truncates actual stored lat / lon too much - add a few more characters
+
+-        classpath 'com.android.tools.build:gradle:7.2.1'
+-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.6.21"
++        classpath 'com.android.tools.build:gradle:7.2.2'
++        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.10"
 
 ## 55684 2022_08_28
 * [REF] nexrad widget, refactor and re-order some of the drawing
