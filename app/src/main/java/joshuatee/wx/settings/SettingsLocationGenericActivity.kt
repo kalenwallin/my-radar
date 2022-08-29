@@ -55,7 +55,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private var locXStr = ""
     private var locYStr = ""
-    private var updateTitle = true
+    // This controls whether or not the title should update based on
+    // If this is a location edit (show)
+    // This is a new location (don't show)
+    // This is a new location that was then saved (show)
+    private var updateTitle = true // TODO FIXME remove the need for this
     private var locLabelCurrent = ""
     private var locNum = ""
     private var locNumToSaveStr = ""
