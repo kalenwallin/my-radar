@@ -505,6 +505,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         Route(this, SettingsLocationCanadaMapActivity::class.java, SettingsLocationCanadaMapActivity.URL, arrayOf(s))
     }
 
+    // TODO FIXME remove method create object directly
     private fun showMessage(string: String) {
         ObjectPopupMessage(rl, string)
     }
