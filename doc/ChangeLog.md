@@ -25,6 +25,9 @@
 // [ADD] debug option with circular log for downloads
 // [FIX] look for other Route.* that do not need Array as arg
 // [REF] reorg canvas drawing since it's mostly used for nexrad widget (to many files, poor naming, etc)
+// [FIX] settings -> location truncates lat / lon to much
+// [ADD] settings -> location add # of locations in title
+// [FIX] add location, delete, add again - lat/lon is not zeroed
 ```
 [[_TOC_]]
 

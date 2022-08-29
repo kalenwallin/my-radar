@@ -89,7 +89,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         box = VBox.fromResource(this)
         relativeLayout = findViewById(R.id.rl)
         objectToolbarBottom.connect(this)
-        ObjectFab(this, R.id.fab) { fabSaveLocation() }
+        ObjectFab(this, R.id.fab) { saveLocation() }
         Card(this, R.id.cv1)
         objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
         initializeDataStructures()
@@ -226,7 +226,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             val caLabel = "$caCity, $caProv"
             editTextLabel.setText(caLabel)
             notificationsCanada(true)
-            fabSaveLocation()
+            saveLocation()
         }
         afterDelete()
         super.onRestart()
@@ -267,13 +267,13 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         hideNonUSNotifications()
     }
 
-    private fun saveLocation(locationNumberString: String) {
+    private fun saveLocation() {
         val lat = editTextLat.text.toString()
         val lon = editTextLon.text.toString()
         val label = editTextLabel.text.toString()
         FutureText2(
                 this,
-                { Location.save(this, locationNumberString, lat, lon, label) })
+                { Location.save(this, locNum, lat, lon, label) })
                 { saveStatus ->
                     ObjectPopupMessage(relativeLayout, saveStatus)
                     updateTitle = true
@@ -322,7 +322,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 val searchViewLocal = menuLocal!!.findItem(R.id.ab_search).actionView as SearchView
                 searchViewLocal.onActionViewCollapsed()
                 searchViewLocal.isIconified = true
-                saveLocation(locNum)
+                saveLocation()
             }
         }
 
@@ -431,7 +431,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             val xy = UtilityLocation.getGps(this)
             editTextLat.setText(xy[0].toString())
             editTextLon.setText(xy[1].toString())
-            fabSaveLocation()
+            saveLocation()
         } else {
             // The ACCESS_FINE_LOCATION is denied, then I request it and manage the result in
             // onRequestPermissionsResult() using the constant myPermissionAccessFineLocation
@@ -492,11 +492,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 }
             }
         }
-    }
-
-    // TODO FIXME
-    private fun fabSaveLocation() {
-        saveLocation(locNum)
     }
 
     private fun openCanadaMap(s: String) {
