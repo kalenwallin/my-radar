@@ -383,14 +383,13 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun showMap() {
-        val xStr = locXEt.text.toString()
-        val yStr = locYEt.text.toString()
-        if (xStr.isNotEmpty() && yStr.isNotEmpty()) {
-            if (Location.us(xStr)) {
-                Route.webView(this, UtilityMap.getUrl(xStr, yStr, "9"), Location.name)
+        val lat = locXEt.text.toString()
+        val lon = locYEt.text.toString()
+        if (lat.isNotEmpty() && lon.isNotEmpty()) {
+            if (Location.us(lat)) {
+                Route.webView(this, UtilityMap.getUrl(lat, lon, "9"), Location.name)
             } else {
-                val addressForMap = locLabelEt.text.toString()
-                Route.webView(this, UtilityMap.getUrlFromAddress(addressForMap), Location.name)
+                Route.webView(this, UtilityMap.getUrlFromAddress(locLabelEt.text.toString()), Location.name)
             }
         }
     }
@@ -508,11 +507,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private fun openCanadaMap(s: String) {
         Route(this, SettingsLocationCanadaMapActivity::class.java, SettingsLocationCanadaMapActivity.URL, arrayOf(s))
     }
-
-    // TODO FIXME remove method create object directly
-//    private fun showMessage(string: String) {
-//        ObjectPopupMessage(rl, string)
-//    }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
