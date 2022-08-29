@@ -88,15 +88,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         ObjectFab(this, R.id.fab) { fabSaveLocation() }
         Card(this, R.id.cv1)
         objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
-
         initializeDataStructures()
-
         addSwitches()
         updateSubTitle()
         locLabelEt.setText(locLabelCurrent) // TODO FIXME must be after addSwitches
-
         adjustIfWhiteTheme()
-
         hideNonUSNotifications()
     }
 
