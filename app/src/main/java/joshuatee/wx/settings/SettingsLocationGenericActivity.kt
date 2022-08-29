@@ -68,7 +68,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var alertSwoSw: ObjectSwitch
     private lateinit var alertSpcfwSw: ObjectSwitch
     private lateinit var alertWpcmpdSw: ObjectSwitch
-    private var menuLocal: Menu? = null
+    private var menuLocal: Menu? = null // TODO FIXME how is this working?
     private lateinit var locLabelEt: EditText
     private lateinit var locXEt: EditText
     private lateinit var locYEt: EditText
@@ -78,34 +78,38 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
         locNum = intent.getStringArrayExtra(LOC_NUM)!![0]
-
         title = "Location $locNum"
         locLabelEt = findViewById(R.id.locLabelEt)
         locXEt = findViewById(R.id.locXEt)
         locYEt = findViewById(R.id.locYEt)
         box = VBox.fromResource(this)
         rl = findViewById(R.id.rl)
-        UtilityCitiesExtended.create(this)
-        UtilityCitiesCanada.initialize()
         objectToolbarBottom.connect(this)
-        Utility.writePref(this, "LOCATION_CANADA_PROV", "")
-        Utility.writePref(this, "LOCATION_CANADA_CITY", "")
-        Utility.writePref(this, "LOCATION_CANADA_ID", "")
         ObjectFab(this, R.id.fab) { fabSaveLocation() }
-        //val me = toolbarBottom.menu
         Card(this, R.id.cv1)
-        locXStr = Utility.readPref(this, "LOC" + locNum + "_X", "")
-        locYStr = Utility.readPref(this, "LOC" + locNum + "_Y", "")
+        objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
+
+        initializeDataStructures()
 
         addSwitches()
         updateSubTitle()
-        objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
-        locLabelEt.setText(locLabelCurrent)
-        locXEt.setText(locXStr)
-        locYEt.setText(locYStr)
+        locLabelEt.setText(locLabelCurrent) // TODO FIXME must be after addSwitches
+
         adjustIfWhiteTheme()
 
         hideNonUSNotifications()
+    }
+
+    private fun initializeDataStructures() {
+        UtilityCitiesExtended.create(this)
+        UtilityCitiesCanada.initialize()
+        Utility.writePref(this, "LOCATION_CANADA_PROV", "")
+        Utility.writePref(this, "LOCATION_CANADA_CITY", "")
+        Utility.writePref(this, "LOCATION_CANADA_ID", "")
+        locXStr = Utility.readPref(this, "LOC" + locNum + "_X", "")
+        locYStr = Utility.readPref(this, "LOC" + locNum + "_Y", "")
+        locXEt.setText(locXStr)
+        locYEt.setText(locYStr)
     }
 
     private fun adjustIfWhiteTheme() {
@@ -135,7 +139,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         if (locNumInt == Location.numLocations + 1) {
             updateTitle = false
             locNumToSaveStr = Location.numLocations.toString()
-            locLabelCurrent = "Location $locNum"
+            locLabelCurrent = "Location $locNum" // TODO FIXME resolve ordering issue onCreate
             //
             // needed to prevent old location(deleted) data from showing up when adding new
             //
