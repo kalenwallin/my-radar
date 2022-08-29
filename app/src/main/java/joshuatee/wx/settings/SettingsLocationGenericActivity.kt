@@ -73,21 +73,21 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var alertSpcfwSw: ObjectSwitch
     private lateinit var alertWpcmpdSw: ObjectSwitch
     private var menuLocal: Menu? = null // TODO FIXME how is this working?
-    private lateinit var locLabelEt: EditText
-    private lateinit var locXEt: EditText
-    private lateinit var locYEt: EditText
+    private lateinit var editTextLabel: EditText
+    private lateinit var editTextLat: EditText
+    private lateinit var editTextLon: EditText
     private lateinit var box: VBox
-    private lateinit var rl: RelativeLayout
+    private lateinit var relativeLayout: RelativeLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
         locNum = intent.getStringArrayExtra(LOC_NUM)!![0]
         title = "Location $locNum" // TODO FIXME move into updateSubTitle and rename method
-        locLabelEt = findViewById(R.id.locLabelEt)
-        locXEt = findViewById(R.id.locXEt)
-        locYEt = findViewById(R.id.locYEt)
+        editTextLabel = findViewById(R.id.locLabelEt)
+        editTextLat = findViewById(R.id.locXEt)
+        editTextLon = findViewById(R.id.locYEt)
         box = VBox.fromResource(this)
-        rl = findViewById(R.id.rl)
+        relativeLayout = findViewById(R.id.rl)
         objectToolbarBottom.connect(this)
         ObjectFab(this, R.id.fab) { fabSaveLocation() }
         Card(this, R.id.cv1)
@@ -95,7 +95,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         initializeDataStructures()
         addSwitches()
         updateSubTitle()
-        locLabelEt.setText(locLabelCurrent) // TODO FIXME must be after addSwitches
+        editTextLabel.setText(locLabelCurrent) // TODO FIXME must be after addSwitches
         adjustIfWhiteTheme()
         hideNonUSNotifications()
     }
@@ -108,18 +108,19 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
         locXStr = Utility.readPref(this, "LOC" + locNum + "_X", "")
         locYStr = Utility.readPref(this, "LOC" + locNum + "_Y", "")
-        locXEt.setText(locXStr)
-        locYEt.setText(locYStr)
+        editTextLat.setText(locXStr)
+        editTextLon.setText(locYStr)
     }
 
     private fun adjustIfWhiteTheme() {
         if (UIPreferences.themeIsWhite) {
-            locLabelEt.setTextColor(Color.BLACK)
-            locXEt.setTextColor(Color.BLACK)
-            locYEt.setTextColor(Color.BLACK)
-            locLabelEt.setHintTextColor(Color.GRAY)
-            locXEt.setHintTextColor(Color.GRAY)
-            locYEt.setHintTextColor(Color.GRAY)
+            // TODO FIXME use loops
+            editTextLabel.setTextColor(Color.BLACK)
+            editTextLat.setTextColor(Color.BLACK)
+            editTextLon.setTextColor(Color.BLACK)
+            editTextLabel.setHintTextColor(Color.GRAY)
+            editTextLat.setHintTextColor(Color.GRAY)
+            editTextLon.setHintTextColor(Color.GRAY)
         }
     }
 
@@ -223,10 +224,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val caCity = Utility.readPref(this, "LOCATION_CANADA_CITY", "")
         val caId = Utility.readPref(this, "LOCATION_CANADA_ID", "")
         if (caProv != "" || caCity != "" || caId != "") {
-            locXEt.setText(resources.getString(R.string.settings_loc_generic_ca_x, caProv))
-            locYEt.setText(caId)
+            editTextLat.setText(resources.getString(R.string.settings_loc_generic_ca_x, caProv))
+            editTextLon.setText(caId)
             val caLabel = "$caCity, $caProv"
-            locLabelEt.setText(caLabel)
+            editTextLabel.setText(caLabel)
             notificationsCanada(true)
             fabSaveLocation()
         }
@@ -274,7 +275,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 this,
                 { Location.save(this, locationNumberString, lat, lon, label) })
                 { saveStatus ->
-                    ObjectPopupMessage(rl, saveStatus)
+                    ObjectPopupMessage(relativeLayout, saveStatus)
                     updateTitle = true
                     updateSubTitle()
                     if (lat.startsWith("CANADA:")) {
@@ -314,16 +315,17 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             }
             if (k < UtilityCitiesExtended.cityLabels.size) {
                 searchView.setText(cityArrayAdapter.getItem(position)!!)
-                locLabelEt.setText(cityArrayAdapter.getItem(position))
-                locXEt.setText(UtilityCitiesExtended.cityLat[k].toString())
+                editTextLabel.setText(cityArrayAdapter.getItem(position))
+                editTextLat.setText(UtilityCitiesExtended.cityLat[k].toString())
                 val longitudeLabel = "-" + UtilityCitiesExtended.cityLon[k].toString()
-                locYEt.setText(longitudeLabel)
+                editTextLon.setText(longitudeLabel)
                 val searchViewLocal = menuLocal!!.findItem(R.id.ab_search).actionView as SearchView
                 searchViewLocal.onActionViewCollapsed()
                 searchViewLocal.isIconified = true
-                val xStr = locXEt.text.toString()
-                val yStr = locYEt.text.toString()
-                val labelStr = locLabelEt.text.toString()
+                // TODO FIXME remove need for vars
+                val xStr = editTextLat.text.toString()
+                val yStr = editTextLon.text.toString()
+                val labelStr = editTextLabel.text.toString()
                 saveLocation(locNum, xStr, yStr, labelStr)
             }
         }
@@ -333,7 +335,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             override fun onQueryTextChange(newText: String) = false
 
             override fun onQueryTextSubmit(query: String): Boolean {
-                locLabelEt.setText(query)
+                editTextLabel.setText(query)
                 val searchViewLocal = menuLocal!!.findItem(R.id.ab_search).actionView as SearchView
                 searchViewLocal.onActionViewCollapsed()
                 return false
@@ -362,7 +364,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private fun delete() {
         Location.delete(this, locNum)
         afterDelete()
-        ObjectPopupMessage(rl, "Deleted location: $locNum ($locLabelCurrent)")
+        ObjectPopupMessage(relativeLayout, "Deleted location: $locNum ($locLabelCurrent)")
         UtilityWXJobService.startService(this)
         var locNumIntCurrent = Location.numLocations
         locNumIntCurrent += 1
@@ -374,22 +376,22 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         //
         locXStr = ""
         locYStr = ""
-        locXEt.setText(locXStr)
-        locYEt.setText(locYStr)
-        locLabelEt.setText(locLabelCurrent)
+        editTextLat.setText(locXStr)
+        editTextLon.setText(locYStr)
+        editTextLabel.setText(locLabelCurrent)
         title = locLabelCurrent
         afterDelete()
         finish()
     }
 
     private fun showMap() {
-        val lat = locXEt.text.toString()
-        val lon = locYEt.text.toString()
+        val lat = editTextLat.text.toString()
+        val lon = editTextLon.text.toString()
         if (lat.isNotEmpty() && lon.isNotEmpty()) {
             if (Location.us(lat)) {
                 Route.webView(this, UtilityMap.getUrl(lat, lon, "9"), Location.name)
             } else {
-                Route.webView(this, UtilityMap.getUrlFromAddress(locLabelEt.text.toString()), Location.name)
+                Route.webView(this, UtilityMap.getUrlFromAddress(editTextLabel.text.toString()), Location.name)
             }
         }
     }
@@ -431,8 +433,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private fun actionGps() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             val xy = UtilityLocation.getGps(this)
-            locXEt.setText(xy[0].toString())
-            locYEt.setText(xy[1].toString())
+            editTextLat.setText(xy[0].toString())
+            editTextLon.setText(xy[1].toString())
             fabSaveLocation()
         } else {
             // The ACCESS_FINE_LOCATION is denied, then I request it and manage the result in
@@ -450,8 +452,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         when (requestCode) {
             myPermissionAccessFineLocation -> if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 val xy = UtilityLocation.getGps(this)
-                locXEt.setText(xy[0].toString())
-                locYEt.setText(xy[1].toString())
+                editTextLat.setText(xy[0].toString())
+                editTextLon.setText(xy[1].toString())
             }
         }
     }
@@ -471,7 +473,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun hideNonUSNotifications() {
-        val label = locXEt.text.toString()
+        val label = editTextLat.text.toString()
         if (label.contains("CANADA")) {
             notificationsCanada(true)
         }
@@ -498,9 +500,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     // FIXME variable naming throughout
     private fun fabSaveLocation() {
-        val xStr = locXEt.text.toString()
-        val yStr = locYEt.text.toString()
-        val labelStr = locLabelEt.text.toString()
+        val xStr = editTextLat.text.toString()
+        val yStr = editTextLon.text.toString()
+        val labelStr = editTextLabel.text.toString()
         saveLocation(locNum, xStr, yStr, labelStr)
     }
 
