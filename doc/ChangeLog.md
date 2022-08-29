@@ -29,6 +29,8 @@
 [[_TOC_]]
 
 ## 55686 2022_08_29
+* [FIX] nexrad widget warning colors broke in recent refactor
+* [REF] refactor warning handling in UtilityCanvas for NexradWidget
 
 ## 55685 2022_08_29
 * [REF] misc refactor - SettingsLocationGenericActivity.kt

@@ -42,31 +42,54 @@ internal object UtilityCanvas {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.STROKE
         val path = Path()
-        val paintList = listOf(RadarPreferences.colorFfw, RadarPreferences.colorTstorm, RadarPreferences.colorTor)
-        val dataList = listOf(
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.FlashFloodWarning]!!.getData(),
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.getData(),
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.ThunderstormWarning]!!.getData(),
-        )
         if (projectionType.needsCanvasShift) {
             canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         }
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
-        dataList.forEachIndexed { index, it ->
-            paint.color = paintList[index]
-            val data = it.replace("\n", "").replace(" ", "")
+//        listOf(PolygonWarningType.FlashFloodWarning, PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning).forEach {
+//            paint.color = ObjectPolygonWarning.polygonDataByType[it]!!.color
+//            val data = ObjectPolygonWarning.polygonDataByType[it]!!.getData().replace("\n", "").replace(" ", "")
+//            // TODO FIXME use ObjectWarning - see WXGLPolygonWarnings.kt
+//            val warnings = UtilityString.parseColumnMutable(data, RegExp.warningLatLonPattern)
+//            val warningsFiltered = mutableListOf<String>()
+//            val vtecs = data.parseColumn(RegExp.warningVtecPattern)
+//            warnings.indices.forEach { i ->
+//                warnings[i] = warnings[i].replace("[", "").replace("]", "").replace(",", " ").replace("-", "")
+//                if (!(vtecs[i].startsWith("O.EXP") || vtecs[i].startsWith("O.CAN"))) {
+//                    warningsFiltered.add(warnings[i])
+//                }
+//            }
+//            canvasDrawWarnings(warningsFiltered, vtecs, canvas, path, paint, projectionNumbers)
+//        }
+
+        listOf(PolygonWarningType.FlashFloodWarning, PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning).forEach {
+            paint.color = ObjectPolygonWarning.polygonDataByType[it]!!.color
+            // val data = ObjectPolygonWarning.polygonDataByType[it]!!.getData().replace("\n", "").replace(" ", "")
             // TODO FIXME use ObjectWarning - see WXGLPolygonWarnings.kt
-            val warnings = UtilityString.parseColumnMutable(data, RegExp.warningLatLonPattern)
-            val warningsFiltered = mutableListOf<String>()
-            val vtecs = data.parseColumn(RegExp.warningVtecPattern)
-            warnings.forEachIndexed { i, _ ->
-                warnings[i] = warnings[i].replace("[", "").replace("]", "").replace(",", " ").replace("-", "")
-                if (!(vtecs[i].startsWith("O.EXP") || vtecs[i].startsWith("O.CAN"))) {
-                    warningsFiltered.add(warnings[i])
+
+            val html = ObjectPolygonWarning.polygonDataByType[it]!!.getData()
+            val warnings = ObjectWarning.parseJson(html)
+            val warningList = mutableListOf<Double>()
+            for (w in warnings) {
+                if (it == PolygonWarningType.SpecialWeatherStatement || it == PolygonWarningType.SpecialMarineWarning || w.isCurrent) {
+                    val latLons = w.getPolygonAsLatLons(-1)
+                    warningList += LatLon.latLonListToListOfDoubles(latLons, projectionNumbers)
                 }
             }
-            canvasDrawWarnings(warningsFiltered, vtecs, canvas, path, paint, projectionNumbers)
+
+//            val warnings = UtilityString.parseColumnMutable(data, RegExp.warningLatLonPattern)
+//            val warningsFiltered = mutableListOf<String>()
+//            val vtecs = data.parseColumn(RegExp.warningVtecPattern)
+//            warnings.indices.forEach { i ->
+//                warnings[i] = warnings[i].replace("[", "").replace("]", "").replace(",", " ").replace("-", "")
+//                if (!(vtecs[i].startsWith("O.EXP") || vtecs[i].startsWith("O.CAN"))) {
+//                    warningsFiltered.add(warnings[i])
+//                }
+//            }
+            canvasDrawWarnings(warningList, canvas, path, paint, projectionNumbers)
         }
+
+
     }
 
     fun drawCitiesUS(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, textSize: Int) {
@@ -126,13 +149,6 @@ internal object UtilityCanvas {
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
         paint.color = polygonType.color
         val prefToken = ObjectPolygonWatch.polygonDataByType[polygonType]!!.latLonList.value
-//        val prefToken = when (polygonType) {
-//            PolygonType.MCD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
-//            PolygonType.MPD -> ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
-//            PolygonType.WATCH -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.latLonList.value
-//            PolygonType.WATCH_TORNADO -> ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.value
-//            else -> ""
-//        }
         val list = prefToken.split(":").dropLastWhile { it.isEmpty() }
         canvasDrawMcd(list, canvas, path, paint, projectionNumbers)
     }
@@ -156,26 +172,59 @@ internal object UtilityCanvas {
         }
     }
 
-    private fun canvasDrawWarnings(warnings: List<String>, vtecs: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
-        warnings.forEachIndexed { polygonCount, warning ->
-            if (vtecs.isNotEmpty() && vtecs.size > polygonCount && !vtecs[polygonCount].startsWith("0.EXP") && !vtecs[polygonCount].startsWith("0.CAN")) {
-                val latLons = LatLon.parseStringToLatLons(warning)
-                path.reset()
-                if (latLons.isNotEmpty()) {
-                    val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
-                    val firstX = startCoordinates[0].toFloat()
-                    val firstY = startCoordinates[1].toFloat()
-                    path.moveTo(firstX, firstY)
-                    (1 until latLons.size).forEach { index ->
-                        val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
-                        path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
-                    }
-                    path.lineTo(firstX, firstY)
-                    canvas.drawPath(path, paint)
-                }
+    private fun canvasDrawWarnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
+
+        if (warnings.size > 3) {
+            path.reset()
+            warnings.indices.step(4).forEach {
+//                path.moveTo(warnings[it].toFloat(), warnings[it + 1].toFloat())
+                path.moveTo(warnings[it].toFloat(), warnings[it + 1].toFloat())
+                path.lineTo(warnings[it].toFloat(), warnings[it + 1].toFloat())
+                path.lineTo(warnings[it + 2].toFloat(), warnings[it + 3].toFloat())
+                canvas.drawPath(path, paint)
+//            UtilityLog.d("WXWARN", warnings[it].toFloat().toString() + " " + warnings[it + 1].toFloat().toString())
             }
+
+
         }
+
+//        warnings.forEach { warning ->
+//            path.reset()
+//            if (warning.isNotEmpty()) {
+//                val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
+//                val firstX = startCoordinates[0].toFloat()
+//                val firstY = startCoordinates[1].toFloat()
+//                path.moveTo(firstX, firstY)
+//                (1 until latLons.size).forEach { index ->
+//                    val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
+//                    path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
+//                }
+//                path.lineTo(firstX, firstY)
+//                canvas.drawPath(path, paint)
+//            }
+//        }
     }
+
+//    private fun canvasDrawWarnings(warnings: List<String>, vtecs: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
+//        warnings.forEachIndexed { polygonCount, warning ->
+//            if (vtecs.isNotEmpty() && vtecs.size > polygonCount && !vtecs[polygonCount].startsWith("0.EXP") && !vtecs[polygonCount].startsWith("0.CAN")) {
+//                val latLons = LatLon.parseStringToLatLons(warning)
+//                path.reset()
+//                if (latLons.isNotEmpty()) {
+//                    val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
+//                    val firstX = startCoordinates[0].toFloat()
+//                    val firstY = startCoordinates[1].toFloat()
+//                    path.moveTo(firstX, firstY)
+//                    (1 until latLons.size).forEach { index ->
+//                        val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
+//                        path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
+//                    }
+//                    path.lineTo(firstX, firstY)
+//                    canvas.drawPath(path, paint)
+//                }
+//            }
+//        }
+//    }
 
     fun drawGeometry(
             projectionType: ProjectionType,
