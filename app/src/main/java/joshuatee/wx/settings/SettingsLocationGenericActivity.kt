@@ -96,7 +96,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         addSwitches()
         updateSubTitle()
         editTextLabel.setText(locLabelCurrent) // TODO FIXME must be after addSwitches
-        adjustIfWhiteTheme()
+        adjustForWhiteTheme()
         hideNonUSNotifications()
     }
 
@@ -112,18 +112,12 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         editTextLon.setText(locYStr)
     }
 
-    private fun adjustIfWhiteTheme() {
+    private fun adjustForWhiteTheme() {
         if (UIPreferences.themeIsWhite) {
             listOf(editTextLabel, editTextLat, editTextLon).forEach {
                 it.setTextColor(Color.BLACK)
                 it.setHintTextColor(Color.GRAY)
             }
-//            editTextLabel.setTextColor(Color.BLACK)
-//            editTextLat.setTextColor(Color.BLACK)
-//            editTextLon.setTextColor(Color.BLACK)
-//            editTextLabel.setHintTextColor(Color.GRAY)
-//            editTextLat.setHintTextColor(Color.GRAY)
-//            editTextLon.setHintTextColor(Color.GRAY)
         }
     }
 
@@ -497,12 +491,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         }
     }
 
-    // FIXME variable naming throughout
     private fun fabSaveLocation() {
-        val xStr = editTextLat.text.toString()
-        val yStr = editTextLon.text.toString()
-        val labelStr = editTextLabel.text.toString()
-        saveLocation(locNum, xStr, yStr, labelStr)
+        saveLocation(locNum, editTextLat.text.toString(), editTextLon.text.toString(), editTextLabel.text.toString())
     }
 
     private fun openCanadaMap(s: String) {
