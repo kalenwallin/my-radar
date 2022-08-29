@@ -114,13 +114,16 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private fun adjustIfWhiteTheme() {
         if (UIPreferences.themeIsWhite) {
-            // TODO FIXME use loops
-            editTextLabel.setTextColor(Color.BLACK)
-            editTextLat.setTextColor(Color.BLACK)
-            editTextLon.setTextColor(Color.BLACK)
-            editTextLabel.setHintTextColor(Color.GRAY)
-            editTextLat.setHintTextColor(Color.GRAY)
-            editTextLon.setHintTextColor(Color.GRAY)
+            listOf(editTextLabel, editTextLat, editTextLon).forEach {
+                it.setTextColor(Color.BLACK)
+                it.setHintTextColor(Color.GRAY)
+            }
+//            editTextLabel.setTextColor(Color.BLACK)
+//            editTextLat.setTextColor(Color.BLACK)
+//            editTextLon.setTextColor(Color.BLACK)
+//            editTextLabel.setHintTextColor(Color.GRAY)
+//            editTextLat.setHintTextColor(Color.GRAY)
+//            editTextLon.setHintTextColor(Color.GRAY)
         }
     }
 
@@ -322,11 +325,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 val searchViewLocal = menuLocal!!.findItem(R.id.ab_search).actionView as SearchView
                 searchViewLocal.onActionViewCollapsed()
                 searchViewLocal.isIconified = true
-                // TODO FIXME remove need for vars
-                val xStr = editTextLat.text.toString()
-                val yStr = editTextLon.text.toString()
-                val labelStr = editTextLabel.text.toString()
-                saveLocation(locNum, xStr, yStr, labelStr)
+                saveLocation(locNum, editTextLat.text.toString(), editTextLon.text.toString(), editTextLabel.text.toString())
             }
         }
 
