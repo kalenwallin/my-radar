@@ -28,6 +28,8 @@
 ```
 [[_TOC_]]
 
+## 55686 2022_08_29
+
 ## 55685 2022_08_29
 * [REF] misc refactor - SettingsLocationGenericActivity.kt
 * [FIX] In activity to add/modify location, if you delete location, add new location - lat/lon is not blank and shows for the deleted location
