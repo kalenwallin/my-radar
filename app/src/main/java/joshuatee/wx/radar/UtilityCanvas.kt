@@ -126,20 +126,6 @@ internal object UtilityCanvas {
         polygons.forEach { polygon ->
             val latLons = LatLon.parseStringToLatLons(polygon, 1.0, false)
             warningList += LatLon.latLonListToListOfDoubles(latLons, projectionNumbers)
-//            val latLons = LatLon.parseStringToLatLons(polygon, 1.0, false)
-//            path.reset()
-//            if (latLons.isNotEmpty()) {
-//                val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
-//                val firstX = startCoordinates[0]
-//                val firstY = startCoordinates[1]
-//                path.moveTo(firstX.toFloat(), firstY.toFloat())
-//                (1 until latLons.size).forEach { index ->
-//                    val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
-//                    path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
-//                }
-//                path.lineTo(firstX.toFloat(), firstY.toFloat())
-//                canvas.drawPath(path, paint)
-//            }
         }
         if (warningList.size > 3) {
             path.reset()
