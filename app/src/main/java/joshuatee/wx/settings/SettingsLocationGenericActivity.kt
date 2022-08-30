@@ -41,6 +41,7 @@ import joshuatee.wx.radar.UtilityCitiesExtended
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMap
 
 class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener {
@@ -62,7 +63,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private var updateTitle = true // TODO FIXME remove the need for this
     private var locationLabel = ""
     private var locationNumber = ""
-    private var locNumToSaveStr = ""
+    private var locationToSave = "" // TODO FIXME rationalize
     private lateinit var alertRadar1Sw: ObjectSwitch
     private lateinit var alertSoundSw: ObjectSwitch
     private lateinit var alert7Day1Sw: ObjectSwitch
@@ -137,7 +138,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         // If this this is a new location
         if (locNumInt == Location.numLocations + 1) {
             updateTitle = false
-            locNumToSaveStr = Location.numLocations.toString()
+            // If saving a new location, set the new location index to the number of total locations
+            locationToSave = Location.numLocations.toString()
             locationLabel = "Location $locationNumber"
             editTextLabel.setText(locationLabel)
             editTextLabel.setSelection(editTextLabel.length())
@@ -360,24 +362,26 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private fun delete() {
         Location.delete(this, locationNumber)
-        afterDelete()
-        ObjectPopupMessage(relativeLayout, "Deleted location: $locationNumber ($locationLabel)")
+//        afterDelete()
+//        ObjectPopupMessage(relativeLayout, "Deleted location: $locationNumber ($locationLabel)")
         UtilityWXJobService.startService(this)
-        var locNumIntCurrent = Location.numLocations
-        locNumIntCurrent += 1
-        locNumToSaveStr = locNumIntCurrent.toString()
-        locationNumber = locNumToSaveStr
-        locationLabel = "Location $locNumToSaveStr"
-        //
-        // needed to prevent old location(deleted) data from showing up when adding new
-        //
-        locationLat = ""
-        locationLon = ""
-        editTextLat.setText(locationLat)
-        editTextLon.setText(locationLon)
-        editTextLabel.setText(locationLabel)
-        title = locationLabel
-        afterDelete()
+//        UtilityLog.d("WXLOC", "after delete")
+//        var locNumIntCurrent = Location.numLocations
+//        locNumIntCurrent += 1
+//        locationToSave = locNumIntCurrent.toString()
+//        locationNumber = locationToSave
+//        locationLabel = "Location $locationToSave"
+//        //
+//        // needed to prevent old location(deleted) data from showing up when adding new
+//        //
+//        locationLat = ""
+//        locationLon = ""
+//        editTextLat.setText(locationLat)
+//        editTextLon.setText(locationLon)
+//        editTextLabel.setText(locationLabel)
+//        title = locationLabel
+//        afterDelete()
+//        UtilityLog.d("WXLOC", "before finish")
         finish()
     }
 
