@@ -6,6 +6,15 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55686 2022_08_30 (BETA)
+* [ADD] Settings -> location add # of locations in title
+* [FIX] settings -> location truncates actual stored lat / lon too much - add a few more characters
+* [ADD] Settings->Radar has been split it two activities. The line/marker (tvs/hail) size settings can now be accessed
+  via a second activity accessible from the "Line / Marker sizes" button 3rd from the top
+* [FIX] SPC SREF - when using left/right button to move through model images, image was download twice instead of just once
+* [ADD] In US Alerts submenu, show Alaska instead of AK (and same for HI)
+* [FIX] In nexrad widget, draw county line below state-line
+
 ## 55681 2022_08_27 (BETA)
 This beta is the 3rd beta release that has been impacted by a significant re-write (ie refactor) of many parts of the program.
 This was necessary to make the code base easier to understand/maintain and be more consistent with newer versions such as the
