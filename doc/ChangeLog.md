@@ -7,6 +7,7 @@
 // [REF] replace String.format with stuff in to.kt
 // [ADD] user request for metar homescreen widget
 // [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
+// [ADD] user request for multiple nexrad widgets of different sites (products?)
 // [FIX] SPC HREF radar stuff
 // [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
@@ -28,7 +29,8 @@
 ```
 [[_TOC_]]
 
-## 55687 2022_08_29
+## 55687 2022_08_30
+* [REF] misc refactor
 
 ## 55686 2022_08_29
 * [FIX] nexrad widget warning colors broke in recent refactor
