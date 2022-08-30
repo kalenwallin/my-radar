@@ -53,7 +53,6 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var firstTime = true
     private var wfo = ""
     private lateinit var imageMap: ObjectImageMap
-    private var mapShown = false
     private lateinit var star: MenuItem
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
@@ -114,7 +113,6 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun mapSwitch(loc: String) {
         scrollView.visibility = View.VISIBLE
         wfo = loc.uppercase(Locale.US)
-        mapShown = false
         locations = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         getContent()
     }
