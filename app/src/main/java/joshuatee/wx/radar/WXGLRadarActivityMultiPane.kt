@@ -373,7 +373,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_a3 -> animateRadar(3)
             R.id.action_fav -> pauseButtonTapped()
             R.id.action_radar_4 -> startFourPaneNexrad()
-            R.id.action_TDWR -> showTdwrDialog()
+            R.id.action_TDWR -> nexradUI.showTdwrDialog(::mapSwitch)
             R.id.action_ridmap -> objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -523,28 +523,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             nexradState.radarSite = newRadarSite
             mapSwitch(nexradState.radarSite)
         }
-    }
-
-    // TODO FIXME move to NexradUI
-    private fun showTdwrDialog() {
-        val objectDialogue = ObjectDialogue(this, GlobalArrays.tdwrRadars)
-        objectDialogue.connectCancel { dialog, _ ->
-            dialog.dismiss()
-            UtilityUI.immersiveMode(this)
-        }
-        objectDialogue.connect { dialog, itemIndex ->
-            val s = GlobalArrays.tdwrRadars[itemIndex]
-            nexradState.radarSite = s.split(" ")[0]
-            // TODO FIXME single pane does not have this
-//            if (nexradState.product.matches(Regex("N[0-3]Q"))) {
-//                nexradState.product = "TZL"
-//            } else {
-//                nexradState.product = "TV0"
-//            }
-            mapSwitch(nexradState.radarSite)
-            dialog.dismiss()
-        }
-        objectDialogue.show()
     }
 
     @Synchronized private fun getContentParallel() {
