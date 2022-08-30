@@ -22,23 +22,14 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-//import android.content.res.Resources
 import android.graphics.Bitmap
-//import joshuatee.wx.R
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
-//import java.io.BufferedInputStream
-//import java.io.DataInputStream
-//import java.io.IOException
 import java.lang.Exception
-//import java.nio.ByteBuffer
-//import java.nio.ByteOrder
-
-// TODO FIXME move into UtilityCanvas after 2022-11-30
 
 object UtilityCanvasMain {
 
