@@ -30,6 +30,7 @@
 
 ## 55687 2022_08_30
 * [REF] misc refactor
+* [ADD] In activity to add or edit location, place cursor at end of text in label field
 
 ## 55686 2022_08_29
 * [FIX] nexrad widget warning colors broke in recent refactor

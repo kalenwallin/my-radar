@@ -60,7 +60,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     // This is a new location (don't show)
     // This is a new location that was then saved (show)
     private var updateTitle = true // TODO FIXME remove the need for this
-    private var locLabelCurrent = ""
+    private var locationLabel = ""
     private var locNum = ""
     private var locNumToSaveStr = ""
     private lateinit var alertRadar1Sw: ObjectSwitch
@@ -95,7 +95,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         initializeDataStructures()
         addSwitches()
         updateSubTitle()
-        editTextLabel.setText(locLabelCurrent) // TODO FIXME must be after addSwitches
         adjustForWhiteTheme()
         hideNonUSNotifications()
     }
@@ -108,8 +107,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
         locXStr = Utility.readPref(this, "LOC" + locNum + "_X", "")
         locYStr = Utility.readPref(this, "LOC" + locNum + "_Y", "")
+        locationLabel = Utility.readPref(this, "LOC" + locNum + "_LABEL", "")
         editTextLat.setText(locXStr)
         editTextLon.setText(locYStr)
+        editTextLabel.setText(locationLabel)
+        editTextLabel.setSelection(editTextLabel.length())
     }
 
     private fun adjustForWhiteTheme() {
@@ -132,12 +134,13 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         var alertNotificationSwoCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SWO$locNum", "false")
         var alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locNum", "false")
         var alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locNum", "false")
-        locLabelCurrent = Utility.readPref(this, "LOC" + locNum + "_LABEL", "")
         // If this this is a new location
         if (locNumInt == Location.numLocations + 1) {
             updateTitle = false
             locNumToSaveStr = Location.numLocations.toString()
-            locLabelCurrent = "Location $locNum" // TODO FIXME resolve ordering issue onCreate
+            locationLabel = "Location $locNum"
+            editTextLabel.setText(locationLabel)
+            editTextLabel.setSelection(editTextLabel.length())
             //
             // needed to prevent old location(deleted) data from showing up when adding new
             //
@@ -358,13 +361,13 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private fun delete() {
         Location.delete(this, locNum)
         afterDelete()
-        ObjectPopupMessage(relativeLayout, "Deleted location: $locNum ($locLabelCurrent)")
+        ObjectPopupMessage(relativeLayout, "Deleted location: $locNum ($locationLabel)")
         UtilityWXJobService.startService(this)
         var locNumIntCurrent = Location.numLocations
         locNumIntCurrent += 1
         locNumToSaveStr = locNumIntCurrent.toString()
         locNum = locNumToSaveStr
-        locLabelCurrent = "Location $locNumToSaveStr"
+        locationLabel = "Location $locNumToSaveStr"
         //
         // needed to prevent old location(deleted) data from showing up when adding new
         //
@@ -372,8 +375,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         locYStr = ""
         editTextLat.setText(locXStr)
         editTextLon.setText(locYStr)
-        editTextLabel.setText(locLabelCurrent)
-        title = locLabelCurrent
+        editTextLabel.setText(locationLabel)
+        title = locationLabel
         afterDelete()
         finish()
     }
