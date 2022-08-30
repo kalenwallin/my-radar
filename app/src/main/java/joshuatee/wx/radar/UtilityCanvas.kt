@@ -121,20 +121,32 @@ internal object UtilityCanvas {
         drawMcd(list, canvas, path, paint, projectionNumbers)
     }
 
-    private fun drawMcd(warnings: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
-        warnings.forEach { warning ->
-            val latLons = LatLon.parseStringToLatLons(warning, 1.0, false)
+    private fun drawMcd(polygons: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
+        val warningList = mutableListOf<Double>()
+        polygons.forEach { polygon ->
+            val latLons = LatLon.parseStringToLatLons(polygon, 1.0, false)
+            warningList += LatLon.latLonListToListOfDoubles(latLons, projectionNumbers)
+//            val latLons = LatLon.parseStringToLatLons(polygon, 1.0, false)
+//            path.reset()
+//            if (latLons.isNotEmpty()) {
+//                val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
+//                val firstX = startCoordinates[0]
+//                val firstY = startCoordinates[1]
+//                path.moveTo(firstX.toFloat(), firstY.toFloat())
+//                (1 until latLons.size).forEach { index ->
+//                    val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
+//                    path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
+//                }
+//                path.lineTo(firstX.toFloat(), firstY.toFloat())
+//                canvas.drawPath(path, paint)
+//            }
+        }
+        if (warningList.size > 3) {
             path.reset()
-            if (latLons.isNotEmpty()) {
-                val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
-                val firstX = startCoordinates[0]
-                val firstY = startCoordinates[1]
-                path.moveTo(firstX.toFloat(), firstY.toFloat())
-                (1 until latLons.size).forEach { index ->
-                    val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
-                    path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
-                }
-                path.lineTo(firstX.toFloat(), firstY.toFloat())
+            warningList.indices.step(4).forEach {
+                path.moveTo(warningList[it].toFloat(), warningList[it + 1].toFloat())
+                path.lineTo(warningList[it].toFloat(), warningList[it + 1].toFloat())
+                path.lineTo(warningList[it + 2].toFloat(), warningList[it + 3].toFloat())
                 canvas.drawPath(path, paint)
             }
         }
