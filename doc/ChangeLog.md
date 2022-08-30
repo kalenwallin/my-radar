@@ -25,10 +25,13 @@
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
 // [FIX] look for other Route.* that do not need Array as arg
+// [FIX] UtilityWidgetDownload.nexrad needs to download layers
 ```
 [[_TOC_]]
 
 ## 55688 2022_08_30
+* [ADD] recent changes in how polygon data is being downloaded and cached no longer require the background job to fetch it
+* [ADD] DownloadTimer set warnings to 3 min instead of based off a variable that doesn't necessarily relate to it
 
 ## 55687 2022_08_30
 * [REF] misc refactor

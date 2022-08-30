@@ -29,8 +29,9 @@ import android.graphics.Bitmap
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.UtilityNhc
-import joshuatee.wx.objects.WidgetFile
+import joshuatee.wx.objects.*
 import joshuatee.wx.objects.WidgetFile.*
+import joshuatee.wx.radar.NexradDraw
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.*
@@ -57,6 +58,23 @@ internal object UtilityWidgetDownload {
     }
 
     private fun nexrad(context: Context) {
+        //
+        // Warnings
+        //
+        ObjectPolygonWarning.polygonDataByType.values.forEach {
+            if (it.isEnabled) {
+                 it.download()
+            }
+        }
+        //
+        // MPD, MCD / Watch download/update
+        //
+        listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
+            if (it.pref) {
+                ObjectPolygonWatch.polygonDataByType[it]!!.download(context)
+            }
+        }
+
         val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
         val rid = Location.getRid(context, widgetLocationNumber)
         try {

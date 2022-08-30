@@ -59,35 +59,20 @@ class BackgroundFetch(val context: Context) {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
             notificationUrls += UtilityNotification.send(context, it.toString(), requestID + 1)
         }
-        // Think this is no longer needed
-//        RadarPreferences.radarWarningPolygons.forEach {
-//            if (it.isEnabled) {
-//                it.storage.valueSet(context, UtilityDownloadWarnings.getVtecByType(it.type))
-//            } else {
-//                it.storage.valueSet(context, "")
-//            }
-//        }
-        if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor || PolygonType.TST.pref) {
+        if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor) {
             try {
-//                UtilityDownloadWarnings.getForNotification(context)
                 ObjectPolygonWarning.polygonDataByType[PolygonWarningType.FlashFloodWarning]!!.download()
                 ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.download()
                 ObjectPolygonWarning.polygonDataByType[PolygonWarningType.ThunderstormWarning]!!.download()
                 if (NotificationPreferences.alertTornadoNotification) {
-//                    notificationUrls += UtilityNotificationTornado.checkAndSend(context, ObjectPolygonWarning.severeDashboardTor.value)
                     notificationUrls += UtilityNotificationTornado.checkAndSend(context, ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.getData())
                 }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
-        } else {
-//            ObjectPolygonWarning.severeDashboardTor.valueSet(context, "")
-//            ObjectPolygonWarning.severeDashboardTst.valueSet(context, "")
-//            ObjectPolygonWarning.severeDashboardFfw.valueSet(context, "")
         }
-        if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || MCD.pref || locationNeedsMcd) {
+        if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd) {
             try {
-//                val mcdData = UtilityDownloadMcd.getMcd(context)
                 val mcdData = ObjectPolygonWatch.polygonDataByType[MCD]!!.getImmediate(context)
                 mcdData.numberList.forEachIndexed { index, mcdNumber ->
                     if (NotificationPreferences.alertSpcMcdNotification) {
@@ -128,10 +113,10 @@ class BackgroundFetch(val context: Context) {
                 UtilityLog.handleException(e)
             }
         } else {
-            ObjectPolygonWatch.polygonDataByType[MCD]!!.storage.valueSet(context, "")
+            // ObjectPolygonWatch.polygonDataByType[MCD]!!.storage.valueSet(context, "")
             // end of if to test if alerts_spcmcd are enabled
         }
-        if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || MPD.pref || locationNeedsWpcMpd) {
+        if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsWpcMpd) {
             try {
                 val mpdData = ObjectPolygonWatch.polygonDataByType[MPD]!!.getImmediate(context)
                 mpdData.numberList.forEachIndexed { index, mpdNumber ->
@@ -168,18 +153,16 @@ class BackgroundFetch(val context: Context) {
                         }
                         notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
                     }
-
                 } // end forEach
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
         } else {
-            ObjectPolygonWatch.polygonDataByType[MPD]!!.storage.valueSet(context, "")
+            // ObjectPolygonWatch.polygonDataByType[MPD]!!.storage.valueSet(context, "")
             // end of if to test if alerts_wpcmpd are enabled
         }
-        if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc || MCD.pref) {
+        if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc) {
             try {
-//                val watchData = UtilityDownloadWatch.getWatch(context)
                 val watchData = ObjectPolygonWatch.polygonDataByType[WATCH]!!.getImmediate(context)
                 watchData.numberList.forEachIndexed { index, watchNumber ->
                     if (NotificationPreferences.alertSpcWatchNotification) {
@@ -220,7 +203,7 @@ class BackgroundFetch(val context: Context) {
                 UtilityLog.handleException(e)
             }
         } else {
-            ObjectPolygonWatch.polygonDataByType[WATCH]!!.storage.valueSet(context, "")
+            // ObjectPolygonWatch.polygonDataByType[WATCH]!!.storage.valueSet(context, "")
             // end of if to test if alerts_spcwat are enabled
         }
         LocalBroadcastManager.getInstance(context).sendBroadcast(Intent("notifran"))
@@ -243,8 +226,12 @@ class BackgroundFetch(val context: Context) {
             notificationUrls += UtilityNotificationSpc.sendSwoLocationNotifications(context)
             notificationUrls += UtilityNotificationSpc.sendSwoD48LocationNotifications(context)
         }
-        if (locationNeedsSpcFw) notificationUrls += UtilityNotificationSpcFireWeather.sendSpcFireWeatherD12LocationNotifications(context)
-        if (locationNeedsWpcMpd) notificationUrls += UtilityNotificationWpc.sendMpdLocationNotifications(context)
+        if (locationNeedsSpcFw) {
+            notificationUrls += UtilityNotificationSpcFireWeather.sendSpcFireWeatherD12LocationNotifications(context)
+        }
+        if (locationNeedsWpcMpd) {
+            notificationUrls += UtilityNotificationWpc.sendMpdLocationNotifications(context)
+        }
         cancelOldNotifications(notificationUrls)
     }
 
