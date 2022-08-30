@@ -123,7 +123,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun addSwitches() {
-        val locNumInt = To.int(locationNumber)
         var alertNotificationCurrent = Utility.readPref(this, "ALERT" + locationNumber + "_NOTIFICATION", "false")
         var alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locationNumber", "false")
         var alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locationNumber + "_NOTIFICATION", "false")
@@ -134,9 +133,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         var alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locationNumber", "false")
         var alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locationNumber", "false")
         // If this this is a new location
-        if (locNumInt == Location.numLocations + 1) {
+        if (To.int(locationNumber) == Location.numLocations + 1) {
             updateTitle = false
-//            locationToSave = Location.numLocations.toString()
             locationLabel = "Location $locationNumber"
             editTextLabel.setText(locationLabel)
             editTextLabel.setSelection(editTextLabel.length())
