@@ -41,7 +41,6 @@ import joshuatee.wx.radar.UtilityCitiesExtended
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMap
 
 class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener {
@@ -63,7 +62,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private var updateTitle = true // TODO FIXME remove the need for this
     private var locationLabel = ""
     private var locationNumber = ""
-    private var locationToSave = "" // TODO FIXME rationalize
+    //private var locationToSave = ""
     private lateinit var alertRadar1Sw: ObjectSwitch
     private lateinit var alertSoundSw: ObjectSwitch
     private lateinit var alert7Day1Sw: ObjectSwitch
@@ -138,8 +137,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         // If this this is a new location
         if (locNumInt == Location.numLocations + 1) {
             updateTitle = false
-            // If saving a new location, set the new location index to the number of total locations
-            locationToSave = Location.numLocations.toString()
+//            locationToSave = Location.numLocations.toString()
             locationLabel = "Location $locationNumber"
             editTextLabel.setText(locationLabel)
             editTextLabel.setSelection(editTextLabel.length())
