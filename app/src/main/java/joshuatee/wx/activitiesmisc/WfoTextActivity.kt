@@ -74,7 +74,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var wfo = ""
     private lateinit var imageMap: ObjectImageMap
     private var html = ""
-    private var mapShown = false
     private lateinit var notificationToggle: MenuItem
     private lateinit var star: MenuItem
     private lateinit var locationList: List<String>
@@ -264,7 +263,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun mapSwitch(loc: String) {
         wfo = loc.uppercase(Locale.US)
         originalWfo = wfo
-        mapShown = false
         getContent()
     }
 
