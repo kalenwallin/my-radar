@@ -53,8 +53,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     companion object { const val LOC_NUM = "" }
 
-    private var locXStr = ""
-    private var locYStr = ""
+    private var locationLat = ""
+    private var locationLon = ""
     // This controls whether or not the title should update based on
     // If this is a location edit (show)
     // This is a new location (don't show)
@@ -105,11 +105,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
         Utility.writePref(this, "LOCATION_CANADA_CITY", "")
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
-        locXStr = Utility.readPref(this, "LOC" + locationNumber + "_X", "")
-        locYStr = Utility.readPref(this, "LOC" + locationNumber + "_Y", "")
+        locationLat = Utility.readPref(this, "LOC" + locationNumber + "_X", "")
+        locationLon = Utility.readPref(this, "LOC" + locationNumber + "_Y", "")
         locationLabel = Utility.readPref(this, "LOC" + locationNumber + "_LABEL", "")
-        editTextLat.setText(locXStr)
-        editTextLon.setText(locYStr)
+        editTextLat.setText(locationLat)
+        editTextLon.setText(locationLon)
         editTextLabel.setText(locationLabel)
         editTextLabel.setSelection(editTextLabel.length())
     }
@@ -144,8 +144,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             //
             // needed to prevent old location(deleted) data from showing up when adding new
             //
-            locXStr = ""
-            locYStr = ""
+            locationLat = ""
+            locationLon = ""
             alertNotificationCurrent = "false"
             alertNotificationRadarCurrent = "false"
             alertCcNotificationCurrent = "false"
@@ -371,10 +371,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         //
         // needed to prevent old location(deleted) data from showing up when adding new
         //
-        locXStr = ""
-        locYStr = ""
-        editTextLat.setText(locXStr)
-        editTextLon.setText(locYStr)
+        locationLat = ""
+        locationLon = ""
+        editTextLat.setText(locationLat)
+        editTextLon.setText(locationLon)
         editTextLabel.setText(locationLabel)
         title = locationLabel
         afterDelete()
