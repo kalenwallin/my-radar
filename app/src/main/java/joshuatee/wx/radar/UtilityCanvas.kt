@@ -28,7 +28,6 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Paint.Style
 import joshuatee.wx.settings.Location
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
@@ -46,27 +45,8 @@ internal object UtilityCanvas {
             canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
         }
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
-//        listOf(PolygonWarningType.FlashFloodWarning, PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning).forEach {
-//            paint.color = ObjectPolygonWarning.polygonDataByType[it]!!.color
-//            val data = ObjectPolygonWarning.polygonDataByType[it]!!.getData().replace("\n", "").replace(" ", "")
-//            // TODO FIXME use ObjectWarning - see WXGLPolygonWarnings.kt
-//            val warnings = UtilityString.parseColumnMutable(data, RegExp.warningLatLonPattern)
-//            val warningsFiltered = mutableListOf<String>()
-//            val vtecs = data.parseColumn(RegExp.warningVtecPattern)
-//            warnings.indices.forEach { i ->
-//                warnings[i] = warnings[i].replace("[", "").replace("]", "").replace(",", " ").replace("-", "")
-//                if (!(vtecs[i].startsWith("O.EXP") || vtecs[i].startsWith("O.CAN"))) {
-//                    warningsFiltered.add(warnings[i])
-//                }
-//            }
-//            canvasDrawWarnings(warningsFiltered, vtecs, canvas, path, paint, projectionNumbers)
-//        }
-
         listOf(PolygonWarningType.FlashFloodWarning, PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning).forEach {
             paint.color = ObjectPolygonWarning.polygonDataByType[it]!!.color
-            // val data = ObjectPolygonWarning.polygonDataByType[it]!!.getData().replace("\n", "").replace(" ", "")
-            // TODO FIXME use ObjectWarning - see WXGLPolygonWarnings.kt
-
             val html = ObjectPolygonWarning.polygonDataByType[it]!!.getData()
             val warnings = ObjectWarning.parseJson(html)
             val warningList = mutableListOf<Double>()
@@ -76,20 +56,8 @@ internal object UtilityCanvas {
                     warningList += LatLon.latLonListToListOfDoubles(latLons, projectionNumbers)
                 }
             }
-
-//            val warnings = UtilityString.parseColumnMutable(data, RegExp.warningLatLonPattern)
-//            val warningsFiltered = mutableListOf<String>()
-//            val vtecs = data.parseColumn(RegExp.warningVtecPattern)
-//            warnings.indices.forEach { i ->
-//                warnings[i] = warnings[i].replace("[", "").replace("]", "").replace(",", " ").replace("-", "")
-//                if (!(vtecs[i].startsWith("O.EXP") || vtecs[i].startsWith("O.CAN"))) {
-//                    warningsFiltered.add(warnings[i])
-//                }
-//            }
-            canvasDrawWarnings(warningList, canvas, path, paint, projectionNumbers)
+            canvasDrawWarnings(warningList, canvas, path, paint)
         }
-
-
     }
 
     fun drawCitiesUS(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, textSize: Int) {
@@ -172,59 +140,17 @@ internal object UtilityCanvas {
         }
     }
 
-    private fun canvasDrawWarnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
-
+    private fun canvasDrawWarnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint) {
         if (warnings.size > 3) {
             path.reset()
             warnings.indices.step(4).forEach {
-//                path.moveTo(warnings[it].toFloat(), warnings[it + 1].toFloat())
                 path.moveTo(warnings[it].toFloat(), warnings[it + 1].toFloat())
                 path.lineTo(warnings[it].toFloat(), warnings[it + 1].toFloat())
                 path.lineTo(warnings[it + 2].toFloat(), warnings[it + 3].toFloat())
                 canvas.drawPath(path, paint)
-//            UtilityLog.d("WXWARN", warnings[it].toFloat().toString() + " " + warnings[it + 1].toFloat().toString())
             }
-
-
         }
-
-//        warnings.forEach { warning ->
-//            path.reset()
-//            if (warning.isNotEmpty()) {
-//                val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
-//                val firstX = startCoordinates[0].toFloat()
-//                val firstY = startCoordinates[1].toFloat()
-//                path.moveTo(firstX, firstY)
-//                (1 until latLons.size).forEach { index ->
-//                    val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
-//                    path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
-//                }
-//                path.lineTo(firstX, firstY)
-//                canvas.drawPath(path, paint)
-//            }
-//        }
     }
-
-//    private fun canvasDrawWarnings(warnings: List<String>, vtecs: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
-//        warnings.forEachIndexed { polygonCount, warning ->
-//            if (vtecs.isNotEmpty() && vtecs.size > polygonCount && !vtecs[polygonCount].startsWith("0.EXP") && !vtecs[polygonCount].startsWith("0.CAN")) {
-//                val latLons = LatLon.parseStringToLatLons(warning)
-//                path.reset()
-//                if (latLons.isNotEmpty()) {
-//                    val startCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers)
-//                    val firstX = startCoordinates[0].toFloat()
-//                    val firstY = startCoordinates[1].toFloat()
-//                    path.moveTo(firstX, firstY)
-//                    (1 until latLons.size).forEach { index ->
-//                        val coordinates = UtilityCanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers)
-//                        path.lineTo(coordinates[0].toFloat(), coordinates[1].toFloat())
-//                    }
-//                    path.lineTo(firstX, firstY)
-//                    canvas.drawPath(path, paint)
-//                }
-//            }
-//        }
-//    }
 
     fun drawGeometry(
             projectionType: ProjectionType,
