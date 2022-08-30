@@ -61,7 +61,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     // This is a new location that was then saved (show)
     private var updateTitle = true // TODO FIXME remove the need for this
     private var locationLabel = ""
-    private var locNum = ""
+    private var locationNumber = ""
     private var locNumToSaveStr = ""
     private lateinit var alertRadar1Sw: ObjectSwitch
     private lateinit var alertSoundSw: ObjectSwitch
@@ -81,8 +81,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
-        locNum = intent.getStringArrayExtra(LOC_NUM)!![0]
-        title = "Location $locNum" // TODO FIXME move into updateSubTitle and rename method
+        locationNumber = intent.getStringArrayExtra(LOC_NUM)!![0]
+        title = "Location $locationNumber" // TODO FIXME move into updateSubTitle and rename method
         editTextLabel = findViewById(R.id.locLabelEt)
         editTextLat = findViewById(R.id.locXEt)
         editTextLon = findViewById(R.id.locYEt)
@@ -105,9 +105,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
         Utility.writePref(this, "LOCATION_CANADA_CITY", "")
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
-        locXStr = Utility.readPref(this, "LOC" + locNum + "_X", "")
-        locYStr = Utility.readPref(this, "LOC" + locNum + "_Y", "")
-        locationLabel = Utility.readPref(this, "LOC" + locNum + "_LABEL", "")
+        locXStr = Utility.readPref(this, "LOC" + locationNumber + "_X", "")
+        locYStr = Utility.readPref(this, "LOC" + locationNumber + "_Y", "")
+        locationLabel = Utility.readPref(this, "LOC" + locationNumber + "_LABEL", "")
         editTextLat.setText(locXStr)
         editTextLon.setText(locYStr)
         editTextLabel.setText(locationLabel)
@@ -124,21 +124,21 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun addSwitches() {
-        val locNumInt = To.int(locNum)
-        var alertNotificationCurrent = Utility.readPref(this, "ALERT" + locNum + "_NOTIFICATION", "false")
-        var alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locNum", "false")
-        var alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locNum + "_NOTIFICATION", "false")
-        var alert7Day1NotificationCurrent = Utility.readPref(this, "ALERT_7DAY_" + locNum + "_NOTIFICATION", "false")
-        var alertNotificationSoundCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SOUND$locNum", "false")
-        var alertNotificationMcdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_MCD$locNum", "false")
-        var alertNotificationSwoCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SWO$locNum", "false")
-        var alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locNum", "false")
-        var alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locNum", "false")
+        val locNumInt = To.int(locationNumber)
+        var alertNotificationCurrent = Utility.readPref(this, "ALERT" + locationNumber + "_NOTIFICATION", "false")
+        var alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locationNumber", "false")
+        var alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locationNumber + "_NOTIFICATION", "false")
+        var alert7Day1NotificationCurrent = Utility.readPref(this, "ALERT_7DAY_" + locationNumber + "_NOTIFICATION", "false")
+        var alertNotificationSoundCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SOUND$locationNumber", "false")
+        var alertNotificationMcdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_MCD$locationNumber", "false")
+        var alertNotificationSwoCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SWO$locationNumber", "false")
+        var alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locationNumber", "false")
+        var alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locationNumber", "false")
         // If this this is a new location
         if (locNumInt == Location.numLocations + 1) {
             updateTitle = false
             locNumToSaveStr = Location.numLocations.toString()
-            locationLabel = "Location $locNum"
+            locationLabel = "Location $locationNumber"
             editTextLabel.setText(locationLabel)
             editTextLabel.setSelection(editTextLabel.length())
             //
@@ -159,48 +159,48 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         // FIXME TODO refactor this, use a map based off key
         alertSw = ObjectSwitch(this,
                 "Alert",
-                "ALERT" + locNum + "_NOTIFICATION",
+                "ALERT" + locationNumber + "_NOTIFICATION",
                 R.string.alert_switch_text)
         alertSw.isChecked(alertNotificationCurrent == "true")
         alertCcSw = ObjectSwitch(this,
                 "Conditions",
-                "ALERT_CC" + locNum + "_NOTIFICATION",
+                "ALERT_CC" + locationNumber + "_NOTIFICATION",
                 R.string.alert_cc_switch_text)
         alertCcSw.isChecked(alertCcNotificationCurrent == "true")
         alert7Day1Sw = ObjectSwitch(this,
                 "7day",
-                "ALERT_7DAY_" + locNum + "_NOTIFICATION",
+                "ALERT_7DAY_" + locationNumber + "_NOTIFICATION",
                 R.string.alert_7day_1_switch_text)
         alert7Day1Sw.isChecked(alert7Day1NotificationCurrent == "true")
         alertSoundSw = ObjectSwitch(this,
                 "Sound",
-                "ALERT_NOTIFICATION_SOUND$locNum",
+                "ALERT_NOTIFICATION_SOUND$locationNumber",
                 R.string.alert_sound_switch_text)
         alertSoundSw.isChecked(alertNotificationSoundCurrent == "true")
         alertRadar1Sw = ObjectSwitch(this,
                 "Radar",
-                "ALERT_NOTIFICATION_RADAR$locNum",
+                "ALERT_NOTIFICATION_RADAR$locationNumber",
                 R.string.alert_radar1_switch_text)
         alertRadar1Sw.isChecked(alertNotificationRadarCurrent == "true")
         alertMcdSw = ObjectSwitch(this,
                 "SPC MCD",
-                "ALERT_NOTIFICATION_MCD$locNum",
+                "ALERT_NOTIFICATION_MCD$locationNumber",
                 R.string.alert_mcd_switch_text)
         alertMcdSw.isChecked(alertNotificationMcdCurrent == "true")
         alertSwoSw = ObjectSwitch(this,
                 "SPC SWO",
-                "ALERT_NOTIFICATION_SWO$locNum",
+                "ALERT_NOTIFICATION_SWO$locationNumber",
                 R.string.alert_swo_switch_text)
         alertSwoSw.isChecked(alertNotificationSwoCurrent == "true")
         alertSpcfwSw = ObjectSwitch(this,
                 "SPC FW",
-                "ALERT_NOTIFICATION_SPCFW$locNum",
+                "ALERT_NOTIFICATION_SPCFW$locationNumber",
                 R.string.alert_spcfw_switch_text)
         alertSpcfwSw.isChecked(alertNotificationSpcfwCurrent == "true")
         alertWpcmpdSw = ObjectSwitch(
                 this,
                 "WPC MPD",
-                "ALERT_NOTIFICATION_WPCMPD$locNum",
+                "ALERT_NOTIFICATION_WPCMPD$locationNumber",
                 R.string.alert_wpcmpd_switch_text
         )
         alertWpcmpdSw.isChecked(alertNotificationWpcmpdCurrent == "true")
@@ -236,15 +236,15 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun afterDelete() {
-        val alertNotificationCurrent = Utility.readPref(this, "ALERT" + locNum + "_NOTIFICATION", "false")
-        val alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locNum", "false")
-        val alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locNum + "_NOTIFICATION", "false")
-        val alert7Day1NotificationCurrent = Utility.readPref(this, "ALERT_7DAY_" + locNum + "_NOTIFICATION", "false")
-        val alertNotificationSoundCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SOUND$locNum", "false")
-        val alertNotificationMcdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_MCD$locNum", "false")
-        val alertNotificationSwoCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SWO$locNum", "false")
-        val alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locNum", "false")
-        val alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locNum", "false")
+        val alertNotificationCurrent = Utility.readPref(this, "ALERT" + locationNumber + "_NOTIFICATION", "false")
+        val alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locationNumber", "false")
+        val alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locationNumber + "_NOTIFICATION", "false")
+        val alert7Day1NotificationCurrent = Utility.readPref(this, "ALERT_7DAY_" + locationNumber + "_NOTIFICATION", "false")
+        val alertNotificationSoundCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SOUND$locationNumber", "false")
+        val alertNotificationMcdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_MCD$locationNumber", "false")
+        val alertNotificationSwoCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SWO$locationNumber", "false")
+        val alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locationNumber", "false")
+        val alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locationNumber", "false")
         listOf(alertRadar1Sw,
                 alertSoundSw,
                 alert7Day1Sw,
@@ -276,7 +276,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val label = editTextLabel.text.toString()
         FutureText2(
                 this,
-                { Location.save(this, locNum, lat, lon, label) })
+                { Location.save(this, locationNumber, lat, lon, label) })
                 { saveStatus ->
                     ObjectPopupMessage(relativeLayout, saveStatus)
                     updateTitle = true
@@ -359,14 +359,14 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun delete() {
-        Location.delete(this, locNum)
+        Location.delete(this, locationNumber)
         afterDelete()
-        ObjectPopupMessage(relativeLayout, "Deleted location: $locNum ($locationLabel)")
+        ObjectPopupMessage(relativeLayout, "Deleted location: $locationNumber ($locationLabel)")
         UtilityWXJobService.startService(this)
         var locNumIntCurrent = Location.numLocations
         locNumIntCurrent += 1
         locNumToSaveStr = locNumIntCurrent.toString()
-        locNum = locNumToSaveStr
+        locationNumber = locNumToSaveStr
         locationLabel = "Location $locNumToSaveStr"
         //
         // needed to prevent old location(deleted) data from showing up when adding new
@@ -478,7 +478,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun updateSubTitle() {
-        val subTitleString = "WFO: " + Utility.readPref(this, "NWS$locNum", "") + " - Nexrad: " + Utility.readPref(this, "RID$locNum", "")
+        val subTitleString = "WFO: " +
+                Utility.readPref(this, "NWS$locationNumber", "") +
+                " - Nexrad: " + Utility.readPref(this, "RID$locationNumber", "")
         if (subTitleString != "WFO:  - Nexrad: " && updateTitle) {
             toolbar.subtitle = subTitleString
         }
