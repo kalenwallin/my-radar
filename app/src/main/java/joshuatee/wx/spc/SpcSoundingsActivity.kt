@@ -99,10 +99,6 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
         Utility.writePref(this, "SOUNDING_SECTOR", office)
     }
 
-    private fun getContentSPCPlot() {
-        FutureBytes2(this, ::downloadSpcPlot, ::showSpcPlot)
-    }
-
     private fun downloadSpcPlot(): Bitmap {
         imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/obswx/maps/$upperAir"
         val html = "${GlobalVariables.nwsSPCwebsitePrefix}/obswx/maps/".getHtml()
@@ -136,7 +132,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun setPlotAndGet(upperAir: String) {
         this.upperAir = upperAir
-        getContentSPCPlot()
+        FutureBytes2(this, ::downloadSpcPlot, ::showSpcPlot)
     }
 
     private fun mapSwitch(location: String) {
