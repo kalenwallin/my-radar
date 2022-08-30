@@ -176,7 +176,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            //mHandler = Handler(Looper.getMainLooper())
             startRepeatingTask()
         }
     }
@@ -493,10 +492,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 mapSwitch(nexradState.radarSite)
                             }
                         }
-//                        if (firstTime) {
-//                            UtilityToolbar.fullScreenMode(toolbar, toolbarBottom)
-//                            firstTime = false
-//                        }
                     }
                     UtilityUI.immersiveMode(this)
                 }
