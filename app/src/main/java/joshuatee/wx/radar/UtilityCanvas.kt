@@ -56,7 +56,7 @@ internal object UtilityCanvas {
                     warningList += LatLon.latLonListToListOfDoubles(latLons, projectionNumbers)
                 }
             }
-            canvasDrawWarnings(warningList, canvas, path, paint)
+            drawWarnings(warningList, canvas, path, paint)
         }
     }
 
@@ -118,10 +118,10 @@ internal object UtilityCanvas {
         paint.color = polygonType.color
         val prefToken = ObjectPolygonWatch.polygonDataByType[polygonType]!!.latLonList.value
         val list = prefToken.split(":").dropLastWhile { it.isEmpty() }
-        canvasDrawMcd(list, canvas, path, paint, projectionNumbers)
+        drawMcd(list, canvas, path, paint, projectionNumbers)
     }
 
-    private fun canvasDrawMcd(warnings: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
+    private fun drawMcd(warnings: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
         warnings.forEach { warning ->
             val latLons = LatLon.parseStringToLatLons(warning, 1.0, false)
             path.reset()
@@ -140,7 +140,7 @@ internal object UtilityCanvas {
         }
     }
 
-    private fun canvasDrawWarnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint) {
+    private fun drawWarnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint) {
         if (warnings.size > 3) {
             path.reset()
             warnings.indices.step(4).forEach {
