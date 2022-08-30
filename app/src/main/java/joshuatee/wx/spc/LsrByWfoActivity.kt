@@ -185,7 +185,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 maxVersions = 30
             }
             var i = 0
-            (1..maxVersions + 1 step 2).forEach { version ->
+            (1..maxVersions step 2).forEach { version ->
                 lsrList.add("")
                 textList.add(CardText(this, box))
                 val iFinal = i
