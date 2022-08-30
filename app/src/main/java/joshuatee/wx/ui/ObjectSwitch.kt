@@ -108,18 +108,12 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
                 "COD_WARNINGS_DEFAULT", "RADAR_SHOW_MPD", "RADAR_SHOW_WATCH" -> Utility.writePref(context, "RESTART_NOTIF", "true")
                 "RADAR_STATE_HIRES", "RADAR_COUNTY_HIRES", "RADAR_HW_ENH_EXT", "RADAR_CAMX_BORDERS", "WXOGL_SPOTTERS", "WXOGL_SPOTTERS_LABEL" -> {
                     MyApplication.initPreferences(context)
-                    // TODO FIXME more granular
                     when (pref) {
-//                        "RADAR_STATE_HIRES" -> RadarGeometry.initialize(context, GeographyType.STATE_LINES)
-//                        "RADAR_COUNTY_HIRES" -> RadarGeometry.initialize(context, GeographyType.COUNTY_LINES)
-//                        "RADAR_HW_ENH_EXT" -> RadarGeometry.initialize(context, GeographyType.HIGHWAYS_EXTENDED)
-//                        "RADAR_CAMX_BORDERS" -> RadarGeometry.initialize(context, GeographyType.STATE_LINES)
                         "RADAR_STATE_HIRES" -> RadarGeometry.initialize(context)
                         "RADAR_COUNTY_HIRES" -> RadarGeometry.initialize(context)
                         "RADAR_HW_ENH_EXT" -> RadarGeometry.initialize(context)
                         "RADAR_CAMX_BORDERS" -> RadarGeometry.initialize(context)
                     }
-//                    GeographyType.refresh()
                 }
             }
         }

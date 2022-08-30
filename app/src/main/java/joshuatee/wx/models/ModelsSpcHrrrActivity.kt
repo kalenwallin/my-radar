@@ -63,7 +63,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     private lateinit var miStatusParam2: MenuItem
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var om: ObjectModel
-    private lateinit var arguments: Array<String>
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
 
@@ -82,7 +81,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        arguments = intent.getStringArrayExtra(INFO)!!
+        val arguments = intent.getStringArrayExtra(INFO)!!
         title = arguments[2]
         om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
@@ -129,7 +128,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             updateMenuTitles()
         }
         setupModel()
-        getRunStatus()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
@@ -166,7 +164,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
                 overlayImg.clear()
                 UtilityModels.getContent(this, om, overlayImg)
             }
-            R.id.action_multipane -> Route(this, ModelsSpcHrrrActivity::class.java, INFO, arrayOf("2", arguments[1], arguments[2]))
+            R.id.action_multipane -> Route.spcHrrrDualPane(this)
             R.id.action_back -> om.leftClick()
             R.id.action_forward -> om.rightClick()
             R.id.action_animate -> UtilityModels.getAnimate(this, om, overlayImg)
@@ -202,10 +200,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             overlayImg.add(overlay)
         }
         getContent()
-    }
-
-    private fun getRunStatus() {
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     private fun getRunStatusDownload() {
@@ -245,6 +239,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
                 om.displayData.paramLabel[it] = om.labels[0]
             }
         }
+        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {

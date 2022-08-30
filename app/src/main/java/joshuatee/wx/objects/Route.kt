@@ -109,7 +109,7 @@ class Route() {
             }
         }
 
-        // used by voice recognition for sound on activity invokation
+        // used by voice recognition for sound on activity invocation
         fun wfoText(context: Context, array: Array<String>) {
             Route(context, WfoTextActivity::class.java, WfoTextActivity.URL, array)
         }
@@ -191,16 +191,32 @@ class Route() {
             Route(context, ModelsSpcHrefActivity::class.java, "", arrayOf("1", "SPCHREF", "SPC HREF"))
         }
 
+        fun spcHrefDualPane(context: Context) {
+            Route(context, ModelsSpcHrefActivity::class.java, "", arrayOf("2", "SPCHREF", "SPC HREF"))
+        }
+
         fun spcHrrr(context: Context) {
             Route(context, ModelsSpcHrrrActivity::class.java, "", arrayOf("1", "SPCHRRR", "SPC HRRR"))
+        }
+
+        fun spcHrrrDualPane(context: Context) {
+            Route(context, ModelsSpcHrrrActivity::class.java, "", arrayOf("2", "SPCHRRR", "SPC HRRR"))
         }
 
         fun spcMeso(context: Context) {
             Route(context, SpcMesoActivity::class.java, SpcMesoActivity.INFO, arrayOf("", "1", "SPCMESO"))
         }
 
+        fun spcMesoDualPane(context: Context) {
+            Route(context, SpcMesoActivity::class.java, SpcMesoActivity.INFO, arrayOf("", "2", "SPCMESO"))
+        }
+
         fun spcSref(context: Context) {
             Route(context, ModelsSpcSrefActivity::class.java, ModelsSpcSrefActivity.INFO, arrayOf("1", "SPCSREF", "SPCSREF"))
+        }
+
+        fun spcSrefDualPane(context: Context) {
+            Route(context, ModelsSpcSrefActivity::class.java, ModelsSpcSrefActivity.INFO, arrayOf("2", "SPCSREF", "SPCSREF"))
         }
 
         fun spcStormReports(context: Context) {
@@ -235,21 +251,20 @@ class Route() {
             Route(context, SpcThunderStormOutlookActivity::class.java)
         }
 
-        // TODO FIXME
-        fun model(context: Context, array: Array<String>) {
-            Route(context, ModelsGenericActivity::class.java, ModelsGenericActivity.INFO, array)
+        fun model(context: Context, numberPanes: String, prefToken: String, title: String) {
+            Route(context, ModelsGenericActivity::class.java, ModelsGenericActivity.INFO, arrayOf(numberPanes, prefToken, title))
         }
 
         fun modelEsrl(context: Context) {
-            model(context, arrayOf("1", "ESRL", "ESRL"))
+            model(context, "1", "ESRL", "ESRL")
         }
 
         fun modelNcep(context: Context) {
-            model(context, arrayOf("1", "NCEP", "NCEP"))
+            model(context, "1", "NCEP", "NCEP")
         }
 
         fun modelNsslWrf(context: Context) {
-            model(context, arrayOf("1", "NSSL", "NSSL"))
+            model(context, "1", "NSSL", "NSSL")
         }
 
         fun nhc(context: Context) {
@@ -368,7 +383,7 @@ class Route() {
         }
 
         fun wpcGefs(context: Context) {
-            model(context, arrayOf("1", "WPCGEFS", "WPC"))
+            model(context,"1", "WPCGEFS", "WPC")
         }
 
         fun wpcImages(context: Context) {

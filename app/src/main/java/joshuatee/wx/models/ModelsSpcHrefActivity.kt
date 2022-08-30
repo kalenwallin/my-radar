@@ -42,6 +42,14 @@ import joshuatee.wx.util.UtilityString
 
 class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
+    //
+    // native interface to the mobile SPC HREF website
+    //
+    // arg1 - number of panes, 1 or 2
+    // arg2 - pref model token and hash lookup
+    // arg3 - title string
+    //
+
     companion object { const val INFO = "" }
 
     private var fab1: ObjectFab? = null
@@ -51,7 +59,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var miStatusParam2: MenuItem
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var om: ObjectModel
-    private var arguments: Array<String>? = arrayOf()
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
 
@@ -66,12 +73,12 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        arguments = intent.getStringArrayExtra(INFO)
+        var arguments = intent.getStringArrayExtra(INFO)
         // Keep for static pinned shortcuts
         if (arguments == null) {
             arguments = arrayOf("1", "SPCHREF", "SPC HREF")
         }
-        om = ObjectModel(this, arguments!![1], arguments!![0])
+        om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_spchref, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
@@ -82,7 +89,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         objectToolbarBottom.connect(this)
-        title = arguments!![2]
+        title = arguments[2]
         timeMenuItem = objectToolbarBottom.find(R.id.action_time)
         runMenuItem = objectToolbarBottom.find(R.id.action_run)
         miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
@@ -123,7 +130,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             true
         }
         setupModel()
-        getRunStatus()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
@@ -152,7 +158,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
-            R.id.action_multipane -> Route(this, ModelsSpcHrefActivity::class.java, INFO, arrayOf("2", arguments!![1], arguments!![2]))
+            R.id.action_multipane -> Route.spcHrefDualPane(this)
             R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
@@ -174,10 +180,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-    private fun getRunStatus() {
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     private fun getRunStatusDownload() {
@@ -215,6 +217,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.displayData.paramLabel[it] = "500 mb Height/Wind"
             }
         }
+        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {

@@ -74,7 +74,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var favListParm = listOf<String>()
     private lateinit var star: MenuItem
     private var prefSector = ""
-    private var prefModel = ""
+    private val prefModel = "SPCMESO"
     private lateinit var prefParam: String
     private lateinit var prefParamLabel: String
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
@@ -96,7 +96,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         var arguments = intent.getStringArrayExtra(INFO)
         // Keep for static pinned shortcuts
         if (arguments == null) {
-            arguments = arrayOf("", "1", "SPCMESO")
+            arguments = arrayOf("", "1", prefModel)
         }
         val numPanesAsString = arguments[1]
         numPanes = numPanesAsString.toIntOrNull() ?: 0
@@ -110,7 +110,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         objectToolbarBottom.connect(this)
-        prefModel = arguments[2]
+//        prefModel = arguments[2]
         prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
         prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
         prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"
@@ -344,7 +344,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_SW -> setAndLaunchSector("12")
             R.id.action_NW -> setAndLaunchSector("11")
             R.id.action_help -> getHelp()
-            R.id.action_multipane -> Route(this, SpcMesoActivity::class.java, INFO, arrayOf("", "2", prefModel))
+            R.id.action_multipane -> Route.spcMesoDualPane(this)
             R.id.action_fav -> toggleFavorite()
             R.id.action_img1 -> setImage(0)
             R.id.action_img2 -> setImage(1)

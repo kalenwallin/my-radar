@@ -24,12 +24,13 @@
 // [ADD] nexrad - show map, phone off, onrestart observations show with map still up
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
-// [FIX] look for other Route.* that do not need Array as arg
 // [FIX] UtilityWidgetDownload.nexrad needs to download layers
+// [FIX] generic models argument fix to other models
 ```
 [[_TOC_]]
 
 ## 55689 2022_08_30
+* [REF] misc refactor
 
 ## 55688 2022_08_30
 * [ADD] recent changes in how polygon data is being downloaded and cached no longer require the background job to fetch it

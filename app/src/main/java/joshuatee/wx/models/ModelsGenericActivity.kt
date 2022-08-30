@@ -55,7 +55,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private var fab1: ObjectFab? = null
     private var fab2: ObjectFab? = null
-    private var arguments: Array<String>? = arrayOf()
     private lateinit var miStatus: MenuItem
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
@@ -64,6 +63,8 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
     private var firstRunTimeSet = false
+    private var prefModelToken = ""
+    private var titleString = ""
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.models_generic_top, menu)
@@ -77,13 +78,20 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        arguments = intent.getStringArrayExtra(INFO)
+        val arguments = intent.getStringArrayExtra(INFO)
+        val numberOfPanes: String
         // Keep for static pinned shortcuts
         if (arguments == null) {
-            arguments = arrayOf("1", "NCEP", "NCEP")
+            numberOfPanes = "1"
+            prefModelToken = "NCEP"
+            titleString = "NCEP"
+        } else {
+            numberOfPanes = arguments[0]
+            prefModelToken = arguments[1]
+            titleString = arguments[2]
         }
-        title = arguments!![2]
-        om = ObjectModel(this, arguments!![1], arguments!![0])
+        title = titleString
+        om = ObjectModel(this, prefModelToken, numberOfPanes)
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_nospinner, R.menu.models_generic, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
@@ -126,7 +134,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             getContent()
         }
         setupModel()
-        getRunStatus()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
@@ -155,7 +162,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         "(" + (om.curImg + 1).toString() + ")" + om.displayData.param[0] + "/" + om.displayData.param[1]
                 )
             }
-            R.id.action_multipane -> Route.model(this, arrayOf("2", arguments!![1], arguments!![2]))
+            R.id.action_multipane -> Route.model(this, "2", prefModelToken, titleString)
             R.id.action_share -> if (UIPreferences.recordScreenShare) {
                     checkOverlayPerms()
                 } else {
@@ -180,16 +187,15 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 Utility.writePref(this, om.prefModel, om.model)
                 Utility.writePrefInt(this, om.prefModelIndex, it)
                 setupModel()
-                getRunStatus()
             }
             else -> return super.onOptionsItemSelected(item)
         }
         return true
     }
 
-    private fun getRunStatus() {
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
-    }
+//    private fun getRunStatus() {
+//        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
+//    }
 
     private fun getRunStatusDownload() {
         if (om.modelType == ModelType.NCEP) {
@@ -321,6 +327,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         Utility.writePref(this, om.prefModel, om.model)
+        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     private fun setupListRunZ(numberRuns: Int) {

@@ -216,6 +216,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         }
     }
 
+    // This is needed because CA locations requires navigating to a new activity FIXME TODO remove after 2023
     override fun onRestart() {
         val caProv = Utility.readPref(this, "LOCATION_CANADA_PROV", "")
         val caCity = Utility.readPref(this, "LOCATION_CANADA_CITY", "")
@@ -228,43 +229,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             notificationsCanada(true)
             saveLocation()
         }
-        afterDelete()
+//        afterDelete()
         super.onRestart()
-    }
-
-    private fun afterDelete() {
-        val alertNotificationCurrent = Utility.readPref(this, "ALERT" + locationNumber + "_NOTIFICATION", "false")
-        val alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locationNumber", "false")
-        val alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locationNumber + "_NOTIFICATION", "false")
-        val alert7Day1NotificationCurrent = Utility.readPref(this, "ALERT_7DAY_" + locationNumber + "_NOTIFICATION", "false")
-        val alertNotificationSoundCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SOUND$locationNumber", "false")
-        val alertNotificationMcdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_MCD$locationNumber", "false")
-        val alertNotificationSwoCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SWO$locationNumber", "false")
-        val alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locationNumber", "false")
-        val alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locationNumber", "false")
-        listOf(alertRadar1Sw,
-                alertSoundSw,
-                alert7Day1Sw,
-                alertCcSw,
-                alertSw,
-                alertMcdSw,
-                alertSwoSw,
-                alertSpcfwSw,
-                alertWpcmpdSw
-        ).forEach{
-            it.get().visibility = View.VISIBLE
-        }
-        // FIXME fold into forEach above
-        alertSw.isChecked(alertNotificationCurrent == "true")
-        alertCcSw.isChecked(alertCcNotificationCurrent == "true")
-        alert7Day1Sw.isChecked(alert7Day1NotificationCurrent == "true")
-        alertSoundSw.isChecked(alertNotificationSoundCurrent == "true")
-        alertRadar1Sw.isChecked(alertNotificationRadarCurrent == "true")
-        alertMcdSw.isChecked(alertNotificationMcdCurrent == "true")
-        alertSwoSw.isChecked(alertNotificationSwoCurrent == "true")
-        alertSpcfwSw.isChecked(alertNotificationSpcfwCurrent == "true")
-        alertWpcmpdSw.isChecked(alertNotificationWpcmpdCurrent == "true")
-        hideNonUSNotifications()
     }
 
     private fun saveLocation() {

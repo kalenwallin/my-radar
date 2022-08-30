@@ -48,6 +48,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     //
     // arg1 - number of panes, 1 or 2
     // arg2 - pref model token and hash lookup
+    // arg3 - title string
     //
 
     companion object { const val INFO = "" }
@@ -56,7 +57,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var star: MenuItem
     private var fab1: ObjectFab? = null
     private var fab2: ObjectFab? = null
-    private lateinit var arguments: Array<String>
     private lateinit var miStatus: MenuItem
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
@@ -76,7 +76,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        arguments = intent.getStringArrayExtra(INFO)!!
+        val arguments = intent.getStringArrayExtra(INFO)!!
         om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_spcsref, R.menu.models_spcsref, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -96,14 +96,8 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         title = arguments[2]
         if (om.numPanes < 2) {
-            fab1 = ObjectFab(this, R.id.fab1) {
-                om.leftClick()
-                //getContent()
-            }
-            fab2 = ObjectFab(this, R.id.fab2) {
-                om.rightClick()
-                //getContent()
-            }
+            fab1 = ObjectFab(this, R.id.fab1) { om.leftClick() }
+            fab2 = ObjectFab(this, R.id.fab2) { om.rightClick() }
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
             if (UIPreferences.fabInModels) {
@@ -131,7 +125,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 ""
         )
         objectNavDrawerCombo.connect(::refreshSpinner)
-        getRunStatus()
+        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     private fun updateStarIcon() {
@@ -139,10 +133,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             star.setIcon(GlobalVariables.STAR_ICON)
         else
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
-    }
-
-    private fun getRunStatus() {
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     private fun getRunStatusDownload() {
@@ -206,7 +196,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         "(" + (om.curImg + 1).toString() + ")" + om.displayData.param[0] + "/" + om.displayData.param[1]
                 )
             }
-            R.id.action_multipane -> Route(this, ModelsSpcSrefActivity::class.java, INFO, arrayOf("2", arguments[1], arguments[2]))
+            R.id.action_multipane -> Route.spcSrefDualPane(this)
             R.id.action_fav -> toggleFavorite()
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }

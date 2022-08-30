@@ -41,6 +41,7 @@ object UtilityUSImgWX {
 
     private const val imageWidth = 1000
     private const val imageHeight = 1000
+    private const val citySize = 18
 
     fun layeredImg(context: Context, radarSiteArg: String, product: String): Bitmap {
         var radarSite = radarSiteArg
@@ -83,7 +84,6 @@ object UtilityUSImgWX {
             if (tdwr) {
                 radarSite = ridTdwr
             }
-            val citySize = 18
             UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
             layers.add(colorDrawable)
@@ -123,7 +123,6 @@ object UtilityUSImgWX {
         if (tdwr) {
             radarSite = ridTdwr
         }
-        val citySize = 18
         UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
         layers.add(colorDrawable)
