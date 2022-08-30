@@ -94,11 +94,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     private val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
     // FIXME TODO FUTURE USE
-    val triangleBuffers = mapOf(
-            PolygonType.HI to ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures),
-            PolygonType.TVS to ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures),
-            PolygonType.SPOTTER to ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures),
-    )
+//    val triangleBuffers = mapOf(
+//            PolygonType.HI to ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures),
+//            PolygonType.TVS to ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures),
+//            PolygonType.SPOTTER to ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures),
+//    )
     val polygonBuffers = mapOf(
             PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
             PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
