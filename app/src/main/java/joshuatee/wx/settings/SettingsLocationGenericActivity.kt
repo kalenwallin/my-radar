@@ -358,24 +358,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private fun delete() {
         Location.delete(this, locationNumber)
-//        afterDelete()
-//        ObjectPopupMessage(relativeLayout, "Deleted location: $locationNumber ($locationLabel)")
         UtilityWXJobService.startService(this)
-//        var locNumIntCurrent = Location.numLocations
-//        locNumIntCurrent += 1
-//        locationToSave = locNumIntCurrent.toString()
-//        locationNumber = locationToSave
-//        locationLabel = "Location $locationToSave"
-//        //
-//        // needed to prevent old location(deleted) data from showing up when adding new
-//        //
-//        locationLat = ""
-//        locationLon = ""
-//        editTextLat.setText(locationLat)
-//        editTextLon.setText(locationLon)
-//        editTextLabel.setText(locationLabel)
-//        title = locationLabel
-//        afterDelete()
         finish()
     }
 
