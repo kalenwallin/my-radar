@@ -48,7 +48,6 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     private lateinit var image: TouchImage
     private lateinit var imageMap: ObjectImageMap
     private var office = ""
-    private var mapShown = false
     private var firstTime = true
     private lateinit var star: MenuItem
     private var locations = listOf<String>()
@@ -137,7 +136,6 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun mapSwitch(location: String) {
         office = location
-        mapShown = false
         getContent()
         image.resetZoom()
     }
