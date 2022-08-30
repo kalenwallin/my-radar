@@ -156,10 +156,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
                     when (it) {
                         1 -> Route.favoriteAdd(this, FavoriteType.SND)
                         2 -> Route.favoriteRemove(this, FavoriteType.SND)
-                        else -> {
-                            office = locations[it].split(" ").getOrNull(0) ?: ""
-                            //getContent()
-                        }
+                        else -> office = locations[it].split(" ").getOrNull(0) ?: ""
                     }
                 }
             }
