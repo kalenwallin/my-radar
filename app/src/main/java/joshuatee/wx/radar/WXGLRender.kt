@@ -709,22 +709,22 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     // FIXME TODO future use for HI/TVS/Spotter
-    fun constructTrianglesGeneric(type: PolygonType) {
-        triangleBuffers[type]!!.lenInit = type.size
-        when (type) {
-            PolygonType.HI -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
-            PolygonType.SPOTTER -> {
-                triangleBuffers[type]!!.isInitialized = false
-                triangleBuffers[type]!!.triangleCount = 6
-                UtilitySpotter.get(context)
-                triangleBuffers[type]!!.xList = UtilitySpotter.x
-                triangleBuffers[type]!!.yList = UtilitySpotter.y
-            }
-            PolygonType.TVS -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
-            else -> {}
-        }
-        constructTriangles(triangleBuffers[type]!!)
-    }
+//    fun constructTrianglesGeneric(type: PolygonType) {
+//        triangleBuffers[type]!!.lenInit = type.size
+//        when (type) {
+//            PolygonType.HI -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
+//            PolygonType.SPOTTER -> {
+//                triangleBuffers[type]!!.isInitialized = false
+//                triangleBuffers[type]!!.triangleCount = 6
+//                UtilitySpotter.get(context)
+//                triangleBuffers[type]!!.xList = UtilitySpotter.x
+//                triangleBuffers[type]!!.yList = UtilitySpotter.y
+//            }
+//            PolygonType.TVS -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
+//            else -> {}
+//        }
+//        constructTriangles(triangleBuffers[type]!!)
+//    }
 
     private fun constructTriangles(buffers: ObjectOglBuffers) {
         buffers.count = buffers.xList.size
