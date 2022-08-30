@@ -62,7 +62,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private var updateTitle = true // TODO FIXME remove the need for this
     private var locationLabel = ""
     private var locationNumber = ""
-    //private var locationToSave = ""
     private lateinit var alertRadar1Sw: ObjectSwitch
     private lateinit var alertSoundSw: ObjectSwitch
     private lateinit var alert7Day1Sw: ObjectSwitch
@@ -72,7 +71,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var alertSwoSw: ObjectSwitch
     private lateinit var alertSpcfwSw: ObjectSwitch
     private lateinit var alertWpcmpdSw: ObjectSwitch
-    private var menuLocal: Menu? = null // TODO FIXME how is this working?
+    private var menuLocal: Menu? = null
     private lateinit var editTextLabel: EditText
     private lateinit var editTextLat: EditText
     private lateinit var editTextLon: EditText
@@ -319,7 +318,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 searchView.setText(cityArrayAdapter.getItem(position)!!)
                 editTextLabel.setText(cityArrayAdapter.getItem(position))
                 editTextLat.setText(UtilityCitiesExtended.cityLat[k].toString())
-                editTextLon.setText("-" + UtilityCitiesExtended.cityLon[k].toString())
+                val lonString = "-" + UtilityCitiesExtended.cityLon[k].toString()
+                editTextLon.setText(lonString)
                 val searchViewLocal = menuLocal!!.findItem(R.id.ab_search).actionView as SearchView
                 searchViewLocal.onActionViewCollapsed()
                 searchViewLocal.isIconified = true
@@ -363,7 +363,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 //        afterDelete()
 //        ObjectPopupMessage(relativeLayout, "Deleted location: $locationNumber ($locationLabel)")
         UtilityWXJobService.startService(this)
-//        UtilityLog.d("WXLOC", "after delete")
 //        var locNumIntCurrent = Location.numLocations
 //        locNumIntCurrent += 1
 //        locationToSave = locNumIntCurrent.toString()
@@ -379,7 +378,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 //        editTextLabel.setText(locationLabel)
 //        title = locationLabel
 //        afterDelete()
-//        UtilityLog.d("WXLOC", "before finish")
         finish()
     }
 
