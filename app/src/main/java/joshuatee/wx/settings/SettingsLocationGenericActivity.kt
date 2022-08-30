@@ -91,7 +91,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         objectToolbarBottom.connect(this)
         ObjectFab(this, R.id.fab) { saveLocation() }
         Card(this, R.id.cv1)
-        objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
         initializeDataStructures()
         addSwitches()
         updateSubTitle()
@@ -100,6 +99,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     private fun initializeDataStructures() {
+        objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
         UtilityCitiesExtended.create(this)
         UtilityCitiesCanada.initialize()
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
