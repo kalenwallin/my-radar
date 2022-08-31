@@ -148,12 +148,11 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         showWatwarn = Utility.readPref(this, prefModel + "_SHOW_WATWARN", "false").startsWith("t")
         showTopography = Utility.readPref(this, prefModel + "_SHOW_TOPO", "false").startsWith("t")
         showCounty= Utility.readPref(this, prefModel + "_SHOW_COUNTY", "false").startsWith("t")
-        val menu = toolbarBottom.menu
-        menuRadar = menu.findItem(R.id.action_toggleRadar)
-        menuOutlook = menu.findItem(R.id.action_toggleSPCOutlook)
-        menuWatwarn = menu.findItem(R.id.action_toggleWatWarn)
-        menuTopography = menu.findItem(R.id.action_toggleTopography)
-        menuCounty = menu.findItem(R.id.action_toggleCounty)
+        menuRadar = objectToolbarBottom.find(R.id.action_toggleRadar)
+        menuOutlook = objectToolbarBottom.find(R.id.action_toggleSPCOutlook)
+        menuWatwarn = objectToolbarBottom.find(R.id.action_toggleWatWarn)
+        menuTopography = objectToolbarBottom.find(R.id.action_toggleTopography)
+        menuCounty = objectToolbarBottom.find(R.id.action_toggleCounty)
         if (numPanes < 2) {
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
