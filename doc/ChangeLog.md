@@ -26,6 +26,7 @@
 // [ADD] debug option with circular log for downloads
 // [FIX] UtilityWidgetDownload.nexrad needs to download layers
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
+// [ADD] SPC Meso - add class to manage layers
 ```
 [[_TOC_]]
 
