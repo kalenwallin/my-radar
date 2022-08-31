@@ -31,6 +31,8 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.UtilityNhc
 import joshuatee.wx.objects.*
 import joshuatee.wx.objects.WidgetFile.*
+import joshuatee.wx.radar.UtilityMetar
+import joshuatee.wx.radar.UtilityWXGLTextObject
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.wpc.UtilityWpcImages
@@ -56,6 +58,8 @@ internal object UtilityWidgetDownload {
     }
 
     private fun nexrad(context: Context) {
+        val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
+        val rid = Location.getRid(context, widgetLocationNumber)
         //
         // Warnings
         //
@@ -72,9 +76,12 @@ internal object UtilityWidgetDownload {
                 ObjectPolygonWatch.polygonDataByType[it]!!.download(context)
             }
         }
-
-        val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
-        val rid = Location.getRid(context, widgetLocationNumber)
+        //
+        // Wind barbs and observations
+        //
+        if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
+            UtilityMetar.getStateMetarArrayForWXOGL(context, rid, 5)
+        }
         try {
             val bitmap = if (Location.isUS(widgetLocationNumber)) {
                 UtilityImg.getNexradRefBitmap(context, rid)
