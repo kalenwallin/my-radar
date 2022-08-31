@@ -34,6 +34,10 @@ import joshuatee.wx.util.UtilityShare
 
 class WpcRainfallForecastSummaryActivity : BaseActivity() {
 
+    //
+    // WPC Excessive Rainfall Outlooks
+    //
+
     private val bitmaps = MutableList(UtilityWpcRainfallForecast.urls.size) { UtilityImg.getBlankBitmap() }
     private lateinit var box: VBox
     private lateinit var objectImageSummary: ObjectImageSummary
