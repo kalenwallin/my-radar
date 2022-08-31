@@ -21,7 +21,15 @@
 
 package joshuatee.wx.spc
 
-class SpcMesoLayer {
+import android.content.Context
+import joshuatee.wx.util.Utility
 
-  
+class SpcMesoLayer(context: Context, prefToken: String) {
+
+    var show: Boolean
+
+    init {
+        show = Utility.readPref(context, prefToken, "false").startsWith("t")
+    }
+
 }
