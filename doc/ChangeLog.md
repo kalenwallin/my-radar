@@ -24,7 +24,6 @@
 // [ADD] nexrad - show map, phone off, onrestart observations show with map still up
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
-// [FIX] UtilityWidgetDownload.nexrad needs to download layers
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
@@ -33,6 +32,7 @@
 [[_TOC_]]
 
 ## 55690 2022_08_31
+* [FIX] UtilityWidgetDownload.nexrad needed obs for wind barbs
 * [REF] misc refactor
     renamed:    app/src/main/java/joshuatee/wx/UtilityWidget.kt -> app/src/main/java/joshuatee/wx/util/UtilityWidget.kt
     renamed:    app/src/main/java/joshuatee/wx/UtilityWidgetDownload.kt -> app/src/main/java/joshuatee/wx/util/UtilityWidgetDownload.kt
