@@ -59,5 +59,13 @@ class SpcMesoLayer(context: Context, objectToolbar: ObjectToolbar, type: SpcMeso
                 SpcMesoLayerType.Topography to R.id.action_toggleTopography,
                 SpcMesoLayerType.Radar to R.id.action_toggleRadar
         )
+
+        val labels = mapOf(
+                SpcMesoLayerType.County to "Counties",
+                SpcMesoLayerType.Outlook to "SPC Day 1 Outlook",
+                SpcMesoLayerType.Watwarn to "Watches/Warnings",
+                SpcMesoLayerType.Topography to "Topography",
+                SpcMesoLayerType.Radar to "Radar"
+        )
     }
 }
