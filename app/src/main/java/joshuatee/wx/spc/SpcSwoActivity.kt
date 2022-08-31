@@ -107,15 +107,12 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             playlistProd = "swod48"
             miProbabilistic.isVisible = false
             miCategorical.isVisible = false
-        } else {
-            playlistProd = "swody$day"
-        }
-        if (day == "4-8") {
-            val state = objectToolbarBottom.find(R.id.action_state_graphics)
-            state.isVisible = false
+            objectToolbarBottom.hide(R.id.action_state_graphics)
             menuItemsDay48.forEach {
                 it.isVisible = true
             }
+        } else {
+            playlistProd = "swody$day"
         }
     }
 
