@@ -49,6 +49,13 @@ class SpcCompmapActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.shared_multigraphics, false)
         image = TouchImage(this, R.id.iv)
+        setupNavDrawer()
+        toolbar.setOnClickListener { objectNavDrawer.open() }
+        setupLayerString()
+        getContent()
+    }
+
+    private fun setupNavDrawer() {
         objectNavDrawer = ObjectNavDrawer(this, paramList)
         objectNavDrawer.connect { _, _, position, _ ->
             objectNavDrawer.setItemChecked(position)
@@ -63,9 +70,6 @@ class SpcCompmapActivity : BaseActivity() {
             }
             getContent()
         }
-        toolbar.setOnClickListener { objectNavDrawer.open() }
-        setupLayerString()
-        getContent()
     }
 
     private fun setupLayerString() {
