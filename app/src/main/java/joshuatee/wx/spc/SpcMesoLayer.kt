@@ -22,9 +22,12 @@
 package joshuatee.wx.spc
 
 import android.content.Context
+import android.view.MenuItem
+import joshuatee.wx.R
+import joshuatee.wx.ui.ObjectToolbar
 import joshuatee.wx.util.Utility
 
-class SpcMesoLayer(context: Context, prefToken: String, resId: Int) {
+class SpcMesoLayer(context: Context, objectToolbar: ObjectToolbar, type: SpcMesoLayerType) {
 
     // FIXME TODO
     // label string
@@ -33,14 +36,28 @@ class SpcMesoLayer(context: Context, prefToken: String, resId: Int) {
     // companion object with enum to redId and prefToken
 
     var show: Boolean
+    var menuItem: MenuItem
 
     init {
-        show = Utility.readPref(context, prefToken, "false").startsWith("t")
+        show = Utility.readPref(context, prefTokens[type]!!, "false").startsWith("t")
+        menuItem = objectToolbar.find(resourceIds[type]!!)
     }
 
     companion object {
         val prefTokens = mapOf(
-                SpcMesoLayerType.County to "SPCMESO_SHOW_COUNTY"
+                SpcMesoLayerType.County to "SPCMESO_SHOW_COUNTY",
+                SpcMesoLayerType.Outlook to "SPCMESO_SHOW_OUTLOOK",
+                SpcMesoLayerType.Watwarn to "SPCMESO_SHOW_WATWARN",
+                SpcMesoLayerType.Topography to "SPCMESO_SHOW_TOPO",
+                SpcMesoLayerType.Radar to "SPCMESO_SHOW_RADAR"
+        )
+
+        val resourceIds = mapOf(
+                SpcMesoLayerType.County to R.id.action_toggleCounty,
+                SpcMesoLayerType.Outlook to R.id.action_toggleSPCOutlook,
+                SpcMesoLayerType.Watwarn to R.id.action_toggleWatWarn,
+                SpcMesoLayerType.Topography to R.id.action_toggleTopography,
+                SpcMesoLayerType.Radar to R.id.action_toggleRadar
         )
     }
 }
