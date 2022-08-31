@@ -221,10 +221,11 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         favListParm = UtilityFavorites.setupMenu(this, displayData.param[curImg], FavoriteType.SPCMESO)
         invalidateOptionsMenu()
-        if (UIPreferences.favorites[FavoriteType.SPCMESO]!!.contains(":" + displayData.param[curImg] + ":"))
+        if (UIPreferences.favorites[FavoriteType.SPCMESO]!!.contains(":" + displayData.param[curImg] + ":")) {
             star.setIcon(GlobalVariables.STAR_ICON)
-        else
+        } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
+        }
         FutureVoid(this,
                 {
                     (0 until numPanes).forEach {
