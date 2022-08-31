@@ -43,10 +43,10 @@ class GoesActivity : VideoRecordActivity() {
     // GOES 16 / GOES 17 image viewer
     // https://www.star.nesdis.noaa.gov/GOES/index.php
     //
-    // Misc tab and ObjectWidgetGeneric.kt have:
-    //    GoesActivity::class.java,
-    //    GoesActivity.RID,
-    //    arrayOf("CONUS", "09"),
+    // Misc tab, ObjectWidgetGeneric.kt have: arrayOf("CONUS", "09")
+    //
+    //  arg1: sector or url(NHC) (ie "CONUS") or ""
+    //  arg2 (optional): product (ie "09", "23" is lightning) or for NHC ""
     //
 
     companion object { const val RID = "" }
