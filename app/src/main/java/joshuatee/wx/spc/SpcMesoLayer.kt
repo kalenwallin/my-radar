@@ -24,7 +24,11 @@ package joshuatee.wx.spc
 import android.content.Context
 import joshuatee.wx.util.Utility
 
-class SpcMesoLayer(context: Context, prefToken: String) {
+class SpcMesoLayer(context: Context, prefToken: String, resId: Int) {
+
+    // FIXME TODO
+    // label string
+    // menuItem
 
     var show: Boolean
 
