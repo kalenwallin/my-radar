@@ -55,7 +55,6 @@ class MyApplication : Application() {
         contentResolverLocal = contentResolver
         val res = resources
         dm = res.displayMetrics
-
         UIPreferences.deviceScale = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 1f, dm)
         UIPreferences.padding = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, res.getDimension(R.dimen.padding_dynamic_tv), dm).toInt()
         UIPreferences.paddingSettings = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, res.getDimension(R.dimen.padding_dynamic_tv_settings), dm).toInt()
@@ -65,7 +64,6 @@ class MyApplication : Application() {
         if (theme.resolveAttribute(android.R.attr.actionBarSize, tv, true)) {
             UIPreferences.actionBarHeight = TypedValue.complexToDimensionPixelSize(tv.data, res.displayMetrics)
         }
-
         initPreferences(this)
         Location.refreshLocationData(this)
         UtilityTts.loadTts(applicationContext)
@@ -113,7 +111,6 @@ class MyApplication : Application() {
             UIPreferences.telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
             UIPreferences.telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
             Location.currentLocationStr = getInitialPreferenceString("CURRENT_LOC_FRAGMENT", "1")
-
             ObjectPolygonWatch.load(context)
         }
 
@@ -129,7 +126,6 @@ class MyApplication : Application() {
             loadedBuffers = true
             ColorPalettes.initialize(context)
             RadarPreferences.initGenericRadarWarnings(context)
-//            GeographyType.refresh()
             RadarGeometry.initialize(context)
         }
 
