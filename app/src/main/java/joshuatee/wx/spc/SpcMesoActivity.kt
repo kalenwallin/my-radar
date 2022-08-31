@@ -70,7 +70,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val menuCountyStr = "Counties"
     private val on = "(on) "
     private var curImg = 0
-    private var imageLoaded = false
     private var numPanes = 0
     private var favListParm = listOf<String>()
     private lateinit var star: MenuItem
@@ -244,7 +243,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             displayData.image.forEachIndexed { index, touchImage ->
                 touchImage.firstRun(prefModel + numPanes.toString() + index.toString())
             }
-            imageLoaded = true
             Utility.writePref(this, prefParam + curImg, displayData.param[curImg])
             Utility.writePref(this, prefParamLabel + curImg, displayData.paramLabel[curImg])
             setTitle()
