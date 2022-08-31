@@ -29,6 +29,8 @@ class SpcMesoLayer(context: Context, prefToken: String, resId: Int) {
     // FIXME TODO
     // label string
     // menuItem
+    // enum
+    // companion object with enum to redId and prefToken
 
     var show: Boolean
 

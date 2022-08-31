@@ -79,7 +79,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var prefParamLabel: String
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
     private lateinit var displayData: DisplayData
-    private var layers = mutableMapOf<String, SpcMesoLayer>()
+    private var layers = mutableMapOf<SpcMesoLayerType, SpcMesoLayer>()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.spcmeso_top, menu)
