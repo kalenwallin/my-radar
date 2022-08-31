@@ -181,15 +181,19 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun setupSwipeActions() {
         if (numPanes == 1) {
             displayData.image[0].connect(object : OnSwipeTouchListener(this) {
-                override fun onSwipeLeft() { if (displayData.image[curImg].currentZoom < 1.01f) {
-                    val index = UtilitySpcMeso.moveForward(getFavList())
-                    showProductInFavList(index)
-                } }
+                override fun onSwipeLeft() {
+                    if (displayData.image[curImg].currentZoom < 1.01f) {
+                        val index = UtilitySpcMeso.moveForward(getFavList())
+                        showProductInFavList(index)
+                    }
+                }
 
-                override fun onSwipeRight() { if (displayData.image[curImg].currentZoom < 1.01f) {
-                    val index = UtilitySpcMeso.moveBack(getFavList())
-                    showProductInFavList(index)
-                } }
+                override fun onSwipeRight() {
+                    if (displayData.image[curImg].currentZoom < 1.01f) {
+                        val index = UtilitySpcMeso.moveBack(getFavList())
+                        showProductInFavList(index)
+                    }
+                }
             })
         }
     }
