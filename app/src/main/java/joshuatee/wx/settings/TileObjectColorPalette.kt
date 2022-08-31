@@ -37,7 +37,8 @@ internal class TileObjectColorPalette(
         val toolbar: Toolbar,
         val prefToken: String,
         context: Context,
-        product: String, val builtin: Boolean
+        product: String,
+        val builtin: Boolean
 ) {
 
     internal val bitmapWithText: Bitmap
@@ -45,7 +46,11 @@ internal class TileObjectColorPalette(
     init {
         val oldMap: String
         val bitmap: Bitmap
-        val textColor = if (builtin) Color.YELLOW else Color.WHITE
+        val textColor = if (builtin) {
+            Color.YELLOW
+        } else {
+            Color.WHITE
+        }
         val productAsInt = product.toIntOrNull() ?: 94
         if (UtilityFileManagement.internalFileExist(context, "colormap" + product + this.colorMapLabel)) {
             bitmapWithText = UtilityIO.bitmapFromInternalStorage(context, "colormap" + product + this.colorMapLabel)
