@@ -26,6 +26,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.WidgetFile.VIS
+import joshuatee.wx.util.UtilityWidget
+import joshuatee.wx.util.UtilityWidgetDownload
 
 class WidgetMosaics : AppWidgetProvider() {
 

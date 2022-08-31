@@ -30,10 +30,7 @@ import joshuatee.wx.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityForecastIcon
-import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.util.UtilityTimeSunMoon
+import joshuatee.wx.util.*
 
 class ObjectWidgetCC(context: Context) {
 

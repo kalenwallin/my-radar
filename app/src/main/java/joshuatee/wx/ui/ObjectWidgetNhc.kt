@@ -25,9 +25,9 @@ import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.UtilityWidget
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.objects.WidgetFile.NHC
+import joshuatee.wx.util.UtilityWidget
 
 class ObjectWidgetNhc(context: Context) {
 

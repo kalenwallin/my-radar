@@ -26,6 +26,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.WidgetFile.CONUSWV
+import joshuatee.wx.util.UtilityWidget
+import joshuatee.wx.util.UtilityWidgetDownload
 
 class WidgetCONUSWV : AppWidgetProvider() {
 

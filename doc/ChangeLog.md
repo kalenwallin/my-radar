@@ -28,11 +28,14 @@
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
-// [REF] Move UtilityWidget stuff out of root
+// [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 ```
 [[_TOC_]]
 
 ## 55690 2022_08_31
+* [REF] misc refactor
+    renamed:    app/src/main/java/joshuatee/wx/UtilityWidget.kt -> app/src/main/java/joshuatee/wx/util/UtilityWidget.kt
+    renamed:    app/src/main/java/joshuatee/wx/UtilityWidgetDownload.kt -> app/src/main/java/joshuatee/wx/util/UtilityWidgetDownload.kt
 
 ## 55689 2022_08_31
 * [REF] misc refactor - spc meso, misc

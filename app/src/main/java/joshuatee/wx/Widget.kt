@@ -28,6 +28,7 @@ import android.content.Intent
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.WidgetFile.*
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityWidget
 
 class Widget : AppWidgetProvider() {
 

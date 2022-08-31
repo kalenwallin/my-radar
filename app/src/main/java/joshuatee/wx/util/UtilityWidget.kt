@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx
+package joshuatee.wx.util
 
 import java.io.File
 import android.app.PendingIntent
@@ -33,12 +33,15 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.core.app.TaskStackBuilder
 import android.widget.RemoteViews
+import joshuatee.wx.R
+import joshuatee.wx.WeatherDataProvider
+import joshuatee.wx.WeatherDataProviderObserver
+import joshuatee.wx.WeatherWidgetProvider
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.objects.WidgetFile.*
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
 
 object UtilityWidget {
 

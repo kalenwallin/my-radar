@@ -25,11 +25,11 @@ import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.UtilityWidget
 import joshuatee.wx.objects.WidgetFile.NEXRAD_RADAR
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityWidget
 
 class ObjectWidgetNexradRadar(context: Context) {
 

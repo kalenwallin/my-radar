@@ -76,7 +76,9 @@ object UtilityNotification {
             if (Location.isUS(locNumInt)) {
                 val oldnotifUrls = notifUrls
                 notifUrls += UtilityUS.checkForNotifications(context, locNumInt, inBlackout, tornadoWarningString)
-                if (oldnotifUrls != notifUrls) alertPresent = true
+                if (oldnotifUrls != notifUrls) {
+                    alertPresent = true
+                }
             } else {
                 val html = UtilityCanada.getLocationHtml(Location.getLatLon(locNumInt))
                 val hazArr = UtilityCanada.getHazards(html)
@@ -171,7 +173,7 @@ object UtilityNotification {
             locLabel = " current conditions"
             locLabelStr = "(" + Location.getName(locNumInt) + ")" + locLabel
             val url = Location.getIdentifier(locNumInt)
-            // url above is used as the token for notifications and currenlty looks like
+            // url above is used as the token for notifications and currently looks like
             // https://api.weather.gov/gridpoints/DTX/x,y/forecast
             // problem is if network is down it will be a non deterministic value so we need something different
             val currentUpdateTime = ObjectDateTime.currentTimeMillis()
