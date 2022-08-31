@@ -26,7 +26,9 @@
 // [ADD] debug option with circular log for downloads
 // [FIX] UtilityWidgetDownload.nexrad needs to download layers
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
-// [ADD] SPC Meso - add class to manage layers
+// [ADD] SPC Meso - add more layers (enhance util image)
+// [ADD] SPC Meso - topo and county don't work together
+// [REF] Move UtilityWidget stuff out of root
 ```
 [[_TOC_]]
 

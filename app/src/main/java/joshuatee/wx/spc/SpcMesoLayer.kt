@@ -24,37 +24,40 @@ package joshuatee.wx.spc
 import android.content.Context
 import android.view.MenuItem
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.ObjectToolbar
 import joshuatee.wx.util.Utility
 
-class SpcMesoLayer(val context: Context, objectToolbar: ObjectToolbar, val type: SpcMesoLayerType) {
+class SpcMesoLayer(val context: Context, val type: SpcMesoLayerType, objectToolbar: ObjectToolbar?, val getFunction: () -> Unit = {}) {
 
-    // FIXME TODO lambda to toggle for getContent
-
-    var show: Boolean
-    var menuItem: MenuItem
+    var isEnabled: Boolean
+    private var menuItem: MenuItem? = null
     private val on = "(on) "
 
     init {
-        show = Utility.readPref(context, prefTokens[type]!!, "false").startsWith("t")
-        menuItem = objectToolbar.find(resourceIds[type]!!)
-
-        if (show) {
-            menuItem.title = on + labels[type]
+        isEnabled = Utility.readPref(context, prefTokens[type]!!, "false").startsWith("t")
+        if (objectToolbar != null) {
+            menuItem = objectToolbar.find(resourceIds[type]!!)
+            if (isEnabled) {
+                menuItem?.title = on + labels[type]
+            }
         }
     }
 
     fun toggle() {
-        if (show) {
+        if (isEnabled) {
             Utility.writePref(context, prefTokens[type]!!, "false")
-            menuItem.title = labels[type]
-            show = false
+            menuItem?.title = labels[type]
+            isEnabled = false
         } else {
-            show = true
-            menuItem.title = on + labels[type]
+            isEnabled = true
+            menuItem?.title = on + labels[type]
             Utility.writePref(context, prefTokens[type]!!, "true")
         }
+        getFunction()
     }
+
+    fun getUrl(sector: String) = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/s$sector/${urlToken[type]}/${urlToken[type]}.gif"
 
     companion object {
         val prefTokens = mapOf(
@@ -64,7 +67,6 @@ class SpcMesoLayer(val context: Context, objectToolbar: ObjectToolbar, val type:
                 SpcMesoLayerType.Topography to "SPCMESO_SHOW_TOPO",
                 SpcMesoLayerType.Radar to "SPCMESO_SHOW_RADAR"
         )
-
         val resourceIds = mapOf(
                 SpcMesoLayerType.County to R.id.action_toggleCounty,
                 SpcMesoLayerType.Outlook to R.id.action_toggleSPCOutlook,
@@ -72,13 +74,20 @@ class SpcMesoLayer(val context: Context, objectToolbar: ObjectToolbar, val type:
                 SpcMesoLayerType.Topography to R.id.action_toggleTopography,
                 SpcMesoLayerType.Radar to R.id.action_toggleRadar
         )
-
         val labels = mapOf(
                 SpcMesoLayerType.County to "Counties",
                 SpcMesoLayerType.Outlook to "SPC Day 1 Outlook",
                 SpcMesoLayerType.Watwarn to "Watches/Warnings",
                 SpcMesoLayerType.Topography to "Topography",
                 SpcMesoLayerType.Radar to "Radar"
+        )
+        // val radImgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/s$sector/rgnlrad/rgnlrad.gif"
+        val urlToken = mapOf(
+                SpcMesoLayerType.County to "cnty",
+                SpcMesoLayerType.Outlook to "otlk",
+                SpcMesoLayerType.Watwarn to "warns",
+                SpcMesoLayerType.Topography to "topo",
+                SpcMesoLayerType.Radar to "rgnlrad"
         )
     }
 }

@@ -152,67 +152,85 @@ object UtilityDownload {
             "SPCMESO1" -> {
                 var param = "500mb"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":").dropLastWhile { it.isEmpty() }
-                if (items.size > 3) param = items[3]
+                if (items.size > 3) {
+                    param = items[3]
+                }
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector)
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
             "SPCMESO2" -> {
                 var param = "pmsl"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
-                if (items.size > 4) param = items[4]
+                if (items.size > 4) {
+                    param = items[4]
+                }
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector)
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
             "SPCMESO3" -> {
                 var param = "ttd"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
-                if (items.size > 5) param = items[5]
+                if (items.size > 5) {
+                    param = items[5]
+                }
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector)
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
             "SPCMESO4" -> {
                 var param = "rgnlrad"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
-                if (items.size > 6) param = items[6]
+                if (items.size > 6) {
+                    param = items[6]
+                }
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector)
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
             "SPCMESO5" -> {
                 var param = "lllr"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
-                if (items.size > 7) param = items[7]
+                if (items.size > 7) {
+                    param = items[7]
+                }
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector)
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
             "SPCMESO6" -> {
                 var param = "laps"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
-                if (items.size > 8) param = items[8]
+                if (items.size > 8) {
+                    param = items[8]
+                }
                 needsBitmap = false
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector)
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
             "CONUSWV" -> {

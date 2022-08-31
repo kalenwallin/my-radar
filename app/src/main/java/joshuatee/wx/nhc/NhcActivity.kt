@@ -48,6 +48,7 @@ class NhcActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc, false)
+        setTitle("NHC", "National Hurricane Center")
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         objectNhc = ObjectNhc(this, box)
