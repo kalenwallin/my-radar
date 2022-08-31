@@ -48,6 +48,7 @@ class SpcCompmapActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.shared_multigraphics, false)
+        image = TouchImage(this, R.id.iv)
         objectNavDrawer = ObjectNavDrawer(this, paramList)
         objectNavDrawer.connect { _, _, position, _ ->
             objectNavDrawer.setItemChecked(position)
@@ -63,13 +64,12 @@ class SpcCompmapActivity : BaseActivity() {
             getContent()
         }
         toolbar.setOnClickListener { objectNavDrawer.open() }
-        image = TouchImage(this, R.id.iv)
-        layerStr = Utility.readPref(this, "SPCCOMPMAP_LAYERSTR", "a7:a19:") // mslp, hpc fronts
         setupLayerString()
         getContent()
     }
 
     private fun setupLayerString() {
+        layerStr = Utility.readPref(this, "SPCCOMPMAP_LAYERSTR", "a7:a19:") // mslp, hpc fronts
         val items = layerStr.split(":").dropLastWhile { it.isEmpty() }
         items.forEach {
             selectItemNoGet(it.replace("a", "").toIntOrNull() ?: 0)
