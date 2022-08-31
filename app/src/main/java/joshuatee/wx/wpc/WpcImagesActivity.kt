@@ -42,7 +42,6 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     private var timePeriod = 1
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
-    private lateinit var arguments: Array<String>
     private lateinit var image: TouchImage
     private var calledFromHomeScreen = false
     private var homeScreenId = ""
@@ -71,14 +70,18 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
         image.connectClick(this)
         image.connect(object : OnSwipeTouchListener(this) {
             override fun onSwipeLeft() {
-                if (image.currentZoom < 1.01f) showNextImg()
+                if (image.currentZoom < 1.01f) {
+                    showNextImg()
+                }
             }
 
             override fun onSwipeRight() {
-                if (image.currentZoom < 1.01f) showPrevImg()
+                if (image.currentZoom < 1.01f) {
+                    showPrevImg()
+                }
             }
         })
-        arguments = intent.getStringArrayExtra(URL)!!
+        val arguments = intent.getStringArrayExtra(URL)!!
         arguments.let {
             if (arguments.size > 1 && arguments[0] == "HS") {
                 homeScreenId = arguments[1]
