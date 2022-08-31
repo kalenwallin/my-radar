@@ -59,7 +59,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_playlist, R.menu.settings_playlist, true)
         setTitle("PlayList", "Tap item to play, view, delete or move.")
-        toolbarBottom.setOnMenuItemClickListener(this)
+        objectToolbarBottom.connect(this)
         ObjectFab(this, R.id.fab) { playAll() }
         fabPause = ObjectFab(this, R.id.fab3) { playItemFab() }
         val icon = if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying) {
@@ -68,6 +68,18 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             GlobalVariables.ICON_PAUSE_WHITE
         }
         fabPause.set(icon)
+        setupDialogue()
+        ridFav = Utility.readPref(this, prefToken, "")
+        updateList()
+        val recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
+        adapter = PlayListAdapter(playListItems)
+        recyclerView.adapter = adapter
+        adapter.setListener(::itemSelected)
+        UtilityTts.initTts(this)
+        getContent()
+    }
+
+    private fun setupDialogue() {
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
         diaAfd.connect { dialog, which ->
             val name = diaAfd.getItem(which)
@@ -102,14 +114,6 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 ObjectPopupMessage(rootView, "$product already in playlist")
             }
         }
-        ridFav = Utility.readPref(this, prefToken, "")
-        updateList()
-        val recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
-        adapter = PlayListAdapter(playListItems)
-        recyclerView.adapter = adapter
-        adapter.setListener(::itemSelected)
-        UtilityTts.initTts(this)
-        getContent()
     }
 
     private fun getContent() {
