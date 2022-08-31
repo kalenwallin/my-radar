@@ -118,10 +118,11 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        var textUrl = "SWODY$day"
         imageLabel = "Day $day Convective Outlook"
-        if (day == "4-8") {
-            textUrl = "SWOD48"
+        val textUrl = if (day == "4-8") {
+            "SWOD48"
+        } else {
+            "SWODY$day"
         }
         FutureVoid(this, ::downloadImages) {}
         FutureText(this, textUrl, ::showText)
