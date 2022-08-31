@@ -92,7 +92,8 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val miDay6Img = objectToolbarBottom.find(R.id.action_share_d6)
         val miDay7Img = objectToolbarBottom.find(R.id.action_share_d7)
         val miDay8Img = objectToolbarBottom.find(R.id.action_share_d8)
-        listOf(miDay4Img, miDay5Img, miDay6Img, miDay7Img, miDay8Img).forEach {
+        val menuItemsDay48 = listOf(miDay4Img, miDay5Img, miDay6Img, miDay7Img, miDay8Img)
+        menuItemsDay48.forEach {
             it.isVisible = false
         }
         if (day == "1" || day == "2") {
@@ -112,7 +113,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (day == "4-8") {
             val state = objectToolbarBottom.find(R.id.action_state_graphics)
             state.isVisible = false
-            listOf(miDay4Img, miDay5Img, miDay6Img, miDay7Img, miDay8Img).forEach {
+            menuItemsDay48.forEach {
                 it.isVisible = true
             }
         }
