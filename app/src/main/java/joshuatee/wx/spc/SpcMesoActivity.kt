@@ -52,23 +52,23 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     companion object { var INFO = "" }
 
-    private var showRadar = true
-    private var showOutlook = true
-    private var showWatwarn = true
-    private var showTopography = true
-    private var showCounty = false
+//    private var showRadar = true
+//    private var showOutlook = true
+//    private var showWatwarn = true
+//    private var showTopography = true
+//    private var showCounty = false
     private var sector = "19"
-    private lateinit var menuRadar: MenuItem
-    private lateinit var menuOutlook: MenuItem
-    private lateinit var menuWatwarn: MenuItem
-    private lateinit var menuTopography: MenuItem
-    private lateinit var menuCounty: MenuItem
-    private val menuRadarStr = "Radar"
-    private val menuOutlookStr = "SPC Day 1 Outlook"
-    private val menuWatwarnStr = "Watches/Warnings"
-    private val menuTopographyStr = "Topography"
-    private val menuCountyStr = "Counties"
-    private val on = "(on) "
+//    private lateinit var menuRadar: MenuItem
+//    private lateinit var menuOutlook: MenuItem
+//    private lateinit var menuWatwarn: MenuItem
+//    private lateinit var menuTopography: MenuItem
+//    private lateinit var menuCounty: MenuItem
+//    private val menuRadarStr = "Radar"
+//    private val menuOutlookStr = "SPC Day 1 Outlook"
+//    private val menuWatwarnStr = "Watches/Warnings"
+//    private val menuTopographyStr = "Topography"
+//    private val menuCountyStr = "Counties"
+//    private val on = "(on) "
     private var curImg = 0
     private var numPanes = 0
     private var favListParm = listOf<String>()
@@ -143,16 +143,20 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupMenu() {
-        showRadar = Utility.readPref(this, prefModel + "_SHOW_RADAR", "false").startsWith("t")
-        showOutlook = Utility.readPref(this, prefModel + "_SHOW_OUTLOOK", "false").startsWith("t")
-        showWatwarn = Utility.readPref(this, prefModel + "_SHOW_WATWARN", "false").startsWith("t")
-        showTopography = Utility.readPref(this, prefModel + "_SHOW_TOPO", "false").startsWith("t")
-        showCounty= Utility.readPref(this, prefModel + "_SHOW_COUNTY", "false").startsWith("t")
-        menuRadar = objectToolbarBottom.find(R.id.action_toggleRadar)
-        menuOutlook = objectToolbarBottom.find(R.id.action_toggleSPCOutlook)
-        menuWatwarn = objectToolbarBottom.find(R.id.action_toggleWatWarn)
-        menuTopography = objectToolbarBottom.find(R.id.action_toggleTopography)
-        menuCounty = objectToolbarBottom.find(R.id.action_toggleCounty)
+        SpcMesoLayerType.values().forEach {
+            layers[it] = SpcMesoLayer(this, objectToolbarBottom, it)
+        }
+
+//        showRadar = Utility.readPref(this, prefModel + "_SHOW_RADAR", "false").startsWith("t")
+//        showOutlook = Utility.readPref(this, prefModel + "_SHOW_OUTLOOK", "false").startsWith("t")
+//        showWatwarn = Utility.readPref(this, prefModel + "_SHOW_WATWARN", "false").startsWith("t")
+//        showTopography = Utility.readPref(this, prefModel + "_SHOW_TOPO", "false").startsWith("t")
+//        showCounty= Utility.readPref(this, prefModel + "_SHOW_COUNTY", "false").startsWith("t")
+//        menuRadar = objectToolbarBottom.find(R.id.action_toggleRadar)
+//        menuOutlook = objectToolbarBottom.find(R.id.action_toggleSPCOutlook)
+//        menuWatwarn = objectToolbarBottom.find(R.id.action_toggleWatWarn)
+//        menuTopography = objectToolbarBottom.find(R.id.action_toggleTopography)
+//        menuCounty = objectToolbarBottom.find(R.id.action_toggleCounty)
         if (numPanes < 2) {
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
@@ -161,21 +165,21 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         star = objectToolbarBottom.getFavIcon()
         star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
-        if (showRadar) {
-            menuRadar.title = on + menuRadarStr
-        }
-        if (showOutlook) {
-            menuOutlook.title = on + menuOutlookStr
-        }
-        if (showWatwarn) {
-            menuWatwarn.title = on + menuWatwarnStr
-        }
-        if (showTopography) {
-            menuTopography.title = on + menuTopographyStr
-        }
-        if (showCounty) {
-            menuCounty.title = on + menuCountyStr
-        }
+//        if (showRadar) {
+//            menuRadar.title = on + menuRadarStr
+//        }
+//        if (showOutlook) {
+//            menuOutlook.title = on + menuOutlookStr
+//        }
+//        if (showWatwarn) {
+//            menuWatwarn.title = on + menuWatwarnStr
+//        }
+//        if (showTopography) {
+//            menuTopography.title = on + menuTopographyStr
+//        }
+//        if (showCounty) {
+//            menuCounty.title = on + menuCountyStr
+//        }
     }
 
     private fun setupSwipeActions() {
@@ -266,63 +270,68 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         when (item.itemId) {
             R.id.action_toggleRadar -> {
-                if (showRadar) {
-                    Utility.writePref(this, prefModel + "_SHOW_RADAR", "false")
-                    menuRadar.title = menuRadarStr
-                    showRadar = false
-                } else {
-                    showRadar = true
-                    menuRadar.title = on + menuRadarStr
-                    Utility.writePref(this, prefModel + "_SHOW_RADAR", "true")
-                }
+                layers[SpcMesoLayerType.Radar]!!.toggle()
+//                if (showRadar) {
+//                    Utility.writePref(this, prefModel + "_SHOW_RADAR", "false")
+//                    menuRadar.title = menuRadarStr
+//                    showRadar = false
+//                } else {
+//                    showRadar = true
+//                    menuRadar.title = on + menuRadarStr
+//                    Utility.writePref(this, prefModel + "_SHOW_RADAR", "true")
+//                }
                 getContent()
             }
             R.id.action_toggleTopography -> {
-                if (showTopography) {
-                    Utility.writePref(this, prefModel + "_SHOW_TOPO", "false")
-                    menuTopography.title = menuTopographyStr
-                    showTopography = false
-                } else {
-                    showTopography = true
-                    menuTopography.title = on + menuTopographyStr
-                    Utility.writePref(this, prefModel + "_SHOW_TOPO", "true")
-                }
+                layers[SpcMesoLayerType.Topography]!!.toggle()
+//                if (showTopography) {
+//                    Utility.writePref(this, prefModel + "_SHOW_TOPO", "false")
+//                    menuTopography.title = menuTopographyStr
+//                    showTopography = false
+//                } else {
+//                    showTopography = true
+//                    menuTopography.title = on + menuTopographyStr
+//                    Utility.writePref(this, prefModel + "_SHOW_TOPO", "true")
+//                }
                 getContent()
             }
             R.id.action_toggleCounty -> {
-                if (showCounty) {
-                    Utility.writePref(this, prefModel + "_SHOW_COUNTY", "false")
-                    menuCounty.title = menuCountyStr
-                    showCounty = false
-                } else {
-                    showCounty = true
-                    menuCounty.title = on + menuCountyStr
-                    Utility.writePref(this, prefModel + "_SHOW_COUNTY", "true")
-                }
+                layers[SpcMesoLayerType.County]!!.toggle()
+//                if (showCounty) {
+//                    Utility.writePref(this, prefModel + "_SHOW_COUNTY", "false")
+//                    menuCounty.title = menuCountyStr
+//                    showCounty = false
+//                } else {
+//                    showCounty = true
+//                    menuCounty.title = on + menuCountyStr
+//                    Utility.writePref(this, prefModel + "_SHOW_COUNTY", "true")
+//                }
                 getContent()
             }
             R.id.action_toggleSPCOutlook -> {
-                if (showOutlook) {
-                    Utility.writePref(this, prefModel + "_SHOW_OUTLOOK", "false")
-                    menuOutlook.title = menuOutlookStr
-                    showOutlook = false
-                } else {
-                    showOutlook = true
-                    menuOutlook.title = on + menuOutlookStr
-                    Utility.writePref(this, prefModel + "_SHOW_OUTLOOK", "true")
-                }
+                layers[SpcMesoLayerType.Outlook]!!.toggle()
+//                if (showOutlook) {
+//                    Utility.writePref(this, prefModel + "_SHOW_OUTLOOK", "false")
+//                    menuOutlook.title = menuOutlookStr
+//                    showOutlook = false
+//                } else {
+//                    showOutlook = true
+//                    menuOutlook.title = on + menuOutlookStr
+//                    Utility.writePref(this, prefModel + "_SHOW_OUTLOOK", "true")
+//                }
                 getContent()
             }
             R.id.action_toggleWatWarn -> {
-                if (showWatwarn) {
-                    Utility.writePref(this, prefModel + "_SHOW_WATWARN", "false")
-                    menuWatwarn.title = menuWatwarnStr
-                    showWatwarn = false
-                } else {
-                    showWatwarn = true
-                    menuWatwarn.title = on + menuWatwarnStr
-                    Utility.writePref(this, prefModel + "_SHOW_WATWARN", "true")
-                }
+                layers[SpcMesoLayerType.Watwarn]!!.toggle()
+//                if (showWatwarn) {
+//                    Utility.writePref(this, prefModel + "_SHOW_WATWARN", "false")
+//                    menuWatwarn.title = menuWatwarnStr
+//                    showWatwarn = false
+//                } else {
+//                    showWatwarn = true
+//                    menuWatwarn.title = on + menuWatwarnStr
+//                    Utility.writePref(this, prefModel + "_SHOW_WATWARN", "true")
+//                }
                 getContent()
             }
             R.id.action_mslp -> setAndLaunchParam("pmsl", 1, 0)

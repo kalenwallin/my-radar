@@ -27,7 +27,7 @@ import joshuatee.wx.R
 import joshuatee.wx.ui.ObjectToolbar
 import joshuatee.wx.util.Utility
 
-class SpcMesoLayer(context: Context, objectToolbar: ObjectToolbar, type: SpcMesoLayerType) {
+class SpcMesoLayer(val context: Context, objectToolbar: ObjectToolbar, val type: SpcMesoLayerType) {
 
     // FIXME TODO
     // label string
@@ -37,10 +37,27 @@ class SpcMesoLayer(context: Context, objectToolbar: ObjectToolbar, type: SpcMeso
 
     var show: Boolean
     var menuItem: MenuItem
+    private val on = "(on) "
 
     init {
         show = Utility.readPref(context, prefTokens[type]!!, "false").startsWith("t")
         menuItem = objectToolbar.find(resourceIds[type]!!)
+
+        if (show) {
+            menuItem.title = on + labels[type]
+        }
+    }
+
+    fun toggle() {
+        if (show) {
+            Utility.writePref(context, prefTokens[type]!!, "false")
+            menuItem.title = labels[type]
+            show = false
+        } else {
+            show = true
+            menuItem.title = on + labels[type]
+            Utility.writePref(context, prefTokens[type]!!, "true")
+        }
     }
 
     companion object {
