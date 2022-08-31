@@ -114,13 +114,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupMenu()
         setupSwipeActions()
         UtilitySpcMeso.create()
-        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
-        objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
-            objectNavDrawerCombo.close()
-            setAndLaunchParam(objectNavDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
-            getContent()
-            true
-        }
+        setupNavigationDrawer()
         getContent()
     }
 
@@ -198,6 +192,16 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     showProductInFavList(index)
                 } }
             })
+        }
+    }
+
+    private fun setupNavigationDrawer() {
+        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
+        objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
+            objectNavDrawerCombo.close()
+            setAndLaunchParam(objectNavDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
+            getContent()
+            true
         }
     }
 
