@@ -44,6 +44,10 @@ import joshuatee.wx.ui.*
 
 class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
+    //
+    // Interface to saved text products designed to be used with Text To Speech (TTS) capability
+    //
+
     private var playListItems = mutableListOf<String>()
     private var ridFav = ""
     private val prefToken = "PLAYLIST"
