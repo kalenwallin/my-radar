@@ -29,11 +29,7 @@ import joshuatee.wx.util.Utility
 
 class SpcMesoLayer(val context: Context, objectToolbar: ObjectToolbar, val type: SpcMesoLayerType) {
 
-    // FIXME TODO
-    // label string
-    // menuItem
-    // enum
-    // companion object with enum to redId and prefToken
+    // FIXME TODO lambda to toggle for getContent
 
     var show: Boolean
     var menuItem: MenuItem
