@@ -44,6 +44,8 @@ class GoesActivity : VideoRecordActivity() {
     // https://www.star.nesdis.noaa.gov/GOES/index.php
     //
     // Misc tab, ObjectWidgetGeneric.kt have: arrayOf("CONUS", "09")
+    // NHC has arrayOf(url, "")
+    // Cloud icon has arrayOf("")
     //
     //  arg1: sector or url(NHC) (ie "CONUS") or ""
     //  arg2 (optional): product (ie "09", "23" is lightning) or for NHC ""
