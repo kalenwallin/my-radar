@@ -82,18 +82,16 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun setupShareMenu() {
-        // FIXME TODO refactor
-        val menu = toolbarBottom.menu
-        val miTornado = menu.findItem(R.id.action_share_tornado)
-        val miHail = menu.findItem(R.id.action_share_hail)
-        val miWind = menu.findItem(R.id.action_share_wind)
-        val miCategorical = menu.findItem(R.id.action_share_categorical)
-        val miProbabilistic = menu.findItem(R.id.action_share_probabilistic)
-        val miDay4Img = menu.findItem(R.id.action_share_d4)
-        val miDay5Img = menu.findItem(R.id.action_share_d5)
-        val miDay6Img = menu.findItem(R.id.action_share_d6)
-        val miDay7Img = menu.findItem(R.id.action_share_d7)
-        val miDay8Img = menu.findItem(R.id.action_share_d8)
+        val miTornado = objectToolbarBottom.find(R.id.action_share_tornado)
+        val miHail = objectToolbarBottom.find(R.id.action_share_hail)
+        val miWind = objectToolbarBottom.find(R.id.action_share_wind)
+        val miCategorical = objectToolbarBottom.find(R.id.action_share_categorical)
+        val miProbabilistic = objectToolbarBottom.find(R.id.action_share_probabilistic)
+        val miDay4Img = objectToolbarBottom.find(R.id.action_share_d4)
+        val miDay5Img = objectToolbarBottom.find(R.id.action_share_d5)
+        val miDay6Img = objectToolbarBottom.find(R.id.action_share_d6)
+        val miDay7Img = objectToolbarBottom.find(R.id.action_share_d7)
+        val miDay8Img = objectToolbarBottom.find(R.id.action_share_d8)
         listOf(miDay4Img, miDay5Img, miDay6Img, miDay7Img, miDay8Img).forEach {
             it.isVisible = false
         }
@@ -112,7 +110,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             playlistProd = "swody$day"
         }
         if (day == "4-8") {
-            val state = menu.findItem(R.id.action_state_graphics)
+            val state = objectToolbarBottom.find(R.id.action_state_graphics)
             state.isVisible = false
             listOf(miDay4Img, miDay5Img, miDay6Img, miDay7Img, miDay8Img).forEach {
                 it.isVisible = true
