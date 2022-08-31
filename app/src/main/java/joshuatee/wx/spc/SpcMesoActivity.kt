@@ -45,8 +45,9 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     //
     // native interface to the mobile SPC meso website
     //
-    // arg1 - number of panes, 1 or 2
-    // arg2 - pref model token and hash lookup
+    // arg1 - usually "", but used by spc meso images on homescreen and possibly widget intent
+    // arg2 - number of panes, 1 or 2
+    // arg3 - pref model token and hash lookup
     //
 
     companion object { var INFO = "" }
