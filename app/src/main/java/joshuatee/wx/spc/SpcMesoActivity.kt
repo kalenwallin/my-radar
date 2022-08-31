@@ -98,8 +98,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (arguments == null) {
             arguments = arrayOf("", "1", prefModel)
         }
-        val numPanesAsString = arguments[1]
-        numPanes = To.int(numPanesAsString)
+        numPanes = To.int(arguments[1])
         if (numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_spcmeso, R.menu.spcmesomultipane, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
@@ -110,7 +109,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         objectToolbarBottom.connect(this)
-        setupProductAndSector(arguments, numPanesAsString)
+        setupProductAndSector(arguments)
         setupMenu()
         setupSwipeActions()
         UtilitySpcMeso.create()
@@ -118,7 +117,8 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
-    private fun setupProductAndSector(arguments: Array<String>?, numPanesAsString: String) {
+    private fun setupProductAndSector(arguments: Array<String>?) {
+        val numPanesAsString = numPanes.toString()
         prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
         prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
         prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"

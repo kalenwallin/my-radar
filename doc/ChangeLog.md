@@ -25,6 +25,7 @@
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
 // [FIX] UtilityWidgetDownload.nexrad needs to download layers
+// [FIX] SPC Meso multipane not saving x/y/zoom on exit
 ```
 [[_TOC_]]
 
