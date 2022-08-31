@@ -29,8 +29,8 @@
 ```
 [[_TOC_]]
 
-## 55689 2022_08_30
-* [REF] misc refactor
+## 55689 2022_08_31
+* [REF] misc refactor - spc meso, misc
 
 ## 55688 2022_08_30
 * [ADD] recent changes in how polygon data is being downloaded and cached no longer require the background job to fetch it
