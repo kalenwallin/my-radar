@@ -137,19 +137,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         showTopography = Utility.readPref(this, prefModel + "_SHOW_TOPO", "false").startsWith("t")
         showCounty= Utility.readPref(this, prefModel + "_SHOW_COUNTY", "false").startsWith("t")
         setupMenu()
-        if (numPanes == 1) {
-            displayData.image[0].connect(object : OnSwipeTouchListener(this) {
-                override fun onSwipeLeft() { if (displayData.image[curImg].currentZoom < 1.01f) {
-                    val index = UtilitySpcMeso.moveForward(getFavList())
-                    showProductInFavList(index)
-                } }
-
-                override fun onSwipeRight() { if (displayData.image[curImg].currentZoom < 1.01f) {
-                    val index = UtilitySpcMeso.moveBack(getFavList())
-                    showProductInFavList(index)
-                } }
-            })
-        }
+        setupSwipeActions()
         UtilitySpcMeso.create()
         objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
         objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
@@ -190,6 +178,22 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         if (showCounty) {
             menuCounty.title = on + menuCountyStr
+        }
+    }
+
+    private fun setupSwipeActions() {
+        if (numPanes == 1) {
+            displayData.image[0].connect(object : OnSwipeTouchListener(this) {
+                override fun onSwipeLeft() { if (displayData.image[curImg].currentZoom < 1.01f) {
+                    val index = UtilitySpcMeso.moveForward(getFavList())
+                    showProductInFavList(index)
+                } }
+
+                override fun onSwipeRight() { if (displayData.image[curImg].currentZoom < 1.01f) {
+                    val index = UtilitySpcMeso.moveBack(getFavList())
+                    showProductInFavList(index)
+                } }
+            })
         }
     }
 
