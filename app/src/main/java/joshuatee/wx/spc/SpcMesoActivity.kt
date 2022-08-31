@@ -254,7 +254,8 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             objectAnimate.animateClicked({}) { UtilitySpcMesoInputOutput.getAnimation(
                     displayData.param[index],
                     sector,
-                    frames)}
+                    frames)
+            }
         }
     }
 
