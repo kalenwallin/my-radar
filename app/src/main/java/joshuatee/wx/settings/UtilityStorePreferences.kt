@@ -32,32 +32,6 @@ object UtilityStorePreferences {
         val value = preferences.getString("ALERT1_NOTIFICATION", null)
         if (value == null) {
             // Define the default location
-//            val stateDefault = "Oklahoma"
-//            val themeBlueDefault = "whiteNew"
-//            val locNumIntDefault = 1
-//            val loc1LabelDefault = "home"
-//            val alerts1Default = "true"
-//            val alertNotificationDefault = "false"
-//            val alertCcNotificationDefault = "false"
-//            val alert7Day1NotificationDefault = "false"
-//            val alertNotificationSoundDefault = "false"
-//            val alertNotificationRadarDefault = "false"
-//            val alertNotificationIntervalDefault = 12
-//            val alertBlackoutDefault = "false"
-//            val alertBlackoutAmDefault = 7
-//            val alertBlackoutPmDefault = 22
-//            val alertBlackoutTornadoDefault = "true"
-//            val current1Default = "true"
-//            val county1Default = "Cleveland"
-//            val zone1Default = "OKC027"
-//            val stateCodeDefault = "OK"
-//            val loc1XDefault = "35.231"
-//            val loc1YDefault = "-97.451"
-//            val loc1NwsDefault = "OUN"
-//            val wfoDefault = "OUN"
-//            val radarSiteDefault = "TLX"
-//            val nws1DefaultState = "OK"
-//            val nwsRadarBgBlack = "true"
             editor.putString("ALERT_ONLYONCE", "true")
             editor.putString("ALERT_AUTOCANCEL", "true")
             editor.putString("LOCK_TOOLBARS", "true")
