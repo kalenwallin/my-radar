@@ -114,6 +114,7 @@
     <string name="title_activity_nhc">NHC</string>
     <string name="title_activity_settings_colors">Colors</string>
     <string name="title_activity_sndadd_fav">Add SND</string>
+    <string name="title_activity_spc_meso">SPC Meso</string>
     <string name="label_playlist">Add to PlayList</string>
     <string name="label_share">Share</string>
     <string name="label_share_and_tools">Share/Drawing Tools</string>

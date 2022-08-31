@@ -93,7 +93,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        title = "SPC Meso"
         var arguments = intent.getStringArrayExtra(INFO)
         // Keep for static pinned shortcuts
         if (arguments == null) {

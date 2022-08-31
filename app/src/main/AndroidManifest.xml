@@ -253,7 +253,7 @@
   </activity>
   <activity
       android:name=".spc.SpcMesoActivity"
-      android:label=""
+      android:label="@string/title_activity_spc_meso"
       android:parentActivityName="WX" >
   </activity>
   <activity
