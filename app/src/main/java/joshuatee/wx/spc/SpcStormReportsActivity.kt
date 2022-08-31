@@ -97,6 +97,12 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         image = Image(this, boxImages, UtilityImg.getBlankBitmap())
         objectToolbarBottom.connect(this)
         objectToolbarBottom.hide(R.id.action_playlist)
+        initializeData()
+        setupNavDrawer()
+        getContent()
+    }
+
+    private fun initializeData() {
         val cal = Calendar.getInstance()
         year = cal.get(Calendar.YEAR)
         month = cal.get(Calendar.MONTH)
@@ -111,6 +117,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
         textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
         stateArray = listOf("")
+    }
+
+    private fun setupNavDrawer() {
         objectNavDrawer = ObjectNavDrawer(this, stateArray)
         objectNavDrawer.connect { _, _, position, _ ->
             objectNavDrawer.setItemChecked(position)
@@ -118,7 +127,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             filter = stateArray.getOrNull(position) ?: ""
             getContent()
         }
-        getContent()
     }
 
     override fun onRestart() {
