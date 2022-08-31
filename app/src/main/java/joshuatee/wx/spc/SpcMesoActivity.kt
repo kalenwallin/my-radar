@@ -110,32 +110,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         objectToolbarBottom.connect(this)
-        prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
-        prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
-        prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"
-        displayData = DisplayData(this, this, numPanes, ObjectModel(this, "", ""))
-        displayData.param[0] = "pmsl"
-        displayData.paramLabel[0] = "MSL Pressure/Wind"
-        if (numPanes > 1) {
-            displayData.param[1] = "500mb"
-            displayData.paramLabel[1] = "500mb Analysis"
-        }
-        if (arguments[0] != "" && numPanes == 1) {
-            val tmpArrFav = UtilitySpcMeso.setParamFromFav(arguments[0])
-            displayData.param[0] = tmpArrFav
-            displayData.paramLabel[0] = UtilitySpcMeso.getLabelFromParam(tmpArrFav)
-        } else {
-            (0 until numPanes).forEach {
-                displayData.param[it] = Utility.readPref(this, prefParam + it.toString(), displayData.param[it])
-                displayData.paramLabel[it] = Utility.readPref(this, prefParamLabel + it.toString(), displayData.paramLabel[it])
-            }
-        }
-        sector = Utility.readPref(this, prefSector, sector)
-        showRadar = Utility.readPref(this, prefModel + "_SHOW_RADAR", "false").startsWith("t")
-        showOutlook = Utility.readPref(this, prefModel + "_SHOW_OUTLOOK", "false").startsWith("t")
-        showWatwarn = Utility.readPref(this, prefModel + "_SHOW_WATWARN", "false").startsWith("t")
-        showTopography = Utility.readPref(this, prefModel + "_SHOW_TOPO", "false").startsWith("t")
-        showCounty= Utility.readPref(this, prefModel + "_SHOW_COUNTY", "false").startsWith("t")
+        setupProductAndSector(arguments, numPanesAsString)
         setupMenu()
         setupSwipeActions()
         UtilitySpcMeso.create()
@@ -149,7 +124,36 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
+    private fun setupProductAndSector(arguments: Array<String>?, numPanesAsString: String) {
+        prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
+        prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
+        prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"
+        displayData = DisplayData(this, this, numPanes, ObjectModel(this, "", ""))
+        displayData.param[0] = "pmsl"
+        displayData.paramLabel[0] = "MSL Pressure/Wind"
+        if (numPanes > 1) {
+            displayData.param[1] = "500mb"
+            displayData.paramLabel[1] = "500mb Analysis"
+        }
+        if (arguments!![0] != "" && numPanes == 1) {
+            val tmpArrFav = UtilitySpcMeso.setParamFromFav(arguments[0])
+            displayData.param[0] = tmpArrFav
+            displayData.paramLabel[0] = UtilitySpcMeso.getLabelFromParam(tmpArrFav)
+        } else {
+            (0 until numPanes).forEach {
+                displayData.param[it] = Utility.readPref(this, prefParam + it.toString(), displayData.param[it])
+                displayData.paramLabel[it] = Utility.readPref(this, prefParamLabel + it.toString(), displayData.paramLabel[it])
+            }
+        }
+        sector = Utility.readPref(this, prefSector, sector)
+    }
+
     private fun setupMenu() {
+        showRadar = Utility.readPref(this, prefModel + "_SHOW_RADAR", "false").startsWith("t")
+        showOutlook = Utility.readPref(this, prefModel + "_SHOW_OUTLOOK", "false").startsWith("t")
+        showWatwarn = Utility.readPref(this, prefModel + "_SHOW_WATWARN", "false").startsWith("t")
+        showTopography = Utility.readPref(this, prefModel + "_SHOW_TOPO", "false").startsWith("t")
+        showCounty= Utility.readPref(this, prefModel + "_SHOW_COUNTY", "false").startsWith("t")
         val menu = toolbarBottom.menu
         menuRadar = menu.findItem(R.id.action_toggleRadar)
         menuOutlook = menu.findItem(R.id.action_toggleSPCOutlook)
