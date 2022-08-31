@@ -99,7 +99,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             arguments = arrayOf("", "1", prefModel)
         }
         val numPanesAsString = arguments[1]
-        numPanes = numPanesAsString.toIntOrNull() ?: 0
+        numPanes = To.int(numPanesAsString)
         if (numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_spcmeso, R.menu.spcmesomultipane, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
