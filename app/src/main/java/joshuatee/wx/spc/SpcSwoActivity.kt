@@ -92,8 +92,6 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val miDay6Img = objectToolbarBottom.find(R.id.action_share_d6)
         val miDay7Img = objectToolbarBottom.find(R.id.action_share_d7)
         val miDay8Img = objectToolbarBottom.find(R.id.action_share_d8)
-        val menuItemsDay48 = listOf(miDay4Img, miDay5Img, miDay6Img, miDay7Img, miDay8Img)
-
         if (day == "1" || day == "2") {
             miProbabilistic.isVisible = false
         } else {
@@ -107,7 +105,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             miCategorical.isVisible = false
             objectToolbarBottom.hide(R.id.action_state_graphics)
         } else {
-            menuItemsDay48.forEach {
+            listOf(miDay4Img, miDay5Img, miDay6Img, miDay7Img, miDay8Img).forEach {
                 it.isVisible = false
             }
             playlistProd = "swody$day"
