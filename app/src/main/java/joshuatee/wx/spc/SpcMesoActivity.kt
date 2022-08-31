@@ -110,7 +110,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         objectToolbarBottom.connect(this)
-//        prefModel = arguments[2]
         prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
         prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
         prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"
@@ -137,6 +136,32 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         showWatwarn = Utility.readPref(this, prefModel + "_SHOW_WATWARN", "false").startsWith("t")
         showTopography = Utility.readPref(this, prefModel + "_SHOW_TOPO", "false").startsWith("t")
         showCounty= Utility.readPref(this, prefModel + "_SHOW_COUNTY", "false").startsWith("t")
+        setupMenu()
+        if (numPanes == 1) {
+            displayData.image[0].connect(object : OnSwipeTouchListener(this) {
+                override fun onSwipeLeft() { if (displayData.image[curImg].currentZoom < 1.01f) {
+                    val index = UtilitySpcMeso.moveForward(getFavList())
+                    showProductInFavList(index)
+                } }
+
+                override fun onSwipeRight() { if (displayData.image[curImg].currentZoom < 1.01f) {
+                    val index = UtilitySpcMeso.moveBack(getFavList())
+                    showProductInFavList(index)
+                } }
+            })
+        }
+        UtilitySpcMeso.create()
+        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
+        objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
+            objectNavDrawerCombo.close()
+            setAndLaunchParam(objectNavDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
+            getContent()
+            true
+        }
+        getContent()
+    }
+
+    private fun setupMenu() {
         val menu = toolbarBottom.menu
         menuRadar = menu.findItem(R.id.action_toggleRadar)
         menuOutlook = menu.findItem(R.id.action_toggleSPCOutlook)
@@ -166,28 +191,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (showCounty) {
             menuCounty.title = on + menuCountyStr
         }
-        if (numPanes == 1) {
-            displayData.image[0].connect(object : OnSwipeTouchListener(this) {
-                override fun onSwipeLeft() { if (displayData.image[curImg].currentZoom < 1.01f) {
-                    val index = UtilitySpcMeso.moveForward(getFavList())
-                    showProductInFavList(index)
-                } }
-
-                override fun onSwipeRight() { if (displayData.image[curImg].currentZoom < 1.01f) {
-                    val index = UtilitySpcMeso.moveBack(getFavList())
-                    showProductInFavList(index)
-                } }
-            })
-        }
-        UtilitySpcMeso.create()
-        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
-        objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
-            objectNavDrawerCombo.close()
-            setAndLaunchParam(objectNavDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
-            getContent()
-            true
-        }
-        getContent()
     }
 
     fun getFavList() = favListParm
