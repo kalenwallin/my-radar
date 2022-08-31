@@ -38,4 +38,9 @@ class SpcMesoLayer(context: Context, prefToken: String, resId: Int) {
         show = Utility.readPref(context, prefToken, "false").startsWith("t")
     }
 
+    companion object {
+        val prefTokens = mapOf(
+                SpcMesoLayerType.County to "SPCMESO_SHOW_COUNTY"
+        )
+    }
 }

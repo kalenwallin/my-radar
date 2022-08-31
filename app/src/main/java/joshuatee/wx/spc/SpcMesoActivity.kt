@@ -74,7 +74,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var favListParm = listOf<String>()
     private lateinit var star: MenuItem
     private var prefSector = ""
-    private val prefModel = "SPCMESO"
+    private val prefModel = "SPCMESO" // FIXME TODO remove
     private lateinit var prefParam: String
     private lateinit var prefParamLabel: String
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
