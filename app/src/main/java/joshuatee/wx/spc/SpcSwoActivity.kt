@@ -56,7 +56,6 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var box: VBox
     private val images = mutableListOf<Image>()
     private var imagesPerRow = 2
-    private var imageLabel = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcswo)
@@ -118,7 +117,6 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        imageLabel = "Day $day Convective Outlook"
         val textUrl = if (day == "4-8") {
             "SWOD48"
         } else {
@@ -144,7 +142,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun showImage(index: Int) {
         images[index].visibility = View.VISIBLE
         images[index].set(bitmaps[index], imagesPerRow)
-        images[index].connect { Route.image(this, urls[index], imageLabel) }
+        images[index].connect { Route.image(this, urls[index], "Day $day Convective Outlook") }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
