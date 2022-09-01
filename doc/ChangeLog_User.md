@@ -6,6 +6,16 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+
+## 55691 2022_09_01 (BETA)
+* [ADD] If running Android 13, screen recording is regrettably no longer working. Updated Nexrad to only show drawing tools. Updated all other image based activities
+  to offer normal image sharing. Updated FAQ and Upcoming Changes
+* [FIX] In Settings->Homescreen remove the "Web" option from the menu. This is meant as a workaround when NWS 7 day is not working. However, the web widget appears to no longer be working either.
+* [ADD] [Target Android 13](https://developer.android.com/google/play/requirements/target-sdk)
+* [ADD] recent changes in how polygon data is being downloaded and cached no longer require the background job to fetch it
+* [ADD] DownloadTimer set warnings to 3 min instead of based off a variable that doesn't necessarily relate to it
+* [ADD] In activity to add or edit location, place cursor at end of text in label field
+
 ## 55686 2022_08_30 (BETA)
 * [ADD] Settings -> location add # of locations in title
 * [FIX] settings -> location truncates actual stored lat / lon too much - add a few more characters
