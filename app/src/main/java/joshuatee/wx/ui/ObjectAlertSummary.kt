@@ -82,7 +82,7 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
             capAlerts = alerts.map { CapAlert.initializeFromCap(it) }
             capAlerts.forEach { capAlert ->
                 val zones = capAlert.zones.split(" ")
-                val tmpStateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
+                val tmpStateList = zones.filter { it.length > 1 }.map { it.substring(0, 2) }
                 val uniqueStates = tmpStateList.toSet()
                 uniqueStates.forEach {
                     val prev = mapState.getOrDefault(it, 0)
