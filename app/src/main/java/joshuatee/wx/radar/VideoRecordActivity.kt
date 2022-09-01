@@ -28,6 +28,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.core.app.ActivityCompat
@@ -106,11 +107,17 @@ abstract class VideoRecordActivity : AppCompatActivity() {
             }
         }
         if (requestCode == CREATE_SCREEN_CAPTURE && resultCode == Activity.RESULT_OK) {
-            val intent = TelecineService.newIntent(applicationContext, resultCode, data)
-            intent.putExtra("show_distance_tool", showDistanceTool)
-            intent.putExtra("show_recording_tools", "true")
-            startService(intent)
-
+            if (Build.VERSION.SDK_INT > 32) {
+                val intent = TelecineService.newIntent(this, 1, Intent())
+                intent.putExtra("show_distance_tool", showDistanceTool)
+                intent.putExtra("show_recording_tools", "false")
+                startService(intent)
+            } else {
+                val intent = TelecineService.newIntent(applicationContext, resultCode, data)
+                intent.putExtra("show_distance_tool", showDistanceTool)
+                intent.putExtra("show_recording_tools", "true")
+                startService(intent)
+            }
             // draw tools only?
 //            val intent = TelecineService.newIntent(this, 1, Intent())
 //            intent.putExtra("show_distance_tool", showDistanceTool)

@@ -36,12 +36,13 @@
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
-// [FIX] test screen recorder on A13
-
+// [ADD] update documentation regarading screen recorder on A13 (use native tools, no longer supported)
 ```
 [[_TOC_]]
 
-## 55691 2022_08_31
+## 55691 2022_09_01
+* [ADD] If running Android 13, screen recording is no longer working. Update Nexrad to only show drawing tools. Update all other image based activities
+        to offer normal image sharing
 
 ## 55690 2022_08_31
 * [FIX] UtilityWidgetDownload.nexrad needed obs for wind barbs

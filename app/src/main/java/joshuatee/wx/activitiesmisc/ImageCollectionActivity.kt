@@ -24,6 +24,7 @@ package joshuatee.wx.activitiesmisc
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
+import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -117,7 +118,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
         }
         when (item.itemId) {
             R.id.action_animate -> getAnimate()
-            R.id.action_share -> if (UIPreferences.recordScreenShare) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
                     UtilityShare.bitmap(this, imageCollection.title, image)
