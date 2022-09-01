@@ -81,7 +81,7 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
             val capAlerts = mutableListOf<CapAlert>()
             val alerts = UtilityString.parseColumnMutable(data, "<entry>(.*?)</entry>")
             alerts.forEach {
-                alert -> capAlerts.add(CapAlert.initializeFromCap(alert))
+                capAlerts.add(CapAlert.initializeFromCap(it))
             }
             totalAlertsCnt = capAlerts.size
             capAlerts.forEach { capAlert ->
