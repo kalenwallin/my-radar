@@ -35,7 +35,6 @@ import joshuatee.wx.util.UtilityString
 
 class ObjectAlertSummary(private val context: Context, mainBox: VBox, private val scrollView: ScrollView) {
 
-    private var totalAlertsCnt = 0
     var navList = listOf<String>()
         private set
     var filterArray = listOf<String>()
@@ -44,6 +43,7 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
     private var image = Image(context, bitmap)
     private val cardText = CardText(context)
     private val textBox = VBox(context)
+    var capAlerts = listOf<CapAlert>()
 
     init {
         if (UtilityUI.isLandScape(context)) {
@@ -78,12 +78,11 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
         val map = mutableMapOf<String, Int>()
         var i = 0
         try {
-            val capAlerts = mutableListOf<CapAlert>()
             val alerts = UtilityString.parseColumnMutable(data, "<entry>(.*?)</entry>")
-            alerts.forEach {
-                capAlerts.add(CapAlert.initializeFromCap(it))
-            }
-            totalAlertsCnt = capAlerts.size
+            capAlerts = alerts.map { CapAlert.initializeFromCap(it) }
+//            alerts.forEach {
+//                capAlerts.add(CapAlert.initializeFromCap(it))
+//            }
             capAlerts.forEach { capAlert ->
                 val zones = capAlert.zones.split(" ")
                 val tmpStateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
@@ -143,5 +142,5 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
         }
     }
 
-    fun getTitle(title: String) = "(" + totalAlertsCnt + ") " + title.uppercase(Locale.US) + " Alerts"
+    fun getTitle(title: String) = "(" + capAlerts.size + ") " + title.uppercase(Locale.US) + " Alerts"
 }
