@@ -85,19 +85,11 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
                 val tmpStateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
                 val uniqueStates = tmpStateList.toSet()
                 uniqueStates.forEach {
-                    val frequency = mapState[it]
-                    mapState[it] = if (frequency == null) {
-                        1
-                    } else {
-                        frequency + 1
-                    }
+                    val prev = mapState.getOrDefault(it, 0)
+                    mapState[it] = prev + 1
                 }
-                val frequency = mapEvent[capAlert.event]
-                mapEvent[capAlert.event] = if (frequency == null) {
-                    1
-                } else {
-                    frequency + 1
-                }
+                val prev = mapEvent.getOrDefault(capAlert.event, 0)
+                mapEvent[capAlert.event] = prev + 1
                 if (capAlert.event.matches(filterOriginal.toRegex())) {
                     val nwsOffice: String
                     val nwsLoc: String
