@@ -142,7 +142,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onRestart() {
-        UtilityLog.d("WXRADAR", "onRestart")
         delay = UtilityImg.animInterval(this)
         inOglAnim = false
         inOglAnimPaused = false
@@ -424,7 +423,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     // https://developer.android.com/reference/android/app/Activity
     override fun onResume() {
-        UtilityLog.d("WXRADAR", "onResume")
         checkForAutoRefresh()
         nexradState.onResume()
         super.onResume()
