@@ -36,7 +36,15 @@
 * [REF] misc refactor
     renamed:    app/src/main/java/joshuatee/wx/UtilityWidget.kt -> app/src/main/java/joshuatee/wx/util/UtilityWidget.kt
     renamed:    app/src/main/java/joshuatee/wx/UtilityWidgetDownload.kt -> app/src/main/java/joshuatee/wx/util/UtilityWidgetDownload.kt
-
+* [ADD] Target Android 13
+```
+-    compileSdkVersion 32
++    compileSdkVersion 33
+-    buildToolsVersion '31.0.0'
++    buildToolsVersion '33.0.0'
+-        targetSdkVersion 32
++        targetSdkVersion 33
+```
 ## 55689 2022_08_31
 * [REF] misc refactor - spc meso, misc
 
