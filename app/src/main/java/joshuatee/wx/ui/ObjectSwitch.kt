@@ -21,17 +21,23 @@
 
 package joshuatee.wx.ui
 
+//import android.Manifest
+//import androidx.appcompat.app.AppCompatActivity
 import android.app.NotificationManager
 import android.content.Context
+//import android.content.pm.PackageManager
 import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.CompoundButton
+//import androidx.activity.result.contract.ActivityResultContracts
+//import androidx.core.content.ContextCompat
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 
 class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
 
@@ -71,6 +77,14 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
              || ( pref.startsWith(UtilityNavDrawer.getPrefVar("")) && Utility.readPref(context, pref, "") != "false")
         checkBox.setOnCheckedChangeListener { compoundButton, _ ->
             if (compoundButton.isChecked) {
+
+                //
+                // if enabled, check for notification
+                //
+                if (pref.contains("NOTIFICATION")) {
+                    UtilityLog.d("WXRADAR", "notif turned on")
+                }
+
                 if (pref == "MEDIA_CONTROL_NOTIF") {
                     if (Utility.readPref(context, "MEDIA_CONTROL_NOTIF", "").startsWith("f")) {
                         UtilityNotification.createMediaControlNotification(context.applicationContext, "")

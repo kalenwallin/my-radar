@@ -42,6 +42,7 @@
 * [REF] misc refactor
 * [FIX] remove web widget in LocationFragment
 * [FIX] Nexrad radar - if map is shown and then app is switched or screen is turned off, when returning to nexrad, hide the map
+* [FIX] For Android 13, add android.permission.POST_NOTIFICATIONS and check for this when navigating to Settings->Notification
 
 ## 55691 2022_09_01
 * [ADD] If running Android 13, screen recording is regrettably no longer working. Updated Nexrad to only show drawing tools. Updated all other image based activities

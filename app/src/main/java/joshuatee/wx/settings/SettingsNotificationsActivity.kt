@@ -33,6 +33,8 @@ import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
 import android.content.Intent
 import androidx.activity.result.ActivityResult
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 //import androidx.activity.result.ActivityResultCallback
 //import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -49,6 +51,7 @@ import joshuatee.wx.util.Utility
 class SettingsNotificationsActivity : BaseActivity() {
 
     private lateinit var box: VBox
+    private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
@@ -95,6 +98,12 @@ class SettingsNotificationsActivity : BaseActivity() {
         )
         numberPickers.forEach {
             box.addWidget(it.get())
+        }
+
+
+        requestPermissionLauncher = registerForActivityResult(RequestPermission()) {}
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 
