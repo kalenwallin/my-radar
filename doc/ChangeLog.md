@@ -36,12 +36,12 @@
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
-// [FIX] remove web widget on homescreen
 ```
 [[_TOC_]]
 
 ## 55692 2022_09_01
 * [REF] misc refactor
+* [FIX] remove web widget in LocationFragment
 
 ## 55691 2022_09_01
 * [ADD] If running Android 13, screen recording is regrettably no longer working. Updated Nexrad to only show drawing tools. Updated all other image based activities
