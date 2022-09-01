@@ -29,7 +29,6 @@ import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.webkit.WebView
 import android.widget.RelativeLayout
 import android.widget.ScrollView
 import androidx.fragment.app.Fragment
@@ -66,8 +65,6 @@ class LocationFragment : Fragment() {
     private val sevenDayCards = mutableListOf<SevenDayCard>()
     private val homeScreenTextCards = mutableListOf<CardHSText>()
     private val homeScreenImageCards = mutableListOf<CardHSImage>()
-    private val homeScreenWebCards = mutableListOf<Card>()
-    private val homeScreenWebViews = mutableListOf<WebView>()
     private val radarLocationChangedAl = mutableListOf<Boolean>()
     // used to track the wxogl # for the wxogl that is tied to current location
     private var oglrIdx = -1
@@ -139,14 +136,6 @@ class LocationFragment : Fragment() {
                 box.addWidget(hsImage.get())
                 homeScreenImageCards.add(hsImage)
                 setImageOnClick()
-            } else if (token.contains("WEB-")) {
-                if (token == "WEB-7DAY") {
-                    val webView = WebView(activityReference)
-                    homeScreenWebCards.add(Card(activityReference))
-                    homeScreenWebViews.add(webView)
-                    homeScreenWebCards.last().addWidget(homeScreenWebViews.last())
-                    box.addWidget(homeScreenWebCards.last().get())
-                }
             }
         } // end of loop over HM tokens
     }
@@ -236,9 +225,6 @@ class LocationFragment : Fragment() {
             FutureBytes2(MyApplication.appContext,
                     { UtilityDownload.getImageProduct(MyApplication.appContext, it.product) },
                     it::set)
-        }
-        repeat(homeScreenWebViews.size) {
-            getWebProduct()
         }
         x = Location.x
         y = Location.y
@@ -341,11 +327,6 @@ class LocationFragment : Fragment() {
                 nexradState.wxglTextObjects,
                 {},
                 false)
-    }
-
-    private fun getWebProduct() {
-        val forecastUrl = "https://forecast.weather.gov/MapClick.php?lat=" + Location.x + "&lon=" + Location.y + "&unit=0&lg=english&FcstType=text&TextType=2"
-        homeScreenWebViews.last().loadUrl(forecastUrl)
     }
 
     private fun getRadarTimeStampForHomescreen(radarSite: String): String {
