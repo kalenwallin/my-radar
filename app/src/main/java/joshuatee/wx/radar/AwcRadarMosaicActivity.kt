@@ -23,6 +23,7 @@ package joshuatee.wx.radar
 
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -124,7 +125,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
             R.id.action_sat_vis -> getContent("sat_vis")
             R.id.action_sat_wv -> getContent("sat_wv")
             R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+                if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
                     UtilityShare.bitmap(this, "NWS mosaic", image)

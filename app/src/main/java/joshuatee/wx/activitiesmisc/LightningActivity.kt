@@ -22,6 +22,7 @@
 package joshuatee.wx.activitiesmisc
 
 import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -96,7 +97,7 @@ class LightningActivity : VideoRecordActivity() {
         }
         when (item.itemId) {
             R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+                if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
                     UtilityShare.bitmap(this, "Lightning Strikes " + objectNavDrawer.getLabel() + " $periodPretty", bitmap)

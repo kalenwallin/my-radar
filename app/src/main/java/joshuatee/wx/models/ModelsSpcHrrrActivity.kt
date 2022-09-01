@@ -23,6 +23,7 @@ package joshuatee.wx.models
 
 import android.os.Bundle
 import android.content.res.Configuration
+import android.os.Build
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.text.TextUtils
 import android.view.KeyEvent
@@ -170,7 +171,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             R.id.action_animate -> UtilityModels.getAnimate(this, om, overlayImg)
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
-            R.id.action_share -> if (UIPreferences.recordScreenShare) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
                     UtilityModels.legacyShare(this, om)

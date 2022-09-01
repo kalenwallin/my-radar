@@ -23,6 +23,7 @@ package joshuatee.wx.models
 
 import android.os.Bundle
 import android.content.res.Configuration
+import android.os.Build
 import android.view.KeyEvent
 import android.view.Menu
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
@@ -163,7 +164,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 )
             }
             R.id.action_multipane -> Route.model(this, "2", prefModelToken, titleString)
-            R.id.action_share -> if (UIPreferences.recordScreenShare) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
                     UtilityModels.legacyShare(this, om)

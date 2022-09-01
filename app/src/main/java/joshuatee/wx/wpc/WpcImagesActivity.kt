@@ -24,6 +24,7 @@ package joshuatee.wx.wpc
 import android.os.Bundle
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.os.Build
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -157,7 +158,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 getContent()
             }
             R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+                if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else
                     UtilityShare.bitmap(this, objectNavDrawerCombo.getLabel(), image)

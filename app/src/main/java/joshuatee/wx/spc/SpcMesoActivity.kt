@@ -23,6 +23,7 @@ package joshuatee.wx.spc
 
 import android.os.Bundle
 import android.content.res.Configuration
+import android.os.Build
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.Menu
 import android.view.MenuItem
@@ -326,7 +327,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a18 -> getAnimate(18)
             R.id.action_pause -> displayData.objectAnimates[0].pause()
             R.id.action_share -> {
-                if (UIPreferences.recordScreenShare) {
+                if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
                     var title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[0]
