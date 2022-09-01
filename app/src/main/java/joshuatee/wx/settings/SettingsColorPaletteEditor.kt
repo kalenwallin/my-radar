@@ -159,9 +159,9 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         return true
     }
 
-    override fun onBackPressed() {
+    override fun onStop() {
         UtilityFileManagement.deleteFile(this, "colormap" + type + palTitle.text.toString())
-        super.onBackPressed()
+        super.onStop()
     }
 
     private fun convertPalette(txt: String): String {

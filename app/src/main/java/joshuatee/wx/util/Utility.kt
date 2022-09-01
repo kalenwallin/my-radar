@@ -23,18 +23,18 @@ package joshuatee.wx.util
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.os.Build
-import androidx.preference.PreferenceManager
-import android.text.Html
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
+import android.text.Html
+import androidx.preference.PreferenceManager
+import joshuatee.wx.Extensions.parse
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.UtilityRadar
 import joshuatee.wx.radar.UtilityRadarUI
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
 import joshuatee.wx.ui.UtilityUI
 import kotlin.system.exitProcess

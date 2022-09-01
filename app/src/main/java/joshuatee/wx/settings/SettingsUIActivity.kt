@@ -133,10 +133,23 @@ class SettingsUIActivity : BaseActivity() {
         numberPickers.forEach {
             box.addWidget(it.get())
         }
+
+//        onBackPressedDispatcher.addCallback(this) {
+//            UtilityLog.d("WXRADAR", "back called")
+//            UIPreferences.navDrawerMainScreen = Utility.readPref(this@SettingsUIActivity, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
+//            UIPreferences.navDrawerMainScreenOnRight = Utility.readPref(this@SettingsUIActivity, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
+//            if ((UIPreferences.tilesPerRow != tilesPerRowStart)
+//                    || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
+//                    || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
+//            ) {
+//                Utility.restart()
+//            } else {
+//                finish()
+//            }
+//        }
     }
 
     override fun onStop() {
-        super.onStop()
         UIPreferences.tabHeaders[0] = et1.text.toString()
         UIPreferences.tabHeaders[1] = et2.text.toString()
         UIPreferences.tabHeaders[2] = et3.text.toString()
@@ -144,6 +157,15 @@ class SettingsUIActivity : BaseActivity() {
         Utility.writePref(this, "TAB2_HEADER", et2.text.toString())
         Utility.writePref(this, "TAB3_HEADER", et3.text.toString())
         MyApplication.initPreferences(this)
+        UIPreferences.navDrawerMainScreen = Utility.readPref(this@SettingsUIActivity, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
+        UIPreferences.navDrawerMainScreenOnRight = Utility.readPref(this@SettingsUIActivity, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
+        if ((UIPreferences.tilesPerRow != tilesPerRowStart)
+                || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
+                || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
+        ) {
+            Utility.restart()
+        }
+        super.onStop()
     }
 
     private fun setupEditText() {
@@ -158,18 +180,18 @@ class SettingsUIActivity : BaseActivity() {
         }
     }
 
-    override fun onBackPressed() {
-        UIPreferences.navDrawerMainScreen = Utility.readPref(this, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
-        UIPreferences.navDrawerMainScreenOnRight = Utility.readPref(this, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
-        if ((UIPreferences.tilesPerRow != tilesPerRowStart)
-                || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
-                || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
-        ) {
-            Utility.restart()
-        } else {
-            super.onBackPressed()
-        }
-    }
+//    override fun onBackPressed() {
+//        UIPreferences.navDrawerMainScreen = Utility.readPref(this, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
+//        UIPreferences.navDrawerMainScreenOnRight = Utility.readPref(this, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
+//        if ((UIPreferences.tilesPerRow != tilesPerRowStart)
+//                || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
+//                || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
+//        ) {
+//            Utility.restart()
+//        } else {
+//            super.onBackPressed()
+//        }
+//    }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {

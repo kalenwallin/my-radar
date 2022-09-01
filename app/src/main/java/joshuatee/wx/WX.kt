@@ -134,6 +134,7 @@ class WX : CommonActionBarFragment() {
     //
     // On the main screen prevent back button from closing app unless user changes pref
     //
+    // TODO FIXME deprecate in 2023
     override fun onBackPressed() {
         if (UIPreferences.prefPreventAccidentalExit) {
             if (backButtonCounter < 1) {

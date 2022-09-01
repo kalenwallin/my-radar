@@ -309,6 +309,10 @@ class Route() {
             radar(context, arrayOf(radarSite, state, "N0Q", ""))
         }
 
+        fun radarWithOneSpotter(context: Context, radarSite: String, spotter: String) {
+            radar(context, arrayOf(radarSite, "", "N0Q", "", spotter))
+        }
+
         fun radarMultiPane(context: Context, array: Array<String>) {
             Route(context, WXGLRadarActivityMultiPane::class.java, WXGLRadarActivityMultiPane.RID, array)
         }

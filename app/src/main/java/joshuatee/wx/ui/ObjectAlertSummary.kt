@@ -124,12 +124,12 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
             cardText.text = ("Filter: " + filter.replace("\\^".toRegex(), "") + " (" + i + ")")
         }
         if (firstRun) {
-            val filterArray1 = mapEvent.keys.sorted()
-            val filterArray1Label = filterArray1.map { it + ": " + mapEvent[it] }
-            val filterArray2 = mapState.keys.sorted().toList()
-            val filterArray2Label = filterArray2.map { it + ": " + mapState[it] }
-            filterArray = filterArray1 + filterArray2
-            navList = filterArray1Label + filterArray2Label
+            val filtersByEvent = mapEvent.keys.sorted()
+            val filtersByEventLabel = filtersByEvent.map { it + ": " + mapEvent[it] }
+            val filtersByState = mapState.keys.sorted().toList()
+            val filtersByStateLabel = filtersByState.map { it + ": " + mapState[it] }
+            filterArray = filtersByEvent + filtersByState
+            navList = filtersByEventLabel + filtersByStateLabel
         }
     }
 

@@ -30,6 +30,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.addCallback
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.UIPreferences
@@ -62,14 +63,6 @@ class WebViewTwitter : BaseActivity() {
     val prefToken = "STATE_CODE"
     private lateinit var webView: WebView
 
-    override fun onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack()
-        } else {
-            super.onBackPressed()
-        }
-    }
-
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.webscreen_ab_state, menu)
         return true
@@ -96,6 +89,12 @@ class WebViewTwitter : BaseActivity() {
         }
         webView.webViewClient = WebViewClient()
         getContent()
+
+        onBackPressedDispatcher.addCallback(this) {
+            if (webView.canGoBack()) {
+                webView.goBack()
+            }
+        }
     }
 
     fun getContent(index: Int) {

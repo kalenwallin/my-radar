@@ -9,7 +9,7 @@
 // [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 // [ADD] user request for multiple nexrad widgets of different sites (products?)
 // [FIX] SPC HREF radar stuff
-// [REF] IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
+// [REF] (WorkManager) IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
 // [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
 // [FIX] nexrad invoked from alert will not keep site when jump to multipane
 // [FIX] USAlerts state count is not accurate
@@ -19,8 +19,9 @@
 // [REF] consolidate single and multipane as much as possible
 // [REF] look for methods that take top/bottom toolbars and can instead pass custom activity
 // [ADD] debug option with circular log for downloads
-// [FIX] onBackPressed deprecated
+// [FIX] onStop? (onBackPressedDispatcher see SettingsUI)onBackPressed deprecated
                  https://stackoverflow.com/questions/72634225/onbackpressed-deprecated-what-is-the-alternative
+                 wX
 // [FIX] UtilityWidget.kt: (56, 46): 'resolveActivity(Intent, Int): ResolveInfo?' is deprecated.
 // [FIX] Utility.kt: (85, 46): 'getPackageInfo(String, Int): PackageInfo!' is deprecated.
                  https://stackoverflow.com/questions/52977079/android-sdk-28-versioncode-in-packageinfo-has-been-deprecated
@@ -40,6 +41,7 @@
 
 ## 55693 2022_09_01
 * [REF] misc refactor
+* [FIX] migrate away from onBackPressed
 
 ## 55692 2022_09_01
 * [REF] misc refactor

@@ -50,9 +50,10 @@ class SettingsNavDrawerActivity : BaseActivity() {
         }
     }
 
-    override fun onBackPressed() {
+    override fun onStop() {
         UtilityNavDrawer.generateNewTokenList(this)
         Utility.restart()
+        super.onStop()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

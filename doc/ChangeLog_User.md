@@ -6,6 +6,27 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55693 2022_09_02
+NOTE: For users who have upgraded to Android 13 (API33) or have a fresh install of wX onto a device with Android 13 you'll need to understand
+some potential changes. First, if your widgets stop working please just remove and re-add them. I have researched, not sure why that would be 
+needed. Second, despite what I have read about permission to send notifications being carried over, if you are using notifications you should make sure
+wX is allowed to send notifications either via "App Info" in Android or just navigating to Settings->Notifications. Upon entry to that screen if
+Notifications are not allowed you can allow them. As mentioned in the "upcoming changes document" for various reasons widgets and notifications 
+are at the bottom of the "service priority" list. Finally, in testing the android emulator on my computer worked fine but I saw spotty issues 
+with the Nexrad widget on my actual phone. If you have issues in rendering you might want to navigate to the Android Settings for battery
+and set wX to "unrestricted" as opposed to "optimized".
+
+Further, the settings "Prevent accidental exit" (where you need to hit the back button twice from the main screen) in Settings->UI will be retired 
+at some point next year due to Android's long term strategy for the back button outline [here](https://developer.android.com/guide/navigation/predictive-back-gesture)
+
+This beta is a continuation of releases that has been impacted by a significant re-write (ie refactor) of many parts of the program.
+This was necessary to make the code base easier to understand/maintain and be more consistent with newer versions such as the
+desktop versions. As a result, in some areas the program should appear faster and be efficient with respect data data download.
+This especially holds true with Nexrad radar and the "Severe Dashboard". In addition, limitations present for many years have been
+fixed. As with any major work, new bugs might have been introduced.
+Please email me if something seems not right.
+
+* [FIX] Nexrad radar - if map is shown and then app is switched or screen is turned off, when returning to nexrad, hide the map
 
 ## 55691 2022_09_01 (BETA)
 * [ADD] If running Android 13, screen recording is regrettably no longer working. Updated Nexrad to only show drawing tools. Updated all other image based activities

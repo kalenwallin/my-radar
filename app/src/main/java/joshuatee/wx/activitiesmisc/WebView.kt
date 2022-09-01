@@ -29,6 +29,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.addCallback
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.Route
@@ -48,14 +49,6 @@ class WebView : BaseActivity() {
 
     private var url = ""
     private lateinit var webView: WebView
-
-    override fun onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack()
-        } else {
-            super.onBackPressed()
-        }
-    }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.webscreen_ab_state, menu)
@@ -87,6 +80,12 @@ class WebView : BaseActivity() {
             webView.loadUrl(url)
         } else {
             webView.loadData(url, "text/html", null)
+        }
+
+        onBackPressedDispatcher.addCallback(this) {
+            if (webView.canGoBack()) {
+                webView.goBack()
+            }
         }
     }
 

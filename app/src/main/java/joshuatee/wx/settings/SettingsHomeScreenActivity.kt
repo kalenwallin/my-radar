@@ -231,11 +231,11 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                 ?.let { allRadars[it] + " (TDWR)" } ?: ""
     }
 
-    override fun onBackPressed() {
+    override fun onStop() {
         if (favoriteString != homeScreenFavOrig) {
             Utility.restart()
         } else {
-            super.onBackPressed()
+            super.onStop()
         }
     }
 

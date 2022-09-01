@@ -62,6 +62,6 @@ class SpotterReportsActivity : BaseActivity() {
 
     private fun itemSelected(position: Int) {
         val radarSite = UtilityLocation.getNearestOffice("RADAR", LatLon(UtilitySpotter.reports[position].lat, UtilitySpotter.reports[position].lon))
-        Route.radar(this, arrayOf(radarSite, "", "N0Q", "", UtilitySpotter.reports[position].uniq))
+        Route.radarWithOneSpotter(this, radarSite, UtilitySpotter.reports[position].uniq)
     }
 }
