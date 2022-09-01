@@ -80,9 +80,6 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
         try {
             val alerts = UtilityString.parseColumnMutable(data, "<entry>(.*?)</entry>")
             capAlerts = alerts.map { CapAlert.initializeFromCap(it) }
-//            alerts.forEach {
-//                capAlerts.add(CapAlert.initializeFromCap(it))
-//            }
             capAlerts.forEach { capAlert ->
                 val zones = capAlert.zones.split(" ")
                 val tmpStateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
