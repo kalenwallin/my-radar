@@ -93,7 +93,11 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
                     }
                 }
                 val frequency = mapEvent[capAlert.event]
-                mapEvent[capAlert.event] = if (frequency == null) 1 else frequency + 1
+                mapEvent[capAlert.event] = if (frequency == null) {
+                    1
+                } else {
+                    frequency + 1
+                }
                 if (capAlert.event.matches(filterOriginal.toRegex())) {
                     val nwsOffice: String
                     val nwsLoc: String
@@ -108,8 +112,13 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
                     val unique2States = tmp2StateList.toSet()
                     unique2States.forEach { state ->
                         val frequencyLocal = map[state]
-                        map[state] = if (frequencyLocal == null) 1 else frequencyLocal + 1
+                        map[state] = if (frequencyLocal == null) {
+                            1
+                        } else {
+                            frequencyLocal + 1
+                        }
                     }
+                    // TODO FIXME constructor should handle everything
                     val objectCardAlertSummaryItem = ObjectCardAlertDetail(context)
                     objectCardAlertSummaryItem.setTextFields(nwsOffice, nwsLoc, capAlert)
                     objectCardAlertSummaryItem.connect { Route.hazard(context, capAlert.url) }
