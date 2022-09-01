@@ -34,6 +34,7 @@
 // [FIX] NHCStorm 'getSerializableExtra(String!): Serializable?' is deprecated.
                  https://stackoverflow.com/questions/72571804/getserializableextra-deprecated-what-is-the-alternative
 // [FIX] WXGLRadarActivity.kt: (441, 22): onStatusChanged deprecated? (also WXGLRadarActivityMultiPane.kt: (497, 22): )
+                 https://stackoverflow.com/questions/71918743/android-locationlistener-onstatuschanged-deprecated-what-can-replace-it
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
