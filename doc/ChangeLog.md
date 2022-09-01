@@ -25,10 +25,12 @@
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
 // [FIX] onBackPressed deprecated
+                 https://stackoverflow.com/questions/72634225/onbackpressed-deprecated-what-is-the-alternative
 // [FIX] UtilityWidget.kt: (56, 46): 'resolveActivity(Intent, Int): ResolveInfo?' is deprecated.
 // [FIX] Utility.kt: (85, 46): 'getPackageInfo(String, Int): PackageInfo!' is deprecated.
                  https://stackoverflow.com/questions/52977079/android-sdk-28-versioncode-in-packageinfo-has-been-deprecated
 // [FIX] SettingsNotificationsActivity.kt: (146, 30): 'getParcelableExtra(String!): T?' is deprecated. (and ColorPicker, OpacityBary, SVBar, ValueBar, SaturationBar TelecineService)
+                 https://stackoverflow.com/questions/73019160/android-getparcelableextra-deprecated
 // [FIX] NHCStorm 'getSerializableExtra(String!): Serializable?' is deprecated.
                  https://stackoverflow.com/questions/72571804/getserializableextra-deprecated-what-is-the-alternative
 // [FIX] WXGLRadarActivity.kt: (441, 22): onStatusChanged deprecated? (also WXGLRadarActivityMultiPane.kt: (497, 22): )
