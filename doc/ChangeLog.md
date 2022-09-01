@@ -22,7 +22,6 @@
 // [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
 // [FIX] nexrad single and multi use differents way to adjust menus for tilt and tdwr
 // [ADD] nexrad - show map, phone off, onrestart observations show with map still up
-// [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
 // [FIX] onBackPressed deprecated
                  https://stackoverflow.com/questions/72634225/onbackpressed-deprecated-what-is-the-alternative
