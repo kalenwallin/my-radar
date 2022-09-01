@@ -86,7 +86,11 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
                 val uniqueStates = tmpStateList.toSet()
                 uniqueStates.forEach {
                     val frequency = mapState[it]
-                    mapState[it] = if (frequency == null) 1 else frequency + 1
+                    mapState[it] = if (frequency == null) {
+                        1
+                    } else {
+                        frequency + 1
+                    }
                 }
                 val frequency = mapEvent[capAlert.event]
                 mapEvent[capAlert.event] = if (frequency == null) 1 else frequency + 1
