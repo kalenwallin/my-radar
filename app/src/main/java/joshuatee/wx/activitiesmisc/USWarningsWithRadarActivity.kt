@@ -29,7 +29,7 @@ import android.view.MenuItem
 import android.widget.ScrollView
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureBytes
-import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectAlertSummary
@@ -49,7 +49,6 @@ class USWarningsWithRadarActivity : BaseActivity() {
 
     companion object { const val URL = "" }
 
-    private var html = ""
     private var usDownloaded = false
     private var usDataStr = ""
     private var filter = ""
@@ -96,11 +95,12 @@ class USWarningsWithRadarActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureVoid(this, ::downloadText, ::updateText)
+        FutureText2(this, ::downloadText, ::updateText)
         FutureBytes(this, "https://forecast.weather.gov/wwamap/png/US.png", objectAlertSummary::updateImage)
     }
 
-    private fun downloadText() {
+    private fun downloadText(): String {
+        var html = ""
         if (region == "us" && usDownloaded) {
             html = usDataStr
         } else {
@@ -110,9 +110,10 @@ class USWarningsWithRadarActivity : BaseActivity() {
                 usDownloaded = true
             }
         }
+        return html
     }
 
-    private fun updateText() {
+    private fun updateText(html: String) {
         objectAlertSummary.updateContent(html, filter, firstRun)
         title = objectAlertSummary.getTitle(region)
         if (firstRun) {
