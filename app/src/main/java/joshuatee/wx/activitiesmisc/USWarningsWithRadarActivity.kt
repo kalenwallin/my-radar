@@ -50,7 +50,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
     companion object { const val URL = "" }
 
     private var usDownloaded = false
-    private var usDataStr = ""
+    private var usData = ""
     private var filter = ""
     private var region = ""
     private var firstRun = true
@@ -102,11 +102,11 @@ class USWarningsWithRadarActivity : BaseActivity() {
     private fun downloadText(): String {
         var html = ""
         if (region == "us" && usDownloaded) {
-            html = usDataStr
+            html = usData
         } else {
             html = UtilityDownloadNws.getCap(region)
             if (region == "us") {
-                usDataStr = html
+                usData = html
                 usDownloaded = true
             }
         }
