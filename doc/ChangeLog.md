@@ -36,7 +36,6 @@
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
-// [ADD] update documentation regarading screen recorder on A13 (use native tools, no longer supported)
 // [FIX] remove web widget on homescreen
 ```
 [[_TOC_]]
