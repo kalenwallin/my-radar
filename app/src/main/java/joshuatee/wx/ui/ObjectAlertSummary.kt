@@ -106,7 +106,6 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
                         val prev1 = map.getOrDefault(state, 0)
                         map[state] = prev1 + 1
                     }
-                    // TODO FIXME constructor should handle everything
                     val objectCardAlertSummaryItem = ObjectCardAlertDetail(context)
                     objectCardAlertSummaryItem.setTextFields(nwsOffice, nwsLoc, capAlert)
                     objectCardAlertSummaryItem.connect { Route.hazard(context, capAlert.url) }
