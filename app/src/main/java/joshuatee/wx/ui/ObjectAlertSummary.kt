@@ -116,24 +116,18 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
-        var mapOut = map.toString()
-        mapOut = mapOut.replace("[{}]".toRegex(), "")
-        var filter = filterOriginal
-        filter = filter.replace("[|*?.]".toRegex(), " ")
+        val mapOut = map.toString().replace("[{}]".toRegex(), "")
+        val filter = filterOriginal.replace("[|*?.]".toRegex(), " ")
         if (mapOut.isNotEmpty()) {
             cardText.text = ("Filter: " + filter.replace("\\^".toRegex(), "") + " (" + i + ")" + GlobalVariables.newline + mapOut)
         } else {
             cardText.text = ("Filter: " + filter.replace("\\^".toRegex(), "") + " (" + i + ")")
         }
         if (firstRun) {
-            val filterArray1 = mapEvent.keys.sorted().toList()
-            val filterArray1Label = mutableListOf<String>()
-            filterArray1.indices.forEach { filterArray1Label.add(filterArray1[it] + ": " + mapEvent[filterArray1[it]]) }
-
+            val filterArray1 = mapEvent.keys.sorted()
+            val filterArray1Label = filterArray1.map { it + ": " + mapEvent[it] }
             val filterArray2 = mapState.keys.sorted().toList()
-            val filterArray2Label = mutableListOf<String>()
-            filterArray2.indices.forEach { filterArray2Label.add(filterArray2[it] + ": " + mapState[filterArray2[it]]) }
-
+            val filterArray2Label = filterArray2.map { it + ": " + mapState[it] }
             filterArray = filterArray1 + filterArray2
             navList = filterArray1Label + filterArray2Label
         }
