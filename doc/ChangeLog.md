@@ -37,12 +37,14 @@
 // [ADD] SPC Meso - topo and county don't work together
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 // [ADD] update documentation regarading screen recorder on A13 (use native tools, no longer supported)
+// [FIX] remove web widget on homescreen
 ```
 [[_TOC_]]
 
 ## 55691 2022_09_01
-* [ADD] If running Android 13, screen recording is no longer working. Update Nexrad to only show drawing tools. Update all other image based activities
-        to offer normal image sharing
+* [ADD] If running Android 13, screen recording is regrettably no longer working. Updated Nexrad to only show drawing tools. Updated all other image based activities
+        to offer normal image sharing. Updated FAQ and Upcoming Changes
+* [FIX] In Settings->Homescreen remove the "Web" option from the menu. This is meant as a workaround when NWS 7 day is not working. However, the web widget appears to no longer be working either.
 
 ## 55690 2022_08_31
 * [FIX] UtilityWidgetDownload.nexrad needed obs for wind barbs

@@ -44,7 +44,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     private lateinit var dialogueImages: ObjectDialogue
     private lateinit var dialogueAfd: ObjectDialogue
     private lateinit var dialogueRadar: ObjectDialogue
-    private lateinit var dialogueWeb: ObjectDialogue
+//    private lateinit var dialogueWeb: ObjectDialogue
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_homescreen, R.menu.settings_homescreen, true)
@@ -75,11 +75,11 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             alertDialogClicked(dialogueRadar, "NXRD-", which)
             dialog.dismiss()
         }
-        dialogueWeb = ObjectDialogue(this, "Select Web page:", UtilityHomeScreen.localChoicesWeb)
-        dialogueWeb.connect { dialog, which ->
-            alertDialogClicked(dialogueWeb, "WEB-", which)
-            dialog.dismiss()
-        }
+//        dialogueWeb = ObjectDialogue(this, "Select Web page:", UtilityHomeScreen.localChoicesWeb)
+//        dialogueWeb.connect { dialog, which ->
+//            alertDialogClicked(dialogueWeb, "WEB-", which)
+//            dialog.dismiss()
+//        }
     }
 
     private fun updateList(firstTime: Boolean = false) {
@@ -127,7 +127,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             R.id.action_img -> dialogueImages.show()
             R.id.action_afd -> dialogueAfd.show()
             R.id.action_radar -> dialogueRadar.show()
-            R.id.action_web -> dialogueWeb.show()
             R.id.action_help -> ObjectDialogue(this, resources.getString(R.string.homescreen_help_label))
             R.id.action_reset -> {
                 UIPreferences.homescreenFav = UIPreferences.HOMESCREEN_FAV_DEFAULT
