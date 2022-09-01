@@ -32,7 +32,6 @@ import joshuatee.wx.nhc.UtilityNhc
 import joshuatee.wx.objects.*
 import joshuatee.wx.objects.WidgetFile.*
 import joshuatee.wx.radar.UtilityMetar
-import joshuatee.wx.radar.UtilityWXGLTextObject
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.wpc.UtilityWpcImages
