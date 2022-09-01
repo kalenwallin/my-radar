@@ -103,12 +103,8 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
                     val tmp2StateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
                     val unique2States = tmp2StateList.toSet()
                     unique2States.forEach { state ->
-                        val frequencyLocal = map[state]
-                        map[state] = if (frequencyLocal == null) {
-                            1
-                        } else {
-                            frequencyLocal + 1
-                        }
+                        val prev1 = map.getOrDefault(state, 0)
+                        map[state] = prev1 + 1
                     }
                     // TODO FIXME constructor should handle everything
                     val objectCardAlertSummaryItem = ObjectCardAlertDetail(context)
