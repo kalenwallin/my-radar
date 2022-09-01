@@ -87,7 +87,7 @@ object UtilityHourlyOldApi {
                 temp5Val = temp5List[j]
             }
             time2List[j] = time2List[j].replace(":00", "")
-            time2List[j] = time2List[j].strip()
+            time2List[j] = time2List[j].trim()
             sb += To.stringPadLeft(dayOfTheWeek + " " + time2List[j], 14)
             sb += "   "
             sb += To.stringPadLeft(temp2List[j], 8)

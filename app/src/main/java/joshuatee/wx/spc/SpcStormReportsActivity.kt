@@ -261,8 +261,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     override fun onContextItemSelected(item: MenuItem): Boolean {
         when {
-            item.title.contains("Show L2REF") -> radarProdShow(item.itemId, "L2REF")
-            item.title.contains("Show L2VEL") -> radarProdShow(item.itemId, "L2VEL")
+            item.title!!.contains("Show L2REF") -> radarProdShow(item.itemId, "L2REF")
+            item.title!!.contains("Show L2VEL") -> radarProdShow(item.itemId, "L2VEL")
             else -> return false
         }
         return true

@@ -24,10 +24,18 @@
 // [ADD] nexrad - show map, phone off, onrestart observations show with map still up
 // [FIX] multipane with no locked panes, long press on non-selected radar will select it but not change in title
 // [ADD] debug option with circular log for downloads
+// [FIX] onBackPressed deprecated
+// [FIX] UtilityWidget.kt: (56, 46): 'resolveActivity(Intent, Int): ResolveInfo?' is deprecated.
+// [FIX] Utility.kt: (85, 46): 'getPackageInfo(String, Int): PackageInfo!' is deprecated.
+                 https://stackoverflow.com/questions/52977079/android-sdk-28-versioncode-in-packageinfo-has-been-deprecated
+// [FIX] SettingsNotificationsActivity.kt: (146, 30): 'getParcelableExtra(String!): T?' is deprecated. (and ColorPicker, OpacityBary, SVBar, ValueBar, SaturationBar TelecineService)
+// [FIX] NHCStorm 'getSerializableExtra(String!): Serializable?' is deprecated.
+// [FIX] WXGLRadarActivity.kt: (441, 22): onStatusChanged deprecated? (also WXGLRadarActivityMultiPane.kt: (497, 22): )
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
+// [FIX] test screen recorder on A13
 ```
 [[_TOC_]]
 
