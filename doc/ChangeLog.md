@@ -21,7 +21,6 @@
 // [REF] look for methods that take top/bottom toolbars and can instead pass custom activity
 // [FIX] nexrad multipane change tilt and then tap ref icon, changes back to lowest tilt (unlike single pan)
 // [FIX] nexrad single and multi use differents way to adjust menus for tilt and tdwr
-// [ADD] nexrad - show map, phone off, onrestart observations show with map still up
 // [ADD] debug option with circular log for downloads
 // [FIX] onBackPressed deprecated
                  https://stackoverflow.com/questions/72634225/onbackpressed-deprecated-what-is-the-alternative
@@ -44,6 +43,7 @@
 ## 55692 2022_09_01
 * [REF] misc refactor
 * [FIX] remove web widget in LocationFragment
+* [FIX] Nexrad radar - if map is shown and then app is switched or screen is turned off, when returning to nexrad, hide the map
 
 ## 55691 2022_09_01
 * [ADD] If running Android 13, screen recording is regrettably no longer working. Updated Nexrad to only show drawing tools. Updated all other image based activities

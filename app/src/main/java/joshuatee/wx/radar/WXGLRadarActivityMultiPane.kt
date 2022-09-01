@@ -201,11 +201,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         inOglAnim = false
         inOglAnimPaused = false
         nexradSubmenu.setAnimateToPlay()
-        if (objectImageMap.visibility == View.GONE) {
-            nexradState.wxglTextObjects.forEach {
-                it.initializeLabels(this)
-                it.addLabels()
-            }
+        objectImageMap.hideMap()
+        nexradState.wxglTextObjects.forEach {
+            it.initializeLabels(this)
+            it.addLabels()
         }
         getContentParallel()
         super.onRestart()
