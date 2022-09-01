@@ -30,6 +30,7 @@
                  https://stackoverflow.com/questions/52977079/android-sdk-28-versioncode-in-packageinfo-has-been-deprecated
 // [FIX] SettingsNotificationsActivity.kt: (146, 30): 'getParcelableExtra(String!): T?' is deprecated. (and ColorPicker, OpacityBary, SVBar, ValueBar, SaturationBar TelecineService)
 // [FIX] NHCStorm 'getSerializableExtra(String!): Serializable?' is deprecated.
+                 https://stackoverflow.com/questions/72571804/getserializableextra-deprecated-what-is-the-alternative
 // [FIX] WXGLRadarActivity.kt: (441, 22): onStatusChanged deprecated? (also WXGLRadarActivityMultiPane.kt: (497, 22): )
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
 // [ADD] SPC Meso - add more layers (enhance util image)
