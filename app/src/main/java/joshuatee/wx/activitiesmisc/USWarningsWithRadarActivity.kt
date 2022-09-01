@@ -72,7 +72,13 @@ class USWarningsWithRadarActivity : BaseActivity() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         objectAlertSummary = ObjectAlertSummary(this, box, scrollView)
-        objectNavDrawer = ObjectNavDrawer(this, objectAlertSummary.filterArray.toList())
+        setupNavDrawer()
+        toolbar.setOnClickListener { objectNavDrawer.open() }
+        getContent()
+    }
+
+    private fun setupNavDrawer() {
+        objectNavDrawer = ObjectNavDrawer(this, objectAlertSummary.filterArray)
         objectNavDrawer.connect { _, _, position, _ ->
             objectNavDrawer.setItemChecked(position)
             objectNavDrawer.close()
@@ -85,8 +91,6 @@ class USWarningsWithRadarActivity : BaseActivity() {
             }
             getContent()
         }
-        toolbar.setOnClickListener { objectNavDrawer.open() }
-        getContent()
     }
 
     override fun onRestart() {
@@ -100,7 +104,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
     }
 
     private fun downloadText(): String {
-        var html = ""
+        val html: String
         if (region == "us" && usDownloaded) {
             html = usData
         } else {
@@ -117,7 +121,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
         objectAlertSummary.updateContent(html, filter, firstRun)
         title = objectAlertSummary.getTitle(region)
         if (firstRun) {
-            objectNavDrawer.updateLists(objectAlertSummary.navList.toList())
+            objectNavDrawer.updateLists(objectAlertSummary.navList)
             firstRun = false
         }
     }
