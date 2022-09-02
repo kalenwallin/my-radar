@@ -124,10 +124,7 @@ internal object UtilityNotificationMcd {
 
     private fun sendMcdNotification(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
-//        val locLabel = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
-//        val requestID = ObjectDateTime.currentTimeMillis().toInt()
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-//        val locLabelStr = "($locLabel) "
         val locationLabel = if (locNum == "CONUS") {
             "(CONUS) "
         } else {
@@ -138,19 +135,13 @@ internal object UtilityNotificationMcd {
         } else {
             GlobalVariables.ICON_ALERT
         }
-
         val text = if (bodyText == "") {
             UtilityDownload.getTextProduct(context, "SPCMCD$mdNo").replace("<.*?>".toRegex(), " ")
         } else {
             bodyText
         }
-
-//        val text = UtilityDownload.getTextProduct(context, "SPCMCD$mdNo").replace("<.*?>".toRegex(), " ")
         val label = "$locationLabel SPC MCD #$mdNo"
-//        val resultIntent = Intent(context, SpcMcdWatchShowActivity::class.java)
-//        val resultIntent2 = Intent(context, SpcMcdWatchShowActivity::class.java)
         val polygonType = PolygonType.MCD
-
         val objectPendingIntents = ObjectPendingIntents(
                 context,
                 SpcMcdWatchShowActivity::class.java,
@@ -158,17 +149,8 @@ internal object UtilityNotificationMcd {
                 arrayOf(mdNo, polygonType.toString()),
                 arrayOf(mdNo, polygonType.toString(), "sound")
         )
-
-//        resultIntent.putExtra(SpcMcdWatchShowActivity.NUMBER, arrayOf(mdNo, polygonType.toString()))
-//        resultIntent2.putExtra(SpcMcdWatchShowActivity.NUMBER, arrayOf(mdNo, polygonType.toString(), "sound"))
-//        val stackBuilder = TaskStackBuilder.create(context)
-//        stackBuilder.addParentStack(SpcMcdWatchShowActivity::class.java)
-//        stackBuilder.addNextIntent(resultIntent)
-//        val resultPendingIntent = stackBuilder.getPendingIntent(requestID, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-//        val resultPendingIntent2 = PendingIntent.getActivity(context, requestID + 1, resultIntent2, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val cancelString = "spcmcdloc$mdNo$locNum"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
-//            val sound = Location.locations[locNumInt].sound && !inBlackout
             val sound = if (locNum == "CONUS") {
                 NotificationPreferences.alertNotificationSoundSpcmcd && !inBlackout
             } else {
