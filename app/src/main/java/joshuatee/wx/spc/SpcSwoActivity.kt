@@ -43,6 +43,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // Arguments
     //
     // 1: day
+    // 2: "sound" (optional)
     //
 
     companion object { const val NUMBER = "" }
