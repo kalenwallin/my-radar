@@ -51,9 +51,9 @@ internal object UtilityNotificationMpd {
         if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsWpcMpd) {
             try {
                 val mpdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.getImmediate(context)
-                mpdData.numberList.forEach {
+                mpdData.numberList.forEachIndexed { index, s ->
                     if (NotificationPreferences.alertWpcMpdNotification) {
-                        notificationUrls += sendMpdNotification(context, "CONUS", it)
+                        notificationUrls += sendMpdNotification(context, "CONUS", s, mpdData.htmlList[index].replace("<.*?>".toRegex(), " "))
 //                        val noMain = "WPC MPD #$mpdNumber"
 //                        val mcdPreModified = mpdData.htmlList[index].replace("<.*?>".toRegex(), " ")
                     }
@@ -95,7 +95,7 @@ internal object UtilityNotificationMpd {
         return notificationUrls
     }
 
-    private fun sendMpdNotification(context: Context, locNum: String, mdNo: String): String {
+    private fun sendMpdNotification(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = if (locNum == "CONUS") {
@@ -108,7 +108,11 @@ internal object UtilityNotificationMpd {
         } else {
             GlobalVariables.ICON_ALERT
         }
-        val text = UtilityDownload.getTextProduct(context, "WPCMPD$mdNo").replace("<.*?>".toRegex(), " ")
+        val text = if (bodyText == "") {
+            UtilityDownload.getTextProduct(context, "WPCMPD$mdNo").replace("<.*?>".toRegex(), " ")
+        } else {
+            bodyText
+        }
         val label = "$locationLabel WPC MPD #$mdNo"
         val polygonType = PolygonType.MPD
         val objectPendingIntents = ObjectPendingIntents(
