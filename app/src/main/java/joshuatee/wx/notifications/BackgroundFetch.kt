@@ -216,7 +216,6 @@ class BackgroundFetch(val context: Context) {
                     NotificationPreferences.alertNhcAtlNotification)
         }
         // send 7day and current conditions notifications for locations
-        // TODO FIXME also downloads widget data
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
             notificationUrls += UtilityNotification.sendNotificationCurrentConditions(context, it.toString(), requestID, requestID + 1)
@@ -285,7 +284,7 @@ class BackgroundFetch(val context: Context) {
     }
 
     private fun getWatch() {
-        
+
     }
 
     private fun getMcd() {
