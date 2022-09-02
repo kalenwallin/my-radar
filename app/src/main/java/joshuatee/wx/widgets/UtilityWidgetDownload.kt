@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.util
+package joshuatee.wx.widgets
 
 import java.io.File
 import java.io.FileOutputStream
@@ -34,6 +34,7 @@ import joshuatee.wx.objects.WidgetFile.*
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.util.*
 import joshuatee.wx.wpc.UtilityWpcImages
 
 internal object UtilityWidgetDownload {

@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.util
+package joshuatee.wx.widgets
 
 import java.io.File
 import android.app.PendingIntent
@@ -42,6 +42,7 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.objects.WidgetFile.*
 import joshuatee.wx.ui.*
+import joshuatee.wx.util.*
 
 object UtilityWidget {
 
