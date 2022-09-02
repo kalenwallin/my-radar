@@ -146,8 +146,8 @@ internal object UtilityNotificationMpd {
                 context,
                 SpcMcdWatchShowActivity::class.java,
                 SpcMcdWatchShowActivity.NUMBER,
-                arrayOf(mdNo, "", polygonType.toString()),
-                arrayOf(mdNo, "sound", polygonType.toString())
+                arrayOf(mdNo, polygonType.toString(), ""),
+                arrayOf(mdNo, polygonType.toString(), "sound")
         )
         val cancelStr = "wpcmpdloc$mdNo$locNum"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {

@@ -50,6 +50,7 @@
 * [FIX] SPC convective outlook notif icon was displaying as all black
 * [REF] WPC MPD/SPC MCD notifications - share common send code between CONUS and location specific
 * [FIX] convective outlook notification icon not working
+* [FIX] SPC MPD / Watch notification action was not working
 
 ## 55695 2022_09_02
 * [REF] refactor in BackgroundFetch - move tor/wat/mcd/mpd to different files
