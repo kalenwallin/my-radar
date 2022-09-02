@@ -130,7 +130,7 @@ internal object UtilityNotificationMcd {
     private fun sendMcdNotification(context: Context, locNum: String, mdNo: String): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
 //        val locLabel = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
-        val requestID = ObjectDateTime.currentTimeMillis().toInt()
+//        val requestID = ObjectDateTime.currentTimeMillis().toInt()
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
 //        val locLabelStr = "($locLabel) "
         val locationLabel = if (locNum == "CONUS") {

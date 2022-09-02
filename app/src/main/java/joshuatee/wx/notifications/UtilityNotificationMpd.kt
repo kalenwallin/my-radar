@@ -54,38 +54,8 @@ internal object UtilityNotificationMpd {
                 mpdData.numberList.forEach {
                     if (NotificationPreferences.alertWpcMpdNotification) {
                         notificationUrls += sendMpdNotification(context, "CONUS", it)
-
 //                        val noMain = "WPC MPD #$mpdNumber"
 //                        val mcdPreModified = mpdData.htmlList[index].replace("<.*?>".toRegex(), " ")
-//                        val polygonType = PolygonType.MPD
-//                        val objectPendingIntents = ObjectPendingIntents(
-//                                context,
-//                                SpcMcdWatchShowActivity::class.java,
-//                                SpcMcdWatchShowActivity.NUMBER,
-//                                arrayOf(mpdNumber, polygonType.toString()),
-//                                arrayOf(mpdNumber, polygonType.toString(), "sound")
-//                        )
-//                        val cancelStr = "uswpcmpd$mpdNumber"
-//                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-//                            val sound = NotificationPreferences.alertNotificationSoundWpcmpd && !inBlackout
-//                            val notificationObj = ObjectNotification(
-//                                    context,
-//                                    sound,
-//                                    noMain,
-//                                    mcdPreModified,
-//                                    objectPendingIntents.resultPendingIntent,
-//                                    GlobalVariables.ICON_MPD,
-//                                    mcdPreModified,
-//                                    NotificationCompat.PRIORITY_HIGH,
-//                                    Color.GREEN,
-//                                    GlobalVariables.ICON_ACTION,
-//                                    objectPendingIntents.resultPendingIntent2,
-//                                    context.resources.getString(R.string.read_aloud)
-//                            )
-//                            val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
-//                            notificationObj.sendNotification(context, cancelStr, 1, notification)
-//                        }
-//                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
                     }
                 } // end forEach
             } catch (e: Exception) {
@@ -128,7 +98,6 @@ internal object UtilityNotificationMpd {
     private fun sendMpdNotification(context: Context, locNum: String, mdNo: String): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-//        val locLabelStr = "(" + Location.getName(locNumInt) + ") "
         val locationLabel = if (locNum == "CONUS") {
             "(CONUS) "
         } else {
@@ -151,7 +120,6 @@ internal object UtilityNotificationMpd {
         )
         val cancelString = "wpcmpdloc$mdNo$locNum"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
-//            var sound = Location.locations[locNumInt].sound && !inBlackout
             val sound = if (locNum == "CONUS") {
                 NotificationPreferences.alertNotificationSoundWpcmpd && !inBlackout
             } else {
@@ -165,7 +133,7 @@ internal object UtilityNotificationMpd {
                     objectPendingIntents.resultPendingIntent,
                     iconAlert,
                     text,
-                    NotificationCompat.PRIORITY_HIGH, // was Notification.PRIORITY_DEFAULT
+                    NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     objectPendingIntents.resultPendingIntent2,
