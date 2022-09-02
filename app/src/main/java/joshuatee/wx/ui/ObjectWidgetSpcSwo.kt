@@ -27,7 +27,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.WidgetFile.SPCSWO
 import joshuatee.wx.spc.SpcSwoActivity
-import joshuatee.wx.util.UtilityWidget
+import joshuatee.wx.widgets.UtilityWidget
 
 class ObjectWidgetSpcSwo(context: Context) {
 

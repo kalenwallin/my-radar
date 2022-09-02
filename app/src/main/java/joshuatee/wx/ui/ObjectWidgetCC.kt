@@ -31,6 +31,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.*
+import joshuatee.wx.widgets.UtilityWidget
 
 class ObjectWidgetCC(context: Context) {
 

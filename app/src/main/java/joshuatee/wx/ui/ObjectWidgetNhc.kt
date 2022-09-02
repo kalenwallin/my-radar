@@ -27,7 +27,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.objects.WidgetFile.NHC
-import joshuatee.wx.util.UtilityWidget
+import joshuatee.wx.widgets.UtilityWidget
 
 class ObjectWidgetNhc(context: Context) {
 

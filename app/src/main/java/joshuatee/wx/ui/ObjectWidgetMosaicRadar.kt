@@ -28,7 +28,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.WidgetFile.MOSAIC_RADAR
 import joshuatee.wx.radar.AwcRadarMosaicActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity
-import joshuatee.wx.util.UtilityWidget
+import joshuatee.wx.widgets.UtilityWidget
 
 class ObjectWidgetMosaicRadar(context: Context) {
 

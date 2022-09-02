@@ -29,7 +29,7 @@ import joshuatee.wx.objects.WidgetFile.NEXRAD_RADAR
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityWidget
+import joshuatee.wx.widgets.UtilityWidget
 
 class ObjectWidgetNexradRadar(context: Context) {
 

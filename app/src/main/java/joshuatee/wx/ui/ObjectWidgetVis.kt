@@ -27,7 +27,7 @@ import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.WidgetFile.VIS
-import joshuatee.wx.util.UtilityWidget
+import joshuatee.wx.widgets.UtilityWidget
 import joshuatee.wx.vis.GoesActivity
 
 class ObjectWidgetVis(context: Context) {

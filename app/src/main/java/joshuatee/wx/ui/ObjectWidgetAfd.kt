@@ -29,7 +29,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.WfoTextActivity
 import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityWidget
+import joshuatee.wx.widgets.UtilityWidget
 
 class ObjectWidgetAfd(context: Context) {
 

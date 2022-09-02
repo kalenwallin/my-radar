@@ -40,6 +40,7 @@ import joshuatee.wx.spc.SpcSoundingsActivity
 import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.util.*
 import joshuatee.wx.vis.GoesActivity
+import joshuatee.wx.widgets.UtilityWidget
 import java.util.regex.Pattern
 
 class ObjectWidgetCCLegacy(context: Context, allWidgetIds: IntArray) {

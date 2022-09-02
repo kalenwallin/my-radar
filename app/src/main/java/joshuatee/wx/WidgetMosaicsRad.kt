@@ -26,8 +26,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.WidgetFile.MOSAIC_RADAR
-import joshuatee.wx.util.UtilityWidget
-import joshuatee.wx.util.UtilityWidgetDownload
+import joshuatee.wx.widgets.UtilityWidget
+import joshuatee.wx.widgets.UtilityWidgetDownload
 
 class WidgetMosaicsRad : AppWidgetProvider() {
 
