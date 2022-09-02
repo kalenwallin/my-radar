@@ -39,6 +39,7 @@
 // [REF] move code out of BackgroundFetch.getNotifications
 // [FIX] seperate the cc/7day notif timer from the widget download timer
 // [REF] review notification code naming standards
+// [ADD] download timer needed for backgroundFetch?
 // [ADD] (check for notification perm before doing background job - tab settings/widgets as well) notif perm https://developer.android.com/develop/ui/views/notifications/notification-permission
 ```
 [[_TOC_]]
