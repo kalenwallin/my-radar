@@ -63,7 +63,7 @@ abstract class VideoRecordActivity : AppCompatActivity() {
         toolbarBottom = if (bottomToolbar) {
             findViewById(R.id.toolbar_bottom)
         } else {
-            Toolbar(this as Context)
+            Toolbar(this)
         }
         objectToolbarBottom = ObjectToolbar(toolbarBottom)
         // for model activities need to force false regardless of user setting
