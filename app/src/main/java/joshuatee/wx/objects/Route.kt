@@ -87,6 +87,10 @@ class Route() {
             }
         }
 
+        fun colorPicker(context: Context, pref: String, label: String) {
+            Route(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(pref, label))
+        }
+
         fun nhcStorm(context: Context, stormData: ObjectNhcStormDetails) {
             val intent = Intent(context, NhcStormActivity::class.java)
             intent.putExtra(NhcStormActivity.URL, stormData)

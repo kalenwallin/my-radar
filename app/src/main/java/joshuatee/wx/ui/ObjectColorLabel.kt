@@ -27,7 +27,6 @@ import android.view.Gravity
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
 import joshuatee.wx.objects.Route
-import joshuatee.wx.settings.SettingsColorPickerActivity
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityColor
 import joshuatee.wx.util.Utility
@@ -46,9 +45,7 @@ internal class ObjectColorLabel(val context: Context, box: VBox, label: String, 
         card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
         text.gravity = Gravity.CENTER_VERTICAL
         card.addWidget(text.get())
-        card.connect {
-            Route(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(pref, label))
-        }
+        card.connect { Route.colorPicker(context, pref, label) }
         box.addWidget(get())
     }
 
