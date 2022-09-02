@@ -27,10 +27,12 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.*
 import android.widget.*
+import androidx.appcompat.widget.AppCompatTextView
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
 import joshuatee.wx.canada.UtilityCitiesCanada
@@ -41,6 +43,7 @@ import joshuatee.wx.radar.UtilityCitiesExtended
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMap
 
 class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener {
@@ -77,6 +80,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var editTextLon: EditText
     private lateinit var box: VBox
     private lateinit var relativeLayout: RelativeLayout
+    private lateinit var notifText: AppCompatTextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
@@ -87,6 +91,15 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         editTextLon = findViewById(R.id.locYEt)
         box = VBox.fromResource(this)
         relativeLayout = findViewById(R.id.rl)
+        notifText = findViewById(R.id.notif_text_perm)
+        notifText.visibility = View.GONE
+        val notificationManagerCompat = NotificationManagerCompat.from(this)
+        if (!notificationManagerCompat.areNotificationsEnabled()) {
+            notifText.visibility = View.VISIBLE
+            notifText.setOnClickListener {
+                UtilityLog.d("wx", "test")
+            }
+        }
         objectToolbarBottom.connect(this)
         ObjectFab(this, R.id.fab) { saveLocation() }
         Card(this, R.id.cv1)
