@@ -46,18 +46,14 @@ internal object UtilityNotificationMpd {
 
     fun getMpd(context: Context): String {
         var notificationUrls = ""
-//        val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val locationNeedsWpcMpd = locationNeedsMpd()
-        if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsWpcMpd) {
+        if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsMpd()) {
             try {
                 val mpdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.getImmediate(context)
                 mpdData.numberList.forEachIndexed { index, s ->
                     if (NotificationPreferences.alertWpcMpdNotification) {
                         notificationUrls += sendMpdNotification(context, "CONUS", s, mpdData.htmlList[index].replace("<.*?>".toRegex(), " "))
-//                        val noMain = "WPC MPD #$mpdNumber"
-//                        val mcdPreModified = mpdData.htmlList[index].replace("<.*?>".toRegex(), " ")
                     }
-                } // end forEach
+                }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }

@@ -46,8 +46,7 @@ internal object UtilityNotificationMcd {
 
     fun getMcd(context: Context): String {
         var notificationUrls = ""
-        val locationNeedsMcd = locationNeedsMcd()
-        if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd) {
+        if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd()) {
             try {
                 val mcdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.getImmediate(context)
                 mcdData.numberList.forEachIndexed { index, mcdNumber ->
