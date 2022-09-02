@@ -75,7 +75,7 @@ internal object UtilityNotificationWatch {
                         }
                         notificationUrls += cancelString + NotificationPreferences.notificationStrSep
                     }
-                } // end forEach
+                }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
