@@ -56,12 +56,10 @@ internal object UtilityNotificationSwo {
                     threatLevel[0] == "high" || threatLevel[0] == "modt" || threatLevel[0] == "enh"
                 }
                 if (test) {
-                    val dayStr = "SWODY" + (it + 1).toString()
-                    val noMain = dayStr + " " + threatLevel[0]
+                    val dayString = "SWODY" + (it + 1).toString()
+                    val label = dayString + " " + threatLevel[0]
                     val validTime = threatLevel[1].parse("Valid ([0-9]{6}Z - [0-9]{6}Z)")
-                    var detailRaw = threatLevel[1].replace("<.*?>".toRegex(), " ")
-                    detailRaw = detailRaw.replace("&nbsp".toRegex(), " ")
-                    val noBody = detailRaw
+                    val text = threatLevel[1].replace("<.*?>".toRegex(), " ").replace("&nbsp".toRegex(), " ")
                     val objectPendingIntents = ObjectPendingIntents(
                             context, SpcSwoActivity::class.java,
                             SpcSwoActivity.NUMBER,
@@ -73,11 +71,11 @@ internal object UtilityNotificationSwo {
                         val objectNotification = ObjectNotification(
                                 context,
                                 sound,
-                                noMain,
-                                noBody,
+                                label,
+                                text,
                                 objectPendingIntents.resultPendingIntent,
                                 GlobalVariables.ICON_MAP,
-                                noBody,
+                                text,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.YELLOW, // was Notification.PRIORITY_DEFAULT
                                 GlobalVariables.ICON_ACTION,
