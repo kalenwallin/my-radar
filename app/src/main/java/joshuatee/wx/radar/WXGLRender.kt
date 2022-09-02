@@ -77,7 +77,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var gpsY = 0.0
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
-    // TODO FIXME dynamic
     val geographicBuffers = mapOf(
             RadarGeometryTypeEnum.StateLines to ObjectOglBuffers(RadarGeometryTypeEnum.StateLines, 0.0f),
             RadarGeometryTypeEnum.CaLines to ObjectOglBuffers(RadarGeometryTypeEnum.CaLines, 0.0f),
