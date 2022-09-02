@@ -42,7 +42,7 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 
-internal object UtilityNotificationSpc {
+internal object UtilityNotificationSwo {
 
     fun sendSwoNotifications(context: Context, inBlackout: Boolean): String {
         var notifUrls = ""

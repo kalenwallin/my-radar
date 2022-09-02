@@ -45,7 +45,7 @@ class BackgroundFetch(val context: Context) {
         var notificationUrls = ""
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationNeedsMcd = UtilityNotificationMcd.locationNeedsMcd()
-        val locationNeedsSwo = UtilityNotificationSpc.locationNeedsSwo()
+        val locationNeedsSwo = UtilityNotificationSwo.locationNeedsSwo()
         val locationNeedsSpcFw = UtilityNotificationSpcFireWeather.locationNeedsSpcFireWeather()
         val locationNeedsWpcMpd = UtilityNotificationMpd.locationNeedsMpd()
         //
@@ -80,7 +80,7 @@ class BackgroundFetch(val context: Context) {
         //
         // SPC SWO outlook notification check
         //
-        notificationUrls += UtilityNotificationSpc.sendSwoNotifications(context, inBlackout)
+        notificationUrls += UtilityNotificationSwo.sendSwoNotifications(context, inBlackout)
         if (NotificationPreferences.alertNhcEpacNotification || NotificationPreferences.alertNhcAtlNotification) {
             notificationUrls += UtilityNotificationNhc.send(
                     context,
@@ -101,8 +101,8 @@ class BackgroundFetch(val context: Context) {
             notificationUrls += UtilityNotificationMcd.sendMcdLocationNotifications(context)
         }
         if (locationNeedsSwo) {
-            notificationUrls += UtilityNotificationSpc.sendSwoLocationNotifications(context)
-            notificationUrls += UtilityNotificationSpc.sendSwoD48LocationNotifications(context)
+            notificationUrls += UtilityNotificationSwo.sendSwoLocationNotifications(context)
+            notificationUrls += UtilityNotificationSwo.sendSwoD48LocationNotifications(context)
         }
         if (locationNeedsSpcFw) {
             notificationUrls += UtilityNotificationSpcFireWeather.sendSpcFireWeatherD12LocationNotifications(context)
