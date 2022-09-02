@@ -249,7 +249,11 @@ class BackgroundFetch(val context: Context) {
 
     fun getContent() = GlobalScope.launch(uiDispatcher) {
         withContext(Dispatchers.IO) {
-            getNotifications()
+            // FIXME TODO add query code
+            val areNotificationsEnabled = true
+            if (areNotificationsEnabled || UIPreferences.checkspc) {
+                getNotifications()
+            }
 //            getWidgetData()
         }
     }
