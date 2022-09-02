@@ -21,10 +21,7 @@
 
 package joshuatee.wx.notifications
 
-import android.app.PendingIntent
-import android.app.TaskStackBuilder
 import android.content.Context
-import android.content.Intent
 import android.graphics.Color
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.safeGet
@@ -34,14 +31,12 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.external.ExternalPoint
 import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityLog
 
@@ -153,7 +148,7 @@ internal object UtilityNotificationMcd {
                 context,
                 SpcMcdWatchShowActivity::class.java,
                 SpcMcdWatchShowActivity.NUMBER,
-                arrayOf(mdNo, polygonType.toString(), ),
+                arrayOf(mdNo, polygonType.toString()),
                 arrayOf(mdNo, polygonType.toString(), "sound")
         )
 
