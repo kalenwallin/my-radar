@@ -40,8 +40,7 @@
 // [REF] review notification code naming standards
 // [ADD] have DownloadTimer take enum not String
 // [ADD] have notifications not use getImmediate
-// [REF] MCD notif - conus wide should use location specific send method
-// [FIX] conective outlook notif icon not working
+// [FIX] mcd/mpd notifs - use ObjectPendingIntents from UtilityNotificationWatch if possible
 ```
 [[_TOC_]]
 
@@ -49,7 +48,8 @@
 * [REF] refactor - move all widget stuff into widgets/ (save top-level which must remain there)
 * [REF] don't use short notation AFD vs WidgetFile.AFD
 * [FIX] SPC convective outlook notif icon was displaying as all black
-* [REF] WPC MPD notifications - share common send code between CONUS and location specific
+* [REF] WPC MPD/SPC MCD notifications - share common send code between CONUS and location specific
+* [FIX] convective outlook notification icon not working
 
 ## 55695 2022_09_02
 * [REF] refactor in BackgroundFetch - move tor/wat/mcd/mpd to different files
