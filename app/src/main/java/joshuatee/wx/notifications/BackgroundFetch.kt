@@ -139,6 +139,7 @@ class BackgroundFetch(val context: Context) {
         }
     }
 
+    // TODO FIXME move to different file
     private fun getWidgetData() {
         UtilityLog.d("WX", "background widget download")
         (1..Location.numLocations).forEach {
@@ -164,6 +165,7 @@ class BackgroundFetch(val context: Context) {
         }
     }
 
+    // TODO FIXME move to different file
     private fun getTornado(): String {
         var notificationUrls = ""
         if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor) {
@@ -229,6 +231,7 @@ class BackgroundFetch(val context: Context) {
         return notificationUrls
     }
 
+    // TODO FIXME Move mcd/mpd/watch to different file(s)
     private fun getMcd(): String {
         var notificationUrls = ""
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
