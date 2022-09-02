@@ -153,12 +153,12 @@ internal object UtilityNotificationSwo {
     }
 
     private fun sendSwoNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
-        val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
+        val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val locLabel = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val locLabelStr = "($locLabel) "
-        val dayStr = "SWODY$day"
-        val noMain = "$locLabelStr$dayStr $threatLevel"
+        val locationLabel = "($locLabel) "
+        val dayString = "SWODY$day"
+        val noMain = "$locationLabel$dayString $threatLevel"
         val detailRaw = threatLevel.replace("<.*?>".toRegex(), " ").replace("&nbsp".toRegex(), " ")
         var dayStrArg = day.toString()
         if (day > 3) {
@@ -173,7 +173,7 @@ internal object UtilityNotificationSwo {
         )
         val cancelString = "spcswoloc$day$locNum$threatLevel$validTime"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
-            val sound = (Location.locations.getOrNull(locNumInt)?.sound ?: false) && !inBlackout
+            val sound = (Location.locations.getOrNull(locationIndex)?.sound ?: false) && !inBlackout
             val objectNotification = ObjectNotification(
                     context,
                     sound,
