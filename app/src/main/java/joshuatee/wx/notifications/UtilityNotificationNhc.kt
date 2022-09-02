@@ -43,11 +43,11 @@ object UtilityNotificationNhc {
         }
     }
 
-    internal fun send(context: Context, epac: Boolean, atl: Boolean): String {
+    internal fun send(context: Context): String {
         var notifUrls = ""
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
         val storms = UtilityNhc.getHurricaneInfo()
-        if (epac) {
+        if (NotificationPreferences.alertNhcEpacNotification) {
             storms.forEach {
                 if (it.id.startsWith("ep")) {
                     if (!muteStr.contains(it.id)) {
@@ -58,7 +58,7 @@ object UtilityNotificationNhc {
                 }
             }
         }
-        if (atl) {
+        if (NotificationPreferences.alertNhcAtlNotification) {
             storms.forEach {
                 if (it.id.startsWith("al")) {
                     if (!muteStr.contains(it.id)) {

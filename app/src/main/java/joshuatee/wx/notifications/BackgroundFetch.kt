@@ -83,10 +83,7 @@ class BackgroundFetch(val context: Context) {
         //
         notificationUrls += UtilityNotificationSwo.sendSwoNotifications(context, inBlackout)
         if (NotificationPreferences.alertNhcEpacNotification || NotificationPreferences.alertNhcAtlNotification) {
-            notificationUrls += UtilityNotificationNhc.send(
-                    context,
-                    NotificationPreferences.alertNhcEpacNotification,
-                    NotificationPreferences.alertNhcAtlNotification)
+            notificationUrls += UtilityNotificationNhc.send(context)
         }
         // send 7day and current conditions notifications for locations
         (1..Location.numLocations).forEach {
