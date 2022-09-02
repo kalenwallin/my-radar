@@ -40,7 +40,7 @@
 [[_TOC_]]
 
 ## 55694 2022_09_01
-* [REF] misc refactor
+* [ADD] Add Location - add label that if notifications are blocked will be displayed. If on Android 13 you can tap on it to open the perm dialogue
 
 ## 55693 2022_09_01
 * [REF] misc refactor

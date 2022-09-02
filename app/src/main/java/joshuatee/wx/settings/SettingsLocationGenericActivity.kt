@@ -96,7 +96,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         relativeLayout = findViewById(R.id.rl)
         notifText = findViewById(R.id.notif_text_perm)
         requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
-//        adjustNotificationLabel()
         objectToolbarBottom.connect(this)
         ObjectFab(this, R.id.fab) { saveLocation() }
         Card(this, R.id.cv1)
