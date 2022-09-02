@@ -37,12 +37,15 @@
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 // [ADD] separate widget download from main notifications processing - UtilityNotification.sendNotificationCurrentConditions
 // [REF] move code out of BackgroundFetch.getNotifications
+// [FIX] seperate the cc/7day notif timer from the widget download timer
 // [ADD] (check for notification perm before doing background job - tab settings/widgets as well) notif perm https://developer.android.com/develop/ui/views/notifications/notification-permission
 ```
 [[_TOC_]]
 
 ## 55694 2022_09_01
 * [ADD] Add Location - add label that if notifications are blocked will be displayed. If on Android 13 you can tap on it to open the perm dialogue
+* [REF] major refactor in BackgroundFetch.kt
+* [REF] move widget download to dedicated method, remove from notif cc/7day
 
 ## 55693 2022_09_01
 * [REF] misc refactor
