@@ -38,6 +38,31 @@ import joshuatee.wx.wpc.UtilityWpcImages
 
 internal object UtilityWidgetDownload {
 
+    fun getWidgetData(context: Context) {
+        UtilityLog.d("WX", "background widget download")
+        (1..Location.numLocations).forEach {
+            val locNum = it.toString()
+            val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
+            val widgetLocNum = Utility.readPref(context, "WIDGET_LOCATION", "1")
+            val widgetsEnabled = Utility.readPref(context, "WIDGETS_ENABLED", "false").startsWith("t")
+            val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
+            if (Location.locations.size > locNumInt && widgetLocNum == locNum && widgetsEnabled) {
+                val currentUpdateTime = ObjectDateTime.currentTimeMillis()
+                val lastUpdateTime = Utility.readPrefLong(context, "WIDGET_DOWNLOAD" + locNum + "_LAST_UPDATE", 0.toLong())
+                if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
+                    val objCc = ObjectCurrentConditions(context, locNumInt)
+                    val objHazards = ObjectHazards(locNumInt)
+                    val objSevenDay = ObjectSevenDay(locNumInt)
+                    val updateTime = ObjectDateTime.currentTimeMillis()
+                    Utility.writePrefLong(context, "WIDGET_DOWNLOAD" + locNum + "_LAST_UPDATE", updateTime)
+                    if (locNum == widgetLocNum && widgetsEnabled) {
+                        UtilityWidget.widgetDownloadData(context, objCc, objSevenDay, objHazards)
+                    }
+                }
+            }
+        }
+    }
+
     fun download(context: Context, widgetType: WidgetFile) {
         when (widgetType) {
             NEXRAD_RADAR -> nexrad(context)

@@ -31,14 +31,29 @@ import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.objects.ObjectPolygonWarning
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.NotificationPreferences
+import joshuatee.wx.settings.UIPreferences
 
-// FIXME share more code with severe dashboard or radar
 internal object UtilityNotificationTornado {
 
-    // the fun with support 23.2.0 continues
-    // https://code.google.com/p/android/issues/detail?id=201958
-    // Issue 201958: 	NotificationCompat does not appear to support vector drawables (wrapped in another drawable or not)
+    fun getTornado(context: Context): String {
+        var notificationUrls = ""
+        if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor) {
+            try {
+                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.FlashFloodWarning]!!.download()
+                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.download()
+                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.ThunderstormWarning]!!.download()
+                if (NotificationPreferences.alertTornadoNotification) {
+                    notificationUrls += checkAndSend(context, ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.getData())
+                }
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+            }
+        }
+        return notificationUrls
+    }
 
     fun checkAndSend(context: Context, html: String): String {
         var notifUrls = ""

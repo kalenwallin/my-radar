@@ -35,18 +35,17 @@
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
-// [ADD] separate widget download from main notifications processing - UtilityNotification.sendNotificationCurrentConditions
-// [REF] move code out of BackgroundFetch.getNotifications
 // [FIX] seperate the cc/7day notif timer from the widget download timer
 // [REF] review notification code naming standards
-// [ADD] download timer needed for backgroundFetch?
 // [REF] move all widget code (save toplevel items called out in manifest) to widgets/
-// [ADD] (check for notification perm before doing background job - tab settings/widgets as well) notif perm https://developer.android.com/develop/ui/views/notifications/notification-permission
+// [ADD] have DownloadTimer take enum not String
+// [REF] rename UtilityNotifSpc , remove UtilityNotificationWpc
 ```
 [[_TOC_]]
 
-## 55694 2022_09_02
-* [REF] refactor in
+## 55695 2022_09_02
+* [REF] refactor in BackgroundFetch - move tor/wat/mcd/mpd to different files
+* [ADD] download timer added for backgroundFetch
 
 ## 55694 2022_09_02
 * [ADD] Add Location - add label that if notifications are blocked will be displayed. If on Android 13 you can tap on it to open the perm dialogue

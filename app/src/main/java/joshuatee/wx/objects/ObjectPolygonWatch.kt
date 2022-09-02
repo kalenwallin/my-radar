@@ -25,9 +25,9 @@ import android.content.Context
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.notifications.UtilityNotification
-import joshuatee.wx.notifications.UtilityNotificationSpc
-import joshuatee.wx.notifications.UtilityNotificationWpc
+import joshuatee.wx.notifications.*
+import joshuatee.wx.notifications.UtilityNotificationMcd
+import joshuatee.wx.notifications.UtilityNotificationMpd
 import joshuatee.wx.radar.WatchData
 import joshuatee.wx.util.*
 
@@ -143,30 +143,11 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
     private fun locationNotification(): Boolean {
         return when(type) {
-            PolygonType.MCD -> UtilityNotificationSpc.locationNeedsMcd()
-            PolygonType.MPD -> UtilityNotificationWpc.locationNeedsMpd()
+            PolygonType.MCD -> UtilityNotificationMcd.locationNeedsMcd()
+            PolygonType.MPD -> UtilityNotificationMpd.locationNeedsMpd()
             else -> false
         }
     }
-
-//    private fun download(ignoreTimer: Boolean = false) {
-//        if (ignoreTimer || timer.isRefreshNeeded(context)) {
-//            val html = UtilityIO.getHtml(getUrl())
-//            storage.valueSet(context, html)
-//            when (type) {
-//                PolygonType.MPD -> {
-//
-//                }
-//                PolygonType.MCD -> {
-//
-//                }
-//                PolygonType.WATCH -> {
-//
-//                }
-//                else -> {}
-//            }
-//        }
-//    }
 
     private fun prefTokenEnabled() = "RADAR_SHOW_" + getTypeName().uppercase()
 

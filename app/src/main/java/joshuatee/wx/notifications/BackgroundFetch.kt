@@ -21,23 +21,15 @@
 
 package joshuatee.wx.notifications
 
-import android.graphics.Color
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
-import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.Location
-import joshuatee.wx.spc.SpcMcdWatchShowActivity
-import joshuatee.wx.objects.PolygonType.MCD
-import joshuatee.wx.objects.PolygonType.MPD
-import joshuatee.wx.objects.PolygonType.WATCH
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
@@ -47,14 +39,15 @@ class BackgroundFetch(val context: Context) {
     // This is the main code that handles notifications (formerly in AlertReceiver)
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
+    val timer = DownloadTimer("NOTIFICATIONS_MAIN")
 
     private fun getNotifications() {
         var notificationUrls = ""
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val locationNeedsMcd = UtilityNotificationSpc.locationNeedsMcd()
+        val locationNeedsMcd = UtilityNotificationMcd.locationNeedsMcd()
         val locationNeedsSwo = UtilityNotificationSpc.locationNeedsSwo()
         val locationNeedsSpcFw = UtilityNotificationSpcFireWeather.locationNeedsSpcFireWeather()
-        val locationNeedsWpcMpd = UtilityNotificationWpc.locationNeedsMpd()
+        val locationNeedsWpcMpd = UtilityNotificationMpd.locationNeedsMpd()
         //
         // iterate over locations and if enabled check for alerts
         //
@@ -66,20 +59,20 @@ class BackgroundFetch(val context: Context) {
         // Check for CONUS Tornado alerts
         // This code also runs if users has enabled tab headers for warnings
         //
-        notificationUrls += getTornado()
+        notificationUrls += UtilityNotificationTornado.getTornado(context)
         //
         // Check for CONUS wide MCD or MCD specific to a location if configured
         //
-        notificationUrls += getMcd()
+        notificationUrls += UtilityNotificationMcd.getMcd(context)
 
         //
         // Check for CONUS wide MPD or MCD specific to a location if configured
         //
-        notificationUrls += getMpd()
+        notificationUrls += UtilityNotificationMpd.getMpd(context)
         //
         // Check for CONUS wide Watch
         //
-        notificationUrls += getWatch()
+        notificationUrls += UtilityNotificationWatch.getWatch(context)
         //
         // Let the main program know to update tab headers
         //
@@ -101,7 +94,12 @@ class BackgroundFetch(val context: Context) {
         }
         // check for any text prod notifications
         UtilityNotificationTextProduct.notifyOnAll(context)
-        if (locationNeedsMcd) notificationUrls += UtilityNotificationSpc.sendMcdLocationNotifications(context)
+        //
+        // Check for location specific mcd/swo/spcfw/mpd alerts
+        //
+        if (locationNeedsMcd) {
+            notificationUrls += UtilityNotificationMcd.sendMcdLocationNotifications(context)
+        }
         if (locationNeedsSwo) {
             notificationUrls += UtilityNotificationSpc.sendSwoLocationNotifications(context)
             notificationUrls += UtilityNotificationSpc.sendSwoD48LocationNotifications(context)
@@ -110,7 +108,7 @@ class BackgroundFetch(val context: Context) {
             notificationUrls += UtilityNotificationSpcFireWeather.sendSpcFireWeatherD12LocationNotifications(context)
         }
         if (locationNeedsWpcMpd) {
-            notificationUrls += UtilityNotificationWpc.sendMpdLocationNotifications(context)
+            notificationUrls += UtilityNotificationMpd.sendMpdLocationNotifications(context)
         }
         cancelOldNotifications(notificationUrls)
     }
@@ -126,207 +124,19 @@ class BackgroundFetch(val context: Context) {
         Utility.writePref(context, "NOTIF_STR", notificationString)
     }
 
-    fun getContent() = GlobalScope.launch(uiDispatcher) {
+    @Synchronized fun getContent() = GlobalScope.launch(uiDispatcher) {
         withContext(Dispatchers.IO) {
-            val notificationManagerCompat = NotificationManagerCompat.from(context)
-            val areNotificationsEnabled = notificationManagerCompat.areNotificationsEnabled()
-            UtilityLog.d("WXRADAR", "notifications enabled: $areNotificationsEnabled")
-            if (areNotificationsEnabled || UIPreferences.checkspc) {
-                UtilityLog.d("WXRADAR", "checking for notifications to send")
-                getNotifications()
-            }
-            getWidgetData()
-        }
-    }
-
-    // TODO FIXME move to different file
-    private fun getWidgetData() {
-        UtilityLog.d("WX", "background widget download")
-        (1..Location.numLocations).forEach {
-            val locNum = it.toString()
-            val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
-            val widgetLocNum = Utility.readPref(context, "WIDGET_LOCATION", "1")
-            val widgetsEnabled = Utility.readPref(context, "WIDGETS_ENABLED", "false").startsWith("t")
-            val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
-            if (Location.locations.size > locNumInt && widgetLocNum == locNum && widgetsEnabled) {
-                val currentUpdateTime = ObjectDateTime.currentTimeMillis()
-                val lastUpdateTime = Utility.readPrefLong(context, "WIDGET_DOWNLOAD" + locNum + "_LAST_UPDATE", 0.toLong())
-                if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
-                    val objCc = ObjectCurrentConditions(context, locNumInt)
-                    val objHazards = ObjectHazards(locNumInt)
-                    val objSevenDay = ObjectSevenDay(locNumInt)
-                    val updateTime = ObjectDateTime.currentTimeMillis()
-                    Utility.writePrefLong(context, "WIDGET_DOWNLOAD" + locNum + "_LAST_UPDATE", updateTime)
-                    if (locNum == widgetLocNum && widgetsEnabled) {
-                        UtilityWidget.widgetDownloadData(context, objCc, objSevenDay, objHazards)
-                    }
+            if (timer.isRefreshNeeded(context)) {
+                // https://developer.android.com/develop/ui/views/notifications/notification-permission
+                val notificationManagerCompat = NotificationManagerCompat.from(context)
+                val areNotificationsEnabled = notificationManagerCompat.areNotificationsEnabled()
+                UtilityLog.d("WXRADAR", "notifications enabled: $areNotificationsEnabled")
+                if (areNotificationsEnabled || UIPreferences.checkspc) {
+                    UtilityLog.d("WXRADAR", "checking for notifications to send")
+                    getNotifications()
                 }
+                UtilityWidgetDownload.getWidgetData(context)
             }
         }
-    }
-
-    // TODO FIXME move to different file
-    private fun getTornado(): String {
-        var notificationUrls = ""
-        if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor) {
-            try {
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.FlashFloodWarning]!!.download()
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.download()
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.ThunderstormWarning]!!.download()
-                if (NotificationPreferences.alertTornadoNotification) {
-                    notificationUrls += UtilityNotificationTornado.checkAndSend(context, ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.getData())
-                }
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
-            }
-        }
-        return notificationUrls
-    }
-
-    private fun getWatch(): String {
-        var notificationUrls = ""
-        val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc) {
-            try {
-                val watchData = ObjectPolygonWatch.polygonDataByType[WATCH]!!.getImmediate(context)
-                watchData.numberList.forEachIndexed { index, watchNumber ->
-                    if (NotificationPreferences.alertSpcWatchNotification) {
-                        val noMain = "SPC Watch #$watchNumber"
-                        val mcdPreModified = watchData.htmlList[index].replace("<.*?>".toRegex(), " ")
-                        val polygonType = WATCH
-                        val objectPendingIntents = ObjectPendingIntents(
-                                context,
-                                SpcMcdWatchShowActivity::class.java,
-                                SpcMcdWatchShowActivity.NUMBER,
-                                arrayOf(watchNumber, "", polygonType.toString()),
-                                arrayOf(watchNumber, "sound", polygonType.toString())
-                        )
-                        val cancelStr = "usspcwat$watchNumber"
-                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-                            val sound = NotificationPreferences.alertNotificationSoundSpcwat && !inBlackout
-                            val notificationObj = ObjectNotification(
-                                    context,
-                                    sound,
-                                    noMain,
-                                    mcdPreModified,
-                                    objectPendingIntents.resultPendingIntent,
-                                    GlobalVariables.ICON_ALERT_2,
-                                    mcdPreModified,
-                                    NotificationCompat.PRIORITY_HIGH,
-                                    Color.YELLOW,
-                                    GlobalVariables.ICON_ACTION,
-                                    objectPendingIntents.resultPendingIntent2,
-                                    context.resources.getString(R.string.read_aloud)
-                            )
-                            val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
-                            notificationObj.sendNotification(context, cancelStr, 1, notification)
-                        }
-                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
-                    }
-                } // end forEach
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
-            }
-        }
-        return notificationUrls
-    }
-
-    // TODO FIXME Move mcd/mpd/watch to different file(s)
-    private fun getMcd(): String {
-        var notificationUrls = ""
-        val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val locationNeedsMcd = UtilityNotificationSpc.locationNeedsMcd()
-        if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd) {
-            try {
-                val mcdData = ObjectPolygonWatch.polygonDataByType[MCD]!!.getImmediate(context)
-                mcdData.numberList.forEachIndexed { index, mcdNumber ->
-                    if (NotificationPreferences.alertSpcMcdNotification) {
-                        val noMain = "SPC MCD #$mcdNumber"
-                        val mcdPreModified = mcdData.htmlList[index].replace("<.*?>".toRegex(), " ")
-                        val polygonType = MCD
-                        val objectPendingIntents = ObjectPendingIntents(
-                                context,
-                                SpcMcdWatchShowActivity::class.java,
-                                SpcMcdWatchShowActivity.NUMBER,
-                                arrayOf(mcdNumber, polygonType.toString()),
-                                arrayOf(mcdNumber, polygonType.toString(), "sound")
-                        )
-                        val cancelStr = "usspcmcd$mcdNumber"
-                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-                            val sound = NotificationPreferences.alertNotificationSoundSpcmcd && !inBlackout
-                            val notificationObj = ObjectNotification(
-                                    context,
-                                    sound,
-                                    noMain,
-                                    mcdPreModified,
-                                    objectPendingIntents.resultPendingIntent,
-                                    GlobalVariables.ICON_MCD,
-                                    mcdPreModified,
-                                    NotificationCompat.PRIORITY_HIGH,
-                                    Color.YELLOW,
-                                    GlobalVariables.ICON_ACTION,
-                                    objectPendingIntents.resultPendingIntent2,
-                                    context.resources.getString(R.string.read_aloud)
-                            )
-                            val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
-                            notificationObj.sendNotification(context, cancelStr, 1, notification)
-                        }
-                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
-                    }
-                } // end while find
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
-            }
-        }
-        return notificationUrls
-    }
-
-    private fun getMpd(): String {
-        var notificationUrls = ""
-        val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val locationNeedsWpcMpd = UtilityNotificationWpc.locationNeedsMpd()
-        if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsWpcMpd) {
-            try {
-                val mpdData = ObjectPolygonWatch.polygonDataByType[MPD]!!.getImmediate(context)
-                mpdData.numberList.forEachIndexed { index, mpdNumber ->
-                    if (NotificationPreferences.alertWpcMpdNotification) {
-                        val noMain = "WPC MPD #$mpdNumber"
-                        val mcdPreModified = mpdData.htmlList[index].replace("<.*?>".toRegex(), " ")
-                        val polygonType = MPD
-                        val objectPendingIntents = ObjectPendingIntents(
-                                context,
-                                SpcMcdWatchShowActivity::class.java,
-                                SpcMcdWatchShowActivity.NUMBER,
-                                arrayOf(mpdNumber, polygonType.toString()),
-                                arrayOf(mpdNumber, polygonType.toString(), "sound")
-                        )
-                        val cancelStr = "uswpcmpd$mpdNumber"
-                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-                            val sound = NotificationPreferences.alertNotificationSoundWpcmpd && !inBlackout
-                            val notificationObj = ObjectNotification(
-                                    context,
-                                    sound,
-                                    noMain,
-                                    mcdPreModified,
-                                    objectPendingIntents.resultPendingIntent,
-                                    GlobalVariables.ICON_MPD,
-                                    mcdPreModified,
-                                    NotificationCompat.PRIORITY_HIGH,
-                                    Color.GREEN,
-                                    GlobalVariables.ICON_ACTION,
-                                    objectPendingIntents.resultPendingIntent2,
-                                    context.resources.getString(R.string.read_aloud)
-                            )
-                            val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
-                            notificationObj.sendNotification(context, cancelStr, 1, notification)
-                        }
-                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
-                    }
-                } // end forEach
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
-            }
-        }
-        return notificationUrls
     }
 }

@@ -39,8 +39,12 @@ class DownloadTimer(private val identifier: String) {
         if (identifier.contains("WARNINGS")) {
             refreshDataInMinutes = 3
         }
-        if (identifier == "SEVERE_DASHBOARD_ACTIVITY")
+        if (identifier == "SEVERE_DASHBOARD_ACTIVITY") {
             refreshDataInMinutes = 3
+        }
+        if (identifier == "NOTIFICATIONS_MAIN") {
+            refreshDataInMinutes = 1
+        }
         var refreshNeeded = false
         val currentTime = ObjectDateTime.currentTimeMillis()
         val currentTimeSeconds = currentTime / 1000
