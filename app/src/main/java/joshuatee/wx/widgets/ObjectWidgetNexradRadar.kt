@@ -25,7 +25,6 @@ import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.widgets.WidgetFile.NEXRAD_RADAR
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.Utility
@@ -37,9 +36,9 @@ class ObjectWidgetNexradRadar(context: Context) {
     init {
         val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
         val radarSite = Location.getRid(context, widgetLocationNumber)
-        UtilityWidget.setImage(context, remoteViews, NEXRAD_RADAR.fileName)
+        UtilityWidget.setImage(context, remoteViews, WidgetFile.NEXRAD_RADAR.fileName)
         if (!UIPreferences.widgetPreventTap) {
-            UtilityWidget.setupIntent(context, remoteViews, WXGLRadarActivity::class.java, R.id.iv, WXGLRadarActivity.RID, arrayOf(radarSite), NEXRAD_RADAR.action)
+            UtilityWidget.setupIntent(context, remoteViews, WXGLRadarActivity::class.java, R.id.iv, WXGLRadarActivity.RID, arrayOf(radarSite), WidgetFile.NEXRAD_RADAR.action)
         }
     }
 

@@ -52,7 +52,7 @@ object GlobalVariables {
     const val pre2Pattern = "<pre>(.*?)</pre>"
 
     const val ICON_ALERT_2 = R.drawable.ic_report_24dp
-    const val ICON_MAP = R.drawable.ic_public_24dp
+    const val ICON_MAP = R.drawable.ic_public_24dp_white
     const val ICON_MPD = R.drawable.ic_brightness_7_24dp
     const val ICON_TORNADO = R.drawable.ic_flash_off_24dp
     const val ICON_MCD = R.drawable.ic_directions_24dp

@@ -25,13 +25,13 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.widgets.WidgetFile.NEXRAD_RADAR
+import joshuatee.wx.widgets.WidgetFile
 import joshuatee.wx.widgets.UtilityWidget
 import joshuatee.wx.widgets.UtilityWidgetDownload
 
 class WidgetNexrad : AppWidgetProvider() {
 
-    private val type = NEXRAD_RADAR
+    private val type = WidgetFile.NEXRAD_RADAR
 
     override fun onDisabled(context: Context) {
         UtilityWidget.disableWidget(context, type)

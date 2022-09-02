@@ -26,16 +26,15 @@ import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.nhc.NhcActivity
-import joshuatee.wx.widgets.WidgetFile.NHC
 
 class ObjectWidgetNhc(context: Context) {
 
     private val remoteViews = RemoteViews(context.packageName, R.layout.widget_generic_layout)
 
     init {
-        UtilityWidget.setImage(context, remoteViews, NHC.fileName + "0")
+        UtilityWidget.setImage(context, remoteViews, WidgetFile.NHC.fileName + "0")
         if (!UIPreferences.widgetPreventTap) {
-            UtilityWidget.setupIntent(context, remoteViews, NhcActivity::class.java, R.id.iv, NHC.action + "0")
+            UtilityWidget.setupIntent(context, remoteViews, NhcActivity::class.java, R.id.iv, WidgetFile.NHC.action + "0")
         }
     }
 

@@ -25,13 +25,13 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.widgets.WidgetFile.SPCMESO
+import joshuatee.wx.widgets.WidgetFile
 import joshuatee.wx.widgets.UtilityWidget
 import joshuatee.wx.widgets.UtilityWidgetDownload
 
 class WidgetSPCMESO : AppWidgetProvider() {
 
-    private val type = SPCMESO
+    private val type = WidgetFile.SPCMESO
 
     override fun onDisabled(context: Context) {
         UtilityWidget.disableWidget(context, type)

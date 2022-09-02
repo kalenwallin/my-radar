@@ -26,7 +26,6 @@ import android.content.Intent
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.widgets.WidgetFile.VIS
 import joshuatee.wx.vis.GoesActivity
 
 class ObjectWidgetVis(context: Context) {
@@ -36,9 +35,9 @@ class ObjectWidgetVis(context: Context) {
     init {
         val intentHome = Intent("android.intent.action.MAIN")
         intentHome.addCategory("android.intent.category.HOME")
-        UtilityWidget.setImage(context, remoteViews, VIS.fileName)
+        UtilityWidget.setImage(context, remoteViews, WidgetFile.VIS.fileName)
         if (!UIPreferences.widgetPreventTap) {
-            UtilityWidget.setupIntent(context, remoteViews, GoesActivity::class.java, R.id.iv, GoesActivity.RID, arrayOf(""), VIS.action)
+            UtilityWidget.setupIntent(context, remoteViews, GoesActivity::class.java, R.id.iv, GoesActivity.RID, arrayOf(""), WidgetFile.VIS.action)
         }
     }
 

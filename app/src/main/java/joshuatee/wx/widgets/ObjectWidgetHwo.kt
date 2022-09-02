@@ -27,7 +27,6 @@ import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.WfoTextActivity
-import joshuatee.wx.widgets.WidgetFile.HWO
 import joshuatee.wx.util.Utility
 
 class ObjectWidgetHwo(context: Context) {
@@ -41,7 +40,7 @@ class ObjectWidgetHwo(context: Context) {
         remoteViews.setTextViewText(R.id.text1, Utility.fromHtml(hwo))
         remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
         if (!UIPreferences.widgetPreventTap) {
-            UtilityWidget.setupIntent(context, remoteViews, WfoTextActivity::class.java, R.id.text1, WfoTextActivity.URL, arrayOf(wfo, "HWO"), HWO.action)
+            UtilityWidget.setupIntent(context, remoteViews, WfoTextActivity::class.java, R.id.text1, WfoTextActivity.URL, arrayOf(wfo, "HWO"), WidgetFile.HWO.action)
         }
     }
 

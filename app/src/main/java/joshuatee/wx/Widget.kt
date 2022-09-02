@@ -26,7 +26,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import joshuatee.wx.notifications.UtilityWXJobService
-import joshuatee.wx.widgets.WidgetFile.*
+import joshuatee.wx.widgets.WidgetFile
 import joshuatee.wx.util.Utility
 import joshuatee.wx.widgets.UtilityWidget
 
@@ -39,7 +39,7 @@ class Widget : AppWidgetProvider() {
     }
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-        UtilityWidget.update(context, CCLegacy)
+        UtilityWidget.update(context, WidgetFile.CCLegacy)
     }
 
     override fun onReceive(context: Context, intent: Intent) {

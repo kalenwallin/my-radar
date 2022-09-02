@@ -25,7 +25,6 @@ import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.widgets.WidgetFile.SPCSWO
 import joshuatee.wx.spc.SpcSwoActivity
 
 class ObjectWidgetSpcSwo(context: Context) {
@@ -36,9 +35,9 @@ class ObjectWidgetSpcSwo(context: Context) {
     init {
         ivList.indices.forEach {
             val dayAsString = (it + 1).toString()
-            UtilityWidget.setImage(context, remoteViews, ivList[it], SPCSWO.fileName + dayAsString)
+            UtilityWidget.setImage(context, remoteViews, ivList[it], WidgetFile.SPCSWO.fileName + dayAsString)
             if (!UIPreferences.widgetPreventTap) {
-                UtilityWidget.setupIntent(context, remoteViews, SpcSwoActivity::class.java, ivList[it], SpcSwoActivity.NUMBER, arrayOf(dayAsString, ""), SPCSWO.action + dayAsString)
+                UtilityWidget.setupIntent(context, remoteViews, SpcSwoActivity::class.java, ivList[it], SpcSwoActivity.NUMBER, arrayOf(dayAsString, ""), WidgetFile.SPCSWO.action + dayAsString)
             }
         }
     }

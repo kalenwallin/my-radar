@@ -25,7 +25,6 @@ import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.widgets.WidgetFile.MOSAIC_RADAR
 import joshuatee.wx.radar.AwcRadarMosaicActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity
 
@@ -34,12 +33,12 @@ class ObjectWidgetMosaicRadar(context: Context) {
     private val remoteViews = RemoteViews(context.packageName, R.layout.widget_generic_layout)
 
     init {
-        UtilityWidget.setImage(context, remoteViews, MOSAIC_RADAR.fileName)
+        UtilityWidget.setImage(context, remoteViews, WidgetFile.MOSAIC_RADAR.fileName)
         if (!UIPreferences.widgetPreventTap) {
             if (UIPreferences.useAwcMosaic) {
-                UtilityWidget.setupIntent(context, remoteViews, AwcRadarMosaicActivity::class.java, R.id.iv, AwcRadarMosaicActivity.URL, arrayOf("widget"), MOSAIC_RADAR.action)
+                UtilityWidget.setupIntent(context, remoteViews, AwcRadarMosaicActivity::class.java, R.id.iv, AwcRadarMosaicActivity.URL, arrayOf("widget"), WidgetFile.MOSAIC_RADAR.action)
             } else {
-                UtilityWidget.setupIntent(context, remoteViews, RadarMosaicNwsActivity::class.java, R.id.iv, RadarMosaicNwsActivity.URL, arrayOf(""), MOSAIC_RADAR.action)
+                UtilityWidget.setupIntent(context, remoteViews, RadarMosaicNwsActivity::class.java, R.id.iv, RadarMosaicNwsActivity.URL, arrayOf(""), WidgetFile.MOSAIC_RADAR.action)
             }
         }
     }

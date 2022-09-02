@@ -34,17 +34,22 @@
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
+// [ADD] Settings->Main, update Notifications label if App not allowed to send
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 // [FIX] seperate the cc/7day notif timer from the widget download timer
 // [REF] review notification code naming standards
-// [REF] move all widget code (save toplevel items called out in manifest) to widgets/
 // [ADD] have DownloadTimer take enum not String
-// [REF] don't use short notation AFD vs WidgetFile.AFD
+// [ADD] have notifications not use getImmediate
+// [REF] MCD notif - conus wide should use location specific send method
+// [FIX] conective outlook notif icon not working
 ```
 [[_TOC_]]
 
 ## 55696 2022_09_02
-* [REF] refactor - start moving all widget stuff into widgets/ (save toplevel which must remain there)
+* [REF] refactor - move all widget stuff into widgets/ (save top-level which must remain there)
+* [REF] don't use short notation AFD vs WidgetFile.AFD
+* [FIX] SPC convective outlook notif icon was displaying as all black
+* [REF] WPC MPD notifications - share common send code between CONUS and location specific
 
 ## 55695 2022_09_02
 * [REF] refactor in BackgroundFetch - move tor/wat/mcd/mpd to different files

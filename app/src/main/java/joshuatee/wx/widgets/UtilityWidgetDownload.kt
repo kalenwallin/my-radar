@@ -30,7 +30,6 @@ import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.UtilityNhc
 import joshuatee.wx.objects.*
-import joshuatee.wx.widgets.WidgetFile.*
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
@@ -66,18 +65,18 @@ internal object UtilityWidgetDownload {
 
     fun download(context: Context, widgetType: WidgetFile) {
         when (widgetType) {
-            NEXRAD_RADAR -> nexrad(context)
-            SPCMESO -> generic(context, SPCMESO, "SPCMESO1")
-            STRPT -> generic(context, STRPT, "STRPT")
-            CONUSWV -> generic(context, CONUSWV, "CONUSWV")
-            SPCSWO -> downloadSpcSwo(context)
-            WPCIMG -> wpcImage(context, widgetType)
-            NHC -> nhc(context, widgetType)
-            VIS -> vis(context)
-            HWO -> hwo(context)
-            TEXT_WPC -> textWpc(context)
-            AFD -> afd(context)
-            MOSAIC_RADAR -> radarMosaic(context)
+            WidgetFile.NEXRAD_RADAR -> nexrad(context)
+            WidgetFile.SPCMESO -> generic(context, WidgetFile.SPCMESO, "SPCMESO1")
+            WidgetFile.STRPT -> generic(context, WidgetFile.STRPT, "STRPT")
+            WidgetFile.CONUSWV -> generic(context, WidgetFile.CONUSWV, "CONUSWV")
+            WidgetFile.SPCSWO -> downloadSpcSwo(context)
+            WidgetFile.WPCIMG -> wpcImage(context, widgetType)
+            WidgetFile.NHC -> nhc(context, widgetType)
+            WidgetFile.VIS -> vis(context)
+            WidgetFile.HWO -> hwo(context)
+            WidgetFile.TEXT_WPC -> textWpc(context)
+            WidgetFile.AFD -> afd(context)
+            WidgetFile.MOSAIC_RADAR -> radarMosaic(context)
             else -> {}
         }
     }
@@ -113,7 +112,7 @@ internal object UtilityWidgetDownload {
             } else {
                 UtilityImg.getBlankBitmap()
             }
-            saveImage(context, bitmap, NEXRAD_RADAR.fileName)
+            saveImage(context, bitmap, WidgetFile.NEXRAD_RADAR.fileName)
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
@@ -127,14 +126,14 @@ internal object UtilityWidgetDownload {
     private fun downloadSpcSwo(context: Context) {
         listOf("1", "2", "3", "4").forEach {
             val bitmap = UtilityDownload.getImageProduct(context, "SWOD$it")
-            saveImage(context, bitmap, SPCSWO.fileName + it)
+            saveImage(context, bitmap, WidgetFile.SPCSWO.fileName + it)
         }
     }
 
     private fun vis(context: Context) {
         try {
             val bitmap = UtilityDownload.getImageProduct(context, "GOES16")
-            saveImage(context, bitmap, VIS.fileName)
+            saveImage(context, bitmap, WidgetFile.VIS.fileName)
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
@@ -183,7 +182,7 @@ internal object UtilityWidgetDownload {
 
     private fun radarMosaic(context: Context) {
         try {
-            saveImage(context, UtilityDownload.getRadarMosaic(context), MOSAIC_RADAR.fileName)
+            saveImage(context, UtilityDownload.getRadarMosaic(context), WidgetFile.MOSAIC_RADAR.fileName)
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
