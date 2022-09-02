@@ -34,7 +34,7 @@
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
-
+// [ADD] moved rarely used settings to advanced area
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 // [FIX] seperate the cc/7day notif timer from the widget download timer
 // [REF] review notification code naming standards
