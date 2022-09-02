@@ -22,6 +22,7 @@
 package joshuatee.wx.settings
 
 import android.os.Bundle
+import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
@@ -35,6 +36,8 @@ import joshuatee.wx.util.*
 class SettingsMainActivity : BaseActivity() {
 
     private lateinit var box: VBox
+    private var notifStatus = ""
+    private lateinit var notifCard: CardText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
@@ -49,11 +52,27 @@ class SettingsMainActivity : BaseActivity() {
         CardText(this, box, "Colors", textSize, SettingsColorsActivity::class.java, padding)
         CardText(this, box, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
         CardText(this, box, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
-        CardText(this, box, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
+        notifCard = CardText(this, box, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
         CardText(this, box, "PlayList", textSize, { Route.playlist(this) }, padding)
         CardText(this, box, "Radar", textSize, SettingsRadarActivity::class.java, padding)
         CardText(this, box, "User Interface", textSize, SettingsUIActivity::class.java, padding)
         CardText(this, box, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
+        updateNotificationStatus()
+    }
+
+    private fun updateNotificationStatus() {
+        val notificationManagerCompat = NotificationManagerCompat.from(this)
+        notifStatus = if (!notificationManagerCompat.areNotificationsEnabled()) {
+            " (blocked for app)"
+        } else {
+            ""
+        }
+        notifCard.text = "Notifications$notifStatus"
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateNotificationStatus()
     }
 
     override fun onStop() {
@@ -65,4 +84,6 @@ class SettingsMainActivity : BaseActivity() {
             Utility.writePref(this, "RESTART_NOTIF", "false")
         }
     }
+
+
 }

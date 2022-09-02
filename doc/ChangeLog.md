@@ -34,7 +34,7 @@
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
-// [ADD] Settings->Main, update Notifications label if App not allowed to send
+
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 // [FIX] seperate the cc/7day notif timer from the widget download timer
 // [REF] review notification code naming standards
@@ -46,6 +46,7 @@
 [[_TOC_]]
 
 ## 55697 2022_09_02
+* [ADD] Settings->Main, update Notifications label if App not allowed to send
 
 ## 55696 2022_09_02
 * [REF] refactor - move all widget stuff into widgets/ (save top-level which must remain there)
