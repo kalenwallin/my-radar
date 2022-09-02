@@ -51,10 +51,9 @@ internal object UtilityNotificationMpd {
         if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsWpcMpd) {
             try {
                 val mpdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.getImmediate(context)
-                mpdData.numberList.forEachIndexed { _, mpdNumber ->
+                mpdData.numberList.forEach {
                     if (NotificationPreferences.alertWpcMpdNotification) {
-
-                        notificationUrls += sendMpdNotification(context, "CONUS", mpdNumber)
+                        notificationUrls += sendMpdNotification(context, "CONUS", it)
 
 //                        val noMain = "WPC MPD #$mpdNumber"
 //                        val mcdPreModified = mpdData.htmlList[index].replace("<.*?>".toRegex(), " ")
