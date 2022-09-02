@@ -51,7 +51,7 @@ internal object UtilityNotificationMcd {
 
     fun getMcd(context: Context): String {
         var notificationUrls = ""
-        val inBlackout = UtilityNotificationUtils.checkBlackOut()
+//        val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationNeedsMcd = locationNeedsMcd()
         if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd) {
             try {
@@ -157,7 +157,12 @@ internal object UtilityNotificationMcd {
         val resultPendingIntent2 = PendingIntent.getActivity(context, requestID + 1, resultIntent2, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val cancelString = "spcmcdloc$mdNo$locNum"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
-            val sound = Location.locations[locNumInt].sound && !inBlackout
+//            val sound = Location.locations[locNumInt].sound && !inBlackout
+            val sound = if (locNum == "CONUS") {
+                NotificationPreferences.alertNotificationSoundSpcmcd && !inBlackout
+            } else {
+                Location.locations[locNumInt].sound && !inBlackout
+            }
             val objectNotification = ObjectNotification(
                     context,
                     sound,
