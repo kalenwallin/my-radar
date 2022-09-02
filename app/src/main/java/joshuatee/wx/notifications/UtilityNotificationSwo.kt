@@ -63,7 +63,8 @@ internal object UtilityNotificationSwo {
                     val objectPendingIntents = ObjectPendingIntents(
                             context, SpcSwoActivity::class.java,
                             SpcSwoActivity.NUMBER,
-                            arrayOf((it + 1).toString(), ""), arrayOf((it + 1).toString(), "sound")
+                            arrayOf((it + 1).toString(), ""),
+                            arrayOf((it + 1).toString(), "sound")
                     )
                     val cancelString = "usspcswo" + it.toString() + threatLevel[0] + validTime
                     if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
