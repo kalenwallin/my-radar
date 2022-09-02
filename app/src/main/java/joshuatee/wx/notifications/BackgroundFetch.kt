@@ -27,6 +27,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
@@ -249,8 +250,8 @@ class BackgroundFetch(val context: Context) {
 
     fun getContent() = GlobalScope.launch(uiDispatcher) {
         withContext(Dispatchers.IO) {
-            // FIXME TODO add query code
-            val areNotificationsEnabled = true
+            val notificationManagerCompat = NotificationManagerCompat.from(context)
+            val areNotificationsEnabled = notificationManagerCompat.areNotificationsEnabled()
             if (areNotificationsEnabled || UIPreferences.checkspc) {
                 getNotifications()
             }
