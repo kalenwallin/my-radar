@@ -21,7 +21,6 @@
 
 package joshuatee.wx.ui
 
-import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -51,7 +50,7 @@ abstract class BaseActivity : AppCompatActivity() {
             toolbar.setOnClickListener { toolbarBottom.showOverflowMenu() }
             toolbarBottom.setOnClickListener { toolbarBottom.showOverflowMenu() }
         } else {
-            toolbarBottom = Toolbar(this as Context)
+            toolbarBottom = Toolbar(this)
         }
         objectToolbarBottom = ObjectToolbar(toolbarBottom)
         UtilityToolbar.setElevation(toolbar)
