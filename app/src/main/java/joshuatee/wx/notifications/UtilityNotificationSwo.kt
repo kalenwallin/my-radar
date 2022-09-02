@@ -168,7 +168,10 @@ internal object UtilityNotificationSwo {
         val resultIntent = Intent(context, SpcSwoActivity::class.java)
         val resultIntent2 = Intent(context, SpcSwoActivity::class.java)
         var dayStrArg = day.toString()
-        if (day > 3) dayStrArg = "4-8"
+        if (day > 3) {
+            dayStrArg = "4-8"
+        }
+        // TODO FIXME
         resultIntent.putExtra(SpcSwoActivity.NUMBER, arrayOf(dayStrArg, ""))
         resultIntent2.putExtra(SpcSwoActivity.NUMBER, arrayOf(dayStrArg, "sound"))
         val stackBuilder = TaskStackBuilder.create(context)

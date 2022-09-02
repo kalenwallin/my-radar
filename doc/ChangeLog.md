@@ -42,6 +42,7 @@
 // [FIX] mcd/mpd notifs - use ObjectPendingIntents from UtilityNotificationWatch if possible
 // [REF] var naming in mcd/mpd/watch notif
 // [FIX] ObjectNotification, see if noBody and noSummary are redundant
+// [REF] SPC SWO notif needs work
 ```
 [[_TOC_]]
 
