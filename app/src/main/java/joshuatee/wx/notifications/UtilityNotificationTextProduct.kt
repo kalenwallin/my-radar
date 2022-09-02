@@ -78,7 +78,7 @@ object UtilityNotificationTextProduct {
         }
     }
 
-    private fun send(context: Context, prod: String, firstLine: String, textBody: String) {
+    private fun send(context: Context, label: String, firstLine: String, textBody: String) {
         //val noBody = Utility.fromHtml(textBody)
         val text = Utility.fromHtml(textBody)
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
@@ -86,14 +86,14 @@ object UtilityNotificationTextProduct {
                 context,
                 TextScreenActivity::class.java,
                 TextScreenActivity.URL,
-                arrayOf(textBody, prod, ""),
-                arrayOf(textBody, prod, "sound")
+                arrayOf(textBody, label, ""),
+                arrayOf(textBody, label, "sound")
         )
         val sound = NotificationPreferences.alertNotificationSoundTextProd && !inBlackout
         val objectNotification = ObjectNotification(
                 context,
                 sound,
-                prod,
+                label,
                 text,
                 objectPendingIntents.resultPendingIntent,
                 GlobalVariables.ICON_CURRENT_WHITE,
