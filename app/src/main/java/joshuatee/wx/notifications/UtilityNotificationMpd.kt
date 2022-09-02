@@ -126,21 +126,21 @@ internal object UtilityNotificationMpd {
     }
 
     private fun sendMpdNotification(context: Context, locNum: String, mdNo: String): String {
-        val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
+        val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
 //        val locLabelStr = "(" + Location.getName(locNumInt) + ") "
-        val locLabelStr = if (locNum == "CONUS") {
+        val locationLabel = if (locNum == "CONUS") {
             "(CONUS) "
         } else {
-            "(" + Location.getName(locNumInt) + ") "
+            "(" + Location.getName(locationIndex) + ") "
         }
         val iconAlert = if (locNum == "CONUS") {
             GlobalVariables.ICON_MPD
         } else {
             GlobalVariables.ICON_ALERT
         }
-        val mcdPre = UtilityDownload.getTextProduct(context, "WPCMPD$mdNo").replace("<.*?>".toRegex(), " ")
-        val noMain = "$locLabelStr WPC MPD #$mdNo"
+        val text = UtilityDownload.getTextProduct(context, "WPCMPD$mdNo").replace("<.*?>".toRegex(), " ")
+        val label = "$locationLabel WPC MPD #$mdNo"
         val polygonType = PolygonType.MPD
         val objectPendingIntents = ObjectPendingIntents(
                 context,
@@ -149,22 +149,22 @@ internal object UtilityNotificationMpd {
                 arrayOf(mdNo, polygonType.toString(), ""),
                 arrayOf(mdNo, polygonType.toString(), "sound")
         )
-        val cancelStr = "wpcmpdloc$mdNo$locNum"
-        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+        val cancelString = "wpcmpdloc$mdNo$locNum"
+        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
 //            var sound = Location.locations[locNumInt].sound && !inBlackout
             val sound = if (locNum == "CONUS") {
                 NotificationPreferences.alertNotificationSoundWpcmpd && !inBlackout
             } else {
-                Location.locations[locNumInt].sound && !inBlackout
+                Location.locations[locationIndex].sound && !inBlackout
             }
             val objectNotification = ObjectNotification(
                     context,
                     sound,
-                    noMain,
-                    mcdPre,
+                    label,
+                    text,
                     objectPendingIntents.resultPendingIntent,
                     iconAlert,
-                    mcdPre,
+                    text,
                     NotificationCompat.PRIORITY_HIGH, // was Notification.PRIORITY_DEFAULT
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
@@ -172,8 +172,8 @@ internal object UtilityNotificationMpd {
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-            objectNotification.sendNotification(context, cancelStr, 1, notification)
+            objectNotification.sendNotification(context, cancelString, 1, notification)
         }
-        return cancelStr + NotificationPreferences.notificationStrSep
+        return cancelString + NotificationPreferences.notificationStrSep
     }
 }

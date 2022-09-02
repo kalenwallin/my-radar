@@ -128,23 +128,23 @@ internal object UtilityNotificationMcd {
     }
 
     private fun sendMcdNotification(context: Context, locNum: String, mdNo: String): String {
-        val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
+        val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
 //        val locLabel = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
         val requestID = ObjectDateTime.currentTimeMillis().toInt()
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
 //        val locLabelStr = "($locLabel) "
-        val locLabelStr = if (locNum == "CONUS") {
+        val locationLabel = if (locNum == "CONUS") {
             "(CONUS) "
         } else {
-            "(" + Location.getName(locNumInt) + ") "
+            "(" + Location.getName(locationIndex) + ") "
         }
         val iconAlert = if (locNum == "CONUS") {
             GlobalVariables.ICON_MCD
         } else {
             GlobalVariables.ICON_ALERT
         }
-        val mcdPre = UtilityDownload.getTextProduct(context, "SPCMCD$mdNo").replace("<.*?>".toRegex(), " ")
-        val noMain = "$locLabelStr SPC MCD #$mdNo"
+        val text = UtilityDownload.getTextProduct(context, "SPCMCD$mdNo").replace("<.*?>".toRegex(), " ")
+        val label = "$locationLabel SPC MCD #$mdNo"
 //        val resultIntent = Intent(context, SpcMcdWatchShowActivity::class.java)
 //        val resultIntent2 = Intent(context, SpcMcdWatchShowActivity::class.java)
         val polygonType = PolygonType.MCD
@@ -170,16 +170,16 @@ internal object UtilityNotificationMcd {
             val sound = if (locNum == "CONUS") {
                 NotificationPreferences.alertNotificationSoundSpcmcd && !inBlackout
             } else {
-                Location.locations[locNumInt].sound && !inBlackout
+                Location.locations[locationIndex].sound && !inBlackout
             }
             val objectNotification = ObjectNotification(
                     context,
                     sound,
-                    noMain,
-                    mcdPre,
+                    label,
+                    text,
                     objectPendingIntents.resultPendingIntent,
                     iconAlert,
-                    mcdPre,
+                    text,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,

@@ -43,27 +43,27 @@ internal object UtilityNotificationWatch {
                 val watchData = ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.getImmediate(context)
                 watchData.numberList.forEachIndexed { index, watchNumber ->
                     if (NotificationPreferences.alertSpcWatchNotification) {
-                        val noMain = "(CONUS) SPC Watch #$watchNumber"
-                        val mcdPreModified = watchData.htmlList[index].replace("<.*?>".toRegex(), " ")
+                        val label = "(CONUS) SPC Watch #$watchNumber"
+                        val text = watchData.htmlList[index].replace("<.*?>".toRegex(), " ")
                         val polygonType = PolygonType.WATCH
                         val objectPendingIntents = ObjectPendingIntents(
                                 context,
                                 SpcMcdWatchShowActivity::class.java,
                                 SpcMcdWatchShowActivity.NUMBER,
-                                arrayOf(watchNumber, "", polygonType.toString()),
-                                arrayOf(watchNumber, "sound", polygonType.toString())
+                                arrayOf(watchNumber, polygonType.toString(), ""),
+                                arrayOf(watchNumber, polygonType.toString(), "sound")
                         )
-                        val cancelStr = "usspcwat$watchNumber"
-                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+                        val cancelString = "usspcwat$watchNumber"
+                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
                             val sound = NotificationPreferences.alertNotificationSoundSpcwat && !inBlackout
                             val notificationObj = ObjectNotification(
                                     context,
                                     sound,
-                                    noMain,
-                                    mcdPreModified,
+                                    label,
+                                    text,
                                     objectPendingIntents.resultPendingIntent,
                                     GlobalVariables.ICON_ALERT_2,
-                                    mcdPreModified,
+                                    text,
                                     NotificationCompat.PRIORITY_HIGH,
                                     Color.YELLOW,
                                     GlobalVariables.ICON_ACTION,
@@ -71,9 +71,9 @@ internal object UtilityNotificationWatch {
                                     context.resources.getString(R.string.read_aloud)
                             )
                             val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
-                            notificationObj.sendNotification(context, cancelStr, 1, notification)
+                            notificationObj.sendNotification(context, cancelString, 1, notification)
                         }
-                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
+                        notificationUrls += cancelString + NotificationPreferences.notificationStrSep
                     }
                 } // end forEach
             } catch (e: Exception) {
