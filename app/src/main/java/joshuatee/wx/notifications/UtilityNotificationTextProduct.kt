@@ -79,7 +79,6 @@ object UtilityNotificationTextProduct {
     }
 
     private fun send(context: Context, label: String, firstLine: String, textBody: String) {
-        //val noBody = Utility.fromHtml(textBody)
         val text = Utility.fromHtml(textBody)
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val objectPendingIntents = ObjectPendingIntents(
