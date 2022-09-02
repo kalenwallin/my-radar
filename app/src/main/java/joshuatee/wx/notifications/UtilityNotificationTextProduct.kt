@@ -79,8 +79,8 @@ object UtilityNotificationTextProduct {
     }
 
     private fun send(context: Context, prod: String, firstLine: String, textBody: String) {
-        val noBody = Utility.fromHtml(textBody)
-        val noSummary = Utility.fromHtml(textBody)
+        //val noBody = Utility.fromHtml(textBody)
+        val text = Utility.fromHtml(textBody)
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val objectPendingIntents = ObjectPendingIntents(
                 context,
@@ -94,10 +94,10 @@ object UtilityNotificationTextProduct {
                 context,
                 sound,
                 prod,
-                noBody,
+                text,
                 objectPendingIntents.resultPendingIntent,
                 GlobalVariables.ICON_CURRENT_WHITE,
-                noSummary,
+                text,
                 NotificationCompat.PRIORITY_HIGH,
                 Color.YELLOW,
                 GlobalVariables.ICON_ACTION,
