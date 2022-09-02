@@ -255,7 +255,7 @@ class BackgroundFetch(val context: Context) {
             if (areNotificationsEnabled || UIPreferences.checkspc) {
                 getNotifications()
             }
-//            getWidgetData()
+            getWidgetData()
         }
     }
 
@@ -282,5 +282,17 @@ class BackgroundFetch(val context: Context) {
                 }
             }
         }
+    }
+
+    private fun getWatch() {
+        
+    }
+
+    private fun getMcd() {
+
+    }
+
+    private fun getMpd() {
+
     }
 }

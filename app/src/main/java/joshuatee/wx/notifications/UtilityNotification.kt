@@ -167,8 +167,8 @@ object UtilityNotification {
         var noSummary: String
         var locLabelStr: String
         if (Location.locations.size > locNumInt && (Location.locations[locNumInt].ccNotification
-                        || Location.locations[locNumInt].sevenDayNotification
-                        || widgetLocNum == locNum && widgetsEnabled)
+                        || Location.locations[locNumInt].sevenDayNotification)
+                      //  || widgetLocNum == locNum && widgetsEnabled) 2022-09-02 moved to BackgroundFetch
         ) {
             locLabel = " current conditions"
             locLabelStr = "(" + Location.getName(locNumInt) + ")" + locLabel
@@ -186,13 +186,14 @@ object UtilityNotification {
             }
             if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
                 val objCc = ObjectCurrentConditions(context, locNumInt)
-                val objHazards = ObjectHazards(locNumInt)
+                // val objHazards = ObjectHazards(locNumInt) 2022-09-02 moved to BackgroundFetch
                 val objSevenDay = ObjectSevenDay(locNumInt)
                 val updateTime = ObjectDateTime.currentTimeMillis()
                 Utility.writePrefLong(context, "CC" + locNum + "_LAST_UPDATE", updateTime)
-                if (locNum == widgetLocNum && widgetsEnabled) {
-                    UtilityWidget.widgetDownloadData(context, objCc, objSevenDay, objHazards)
-                }
+                // 2022-09-02 moved to BackgroundFetch
+//                if (locNum == widgetLocNum && widgetsEnabled) {
+//                    UtilityWidget.widgetDownloadData(context, objCc, objSevenDay, objHazards)
+//                }
                 if (Location.locations[locNumInt].ccNotification) {
                     noMain = locLabelStr
                     noBody = objCc.data + GlobalVariables.newline + objCc.status
