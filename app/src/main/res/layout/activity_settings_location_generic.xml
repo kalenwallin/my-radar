@@ -102,7 +102,7 @@
                         android:id="@+id/notif_text_perm"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="Please make sure notifications are explicitly allowed."
+                        android:text="Please make sure notifications are explicitly allowed if you enable any items below. If using Android 13 or higher, tap here to allow permissions."
                         />
                 </LinearLayout>
             </ScrollView>

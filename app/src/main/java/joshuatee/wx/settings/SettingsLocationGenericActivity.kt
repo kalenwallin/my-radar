@@ -27,6 +27,8 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.*
 import android.widget.*
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
@@ -81,6 +83,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var box: VBox
     private lateinit var relativeLayout: RelativeLayout
     private lateinit var notifText: AppCompatTextView
+    private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
@@ -92,14 +95,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         box = VBox.fromResource(this)
         relativeLayout = findViewById(R.id.rl)
         notifText = findViewById(R.id.notif_text_perm)
-        notifText.visibility = View.GONE
-        val notificationManagerCompat = NotificationManagerCompat.from(this)
-        if (!notificationManagerCompat.areNotificationsEnabled()) {
-            notifText.visibility = View.VISIBLE
-            notifText.setOnClickListener {
-                UtilityLog.d("wx", "test")
-            }
-        }
+        requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+//        adjustNotificationLabel()
         objectToolbarBottom.connect(this)
         ObjectFab(this, R.id.fab) { saveLocation() }
         Card(this, R.id.cv1)
@@ -108,6 +105,19 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         updateSubTitle()
         adjustForWhiteTheme()
         hideNonUSNotifications()
+    }
+
+    private fun adjustNotificationLabel() {
+        notifText.visibility = View.GONE
+        val notificationManagerCompat = NotificationManagerCompat.from(this)
+        if (!notificationManagerCompat.areNotificationsEnabled()) {
+            notifText.visibility = View.VISIBLE
+            notifText.setOnClickListener {
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            }
+        }
     }
 
     private fun initializeDataStructures() {
@@ -227,6 +237,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         ).forEach{
             box.addWidget(it.get())
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        adjustNotificationLabel()
     }
 
     // This is needed because CA locations requires navigating to a new activity FIXME TODO remove after 2023
