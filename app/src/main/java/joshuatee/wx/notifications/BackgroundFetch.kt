@@ -215,6 +215,7 @@ class BackgroundFetch(val context: Context) {
                     NotificationPreferences.alertNhcAtlNotification)
         }
         // send 7day and current conditions notifications for locations
+        // TODO FIXME also downloads widget data
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
             notificationUrls += UtilityNotification.sendNotificationCurrentConditions(context, it.toString(), requestID, requestID + 1)
@@ -247,6 +248,13 @@ class BackgroundFetch(val context: Context) {
     }
 
     fun getContent() = GlobalScope.launch(uiDispatcher) {
-        withContext(Dispatchers.IO) { getNotifications() }
+        withContext(Dispatchers.IO) {
+            getNotifications()
+            getWidgetData()
+        }
+    }
+
+    private fun getWidgetData() {
+        UtilityLog.d("WX", "background widget download")
     }
 }

@@ -35,7 +35,7 @@
 // [ADD] SPC Meso - add more layers (enhance util image)
 // [ADD] SPC Meso - topo and county don't work together
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
-// [ADD] separate widget download from main notifications processing
+// [ADD] separate widget download from main notifications processing - UtilityNotification.sendNotificationCurrentConditions
 // [ADD] (check for notification perm before doing background job - tab settings/widgets as well) notif perm https://developer.android.com/develop/ui/views/notifications/notification-permission
 ```
 [[_TOC_]]
