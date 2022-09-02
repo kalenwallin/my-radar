@@ -39,7 +39,7 @@
 // [REF] review notification code naming standards
 // [REF] move all widget code (save toplevel items called out in manifest) to widgets/
 // [ADD] have DownloadTimer take enum not String
-// [REF] rename UtilityNotifSpc , remove UtilityNotificationWpc
+// [REF] rename UtilityNotifSpc
 ```
 [[_TOC_]]
 
