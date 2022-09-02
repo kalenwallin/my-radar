@@ -51,9 +51,9 @@ internal object UtilityNotificationMcd {
         if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd) {
             try {
                 val mcdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.getImmediate(context)
-                mcdData.numberList.forEachIndexed { _, mcdNumber ->
+                mcdData.numberList.forEachIndexed { index, mcdNumber ->
                     if (NotificationPreferences.alertSpcMcdNotification) {
-                        notificationUrls += sendMcdNotification(context, "CONUS", mcdNumber)
+                        notificationUrls += sendMcdNotification(context, "CONUS", mcdNumber, mcdData.htmlList[index].replace("<.*?>".toRegex(), " "))
 
 //                        val noMain = "SPC MCD #$mcdNumber"
 //                        val mcdPreModified = mcdData.htmlList[index].replace("<.*?>".toRegex(), " ")
@@ -122,7 +122,7 @@ internal object UtilityNotificationMcd {
         return notifUrls
     }
 
-    private fun sendMcdNotification(context: Context, locNum: String, mdNo: String): String {
+    private fun sendMcdNotification(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
 //        val locLabel = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
 //        val requestID = ObjectDateTime.currentTimeMillis().toInt()
@@ -138,7 +138,14 @@ internal object UtilityNotificationMcd {
         } else {
             GlobalVariables.ICON_ALERT
         }
-        val text = UtilityDownload.getTextProduct(context, "SPCMCD$mdNo").replace("<.*?>".toRegex(), " ")
+
+        val text = if (bodyText == "") {
+            UtilityDownload.getTextProduct(context, "SPCMCD$mdNo").replace("<.*?>".toRegex(), " ")
+        } else {
+            bodyText
+        }
+
+//        val text = UtilityDownload.getTextProduct(context, "SPCMCD$mdNo").replace("<.*?>".toRegex(), " ")
         val label = "$locationLabel SPC MCD #$mdNo"
 //        val resultIntent = Intent(context, SpcMcdWatchShowActivity::class.java)
 //        val resultIntent2 = Intent(context, SpcMcdWatchShowActivity::class.java)
