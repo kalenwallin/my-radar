@@ -46,7 +46,6 @@ internal object UtilityNotificationMcd {
 
     fun getMcd(context: Context): String {
         var notificationUrls = ""
-//        val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationNeedsMcd = locationNeedsMcd()
         if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd) {
             try {
@@ -54,38 +53,6 @@ internal object UtilityNotificationMcd {
                 mcdData.numberList.forEachIndexed { index, mcdNumber ->
                     if (NotificationPreferences.alertSpcMcdNotification) {
                         notificationUrls += sendMcdNotification(context, "CONUS", mcdNumber, mcdData.htmlList[index].replace("<.*?>".toRegex(), " "))
-
-//                        val noMain = "SPC MCD #$mcdNumber"
-//                        val mcdPreModified = mcdData.htmlList[index].replace("<.*?>".toRegex(), " ")
-//                        val polygonType = PolygonType.MCD
-//                        val objectPendingIntents = ObjectPendingIntents(
-//                                context,
-//                                SpcMcdWatchShowActivity::class.java,
-//                                SpcMcdWatchShowActivity.NUMBER,
-//                                arrayOf(mcdNumber, polygonType.toString()),
-//                                arrayOf(mcdNumber, polygonType.toString(), "sound")
-//                        )
-//                        val cancelStr = "usspcmcd$mcdNumber"
-//                        if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-//                            val sound = NotificationPreferences.alertNotificationSoundSpcmcd && !inBlackout
-//                            val notificationObj = ObjectNotification(
-//                                    context,
-//                                    sound,
-//                                    noMain,
-//                                    mcdPreModified,
-//                                    objectPendingIntents.resultPendingIntent,
-//                                    GlobalVariables.ICON_MCD,
-//                                    mcdPreModified,
-//                                    NotificationCompat.PRIORITY_HIGH,
-//                                    Color.YELLOW,
-//                                    GlobalVariables.ICON_ACTION,
-//                                    objectPendingIntents.resultPendingIntent2,
-//                                    context.resources.getString(R.string.read_aloud)
-//                            )
-//                            val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
-//                            notificationObj.sendNotification(context, cancelStr, 1, notification)
-//                        }
-//                        notificationUrls += cancelStr + NotificationPreferences.notificationStrSep
                     }
                 } // end while find
             } catch (e: Exception) {
