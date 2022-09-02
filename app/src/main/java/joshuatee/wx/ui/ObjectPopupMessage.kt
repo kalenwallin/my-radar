@@ -37,11 +37,8 @@ class ObjectPopupMessage(view: View, message: String) {
         val viewSnack = snack.view
         val textView = viewSnack.findViewById(com.google.android.material.R.id.snackbar_text) as TextView
         val fgColor = Color.WHITE
-//        val bgColor = Color.BLACK
         textView.setTextColor(fgColor)
         textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-//        viewSnack.setBackgroundColor(bgColor)
-//        viewSnack.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
         snack.show()
     }
 }
