@@ -44,6 +44,8 @@ import joshuatee.wx.util.Utility
 
 internal object UtilityNotificationSwo {
 
+    fun locationNeedsSwo() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationSwo ?: false }
+
     fun sendSwoNotifications(context: Context, inBlackout: Boolean): String {
         var notifUrls = ""
         if (NotificationPreferences.alertSpcSwoNotification) {
@@ -92,9 +94,6 @@ internal object UtilityNotificationSwo {
         }
         return notifUrls
     }
-
-
-    fun locationNeedsSwo() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationSwo ?: false }
 
     /*	... CATEGORICAL ...
 
