@@ -28,19 +28,14 @@ import joshuatee.wx.external.ExternalPoint
 import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.spc.SpcSwoActivity
 import joshuatee.wx.util.UtilityString
-import android.app.PendingIntent
-import android.app.TaskStackBuilder
 import android.content.Context
-import android.content.Intent
 import android.graphics.Color
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.NotificationPreferences
-import joshuatee.wx.spc.SpcMcdWatchShowActivity
 import joshuatee.wx.util.Utility
 
 internal object UtilityNotificationSwo {
