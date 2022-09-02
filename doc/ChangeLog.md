@@ -41,6 +41,7 @@
 // [ADD] have DownloadTimer take enum not String
 // [ADD] have notifications not use getImmediate
 // [FIX] mcd/mpd notifs - use ObjectPendingIntents from UtilityNotificationWatch if possible
+// [REF] var naming in mcd/mpd/watch notif
 ```
 [[_TOC_]]
 
