@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.ui
+package joshuatee.wx.widgets
 
 import android.content.Context
 import android.widget.RemoteViews
@@ -29,7 +29,6 @@ import joshuatee.wx.objects.WidgetFile
 import joshuatee.wx.objects.WidgetFile.*
 import joshuatee.wx.spc.SpcMesoActivity
 import joshuatee.wx.spc.SpcStormReportsActivity
-import joshuatee.wx.widgets.UtilityWidget
 import joshuatee.wx.vis.GoesActivity
 import joshuatee.wx.wpc.WpcImagesActivity
 

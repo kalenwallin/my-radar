@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.ui
+package joshuatee.wx.widgets
 
 import android.content.Context
 import android.util.TypedValue

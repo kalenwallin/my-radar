@@ -19,27 +19,27 @@
 
 */
 
-package joshuatee.wx.ui
+package joshuatee.wx.widgets
 
 import android.content.Context
-import android.content.Intent
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile.VIS
-import joshuatee.wx.widgets.UtilityWidget
-import joshuatee.wx.vis.GoesActivity
+import joshuatee.wx.objects.WidgetFile.NEXRAD_RADAR
+import joshuatee.wx.radar.WXGLRadarActivity
+import joshuatee.wx.settings.Location
+import joshuatee.wx.util.Utility
 
-class ObjectWidgetVis(context: Context) {
+class ObjectWidgetNexradRadar(context: Context) {
 
     private val remoteViews = RemoteViews(context.packageName, R.layout.widget_generic_layout)
 
     init {
-        val intentHome = Intent("android.intent.action.MAIN")
-        intentHome.addCategory("android.intent.category.HOME")
-        UtilityWidget.setImage(context, remoteViews, VIS.fileName)
+        val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
+        val radarSite = Location.getRid(context, widgetLocationNumber)
+        UtilityWidget.setImage(context, remoteViews, NEXRAD_RADAR.fileName)
         if (!UIPreferences.widgetPreventTap) {
-            UtilityWidget.setupIntent(context, remoteViews, GoesActivity::class.java, R.id.iv, GoesActivity.RID, arrayOf(""), VIS.action)
+            UtilityWidget.setupIntent(context, remoteViews, WXGLRadarActivity::class.java, R.id.iv, WXGLRadarActivity.RID, arrayOf(radarSite), NEXRAD_RADAR.action)
         }
     }
 

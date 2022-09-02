@@ -19,28 +19,29 @@
 
 */
 
-package joshuatee.wx.ui
+package joshuatee.wx.widgets
 
 import android.content.Context
+import android.util.TypedValue
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile.NEXRAD_RADAR
-import joshuatee.wx.radar.WXGLRadarActivity
-import joshuatee.wx.settings.Location
+import joshuatee.wx.activitiesmisc.WfoTextActivity
+import joshuatee.wx.objects.WidgetFile.HWO
 import joshuatee.wx.util.Utility
-import joshuatee.wx.widgets.UtilityWidget
 
-class ObjectWidgetNexradRadar(context: Context) {
+class ObjectWidgetHwo(context: Context) {
 
-    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_generic_layout)
+    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_textview_layout)
 
     init {
         val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
-        val radarSite = Location.getRid(context, widgetLocationNumber)
-        UtilityWidget.setImage(context, remoteViews, NEXRAD_RADAR.fileName)
+        val wfo = Utility.readPref(context, "NWS$widgetLocationNumber", "")
+        val hwo = Utility.readPref(context, "HWO_WIDGET", "")
+        remoteViews.setTextViewText(R.id.text1, Utility.fromHtml(hwo))
+        remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
         if (!UIPreferences.widgetPreventTap) {
-            UtilityWidget.setupIntent(context, remoteViews, WXGLRadarActivity::class.java, R.id.iv, WXGLRadarActivity.RID, arrayOf(radarSite), NEXRAD_RADAR.action)
+            UtilityWidget.setupIntent(context, remoteViews, WfoTextActivity::class.java, R.id.text1, WfoTextActivity.URL, arrayOf(wfo, "HWO"), HWO.action)
         }
     }
 

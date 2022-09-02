@@ -19,27 +19,27 @@
 
 */
 
-package joshuatee.wx.ui
+package joshuatee.wx.widgets
 
 import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile.SPCSWO
-import joshuatee.wx.spc.SpcSwoActivity
-import joshuatee.wx.widgets.UtilityWidget
+import joshuatee.wx.objects.WidgetFile.MOSAIC_RADAR
+import joshuatee.wx.radar.AwcRadarMosaicActivity
+import joshuatee.wx.radar.RadarMosaicNwsActivity
 
-class ObjectWidgetSpcSwo(context: Context) {
+class ObjectWidgetMosaicRadar(context: Context) {
 
-    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_spcswo_layout)
-    private val ivList = listOf(R.id.iv1, R.id.iv2, R.id.iv3, R.id.iv4)
+    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_generic_layout)
 
     init {
-        ivList.indices.forEach {
-            val dayAsString = (it + 1).toString()
-            UtilityWidget.setImage(context, remoteViews, ivList[it], SPCSWO.fileName + dayAsString)
-            if (!UIPreferences.widgetPreventTap) {
-                UtilityWidget.setupIntent(context, remoteViews, SpcSwoActivity::class.java, ivList[it], SpcSwoActivity.NUMBER, arrayOf(dayAsString, ""), SPCSWO.action + dayAsString)
+        UtilityWidget.setImage(context, remoteViews, MOSAIC_RADAR.fileName)
+        if (!UIPreferences.widgetPreventTap) {
+            if (UIPreferences.useAwcMosaic) {
+                UtilityWidget.setupIntent(context, remoteViews, AwcRadarMosaicActivity::class.java, R.id.iv, AwcRadarMosaicActivity.URL, arrayOf("widget"), MOSAIC_RADAR.action)
+            } else {
+                UtilityWidget.setupIntent(context, remoteViews, RadarMosaicNwsActivity::class.java, R.id.iv, RadarMosaicNwsActivity.URL, arrayOf(""), MOSAIC_RADAR.action)
             }
         }
     }

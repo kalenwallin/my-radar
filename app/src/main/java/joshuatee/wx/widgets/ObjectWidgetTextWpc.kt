@@ -19,29 +19,27 @@
 
 */
 
-package joshuatee.wx.ui
+package joshuatee.wx.widgets
 
 import android.content.Context
+import android.util.TypedValue
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile.MOSAIC_RADAR
-import joshuatee.wx.radar.AwcRadarMosaicActivity
-import joshuatee.wx.radar.RadarMosaicNwsActivity
-import joshuatee.wx.widgets.UtilityWidget
+import joshuatee.wx.objects.WidgetFile.TEXT_WPC
+import joshuatee.wx.util.Utility
+import joshuatee.wx.wpc.WpcTextProductsActivity
 
-class ObjectWidgetMosaicRadar(context: Context) {
+class ObjectWidgetTextWpc(context: Context) {
 
-    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_generic_layout)
+    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_textview_layout)
 
     init {
-        UtilityWidget.setImage(context, remoteViews, MOSAIC_RADAR.fileName)
+        val text = Utility.readPref(context, "TEXTWPC_WIDGET", "")
+        remoteViews.setTextViewText(R.id.text1, Utility.fromHtml(text))
+        remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
         if (!UIPreferences.widgetPreventTap) {
-            if (UIPreferences.useAwcMosaic) {
-                UtilityWidget.setupIntent(context, remoteViews, AwcRadarMosaicActivity::class.java, R.id.iv, AwcRadarMosaicActivity.URL, arrayOf("widget"), MOSAIC_RADAR.action)
-            } else {
-                UtilityWidget.setupIntent(context, remoteViews, RadarMosaicNwsActivity::class.java, R.id.iv, RadarMosaicNwsActivity.URL, arrayOf(""), MOSAIC_RADAR.action)
-            }
+            UtilityWidget.setupIntent(context, remoteViews, WpcTextProductsActivity::class.java, R.id.text1, WpcTextProductsActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"), TEXT_WPC.action)
         }
     }
 

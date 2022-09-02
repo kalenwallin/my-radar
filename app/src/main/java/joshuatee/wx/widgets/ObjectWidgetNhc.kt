@@ -19,30 +19,23 @@
 
 */
 
-package joshuatee.wx.ui
+package joshuatee.wx.widgets
 
 import android.content.Context
-import android.util.TypedValue
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.activitiesmisc.WfoTextActivity
-import joshuatee.wx.objects.WidgetFile.HWO
-import joshuatee.wx.util.Utility
-import joshuatee.wx.widgets.UtilityWidget
+import joshuatee.wx.nhc.NhcActivity
+import joshuatee.wx.objects.WidgetFile.NHC
 
-class ObjectWidgetHwo(context: Context) {
+class ObjectWidgetNhc(context: Context) {
 
-    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_textview_layout)
+    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_generic_layout)
 
     init {
-        val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
-        val wfo = Utility.readPref(context, "NWS$widgetLocationNumber", "")
-        val hwo = Utility.readPref(context, "HWO_WIDGET", "")
-        remoteViews.setTextViewText(R.id.text1, Utility.fromHtml(hwo))
-        remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+        UtilityWidget.setImage(context, remoteViews, NHC.fileName + "0")
         if (!UIPreferences.widgetPreventTap) {
-            UtilityWidget.setupIntent(context, remoteViews, WfoTextActivity::class.java, R.id.text1, WfoTextActivity.URL, arrayOf(wfo, "HWO"), HWO.action)
+            UtilityWidget.setupIntent(context, remoteViews, NhcActivity::class.java, R.id.iv, NHC.action + "0")
         }
     }
 

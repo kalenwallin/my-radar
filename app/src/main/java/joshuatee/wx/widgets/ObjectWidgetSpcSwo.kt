@@ -19,28 +19,27 @@
 
 */
 
-package joshuatee.wx.ui
+package joshuatee.wx.widgets
 
 import android.content.Context
-import android.util.TypedValue
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile.TEXT_WPC
-import joshuatee.wx.util.Utility
-import joshuatee.wx.widgets.UtilityWidget
-import joshuatee.wx.wpc.WpcTextProductsActivity
+import joshuatee.wx.objects.WidgetFile.SPCSWO
+import joshuatee.wx.spc.SpcSwoActivity
 
-class ObjectWidgetTextWpc(context: Context) {
+class ObjectWidgetSpcSwo(context: Context) {
 
-    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_textview_layout)
+    private val remoteViews = RemoteViews(context.packageName, R.layout.widget_spcswo_layout)
+    private val ivList = listOf(R.id.iv1, R.id.iv2, R.id.iv3, R.id.iv4)
 
     init {
-        val text = Utility.readPref(context, "TEXTWPC_WIDGET", "")
-        remoteViews.setTextViewText(R.id.text1, Utility.fromHtml(text))
-        remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
-        if (!UIPreferences.widgetPreventTap) {
-            UtilityWidget.setupIntent(context, remoteViews, WpcTextProductsActivity::class.java, R.id.text1, WpcTextProductsActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"), TEXT_WPC.action)
+        ivList.indices.forEach {
+            val dayAsString = (it + 1).toString()
+            UtilityWidget.setImage(context, remoteViews, ivList[it], SPCSWO.fileName + dayAsString)
+            if (!UIPreferences.widgetPreventTap) {
+                UtilityWidget.setupIntent(context, remoteViews, SpcSwoActivity::class.java, ivList[it], SpcSwoActivity.NUMBER, arrayOf(dayAsString, ""), SPCSWO.action + dayAsString)
+            }
         }
     }
 
