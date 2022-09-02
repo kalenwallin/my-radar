@@ -43,7 +43,7 @@ internal object UtilityNotificationWatch {
                 val watchData = ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.getImmediate(context)
                 watchData.numberList.forEachIndexed { index, watchNumber ->
                     if (NotificationPreferences.alertSpcWatchNotification) {
-                        val noMain = "SPC Watch #$watchNumber"
+                        val noMain = "(CONUS) SPC Watch #$watchNumber"
                         val mcdPreModified = watchData.htmlList[index].replace("<.*?>".toRegex(), " ")
                         val polygonType = PolygonType.WATCH
                         val objectPendingIntents = ObjectPendingIntents(
