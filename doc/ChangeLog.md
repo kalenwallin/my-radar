@@ -43,6 +43,7 @@
 // [REF] var naming in mcd/mpd/watch notif
 // [FIX] ObjectNotification, see if noBody and noSummary are redundant
 // [REF] SPC SWO notif needs work
+// [REF] ObjectNotification, take objectPendingIntents once instead of 2 member vars
 ```
 [[_TOC_]]
 
