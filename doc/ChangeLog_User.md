@@ -12,9 +12,7 @@ some potential changes. First, if your widgets stop working please just remove a
 needed. Second, despite what I have read about permission to send notifications being carried over, if you are using notifications you should make sure
 wX is allowed to send notifications either via "App Info" in Android or just navigating to Settings->Notifications. Upon entry to that screen if
 Notifications are not allowed you can allow them. As mentioned in the "upcoming changes document" for various reasons widgets and notifications 
-are at the bottom of the "service priority" list. Finally, in testing the android emulator on my computer worked fine but I saw spotty issues 
-with the Nexrad widget on my actual phone. If you have issues in rendering you might want to navigate to the Android Settings for battery
-and set wX to "unrestricted" as opposed to "optimized".
+are at the bottom of the "service priority" list.
 
 Further, the settings "Prevent accidental exit" (where you need to hit the back button twice from the main screen) in Settings->UI will be retired 
 at some point next year due to Android's long term strategy for the back button outline [here](https://developer.android.com/guide/navigation/predictive-back-gesture)
