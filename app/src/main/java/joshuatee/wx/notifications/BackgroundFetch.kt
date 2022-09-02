@@ -54,7 +54,7 @@ class BackgroundFetch(val context: Context) {
         //
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
-            notificationUrls += UtilityNotification.send(context, it.toString(), requestID + 1)
+            notificationUrls += UtilityNotificationLocal.send(context, it.toString(), requestID + 1)
         }
         //
         // Check for CONUS Tornado alerts
@@ -91,7 +91,7 @@ class BackgroundFetch(val context: Context) {
         // send 7day and current conditions notifications for locations
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
-            notificationUrls += UtilityNotification.sendNotificationCurrentConditions(context, it.toString(), requestID, requestID + 1)
+            notificationUrls += UtilityNotificationLocal.sendNotificationCurrentConditions(context, it.toString(), requestID, requestID + 1)
         }
         // check for any text prod notifications
         UtilityNotificationTextProduct.notifyOnAll(context)

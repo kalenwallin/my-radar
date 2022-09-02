@@ -28,31 +28,22 @@ import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.Color
 import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.media.app.NotificationCompat.MediaStyle
-import joshuatee.wx.activitiesmisc.HourlyActivity
 import joshuatee.wx.audio.AudioServiceBack
 import joshuatee.wx.audio.AudioServiceForward
 import joshuatee.wx.audio.AudioServiceToggleState
-import joshuatee.wx.activitiesmisc.TextScreenActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.audio.VoiceCommandActivity
-import joshuatee.wx.canada.CanadaHourlyActivity
-import joshuatee.wx.canada.UtilityCanada
-import joshuatee.wx.settings.Location
 import joshuatee.wx.util.*
 import android.app.NotificationChannel
 import android.os.Build
 import joshuatee.wx.*
 import joshuatee.wx.Extensions.*
 import android.media.AudioAttributes
-import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
@@ -63,229 +54,229 @@ object UtilityNotification {
 
     private var notificationChannelInitialized = false
 
-    //
-    // notifications - location based alerts and location radar
-    //
-    internal fun send(context: Context, locNum: String, y: Int): String {
-        val locNumInt = (locNum.toIntOrNull() ?: 1) - 1
-        var notifUrls = ""
-        val oldNotifStr = Utility.readPref(context, "NOTIF_STR", "")
-        val noSummary = ""
-        val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val tornadoWarningString = "Tornado Warning"
-        if (Location.locations.size > locNumInt && Location.locations[locNumInt].notification) {
-            var locLabelStr = "(" + Location.getName(locNumInt) + ") "
-            var alertPresent = false
-            if (Location.isUS(locNumInt)) {
-                val oldnotifUrls = notifUrls
-                notifUrls += UtilityUS.checkForNotifications(context, locNumInt, inBlackout, tornadoWarningString)
-                if (oldnotifUrls != notifUrls) {
-                    alertPresent = true
-                }
-            } else {
-                val html = UtilityCanada.getLocationHtml(Location.getLatLon(locNumInt))
-                val hazArr = UtilityCanada.getHazards(html)
-                val hazSum = Utility.fromHtml(hazArr[0])
-                val hazUrls = hazArr[1]
-                val noMain = locLabelStr + hazSum
-                if (hazSum != "" && !hazSum.contains("No watches or warnings in effect")) {
-                    alertPresent = true
-                    val objectPendingIntents = ObjectPendingIntents(
-                            context, TextScreenActivity::class.java, TextScreenActivity.URL,
-                            arrayOf(hazUrls, hazSum),
-                            arrayOf(hazUrls, hazSum, "sound")
-                    )
-                    val cancelStr = Location.getY(locNumInt) + hazUrls.parse("(</h2> <p>.*?</strong> </p>)").replace(",".toRegex(), "").replace(" ".toRegex(), "")
-                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
-                        val sound = Location.locations[locNumInt].sound && !inBlackout || Location.locations[locNumInt].sound && NotificationPreferences.alertBlackoutTornado
-                        val notifObj = ObjectNotification(
-                                context,
-                                sound,
-                                noMain,
-                                Utility.fromHtml(hazUrls),
-                                objectPendingIntents.resultPendingIntent,
-                                GlobalVariables.ICON_ALERT,
-                                noSummary,
-                                NotificationCompat.PRIORITY_HIGH,
-                                Color.BLUE,
-                                GlobalVariables.ICON_ACTION,
-                                objectPendingIntents.resultPendingIntent2,
-                                context.resources.getString(R.string.read_aloud)
-                        )
-                        val notification = createNotificationBigTextWithAction(notifObj)
-                        notifObj.sendNotification(context, cancelStr, 1, notification)
-                    }
-                    notifUrls += cancelStr + NotificationPreferences.notificationStrSep
-                }
-            }
-            if (alertPresent && Location.locations[locNumInt].notificationRadar) {
-                val url2: String
-                var nws1StateCurrent = ""
-                if (Location.isUS(locNumInt)) {
-                    val nwsLocation = Utility.getWfoSiteName(Location.locations[locNumInt].wfo)
-                    val nwsLocationArr = RegExp.comma.split(nwsLocation)
-                    nws1StateCurrent = nwsLocationArr[0]
-                }
-                val bitmap: Bitmap
-                if (Location.isUS(locNumInt)) {
-                    url2 = Location.getRid(locNumInt) + "US"
-                    bitmap = UtilityImg.getNexradRefBitmap(context, Location.getRid(locNumInt))
-                } else {
-                    url2 = Location.getRid(locNumInt) + "CA"
-                    bitmap = UtilityImg.getBlankBitmap()
-                }
-                locLabelStr = "(" + Location.getName(locNumInt) + ") " + Location.getRid(locNumInt) + " Radar"
-                val noMain = locLabelStr
-                val notifier2 = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                val noti2: Notification
-                val resultIntent2 = Intent(context, WXGLRadarActivity::class.java)
-                resultIntent2.putExtra(WXGLRadarActivity.RID, arrayOf(Location.getRid(locNumInt), nws1StateCurrent))
-                val stackBuilder2 = TaskStackBuilder.create(context)
-                if (Location.isUS(locNumInt)) {
-                    stackBuilder2.addParentStack(WX::class.java)
-                }
-                stackBuilder2.addNextIntent(resultIntent2)
-                val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                if (!(NotificationPreferences.alertOnlyOnce && oldNotifStr.contains(url2 + "radar"))) {
-                    noti2 = createNotificationBigPicture(context, noMain, resultPendingIntent2, GlobalVariables.ICON_RADAR_WHITE, bitmap)
-                    if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
-                        notifier2.notify(url2 + "radar", 1, noti2)
-                    }
-                }
-                notifUrls += url2 + "radar" + NotificationPreferences.notificationStrSep
-            } // end if for radar
-        } // end of if to test if alerts1 are enabled
-        return notifUrls
-    }
-
-    internal fun sendNotificationCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
-        val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
-        var notifUrls = ""
-        val widgetLocNum = Utility.readPref(context, "WIDGET_LOCATION", "1")
-        val widgetsEnabled = Utility.readPref(context, "WIDGETS_ENABLED", "false").startsWith("t")
-        val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
-        val locLabel: String
-        var noMain: String
-        var noBody: String
-        var noSummary: String
-        var locLabelStr: String
-        if (Location.locations.size > locNumInt && (Location.locations[locNumInt].ccNotification
-                        || Location.locations[locNumInt].sevenDayNotification)
-                      //  || widgetLocNum == locNum && widgetsEnabled) 2022-09-02 moved to BackgroundFetch
-        ) {
-            locLabel = " current conditions"
-            locLabelStr = "(" + Location.getName(locNumInt) + ")" + locLabel
-            val url = Location.getIdentifier(locNumInt)
-            // url above is used as the token for notifications and currently looks like
-            // https://api.weather.gov/gridpoints/DTX/x,y/forecast
-            // problem is if network is down it will be a non deterministic value so we need something different
-            val currentUpdateTime = ObjectDateTime.currentTimeMillis()
-            val lastUpdateTime = Utility.readPrefLong(context, "CC" + locNum + "_LAST_UPDATE", 0.toLong())
-            if (Location.locations[locNumInt].ccNotification) {
-                notifUrls += url + "CC" + NotificationPreferences.notificationStrSep
-            }
-            if (Location.locations[locNumInt].sevenDayNotification) {
-                notifUrls += url + "7day" + NotificationPreferences.notificationStrSep
-            }
-            if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
-                val objCc = ObjectCurrentConditions(context, locNumInt)
-                // val objHazards = ObjectHazards(locNumInt) 2022-09-02 moved to BackgroundFetch
-                val objSevenDay = ObjectSevenDay(locNumInt)
-                val updateTime = ObjectDateTime.currentTimeMillis()
-                Utility.writePrefLong(context, "CC" + locNum + "_LAST_UPDATE", updateTime)
-                // 2022-09-02 moved to BackgroundFetch
-//                if (locNum == widgetLocNum && widgetsEnabled) {
-//                    UtilityWidget.widgetDownloadData(context, objCc, objSevenDay, objHazards)
+//    //
+//    // notifications - location based alerts and location radar
+//    //
+//    internal fun send(context: Context, locNum: String, y: Int): String {
+//        val locNumInt = (locNum.toIntOrNull() ?: 1) - 1
+//        var notifUrls = ""
+//        val oldNotifStr = Utility.readPref(context, "NOTIF_STR", "")
+//        val noSummary = ""
+//        val inBlackout = UtilityNotificationUtils.checkBlackOut()
+//        val tornadoWarningString = "Tornado Warning"
+//        if (Location.locations.size > locNumInt && Location.locations[locNumInt].notification) {
+//            var locLabelStr = "(" + Location.getName(locNumInt) + ") "
+//            var alertPresent = false
+//            if (Location.isUS(locNumInt)) {
+//                val oldnotifUrls = notifUrls
+//                notifUrls += UtilityUS.checkForNotifications(context, locNumInt, inBlackout, tornadoWarningString)
+//                if (oldnotifUrls != notifUrls) {
+//                    alertPresent = true
 //                }
-                if (Location.locations[locNumInt].ccNotification) {
-                    noMain = locLabelStr
-                    noBody = objCc.data + GlobalVariables.newline + objCc.status
-                    noSummary = objCc.data + GlobalVariables.newline + objCc.status
-                    val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                    val resultIntent: Intent
-                    if (Location.isUS(locNumInt)) {
-                        resultIntent = Intent(context, HourlyActivity::class.java)
-                        resultIntent.putExtra(HourlyActivity.LOC_NUM, locNum)
-                    } else {
-                        resultIntent = Intent(context, CanadaHourlyActivity::class.java)
-                        resultIntent.putExtra(CanadaHourlyActivity.LOC_NUM, locNum)
-                    }
-                    val stackBuilder = TaskStackBuilder.create(context)
-                    if (Location.isUS(locNumInt))
-                        stackBuilder.addParentStack(HourlyActivity::class.java)
-                    else
-                        stackBuilder.addParentStack(CanadaHourlyActivity::class.java)
-                    stackBuilder.addNextIntent(resultIntent)
-                    val resultPendingIntent = stackBuilder.getPendingIntent(x, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                    val tmpArr = noBody.split(GlobalVariables.DEGREE_SYMBOL.toRegex()).dropLastWhile { it.isEmpty() }
-                    var smallIconResource = R.drawable.temp_0
-                    if (tmpArr.isNotEmpty()) {
-                        smallIconResource = if (Location.isUS(locNumInt)) {
-                            UtilityTempIcon.getTempIcon(tmpArr[0])
-                        } else {
-                            val d = tmpArr[0].toDoubleOrNull() ?: 0.0
-                            val ii = d.toInt()
-                            UtilityTempIcon.getTempIcon(ii.toString())
-                        }
-                    }
-                    val bmc = if (Location.isUS(locNumInt)) {
-                        UtilityForecastIcon.getIcon(context, objCc.iconUrl)
-                    } else {
-                        UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
-                    }
-                    val noti = createNotificationBigTextBigIcon(
-                            context,
-                            false,
-                            noMain,
-                            noBody,
-                            resultPendingIntent,
-                            smallIconResource,
-                            bmc,
-                            noSummary,
-                            NotificationCompat.PRIORITY_HIGH
-                    )
-                    notifier.notify(url + "CC", 1, noti)
-                }
-                if (Location.locations[locNumInt].sevenDayNotification) {
-                    locLabelStr = "(" + Location.getName(locNumInt) + ")" + " 7 day"
-                    noMain = locLabelStr
-                    noBody = objSevenDay.sevenDayShort
-                    noSummary = objSevenDay.sevenDayShort
-                    val resultIntent2 = Intent(context, TextScreenActivity::class.java)
-                    resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, locLabelStr))
-                    val stackBuilder2 = TaskStackBuilder.create(context)
-                    stackBuilder2.addParentStack(TextScreenActivity::class.java)
-                    stackBuilder2.addNextIntent(resultIntent2)
-                    val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                    val objectPendingIntents = ObjectPendingIntents(
-                            context,
-                            TextScreenActivity::class.java,
-                            TextScreenActivity.URL,
-                            arrayOf(objSevenDay.sevenDayLong, locLabelStr),
-                            arrayOf(objSevenDay.sevenDayLong, locLabelStr, "sound")
-                    )
-                    objectPendingIntents.resultPendingIntent = resultPendingIntent2
-                    val notifObj = ObjectNotification(
-                            context,
-                            false,
-                            noMain,
-                            noBody,
-                            objectPendingIntents.resultPendingIntent,
-                            GlobalVariables.ICON_FORECAST,
-                            noSummary,
-                            Notification.PRIORITY_MIN,
-                            Color.YELLOW,
-                            GlobalVariables.ICON_ACTION,
-                            objectPendingIntents.resultPendingIntent2,
-                            "7 Day Forecast"
-                    )
-                    val noti2 = createNotificationBigTextWithAction(notifObj)
-                    notifObj.sendNotification(context, url + "7day", 1, noti2)
-                } // end 7 day
-            } // end if current time
-        } // end if alert on cc1
-        return notifUrls
-    }
+//            } else {
+//                val html = UtilityCanada.getLocationHtml(Location.getLatLon(locNumInt))
+//                val hazArr = UtilityCanada.getHazards(html)
+//                val hazSum = Utility.fromHtml(hazArr[0])
+//                val hazUrls = hazArr[1]
+//                val noMain = locLabelStr + hazSum
+//                if (hazSum != "" && !hazSum.contains("No watches or warnings in effect")) {
+//                    alertPresent = true
+//                    val objectPendingIntents = ObjectPendingIntents(
+//                            context, TextScreenActivity::class.java, TextScreenActivity.URL,
+//                            arrayOf(hazUrls, hazSum),
+//                            arrayOf(hazUrls, hazSum, "sound")
+//                    )
+//                    val cancelStr = Location.getY(locNumInt) + hazUrls.parse("(</h2> <p>.*?</strong> </p>)").replace(",".toRegex(), "").replace(" ".toRegex(), "")
+//                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+//                        val sound = Location.locations[locNumInt].sound && !inBlackout || Location.locations[locNumInt].sound && NotificationPreferences.alertBlackoutTornado
+//                        val notifObj = ObjectNotification(
+//                                context,
+//                                sound,
+//                                noMain,
+//                                Utility.fromHtml(hazUrls),
+//                                objectPendingIntents.resultPendingIntent,
+//                                GlobalVariables.ICON_ALERT,
+//                                noSummary,
+//                                NotificationCompat.PRIORITY_HIGH,
+//                                Color.BLUE,
+//                                GlobalVariables.ICON_ACTION,
+//                                objectPendingIntents.resultPendingIntent2,
+//                                context.resources.getString(R.string.read_aloud)
+//                        )
+//                        val notification = createNotificationBigTextWithAction(notifObj)
+//                        notifObj.sendNotification(context, cancelStr, 1, notification)
+//                    }
+//                    notifUrls += cancelStr + NotificationPreferences.notificationStrSep
+//                }
+//            }
+//            if (alertPresent && Location.locations[locNumInt].notificationRadar) {
+//                val url2: String
+//                var nws1StateCurrent = ""
+//                if (Location.isUS(locNumInt)) {
+//                    val nwsLocation = Utility.getWfoSiteName(Location.locations[locNumInt].wfo)
+//                    val nwsLocationArr = RegExp.comma.split(nwsLocation)
+//                    nws1StateCurrent = nwsLocationArr[0]
+//                }
+//                val bitmap: Bitmap
+//                if (Location.isUS(locNumInt)) {
+//                    url2 = Location.getRid(locNumInt) + "US"
+//                    bitmap = UtilityImg.getNexradRefBitmap(context, Location.getRid(locNumInt))
+//                } else {
+//                    url2 = Location.getRid(locNumInt) + "CA"
+//                    bitmap = UtilityImg.getBlankBitmap()
+//                }
+//                locLabelStr = "(" + Location.getName(locNumInt) + ") " + Location.getRid(locNumInt) + " Radar"
+//                val noMain = locLabelStr
+//                val notifier2 = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+//                val noti2: Notification
+//                val resultIntent2 = Intent(context, WXGLRadarActivity::class.java)
+//                resultIntent2.putExtra(WXGLRadarActivity.RID, arrayOf(Location.getRid(locNumInt), nws1StateCurrent))
+//                val stackBuilder2 = TaskStackBuilder.create(context)
+//                if (Location.isUS(locNumInt)) {
+//                    stackBuilder2.addParentStack(WX::class.java)
+//                }
+//                stackBuilder2.addNextIntent(resultIntent2)
+//                val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+//                if (!(NotificationPreferences.alertOnlyOnce && oldNotifStr.contains(url2 + "radar"))) {
+//                    noti2 = createNotificationBigPicture(context, noMain, resultPendingIntent2, GlobalVariables.ICON_RADAR_WHITE, bitmap)
+//                    if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+//                        notifier2.notify(url2 + "radar", 1, noti2)
+//                    }
+//                }
+//                notifUrls += url2 + "radar" + NotificationPreferences.notificationStrSep
+//            } // end if for radar
+//        } // end of if to test if alerts1 are enabled
+//        return notifUrls
+//    }
+//
+//    internal fun sendNotificationCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
+//        val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
+//        var notifUrls = ""
+//        val widgetLocNum = Utility.readPref(context, "WIDGET_LOCATION", "1")
+//        val widgetsEnabled = Utility.readPref(context, "WIDGETS_ENABLED", "false").startsWith("t")
+//        val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
+//        val locLabel: String
+//        var noMain: String
+//        var noBody: String
+//        var noSummary: String
+//        var locLabelStr: String
+//        if (Location.locations.size > locNumInt && (Location.locations[locNumInt].ccNotification
+//                        || Location.locations[locNumInt].sevenDayNotification)
+//                      //  || widgetLocNum == locNum && widgetsEnabled) 2022-09-02 moved to BackgroundFetch
+//        ) {
+//            locLabel = " current conditions"
+//            locLabelStr = "(" + Location.getName(locNumInt) + ")" + locLabel
+//            val url = Location.getIdentifier(locNumInt)
+//            // url above is used as the token for notifications and currently looks like
+//            // https://api.weather.gov/gridpoints/DTX/x,y/forecast
+//            // problem is if network is down it will be a non deterministic value so we need something different
+//            val currentUpdateTime = ObjectDateTime.currentTimeMillis()
+//            val lastUpdateTime = Utility.readPrefLong(context, "CC" + locNum + "_LAST_UPDATE", 0.toLong())
+//            if (Location.locations[locNumInt].ccNotification) {
+//                notifUrls += url + "CC" + NotificationPreferences.notificationStrSep
+//            }
+//            if (Location.locations[locNumInt].sevenDayNotification) {
+//                notifUrls += url + "7day" + NotificationPreferences.notificationStrSep
+//            }
+//            if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
+//                val objCc = ObjectCurrentConditions(context, locNumInt)
+//                // val objHazards = ObjectHazards(locNumInt) 2022-09-02 moved to BackgroundFetch
+//                val objSevenDay = ObjectSevenDay(locNumInt)
+//                val updateTime = ObjectDateTime.currentTimeMillis()
+//                Utility.writePrefLong(context, "CC" + locNum + "_LAST_UPDATE", updateTime)
+//                // 2022-09-02 moved to BackgroundFetch
+////                if (locNum == widgetLocNum && widgetsEnabled) {
+////                    UtilityWidget.widgetDownloadData(context, objCc, objSevenDay, objHazards)
+////                }
+//                if (Location.locations[locNumInt].ccNotification) {
+//                    noMain = locLabelStr
+//                    noBody = objCc.data + GlobalVariables.newline + objCc.status
+//                    noSummary = objCc.data + GlobalVariables.newline + objCc.status
+//                    val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+//                    val resultIntent: Intent
+//                    if (Location.isUS(locNumInt)) {
+//                        resultIntent = Intent(context, HourlyActivity::class.java)
+//                        resultIntent.putExtra(HourlyActivity.LOC_NUM, locNum)
+//                    } else {
+//                        resultIntent = Intent(context, CanadaHourlyActivity::class.java)
+//                        resultIntent.putExtra(CanadaHourlyActivity.LOC_NUM, locNum)
+//                    }
+//                    val stackBuilder = TaskStackBuilder.create(context)
+//                    if (Location.isUS(locNumInt))
+//                        stackBuilder.addParentStack(HourlyActivity::class.java)
+//                    else
+//                        stackBuilder.addParentStack(CanadaHourlyActivity::class.java)
+//                    stackBuilder.addNextIntent(resultIntent)
+//                    val resultPendingIntent = stackBuilder.getPendingIntent(x, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+//                    val tmpArr = noBody.split(GlobalVariables.DEGREE_SYMBOL.toRegex()).dropLastWhile { it.isEmpty() }
+//                    var smallIconResource = R.drawable.temp_0
+//                    if (tmpArr.isNotEmpty()) {
+//                        smallIconResource = if (Location.isUS(locNumInt)) {
+//                            UtilityTempIcon.getTempIcon(tmpArr[0])
+//                        } else {
+//                            val d = tmpArr[0].toDoubleOrNull() ?: 0.0
+//                            val ii = d.toInt()
+//                            UtilityTempIcon.getTempIcon(ii.toString())
+//                        }
+//                    }
+//                    val bmc = if (Location.isUS(locNumInt)) {
+//                        UtilityForecastIcon.getIcon(context, objCc.iconUrl)
+//                    } else {
+//                        UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
+//                    }
+//                    val noti = createNotificationBigTextBigIcon(
+//                            context,
+//                            false,
+//                            noMain,
+//                            noBody,
+//                            resultPendingIntent,
+//                            smallIconResource,
+//                            bmc,
+//                            noSummary,
+//                            NotificationCompat.PRIORITY_HIGH
+//                    )
+//                    notifier.notify(url + "CC", 1, noti)
+//                }
+//                if (Location.locations[locNumInt].sevenDayNotification) {
+//                    locLabelStr = "(" + Location.getName(locNumInt) + ")" + " 7 day"
+//                    noMain = locLabelStr
+//                    noBody = objSevenDay.sevenDayShort
+//                    noSummary = objSevenDay.sevenDayShort
+//                    val resultIntent2 = Intent(context, TextScreenActivity::class.java)
+//                    resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, locLabelStr))
+//                    val stackBuilder2 = TaskStackBuilder.create(context)
+//                    stackBuilder2.addParentStack(TextScreenActivity::class.java)
+//                    stackBuilder2.addNextIntent(resultIntent2)
+//                    val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+//                    val objectPendingIntents = ObjectPendingIntents(
+//                            context,
+//                            TextScreenActivity::class.java,
+//                            TextScreenActivity.URL,
+//                            arrayOf(objSevenDay.sevenDayLong, locLabelStr),
+//                            arrayOf(objSevenDay.sevenDayLong, locLabelStr, "sound")
+//                    )
+//                    objectPendingIntents.resultPendingIntent = resultPendingIntent2
+//                    val notifObj = ObjectNotification(
+//                            context,
+//                            false,
+//                            noMain,
+//                            noBody,
+//                            objectPendingIntents.resultPendingIntent,
+//                            GlobalVariables.ICON_FORECAST,
+//                            noSummary,
+//                            Notification.PRIORITY_MIN,
+//                            Color.YELLOW,
+//                            GlobalVariables.ICON_ACTION,
+//                            objectPendingIntents.resultPendingIntent2,
+//                            "7 Day Forecast"
+//                    )
+//                    val noti2 = createNotificationBigTextWithAction(notifObj)
+//                    notifObj.sendNotification(context, url + "7day", 1, noti2)
+//                } // end 7 day
+//            } // end if current time
+//        } // end if alert on cc1
+//        return notifUrls
+//    }
 
     // June 2019
     // change NotificationManager.IMPORTANCE_DEFAULT and NotificationManager.IMPORTANCE_LOW to NotificationManager.IMPORTANCE_HIGH
@@ -311,7 +302,7 @@ object UtilityNotification {
     private const val notiChannelStr = "default"
     const val notiChannelStrNoSound = "defaultNoSound2"
 
-    private fun createNotificationBigPicture(context: Context, noMain: String, resultPendingIntent2: PendingIntent, iconRadar: Int, bitmap: Bitmap): Notification {
+    fun createNotificationBigPicture(context: Context, noMain: String, resultPendingIntent2: PendingIntent, iconRadar: Int, bitmap: Bitmap): Notification {
         initChannels(context)
         val noti2: Notification = NotificationCompat.BigPictureStyle(
                 NotificationCompat.Builder(context, notiChannelStrNoSound)
@@ -432,8 +423,8 @@ object UtilityNotification {
 
     // this is used primary by the current conditions notification
     // bug: https://code.google.com/p/android/issues/detail?id=43179&q=setSmallIcon&colspec=ID%20Type%20Status%20Owner%20Summary%20Stars
-    // pulldown small icon taking default level
-    private fun createNotificationBigTextBigIcon(context: Context, sound: Boolean, noMain: String, noBody: String, resultPendingIntent: PendingIntent, smallIcon: Int,
+    // pull down small icon taking default level
+    fun createNotificationBigTextBigIcon(context: Context, sound: Boolean, noMain: String, noBody: String, resultPendingIntent: PendingIntent, smallIcon: Int,
             iconAlert: Bitmap, noSummary: String, prio: Int): Notification {
         initChannels(context)
         val height = context.resources.getDimension(android.R.dimen.notification_large_icon_height).toInt()
