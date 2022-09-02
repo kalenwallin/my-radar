@@ -40,6 +40,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.NotificationPreferences
+import joshuatee.wx.spc.SpcMcdWatchShowActivity
 import joshuatee.wx.util.Utility
 
 internal object UtilityNotificationSwo {
@@ -159,26 +160,37 @@ internal object UtilityNotificationSwo {
     private fun sendSwoNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
         val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
         val locLabel = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
-        val requestID = ObjectDateTime.currentTimeMillis().toInt()
+//        val requestID = ObjectDateTime.currentTimeMillis().toInt()
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locLabelStr = "($locLabel) "
         val dayStr = "SWODY$day"
         val noMain = "$locLabelStr$dayStr $threatLevel"
         val detailRaw = threatLevel.replace("<.*?>".toRegex(), " ").replace("&nbsp".toRegex(), " ")
-        val resultIntent = Intent(context, SpcSwoActivity::class.java)
-        val resultIntent2 = Intent(context, SpcSwoActivity::class.java)
+//        val resultIntent = Intent(context, SpcSwoActivity::class.java)
+//        val resultIntent2 = Intent(context, SpcSwoActivity::class.java)
         var dayStrArg = day.toString()
         if (day > 3) {
             dayStrArg = "4-8"
         }
         // TODO FIXME
-        resultIntent.putExtra(SpcSwoActivity.NUMBER, arrayOf(dayStrArg, ""))
-        resultIntent2.putExtra(SpcSwoActivity.NUMBER, arrayOf(dayStrArg, "sound"))
-        val stackBuilder = TaskStackBuilder.create(context)
-        stackBuilder.addParentStack(SpcSwoActivity::class.java)
-        stackBuilder.addNextIntent(resultIntent)
-        val resultPendingIntent = stackBuilder.getPendingIntent(requestID, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val resultPendingIntent2 = PendingIntent.getActivity(context, requestID + 1, resultIntent2, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+        val objectPendingIntents = ObjectPendingIntents(
+                context,
+                SpcSwoActivity::class.java,
+                SpcSwoActivity.NUMBER,
+                arrayOf(dayStrArg, ""),
+                arrayOf(dayStrArg, "sound")
+        )
+
+
+//        resultIntent.putExtra(SpcSwoActivity.NUMBER, arrayOf(dayStrArg, ""))
+//        resultIntent2.putExtra(SpcSwoActivity.NUMBER, arrayOf(dayStrArg, "sound"))
+//        val stackBuilder = TaskStackBuilder.create(context)
+//        stackBuilder.addParentStack(SpcSwoActivity::class.java)
+//        stackBuilder.addNextIntent(resultIntent)
+//        val resultPendingIntent = stackBuilder.getPendingIntent(requestID, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+//        val resultPendingIntent2 = PendingIntent.getActivity(context, requestID + 1, resultIntent2, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
         val cancelString = "spcswoloc$day$locNum$threatLevel$validTime"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
             val sound = (Location.locations.getOrNull(locNumInt)?.sound ?: false) && !inBlackout
@@ -187,13 +199,13 @@ internal object UtilityNotificationSwo {
                     sound,
                     noMain,
                     detailRaw,
-                    resultPendingIntent,
+                    objectPendingIntents.resultPendingIntent,
                     GlobalVariables.ICON_ALERT,
                     detailRaw,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
-                    resultPendingIntent2,
+                    objectPendingIntents.resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
