@@ -43,27 +43,25 @@ internal object UtilityNotificationSpcFireWeather {
     }
 
     private fun sendSpcFireWeatherNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
-        val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
+        val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val locLabelStr = "(" + Location.getName(locNumInt) + ") "
-        val dayStr = "SPC FWDY$day"
-        val noMain = "$locLabelStr$dayStr $threatLevel"
-        var detailRaw = threatLevel.replace("<.*?>".toRegex(), " ")
-        detailRaw = detailRaw.replace("&nbsp".toRegex(), " ")
-        val noBody = detailRaw
+        val locationLabel = "(" + Location.getName(locationIndex) + ") "
+        val dayString = "SPC FWDY$day"
+        val label = "$locationLabel$dayString $threatLevel"
+        val text = threatLevel.replace("<.*?>".toRegex(), " ").replace("&nbsp".toRegex(), " ")
         val objectPendingIntents = ObjectPendingIntents(context, SpcFireOutlookSummaryActivity::class.java)
         val cancelString = "spcfwloc$day$locNum$threatLevel$validTime"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
-            val sound = Location.locations[locNumInt].sound && !inBlackout
+            val sound = Location.locations[locationIndex].sound && !inBlackout
             val objectNotification = ObjectNotification(
                     context,
                     sound,
-                    noMain,
-                    noBody,
+                    label,
+                    text,
                     objectPendingIntents.resultPendingIntent,
                     GlobalVariables.ICON_ALERT,
-                    noBody,
-                    NotificationCompat.PRIORITY_HIGH, // was Notification.PRIORITY_DEFAULT
+                    text,
+                    NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     objectPendingIntents.resultPendingIntent2,
