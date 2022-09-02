@@ -56,6 +56,9 @@ class BackgroundFetch(val context: Context) {
         val locationNeedsSwo = UtilityNotificationSpc.locationNeedsSwo()
         val locationNeedsSpcFw = UtilityNotificationSpcFireWeather.locationNeedsSpcFireWeather()
         val locationNeedsWpcMpd = UtilityNotificationWpc.locationNeedsMpd()
+        //
+        // iterate over locations and if enabled check for alerts
+        //
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
             notificationUrls += UtilityNotification.send(context, it.toString(), requestID + 1)
@@ -113,9 +116,6 @@ class BackgroundFetch(val context: Context) {
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
-        } else {
-            // ObjectPolygonWatch.polygonDataByType[MCD]!!.storage.valueSet(context, "")
-            // end of if to test if alerts_spcmcd are enabled
         }
         if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsWpcMpd) {
             try {
@@ -158,9 +158,6 @@ class BackgroundFetch(val context: Context) {
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
-        } else {
-            // ObjectPolygonWatch.polygonDataByType[MPD]!!.storage.valueSet(context, "")
-            // end of if to test if alerts_wpcmpd are enabled
         }
         if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc) {
             try {
@@ -203,9 +200,6 @@ class BackgroundFetch(val context: Context) {
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
-        } else {
-            // ObjectPolygonWatch.polygonDataByType[WATCH]!!.storage.valueSet(context, "")
-            // end of if to test if alerts_spcwat are enabled
         }
         LocalBroadcastManager.getInstance(context).sendBroadcast(Intent("notifran"))
         notificationUrls += UtilityNotificationSpc.sendSwoNotifications(context, inBlackout)
@@ -281,6 +275,10 @@ class BackgroundFetch(val context: Context) {
                 }
             }
         }
+    }
+
+    private fun getTornado() {
+        
     }
 
     private fun getWatch() {
