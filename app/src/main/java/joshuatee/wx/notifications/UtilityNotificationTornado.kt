@@ -69,7 +69,7 @@ internal object UtilityNotificationTornado {
     private fun checkForNotifications(context: Context, htmlOriginal: String, inBlackout: Boolean): String {
         var html = htmlOriginal
         var notifUrls = ""
-        val locLabelStr = "(" + "CONUS Tornado alert" + ") "
+        val locationLabel = "(" + "CONUS Tornado alert" + ") "
         val idAl = html.parseColumn("\"@id\": \"(.*?)\"")
         val hazardTitles = html.parseColumn("\"event\": \"(.*?)\"")
         var i = 0
@@ -85,9 +85,8 @@ internal object UtilityNotificationTornado {
                     html = "$html<b>$title</b><br>"
                     html += "<b>Counties: " + capAlert.area + "</b><br>"
                     html += capAlert.summary + "<br><br><br>"
-                    val noMain = locLabelStr + title
-                    val noBody = title + " " + capAlert.area + " " + capAlert.summary
-                    val noSummary = title + ": " + capAlert.area + " " + capAlert.summary
+                    val label = locationLabel + title
+                    val text = title + ": " + capAlert.area + " " + capAlert.summary
                     val objectPendingIntents = ObjectPendingIntents(
                             context,
                             USAlertsDetailActivity::class.java,
@@ -100,11 +99,11 @@ internal object UtilityNotificationTornado {
                         val objectNotification = ObjectNotification(
                                 context,
                                 sound,
-                                noMain,
-                                noBody,
+                                label,
+                                text,
                                 objectPendingIntents.resultPendingIntent,
                                 GlobalVariables.ICON_TORNADO,
-                                noSummary,
+                                text,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.RED,
                                 GlobalVariables.ICON_ACTION,
