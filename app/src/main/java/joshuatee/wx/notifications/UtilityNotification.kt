@@ -63,6 +63,9 @@ object UtilityNotification {
 
     private var notificationChannelInitialized = false
 
+    //
+    // notifications - location based alerts and location radar
+    //
     internal fun send(context: Context, locNum: String, y: Int): String {
         val locNumInt = (locNum.toIntOrNull() ?: 1) - 1
         var notifUrls = ""
