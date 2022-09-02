@@ -25,7 +25,7 @@ import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile.SPCSWO
+import joshuatee.wx.widgets.WidgetFile.SPCSWO
 import joshuatee.wx.spc.SpcSwoActivity
 
 class ObjectWidgetSpcSwo(context: Context) {

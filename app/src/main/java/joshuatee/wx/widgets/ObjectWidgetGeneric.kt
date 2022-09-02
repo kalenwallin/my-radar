@@ -25,8 +25,7 @@ import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile
-import joshuatee.wx.objects.WidgetFile.*
+import joshuatee.wx.widgets.WidgetFile.*
 import joshuatee.wx.spc.SpcMesoActivity
 import joshuatee.wx.spc.SpcStormReportsActivity
 import joshuatee.wx.vis.GoesActivity

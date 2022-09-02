@@ -32,6 +32,7 @@ import joshuatee.wx.objects.*
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.*
+import joshuatee.wx.widgets.UtilityWidgetDownload
 import kotlinx.coroutines.*
 
 class BackgroundFetch(val context: Context) {

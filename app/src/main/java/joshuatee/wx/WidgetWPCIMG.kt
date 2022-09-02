@@ -25,7 +25,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.WidgetFile.WPCIMG
+import joshuatee.wx.widgets.WidgetFile.WPCIMG
 import joshuatee.wx.widgets.UtilityWidget
 import joshuatee.wx.widgets.UtilityWidgetDownload
 

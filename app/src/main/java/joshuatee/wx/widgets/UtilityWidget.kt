@@ -39,8 +39,7 @@ import joshuatee.wx.WeatherDataProviderObserver
 import joshuatee.wx.WeatherWidgetProvider
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.objects.WidgetFile
-import joshuatee.wx.objects.WidgetFile.*
+import joshuatee.wx.widgets.WidgetFile.*
 import joshuatee.wx.util.*
 
 object UtilityWidget {

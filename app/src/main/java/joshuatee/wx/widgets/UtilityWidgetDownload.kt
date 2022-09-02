@@ -30,7 +30,7 @@ import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.UtilityNhc
 import joshuatee.wx.objects.*
-import joshuatee.wx.objects.WidgetFile.*
+import joshuatee.wx.widgets.WidgetFile.*
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences

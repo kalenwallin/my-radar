@@ -26,7 +26,7 @@ import android.content.Intent
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile.VIS
+import joshuatee.wx.widgets.WidgetFile.VIS
 import joshuatee.wx.vis.GoesActivity
 
 class ObjectWidgetVis(context: Context) {

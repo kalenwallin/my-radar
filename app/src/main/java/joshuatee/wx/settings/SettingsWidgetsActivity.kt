@@ -28,7 +28,7 @@ import androidx.appcompat.widget.SwitchCompat
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
-import joshuatee.wx.objects.WidgetFile
+import joshuatee.wx.widgets.WidgetFile
 import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.util.Utility

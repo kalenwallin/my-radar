@@ -25,7 +25,7 @@ import android.content.Context
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.WidgetFile.MOSAIC_RADAR
+import joshuatee.wx.widgets.WidgetFile.MOSAIC_RADAR
 import joshuatee.wx.radar.AwcRadarMosaicActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity
 
