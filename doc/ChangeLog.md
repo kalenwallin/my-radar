@@ -43,7 +43,10 @@
 ```
 [[_TOC_]]
 
-## 55694 2022_09_01
+## 55694 2022_09_02
+* [REF] refactor in
+
+## 55694 2022_09_02
 * [ADD] Add Location - add label that if notifications are blocked will be displayed. If on Android 13 you can tap on it to open the perm dialogue
 * [ADD] In BackgroundFetch.kt, check of notifications allow before even checking
 * [REF] major refactor in BackgroundFetch.kt
