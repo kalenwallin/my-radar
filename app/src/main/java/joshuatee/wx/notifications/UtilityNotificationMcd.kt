@@ -54,7 +54,7 @@ internal object UtilityNotificationMcd {
                     if (NotificationPreferences.alertSpcMcdNotification) {
                         notificationUrls += sendMcdNotification(context, "CONUS", mcdNumber, mcdData.htmlList[index].replace("<.*?>".toRegex(), " "))
                     }
-                } // end while find
+                }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
