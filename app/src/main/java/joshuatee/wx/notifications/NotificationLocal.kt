@@ -134,6 +134,10 @@ object NotificationLocal {
         return notificationUrls
     }
 
+    //
+    // send notifications for current conditions or seven day if configured
+    //    not sent as frequently as normal
+    //
     // TODO FIXME to long
     internal fun sendCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
