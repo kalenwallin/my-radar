@@ -84,7 +84,6 @@ object UtilityNotificationNhc {
                     stormData.summaryForNotification(),
                     objectPendingIntents,
                     GlobalVariables.ICON_NHC_1,
-                    Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     context.resources.getString(R.string.read_aloud)
             )

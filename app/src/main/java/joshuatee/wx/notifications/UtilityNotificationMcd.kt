@@ -128,7 +128,6 @@ internal object UtilityNotificationMcd {
                     text,
                     objectPendingIntents,
                     iconAlert,
-                    Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     context.resources.getString(R.string.read_aloud)
             )
