@@ -222,13 +222,11 @@ object NotificationLocal {
                 // 7 day
                 //
                 if (Location.locations[locationIndex].sevenDayNotification) {
-                    val locLabelStr = "(" + Location.getName(locationIndex) + ")" + " 7 day"
-                    val label = locLabelStr
+                    val label = "(" + Location.getName(locationIndex) + ")" + " 7 day"
                     val objSevenDay = ObjectSevenDay(locationIndex)
                     val text = objSevenDay.sevenDayShort
-                    //noSummary = objSevenDay.sevenDayShort
                     val resultIntent2 = Intent(context, TextScreenActivity::class.java)
-                    resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, locLabelStr))
+                    resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, label))
                     val stackBuilder2 = TaskStackBuilder.create(context)
                     stackBuilder2.addParentStack(TextScreenActivity::class.java)
                     stackBuilder2.addNextIntent(resultIntent2)
@@ -237,8 +235,8 @@ object NotificationLocal {
                             context,
                             TextScreenActivity::class.java,
                             TextScreenActivity.URL,
-                            arrayOf(objSevenDay.sevenDayLong, locLabelStr),
-                            arrayOf(objSevenDay.sevenDayLong, locLabelStr, "sound")
+                            arrayOf(objSevenDay.sevenDayLong, label),
+                            arrayOf(objSevenDay.sevenDayLong, label, "sound")
                     )
                     objectPendingIntents.resultPendingIntent = resultPendingIntent2
                     val objectNotification = ObjectNotification(
