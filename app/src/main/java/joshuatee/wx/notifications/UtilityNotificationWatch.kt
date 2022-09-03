@@ -63,7 +63,6 @@ internal object UtilityNotificationWatch {
                                     text,
                                     objectPendingIntents.resultPendingIntent,
                                     GlobalVariables.ICON_ALERT_2,
-                                    text,
                                     NotificationCompat.PRIORITY_HIGH,
                                     Color.YELLOW,
                                     GlobalVariables.ICON_ACTION,

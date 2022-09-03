@@ -74,7 +74,6 @@ internal object UtilityNotificationSwo {
                                 text,
                                 objectPendingIntents.resultPendingIntent,
                                 GlobalVariables.ICON_MAP,
-                                text,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.YELLOW, // was Notification.PRIORITY_DEFAULT
                                 GlobalVariables.ICON_ACTION,
@@ -181,7 +180,6 @@ internal object UtilityNotificationSwo {
                     detailRaw,
                     objectPendingIntents.resultPendingIntent,
                     GlobalVariables.ICON_ALERT,
-                    detailRaw,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,

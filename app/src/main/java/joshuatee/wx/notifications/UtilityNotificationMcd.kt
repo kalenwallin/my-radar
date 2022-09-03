@@ -129,7 +129,6 @@ internal object UtilityNotificationMcd {
                     text,
                     objectPendingIntents.resultPendingIntent,
                     iconAlert,
-                    text,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,

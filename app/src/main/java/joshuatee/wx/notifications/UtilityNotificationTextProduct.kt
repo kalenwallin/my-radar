@@ -96,7 +96,6 @@ object UtilityNotificationTextProduct {
                 text,
                 objectPendingIntents.resultPendingIntent,
                 GlobalVariables.ICON_CURRENT_WHITE,
-                text,
                 NotificationCompat.PRIORITY_HIGH,
                 Color.YELLOW,
                 GlobalVariables.ICON_ACTION,

@@ -34,7 +34,6 @@ class ObjectNotification(
     val text: String,
     val resultPendingIntent: PendingIntent,
     val iconAlert: Int,
-    val noSummary: String,
     val priority: Int,
     val color: Int,
     val iconAction: Int,

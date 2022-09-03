@@ -347,7 +347,7 @@ object UtilityNotification {
                             )
                             .setLights(notification.color, onMs, offMs)
                             .setSmallIcon(notification.iconAlert)
-            ).bigText(notification.noSummary).build()!!
+            ).bigText(notification.text).build()!!
             if (NotificationPreferences.notifSoundRepeat) {
                 noti.flags = noti.flags or Notification.FLAG_INSISTENT
             }
@@ -368,7 +368,7 @@ object UtilityNotification {
                             .addAction(notification.iconAction, notification.buttonStr, notification.actionPendingIntent)
                             .setLights(notification.color, onMs, offMs)
                             .setSmallIcon(notification.iconAlert)
-            ).bigText(notification.noSummary).build()!!
+            ).bigText(notification.text).build()!!
         }
         return noti
     }

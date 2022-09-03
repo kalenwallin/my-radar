@@ -60,7 +60,6 @@ internal object UtilityNotificationSpcFireWeather {
                     text,
                     objectPendingIntents.resultPendingIntent,
                     GlobalVariables.ICON_ALERT,
-                    text,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,

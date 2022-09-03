@@ -103,7 +103,6 @@ internal object UtilityNotificationTornado {
                                 text,
                                 objectPendingIntents.resultPendingIntent,
                                 GlobalVariables.ICON_TORNADO,
-                                text,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.RED,
                                 GlobalVariables.ICON_ACTION,

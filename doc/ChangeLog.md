@@ -47,7 +47,7 @@
 ```
 [[_TOC_]]
 
-## 55697 2022_09_02
+## 55697 2022_09_03
 * [ADD] Settings->Main, update Notifications label if App not allowed to send
 
 ## 55696 2022_09_02
