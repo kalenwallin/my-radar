@@ -138,8 +138,7 @@ object NotificationLocal {
     // send notifications for current conditions or seven day if configured
     //    not sent as frequently as normal
     //
-    // TODO FIXME to long
-    // TODO FIXME rename to include 7day or split up
+    // TODO FIXME to long, split up
     internal fun sendCurrentConditionsAnd7Day(context: Context, locNum: String, x: Int, y: Int): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         var notificationUrls = ""
@@ -162,99 +161,107 @@ object NotificationLocal {
                 //
                 // current conditions
                 //
-                if (Location.locations[locationIndex].ccNotification) {
-                    val locLabel = " current conditions"
-                    val label = "(" + Location.getName(locationIndex) + ")" + locLabel
-                    val objCc = ObjectCurrentConditions(context, locationIndex)
-                    val text = objCc.data + GlobalVariables.newline + objCc.status
-                    val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                    val resultIntent: Intent
-                    if (Location.isUS(locationIndex)) {
-                        resultIntent = Intent(context, HourlyActivity::class.java)
-                        resultIntent.putExtra(HourlyActivity.LOC_NUM, locNum)
-                    } else {
-                        resultIntent = Intent(context, CanadaHourlyActivity::class.java)
-                        resultIntent.putExtra(CanadaHourlyActivity.LOC_NUM, locNum)
-                    }
-                    val stackBuilder = TaskStackBuilder.create(context)
-                    if (Location.isUS(locationIndex))
-                        stackBuilder.addParentStack(HourlyActivity::class.java)
-                    else
-                        stackBuilder.addParentStack(CanadaHourlyActivity::class.java)
-                    stackBuilder.addNextIntent(resultIntent)
-                    val resultPendingIntent = stackBuilder.getPendingIntent(x, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                    //
-                    // determine temp icon to show
-                    //
-                    val tmpArr = text.split(GlobalVariables.DEGREE_SYMBOL.toRegex()).dropLastWhile { it.isEmpty() }
-                    var smallIconResource = R.drawable.temp_0
-                    if (tmpArr.isNotEmpty()) {
-                        smallIconResource = if (Location.isUS(locationIndex)) {
-                            UtilityTempIcon.getTempIcon(tmpArr[0])
-                        } else {
-                            val d = tmpArr[0].toDoubleOrNull() ?: 0.0
-                            val ii = d.toInt()
-                            UtilityTempIcon.getTempIcon(ii.toString())
-                        }
-                    }
-                    //
-                    // get forecast icon
-                    //
-                    val bitmap = if (Location.isUS(locationIndex)) {
-                        UtilityForecastIcon.getIcon(context, objCc.iconUrl)
-                    } else {
-                        UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
-                    }
-                    val noti = UtilityNotification.createNotificationBigTextBigIcon(
-                            context,
-                            false,
-                            label,
-                            text,
-                            resultPendingIntent,
-                            smallIconResource,
-                            bitmap,
-                            text,
-                            NotificationCompat.PRIORITY_HIGH
-                    )
-                    notifier.notify(url + "CC", 1, noti)
-                }
+                sendCurrentConditions(context, locationIndex, locNum, url, x)
                 //
                 // 7 day
                 //
-                if (Location.locations[locationIndex].sevenDayNotification) {
-                    val label = "(" + Location.getName(locationIndex) + ")" + " 7 day"
-                    val objSevenDay = ObjectSevenDay(locationIndex)
-                    val text = objSevenDay.sevenDayShort
-                    val resultIntent2 = Intent(context, TextScreenActivity::class.java)
-                    resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, label))
-                    val stackBuilder2 = TaskStackBuilder.create(context)
-                    stackBuilder2.addParentStack(TextScreenActivity::class.java)
-                    stackBuilder2.addNextIntent(resultIntent2)
-                    val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                    val objectPendingIntents = ObjectPendingIntents(
-                            context,
-                            TextScreenActivity::class.java,
-                            TextScreenActivity.URL,
-                            arrayOf(objSevenDay.sevenDayLong, label),
-                            arrayOf(objSevenDay.sevenDayLong, label, "sound")
-                    )
-                    objectPendingIntents.resultPendingIntent = resultPendingIntent2
-                    val objectNotification = ObjectNotification(
-                            context,
-                            false,
-                            label,
-                            text,
-                            objectPendingIntents,
-                            GlobalVariables.ICON_FORECAST,
-                            GlobalVariables.ICON_ACTION,
-                            "7 Day Forecast",
-                            NotificationCompat.PRIORITY_MIN // 2022-09-03 was Notification.PRIORITY_MIN
-                    )
-                    objectNotification.send(url + "7day")
-                } // end 7 day
+                send7Day(context, locationIndex, url, y)
             } // end if current time
         } // end if alert on cc1
         return notificationUrls
+    }
+
+    private fun sendCurrentConditions(context: Context, locationIndex: Int, locNum: String, url: String, x: Int) {
+        if (Location.locations[locationIndex].ccNotification) {
+            val locLabel = " current conditions"
+            val label = "(" + Location.getName(locationIndex) + ")" + locLabel
+            val objCc = ObjectCurrentConditions(context, locationIndex)
+            val text = objCc.data + GlobalVariables.newline + objCc.status
+            val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val resultIntent: Intent
+            if (Location.isUS(locationIndex)) {
+                resultIntent = Intent(context, HourlyActivity::class.java)
+                resultIntent.putExtra(HourlyActivity.LOC_NUM, locNum)
+            } else {
+                resultIntent = Intent(context, CanadaHourlyActivity::class.java)
+                resultIntent.putExtra(CanadaHourlyActivity.LOC_NUM, locNum)
+            }
+            val stackBuilder = TaskStackBuilder.create(context)
+            if (Location.isUS(locationIndex))
+                stackBuilder.addParentStack(HourlyActivity::class.java)
+            else
+                stackBuilder.addParentStack(CanadaHourlyActivity::class.java)
+            stackBuilder.addNextIntent(resultIntent)
+            val resultPendingIntent = stackBuilder.getPendingIntent(x, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            //
+            // determine temp icon to show
+            //
+            val tmpArr = text.split(GlobalVariables.DEGREE_SYMBOL.toRegex()).dropLastWhile { it.isEmpty() }
+            var smallIconResource = R.drawable.temp_0
+            if (tmpArr.isNotEmpty()) {
+                smallIconResource = if (Location.isUS(locationIndex)) {
+                    UtilityTempIcon.getTempIcon(tmpArr[0])
+                } else {
+                    val d = tmpArr[0].toDoubleOrNull() ?: 0.0
+                    val ii = d.toInt()
+                    UtilityTempIcon.getTempIcon(ii.toString())
+                }
+            }
+            //
+            // get forecast icon
+            //
+            val bitmap = if (Location.isUS(locationIndex)) {
+                UtilityForecastIcon.getIcon(context, objCc.iconUrl)
+            } else {
+                UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
+            }
+            val noti = UtilityNotification.createNotificationBigTextBigIcon(
+                    context,
+                    false,
+                    label,
+                    text,
+                    resultPendingIntent,
+                    smallIconResource,
+                    bitmap,
+                    text,
+                    NotificationCompat.PRIORITY_HIGH
+            )
+            notifier.notify(url + "CC", 1, noti)
+        }
+    }
+
+    private fun send7Day(context: Context, locationIndex: Int, url: String, y: Int) {
+        if (Location.locations[locationIndex].sevenDayNotification) {
+            val label = "(" + Location.getName(locationIndex) + ")" + " 7 day"
+            val objSevenDay = ObjectSevenDay(locationIndex)
+            val text = objSevenDay.sevenDayShort
+            val resultIntent2 = Intent(context, TextScreenActivity::class.java)
+            resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, label))
+            val stackBuilder2 = TaskStackBuilder.create(context)
+            stackBuilder2.addParentStack(TextScreenActivity::class.java)
+            stackBuilder2.addNextIntent(resultIntent2)
+            val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            val objectPendingIntents = ObjectPendingIntents(
+                    context,
+                    TextScreenActivity::class.java,
+                    TextScreenActivity.URL,
+                    arrayOf(objSevenDay.sevenDayLong, label),
+                    arrayOf(objSevenDay.sevenDayLong, label, "sound")
+            )
+            objectPendingIntents.resultPendingIntent = resultPendingIntent2
+            val objectNotification = ObjectNotification(
+                    context,
+                    false,
+                    label,
+                    text,
+                    objectPendingIntents,
+                    GlobalVariables.ICON_FORECAST,
+                    GlobalVariables.ICON_ACTION,
+                    "7 Day Forecast",
+                    NotificationCompat.PRIORITY_MIN // 2022-09-03 was Notification.PRIORITY_MIN
+            )
+            objectNotification.send(url + "7day")
+        } // end 7 day
     }
 
     //
