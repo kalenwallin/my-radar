@@ -21,7 +21,6 @@
 
 package joshuatee.wx.notifications
 
-import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.TaskStackBuilder
@@ -98,7 +97,6 @@ object UtilityNotificationLocal {
                                 Utility.fromHtml(hazUrls),
                                 objectPendingIntents,
                                 GlobalVariables.ICON_ALERT,
-                                NotificationCompat.PRIORITY_HIGH,
                                 Color.BLUE,
                                 GlobalVariables.ICON_ACTION,
                                 context.resources.getString(R.string.read_aloud)
@@ -241,10 +239,10 @@ object UtilityNotificationLocal {
                             text,
                             objectPendingIntents,
                             GlobalVariables.ICON_FORECAST,
-                            Notification.PRIORITY_MIN, // TODO FIXME replace NotificationManager#IMPORTANCE_MIN once API24 is min
                             Color.YELLOW,
                             GlobalVariables.ICON_ACTION,
-                            "7 Day Forecast"
+                            "7 Day Forecast",
+                            NotificationCompat.PRIORITY_MIN // 2022-09-03 was Notification.PRIORITY_MIN
                     )
                     val noti2 = UtilityNotification.createNotificationBigTextWithAction(notifObj)
                     notifObj.sendNotification(context, url + "7day", 1, noti2)
@@ -285,7 +283,6 @@ object UtilityNotificationLocal {
                                 text,
                                 objectPendingIntents,
                                 GlobalVariables.ICON_ALERT,
-                                NotificationCompat.PRIORITY_HIGH,
                                 Color.BLUE,
                                 GlobalVariables.ICON_ACTION,
                                 context.resources.getString(R.string.read_aloud)

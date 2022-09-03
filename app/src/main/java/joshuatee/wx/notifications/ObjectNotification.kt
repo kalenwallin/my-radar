@@ -25,6 +25,7 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 
 class ObjectNotification(
@@ -33,13 +34,11 @@ class ObjectNotification(
     val title: String,
     val text: String,
     val objectPendingIntents: ObjectPendingIntents,
-//    val resultPendingIntent: PendingIntent,
     val iconAlert: Int,
-    val priority: Int,
     val color: Int,
     val iconAction: Int,
-//    val actionPendingIntent: PendingIntent,
-    val buttonStr: String
+    val buttonStr: String,
+    val priority: Int = NotificationCompat.PRIORITY_HIGH
 ) {
 
     fun sendNotification(context: Context, cancelString: String, id: Int, notification: Notification) {

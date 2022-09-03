@@ -29,7 +29,6 @@ import joshuatee.wx.spc.SpcFireOutlookSummaryActivity
 import joshuatee.wx.util.UtilityString
 import android.content.Context
 import android.graphics.Color
-import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
@@ -60,7 +59,6 @@ internal object UtilityNotificationSpcFireWeather {
                     text,
                     objectPendingIntents,
                     GlobalVariables.ICON_ALERT,
-                    NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     context.resources.getString(R.string.read_aloud)

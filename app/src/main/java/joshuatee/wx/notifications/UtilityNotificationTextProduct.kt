@@ -26,7 +26,6 @@ import android.content.Context
 import android.graphics.Color
 import android.text.TextUtils
 import android.view.View
-import androidx.core.app.NotificationCompat
 import joshuatee.wx.R
 import joshuatee.wx.activitiesmisc.TextScreenActivity
 import joshuatee.wx.common.GlobalVariables
@@ -96,7 +95,6 @@ object UtilityNotificationTextProduct {
                 text,
                 objectPendingIntents,
                 GlobalVariables.ICON_CURRENT_WHITE,
-                NotificationCompat.PRIORITY_HIGH,
                 Color.YELLOW,
                 GlobalVariables.ICON_ACTION,
                 context.resources.getString(R.string.read_aloud)

@@ -23,7 +23,6 @@ package joshuatee.wx.notifications
 
 import android.content.Context
 import android.graphics.Color
-import androidx.core.app.NotificationCompat
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.NhcStormActivity
@@ -85,7 +84,6 @@ object UtilityNotificationNhc {
                     stormData.summaryForNotification(),
                     objectPendingIntents,
                     GlobalVariables.ICON_NHC_1,
-                    NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     context.resources.getString(R.string.read_aloud)

@@ -23,7 +23,6 @@ package joshuatee.wx.notifications
 
 import android.content.Context
 import android.graphics.Color
-import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
@@ -132,7 +131,6 @@ internal object UtilityNotificationMpd {
                     text,
                     objectPendingIntents,
                     iconAlert,
-                    NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     context.resources.getString(R.string.read_aloud)

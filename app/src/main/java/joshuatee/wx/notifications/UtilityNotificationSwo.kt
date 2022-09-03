@@ -74,8 +74,7 @@ internal object UtilityNotificationSwo {
                                 text,
                                 objectPendingIntents,
                                 GlobalVariables.ICON_MAP,
-                                NotificationCompat.PRIORITY_HIGH,
-                                Color.YELLOW, // was Notification.PRIORITY_DEFAULT
+                                Color.YELLOW,
                                 GlobalVariables.ICON_ACTION,
                                 context.resources.getString(R.string.read_aloud)
                         )
@@ -179,7 +178,6 @@ internal object UtilityNotificationSwo {
                     detailRaw,
                     objectPendingIntents,
                     GlobalVariables.ICON_ALERT,
-                    NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     context.resources.getString(R.string.read_aloud)
