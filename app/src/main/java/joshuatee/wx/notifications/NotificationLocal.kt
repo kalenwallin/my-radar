@@ -134,9 +134,10 @@ object NotificationLocal {
         return notificationUrls
     }
 
+    // TODO FIXME to long
     internal fun sendCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
-        var notifUrls = ""
+        var notificationUrls = ""
         val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
         val locLabel: String
         var label: String
@@ -152,10 +153,10 @@ object NotificationLocal {
             val currentUpdateTime = ObjectDateTime.currentTimeMillis()
             val lastUpdateTime = Utility.readPrefLong(context, "CC" + locNum + "_LAST_UPDATE", 0.toLong())
             if (Location.locations[locationIndex].ccNotification) {
-                notifUrls += url + "CC" + NotificationPreferences.notificationStrSep
+                notificationUrls += url + "CC" + NotificationPreferences.notificationStrSep
             }
             if (Location.locations[locationIndex].sevenDayNotification) {
-                notifUrls += url + "7day" + NotificationPreferences.notificationStrSep
+                notificationUrls += url + "7day" + NotificationPreferences.notificationStrSep
             }
             if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
                 val objCc = ObjectCurrentConditions(context, locationIndex)
@@ -244,9 +245,12 @@ object NotificationLocal {
                 } // end 7 day
             } // end if current time
         } // end if alert on cc1
-        return notifUrls
+        return notificationUrls
     }
 
+    //
+    // check for local alerts and send notification if found
+    //
     private fun checkForNotifications(context: Context, locationIndex: Int, inBlackout: Boolean): String {
         val tornadoWarningString = "Tornado Warning"
         val html = ObjectHazards.getHazardsHtml(Location.getLatLon(locationIndex))
