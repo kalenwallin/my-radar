@@ -23,7 +23,6 @@ package joshuatee.wx.notifications
 
 import android.app.Notification
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -35,7 +34,6 @@ class ObjectNotification(
     val text: String,
     val objectPendingIntents: ObjectPendingIntents,
     val iconAlert: Int,
-    val color: Int,
     val iconAction: Int,
     val buttonStr: String,
     val priority: Int = NotificationCompat.PRIORITY_HIGH

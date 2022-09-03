@@ -95,7 +95,6 @@ object UtilityNotificationTextProduct {
                 text,
                 objectPendingIntents,
                 GlobalVariables.ICON_CURRENT_WHITE,
-                Color.YELLOW,
                 GlobalVariables.ICON_ACTION,
                 context.resources.getString(R.string.read_aloud)
         )

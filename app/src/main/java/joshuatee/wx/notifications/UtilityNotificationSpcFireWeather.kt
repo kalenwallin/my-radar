@@ -59,7 +59,6 @@ internal object UtilityNotificationSpcFireWeather {
                     text,
                     objectPendingIntents,
                     GlobalVariables.ICON_ALERT,
-                    Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
                     context.resources.getString(R.string.read_aloud)
             )

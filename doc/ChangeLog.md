@@ -48,6 +48,7 @@
 * [ADD] Settings->Main, update Notifications label if App not allowed to send
 * [REF] ObjectNotification, take objectPendingIntents once instead of 2 member vars
 * [REF] ObjectNotification, consolidate down to one: noBody / noSummary are redundant
+* [REF] Notifications - remove variation in LED colors, most were Color.Yellow
 
 ## 55696 2022_09_02
 * [REF] refactor - move all widget stuff into widgets/ (save top-level which must remain there)

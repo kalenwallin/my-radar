@@ -26,7 +26,6 @@ import android.app.PendingIntent
 import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.activitiesmisc.HourlyActivity
 import joshuatee.wx.activitiesmisc.TextScreenActivity
@@ -97,7 +96,6 @@ object UtilityNotificationLocal {
                                 Utility.fromHtml(hazUrls),
                                 objectPendingIntents,
                                 GlobalVariables.ICON_ALERT,
-                                Color.BLUE,
                                 GlobalVariables.ICON_ACTION,
                                 context.resources.getString(R.string.read_aloud)
                         )
@@ -239,7 +237,6 @@ object UtilityNotificationLocal {
                             text,
                             objectPendingIntents,
                             GlobalVariables.ICON_FORECAST,
-                            Color.YELLOW,
                             GlobalVariables.ICON_ACTION,
                             "7 Day Forecast",
                             NotificationCompat.PRIORITY_MIN // 2022-09-03 was Notification.PRIORITY_MIN
@@ -283,7 +280,6 @@ object UtilityNotificationLocal {
                                 text,
                                 objectPendingIntents,
                                 GlobalVariables.ICON_ALERT,
-                                Color.BLUE,
                                 GlobalVariables.ICON_ACTION,
                                 context.resources.getString(R.string.read_aloud)
                         )

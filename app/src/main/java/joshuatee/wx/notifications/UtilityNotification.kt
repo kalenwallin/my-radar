@@ -39,6 +39,7 @@ import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.audio.VoiceCommandActivity
 import joshuatee.wx.util.*
 import android.app.NotificationChannel
+import android.graphics.Color
 import android.os.Build
 import joshuatee.wx.*
 import joshuatee.wx.Extensions.*
@@ -346,7 +347,7 @@ object UtilityNotification {
                                     notification.buttonStr,
                                     notification.objectPendingIntents.resultPendingIntent2
                             )
-                            .setLights(notification.color, onMs, offMs)
+                            .setLights(Color.YELLOW, onMs, offMs)
                             .setSmallIcon(notification.iconAlert)
             ).bigText(notification.text).build()!!
             if (NotificationPreferences.notifSoundRepeat) {
@@ -367,7 +368,7 @@ object UtilityNotification {
                             .setColor(UIPreferences.colorNotif)
                             .setPriority(notification.priority)
                             .addAction(notification.iconAction, notification.buttonStr, notification.objectPendingIntents.resultPendingIntent2)
-                            .setLights(notification.color, onMs, offMs)
+                            .setLights(Color.YELLOW, onMs, offMs)
                             .setSmallIcon(notification.iconAlert)
             ).bigText(notification.text).build()!!
         }

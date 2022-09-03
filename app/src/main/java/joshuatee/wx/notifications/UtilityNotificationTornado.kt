@@ -103,7 +103,6 @@ internal object UtilityNotificationTornado {
                                 text,
                                 objectPendingIntents,
                                 GlobalVariables.ICON_TORNADO,
-                                Color.RED,
                                 GlobalVariables.ICON_ACTION,
                                 context.resources.getString(R.string.read_aloud)
                         )
