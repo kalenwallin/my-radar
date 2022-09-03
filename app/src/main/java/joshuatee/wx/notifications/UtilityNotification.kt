@@ -447,9 +447,9 @@ object UtilityNotification {
         val height = context.resources.getDimension(android.R.dimen.notification_large_icon_height).toInt()
         val width = context.resources.getDimension(android.R.dimen.notification_large_icon_width).toInt()
         val bitmap = Bitmap.createScaledBitmap(iconAlert, width, height, false)
-        val noti: Notification
+        val notification: Notification
         if (sound) {
-            noti = NotificationCompat.BigTextStyle(
+            notification = NotificationCompat.BigTextStyle(
                     NotificationCompat.Builder(context, notiChannelStr)
                             .setContentTitle(title)
                             .setContentText(text)
@@ -463,11 +463,11 @@ object UtilityNotification {
                             .setLargeIcon(bitmap)
             ).bigText(noSummary).build()!!
             if (NotificationPreferences.notifSoundRepeat)
-                noti.flags = noti.flags or Notification.FLAG_INSISTENT
+                notification.flags = notification.flags or Notification.FLAG_INSISTENT
             if (NotificationPreferences.notifTts)
                 UtilityTts.synthesizeTextAndPlay(context, title, title)
         } else {
-            noti = NotificationCompat.BigTextStyle(
+            notification = NotificationCompat.BigTextStyle(
                     NotificationCompat.Builder(context, notiChannelStrNoSound)
                             .setContentTitle(title)
                             .setContentText(text)
@@ -481,7 +481,7 @@ object UtilityNotification {
                             .setLargeIcon(bitmap)
             ).bigText(noSummary).build()!!
         }
-        return noti
+        return notification
     }
 
     internal fun storeWatchMcdLatLon(html: String): String {
