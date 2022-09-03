@@ -98,17 +98,17 @@ class BackgroundFetch(val context: Context) {
         // Check for location specific mcd/swo/spcfw/mpd alerts
         //
         if (locationNeedsMcd) {
-            notificationUrls += NotificationMcd.sendMcdLocation(context)
+            notificationUrls += NotificationMcd.sendLocation(context)
         }
         if (locationNeedsSwo) {
             notificationUrls += NotificationSwo.sendLocation(context)
             notificationUrls += NotificationSwo.sendD48Location(context)
         }
         if (locationNeedsSpcFw) {
-            notificationUrls += NotificationSpcFireWeather.sendSpcFireWeatherD12Location(context)
+            notificationUrls += NotificationSpcFireWeather.sendD12Location(context)
         }
         if (locationNeedsWpcMpd) {
-            notificationUrls += NotificationMpd.sendMpdLocation(context)
+            notificationUrls += NotificationMpd.sendLocation(context)
         }
         cancelOldNotifications(notificationUrls)
     }

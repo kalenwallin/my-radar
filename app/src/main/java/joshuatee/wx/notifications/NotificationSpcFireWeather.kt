@@ -40,7 +40,7 @@ internal object NotificationSpcFireWeather {
         Location.locations.getOrNull(it)?.notificationSpcFw ?: false
     }
 
-    private fun sendSpcFireWeatherNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
+    private fun sendNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = "(" + Location.getName(locationIndex) + ") "
@@ -66,7 +66,7 @@ internal object NotificationSpcFireWeather {
         return cancelString + NotificationPreferences.notificationStrSep
     }
 
-    fun sendSpcFireWeatherD12Location(context: Context): String {
+    fun sendD12Location(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("EXTR", "CRIT", "ELEV", "SDRT", "IDRT")
         (1..2).forEach { day ->
@@ -106,7 +106,7 @@ internal object NotificationSpcFireWeather {
                                 // call secondary method to send notif if required
                                 if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
                                     if (!notificationUrls.contains("spcfwloc$day$locNum")) {
-                                        notificationUrls += sendSpcFireWeatherNotification(context, locNum, day, threat, validTime)
+                                        notificationUrls += sendNotification(context, locNum, day, threat, validTime)
                                     }
                                 }
                             }
