@@ -151,8 +151,8 @@ internal object UtilityNotificationSwo {
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = "($locLabel) "
         val dayString = "SWODY$day"
-        val noMain = "$locationLabel$dayString $threatLevel"
-        val detailRaw = threatLevel.replace("<.*?>".toRegex(), " ").replace("&nbsp".toRegex(), " ")
+        val title = "$locationLabel$dayString $threatLevel"
+        val text = threatLevel.replace("<.*?>".toRegex(), " ").replace("&nbsp".toRegex(), " ")
         var dayStrArg = day.toString()
         if (day > 3) {
             dayStrArg = "4-8"
@@ -170,8 +170,8 @@ internal object UtilityNotificationSwo {
             val objectNotification = ObjectNotification(
                     context,
                     sound,
-                    noMain,
-                    detailRaw,
+                    title,
+                    text,
                     objectPendingIntents,
                     GlobalVariables.ICON_ALERT,
                     GlobalVariables.ICON_ACTION,
