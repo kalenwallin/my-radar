@@ -27,7 +27,6 @@ import android.app.PendingIntent
 import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.activitiesmisc.HourlyActivity
@@ -40,14 +39,14 @@ import joshuatee.wx.util.*
 import joshuatee.wx.*
 import joshuatee.wx.Extensions.*
 import androidx.core.app.NotificationManagerCompat
+import joshuatee.wx.activitiesmisc.CapAlert
+import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.NotificationPreferences
 
 object UtilityNotificationLocal {
-
-    // FIXME lots of variable naming improvement opportunities
 
     //
     // notifications - location based alerts and location radar
@@ -58,16 +57,25 @@ object UtilityNotificationLocal {
         val oldNotifStr = Utility.readPref(context, "NOTIF_STR", "")
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val tornadoWarningString = "Tornado Warning"
+        //
+        // if locations are enabled for a valid location
+        //
         if (Location.locations.size > locationIndex && Location.locations[locationIndex].notification) {
-            var locationLabel = "(" + Location.getName(locationIndex) + ") "
+            val locationLabel = "(" + Location.getName(locationIndex) + ") "
             var alertPresent = false
             if (Location.isUS(locationIndex)) {
+                //
+                // US notification
+                //
                 val oldnotifUrls = notifUrls
-                notifUrls += UtilityUS.checkForNotifications(context, locationIndex, inBlackout, tornadoWarningString)
+                notifUrls += checkForNotifications(context, locationIndex, inBlackout, tornadoWarningString)
                 if (oldnotifUrls != notifUrls) {
                     alertPresent = true
                 }
             } else {
+                //
+                // Canada notification
+                //
                 val html = UtilityCanada.getLocationHtml(Location.getLatLon(locationIndex))
                 val hazArr = UtilityCanada.getHazards(html)
                 val hazSum = Utility.fromHtml(hazArr[0])
@@ -103,43 +111,33 @@ object UtilityNotificationLocal {
                     notifUrls += cancelStr + NotificationPreferences.notificationStrSep
                 }
             }
-            if (alertPresent && Location.locations[locationIndex].notificationRadar) {
-                val url2: String
-                var nws1StateCurrent = ""
-                if (Location.isUS(locationIndex)) {
-                    val nwsLocation = Utility.getWfoSiteName(Location.locations[locationIndex].wfo)
-                    val nwsLocationArr = RegExp.comma.split(nwsLocation)
-                    nws1StateCurrent = nwsLocationArr[0]
-                }
-                val bitmap: Bitmap
-                if (Location.isUS(locationIndex)) {
-                    url2 = Location.getRid(locationIndex) + "US"
-                    bitmap = UtilityImg.getNexradRefBitmap(context, Location.getRid(locationIndex))
-                } else {
-                    url2 = Location.getRid(locationIndex) + "CA"
-                    bitmap = UtilityImg.getBlankBitmap()
-                }
-                locationLabel = "(" + Location.getName(locationIndex) + ") " + Location.getRid(locationIndex) + " Radar"
-                val title = locationLabel
+            //
+            // if an alert is present and user wants a notification with a mini radar image
+            // Canada is no longer support
+            //
+            if (alertPresent && Location.locations[locationIndex].notificationRadar && Location.isUS(locationIndex)) {
+                val nwsLocation = Utility.getWfoSiteName(Location.locations[locationIndex].wfo)
+                val nwsLocationArr = RegExp.comma.split(nwsLocation)
+                val nws1StateCurrent = nwsLocationArr[0]
+                val url2 = Location.getRid(locationIndex) + "US"
+                val bitmap = UtilityImg.getNexradRefBitmap(context, Location.getRid(locationIndex))
+                val title = "(" + Location.getName(locationIndex) + ") " + Location.getRid(locationIndex) + " Radar"
                 val notifier2 = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                val noti2: Notification
                 val resultIntent2 = Intent(context, WXGLRadarActivity::class.java)
                 resultIntent2.putExtra(WXGLRadarActivity.RID, arrayOf(Location.getRid(locationIndex), nws1StateCurrent))
                 val stackBuilder2 = TaskStackBuilder.create(context)
-                if (Location.isUS(locationIndex)) {
-                    stackBuilder2.addParentStack(WX::class.java)
-                }
+                stackBuilder2.addParentStack(WX::class.java)
                 stackBuilder2.addNextIntent(resultIntent2)
                 val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                 if (!(NotificationPreferences.alertOnlyOnce && oldNotifStr.contains(url2 + "radar"))) {
-                    noti2 = UtilityNotification.createNotificationBigPicture(context, title, resultPendingIntent2, GlobalVariables.ICON_RADAR_WHITE, bitmap)
+                    val noti2 = UtilityNotification.createNotificationBigPicture(context, title, resultPendingIntent2, GlobalVariables.ICON_RADAR_WHITE, bitmap)
                     if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
                         notifier2.notify(url2 + "radar", 1, noti2)
                     }
                 }
                 notifUrls += url2 + "radar" + NotificationPreferences.notificationStrSep
             } // end if for radar
-        } // end of if to test if alerts1 are enabled
+        } // end of if to test if alerts are enabled
         return notifUrls
     }
 
@@ -150,12 +148,8 @@ object UtilityNotificationLocal {
         val locLabel: String
         var label: String
         var text: String
-//        var noSummary: String
         var locLabelStr: String
-        if (Location.locations.size > locationIndex && (Location.locations[locationIndex].ccNotification
-                        || Location.locations[locationIndex].sevenDayNotification)
-                      //  || widgetLocNum == locNum && widgetsEnabled) 2022-09-02 moved to BackgroundFetch
-        ) {
+        if (Location.locations.size > locationIndex && (Location.locations[locationIndex].ccNotification || Location.locations[locationIndex].sevenDayNotification)) {
             locLabel = " current conditions"
             locLabelStr = "(" + Location.getName(locationIndex) + ")" + locLabel
             val url = Location.getIdentifier(locationIndex)
@@ -178,7 +172,6 @@ object UtilityNotificationLocal {
                 if (Location.locations[locationIndex].ccNotification) {
                     label = locLabelStr
                     text = objCc.data + GlobalVariables.newline + objCc.status
-                    //noSummary = objCc.data + GlobalVariables.newline + objCc.status
                     val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                     val resultIntent: Intent
                     if (Location.isUS(locationIndex)) {
@@ -263,5 +256,52 @@ object UtilityNotificationLocal {
             } // end if current time
         } // end if alert on cc1
         return notifUrls
+    }
+
+    private fun checkForNotifications(context: Context, locationIndex: Int, inBlackout: Boolean, tornadoWarningString: String): String {
+        val html = ObjectHazards.getHazardsHtml(Location.getLatLon(locationIndex))
+        var notificationUrls = ""
+        val locationLabel = "(" + Location.getName(locationIndex) + ") "
+        val ids = html.parseColumn("\"@id\": \"(.*?)\"")
+        val hazardTitles = html.parseColumn("\"event\": \"(.*?)\"")
+        hazardTitles.forEachIndexed { i, hazardTitle ->
+            if (ids.size > i) {
+                val url = ids[i]
+                val capAlert = CapAlert.createFromUrl(url)
+                if (UtilityNotificationTools.nwsLocalAlertNotFiltered(context, hazardTitle)) {
+                    val title = locationLabel + hazardTitle
+                    val text = hazardTitle + " " + capAlert.area + " " + capAlert.summary
+                    val objectPendingIntents = ObjectPendingIntents(
+                            context,
+                            USAlertsDetailActivity::class.java,
+                            USAlertsDetailActivity.URL,
+                            arrayOf(url, ""),
+                            arrayOf(url, "sound"))
+                    val tornadoWarningPresent = hazardTitle.contains(tornadoWarningString)
+                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, url))) {
+                        val sound = Location.locations[locationIndex].sound && !inBlackout || Location.locations[locationIndex].sound
+                                && tornadoWarningPresent && NotificationPreferences.alertBlackoutTornado
+                        val objectNotification = ObjectNotification(
+                                context,
+                                sound,
+                                title,
+                                text,
+                                objectPendingIntents.resultPendingIntent,
+                                GlobalVariables.ICON_ALERT,
+                                text,
+                                NotificationCompat.PRIORITY_HIGH,
+                                Color.BLUE,
+                                GlobalVariables.ICON_ACTION,
+                                objectPendingIntents.resultPendingIntent2,
+                                context.resources.getString(R.string.read_aloud)
+                        )
+                        val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
+                        objectNotification.sendNotification(context, url, 1, notification)
+                    }
+                    notificationUrls += url + NotificationPreferences.notificationStrSep
+                }
+            }
+        }
+        return notificationUrls
     }
 }

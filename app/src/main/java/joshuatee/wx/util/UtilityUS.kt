@@ -22,16 +22,8 @@
 package joshuatee.wx.util
 
 import android.content.Context
-import android.graphics.Color
-import androidx.core.app.NotificationCompat
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.R
-import joshuatee.wx.activitiesmisc.CapAlert
-import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.notifications.*
-import joshuatee.wx.settings.Location
-import joshuatee.wx.settings.NotificationPreferences
 import java.util.regex.Matcher
 import kotlin.collections.ArrayList
 
@@ -61,55 +53,6 @@ object UtilityUS {
         } else {
             ""
         }
-    }
-
-    fun checkForNotifications(context: Context, currentLoc: Int, inBlackout: Boolean, tornadoWarningString: String): String {
-        val html = ObjectHazards.getHazardsHtml(Location.getLatLon(currentLoc))
-        var notificationUrls = ""
-        val locationLabel = "(" + Location.getName(currentLoc) + ") "
-        val ids = html.parseColumn("\"@id\": \"(.*?)\"")
-        val hazardTitles = html.parseColumn("\"event\": \"(.*?)\"")
-        var i = 0
-        hazardTitles.forEach { hazardTitle ->
-            if (ids.size > i) {
-                val url = ids[i]
-                val capAlert = CapAlert.createFromUrl(url)
-                if (UtilityNotificationTools.nwsLocalAlertNotFiltered(context, hazardTitle)) {
-                    val title = locationLabel + hazardTitle
-                    val text = hazardTitle + " " + capAlert.area + " " + capAlert.summary
-                    val objectPendingIntents = ObjectPendingIntents(
-                            context,
-                            USAlertsDetailActivity::class.java,
-                            USAlertsDetailActivity.URL,
-                            arrayOf(url, ""),
-                            arrayOf(url, "sound"))
-                    val tornadoWarningPresent = hazardTitle.contains(tornadoWarningString)
-                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, url))) {
-                        val sound = Location.locations[currentLoc].sound && !inBlackout || Location.locations[currentLoc].sound
-                                && tornadoWarningPresent && NotificationPreferences.alertBlackoutTornado
-                        val objectNotification = ObjectNotification(
-                                context,
-                                sound,
-                                title,
-                                text,
-                                objectPendingIntents.resultPendingIntent,
-                                GlobalVariables.ICON_ALERT,
-                                text,
-                                NotificationCompat.PRIORITY_HIGH,
-                                Color.BLUE,
-                                GlobalVariables.ICON_ACTION,
-                                objectPendingIntents.resultPendingIntent2,
-                                context.resources.getString(R.string.read_aloud)
-                        )
-                        val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                        objectNotification.sendNotification(context, url, 1, notification)
-                    }
-                    notificationUrls += url + NotificationPreferences.notificationStrSep
-                }
-            }
-            i += 1
-        }
-        return notificationUrls
     }
 
     //
