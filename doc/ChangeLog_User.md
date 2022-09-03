@@ -6,7 +6,14 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55693 2022_09_02
+
+## 55697 2022_09_03 (BETA)
+* [ADD] Settings->Main, update Notifications label if App not allowed to send
+* [FIX] SPC convective outlook notif icon was displaying as all black
+* [FIX] SPC MPD / Watch notification action was not working
+* [ADD] Add Location - add label that if notifications are blocked will be displayed. If on Android 13 you can tap on it to open the perm dialogue
+
+## 55693 2022_09_02 (BETA)
 NOTE: For users who have upgraded to Android 13 (API33) or have a fresh install of wX onto a device with Android 13 you'll need to understand
 some potential changes. First, if your widgets stop working please just remove and re-add them. I have researched, not sure why that would be 
 needed. Second, despite what I have read about permission to send notifications being carried over, if you are using notifications you should make sure
