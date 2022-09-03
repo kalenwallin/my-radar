@@ -147,9 +147,9 @@ internal object UtilityNotificationSwo {
 
     private fun sendSwoNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
-        val locLabel = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
+        val locationString = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val locationLabel = "($locLabel) "
+        val locationLabel = "($locationString) "
         val dayString = "SWODY$day"
         val title = "$locationLabel$dayString $threatLevel"
         val text = threatLevel.replace("<.*?>".toRegex(), " ").replace("&nbsp".toRegex(), " ")
