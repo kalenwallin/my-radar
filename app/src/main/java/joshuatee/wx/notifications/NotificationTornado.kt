@@ -36,7 +36,7 @@ import joshuatee.wx.settings.UIPreferences
 
 internal object NotificationTornado {
 
-    fun getTornado(context: Context): String {
+    fun send(context: Context): String {
         var notificationUrls = ""
         if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor) {
             try {

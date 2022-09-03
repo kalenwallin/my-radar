@@ -42,7 +42,7 @@ internal object NotificationMcd {
 
     fun locationNeedsMcd() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationMcd ?: false }
 
-    fun getMcd(context: Context): String {
+    fun send(context: Context): String {
         var notificationUrls = ""
         if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd()) {
             try {

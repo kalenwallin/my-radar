@@ -33,7 +33,7 @@ import joshuatee.wx.util.UtilityLog
 
 internal object NotificationWatch {
 
-    fun getWatch(context: Context): String {
+    fun send(context: Context): String {
         var notificationUrls = ""
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc) {

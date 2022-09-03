@@ -60,20 +60,19 @@ class BackgroundFetch(val context: Context) {
         // Check for CONUS Tornado alerts
         // This code also runs if users has enabled tab headers for warnings
         //
-        notificationUrls += NotificationTornado.getTornado(context)
+        notificationUrls += NotificationTornado.send(context)
         //
         // Check for CONUS wide MCD or MCD specific to a location if configured
         //
-        notificationUrls += NotificationMcd.getMcd(context)
-
+        notificationUrls += NotificationMcd.send(context)
         //
         // Check for CONUS wide MPD or MCD specific to a location if configured
         //
-        notificationUrls += NotificationMpd.getMpd(context)
+        notificationUrls += NotificationMpd.send(context)
         //
         // Check for CONUS wide Watch
         //
-        notificationUrls += NotificationWatch.getWatch(context)
+        notificationUrls += NotificationWatch.send(context)
         //
         // Let the main program know to update tab headers
         //

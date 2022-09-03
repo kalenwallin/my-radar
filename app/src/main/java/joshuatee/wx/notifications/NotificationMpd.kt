@@ -42,7 +42,7 @@ internal object NotificationMpd {
 
     fun locationNeedsMpd() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationWpcMpd ?: false }
 
-    fun getMpd(context: Context): String {
+    fun send(context: Context): String {
         var notificationUrls = ""
         if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsMpd()) {
             try {
