@@ -49,7 +49,7 @@ internal object NotificationMcd {
                 val mcdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.getImmediate(context)
                 mcdData.numberList.forEachIndexed { index, mcdNumber ->
                     if (NotificationPreferences.alertSpcMcdNotification) {
-                        notificationUrls += sendMcdNotification(context, "CONUS", mcdNumber, mcdData.htmlList[index].replace("<.*?>".toRegex(), " "))
+                        notificationUrls += sendMcd(context, "CONUS", mcdNumber, mcdData.htmlList[index].replace("<.*?>".toRegex(), " "))
                     }
                 }
             } catch (e: Exception) {
@@ -77,7 +77,7 @@ internal object NotificationMcd {
                         // if location is watching for MCDs pull ib lat/lon and iterate over polygons
                         // call secondary method to send notif if required
                         if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
-                            notificationUrls += sendMcdNotification(context, locNum, mcdNumbers.safeGet(z))
+                            notificationUrls += sendMcd(context, locNum, mcdNumbers.safeGet(z))
                         }
                     }
                 }
@@ -86,7 +86,7 @@ internal object NotificationMcd {
         return notificationUrls
     }
 
-    private fun sendMcdNotification(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
+    private fun sendMcd(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = if (locNum == "CONUS") {

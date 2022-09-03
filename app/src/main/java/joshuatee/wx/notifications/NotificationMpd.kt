@@ -49,7 +49,7 @@ internal object NotificationMpd {
                 val mpdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.getImmediate(context)
                 mpdData.numberList.forEachIndexed { index, s ->
                     if (NotificationPreferences.alertWpcMpdNotification) {
-                        notificationUrls += sendMpdNotification(context, "CONUS", s, mpdData.htmlList[index].replace("<.*?>".toRegex(), " "))
+                        notificationUrls += sendMpd(context, "CONUS", s, mpdData.htmlList[index].replace("<.*?>".toRegex(), " "))
                     }
                 }
             } catch (e: Exception) {
@@ -80,7 +80,7 @@ internal object NotificationMpd {
                         // call secondary method to send notification if required
                         val contains = polygon2.contains(Location.getLatLon(n - 1).asPoint())
                         if (contains) {
-                            notificationUrls += sendMpdNotification(context, locNum, mpdNumbers.safeGet(z))
+                            notificationUrls += sendMpd(context, locNum, mpdNumbers.safeGet(z))
                         }
                     }
                 }
@@ -89,7 +89,7 @@ internal object NotificationMpd {
         return notificationUrls
     }
 
-    private fun sendMpdNotification(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
+    private fun sendMpd(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = if (locNum == "CONUS") {
