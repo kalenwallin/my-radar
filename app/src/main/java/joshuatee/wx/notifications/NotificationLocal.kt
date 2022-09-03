@@ -44,7 +44,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.NotificationPreferences
 
-object UtilityNotificationLocal {
+object NotificationLocal {
 
     //
     // notifications - location based alerts and location radar

@@ -31,7 +31,7 @@ import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 
-object UtilityNotificationNhc {
+object NotificationNhc {
 
     fun muteNotification(context: Context, title: String) {
         var muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")

@@ -32,7 +32,7 @@ import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.notifications.UtilityNotificationTextProduct
+import joshuatee.wx.notifications.NotificationTextProduct
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FavoriteType
@@ -136,7 +136,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_fav -> toggleFavorite()
             R.id.action_notif_text_prod -> {
-                UtilityNotificationTextProduct.toggle(this, box.get(), product.uppercase(Locale.US))
+                NotificationTextProduct.toggle(this, box.get(), product.uppercase(Locale.US))
                 updateSubmenuNotificationText()
             }
             R.id.action_share -> UtilityShare.text(this, product, textToShare)
@@ -178,7 +178,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun updateSubmenuNotificationText() {
-        if (UtilityNotificationTextProduct.check(product.uppercase(Locale.US))) {
+        if (NotificationTextProduct.check(product.uppercase(Locale.US))) {
             notificationToggle.title = resources.getString(R.string.notif_remove)
         } else {
             notificationToggle.title = resources.getString(R.string.notif_add)

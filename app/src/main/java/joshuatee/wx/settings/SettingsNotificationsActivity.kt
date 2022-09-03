@@ -42,7 +42,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.notifications.UtilityNotificationTextProduct
+import joshuatee.wx.notifications.NotificationTextProduct
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
@@ -60,7 +60,7 @@ class SettingsNotificationsActivity : BaseActivity() {
         CardText(this, box, "Notification sound chooser", UIPreferences.textSizeNormal, { notifSoundPicker() }, UIPreferences.paddingSettings)
         CardText(this, box, "WFO notification filter", UIPreferences.textSizeNormal, { showWFONotificationFilterDialogue() }, UIPreferences.paddingSettings)
         CardText(this, box,
-                "Text product notifications: " + UtilityNotificationTextProduct.showAll(),
+                "Text product notifications: " + NotificationTextProduct.showAll(),
                 UIPreferences.textSizeNormal,
                 UIPreferences.paddingSettings
         )

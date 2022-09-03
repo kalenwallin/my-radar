@@ -35,7 +35,7 @@ import androidx.core.view.GravityCompat
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.notifications.UtilityNotificationTextProduct
+import joshuatee.wx.notifications.NotificationTextProduct
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.common.GlobalArrays
@@ -238,7 +238,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             R.id.action_fav -> toggleFavorite()
             R.id.action_notif_text_prod -> {
-                UtilityNotificationTextProduct.toggle(this, box.get(), product + wfo)
+                NotificationTextProduct.toggle(this, box.get(), product + wfo)
                 updateSubmenuNotificationText()
             }
             R.id.action_prod_by_state -> {
@@ -271,7 +271,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun updateSubmenuNotificationText() {
-        if (UtilityNotificationTextProduct.check(product + wfo)) {
+        if (NotificationTextProduct.check(product + wfo)) {
             notificationToggle.title = resources.getString(R.string.notif_remove)
         } else {
             notificationToggle.title = resources.getString(R.string.notif_add)

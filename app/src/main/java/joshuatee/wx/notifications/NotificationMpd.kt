@@ -38,18 +38,18 @@ import joshuatee.wx.spc.SpcMcdWatchShowActivity
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityLog
 
-internal object UtilityNotificationMcd {
+internal object NotificationMpd {
 
-    fun locationNeedsMcd() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationMcd ?: false }
+    fun locationNeedsMpd() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationWpcMpd ?: false }
 
-    fun getMcd(context: Context): String {
+    fun getMpd(context: Context): String {
         var notificationUrls = ""
-        if (NotificationPreferences.alertSpcMcdNotification || UIPreferences.checkspc || locationNeedsMcd()) {
+        if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsMpd()) {
             try {
-                val mcdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.getImmediate(context)
-                mcdData.numberList.forEachIndexed { index, mcdNumber ->
-                    if (NotificationPreferences.alertSpcMcdNotification) {
-                        notificationUrls += sendMcdNotification(context, "CONUS", mcdNumber, mcdData.htmlList[index].replace("<.*?>".toRegex(), " "))
+                val mpdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.getImmediate(context)
+                mpdData.numberList.forEachIndexed { index, s ->
+                    if (NotificationPreferences.alertWpcMpdNotification) {
+                        notificationUrls += sendMpdNotification(context, "CONUS", s, mpdData.htmlList[index].replace("<.*?>".toRegex(), " "))
                     }
                 }
             } catch (e: Exception) {
@@ -59,25 +59,28 @@ internal object UtilityNotificationMcd {
         return notificationUrls
     }
 
-    fun sendMcdLocationNotifications(context: Context): String {
-        val textMcd = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
-        val textMcdNoList = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.numberList.value
+    fun sendMpdLocationNotifications(context: Context): String {
+        val textMcd = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
+        val textMcdNoList = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.numberList.value
         var notificationUrls = ""
         val items = RegExp.colon.split(textMcd)
-        val mcdNumbers = RegExp.colon.split(textMcdNoList)
+        val mpdNumbers = RegExp.colon.split(textMcdNoList)
         items.indices.forEach { z ->
             val latLons = LatLon.parseStringToLatLons(items[z], -1.0, false)
             if (latLons.isNotEmpty()) {
-                val polygonFrame = ExternalPolygon.Builder()
-                latLons.forEach { latLon -> polygonFrame.addVertex(ExternalPoint(latLon)) }
-                val polygonShape = polygonFrame.build()
-                for (n in 1..Location.numLocations) {
+                val poly2 = ExternalPolygon.Builder()
+                latLons.forEach {
+                    latLon -> poly2.addVertex(ExternalPoint(latLon))
+                }
+                val polygon2 = poly2.build()
+                (1..Location.numLocations).forEach { n ->
                     val locNum = n.toString()
-                    if (Location.locations[n - 1].notificationMcd) {
+                    if (Location.locations[n - 1].notificationWpcMpd) {
                         // if location is watching for MCDs pull ib lat/lon and iterate over polygons
-                        // call secondary method to send notif if required
-                        if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
-                            notificationUrls += sendMcdNotification(context, locNum, mcdNumbers.safeGet(z))
+                        // call secondary method to send notification if required
+                        val contains = polygon2.contains(Location.getLatLon(n - 1).asPoint())
+                        if (contains) {
+                            notificationUrls += sendMpdNotification(context, locNum, mpdNumbers.safeGet(z))
                         }
                     }
                 }
@@ -86,7 +89,7 @@ internal object UtilityNotificationMcd {
         return notificationUrls
     }
 
-    private fun sendMcdNotification(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
+    private fun sendMpdNotification(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = if (locNum == "CONUS") {
@@ -95,28 +98,28 @@ internal object UtilityNotificationMcd {
             "(" + Location.getName(locationIndex) + ") "
         }
         val iconAlert = if (locNum == "CONUS") {
-            GlobalVariables.ICON_MCD
+            GlobalVariables.ICON_MPD
         } else {
             GlobalVariables.ICON_ALERT
         }
         val text = if (bodyText == "") {
-            UtilityDownload.getTextProduct(context, "SPCMCD$mdNo").replace("<.*?>".toRegex(), " ")
+            UtilityDownload.getTextProduct(context, "WPCMPD$mdNo").replace("<.*?>".toRegex(), " ")
         } else {
             bodyText
         }
-        val label = "$locationLabel SPC MCD #$mdNo"
-        val polygonType = PolygonType.MCD
+        val label = "$locationLabel WPC MPD #$mdNo"
+        val polygonType = PolygonType.MPD
         val objectPendingIntents = ObjectPendingIntents(
                 context,
                 SpcMcdWatchShowActivity::class.java,
                 SpcMcdWatchShowActivity.NUMBER,
-                arrayOf(mdNo, polygonType.toString()),
+                arrayOf(mdNo, polygonType.toString(), ""),
                 arrayOf(mdNo, polygonType.toString(), "sound")
         )
-        val cancelString = "spcmcdloc$mdNo$locNum"
+        val cancelString = "wpcmpdloc$mdNo$locNum"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
             val sound = if (locNum == "CONUS") {
-                NotificationPreferences.alertNotificationSoundSpcmcd && !inBlackout
+                NotificationPreferences.alertNotificationSoundWpcmpd && !inBlackout
             } else {
                 Location.locations[locationIndex].sound && !inBlackout
             }

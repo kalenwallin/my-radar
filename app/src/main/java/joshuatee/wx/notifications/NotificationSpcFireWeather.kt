@@ -34,7 +34,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.NotificationPreferences
 
-internal object UtilityNotificationSpcFireWeather {
+internal object NotificationSpcFireWeather {
 
     fun locationNeedsSpcFireWeather() = (0 until Location.numLocations).any {
         Location.locations.getOrNull(it)?.notificationSpcFw ?: false

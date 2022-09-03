@@ -33,7 +33,7 @@ import joshuatee.wx.ui.ObjectPopupMessage
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownload
 
-object UtilityNotificationTextProduct {
+object NotificationTextProduct {
 
     const val PREF_TOKEN = "NOTIF_TEXT_PROD"
 

@@ -27,7 +27,7 @@ import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
-import joshuatee.wx.notifications.UtilityNotificationNhc
+import joshuatee.wx.notifications.NotificationNhc
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
@@ -149,7 +149,7 @@ class NhcStormActivity : BaseActivity() {
             R.id.action_MIATCMEP2 -> Route.wpcText(this, "${office}TCM${stormData.binNumber}")
             R.id.action_MIATCDEP2 -> Route.wpcText(this, "${office}TCD${stormData.binNumber}")
             R.id.action_MIAPWSEP2 -> Route.wpcText(this, "${office}PWS${stormData.binNumber}")
-            R.id.action_mute_notification -> UtilityNotificationNhc.muteNotification(this, stormData.id)
+            R.id.action_mute_notification -> NotificationNhc.muteNotification(this, stormData.id)
             else -> return super.onOptionsItemSelected(item)
         }
         return true

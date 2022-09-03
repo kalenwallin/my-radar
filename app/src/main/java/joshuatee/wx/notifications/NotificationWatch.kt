@@ -31,7 +31,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
 import joshuatee.wx.util.UtilityLog
 
-internal object UtilityNotificationWatch {
+internal object NotificationWatch {
 
     fun getWatch(context: Context): String {
         var notificationUrls = ""

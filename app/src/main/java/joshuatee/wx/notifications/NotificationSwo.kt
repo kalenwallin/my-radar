@@ -36,7 +36,7 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 
-internal object UtilityNotificationSwo {
+internal object NotificationSwo {
 
     fun locationNeedsSwo() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationSwo ?: false }
 

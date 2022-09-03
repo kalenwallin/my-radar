@@ -23,7 +23,7 @@ package joshuatee.wx.settings
 
 import android.provider.Settings
 import joshuatee.wx.MyApplication
-import joshuatee.wx.notifications.UtilityNotificationTextProduct
+import joshuatee.wx.notifications.NotificationTextProduct
 
 object NotificationPreferences {
 
@@ -84,7 +84,7 @@ object NotificationPreferences {
         if (notifSoundUri == "") {
             notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
         }
-        notifTextProdStr = getInitialPreferenceString(UtilityNotificationTextProduct.PREF_TOKEN, "")
+        notifTextProdStr = getInitialPreferenceString(NotificationTextProduct.PREF_TOKEN, "")
 
     }
 

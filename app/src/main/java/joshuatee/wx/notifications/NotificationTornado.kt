@@ -34,7 +34,7 @@ import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
 
-internal object UtilityNotificationTornado {
+internal object NotificationTornado {
 
     fun getTornado(context: Context): String {
         var notificationUrls = ""

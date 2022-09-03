@@ -26,8 +26,8 @@ import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.notifications.*
-import joshuatee.wx.notifications.UtilityNotificationMcd
-import joshuatee.wx.notifications.UtilityNotificationMpd
+import joshuatee.wx.notifications.NotificationMcd
+import joshuatee.wx.notifications.NotificationMpd
 import joshuatee.wx.radar.WatchData
 import joshuatee.wx.util.*
 
@@ -143,8 +143,8 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
     private fun locationNotification(): Boolean {
         return when(type) {
-            PolygonType.MCD -> UtilityNotificationMcd.locationNeedsMcd()
-            PolygonType.MPD -> UtilityNotificationMpd.locationNeedsMpd()
+            PolygonType.MCD -> NotificationMcd.locationNeedsMcd()
+            PolygonType.MPD -> NotificationMpd.locationNeedsMpd()
             else -> false
         }
     }

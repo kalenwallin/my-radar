@@ -45,35 +45,35 @@ class BackgroundFetch(val context: Context) {
     private fun getNotifications() {
         var notificationUrls = ""
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val locationNeedsMcd = UtilityNotificationMcd.locationNeedsMcd()
-        val locationNeedsSwo = UtilityNotificationSwo.locationNeedsSwo()
-        val locationNeedsSpcFw = UtilityNotificationSpcFireWeather.locationNeedsSpcFireWeather()
-        val locationNeedsWpcMpd = UtilityNotificationMpd.locationNeedsMpd()
+        val locationNeedsMcd = NotificationMcd.locationNeedsMcd()
+        val locationNeedsSwo = NotificationSwo.locationNeedsSwo()
+        val locationNeedsSpcFw = NotificationSpcFireWeather.locationNeedsSpcFireWeather()
+        val locationNeedsWpcMpd = NotificationMpd.locationNeedsMpd()
         //
         // iterate over locations and if enabled check for alerts
         //
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
-            notificationUrls += UtilityNotificationLocal.send(context, it.toString(), requestID + 1)
+            notificationUrls += NotificationLocal.send(context, it.toString(), requestID + 1)
         }
         //
         // Check for CONUS Tornado alerts
         // This code also runs if users has enabled tab headers for warnings
         //
-        notificationUrls += UtilityNotificationTornado.getTornado(context)
+        notificationUrls += NotificationTornado.getTornado(context)
         //
         // Check for CONUS wide MCD or MCD specific to a location if configured
         //
-        notificationUrls += UtilityNotificationMcd.getMcd(context)
+        notificationUrls += NotificationMcd.getMcd(context)
 
         //
         // Check for CONUS wide MPD or MCD specific to a location if configured
         //
-        notificationUrls += UtilityNotificationMpd.getMpd(context)
+        notificationUrls += NotificationMpd.getMpd(context)
         //
         // Check for CONUS wide Watch
         //
-        notificationUrls += UtilityNotificationWatch.getWatch(context)
+        notificationUrls += NotificationWatch.getWatch(context)
         //
         // Let the main program know to update tab headers
         //
@@ -81,32 +81,32 @@ class BackgroundFetch(val context: Context) {
         //
         // SPC SWO outlook notification check
         //
-        notificationUrls += UtilityNotificationSwo.sendSwoNotifications(context, inBlackout)
+        notificationUrls += NotificationSwo.sendSwoNotifications(context, inBlackout)
         if (NotificationPreferences.alertNhcEpacNotification || NotificationPreferences.alertNhcAtlNotification) {
-            notificationUrls += UtilityNotificationNhc.send(context)
+            notificationUrls += NotificationNhc.send(context)
         }
         // send 7day and current conditions notifications for locations
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
-            notificationUrls += UtilityNotificationLocal.sendNotificationCurrentConditions(context, it.toString(), requestID, requestID + 1)
+            notificationUrls += NotificationLocal.sendNotificationCurrentConditions(context, it.toString(), requestID, requestID + 1)
         }
         // check for any text prod notifications
-        UtilityNotificationTextProduct.notifyOnAll(context)
+        NotificationTextProduct.notifyOnAll(context)
         //
         // Check for location specific mcd/swo/spcfw/mpd alerts
         //
         if (locationNeedsMcd) {
-            notificationUrls += UtilityNotificationMcd.sendMcdLocationNotifications(context)
+            notificationUrls += NotificationMcd.sendMcdLocationNotifications(context)
         }
         if (locationNeedsSwo) {
-            notificationUrls += UtilityNotificationSwo.sendSwoLocationNotifications(context)
-            notificationUrls += UtilityNotificationSwo.sendSwoD48LocationNotifications(context)
+            notificationUrls += NotificationSwo.sendSwoLocationNotifications(context)
+            notificationUrls += NotificationSwo.sendSwoD48LocationNotifications(context)
         }
         if (locationNeedsSpcFw) {
-            notificationUrls += UtilityNotificationSpcFireWeather.sendSpcFireWeatherD12LocationNotifications(context)
+            notificationUrls += NotificationSpcFireWeather.sendSpcFireWeatherD12LocationNotifications(context)
         }
         if (locationNeedsWpcMpd) {
-            notificationUrls += UtilityNotificationMpd.sendMpdLocationNotifications(context)
+            notificationUrls += NotificationMpd.sendMpdLocationNotifications(context)
         }
         cancelOldNotifications(notificationUrls)
     }
