@@ -388,7 +388,7 @@ object UtilityNotification {
                 else
                     GlobalVariables.ICON_PAUSE
         val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val noti: Notification
+        val notification: Notification
         val resultIntent = Intent(context, VoiceCommandActivity::class.java)
         val resultIntent2 = Intent(context, AudioServiceToggleState::class.java)
         val resultIntentBack = Intent(context, AudioServiceBack::class.java)
@@ -412,7 +412,7 @@ object UtilityNotification {
         val actionPlay = NotificationCompat.Action.Builder(pauseIcon, "", resultPendingIntent2).build()
         val actionForward = NotificationCompat.Action.Builder(GlobalVariables.ICON_SKIP_FORWARD, "", resultPendingIntentForward).build()
         val style = MediaStyle().setShowActionsInCompactView(0, 1, 2)
-        noti = NotificationCompat.Builder(context, notiChannelStrNoSound)
+        notification = NotificationCompat.Builder(context, notiChannelStrNoSound)
                 .setContentTitle("wX $title")
                 .setStyle(style)
                 .setShowWhen(false)
@@ -426,7 +426,7 @@ object UtilityNotification {
                 .addAction(actionForward)
                 .setSmallIcon(GlobalVariables.ICON_MIC)
                 .build()
-        notifier.notify("wx_media", 1, noti)
+        notifier.notify("wx_media", 1, notification)
     }
 
     // this is used primary by the current conditions notification
