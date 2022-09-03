@@ -288,7 +288,8 @@ object UtilityNotification {
         channel.description = "wX weather"
         channel.setSound(
                 Uri.parse(NotificationPreferences.notifSoundUri), AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_NOTIFICATION_COMMUNICATION_INSTANT)
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+//                .setUsage(AudioAttributes.USAGE_NOTIFICATION_COMMUNICATION_INSTANT)
                 .build()
         )
         notificationManager.createNotificationChannel(channel)
@@ -334,7 +335,7 @@ object UtilityNotification {
                     NotificationCompat.Builder(notification.context, notiChannelStr)
                             .setContentTitle(notification.title)
                             .setContentText(notification.text)
-                            .setContentIntent(notification.resultPendingIntent)
+                            .setContentIntent(notification.objectPendingIntents.resultPendingIntent)
                             .setOnlyAlertOnce(true)
                             .setAutoCancel(NotificationPreferences.alertAutocancel)
                             .setColor(UIPreferences.colorNotif)
@@ -343,7 +344,7 @@ object UtilityNotification {
                             .addAction(
                                     notification.iconAction,
                                     notification.buttonStr,
-                                    notification.actionPendingIntent
+                                    notification.objectPendingIntents.resultPendingIntent2
                             )
                             .setLights(notification.color, onMs, offMs)
                             .setSmallIcon(notification.iconAlert)
@@ -359,13 +360,13 @@ object UtilityNotification {
                     NotificationCompat.Builder(notification.context, notiChannelStrNoSound)
                             .setContentTitle(notification.title)
                             .setContentText(notification.text)
-                            .setContentIntent(notification.resultPendingIntent)
+                            .setContentIntent(notification.objectPendingIntents.resultPendingIntent)
                             .setOnlyAlertOnce(true)
                             .setSound(null)
                             .setAutoCancel(NotificationPreferences.alertAutocancel)
                             .setColor(UIPreferences.colorNotif)
                             .setPriority(notification.priority)
-                            .addAction(notification.iconAction, notification.buttonStr, notification.actionPendingIntent)
+                            .addAction(notification.iconAction, notification.buttonStr, notification.objectPendingIntents.resultPendingIntent2)
                             .setLights(notification.color, onMs, offMs)
                             .setSmallIcon(notification.iconAlert)
             ).bigText(notification.text).build()!!
@@ -473,7 +474,6 @@ object UtilityNotification {
         return noti
     }
 
-    // TODO Add method to LatLon class
     internal fun storeWatchMcdLatLon(html: String): String {
         val coordinates = html.parseColumn("([0-9]{8}).*?")
         var string = ""

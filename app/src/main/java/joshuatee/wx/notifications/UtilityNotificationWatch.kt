@@ -61,12 +61,11 @@ internal object UtilityNotificationWatch {
                                     sound,
                                     label,
                                     text,
-                                    objectPendingIntents.resultPendingIntent,
+                                    objectPendingIntents,
                                     GlobalVariables.ICON_ALERT_2,
                                     NotificationCompat.PRIORITY_HIGH,
                                     Color.YELLOW,
                                     GlobalVariables.ICON_ACTION,
-                                    objectPendingIntents.resultPendingIntent2,
                                     context.resources.getString(R.string.read_aloud)
                             )
                             val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)

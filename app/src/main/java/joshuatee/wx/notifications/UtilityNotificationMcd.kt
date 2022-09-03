@@ -127,12 +127,11 @@ internal object UtilityNotificationMcd {
                     sound,
                     label,
                     text,
-                    objectPendingIntents.resultPendingIntent,
+                    objectPendingIntents,
                     iconAlert,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
-                    objectPendingIntents.resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)

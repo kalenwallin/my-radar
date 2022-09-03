@@ -72,12 +72,11 @@ internal object UtilityNotificationSwo {
                                 sound,
                                 label,
                                 text,
-                                objectPendingIntents.resultPendingIntent,
+                                objectPendingIntents,
                                 GlobalVariables.ICON_MAP,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.YELLOW, // was Notification.PRIORITY_DEFAULT
                                 GlobalVariables.ICON_ACTION,
-                                objectPendingIntents.resultPendingIntent2,
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
@@ -178,12 +177,11 @@ internal object UtilityNotificationSwo {
                     sound,
                     noMain,
                     detailRaw,
-                    objectPendingIntents.resultPendingIntent,
+                    objectPendingIntents,
                     GlobalVariables.ICON_ALERT,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
-                    objectPendingIntents.resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)

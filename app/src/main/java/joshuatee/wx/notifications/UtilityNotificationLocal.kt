@@ -96,12 +96,11 @@ object UtilityNotificationLocal {
                                 sound,
                                 title,
                                 Utility.fromHtml(hazUrls),
-                                objectPendingIntents.resultPendingIntent,
+                                objectPendingIntents,
                                 GlobalVariables.ICON_ALERT,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.BLUE,
                                 GlobalVariables.ICON_ACTION,
-                                objectPendingIntents.resultPendingIntent2,
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(notifObj)
@@ -240,12 +239,11 @@ object UtilityNotificationLocal {
                             false,
                             label,
                             text,
-                            objectPendingIntents.resultPendingIntent,
+                            objectPendingIntents,
                             GlobalVariables.ICON_FORECAST,
                             Notification.PRIORITY_MIN,
                             Color.YELLOW,
                             GlobalVariables.ICON_ACTION,
-                            objectPendingIntents.resultPendingIntent2,
                             "7 Day Forecast"
                     )
                     val noti2 = UtilityNotification.createNotificationBigTextWithAction(notifObj)
@@ -284,12 +282,11 @@ object UtilityNotificationLocal {
                                 sound,
                                 title,
                                 text,
-                                objectPendingIntents.resultPendingIntent,
+                                objectPendingIntents,
                                 GlobalVariables.ICON_ALERT,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.BLUE,
                                 GlobalVariables.ICON_ACTION,
-                                objectPendingIntents.resultPendingIntent2,
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)

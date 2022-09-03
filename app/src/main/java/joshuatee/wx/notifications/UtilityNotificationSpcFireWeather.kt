@@ -58,12 +58,11 @@ internal object UtilityNotificationSpcFireWeather {
                     sound,
                     label,
                     text,
-                    objectPendingIntents.resultPendingIntent,
+                    objectPendingIntents,
                     GlobalVariables.ICON_ALERT,
                     NotificationCompat.PRIORITY_HIGH,
                     Color.YELLOW,
                     GlobalVariables.ICON_ACTION,
-                    objectPendingIntents.resultPendingIntent2,
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)

@@ -32,12 +32,13 @@ class ObjectNotification(
     val sound: Boolean,
     val title: String,
     val text: String,
-    val resultPendingIntent: PendingIntent,
+    val objectPendingIntents: ObjectPendingIntents,
+//    val resultPendingIntent: PendingIntent,
     val iconAlert: Int,
     val priority: Int,
     val color: Int,
     val iconAction: Int,
-    val actionPendingIntent: PendingIntent,
+//    val actionPendingIntent: PendingIntent,
     val buttonStr: String
 ) {
 

@@ -41,14 +41,14 @@
 // [ADD] have DownloadTimer take enum not String
 // [FIX] mcd/mpd notifs - use ObjectPendingIntents from UtilityNotificationWatch if possible
 // [REF] var naming in mcd/mpd/watch notif
-// [FIX] ObjectNotification, see if noBody and noSummary are redundant
 // [REF] SPC SWO notif needs work
-// [REF] ObjectNotification, take objectPendingIntents once instead of 2 member vars
 ```
 [[_TOC_]]
 
 ## 55697 2022_09_03
 * [ADD] Settings->Main, update Notifications label if App not allowed to send
+* [REF] ObjectNotification, take objectPendingIntents once instead of 2 member vars
+* [REF] ObjectNotification, consolidate down to one: noBody / noSummary are redundant
 
 ## 55696 2022_09_02
 * [REF] refactor - move all widget stuff into widgets/ (save top-level which must remain there)

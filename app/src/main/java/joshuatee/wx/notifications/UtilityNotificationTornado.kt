@@ -101,12 +101,11 @@ internal object UtilityNotificationTornado {
                                 sound,
                                 label,
                                 text,
-                                objectPendingIntents.resultPendingIntent,
+                                objectPendingIntents,
                                 GlobalVariables.ICON_TORNADO,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.RED,
                                 GlobalVariables.ICON_ACTION,
-                                objectPendingIntents.resultPendingIntent2,
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
