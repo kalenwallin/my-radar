@@ -41,12 +41,12 @@
 // [ADD] have DownloadTimer take enum not String
 // [REF] var naming in mcd/mpd/watch notif
 // [REF] SPC SWO notif needs work
-// [REF] ObjectNotifcation.send: create the notification as well (createNotificationBigTextWithAction)
 ```
 [[_TOC_]]
 
 ## 55698 2022_09_03
 * [REF] refactor in notif code cont
+* [REF] ObjectNotification.send: create the notification as well (createNotificationBigTextWithAction)
 
 ## 55697 2022_09_03
 * [ADD] Settings->Main, update Notifications label if App not allowed to send

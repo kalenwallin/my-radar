@@ -97,7 +97,6 @@ object UtilityNotificationTextProduct {
                 GlobalVariables.ICON_ACTION,
                 context.resources.getString(R.string.read_aloud)
         )
-        val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-        objectNotification.send(firstLine, notification)
+        objectNotification.send(firstLine)
     }
 }

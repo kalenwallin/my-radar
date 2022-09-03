@@ -39,8 +39,8 @@ class ObjectNotification(
     val priority: Int = NotificationCompat.PRIORITY_HIGH
 ) {
 
-    // TODO FIXME have notification be created within method
-    fun send(cancelString: String, notification: Notification) {
+    fun send(cancelString: String) {
+        val notification = UtilityNotification.createNotificationBigTextWithAction(this)
         if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
             val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             // cancelString / 1 must be unique - since cancelString is always unique we can get away with id being 1

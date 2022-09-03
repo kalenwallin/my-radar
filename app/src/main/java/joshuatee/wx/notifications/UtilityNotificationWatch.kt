@@ -64,8 +64,7 @@ internal object UtilityNotificationWatch {
                                     GlobalVariables.ICON_ACTION,
                                     context.resources.getString(R.string.read_aloud)
                             )
-                            val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                            objectNotification.send(cancelString, notification)
+                            objectNotification.send(cancelString)
                         }
                         notificationUrls += cancelString + NotificationPreferences.notificationStrSep
                     }

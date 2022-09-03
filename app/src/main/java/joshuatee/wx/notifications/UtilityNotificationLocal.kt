@@ -86,8 +86,8 @@ object UtilityNotificationLocal {
                             arrayOf(hazUrls, hazSum),
                             arrayOf(hazUrls, hazSum, "sound")
                     )
-                    val cancelStr = Location.getY(locationIndex) + hazUrls.parse("(</h2> <p>.*?</strong> </p>)").replace(",".toRegex(), "").replace(" ".toRegex(), "")
-                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelStr))) {
+                    val cancelString = Location.getY(locationIndex) + hazUrls.parse("(</h2> <p>.*?</strong> </p>)").replace(",".toRegex(), "").replace(" ".toRegex(), "")
+                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
                         val sound = Location.locations[locationIndex].sound && !inBlackout || Location.locations[locationIndex].sound && NotificationPreferences.alertBlackoutTornado
                         val objectNotification = ObjectNotification(
                                 context,
@@ -99,10 +99,9 @@ object UtilityNotificationLocal {
                                 GlobalVariables.ICON_ACTION,
                                 context.resources.getString(R.string.read_aloud)
                         )
-                        val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                        objectNotification.send(cancelStr, notification)
+                        objectNotification.send(cancelString)
                     }
-                    notifUrls += cancelStr + NotificationPreferences.notificationStrSep
+                    notifUrls += cancelString + NotificationPreferences.notificationStrSep
                 }
             }
             //
@@ -241,8 +240,7 @@ object UtilityNotificationLocal {
                             "7 Day Forecast",
                             NotificationCompat.PRIORITY_MIN // 2022-09-03 was Notification.PRIORITY_MIN
                     )
-                    val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                    objectNotification.send(url + "7day", notification)
+                    objectNotification.send(url + "7day")
                 } // end 7 day
             } // end if current time
         } // end if alert on cc1
@@ -283,8 +281,7 @@ object UtilityNotificationLocal {
                                 GlobalVariables.ICON_ACTION,
                                 context.resources.getString(R.string.read_aloud)
                         )
-                        val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                        objectNotification.send(url, notification)
+                        objectNotification.send(url)
                     }
                     notificationUrls += url + NotificationPreferences.notificationStrSep
                 }
