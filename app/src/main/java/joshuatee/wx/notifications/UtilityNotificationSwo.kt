@@ -153,16 +153,16 @@ internal object UtilityNotificationSwo {
         val dayString = "SWODY$day"
         val title = "$locationLabel$dayString $threatLevel"
         val text = threatLevel.replace("<.*?>".toRegex(), " ").replace("&nbsp".toRegex(), " ")
-        var dayStrArg = day.toString()
+        var dayArgument = day.toString()
         if (day > 3) {
-            dayStrArg = "4-8"
+            dayArgument = "4-8"
         }
         val objectPendingIntents = ObjectPendingIntents(
                 context,
                 SpcSwoActivity::class.java,
                 SpcSwoActivity.NUMBER,
-                arrayOf(dayStrArg, ""),
-                arrayOf(dayStrArg, "sound")
+                arrayOf(dayArgument, ""),
+                arrayOf(dayArgument, "sound")
         )
         val cancelString = "spcswoloc$day$locNum$threatLevel$validTime"
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
