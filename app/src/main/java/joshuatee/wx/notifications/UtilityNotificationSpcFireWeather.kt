@@ -67,7 +67,7 @@ internal object UtilityNotificationSpcFireWeather {
     }
 
     fun sendSpcFireWeatherD12LocationNotifications(context: Context): String {
-        var notifUrls = ""
+        var notificationUrls = ""
         val threatList = listOf("EXTR", "CRIT", "ELEV", "SDRT", "IDRT")
         (1..2).forEach { day ->
             val urlLocal = "${GlobalVariables.nwsSPCwebsitePrefix}/products/fire_wx/fwdy" + day.toString() + ".html"
@@ -105,8 +105,8 @@ internal object UtilityNotificationSpcFireWeather {
                                 // if location is watching for MCDs pull ib lat/lon and iterate over polygons
                                 // call secondary method to send notif if required
                                 if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
-                                    if (!notifUrls.contains("spcfwloc$day$locNum")) {
-                                        notifUrls += sendSpcFireWeatherNotification(context, locNum, day, threat, validTime)
+                                    if (!notificationUrls.contains("spcfwloc$day$locNum")) {
+                                        notificationUrls += sendSpcFireWeatherNotification(context, locNum, day, threat, validTime)
                                     }
                                 }
                             }
@@ -115,6 +115,6 @@ internal object UtilityNotificationSpcFireWeather {
                 } // end loop over polygons for specific day
             } // end loop over treat level
         } // end loop of day 1-3
-        return notifUrls
+        return notificationUrls
     }
 }

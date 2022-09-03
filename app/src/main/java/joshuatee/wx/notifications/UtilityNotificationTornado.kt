@@ -54,18 +54,18 @@ internal object UtilityNotificationTornado {
     }
 
     fun checkAndSend(context: Context, html: String): String {
-        var notifUrls = ""
+        var notificationUrls = ""
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         try {
-            notifUrls += checkForNotifications(context, html, inBlackout)
+            notificationUrls += checkForNotifications(context, html, inBlackout)
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
-        return notifUrls
+        return notificationUrls
     }
 
     private fun checkForNotifications(context: Context, html: String, inBlackout: Boolean): String {
-        var notifUrls = ""
+        var notificationUrls = ""
         val locationLabel = "(" + "CONUS Tornado alert" + ") "
         val idAl = html.parseColumn("\"@id\": \"(.*?)\"")
         val hazardTitles = html.parseColumn("\"event\": \"(.*?)\"")
@@ -73,8 +73,7 @@ internal object UtilityNotificationTornado {
             if (idAl.size > i) {
                 val url = idAl[i]
                 val capAlert = CapAlert.createFromUrl(url)
-                val vtec = capAlert.vtec
-                val isAlertCurrent = ObjectDateTime.isVtecCurrent(vtec)
+                val isAlertCurrent = ObjectDateTime.isVtecCurrent(capAlert.vtec)
                 if (isAlertCurrent && UtilityNotificationTools.nwsLocalAlertNotFiltered(context, title)) {
                     val label = locationLabel + title
                     val text = title + ": " + capAlert.area + " " + capAlert.summary
@@ -99,10 +98,10 @@ internal object UtilityNotificationTornado {
                         )
                         objectNotification.send(url)
                     }
-                    notifUrls += url + NotificationPreferences.notificationStrSep
+                    notificationUrls += url + NotificationPreferences.notificationStrSep
                 }
             }
         }
-        return notifUrls
+        return notificationUrls
     }
 }

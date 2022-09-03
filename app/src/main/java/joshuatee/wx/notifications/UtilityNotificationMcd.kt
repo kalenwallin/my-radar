@@ -62,7 +62,7 @@ internal object UtilityNotificationMcd {
     fun sendMcdLocationNotifications(context: Context): String {
         val textMcd = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value
         val textMcdNoList = ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.numberList.value
-        var notifUrls = ""
+        var notificationUrls = ""
         val items = RegExp.colon.split(textMcd)
         val mcdNumbers = RegExp.colon.split(textMcdNoList)
         items.indices.forEach { z ->
@@ -77,13 +77,13 @@ internal object UtilityNotificationMcd {
                         // if location is watching for MCDs pull ib lat/lon and iterate over polygons
                         // call secondary method to send notif if required
                         if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
-                            notifUrls += sendMcdNotification(context, locNum, mcdNumbers.safeGet(z))
+                            notificationUrls += sendMcdNotification(context, locNum, mcdNumbers.safeGet(z))
                         }
                     }
                 }
             }
         }
-        return notifUrls
+        return notificationUrls
     }
 
     private fun sendMcdNotification(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {

@@ -42,14 +42,14 @@ object UtilityNotificationNhc {
     }
 
     internal fun send(context: Context): String {
-        var notifUrls = ""
+        var notificationUrls = ""
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
         val storms = UtilityNhc.getHurricaneInfo()
         if (NotificationPreferences.alertNhcEpacNotification) {
             storms.forEach {
                 if (it.id.startsWith("ep")) {
                     if (!muteStr.contains(it.id)) {
-                        notifUrls += sendNotification(context, NotificationPreferences.alertNotificationSoundNhcAtl, it)
+                        notificationUrls += sendNotification(context, NotificationPreferences.alertNotificationSoundNhcAtl, it)
                     } else {
                         UtilityLog.d("wx", "blocking " + it.id)
                     }
@@ -60,14 +60,14 @@ object UtilityNotificationNhc {
             storms.forEach {
                 if (it.id.startsWith("al")) {
                     if (!muteStr.contains(it.id)) {
-                        notifUrls += sendNotification(context, NotificationPreferences.alertNotificationSoundNhcAtl, it)
+                        notificationUrls += sendNotification(context, NotificationPreferences.alertNotificationSoundNhcAtl, it)
                     } else {
                         UtilityLog.d("wx", "blocking " + it.id)
                     }
                 }
             }
         }
-        return notifUrls
+        return notificationUrls
     }
 
     private fun sendNotification(context: Context, soundPref: Boolean, stormData: ObjectNhcStormDetails): String {

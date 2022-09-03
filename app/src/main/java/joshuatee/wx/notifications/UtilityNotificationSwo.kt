@@ -41,7 +41,7 @@ internal object UtilityNotificationSwo {
     fun locationNeedsSwo() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationSwo ?: false }
 
     fun sendSwoNotifications(context: Context, inBlackout: Boolean): String {
-        var notifUrls = ""
+        var notificationUrls = ""
         if (NotificationPreferences.alertSpcSwoNotification) {
             val urls = arrayOf("SWODY1", "SWODY2", "SWODY3")
             urls.indices.forEach {
@@ -77,11 +77,11 @@ internal object UtilityNotificationSwo {
                         )
                         objectNotification.send(cancelString)
                     }
-                    notifUrls += cancelString + NotificationPreferences.notificationStrSep
+                    notificationUrls += cancelString + NotificationPreferences.notificationStrSep
                 }
             }
         }
-        return notifUrls
+        return notificationUrls
     }
 
     /*	... CATEGORICAL ...
@@ -101,7 +101,7 @@ internal object UtilityNotificationSwo {
 
 		&&*/
     fun sendSwoLocationNotifications(context: Context): String {
-        var notifUrls = ""
+        var notificationUrls = ""
         val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
         (1..3).forEach { day ->
             val urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt"
@@ -134,7 +134,9 @@ internal object UtilityNotificationSwo {
                                 // if location is watching for MCDs pull ib lat/lon and iterate over polygons
                                 // call secondary method to send notif if required
                                 if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
-                                    if (!notifUrls.contains("spcswoloc$day$locNum")) notifUrls += sendSwoNotification(context, locNum, day, threat, validTime)
+                                    if (!notificationUrls.contains("spcswoloc$day$locNum")) {
+                                        notificationUrls += sendSwoNotification(context, locNum, day, threat, validTime)
+                                    }
                                 }
                             }
                         }
@@ -142,7 +144,7 @@ internal object UtilityNotificationSwo {
                 } // end loop over polygons for specific day
             } // end loop over treat level
         } // end loop of day 1-3
-        return notifUrls
+        return notificationUrls
     }
 
     private fun sendSwoNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
@@ -183,7 +185,7 @@ internal object UtilityNotificationSwo {
     }
 
     fun sendSwoD48LocationNotifications(context: Context): String {
-        var notifUrls = ""
+        var notificationUrls = ""
         val threatList = listOf("SPC30percent", "SPC15percent")
         var urlBlob = UtilityString.getHtmlAndParse("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/", "CLICK TO GET <a href=.(.*?txt).>WUUS48 PTSD48</a>")
         urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}$urlBlob"
@@ -216,7 +218,9 @@ internal object UtilityNotificationSwo {
                                 // if location is watching for MCDs pull ib lat/lon and iterate over polygons
                                 // call secondary method to send notif if required
                                 if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
-                                    if (!notifUrls.contains("spcswoloc$day$locNum")) notifUrls += sendSwoNotification(context, locNum, day, threat, validTime)
+                                    if (!notificationUrls.contains("spcswoloc$day$locNum")) {
+                                        notificationUrls += sendSwoNotification(context, locNum, day, threat, validTime)
+                                    }
                                 }
                             }
                         }
@@ -224,7 +228,7 @@ internal object UtilityNotificationSwo {
                 } // end loop over polygons for specific day
             } // end loop over treat level
         } // end loop of day 1-3
-        return notifUrls
+        return notificationUrls
     }
 }
 

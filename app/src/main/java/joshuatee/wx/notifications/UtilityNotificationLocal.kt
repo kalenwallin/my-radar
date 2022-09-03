@@ -51,7 +51,7 @@ object UtilityNotificationLocal {
     //
     internal fun send(context: Context, locNum: String, y: Int): String {
         val locationIndex = (locNum.toIntOrNull() ?: 1) - 1
-        var notifUrls = ""
+        var notificationUrls = ""
         val oldNotifStr = Utility.readPref(context, "NOTIF_STR", "")
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         //val tornadoWarningString = "Tornado Warning"
@@ -65,9 +65,9 @@ object UtilityNotificationLocal {
                 //
                 // US notification
                 //
-                val oldnotifUrls = notifUrls
-                notifUrls += checkForNotifications(context, locationIndex, inBlackout)
-                if (oldnotifUrls != notifUrls) {
+                val oldnotifUrls = notificationUrls
+                notificationUrls += checkForNotifications(context, locationIndex, inBlackout)
+                if (oldnotifUrls != notificationUrls) {
                     alertPresent = true
                 }
             } else {
@@ -101,7 +101,7 @@ object UtilityNotificationLocal {
                         )
                         objectNotification.send(cancelString)
                     }
-                    notifUrls += cancelString + NotificationPreferences.notificationStrSep
+                    notificationUrls += cancelString + NotificationPreferences.notificationStrSep
                 }
             }
             //
@@ -128,10 +128,10 @@ object UtilityNotificationLocal {
                         notifier2.notify(url2 + "radar", 1, noti2)
                     }
                 }
-                notifUrls += url2 + "radar" + NotificationPreferences.notificationStrSep
+                notificationUrls += url2 + "radar" + NotificationPreferences.notificationStrSep
             } // end if for radar
         } // end of if to test if alerts are enabled
-        return notifUrls
+        return notificationUrls
     }
 
     internal fun sendNotificationCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
