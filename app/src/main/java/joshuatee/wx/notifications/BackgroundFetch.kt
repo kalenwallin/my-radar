@@ -90,7 +90,7 @@ class BackgroundFetch(val context: Context) {
         // send 7day and current conditions notifications for locations
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
-            notificationUrls += NotificationLocal.sendCurrentConditions(context, it.toString(), requestID, requestID + 1)
+            notificationUrls += NotificationLocal.sendCurrentConditionsAnd7Day(context, it.toString(), requestID, requestID + 1)
         }
         // check for any text prod notifications
         NotificationTextProduct.notifyOnAll(context)

@@ -140,7 +140,7 @@ object NotificationLocal {
     //
     // TODO FIXME to long
     // TODO FIXME rename to include 7day or split up
-    internal fun sendCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
+    internal fun sendCurrentConditionsAnd7Day(context: Context, locNum: String, x: Int, y: Int): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         var notificationUrls = ""
         val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
