@@ -64,25 +64,18 @@ internal object UtilityNotificationTornado {
         return notifUrls
     }
 
-    private fun checkForNotifications(context: Context, htmlOriginal: String, inBlackout: Boolean): String {
-        var html = htmlOriginal
+    private fun checkForNotifications(context: Context, html: String, inBlackout: Boolean): String {
         var notifUrls = ""
         val locationLabel = "(" + "CONUS Tornado alert" + ") "
         val idAl = html.parseColumn("\"@id\": \"(.*?)\"")
         val hazardTitles = html.parseColumn("\"event\": \"(.*?)\"")
-        var i = 0
-        hazardTitles.forEach { title ->
+        hazardTitles.forEachIndexed { i, title ->
             if (idAl.size > i) {
                 val url = idAl[i]
                 val capAlert = CapAlert.createFromUrl(url)
                 val vtec = capAlert.vtec
-//                UtilityLog.d("wxVTEC", vtec)
                 val isAlertCurrent = ObjectDateTime.isVtecCurrent(vtec)
-//                UtilityLog.d("wxVTEC", isAlertCurrent.toString())
-                if (isAlertCurrent && UtilityNotificationTools.nwsLocalAlertNotFiltered(context, title)) { // placeholder for WFO filter check
-                    html = "$html<b>$title</b><br>"
-                    html += "<b>Counties: " + capAlert.area + "</b><br>"
-                    html += capAlert.summary + "<br><br><br>"
+                if (isAlertCurrent && UtilityNotificationTools.nwsLocalAlertNotFiltered(context, title)) {
                     val label = locationLabel + title
                     val text = title + ": " + capAlert.area + " " + capAlert.summary
                     val objectPendingIntents = ObjectPendingIntents(
@@ -108,9 +101,8 @@ internal object UtilityNotificationTornado {
                     }
                     notifUrls += url + NotificationPreferences.notificationStrSep
                 }
-            } // end size check of URL list
-            i += 1
-        }  // end for loop over hazard list
+            }
+        }
         return notifUrls
     }
 }
