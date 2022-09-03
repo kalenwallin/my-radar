@@ -50,7 +50,7 @@ import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
 
 object UtilityNotification {
-    
+
     private var notificationChannelInitialized = false
 
     // June 2019
