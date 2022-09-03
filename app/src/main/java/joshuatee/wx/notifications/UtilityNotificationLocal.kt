@@ -100,7 +100,7 @@ object UtilityNotificationLocal {
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                        objectNotification.sendNotification(cancelStr, notification)
+                        objectNotification.send(cancelStr, notification)
                     }
                     notifUrls += cancelStr + NotificationPreferences.notificationStrSep
                 }
@@ -242,7 +242,7 @@ object UtilityNotificationLocal {
                             NotificationCompat.PRIORITY_MIN // 2022-09-03 was Notification.PRIORITY_MIN
                     )
                     val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                    objectNotification.sendNotification(url + "7day", notification)
+                    objectNotification.send(url + "7day", notification)
                 } // end 7 day
             } // end if current time
         } // end if alert on cc1
@@ -284,7 +284,7 @@ object UtilityNotificationLocal {
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                        objectNotification.sendNotification(url, notification)
+                        objectNotification.send(url, notification)
                     }
                     notificationUrls += url + NotificationPreferences.notificationStrSep
                 }

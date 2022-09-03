@@ -134,7 +134,7 @@ internal object UtilityNotificationMpd {
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-            objectNotification.sendNotification(cancelString, notification)
+            objectNotification.send(cancelString, notification)
         }
         return cancelString + NotificationPreferences.notificationStrSep
     }
