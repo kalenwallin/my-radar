@@ -100,6 +100,9 @@ internal object UtilityNotificationSwo {
 		       41912155 42182207 42402218 42952203 43482148
 
 		&&*/
+    //
+    // location based d1-3
+    //
     fun sendSwoLocationNotifications(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
@@ -147,6 +150,9 @@ internal object UtilityNotificationSwo {
         return notificationUrls
     }
 
+    //
+    // used by both location based d1-3 and d4-8 to send notification
+    // TODO FIXME can this shared with CONUS based notification
     private fun sendSwoNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val locationString = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
@@ -184,6 +190,9 @@ internal object UtilityNotificationSwo {
         return cancelString + NotificationPreferences.notificationStrSep
     }
 
+    //
+    // location based day 4-8
+    //
     fun sendSwoD48LocationNotifications(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("SPC30percent", "SPC15percent")
