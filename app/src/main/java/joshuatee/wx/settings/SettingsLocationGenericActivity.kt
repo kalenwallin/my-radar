@@ -45,7 +45,6 @@ import joshuatee.wx.radar.UtilityCitiesExtended
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMap
 
 class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener {
