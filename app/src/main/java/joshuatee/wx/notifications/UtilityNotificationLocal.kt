@@ -56,7 +56,7 @@ object UtilityNotificationLocal {
         var notifUrls = ""
         val oldNotifStr = Utility.readPref(context, "NOTIF_STR", "")
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        val tornadoWarningString = "Tornado Warning"
+        //val tornadoWarningString = "Tornado Warning"
         //
         // if locations are enabled for a valid location
         //
@@ -68,7 +68,7 @@ object UtilityNotificationLocal {
                 // US notification
                 //
                 val oldnotifUrls = notifUrls
-                notifUrls += checkForNotifications(context, locationIndex, inBlackout, tornadoWarningString)
+                notifUrls += checkForNotifications(context, locationIndex, inBlackout)
                 if (oldnotifUrls != notifUrls) {
                     alertPresent = true
                 }
@@ -241,7 +241,7 @@ object UtilityNotificationLocal {
                             text,
                             objectPendingIntents,
                             GlobalVariables.ICON_FORECAST,
-                            Notification.PRIORITY_MIN,
+                            Notification.PRIORITY_MIN, // TODO FIXME replace NotificationManager#IMPORTANCE_MIN once API24 is min
                             Color.YELLOW,
                             GlobalVariables.ICON_ACTION,
                             "7 Day Forecast"
@@ -254,7 +254,8 @@ object UtilityNotificationLocal {
         return notifUrls
     }
 
-    private fun checkForNotifications(context: Context, locationIndex: Int, inBlackout: Boolean, tornadoWarningString: String): String {
+    private fun checkForNotifications(context: Context, locationIndex: Int, inBlackout: Boolean): String {
+        val tornadoWarningString = "Tornado Warning"
         val html = ObjectHazards.getHazardsHtml(Location.getLatLon(locationIndex))
         var notificationUrls = ""
         val locationLabel = "(" + Location.getName(locationIndex) + ") "
