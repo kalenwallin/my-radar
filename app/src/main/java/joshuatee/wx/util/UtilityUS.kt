@@ -64,36 +64,37 @@ object UtilityUS {
     }
 
     fun checkForNotifications(context: Context, currentLoc: Int, inBlackout: Boolean, tornadoWarningString: String): String {
-        var html = ObjectHazards.getHazardsHtml(Location.getLatLon(currentLoc))
+        val html = ObjectHazards.getHazardsHtml(Location.getLatLon(currentLoc))
         var notificationUrls = ""
-        val locationLabelString = "(" + Location.getName(currentLoc) + ") "
+        val locationLabel = "(" + Location.getName(currentLoc) + ") "
         val ids = html.parseColumn("\"@id\": \"(.*?)\"")
         val hazardTitles = html.parseColumn("\"event\": \"(.*?)\"")
         var i = 0
-        hazardTitles.forEach { title ->
+        hazardTitles.forEach { hazardTitle ->
             if (ids.size > i) {
                 val url = ids[i]
-                val ca = CapAlert.createFromUrl(url)
-                if (UtilityNotificationTools.nwsLocalAlertNotFiltered(context, title)) {
-                    html = "$html<b>$title</b><br>"
-                    html = html + "<b>Counties: " + ca.area + "</b><br>"
-                    html = html + ca.summary + "<br><br><br>"
-                    val noMain = locationLabelString + title
-                    val noBody = title + " " + ca.area + " " + ca.summary
-                    val noSummary = title + ": " + ca.area + " " + ca.summary
-                    val objectPendingIntents = ObjectPendingIntents(context, USAlertsDetailActivity::class.java, USAlertsDetailActivity.URL, arrayOf(url, ""), arrayOf(url, "sound"))
-                    val tornadoWarningPresent = title.contains(tornadoWarningString)
+                val capAlert = CapAlert.createFromUrl(url)
+                if (UtilityNotificationTools.nwsLocalAlertNotFiltered(context, hazardTitle)) {
+                    val title = locationLabel + hazardTitle
+                    val text = hazardTitle + " " + capAlert.area + " " + capAlert.summary
+                    val objectPendingIntents = ObjectPendingIntents(
+                            context,
+                            USAlertsDetailActivity::class.java,
+                            USAlertsDetailActivity.URL,
+                            arrayOf(url, ""),
+                            arrayOf(url, "sound"))
+                    val tornadoWarningPresent = hazardTitle.contains(tornadoWarningString)
                     if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, url))) {
                         val sound = Location.locations[currentLoc].sound && !inBlackout || Location.locations[currentLoc].sound
                                 && tornadoWarningPresent && NotificationPreferences.alertBlackoutTornado
                         val objectNotification = ObjectNotification(
                                 context,
                                 sound,
-                                noMain,
-                                noBody,
+                                title,
+                                text,
                                 objectPendingIntents.resultPendingIntent,
                                 GlobalVariables.ICON_ALERT,
-                                noSummary,
+                                text,
                                 NotificationCompat.PRIORITY_HIGH,
                                 Color.BLUE,
                                 GlobalVariables.ICON_ACTION,

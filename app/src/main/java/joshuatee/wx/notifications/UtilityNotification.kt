@@ -302,11 +302,17 @@ object UtilityNotification {
     private const val notiChannelStr = "default"
     const val notiChannelStrNoSound = "defaultNoSound2"
 
-    fun createNotificationBigPicture(context: Context, noMain: String, resultPendingIntent2: PendingIntent, iconRadar: Int, bitmap: Bitmap): Notification {
+    fun createNotificationBigPicture(
+            context: Context,
+            title: String,
+            resultPendingIntent2: PendingIntent,
+            iconRadar: Int,
+            bitmap: Bitmap
+    ): Notification {
         initChannels(context)
         val noti2: Notification = NotificationCompat.BigPictureStyle(
                 NotificationCompat.Builder(context, notiChannelStrNoSound)
-                        .setContentTitle(noMain)
+                        .setContentTitle(title)
                         .setSmallIcon(iconRadar)
                         .setSound(null)
                         .setAutoCancel(NotificationPreferences.alertAutocancel)
