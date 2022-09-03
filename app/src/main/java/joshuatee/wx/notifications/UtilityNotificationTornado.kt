@@ -107,7 +107,7 @@ internal object UtilityNotificationTornado {
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                        objectNotification.sendNotification(context, url, 1, notification)
+                        objectNotification.sendNotification(url, 1, notification)
                     }
                     notifUrls += url + NotificationPreferences.notificationStrSep
                 }

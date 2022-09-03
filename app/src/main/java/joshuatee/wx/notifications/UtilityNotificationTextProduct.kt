@@ -99,6 +99,6 @@ object UtilityNotificationTextProduct {
                 context.resources.getString(R.string.read_aloud)
         )
         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-        objectNotification.sendNotification(context, firstLine, 1, notification)
+        objectNotification.sendNotification(firstLine, 1, notification)
     }
 }

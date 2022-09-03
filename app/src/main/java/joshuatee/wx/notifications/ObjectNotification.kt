@@ -39,7 +39,10 @@ class ObjectNotification(
     val priority: Int = NotificationCompat.PRIORITY_HIGH
 ) {
 
-    fun sendNotification(context: Context, cancelString: String, id: Int, notification: Notification) {
+    // TODO FIXME is id always 1?
+    // TODO FIXME rename
+    // TODO FIXME have notification be created within method
+    fun sendNotification(cancelString: String, id: Int, notification: Notification) {
         if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
             val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notifier.notify(cancelString, id, notification)
