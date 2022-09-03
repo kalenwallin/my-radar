@@ -158,8 +158,7 @@ object NotificationLocal {
                 notificationUrls += url + "7day" + NotificationPreferences.notificationStrSep
             }
             if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
-                val updateTime = ObjectDateTime.currentTimeMillis()
-                Utility.writePrefLong(context, "CC" + locNum + "_LAST_UPDATE", updateTime)
+                Utility.writePrefLong(context, "CC" + locNum + "_LAST_UPDATE", ObjectDateTime.currentTimeMillis())
                 //
                 // current conditions
                 //
@@ -184,6 +183,9 @@ object NotificationLocal {
                         stackBuilder.addParentStack(CanadaHourlyActivity::class.java)
                     stackBuilder.addNextIntent(resultIntent)
                     val resultPendingIntent = stackBuilder.getPendingIntent(x, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                    //
+                    // determine temp icon to show
+                    //
                     val tmpArr = text.split(GlobalVariables.DEGREE_SYMBOL.toRegex()).dropLastWhile { it.isEmpty() }
                     var smallIconResource = R.drawable.temp_0
                     if (tmpArr.isNotEmpty()) {
@@ -195,7 +197,10 @@ object NotificationLocal {
                             UtilityTempIcon.getTempIcon(ii.toString())
                         }
                     }
-                    val bmc = if (Location.isUS(locationIndex)) {
+                    //
+                    // get forecast icon
+                    //
+                    val bitmap = if (Location.isUS(locationIndex)) {
                         UtilityForecastIcon.getIcon(context, objCc.iconUrl)
                     } else {
                         UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
@@ -207,7 +212,7 @@ object NotificationLocal {
                             text,
                             resultPendingIntent,
                             smallIconResource,
-                            bmc,
+                            bitmap,
                             text,
                             NotificationCompat.PRIORITY_HIGH
                     )
