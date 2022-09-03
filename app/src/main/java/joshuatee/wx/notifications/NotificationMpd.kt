@@ -59,7 +59,7 @@ internal object NotificationMpd {
         return notificationUrls
     }
 
-    fun sendMpdLocationNotifications(context: Context): String {
+    fun sendMpdLocation(context: Context): String {
         val textMcd = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
         val textMcdNoList = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.numberList.value
         var notificationUrls = ""

@@ -103,7 +103,7 @@ internal object NotificationSwo {
     //
     // location based d1-3
     //
-    fun sendSwoLocationNotifications(context: Context): String {
+    fun sendSwoLocation(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
         (1..3).forEach { day ->
@@ -193,7 +193,7 @@ internal object NotificationSwo {
     //
     // location based day 4-8
     //
-    fun sendSwoD48LocationNotifications(context: Context): String {
+    fun sendSwoD48Location(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("SPC30percent", "SPC15percent")
         var urlBlob = UtilityString.getHtmlAndParse("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/", "CLICK TO GET <a href=.(.*?txt).>WUUS48 PTSD48</a>")

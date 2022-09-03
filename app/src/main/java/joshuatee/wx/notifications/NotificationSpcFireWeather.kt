@@ -66,7 +66,7 @@ internal object NotificationSpcFireWeather {
         return cancelString + NotificationPreferences.notificationStrSep
     }
 
-    fun sendSpcFireWeatherD12LocationNotifications(context: Context): String {
+    fun sendSpcFireWeatherD12Location(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("EXTR", "CRIT", "ELEV", "SDRT", "IDRT")
         (1..2).forEach { day ->
