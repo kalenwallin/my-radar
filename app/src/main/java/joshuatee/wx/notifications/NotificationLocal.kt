@@ -157,13 +157,7 @@ object NotificationLocal {
             }
             if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
                 Utility.writePrefLong(context, "CC" + locNum + "_LAST_UPDATE", ObjectDateTime.currentTimeMillis())
-                //
-                // current conditions
-                //
                 sendCurrentConditions(context, locationIndex, locNum, url, x)
-                //
-                // 7 day
-                //
                 send7Day(context, locationIndex, url, y)
             } // end if current time
         } // end if alert on cc1
