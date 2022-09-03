@@ -312,7 +312,7 @@ object UtilityNotification {
             bitmap: Bitmap
     ): Notification {
         initChannels(context)
-        val noti2: Notification = NotificationCompat.BigPictureStyle(
+        val notification: Notification = NotificationCompat.BigPictureStyle(
                 NotificationCompat.Builder(context, notiChannelStrNoSound)
                         .setContentTitle(title)
                         .setSmallIcon(iconRadar)
@@ -321,9 +321,9 @@ object UtilityNotification {
                         .setColor(UIPreferences.colorNotif)
                         .setLargeIcon(bitmap)
         ).bigPicture(bitmap).build()!!
-        noti2.flags = noti2.flags or Notification.FLAG_ONLY_ALERT_ONCE
-        noti2.contentIntent = resultPendingIntent2
-        return noti2
+        notification.flags = notification.flags or Notification.FLAG_ONLY_ALERT_ONCE
+        notification.contentIntent = resultPendingIntent2
+        return notification
     }
 
     fun createNotificationBigTextWithAction(objectNotification: ObjectNotification): Notification {
