@@ -139,17 +139,12 @@ object NotificationLocal {
     //    not sent as frequently as normal
     //
     // TODO FIXME to long
+    // TODO FIXME rename to include 7day or split up
     internal fun sendCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         var notificationUrls = ""
         val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
-        val locLabel: String
-        var label: String
-        var text: String
-        var locLabelStr: String
         if (Location.locations.size > locationIndex && (Location.locations[locationIndex].ccNotification || Location.locations[locationIndex].sevenDayNotification)) {
-            locLabel = " current conditions"
-            locLabelStr = "(" + Location.getName(locationIndex) + ")" + locLabel
             val url = Location.getIdentifier(locationIndex)
             // url above is used as the token for notifications and currently looks like
             // https://api.weather.gov/gridpoints/DTX/x,y/forecast
@@ -163,13 +158,16 @@ object NotificationLocal {
                 notificationUrls += url + "7day" + NotificationPreferences.notificationStrSep
             }
             if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
-                val objCc = ObjectCurrentConditions(context, locationIndex)
-                val objSevenDay = ObjectSevenDay(locationIndex)
                 val updateTime = ObjectDateTime.currentTimeMillis()
                 Utility.writePrefLong(context, "CC" + locNum + "_LAST_UPDATE", updateTime)
+                //
+                // current conditions
+                //
                 if (Location.locations[locationIndex].ccNotification) {
-                    label = locLabelStr
-                    text = objCc.data + GlobalVariables.newline + objCc.status
+                    val locLabel = " current conditions"
+                    val label = "(" + Location.getName(locationIndex) + ")" + locLabel
+                    val objCc = ObjectCurrentConditions(context, locationIndex)
+                    val text = objCc.data + GlobalVariables.newline + objCc.status
                     val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                     val resultIntent: Intent
                     if (Location.isUS(locationIndex)) {
@@ -215,10 +213,14 @@ object NotificationLocal {
                     )
                     notifier.notify(url + "CC", 1, noti)
                 }
+                //
+                // 7 day
+                //
                 if (Location.locations[locationIndex].sevenDayNotification) {
-                    locLabelStr = "(" + Location.getName(locationIndex) + ")" + " 7 day"
-                    label = locLabelStr
-                    text = objSevenDay.sevenDayShort
+                    val locLabelStr = "(" + Location.getName(locationIndex) + ")" + " 7 day"
+                    val label = locLabelStr
+                    val objSevenDay = ObjectSevenDay(locationIndex)
+                    val text = objSevenDay.sevenDayShort
                     //noSummary = objSevenDay.sevenDayShort
                     val resultIntent2 = Intent(context, TextScreenActivity::class.java)
                     resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, locLabelStr))
