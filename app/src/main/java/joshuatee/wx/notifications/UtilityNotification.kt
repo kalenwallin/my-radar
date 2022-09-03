@@ -283,7 +283,9 @@ object UtilityNotification {
     // change NotificationManager.IMPORTANCE_DEFAULT and NotificationManager.IMPORTANCE_LOW to NotificationManager.IMPORTANCE_HIGH
     // in attempt to automatically have notifications in Android Q show up in status bar
     fun initChannels(context: Context) {
-        if (Build.VERSION.SDK_INT < 26 || notificationChannelInitialized) return
+        if (Build.VERSION.SDK_INT < 26 || notificationChannelInitialized) {
+            return
+        }
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channel = NotificationChannel("default", "Channel name", NotificationManager.IMPORTANCE_HIGH)
         channel.description = "wX weather"
