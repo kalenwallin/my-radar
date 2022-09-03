@@ -326,8 +326,8 @@ object UtilityNotification {
         if (notification.sound) {
             noti = NotificationCompat.BigTextStyle(
                     NotificationCompat.Builder(notification.context, notiChannelStr)
-                            .setContentTitle(notification.noMain)
-                            .setContentText(notification.noBody)
+                            .setContentTitle(notification.title)
+                            .setContentText(notification.text)
                             .setContentIntent(notification.resultPendingIntent)
                             .setOnlyAlertOnce(true)
                             .setAutoCancel(NotificationPreferences.alertAutocancel)
@@ -346,13 +346,13 @@ object UtilityNotification {
                 noti.flags = noti.flags or Notification.FLAG_INSISTENT
             }
             if (NotificationPreferences.notifTts) {
-                UtilityTts.synthesizeTextAndPlay(notification.context, notification.noMain, notification.noMain)
+                UtilityTts.synthesizeTextAndPlay(notification.context, notification.title, notification.title)
             }
         } else {
             noti = NotificationCompat.BigTextStyle(
                     NotificationCompat.Builder(notification.context, notiChannelStrNoSound)
-                            .setContentTitle(notification.noMain)
-                            .setContentText(notification.noBody)
+                            .setContentTitle(notification.title)
+                            .setContentText(notification.text)
                             .setContentIntent(notification.resultPendingIntent)
                             .setOnlyAlertOnce(true)
                             .setSound(null)

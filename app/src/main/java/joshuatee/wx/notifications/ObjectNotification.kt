@@ -30,8 +30,8 @@ import androidx.core.app.NotificationManagerCompat
 class ObjectNotification(
     val context: Context,
     val sound: Boolean,
-    val noMain: String,
-    val noBody: String,
+    val title: String,
+    val text: String,
     val resultPendingIntent: PendingIntent,
     val iconAlert: Int,
     val noSummary: String,
