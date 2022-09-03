@@ -40,7 +40,7 @@ internal object NotificationSwo {
 
     fun locationNeedsSwo() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationSwo ?: false }
 
-    fun sendSwoNotifications(context: Context, inBlackout: Boolean): String {
+    fun send(context: Context, inBlackout: Boolean): String {
         var notificationUrls = ""
         if (NotificationPreferences.alertSpcSwoNotification) {
             val urls = arrayOf("SWODY1", "SWODY2", "SWODY3")

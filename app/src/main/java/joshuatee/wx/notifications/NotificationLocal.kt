@@ -134,7 +134,7 @@ object NotificationLocal {
         return notificationUrls
     }
 
-    internal fun sendNotificationCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
+    internal fun sendCurrentConditions(context: Context, locNum: String, x: Int, y: Int): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         var notifUrls = ""
         val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)

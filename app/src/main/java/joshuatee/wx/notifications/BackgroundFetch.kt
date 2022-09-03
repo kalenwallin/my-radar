@@ -80,14 +80,17 @@ class BackgroundFetch(val context: Context) {
         //
         // SPC SWO outlook notification check
         //
-        notificationUrls += NotificationSwo.sendSwoNotifications(context, inBlackout)
+        notificationUrls += NotificationSwo.send(context, inBlackout)
+        //
+        // NHC
+        //
         if (NotificationPreferences.alertNhcEpacNotification || NotificationPreferences.alertNhcAtlNotification) {
             notificationUrls += NotificationNhc.send(context)
         }
         // send 7day and current conditions notifications for locations
         (1..Location.numLocations).forEach {
             val requestID = ObjectDateTime.currentTimeMillis().toInt()
-            notificationUrls += NotificationLocal.sendNotificationCurrentConditions(context, it.toString(), requestID, requestID + 1)
+            notificationUrls += NotificationLocal.sendCurrentConditions(context, it.toString(), requestID, requestID + 1)
         }
         // check for any text prod notifications
         NotificationTextProduct.notifyOnAll(context)
