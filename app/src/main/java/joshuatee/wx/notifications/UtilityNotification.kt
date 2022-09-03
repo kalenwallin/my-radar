@@ -326,53 +326,53 @@ object UtilityNotification {
         return noti2
     }
 
-    fun createNotificationBigTextWithAction(notification: ObjectNotification): Notification {
-        initChannels(notification.context)
+    fun createNotificationBigTextWithAction(objectNotification: ObjectNotification): Notification {
+        initChannels(objectNotification.context)
         val onMs = 2000
         val offMs = 4000
-        val noti: Notification
-        if (notification.sound) {
-            noti = NotificationCompat.BigTextStyle(
-                    NotificationCompat.Builder(notification.context, notiChannelStr)
-                            .setContentTitle(notification.title)
-                            .setContentText(notification.text)
-                            .setContentIntent(notification.objectPendingIntents.resultPendingIntent)
+        val notification: Notification
+        if (objectNotification.sound) {
+            notification = NotificationCompat.BigTextStyle(
+                    NotificationCompat.Builder(objectNotification.context, notiChannelStr)
+                            .setContentTitle(objectNotification.title)
+                            .setContentText(objectNotification.text)
+                            .setContentIntent(objectNotification.objectPendingIntents.resultPendingIntent)
                             .setOnlyAlertOnce(true)
                             .setAutoCancel(NotificationPreferences.alertAutocancel)
                             .setColor(UIPreferences.colorNotif)
                             .setSound(Uri.parse(NotificationPreferences.notifSoundUri)) // was Settings.System.DEFAULT_NOTIFICATION_URI
-                            .setPriority(notification.priority)
+                            .setPriority(objectNotification.priority)
                             .addAction(
-                                    notification.iconAction,
-                                    notification.buttonStr,
-                                    notification.objectPendingIntents.resultPendingIntent2
+                                    objectNotification.iconAction,
+                                    objectNotification.buttonStr,
+                                    objectNotification.objectPendingIntents.resultPendingIntent2
                             )
                             .setLights(Color.YELLOW, onMs, offMs)
-                            .setSmallIcon(notification.iconAlert)
-            ).bigText(notification.text).build()!!
+                            .setSmallIcon(objectNotification.iconAlert)
+            ).bigText(objectNotification.text).build()!!
             if (NotificationPreferences.notifSoundRepeat) {
-                noti.flags = noti.flags or Notification.FLAG_INSISTENT
+                notification.flags = notification.flags or Notification.FLAG_INSISTENT
             }
             if (NotificationPreferences.notifTts) {
-                UtilityTts.synthesizeTextAndPlay(notification.context, notification.title, notification.title)
+                UtilityTts.synthesizeTextAndPlay(objectNotification.context, objectNotification.title, objectNotification.title)
             }
         } else {
-            noti = NotificationCompat.BigTextStyle(
-                    NotificationCompat.Builder(notification.context, notiChannelStrNoSound)
-                            .setContentTitle(notification.title)
-                            .setContentText(notification.text)
-                            .setContentIntent(notification.objectPendingIntents.resultPendingIntent)
+            notification = NotificationCompat.BigTextStyle(
+                    NotificationCompat.Builder(objectNotification.context, notiChannelStrNoSound)
+                            .setContentTitle(objectNotification.title)
+                            .setContentText(objectNotification.text)
+                            .setContentIntent(objectNotification.objectPendingIntents.resultPendingIntent)
                             .setOnlyAlertOnce(true)
                             .setSound(null)
                             .setAutoCancel(NotificationPreferences.alertAutocancel)
                             .setColor(UIPreferences.colorNotif)
-                            .setPriority(notification.priority)
-                            .addAction(notification.iconAction, notification.buttonStr, notification.objectPendingIntents.resultPendingIntent2)
+                            .setPriority(objectNotification.priority)
+                            .addAction(objectNotification.iconAction, objectNotification.buttonStr, objectNotification.objectPendingIntents.resultPendingIntent2)
                             .setLights(Color.YELLOW, onMs, offMs)
-                            .setSmallIcon(notification.iconAlert)
-            ).bigText(notification.text).build()!!
+                            .setSmallIcon(objectNotification.iconAlert)
+            ).bigText(objectNotification.text).build()!!
         }
-        return noti
+        return notification
     }
 
     fun createMediaControlNotification(context: Context, titleF: String) {
@@ -432,8 +432,17 @@ object UtilityNotification {
     // this is used primary by the current conditions notification
     // bug: https://code.google.com/p/android/issues/detail?id=43179&q=setSmallIcon&colspec=ID%20Type%20Status%20Owner%20Summary%20Stars
     // pull down small icon taking default level
-    fun createNotificationBigTextBigIcon(context: Context, sound: Boolean, noMain: String, noBody: String, resultPendingIntent: PendingIntent, smallIcon: Int,
-            iconAlert: Bitmap, noSummary: String, prio: Int): Notification {
+    fun createNotificationBigTextBigIcon(
+            context: Context,
+            sound: Boolean,
+            title: String,
+            text: String,
+            resultPendingIntent: PendingIntent,
+            smallIcon: Int,
+            iconAlert: Bitmap,
+            noSummary: String,
+            prio: Int
+    ): Notification {
         initChannels(context)
         val height = context.resources.getDimension(android.R.dimen.notification_large_icon_height).toInt()
         val width = context.resources.getDimension(android.R.dimen.notification_large_icon_width).toInt()
@@ -442,8 +451,8 @@ object UtilityNotification {
         if (sound) {
             noti = NotificationCompat.BigTextStyle(
                     NotificationCompat.Builder(context, notiChannelStr)
-                            .setContentTitle(noMain)
-                            .setContentText(noBody)
+                            .setContentTitle(title)
+                            .setContentText(text)
                             .setContentIntent(resultPendingIntent)
                             .setOnlyAlertOnce(true)
                             .setAutoCancel(false)
@@ -456,12 +465,12 @@ object UtilityNotification {
             if (NotificationPreferences.notifSoundRepeat)
                 noti.flags = noti.flags or Notification.FLAG_INSISTENT
             if (NotificationPreferences.notifTts)
-                UtilityTts.synthesizeTextAndPlay(context, noMain, noMain)
+                UtilityTts.synthesizeTextAndPlay(context, title, title)
         } else {
             noti = NotificationCompat.BigTextStyle(
                     NotificationCompat.Builder(context, notiChannelStrNoSound)
-                            .setContentTitle(noMain)
-                            .setContentText(noBody)
+                            .setContentTitle(title)
+                            .setContentText(text)
                             .setSound(null)
                             .setColor(UIPreferences.colorNotif)
                             .setContentIntent(resultPendingIntent)
