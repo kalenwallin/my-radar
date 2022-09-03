@@ -103,7 +103,7 @@ internal object NotificationSwo {
     //
     // location based d1-3
     //
-    fun sendSwoLocation(context: Context): String {
+    fun sendLocation(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
         (1..3).forEach { day ->
@@ -138,7 +138,7 @@ internal object NotificationSwo {
                                 // call secondary method to send notif if required
                                 if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
                                     if (!notificationUrls.contains("spcswoloc$day$locNum")) {
-                                        notificationUrls += sendSwoNotification(context, locNum, day, threat, validTime)
+                                        notificationUrls += sendNotification(context, locNum, day, threat, validTime)
                                     }
                                 }
                             }
@@ -153,7 +153,7 @@ internal object NotificationSwo {
     //
     // used by both location based d1-3 and d4-8 to send notification
     // TODO FIXME can this shared with CONUS based notification
-    private fun sendSwoNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
+    private fun sendNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
         val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
         val locationString = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
@@ -193,7 +193,7 @@ internal object NotificationSwo {
     //
     // location based day 4-8
     //
-    fun sendSwoD48Location(context: Context): String {
+    fun sendD48Location(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("SPC30percent", "SPC15percent")
         var urlBlob = UtilityString.getHtmlAndParse("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/", "CLICK TO GET <a href=.(.*?txt).>WUUS48 PTSD48</a>")
@@ -228,7 +228,7 @@ internal object NotificationSwo {
                                 // call secondary method to send notif if required
                                 if (polygonShape.contains(Location.getLatLon(n - 1).asPoint())) {
                                     if (!notificationUrls.contains("spcswoloc$day$locNum")) {
-                                        notificationUrls += sendSwoNotification(context, locNum, day, threat, validTime)
+                                        notificationUrls += sendNotification(context, locNum, day, threat, validTime)
                                     }
                                 }
                             }

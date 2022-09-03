@@ -101,8 +101,8 @@ class BackgroundFetch(val context: Context) {
             notificationUrls += NotificationMcd.sendMcdLocation(context)
         }
         if (locationNeedsSwo) {
-            notificationUrls += NotificationSwo.sendSwoLocation(context)
-            notificationUrls += NotificationSwo.sendSwoD48Location(context)
+            notificationUrls += NotificationSwo.sendLocation(context)
+            notificationUrls += NotificationSwo.sendD48Location(context)
         }
         if (locationNeedsSpcFw) {
             notificationUrls += NotificationSpcFireWeather.sendSpcFireWeatherD12Location(context)
