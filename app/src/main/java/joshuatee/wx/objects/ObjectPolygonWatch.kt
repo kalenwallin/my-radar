@@ -88,7 +88,6 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
             if (PolygonType.MCD.pref) {
                 watchLatlonCombined.valueSet(context, watchLatLonList)
 //                polygonDataByType[UtilityDownloadWatch.type]!!.latLonList.valueSet(context, watchLatLon)
-                UtilityLog.d("wxjosh", watchLatLon)
                 polygonDataByType[PolygonType.WATCH]!!.latLonList.valueSet(context, watchLatLon)
                 polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
             }

@@ -85,7 +85,6 @@ object NotificationPreferences {
             notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
         }
         notifTextProdStr = getInitialPreferenceString(NotificationTextProduct.PREF_TOKEN, "")
-
     }
 
     private fun getInitialPreference(pref: String, initValue: Int) = MyApplication.preferences.getInt(pref, initValue)
