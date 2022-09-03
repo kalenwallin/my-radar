@@ -87,7 +87,7 @@ object UtilityNotificationNhc {
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-            objectNotification.sendNotification(cancelString, 1, notification)
+            objectNotification.sendNotification(cancelString, notification)
         }
         return cancelString + NotificationPreferences.notificationStrSep
     }

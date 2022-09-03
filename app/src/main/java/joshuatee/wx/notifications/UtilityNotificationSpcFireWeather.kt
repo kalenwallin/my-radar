@@ -28,7 +28,6 @@ import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.spc.SpcFireOutlookSummaryActivity
 import joshuatee.wx.util.UtilityString
 import android.content.Context
-import android.graphics.Color
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
@@ -63,7 +62,7 @@ internal object UtilityNotificationSpcFireWeather {
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-            objectNotification.sendNotification(cancelString, 1, notification)
+            objectNotification.sendNotification(cancelString, notification)
         }
         return cancelString + NotificationPreferences.notificationStrSep
     }

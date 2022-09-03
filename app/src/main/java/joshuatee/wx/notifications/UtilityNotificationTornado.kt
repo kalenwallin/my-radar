@@ -22,8 +22,6 @@
 package joshuatee.wx.notifications
 
 import android.content.Context
-import android.graphics.Color
-import androidx.core.app.NotificationCompat
 import joshuatee.wx.R
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
@@ -107,7 +105,7 @@ internal object UtilityNotificationTornado {
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                        objectNotification.sendNotification(url, 1, notification)
+                        objectNotification.sendNotification(url, notification)
                     }
                     notifUrls += url + NotificationPreferences.notificationStrSep
                 }

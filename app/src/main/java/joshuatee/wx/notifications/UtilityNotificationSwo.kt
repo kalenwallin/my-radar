@@ -29,8 +29,6 @@ import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.spc.SpcSwoActivity
 import joshuatee.wx.util.UtilityString
 import android.content.Context
-import android.graphics.Color
-import androidx.core.app.NotificationCompat
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
@@ -78,7 +76,7 @@ internal object UtilityNotificationSwo {
                                 context.resources.getString(R.string.read_aloud)
                         )
                         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-                        objectNotification.sendNotification(cancelString, 1, notification)
+                        objectNotification.sendNotification(cancelString, notification)
                     }
                     notifUrls += cancelString + NotificationPreferences.notificationStrSep
                 }
@@ -181,7 +179,7 @@ internal object UtilityNotificationSwo {
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-            objectNotification.sendNotification(cancelString, 1, notification)
+            objectNotification.sendNotification(cancelString, notification)
         }
         return cancelString + NotificationPreferences.notificationStrSep
     }

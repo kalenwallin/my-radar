@@ -23,7 +23,6 @@ package joshuatee.wx.notifications
 
 import java.util.Locale
 import android.content.Context
-import android.graphics.Color
 import android.text.TextUtils
 import android.view.View
 import joshuatee.wx.R
@@ -99,6 +98,6 @@ object UtilityNotificationTextProduct {
                 context.resources.getString(R.string.read_aloud)
         )
         val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-        objectNotification.sendNotification(firstLine, 1, notification)
+        objectNotification.sendNotification(firstLine, notification)
     }
 }

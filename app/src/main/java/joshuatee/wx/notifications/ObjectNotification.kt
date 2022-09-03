@@ -39,13 +39,13 @@ class ObjectNotification(
     val priority: Int = NotificationCompat.PRIORITY_HIGH
 ) {
 
-    // TODO FIXME is id always 1?
     // TODO FIXME rename
     // TODO FIXME have notification be created within method
-    fun sendNotification(cancelString: String, id: Int, notification: Notification) {
+    fun sendNotification(cancelString: String, notification: Notification) {
         if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
             val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            notifier.notify(cancelString, id, notification)
+            // cancelString / 1 must be unique - since cancelString is always unique we can get away with id being 1
+            notifier.notify(cancelString, 1, notification)
         }
     }
 }

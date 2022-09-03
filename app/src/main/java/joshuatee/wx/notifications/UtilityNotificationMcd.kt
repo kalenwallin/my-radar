@@ -22,7 +22,6 @@
 package joshuatee.wx.notifications
 
 import android.content.Context
-import android.graphics.Color
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
@@ -132,7 +131,7 @@ internal object UtilityNotificationMcd {
                     context.resources.getString(R.string.read_aloud)
             )
             val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
-            objectNotification.sendNotification(cancelString, 1, notification)
+            objectNotification.sendNotification(cancelString, notification)
         }
         return cancelString + NotificationPreferences.notificationStrSep
     }

@@ -54,7 +54,7 @@ internal object UtilityNotificationWatch {
                         val cancelString = "usspcwat$watchNumber"
                         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
                             val sound = NotificationPreferences.alertNotificationSoundSpcwat && !inBlackout
-                            val notificationObj = ObjectNotification(
+                            val objectNotification = ObjectNotification(
                                     context,
                                     sound,
                                     label,
@@ -64,8 +64,8 @@ internal object UtilityNotificationWatch {
                                     GlobalVariables.ICON_ACTION,
                                     context.resources.getString(R.string.read_aloud)
                             )
-                            val notification = UtilityNotification.createNotificationBigTextWithAction(notificationObj)
-                            notificationObj.sendNotification(cancelString, 1, notification)
+                            val notification = UtilityNotification.createNotificationBigTextWithAction(objectNotification)
+                            objectNotification.sendNotification(cancelString, notification)
                         }
                         notificationUrls += cancelString + NotificationPreferences.notificationStrSep
                     }
