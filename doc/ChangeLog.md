@@ -39,8 +39,6 @@
 // [FIX] seperate the cc/7day notif timer from the widget download timer
 // [REF] review notification code naming standards
 // [ADD] have DownloadTimer take enum not String
-// [REF] var naming in mcd/mpd/watch notif
-// [REF] SPC SWO notif needs work
 // [ADD] Android 13 guidance to FAQ re: notif
 ```
 [[_TOC_]]
