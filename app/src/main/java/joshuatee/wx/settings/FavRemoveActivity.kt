@@ -68,15 +68,9 @@ class FavRemoveActivity : BaseActivity() {
                 prefTokenLocation = "RID_LOC_"
                 verboseTitle = "radar sites"
             }
-            FavoriteType.NWS_TEXT -> {
-                verboseTitle = "text products"
-            }
-            FavoriteType.SREF -> {
-                verboseTitle = "parameters"
-            }
-            FavoriteType.SPCMESO -> {
-                verboseTitle = "parameters"
-            }
+            FavoriteType.NWS_TEXT -> verboseTitle = "text products"
+            FavoriteType.SREF -> verboseTitle = "parameters"
+            FavoriteType.SPCMESO -> verboseTitle = "parameters"
         }
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
         title = "Modify $verboseTitle"
