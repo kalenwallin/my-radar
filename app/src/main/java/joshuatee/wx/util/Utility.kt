@@ -55,6 +55,10 @@ object Utility {
         return diagnostics
     }
 
+    fun logDownload(s: String) {
+        UtilityLog.d("WXDOWNLOAD", s)
+    }
+
     fun getRadarSiteName(radarSite: String) = UtilityRadar.radarIdToName[radarSite] ?: ""
 
     fun getRadarSiteX(radarSite: String) = UtilityRadar.radarSiteToLat[radarSite] ?: ""

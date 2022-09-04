@@ -35,7 +35,7 @@ import okhttp3.Request
 object UtilityNetworkIO {
 
     fun getStringFromUrl(url: String): String {
-        UtilityLog.d("wx", "getStringFromUrl: $url")
+        Utility.logDownload("getStringFromUrl: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder().url(url).build()
@@ -57,7 +57,7 @@ object UtilityNetworkIO {
     }
 
     fun getStringFromUrlWithNewLine(url: String): String {
-        UtilityLog.d("wx", "getStringFromUrlWithNewLine: $url")
+        Utility.logDownload("getStringFromUrlWithNewLine: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder().url(url).build()
@@ -79,7 +79,7 @@ object UtilityNetworkIO {
     }
 
     fun getStringFromUrlWithSeparator(url: String): String {
-        UtilityLog.d("wx", "getStringFromUrlWithSeparator: $url")
+        Utility.logDownload("getStringFromUrlWithSeparator: $url")
         val breakStr = "ABC123_456ZZ"
         val out = StringBuilder(5000)
         try {
@@ -100,7 +100,7 @@ object UtilityNetworkIO {
     }
 
     fun getBitmapFromUrl(url: String): Bitmap = try {
-            UtilityLog.d("wx", "getBitmapFromUrl: $url")
+            Utility.logDownload("getBitmapFromUrl: $url")
             val request = Request.Builder().url(url).build()
             val response = MyApplication.httpClient.newCall(request).execute()
             if (url.contains("hazards_d8_14_contours.png")) {
@@ -127,7 +127,7 @@ object UtilityNetworkIO {
         }*/
 
     fun getInputStreamFromUrl(url: String): InputStream? = try {
-            UtilityLog.d("wx", "getInputStreamFromUrl: $url")
+            Utility.logDownload("getInputStreamFromUrl: $url")
             val request = Request.Builder().url(url).build()
             val response = MyApplication.httpClient.newCall(request).execute()
             response.body!!.byteStream()

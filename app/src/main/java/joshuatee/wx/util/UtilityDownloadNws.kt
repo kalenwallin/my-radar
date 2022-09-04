@@ -57,7 +57,7 @@ object UtilityDownloadNws {
     fun getStringFromUrlNoAcceptHeader(url: String) = getStringFromUrlBaseNoHeader(url)
 
     private fun getStringFromURLBase(url: String, header: String): String {
-        UtilityLog.d("wx", "getStringFromURLBase: $url")
+        Utility.logDownload("getStringFromURLBase: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder()
@@ -82,7 +82,7 @@ object UtilityDownloadNws {
     }
 
     private fun getStringFromUrlBaseNoAcceptHeader(url: String): String {
-        UtilityLog.d("wx", "getStringFromUrlBaseNoAcceptHeader: $url")
+        Utility.logDownload("getStringFromUrlBaseNoAcceptHeader: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder()
@@ -105,7 +105,7 @@ object UtilityDownloadNws {
     }
 
     private fun getStringFromUrlBaseNoHeader(url: String): String {
-        UtilityLog.d("wx", "getStringFromUrlBaseNoHeader: $url")
+        Utility.logDownload("getStringFromUrlBaseNoHeader: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder()
@@ -129,7 +129,7 @@ object UtilityDownloadNws {
     }
 
     fun getStringFromUrlSep(url: String): String {
-        UtilityLog.d("wx", "getStringFromUrlBaseNoHeader: $url")
+        Utility.logDownload("getStringFromUrlBaseNoHeader: $url")
         val breakStr = "ABC123_456ZZ"
         val out = StringBuilder(5000)
         try {
