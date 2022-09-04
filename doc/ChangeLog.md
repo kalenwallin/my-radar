@@ -42,7 +42,7 @@
 ```
 [[_TOC_]]
 
-## 55698 2022_09_03
+## 55698 2022_09_04
 * [REF] refactor in notif code cont
 * [REF] ObjectNotification.send: create the notification as well (createNotificationBigTextWithAction)
 
