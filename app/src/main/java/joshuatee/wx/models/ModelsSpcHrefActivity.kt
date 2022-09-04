@@ -79,6 +79,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (arguments == null) {
             arguments = arrayOf("1", "SPCHREF", "SPC HREF")
         }
+        title = arguments[2]
         om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_spchref, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -90,7 +91,11 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         objectToolbarBottom.connect(this)
-        title = arguments[2]
+        setupUI()
+        setupModel()
+    }
+
+    private fun setupUI() {
         timeMenuItem = objectToolbarBottom.find(R.id.action_time)
         runMenuItem = objectToolbarBottom.find(R.id.action_run)
         miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
@@ -130,7 +135,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             UtilityModels.getContent(this, om, listOf(""))
             true
         }
-        setupModel()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
