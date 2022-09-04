@@ -45,7 +45,7 @@
 * [REF] refactor in notif code cont
 * [REF] ObjectNotification.send: create the notification as well (createNotificationBigTextWithAction)
 * [FIX] SPC Meso - layers topo and county were not working together
-* [ADD] SPC Meso - add more layers: Observations/Population
+* [ADD] SPC Meso - add more layers: Observations/Population (Topo and Population can't be shown together)
 
 ## 55697 2022_09_03
 * [ADD] Settings->Main, update Notifications label if App not allowed to send
