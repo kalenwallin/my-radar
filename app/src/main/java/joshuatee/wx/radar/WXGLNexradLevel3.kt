@@ -184,12 +184,13 @@ class WXGLNexradLevel3 internal constructor() {
         val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
         val radarInfo = formatRadarString(date)
         WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
+        // decodeAndPlotFourBit did not 2nd this 2nd write
         WXGLNexrad.writeRadarInfo(context, radarStatus + site.uppercase(Locale.US), radarInfo)
         timestamp = radarInfo
     }
 
     // Used for Legacy 4bit radar - SRM, comp ref
-    fun decodeAndPlotFourBit(context: Context, fileName: String, radarStatus: String) {
+    fun decodeAndPlotFourBit(context: Context, fileName: String, site: String, radarStatus: String) {
         try {
             val fis = context.openFileInput(fileName)
             val dis = DataInputStream(BufferedInputStream(fis))
@@ -214,11 +215,15 @@ class WXGLNexradLevel3 internal constructor() {
             val volumeScanNumber = dis.readUnsignedShort().toShort()
             val volumeScanDate = dis.readUnsignedShort().toShort()
             val volumeScanTime = dis.readInt()
-            val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
-            // FIXME TODO use writeTime
-            val radarInfo = formatRadarString(date)
-            WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
-            timestamp = radarInfo
+            writeTime(context, volumeScanDate, volumeScanTime, radarStatus, site)
+//            val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
+//            // FIXME TODO use writeTime
+//            val radarInfo = formatRadarString(date)
+//            WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
+//            timestamp = radarInfo
+
+
+
             val productGenerationDate = dis.readUnsignedShort().toShort()
             val productGenerationTime = dis.readInt()
             //final short        product_generation_date = (short) dis.readUnsignedShort();

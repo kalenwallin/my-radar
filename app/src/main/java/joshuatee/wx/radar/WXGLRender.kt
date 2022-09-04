@@ -260,7 +260,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 }
                 // 4bit products spectrum width, comp ref, storm relative mean velocity
                 product.contains("NSW") || product.startsWith("NC") || product.matches(Regex("N[0-3]S")) -> {
-                    wxglNexradLevel3.decodeAndPlotFourBit(context, radarBuffers.fileName, radarStatusStr)
+                    wxglNexradLevel3.decodeAndPlotFourBit(context, radarBuffers.fileName, rid, radarStatusStr)
                     radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
                 // Level 3 8bit
