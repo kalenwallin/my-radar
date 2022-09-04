@@ -220,6 +220,7 @@ class WXGLNexradLevel3 internal constructor() {
             //final short        product_generation_date = (short) dis.readUnsignedShort();
             //final int        product_generation_time    = dis.readInt() ;
             //dis.skipBytes(6)
+            // FIXME TODO use writeTime
             val radarInfo = formatRadarString(date)
             WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
             timestamp = radarInfo
