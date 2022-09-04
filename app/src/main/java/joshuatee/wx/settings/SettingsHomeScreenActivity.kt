@@ -55,6 +55,10 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         ObjectFab(this, R.id.fab, GlobalVariables.ICON_ADD) { dialogueMain.show() }
         updateList(true)
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
+        setupDialogues()
+    }
+
+    private fun setupDialogues() {
         dialogueMain = ObjectDialogue(this, "Select text products:", UtilityHomeScreen.localChoicesText + UtilityWpcText.labels)
         dialogueMain.connect { dialog, which ->
             alertDialogClicked(dialogueMain, "TXT-", which)
@@ -75,11 +79,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             alertDialogClicked(dialogueRadar, "NXRD-", which)
             dialog.dismiss()
         }
-//        dialogueWeb = ObjectDialogue(this, "Select Web page:", UtilityHomeScreen.localChoicesWeb)
-//        dialogueWeb.connect { dialog, which ->
-//            alertDialogClicked(dialogueWeb, "WEB-", which)
-//            dialog.dismiss()
-//        }
     }
 
     private fun updateList(firstTime: Boolean = false) {
