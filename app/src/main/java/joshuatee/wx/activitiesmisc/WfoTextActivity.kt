@@ -102,7 +102,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
-        objectNavDrawer = ObjectNavDrawer(this, UtilityWfoText.labels, UtilityWfoText.codes, ::getContentFixThis)
+        objectNavDrawer = ObjectNavDrawer(this, UtilityWfoText.labels, UtilityWfoText.codes, ::changeProduct)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         cardText = CardText(this, box, toolbar, toolbarBottom)
         star = objectToolbarBottom.getFavIcon()
@@ -132,7 +132,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun getContentFixThis() {
+    private fun changeProduct() {
         invalidateOptionsMenu()
         when (objectNavDrawer.token) {
             "RTPZZ" -> {
