@@ -168,8 +168,8 @@ object NotificationLocal {
         if (Location.locations[locationIndex].ccNotification) {
             val locLabel = " current conditions"
             val label = "(" + Location.getName(locationIndex) + ")" + locLabel
-            val objCc = ObjectCurrentConditions(context, locationIndex)
-            val text = objCc.data + GlobalVariables.newline + objCc.status
+            val objectCurrentConditions = ObjectCurrentConditions(context, locationIndex)
+            val text = objectCurrentConditions.data + GlobalVariables.newline + objectCurrentConditions.status
             val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val resultIntent: Intent
             if (Location.isUS(locationIndex)) {
@@ -204,9 +204,9 @@ object NotificationLocal {
             // get forecast icon
             //
             val bitmap = if (Location.isUS(locationIndex)) {
-                UtilityForecastIcon.getIcon(context, objCc.iconUrl)
+                UtilityForecastIcon.getIcon(context, objectCurrentConditions.iconUrl)
             } else {
-                UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
+                UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
             }
             val notification = UtilityNotification.createNotificationBigTextBigIcon(
                     context,
