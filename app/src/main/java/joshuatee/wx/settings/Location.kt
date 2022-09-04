@@ -37,9 +37,13 @@ object Location {
     var currentLocation = 0
         private set
 
-    val listOf = mutableListOf<String> ()
+    val listOf = mutableListOf<String>()
 
-    fun us(xStr: String) = if (xStr.isNotEmpty()) Character.isDigit(xStr[0]) else true
+    fun us(xStr: String) = if (xStr.isNotEmpty()) {
+        Character.isDigit(xStr[0])
+    } else {
+        true
+    }
 
     fun addToListOfNames(name: String) {
         listOf.add(name)
