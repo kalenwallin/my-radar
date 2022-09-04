@@ -193,7 +193,9 @@ internal object UtilityWidgetDownload {
         var fileOutputStream: FileOutputStream? = null
         try {
             val dir = File(context.filesDir.toString() + "/shared")
-            if (!dir.mkdirs()) {
+            if (dir.exists() && dir.isDirectory) {
+                UtilityLog.d("WXRADAR", "getFileOutputStream: shared exists and is dir")
+            } else if (!dir.mkdirs()) {
                 UtilityLog.d("WXRADAR", "getFileOutputStream: failed to mkdir: " + context.filesDir + "/shared")
             }
             val file = File(dir, fileName)
