@@ -159,7 +159,6 @@ class WXGLDownload {
             return fileList
         }
 
-        // TODO refactor variable names
         fun getLevel2Url(radarSite: String): String {
             val ridPrefix = UtilityWXOGL.getRidPrefix(radarSite, false).uppercase(Locale.US)
             val baseUrl = "$nwsRadarLevel2Pub$ridPrefix$radarSite/"

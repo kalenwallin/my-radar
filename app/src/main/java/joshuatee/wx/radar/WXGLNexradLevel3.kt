@@ -145,12 +145,7 @@ class WXGLNexradLevel3 internal constructor() {
             val volumeScanNumber = dis.readUnsignedShort().toShort()
             val volumeScanDate = dis.readUnsignedShort().toShort()
             val volumeScanTime = dis.readInt()
-            val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
-            // FIXME TODO assign directly to timestamp
-            val radarInfo = formatRadarString(date)
-            WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
-            WXGLNexrad.writeRadarInfo(context, radarStatus + site.uppercase(Locale.US), radarInfo)
-            timestamp = radarInfo
+            writeTime(context, volumeScanDate, volumeScanTime, radarStatus, site)
             // Because the scale for storm total precip ( 172 ) is stored as a float in halfwords 33/34
             // it is necessary to further dissect the header. Previously we skipped 74 bytes
             // hw 24-30
@@ -183,6 +178,14 @@ class WXGLNexradLevel3 internal constructor() {
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
+    }
+
+    private fun writeTime(context: Context, volumeScanDate: Short, volumeScanTime: Int, radarStatus: String, site: String) {
+        val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
+        val radarInfo = formatRadarString(date)
+        WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
+        WXGLNexrad.writeRadarInfo(context, radarStatus + site.uppercase(Locale.US), radarInfo)
+        timestamp = radarInfo
     }
 
     // Used for Legacy 4bit radar - SRM, comp ref

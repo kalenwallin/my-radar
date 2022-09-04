@@ -443,7 +443,6 @@ internal object UtilityWXOGLPerf {
         if (buffers.colorIntArray.size == buffers.count) {
             iCount = 0
             while (iCount < buffers.count && iCount < buffers.xList.size && iCount < buffers.yList.size) {
-                // TODO set the object colors to these values
                 col[0] = Color.red(buffers.colorIntArray[iCount]).toByte()
                 col[1] = Color.green(buffers.colorIntArray[iCount]).toByte()
                 col[2] = Color.blue(buffers.colorIntArray[iCount]).toByte()

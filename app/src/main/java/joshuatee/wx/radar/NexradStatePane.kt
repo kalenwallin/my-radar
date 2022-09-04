@@ -323,7 +323,6 @@ class NexradStatePane(
         wxglRenders[index].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
     }
 
-    // TODO FIXME constructLocationDot should not take String
     fun updateLocationDotsMultipane() {
         wxglRenders.indices.forEach {
             wxglRenders[it].constructLocationDot(latD, lonD, false)
