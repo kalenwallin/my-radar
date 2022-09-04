@@ -90,10 +90,6 @@
       android:theme="@style/MyCustomTheme_whiter_NOAB"
       >
   </activity>
-<!--  <activity-->
-<!--      android:name="joshuatee.wx.ui.CommonActionBarFragment"-->
-<!--      android:parentActivityName="WX" >-->
-<!--  </activity>-->
   <activity
       android:name=".settings.SettingsMainActivity"
       android:label="@string/title_activity_settings_main"
@@ -115,10 +111,6 @@
       android:name=".notifications.AlertService"
       android:enabled="true" >
   </service>
-<!--  <service-->
-<!--      android:name=".util.CreateAnimatedGifService"-->
-<!--      android:enabled="true" >-->
-<!--  </service>-->
   <service
       android:name=".audio.StopAudioService"
       android:enabled="true" >
@@ -224,7 +216,6 @@
       android:name=".spc.SpcSwoStateGraphicsActivity"
       android:parentActivityName="WX" >
   </activity>
-
   <activity
       android:name=".spc.SpcMcdWatchShowSummaryActivity"
       android:parentActivityName="WX" >
@@ -352,7 +343,6 @@
    <intent-filter>
     <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
    </intent-filter>
-
    <meta-data
        android:name="android.appwidget.provider"
        android:resource="@xml/widget_info" />
@@ -362,7 +352,6 @@
    <intent-filter>
     <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
    </intent-filter>
-
    <meta-data
        android:name="android.appwidget.provider"
        android:resource="@xml/widget_cc_info" />
@@ -373,43 +362,42 @@
    <intent-filter>
     <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
    </intent-filter>
-
    <meta-data
        android:name="android.appwidget.provider"
        android:resource="@xml/widget_nexrad_info" />
   </receiver>
+
   <receiver android:name="joshuatee.wx.WidgetMosaics" android:exported="true">
    <intent-filter>
     <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
    </intent-filter>
-
    <meta-data
        android:name="android.appwidget.provider"
        android:resource="@xml/widget_mosaics_info" />
   </receiver>
+
   <receiver android:name="joshuatee.wx.WidgetMosaicsRad" android:exported="true">
    <intent-filter>
     <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
    </intent-filter>
-
    <meta-data
        android:name="android.appwidget.provider"
        android:resource="@xml/widget_mosaicsrad_info" />
   </receiver>
+
   <receiver android:name="joshuatee.wx.WidgetTextProd" android:exported="true">
    <intent-filter>
     <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
    </intent-filter>
-
    <meta-data
        android:name="android.appwidget.provider"
        android:resource="@xml/widget_textprod_info" />
   </receiver>
+
   <receiver android:name="joshuatee.wx.WidgetTextHWO" android:exported="true">
    <intent-filter>
     <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
    </intent-filter>
-
    <meta-data
        android:name="android.appwidget.provider"
        android:resource="@xml/widget_texthwo_info" />
