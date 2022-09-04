@@ -72,7 +72,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         ridFav = Utility.readPref(this, prefToken, "")
         updateList()
         val recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
-        adapter = PlayListAdapter(playListItems)
+        adapter = PlayListAdapter(this, playListItems)
         recyclerView.adapter = adapter
         adapter.setListener(::itemSelected)
         UtilityTts.initTts(this)
