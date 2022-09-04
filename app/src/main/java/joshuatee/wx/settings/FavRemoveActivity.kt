@@ -102,7 +102,6 @@ class FavRemoveActivity : BaseActivity() {
     private fun moveUp(position: Int) {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-        favorites.clear()
         favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
         if (position != 0) {
             val tmp = favorites[position - 1]
@@ -127,7 +126,6 @@ class FavRemoveActivity : BaseActivity() {
     private fun moveDown(pos: Int) {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-        favorites.clear()
         favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
         if (pos != favorites.lastIndex) {
             val tmp = favorites[pos + 1]
