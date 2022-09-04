@@ -68,11 +68,11 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     companion object { const val URL = "" }
 
-    private var firstTime = true
     private lateinit var arguments: Array<String>
     private var product = ""
     private var wfo = ""
     private lateinit var imageMap: ObjectImageMap
+    // TODO FIXME remove as member var
     private var html = ""
     private lateinit var notificationToggle: MenuItem
     private lateinit var star: MenuItem
@@ -88,7 +88,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
     private var originalWfo = ""
-    private val fixedWidthProducts = listOf("RTP", "RWR", "CLI", "RVA")
     private var wfoProd = mutableListOf<String>()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -201,7 +200,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             html = "None issued by this office recently."
         }
         cardText.setTextAndTranslate(html)
-        if (fixedWidthProducts.contains(product) || product.startsWith("RTP")) {
+        if (listOf("RTP", "RWR", "CLI", "RVA").contains(product) || product.startsWith("RTP")) {
             cardText.typefaceMono()
         } else {
             cardText.typefaceDefault()
@@ -343,10 +342,10 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
                             }
                         }
                     }
-                    if (firstTime) {
-                        UtilityToolbar.fullScreenMode(toolbar, toolbarBottom)
-                        firstTime = false
-                    }
+//                    if (firstTime) {
+//                        UtilityToolbar.fullScreenMode(toolbar, toolbarBottom)
+//                        firstTime = false
+//                    }
                 }
             }
             else -> return super.onOptionsItemSelected(item)
