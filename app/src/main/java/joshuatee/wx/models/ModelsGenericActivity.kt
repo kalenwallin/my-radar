@@ -103,6 +103,11 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         objectToolbarBottom.connect(this)
+        initializeUI()
+        setupModel()
+    }
+
+    private fun initializeUI() {
         timeMenuItem = objectToolbarBottom.find(R.id.action_time)
         runMenuItem = objectToolbarBottom.find(R.id.action_run)
         miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
@@ -134,7 +139,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             om.displayData.paramLabel[om.curImg] = objectNavDrawer.getLabel(position)
             getContent()
         }
-        setupModel()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
