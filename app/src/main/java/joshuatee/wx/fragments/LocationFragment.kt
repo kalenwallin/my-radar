@@ -233,8 +233,7 @@ class LocationFragment : Fragment() {
         }
         val currentTime = ObjectDateTime.currentTimeMillis()
         lastRefresh = currentTime / 1000
-        // TODO FIXME what is this for?
-        Utility.writePrefLong(MyApplication.appContext, "LOC_LAST_UPDATE", lastRefresh)
+        // Utility.writePrefLong(MyApplication.appContext, "LOC_LAST_UPDATE", lastRefresh)
     }
 
     override fun onResume() {
