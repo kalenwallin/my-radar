@@ -32,7 +32,6 @@
 // [FIX] WXGLRadarActivity.kt: (441, 22): onStatusChanged deprecated? (also WXGLRadarActivityMultiPane.kt: (497, 22): )
                  https://stackoverflow.com/questions/71918743/android-locationlistener-onstatuschanged-deprecated-what-can-replace-it
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
-
 // [ADD] moved rarely used settings to advanced area
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 // [FIX] seperate the cc/7day notif timer from the widget download timer
