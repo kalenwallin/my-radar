@@ -45,6 +45,7 @@ object UtilityWidget {
         val dir = File(context.filesDir.toString() + "/shared")
         val file = File(dir, fileName)
         val uri = FileProvider.getUriForFile(context, "${GlobalVariables.packageNameAsString}.fileprovider", file)
+        UtilityLog.d("WXRADAR", uri.toString())
         val localPackageManager = context.packageManager
         val intentHome = Intent("android.intent.action.MAIN")
         intentHome.addCategory("android.intent.category.HOME")
