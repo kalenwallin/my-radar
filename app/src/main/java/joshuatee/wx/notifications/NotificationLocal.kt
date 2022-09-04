@@ -208,7 +208,7 @@ object NotificationLocal {
             } else {
                 UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status))
             }
-            val noti = UtilityNotification.createNotificationBigTextBigIcon(
+            val notification = UtilityNotification.createNotificationBigTextBigIcon(
                     context,
                     false,
                     label,
@@ -219,7 +219,7 @@ object NotificationLocal {
                     text,
                     NotificationCompat.PRIORITY_HIGH
             )
-            notifier.notify(url + "CC", 1, noti)
+            notifier.notify(url + "CC", 1, notification)
         }
     }
 
