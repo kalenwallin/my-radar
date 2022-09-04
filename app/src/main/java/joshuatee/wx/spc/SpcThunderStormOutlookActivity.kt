@@ -62,7 +62,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureVoid(this, { urls = UtilitySpc.thunderStormOutlookUrls }, ::getImages)
+        FutureVoid(this, { urls = UtilitySpc.thunderStormOutlookUrls() }, ::getImages)
     }
 
     private fun getImages() {
