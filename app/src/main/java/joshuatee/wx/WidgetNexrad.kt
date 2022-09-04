@@ -25,6 +25,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.widgets.WidgetFile
 import joshuatee.wx.widgets.UtilityWidget
 import joshuatee.wx.widgets.UtilityWidgetDownload
@@ -45,6 +46,7 @@ class WidgetNexrad : AppWidgetProvider() {
     }
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        UtilityLog.d("WXRADAR", "nexrad onUpdate called")
         UtilityWidget.update(context, type)
     }
 
