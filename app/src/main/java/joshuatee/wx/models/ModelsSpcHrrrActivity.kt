@@ -95,6 +95,11 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             }
         }
         objectToolbarBottom.connect(this)
+        setupUI()
+        setupModel()
+    }
+
+    private fun setupUI() {
         overlayImg.addAll(listOf(*TextUtils.split(Utility.readPref(this, "SPCHRRR_OVERLAY", ""), ":")))
         timeMenuItem = objectToolbarBottom.find(R.id.action_time)
         runMenuItem = objectToolbarBottom.find(R.id.action_run)
@@ -128,7 +133,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             UtilityModels.getContent(this, om, overlayImg)
             updateMenuTitles()
         }
-        setupModel()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
