@@ -30,6 +30,7 @@ object UtilityFileManagement {
         var fileList = ""
         val files = context.fileList()
         files.forEach {
+            UtilityLog.d("WXRADAR", it)
             if (!it.contains("colormap") && !it.contains("shared")) {
                 fileList += "$it "
                 context.deleteFile(it)

@@ -21,26 +21,23 @@
 
 package joshuatee.wx.widgets
 
-import java.io.File
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
-import android.content.ComponentName
-import android.content.ContentUris
-import android.content.ContentValues
-import android.content.Context
-import android.content.Intent
+import android.content.*
 import android.content.pm.PackageManager
 import android.net.Uri
-import androidx.core.app.TaskStackBuilder
 import android.widget.RemoteViews
+import androidx.core.app.TaskStackBuilder
 import joshuatee.wx.R
 import joshuatee.wx.WeatherDataProvider
 import joshuatee.wx.WeatherDataProviderObserver
 import joshuatee.wx.WeatherWidgetProvider
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.widgets.WidgetFile.*
 import joshuatee.wx.util.*
+import joshuatee.wx.widgets.WidgetFile.*
+import java.io.File
+
 
 object UtilityWidget {
 
@@ -57,6 +54,13 @@ object UtilityWidget {
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
+//        val intent = Intent(Intent.ACTION_MAIN)
+//        intent.addCategory(Intent.CATEGORY_HOME)
+//        val resInfoList = context.packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
+//        for (resolveInfo in resInfoList) {
+//            val packageName = resolveInfo.activityInfo.packageName
+//            context.grantUriPermission(packageName, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+//        }
         return uri
     }
 
