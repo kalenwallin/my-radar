@@ -78,6 +78,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(INFO)!!
+        title = arguments[2]
         om = ObjectModel(this, arguments[1], arguments[0])
         if (om.numPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_spcsref, R.menu.models_spcsref, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -89,13 +90,17 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         objectToolbarBottom.connect(this)
+        setupUI()
+        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
+    }
+
+    private fun setupUI() {
         timeMenuItem = objectToolbarBottom.find(R.id.action_time)
         runMenuItem = objectToolbarBottom.find(R.id.action_run)
         miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
         miStatusParam2 = objectToolbarBottom.find(R.id.action_status_param2)
         star = objectToolbarBottom.getFavIcon()
         star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
-        title = arguments[2]
         if (om.numPanes < 2) {
             fab1 = ObjectFab(this, R.id.fab1) { om.leftClick() }
             fab2 = ObjectFab(this, R.id.fab2) { om.rightClick() }
@@ -126,7 +131,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 ""
         )
         objectNavDrawerCombo.connect(::refreshSpinner)
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     private fun updateStarIcon() {
