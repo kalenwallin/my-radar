@@ -198,10 +198,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         return true
     }
 
-//    private fun getRunStatus() {
-//        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
-//    }
-
     private fun getRunStatusDownload() {
         if (om.modelType == ModelType.NCEP) {
             om.rtd = UtilityModelNcepInputOutput.getRunTime(om.model, om.displayData.param[0], om.sectors[0])
