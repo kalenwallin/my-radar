@@ -42,10 +42,7 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.objects.FavoriteType
-import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.Route
-import joshuatee.wx.objects.ShortcutType
+import joshuatee.wx.objects.*
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.util.UtilityDownload
@@ -72,8 +69,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var product = ""
     private var wfo = ""
     private lateinit var imageMap: ObjectImageMap
-    // TODO FIXME remove as member var
-    private var html = ""
     private lateinit var notificationToggle: MenuItem
     private lateinit var star: MenuItem
     private lateinit var locationList: List<String>
@@ -168,11 +163,11 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (wfo != oldWfo) {
             version = 1
         }
-        FutureVoid(this, ::download, ::update)
+        FutureText2(this, ::download, ::update)
     }
 
-    private fun download() {
-        html = when {
+    private fun download(): String {
+        return when {
             product == "CLI" -> UtilityDownload.getTextProduct(this, product + wfo + originalWfo)
             product.startsWith("RTP") && product.length == 5 -> UtilityDownload.getTextProduct(this, product)
             else -> {
@@ -185,7 +180,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun update() {
+    private fun update(html1: String) {
+        var html = html1
         title = when {
             product.startsWith("RTP") && product.length == 5 -> product
             else -> product + wfo
@@ -220,8 +216,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        val textToShare = UtilityShare.prepTextForShare(html)
-        if (audioPlayMenu(item.itemId, html, product, product + wfo)) {
+        val textToShare = UtilityShare.prepTextForShare(cardText.text)
+        if (audioPlayMenu(item.itemId, cardText.text, product, product + wfo)) {
             return true
         }
         when (item.itemId) {
@@ -301,9 +297,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun downloadState() {
-        html = ""
         wfoListPerState.forEach {
-            html = if (version == 1) {
+            val html = if (version == 1) {
                 UtilityDownload.getTextProduct(this, product + it)
             } else {
                 UtilityDownload.getTextProduct(product + it, version)
@@ -370,8 +365,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_D -> if (event.isCtrlPressed) objectNavDrawer.openGravity(GravityCompat.START)
             KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) toggleFavorite()
-            KeyEvent.KEYCODE_P -> if (event.isCtrlPressed) audioPlayMenu(R.id.action_read_aloud, html, product, product + wfo)
-            KeyEvent.KEYCODE_S -> if (event.isCtrlPressed) audioPlayMenu(R.id.action_stop, html, product, product + wfo)
+            KeyEvent.KEYCODE_P -> if (event.isCtrlPressed) audioPlayMenu(R.id.action_read_aloud, cardText.text, product, product + wfo)
+            KeyEvent.KEYCODE_S -> if (event.isCtrlPressed) audioPlayMenu(R.id.action_stop, cardText.text, product, product + wfo)
             KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) imageMap.toggleMap()
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showWfoTextShortCuts())
             else -> super.onKeyUp(keyCode, event)

@@ -131,8 +131,8 @@
     <string name="menu_regions">Regions</string>
     <string name="action_radar_site_status_l3">Level 3 Radar Status</string>
     <string name="action_radar_site_status_l2">Level 2 Radar Status</string>
-    <string name="notif_add">Add Notification</string>
-    <string name="notif_remove">Remove Notification</string>
+    <string name="notif_add">Add notification</string>
+    <string name="notif_remove">Remove notification</string>
     <string name="label_all">All</string>
     <string name="label_text">Text</string>
     <string name="label_image">Image</string>
@@ -361,7 +361,7 @@
     <string name="infrared_nws">Infrared (NWS)</string>
     <string name="visible">Visible</string>
     <string name="water_vapor">Water Vapor</string>
-    <string name="text_prod_by_state">Text Prod by state</string>
+    <string name="text_prod_by_state">Text product by state</string>
     <string name="back">Back</string>
     <string name="forward">Forward</string>
     <string name="nws_office_website">NWS Office website</string>
