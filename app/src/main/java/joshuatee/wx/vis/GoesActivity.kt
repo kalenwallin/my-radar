@@ -55,7 +55,7 @@ class GoesActivity : VideoRecordActivity() {
     companion object { const val RID = "" }
 
     private lateinit var objectAnimate: ObjectAnimate
-    private lateinit var image: TouchImage
+    private lateinit var touchImage: TouchImage
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private var sector = "cgl"
     private var oldSector = "cgl"
@@ -84,17 +84,17 @@ class GoesActivity : VideoRecordActivity() {
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         arguments = intent.getStringArrayExtra(RID)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
-        image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
-        objectAnimate = ObjectAnimate(this, image)
+        touchImage = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
+        objectAnimate = ObjectAnimate(this, touchImage)
         toolbar.setOnClickListener { objectNavDrawer.open() }
-        image.setMaxZoom(8.0f)
-        image.connect(objectNavDrawer) { getContent(sector) }
+        touchImage.setMaxZoom(8.0f)
+        touchImage.connect(objectNavDrawer) { getContent(sector) }
         readPrefs()
         getContent(sector)
     }
 
-    private fun getContent(sectorF: String) {
-        sector = sectorF
+    private fun getContent(sector: String) {
+        this.sector = sector
         writePrefs()
         setTitle(UtilityGoes.sectorToName[sector] ?: "", objectNavDrawer.getLabel())
         if (!goesFloater) {
@@ -105,10 +105,10 @@ class GoesActivity : VideoRecordActivity() {
     }
 
     private fun display(bitmap: Bitmap) {
-        image.set(bitmap)
-        image.firstRun(prefImagePosition)
+        touchImage.set(bitmap)
+        touchImage.firstRun(prefImagePosition)
         if (oldSector != sector) {
-            image.setZoom(1.0f)
+            touchImage.setZoom(1.0f)
             oldSector = sector
         }
     }
@@ -211,7 +211,7 @@ class GoesActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, objectNavDrawer.getLabel(), image)
+                    UtilityShare.bitmap(this, objectNavDrawer.getLabel(), touchImage)
                 }
             }
             else -> return super.onOptionsItemSelected(item)
@@ -225,7 +225,7 @@ class GoesActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        image.imgSavePosnZoom(prefImagePosition)
+        touchImage.imgSavePosnZoom(prefImagePosition)
         super.onStop()
     }
 
