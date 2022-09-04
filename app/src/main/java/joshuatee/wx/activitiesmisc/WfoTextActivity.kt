@@ -341,10 +341,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
                             }
                         }
                     }
-//                    if (firstTime) {
-//                        UtilityToolbar.fullScreenMode(toolbar, toolbarBottom)
-//                        firstTime = false
-//                    }
                 }
             }
             else -> return super.onOptionsItemSelected(item)
@@ -352,13 +348,11 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         return true
     }
 
-    // For navigation drawer
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
         objectNavDrawer.syncState()
     }
 
-    // For navigation drawer
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         objectNavDrawer.onConfigurationChanged(newConfig)
