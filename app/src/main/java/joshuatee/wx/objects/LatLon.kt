@@ -165,8 +165,8 @@ class LatLon() {
             }
             val latLons = mutableListOf<LatLon>()
             if (y.size > 3 && x.size > 3 && x.size == y.size) {
-                x.forEachIndexed { index, _ ->
-                    latLons.add(LatLon(x[index], y[index]))
+                x.indices.forEach {
+                    latLons.add(LatLon(x[it], y[it]))
                 }
             }
             return latLons
