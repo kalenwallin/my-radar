@@ -107,6 +107,14 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         cardText = CardText(this, box, toolbar, toolbarBottom)
         star = objectToolbarBottom.getFavIcon()
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
+        setupProductSite()
+        title = product
+        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(cardText.get(), scrollView))
+        imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
+        getContent()
+    }
+
+    private fun setupProductSite() {
         if (Utility.readPref(this, "WFO_REMEMBER_LOCATION", "") == "true") {
             wfo = Utility.readPref(this, "WFO_LAST_USED", Location.wfo)
         }
@@ -122,10 +130,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             val state = Utility.getWfoSiteName(wfo).split(",")[0]
             product = "RTP$state"
         }
-        title = product
-        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(cardText.get(), scrollView))
-        imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
-        getContent()
     }
 
     private fun getContentFixThis() {
