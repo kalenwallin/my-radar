@@ -65,21 +65,28 @@ class SpcMesoLayer(val context: Context, val type: SpcMesoLayerType, objectToolb
                 SpcMesoLayerType.Outlook to "SPCMESO_SHOW_OUTLOOK",
                 SpcMesoLayerType.Watwarn to "SPCMESO_SHOW_WATWARN",
                 SpcMesoLayerType.Topography to "SPCMESO_SHOW_TOPO",
-                SpcMesoLayerType.Radar to "SPCMESO_SHOW_RADAR"
+                SpcMesoLayerType.Radar to "SPCMESO_SHOW_RADAR",
+                SpcMesoLayerType.Observations to "SPCMESO_SHOW_OBS",
+                SpcMesoLayerType.Population to "SPCMESO_SHOW_POPULATION"
+
         )
         val resourceIds = mapOf(
                 SpcMesoLayerType.County to R.id.action_toggleCounty,
                 SpcMesoLayerType.Outlook to R.id.action_toggleSPCOutlook,
                 SpcMesoLayerType.Watwarn to R.id.action_toggleWatWarn,
                 SpcMesoLayerType.Topography to R.id.action_toggleTopography,
-                SpcMesoLayerType.Radar to R.id.action_toggleRadar
+                SpcMesoLayerType.Radar to R.id.action_toggleRadar,
+                SpcMesoLayerType.Observations to R.id.action_toggleObs,
+                SpcMesoLayerType.Population to R.id.action_togglePopulation
         )
         val labels = mapOf(
                 SpcMesoLayerType.County to "Counties",
                 SpcMesoLayerType.Outlook to "SPC Day 1 Outlook",
                 SpcMesoLayerType.Watwarn to "Watches/Warnings",
                 SpcMesoLayerType.Topography to "Topography",
-                SpcMesoLayerType.Radar to "Radar"
+                SpcMesoLayerType.Radar to "Radar",
+                SpcMesoLayerType.Observations to "Observations",
+                SpcMesoLayerType.Population to "Population"
         )
         // val radImgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/s$sector/rgnlrad/rgnlrad.gif"
         val urlToken = mapOf(
@@ -87,7 +94,9 @@ class SpcMesoLayer(val context: Context, val type: SpcMesoLayerType, objectToolb
                 SpcMesoLayerType.Outlook to "otlk",
                 SpcMesoLayerType.Watwarn to "warns",
                 SpcMesoLayerType.Topography to "topo",
-                SpcMesoLayerType.Radar to "rgnlrad"
+                SpcMesoLayerType.Radar to "rgnlrad",
+                SpcMesoLayerType.Observations to "bigsfc",
+                SpcMesoLayerType.Population to "population"
         )
     }
 }

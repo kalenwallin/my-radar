@@ -32,7 +32,7 @@
 // [FIX] WXGLRadarActivity.kt: (441, 22): onStatusChanged deprecated? (also WXGLRadarActivityMultiPane.kt: (497, 22): )
                  https://stackoverflow.com/questions/71918743/android-locationlistener-onstatuschanged-deprecated-what-can-replace-it
 // [FIX] SPC Meso multipane not saving x/y/zoom on exit
-// [ADD] SPC Meso - add more layers (enhance util image)
+
 // [ADD] moved rarely used settings to advanced area
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 // [FIX] seperate the cc/7day notif timer from the widget download timer
@@ -45,6 +45,7 @@
 * [REF] refactor in notif code cont
 * [REF] ObjectNotification.send: create the notification as well (createNotificationBigTextWithAction)
 * [FIX] SPC Meso - layers topo and county were not working together
+* [ADD] SPC Meso - add more layers: Observations/Population
 
 ## 55697 2022_09_03
 * [ADD] Settings->Main, update Notifications label if App not allowed to send

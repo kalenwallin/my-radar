@@ -27,4 +27,6 @@ enum class SpcMesoLayerType {
     Watwarn,
     Topography,
     County,
+    Population,
+    Observations
 }

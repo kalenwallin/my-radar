@@ -229,6 +229,8 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_toggleRadar -> layers[SpcMesoLayerType.Radar]!!.toggle()
             R.id.action_toggleTopography -> layers[SpcMesoLayerType.Topography]!!.toggle()
             R.id.action_toggleCounty -> layers[SpcMesoLayerType.County]!!.toggle()
+            R.id.action_toggleObs -> layers[SpcMesoLayerType.Observations]!!.toggle()
+            R.id.action_togglePopulation -> layers[SpcMesoLayerType.Population]!!.toggle()
             R.id.action_toggleSPCOutlook -> layers[SpcMesoLayerType.Outlook]!!.toggle()
             R.id.action_toggleWatWarn -> layers[SpcMesoLayerType.Watwarn]!!.toggle()
             R.id.action_mslp -> setAndLaunchParam("pmsl", 1, 0)

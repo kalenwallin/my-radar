@@ -51,7 +51,13 @@ object UtilitySpcMesoInputOutput {
         if (param == "hodo" || param.startsWith("skewt")) {
             layers[SpcMesoLayerType.Radar]!!.isEnabled = true
         }
-        listOf(SpcMesoLayerType.Topography, SpcMesoLayerType.County, SpcMesoLayerType.Radar).forEach {
+        listOf(
+                SpcMesoLayerType.Population,
+                SpcMesoLayerType.Topography,
+                SpcMesoLayerType.County,
+                SpcMesoLayerType.Radar,
+                SpcMesoLayerType.Observations,
+        ).forEach {
             if (layers[it]!!.isEnabled) {
                 drawables.add(getDrawable(context, layers[it]!!.getUrl(sector)))
             }
