@@ -217,7 +217,6 @@ class WXGLNexradLevel3 internal constructor() {
             val volumeScanTime = dis.readInt()
             writeTime(context, volumeScanDate, volumeScanTime, radarStatus, site)
 //            val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
-//            // FIXME TODO use writeTime
 //            val radarInfo = formatRadarString(date)
 //            WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
 //            timestamp = radarInfo
