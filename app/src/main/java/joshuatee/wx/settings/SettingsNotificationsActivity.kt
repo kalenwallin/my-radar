@@ -97,8 +97,6 @@ class SettingsNotificationsActivity : BaseActivity() {
         numberPickers.forEach {
             box.addWidget(it.get())
         }
-
-
         requestPermissionLauncher = registerForActivityResult(RequestPermission()) {}
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
