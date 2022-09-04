@@ -141,6 +141,7 @@ internal object UtilityWidgetDownload {
 
     // save image to 2 different files to workaround android widget update strangeness
     private fun saveImage(context: Context, bitmap: Bitmap, fileName: String) {
+        UtilityLog.d("WXRADAR", "widget save attempt to $fileName")
         val fileOutputStream = getFileOutputStream(context, fileName)
         bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream)
         fileOutputStream?.close()
@@ -193,7 +194,7 @@ internal object UtilityWidgetDownload {
         try {
             val dir = File(context.filesDir.toString() + "/shared")
             if (!dir.mkdirs()) {
-                UtilityLog.d("wx", "failed to mkdir: " + context.filesDir + "/shared")
+                UtilityLog.d("WXRADAR", "getFileOutputStream: failed to mkdir: " + context.filesDir + "/shared")
             }
             val file = File(dir, fileName)
             fileOutputStream = FileOutputStream(file)

@@ -29,7 +29,9 @@ class FileProvider : androidx.core.content.FileProvider() {
         source.moveToPosition(-1)
         while (source.moveToNext()) {
             val row = cursor.newRow()
-            columnNames.indices.forEach { row.add(source.getString(it)) }
+            columnNames.indices.forEach {
+                row.add(source.getString(it))
+            }
         }
         return cursor
     }

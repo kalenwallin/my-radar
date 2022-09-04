@@ -68,6 +68,7 @@ object UtilityWidget {
     fun setImage(context: Context, remoteViews: RemoteViews, fileName: String) {
         val uri = uriShareAndGenerate(context, fileName)
         val uriBAK = uriShareAndGenerate(context, GlobalVariables.WIDGET_FILE_BAK + fileName)
+        UtilityLog.d("WXRADAR", "setImage $fileName")
         remoteViews.setImageViewUri(R.id.iv, null)
         remoteViews.setImageViewUri(R.id.iv, uriBAK)
         remoteViews.setImageViewUri(R.id.iv, uri)
