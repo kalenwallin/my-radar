@@ -87,8 +87,6 @@ class FavRemoveActivity : BaseActivity() {
 
     private fun updateList() {
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-        favorites.clear()
-        // TODO FIXME use slice or subList
         favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
         labels.clear()
         favorites.forEach {
