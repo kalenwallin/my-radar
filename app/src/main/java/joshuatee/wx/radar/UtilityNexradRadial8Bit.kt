@@ -67,7 +67,6 @@ internal object UtilityNexradRadial8Bit {
             dis.readInt()
             dis.readUnsignedShort().toShort()
             val productCode = dis.readUnsignedShort().toShort()
-            //val operationalMode = dis.readUnsignedShort().toShort()
             dis.readUnsignedShort().toShort()
             dis.skipBytes(6)
             val volumeScanDate = dis.readUnsignedShort().toShort()
