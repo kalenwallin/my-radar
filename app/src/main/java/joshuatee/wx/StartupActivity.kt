@@ -21,16 +21,24 @@ class StartupActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        initPreferences()
+        UtilityWXJobService.startService(this)
+        if (UIPreferences.mediaControlNotif) {
+            UtilityNotification.createMediaControlNotification(applicationContext, "")
+        }
+        startInitialActivity()
+        finish()
+    }
+
+    private fun initPreferences() {
         if (Utility.readPrefWithNull(this, "LOC1_LABEL", null) == null) {
             UtilityStorePreferences.setDefaults(this)
         }
         MyApplication.initPreferences(this)
         Location.refreshLocationData(this)
-        // println("UtilityWXJobService started")
-        UtilityWXJobService.startService(this)
-        if (UIPreferences.mediaControlNotif) {
-            UtilityNotification.createMediaControlNotification(applicationContext, "")
-        }
+    }
+
+    private fun startInitialActivity() {
         if (Utility.readPref(this, "LAUNCH_TO_RADAR", "false") == "false") {
             Route(this, WX::class.java)
         } else {
@@ -39,6 +47,5 @@ class StartupActivity : Activity() {
             val radarSite = Location.getRid(this, Location.currentLocationStr)
             Route.radar(this, arrayOf(radarSite, state))
         }
-        finish()
     }
 }
