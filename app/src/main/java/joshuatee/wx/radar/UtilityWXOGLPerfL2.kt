@@ -126,10 +126,9 @@ internal object UtilityWXOGLPerfL2 {
                     break // assume this is ok
                 }
                 /*
-				 * For some stupid reason, the last block seems to
+				 * For some reason, the last block seems to
 				 * have the number of bytes negated.  So, we just
 				 * assume that any negative number (other than -1)
-				 * is the last block and go on our merry little way.
 				 */
                 if (numCompBytes < 0) {
                     numCompBytes = -numCompBytes
@@ -153,12 +152,18 @@ internal object UtilityWXOGLPerfL2 {
                         total += nread
                         nread = cbzip2.read(ubuff)
                     }
-                    if (obuff.size >= 0) outputRaf.write(obuff, 0, total)
+                    if (obuff.size >= 0) {
+                        outputRaf.write(obuff, 0, total)
+                    }
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
                 }
-                if (total == refDecompSize || total == velDecompSize) loopCnt += 1
-                if (loopCnt > loopCntBreak) break
+                if (total == refDecompSize || total == velDecompSize) {
+                    loopCnt += 1
+                }
+                if (loopCnt > loopCntBreak) {
+                    break
+                }
                 cbzip2.close()
             }
             bis?.close()
