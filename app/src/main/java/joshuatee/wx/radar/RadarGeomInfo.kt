@@ -34,8 +34,10 @@ import java.nio.ByteOrder
 
 class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnum) {
 
+    //
     // radar geometry files are in: ./app/src/main/res/raw/
     // count values below are file size in bytes divided by 4 as these files contain binary packed floats
+    //
 
     var isEnabled = Utility.readPref(context, prefToken[type]!!, defaultPref[type]!!).startsWith("t")
     private val lineSizeDefault = 2
