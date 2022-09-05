@@ -106,22 +106,14 @@ internal object UtilityWXOGLPerf {
                         levelCount += 1
                     } else {
                         radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
-                        radialIndex += 4
-                        radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVSin)
-                        radialIndex += 4
-                        radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleVCos)
-                        radialIndex += 4
-                        radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleVSin)
-                        radialIndex += 4
-
-                        radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleCos)
-                        radialIndex += 4
-                        radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleSin)
-                        radialIndex += 4
-                        radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleCos)
-                        radialIndex += 4
-                        radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleSin)
-                        radialIndex += 4
+                        radarBuffers.floatBuffer.putFloat(radialIndex + 4, binStart * angleVSin)
+                        radarBuffers.floatBuffer.putFloat(radialIndex + 8, (binStart + radarBuffers.binSize * levelCount) * angleVCos)
+                        radarBuffers.floatBuffer.putFloat(radialIndex + 12, (binStart + radarBuffers.binSize * levelCount) * angleVSin)
+                        radarBuffers.floatBuffer.putFloat(radialIndex + 16, (binStart + radarBuffers.binSize * levelCount) * angleCos)
+                        radarBuffers.floatBuffer.putFloat(radialIndex + 20, (binStart + radarBuffers.binSize * levelCount) * angleSin)
+                        radarBuffers.floatBuffer.putFloat(radialIndex + 24, binStart * angleCos)
+                        radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
+                        radialIndex += 32
                         repeat(4) {
                             radarBuffers.colorBuffer.put(colorIndex, radarBuffers.colormap.redValues.get(level.toInt() and 0xFF))
                             colorIndex += 1
