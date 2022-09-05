@@ -35,7 +35,7 @@ internal object UtilityNexradColors {
         val total = 360.0f // hue ranges from 0-360
         return if (diff > ((total / 2.0) - fudgeFactor)) {
             transformedColor = (total - (b - a)) * -1
-            if (transformedColor < 0) {
+            if (transformedColor < 0.0f) {
                 transformedColor += total
                 transformedColor
             } else {
