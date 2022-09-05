@@ -41,6 +41,7 @@
 
 ## 55699 2022_09_05
 * [REF] XML layout/Menu cleanup - part 1
+* [ADD] AWC beta website API to obs sites
 
 ## 55698 2022_09_05
 * [REF] refactor in notif code cont
