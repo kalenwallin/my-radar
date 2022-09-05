@@ -56,7 +56,9 @@ class SettingsNavDrawerActivity : BaseActivity() {
 
     override fun onStop() {
         UtilityNavDrawer.generateNewTokenList(this)
-        Utility.restart()
+        if (UIPreferences.navDrawerMainScreen) {
+            Utility.restart()
+        }
         super.onStop()
     }
 

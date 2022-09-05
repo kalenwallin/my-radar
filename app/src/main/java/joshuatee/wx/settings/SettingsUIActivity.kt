@@ -66,12 +66,7 @@ class SettingsUIActivity : BaseActivity() {
         tilesPerRowStart = UIPreferences.tilesPerRow
         navDrawerMainScreen = UIPreferences.navDrawerMainScreen
         navDrawerMainScreenOnRight = UIPreferences.navDrawerMainScreenOnRight
-        val textSize = UIPreferences.textSizeLarge
-        val padding = UIPreferences.paddingSettings
-        if (UIPreferences.navDrawerMainScreen) {
-            CardText(this, box, "Navigation Drawer Configuration", textSize, SettingsNavDrawerActivity::class.java, padding)
-        }
-        Card(this, R.id.cv_tab_labels)
+        addCards()
         setupEditText()
         box.addWidget(
                 ObjectSpinner(
@@ -83,6 +78,22 @@ class SettingsUIActivity : BaseActivity() {
                         colorArr
                 ).get()
         )
+        addSwitch()
+        addNumberPickers()
+    }
+
+    private fun addCards() {
+        val textSize = UIPreferences.textSizeLarge.toFloat()
+        val padding = UIPreferences.paddingSettings
+        var navDrawerStatus = " (disabled)"
+        if (UIPreferences.navDrawerMainScreen) {
+            navDrawerStatus = ""
+        }
+        CardText(this, box, "Navigation Drawer Configuration$navDrawerStatus", textSize, SettingsNavDrawerActivity::class.java, padding)
+        Card(this, R.id.cv_tab_labels)
+    }
+
+    private fun addSwitch() {
         val configs = listOf(
                 ObjectSwitch(this, "Check for SPC MCD/Watches", "CHECKSPC", R.string.checkspc_switch_label),
                 ObjectSwitch(this, "Check for WPC MPDs", "CHECKWPC", R.string.checkwpc_switch_label),
@@ -118,8 +129,6 @@ class SettingsUIActivity : BaseActivity() {
         configs.forEach {
             box.addWidget(it.get())
         }
-
-        addNumberPickers()
     }
 
     private fun addNumberPickers() {
@@ -169,19 +178,6 @@ class SettingsUIActivity : BaseActivity() {
             }
         }
     }
-
-//    override fun onBackPressed() {
-//        UIPreferences.navDrawerMainScreen = Utility.readPref(this, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
-//        UIPreferences.navDrawerMainScreenOnRight = Utility.readPref(this, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
-//        if ((UIPreferences.tilesPerRow != tilesPerRowStart)
-//                || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
-//                || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
-//        ) {
-//            Utility.restart()
-//        } else {
-//            super.onBackPressed()
-//        }
-//    }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {

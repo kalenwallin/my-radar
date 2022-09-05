@@ -40,11 +40,12 @@
 ```
 [[_TOC_]]
 
-## 55698 2022_09_04
+## 55698 2022_09_05
 * [REF] refactor in notif code cont
 * [REF] ObjectNotification.send: create the notification as well (createNotificationBigTextWithAction)
 * [FIX] SPC Meso - layers topo and county were not working together
 * [ADD] SPC Meso - add more layers: Observations/Population (Topo and Population can't be shown together)
+* [ADD] Settings -> UI "Navigation Drawer Configuration" will show regardless of whether or not drawer is enabled
 
 ## 55697 2022_09_03
 * [ADD] Settings->Main, update Notifications label if App not allowed to send
