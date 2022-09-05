@@ -47,9 +47,10 @@ object UtilityNwsRadarMosaic {
 
     fun getAnimation(sector: String): List<String> {
         val urls = mutableListOf<String>()
-        var add = ""
-        if (sector == "CONUS") {
-            add = "-LARGE"
+        val add = if (sector == "CONUS") {
+            "-LARGE"
+        } else {
+            ""
         }
         for (index in 9 downTo 0) {
             urls.add(baseUrl + sector + add + "_" + To.string(index) + ".gif")
