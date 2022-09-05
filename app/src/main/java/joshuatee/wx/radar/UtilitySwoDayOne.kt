@@ -37,7 +37,6 @@ internal object UtilitySwoDayOne {
 
     fun get(context: Context) {
         if (timer.isRefreshNeeded(context)) {
-            //var retStr: String
             /*	... CATEGORICAL ...
 
 		SLGT   26488256 27058145 27138124 27337986
@@ -57,7 +56,7 @@ internal object UtilitySwoDayOne {
             val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
             val day = 1
             val html = ("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt").getHtmlSep()
-            val htmlChunk = html.parse("... CATEGORICAL ...(.*?&)&") // was (.*?)&&
+            val htmlChunk = html.parse("... CATEGORICAL ...(.*?&)&")
             threatList.indices.forEach { threatIndex ->
                 var data = ""
                 val threatLevelCode = threatList[threatIndex]
@@ -65,7 +64,9 @@ internal object UtilitySwoDayOne {
                 val warningList = mutableListOf<Double>()
                 htmlList.forEach { polygon ->
                     val coordinates = polygon.parseColumn("([0-9]{8}).*?")
-                    coordinates.forEach { coordinate -> data += LatLon(coordinate).print() }
+                    coordinates.forEach { coordinate ->
+                        data += LatLon(coordinate).print()
+                    }
                     data += ":"
                     data = data.replace(" :", ":")
                 }
@@ -97,7 +98,6 @@ internal object UtilitySwoDayOne {
                         hashSwo[threatIndex] = warningList
                     }
                 } else {
-                    // zero out
                     hashSwo[threatIndex] = listOf()
                 }
             }
