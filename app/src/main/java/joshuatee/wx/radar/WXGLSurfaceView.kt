@@ -37,6 +37,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import kotlin.math.*
 
@@ -192,8 +193,8 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         val diffY = density * (yMiddle - yPos) / mScaleFactor
         val xStr = Utility.getRadarSiteX(wxglRender.rid)
         val yStr = Utility.getRadarSiteY(wxglRender.rid)
-        centerX = xStr.toFloatOrNull() ?: 0.0f
-        centerY = yStr.toFloatOrNull() ?: 0.0f
+        centerX = To.float(xStr)
+        centerY = To.float(yStr)
         val ppd = wxglRender.oneDegreeScaleFactor.toDouble()
         newX = centerY + (wxglRender.x / mScaleFactor + diffX) / ppd
         val test2 = 180.0 / PI * log(tan(PI / 4.0 + centerX * (PI / 180.0) / 2.0), E)
