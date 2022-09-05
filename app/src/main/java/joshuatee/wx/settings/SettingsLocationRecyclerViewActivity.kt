@@ -44,7 +44,6 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_recyclerview, null, false)
         ObjectFab(this, R.id.fab_add) { addLocation() }
-        toolbar.subtitle = "Tap location to edit, delete, or move."
         updateList()
         recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
         settingsLocationAdapterList = SettingsLocationAdapterList(locations)
@@ -98,7 +97,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     }
 
     private fun updateTitle() {
-        title = "Locations (" + To.string(Location.numLocations) + ")"
+        setTitle("Locations (" + To.string(Location.numLocations) + ")", "Tap location to edit, delete, or move.")
     }
 
     private fun itemSelected(position: Int) {
