@@ -207,7 +207,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     override fun onScroll(e1: MotionEvent, e2: MotionEvent, distanceX: Float, distanceY: Float): Boolean {
         var panned = false
         if (!locationFragment && !RadarPreferences.wxoglCenterOnLocation) {
-            if (distanceX != 0f) {
+            if (distanceX != 0f) { // TODO FIXME ?
                 if (RadarPreferences.dualpaneshareposn) {
                     (0 until numPanes).forEach {
                         wxglRenders[it].x += -1.0f * distanceX
@@ -217,7 +217,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                 }
                 panned = true
             }
-            if (distanceY != 0f) {
+            if (distanceY != 0f) { // TODO FIXME ?
                 if (RadarPreferences.dualpaneshareposn) {
                     (0 until numPanes).forEach {
                         wxglRenders[it].y += distanceY
