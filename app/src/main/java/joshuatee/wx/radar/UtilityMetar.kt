@@ -74,7 +74,7 @@ internal object UtilityMetar {
             val metarsTmp = html.parseColumn("<FONT FACE=\"Monospace,Courier\">(.*?)</FONT><BR>")
 
             // NEW
-//            val html = "https://beta.aviationweather.gov/cgi-bin/data/metar.php?=$obsList".getHtmlWithNewLine()
+//            val html = "https://beta.aviationweather.gov/cgi-bin/data/metar.php?ids=$obsList".getHtmlWithNewLine()
 //            val metarsTmp = html.split(GlobalVariables.newline)
 
             val metars = condenseObs(metarsTmp)
