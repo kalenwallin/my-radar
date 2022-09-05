@@ -51,7 +51,10 @@ class SettingsAboutActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.generic_about, false)
         box = VBox.fromResource(this)
         setTitle("About wX", "version " + Utility.getVersion(this))
+        addCards()
+    }
 
+    private fun addCards() {
         val faqButton = CardText(this, box, "View FAQ (current app issues listed at top)")
         faqButton.setTextColor(UIPreferences.textHighlightColor)
         faqButton.connect { Route.web(this, faqUrl) }
