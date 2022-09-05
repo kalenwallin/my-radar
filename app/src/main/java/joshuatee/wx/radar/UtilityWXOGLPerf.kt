@@ -364,23 +364,16 @@ internal object UtilityWXOGLPerf {
             pixXD = (-1.0 * ((buffers.yList[index] - projectionNumbers.yDbl) * projectionNumbers.oneDegreeScaleFactor) + projectionNumbers.xCenter).toFloat()
             (0 until triangleAmount).forEach {
                 buffers.putFloat(bufferIndex, pixXD)
-                bufferIndex += 4
-                buffers.putFloat(bufferIndex, -pixYD)
-                bufferIndex += 4
-                buffers.putFloat(bufferIndex, pixXD + len * cos(it * TWICE_PI / triangleAmount))
-                bufferIndex += 4
-                buffers.putFloat(bufferIndex, -pixYD + len * sin(it * TWICE_PI / triangleAmount))
-                bufferIndex += 4
-                buffers.putFloat(bufferIndex, pixXD + len * cos((it + 1) * TWICE_PI / triangleAmount))
-                bufferIndex += 4
-                buffers.putFloat(bufferIndex, -pixYD + len * sin((it + 1) * TWICE_PI / triangleAmount))
-                bufferIndex += 4
+                buffers.putFloat(bufferIndex + 4, -1.0f * pixYD)
+                buffers.putFloat(bufferIndex + 8, pixXD + len * cos(it * TWICE_PI / triangleAmount))
+                buffers.putFloat(bufferIndex + 12, -1.0f * pixYD + len * sin(it * TWICE_PI / triangleAmount))
+                buffers.putFloat(bufferIndex + 16, pixXD + len * cos((it + 1) * TWICE_PI / triangleAmount))
+                buffers.putFloat(bufferIndex + 20, -1.0f * pixYD + len * sin((it + 1) * TWICE_PI / triangleAmount))
+                bufferIndex += 24
                 buffers.putIndex(indexForIndex, indexCount.toShort())
-                indexForIndex += 2
-                buffers.putIndex(indexForIndex, (indexCount + 1).toShort())
-                indexForIndex += 2
-                buffers.putIndex(indexForIndex, (indexCount + 2).toShort())
-                indexForIndex += 2
+                buffers.putIndex(indexForIndex + 2, (indexCount + 1).toShort())
+                buffers.putIndex(indexForIndex + 4, (indexCount + 2).toShort())
+                indexForIndex += 6
                 indexCount += 3
                 repeat(3) {
                     buffers.putColor(buffers.solidColorRed)
