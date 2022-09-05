@@ -274,12 +274,13 @@ internal object UtilityWXOGLPerf {
         indexBuff.position(0)
         (0 until chunkCount).forEach {
             var indexCount = 0
-            if (it == chunkCount - 1) breakSize = remainder
+            if (it == chunkCount - 1) {
+                breakSize = remainder
+            }
             for (notUsed in 0 until breakSize) {
                 indexBuff.putShort(indexForIndex, indexCount.toShort())
-                indexForIndex += 2
-                indexBuff.putShort(indexForIndex, (1 + indexCount).toShort())
-                indexForIndex += 2
+                indexBuff.putShort(indexForIndex + 2, (1 + indexCount).toShort())
+                indexForIndex += 4
                 indexCount += 2
             }
         }
