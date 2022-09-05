@@ -312,7 +312,6 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                 wxglRender.setViewInitial(mScaleFactor, wxglRender.x * zoomFactor, wxglRender.y * zoomFactor)
                 requestRender()
             }
-
             scaleFactorGlobal = mScaleFactor
             if (fullScreen || numPanes > 1) {
                 toolbar!!.visibility = View.VISIBLE
