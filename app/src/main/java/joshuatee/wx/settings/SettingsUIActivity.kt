@@ -61,14 +61,11 @@ class SettingsUIActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_settings_ui, null, false)
         setTitle("User Interface", GlobalVariables.preferencesHelpTitle)
         box = VBox.fromResource(this)
-        et1 = findViewById(R.id.et1)
-        et2 = findViewById(R.id.et2)
-        et3 = findViewById(R.id.et3)
         tilesPerRowStart = UIPreferences.tilesPerRow
         navDrawerMainScreen = UIPreferences.navDrawerMainScreen
         navDrawerMainScreenOnRight = UIPreferences.navDrawerMainScreenOnRight
+        addEditText()
         addCards()
-        setupEditText()
         addSwitchTheme()
         addSwitch()
         addNumberPickers()
@@ -172,7 +169,10 @@ class SettingsUIActivity : BaseActivity() {
         super.onStop()
     }
 
-    private fun setupEditText() {
+    private fun addEditText() {
+        et1 = findViewById(R.id.et1)
+        et2 = findViewById(R.id.et2)
+        et3 = findViewById(R.id.et3)
         et1.setText(UIPreferences.tabHeaders[0])
         et2.setText(UIPreferences.tabHeaders[1])
         et3.setText(UIPreferences.tabHeaders[2])
