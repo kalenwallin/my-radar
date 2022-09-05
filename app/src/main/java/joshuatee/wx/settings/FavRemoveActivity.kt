@@ -73,8 +73,7 @@ class FavRemoveActivity : BaseActivity() {
             FavoriteType.SPCMESO -> verboseTitle = "parameters"
         }
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
-        title = "Modify $verboseTitle"
-        toolbar.subtitle = "Tap item to delete or move."
+        setTitle("Modify $verboseTitle", "Tap item to delete or move.")
         updateList()
         objectRecyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::itemClicked)
     }
