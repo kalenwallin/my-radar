@@ -66,7 +66,6 @@ internal object UtilityWXOGLPerf {
             var angleVCos: Float
             var angleNext = 0f
             var angle0 = 0f
-            // val numberOfRadials = 360
             val numberOfRadials = radarBuffers.numberOfRadials
             for (radialNumber in 0 until numberOfRadials) {
                 numberOfRleHalfWords = dataInputStream.readUnsignedShort()
@@ -81,7 +80,9 @@ internal object UtilityWXOGLPerf {
                 level = 0.toByte()
                 levelCount = 0
                 binStart = radarBuffers.binSize
-                if (radialNumber == 0) angle0 = angle
+                if (radialNumber == 0) {
+                    angle0 = angle
+                }
                 angleV = if (radialNumber < numberOfRadials - 1) {
                     angleNext
                 } else {
