@@ -409,23 +409,16 @@ internal object UtilityWXOGLPerf {
                 pixXD = (-1.0 * ((buffers.yList[iCount] - projectionNumbers.yDbl) * projectionNumbers.oneDegreeScaleFactor) + projectionNumbers.xCenter).toFloat()
                 (0 until triangleAmount).forEach {
                     buffers.putFloat(bufferIndex, pixXD)
-                    bufferIndex += 4
-                    buffers.putFloat(bufferIndex, -pixYD)
-                    bufferIndex += 4
-                    buffers.putFloat(bufferIndex, pixXD + len * cos(it * TWICE_PI / triangleAmount))
-                    bufferIndex += 4
-                    buffers.putFloat(bufferIndex, -1.0f * pixYD + len * sin(it * TWICE_PI / triangleAmount))
-                    bufferIndex += 4
-                    buffers.putFloat(bufferIndex, pixXD + len * cos((it + 1) * TWICE_PI / triangleAmount))
-                    bufferIndex += 4
-                    buffers.putFloat(bufferIndex, -1.0f * pixYD + len * sin((it + 1) * TWICE_PI / triangleAmount))
-                    bufferIndex += 4
+                    buffers.putFloat(bufferIndex + 4, -1.0f * pixYD)
+                    buffers.putFloat(bufferIndex + 8, pixXD + len * cos(it * TWICE_PI / triangleAmount))
+                    buffers.putFloat(bufferIndex + 12, -1.0f * pixYD + len * sin(it * TWICE_PI / triangleAmount))
+                    buffers.putFloat(bufferIndex + 16, pixXD + len * cos((it + 1) * TWICE_PI / triangleAmount))
+                    buffers.putFloat(bufferIndex + 20, -1.0f * pixYD + len * sin((it + 1) * TWICE_PI / triangleAmount))
+                    bufferIndex += 24
                     buffers.putIndex(indexForIndex, indexCount.toShort())
-                    indexForIndex += 2
-                    buffers.putIndex(indexForIndex, (indexCount + 1).toShort())
-                    indexForIndex += 2
-                    buffers.putIndex(indexForIndex, (indexCount + 2).toShort())
-                    indexForIndex += 2
+                    buffers.putIndex(indexForIndex + 2, (indexCount + 1).toShort())
+                    buffers.putIndex(indexForIndex + 4, (indexCount + 2).toShort())
+                    indexForIndex += 6
                     indexCount += 3
                     repeat(3) {
                         buffers.putColor(col[0])
@@ -496,12 +489,15 @@ internal object UtilityWXOGLPerf {
                 numberOfRleHalfwords = dataInputStream.readUnsignedShort()
                 tn = dataInputStream.readUnsignedShort()
                 // the code below must stay as drawing to canvas is not as precise as opengl directly for some reason
-                if (tn % 2 == 1) tn += 1
+                if (tn % 2 == 1) {
+                    tn += 1
+                }
                 tnMod10 = tn % 10
-                if (tnMod10 in 1..4)
+                if (tnMod10 in 1..4) {
                     tn -= tnMod10
-                else if (tnMod10 > 6)
+                } else if (tnMod10 > 6) {
                     tn = tn - tnMod10 + 10
+                }
                 radialStartAngle.putFloat(450.0f - tn / 10.0f)
                 dataInputStream.skipBytes(2)
                 for (s in 0 until numberOfRleHalfwords) {
