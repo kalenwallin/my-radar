@@ -119,34 +119,24 @@ class SettingsUIActivity : BaseActivity() {
             box.addWidget(it.get())
         }
 
+        addNumberPickers()
+    }
+
+    private fun addNumberPickers() {
         val numberPickers = listOf(
-            ObjectNumberPicker(this, "Animation - frames for toolbar icon", "UI_ANIM_ICON_FRAMES", R.string.np_anim_generic_label, 10, 2, 40),
-            ObjectNumberPicker(this, "Card corner radius", "CARD_CORNER_RADIUS", R.string.card_corner_radius_np_label, 0, 0, 10),
-            ObjectNumberPicker(this, "Home screen text length", "HOMESCREEN_TEXT_LENGTH_PREF", R.string.homescreen_text_length_np_label, 500, 50, 1000),
-            ObjectNumberPicker(this, "Image tiles per row", "UI_TILES_PER_ROW", R.string.tiles_per_row_label, UIPreferences.tilesPerRowDefault, 3, 10),
-            ObjectNumberPicker(this, "NWS icon size", "NWS_ICON_SIZE_PREF", R.string.nws_icon_size_np_label, UIPreferences.nwsIconSizeDefault, 1, 50),
-            ObjectNumberPicker(this, "Refresh interval for location in minutes", "REFRESH_LOC_MIN", R.string.refresh_loc_min_np_label, 10, 0, 120),
-            ObjectNumberPicker(this, "Text size", "TEXTVIEW_FONT_SIZE", R.string.textview_fontsize_np_label, UIPreferences.normalTextSizeDefault, 12, 25),
-            ObjectNumberPicker(this, "Text to speech speed, requires app restart","TTS_SPEED_PREF", R.string.tts_speed_np_label, 10, 1, 20),
-            ObjectNumberPicker(this, "UI elevation height", "ELEVATION_PREF", R.string.elevation_np_label, UIPreferences.elevationPrefDefault, 0, 30),
+                ObjectNumberPicker(this, "Animation - frames for toolbar icon", "UI_ANIM_ICON_FRAMES", R.string.np_anim_generic_label, 10, 2, 40),
+                ObjectNumberPicker(this, "Card corner radius", "CARD_CORNER_RADIUS", R.string.card_corner_radius_np_label, 0, 0, 10),
+                ObjectNumberPicker(this, "Home screen text length", "HOMESCREEN_TEXT_LENGTH_PREF", R.string.homescreen_text_length_np_label, 500, 50, 1000),
+                ObjectNumberPicker(this, "Image tiles per row", "UI_TILES_PER_ROW", R.string.tiles_per_row_label, UIPreferences.tilesPerRowDefault, 3, 10),
+                ObjectNumberPicker(this, "NWS icon size", "NWS_ICON_SIZE_PREF", R.string.nws_icon_size_np_label, UIPreferences.nwsIconSizeDefault, 1, 50),
+                ObjectNumberPicker(this, "Refresh interval for location in minutes", "REFRESH_LOC_MIN", R.string.refresh_loc_min_np_label, 10, 0, 120),
+                ObjectNumberPicker(this, "Text size", "TEXTVIEW_FONT_SIZE", R.string.textview_fontsize_np_label, UIPreferences.normalTextSizeDefault, 12, 25),
+                ObjectNumberPicker(this, "Text to speech speed, requires app restart","TTS_SPEED_PREF", R.string.tts_speed_np_label, 10, 1, 20),
+                ObjectNumberPicker(this, "UI elevation height", "ELEVATION_PREF", R.string.elevation_np_label, UIPreferences.elevationPrefDefault, 0, 30),
         )
         numberPickers.forEach {
             box.addWidget(it.get())
         }
-
-//        onBackPressedDispatcher.addCallback(this) {
-//            UtilityLog.d("WXRADAR", "back called")
-//            UIPreferences.navDrawerMainScreen = Utility.readPref(this@SettingsUIActivity, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
-//            UIPreferences.navDrawerMainScreenOnRight = Utility.readPref(this@SettingsUIActivity, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
-//            if ((UIPreferences.tilesPerRow != tilesPerRowStart)
-//                    || (UIPreferences.navDrawerMainScreen != navDrawerMainScreen)
-//                    || (UIPreferences.navDrawerMainScreenOnRight != navDrawerMainScreenOnRight)
-//            ) {
-//                Utility.restart()
-//            } else {
-//                finish()
-//            }
-//        }
     }
 
     override fun onStop() {
