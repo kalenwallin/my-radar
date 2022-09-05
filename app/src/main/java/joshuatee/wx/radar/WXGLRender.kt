@@ -139,7 +139,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
             if (locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 locCircleBuffers.lenInit = locationDotBuffers.lenInit
-                UtilityWXOGLPerf.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
+                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
             }
         }
     private var surfaceRatio = 0.0f
@@ -190,8 +190,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         lineIndexBuffer.order(ByteOrder.nativeOrder())
         lineIndexBuffer.position(0)
         if (!RadarPreferences.useJni) {
-            UtilityWXOGLPerf.generateIndex(triangleIndexBuffer, breakSize15, breakSize15)
-            UtilityWXOGLPerf.generateIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
+            NexradDrawUtilities.generateIndex(triangleIndexBuffer, breakSize15, breakSize15)
+            NexradDrawUtilities.generateIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
         } else {
             Jni.genIndex(triangleIndexBuffer, breakSize15, breakSize15)
             Jni.genIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
@@ -568,7 +568,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             if (RadarPreferences.useJni) {
                 Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             } else {
-                UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+                NexradDrawUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }
             buffers.isInitialized = true
         } else if (forceColorReset) {
@@ -578,9 +578,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             if (RadarPreferences.useJni) {
                 // TODO FIXME should be?  3 * buffers.breakSize * 2
                 //Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
-                UtilityWXOGLPerf.colorGen(buffers.colorBuffer,  buffers.breakSize * 2, buffers.colorArray)
+                NexradDrawUtilities.colorGen(buffers.colorBuffer,  buffers.breakSize * 2, buffers.colorArray)
             } else {
-                UtilityWXOGLPerf.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+                NexradDrawUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }
         }
         if (!RadarPreferences.useJni) {
@@ -607,7 +607,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             if (RadarPreferences.useJni) {
                 Jni.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
             } else {
-                UtilityWXOGLPerf.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
+                NexradDrawUtilities.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
             }
         } catch (e: java.lang.Exception) { UtilityLog.handleException(e) }
         buffers.breakSize = 15000
@@ -674,14 +674,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         if (RadarPreferences.useJni) {
             Jni.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
         } else {
-            UtilityWXOGLPerf.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
+            NexradDrawUtilities.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
         }
         if (RadarPreferences.locationDotFollowsGps) {
             locCircleBuffers.lenInit = locationDotBuffers.lenInit
             val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(gpsX, gpsY, projectionNumbers)
             gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-            UtilityWXOGLPerf.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
+            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
         }
         locationDotBuffers.isInitialized = true
         locCircleBuffers.isInitialized = true
@@ -775,7 +775,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         if (RadarPreferences.useJni) {
             Jni.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
         } else {
-            UtilityWXOGLPerf.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
+            NexradDrawUtilities.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
         }
         var vList = 0
         (0 until buffers.chunkCount).forEach {
