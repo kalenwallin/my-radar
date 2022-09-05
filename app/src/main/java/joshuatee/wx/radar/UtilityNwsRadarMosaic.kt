@@ -38,12 +38,11 @@ object UtilityNwsRadarMosaic {
         return sites[0].name
     }
 
-    fun get(sector: String): String {
-        if (sector == "CONUS") {
-            return "https://radar.weather.gov/ridge/lite/CONUS-LARGE_0.gif"
+    fun get(sector: String) = if (sector == "CONUS") {
+            "https://radar.weather.gov/ridge/lite/CONUS-LARGE_0.gif"
+        } else {
+            baseUrl + sector + "_0.gif"
         }
-        return baseUrl + sector + "_0.gif"
-    }
 
     fun getAnimation(sector: String): List<String> {
         val urls = mutableListOf<String>()
