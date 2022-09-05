@@ -116,11 +116,9 @@ internal object UtilityWXOGLPerf {
                         radialIndex += 32
                         repeat(4) {
                             radarBuffers.colorBuffer.put(colorIndex, radarBuffers.colormap.redValues.get(level.toInt() and 0xFF))
-                            colorIndex += 1
-                            radarBuffers.colorBuffer.put(colorIndex, radarBuffers.colormap.greenValues.get(level.toInt() and 0xFF))
-                            colorIndex += 1
-                            radarBuffers.colorBuffer.put(colorIndex, radarBuffers.colormap.blueValues.get(level.toInt() and 0xFF))
-                            colorIndex += 1
+                            radarBuffers.colorBuffer.put(colorIndex + 1, radarBuffers.colormap.greenValues.get(level.toInt() and 0xFF))
+                            radarBuffers.colorBuffer.put(colorIndex + 2, radarBuffers.colormap.blueValues.get(level.toInt() and 0xFF))
+                            colorIndex += 3
                         }
                         totalBins += 1
                         level = curLevel
