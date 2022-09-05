@@ -22,10 +22,7 @@ class StartupActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initPreferences()
-        UtilityWXJobService.startService(this)
-        if (UIPreferences.mediaControlNotif) {
-            UtilityNotification.createMediaControlNotification(applicationContext, "")
-        }
+        initBackgroundJobs()
         startInitialActivity()
         finish()
     }
@@ -36,6 +33,13 @@ class StartupActivity : Activity() {
         }
         MyApplication.initPreferences(this)
         Location.refreshLocationData(this)
+    }
+
+    private fun initBackgroundJobs() {
+        UtilityWXJobService.startService(this)
+        if (UIPreferences.mediaControlNotif) {
+            UtilityNotification.createMediaControlNotification(applicationContext, "")
+        }
     }
 
     private fun startInitialActivity() {
