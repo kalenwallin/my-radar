@@ -250,7 +250,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     fun onScrollByKeyboard(distanceX: Float, distanceY: Float) {
         var panned = false
         if (!locationFragment) {
-            if (distanceX != 0f) {
+            if (distanceX != 0f) { // TODO FIXME ?
                 if (RadarPreferences.dualpaneshareposn) {
                     (0 until numPanes).forEach {
                         wxglRenders[it].x += -1.0f * distanceX
@@ -260,7 +260,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                 }
                 panned = true
             }
-            if (distanceY != 0f) {
+            if (distanceY != 0f) { // TODO FIXME ?
                 if (RadarPreferences.dualpaneshareposn) {
                     (0 until numPanes).forEach {
                         wxglRenders[it].y += distanceY
