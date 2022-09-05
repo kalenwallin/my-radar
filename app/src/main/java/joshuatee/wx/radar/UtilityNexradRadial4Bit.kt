@@ -43,7 +43,11 @@ internal object UtilityNexradRadial4Bit {
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {
         val canvas = Canvas(bitmap)
         val nwsRadarBgBlack = Utility.readPref(context, "NWS_RADAR_BG_BLACK", "")
-        val zeroColor = if (nwsRadarBgBlack != "true") ContextCompat.getColor(context, R.color.white) else ContextCompat.getColor(context, R.color.black)
+        val zeroColor = if (nwsRadarBgBlack != "true") {
+            ContextCompat.getColor(context, R.color.white)
+        } else {
+            ContextCompat.getColor(context, R.color.black)
+        }
         var isVelocity = false
         if (product.contains("S") || product.contains("V") || product.contains("U")) {
             isVelocity = true
@@ -90,14 +94,16 @@ internal object UtilityNexradRadial4Bit {
                 for (r in 0 until numberOfRadials) {
                     numberOfRleHalfwords[r] = dis.readUnsignedShort()
                     var tn = dis.readUnsignedShort()
-                    if (tn % 2 == 1) tn += 1
+                    if (tn % 2 == 1) {
+                        tn += 1
+                    }
                     tnMod10 = tn % 10
                     if (tnMod10 in 1..4) {
                         tn -= tnMod10
                     } else if (tnMod10 > 6) {
                         tn = tn - tnMod10 + 10
                     }
-                    radialStartAngle[r] = (450 - tn / 10).toFloat()
+                    radialStartAngle[r] = (450.0f - tn / 10.0f)
                     radialAngleDelta[r] = dis.readUnsignedShort().toFloat()
                     radialAngleDelta[r] = 1.0f
                     var binCount = 0
@@ -107,7 +113,7 @@ internal object UtilityNexradRadial4Bit {
                         val numOfBins = bin shr 4
                         for (u in 0 until numOfBins) {
                             binWord[r][binCount] = bin % 16
-                            ++binCount
+                            binCount += 1
                         }
                     }
                 }
@@ -179,10 +185,10 @@ internal object UtilityNexradRadial4Bit {
                             xy2[0] += centerX.toFloat()
                             xy3[0] += centerX.toFloat()
                             xy4[0] += centerX.toFloat()
-                            xy1[1] = (xy1[1] - centerY) * -1
-                            xy2[1] = (xy2[1] - centerY) * -1
-                            xy3[1] = (xy3[1] - centerY) * -1
-                            xy4[1] = (xy4[1] - centerY) * -1
+                            xy1[1] = (xy1[1] - centerY) * -1.0f
+                            xy2[1] = (xy2[1] - centerY) * -1.0f
+                            xy3[1] = (xy3[1] - centerY) * -1.0f
+                            xy4[1] = (xy4[1] - centerY) * -1.0f
                             if (level == 0) {
                                 paint.color = zeroColor
                             } else {

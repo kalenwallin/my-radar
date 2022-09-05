@@ -52,7 +52,9 @@ internal object UtilityNexradRadial8Bit {
             val dis = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName))
             dis.bigEndian = true
             while (true) {
-                if (dis.readShort().toInt() == -1) break
+                if (dis.readShort().toInt() == -1) {
+                    break
+                }
             }
             // the following chunk was added to analyze the header so that status info could be extracted
             // index 4 is radar height
@@ -61,8 +63,8 @@ internal object UtilityNexradRadial8Bit {
             //val latitudeOfRadar = dis.readInt() / 1000.0
             //val longitudeOfRadar = dis.readInt() / 1000.0
             //val heightOfRadar = dis.readUnsignedShort().toShort()
-            dis.readInt() / 1000.0
-            dis.readInt() / 1000.0
+            dis.readInt()
+            dis.readInt()
             dis.readUnsignedShort().toShort()
             val productCode = dis.readUnsignedShort().toShort()
             //val operationalMode = dis.readUnsignedShort().toShort()
@@ -97,51 +99,50 @@ internal object UtilityNexradRadial8Bit {
             val paint = Paint()
             paint.style = Style.FILL
             val path = Path()
-            var angle: Float
+//            var angle: Float
             val angleV = 1.0f
-            var level: Int
-            var levelCount: Int
-            var binStart: Float
-            var tmpVal: Int
-            var x1: Float
-            var y1: Float
-            var red: Int
-            var green: Int
-            var blue: Int
-            var b: Byte
-            var colRgb: Int
-            val bufR: ByteBuffer
-            val bufG: ByteBuffer
-            val bufB: ByteBuffer
-            val colorMapProductCode: Int
-            when (product) {
-                "L2REF" -> colorMapProductCode = 94
-                "N0Q" -> colorMapProductCode = 94
-                "L2VEL" -> colorMapProductCode = 99
-                "N0U" -> colorMapProductCode = 99
-                "EET" -> colorMapProductCode = 135
-                "DVL" -> colorMapProductCode = 134
-                "N0X" -> colorMapProductCode = 159
-                "N0C" -> colorMapProductCode = 161
-                "N0K" -> colorMapProductCode = 163
-                "H0C" -> colorMapProductCode = 165
-                "N0S" -> colorMapProductCode = 56
-                "DAA" -> colorMapProductCode = 172
-                "DSA" -> colorMapProductCode = 172
-                else -> colorMapProductCode = 94
+//            var level: Int
+//            var levelCount: Int
+//            var binStart: Float
+//            var tmpVal: Int
+//            var x1: Float
+//            var y1: Float
+//            var red: Int
+//            var green: Int
+//            var blue: Int
+//            var b: Byte
+//            var colRgb: Int
+//            val bufR: ByteBuffer
+//            val bufG: ByteBuffer
+//            val bufB: ByteBuffer
+            val colorMapProductCode = when (product) {
+                "L2REF" ->  94
+                "N0Q" ->  94
+                "L2VEL" ->  99
+                "N0U" ->  99
+                "EET" ->  135
+                "DVL" ->  134
+                "N0X" ->  159
+                "N0C" ->  161
+                "N0K" ->  163
+                "H0C" ->  165
+                "N0S" ->  56
+                "DAA" ->  172
+                "DSA" ->  172
+                else ->  94
             }
-            bufR = ObjectColorPalette.colorMap[colorMapProductCode]!!.redValues
-            bufG = ObjectColorPalette.colorMap[colorMapProductCode]!!.greenValues
-            bufB = ObjectColorPalette.colorMap[colorMapProductCode]!!.blueValues
+            val bufR = ObjectColorPalette.colorMap[colorMapProductCode]!!.redValues
+            val bufG = ObjectColorPalette.colorMap[colorMapProductCode]!!.greenValues
+            val bufB = ObjectColorPalette.colorMap[colorMapProductCode]!!.blueValues
             for (g in 0 until numberOfRadials) {
-                angle = radialStart.float
+                val angle = radialStart.float
                 binWord.mark()
-                level = binWord.get().toInt() and 0xFF
+                var level = binWord.get().toInt() and 0xFF
                 binWord.reset()
-                levelCount = 0
-                binStart = binSize
+                var levelCount = 0
+                var binStart = binSize
                 for (bin in 0 until numberOfRangeBins) {
-                    tmpVal = binWord.get().toInt() and 0xFF
+                    val tmpVal = binWord.get().toInt() and 0xFF
                     if (tmpVal == level) {
                         levelCount += 1
                     } else {
@@ -158,19 +159,18 @@ internal object UtilityNexradRadial8Bit {
                         if (level == 0)
                             paint.color = zeroColor
                         else {
-                            b = bufR.get(level)
-                            red = b.toInt() and 0xFF
+                            var b = bufR.get(level)
+                            val red = b.toInt() and 0xFF
                             b = bufG.get(level)
-                            green = b.toInt() and 0xFF
+                            val green = b.toInt() and 0xFF
                             b = bufB.get(level)
-                            blue = b.toInt() and 0xFF
-                            colRgb = Color.rgb(red, green, blue)
-                            paint.color = colRgb
+                            val blue = b.toInt() and 0xFF
+                            paint.color = Color.rgb(red, green, blue)
                         }
                         path.rewind() // only needed when reusing this path for a new build
                         rBuff.position(0)
-                        x1 = rBuff.float
-                        y1 = rBuff.float
+                        val x1 = rBuff.float
+                        val y1 = rBuff.float
                         path.moveTo(x1, y1)
                         path.lineTo(rBuff.float, rBuff.float)
                         path.lineTo(rBuff.float, rBuff.float)
@@ -182,7 +182,9 @@ internal object UtilityNexradRadial8Bit {
                         levelCount = 1
                     }
                 }
-                if (numberOfRangeBins % 2 != 0) binWord.position(binWord.position() + 4)
+                if (numberOfRangeBins % 2 != 0) {
+                    binWord.position(binWord.position() + 4)
+                }
             }
         } catch (e: IOException) { UtilityLog.handleException(e) }
     }
