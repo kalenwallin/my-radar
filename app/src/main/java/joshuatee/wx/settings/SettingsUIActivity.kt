@@ -69,6 +69,12 @@ class SettingsUIActivity : BaseActivity() {
         navDrawerMainScreenOnRight = UIPreferences.navDrawerMainScreenOnRight
         addCards()
         setupEditText()
+        addSwitchTheme()
+        addSwitch()
+        addNumberPickers()
+    }
+
+    private fun addSwitchTheme() {
         box.addWidget(
                 ObjectSpinner(
                         this,
@@ -79,8 +85,6 @@ class SettingsUIActivity : BaseActivity() {
                         colorArr
                 ).get()
         )
-        addSwitch()
-        addNumberPickers()
     }
 
     private fun addCards() {
