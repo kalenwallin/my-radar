@@ -226,20 +226,6 @@ internal object UtilityWXOGLPerf {
         }
     }
 
-//    fun generate4326Projection(inBuff: ByteBuffer, outBuff: ByteBuffer, pn: ProjectionNumbers, count: Int) {
-//        val pnXFloat = pn.xFloat
-//        val pnYFloat = pn.yFloat
-//        val pnXCenter = pn.xCenter
-//        val pnYCenter = pn.yCenter
-//        val pnScaleFloat = pn.scaleFloat
-//        if (count * 4 <= outBuff.limit()) {
-//            for (iCount in 0 until count step 2) {
-//                outBuff.putFloat(iCount * 4, (-((inBuff.getFloat(iCount * 4 + 4) - pnYFloat) * pnScaleFloat) + pnXCenter.toFloat()))
-//                outBuff.putFloat(iCount * 4 + 4, -(-((inBuff.getFloat(iCount * 4) - pnXFloat) * pnScaleFloat) + pnYCenter.toFloat()))
-//            }
-//        }
-//    }
-
     fun generateIndex(indexBuff: ByteBuffer, length: Int, breakSizeF: Int) {
         var breakSize = breakSizeF
         val remainder: Int
@@ -258,17 +244,12 @@ internal object UtilityWXOGLPerf {
             if (chunkIndex == chunkCount - 1) breakSize = remainder
             for (notUsed in 0 until breakSize) {
                 indexBuff.putShort(indexForIndex, indexCount.toShort())
-                indexForIndex += 2
-                indexBuff.putShort(indexForIndex, (1 + indexCount).toShort())
-                indexForIndex += 2
-                indexBuff.putShort(indexForIndex, (2 + indexCount).toShort())
-                indexForIndex += 2
-                indexBuff.putShort(indexForIndex, indexCount.toShort())
-                indexForIndex += 2
-                indexBuff.putShort(indexForIndex, (2 + indexCount).toShort())
-                indexForIndex += 2
-                indexBuff.putShort(indexForIndex, (3 + indexCount).toShort())
-                indexForIndex += 2
+                indexBuff.putShort(indexForIndex + 2, (1 + indexCount).toShort())
+                indexBuff.putShort(indexForIndex + 4, (2 + indexCount).toShort())
+                indexBuff.putShort(indexForIndex + 6, indexCount.toShort())
+                indexBuff.putShort(indexForIndex + 8, (2 + indexCount).toShort())
+                indexBuff.putShort(indexForIndex + 10, (3 + indexCount).toShort())
+                indexForIndex += 12
                 indexCount += 4
             }
         }
