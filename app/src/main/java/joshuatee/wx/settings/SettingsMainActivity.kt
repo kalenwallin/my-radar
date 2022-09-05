@@ -44,6 +44,11 @@ class SettingsMainActivity : BaseActivity() {
         setTitle("Settings", Utility.getVersion(this) + ", tap on text for additional help.")
         box = VBox.fromResource(this)
         UtilityTheme.setPrimaryColor(this)
+        addCards()
+        updateNotificationStatus()
+    }
+
+    private fun addCards() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         CardText(this, box, "About wX", textSize, SettingsAboutActivity::class.java, padding)
@@ -57,7 +62,6 @@ class SettingsMainActivity : BaseActivity() {
         CardText(this, box, "Radar", textSize, SettingsRadarActivity::class.java, padding)
         CardText(this, box, "User Interface", textSize, SettingsUIActivity::class.java, padding)
         CardText(this, box, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
-        updateNotificationStatus()
     }
 
     private fun updateNotificationStatus() {
