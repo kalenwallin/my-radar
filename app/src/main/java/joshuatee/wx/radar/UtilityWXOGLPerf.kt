@@ -241,7 +241,9 @@ internal object UtilityWXOGLPerf {
         }
         for (chunkIndex in 0 until chunkCount) {
             var indexCount = 0
-            if (chunkIndex == chunkCount - 1) breakSize = remainder
+            if (chunkIndex == chunkCount - 1) {
+                breakSize = remainder
+            }
             for (notUsed in 0 until breakSize) {
                 indexBuff.putShort(indexForIndex, indexCount.toShort())
                 indexBuff.putShort(indexForIndex + 2, (1 + indexCount).toShort())
