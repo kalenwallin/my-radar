@@ -43,10 +43,18 @@ internal object UtilityWXOGLPerfL2 {
         try {
             val fos = context.openFileOutput(fileName, Context.MODE_PRIVATE)
             val wChannel = fos.channel
-            while (days.hasRemaining()) wChannel.write(days)
-            while (milliSeconds.hasRemaining()) wChannel.write(milliSeconds)
-            while (radialStart.hasRemaining()) wChannel.write(radialStart)
-            while (binWord.hasRemaining()) wChannel.write(binWord)
+            while (days.hasRemaining()) {
+                wChannel.write(days)
+            }
+            while (milliSeconds.hasRemaining()) {
+                wChannel.write(milliSeconds)
+            }
+            while (radialStart.hasRemaining()) {
+                wChannel.write(radialStart)
+            }
+            while (binWord.hasRemaining()) {
+                wChannel.write(binWord)
+            }
             wChannel.close()
             fos.close()
         } catch (e: Exception) {
@@ -62,10 +70,18 @@ internal object UtilityWXOGLPerfL2 {
         try {
             val file = File(context.filesDir, fileName)
             val rChannel = FileInputStream(file).channel
-            while (days.hasRemaining()) rChannel.read(days)
-            while (milliSeconds.hasRemaining()) rChannel.read(milliSeconds)
-            while (radialStart.hasRemaining()) rChannel.read(radialStart)
-            while (binWord.hasRemaining()) rChannel.read(binWord)
+            while (days.hasRemaining()) {
+                rChannel.read(days)
+            }
+            while (milliSeconds.hasRemaining()) {
+                rChannel.read(milliSeconds)
+            }
+            while (radialStart.hasRemaining()) {
+                rChannel.read(radialStart)
+            }
+            while (binWord.hasRemaining()) {
+                rChannel.read(binWord)
+            }
             rChannel.close()
         } catch (e: Exception) {
             UtilityLog.handleException(e)
@@ -88,8 +104,7 @@ internal object UtilityWXOGLPerfL2 {
     }
 
     /**
-     * Write equivilent uncompressed version of the file.
-
+     * Write equivalent uncompressed version of the file.
      * @param inputRaf  file to uncompress
      * *
      * @param ufilename write to this file
