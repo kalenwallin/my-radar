@@ -99,22 +99,7 @@ internal object UtilityNexradRadial8Bit {
             val paint = Paint()
             paint.style = Style.FILL
             val path = Path()
-//            var angle: Float
             val angleV = 1.0f
-//            var level: Int
-//            var levelCount: Int
-//            var binStart: Float
-//            var tmpVal: Int
-//            var x1: Float
-//            var y1: Float
-//            var red: Int
-//            var green: Int
-//            var blue: Int
-//            var b: Byte
-//            var colRgb: Int
-//            val bufR: ByteBuffer
-//            val bufG: ByteBuffer
-//            val bufB: ByteBuffer
             val colorMapProductCode = when (product) {
                 "L2REF" ->  94
                 "N0Q" ->  94
