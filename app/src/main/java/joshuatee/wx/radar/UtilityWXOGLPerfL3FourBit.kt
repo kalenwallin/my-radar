@@ -39,12 +39,13 @@ internal object UtilityWXOGLPerfL3FourBit {
             dataInputStream.skipBytes(170)
             numberOfRangeBins = dataInputStream.readUnsignedShort().toShort()
             dataInputStream.skipBytes(6)
+            // 360 for 4bit products
             val numberOfRadials = dataInputStream.readUnsignedShort()
             val numberOfRleHalfWords = IntArray(numberOfRadials)
             radialStart.position(0)
             var bin: Short
             var numOfBins: Int
-            for (r in 0..359) {
+            for (r in 0 until numberOfRadials) {
                 numberOfRleHalfWords[r] = dataInputStream.readUnsignedShort()
                 radialStart.putFloat(450.0f - dataInputStream.readUnsignedShort() / 10.0f)
                 dataInputStream.skipBytes(2)
