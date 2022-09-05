@@ -102,7 +102,11 @@ internal object UtilityWXOGLPerfL2 {
     private fun uncompress(context: Context, inputRaf: UCARRandomAccessFile, ufilename: String, productCode: Int): UCARRandomAccessFile {
         val outputRaf = UCARRandomAccessFile(File(context.filesDir, ufilename).absolutePath, "rw")
         outputRaf.bigEndian = true
-        val loopCntBreak = if (productCode == 153) 5 else 11
+        val loopCntBreak = if (productCode == 153) {
+            5
+        } else {
+            11
+        }
         val refDecompSize = 827040
         val velDecompSize = 460800
         var loopCnt = 0
@@ -110,7 +114,9 @@ internal object UtilityWXOGLPerfL2 {
             inputRaf.seek(0)
             val header = ByteArray(FILE_HEADER_SIZE)
             val bytesRead = inputRaf.read(header)
-            if (bytesRead != header.size) throw IOException("Error reading NEXRAD2 header -- got " + bytesRead + " rather than" + header.size)
+            if (bytesRead != header.size) {
+                throw IOException("Error reading NEXRAD2 header -- got " + bytesRead + " rather than" + header.size)
+            }
             outputRaf.write(header)
             var eof = false
             var numCompBytes: Int
@@ -120,7 +126,9 @@ internal object UtilityWXOGLPerfL2 {
             while (!eof) {
                 try {
                     numCompBytes = inputRaf.readInt()
-                    if (numCompBytes == -1) break
+                    if (numCompBytes == -1) {
+                        break
+                    }
                 } catch (ee: EOFException) {
                     Log.i("wx", "got EOFException")
                     break // assume this is ok
