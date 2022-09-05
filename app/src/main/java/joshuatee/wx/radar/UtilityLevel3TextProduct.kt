@@ -22,11 +22,13 @@
 package joshuatee.wx.radar
 
 import android.content.Context
+import joshuatee.wx.Extensions.getInputStream
 import java.io.EOFException
 import java.io.IOException
 import joshuatee.wx.util.UCARRandomAccessFile
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
+import java.io.File
 
 object UtilityLevel3TextProduct {
 
@@ -71,5 +73,73 @@ object UtilityLevel3TextProduct {
             UtilityLog.handleException(e)
         }
         return stringBuilder.toString()
+    }
+
+    fun getVwp(context: Context, radarSite: String): String {
+        // https://tgftp.nws.noaa.gov/SL.us008001/DF.of/DC.radar/DS.48vwp/SI.kccx/
+        val product = "VWP"
+        val l3BaseFn = "nidsVWP"
+        val indexString = "0"
+        val url = WXGLDownload.getRadarFileUrl(radarSite, product, false)
+        val inputStream = url.getInputStream()
+        if (inputStream != null) {
+            UtilityIO.saveInputStream(context, inputStream, l3BaseFn + indexString + "_d")
+        } else {
+            return ""
+        }
+        val file = File(context.filesDir, l3BaseFn + indexString + "_d")
+        if (!file.renameTo(File(context.filesDir, l3BaseFn + indexString))) {
+            UtilityLog.d("wx", "Problem moving file to $l3BaseFn$indexString")
+        }
+        var output = ""
+        try {
+            val dis = UCARRandomAccessFile(UtilityIO.getFilePath(context, l3BaseFn + indexString))
+            dis.bigEndian = true
+            // ADVANCE PAST WMO HEADER
+            while (true) {
+                if (dis.readShort().toInt() == -1) {
+                    break
+                }
+            }
+            dis.skipBytes(26) // 3 int (12) + 7*2 (14)
+            while (true) {
+                if (dis.readShort().toInt() == -1) {
+                    break
+                }
+            }
+            var byte: Byte?
+            var vSpotted = false
+            output += "<font face=monospace><small>"
+            try {
+                while (!dis.isAtEndOfFile) {
+                    byte = dis.readByte()
+                    if (byte.toInt().toChar() == 'V') {
+                        vSpotted = true
+                    }
+                    if (Character.isAlphabetic(byte.toInt()) || Character.isWhitespace(byte.toInt())
+                            || Character.isDigit(byte.toInt()) || Character.isISOControl(byte.toInt()) || Character.isDefined(byte.toInt())) {
+                        if (vSpotted) {
+                            output += if (byte == 0.toByte()) {
+                                "<br>"
+                            } else {
+                                String(byteArrayOf(byte))
+                            }
+                        }
+                    }
+                }
+            } catch (e: EOFException) {
+                UtilityLog.handleException(e)
+            } finally {
+                try {
+                    dis.close()
+                } catch (e: IOException) {
+                    UtilityLog.handleException(e)
+                }
+            }
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
+        output += "</small></font>"
+        return output
     }
 }
