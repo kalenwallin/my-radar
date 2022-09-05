@@ -16,8 +16,6 @@
 // [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 // [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
 // [REF] ObjectNhc (activity) and UtilityNhc (notification) should share code
-// [REF] consolidate single and multipane as much as possible
-// [REF] look for methods that take top/bottom toolbars and can instead pass custom activity
 // [ADD] debug option with circular log for downloads
 // [FIX] onStop? (onBackPressedDispatcher see SettingsUI)onBackPressed deprecated
                  https://stackoverflow.com/questions/72634225/onbackpressed-deprecated-what-is-the-alternative
