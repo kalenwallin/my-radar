@@ -92,7 +92,6 @@ internal object UtilityWXOGLPerf {
                 angleVSin = sin(angleV / M_180_div_PI)
                 angleCos = cos(angle / M_180_div_PI)
                 angleSin = sin(angle / M_180_div_PI)
-
                 for (bin in 0 until numberOfRleHalfWords) {
                     try {
                         curLevel = (dataInputStream.readUnsignedByte() and 0xFF).toByte() // was dis2!!.readUnsignedByte().toInt()
@@ -187,29 +186,19 @@ internal object UtilityWXOGLPerf {
                     levelCount += 1
                 } else {
                     radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
-                    radialIndex += 4
-                    radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVSin)
-                    radialIndex += 4
-                    radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleVCos)
-                    radialIndex += 4
-                    radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleVSin)
-                    radialIndex += 4
-
-                    radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleCos)
-                    radialIndex += 4
-                    radarBuffers.floatBuffer.putFloat(radialIndex, (binStart + radarBuffers.binSize * levelCount) * angleSin)
-                    radialIndex += 4
-                    radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleCos)
-                    radialIndex += 4
-                    radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleSin)
-                    radialIndex += 4
+                    radarBuffers.floatBuffer.putFloat(radialIndex + 4, binStart * angleVSin)
+                    radarBuffers.floatBuffer.putFloat(radialIndex + 8, (binStart + radarBuffers.binSize * levelCount) * angleVCos)
+                    radarBuffers.floatBuffer.putFloat(radialIndex + 12, (binStart + radarBuffers.binSize * levelCount) * angleVSin)
+                    radarBuffers.floatBuffer.putFloat(radialIndex + 16, (binStart + radarBuffers.binSize * levelCount) * angleCos)
+                    radarBuffers.floatBuffer.putFloat(radialIndex + 20, (binStart + radarBuffers.binSize * levelCount) * angleSin)
+                    radarBuffers.floatBuffer.putFloat(radialIndex + 24, binStart * angleCos)
+                    radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
+                    radialIndex += 32
                     repeat(4) {
                         radarBuffers.colorBuffer.put(colorIndex, radarBuffers.colormap.redValues.get(level and 0xFF))
-                        colorIndex += 1
-                        radarBuffers.colorBuffer.put(colorIndex, radarBuffers.colormap.greenValues.get(level and 0xFF))
-                        colorIndex += 1
-                        radarBuffers.colorBuffer.put(colorIndex, radarBuffers.colormap.blueValues.get(level and 0xFF))
-                        colorIndex += 1
+                        radarBuffers.colorBuffer.put(colorIndex + 1, radarBuffers.colormap.greenValues.get(level and 0xFF))
+                        radarBuffers.colorBuffer.put(colorIndex + 2, radarBuffers.colormap.blueValues.get(level and 0xFF))
+                        colorIndex += 3
                     }
                     totalBins += 1
                     level = curLevel
