@@ -25,40 +25,12 @@ import android.content.Context
 import java.io.EOFException
 import java.io.File
 import java.io.IOException
-import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.util.UCARRandomAccessFile
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.Extensions.*
-import joshuatee.wx.objects.LatLon
-import joshuatee.wx.objects.ObjectPolygonWarning
-import joshuatee.wx.objects.ObjectWarning
 
 object UtilityWXOGL {
-
-    fun getRidPrefix(radarSite: String, product: String): String {
-        var ridPrefix = when (radarSite) {
-            "JUA" -> "t"
-            "HKI", "HMO", "HKM", "HWA", "APD", "ACG", "AIH", "AHG", "AKC", "ABC", "AEC", "GUA" -> "p"
-            else -> "k"
-        }
-        if (WXGLNexrad.isProductTdwr(product)) {
-            ridPrefix = ""
-        }
-        return ridPrefix
-    }
-
-    fun getRidPrefix(radarSite: String, tdwr: Boolean): String {
-        var ridPrefix = when (radarSite) {
-            "JUA" -> "t"
-            "HKI", "HMO", "HKM", "HWA", "APD", "ACG", "AIH", "AHG", "AKC", "ABC", "AEC", "GUA" -> "p"
-            else -> "k"
-        }
-        if (tdwr) {
-            ridPrefix = ""
-        }
-        return ridPrefix
-    }
 
     fun getVwp(context: Context, radarSite: String): String {
         // https://tgftp.nws.noaa.gov/SL.us008001/DF.of/DC.radar/DS.48vwp/SI.kccx/
