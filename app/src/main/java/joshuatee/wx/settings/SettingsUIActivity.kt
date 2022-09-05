@@ -83,7 +83,7 @@ class SettingsUIActivity : BaseActivity() {
     }
 
     private fun addCards() {
-        val textSize = UIPreferences.textSizeLarge.toFloat()
+        val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         var navDrawerStatus = " (disabled)"
         if (UIPreferences.navDrawerMainScreen) {

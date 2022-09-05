@@ -55,6 +55,13 @@ class SettingsNotificationsActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Notifications", "Please tap on text for additional help.")
         box = VBox.fromResource(this)
+        addCards()
+        addSwitch()
+        addNumberPickers()
+        requestPermission()
+    }
+
+    private fun addCards() {
         CardText(this, box, "Notification sound chooser", UIPreferences.textSizeNormal, { notifSoundPicker() }, UIPreferences.paddingSettings)
         CardText(this, box, "WFO notification filter", UIPreferences.textSizeNormal, { showWFONotificationFilterDialogue() }, UIPreferences.paddingSettings)
         CardText(this, box,
@@ -62,41 +69,50 @@ class SettingsNotificationsActivity : BaseActivity() {
                 UIPreferences.textSizeNormal,
                 UIPreferences.paddingSettings
         )
+    }
+
+    private fun addSwitch() {
         val configs = listOf(
-            ObjectSwitch(this, "NHC Advisories EPAC", "ALERT_NHC_EPAC_NOTIFICATION", R.string.b_nhc_epac),
-            ObjectSwitch(this, "NHC Advisories ATL", "ALERT_NHC_ATL_NOTIFICATION", R.string.b_nhc_atl),
-            ObjectSwitch(this, "SPC MCD", "ALERT_SPCMCD_NOTIFICATION", R.string.b_mcd),
-            ObjectSwitch(this, "SPC SWO", "ALERT_SPCSWO_NOTIFICATION", R.string.b_swo),
-            ObjectSwitch(this, "SPC SWO include slight", "ALERT_SPCSWO_SLIGHT_NOTIFICATION", R.string.b_swo2),
-            ObjectSwitch(this, "SPC Watch", "ALERT_SPCWAT_NOTIFICATION", R.string.b_wat),
-            ObjectSwitch(this, "US Tornado", "ALERT_TORNADO_NOTIFICATION", R.string.b_tornado),
-            ObjectSwitch(this, "WPC MPD", "ALERT_WPCMPD_NOTIFICATION", R.string.b_mpd),
-            ObjectSwitch(this, "Sound: NHC Advisories EPAC", "ALERT_NOTIFICATION_SOUND_NHC_EPAC", R.string.alert_sound_nhc_epac_label),
-            ObjectSwitch(this, "Sound: NHC Advisories ATL", "ALERT_NOTIFICATION_SOUND_NHC_ATL", R.string.alert_sound_nhc_atl_label),
-            ObjectSwitch(this, "Sound: SPC MCD", "ALERT_NOTIFICATION_SOUND_SPCMCD", R.string.alert_sound_spcmcd_label),
-            ObjectSwitch(this, "Sound: SPC SWO", "ALERT_NOTIFICATION_SOUND_SPCSWO", R.string.alert_sound_spcswo_label),
-            ObjectSwitch(this, "Sound: SPC Watch", "ALERT_NOTIFICATION_SOUND_SPCWAT", R.string.alert_sound_spcwat_label),
-            ObjectSwitch(this, "Sound: Text products", "ALERT_NOTIFICATION_SOUND_TEXT_PROD", R.string.alert_sound_text_prod_label),
-            ObjectSwitch(this, "Sound: US Tornado", "ALERT_NOTIFICATION_SOUND_TORNADO", R.string.alert_sound_tornado_label),
-            ObjectSwitch(this, "Sound: WPC MPD Sound", "ALERT_NOTIFICATION_SOUND_WPCMPD", R.string.alert_sound_wpcmpd_label),
-            ObjectSwitch(this, "Alert only once", "ALERT_ONLYONCE", R.string.alert_onlyonce_label),
-            ObjectSwitch(this, "Auto cancel notifs", "ALERT_AUTOCANCEL", R.string.alert_autocancel_label),
-            ObjectSwitch(this, "Blackout alert sounds", "ALERT_BLACKOUT", R.string.alert_blackout_label),
-            ObjectSwitch(this, "Notif text to speech", "NOTIF_TTS", R.string.tv_notif_tts_label),
-            ObjectSwitch(this, "Play sound repeatedly", "NOTIF_SOUND_REPEAT", R.string.tv_notif_sound_repeat_label),
-            ObjectSwitch(this, "Tor warn override blackout", "ALERT_BLACKOUT_TORNADO", R.string.alert_blackout_tornado_label),
+                ObjectSwitch(this, "NHC Advisories EPAC", "ALERT_NHC_EPAC_NOTIFICATION", R.string.b_nhc_epac),
+                ObjectSwitch(this, "NHC Advisories ATL", "ALERT_NHC_ATL_NOTIFICATION", R.string.b_nhc_atl),
+                ObjectSwitch(this, "SPC MCD", "ALERT_SPCMCD_NOTIFICATION", R.string.b_mcd),
+                ObjectSwitch(this, "SPC SWO", "ALERT_SPCSWO_NOTIFICATION", R.string.b_swo),
+                ObjectSwitch(this, "SPC SWO include slight", "ALERT_SPCSWO_SLIGHT_NOTIFICATION", R.string.b_swo2),
+                ObjectSwitch(this, "SPC Watch", "ALERT_SPCWAT_NOTIFICATION", R.string.b_wat),
+                ObjectSwitch(this, "US Tornado", "ALERT_TORNADO_NOTIFICATION", R.string.b_tornado),
+                ObjectSwitch(this, "WPC MPD", "ALERT_WPCMPD_NOTIFICATION", R.string.b_mpd),
+                ObjectSwitch(this, "Sound: NHC Advisories EPAC", "ALERT_NOTIFICATION_SOUND_NHC_EPAC", R.string.alert_sound_nhc_epac_label),
+                ObjectSwitch(this, "Sound: NHC Advisories ATL", "ALERT_NOTIFICATION_SOUND_NHC_ATL", R.string.alert_sound_nhc_atl_label),
+                ObjectSwitch(this, "Sound: SPC MCD", "ALERT_NOTIFICATION_SOUND_SPCMCD", R.string.alert_sound_spcmcd_label),
+                ObjectSwitch(this, "Sound: SPC SWO", "ALERT_NOTIFICATION_SOUND_SPCSWO", R.string.alert_sound_spcswo_label),
+                ObjectSwitch(this, "Sound: SPC Watch", "ALERT_NOTIFICATION_SOUND_SPCWAT", R.string.alert_sound_spcwat_label),
+                ObjectSwitch(this, "Sound: Text products", "ALERT_NOTIFICATION_SOUND_TEXT_PROD", R.string.alert_sound_text_prod_label),
+                ObjectSwitch(this, "Sound: US Tornado", "ALERT_NOTIFICATION_SOUND_TORNADO", R.string.alert_sound_tornado_label),
+                ObjectSwitch(this, "Sound: WPC MPD Sound", "ALERT_NOTIFICATION_SOUND_WPCMPD", R.string.alert_sound_wpcmpd_label),
+                ObjectSwitch(this, "Alert only once", "ALERT_ONLYONCE", R.string.alert_onlyonce_label),
+                ObjectSwitch(this, "Auto cancel notifs", "ALERT_AUTOCANCEL", R.string.alert_autocancel_label),
+                ObjectSwitch(this, "Blackout alert sounds", "ALERT_BLACKOUT", R.string.alert_blackout_label),
+                ObjectSwitch(this, "Notif text to speech", "NOTIF_TTS", R.string.tv_notif_tts_label),
+                ObjectSwitch(this, "Play sound repeatedly", "NOTIF_SOUND_REPEAT", R.string.tv_notif_sound_repeat_label),
+                ObjectSwitch(this, "Tor warn override blackout", "ALERT_BLACKOUT_TORNADO", R.string.alert_blackout_tornado_label),
         )
         configs.forEach {
             box.addWidget(it.get())
         }
+    }
+
+    private fun addNumberPickers() {
         val numberPickers = listOf(
-            ObjectNumberPicker(this, "Notification check interval in minutes", "ALERT_NOTIFICATION_INTERVAL", R.string.alert_interval_np_label, 12, 1, 121),
-            ObjectNumberPicker(this, "Notification blackout - AM(h)", "ALERT_BLACKOUT_AM", R.string.alert_blackout_am_np_label, 7, 0, 23),
-            ObjectNumberPicker(this, "Notification blackout - PM(h)", "ALERT_BLACKOUT_PM", R.string.alert_blackout_pm_np_label, 22, 0, 23),
+                ObjectNumberPicker(this, "Notification check interval in minutes", "ALERT_NOTIFICATION_INTERVAL", R.string.alert_interval_np_label, 12, 1, 121),
+                ObjectNumberPicker(this, "Notification blackout - AM(h)", "ALERT_BLACKOUT_AM", R.string.alert_blackout_am_np_label, 7, 0, 23),
+                ObjectNumberPicker(this, "Notification blackout - PM(h)", "ALERT_BLACKOUT_PM", R.string.alert_blackout_pm_np_label, 22, 0, 23),
         )
         numberPickers.forEach {
             box.addWidget(it.get())
         }
+    }
+
+    private fun requestPermission() {
         requestPermissionLauncher = registerForActivityResult(RequestPermission()) {}
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
