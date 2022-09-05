@@ -46,12 +46,23 @@ class SettingsRadarActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Radar", "Please tap on text for additional help.")
         box = VBox.fromResource(this)
+        addCards()
+        addSwitch1()
+        addSwitchGps()
+        addSwitch2()
+        addNumberPickers()
+    }
+
+    private fun addCards() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         CardText(this, box.get(), "Colors", textSize, SettingsColorsActivity::class.java, padding)
         CardText(this, box.get(), "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
         CardText(this, box.get(), "Line / Marker sizes", textSize, SettingsRadarSizesActivity::class.java, padding)
         CardText(this, box.get(), "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding)
+    }
+
+    private fun addSwitch1() {
         box.addWidget(
                 ObjectSwitch(this, "Warnings (TST/TOR/FFW)", "COD_WARNINGS_DEFAULT", R.string.cod_warnings_default_label).get()
         )
@@ -63,13 +74,16 @@ class SettingsRadarActivity : BaseActivity() {
             }
         }
         val configs1 = listOf(
-            ObjectSwitch(this, "SPC MCD/Watches", "RADAR_SHOW_WATCH", R.string.radar_show_watch_default_label),
-            ObjectSwitch(this, "WPC MPDs", "RADAR_SHOW_MPD", R.string.radar_show_mpd_default_label),
-            ObjectSwitch(this, "Location marker", "COD_LOCDOT_DEFAULT", R.string.cod_locdot_default_label),
+                ObjectSwitch(this, "SPC MCD/Watches", "RADAR_SHOW_WATCH", R.string.radar_show_watch_default_label),
+                ObjectSwitch(this, "WPC MPDs", "RADAR_SHOW_MPD", R.string.radar_show_mpd_default_label),
+                ObjectSwitch(this, "Location marker", "COD_LOCDOT_DEFAULT", R.string.cod_locdot_default_label),
         )
         configs1.forEach {
             box.addWidget(it.get())
         }
+    }
+
+    private fun addSwitchGps() {
         val gpsSw = ObjectSwitch(this, "Location marker follows GPS", "LOCDOT_FOLLOWS_GPS", R.string.locdot_follows_gps_label)
         box.addWidget(gpsSw.get())
         gpsSw.setOnCheckedChangeListener { compoundButton, _ ->
@@ -79,21 +93,18 @@ class SettingsRadarActivity : BaseActivity() {
                             "LOCDOT_FOLLOWS_GPS",
                             "false"
                     ).startsWith("t")
-            )
+            ) {
                 showGPSPermsDialogue()
-
+            }
             if (compoundButton.isChecked) {
                 Utility.writePref(this, "LOCDOT_FOLLOWS_GPS", "true")
             } else {
                 Utility.writePref(this, "LOCDOT_FOLLOWS_GPS", "false")
             }
         }
-
-        addSwitch()
-        addNumberPickers()
     }
 
-    private fun addSwitch() {
+    private fun addSwitch2() {
         val configs2 = listOf(
                 ObjectSwitch(this, "Black background", "NWS_RADAR_BG_BLACK", R.string.nws_black_bg_label),
                 ObjectSwitch(this, "Canadian and Mexican borders", "RADAR_CAMX_BORDERS", R.string.camx_borders_label),
