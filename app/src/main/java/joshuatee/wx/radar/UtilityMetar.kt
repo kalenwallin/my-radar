@@ -33,6 +33,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityMetar {
@@ -67,9 +68,17 @@ internal object UtilityMetar {
             // https://www.aviationweather.gov/metar/data?ids=KDTW%2CKARB&format=raw&date=&hours=0
             // FIXME TODO new format? https://beta.aviationweather.gov/cgi-bin/data/metar.php?ids=KORD,KSEA,KATL
             // FIXME TODO new format has each obs on single line, no HTML tags
+
+            // OLD - current
             val html = "${GlobalVariables.nwsAWCwebsitePrefix}/adds/metars/index?submit=1&station_ids=$obsList&chk_metars=on".getHtml()
             val metarsTmp = html.parseColumn("<FONT FACE=\"Monospace,Courier\">(.*?)</FONT><BR>")
+
+            // NEW
+//            val html = "https://beta.aviationweather.gov/cgi-bin/data/metar.php?=$obsList".getHtmlWithNewLine()
+//            val metarsTmp = html.split(GlobalVariables.newline)
+
             val metars = condenseObs(metarsTmp)
+
             if (!initializedObsMap) {
                 val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
                 val lines = text.split("\n").dropLastWhile { it.isEmpty() }
@@ -196,6 +205,7 @@ internal object UtilityMetar {
             metarDataList[paneNumber].obsArrExt = obsAlExt.toList()
             metarDataList[paneNumber].obsArrWb = obsAlWb.toList()
             metarDataList[paneNumber].x = DoubleArray(obsAlX.size)
+
             obsAlX.indices.forEach {
                 metarDataList[paneNumber].x[it] = obsAlX[it]
             }
@@ -205,6 +215,11 @@ internal object UtilityMetar {
             }
             metarDataList[paneNumber].obsArrWbGust = obsAlWbGust.toList()
             metarDataList[paneNumber].obsArrAviationColor = obsAlAviationColor.toList()
+
+//            UtilityLog.d("WXRADAR", metarDataList[paneNumber].x.size.toString())
+//            UtilityLog.d("WXRADAR", metarDataList[paneNumber].y.size.toString())
+//            UtilityLog.d("WXRADAR", metarDataList[paneNumber].obsArrWbGust.size.toString())
+//            UtilityLog.d("WXRADAR", metarDataList[paneNumber].obsArrAviationColor.size.toString())
         }
     }
 
