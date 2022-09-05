@@ -62,7 +62,6 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         objectDialogue.connect { dialog, itemIndex ->
             val s = GlobalArrays.tdwrRadars[itemIndex]
             nexradState.radarSite = s.split(" ")[0]
-//            nexradState.product = "TZL"
             mapSwitch(nexradState.radarSite)
             dialog.dismiss()
         }

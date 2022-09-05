@@ -122,7 +122,6 @@ class NexradLongPressMenu(
                 longPressList.add("WPC Fronts: $wpcFrontsTimeStamp")
             }
             longPressList += wxglRender.ridNewList.map {
-                // "Radar: (" + it.distance.roundToInt() + " mi) " + it.name + " " + Utility.getRadarSiteName(it.name)
                 it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
             }
             val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
