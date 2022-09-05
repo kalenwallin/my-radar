@@ -526,7 +526,6 @@ internal object UtilityWXOGLPerf {
     }
 
     fun colorGen(colorBuff: ByteBuffer, length: Int, colors: ByteArray) {
-//        colorBuff.position(0)
         try {
             // TODO FIXME should be just length ?
             if (length * 3 <= colorBuff.limit()) {
