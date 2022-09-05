@@ -75,15 +75,12 @@ internal object UtilityWXOGLPerfL3FourBit {
             val xScaleFractional = dis.readUnsignedShort()
             val yScaleInt = dis.readUnsignedShort()
             val yScaleFractional = dis.readUnsignedShort()*/
-            dataInputStream.readUnsignedShort()
-            dataInputStream.readUnsignedShort()
-            dataInputStream.readUnsignedShort()
-            dataInputStream.readUnsignedShort()
-            dataInputStream.readUnsignedShort()
-            dataInputStream.readUnsignedShort()
+//            repeat(6) {
+//                dataInputStream.readUnsignedShort()
+//            }
+            dataInputStream.skipBytes(12)
             val numberOfRows = dataInputStream.readUnsignedShort()
-            //val packingDescriptor = dis.readUnsignedShort()
-            dataInputStream.readUnsignedShort()
+            dataInputStream.readUnsignedShort() // packingDescriptor
             // 464 rows in NCR
             // 232 rows in NCZ
             var bin: Short
