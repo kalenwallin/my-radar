@@ -41,6 +41,7 @@
 [[_TOC_]]
 
 ## 55699 2022_09_05
+* [REF] XML layout cleanup - part 1
 
 ## 55698 2022_09_05
 * [REF] refactor in notif code cont
