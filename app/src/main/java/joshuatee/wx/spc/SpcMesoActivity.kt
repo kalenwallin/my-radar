@@ -164,7 +164,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
             objectNavDrawerCombo.close()
             setAndLaunchParam(objectNavDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
-            getContent()
+            //getContent()
             true
         }
     }
