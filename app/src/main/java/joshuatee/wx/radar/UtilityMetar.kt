@@ -65,6 +65,8 @@ internal object UtilityMetar {
             metarDataList[paneNumber].obsStateOld = rid
             val obsList = getObservationSites(context, rid)
             // https://www.aviationweather.gov/metar/data?ids=KDTW%2CKARB&format=raw&date=&hours=0
+            // FIXME TODO new format? https://beta.aviationweather.gov/cgi-bin/data/metar.php?ids=KORD,KSEA,KATL
+            // FIXME TODO new format has each obs on single line, no HTML tags
             val html = "${GlobalVariables.nwsAWCwebsitePrefix}/adds/metars/index?submit=1&station_ids=$obsList&chk_metars=on".getHtml()
             val metarsTmp = html.parseColumn("<FONT FACE=\"Monospace,Courier\">(.*?)</FONT><BR>")
             val metars = condenseObs(metarsTmp)
