@@ -44,7 +44,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     private lateinit var dialogueImages: ObjectDialogue
     private lateinit var dialogueAfd: ObjectDialogue
     private lateinit var dialogueRadar: ObjectDialogue
-//    private lateinit var dialogueWeb: ObjectDialogue
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_homescreen, R.menu.settings_homescreen, true)
@@ -60,23 +59,23 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     private fun setupDialogues() {
         dialogueMain = ObjectDialogue(this, "Select text products:", UtilityHomeScreen.localChoicesText + UtilityWpcText.labels)
-        dialogueMain.connect { dialog, which ->
-            alertDialogClicked(dialogueMain, "TXT-", which)
+        dialogueMain.connect { dialog, index ->
+            alertDialogClicked(dialogueMain, "TXT-", index)
             dialog.dismiss()
         }
         dialogueImages = ObjectDialogue(this, "Select image products:", UtilityHomeScreen.localChoicesImg + GlobalArrays.nwsImageProducts)
-        dialogueImages.connect { dialog, which ->
-            alertDialogClicked(dialogueImages, "", which)
+        dialogueImages.connect { dialog, index ->
+            alertDialogClicked(dialogueImages, "", index)
             dialog.dismiss()
         }
         dialogueAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
-        dialogueAfd.connect { dialog, which ->
-            alertDialogClicked(dialogueAfd, "TXT-" + "AFD", which)
+        dialogueAfd.connect { dialog, index ->
+            alertDialogClicked(dialogueAfd, "TXT-" + "AFD", index)
             dialog.dismiss()
         }
         dialogueRadar = ObjectDialogue(this, "Select fixed location Nexrad products:", GlobalArrays.radars + GlobalArrays.tdwrRadarsForHomeScreen)
-        dialogueRadar.connect { dialog, which ->
-            alertDialogClicked(dialogueRadar, "NXRD-", which)
+        dialogueRadar.connect { dialog, index ->
+            alertDialogClicked(dialogueRadar, "NXRD-", index)
             dialog.dismiss()
         }
     }
@@ -257,8 +256,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         }
     }
 
-    private fun alertDialogClicked(dialogue: ObjectDialogue, token: String, which: Int) {
-        val strName = dialogue.getItem(which)
+    private fun alertDialogClicked(dialogue: ObjectDialogue, token: String, index: Int) {
+        val strName = dialogue.getItem(index)
         var textProduct = token + strName.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
         if (token == "") {
             textProduct = if (textProduct != "RADAR") {
