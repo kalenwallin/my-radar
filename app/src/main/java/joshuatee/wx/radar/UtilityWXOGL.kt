@@ -36,8 +36,6 @@ import joshuatee.wx.objects.ObjectWarning
 
 object UtilityWXOGL {
 
-    fun getMeteogramUrl(obsSite: String) = "https://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=$obsSite"
-
     fun getRidPrefix(radarSite: String, product: String): String {
         var ridPrefix = when (radarSite) {
             "JUA" -> "t"

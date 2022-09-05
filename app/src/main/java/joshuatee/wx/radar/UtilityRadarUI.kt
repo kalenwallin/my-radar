@@ -62,8 +62,10 @@ internal object UtilityRadarUI {
         // http://www.nws.noaa.gov/mdl/gfslamp/meteoform.php
         // http://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=KTEW
         val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
-        Route.image(context, UtilityWXOGL.getMeteogramUrl(obsSite.name), obsSite.name + " Meteogram")
+        Route.image(context, getMeteogramUrl(obsSite.name), obsSite.name + " Meteogram")
     }
+
+    private fun getMeteogramUrl(obsSite: String) = "https://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=$obsSite"
 
     fun showNearestWarning(context: Context, wxglSurfaceView: WXGLSurfaceView) {
         val url = WXGLPolygonWarnings.show(wxglSurfaceView.latLon)
