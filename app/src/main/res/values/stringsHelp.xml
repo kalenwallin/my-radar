@@ -93,10 +93,6 @@ Show the media control notification in status bar.
 Allows one to hide or show the voice recognition icon on the main screen. Off by default.
 </string>
 
-   <!-- <string name="help_models_nssl_wrf">
-Interface for the NSSL WRF Forecasts found at http://wrf.nssl.noaa.gov/newsite/
-</string>-->
-
     <string name="obs_ext_zoom_label">
 With observations or wind barbs enabled if you zoom in closely on an obs site the detailed METAR will appear.
          This setting controls how close you need to zoom. Lower numbers will show detailed METAR without having to zoom in as far. Default is 7.
@@ -448,9 +444,6 @@ Use Millibars instead of inches.</string>
  Interval for updating current conditions and seven day for selected location. Setting this to 0 will disable updates on the homescreen.
     The only way to trigger updates aside from app restarts would be to touch the status text under the current conditions.
     </string>
-   <!-- <string name="roaming_location_distance_check_np_label">
-If using a roaming location the amount of miles traveled before a location change is checked for.
-    </string>-->
 
     <string name="cc_interval_np_label">
         Check interval for widget data in minutes.
