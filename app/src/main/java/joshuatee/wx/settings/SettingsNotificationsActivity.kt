@@ -39,6 +39,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.notifications.NotificationTextProduct
 import joshuatee.wx.notifications.UtilityWXJobService
@@ -53,7 +54,7 @@ class SettingsNotificationsActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        setTitle("Notifications", "Please tap on text for additional help.")
+        setTitle("Notifications", GlobalVariables.preferencesHelpTitle)
         box = VBox.fromResource(this)
         addCards()
         addSwitch()

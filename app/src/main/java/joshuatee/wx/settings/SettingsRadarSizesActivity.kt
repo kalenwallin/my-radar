@@ -24,6 +24,7 @@ package joshuatee.wx.settings
 import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.ui.VBox
@@ -35,7 +36,7 @@ class SettingsRadarSizesActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        setTitle("Radar Line / Marker sizes", "Please tap on text for additional help.")
+        setTitle("Radar Line / Marker sizes", GlobalVariables.preferencesHelpTitle)
         box = VBox.fromResource(this)
         addNumberPicker()
     }

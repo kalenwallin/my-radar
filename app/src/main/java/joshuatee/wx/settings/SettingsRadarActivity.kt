@@ -28,6 +28,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.ObjectPolygonWarning
 import joshuatee.wx.objects.PolygonType
@@ -44,7 +45,7 @@ class SettingsRadarActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        setTitle("Radar", "Please tap on text for additional help.")
+        setTitle("Radar", GlobalVariables.preferencesHelpTitle)
         box = VBox.fromResource(this)
         addCards()
         addSwitch1()

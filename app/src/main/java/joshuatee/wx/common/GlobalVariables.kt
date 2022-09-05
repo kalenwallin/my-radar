@@ -86,6 +86,7 @@ object GlobalVariables {
     const val DEGREE_SYMBOL = "\u00B0"
     const val prefSeparator = " : : :"
     const val WIDGET_FILE_BAK = "BAK"
+    const val preferencesHelpTitle = "Please tap on text for additional help."
 
     //
     // Legacy forecast support

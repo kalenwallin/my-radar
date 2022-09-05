@@ -28,6 +28,7 @@ import android.widget.EditText
 import androidx.core.app.NavUtils
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
 import joshuatee.wx.ui.ObjectNumberPicker
 import joshuatee.wx.util.Utility
@@ -58,7 +59,7 @@ class SettingsUIActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_ui, null, false)
-        setTitle("User Interface", "Please tap on text for additional help.")
+        setTitle("User Interface", GlobalVariables.preferencesHelpTitle)
         box = VBox.fromResource(this)
         et1 = findViewById(R.id.et1)
         et2 = findViewById(R.id.et2)

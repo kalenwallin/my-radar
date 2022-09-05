@@ -27,6 +27,7 @@ import android.widget.CompoundButton
 import androidx.appcompat.widget.SwitchCompat
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.widgets.WidgetFile
 import joshuatee.wx.ui.*
@@ -42,7 +43,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_widgets, null, false)
-        setTitle("Widgets", "Please tap on text for additional help.")
+        setTitle("Widgets", GlobalVariables.preferencesHelpTitle)
         box = VBox.fromResource(this)
         abSwitch = findViewById(R.id.abSwitch)
         val locations = (1..Location.numLocations).map {
