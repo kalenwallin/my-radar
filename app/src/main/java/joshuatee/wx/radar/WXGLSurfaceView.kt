@@ -200,7 +200,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         val test2 = 180.0 / PI * log(tan(PI / 4.0 + centerX * (PI / 180.0) / 2.0), E)
         newY = test2 + (-1.0 * wxglRender.y / mScaleFactor + diffY) / ppd
         newY = (180.0 / PI * (2.0 * atan(exp(newY * PI / 180.0)) - PI / 2.0))
-        wxglRender.ridNewList = UtilityLocation.getNearestRadarSites(LatLon(newY, newX * -1), 5)
+        wxglRender.ridNewList = UtilityLocation.getNearestRadarSites(LatLon(newY, newX * -1.0), 5)
         listener?.onProgressChanged(index, index, idxInt)
     }
 
