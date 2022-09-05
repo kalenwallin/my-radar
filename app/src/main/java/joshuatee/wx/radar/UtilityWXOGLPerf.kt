@@ -37,8 +37,6 @@ import kotlin.math.*
 internal object UtilityWXOGLPerf {
 
     private const val M_180_div_PI = (180.0 / PI).toFloat()
-    private const val M_PI_div_4 = (PI / 4.0).toFloat()
-    private const val M_PI_div_360 = (PI / 360.0).toFloat()
 
     fun decode8BitAndGenRadials(context: Context, radarBuffers: ObjectOglRadarBuffers): Int {
         var totalBins = 0
@@ -207,22 +205,6 @@ internal object UtilityWXOGLPerf {
             }
         }
         return totalBins
-    }
-
-    fun genMercator(inBuff: ByteBuffer, outBuff: ByteBuffer, pn: ProjectionNumbers, count: Int) {
-        val pnXFloat = pn.xFloat
-        val pnYFloat = pn.yFloat
-        val pnXCenter = pn.xCenter.toFloat()
-        val pnYCenter = pn.yCenter.toFloat()
-        val oneDegreeScaleFactor = pn.oneDegreeScaleFactorFloat
-        if (count * 4 <= outBuff.limit()) {
-            for (iCount in 0 until count step 2) {
-                outBuff.putFloat(iCount * 4 + 4,
-                        -1.0f * (-((M_180_div_PI * log(tan((M_PI_div_4 + inBuff.getFloat(iCount * 4) * M_PI_div_360).toDouble()), E).toFloat() - M_180_div_PI * log(
-                        tan((M_PI_div_4 + pnXFloat * M_PI_div_360).toDouble()), E).toFloat()) * oneDegreeScaleFactor) + pnYCenter))
-                outBuff.putFloat(iCount * 4, -1.0f * ((inBuff.getFloat(iCount * 4 + 4) - pnYFloat) * oneDegreeScaleFactor) + pnXCenter)
-            }
-        }
     }
 
     fun decode8BitWX(context: Context, src: String, radialStartAngle: ByteBuffer, binWord: ByteBuffer): Short {

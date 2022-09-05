@@ -271,4 +271,20 @@ internal object NexradDrawUtilities {
             }
         } catch (e: Exception) { UtilityLog.handleException(e) }
     }
+
+    fun genMercator(inBuff: ByteBuffer, outBuff: ByteBuffer, pn: ProjectionNumbers, count: Int) {
+        val pnXFloat = pn.xFloat
+        val pnYFloat = pn.yFloat
+        val pnXCenter = pn.xCenter.toFloat()
+        val pnYCenter = pn.yCenter.toFloat()
+        val oneDegreeScaleFactor = pn.oneDegreeScaleFactorFloat
+        if (count * 4 <= outBuff.limit()) {
+            for (iCount in 0 until count step 2) {
+                outBuff.putFloat(iCount * 4 + 4,
+                        -1.0f * (-1.0f * ((M_180_div_PI * log(tan((M_PI_div_4 + inBuff.getFloat(iCount * 4) * M_PI_div_360).toDouble()), E).toFloat() - M_180_div_PI * log(
+                                tan((M_PI_div_4 + pnXFloat * M_PI_div_360).toDouble()), E).toFloat()) * oneDegreeScaleFactor) + pnYCenter))
+                outBuff.putFloat(iCount * 4, -1.0f * ((inBuff.getFloat(iCount * 4 + 4) - pnYFloat) * oneDegreeScaleFactor) + pnXCenter)
+            }
+        }
+    }
 }

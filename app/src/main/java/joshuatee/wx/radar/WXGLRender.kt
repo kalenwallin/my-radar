@@ -584,7 +584,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
         }
         if (!RadarPreferences.useJni) {
-            UtilityWXOGLPerf.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, projectionNumbers, buffers.count)
+            NexradDrawUtilities.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, projectionNumbers, buffers.count)
         } else {
             Jni.genMercato(
                     RadarGeometry.dataByType[buffers.geotype]!!.lineData,
