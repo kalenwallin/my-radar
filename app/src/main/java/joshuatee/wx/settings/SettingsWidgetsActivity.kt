@@ -36,10 +36,7 @@ import joshuatee.wx.util.Utility
 
 class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeListener {
 
-    private val sectors = listOf("regional", "usa")
-    private val nexradCenterList = listOf("Center", "NW", "NE", "SW", "SE", "N", "E", "S", "W")
     private lateinit var box: VBox
-    private lateinit var abSwitch: SwitchCompat
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_widgets, null, false)
@@ -52,7 +49,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
     }
 
     private fun addTopSwitch() {
-        abSwitch = findViewById(R.id.abSwitch)
+        val abSwitch: SwitchCompat = findViewById(R.id.abSwitch)
         abSwitch.setOnCheckedChangeListener(this)
         abSwitch.isChecked = Utility.readPref(this, "WIDGETS_ENABLED", "false").startsWith("t")
     }
@@ -72,9 +69,11 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
     }
 
     private fun addSpinner() {
+        val sectors = listOf("regional", "usa")
         val locations = (1..Location.numLocations).map {
             "$it: " + Utility.readPref(this, "LOC" + it + "_LABEL", "").take(20)
         }
+        val nexradCenterList = listOf("Center", "NW", "NE", "SW", "SE", "N", "E", "S", "W")
         val spinners = listOf(
                 ObjectSpinner(this, "Radar mosaic level", "WIDGET_RADAR_LEVEL", "1km", R.string.widget_nexrad_size_label, sectors),
                 ObjectSpinner(this, "Location", "WIDGET_LOCATION", "", R.string.spinner_location_label, locations),
