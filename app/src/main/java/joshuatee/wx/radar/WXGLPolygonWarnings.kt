@@ -21,6 +21,7 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.objects.*
 import joshuatee.wx.util.ProjectionNumbers
 
@@ -61,5 +62,28 @@ internal object WXGLPolygonWarnings {
         val torCount = getCount(PolygonWarningType.TornadoWarning)
         val floodCount = getCount(PolygonWarningType.FlashFloodWarning)
         return tStormCount > 0 || torCount > 0 || floodCount > 0
+    }
+
+    fun show(latLon: LatLon): String {
+        var html = ""
+        ObjectPolygonWarning.polygonDataByType.values.forEach {
+            if (it.isEnabled) {
+                html += it.storage.value
+            }
+        }
+        val warnings = ObjectWarning.parseJson(html)
+        var urlToOpen = ""
+        var notFound = true
+        for (w in warnings) {
+            val latLons = w.getPolygonAsLatLons(1)
+            if (latLons.isNotEmpty()) {
+                val contains = ExternalPolygon.polygonContainsPoint(latLon, latLons)
+                if (contains && notFound) {
+                    urlToOpen = w.url
+                    notFound = false
+                }
+            }
+        }
+        return urlToOpen
     }
 }

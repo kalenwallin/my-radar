@@ -129,27 +129,4 @@ object UtilityWXOGL {
         output += "</small></font>"
         return output
     }
-
-    fun showTextProducts(latLon: LatLon): String {
-        var html = ""
-        ObjectPolygonWarning.polygonDataByType.values.forEach {
-            if (it.isEnabled) {
-                html += it.storage.value
-            }
-        }
-        val warnings = ObjectWarning.parseJson(html)
-        var urlToOpen = ""
-        var notFound = true
-        for (w in warnings) {
-            val latLons = w.getPolygonAsLatLons(1)
-            if (latLons.isNotEmpty()) {
-                val contains = ExternalPolygon.polygonContainsPoint(latLon, latLons)
-                if (contains && notFound) {
-                    urlToOpen = w.url
-                    notFound = false
-                }
-            }
-        }
-        return urlToOpen
-    }
 }
