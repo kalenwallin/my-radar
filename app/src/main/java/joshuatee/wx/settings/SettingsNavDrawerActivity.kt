@@ -39,6 +39,10 @@ class SettingsNavDrawerActivity : BaseActivity() {
         setTitle("Navigation Drawer", "Turn items off or on for the main screen nav drawer.")
         box = VBox.fromResource(this)
         tokenList = UtilityNavDrawer.getNavDrawerTokenList(this)
+        addCards()
+    }
+
+    private fun addCards() {
         UtilityNavDrawer.labels.forEach {
             box.addWidget(
                     ObjectSwitch(
