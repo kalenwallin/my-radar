@@ -121,7 +121,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val breakSizeRadar = 15000
     private var positionHandle = 0
     private var colorHandle = 0
-    private var tdwr = false
+//    private var tdwr = false
     private var chunkCount = 0
     private var totalBins = 0
     private var totalBinsOgl = 0
@@ -207,11 +207,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     fun initializeGeometry() {
         totalBins = 0
         if (WXGLNexrad.isProductTdwr(prod)) {
-            tdwr = true
+//            tdwr = true
             val oldRid = this.rid
             if (this.rid == "") {
                 this.rid = oldRid
-                tdwr = false
+//                tdwr = false
                 prod = "N0Q"
             }
         }
@@ -225,11 +225,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         totalBins = 0
         // added to allow animations to skip a frame and continue
         if (WXGLNexrad.isProductTdwr(product)) {
-            tdwr = true
+//            tdwr = true
             val oldRid = this.rid
             if (this.rid == "") {
                 this.rid = oldRid
-                tdwr = false
+//                tdwr = false
                 product = "N0Q"
             }
         }
@@ -345,7 +345,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             chunkCount += 1
         }
         radarBuffers.setToPositionZero()
-        tdwr = false
+//        tdwr = false
         totalBinsOgl = totalBins
     }
 
