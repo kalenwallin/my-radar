@@ -88,10 +88,7 @@ class WXGLDownload {
             }
         }
 
-        // getRadarFilesForAnimation  getLevel3FilesForAnimation  getLevel2FilesForAnimation
-        // listOfFiles
         // Download a list of files and return the list as a list of Strings
-        // Determines of Level 2 or Level 3 and calls appropriate method
         private fun getLevel3FilesForAnimation(context: Context, frameCount: Int, product: String, ridPrefix: String, radarSite: String): List<String> {
             val fileList = mutableListOf<String>()
             var htmlOut = getRadarDirectoryUrl(radarSite, product, ridPrefix).getHtml()
