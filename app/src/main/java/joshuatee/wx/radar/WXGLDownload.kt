@@ -56,18 +56,6 @@ class WXGLDownload {
             return ridPrefix
         }
 
-//        private fun getRidPrefix(radarSite: String, tdwr: Boolean): String {
-//            var ridPrefix = when (radarSite) {
-//                "JUA" -> "t"
-//                "HKI", "HMO", "HKM", "HWA", "APD", "ACG", "AIH", "AHG", "AKC", "ABC", "AEC", "GUA" -> "p"
-//                else -> "k"
-//            }
-//            if (tdwr) {
-//                ridPrefix = ""
-//            }
-//            return ridPrefix
-//        }
-
         fun getRadarFile(context: Context, urlStr: String, radarSite: String, product: String, indexString: String): String {
 //            val ridPrefix = getRidPrefix(radarSite, tdwr)
             val ridPrefix = getRidPrefix(radarSite, product)
