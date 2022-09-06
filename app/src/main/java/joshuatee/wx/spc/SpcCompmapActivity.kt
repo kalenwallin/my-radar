@@ -32,6 +32,7 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectNavDrawer
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityShare
 
 class SpcCompmapActivity : BaseActivity() {
@@ -69,12 +70,15 @@ class SpcCompmapActivity : BaseActivity() {
                 layerString = layerString + "a" + positionStr + ":"
             }
             getContent()
+            objectNavDrawer.updateLists(paramList)
+            UtilityLog.d("WXRADAR", layerString)
         }
     }
 
     private fun setupLayerString() {
         layerString = Utility.readPref(this, "SPCCOMPMAP_LAYERSTR", "a7:a19:") // mslp, hpc fronts
         val items = layerString.split(":").dropLastWhile { it.isEmpty() }
+        UtilityLog.d("WXRADAR", items.toString())
         items.forEach {
             selectItemNoGet(it.replace("a", "").toIntOrNull() ?: 0)
         }
