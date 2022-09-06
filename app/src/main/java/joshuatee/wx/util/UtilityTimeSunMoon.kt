@@ -118,10 +118,6 @@ object UtilityTimeSunMoon {
         }
     }
 
-//    fun getForHomeScreen(context: Context) =
-//        getSunriseSunset(context, Location.currentLocationStr, false) +
-//                GlobalVariables.newline + ObjectDateTime.gmtTime()
-
     fun getForHomeScreen(context: Context, latLon: LatLon) =
             getSunriseSunset(context, latLon, false) +
                     GlobalVariables.newline + ObjectDateTime.gmtTime()

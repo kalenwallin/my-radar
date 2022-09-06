@@ -36,7 +36,7 @@ object UtilityMath {
         val length = sqrt(dx * dx + dy * dy)
         val dirX = dx / length
         val dirY = dy / length
-        val height = sqrt(3.0) / 2 * length
+        val height = sqrt(3.0) / 2.0 * length
         val cx = x0 + dx * 0.5
         val cy = y0 + dy * 0.5
         val pDirX = -dirY
@@ -56,7 +56,7 @@ object UtilityMath {
 
     // 42.98888 to 42.99
     fun latLonFix(x: String): String {
-        val dblX = x.toDoubleOrNull() ?: 0.0
+        val dblX = To.double(x)
         var newX = "0.0"
         try {
             newX = String.format(Locale.US, "%.2f", dblX).replace("00$".toRegex(), "").replace("0$".toRegex(), "").replace("\\.$".toRegex(), "")
@@ -70,7 +70,7 @@ object UtilityMath {
     fun toRect(r: Float, t: Float) = floatArrayOf((r * cos(t / (180.0f / PI))).toFloat(), (r * sin(t / (180.0f / PI))).toFloat())
 
     fun unitsPressure(value: String): String {
-        var num = value.toDoubleOrNull() ?: 0.0
+        var num = To.double(value)
         return if (UIPreferences.unitsM) {
             num *= 33.8637526
             String.format(Locale.US, "%.2f", num) + " mb"
@@ -80,7 +80,7 @@ object UtilityMath {
     }
 
     fun celsiusToFahrenheit(value: String) = if (UIPreferences.unitsF) {
-            ((value.toDoubleOrNull() ?: 0.0) * 9.0 / 5.0 + 32.0).roundToInt().toString()
+            (To.double(value) * 9.0 / 5.0 + 32.0).roundToInt().toString()
         } else {
             value
         }
@@ -99,8 +99,7 @@ object UtilityMath {
         return table
     }
 
-    internal fun pressureMBtoIn(value: String) = String.format(Locale.US, "%.2f", ((value.toDoubleOrNull()
-            ?: 0.0) / 33.8637526)) + " in"
+    internal fun pressureMBtoIn(value: String) = String.format(Locale.US, "%.2f", (To.double(value) / 33.8637526)) + " in"
 
     fun pixPerDegreeLon(centerX: Double, factor: Double): Double {
         val radius = 180.0 / PI * (1.0 / cos(Math.toRadians(30.51))) * factor
@@ -122,8 +121,8 @@ object UtilityMath {
     fun getRadarBeamHeight(degree: Double, distance: Double) = 3.281 * (sin(Math.toRadians(degree)) * distance + distance * distance / 15417.82) * 1000.0
 
     fun heatIndex(temp: String, rh: String): String {
-        val t = temp.toDoubleOrNull() ?: 0.0
-        val r = rh.toDoubleOrNull() ?: 0.0
+        val t = To.double(temp)
+        val r = To.double(rh)
         return if (t > 80.0 && r > 40.0) {
             val s1 = -42.379
             val s2 = 2.04901523 * t
@@ -145,7 +144,7 @@ object UtilityMath {
     //
     fun unitsTemp(value: String): String {
         if (!UIPreferences.unitsF) {
-            val tmpNum = value.toDoubleOrNull() ?: 0.0
+            val tmpNum = To.double(value)
             fahrenheitToCelsius(tmpNum)
         }
         return value

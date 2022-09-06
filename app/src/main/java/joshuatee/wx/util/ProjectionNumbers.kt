@@ -50,8 +50,6 @@ class ProjectionNumbers {
 
     constructor(radarSite: String, projectionType: ProjectionType) {
         this.radarSite = radarSite
-//        xCenter = 0.0
-//        yCenter = 0.0
         when (projectionType) {
             ProjectionType.WX_RENDER -> {
                 scale = 38.00 * UIPreferences.widgetNexradSize

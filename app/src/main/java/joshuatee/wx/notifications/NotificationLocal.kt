@@ -189,7 +189,7 @@ object NotificationLocal {
             //
             // determine temp icon to show
             //
-            val tmpArr = text.split(GlobalVariables.DEGREE_SYMBOL.toRegex()).dropLastWhile { it.isEmpty() }
+            val tmpArr = text.split(GlobalVariables.degreeSymbol.toRegex()).dropLastWhile { it.isEmpty() }
             var smallIconResource = R.drawable.temp_0
             if (tmpArr.isNotEmpty()) {
                 smallIconResource = if (Location.isUS(locationIndex)) {

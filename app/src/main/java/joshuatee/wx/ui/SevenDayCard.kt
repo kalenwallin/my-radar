@@ -54,7 +54,7 @@ class SevenDayCard(context: Context, iconUrl: String, isUS: Boolean, forecast: S
                         items[0] + " (" + UtilityLocationFragment.extractTemperature(
                                 items[1]
                         )
-                                + GlobalVariables.DEGREE_SYMBOL
+                                + GlobalVariables.degreeSymbol
                                 + UtilityLocationFragment.extractWindDirection(items[1].substring(1))
                                 + UtilityLocationFragment.extract7DayMetrics(items[1].substring(1)) + ")"
                 )
@@ -62,7 +62,7 @@ class SevenDayCard(context: Context, iconUrl: String, isUS: Boolean, forecast: S
                 setTopLine(
                         items[0] + " ("
                                 + UtilityLocationFragment.extractCanadaTemperature(items[1])
-                                + GlobalVariables.DEGREE_SYMBOL
+                                + GlobalVariables.degreeSymbol
                                 + UtilityLocationFragment.extractCanadaWindDirection(items[1])
                                 + UtilityLocationFragment.extractCanadaWindSpeed(items[1]) + ")"
                 )

@@ -38,7 +38,6 @@ class ObjectNhc(val context: Context, box: VBox) {
     private var imagesPerRow = 2
     private val boxRows = mutableListOf<HBox>()
     private val regionMap = mutableMapOf<NhcOceanEnum, ObjectNhcRegionSummary>()
-    private var stormDataList = mutableListOf<ObjectNhcStormDetails>()
     private var ids = listOf<String>()
     private var binNumbers = listOf<String>()
     private var names = listOf<String>()
@@ -65,6 +64,7 @@ class ObjectNhc(val context: Context, box: VBox) {
     private val imageTitles = mutableListOf<String>()
     private val boxText = VBox(context, box.get())
     private val boxImages = VBox(context, box.get())
+    private var objectNhcStormDetails = mutableListOf<ObjectNhcStormDetails>()
 
     init {
         if (UtilityUI.isLandScape(context)) {
@@ -84,6 +84,7 @@ class ObjectNhc(val context: Context, box: VBox) {
     }
 
     fun getTextData() {
+        objectNhcStormDetails.clear()
         statusList.clear()
         val url = GlobalVariables.nwsNhcWebsitePrefix + "/CurrentStorms.json"
         //val url = "https://www.nhc.noaa.gov/productexamples/NHC_JSON_Sample.json"
@@ -133,32 +134,15 @@ class ObjectNhc(val context: Context, box: VBox) {
             windSpeedProbabilities.add(token)
         }
         for (adv in publicAdvisories) {
-//            UtilityLog.d("wxNHC", adv)
             val productToken = adv.split("/").last().replace(".shtml", "")
             val text = UtilityDownload.getTextProduct(context, productToken)
             val status = text.replace("\n", " ").parseFirst("(\\.\\.\\..*?\\.\\.\\.)")
-//            UtilityLog.d("wxNHC", text)
-//            val items = UtilityString.parseColumn(text, "^(\\.\\.\\..*?\\.\\.\\.)$")
-//            statusList.add(items.joinToString("\n"))
             statusList.add(status)
-        }
-    }
-
-    fun showTextData() {
-        boxText.removeChildren()
-        val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
-        notificationCard = CardText(context, cardNotificationHeaderText + muteStr)
-        boxText.addWidget(notificationCard!!.get())
-        notificationCard?.connect { clearNhcNotificationBlock() }
-        if (muteStr != "") {
-            notificationCard?.visibility = View.VISIBLE
-        } else {
-            notificationCard?.visibility = View.GONE
         }
 
         if (ids.isNotEmpty()) {
             ids.indices.forEach { index ->
-                val objectNhcStormDetails = ObjectNhcStormDetails(
+                val objectNhc= ObjectNhcStormDetails(
                         names[index],
                         movementDirs[index],
                         movementSpeeds[index],
@@ -176,11 +160,51 @@ class ObjectNhc(val context: Context, box: VBox) {
                         Utility.safeGet(forecastDiscussions, index),
                         Utility.safeGet(windSpeedProbabilities, index),
                 )
-                stormDataList.add(objectNhcStormDetails)
-                val card = ObjectCardNhcStormReportItem(context, boxText, objectNhcStormDetails)
-                card.connect { Route.nhcStorm(context, objectNhcStormDetails) }
+                objectNhcStormDetails.add(objectNhc)
             }
         }
+    }
+
+    fun showTextData() {
+        boxText.removeChildren()
+        val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
+        notificationCard = CardText(context, cardNotificationHeaderText + muteStr)
+        boxText.addWidget(notificationCard!!.get())
+        notificationCard?.connect { clearNhcNotificationBlock() }
+        if (muteStr != "") {
+            notificationCard?.visibility = View.VISIBLE
+        } else {
+            notificationCard?.visibility = View.GONE
+        }
+        objectNhcStormDetails.forEach { objectNhc ->
+            val card = ObjectCardNhcStormReportItem(context, boxText, objectNhc)
+            card.connect { Route.nhcStorm(context, objectNhc) }
+        }
+//        if (ids.isNotEmpty()) {
+//            ids.indices.forEach { index ->
+//                val objectNhcStormDetails = ObjectNhcStormDetails(
+//                        names[index],
+//                        movementDirs[index],
+//                        movementSpeeds[index],
+//                        pressures[index],
+//                        binNumbers[index],
+//                        ids[index],
+//                        lastUpdates[index],
+//                        classifications[index],
+//                        latitudes[index],
+//                        longitudes[index],
+//                        intensities[index],
+//                        statusList[index],
+//                        Utility.safeGet(publicAdvisories, index),
+//                        Utility.safeGet(forecastAdvisories, index),
+//                        Utility.safeGet(forecastDiscussions, index),
+//                        Utility.safeGet(windSpeedProbabilities, index),
+//                )
+//                stormDataList.add(objectNhcStormDetails)
+//                val card = ObjectCardNhcStormReportItem(context, boxText, objectNhcStormDetails)
+//                card.connect { Route.nhcStorm(context, objectNhcStormDetails) }
+//            }
+//        }
     }
 
     private fun showImageData() {

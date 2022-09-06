@@ -83,7 +83,7 @@ object GlobalVariables {
     const val ICON_SKIP_BACK = R.drawable.ic_skip_previous_24dp
     const val ICON_SKIP_FORWARD = R.drawable.ic_skip_next_24dp
 
-    const val DEGREE_SYMBOL = "\u00B0"
+    const val degreeSymbol = "\u00B0"
     const val prefSeparator = " : : :"
     const val WIDGET_FILE_BAK = "BAK"
     const val preferencesHelpTitle = "Please tap on text for additional help."

@@ -88,6 +88,7 @@ object UtilityUS {
                 "<humidity type=.relative..*?>(.*?)</humidity>"
         )
         val rawData = UtilityString.parseXmlExt(regexpList, html)
+        // TODO FIXME
         result[0] = rawData[10]
         result[2] = get7Day(rawData)
         result[3] = get7DayExt(rawData)

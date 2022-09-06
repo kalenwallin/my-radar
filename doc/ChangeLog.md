@@ -33,7 +33,6 @@
 // [ADD] moved rarely used settings to advanced area
 // [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 // [FIX] seperate the cc/7day notif timer from the widget download timer
-// [ADD] push fdroid ./builtit -t
 // [ADD] UtilityWidget.uriShareAndGenerate try some new suggested code for grant perms on fileprovider
 
 ```
@@ -41,12 +40,14 @@
 
 ## 55701 2022_09_06
 * [REF] misc refactor
+* [REF] rename in UtilityHomeScreen
+* [REF] ObjectNhc in prep for usage by notif (instead of UtilityNhc)
 
 ## 55699 2022_09_06
 * [REF] misc refactor
 * [REF] XML layout/Menu cleanup - part 1
 * [ADD] AWC beta website API to obs sites
-* [FIX] SPC Compmap navigation drawer on/off for each parametar was not showing correctly
+* [FIX] SPC Compmap navigation drawer on/off for each parameter was not showing correctly
 
 ## 55698 2022_09_05
 * [REF] refactor in notif code cont

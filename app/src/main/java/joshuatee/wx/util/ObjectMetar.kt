@@ -111,8 +111,8 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
     //
     // Capitalize the first letter of each word in the current condition string
     //
-    private fun capitalizeString(string: String): String {
-        val tokens = string.split(" ")
+    private fun capitalizeString(s: String): String {
+        val tokens = s.split(" ")
         var newString = ""
         tokens.forEach { word ->
             newString += word.replaceFirstChar { it.uppercase() } + " "
@@ -123,7 +123,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
     private fun changeDegreeUnits(value: String): String {
         var newValue = "NA"
         if (value != "") {
-            val tempD = value.toDoubleOrNull() ?: 0.0
+            val tempD = To.double(value)
             newValue = if (UIPreferences.unitsF) {
                 tempD.roundToInt().toString()
             } else {

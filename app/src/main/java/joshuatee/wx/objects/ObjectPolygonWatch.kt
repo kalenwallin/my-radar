@@ -60,7 +60,6 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
     }
 
     fun getImmediate(context: Context): WatchData {
-//        val html = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd.php".getHtml()
         val html = getUrl().getHtml()
         if (html != "") {
             storage.valueSet(context, html)
@@ -88,7 +87,6 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
             }
             if (PolygonType.MCD.pref) {
                 watchLatlonCombined.valueSet(context, watchLatLonList)
-//                polygonDataByType[UtilityDownloadWatch.type]!!.latLonList.valueSet(context, watchLatLon)
                 polygonDataByType[PolygonType.WATCH]!!.latLonList.valueSet(context, watchLatLon)
                 polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
             }
@@ -224,9 +222,5 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
         fun getLatLonWatch(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
 
-//        fun getLatLon(number: String): String {
-//            val html = UtilityIO.getHtml(GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/wou" + number + ".html")
-//            return UtilityString.parseLastMatch(html, GlobalVariables.pre2Pattern)
-//        }
     }
 }

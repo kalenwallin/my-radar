@@ -30,7 +30,6 @@ import android.util.DisplayMetrics
 import android.view.View
 import android.view.ViewGroup
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.radar.VideoRecordActivity
 
 object UtilityToolbar {
 
@@ -50,9 +49,9 @@ object UtilityToolbar {
         }
     }
 
-    fun fullScreenMode(activity: VideoRecordActivity) {
-        fullScreenMode(activity.toolbar, activity.toolbarBottom)
-    }
+//    fun fullScreenMode(activity: VideoRecordActivity) {
+//        fullScreenMode(activity.toolbar, activity.toolbarBottom)
+//    }
 
     fun fullScreenMode(toolbar: Toolbar) {
         toolbar.elevation = UIPreferences.elevationPref

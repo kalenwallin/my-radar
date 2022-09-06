@@ -366,35 +366,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun setImageOnClick() {
-        homeScreenImageCards.indices.forEach { ii ->
-            val cl = UtilityHomeScreen.HM_CLASS[homeScreenImageCards[ii].product]
-            val id = UtilityHomeScreen.HM_CLASS_ID[homeScreenImageCards[ii].product]
-            val argsOrig = UtilityHomeScreen.HM_CLASS_ARGS[homeScreenImageCards[ii].product]
-            homeScreenImageCards[ii].connect {
-                if (argsOrig != null) {
-                    val args = argsOrig.copyOf(argsOrig.size)
-                    args.indices.forEach { z ->
-                        if (args[z] == "WFO_FOR_SND")
-                            args[z] = UtilityLocation.getNearestSoundingSite(LatLon(Location.x, Location.y))
-                        if (args[z] == "WFO_FOR_GOES")
-                            args[z] = Location.wfo.lowercase(Locale.US)
-                        if (args[z] == "STATE_LOWER")
-                            args[z] = Location.state.lowercase(Locale.US)
-                        if (args[z] == "STATE_UPPER")
-                            args[z] = Location.state
-                        if (args[z] == "RID_FOR_CA")
-                            args[z] = Location.rid
-                    }
-                    if (cl != null && id != null) {
-                        val intent = Intent(MyApplication.appContext, cl)
-                        intent.putExtra(id, args)
-                        startActivity(intent)
-                    }
-                } else {
-                    Route.vis(activityReference)
-                }
-            }
-        }
+        UtilityHomeScreen.launchOnHomescreen(activityReference, homeScreenImageCards)
     }
 
     private fun getAllRadars() {
