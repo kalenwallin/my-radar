@@ -67,22 +67,6 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_wpcimages, R.menu.wpcimages, iconsEvenlySpaced = true, bottomToolbar = false)
-        touchImage = TouchImage(this, R.id.img)
-        touchImage.connectClick(this)
-        touchImage.connect2(::showNextImg, ::showPrevImg)
-//        touchImage.connect(object : OnSwipeTouchListener(this) {
-//            override fun onSwipeLeft() {
-//                if (touchImage.currentZoom < 1.01f) {
-//                    showNextImg()
-//                }
-//            }
-//
-//            override fun onSwipeRight() {
-//                if (touchImage.currentZoom < 1.01f) {
-//                    showPrevImg()
-//                }
-//            }
-//        })
         val arguments = intent.getStringArrayExtra(URL)!!
         arguments.let {
             if (arguments.size > 1 && arguments[0] == "HS") {
@@ -90,6 +74,9 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 calledFromHomeScreen = true
             }
         }
+        touchImage = TouchImage(this, R.id.img)
+        touchImage.connectClick(this)
+        touchImage.connect2(::showNextImg, ::showPrevImg)
         UtilityWpcImages.create()
         objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcImages.groups, UtilityWpcImages.longCodes, UtilityWpcImages.shortCodes, "WPG_IMG")
         objectNavDrawerCombo.connect { getContent() }
