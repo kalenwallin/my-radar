@@ -45,7 +45,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     companion object { const val URL = "" }
 
     private var imgUrl = ""
-    private lateinit var image: TouchImage
+    private lateinit var touchImage: TouchImage
     private lateinit var imageMap: ObjectImageMap
     private var office = ""
     private var firstTime = true
@@ -67,9 +67,9 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_spcsoundings, R.menu.spcsoundings, true)
         objectToolbarBottom.connect(this)
         star = objectToolbarBottom.getFavIcon()
-        image = TouchImage(this, toolbar, toolbarBottom, R.id.iv)
+        touchImage = TouchImage(this, toolbar, toolbarBottom, R.id.iv)
         office = UtilityLocation.getNearestSoundingSite(Location.latLon)
-        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(image.get()))
+        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(touchImage.get()))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToSnd)
         getContent()
     }
@@ -91,10 +91,10 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun showImage(bitmap: Bitmap) {
-        image.visibility = View.VISIBLE
-        image.set(bitmap)
-        image.setMaxZoom(4f)
-        image.firstRun("SOUNDING")
+        touchImage.visibility = View.VISIBLE
+        touchImage.set(bitmap)
+        touchImage.setMaxZoom(4f)
+        touchImage.firstRun("SOUNDING")
         Utility.writePref(this, "SOUNDING_SECTOR", office)
     }
 
@@ -106,14 +106,14 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun showSpcPlot(bitmap: Bitmap) {
-        image.visibility = View.VISIBLE
-        image.set(bitmap)
-        image.setMaxZoom(4f)
+        touchImage.visibility = View.VISIBLE
+        touchImage.set(bitmap)
+        touchImage.setMaxZoom(4f)
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_share -> UtilityShare.bitmap(this, "$office sounding", image)
+            R.id.action_share -> UtilityShare.bitmap(this, "$office sounding", touchImage)
             R.id.action_250mb -> setPlotAndGet("250")
             R.id.action_300mb -> setPlotAndGet("300")
             R.id.action_500mb -> setPlotAndGet("500")
@@ -137,7 +137,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     private fun mapSwitch(location: String) {
         office = location
         getContent()
-        image.resetZoom()
+        touchImage.resetZoom()
     }
 
     private fun toggleFavorite() {
@@ -166,7 +166,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     override fun onStop() {
-        image.imgSavePosnZoom("SOUNDING")
+        touchImage.imgSavePosnZoom("SOUNDING")
         super.onStop()
     }
 }
