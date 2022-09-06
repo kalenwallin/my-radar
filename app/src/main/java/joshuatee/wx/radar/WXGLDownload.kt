@@ -131,31 +131,21 @@ class WXGLDownload {
             }
             try {
                 val seq = mostRecentSn.replace("sn.", "").toIntOrNull() ?: 0
-                var j = 0
                 var k = seq - frameCount + 1
-                while (j < frameCount) {
+                repeat(frameCount) {
                     // files range from 0000 to 0250, if num is negative add 251
                     var tmpK = k
                     if (tmpK < 0) {
                         tmpK += 251
                     }
-                    // fileList.add("sn." + String.format("%4s", tmpK.toString()).replace(' ', '0'))
                     fileList.add("sn." + To.stringPadLeftZeros(tmpK, 4))
                     k += 1
-                    j += 1
                 }
                 fileList.forEach { file ->
                     val url = getRadarDirectoryUrl(radarSite, product, ridPrefix) + file
                     val inputStream = url.getInputStream()
                     inputStream?.let { UtilityIO.saveInputStream(context, inputStream, file) }
                 }
-//                j = 0
-//                while (j < fileList.size) {
-//                    val url = getRadarDirectoryUrl(radarSite, product, ridPrefix) + fileList[j]
-//                    val inputStream = url.getInputStream()
-//                    inputStream?.let { UtilityIO.saveInputStream(context, inputStream, fileList[j]) }
-//                    j += 1
-//                }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
