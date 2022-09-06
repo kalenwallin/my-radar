@@ -49,7 +49,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
 
     companion object { const val TYPE = "" }
 
-    private lateinit var image: TouchImage
+    private lateinit var touchImage: TouchImage
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private lateinit var imageCollection: ObjectImagesCollection
     // TODO FIXME use ObjectAnimate if possible
@@ -74,8 +74,8 @@ class ImageCollectionActivity : VideoRecordActivity() {
         val arguments = intent.getStringArrayExtra(TYPE)!!
         imageCollection = ObjectImagesCollection.map[arguments[0]]!!
         objectNavDrawer = ObjectNavDrawer(this, imageCollection.labels, imageCollection.urls, ::getContent)
-        image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, imageCollection.prefTokenIdx)
-        image.connect(objectNavDrawer, ::getContent)
+        touchImage = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, imageCollection.prefTokenIdx)
+        touchImage.connect(objectNavDrawer, ::getContent)
         objectNavDrawer.index = Utility.readPrefInt(this, imageCollection.prefTokenIdx, 0)
         toolbar.setOnClickListener { objectNavDrawer.open() }
         getContent()
@@ -93,12 +93,12 @@ class ImageCollectionActivity : VideoRecordActivity() {
 
     private fun showImage(bitmap: Bitmap) {
         if (objectNavDrawer.url.contains("large_latestsfc.gif")) {
-            image.setMaxZoom(16.0f)
+            touchImage.setMaxZoom(16.0f)
         } else {
-            image.setMaxZoom(4.0f)
+            touchImage.setMaxZoom(4.0f)
         }
-        image.set(bitmap)
-        image.firstRun(imageCollection.prefImagePosition)
+        touchImage.set(bitmap)
+        touchImage.firstRun(imageCollection.prefImagePosition)
         invalidateOptionsMenu()
     }
 
@@ -121,7 +121,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, imageCollection.title, image)
+                    UtilityShare.bitmap(this, imageCollection.title, touchImage)
                 }
             else -> return super.onOptionsItemSelected(item)
         }
@@ -129,13 +129,13 @@ class ImageCollectionActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        image.imgSavePosnZoom(imageCollection.prefImagePosition)
+        touchImage.imgSavePosnZoom(imageCollection.prefImagePosition)
         super.onStop()
     }
 
     private fun getAnimate() {
         FutureVoid(this,
             { animDrawable = UtilityGoesFullDisk.getAnimation(this, objectNavDrawer.url) })
-            { UtilityImgAnim.startAnimation(animDrawable, image) }
+            { UtilityImgAnim.startAnimation(animDrawable, touchImage) }
     }
 }
