@@ -36,8 +36,8 @@ import joshuatee.wx.util.UtilityShare
 
 class SpcCompmapActivity : BaseActivity() {
 
-    private var layerStr = ""
-    private lateinit var image: TouchImage
+    private var layerString = ""
+    private lateinit var touchImage: TouchImage
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private val paramList = UtilitySpcCompmap.labels.toMutableList()
 
@@ -48,7 +48,7 @@ class SpcCompmapActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.shared_multigraphics, false)
-        image = TouchImage(this, R.id.iv)
+        touchImage = TouchImage(this, R.id.iv)
         setupNavDrawer()
         toolbar.setOnClickListener { objectNavDrawer.open() }
         setupLayerString()
@@ -63,18 +63,18 @@ class SpcCompmapActivity : BaseActivity() {
             val positionStr = UtilitySpcCompmap.urlIndex[position]
             if (paramList[position].contains("(on)")) {
                 paramList[position] = paramList[position].replace("\\(on\\) ".toRegex(), "")
-                layerStr = layerStr.replace("a$positionStr:", "")
+                layerString = layerString.replace("a$positionStr:", "")
             } else {
                 paramList[position] = "(on) " + paramList[position]
-                layerStr = layerStr + "a" + positionStr + ":"
+                layerString = layerString + "a" + positionStr + ":"
             }
             getContent()
         }
     }
 
     private fun setupLayerString() {
-        layerStr = Utility.readPref(this, "SPCCOMPMAP_LAYERSTR", "a7:a19:") // mslp, hpc fronts
-        val items = layerStr.split(":").dropLastWhile { it.isEmpty() }
+        layerString = Utility.readPref(this, "SPCCOMPMAP_LAYERSTR", "a7:a19:") // mslp, hpc fronts
+        val items = layerString.split(":").dropLastWhile { it.isEmpty() }
         items.forEach {
             selectItemNoGet(it.replace("a", "").toIntOrNull() ?: 0)
         }
@@ -101,13 +101,13 @@ class SpcCompmapActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureBytes2(this, { UtilitySpcCompmap.getImage(this@SpcCompmapActivity, layerStr) }, ::showImage)
+        FutureBytes2(this, { UtilitySpcCompmap.getImage(this, layerString) }, ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {
-        image.set(bitmap)
-        image.firstRun("SPCCOMPMAP")
-        Utility.writePref(this, "SPCCOMPMAP_LAYERSTR", layerStr)
+        touchImage.set(bitmap)
+        touchImage.firstRun("SPCCOMPMAP")
+        Utility.writePref(this, "SPCCOMPMAP_LAYERSTR", layerString)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
@@ -125,14 +125,14 @@ class SpcCompmapActivity : BaseActivity() {
             return true
         }
         when (item.itemId) {
-            R.id.action_share -> UtilityShare.bitmap(this, "SPC Compmap", image)
+            R.id.action_share -> UtilityShare.bitmap(this, "SPC Compmap", touchImage)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
     }
 
     override fun onStop() {
-        image.imgSavePosnZoom("SPCCOMPMAP")
+        touchImage.imgSavePosnZoom("SPCCOMPMAP")
         super.onStop()
     }
 }
