@@ -48,7 +48,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     companion object { const val URL = "" }
 
     private lateinit var objectAnimate: ObjectAnimate
-    private lateinit var image: TouchImage
+    private lateinit var touchImage: TouchImage
     private lateinit var objectNavDrawer: ObjectNavDrawer
     private val prefImagePosition = "RADARMOSAICNWS"
     private val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
@@ -69,11 +69,11 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(URL)!!
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
-        image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
-        objectAnimate = ObjectAnimate(this, image)
+        touchImage = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
+        objectAnimate = ObjectAnimate(this, touchImage)
         toolbar.setOnClickListener { objectNavDrawer.open() }
-        image.setMaxZoom(8.0f)
-        image.connect(objectNavDrawer) { getContent() }
+        touchImage.setMaxZoom(8.0f)
+        touchImage.connect(objectNavDrawer) { getContent() }
         if (arguments.isNotEmpty() && arguments[0] != "") {
             sector = Utility.readPref(this, prefTokenSector, sector)
             saveLocation = true
@@ -94,8 +94,8 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     private fun showImage(bitmap: Bitmap) {
-        image.set(bitmap)
-        image.firstRun(prefImagePosition)
+        touchImage.set(bitmap)
+        touchImage.firstRun(prefImagePosition)
         if (saveLocation) {
             Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
         }
@@ -123,7 +123,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, "NWS mosaic", image)
+                    UtilityShare.bitmap(this, "NWS mosaic", touchImage)
                 }
             }
             else -> return super.onOptionsItemSelected(item)
@@ -132,7 +132,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     override fun onStop() {
-        image.imgSavePosnZoom(prefImagePosition)
+        touchImage.imgSavePosnZoom(prefImagePosition)
         super.onStop()
     }
 }
