@@ -142,7 +142,7 @@ class WXGLDownload {
             if (list.isEmpty()) {
                 return listOf("")
             }
-            val arrLength = list.size
+            //val arrLength = list.size
             var additionalAdd = 0
             val fnSize = list[list.size - 2].toIntOrNull() ?: 1
             val fnPrevSize = list[list.size - 4].toIntOrNull() ?: 1
@@ -151,7 +151,7 @@ class WXGLDownload {
                 additionalAdd = 1
             }
             (0 until frameCount).forEach { count ->
-                val token = list.getOrNull(arrLength - (frameCount - count + additionalAdd) * 2 + 1)
+                val token = list.getOrNull(list.size - (frameCount - count + additionalAdd) * 2 + 1)
                 if (token != null) {
                     fileList.add(token)
                     val inputStream = (baseUrl + token).getInputStream()
