@@ -7,6 +7,7 @@
 * [REF] rename in UtilityHomeScreen
 * [REF] ObjectNhc in prep for usage by notif (instead of UtilityNhc)
 * [ADD] move from android-ndk-r23b to android-ndk-r25b
+* [FIX] SPC Meso multipane not saving x/y/zoom on exit
 ```
 -    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.0'
 -    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.0'

@@ -35,7 +35,7 @@ class TouchImage {
 
     private var img: TouchImageView2
     private val context: Context
-    private var imageLoaded = false
+    var imageLoaded = false
     private var firstRun = false
     private var prefTokenIdx = ""
     private var drw: ObjectNavDrawer? = null
@@ -197,9 +197,15 @@ class TouchImage {
             if (poi != null) {
                 var x = poi.x
                 var y = poi.y
-                if (x.isNaN()) x = 1.0f
-                if (y.isNaN()) y = 1.0f
-                if (z.isNaN()) z = 1.0f
+                if (x.isNaN()) {
+                    x = 1.0f
+                }
+                if (y.isNaN()) {
+                    y = 1.0f
+                }
+                if (z.isNaN()) {
+                    z = 1.0f
+                }
                 Utility.writePrefFloat(context, prefStr + "_X", x)
                 Utility.writePrefFloat(context, prefStr + "_Y", y)
                 Utility.writePrefFloat(context, prefStr + "_ZOOM", z)

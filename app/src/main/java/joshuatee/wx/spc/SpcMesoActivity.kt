@@ -197,6 +197,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             (0 until numPanes).forEach {
                     if (numPanes > 1) {
                         UtilityImg.resizeViewAndSetImage(this, displayData.bitmaps[it], displayData.image[it].get() as ImageView)
+                        displayData.image[it].imageLoaded = true
                     } else {
                         displayData.image[it].set(displayData.bitmaps[it])
                     }
