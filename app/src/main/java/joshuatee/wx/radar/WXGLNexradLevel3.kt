@@ -216,10 +216,6 @@ class WXGLNexradLevel3 internal constructor() {
             val volumeScanDate = dis.readUnsignedShort().toShort()
             val volumeScanTime = dis.readInt()
             writeTime(context, volumeScanDate, volumeScanTime, radarStatus, site)
-//            val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
-//            val radarInfo = formatRadarString(date)
-//            WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
-//            timestamp = radarInfo
             val productGenerationDate = dis.readUnsignedShort().toShort()
             val productGenerationTime = dis.readInt()
             //final short        product_generation_date = (short) dis.readUnsignedShort();

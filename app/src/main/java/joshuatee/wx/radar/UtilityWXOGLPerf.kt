@@ -61,8 +61,8 @@ internal object UtilityWXOGLPerf {
             var angleCos: Float
             var angleVSin: Float
             var angleVCos: Float
-            var angleNext = 0f
-            var angle0 = 0f
+            var angleNext = 0.0f
+            var angle0 = 0.0f
             val numberOfRadials = radarBuffers.numberOfRadials
             for (radialNumber in 0 until numberOfRadials) {
                 numberOfRleHalfWords = dataInputStream.readUnsignedShort()
@@ -207,6 +207,9 @@ internal object UtilityWXOGLPerf {
         return totalBins
     }
 
+    //
+    // canvas based widget
+    //
     fun decode8BitWX(context: Context, src: String, radialStartAngle: ByteBuffer, binWord: ByteBuffer): Short {
         var numberOfRangeBins = 0
         try {
@@ -269,6 +272,9 @@ internal object UtilityWXOGLPerf {
         return numberOfRangeBins.toShort()
     }
 
+    //
+    // canvas based widget
+    //
     fun rect8bitwx(rBuff: ByteBuffer, binStart: Float, binSize: Float, levelCount: Int, angle: Float, angleV: Float, centerX: Int, centerY: Int) {
         rBuff.position(0)
         rBuff.putFloat(binStart * cos(angle / M_180_div_PI) + centerX)
