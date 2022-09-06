@@ -751,7 +751,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type).toList()
             PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers).toList()
             else -> if (buffers.warningType != null) {
-                list = WXGLPolygonWarnings.addGeneric(projectionNumbers, buffers.warningType!!).toList()
+                list = WXGLPolygonWarnings.add(projectionNumbers, buffers.warningType!!).toList()
             }
         }
         buffers.breakSize = 15000
