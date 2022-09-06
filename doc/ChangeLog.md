@@ -42,6 +42,7 @@
 * [REF] misc refactor
 * [REF] XML layout/Menu cleanup - part 1
 * [ADD] AWC beta website API to obs sites
+* [FIX] SPC Compmap navigation drawer on/off for each parametar was not showing correctly
 
 ## 55698 2022_09_05
 * [REF] refactor in notif code cont

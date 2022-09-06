@@ -71,14 +71,12 @@ class SpcCompmapActivity : BaseActivity() {
             }
             getContent()
             objectNavDrawer.updateLists(paramList)
-            UtilityLog.d("WXRADAR", layerString)
         }
     }
 
     private fun setupLayerString() {
         layerString = Utility.readPref(this, "SPCCOMPMAP_LAYERSTR", "a7:a19:") // mslp, hpc fronts
         val items = layerString.split(":").dropLastWhile { it.isEmpty() }
-        UtilityLog.d("WXRADAR", items.toString())
         items.forEach {
             selectItemNoGet(it.replace("a", "").toIntOrNull() ?: 0)
         }
