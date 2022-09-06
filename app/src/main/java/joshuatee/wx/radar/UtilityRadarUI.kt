@@ -74,7 +74,7 @@ internal object UtilityRadarUI {
         }
     }
 
-    fun showNearestProduct(context: Context, polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView) {
+    fun showNearestMcd(context: Context, polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView) {
         val numberString = UtilityWatch.show(wxglSurfaceView.latLon, polygonType)
         if (numberString != "") {
             Route.mcd(context, numberString, polygonType.toString())

@@ -156,9 +156,9 @@ class NexradLongPressMenu(
             when {
                 s.contains("miles from") -> {}
                 s.contains("Show Warning") -> UtilityRadarUI.showNearestWarning(activity, wxglSurfaceView)
-                s.contains("Show Watch") -> UtilityRadarUI.showNearestProduct(activity, PolygonType.WATCH, wxglSurfaceView)
-                s.contains("Show MCD") -> UtilityRadarUI.showNearestProduct(activity, PolygonType.MCD, wxglSurfaceView)
-                s.contains("Show MPD") -> UtilityRadarUI.showNearestProduct(activity, PolygonType.MPD, wxglSurfaceView)
+                s.contains("Show Watch") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.WATCH, wxglSurfaceView)
+                s.contains("Show MCD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MCD, wxglSurfaceView)
+                s.contains("Show MPD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MPD, wxglSurfaceView)
                 s.startsWith("Observation") -> UtilityRadarUI.getMetar(wxglSurfaceView, activity)
                 s.startsWith("Forecast") -> Route.forecast(activity, wxglSurfaceView)
                 s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, wxglSurfaceView)
