@@ -27,7 +27,6 @@ import android.view.View
 import joshuatee.wx.util.ImageMap
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.MyApplication
-import joshuatee.wx.radar.UtilityWXGLTextObject
 import joshuatee.wx.radar.WXGLTextObject
 import joshuatee.wx.util.Utility
 

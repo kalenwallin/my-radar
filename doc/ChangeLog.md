@@ -35,7 +35,6 @@
 // [FIX] seperate the cc/7day notif timer from the widget download timer
 // [ADD] push fdroid ./builtit -t
 // [ADD] UtilityWidget.uriShareAndGenerate try some new suggested code for grant perms on fileprovider
-// [REF] rename radar/UtilityWXOGL*
 ```
 [[_TOC_]]
 
