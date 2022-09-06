@@ -56,7 +56,7 @@ object UtilityUSImgWX {
         }
         val inputStream: InputStream?
         if (!product.contains("L2")) {
-            val url = WXGLDownload.getRadarFileUrl(radarSite, product, tdwr)
+            val url = WXGLDownload.getRadarFileUrl(radarSite, product)
             inputStream = url.getInputStream()
             inputStream?.let { UtilityIO.saveInputStream(context, it, "nids") }
         } else {

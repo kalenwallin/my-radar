@@ -239,7 +239,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // if set, its part of an anim sequence
         //
         if (radarBuffers.fileName == "") {
-            ridPrefixGlobal = WXGLDownload.getRadarFile(context, urlStr, this.rid, prod, indexString, tdwr)
+            ridPrefixGlobal = WXGLDownload.getRadarFile(context, urlStr, this.rid, prod, indexString)
             radarBuffers.fileName = if (!product.contains("L2")) {
                 val l3BaseFn = "nids"
                 l3BaseFn + indexString

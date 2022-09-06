@@ -56,22 +56,23 @@ class WXGLDownload {
             return ridPrefix
         }
 
-        private fun getRidPrefix(radarSite: String, tdwr: Boolean): String {
-            var ridPrefix = when (radarSite) {
-                "JUA" -> "t"
-                "HKI", "HMO", "HKM", "HWA", "APD", "ACG", "AIH", "AHG", "AKC", "ABC", "AEC", "GUA" -> "p"
-                else -> "k"
-            }
-            if (tdwr) {
-                ridPrefix = ""
-            }
-            return ridPrefix
-        }
+//        private fun getRidPrefix(radarSite: String, tdwr: Boolean): String {
+//            var ridPrefix = when (radarSite) {
+//                "JUA" -> "t"
+//                "HKI", "HMO", "HKM", "HWA", "APD", "ACG", "AIH", "AHG", "AKC", "ABC", "AEC", "GUA" -> "p"
+//                else -> "k"
+//            }
+//            if (tdwr) {
+//                ridPrefix = ""
+//            }
+//            return ridPrefix
+//        }
 
-        fun getRadarFile(context: Context, urlStr: String, radarSite: String, product: String, indexString: String, tdwr: Boolean): String {
-            val ridPrefix = getRidPrefix(radarSite, tdwr)
+        fun getRadarFile(context: Context, urlStr: String, radarSite: String, product: String, indexString: String): String {
+//            val ridPrefix = getRidPrefix(radarSite, tdwr)
+            val ridPrefix = getRidPrefix(radarSite, product)
             if (!product.contains("L2")) {
-                val inputStream = getRadarFileUrl(radarSite, product, tdwr).getInputStream()
+                val inputStream = getRadarFileUrl(radarSite, product).getInputStream()
                 val l3BaseFn = "nids"
                 inputStream?.let { UtilityIO.saveInputStream(context, inputStream, l3BaseFn + indexString + "_d") }
                 UtilityFileManagement.moveFile(context, l3BaseFn + indexString + "_d", l3BaseFn + indexString)
@@ -176,7 +177,7 @@ class WXGLDownload {
         }
 
         fun getLevel2Url(radarSite: String): String {
-            val ridPrefix = getRidPrefix(radarSite, false).uppercase(Locale.US)
+            val ridPrefix = getRidPrefix(radarSite, "N0Q").uppercase(Locale.US)
             val baseUrl = "$nwsRadarLevel2Pub$ridPrefix$radarSite/"
             val list = (baseUrl + "dir.list").getHtmlSep().replace("<br>", " ").split(" ").dropLastWhile { it.isEmpty() }
             if (list.size < 4) {
@@ -216,7 +217,7 @@ class WXGLDownload {
         }
 
         private fun iowaMesoL2Archive(radarSite: String, url: String): String {
-            val ridPrefix = getRidPrefix(radarSite, false).uppercase(Locale.US)
+            val ridPrefix = getRidPrefix(radarSite, "N0Q").uppercase(Locale.US)
             val baseUrl = "http://mesonet-nexrad.agron.iastate.edu/level2/raw/$ridPrefix$radarSite/"
             val tmpStr = (baseUrl + "dir.list").getHtmlSep()
             val regexp = ".*?($ridPrefix$url[0-9]).*?"
@@ -224,13 +225,13 @@ class WXGLDownload {
         }
 
         fun getNidsTab(context: Context, product: String, radarSite: String, fileName: String) {
-            val url = getRadarFileUrl(radarSite, product, false)
+            val url = getRadarFileUrl(radarSite, product)
             val inputStream = url.getInputStream()
             inputStream?.let { UtilityIO.saveInputStream(context, it, fileName) }
         }
 
-        fun getRadarFileUrl(radarSite: String, product: String, tdwr: Boolean): String {
-            val ridPrefix = getRidPrefix(radarSite, tdwr)
+        fun getRadarFileUrl(radarSite: String, product: String): String {
+            val ridPrefix = getRidPrefix(radarSite, product)
             return GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/sn.last"
         }
 
