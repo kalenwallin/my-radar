@@ -142,7 +142,6 @@ class WXGLDownload {
             if (list.isEmpty()) {
                 return listOf("")
             }
-            //val arrLength = list.size
             var additionalAdd = 0
             val fnSize = list[list.size - 2].toIntOrNull() ?: 1
             val fnPrevSize = list[list.size - 4].toIntOrNull() ?: 1

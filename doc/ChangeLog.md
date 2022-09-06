@@ -39,7 +39,8 @@
 ```
 [[_TOC_]]
 
-## 55699 2022_09_05
+## 55699 2022_09_06
+* [REF] misc refactor
 * [REF] XML layout/Menu cleanup - part 1
 * [ADD] AWC beta website API to obs sites
 
