@@ -45,13 +45,14 @@ object UtilityUSImgWX {
 
     fun layeredImg(context: Context, radarSiteArg: String, product: String): Bitmap {
         var radarSite = radarSiteArg
-        var tdwr = false
-        var ridTdwr = ""
+//        var tdwr = false
+//        var ridTdwr = ""
         var scaleType = ProjectionType.WX_RENDER
         if (WXGLNexrad.isProductTdwr(product)) {
-            ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
-            tdwr = true
-            radarSite = ridTdwr
+//            ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
+//            tdwr = true
+//            radarSite = ridTdwr
+            radarSite = WXGLNexrad.getTdwrFromRid(radarSite)
             scaleType = ProjectionType.WX_RENDER_48
         }
         val inputStream: InputStream?
@@ -81,9 +82,9 @@ object UtilityUSImgWX {
             } else {
                 UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
             }
-            if (tdwr) {
-                radarSite = ridTdwr
-            }
+//            if (tdwr) {
+//                radarSite = ridTdwr
+//            }
             UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
             layers.add(colorDrawable)
@@ -98,13 +99,14 @@ object UtilityUSImgWX {
 
     fun layeredImgFromFile(context: Context, radarSiteArg: String, product: String, idxStr: String): Bitmap {
         var radarSite = radarSiteArg
-        var tdwr = false
-        var ridTdwr = ""
+//        var tdwr = false
+//        var ridTdwr = ""
         var scaleType = ProjectionType.WX_RENDER
         if (WXGLNexrad.isProductTdwr(product)) {
-            ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
-            tdwr = true
-            radarSite = ridTdwr
+//            ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
+//            tdwr = true
+//            radarSite = ridTdwr
+            radarSite = WXGLNexrad.getTdwrFromRid(radarSite)
             scaleType = ProjectionType.WX_RENDER_48
         }
         val layers = mutableListOf<Drawable>()
@@ -120,9 +122,9 @@ object UtilityUSImgWX {
         } else {
             UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
         }
-        if (tdwr) {
-            radarSite = ridTdwr
-        }
+//        if (tdwr) {
+//            radarSite = ridTdwr
+//        }
         UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
         layers.add(colorDrawable)
