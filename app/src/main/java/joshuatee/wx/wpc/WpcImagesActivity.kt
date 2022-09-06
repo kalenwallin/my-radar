@@ -43,7 +43,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     private var timePeriod = 1
     private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
-    private lateinit var image: TouchImage
+    private lateinit var touchImage: TouchImage
     private var calledFromHomeScreen = false
     private var homeScreenId = ""
     private val prefImagePosition = "WPCIMG"
@@ -67,21 +67,22 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_wpcimages, R.menu.wpcimages, iconsEvenlySpaced = true, bottomToolbar = false)
-        image = TouchImage(this, R.id.img)
-        image.connectClick(this)
-        image.connect(object : OnSwipeTouchListener(this) {
-            override fun onSwipeLeft() {
-                if (image.currentZoom < 1.01f) {
-                    showNextImg()
-                }
-            }
-
-            override fun onSwipeRight() {
-                if (image.currentZoom < 1.01f) {
-                    showPrevImg()
-                }
-            }
-        })
+        touchImage = TouchImage(this, R.id.img)
+        touchImage.connectClick(this)
+        touchImage.connect2(::showNextImg, ::showPrevImg)
+//        touchImage.connect(object : OnSwipeTouchListener(this) {
+//            override fun onSwipeLeft() {
+//                if (touchImage.currentZoom < 1.01f) {
+//                    showNextImg()
+//                }
+//            }
+//
+//            override fun onSwipeRight() {
+//                if (touchImage.currentZoom < 1.01f) {
+//                    showPrevImg()
+//                }
+//            }
+//        })
         val arguments = intent.getStringArrayExtra(URL)!!
         arguments.let {
             if (arguments.size > 1 && arguments[0] == "HS") {
@@ -129,8 +130,8 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     }
 
     private fun update(bitmap: Bitmap) {
-        image.set(bitmap)
-        image.firstRun(prefImagePosition)
+        touchImage.set(bitmap)
+        touchImage.firstRun(prefImagePosition)
         invalidateOptionsMenu()
     }
 
@@ -161,7 +162,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else
-                    UtilityShare.bitmap(this, objectNavDrawerCombo.getLabel(), image)
+                    UtilityShare.bitmap(this, objectNavDrawerCombo.getLabel(), touchImage)
             }
             else -> return super.onOptionsItemSelected(item)
         }
@@ -175,7 +176,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     }
 
     override fun onStop() {
-        image.imgSavePosnZoom(prefImagePosition)
+        touchImage.imgSavePosnZoom(prefImagePosition)
         super.onStop()
     }
 

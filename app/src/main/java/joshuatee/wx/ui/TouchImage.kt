@@ -143,6 +143,22 @@ class TouchImage {
         })
     }
 
+    fun connect2(left: () -> Unit, right: () -> Unit) {
+        img.setOnTouchListener(object : OnSwipeTouchListener(context) {
+            override fun onSwipeLeft() {
+                if (img.currentZoom < 1.01f) {
+                    left()
+                }
+            }
+
+            override fun onSwipeRight() {
+                if (img.currentZoom < 1.01f) {
+                    right()
+                }
+            }
+        })
+    }
+
     fun showNextImg(drw: ObjectNavDrawer, fn: () -> Unit) {
         drw.index += 1
         if (drw.index == drw.getUrlCount()) {
