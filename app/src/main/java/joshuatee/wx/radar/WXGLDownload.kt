@@ -144,13 +144,18 @@ class WXGLDownload {
                     k += 1
                     j += 1
                 }
-                j = 0
-                while (j < fileList.size) {
-                    val url = getRadarDirectoryUrl(radarSite, product, ridPrefix) + fileList[j]
+                fileList.forEach { file ->
+                    val url = getRadarDirectoryUrl(radarSite, product, ridPrefix) + file
                     val inputStream = url.getInputStream()
-                    inputStream?.let { UtilityIO.saveInputStream(context, inputStream, fileList[j]) }
-                    j += 1
+                    inputStream?.let { UtilityIO.saveInputStream(context, inputStream, file) }
                 }
+//                j = 0
+//                while (j < fileList.size) {
+//                    val url = getRadarDirectoryUrl(radarSite, product, ridPrefix) + fileList[j]
+//                    val inputStream = url.getInputStream()
+//                    inputStream?.let { UtilityIO.saveInputStream(context, inputStream, fileList[j]) }
+//                    j += 1
+//                }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
