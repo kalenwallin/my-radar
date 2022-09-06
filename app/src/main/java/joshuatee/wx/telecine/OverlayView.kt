@@ -195,7 +195,7 @@ internal class OverlayView private constructor(
         fun createLayoutParams(context: Context): WindowManager.LayoutParams {
             val res = context.resources
             val width = res.getDimensionPixelSize(R.dimen.overlay_width)
-            var height = res.getDimensionPixelSize(R.dimen.overlay_height_m)
+            val height = res.getDimensionPixelSize(R.dimen.overlay_height_m)
             val layoutFlag: Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
             } else {

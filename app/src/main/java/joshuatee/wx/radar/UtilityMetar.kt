@@ -33,7 +33,6 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityMetar {
