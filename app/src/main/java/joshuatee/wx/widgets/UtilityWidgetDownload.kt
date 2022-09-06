@@ -28,7 +28,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.nhc.UtilityNhc
+import joshuatee.wx.nhc.ObjectNhc
 import joshuatee.wx.objects.*
 import joshuatee.wx.radar.UtilityMetar
 import joshuatee.wx.settings.Location
@@ -213,8 +213,8 @@ internal object UtilityWidgetDownload {
     }
 
     private fun nhc(context: Context, type: WidgetFile) {
-        val bitmap1 = UtilityNhc.widgetImageUrlBottom.getImage()
-        val bitmap2 = UtilityNhc.widgetImageUrlTop.getImage()
+        val bitmap1 = ObjectNhc.widgetImageUrlBottom.getImage()
+        val bitmap2 = ObjectNhc.widgetImageUrlTop.getImage()
         val combinedBitmap = UtilityImg.mergeImagesVertically(listOf(bitmap1, bitmap2))
         saveImage(context, combinedBitmap, type.fileName + "0")
     }

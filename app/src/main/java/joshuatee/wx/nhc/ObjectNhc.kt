@@ -38,26 +38,26 @@ class ObjectNhc(val context: Context, box: VBox) {
     private var imagesPerRow = 2
     private val boxRows = mutableListOf<HBox>()
     private val regionMap = mutableMapOf<NhcOceanEnum, ObjectNhcRegionSummary>()
-    private var ids = listOf<String>()
-    private var binNumbers = listOf<String>()
-    private var names = listOf<String>()
-    private var classifications = listOf<String>()
-    private var intensities = listOf<String>()
-    private var pressures = listOf<String>()
-    private var latitudes = listOf<String>()
-    private var longitudes = listOf<String>()
-    private var movementDirs = listOf<String>()
-    private var movementSpeeds = listOf<String>()
-    private var lastUpdates = listOf<String>()
-    private var statusList = mutableListOf<String>()
-    private var publicAdvisoriesChunk = listOf<String>()
-    private var forecastAdvisoriesChunk = listOf<String>()
-    private var forecastDiscussionsChunk = listOf<String>()
-    private var windSpeedProbabilitiesChunk = listOf<String>()
-    private var publicAdvisories = mutableListOf<String>()
-    private var forecastAdvisories = mutableListOf<String>()
-    private var forecastDiscussions = mutableListOf<String>()
-    private var windSpeedProbabilities = mutableListOf<String>()
+//    private var ids = listOf<String>()
+//    private var binNumbers = listOf<String>()
+//    private var names = listOf<String>()
+//    private var classifications = listOf<String>()
+//    private var intensities = listOf<String>()
+//    private var pressures = listOf<String>()
+//    private var latitudes = listOf<String>()
+//    private var longitudes = listOf<String>()
+//    private var movementDirs = listOf<String>()
+//    private var movementSpeeds = listOf<String>()
+//    private var lastUpdates = listOf<String>()
+//    private var statusList = mutableListOf<String>()
+//    private var publicAdvisoriesChunk = listOf<String>()
+//    private var forecastAdvisoriesChunk = listOf<String>()
+//    private var forecastDiscussionsChunk = listOf<String>()
+//    private var windSpeedProbabilitiesChunk = listOf<String>()
+//    private var publicAdvisories = mutableListOf<String>()
+//    private var forecastAdvisories = mutableListOf<String>()
+//    private var forecastDiscussions = mutableListOf<String>()
+//    private var windSpeedProbabilities = mutableListOf<String>()
     val bitmaps = mutableListOf<Bitmap>()
     private val images = mutableListOf<Image>()
     val urls = mutableListOf<String>()
@@ -83,89 +83,104 @@ class ObjectNhc(val context: Context, box: VBox) {
         showImageData()
     }
 
-    fun getTextData() {
-        objectNhcStormDetails.clear()
-        statusList.clear()
-        val url = GlobalVariables.nwsNhcWebsitePrefix + "/CurrentStorms.json"
-        //val url = "https://www.nhc.noaa.gov/productexamples/NHC_JSON_Sample.json"
-        val html = url.getHtml()
-        ids = html.parseColumn("\"id\": \"(.*?)\"")
-        binNumbers = html.parseColumn("\"binNumber\": \"(.*?)\"")
-        names = html.parseColumn("\"name\": \"(.*?)\"")
-        classifications = html.parseColumn("\"classification\": \"(.*?)\"")
-        intensities = html.parseColumn("\"intensity\": \"(.*?)\"")
-        pressures = html.parseColumn("\"pressure\": \"(.*?)\"")
-        // sample data not quoted for these two
-        //intensities = html.parseColumn("\"intensity\": (.*?),");
-        //pressures = html.parseColumn("\"pressure\": (.*?),");
-        //
-        latitudes = html.parseColumn("\"latitude\": \"(.*?)\"")
-        longitudes = html.parseColumn("\"longitude\": \"(.*?)\"")
-        movementDirs = html.parseColumn("\"movementDir\": (.*?),")
-        movementSpeeds = html.parseColumn("\"movementSpeed\": (.*?),")
-        lastUpdates = html.parseColumn("\"lastUpdate\": \"(.*?)\"")
+    fun getText() {
+        objectNhcStormDetails = getTextData(context).toMutableList()
+    }
 
-        // REMOVE Jul 22
+    companion object {
+
+        const val widgetImageUrlTop = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_0d0.png"
+        const val widgetImageUrlBottom = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_0d0.png"
+
+        fun getTextData(context: Context): List<ObjectNhcStormDetails> {
+            val objectNhcStormDetails = mutableListOf<ObjectNhcStormDetails>()
+            val statusList = mutableListOf<String>()
+            val publicAdvisories = mutableListOf<String>()
+            val forecastAdvisories = mutableListOf<String>()
+            val forecastDiscussions = mutableListOf<String>()
+            val windSpeedProbabilities = mutableListOf<String>()
+            val url = GlobalVariables.nwsNhcWebsitePrefix + "/CurrentStorms.json"
+            //val url = "https://www.nhc.noaa.gov/productexamples/NHC_JSON_Sample.json"
+            val html = url.getHtml()
+            val ids = html.parseColumn("\"id\": \"(.*?)\"")
+            val binNumbers = html.parseColumn("\"binNumber\": \"(.*?)\"")
+            val names = html.parseColumn("\"name\": \"(.*?)\"")
+            val classifications = html.parseColumn("\"classification\": \"(.*?)\"")
+            val intensities = html.parseColumn("\"intensity\": \"(.*?)\"")
+            val pressures = html.parseColumn("\"pressure\": \"(.*?)\"")
+            // sample data not quoted for these two
+            //intensities = html.parseColumn("\"intensity\": (.*?),");
+            //pressures = html.parseColumn("\"pressure\": (.*?),");
+            //
+            val latitudes = html.parseColumn("\"latitude\": \"(.*?)\"")
+            val longitudes = html.parseColumn("\"longitude\": \"(.*?)\"")
+            val movementDirs = html.parseColumn("\"movementDir\": (.*?),")
+            val movementSpeeds = html.parseColumn("\"movementSpeed\": (.*?),")
+            val lastUpdates = html.parseColumn("\"lastUpdate\": \"(.*?)\"")
+
+            // REMOVE Jul 22
 //        binNumbers.forEach {
 //            val text = UtilityDownload.getTextProduct(context, "MIATCP$it")
 //            val status = text.replace("\n", " ").parseFirst("(\\.\\.\\..*?\\.\\.\\.)")
 //            statusList.add(status)
 //        }
 
-        // ADD Jul 22
-        publicAdvisoriesChunk = UtilityString.parseColumn(html, "\"publicAdvisory\": \\{(.*?)\\}")
-        forecastAdvisoriesChunk = UtilityString.parseColumn(html, "\"forecastAdvisory\": \\{(.*?)\\}")
-        forecastDiscussionsChunk = UtilityString.parseColumn(html, "\"forecastDiscussion\": \\{(.*?)\\}")
-        windSpeedProbabilitiesChunk = UtilityString.parseColumn(html, "\"windSpeedProbabilities\": \\{(.*?)\\}")
-        for (chunk in publicAdvisoriesChunk) {
-            val token = UtilityString.parse(chunk, "\"url\": \"(.*?)\"")
-            publicAdvisories.add(token)
-        }
-        for (chunk in forecastAdvisoriesChunk) {
-            val token = UtilityString.parse(chunk, "\"url\": \"(.*?)\"")
-            forecastAdvisories.add(token)
-        }
-        for (chunk in forecastDiscussionsChunk) {
-            val token = UtilityString.parse(chunk, "\"url\": \"(.*?)\"")
-            forecastDiscussions.add(token)
-        }
-        for (chunk in windSpeedProbabilitiesChunk) {
-            val token = UtilityString.parse(chunk, "\"url\": \"(.*?)\"")
-            windSpeedProbabilities.add(token)
-        }
-        for (adv in publicAdvisories) {
-            val productToken = adv.split("/").last().replace(".shtml", "")
-            val text = UtilityDownload.getTextProduct(context, productToken)
-            val status = text.replace("\n", " ").parseFirst("(\\.\\.\\..*?\\.\\.\\.)")
-            statusList.add(status)
-        }
-
-        if (ids.isNotEmpty()) {
-            ids.indices.forEach { index ->
-                val objectNhc= ObjectNhcStormDetails(
-                        names[index],
-                        movementDirs[index],
-                        movementSpeeds[index],
-                        pressures[index],
-                        binNumbers[index],
-                        ids[index],
-                        lastUpdates[index],
-                        classifications[index],
-                        latitudes[index],
-                        longitudes[index],
-                        intensities[index],
-                        statusList[index],
-                        Utility.safeGet(publicAdvisories, index),
-                        Utility.safeGet(forecastAdvisories, index),
-                        Utility.safeGet(forecastDiscussions, index),
-                        Utility.safeGet(windSpeedProbabilities, index),
-                )
-                objectNhcStormDetails.add(objectNhc)
+            // ADD Jul 22
+            val publicAdvisoriesChunk = UtilityString.parseColumn(html, "\"publicAdvisory\": \\{(.*?)\\}")
+            val forecastAdvisoriesChunk = UtilityString.parseColumn(html, "\"forecastAdvisory\": \\{(.*?)\\}")
+            val forecastDiscussionsChunk = UtilityString.parseColumn(html, "\"forecastDiscussion\": \\{(.*?)\\}")
+            val windSpeedProbabilitiesChunk = UtilityString.parseColumn(html, "\"windSpeedProbabilities\": \\{(.*?)\\}")
+            for (chunk in publicAdvisoriesChunk) {
+                val token = UtilityString.parse(chunk, "\"url\": \"(.*?)\"")
+                publicAdvisories.add(token)
             }
+            for (chunk in forecastAdvisoriesChunk) {
+                val token = UtilityString.parse(chunk, "\"url\": \"(.*?)\"")
+                forecastAdvisories.add(token)
+            }
+            for (chunk in forecastDiscussionsChunk) {
+                val token = UtilityString.parse(chunk, "\"url\": \"(.*?)\"")
+                forecastDiscussions.add(token)
+            }
+            for (chunk in windSpeedProbabilitiesChunk) {
+                val token = UtilityString.parse(chunk, "\"url\": \"(.*?)\"")
+                windSpeedProbabilities.add(token)
+            }
+            for (adv in publicAdvisories) {
+                val productToken = adv.split("/").last().replace(".shtml", "")
+                val text = UtilityDownload.getTextProduct(context, productToken)
+                val status = text.replace("\n", " ").parseFirst("(\\.\\.\\..*?\\.\\.\\.)")
+                statusList.add(status)
+            }
+
+            if (ids.isNotEmpty()) {
+                ids.indices.forEach { index ->
+                    val objectNhc = ObjectNhcStormDetails(
+                            names[index],
+                            movementDirs[index],
+                            movementSpeeds[index],
+                            pressures[index],
+                            binNumbers[index],
+                            ids[index],
+                            lastUpdates[index],
+                            classifications[index],
+                            latitudes[index],
+                            longitudes[index],
+                            intensities[index],
+                            statusList[index],
+                            Utility.safeGet(publicAdvisories, index),
+                            Utility.safeGet(forecastAdvisories, index),
+                            Utility.safeGet(forecastDiscussions, index),
+                            Utility.safeGet(windSpeedProbabilities, index),
+                    )
+                    objectNhcStormDetails.add(objectNhc)
+                }
+            }
+            return objectNhcStormDetails
         }
     }
 
-    fun showTextData() {
+    fun showText() {
         boxText.removeChildren()
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
         notificationCard = CardText(context, cardNotificationHeaderText + muteStr)

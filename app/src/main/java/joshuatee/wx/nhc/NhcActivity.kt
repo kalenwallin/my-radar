@@ -57,7 +57,7 @@ class NhcActivity : BaseActivity() {
 
     private fun getContent() {
         scrollView.smoothScrollTo(0, 0)
-        FutureVoid(this, objectNhc::getTextData,  objectNhc::showTextData)
+        FutureVoid(this, objectNhc::getText,  objectNhc::showText)
         objectNhc.urls.forEachIndexed { index, url ->
             FutureBytes(this, url) { s -> objectNhc.updateImageData(index, s) }
         }

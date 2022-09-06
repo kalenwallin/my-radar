@@ -25,8 +25,8 @@ import android.content.Context
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.NhcStormActivity
+import joshuatee.wx.nhc.ObjectNhc
 import joshuatee.wx.nhc.ObjectNhcStormDetails
-import joshuatee.wx.nhc.UtilityNhc
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
@@ -44,7 +44,7 @@ object NotificationNhc {
     internal fun send(context: Context): String {
         var notificationUrls = ""
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
-        val storms = UtilityNhc.getHurricaneInfo()
+        val storms = ObjectNhc.getTextData(context)
         if (NotificationPreferences.alertNhcEpacNotification) {
             storms.forEach {
                 if (it.id.startsWith("ep")) {

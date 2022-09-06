@@ -1,48 +1,21 @@
-```
-// [FIX] chromeOS: text size for observations in nexrad
-// [FIX] storm reports - having location follow gps breaks the location marker
-// [ADD] 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
-// [ADD] 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
-// [REF] migrate all to Future* (BackgroundFetch, Nexrad)
-// [REF] replace String.format with stuff in to.kt
-// [ADD] user request for metar homescreen widget
-// [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
-// [ADD] user request for multiple nexrad widgets of different sites (products?)
-// [FIX] SPC HREF radar stuff
-// [REF] (WorkManager) IntentService is deprecated (AudioService* and others) https://stackoverflow.com/questions/62138507/intentservice-is-deprecated-how-do-i-replace-it-with-jobintentservice
-// [ADD] handle deprecations in UtilityUI https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
-// [FIX] nexrad invoked from alert will not keep site when jump to multipane
-// [FIX] USAlerts state count is not accurate
-// [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
-// [FIX] deprecated startActivityForResult onActivityResult (see example in SettingsNotificationsActivity.kt)
-// [REF] ObjectNhc (activity) and UtilityNhc (notification) should share code
-// [ADD] debug option with circular log for downloads
-// [FIX] onStop? (onBackPressedDispatcher see SettingsUI)onBackPressed deprecated
-                 https://stackoverflow.com/questions/72634225/onbackpressed-deprecated-what-is-the-alternative
-                 wX
-// [FIX] UtilityWidget.kt: (56, 46): 'resolveActivity(Intent, Int): ResolveInfo?' is deprecated.
-// [FIX] Utility.kt: (85, 46): 'getPackageInfo(String, Int): PackageInfo!' is deprecated.
-                 https://stackoverflow.com/questions/52977079/android-sdk-28-versioncode-in-packageinfo-has-been-deprecated
-// [FIX] SettingsNotificationsActivity.kt: (146, 30): 'getParcelableExtra(String!): T?' is deprecated. (and ColorPicker, OpacityBary, SVBar, ValueBar, SaturationBar TelecineService)
-                 https://stackoverflow.com/questions/73019160/android-getparcelableextra-deprecated
-// [FIX] NHCStorm 'getSerializableExtra(String!): Serializable?' is deprecated.
-                 https://stackoverflow.com/questions/72571804/getserializableextra-deprecated-what-is-the-alternative
-// [FIX] WXGLRadarActivity.kt: (441, 22): onStatusChanged deprecated? (also WXGLRadarActivityMultiPane.kt: (497, 22): )
-                 https://stackoverflow.com/questions/71918743/android-locationlistener-onstatuschanged-deprecated-what-can-replace-it
-// [FIX] SPC Meso multipane not saving x/y/zoom on exit
-// [ADD] moved rarely used settings to advanced area
-// [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
-// [FIX] seperate the cc/7day notif timer from the widget download timer
-// [ADD] UtilityWidget.uriShareAndGenerate try some new suggested code for grant perms on fileprovider
-
-```
 [[_TOC_]]
+
+# Developer ChangeLog
 
 ## 55701 2022_09_06
 * [REF] misc refactor
 * [REF] rename in UtilityHomeScreen
 * [REF] ObjectNhc in prep for usage by notif (instead of UtilityNhc)
+* [ADD] move from android-ndk-r23b to android-ndk-r25b
+```
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.0'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.0'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
 
+-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.5'
++    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.8'
+```
 ## 55699 2022_09_06
 * [REF] misc refactor
 * [REF] XML layout/Menu cleanup - part 1
