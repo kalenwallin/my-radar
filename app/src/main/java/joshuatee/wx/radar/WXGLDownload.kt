@@ -26,14 +26,11 @@ import java.io.IOException
 import java.io.InputStream
 import java.util.Locale
 import joshuatee.wx.MyApplication
-import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityFileManagement
-import joshuatee.wx.util.UtilityIO
-import joshuatee.wx.util.UtilityLog
 import okhttp3.Request
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.util.*
 import java.util.regex.Pattern
 
 class WXGLDownload {
@@ -201,7 +198,7 @@ class WXGLDownload {
             // experimentation has shown that L2REF and L2VEL lowest tiles are at the start of the
             // file so "Range" HTTP header is used to download just what is needed based on prod
             // requested
-            UtilityLog.d("wx", "getInputStreamFromUrlL2: $url")
+            Utility.logDownload("getInputStreamFromUrlL2: $url")
             if (url == "") {
                 return null
             }
