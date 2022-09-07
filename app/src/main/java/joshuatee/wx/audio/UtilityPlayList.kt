@@ -60,7 +60,7 @@ object UtilityPlayList {
     }
 
     internal fun downloadAll(context: Context): String {
-        var string = ""
+        var s = ""
         val items = RegExp.colon.split(UIPreferences.playlistStr)
         val formattedDate = ObjectDateTime.getDateAsString(FORMAT_TIME_STR)
         (1 until items.size).forEach {
@@ -73,10 +73,10 @@ object UtilityPlayList {
                 Utility.writePref(context, "PLAYLIST_" + items[it], text)
                 Utility.writePref(context, "PLAYLIST_" + items[it] + "_TIME", formattedDate)
             }
-            string += items[it] + " " + text.length.toString() + " "
+            s += items[it] + " " + text.length.toString() + " "
         }
         val date = ObjectDateTime.getDateAsString("MM-dd-yy HH:mm:SS Z")
-        Utility.writePref(context, "PLAYLIST_STATUS", date + GlobalVariables.newline + string)
-        return string
+        Utility.writePref(context, "PLAYLIST_STATUS", date + GlobalVariables.newline + s)
+        return s
     }
 }
