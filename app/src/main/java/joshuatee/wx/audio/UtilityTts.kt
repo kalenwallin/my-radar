@@ -63,17 +63,17 @@ object UtilityTts {
 
     fun initTts(context: Context) {
         // samsung bug, if users do not have google TTS selected it will crash - add try-catch so user can at least use rest of program
-            try {
-                ttobjGlobal = TextToSpeech(context) { status ->
-                    if (status != TextToSpeech.ERROR) {
-                        ttobjGlobal?.language = Locale.US
-                    }
+        try {
+            ttobjGlobal = TextToSpeech(context) { status ->
+                if (status != TextToSpeech.ERROR) {
+                    ttobjGlobal?.language = Locale.US
                 }
-                ttsInit = true
-                ttobjGlobal!!.setSpeechRate(Utility.readPrefInt(context, "TTS_SPEED_PREF", 10) / 10f)
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
             }
+            ttsInit = true
+            ttobjGlobal!!.setSpeechRate(Utility.readPrefInt(context, "TTS_SPEED_PREF", 10) / 10.0f)
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
     }
 
     fun shutdownTts() {
