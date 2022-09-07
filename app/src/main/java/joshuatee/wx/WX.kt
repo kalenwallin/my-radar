@@ -50,11 +50,22 @@ class WX : CommonActionBarFragment() {
     private var tabIndex = 0
     private lateinit var slidingTabLayout: TabLayout
     private lateinit var viewPager: ViewPager2
+    private lateinit var toolbarBottom: Toolbar
     private lateinit var objectToolbarBottom: ObjectToolbar
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(UIPreferences.themeInt)
         super.onCreate(savedInstanceState)
+        setupUI()
+        setupToolbars()
+        setupVr()
+        setupFab()
+        setupTabs()
+        setupNavDrawer()
+        refreshDynamicContent()
+    }
+
+    private fun setupUI() {
         val layoutId = if (UIPreferences.navDrawerMainScreen) {
             if (UIPreferences.navDrawerMainScreenOnRight) {
                 R.layout.activity_main_drawer_right
@@ -68,10 +79,13 @@ class WX : CommonActionBarFragment() {
         slidingTabLayout = findViewById(R.id.slidingTabLayout)
         viewPager = findViewById(R.id.viewPager)
         UtilityTheme.setPrimaryColor(this)
+    }
+
+    private fun setupToolbars() {
         //
         // Toolbar (bottom) setup
         //
-        val toolbarBottom: Toolbar = findViewById(R.id.toolbar_bottom)
+        toolbarBottom = findViewById(R.id.toolbar_bottom)
         objectToolbarBottom = ObjectToolbar(toolbarBottom)
         // used in CommonActionBarFragment
         view = findViewById(android.R.id.content)
@@ -83,11 +97,17 @@ class WX : CommonActionBarFragment() {
         }
         objectToolbarBottom.connect(this)
         objectToolbarBottom.connectClick { toolbarBottom.showOverflowMenu() }
+    }
+
+    private fun setupVr() {
         //
         // optional voice recognition icon
         //
         voiceRecognitionIcon = objectToolbarBottom.find(R.id.action_vr)
         voiceRecognitionIcon.isVisible = UIPreferences.vrButton
+    }
+
+    private fun setupFab() {
         //
         // radar floating action button unless disabled
         //
@@ -97,6 +117,9 @@ class WX : CommonActionBarFragment() {
         } else {
             fab.visibility = View.GONE
         }
+    }
+
+    private fun setupTabs() {
         //
         // Tab setup
         //
@@ -115,6 +138,9 @@ class WX : CommonActionBarFragment() {
         // Tab indicator color
         //
         slidingTabLayout.setSelectedTabIndicatorColor(UtilityTheme.getPrimaryColorFromSelectedTheme(this, 0))
+    }
+
+    private fun setupNavDrawer() {
         //
         // Navigation Drawer (if enabled) setup
         //
@@ -128,7 +154,6 @@ class WX : CommonActionBarFragment() {
                 drawer.openDrawer()
             }
         }
-        refreshDynamicContent()
     }
 
     //

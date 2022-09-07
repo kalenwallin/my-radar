@@ -1,6 +1,9 @@
 
 # TODOs
 
+## Refactor
+* [REF] Settings Location Generic - move switches into separate class
+
 ## Bugs
 
 * [FIX] USAlerts state count is not accurate

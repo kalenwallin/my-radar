@@ -36,14 +36,8 @@ import joshuatee.wx.util.Utility
 
 object UtilityUI {
 
-    // https://stackoverflow.com/questions/62577645/android-view-view-systemuivisibility-deprecated-what-is-the-replacement
     fun immersiveMode(activity: Activity) {
         if (UIPreferences.radarImmersiveMode) {
-//            activity.window.decorView.systemUiVisibility =
-//                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-//                        View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_FULLSCREEN or
-//                        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-
             WindowCompat.setDecorFitsSystemWindows(activity.window, false)
             WindowInsetsControllerCompat(activity.window,  activity.window.decorView).let { controller ->
                 controller.hide(WindowInsetsCompat.Type.systemBars())

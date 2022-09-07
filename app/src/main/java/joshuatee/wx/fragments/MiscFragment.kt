@@ -22,9 +22,6 @@
 package joshuatee.wx.fragments
 
 import android.os.Bundle
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.ItemTouchHelper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -51,15 +48,16 @@ class MiscFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_recyclerview, container, false)
-        val gridLayoutManager = GridLayoutManager(activity, UIPreferences.tilesPerRow)
-        val recyclerView: RecyclerView = view.findViewById(R.id.recycler_view)
-        recyclerView.setHasFixedSize(true)
-        recyclerView.layoutManager = gridLayoutManager
-        val tileAdapter = TileAdapter(requireContext(), tileObjects, UIPreferences.tilesPerRow, "FRAGMENT_MISC_ORDER")
-        recyclerView.adapter = tileAdapter
-        val callback = SimpleItemTouchHelperCallback(tileAdapter)
-        val touchHelper = ItemTouchHelper(callback)
-        touchHelper.attachToRecyclerView(recyclerView)
+        ObjectTabScreen(requireActivity(), view, "FRAGMENT_MISC_ORDER", tileObjects)
+//        val gridLayoutManager = GridLayoutManager(activity, UIPreferences.tilesPerRow)
+//        val recyclerView: RecyclerView = view.findViewById(R.id.recycler_view)
+//        recyclerView.setHasFixedSize(true)
+//        recyclerView.layoutManager = gridLayoutManager
+//        val tileAdapter = TileAdapter(requireContext(), tileObjects, UIPreferences.tilesPerRow, "FRAGMENT_MISC_ORDER")
+//        recyclerView.adapter = tileAdapter
+//        val callback = SimpleItemTouchHelperCallback(tileAdapter)
+//        val touchHelper = ItemTouchHelper(callback)
+//        touchHelper.attachToRecyclerView(recyclerView)
         return view
     }
 

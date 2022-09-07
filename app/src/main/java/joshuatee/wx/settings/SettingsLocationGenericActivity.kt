@@ -87,6 +87,15 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
         locationNumber = intent.getStringArrayExtra(LOC_NUM)!![0]
+        setupUI()
+        initializeDataStructures()
+        addSwitches()
+        updateSubTitle()
+        adjustForWhiteTheme()
+        hideNonUSNotifications()
+    }
+
+    private fun setupUI() {
         title = "Location $locationNumber" // TODO FIXME move into updateSubTitle and rename method
         editTextLabel = findViewById(R.id.locLabelEt)
         editTextLat = findViewById(R.id.locXEt)
@@ -98,11 +107,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         objectToolbarBottom.connect(this)
         ObjectFab(this, R.id.fab) { saveLocation() }
         Card(this, R.id.cv1)
-        initializeDataStructures()
-        addSwitches()
-        updateSubTitle()
-        adjustForWhiteTheme()
-        hideNonUSNotifications()
     }
 
     private fun adjustNotificationLabel() {

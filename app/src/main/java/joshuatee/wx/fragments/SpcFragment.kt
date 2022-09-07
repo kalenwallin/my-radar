@@ -22,9 +22,6 @@
 package joshuatee.wx.fragments
 
 import android.os.Bundle
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.ItemTouchHelper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +30,6 @@ import joshuatee.wx.R
 import joshuatee.wx.models.ModelsSpcHrrrActivity
 import joshuatee.wx.models.ModelsSpcSrefActivity
 import joshuatee.wx.models.ModelsSpcHrefActivity
-import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.spc.SpcCompmapActivity
 import joshuatee.wx.spc.SpcFireOutlookSummaryActivity
 import joshuatee.wx.spc.SpcMcdWatchShowSummaryActivity
@@ -50,15 +46,16 @@ class SpcFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_recyclerview, container, false)
-        val gridLayoutManager = GridLayoutManager(activity, UIPreferences.tilesPerRow)
-        val recyclerView: RecyclerView = view.findViewById(R.id.recycler_view)
-        recyclerView.setHasFixedSize(true)
-        recyclerView.layoutManager = gridLayoutManager
-        val tileAdapter = TileAdapter(requireContext(), tileObjects, UIPreferences.tilesPerRow, "FRAGMENT_SPC_ORDER")
-        recyclerView.adapter = tileAdapter
-        val callback = SimpleItemTouchHelperCallback(tileAdapter)
-        val touchHelper = ItemTouchHelper(callback)
-        touchHelper.attachToRecyclerView(recyclerView)
+        ObjectTabScreen(requireActivity(), view, "FRAGMENT_SPC_ORDER", tileObjects)
+//        val gridLayoutManager = GridLayoutManager(activity, UIPreferences.tilesPerRow)
+//        val recyclerView: RecyclerView = view.findViewById(R.id.recycler_view)
+//        recyclerView.setHasFixedSize(true)
+//        recyclerView.layoutManager = gridLayoutManager
+//        val tileAdapter = TileAdapter(requireContext(), tileObjects, UIPreferences.tilesPerRow, "FRAGMENT_SPC_ORDER")
+//        recyclerView.adapter = tileAdapter
+//        val callback = SimpleItemTouchHelperCallback(tileAdapter)
+//        val touchHelper = ItemTouchHelper(callback)
+//        touchHelper.attachToRecyclerView(recyclerView)
         return view
     }
 

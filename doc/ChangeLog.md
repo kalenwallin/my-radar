@@ -8,6 +8,8 @@
 * [REF] ObjectNhc in prep for usage by notif (instead of UtilityNhc)
 * [ADD] move from android-ndk-r23b to android-ndk-r25b
 * [FIX] SPC Meso multipane not saving x/y/zoom on exit
+* [REF] Misc/Spc Tab ObjectTabScreen (take Activity, View, String, and List<TileObject>)
+* [REF] more methods in WX.kt to break up constructor
 * [FIX] nexrad invoked from alert will not keep site when jump to multipane
 ```
 -    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.0'
