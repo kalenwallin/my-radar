@@ -61,7 +61,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     // If this is a location edit (show)
     // This is a new location (don't show)
     // This is a new location that was then saved (show)
-//    private var updateTitle = true // TODO FIXME remove the need for this
     private var locationNumber = ""
     private lateinit var alertRadar1Sw: ObjectSwitch
     private lateinit var alertSoundSw: ObjectSwitch
