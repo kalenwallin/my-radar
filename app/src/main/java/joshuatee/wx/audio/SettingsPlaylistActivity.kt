@@ -71,10 +71,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         setupDialogue()
         ridFav = Utility.readPref(this, prefToken, "")
         updateList()
-        val recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
-        adapter = PlayListAdapter(this, playListItems)
-        recyclerView.adapter = adapter
-        adapter.setListener(::itemSelected)
+        setupRecyclerView()
         UtilityTts.initTts(this)
         getContent()
     }
@@ -114,6 +111,13 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 ObjectPopupMessage(rootView, "$product already in playlist")
             }
         }
+    }
+
+    private fun setupRecyclerView() {
+        val recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
+        adapter = PlayListAdapter(this, playListItems)
+        recyclerView.adapter = adapter
+        adapter.setListener(::itemSelected)
     }
 
     private fun getContent() {
