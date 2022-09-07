@@ -22,6 +22,7 @@
 package joshuatee.wx.settings
 
 import android.content.Context
+import android.view.View
 import android.widget.EditText
 import joshuatee.wx.R
 import joshuatee.wx.ui.*
@@ -123,6 +124,21 @@ class SettingsLocationGenericSwitches(context: Context, box: VBox, locationNumbe
                 alertWpcmpdSw
         ).forEach{
             box.addWidget(it.get())
+        }
+    }
+
+    fun notificationsCanada(hide: Boolean) {
+        val visibility = if (hide) {
+            View.GONE
+        } else {
+            View.VISIBLE
+        }
+        listOf(alertMcdSw,
+                alertSwoSw,
+                alertSpcfwSw,
+                alertWpcmpdSw
+        ).forEach{
+            it.get().visibility = visibility
         }
     }
 }

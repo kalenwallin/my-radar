@@ -62,15 +62,15 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     // This is a new location (don't show)
     // This is a new location that was then saved (show)
     private var locationNumber = ""
-    private lateinit var alertRadar1Sw: ObjectSwitch
-    private lateinit var alertSoundSw: ObjectSwitch
-    private lateinit var alert7Day1Sw: ObjectSwitch
-    private lateinit var alertCcSw: ObjectSwitch
-    private lateinit var alertSw: ObjectSwitch
-    private lateinit var alertMcdSw: ObjectSwitch
-    private lateinit var alertSwoSw: ObjectSwitch
-    private lateinit var alertSpcfwSw: ObjectSwitch
-    private lateinit var alertWpcmpdSw: ObjectSwitch
+//    private lateinit var alertRadar1Sw: ObjectSwitch
+//    private lateinit var alertSoundSw: ObjectSwitch
+//    private lateinit var alert7Day1Sw: ObjectSwitch
+//    private lateinit var alertCcSw: ObjectSwitch
+//    private lateinit var alertSw: ObjectSwitch
+//    private lateinit var alertMcdSw: ObjectSwitch
+//    private lateinit var alertSwoSw: ObjectSwitch
+//    private lateinit var alertSpcfwSw: ObjectSwitch
+//    private lateinit var alertWpcmpdSw: ObjectSwitch
     private var menuLocal: Menu? = null
     private lateinit var editTextLabel: EditText
     private lateinit var editTextLat: EditText
@@ -79,13 +79,15 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var relativeLayout: RelativeLayout
     private lateinit var notifText: AppCompatTextView
     private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>
+    private lateinit var settingsLocationGenericSwitches: SettingsLocationGenericSwitches
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
         locationNumber = intent.getStringArrayExtra(LOC_NUM)!![0]
         setupUI()
         initializeDataStructures()
-        addSwitches()
+        settingsLocationGenericSwitches = SettingsLocationGenericSwitches(this, box, locationNumber, editTextLabel)
+//        addSwitches()
         updateSubTitle()
         adjustForWhiteTheme()
         hideNonUSNotifications()
@@ -140,92 +142,92 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         }
     }
 
-    private fun addSwitches() {
-        var alertNotificationCurrent = Utility.readPref(this, "ALERT" + locationNumber + "_NOTIFICATION", "false")
-        var alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locationNumber", "false")
-        var alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locationNumber + "_NOTIFICATION", "false")
-        var alert7Day1NotificationCurrent = Utility.readPref(this, "ALERT_7DAY_" + locationNumber + "_NOTIFICATION", "false")
-        var alertNotificationSoundCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SOUND$locationNumber", "false")
-        var alertNotificationMcdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_MCD$locationNumber", "false")
-        var alertNotificationSwoCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SWO$locationNumber", "false")
-        var alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locationNumber", "false")
-        var alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locationNumber", "false")
-        // If this this is a new location
-        if (To.int(locationNumber) == Location.numLocations + 1) {
-            editTextLabel.setText("Location $locationNumber")
-            editTextLabel.setSelection(editTextLabel.length())
-            alertNotificationCurrent = "false"
-            alertNotificationRadarCurrent = "false"
-            alertCcNotificationCurrent = "false"
-            alert7Day1NotificationCurrent = "false"
-            alertNotificationSoundCurrent = "false"
-            alertNotificationMcdCurrent = "false"
-            alertNotificationSwoCurrent = "false"
-            alertNotificationSpcfwCurrent = "false"
-            alertNotificationWpcmpdCurrent = "false"
-        }
-        // FIXME TODO refactor this, use a map based off key
-        alertSw = ObjectSwitch(this,
-                "Alert",
-                "ALERT" + locationNumber + "_NOTIFICATION",
-                R.string.alert_switch_text)
-        alertSw.isChecked(alertNotificationCurrent == "true")
-        alertCcSw = ObjectSwitch(this,
-                "Conditions",
-                "ALERT_CC" + locationNumber + "_NOTIFICATION",
-                R.string.alert_cc_switch_text)
-        alertCcSw.isChecked(alertCcNotificationCurrent == "true")
-        alert7Day1Sw = ObjectSwitch(this,
-                "7day",
-                "ALERT_7DAY_" + locationNumber + "_NOTIFICATION",
-                R.string.alert_7day_1_switch_text)
-        alert7Day1Sw.isChecked(alert7Day1NotificationCurrent == "true")
-        alertSoundSw = ObjectSwitch(this,
-                "Sound",
-                "ALERT_NOTIFICATION_SOUND$locationNumber",
-                R.string.alert_sound_switch_text)
-        alertSoundSw.isChecked(alertNotificationSoundCurrent == "true")
-        alertRadar1Sw = ObjectSwitch(this,
-                "Radar",
-                "ALERT_NOTIFICATION_RADAR$locationNumber",
-                R.string.alert_radar1_switch_text)
-        alertRadar1Sw.isChecked(alertNotificationRadarCurrent == "true")
-        alertMcdSw = ObjectSwitch(this,
-                "SPC MCD",
-                "ALERT_NOTIFICATION_MCD$locationNumber",
-                R.string.alert_mcd_switch_text)
-        alertMcdSw.isChecked(alertNotificationMcdCurrent == "true")
-        alertSwoSw = ObjectSwitch(this,
-                "SPC SWO",
-                "ALERT_NOTIFICATION_SWO$locationNumber",
-                R.string.alert_swo_switch_text)
-        alertSwoSw.isChecked(alertNotificationSwoCurrent == "true")
-        alertSpcfwSw = ObjectSwitch(this,
-                "SPC FW",
-                "ALERT_NOTIFICATION_SPCFW$locationNumber",
-                R.string.alert_spcfw_switch_text)
-        alertSpcfwSw.isChecked(alertNotificationSpcfwCurrent == "true")
-        alertWpcmpdSw = ObjectSwitch(
-                this,
-                "WPC MPD",
-                "ALERT_NOTIFICATION_WPCMPD$locationNumber",
-                R.string.alert_wpcmpd_switch_text
-        )
-        alertWpcmpdSw.isChecked(alertNotificationWpcmpdCurrent == "true")
-        listOf(
-                alertSw,
-                alertSoundSw,
-                alertRadar1Sw,
-                alertCcSw,
-                alert7Day1Sw,
-                alertMcdSw,
-                alertSwoSw,
-                alertSpcfwSw,
-                alertWpcmpdSw
-        ).forEach{
-            box.addWidget(it.get())
-        }
-    }
+//    private fun addSwitches() {
+//        var alertNotificationCurrent = Utility.readPref(this, "ALERT" + locationNumber + "_NOTIFICATION", "false")
+//        var alertNotificationRadarCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_RADAR$locationNumber", "false")
+//        var alertCcNotificationCurrent = Utility.readPref(this, "ALERT_CC" + locationNumber + "_NOTIFICATION", "false")
+//        var alert7Day1NotificationCurrent = Utility.readPref(this, "ALERT_7DAY_" + locationNumber + "_NOTIFICATION", "false")
+//        var alertNotificationSoundCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SOUND$locationNumber", "false")
+//        var alertNotificationMcdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_MCD$locationNumber", "false")
+//        var alertNotificationSwoCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SWO$locationNumber", "false")
+//        var alertNotificationSpcfwCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_SPCFW$locationNumber", "false")
+//        var alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locationNumber", "false")
+//        // If this this is a new location
+//        if (To.int(locationNumber) == Location.numLocations + 1) {
+//            editTextLabel.setText("Location $locationNumber")
+//            editTextLabel.setSelection(editTextLabel.length())
+//            alertNotificationCurrent = "false"
+//            alertNotificationRadarCurrent = "false"
+//            alertCcNotificationCurrent = "false"
+//            alert7Day1NotificationCurrent = "false"
+//            alertNotificationSoundCurrent = "false"
+//            alertNotificationMcdCurrent = "false"
+//            alertNotificationSwoCurrent = "false"
+//            alertNotificationSpcfwCurrent = "false"
+//            alertNotificationWpcmpdCurrent = "false"
+//        }
+//        // FIXME TODO refactor this, use a map based off key
+//        alertSw = ObjectSwitch(this,
+//                "Alert",
+//                "ALERT" + locationNumber + "_NOTIFICATION",
+//                R.string.alert_switch_text)
+//        alertSw.isChecked(alertNotificationCurrent == "true")
+//        alertCcSw = ObjectSwitch(this,
+//                "Conditions",
+//                "ALERT_CC" + locationNumber + "_NOTIFICATION",
+//                R.string.alert_cc_switch_text)
+//        alertCcSw.isChecked(alertCcNotificationCurrent == "true")
+//        alert7Day1Sw = ObjectSwitch(this,
+//                "7day",
+//                "ALERT_7DAY_" + locationNumber + "_NOTIFICATION",
+//                R.string.alert_7day_1_switch_text)
+//        alert7Day1Sw.isChecked(alert7Day1NotificationCurrent == "true")
+//        alertSoundSw = ObjectSwitch(this,
+//                "Sound",
+//                "ALERT_NOTIFICATION_SOUND$locationNumber",
+//                R.string.alert_sound_switch_text)
+//        alertSoundSw.isChecked(alertNotificationSoundCurrent == "true")
+//        alertRadar1Sw = ObjectSwitch(this,
+//                "Radar",
+//                "ALERT_NOTIFICATION_RADAR$locationNumber",
+//                R.string.alert_radar1_switch_text)
+//        alertRadar1Sw.isChecked(alertNotificationRadarCurrent == "true")
+//        alertMcdSw = ObjectSwitch(this,
+//                "SPC MCD",
+//                "ALERT_NOTIFICATION_MCD$locationNumber",
+//                R.string.alert_mcd_switch_text)
+//        alertMcdSw.isChecked(alertNotificationMcdCurrent == "true")
+//        alertSwoSw = ObjectSwitch(this,
+//                "SPC SWO",
+//                "ALERT_NOTIFICATION_SWO$locationNumber",
+//                R.string.alert_swo_switch_text)
+//        alertSwoSw.isChecked(alertNotificationSwoCurrent == "true")
+//        alertSpcfwSw = ObjectSwitch(this,
+//                "SPC FW",
+//                "ALERT_NOTIFICATION_SPCFW$locationNumber",
+//                R.string.alert_spcfw_switch_text)
+//        alertSpcfwSw.isChecked(alertNotificationSpcfwCurrent == "true")
+//        alertWpcmpdSw = ObjectSwitch(
+//                this,
+//                "WPC MPD",
+//                "ALERT_NOTIFICATION_WPCMPD$locationNumber",
+//                R.string.alert_wpcmpd_switch_text
+//        )
+//        alertWpcmpdSw.isChecked(alertNotificationWpcmpdCurrent == "true")
+//        listOf(
+//                alertSw,
+//                alertSoundSw,
+//                alertRadar1Sw,
+//                alertCcSw,
+//                alert7Day1Sw,
+//                alertMcdSw,
+//                alertSwoSw,
+//                alertSpcfwSw,
+//                alertWpcmpdSw
+//        ).forEach{
+//            box.addWidget(it.get())
+//        }
+//    }
 
     override fun onResume() {
         super.onResume()
@@ -242,7 +244,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             editTextLon.setText(caId)
             val caLabel = "$caCity, $caProv"
             editTextLabel.setText(caLabel)
-            notificationsCanada(true)
+            settingsLocationGenericSwitches.notificationsCanada(true)
             saveLocation()
         }
 //        afterDelete()
@@ -260,9 +262,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                     ObjectPopupMessage(relativeLayout, saveStatus)
                     updateSubTitle()
                     if (lat.startsWith("CANADA:")) {
-                        notificationsCanada(true)
+                        settingsLocationGenericSwitches.notificationsCanada(true)
                     } else {
-                        notificationsCanada(false)
+                        settingsLocationGenericSwitches.notificationsCanada(false)
                     }
                 }
     }
@@ -417,25 +419,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         }
     }
 
-    private fun notificationsCanada(hide: Boolean) {
-        val visibility = if (hide) {
-            View.GONE
-        } else {
-            View.VISIBLE
-        }
-        listOf(alertMcdSw,
-                alertSwoSw,
-                alertSpcfwSw,
-                alertWpcmpdSw
-        ).forEach{
-            it.get().visibility = visibility
-        }
-    }
-
     private fun hideNonUSNotifications() {
         val label = editTextLat.text.toString()
         if (label.contains("CANADA")) {
-            notificationsCanada(true)
+            settingsLocationGenericSwitches.notificationsCanada(true)
         }
     }
 
