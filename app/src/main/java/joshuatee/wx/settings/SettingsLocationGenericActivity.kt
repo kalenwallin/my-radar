@@ -61,7 +61,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     // If this is a location edit (show)
     // This is a new location (don't show)
     // This is a new location that was then saved (show)
-    private var updateTitle = true // TODO FIXME remove the need for this
+//    private var updateTitle = true // TODO FIXME remove the need for this
     private var locationNumber = ""
     private lateinit var alertRadar1Sw: ObjectSwitch
     private lateinit var alertSoundSw: ObjectSwitch
@@ -153,7 +153,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         var alertNotificationWpcmpdCurrent = Utility.readPref(this, "ALERT_NOTIFICATION_WPCMPD$locationNumber", "false")
         // If this this is a new location
         if (To.int(locationNumber) == Location.numLocations + 1) {
-            updateTitle = false
             editTextLabel.setText("Location $locationNumber")
             editTextLabel.setSelection(editTextLabel.length())
             alertNotificationCurrent = "false"
@@ -260,7 +259,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 { Location.save(this, locationNumber, lat, lon, label) })
                 { saveStatus ->
                     ObjectPopupMessage(relativeLayout, saveStatus)
-                    updateTitle = true
                     updateSubTitle()
                     if (lat.startsWith("CANADA:")) {
                         notificationsCanada(true)
@@ -446,7 +444,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val subTitleString = "WFO: " +
                 Utility.readPref(this, "NWS$locationNumber", "") +
                 " - Nexrad: " + Utility.readPref(this, "RID$locationNumber", "")
-        if (subTitleString != "WFO:  - Nexrad: " && updateTitle) {
+        if (subTitleString != "WFO:  - Nexrad: " && (To.int(locationNumber) != Location.numLocations + 1)) {
             toolbar.subtitle = subTitleString
         }
     }
