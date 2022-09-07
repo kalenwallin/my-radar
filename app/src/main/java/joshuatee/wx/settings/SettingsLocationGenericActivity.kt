@@ -150,7 +150,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             settingsLocationGenericSwitches.notificationsCanada(true)
             saveLocation()
         }
-//        afterDelete()
         super.onRestart()
     }
 
