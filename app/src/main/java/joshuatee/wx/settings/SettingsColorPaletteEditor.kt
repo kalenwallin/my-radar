@@ -54,6 +54,22 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_color_palette_editor, R.menu.settings_color_palette_editor, true)
+        arguments = intent.getStringArrayExtra(URL)!!
+        type = arguments[0]
+        typeAsInt = type.toIntOrNull() ?: 94
+        setTitle("Palette Editor", WXGLNexrad.productCodeStringToName[typeAsInt]!!)
+        setupUI()
+        formattedDate = ObjectDateTime.getDateAsString("MMdd")
+        name = if (arguments[2].contains("false")) {
+            arguments[1]
+        } else {
+            arguments[1] + "_" + formattedDate
+        }
+        palTitle.setText(name)
+        palContent.setText(UtilityColorPalette.getColorMapStringFromDisk(this, typeAsInt, arguments[1]))
+    }
+
+    private fun setupUI() {
         palTitle = findViewById(R.id.palTitle)
         palContent = findViewById(R.id.palContent)
         toolbarBottom.setOnMenuItemClickListener(this)
@@ -65,20 +81,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
                 it.setHintTextColor(Color.GRAY)
             }
         }
-        arguments = intent.getStringArrayExtra(URL)!!
-        type = arguments[0]
-        typeAsInt = type.toIntOrNull() ?: 94
-        title = "Palette Editor"
-        toolbar.subtitle = WXGLNexrad.productCodeStringToName[typeAsInt]
-        formattedDate = ObjectDateTime.getDateAsString("MMdd")
-        name = if (arguments[2].contains("false")) {
-            arguments[1]
-        } else {
-            arguments[1] + "_" + formattedDate
-        }
-        palTitle.setText(name)
         palTitle.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeLarge)
-        palContent.setText(UtilityColorPalette.getColorMapStringFromDisk(this, typeAsInt, arguments[1]))
         palContent.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
     }
 
@@ -175,7 +178,9 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         txtLocal = txtLocal.trim { it <= ' ' }.replace(" ".toRegex(), ",")
         txtLocal = txtLocal.replace("\\s".toRegex(), "")
         val lines = txtLocal.split(GlobalVariables.newline.toRegex()).dropLastWhile { it.isEmpty() }
-        if (lines.size < 3) txtLocal = txtLocal.replace("Color", GlobalVariables.newline + "Color")
+        if (lines.size < 3) {
+            txtLocal = txtLocal.replace("Color", GlobalVariables.newline + "Color")
+        }
         txtLocal = txtLocal.replace("Step", GlobalVariables.newline + "#Step")
         txtLocal = txtLocal.replace("Units", GlobalVariables.newline + "#Units")
         txtLocal = txtLocal.replace("ND", GlobalVariables.newline + "#ND")

@@ -1,11 +1,10 @@
 
-# wX ChangeLog
+# wX ChangeLog for users
 
 Service outages with NWS data will be posted in the [FAQ](https://gitlab.com/joshua.tee/wxl23/-/tree/master/doc/FAQ.md) as I become aware of them.
 FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
-
 
 ## 55697 2022_09_03 (BETA)
 * [ADD] Settings->Main, update Notifications label if App not allowed to send

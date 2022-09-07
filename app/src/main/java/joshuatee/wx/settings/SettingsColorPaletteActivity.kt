@@ -67,9 +67,17 @@ class SettingsColorPaletteActivity : BaseActivity() {
         cardList = findViewById(R.id.cardList)
         setTitle(ObjectColorPalette.radarColorPalette[typeAsInt]!!, WXGLNexrad.productCodeStringToName[typeAsInt]!!)
         prefToken = "RADAR_COLOR_PALETTE_$type"
+        setupFab()
+        rowListItem = allItemList
+        setupUI()
+    }
+
+    private fun setupFab() {
         fab1 = ObjectFab(this, R.id.fab1, R.drawable.ic_reorder_24dp) { addPalFab() }
         fab2 = ObjectFab(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE) { editPalFab() }
-        rowListItem = allItemList
+    }
+
+    private fun setupUI() {
         val gridLayoutManager = GridLayoutManager(this, UIPreferences.tilesPerRow)
         cardList.setHasFixedSize(true)
         cardList.layoutManager = gridLayoutManager

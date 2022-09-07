@@ -53,14 +53,8 @@ class ObjectNhcStormDetails(
     var advisoryNumber = advisoryUrl.split("/").last().replace(".shtml", "")
 
     init {
-        // OLD changed Jul 22
-//        var modBinNumber = binNumber.substring(0, 2) + id.substring(2, 4)
-//        if (modBinNumber.length == 3) {
-//            modBinNumber = modBinNumber.insert(2, "0")
-//        }
         val modBinNumber = id.substring(0, 4).uppercase()
         baseUrl = "https://www.nhc.noaa.gov/storm_graphics/" + modBinNumber.replace("AL", "AT") + "/" + id.uppercase(Locale.US)
-//        UtilityLog.d("WXNHC", baseUrl)
         goesUrl = "https://cdn.star.nesdis.noaa.gov/FLOATER/data/" + id.uppercase(Locale.US) + "/GEOCOLOR/latest.jpg"
     }
 

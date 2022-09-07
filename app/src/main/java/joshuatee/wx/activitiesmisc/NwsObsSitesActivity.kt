@@ -63,12 +63,7 @@ class NwsObsSitesActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, R.menu.nwsobssites, bottomToolbar = false)
         title = titleString
-        updateButton()
         objectRecyclerView = ObjectRecyclerView(this, R.id.card_list, GlobalArrays.states.toMutableList(), ::itemClicked)
-    }
-
-    private fun updateButton() {
-        invalidateOptionsMenu()
     }
 
     private fun itemClicked(position: Int) {
@@ -90,7 +85,7 @@ class NwsObsSitesActivity : BaseActivity() {
 
     private fun showObsSite(obsSite: String) {
         Utility.writePref(prefToken, obsSite)
-        updateButton()
+        invalidateOptionsMenu()
         Route.webView(this, "https://www.weather.gov/wrh/timeseries?site=$obsSite", obsSite)
     }
 

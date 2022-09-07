@@ -38,26 +38,6 @@ class ObjectNhc(val context: Context, box: VBox) {
     private var imagesPerRow = 2
     private val boxRows = mutableListOf<HBox>()
     private val regionMap = mutableMapOf<NhcOceanEnum, ObjectNhcRegionSummary>()
-//    private var ids = listOf<String>()
-//    private var binNumbers = listOf<String>()
-//    private var names = listOf<String>()
-//    private var classifications = listOf<String>()
-//    private var intensities = listOf<String>()
-//    private var pressures = listOf<String>()
-//    private var latitudes = listOf<String>()
-//    private var longitudes = listOf<String>()
-//    private var movementDirs = listOf<String>()
-//    private var movementSpeeds = listOf<String>()
-//    private var lastUpdates = listOf<String>()
-//    private var statusList = mutableListOf<String>()
-//    private var publicAdvisoriesChunk = listOf<String>()
-//    private var forecastAdvisoriesChunk = listOf<String>()
-//    private var forecastDiscussionsChunk = listOf<String>()
-//    private var windSpeedProbabilitiesChunk = listOf<String>()
-//    private var publicAdvisories = mutableListOf<String>()
-//    private var forecastAdvisories = mutableListOf<String>()
-//    private var forecastDiscussions = mutableListOf<String>()
-//    private var windSpeedProbabilities = mutableListOf<String>()
     val bitmaps = mutableListOf<Bitmap>()
     private val images = mutableListOf<Image>()
     val urls = mutableListOf<String>()
@@ -117,15 +97,6 @@ class ObjectNhc(val context: Context, box: VBox) {
             val movementDirs = html.parseColumn("\"movementDir\": (.*?),")
             val movementSpeeds = html.parseColumn("\"movementSpeed\": (.*?),")
             val lastUpdates = html.parseColumn("\"lastUpdate\": \"(.*?)\"")
-
-            // REMOVE Jul 22
-//        binNumbers.forEach {
-//            val text = UtilityDownload.getTextProduct(context, "MIATCP$it")
-//            val status = text.replace("\n", " ").parseFirst("(\\.\\.\\..*?\\.\\.\\.)")
-//            statusList.add(status)
-//        }
-
-            // ADD Jul 22
             val publicAdvisoriesChunk = UtilityString.parseColumn(html, "\"publicAdvisory\": \\{(.*?)\\}")
             val forecastAdvisoriesChunk = UtilityString.parseColumn(html, "\"forecastAdvisory\": \\{(.*?)\\}")
             val forecastDiscussionsChunk = UtilityString.parseColumn(html, "\"forecastDiscussion\": \\{(.*?)\\}")
@@ -195,31 +166,6 @@ class ObjectNhc(val context: Context, box: VBox) {
             val card = ObjectCardNhcStormReportItem(context, boxText, objectNhc)
             card.connect { Route.nhcStorm(context, objectNhc) }
         }
-//        if (ids.isNotEmpty()) {
-//            ids.indices.forEach { index ->
-//                val objectNhcStormDetails = ObjectNhcStormDetails(
-//                        names[index],
-//                        movementDirs[index],
-//                        movementSpeeds[index],
-//                        pressures[index],
-//                        binNumbers[index],
-//                        ids[index],
-//                        lastUpdates[index],
-//                        classifications[index],
-//                        latitudes[index],
-//                        longitudes[index],
-//                        intensities[index],
-//                        statusList[index],
-//                        Utility.safeGet(publicAdvisories, index),
-//                        Utility.safeGet(forecastAdvisories, index),
-//                        Utility.safeGet(forecastDiscussions, index),
-//                        Utility.safeGet(windSpeedProbabilities, index),
-//                )
-//                stormDataList.add(objectNhcStormDetails)
-//                val card = ObjectCardNhcStormReportItem(context, boxText, objectNhcStormDetails)
-//                card.connect { Route.nhcStorm(context, objectNhcStormDetails) }
-//            }
-//        }
     }
 
     private fun showImageData() {
