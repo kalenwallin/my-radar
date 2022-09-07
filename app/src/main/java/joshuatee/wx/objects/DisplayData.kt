@@ -30,6 +30,10 @@ import joshuatee.wx.ui.OnSwipeTouchListener
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.UtilityImg
 
+//
+// used in Models and SPC Meso to make multipane easier
+//
+
 class DisplayData(context: Context, activity: Activity, numPanes: Int, om: ObjectModel) {
 
     var animDrawable = MutableList(numPanes) { AnimationDrawable() }
