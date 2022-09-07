@@ -37,6 +37,10 @@ class NexradArgumentsMultipane : NexradArguments() {
                 doNotSavePref = true
                 useSinglePanePref = true
             }
+            if (arguments[3] == "false") { // invoked from single pane when single pane is invoked from an alert
+                doNotSavePref = true
+                useSinglePanePref = false
+            }
         }
         numberOfPanes = arguments!![2].toIntOrNull() ?: 0
         locXCurrent = Location.latLon.lat

@@ -164,6 +164,10 @@ class NexradStatePane(
             } else {
                 wxglRender.rid = Utility.readPref(context, prefPrefix + "_RID", initialRadarSite)
             }
+            // jump from single pane which is from an alert
+            if (nexradArguments.doNotSavePref && !nexradArguments.useSinglePanePref) {
+                wxglRender.rid = initialRadarSite
+            }
         }
         if (RadarPreferences.dualpaneshareposn) {
             (1 until numberOfPanes).forEach {

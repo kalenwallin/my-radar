@@ -539,8 +539,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             nexradState.writePreferences(this, nexradArguments)
             Route.radarMultiPane(this, arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes.toString(), "true"))
         } else {
-            // FIXME TODO this is not yet working
-            Route.radarMultiPane(this, arrayOf(nexradArguments.originalRadarSite, "", numberOfPanes.toString(), "true"))
+            Route.radarMultiPane(this, arrayOf(nexradArguments.originalRadarSite, "", numberOfPanes.toString(), "false"))
         }
     }
 
