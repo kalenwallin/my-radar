@@ -78,7 +78,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         setupUI()
         initializeDataStructures()
         settingsLocationGenericSwitches = SettingsLocationGenericSwitches(this, box, locationNumber, editTextLabel)
-//        addSwitches()
         updateSubTitle()
         adjustForWhiteTheme()
         hideNonUSNotifications()
