@@ -60,6 +60,16 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_playlist, R.menu.settings_playlist, true)
         setTitle("PlayList", "Tap item to play, view, delete or move.")
         objectToolbarBottom.connect(this)
+        setupFab()
+        setupDialogue()
+        ridFav = Utility.readPref(this, prefToken, "")
+        updateList()
+        setupRecyclerView()
+        UtilityTts.initTts(this)
+        getContent()
+    }
+
+    private fun setupFab() {
         ObjectFab(this, R.id.fab) { playAll() }
         fabPause = ObjectFab(this, R.id.fab3) { playItemFab() }
         val icon = if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying) {
@@ -68,12 +78,6 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             GlobalVariables.ICON_PAUSE_WHITE
         }
         fabPause.set(icon)
-        setupDialogue()
-        ridFav = Utility.readPref(this, prefToken, "")
-        updateList()
-        setupRecyclerView()
-        UtilityTts.initTts(this)
-        getContent()
     }
 
     private fun setupDialogue() {
