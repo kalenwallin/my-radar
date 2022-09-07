@@ -107,8 +107,6 @@ class ObjectDateTime {
         // hourly old / UtilityRadarUI
         fun getYear() = Calendar.getInstance().get(Calendar.YEAR)
 
-//        fun day() = Calendar.getInstance().get(Calendar.DAY_OF_MONTH)
-
         // UtilityModelWpcGefsInputOutput
         val currentHourInUtc: Int
             get() = Calendar.getInstance(TimeZone.getTimeZone("GMT")).get(Calendar.HOUR_OF_DAY)
