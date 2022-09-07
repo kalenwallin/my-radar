@@ -144,8 +144,5 @@ class ObjectWarning() {
             }
             return warnings
         }
-
-//        fun getStormCountGeneric(data: String) = data.parseColumn("(\"id\": \"https://api.weather.gov/alerts/urn:oid)").size
-
     }
 }
