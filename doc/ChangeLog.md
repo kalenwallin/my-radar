@@ -3,8 +3,6 @@
 # Developer ChangeLog
 
 ## 55702 2022_09_07
-
-## 55701 2022_09_07
 * [REF] misc refactor
 * [REF] rename in UtilityHomeScreen
 * [REF] ObjectNhc in prep for usage by notif (instead of UtilityNhc)
