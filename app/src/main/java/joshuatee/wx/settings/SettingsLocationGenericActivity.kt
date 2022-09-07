@@ -57,14 +57,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     companion object { const val LOC_NUM = "" }
 
-//    private var locationLat = ""
-//    private var locationLon = ""
     // This controls whether or not the title should update based on
     // If this is a location edit (show)
     // This is a new location (don't show)
     // This is a new location that was then saved (show)
     private var updateTitle = true // TODO FIXME remove the need for this
-    private var locationLabel = ""
     private var locationNumber = ""
     private lateinit var alertRadar1Sw: ObjectSwitch
     private lateinit var alertSoundSw: ObjectSwitch
@@ -131,10 +128,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
 //        locationLat = Utility.readPref(this, "LOC" + locationNumber + "_X", "")
 //        locationLon = Utility.readPref(this, "LOC" + locationNumber + "_Y", "")
-        locationLabel = Utility.readPref(this, "LOC" + locationNumber + "_LABEL", "")
+//        locationLabel = Utility.readPref(this, "LOC" + locationNumber + "_LABEL", "")
         editTextLat.setText(Utility.readPref(this, "LOC" + locationNumber + "_X", ""))
         editTextLon.setText(Utility.readPref(this, "LOC" + locationNumber + "_Y", ""))
-        editTextLabel.setText(locationLabel)
+        editTextLabel.setText(Utility.readPref(this, "LOC" + locationNumber + "_LABEL", ""))
         editTextLabel.setSelection(editTextLabel.length())
     }
 
@@ -160,14 +157,8 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         // If this this is a new location
         if (To.int(locationNumber) == Location.numLocations + 1) {
             updateTitle = false
-            locationLabel = "Location $locationNumber"
-            editTextLabel.setText(locationLabel)
+            editTextLabel.setText("Location $locationNumber")
             editTextLabel.setSelection(editTextLabel.length())
-            //
-            // needed to prevent old location(deleted) data from showing up when adding new
-            //
-//            locationLat = ""
-//            locationLon = ""
             alertNotificationCurrent = "false"
             alertNotificationRadarCurrent = "false"
             alertCcNotificationCurrent = "false"
