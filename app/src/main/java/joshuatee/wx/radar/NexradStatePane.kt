@@ -182,6 +182,12 @@ class NexradStatePane(
             oldRadarSites[it] = ""
             wxglRenders[it].product = Utility.readPref(context, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
         }
+        // jump from single pane which is from an alert
+        if (nexradArguments.doNotSavePref && !nexradArguments.useSinglePanePref) {
+            wxglRenders.indices.forEach {
+                wxglRenders[it].product = defaultProducts[it]
+            }
+        }
         //
         // restore session (x, y, zoom)
         //
@@ -244,9 +250,9 @@ class NexradStatePane(
             }
         } else {
             // TODO FIXME why is this here?
-            wxglRenders.forEachIndexed { index, wxglRender ->
-                saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
-            }
+//            wxglRenders.forEachIndexed { index, wxglRender ->
+//                saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
+//            }
         }
     }
 

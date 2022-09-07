@@ -2,12 +2,13 @@
 
 # Developer ChangeLog
 
-## 55701 2022_09_06
+## 55701 2022_09_07
 * [REF] misc refactor
 * [REF] rename in UtilityHomeScreen
 * [REF] ObjectNhc in prep for usage by notif (instead of UtilityNhc)
 * [ADD] move from android-ndk-r23b to android-ndk-r25b
 * [FIX] SPC Meso multipane not saving x/y/zoom on exit
+* [FIX] nexrad invoked from alert will not keep site when jump to multipane
 ```
 -    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.0'
 -    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.0'

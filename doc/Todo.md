@@ -3,7 +3,7 @@
 
 ## Bugs
 
-* [FIX] nexrad invoked from alert will not keep site when jump to multipane
+
 * [FIX] USAlerts state count is not accurate
 * [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 * [FIX] chromeOS: text size for observations in nexrad
