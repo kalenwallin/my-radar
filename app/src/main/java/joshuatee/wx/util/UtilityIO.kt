@@ -134,21 +134,5 @@ object UtilityIO {
         }
     }
 
-//    fun readTextFromUri(context: Context, uri: Uri): String {
-//        var content = ""
-//        try {
-//            val inputStream = context.contentResolver.openInputStream(uri)
-//            val reader = BufferedReader(InputStreamReader(inputStream!!))
-//            var line = reader.readLine()
-//            while (line != null) {
-//                content += line + GlobalVariables.newline
-//                line = reader.readLine()
-//            }
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
-//        return content
-//    }
-
     fun getHtml(url: String) = UtilityNetworkIO.getStringFromUrl(url)
 }

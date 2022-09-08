@@ -116,16 +116,6 @@ object UtilityNetworkIO {
             UtilityImg.getBlankBitmap()
         }
 
-   /* fun getBitmapFromUrlUnsafe(url: String): Bitmap = try {
-            val request = Request.Builder().url(url).build()
-            val response = MyApplication.httpClientUnsafe!!.newCall(request).execute()
-            BitmapFactory.decodeStream(BufferedInputStream(response.body!!.byteStream()))
-    } catch (e: Exception) {
-            UtilityImg.getBlankBitmap()
-        } catch (e: OutOfMemoryError) {
-            UtilityImg.getBlankBitmap()
-        }*/
-
     fun getInputStreamFromUrl(url: String): InputStream? = try {
             Utility.logDownload("getInputStreamFromUrl: $url")
             val request = Request.Builder().url(url).build()

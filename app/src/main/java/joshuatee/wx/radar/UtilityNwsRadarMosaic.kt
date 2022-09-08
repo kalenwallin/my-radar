@@ -27,7 +27,7 @@ import joshuatee.wx.util.To
 
 object UtilityNwsRadarMosaic {
 
-    const val baseUrl = "https://radar.weather.gov/ridge/lite/"
+    const val baseUrl = "https://radar.weather.gov/ridge/standard/"
 
     fun getNearestMosaic(latLon: LatLon): String {
         val sites = mutableListOf<RID>()
@@ -39,10 +39,10 @@ object UtilityNwsRadarMosaic {
     }
 
     fun get(sector: String) = if (sector == "CONUS") {
-            "https://radar.weather.gov/ridge/lite/CONUS-LARGE_0.gif"
-        } else {
-            baseUrl + sector + "_0.gif"
-        }
+        baseUrl + "CONUS-LARGE_0.gif"
+    } else {
+        baseUrl + sector + "_0.gif"
+    }
 
     fun getAnimation(sector: String): List<String> {
         val urls = mutableListOf<String>()

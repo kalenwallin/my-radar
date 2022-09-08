@@ -44,25 +44,23 @@ internal class TileObjectColorPalette(
     internal val bitmapWithText: Bitmap
 
     init {
-        val oldMap: String
-        val bitmap: Bitmap
-        val textColor = if (builtin) {
-            Color.YELLOW
-        } else {
-            Color.WHITE
-        }
         val productAsInt = product.toIntOrNull() ?: 94
         if (UtilityFileManagement.internalFileExist(context, "colormap" + product + this.colorMapLabel)) {
             bitmapWithText = UtilityIO.bitmapFromInternalStorage(context, "colormap" + product + this.colorMapLabel)
         } else {
-            oldMap = ObjectColorPalette.radarColorPalette[productAsInt]!!
+            val oldMap = ObjectColorPalette.radarColorPalette[productAsInt]!!
             ObjectColorPalette.radarColorPalette[productAsInt] = colorMapLabel
             try {
                 ObjectColorPalette.loadColorMap(context, productAsInt)
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
-            bitmap = UtilityUSImgWX.bitmapForColorPalette(context, productAsInt)
+            val bitmap = UtilityUSImgWX.bitmapForColorPalette(context, productAsInt)
+            val textColor = if (builtin) {
+                Color.YELLOW
+            } else {
+                Color.WHITE
+            }
             bitmapWithText = UtilityImg.drawTextToBitmap(context, bitmap, colorMapLabel, textColor)
             UtilityIO.bitmapToInternalStorage(context, bitmapWithText, "colormap$product$colorMapLabel")
             ObjectColorPalette.radarColorPalette[productAsInt] = oldMap
