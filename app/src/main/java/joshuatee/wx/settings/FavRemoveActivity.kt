@@ -29,6 +29,7 @@ import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.ui.ObjectRecyclerView
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.wpc.UtilityWpcText
 
 class FavRemoveActivity : BaseActivity() {
@@ -83,8 +84,11 @@ class FavRemoveActivity : BaseActivity() {
     }
 
     private fun updateList() {
-        val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-        favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
+//        val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
+//        favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
+        favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
+        UtilityLog.d("WXRADAR", favoriteString.toString())
+        UtilityLog.d("WXRADAR", favorites.toString())
         labels.clear()
         favorites.forEach {
             when (type) {
