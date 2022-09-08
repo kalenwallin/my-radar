@@ -96,14 +96,6 @@ class FavRemoveActivity : BaseActivity() {
         }
     }
 
-    // TODO FIXME use this
-//    fun <T> MutableList<T>.swap(index1: Int, index2: Int){
-//        val tmp = this[index1]
-//        this[index1] = this[index2]
-//        this[index2] = tmp
-//    }
-//    list.swap(0, 1)
-
     private fun moveUp(pos: Int) {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
