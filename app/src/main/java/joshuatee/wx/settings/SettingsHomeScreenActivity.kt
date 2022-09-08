@@ -168,6 +168,18 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         updateList()
     }
 
+    private fun deleteItem(position: Int) {
+        if (position < favoriteList.size) {
+            favoriteString = UIPreferences.homescreenFav
+            favoriteString += ":"
+            favoriteString = favoriteString.replace(favoriteList[position] + ":", "")
+            favoriteString = favoriteString.replace(":$".toRegex(), "")
+            recyclerView.deleteItem(position)
+            recyclerView.notifyDataSetChanged()
+            updateList()
+        }
+    }
+
     private fun saveHomescreenList() {
         Utility.writePref(this, prefToken, favoriteString)
         UIPreferences.homescreenFav = favoriteString
@@ -235,18 +247,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         bottomSheetFragment.functions = listOf(::deleteItem, ::moveUp, ::moveDown)
         bottomSheetFragment.labelList = listOf("Delete Item", "Move Up", "Move Down")
         bottomSheetFragment.show(supportFragmentManager, bottomSheetFragment.tag)
-    }
-
-    private fun deleteItem(position: Int) {
-        if (position < favoriteList.size) {
-            favoriteString = UIPreferences.homescreenFav
-            favoriteString += ":"
-            favoriteString = favoriteString.replace(favoriteList[position] + ":", "")
-            favoriteString = favoriteString.replace(":$".toRegex(), "")
-            recyclerView.deleteItem(position)
-            recyclerView.notifyDataSetChanged()
-            updateList()
-        }
     }
 
     private fun alertDialogClicked(dialogue: ObjectDialogue, token: String, index: Int) {
