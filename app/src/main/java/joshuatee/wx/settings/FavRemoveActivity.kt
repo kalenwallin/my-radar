@@ -104,7 +104,7 @@ class FavRemoveActivity : BaseActivity() {
         } else {
             favorites.swap(0, favorites.lastIndex)
         }
-        updateData()
+        writeData()
     }
 
     private fun moveDown(pos: Int) {
@@ -114,7 +114,7 @@ class FavRemoveActivity : BaseActivity() {
         } else {
             favorites.swap(0, favorites.lastIndex)
         }
-        updateData()
+        writeData()
     }
 
     private fun initData() {
@@ -122,7 +122,7 @@ class FavRemoveActivity : BaseActivity() {
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
     }
 
-    private fun updateData() {
+    private fun writeData() {
         favoriteString = initialValue
         favorites.forEach {
             favoriteString += ":$it"
