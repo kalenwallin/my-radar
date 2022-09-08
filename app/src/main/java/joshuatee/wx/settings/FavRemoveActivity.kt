@@ -58,8 +58,8 @@ class FavRemoveActivity : BaseActivity() {
         setupVars()
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
         setTitle("Modify $verboseTitle", "Tap item to delete or move.")
-        updateList()
         objectRecyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::itemClicked)
+        updateList()
     }
 
     private fun setupVars() {
@@ -94,6 +94,7 @@ class FavRemoveActivity : BaseActivity() {
                 else -> labels.add(getFullString(it))
             }
         }
+        objectRecyclerView.notifyDataSetChanged()
     }
 
     // TODO FIXME move notify to updateList and onCreate move updateList below object instantiation
@@ -111,7 +112,6 @@ class FavRemoveActivity : BaseActivity() {
         }
         Utility.writePref(this, UtilityFavorites.getPrefToken(type), "$favoriteString:")
         updateList()
-        objectRecyclerView.notifyDataSetChanged()
     }
 
     private fun moveDown(pos: Int) {
@@ -128,7 +128,6 @@ class FavRemoveActivity : BaseActivity() {
         }
         Utility.writePref(this, UtilityFavorites.getPrefToken(type), "$favoriteString:")
         updateList()
-        objectRecyclerView.notifyDataSetChanged()
     }
 
     private fun getFullString(shortCode: String) = when (type) {
