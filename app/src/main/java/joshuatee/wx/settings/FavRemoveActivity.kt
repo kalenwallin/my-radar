@@ -98,8 +98,7 @@ class FavRemoveActivity : BaseActivity() {
     }
 
     private fun moveUp(pos: Int) {
-        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
-        favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
+        initData()
         if (pos != 0) {
             favorites.swap(pos - 1, pos)
         } else {
@@ -109,14 +108,18 @@ class FavRemoveActivity : BaseActivity() {
     }
 
     private fun moveDown(pos: Int) {
-        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
-        favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
+        initData()
         if (pos != favorites.lastIndex) {
             favorites.swap(pos + 1, pos)
         } else {
             favorites.swap(0, favorites.lastIndex)
         }
         updateData()
+    }
+
+    private fun initData() {
+        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
+        favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
     }
 
     private fun updateData() {
