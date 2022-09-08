@@ -22,6 +22,7 @@
 package joshuatee.wx.settings
 
 import android.os.Bundle
+import joshuatee.wx.Extensions.swap
 import joshuatee.wx.R
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.ui.BaseActivity
@@ -103,19 +104,13 @@ class FavRemoveActivity : BaseActivity() {
 //    }
 //    list.swap(0, 1)
 
-    private fun moveUp(position: Int) {
+    private fun moveUp(pos: Int) {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
-        if (position != 0) {
-            val tmp = favorites[position - 1]
-            val tmp2 = favorites[position]
-            favorites[position - 1] = tmp2
-            favorites[position] = tmp
+        if (pos != 0) {
+            favorites.swap(pos - 1, pos)
         } else {
-            val tmp = favorites.last()
-            val tmp2 = favorites[position]
-            favorites[favorites.lastIndex] = tmp2
-            favorites[0] = tmp
+            favorites.swap(0, favorites.lastIndex)
         }
         favoriteString = initialValue
         favorites.forEach {
@@ -130,14 +125,9 @@ class FavRemoveActivity : BaseActivity() {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
         if (pos != favorites.lastIndex) {
-            val tmp = favorites[pos + 1]
-            val tmp2 = favorites[pos]
-            favorites[pos + 1] = tmp2
-            favorites[pos] = tmp
+            favorites.swap(pos + 1, pos)
         } else {
-            val tmp = favorites[0]
-            favorites[0] = favorites[pos]
-            favorites[favorites.lastIndex] = tmp
+            favorites.swap(0, favorites.lastIndex)
         }
         favoriteString = initialValue
         favorites.forEach {
