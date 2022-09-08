@@ -120,8 +120,7 @@ object UIPreferences {
     var textSizeLarge = 0.0f
 
     const val animationIntervalDefault = 8
-    // TODO FIXE CAPS
-    const val HOMESCREEN_FAV_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
+    const val homeScreenFavDefault = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
 
     fun initPreferences(context: Context) {
         useNwsApi = Utility.readPref(context,"USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
@@ -200,7 +199,7 @@ object UIPreferences {
             nwsIconSizeDefault = 6
         }
         nwsIconSize = MyApplication.preferences.getInt("NWS_ICON_SIZE_PREF", nwsIconSizeDefault)
-        homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", HOMESCREEN_FAV_DEFAULT)
+        homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", homeScreenFavDefault)
         locDisplayImg = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
         FavoriteType.values().forEach {
             favorites[it] = getInitialPreferenceString(UtilityFavorites.getPrefToken(it), GlobalVariables.prefSeparator)
