@@ -161,22 +161,27 @@ class FavRemoveActivity : BaseActivity() {
     }
 
     private fun deleteItem(position: Int) {
-        when (type) {
-            FavoriteType.SPCMESO -> {
-                favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
-                favoriteString = favoriteString.replace(favorites[position] + ":", "")
-                objectRecyclerView.deleteItem(position)
-                Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
-                saveMyApp(favoriteString)
-            }
-            else -> {
-                favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
-                favoriteString = favoriteString.replace(favorites[position] + ":", "")
-                objectRecyclerView.deleteItem(position)
-                Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
-                saveMyApp(favoriteString)
-            }
-        }
+        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
+        favoriteString = favoriteString.replace(favorites[position] + ":", "")
+        objectRecyclerView.deleteItem(position)
+        Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
+        saveMyApp(favoriteString)
+//        when (type) {
+//            FavoriteType.SPCMESO -> {
+//                favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
+//                favoriteString = favoriteString.replace(favorites[position] + ":", "")
+//                objectRecyclerView.deleteItem(position)
+//                Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
+//                saveMyApp(favoriteString)
+//            }
+//            else -> {
+//                favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
+//                favoriteString = favoriteString.replace(favorites[position] + ":", "")
+//                objectRecyclerView.deleteItem(position)
+//                Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
+//                saveMyApp(favoriteString)
+//            }
+//        }
     }
 
     private fun moveUpItem(position: Int) {
