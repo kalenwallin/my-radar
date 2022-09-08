@@ -143,8 +143,7 @@ class FavRemoveActivity : BaseActivity() {
         objectRecyclerView.notifyDataSetChanged()
     }
 
-    private fun getFullString(shortCode: String): String {
-        return when (type) {
+    private fun getFullString(shortCode: String) = when (type) {
             FavoriteType.SND -> Utility.getSoundingSiteName(shortCode)
             FavoriteType.WFO -> shortCode + ": " + Utility.getWfoSiteName(shortCode)
             FavoriteType.RID -> shortCode + ": " + Utility.getRadarSiteName(shortCode)
@@ -152,7 +151,6 @@ class FavRemoveActivity : BaseActivity() {
             FavoriteType.SREF -> shortCode
             FavoriteType.SPCMESO -> findSpcMesoLabel(shortCode)
         }
-    }
 
     private fun saveMyApp(s: String) {
         UIPreferences.favorites[type] = s
