@@ -168,14 +168,4 @@ class FavRemoveActivity : BaseActivity() {
         Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
         saveMyApp(favoriteString)
     }
-
-//    private fun moveUpItem(position: Int) {
-//        moveUp(position)
-//        saveMyApp(favoriteString)
-//    }
-//
-//    private fun moveDownItem(position: Int) {
-//        moveDown(position)
-//        saveMyApp(favoriteString)
-//    }
 }
