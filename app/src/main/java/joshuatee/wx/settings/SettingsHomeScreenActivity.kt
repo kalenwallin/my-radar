@@ -24,6 +24,7 @@ package joshuatee.wx.settings
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
+import joshuatee.wx.Extensions.swap
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
@@ -137,18 +138,19 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         return true
     }
 
-    // TODO FIXME use list.swap and param pos
-    private fun moveUp(position: Int) {
+    private fun moveUp(pos: Int) {
         favoriteString = UIPreferences.homescreenFav
         favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
-        if (position != 0) {
-            val tmp = favoriteList[position - 1]
-            favoriteList[position - 1] = favoriteList[position]
-            favoriteList[position] = tmp
+        if (pos != 0) {
+            favoriteList.swap(pos, pos - 1)
+//            val tmp = favoriteList[position - 1]
+//            favoriteList[position - 1] = favoriteList[position]
+//            favoriteList[position] = tmp
         } else {
-            val tmp = favoriteList.last()
-            favoriteList[favoriteList.lastIndex] = favoriteList[position]
-            favoriteList[0] = tmp
+            favoriteList.swap(0, favoriteList.lastIndex)
+//            val tmp = favoriteList.last()
+//            favoriteList[favoriteList.lastIndex] = favoriteList[position]
+//            favoriteList[0] = tmp
         }
         favoriteString = ""
         favoriteList.forEach {
@@ -157,18 +159,19 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         updateList()
     }
 
-    // TODO FIXME use list.swap and param pos
-    private fun moveDown(position: Int) {
+    private fun moveDown(pos: Int) {
         favoriteString = UIPreferences.homescreenFav
         favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
-        if (position != favoriteList.lastIndex) {
-            val tmp = favoriteList[position + 1]
-            favoriteList[position + 1] = favoriteList[position]
-            favoriteList[position] = tmp
+        if (pos != favoriteList.lastIndex) {
+            favoriteList.swap(pos, pos + 1)
+//            val tmp = favoriteList[position + 1]
+//            favoriteList[position + 1] = favoriteList[position]
+//            favoriteList[position] = tmp
         } else {
-            val tmp = favoriteList[0]
-            favoriteList[0] = favoriteList[position]
-            favoriteList[favoriteList.lastIndex] = tmp
+            favoriteList.swap(0, favoriteList.lastIndex)
+//            val tmp = favoriteList[0]
+//            favoriteList[0] = favoriteList[position]
+//            favoriteList[favoriteList.lastIndex] = tmp
         }
         favoriteString = ""
         favoriteList.forEach {
