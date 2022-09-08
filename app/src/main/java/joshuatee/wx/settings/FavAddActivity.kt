@@ -47,11 +47,17 @@ class FavAddActivity : BaseActivity() {
     private var data = listOf<String>()
     private var dataTokens = listOf<String>()
     private lateinit var type: FavoriteType
+    var verboseTitle = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
         type = FavoriteType.stringToType(intent.getStringArrayExtra(TYPE)!![0])
-        var verboseTitle = ""
+        setupVars()
+        setTitle("Add Favorite", verboseTitle)
+        ObjectRecyclerView(this, R.id.card_list, data.toMutableList(), ::itemClicked)
+    }
+
+    private fun setupVars() {
         when (type) {
             FavoriteType.SND -> {
                 data = GlobalArrays.soundingSites.map { "$it " + Utility.getSoundingSiteName(it) }
@@ -79,8 +85,6 @@ class FavAddActivity : BaseActivity() {
                 verboseTitle = "parameter"
             }
         }
-        setTitle("Add Favorite", verboseTitle)
-        ObjectRecyclerView(this, R.id.card_list, data.toMutableList(), ::itemClicked)
     }
 
     private fun itemClicked(position: Int) {
