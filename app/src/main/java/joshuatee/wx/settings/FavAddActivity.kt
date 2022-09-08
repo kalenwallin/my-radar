@@ -100,30 +100,6 @@ class FavAddActivity : BaseActivity() {
         } else {
             sourceString.split(" ").dropLastWhile { it.isEmpty() }
         }
-
-//        val tmpArr = when (type) {
-//            FavoriteType.SPCMESO -> {
-//                if (dataTokens[position].contains(":")) {
-//                    dataTokens[position].split(":").dropLastWhile { it.isEmpty() }
-//                } else {
-//                    dataTokens[position].split(" ").dropLastWhile { it.isEmpty() }
-//                }
-//            }
-//            FavoriteType.SND -> {
-//                if (GlobalArrays.soundingSites[position].contains(":")) {
-//                    GlobalArrays.soundingSites[position].split(":").dropLastWhile { it.isEmpty() }
-//                } else {
-//                    GlobalArrays.soundingSites[position].split(" ").dropLastWhile { it.isEmpty() }
-//                }
-//            }
-//            else -> {
-//                if (data[position].contains(":")) {
-//                    data[position].split(":").dropLastWhile { it.isEmpty() }
-//                } else {
-//                    data[position].split(" ").dropLastWhile { it.isEmpty() }
-//                }
-//            }
-//        }
         if (!favoriteString.contains(tmpArr[0])) {
             favoriteString += when (type) {
                 FavoriteType.SPCMESO -> UtilitySpcMeso.params[position] + ":"
