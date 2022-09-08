@@ -143,14 +143,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
         if (pos != 0) {
             favoriteList.swap(pos, pos - 1)
-//            val tmp = favoriteList[position - 1]
-//            favoriteList[position - 1] = favoriteList[position]
-//            favoriteList[position] = tmp
         } else {
             favoriteList.swap(0, favoriteList.lastIndex)
-//            val tmp = favoriteList.last()
-//            favoriteList[favoriteList.lastIndex] = favoriteList[position]
-//            favoriteList[0] = tmp
         }
         favoriteString = ""
         favoriteList.forEach {
@@ -164,14 +158,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
         if (pos != favoriteList.lastIndex) {
             favoriteList.swap(pos, pos + 1)
-//            val tmp = favoriteList[position + 1]
-//            favoriteList[position + 1] = favoriteList[position]
-//            favoriteList[position] = tmp
         } else {
             favoriteList.swap(0, favoriteList.lastIndex)
-//            val tmp = favoriteList[0]
-//            favoriteList[0] = favoriteList[position]
-//            favoriteList[favoriteList.lastIndex] = tmp
         }
         favoriteString = ""
         favoriteList.forEach {
