@@ -135,7 +135,9 @@ class FavRemoveActivity : BaseActivity() {
             favorites[favorites.lastIndex] = tmp
         }
         favoriteString = initialValue
-        favorites.forEach { favoriteString += ":$it" }
+        favorites.forEach {
+            favoriteString += ":$it"
+        }
         Utility.writePref(this, UtilityFavorites.getPrefToken(type), "$favoriteString:")
         updateList()
         objectRecyclerView.notifyDataSetChanged()
