@@ -95,15 +95,15 @@ class FavAddActivity : BaseActivity() {
             FavoriteType.SND -> GlobalArrays.soundingSites[position]
             else -> data[position]
         }
-        val tmpArr = if (sourceString.contains(":")) {
+        val tokens = if (sourceString.contains(":")) {
             sourceString.split(":").dropLastWhile { it.isEmpty() }
         } else {
             sourceString.split(" ").dropLastWhile { it.isEmpty() }
         }
-        if (!favoriteString.contains(tmpArr[0])) {
+        if (!favoriteString.contains(tokens[0])) {
             favoriteString += when (type) {
                 FavoriteType.SPCMESO -> UtilitySpcMeso.params[position] + ":"
-                else -> tmpArr[0] + ":"
+                else -> tokens[0] + ":"
             }
             Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
             UIPreferences.favorites[type] = favoriteString
