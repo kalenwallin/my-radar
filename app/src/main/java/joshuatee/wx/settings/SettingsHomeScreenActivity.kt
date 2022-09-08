@@ -137,6 +137,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         return true
     }
 
+    // TODO FIXME use list.swap and param pos
     private fun moveUp(position: Int) {
         favoriteString = UIPreferences.homescreenFav
         favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
@@ -156,6 +157,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         updateList()
     }
 
+    // TODO FIXME use list.swap and param pos
     private fun moveDown(position: Int) {
         favoriteString = UIPreferences.homescreenFav
         favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
