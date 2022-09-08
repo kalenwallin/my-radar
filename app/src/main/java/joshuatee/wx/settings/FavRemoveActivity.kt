@@ -56,7 +56,6 @@ class FavRemoveActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
         type = FavoriteType.stringToType(intent.getStringArrayExtra(TYPE)!![0])
         setupVars()
-        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
         setTitle("Modify $verboseTitle", "Tap item to delete or move.")
         objectRecyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::itemClicked)
         updateList()
@@ -80,6 +79,7 @@ class FavRemoveActivity : BaseActivity() {
             FavoriteType.SREF -> verboseTitle = "parameters"
             FavoriteType.SPCMESO -> verboseTitle = "parameters"
         }
+        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
     }
 
     private fun updateList() {
