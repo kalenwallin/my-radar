@@ -117,6 +117,14 @@ class FavRemoveActivity : BaseActivity() {
         writeData()
     }
 
+    private fun deleteItem(position: Int) {
+        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
+        favoriteString = favoriteString.replace(favorites[position] + ":", "")
+        objectRecyclerView.deleteItem(position)
+        Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
+        saveMyApp(favoriteString)
+    }
+
     private fun initData() {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
@@ -159,13 +167,5 @@ class FavRemoveActivity : BaseActivity() {
         bottomSheetFragment.functions = listOf(::deleteItem, ::moveUp, ::moveDown)
         bottomSheetFragment.labelList = listOf("Delete Item", "Move Up", "Move Down")
         bottomSheetFragment.show(supportFragmentManager, bottomSheetFragment.tag)
-    }
-
-    private fun deleteItem(position: Int) {
-        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), " : :")
-        favoriteString = favoriteString.replace(favorites[position] + ":", "")
-        objectRecyclerView.deleteItem(position)
-        Utility.writePref(this, UtilityFavorites.getPrefToken(type), favoriteString)
-        saveMyApp(favoriteString)
     }
 }
