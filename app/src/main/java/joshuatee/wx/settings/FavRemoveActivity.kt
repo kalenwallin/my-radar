@@ -101,6 +101,7 @@ class FavRemoveActivity : BaseActivity() {
 //        this[index1] = this[index2]
 //        this[index2] = tmp
 //    }
+//    list.swap(0, 1)
 
     private fun moveUp(position: Int) {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
