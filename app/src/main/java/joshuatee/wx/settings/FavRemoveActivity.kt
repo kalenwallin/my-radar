@@ -84,8 +84,7 @@ class FavRemoveActivity : BaseActivity() {
     }
 
     private fun updateList() {
-//        val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-//        favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
+        // strip leading " " due to add/modify labels and trailing empty
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
         UtilityLog.d("WXRADAR", favoriteString.toString())
         UtilityLog.d("WXRADAR", favorites.toString())
