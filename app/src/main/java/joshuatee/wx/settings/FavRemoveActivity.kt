@@ -97,7 +97,6 @@ class FavRemoveActivity : BaseActivity() {
         objectRecyclerView.notifyDataSetChanged()
     }
 
-    // TODO FIXME move notify to updateList and onCreate move updateList below object instantiation
     private fun moveUp(pos: Int) {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
