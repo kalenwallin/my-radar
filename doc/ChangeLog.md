@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55704 2022_09_08
+* [REF] misc refactor - settings->homescreen
 
 ## 55703 2022_09_08
 * [REF] misc refactor - favorite management
