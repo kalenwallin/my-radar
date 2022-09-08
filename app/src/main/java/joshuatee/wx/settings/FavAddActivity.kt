@@ -90,29 +90,40 @@ class FavAddActivity : BaseActivity() {
     private fun itemClicked(position: Int) {
         val item = data[position]
         var favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
-        val tmpArr = when (type) {
-            FavoriteType.SPCMESO -> {
-                if (dataTokens[position].contains(":")) {
-                    dataTokens[position].split(":").dropLastWhile { it.isEmpty() }
-                } else {
-                    dataTokens[position].split(" ").dropLastWhile { it.isEmpty() }
-                }
-            }
-            FavoriteType.SND -> {
-                if (GlobalArrays.soundingSites[position].contains(":")) {
-                    GlobalArrays.soundingSites[position].split(":").dropLastWhile { it.isEmpty() }
-                } else {
-                    GlobalArrays.soundingSites[position].split(" ").dropLastWhile { it.isEmpty() }
-                }
-            }
-            else -> {
-                if (data[position].contains(":")) {
-                    data[position].split(":").dropLastWhile { it.isEmpty() }
-                } else {
-                    data[position].split(" ").dropLastWhile { it.isEmpty() }
-                }
-            }
+        val sourceString = when (type) {
+            FavoriteType.SPCMESO -> dataTokens[position]
+            FavoriteType.SND -> GlobalArrays.soundingSites[position]
+            else -> data[position]
         }
+        val tmpArr = if (sourceString.contains(":")) {
+            sourceString.split(":").dropLastWhile { it.isEmpty() }
+        } else {
+            sourceString.split(" ").dropLastWhile { it.isEmpty() }
+        }
+
+//        val tmpArr = when (type) {
+//            FavoriteType.SPCMESO -> {
+//                if (dataTokens[position].contains(":")) {
+//                    dataTokens[position].split(":").dropLastWhile { it.isEmpty() }
+//                } else {
+//                    dataTokens[position].split(" ").dropLastWhile { it.isEmpty() }
+//                }
+//            }
+//            FavoriteType.SND -> {
+//                if (GlobalArrays.soundingSites[position].contains(":")) {
+//                    GlobalArrays.soundingSites[position].split(":").dropLastWhile { it.isEmpty() }
+//                } else {
+//                    GlobalArrays.soundingSites[position].split(" ").dropLastWhile { it.isEmpty() }
+//                }
+//            }
+//            else -> {
+//                if (data[position].contains(":")) {
+//                    data[position].split(":").dropLastWhile { it.isEmpty() }
+//                } else {
+//                    data[position].split(" ").dropLastWhile { it.isEmpty() }
+//                }
+//            }
+//        }
         if (!favoriteString.contains(tmpArr[0])) {
             favoriteString += when (type) {
                 FavoriteType.SPCMESO -> UtilitySpcMeso.params[position] + ":"
