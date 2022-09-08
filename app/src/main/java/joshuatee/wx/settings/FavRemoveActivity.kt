@@ -86,8 +86,6 @@ class FavRemoveActivity : BaseActivity() {
     private fun updateList() {
         // strip leading " " due to add/modify labels and trailing empty
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
-        UtilityLog.d("WXRADAR", favoriteString.toString())
-        UtilityLog.d("WXRADAR", favorites.toString())
         labels.clear()
         favorites.forEach {
             when (type) {
