@@ -105,12 +105,7 @@ class FavRemoveActivity : BaseActivity() {
         } else {
             favorites.swap(0, favorites.lastIndex)
         }
-        favoriteString = initialValue
-        favorites.forEach {
-            favoriteString += ":$it"
-        }
-        Utility.writePref(this, UtilityFavorites.getPrefToken(type), "$favoriteString:")
-        updateList()
+        updateData()
     }
 
     private fun moveDown(pos: Int) {
@@ -121,6 +116,10 @@ class FavRemoveActivity : BaseActivity() {
         } else {
             favorites.swap(0, favorites.lastIndex)
         }
+        updateData()
+    }
+
+    private fun updateData() {
         favoriteString = initialValue
         favorites.forEach {
             favoriteString += ":$it"
