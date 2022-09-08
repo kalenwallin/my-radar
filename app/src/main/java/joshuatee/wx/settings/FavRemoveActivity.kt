@@ -129,6 +129,7 @@ class FavRemoveActivity : BaseActivity() {
         }
         Utility.writePref(this, UtilityFavorites.getPrefToken(type), "$favoriteString:")
         updateList()
+        saveMyApp(favoriteString)
     }
 
     private fun getFullString(shortCode: String) = when (type) {
@@ -155,7 +156,7 @@ class FavRemoveActivity : BaseActivity() {
 
     private fun itemClicked(position: Int) {
         val bottomSheetFragment = BottomSheetFragment(this, position, objectRecyclerView.getItem(position), false)
-        bottomSheetFragment.functions = listOf(::deleteItem, ::moveUpItem, ::moveDownItem)
+        bottomSheetFragment.functions = listOf(::deleteItem, ::moveUp, ::moveDown)
         bottomSheetFragment.labelList = listOf("Delete Item", "Move Up", "Move Down")
         bottomSheetFragment.show(supportFragmentManager, bottomSheetFragment.tag)
     }
@@ -168,13 +169,13 @@ class FavRemoveActivity : BaseActivity() {
         saveMyApp(favoriteString)
     }
 
-    private fun moveUpItem(position: Int) {
-        moveUp(position)
-        saveMyApp(favoriteString)
-    }
-
-    private fun moveDownItem(position: Int) {
-        moveDown(position)
-        saveMyApp(favoriteString)
-    }
+//    private fun moveUpItem(position: Int) {
+//        moveUp(position)
+//        saveMyApp(favoriteString)
+//    }
+//
+//    private fun moveDownItem(position: Int) {
+//        moveDown(position)
+//        saveMyApp(favoriteString)
+//    }
 }
