@@ -50,11 +50,19 @@ class FavRemoveActivity : BaseActivity() {
     private lateinit var type: FavoriteType
     private val initialValue = " : : "
     private val startIndex = 3
+    var verboseTitle = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
         type = FavoriteType.stringToType(intent.getStringArrayExtra(TYPE)!![0])
-        var verboseTitle = ""
+        setupVars()
+        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
+        setTitle("Modify $verboseTitle", "Tap item to delete or move.")
+        updateList()
+        objectRecyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::itemClicked)
+    }
+
+    private fun setupVars() {
         when (type) {
             FavoriteType.SND -> {
                 prefTokenLocation = "NWS_LOCATION_"
@@ -72,10 +80,6 @@ class FavRemoveActivity : BaseActivity() {
             FavoriteType.SREF -> verboseTitle = "parameters"
             FavoriteType.SPCMESO -> verboseTitle = "parameters"
         }
-        favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), UtilityFavorites.initialValue)
-        setTitle("Modify $verboseTitle", "Tap item to delete or move.")
-        updateList()
-        objectRecyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::itemClicked)
     }
 
     private fun updateList() {
