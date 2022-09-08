@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55703 2022_09_07
+## 55703 2022_09_08
+* [REF] misc refactor - favorite management
 
 ## 55702 2022_09_07
 * [REF] misc refactor
