@@ -29,7 +29,6 @@ import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.ui.ObjectRecyclerView
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.wpc.UtilityWpcText
 
 class FavRemoveActivity : BaseActivity() {
@@ -50,7 +49,6 @@ class FavRemoveActivity : BaseActivity() {
     private lateinit var objectRecyclerView: ObjectRecyclerView
     private lateinit var type: FavoriteType
     private val initialValue = " : : "
-    private val startIndex = 3
     var verboseTitle = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,8 +97,6 @@ class FavRemoveActivity : BaseActivity() {
 
     private fun moveUp(position: Int) {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
-//        val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-//        favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
         if (position != 0) {
             val tmp = favorites[position - 1]
@@ -124,8 +120,6 @@ class FavRemoveActivity : BaseActivity() {
 
     private fun moveDown(pos: Int) {
         favoriteString = Utility.readPref(this, UtilityFavorites.getPrefToken(type), "")
-//        val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-//        favorites = (startIndex until tempList.size).map { tempList[it] }.toMutableList()
         favorites = favoriteString.split(":").dropWhile { it == " " }.dropLastWhile { it.isEmpty() }.toMutableList()
         if (pos != favorites.lastIndex) {
             val tmp = favorites[pos + 1]
