@@ -120,6 +120,7 @@ object UIPreferences {
     var textSizeLarge = 0.0f
 
     const val animationIntervalDefault = 8
+    // TODO FIXE CAPS
     const val HOMESCREEN_FAV_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
 
     fun initPreferences(context: Context) {

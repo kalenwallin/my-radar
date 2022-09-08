@@ -30,12 +30,14 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.wpc.UtilityWpcText
 import java.util.*
 
 class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListener {
 
     private var favoriteList = mutableListOf<String>()
+    // TODO FIXME remove need for var favoriteString
     private var favoriteString = ""
     private val prefToken = "HOMESCREEN_FAV"
     private var labels = mutableListOf<String>()
@@ -53,8 +55,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         homeScreenFavOrig = favoriteString
         setTitle("Manage Home Screen", "Tap item to delete or move.")
         ObjectFab(this, R.id.fab, GlobalVariables.ICON_ADD) { dialogueMain.show() }
-        updateList(true)
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
+        updateList()
         setupDialogues()
     }
 
@@ -81,24 +83,18 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         }
     }
 
-    private fun updateList(firstTime: Boolean = false) {
+    private fun updateList() {
         favoriteString = favoriteString.replace("^:".toRegex(), "")
         saveHomescreenList()
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
+        UtilityLog.d("WXRADAR", tempList.toString())
         if (favoriteString != "") {
-            favoriteList.clear()
-            tempList.forEach {
-                favoriteList.add(it)
-            }
-            if (firstTime) {
-                labels = mutableListOf()
-            }
+            UtilityLog.d("WXRADAR", favoriteString)
+            favoriteList = tempList.toMutableList()
+            labels = MutableList(favoriteList.size) {""}
+            recyclerView.refreshList(labels)
             favoriteList.indices.forEach { k ->
-                if (!firstTime) {
-                    labels[k] = findPositionAFD(favoriteList[k])
-                } else {
-                    labels.add(findPositionAFD(favoriteList[k]))
-                }
+                labels[k] = findPositionAFD(favoriteList[k])
                 if (labels[k] == "") labels[k] = findPositionTEXT(favoriteList[k])
                 if (labels[k] == "") labels[k] = findPositionIMG(favoriteList[k])
                 if (labels[k] == "") labels[k] = findPositionTEXTLOCAL(favoriteList[k])
@@ -108,17 +104,10 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                 if (labels[k] == "") labels[k] = favoriteList[k]
             }
         } else {
-            if (!firstTime) {
-                labels.clear()
-                favoriteList.clear()
-            } else {
-                labels = mutableListOf()
-                favoriteList = mutableListOf()
-            }
+            labels.clear()
+            favoriteList.clear()
         }
-        if (!firstTime) {
-            recyclerView.notifyDataSetChanged()
-        }
+        recyclerView.notifyDataSetChanged()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
@@ -130,8 +119,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             R.id.action_reset -> {
                 UIPreferences.homescreenFav = UIPreferences.HOMESCREEN_FAV_DEFAULT
                 favoriteString = UIPreferences.homescreenFav
-                updateList(true)
-                recyclerView.refreshList(labels)
+                updateList()
             }
             else -> return super.onOptionsItemSelected(item)
         }
@@ -139,28 +127,31 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun moveUp(pos: Int) {
-        favoriteString = UIPreferences.homescreenFav
-        favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
+        initData()
         if (pos != 0) {
             favoriteList.swap(pos, pos - 1)
         } else {
             favoriteList.swap(0, favoriteList.lastIndex)
         }
-        favoriteString = ""
-        favoriteList.forEach {
-            favoriteString += ":$it"
-        }
-        updateList()
+        writeData()
     }
 
     private fun moveDown(pos: Int) {
-        favoriteString = UIPreferences.homescreenFav
-        favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
+        initData()
         if (pos != favoriteList.lastIndex) {
             favoriteList.swap(pos, pos + 1)
         } else {
             favoriteList.swap(0, favoriteList.lastIndex)
         }
+        writeData()
+    }
+
+    private fun initData() {
+        favoriteString = UIPreferences.homescreenFav
+        favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
+    }
+
+    private fun writeData() {
         favoriteString = ""
         favoriteList.forEach {
             favoriteString += ":$it"
@@ -185,31 +176,32 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         UIPreferences.homescreenFav = favoriteString
     }
 
-    private fun findPositionTEXT(key: String) = (UtilityWpcText.labels.indices)
+    private fun findPositionTEXT(key: String) = UtilityWpcText.labels.indices
             .firstOrNull {
                 UtilityWpcText.labels[it].startsWith(key.lowercase(Locale.US).replace("txt-", ""))
             } ?.let { UtilityWpcText.labels[it] } ?: ""
 
-    private fun findPositionIMG(key: String) = (GlobalArrays.nwsImageProducts.indices)
+    private fun findPositionIMG(key: String) = GlobalArrays.nwsImageProducts.indices
             .firstOrNull { GlobalArrays.nwsImageProducts[it].startsWith(key.replace("IMG-", "")) }
             ?.let { GlobalArrays.nwsImageProducts[it] } ?: ""
 
     private fun findPositionIMG2(key: String): String {
-        for (l in UtilityHomeScreen.localChoicesImg) {
-            if (l.startsWith(key.replace("OGL-", ""))) {
-                return l
+        UtilityHomeScreen.localChoicesImg.forEach {
+            if (it.startsWith(key.replace("OGL-", ""))) {
+                return it
             }
-            if (l.startsWith(key.replace("IMG-", ""))) {
-                return l
+            if (it.startsWith(key.replace("IMG-", ""))) {
+                return it
             }
         }
         return ""
     }
 
-    private fun findPositionTEXTLOCAL(key: String) = UtilityHomeScreen.localChoicesText.firstOrNull { it.startsWith(key.replace("TXT-", "")) } ?: ""
+    private fun findPositionTEXTLOCAL(key: String) = UtilityHomeScreen.localChoicesText
+            .firstOrNull { it.startsWith(key.replace("TXT-", "")) } ?: ""
 
     private fun findPositionAFD(key: String): String {
-        (GlobalArrays.wfos.indices).forEach {
+        GlobalArrays.wfos.indices.forEach {
             if (GlobalArrays.wfos[it].startsWith(key.replace("TXT-AFD", ""))) {
                 return "AFD " + GlobalArrays.wfos[it]
             }
@@ -250,8 +242,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun alertDialogClicked(dialogue: ObjectDialogue, token: String, index: Int) {
-        val strName = dialogue.getItem(index)
-        var textProduct = token + strName.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
+        val s = dialogue.getItem(index)
+        var textProduct = token + s.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
         if (token == "") {
             textProduct = if (textProduct != "RADAR") {
                 "IMG-" + textProduct.uppercase(Locale.US)
@@ -263,11 +255,9 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         val homeScreenList = favoriteString.split(":")
         if (!homeScreenList.contains(textProduct)) {
             favoriteString = "$favoriteString:$textProduct"
-            Utility.writePref(this, prefToken, favoriteString)
-            UIPreferences.homescreenFav = favoriteString
+            saveHomescreenList()
             labels.add(textProduct)
             updateList()
-            recyclerView.notifyDataSetChanged()
         } else {
             ObjectPopupMessage(recyclerView.get(), "$textProduct is already in home screen.")
         }
