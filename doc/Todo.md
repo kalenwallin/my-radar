@@ -18,7 +18,6 @@
 * [ADD] UtilityWidget.uriShareAndGenerate try some new suggested code for grant perms on fileprovider
 * [ADD] debug option with circular log for downloads
 * [REF] migrate all to Future* (BackgroundFetch, Nexrad)
-* [REF] replace String.format with stuff in to.kt
 
 ## Deprecations
 * [FIX] onStop? (onBackPressedDispatcher see SettingsUI)onBackPressed deprecated
