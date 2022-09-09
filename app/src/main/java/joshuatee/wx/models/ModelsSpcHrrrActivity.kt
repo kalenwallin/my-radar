@@ -30,7 +30,6 @@ import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
-import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.settings.UIPreferences
@@ -40,7 +39,6 @@ import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityString
 
 class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { // OnItemSelectedListener
