@@ -70,15 +70,11 @@ object UtilityTimeSunMoon {
         if (!DateFormat.is24HourFormat(context)) {
             am = "am"
             pm = "pm"
-            sunRiseTime = officialSunriseCal.get(Calendar.HOUR).toString() + ":" +
-                    String.format("%2s", (officialSunriseCal.get(Calendar.MINUTE))).replace(' ', '0')
-            sunSetTime = officialSunsetCal.get(Calendar.HOUR).toString() + ":" +
-                    String.format("%2s", (officialSunsetCal.get(Calendar.MINUTE))).replace(' ', '0')
+            sunRiseTime = officialSunriseCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
+            sunSetTime = officialSunsetCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
         } else {
-            sunRiseTime = officialSunriseCal.get(Calendar.HOUR_OF_DAY).toString() + ":" +
-                    String.format("%2s", (officialSunriseCal.get(Calendar.MINUTE))).replace(' ', '0')
-            sunSetTime = officialSunsetCal.get(Calendar.HOUR_OF_DAY).toString() + ":" +
-                    String.format("%2s", (officialSunsetCal.get(Calendar.MINUTE))).replace(' ', '0')
+            sunRiseTime = officialSunriseCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
+            sunSetTime = officialSunsetCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
         }
         return if (shortFormat) {
             "$sunRiseTime$am / $sunSetTime$pm"
@@ -87,7 +83,7 @@ object UtilityTimeSunMoon {
         }
     }
 
-    private fun getSunriseSunset(context: Context, latLon: LatLon, shortFormat: Boolean): String {
+    private fun getSunriseSunset(context: Context, latLon: LatLon): String {
         val lat = latLon.latString
         val lon = latLon.lonString
         val location = ExternalSunriseLocation(lat, lon)
@@ -101,23 +97,15 @@ object UtilityTimeSunMoon {
         if (!DateFormat.is24HourFormat(context)) {
             am = "am"
             pm = "pm"
-            sunRiseTime = officialSunriseCal.get(Calendar.HOUR).toString() + ":" +
-                    String.format("%2s", (officialSunriseCal.get(Calendar.MINUTE))).replace(' ', '0')
-            sunSetTime = officialSunsetCal.get(Calendar.HOUR).toString() + ":" +
-                    String.format("%2s", (officialSunsetCal.get(Calendar.MINUTE))).replace(' ', '0')
+            sunRiseTime = officialSunriseCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
+            sunSetTime = officialSunsetCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
         } else {
-            sunRiseTime = officialSunriseCal.get(Calendar.HOUR_OF_DAY).toString() + ":" +
-                    String.format("%2s", (officialSunriseCal.get(Calendar.MINUTE))).replace(' ', '0')
-            sunSetTime = officialSunsetCal.get(Calendar.HOUR_OF_DAY).toString() + ":" +
-                    String.format("%2s", (officialSunsetCal.get(Calendar.MINUTE))).replace(' ', '0')
+            sunRiseTime = officialSunriseCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
+            sunSetTime = officialSunsetCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
         }
-        return if (shortFormat) {
-            "$sunRiseTime$am / $sunSetTime$pm"
-        } else {
-            "Sunrise: $sunRiseTime$am   Sunset: $sunSetTime$pm"
-        }
+        return "Sunrise: $sunRiseTime$am   Sunset: $sunSetTime$pm"
     }
 
     fun getForHomeScreen(context: Context, latLon: LatLon) =
-            getSunriseSunset(context, latLon, false) + GlobalVariables.newline + ObjectDateTime.gmtTime()
+            getSunriseSunset(context, latLon) + GlobalVariables.newline + ObjectDateTime.gmtTime()
 }

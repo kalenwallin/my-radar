@@ -22,7 +22,6 @@
 package joshuatee.wx.spc
 
 import java.util.Calendar
-import java.util.Locale
 import android.os.Bundle
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -278,8 +277,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             radarSite = WXGLNexrad.getTdwrFromRid(radarSite)
         }
         if ((stormReports[id].time.toIntOrNull() ?: 0) < 1000) {
-            monthStr = String.format(Locale.US, "%02d", month + 1)
-            dayStr = String.format(Locale.US, "%02d", day + 1)
+            monthStr = To.stringPadLeftZeros(month + 1, 2)
+            dayStr = To.stringPadLeftZeros(day + 1, 2)
             yearStr = year.toString()
             yearStr = yearStr.substring(2, 4)
             date = yearStr + monthStr + dayStr
@@ -296,8 +295,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun updateIowaMesoData() {
-        monthStr = String.format(Locale.US, "%02d", month + 1)
-        dayStr = String.format(Locale.US, "%02d", day)
+        monthStr = To.stringPadLeftZeros(month + 1, 2)
+        dayStr = To.stringPadLeftZeros(day, 2)
         yearStr = year.toString()
         yearStr = yearStr.substring(2, 4)
         date = yearStr + monthStr + dayStr

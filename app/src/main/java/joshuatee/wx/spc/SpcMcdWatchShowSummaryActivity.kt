@@ -35,6 +35,7 @@ import joshuatee.wx.objects.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.VBox
+import joshuatee.wx.util.To
 
 class SpcMcdWatchShowSummaryActivity : BaseActivity() {
 
@@ -105,9 +106,10 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
         mcdList = url.getHtml().parseColumn(patternStr)
         mcdList.forEach {
             if (number.contains("at")) {
-                val mcdNo2 = String.format("%4s", it).replace(' ', '0')
-                val imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww" + mcdNo2 + "_radar.gif"
-                mcdNumbers.add(mcdNo2)
+//                val mcdNo2 = String.format("%4s", it).replace(' ', '0')
+                val mcdNumber = To.stringPadLeftZeros(it, 4)
+                val imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww" + mcdNumber + "_radar.gif"
+                mcdNumbers.add(mcdNumber)
                 bitmaps.add(imgUrl.getImage())
             } else {
                 val imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/mcd$it.gif"

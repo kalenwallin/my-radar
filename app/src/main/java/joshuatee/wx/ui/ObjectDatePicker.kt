@@ -41,14 +41,14 @@ class ObjectDatePicker(context: Context, var year: Int, var month: Int, var day:
             }
 
     init {
-        val stDatePicker = DatePickerDialog(context, pDateSetListener, year, month, day)
-        val cal = Calendar.getInstance()
-        cal.set(Calendar.YEAR, 2004) // 2011-05-27 was the earliest date for filtered, moved to non-filtered and can go back to 2004-03-23
-        cal.set(Calendar.MONTH, 2)
-        cal.set(Calendar.DAY_OF_MONTH, 23)
-        stDatePicker.datePicker.minDate = cal.timeInMillis - 1000
-        stDatePicker.datePicker.maxDate = ObjectDateTime.currentTimeMillis()
-        stDatePicker.setCanceledOnTouchOutside(true)
-        stDatePicker.show()
+        val datePickerDialog = DatePickerDialog(context, pDateSetListener, year, month, day)
+        val calendar = Calendar.getInstance()
+        calendar.set(Calendar.YEAR, 2004) // 2011-05-27 was the earliest date for filtered, moved to non-filtered and can go back to 2004-03-23
+        calendar.set(Calendar.MONTH, 2)
+        calendar.set(Calendar.DAY_OF_MONTH, 23)
+        datePickerDialog.datePicker.minDate = calendar.timeInMillis - 1000
+        datePickerDialog.datePicker.maxDate = ObjectDateTime.currentTimeMillis()
+        datePickerDialog.setCanceledOnTouchOutside(true)
+        datePickerDialog.show()
     }
 }

@@ -29,7 +29,6 @@ import android.view.Menu
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
 import android.view.View
-import java.util.Locale
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
@@ -268,7 +267,9 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupModel() {
-        (om.startStep..om.endStep step om.stepAmount).forEach { om.times.add("f" + String.format(Locale.US, "%03d", it)) }
+        (om.startStep..om.endStep step om.stepAmount).forEach {
+            om.times.add("f" + To.stringPadLeftZeros(it, 3))
+        }
         (0 until om.numPanes).forEach {
             om.displayData.param[it] = Utility.readPref(this, om.prefParam + it.toString(), "SREF_H5__")
             om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
