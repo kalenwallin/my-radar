@@ -61,8 +61,8 @@ object UtilityUS {
     fun getLocationHtml(x: String, y: String) =
         "https://forecast.weather.gov/MapClick.php?lat=$x&lon=$y&unit=0&lg=english&FcstType=dwml".getHtmlWithNewLine()
 
-    fun getCurrentConditionsUS(html: String): Array<String> {
-        val result = Array(6) {""}
+    // FIXME TODO rename
+    fun getCurrentConditionsUS(html: String): SevenDayDataLegacy {
         val regexpList = arrayOf(
                 "<temperature type=.apparent. units=.Fahrenheit..*?>(.*?)</temperature>",
                 "<temperature type=.dew point. units=.Fahrenheit..*?>(.*?)</temperature>",
@@ -88,11 +88,11 @@ object UtilityUS {
                 "<humidity type=.relative..*?>(.*?)</humidity>"
         )
         val rawData = UtilityString.parseXmlExt(regexpList, html)
-        // TODO FIXME
-        result[0] = rawData[10]
-        result[2] = get7Day(rawData)
-        result[3] = get7DayExt(rawData)
-        return result
+        return SevenDayDataLegacy(rawData[10], get7Day(rawData), get7DayExt(rawData))
+//        result[0] = rawData[10]
+//        result[2] = get7Day(rawData)
+//        result[3] = get7DayExt(rawData)
+//        return result
     }
 
     private fun get7DayExt(rawData: Array<String>): String {
