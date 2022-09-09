@@ -255,7 +255,7 @@ object NotificationLocal {
     }
 
     //
-    // check for local alerts and send notification if found
+    // check for local alerts and send notification if found (called by function send)
     //
     private fun checkForNotifications(context: Context, locationIndex: Int, inBlackout: Boolean): String {
         val tornadoWarningString = "Tornado Warning"
