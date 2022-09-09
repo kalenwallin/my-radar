@@ -26,7 +26,6 @@ import joshuatee.wx.Extensions.getHtmlWithNewLine
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import java.util.regex.Matcher
-import kotlin.collections.ArrayList
 
 object UtilityUS {
 
