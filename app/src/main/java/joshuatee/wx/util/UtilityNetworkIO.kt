@@ -116,6 +116,7 @@ object UtilityNetworkIO {
             UtilityImg.getBlankBitmap()
         }
 
+    // String.getInputStream()
     fun getInputStreamFromUrl(url: String): InputStream? = try {
             Utility.logDownload("getInputStreamFromUrl: $url")
             val request = Request.Builder().url(url).build()
