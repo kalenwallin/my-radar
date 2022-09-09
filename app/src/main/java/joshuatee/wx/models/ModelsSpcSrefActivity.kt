@@ -258,10 +258,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onStop() {
         if (om.imageLoaded) {
-            (0 until om.numPanes).forEach {
-                UtilityImg.imgSavePosnZoom(this, om.displayData.image[it], om.modelProvider + om.numPanes.toString() + it.toString())
-            }
-            Utility.writePrefInt(this, om.prefRunPosn, om.timeIndex)
+            om.imgSavePosnZoom()
         }
         super.onStop()
     }

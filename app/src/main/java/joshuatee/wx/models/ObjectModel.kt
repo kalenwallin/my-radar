@@ -30,6 +30,7 @@ import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.ui.ObjectFab
+import joshuatee.wx.util.UtilityImg
 
 class ObjectModel(val context: Context, var prefModel: String, numPanesStr: String) {
 
@@ -528,5 +529,12 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
             timeIdxIncr()
         }
         getContent()
+    }
+
+    fun imgSavePosnZoom() {
+        (0 until numPanes).forEach {
+            UtilityImg.imgSavePosnZoom(context, displayData.image[it], modelProvider + numPanes.toString() + it.toString())
+        }
+        Utility.writePrefInt(context, prefRunPosn, timeIndex)
     }
 }

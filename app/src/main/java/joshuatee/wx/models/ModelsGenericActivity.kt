@@ -41,7 +41,6 @@ import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityImg
 
 class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
@@ -260,10 +259,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onStop() {
         if (om.imageLoaded) {
-            (0 until om.numPanes).forEach {
-                UtilityImg.imgSavePosnZoom(this, om.displayData.image[it], om.modelProvider + om.numPanes.toString() + it.toString())
-            }
-            Utility.writePrefInt(this, om.prefRunPosn, om.timeIndex)
+            om.imgSavePosnZoom()
         }
         super.onStop()
     }

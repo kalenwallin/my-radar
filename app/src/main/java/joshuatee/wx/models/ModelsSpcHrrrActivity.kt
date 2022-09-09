@@ -261,10 +261,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     override fun onStop() {
         if (om.imageLoaded) {
             Utility.writePref(this, "SPCHRRR_OVERLAY", TextUtils.join(":", overlayImg))
-            (0 until om.numPanes).forEach {
-                UtilityImg.imgSavePosnZoom(this, om.displayData.image[it], om.modelProvider + om.numPanes.toString() + it.toString())
-            }
-            Utility.writePrefInt(this, om.prefRunPosn, om.timeIndex)
+            om.imgSavePosnZoom()
         }
         super.onStop()
     }
