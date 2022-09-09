@@ -119,13 +119,11 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
             R.id.action_animate -> objectAnimate.animateClicked(::getContent) { UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url) }
             R.id.action_stop -> objectAnimate.stop()
             R.id.action_pause -> objectAnimate.pause()
-            R.id.action_share -> {
-                if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
                     UtilityShare.bitmap(this, "NWS mosaic", touchImage)
                 }
-            }
             else -> return super.onOptionsItemSelected(item)
         }
         return true
