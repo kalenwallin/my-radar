@@ -39,7 +39,7 @@ object UtilityDownloadNws {
 
     var forecastZone = ""
 
-    fun getHazardData(url: String) = getStringFromUrlJson(url)
+    fun getHazardData(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
 
     fun getCap(sector: String) = if (sector == "us") {
         getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active?region_type=land")
@@ -50,11 +50,11 @@ object UtilityDownloadNws {
     // https://forecast-v3.weather.gov/documentation?redirect=legacy
     // http://www.nws.noaa.gov/os/notification/pns16-35forecastgov.htm
 
-    fun getStringFromUrl(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
+//    fun getStringFromUrl(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
 
-    private fun getStringFromUrlJson(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
+//    private fun getStringFromUrlJson(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
 
-    fun getStringFromUrlNoAcceptHeader(url: String) = getStringFromUrlBaseNoHeader(url)
+//    fun getStringFromUrlNoAcceptHeader(url: String) = getStringFromUrlBaseNoHeader(url)
 
     private fun getStringFromURLBase(url: String, header: String): String {
         Utility.logDownload("getStringFromURLBase: $url")
@@ -81,7 +81,7 @@ object UtilityDownloadNws {
         return out.toString()
     }
 
-    private fun getStringFromUrlBaseNoAcceptHeader(url: String): String {
+    fun getStringFromUrlBaseNoAcceptHeader(url: String): String {
         Utility.logDownload("getStringFromUrlBaseNoAcceptHeader: $url")
         val out = StringBuilder(5000)
         try {
@@ -104,7 +104,7 @@ object UtilityDownloadNws {
         return out.toString()
     }
 
-    private fun getStringFromUrlBaseNoHeader(url: String): String {
+    fun getStringFromUrlBaseNoHeader(url: String): String {
         Utility.logDownload("getStringFromUrlBaseNoHeader: $url")
         val out = StringBuilder(5000)
         try {
