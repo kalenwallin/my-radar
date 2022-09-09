@@ -74,11 +74,11 @@ object UtilityUS {
                 "<temperature type=.maximum..*?>(.*?)</temperature>",
                 "<temperature type=.minimum..*?>(.*?)</temperature>",
                 "<conditions-icon type=.forecast-NWS. time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</conditions-icon>", // index 10
-                "<wordedForecast time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</wordedForecast>",
+                "<wordedForecast time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</wordedForecast>",                       // index 11
                 "<data type=.current observations.>.*?<area-description>(.*)</area-description>.*?</location>",
                 "<moreWeatherInformation applicable-location=.point1.>http://www.nws.noaa.gov/data/obhistory/(.*).html</moreWeatherInformation>",
                 "<data type=.current observations.>.*?<start-valid-time period-name=.current.>(.*)</start-valid-time>",
-                "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p12h-n1[0-9]-1</layout-key>(.*?)</time-layout>",
+                "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p12h-n1[0-9]-1</layout-key>(.*?)</time-layout>", // index 15
                 "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p24h-n[678]-1</layout-key>(.*?)</time-layout>",
                 "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p24h-n[678]-2</layout-key>(.*?)</time-layout>",
                 "<weather time-layout=.k-p12h-n1[0-9]-1.>.*?<name>.*?</name>(.*)</weather>", // 3 to [0-9] 3 places
@@ -103,6 +103,8 @@ object UtilityUS {
         return forecastString
     }
 
+    // TODO FIXME it would be nice to get rid of this
+    // used in the legacy cc widget and 7 day notification
     private fun get7Day(raw_data: Array<String>): String {
         val dayHash = mapOf(
             "Sun" to "Sat",
