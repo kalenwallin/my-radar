@@ -74,7 +74,7 @@ object UtilityUS {
                 "<weather-conditions weather-summary=.(.*?)./>.*?<weather-conditions>",
                 "<temperature type=.maximum..*?>(.*?)</temperature>",
                 "<temperature type=.minimum..*?>(.*?)</temperature>",
-                "<conditions-icon type=.forecast-NWS. time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</conditions-icon>",
+                "<conditions-icon type=.forecast-NWS. time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</conditions-icon>", // index 10
                 "<wordedForecast time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</wordedForecast>",
                 "<data type=.current observations.>.*?<area-description>(.*)</area-description>.*?</location>",
                 "<moreWeatherInformation applicable-location=.point1.>http://www.nws.noaa.gov/data/obhistory/(.*).html</moreWeatherInformation>",
@@ -89,10 +89,6 @@ object UtilityUS {
         )
         val rawData = UtilityString.parseXmlExt(regexpList, html)
         return SevenDayDataLegacy(rawData[10], get7Day(rawData), get7DayExt(rawData))
-//        result[0] = rawData[10]
-//        result[2] = get7Day(rawData)
-//        result[3] = get7DayExt(rawData)
-//        return result
     }
 
     private fun get7DayExt(rawData: Array<String>): String {

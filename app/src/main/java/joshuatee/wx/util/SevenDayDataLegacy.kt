@@ -21,4 +21,4 @@
 
 package joshuatee.wx.util
 
-class SevenDayDataLegacy(val raw: String, val sevenDay: String, val sevenDayExt: String)
+class SevenDayDataLegacy(val iconString: String, val sevenDayShort: String, val sevenDayExtended: String)

@@ -78,7 +78,7 @@ class ObjectSevenDay {
             icons.joinToString("!")
         } else {
             val sevenDayDataLegacy = UtilityUS.getCurrentConditionsUS(html)
-            val iconString = sevenDayDataLegacy.raw
+            val iconString = sevenDayDataLegacy.iconString
             val icons = UtilityString.parseColumn(iconString, "<icon-link>(.*?)</icon-link>")
             icons.joinToString("!")
         }
@@ -103,7 +103,7 @@ class ObjectSevenDay {
             }
         } else {
             val sevenDayDataLegacy = UtilityUS.getCurrentConditionsUS(html)
-            val forecastString = sevenDayDataLegacy.sevenDay
+            val forecastString = sevenDayDataLegacy.sevenDayShort
             val forecasts = forecastString.split("\n").dropLastWhile { it.isEmpty() }
             var forecast = GlobalVariables.newline + GlobalVariables.newline
             forecasts.forEach { s ->
@@ -137,8 +137,8 @@ class ObjectSevenDay {
             icons.clear()
             detailedForecasts.clear()
             val sevenDayDataLegacy = UtilityUS.getCurrentConditionsUS(html)
-            val forecastString = sevenDayDataLegacy.sevenDayExt
-            val iconString = sevenDayDataLegacy.raw
+            val forecastString = sevenDayDataLegacy.sevenDayExtended
+            val iconString = sevenDayDataLegacy.iconString
             val forecasts = forecastString.split("\n").dropLastWhile { it.isEmpty() }
             val iconList = UtilityString.parseColumn(iconString, "<icon-link>(.*?)</icon-link>")
             var forecast = GlobalVariables.newline + GlobalVariables.newline
