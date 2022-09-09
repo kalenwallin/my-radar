@@ -70,12 +70,14 @@ object UtilityMath {
     fun toRect(r: Float, t: Float) = floatArrayOf((r * cos(t / (180.0f / PI))).toFloat(), (r * sin(t / (180.0f / PI))).toFloat())
 
     fun unitsPressure(value: String): String {
-        var num = To.double(value)
+        val num = To.double(value)
         return if (UIPreferences.unitsM) {
-            num *= 33.8637526
-            String.format(Locale.US, "%.2f", num) + " mb"
+//            num *= 33.8637526
+//            String.format(Locale.US, "%.2f", num) + " mb"
+            To.stringFromFloatFixed(num * 33.8637526, 2)
         } else {
-            String.format(Locale.US, "%.2f", num) + " in"
+            To.stringFromFloatFixed(num, 2)  + " in"
+//            String.format(Locale.US, "%.2f", num) + " in"
         }
     }
 
@@ -99,7 +101,8 @@ object UtilityMath {
         return table
     }
 
-    internal fun pressureMBtoIn(value: String) = String.format(Locale.US, "%.2f", (To.double(value) / 33.8637526)) + " in"
+//    internal fun pressureMBtoIn(value: String) = String.format(Locale.US, "%.2f", (To.double(value) / 33.8637526)) + " in"
+    internal fun pressureMBtoIn(value: String) = To.stringFromFloatFixed((To.double(value) / 33.8637526), 2) + " in"
 
     fun pixPerDegreeLon(centerX: Double, factor: Double): Double {
         val radius = 180.0 / PI * (1.0 / cos(Math.toRadians(30.51))) * factor
