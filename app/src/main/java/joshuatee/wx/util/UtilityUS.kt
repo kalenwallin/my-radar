@@ -31,14 +31,14 @@ import kotlin.collections.ArrayList
 object UtilityUS {
 
     var obsClosestClass = ""
-    private val OBS_CODE_TO_LOCATION = mutableMapOf<String, String>()
+    private val obsCodeToLocation = mutableMapOf<String, String>()
 
     internal fun getStatusViaMetar(context: Context, conditionsTimeStr: String): String {
-        var locationName: String? = OBS_CODE_TO_LOCATION[obsClosestClass]
+        var locationName: String? = obsCodeToLocation[obsClosestClass]
         if (locationName == null) {
             locationName = findObsName(context, obsClosestClass)
             if (locationName != "" && obsClosestClass != "") {
-                OBS_CODE_TO_LOCATION[obsClosestClass] = locationName
+                obsCodeToLocation[obsClosestClass] = locationName
             }
         }
         return conditionsTimeStr + " " + UtilityString.capitalizeString(locationName).trim { it <= ' ' } + " (" + obsClosestClass + ") "
