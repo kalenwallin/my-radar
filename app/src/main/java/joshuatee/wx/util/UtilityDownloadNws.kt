@@ -40,9 +40,7 @@ object UtilityDownloadNws {
     private const val userAgent = "Android ${GlobalVariables.packageNameAsString} ${GlobalVariables.emailAsString}"
     private const val acceptHeader = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9"
 
-    //var forecastZone = ""
-
-    fun getHazardData(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
+    fun getHazardData(url: String) = url.getNwsHtml()
 
     // used for CapAlert (XML) - CONUS wide alerts activity
     fun getCap(sector: String) = if (sector == "us") {
@@ -76,8 +74,10 @@ object UtilityDownloadNws {
         return out.toString()
     }
 
+    // target for String.getNwsHtml()
+    //
     fun getStringFromUrlBaseNoAcceptHeader(url: String): String {
-        Utility.logDownload("getStringFromUrlBaseNoAcceptHeader: $url")
+        Utility.logDownload("getStringFromUrlBaseNoAcceptHeader getNwsHtml: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder()
