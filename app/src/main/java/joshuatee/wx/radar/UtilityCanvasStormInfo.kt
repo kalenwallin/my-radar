@@ -62,9 +62,7 @@ object UtilityCanvasStormInfo {
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite)
         try {
-            val ucarRandomAccessFile = UCARRandomAccessFile(UtilityIO.getFilePath(context, stiBaseFileName + ""))
-            ucarRandomAccessFile.bigEndian = true
-            val data = UtilityLevel3TextProduct.read(ucarRandomAccessFile)
+            val data = UtilityLevel3TextProduct.readFile(context, stiBaseFileName)
             val posn = data.parseColumn(pattern1)
             val motion = data.parseColumn(pattern2)
             var posnStr = ""
@@ -176,6 +174,6 @@ object UtilityCanvasStormInfo {
         list.add(startPoint[0])
         list.add(startPoint[1])
         val ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, startBearing, distance)
-        list += UtilityCanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, pn).toList()
+        list += UtilityCanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1.0, pn).toList()
     }
 }

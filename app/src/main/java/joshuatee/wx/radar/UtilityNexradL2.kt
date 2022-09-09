@@ -60,12 +60,16 @@ internal object UtilityNexradL2 {
     fun decodeAndPlot(context: Context, bitmap: Bitmap, prod: String) {
         val canvas = Canvas(bitmap)
         var productCode = 153
-        if (prod == "L2VEL") productCode = 154
+        if (prod == "L2VEL") {
+            productCode = 154
+        }
         val numberOfRadials = 720
         val numberOfRangeBins = 916
         // 1832 vel 1192 vel
         var zeroColor = ContextCompat.getColor(context, R.color.black)
-        if (Utility.readPref(context, "NWS_RADAR_BG_BLACK", "") != "true") zeroColor = ContextCompat.getColor(context, R.color.white)
+        if (Utility.readPref(context, "NWS_RADAR_BG_BLACK", "") != "true") {
+            zeroColor = ContextCompat.getColor(context, R.color.white)
+        }
         val radialStartAngle = ByteBuffer.allocateDirect(720 * 4)
         radialStartAngle.order(ByteOrder.nativeOrder())
         radialStartAngle.position(0)

@@ -33,6 +33,7 @@ import android.graphics.Path
 import android.graphics.Paint.Style
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
@@ -73,13 +74,12 @@ internal object UtilityNexradRadial4Bit {
                 val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
                 dis.skipBytes(2)
                 dis.skipBytes(4)
-                val newline = System.getProperty("line.separator")
-                val radarInfo = date.toString() + newline +
-                        "Radar Mode: " + operationalMode.toInt().toString() + newline +
-                        "Product Code: " + productCode.toInt().toString() + newline +
-                        "Radar height: " + heightOfRadar.toInt().toString() + newline +
-                        "Radar Lat: " + latitudeOfRadar.toString() + newline +
-                        "Radar Lon: " + longitudeOfRadar.toString() + newline
+                val radarInfo = date.toString() + GlobalVariables.newline +
+                        "Radar Mode: " + operationalMode.toInt().toString() + GlobalVariables.newline +
+                        "Product Code: " + productCode.toInt().toString() + GlobalVariables.newline +
+                        "Radar height: " + heightOfRadar.toInt().toString() + GlobalVariables.newline +
+                        "Radar Lat: " + latitudeOfRadar.toString() + GlobalVariables.newline +
+                        "Radar Lon: " + longitudeOfRadar.toString() + GlobalVariables.newline
                 WXGLNexrad.writeRadarInfo(context, "", radarInfo)
                 dis.skipBytes(68)
                 dis.skipBytes(20)

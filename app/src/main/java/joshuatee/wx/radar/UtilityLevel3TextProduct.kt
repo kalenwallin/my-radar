@@ -38,7 +38,7 @@ object UtilityLevel3TextProduct {
         return read(ucarRandomAccessFile)
     }
 
-    fun read(ucarRandomAccessFile: UCARRandomAccessFile?): String {
+    private fun read(ucarRandomAccessFile: UCARRandomAccessFile?): String {
         val stringBuilder = StringBuilder(1500)
         try {
             ucarRandomAccessFile?.let {
