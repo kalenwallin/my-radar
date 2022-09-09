@@ -76,7 +76,7 @@ object UtilityDownloadNws {
 
     // target for String.getNwsHtml()
     fun getStringFromUrlBaseNoAcceptHeader1(url: String): String {
-        Utility.logDownload("getStringFromUrlBaseNoAcceptHeader getNwsHtml: $url")
+        Utility.logDownload("getStringFromUrlBaseNoAcceptHeader1 getNwsHtml: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder()
@@ -100,7 +100,7 @@ object UtilityDownloadNws {
 
     // ObjectPolygonWarning.kt
     fun getStringFromUrlBaseNoHeader1(url: String): String {
-        Utility.logDownload("getStringFromUrlBaseNoHeader: $url")
+        Utility.logDownload("getStringFromUrlBaseNoHeader1: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder()
@@ -125,7 +125,7 @@ object UtilityDownloadNws {
 
     // used by CapAlert.kt
     fun getStringFromUrlSep(url: String): String {
-        Utility.logDownload("getStringFromUrlBaseNoHeader: $url")
+        Utility.logDownload("getStringFromUrlSep: $url")
         val breakStr = "ABC123_456ZZ"
         val out = StringBuilder(5000)
         try {
@@ -149,8 +149,6 @@ object UtilityDownloadNws {
         }
         return out.toString().replace(breakStr, "<br>")
     }
-
-    //private fun getStringFromUrlXml(url: String) = getStringFromURLBase(url, "application/atom+xml")
 
     fun getHourlyData(latLon: LatLon): String {
         val pointsData = getLocationPointData(latLon)
