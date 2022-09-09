@@ -90,7 +90,7 @@ class ObjectCurrentConditions {
         sb += "$windGust mph - $visibility mi - $condition"
         data = sb
         iconUrl = objectMetar.icon
-        status = UtilityUS.getStatusViaMetar(context, time)
+        status = UtilityUS.getStatusViaMetar(context, time, objectMetar.obsClosest.name)
     }
 
     fun format() {

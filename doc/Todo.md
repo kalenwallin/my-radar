@@ -3,7 +3,6 @@
 
 ## Refactor
 * [REF] utilUS Array with gaps
-* [REF] remove the need for UtilityUS.obsClosestClass
 
 ## Bugs
 
