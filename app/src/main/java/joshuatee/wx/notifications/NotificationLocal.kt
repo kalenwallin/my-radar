@@ -230,7 +230,7 @@ object NotificationLocal {
             val resultIntent2 = Intent(context, ForecastActivity::class.java)
             resultIntent2.putExtra(ForecastActivity.URL, arrayOf(Location.locations[locationIndex].x, Location.locations[locationIndex].y))
             val stackBuilder2 = TaskStackBuilder.create(context)
-            stackBuilder2.addParentStack(TextScreenActivity::class.java)
+            stackBuilder2.addParentStack(ForecastActivity::class.java)
             stackBuilder2.addNextIntent(resultIntent2)
             val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val objectPendingIntents = ObjectPendingIntents(
