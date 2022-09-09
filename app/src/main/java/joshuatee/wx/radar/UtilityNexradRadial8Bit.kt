@@ -35,7 +35,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
-import java.lang.AssertionError
 import java.io.IOException
 
 internal object UtilityNexradRadial8Bit {
@@ -69,21 +68,14 @@ internal object UtilityNexradRadial8Bit {
             val volumeScanDate = dis.readUnsignedShort().toShort()
             val volumeScanTime = dis.readInt()
             val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
-            try {
-                WXGLNexrad.writeRadarTimeForWidget(context, date.toString())
-            } catch (e: Exception) {
-                WXGLNexrad.writeRadarTimeForWidget(context, "")
-                UtilityLog.handleException(e)
-            } catch (e: AssertionError) {
-                WXGLNexrad.writeRadarTimeForWidget(context, "")
-            }
-            dis.skipBytes(74)
+            WXGLNexrad.writeRadarTimeForWidget(context, date.toString())
+//            dis.skipBytes(74)
+            dis.close()
             val rangeBinAlloc = 1390 // 460 for reflect, set to max possible for velocity - was 1200 for velocity, TZL requires 1390
             val numberOfRadials = 360
             val radialStart = ByteBuffer.allocateDirect(4 * numberOfRadials)
             radialStart.position(0)
             radialStart.order(ByteOrder.nativeOrder())
-            dis.close()
             val binWord = ByteBuffer.allocateDirect(numberOfRadials * rangeBinAlloc)
             binWord.order(ByteOrder.nativeOrder())
             val rBuff = ByteBuffer.allocateDirect(32)
