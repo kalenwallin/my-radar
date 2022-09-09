@@ -224,7 +224,7 @@ object NotificationLocal {
         if (Location.locations[locationIndex].sevenDayNotification) {
             val label = "(" + Location.getName(locationIndex) + ")" + " 7 day"
             val objSevenDay = ObjectSevenDay(locationIndex)
-            val text = objSevenDay.sevenDayShort
+//            val text = objSevenDay.sevenDayShort
 //            val resultIntent2 = Intent(context, ForecastActivity::class.java)
 //            resultIntent2.putExtra(ForecastActivity.URL, arrayOf(Location.locations[locationIndex].x, Location.locations[locationIndex].y))
 //            val stackBuilder2 = TaskStackBuilder.create(context)
@@ -243,7 +243,7 @@ object NotificationLocal {
                     context,
                     false,
                     label,
-                    text,
+                    objSevenDay.sevenDayShort,
                     objectPendingIntents,
                     GlobalVariables.ICON_FORECAST,
                     GlobalVariables.ICON_ACTION,
