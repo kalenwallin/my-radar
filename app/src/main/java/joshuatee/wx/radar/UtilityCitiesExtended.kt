@@ -43,9 +43,9 @@ internal object UtilityCitiesExtended {
             var tokens: Array<String>
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.cityall)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
-            cityLabels = Array(lines.size) {""}
-            cityLat = Array(lines.size) {0.0}
-            cityLon = Array(lines.size) {0.0}
+            cityLabels = Array(lines.size) { "" }
+            cityLat = Array(lines.size) { 0.0 }
+            cityLon = Array(lines.size) { 0.0 }
             for (index in lines.indices) {
                 tokens = RegExp.comma.split(lines[index])
                 latitude = tokens[2].toDoubleOrNull() ?: 0.0
