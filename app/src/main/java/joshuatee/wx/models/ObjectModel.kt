@@ -537,4 +537,12 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
         }
         Utility.writePrefInt(context, prefRunPosn, timeIndex)
     }
+
+    fun setSubtitleRestoreZoom() {
+        UtilityModels.setSubtitleRestoreZoom(
+                displayData.image,
+                toolbar,
+                "(" + (curImg + 1).toString() + ")" + displayData.param[0] + "/" + displayData.param[1]
+        )
+    }
 }
