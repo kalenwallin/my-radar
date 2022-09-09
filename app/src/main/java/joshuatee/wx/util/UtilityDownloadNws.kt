@@ -44,12 +44,14 @@ object UtilityDownloadNws {
 
     fun getHazardData(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
 
+    // used for CapAlert (XML) - CONUS wide alerts activity
     fun getCap(sector: String) = if (sector == "us") {
         getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active?region_type=land")
     } else {
         getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active/area/" + sector.uppercase(Locale.US))
     }
 
+    // used for CapAlert (XML)
     private fun getStringFromUrlXml(url: String): String {
         Utility.logDownload("getStringFromURLBase: $url")
         val out = StringBuilder(5000)
