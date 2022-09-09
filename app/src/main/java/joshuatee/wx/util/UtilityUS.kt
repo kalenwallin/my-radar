@@ -62,7 +62,7 @@ object UtilityUS {
         "https://forecast.weather.gov/MapClick.php?lat=$x&lon=$y&unit=0&lg=english&FcstType=dwml".getHtmlWithNewLine()
 
     // FIXME TODO rename
-    fun getCurrentConditionsUS(html: String): SevenDayDataLegacy {
+    fun getSevenDayLegacy(html: String): SevenDayDataLegacy {
         val regexpList = arrayOf(
                 "<temperature type=.apparent. units=.Fahrenheit..*?>(.*?)</temperature>",
                 "<temperature type=.dew point. units=.Fahrenheit..*?>(.*?)</temperature>",

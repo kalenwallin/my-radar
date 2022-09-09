@@ -3,6 +3,7 @@
 
 ## Refactor
 * [REF] utilUS Array with gaps
+* [REF] ObjectSevenDay make detailedForecasts private and use the getter
 
 ## Bugs
 

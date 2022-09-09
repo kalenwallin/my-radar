@@ -8,6 +8,7 @@
 * [REF] remove usage of UtilityDownloadNws.forecastZone in settings->about
 * [REF] remove the need for UtilityUS.obsClosestClass
 * [ADD] SevenDayDataLegacy for use in UtilityUS
+* [REF] rename UtilityUS.getCurrentConditionsUS -> UtilityUS.getSevenDayLegacy
 
 ## 55703 2022_09_08
 * [REF] misc refactor - favorite management

@@ -30,16 +30,25 @@ import joshuatee.wx.objects.LatLon
 
 class ObjectSevenDay {
 
+    // UtilityWidget.kt writes pref "7DAY_ICONS_WIDGET", used by WeatherWidgetService.kt
     // separated by "!"
     var iconsAsString = ""
         private set
+    // used in NotificationLocal.kt, UtilityWidget.kt, and LocationFragment.kt (which writes pref "FCST" used in UtilityVoiceCommand.kt)
+    // used in ObjectWidgetCC.kt, ObjectWidgetCCLegacy.kt, and WeatherDataProvider.kt via pref "7DAY_EXT_WIDGET"
     var sevenDayLong = ""
         private set
+    // used in ObjectWidgetCCLegacy.kt via pref "7DAY_WIDGET"
+    // used in NotificationLocal.kt
     var sevenDayShort = ""
         private set
     var icons = mutableListOf<String>()
         private set
     private var detailedForecasts = mutableListOf<String>()
+
+    // used in LocationFragment.kt, ForecastActivity.kt
+    val forecastList
+        get() = detailedForecasts
 
     constructor()
 
@@ -65,9 +74,6 @@ class ObjectSevenDay {
         sevenDayShort = get7DayShort(html)
     }
 
-    val forecastList
-        get() = detailedForecasts
-
     private fun convertExt7DayToList() {
         detailedForecasts = sevenDayLong.split(GlobalVariables.newline + GlobalVariables.newline).dropLastWhile { it.isEmpty() }.toMutableList()
     }
@@ -77,7 +83,7 @@ class ObjectSevenDay {
             val icons = html.parseColumn("\"icon\": \"(.*?)\",")
             icons.joinToString("!")
         } else {
-            val sevenDayDataLegacy = UtilityUS.getCurrentConditionsUS(html)
+            val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
             val iconString = sevenDayDataLegacy.iconString
             val icons = UtilityString.parseColumn(iconString, "<icon-link>(.*?)</icon-link>")
             icons.joinToString("!")
@@ -102,7 +108,7 @@ class ObjectSevenDay {
                 ""
             }
         } else {
-            val sevenDayDataLegacy = UtilityUS.getCurrentConditionsUS(html)
+            val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
             val forecastString = sevenDayDataLegacy.sevenDayShort
             val forecasts = forecastString.split("\n").dropLastWhile { it.isEmpty() }
             var forecast = GlobalVariables.newline + GlobalVariables.newline
@@ -136,7 +142,7 @@ class ObjectSevenDay {
         } else {
             icons.clear()
             detailedForecasts.clear()
-            val sevenDayDataLegacy = UtilityUS.getCurrentConditionsUS(html)
+            val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
             val forecastString = sevenDayDataLegacy.sevenDayExtended
             val iconString = sevenDayDataLegacy.iconString
             val forecasts = forecastString.split("\n").dropLastWhile { it.isEmpty() }
