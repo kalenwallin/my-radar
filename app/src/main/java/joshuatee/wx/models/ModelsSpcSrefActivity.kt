@@ -117,7 +117,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
-        om.displayData = DisplayData(this, this, om.numPanes, om)
+        om.displayData = DisplayData(this, om.numPanes, om)
         setupModel()
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         UtilityModelSpcSrefInterface.createData()

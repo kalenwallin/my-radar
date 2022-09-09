@@ -107,7 +107,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         prefSector = prefModel + numPanesAsString + "_SECTOR_LAST_USED"
         prefParam = prefModel + numPanesAsString + "_PARAM_LAST_USED"
         prefParamLabel = prefModel + numPanesAsString + "_PARAM_LAST_USED_LABEL"
-        displayData = DisplayData(this, this, numPanes, ObjectModel(this, "", ""))
+        displayData = DisplayData(this, numPanes, ObjectModel(this, "", ""))
         displayData.param[0] = "pmsl"
         displayData.paramLabel[0] = "MSL Pressure/Wind"
         if (numPanes > 1) {
