@@ -3,7 +3,6 @@
 
 ## Refactor
 * [REF] utilUS Array with gaps
-* [REF] build.gradle - desugar_jdk upgrade
 
 ## Bugs
 
