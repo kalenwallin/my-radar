@@ -34,6 +34,7 @@ import okhttp3.Request
 
 object UtilityNetworkIO {
 
+    // String.getHtml()
     fun getStringFromUrl(url: String): String {
         Utility.logDownload("getStringFromUrl: $url")
         val out = StringBuilder(5000)
