@@ -42,8 +42,6 @@ internal object UtilityNexradRadial8Bit {
 
     // code below is used for nexrad widget and for notification that shows radar
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {
-        val binWord: ByteBuffer
-        val radialStart: ByteBuffer
         val rBuff = ByteBuffer.allocateDirect(32)
         UtilityCanvasMain.setImageOffset(context)
         val canvas = Canvas(bitmap)
@@ -83,11 +81,11 @@ internal object UtilityNexradRadial8Bit {
             dis.skipBytes(74)
             val rangeBinAlloc = 1390 // 460 for reflect, set to max possible for velocity - was 1200 for velocity, TZL requires 1390
             val numberOfRadials = 360
-            radialStart = ByteBuffer.allocateDirect(4 * numberOfRadials)
+            val radialStart = ByteBuffer.allocateDirect(4 * numberOfRadials)
             radialStart.position(0)
             radialStart.order(ByteOrder.nativeOrder())
             dis.close()
-            binWord = ByteBuffer.allocateDirect(numberOfRadials * rangeBinAlloc)
+            val binWord = ByteBuffer.allocateDirect(numberOfRadials * rangeBinAlloc)
             binWord.order(ByteOrder.nativeOrder())
             rBuff.order(ByteOrder.nativeOrder())
             rBuff.position(0)
