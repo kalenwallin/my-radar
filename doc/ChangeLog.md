@@ -9,6 +9,7 @@
 * [REF] remove the need for UtilityUS.obsClosestClass
 * [ADD] SevenDayDataLegacy for use in UtilityUS
 * [REF] rename UtilityUS.getCurrentConditionsUS -> UtilityUS.getSevenDayLegacy
+* [ADD] The location based "7day" notification will now open a normal forecast view instead of a plain text 7 day listing
 
 ## 55703 2022_09_08
 * [REF] misc refactor - favorite management
