@@ -117,6 +117,7 @@ object UtilityNetworkIO {
         }
 
     // String.getInputStream()
+    // raw downloads - nexrad radar files, etc
     fun getInputStreamFromUrl(url: String): InputStream? = try {
             Utility.logDownload("getInputStreamFromUrl: $url")
             val request = Request.Builder().url(url).build()
