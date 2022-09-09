@@ -21,8 +21,8 @@
 
 package joshuatee.wx.models
 
+import android.app.Activity
 import joshuatee.wx.util.Utility
-import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
 import android.view.MenuItem
@@ -32,7 +32,7 @@ import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.ui.ObjectFab
 import joshuatee.wx.util.UtilityImg
 
-class ObjectModel(val context: Context, var prefModel: String, numPanesStr: String) {
+class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: String) {
 
     var run = "00Z"
     var time = "00"
@@ -58,7 +58,7 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
     var prefModelIndex = "MODEL_$prefModel${numPanesStr}_INDEX"
     private var modelIndex = 0
     var rtd = RunTimeData()
-    lateinit var displayData: DisplayData
+    val displayData: DisplayData
     var sectors = listOf("")
     var labels = listOf("")
     var params = listOf("")
@@ -89,6 +89,7 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
 
     init {
         numPanes = numPanesStr.toIntOrNull() ?: 0
+        displayData = DisplayData(activity, numPanes, this)
         when (prefModel) {
             "WPCGEFS" -> {
                 modelType = ModelType.WPCGEFS
@@ -140,16 +141,16 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
                 endStep = 14
             }
         }
-        model = Utility.readPref(context, prefModel, defaultModel)
+        model = Utility.readPref(activity, prefModel, defaultModel)
         prefSector = "MODEL_" + prefModel + numPanesStr + "_SECTOR_LAST_USED"
         prefParam = "MODEL_" + prefModel + numPanesStr + "_PARAM_LAST_USED"
         prefParamLabel = "MODEL_" + prefModel + numPanesStr + "_PARAM_LAST_USED_LABEL"
         prefRunPosn = "MODEL_" + prefModel + numPanesStr + "_RUN_POSN"
         modelProvider = "MODEL_$prefModel"
         prefModelIndex = "MODEL_$prefModel${numPanesStr}_INDEX"
-        modelIndex = Utility.readPrefInt(context, prefModelIndex, 0)
+        modelIndex = Utility.readPrefInt(activity, prefModelIndex, 0)
         setParams(modelIndex)
-        sector = Utility.readPref(context, prefSector, sectors[0])
+        sector = Utility.readPref(activity, prefSector, sectors[0])
     }
 
     fun getImage(index: Int, overlayImg: List<String>): Bitmap {
@@ -157,24 +158,24 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
         return when (modelType) {
             ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getImage(this, time)
             ModelType.ESRL -> UtilityModelEsrlInputOutput.getImage(this, time)
-            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getImage(context, this, time)
+            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getImage(activity, this, time)
             ModelType.NCEP -> UtilityModelNcepInputOutput.getImage(this, time)
-            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getImage(context, this, time)
-            ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getImage(context, this, time)
-            ModelType.SPCHRRR -> UtilityModelSpcHrrrInputOutput.getImage(context, this, time, overlayImg)
+            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getImage(activity, this, time)
+            ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getImage(activity, this, time)
+            ModelType.SPCHRRR -> UtilityModelSpcHrrrInputOutput.getImage(activity, this, time, overlayImg)
         }
     }
 
     fun getAnimate(index: Int, overlayImg: List<String>): AnimationDrawable {
         currentParam = displayData.param[index]
         return when (modelType) {
-            ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getAnimation(context, this)
-            ModelType.ESRL -> UtilityModelEsrlInputOutput.getAnimation(context, this)
-            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getAnimation(context, this)
-            ModelType.NCEP -> UtilityModelNcepInputOutput.getAnimation(context, this)
-            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getAnimation(context, this)
-            ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getAnimation(context, this)
-            ModelType.SPCHRRR -> UtilityModelSpcHrrrInputOutput.getAnimation(context, this, overlayImg)
+            ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getAnimation(activity, this)
+            ModelType.ESRL -> UtilityModelEsrlInputOutput.getAnimation(activity, this)
+            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getAnimation(activity, this)
+            ModelType.NCEP -> UtilityModelNcepInputOutput.getAnimation(activity, this)
+            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getAnimation(activity, this)
+            ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getAnimation(activity, this)
+            ModelType.SPCHRRR -> UtilityModelSpcHrrrInputOutput.getAnimation(activity, this, overlayImg)
         }
     }
 
@@ -190,7 +191,7 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
 
     fun setParams(selectedItemPosition: Int) {
         modelIndex = selectedItemPosition
-        Utility.writePrefInt(context, prefModelIndex, modelIndex)
+        Utility.writePrefInt(activity, prefModelIndex, modelIndex)
         when (modelType) {
             ModelType.SPCHRRR -> {
                 when (selectedItemPosition) {
@@ -533,9 +534,9 @@ class ObjectModel(val context: Context, var prefModel: String, numPanesStr: Stri
 
     fun imgSavePosnZoom() {
         (0 until numPanes).forEach {
-            UtilityImg.imgSavePosnZoom(context, displayData.image[it], modelProvider + numPanes.toString() + it.toString())
+            UtilityImg.imgSavePosnZoom(activity, displayData.image[it], modelProvider + numPanes.toString() + it.toString())
         }
-        Utility.writePrefInt(context, prefRunPosn, timeIndex)
+        Utility.writePrefInt(activity, prefRunPosn, timeIndex)
     }
 
     fun setSubtitleRestoreZoom() {

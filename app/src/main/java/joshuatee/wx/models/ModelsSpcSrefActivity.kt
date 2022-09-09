@@ -33,7 +33,6 @@ import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
@@ -78,8 +77,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(INFO)!!
         title = arguments[2]
-        om = ObjectModel(this, arguments[1], arguments[0])
-        if (om.numPanes == 1) {
+        if (To.int(arguments[0]) == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_spcsref, R.menu.models_spcsref, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_models_spcsrefmultipane, R.menu.models_spcsref, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -88,6 +86,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 box.makeHorizontal()
             }
         }
+        om = ObjectModel(this, arguments[1], arguments[0])
         objectToolbarBottom.connect(this)
         setupUI()
         FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
@@ -117,7 +116,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
-        om.displayData = DisplayData(this, om.numPanes, om)
         setupModel()
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         UtilityModelSpcSrefInterface.createData()

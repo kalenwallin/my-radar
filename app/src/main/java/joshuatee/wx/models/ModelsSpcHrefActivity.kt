@@ -30,7 +30,6 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
 import android.view.View
 import joshuatee.wx.R
-import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
@@ -79,8 +78,8 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             arguments = arrayOf("1", "SPCHREF", "SPC HREF")
         }
         title = arguments[2]
-        om = ObjectModel(this, arguments[1], arguments[0])
-        if (om.numPanes == 1) {
+        val numberOfPanes = To.int(arguments[0])
+        if (numberOfPanes == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_spchref, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_models_spchrefmultipane, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -89,6 +88,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 box.makeHorizontal()
             }
         }
+        om = ObjectModel(this, arguments[1], numberOfPanes.toString())
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
@@ -116,7 +116,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
-        om.displayData = DisplayData(this, om.numPanes, om)
         om.sector = Utility.readPref(this, om.prefSector, om.sectors[0])
         UtilityModelSpcHrefInterface.createData()
         objectNavDrawerCombo = ObjectNavDrawerCombo(

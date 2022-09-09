@@ -33,7 +33,6 @@ import androidx.core.view.GravityCompat
 import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
@@ -92,8 +91,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             titleString = arguments[2]
         }
         title = titleString
-        om = ObjectModel(this, prefModelToken, numberOfPanes)
-        if (om.numPanes == 1) {
+        if (To.int(numberOfPanes) == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_nospinner, R.menu.models_generic, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_multipane_nospinner, R.menu.models_generic, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -102,6 +100,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 box.makeHorizontal()
             }
         }
+        om = ObjectModel(this, prefModelToken, numberOfPanes)
         objectToolbarBottom.connect(this)
         initializeUI()
         setupModel()
@@ -129,7 +128,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
-        om.displayData = DisplayData(this, om.numPanes, om)
+
         objectNavDrawer = ObjectNavDrawer(this, om.labels, om.params)
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         objectNavDrawer.connect { _, _, position, _ ->
