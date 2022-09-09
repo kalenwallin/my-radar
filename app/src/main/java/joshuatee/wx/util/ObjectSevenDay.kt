@@ -114,8 +114,7 @@ class ObjectSevenDay {
             var forecast = GlobalVariables.newline + GlobalVariables.newline
             forecasts.forEach { s ->
                 if (s != "") {
-                    forecast += s.trim()
-                    forecast += GlobalVariables.newline
+                    forecast += s.trim() + GlobalVariables.newline
                 }
             }
             return forecast
