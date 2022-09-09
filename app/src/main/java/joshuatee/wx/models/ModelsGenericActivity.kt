@@ -39,6 +39,7 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
+import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 
@@ -304,18 +305,18 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                     "GEFS-SPAG", "GEFS-MEAN-SPRD" -> {
                         (0..181 step 6).forEach {
-                            om.times.add(String.format(Locale.US, "%03d", it))
+                            om.times.add(To.stringPadLeftZeros(it, 3))
                         }
                         (192..385 step 12).forEach {
-                            om.times.add(String.format(Locale.US, "%03d", it))
+                            om.times.add(To.stringPadLeftZeros(it, 3))
                         }
                     }
                     "GFS" -> {
                         (0..241 step 3).forEach {
-                            om.times.add(String.format(Locale.US, "%03d", it))
+                            om.times.add(To.stringPadLeftZeros(it, 3))
                         }
                         (252..385 step 12).forEach {
-                            om.times.add(String.format(Locale.US, "%03d", it))
+                            om.times.add(To.stringPadLeftZeros(it, 3))
                         }
                     }
                     else -> (om.startStep..om.endStep step om.stepAmount).forEach {
@@ -351,7 +352,9 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.ncepRuns.add("15Z")
                 om.ncepRuns.add("21Z")
             }
-            24 -> (0..23).forEach { om.ncepRuns.add(String.format(Locale.US, "%02d", it) + "Z") }
+            24 -> (0..23).forEach {
+                om.ncepRuns.add(To.stringPadLeftZeros(it, 2) + "Z")
+            }
         }
     }
 
