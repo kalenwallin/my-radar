@@ -5,6 +5,7 @@
 ## 55704 2022_09_08
 * [REF] misc refactor - settings->homescreen, reduction in url download methods in UtilityDownloadNws
 * [FIX] update NWS Radar Mosaic URL in response to [PNS22-09](https://www.weather.gov/media/notification/pdf2/pns22-09_ridge_ii_public_local_standard_radar_pages_aaa.pdf)
+* [REF] remove usage of UtilityDownloadNws.forecastZone in settings->about
 
 ## 55703 2022_09_08
 * [REF] misc refactor - favorite management

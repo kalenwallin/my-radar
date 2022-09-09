@@ -32,12 +32,15 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 
+// https://forecast-v3.weather.gov/documentation?redirect=legacy
+// http://www.nws.noaa.gov/os/notification/pns16-35forecastgov.htm
+
 object UtilityDownloadNws {
 
-    private const val USER_AGENT_STR = "Android ${GlobalVariables.packageNameAsString} ${GlobalVariables.emailAsString}"
-    private const val ACCEPT_STR = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9"
+    private const val userAgent = "Android ${GlobalVariables.packageNameAsString} ${GlobalVariables.emailAsString}"
+    private const val acceptHeader = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9"
 
-    var forecastZone = ""
+    //var forecastZone = ""
 
     fun getHazardData(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
 
@@ -47,24 +50,14 @@ object UtilityDownloadNws {
         getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active/area/" + sector.uppercase(Locale.US))
     }
 
-    // https://forecast-v3.weather.gov/documentation?redirect=legacy
-    // http://www.nws.noaa.gov/os/notification/pns16-35forecastgov.htm
-
-//    fun getStringFromUrl(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
-
-//    private fun getStringFromUrlJson(url: String) = getStringFromUrlBaseNoAcceptHeader(url)
-
-//    fun getStringFromUrlNoAcceptHeader(url: String) = getStringFromUrlBaseNoHeader(url)
-
-    private fun getStringFromURLBase(url: String, header: String): String {
+    private fun getStringFromUrlXml(url: String): String {
         Utility.logDownload("getStringFromURLBase: $url")
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder()
                     .url(url)
-                    .header("User-Agent", USER_AGENT_STR)
-                    //.addHeader("Accept", ACCEPT_STR)
-                    .addHeader("Accept", header)
+                    .header("User-Agent", userAgent)
+                    .addHeader("Accept", "application/atom+xml")
                     .build()
             val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
@@ -87,7 +80,7 @@ object UtilityDownloadNws {
         try {
             val request = Request.Builder()
                     .url(url)
-                    .header("User-Agent", USER_AGENT_STR)
+                    .header("User-Agent", userAgent)
                     .build()
             val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
@@ -110,8 +103,8 @@ object UtilityDownloadNws {
         try {
             val request = Request.Builder()
                     .url(url)
-                    .header("User-Agent", USER_AGENT_STR)
-                    .addHeader("Accept", ACCEPT_STR)
+                    .header("User-Agent", userAgent)
+                    .addHeader("Accept", acceptHeader)
                     .build()
             val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
@@ -128,6 +121,7 @@ object UtilityDownloadNws {
         return out.toString()
     }
 
+    // used by CapAlert.kt
     fun getStringFromUrlSep(url: String): String {
         Utility.logDownload("getStringFromUrlBaseNoHeader: $url")
         val breakStr = "ABC123_456ZZ"
@@ -135,7 +129,7 @@ object UtilityDownloadNws {
         try {
             val request = Request.Builder()
                     .url(url)
-                    .header("User-Agent", USER_AGENT_STR)
+                    .header("User-Agent", userAgent)
                     .addHeader("Accept", "application/vnd.noaa.dwml+xml;version=1")
                     .build()
             val response = MyApplication.httpClient.newCall(request).execute()
@@ -154,7 +148,7 @@ object UtilityDownloadNws {
         return out.toString().replace(breakStr, "<br>")
     }
 
-    private fun getStringFromUrlXml(url: String) = getStringFromURLBase(url, "application/atom+xml")
+    //private fun getStringFromUrlXml(url: String) = getStringFromURLBase(url, "application/atom+xml")
 
     fun getHourlyData(latLon: LatLon): String {
         val pointsData = getLocationPointData(latLon)
@@ -166,8 +160,8 @@ object UtilityDownloadNws {
             if (UIPreferences.useNwsApi) {
                 val pointsData = getLocationPointData(latLon)
                 val forecastUrl = pointsData.parse("\"forecast\": \"(.*?)\"")
-                // set static var at object level for use elsewhere
-                forecastZone = forecastUrl
+                // set static var at object level for use elsewhere (settings->about)
+                // forecastZone = forecastUrl
                 forecastUrl.getNwsHtml()
             } else {
                 UtilityUS.getLocationHtml(latLon.latString, latLon.lonString)

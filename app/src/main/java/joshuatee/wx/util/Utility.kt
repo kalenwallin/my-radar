@@ -234,7 +234,7 @@ object Utility {
         string += UtilityRadarUI.getLastRadarTime(activity) + "  Last radar update" + GlobalVariables.newline
         string += showDiagnostics(activity)
         string += "Tablet: " + UtilityUI.isTablet().toString() + GlobalVariables.newline
-        string += "Forecast zone: " + UtilityDownloadNws.forecastZone + GlobalVariables.newline
+        //string += "Forecast zone: " + UtilityDownloadNws.forecastZone + GlobalVariables.newline
         string += "Notification Cancel String: " + readPref(activity, "NOTIF_STR", "") + GlobalVariables.newline
         return string
     }
