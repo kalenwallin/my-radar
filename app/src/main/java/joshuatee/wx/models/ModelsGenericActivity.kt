@@ -300,7 +300,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 when (om.model) {
                     "HRRR" -> {
                         (om.startStep..om.endStep step om.stepAmount).forEach {
-                            om.times.add(String.format(Locale.US, "%03d" + "00", it))
+                            om.times.add(To.stringPadLeftZeros(it, 3) + "00")
                         }
                     }
                     "GEFS-SPAG", "GEFS-MEAN-SPRD" -> {
