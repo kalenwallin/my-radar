@@ -235,10 +235,10 @@ object NotificationLocal {
             val resultPendingIntent2 = stackBuilder2.getPendingIntent(y, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val objectPendingIntents = ObjectPendingIntents(
                     context,
-                    TextScreenActivity::class.java,
-                    TextScreenActivity.URL,
-                    arrayOf(objSevenDay.sevenDayLong, label),
-                    arrayOf(objSevenDay.sevenDayLong, label, "sound")
+                    ForecastActivity::class.java,
+                    ForecastActivity.URL,
+                    arrayOf(Location.locations[locationIndex].x, Location.locations[locationIndex].y),
+                    arrayOf(Location.locations[locationIndex].x, Location.locations[locationIndex].y)
             )
             objectPendingIntents.resultPendingIntent = resultPendingIntent2
             val objectNotification = ObjectNotification(
