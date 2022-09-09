@@ -27,8 +27,6 @@ import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
-import joshuatee.wx.activitiesmisc.HourlyActivity
-import joshuatee.wx.activitiesmisc.TextScreenActivity
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.UtilityCanada
@@ -37,8 +35,7 @@ import joshuatee.wx.util.*
 import joshuatee.wx.*
 import joshuatee.wx.Extensions.*
 import androidx.core.app.NotificationManagerCompat
-import joshuatee.wx.activitiesmisc.CapAlert
-import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
+import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectDateTime
@@ -228,8 +225,10 @@ object NotificationLocal {
             val label = "(" + Location.getName(locationIndex) + ")" + " 7 day"
             val objSevenDay = ObjectSevenDay(locationIndex)
             val text = objSevenDay.sevenDayShort
-            val resultIntent2 = Intent(context, TextScreenActivity::class.java)
-            resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, label))
+//            val resultIntent2 = Intent(context, TextScreenActivity::class.java)
+//            resultIntent2.putExtra(TextScreenActivity.URL, arrayOf(objSevenDay.sevenDayLong, label))
+            val resultIntent2 = Intent(context, ForecastActivity::class.java)
+            resultIntent2.putExtra(ForecastActivity.URL, arrayOf(Location.locations[locationIndex].x, Location.locations[locationIndex].y))
             val stackBuilder2 = TaskStackBuilder.create(context)
             stackBuilder2.addParentStack(TextScreenActivity::class.java)
             stackBuilder2.addNextIntent(resultIntent2)
