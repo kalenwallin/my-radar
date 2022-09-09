@@ -133,6 +133,4 @@ object UtilityIO {
             UtilityLog.handleException(e)
         }
     }
-
-    fun getHtml(url: String) = UtilityNetworkIO.getStringFromUrl(url)
 }

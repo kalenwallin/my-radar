@@ -21,6 +21,7 @@
 
 package joshuatee.wx.activitiesmisc
 
+import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.Location
@@ -32,9 +33,9 @@ object UtilityHourlyOldApi {
 
     fun getHourlyString(locNumber: Int): String {
         val latLon = Location.getLatLon(locNumber)
-        val html = UtilityIO.getHtml("https://forecast.weather.gov/MapClick.php?lat=" +
+        val html = ("https://forecast.weather.gov/MapClick.php?lat=" +
                 latLon.latString + "&lon=" +
-                latLon.lonString + "&FcstType=digitalDWML")
+                latLon.lonString + "&FcstType=digitalDWML").getHtml()
         val header = To.stringPadLeft("Time", 16) + " " +
                 To.stringPadLeft("Temp", 8) +
                 To.stringPadLeft("Dew", 8) +
