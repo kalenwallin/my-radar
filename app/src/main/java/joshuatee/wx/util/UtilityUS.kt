@@ -187,16 +187,14 @@ object UtilityUS {
                 }
             }
             sb.append(": ")
-            sb.append(UtilityMath.unitsTemp(Utility.safeGet(maxTemp, maxCnt)))
+            sb.append(UtilityMath.unitsTemp(Utility.safeGet(maxTemp, maxCnt).trim()))
             sb.append("/")
-            sb.append(UtilityMath.unitsTemp(minTemp[j]))
+            sb.append(UtilityMath.unitsTemp(minTemp[j]).trim())
             sb.append(" (")
-            // sb.append(weatherSummaryList[k])
-            sb.append(Utility.safeGet(weatherSummaryList, k))
+            sb.append(Utility.safeGet(weatherSummaryList, k).trim())
             k += 1
             sb.append(" / ")
-            // sb.append(weatherSummaryList[k])
-            sb.append(Utility.safeGet(weatherSummaryList, k))
+            sb.append(Utility.safeGet(weatherSummaryList, k).trim())
             k += 1
             sb.append(")")
             sb.append(GlobalVariables.newline)
