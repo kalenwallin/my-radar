@@ -2,7 +2,6 @@
 # TODOs
 
 ## Refactor
-* [REF] Settings Location Generic - move switches into separate class
 * [REF] uppercase in utilUS and UtilityDownloadNws
 * [REF] utilUS Array with gaps
 * [REF] determine (document) why so many download functions UtilityIO UtilityNetworkIO UtilityDownloadNws
