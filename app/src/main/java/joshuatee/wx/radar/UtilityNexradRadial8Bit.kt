@@ -42,11 +42,10 @@ internal object UtilityNexradRadial8Bit {
 
     // code below is used for nexrad widget and for notification that shows radar
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {
-        val rBuff = ByteBuffer.allocateDirect(32)
         UtilityCanvasMain.setImageOffset(context)
-        val canvas = Canvas(bitmap)
-        val zeroColor = RadarPreferences.nexradBackgroundColor
         try {
+            val canvas = Canvas(bitmap)
+            val zeroColor = RadarPreferences.nexradBackgroundColor
             val dis = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName))
             dis.bigEndian = true
             while (true) {
@@ -87,6 +86,7 @@ internal object UtilityNexradRadial8Bit {
             dis.close()
             val binWord = ByteBuffer.allocateDirect(numberOfRadials * rangeBinAlloc)
             binWord.order(ByteOrder.nativeOrder())
+            val rBuff = ByteBuffer.allocateDirect(32)
             rBuff.order(ByteOrder.nativeOrder())
             rBuff.position(0)
             val numberOfRangeBins = UtilityWXOGLPerf.decode8BitWX(context, fileName, radialStart, binWord)
