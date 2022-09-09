@@ -56,6 +56,7 @@ object UtilityNetworkIO {
         return out.toString()
     }
 
+    // String.getHtmlWithNewLine()
     fun getStringFromUrlWithNewLine(url: String): String {
         Utility.logDownload("getStringFromUrlWithNewLine: $url")
         val out = StringBuilder(5000)
@@ -78,6 +79,7 @@ object UtilityNetworkIO {
         return out.toString()
     }
 
+    // String.getHtmlSep()
     fun getStringFromUrlWithSeparator(url: String): String {
         Utility.logDownload("getStringFromUrlWithSeparator: $url")
         val breakStr = "ABC123_456ZZ"
@@ -99,6 +101,7 @@ object UtilityNetworkIO {
         return out.toString().replace(breakStr, "<br>")
     }
 
+    // String.getImage()
     fun getBitmapFromUrl(url: String): Bitmap = try {
             Utility.logDownload("getBitmapFromUrl: $url")
             val request = Request.Builder().url(url).build()

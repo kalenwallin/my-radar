@@ -22,6 +22,7 @@
 package joshuatee.wx.util
 
 import android.content.Context
+import joshuatee.wx.Extensions.getHtmlWithNewLine
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import java.util.regex.Matcher
@@ -59,7 +60,7 @@ object UtilityUS {
     // Legacy forecast support
     //
     fun getLocationHtml(x: String, y: String) =
-        UtilityNetworkIO.getStringFromUrlWithNewLine("https://forecast.weather.gov/MapClick.php?lat=$x&lon=$y&unit=0&lg=english&FcstType=dwml")
+        "https://forecast.weather.gov/MapClick.php?lat=$x&lon=$y&unit=0&lg=english&FcstType=dwml".getHtmlWithNewLine()
 
     fun getCurrentConditionsUS(html: String): Array<String> {
         val result = Array(6) {""}
