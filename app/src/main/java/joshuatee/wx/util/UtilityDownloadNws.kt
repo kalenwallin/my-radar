@@ -75,8 +75,7 @@ object UtilityDownloadNws {
     }
 
     // target for String.getNwsHtml()
-    //
-    fun getStringFromUrlBaseNoAcceptHeader(url: String): String {
+    fun getStringFromUrlBaseNoAcceptHeader1(url: String): String {
         Utility.logDownload("getStringFromUrlBaseNoAcceptHeader getNwsHtml: $url")
         val out = StringBuilder(5000)
         try {
@@ -99,7 +98,8 @@ object UtilityDownloadNws {
         return out.toString()
     }
 
-    fun getStringFromUrlBaseNoHeader(url: String): String {
+    // ObjectPolygonWarning.kt
+    fun getStringFromUrlBaseNoHeader1(url: String): String {
         Utility.logDownload("getStringFromUrlBaseNoHeader: $url")
         val out = StringBuilder(5000)
         try {

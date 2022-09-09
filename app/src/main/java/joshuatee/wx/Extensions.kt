@@ -64,7 +64,7 @@ fun String.getHtml() = UtilityNetworkIO.getStringFromUrl(this)
 
 fun String.getHtmlWithNewLine() = UtilityNetworkIO.getStringFromUrlWithNewLine(this)
 
-fun String.getNwsHtml() = UtilityDownloadNws.getStringFromUrlBaseNoAcceptHeader(this)
+fun String.getNwsHtml() = UtilityDownloadNws.getStringFromUrlBaseNoAcceptHeader1(this)
 
 fun String.getHtmlSep() = UtilityNetworkIO.getStringFromUrlWithSeparator(this)
 
