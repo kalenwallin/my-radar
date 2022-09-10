@@ -470,16 +470,16 @@ class WXGLTextObject(
     }
 
     private fun hideObservations() {
-        wxglSurfaceView.observations.indices.forEach {
-            wxglSurfaceView.observations[it].visibility = View.GONE
-            relativeLayout.removeView(wxglSurfaceView.observations[it])
+        wxglSurfaceView.observations.forEach {
+            it.visibility = View.GONE
+            relativeLayout.removeView(it)
         }
     }
 
     private fun hideWpcPressureCenters() {
-        wxglSurfaceView.pressureCenterLabels.indices.forEach {
-            wxglSurfaceView.pressureCenterLabels[it].visibility = View.GONE
-            relativeLayout.removeView(wxglSurfaceView.pressureCenterLabels[it])
+        wxglSurfaceView.pressureCenterLabels.forEach {
+            it.visibility = View.GONE
+            relativeLayout.removeView(it)
         }
     }
 
