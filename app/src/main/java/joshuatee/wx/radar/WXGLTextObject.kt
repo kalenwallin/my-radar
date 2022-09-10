@@ -346,9 +346,9 @@ class WXGLTextObject(
 
     private fun hideSpotter() {
         if (WXGLRadarActivity.spotterShowSelected) {
-            wxglSurfaceView.spotterTextView.indices.forEach {
-                wxglSurfaceView.spotterTextView[it].visibility = View.GONE
-                relativeLayout.removeView(wxglSurfaceView.spotterTextView[it])
+            wxglSurfaceView.spotterTextView.forEach {
+                it.visibility = View.GONE
+                relativeLayout.removeView(it)
             }
         }
     }
