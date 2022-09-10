@@ -2,10 +2,11 @@
 
 # Developer ChangeLog
 
-## 55705 2022_09_09
+## 55705 2022_09_10
 * [FIX] seven day notification and legacy cc/7day widget has errant newlines in 7 day listing
 * [FIX] legacy widget timestamp has dark text
 * [FIX] legacy widget icons are not the same color (white vs off-white)
+* [REF] Spotter / SpotterReports to store LatLon instead of String/Double
 
 ## 55704 2022_09_09
 * [REF] misc refactor - settings->homescreen, reduction in url download methods in UtilityDownloadNws
