@@ -302,10 +302,10 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         if (RadarPreferences.wxoglCenterOnLocation) {
             if (RadarPreferences.dualpaneshareposn && !locationFragment) {
                 mScaleFactor *= zoomFactor
-                (0 until numPanes).forEach {
-                    wxglRenders[it].setViewInitial(mScaleFactor, wxglRenders[it].x * zoomFactor, wxglRenders[it].y * zoomFactor)
-                    wxglSurfaceViews[it].mScaleFactor = mScaleFactor
-                    wxglSurfaceViews[it].requestRender()
+                wxglRenders.forEachIndexed { index, wxgl ->
+                    wxgl.setViewInitial(mScaleFactor, wxgl.x * zoomFactor, wxgl.y * zoomFactor)
+                    wxglSurfaceViews[index].mScaleFactor = mScaleFactor
+                    wxglSurfaceViews[index].requestRender()
                 }
             } else {
                 mScaleFactor *= zoomFactor
