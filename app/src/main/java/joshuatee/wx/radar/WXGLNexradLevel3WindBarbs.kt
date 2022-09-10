@@ -25,6 +25,7 @@ import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.util.ProjectionNumbers
+import joshuatee.wx.util.To
 
 internal object WXGLNexradLevel3WindBarbs {
 
@@ -51,10 +52,10 @@ internal object WXGLNexradLevel3WindBarbs {
             var locXDbl = 0.0
             var locYDbl = 0.0
             if (metarArr.size > 3) {
-                locXDbl = metarArr[0].toDoubleOrNull() ?: 0.0
-                locYDbl = metarArr[1].toDoubleOrNull() ?: 0.0
-                angle = metarArr[2].toIntOrNull() ?: 0
-                length = metarArr[3].toIntOrNull() ?: 0
+                locXDbl = To.double(metarArr[0])
+                locYDbl = To.double(metarArr[1])
+                angle = To.int(metarArr[2])
+                length = To.int(metarArr[3])
             }
             if (length > 4) {
                 val degree2 = angle.toDouble()
