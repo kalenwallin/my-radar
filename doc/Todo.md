@@ -3,6 +3,7 @@
 
 ## Refactor
 * [REF] text object cleanup
+* [REF] toDoubleOrNull toIntOrNull
 
 ## Bugs
 * [FIX] USAlerts state count is not accurate
