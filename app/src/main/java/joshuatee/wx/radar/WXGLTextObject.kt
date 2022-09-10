@@ -398,16 +398,16 @@ class WXGLTextObject(
             }
             textSize = UIPreferences.textSizeNormal * RadarPreferences.textSize
             if (wxglRender.zoom < (0.5 / wxglRender.zoomScreenScaleFactor)) {
-                UtilityWpcFronts.pressureCenters.indices.forEach {
+                UtilityWpcFronts.pressureCenters.forEach {
                     var color = Color.rgb(0,127,225)
-                    if (UtilityWpcFronts.pressureCenters[it].type == PressureCenterTypeEnum.LOW) {
+                    if (it.type == PressureCenterTypeEnum.LOW) {
                         color = Color.RED
                     }
                     checkAndDrawText(
                             wxglSurfaceView.pressureCenterLabels,
-                            UtilityWpcFronts.pressureCenters[it].lat,
-                            UtilityWpcFronts.pressureCenters[it].lon,
-                            UtilityWpcFronts.pressureCenters[it].pressureInMb,
+                            it.lat,
+                            it.lon,
+                            it.pressureInMb,
                             color
                     )
                 }
