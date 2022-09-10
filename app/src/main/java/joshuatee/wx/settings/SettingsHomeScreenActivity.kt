@@ -207,12 +207,9 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         return ""
     }
 
-    private fun findPositionRadarNexrad(key: String): String {
-        val allRadars = GlobalArrays.radars
-        return allRadars
+    private fun findPositionRadarNexrad(key: String) = GlobalArrays.radars
                 .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
                 ?.let { "$it (NEXRAD)" } ?: ""
-    }
 
     private fun findPositionRadarTdwr(key: String): String {
         val allRadars = GlobalArrays.tdwrRadarsForHomeScreen
