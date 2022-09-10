@@ -33,6 +33,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityMetar {
@@ -214,11 +215,6 @@ internal object UtilityMetar {
             }
             metarDataList[paneNumber].obsArrWbGust = obsAlWbGust.toList()
             metarDataList[paneNumber].obsArrAviationColor = obsAlAviationColor.toList()
-
-//            UtilityLog.d("WXRADAR", metarDataList[paneNumber].x.size.toString())
-//            UtilityLog.d("WXRADAR", metarDataList[paneNumber].y.size.toString())
-//            UtilityLog.d("WXRADAR", metarDataList[paneNumber].obsArrWbGust.size.toString())
-//            UtilityLog.d("WXRADAR", metarDataList[paneNumber].obsArrAviationColor.size.toString())
         }
     }
 
@@ -230,8 +226,8 @@ internal object UtilityMetar {
     fun findClosestMetar(context: Context, location: LatLon): String {
         readMetarData(context)
         val localMetarSites = metarSites.toMutableList()
-        localMetarSites.indices.forEach { i ->
-            localMetarSites[i].distance = LatLon.distance(location, localMetarSites[i].location, DistanceUnit.MILE)
+        localMetarSites.forEach {
+            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
         }
         localMetarSites.sortBy { it.distance }
         // http://weather.noaa.gov/pub/data/observations/metar/decoded/KCSV.TXT
