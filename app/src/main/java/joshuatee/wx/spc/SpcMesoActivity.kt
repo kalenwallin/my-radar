@@ -164,7 +164,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
             objectNavDrawerCombo.close()
             setAndLaunchParam(objectNavDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
-            //getContent()
             true
         }
     }
@@ -329,8 +328,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a12 -> getAnimate(12)
             R.id.action_a18 -> getAnimate(18)
             R.id.action_pause -> displayData.objectAnimates[0].pause()
-            R.id.action_share -> {
-                if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
+            R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
                     var title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[0]
@@ -341,7 +339,6 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         UtilityShare.bitmap(this, title, displayData.bitmaps[curImg])
                     }
                 }
-            }
             else -> return super.onOptionsItemSelected(item)
         }
         return true
