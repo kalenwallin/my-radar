@@ -35,6 +35,7 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
+import joshuatee.wx.util.To
 import kotlin.math.*
 
 class WXGLTextObject(
@@ -49,8 +50,8 @@ class WXGLTextObject(
     private var citiesInitialized = false
     private var countyLabelsInitialized = false
     private var observationsInitialized = false
-    private var spotterLat = 0.0
-    private var spotterLon = 0.0
+//    private var spotterLat = 0.0
+//    private var spotterLon = 0.0
     private var maxCitiesPerGlview = 16
     private val glviewWidth: Int
     private val glviewHeight: Int
@@ -179,8 +180,8 @@ class WXGLTextObject(
     fun addSpottersLabels() {
         if (PolygonType.SPOTTER_LABELS.pref) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
-            spotterLat = 0.0
-            spotterLon = 0.0
+//            spotterLat = 0.0
+//            spotterLon = 0.0
             hideSpottersLabels()
             wxglSurfaceView.spotterLabels.clear()
             scale = getScale()
@@ -197,8 +198,8 @@ class WXGLTextObject(
                 spotterListCopy.indices.forEach {
                     checkAndDrawText(
                             wxglSurfaceView.spotterLabels,
-                            spotterListCopy[it].latD,
-                            spotterListCopy[it].lonD,
+                            spotterListCopy[it].latLon.lat,
+                            spotterListCopy[it].latLon.lon * -1.0,
                             spotterListCopy[it].lastName.replace("0FAV ", ""),
                             RadarPreferences.colorSpotter
                     )
@@ -297,8 +298,6 @@ class WXGLTextObject(
     private fun addSpotter() {
         if (WXGLRadarActivity.spotterShowSelected) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
-            val spotterLat: Double
-            val spotterLon: Double
             var report = false
             hideSpotter()
             wxglSurfaceView.spotterTextView.clear()
@@ -317,12 +316,10 @@ class WXGLTextObject(
                 }
                 indexSpotterReport += 1
             }
-            if (!report) {
-                spotterLat = UtilitySpotter.spotterList[indexSpotter].lat.toDoubleOrNull() ?: 0.0
-                spotterLon = UtilitySpotter.spotterList[indexSpotter].lon.toDoubleOrNull() ?: 0.0
+            val latLon = if (!report) {
+                UtilitySpotter.spotterList[indexSpotter].latLon
             } else {
-                spotterLat = UtilitySpotter.reports[indexSpotterReport].lat.toDoubleOrNull() ?: 0.0
-                spotterLon = UtilitySpotter.reports[indexSpotterReport].lon.toDoubleOrNull() ?: 0.0
+                UtilitySpotter.reports[indexSpotterReport].latLon
             }
             scale = getScale()
             oglrZoom = 1.0f
@@ -330,23 +327,20 @@ class WXGLTextObject(
                 oglrZoom = wxglRender.zoom * 0.8f
             }
             if (wxglRender.zoom > 0.5) {
-                for (c in 0 until 1) {
-                   val drawText = checkButDoNotDrawText(
-                            wxglSurfaceView.spotterTextView,
-                            spotterLat,
-                            spotterLon * -1,
-                           RadarPreferences.colorSpotter,
-                           UIPreferences.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.textSize
+                val drawText = checkButDoNotDrawText(
+                    wxglSurfaceView.spotterTextView,
+                    latLon.lat,
+                    latLon.lon * -1.0,
+                    RadarPreferences.colorSpotter,
+                    UIPreferences.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.textSize
                     )
-                    if (drawText) {
-                        if (!report) {
-                            wxglSurfaceView.spotterTextView[c].text =
-                                    UtilitySpotter.spotterList[indexSpotter].lastName.replace("0FAV ", "")
-                        } else {
-                            wxglSurfaceView.spotterTextView[c].text = UtilitySpotter.reports[indexSpotterReport].type
-                        }
+                if (drawText) {
+                    if (!report) {
+                        wxglSurfaceView.spotterTextView[0].text =
+                        UtilitySpotter.spotterList[indexSpotter].lastName.replace("0FAV ", "")
+                    } else {
+                        wxglSurfaceView.spotterTextView[0].text = UtilitySpotter.reports[indexSpotterReport].type
                     }
-
                 }
             } else {
                 hideSpotter()
@@ -433,8 +427,8 @@ class WXGLTextObject(
         if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && observationsInitialized) {
             val obsExtZoom = RadarPreferences.obsExtZoom.toDouble()
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
-            spotterLat = 0.0
-            spotterLon = 0.0
+            var lat = 0.0
+            var lon = 0.0
             val fontScaleFactorObs = 0.65f
             hideObservations()
             wxglSurfaceView.observations.clear()
@@ -452,13 +446,13 @@ class WXGLTextObject(
                         val observations = RegExp.colon.split(obsArr[it])
                         val observationsExtended = RegExp.colon.split(obsArrExt[it])
                         if (observations.size > 1) {
-                            spotterLat = observations[0].toDoubleOrNull() ?: 0.0
-                            spotterLon = observations[1].toDoubleOrNull() ?: 0.0
+                            lat = To.double(observations[0])
+                            lon = To.double(observations[1])
                         }
                         val drawText = checkButDoNotDrawText(
                                 wxglSurfaceView.observations,
-                                spotterLat,
-                                spotterLon * -1.0,
+                                lat,
+                                lon * -1.0,
                                 RadarPreferences.colorObs,
                                 textSize
                         )

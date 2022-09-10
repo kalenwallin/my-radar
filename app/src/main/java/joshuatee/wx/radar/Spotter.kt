@@ -21,6 +21,8 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.objects.LatLon
+
 class Spotter internal constructor(
     firstName: String,
     lastName: String,
@@ -34,29 +36,22 @@ class Spotter internal constructor(
 
     var firstName = ""
     var lastName = ""
-    // FIXME use LatLon instead
-    var lat = ""
-    var lon = ""
     var reportAt = ""
     private var email = ""
     private var phone = ""
     var unique = ""
-    var latD = 0.0
-        private set
-    var lonD = 0.0
-        private set
+    var latLon: LatLon
 
     init {
         this.firstName = firstName
         this.lastName = lastName.replace("^ ".toRegex(), "")
-        this.lat = lat
-        this.lon = lon
+        latLon = LatLon(lat, lon)
         this.reportAt = reportAt
         this.email = email
         this.phone = phone
         this.unique = unique
-        latD = lat.toDoubleOrNull() ?: 0.0
-        lonD = -1.0 * (lon.toDoubleOrNull() ?: 0.0)
+//        latD = lat.toDoubleOrNull() ?: 0.0
+//        lonD = -1.0 * (lon.toDoubleOrNull() ?: 0.0)
     }
 
     override fun toString() = "$lastName, $firstName"

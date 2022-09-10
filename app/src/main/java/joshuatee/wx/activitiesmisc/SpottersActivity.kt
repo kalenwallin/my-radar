@@ -171,12 +171,12 @@ class SpottersActivity : BaseActivity() {
 
     private fun showItemOnMap(position: Int) {
         Route.webView(this,
-                UtilityMap.getUrl(spotterList[position].lat, spotterList[position].lon, "9"),
+                UtilityMap.getUrl(spotterList[position].latLon, "9"),
                 spotterList[position].lastName + ", " + spotterList[position].firstName)
     }
 
     private fun showItemOnRadar(position: Int) {
-        val radarSite = UtilityLocation.getNearestOffice("RADAR", LatLon(spotterList[position].lat, spotterList[position].lon))
+        val radarSite = UtilityLocation.getNearestOffice("RADAR", spotterList[position].latLon)
         Route.radarWithOneSpotter(this, radarSite, spotterList[position].unique)
     }
 
