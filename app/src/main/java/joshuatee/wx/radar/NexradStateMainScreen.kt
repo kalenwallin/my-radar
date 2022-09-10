@@ -40,7 +40,7 @@ class NexradStateMainScreen(
         homeScreenTokens.forEach { token ->
             if (token == "OGL-RADAR" || token.contains("NXRD-")) {
                 wxglRenders.add(WXGLRender(MyApplication.appContext, 4))
-                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, 1, 1, 1))
+                wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, 1, 1))
                 wxglSurfaceViews[index].index = index
                 if (token.contains("NXRD-")) {
                     wxglRenders[index].rid = token.replace("NXRD-", "")

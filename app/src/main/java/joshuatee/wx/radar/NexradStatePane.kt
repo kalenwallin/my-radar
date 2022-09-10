@@ -54,7 +54,7 @@ class NexradStatePane(
 
     init {
         repeat(numberOfPanes) {
-            wxglSurfaceViews.add(WXGLSurfaceView(activity, widthDivider, numberOfPanes, heightDivider))
+            wxglSurfaceViews.add(WXGLSurfaceView(activity, widthDivider, heightDivider))
             wxglRenders.add(WXGLRender(activity, it))
         }
         wxglRenders.indices.forEach {

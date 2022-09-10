@@ -91,7 +91,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     var locationFragment = false
     private var activity: Activity? = null
 
-    constructor(context: Context, widthDivider: Int, numPanes: Int, heightDivider: Int) : super(context) {
+    constructor(context: Context, widthDivider: Int, heightDivider: Int) : super(context) {
         this.widthDivider = widthDivider
         this.heightDivider = heightDivider
         gestureDetector = GestureDetector(context, this)
