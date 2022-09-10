@@ -331,11 +331,11 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
-                    var title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[0]
                     if (numPanes == 1) {
+                        val title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[0]
                         UtilityShare.bitmap(this, title, displayData.bitmaps[0])
                     } else {
-                        title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[curImg]
+                        val title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[curImg]
                         UtilityShare.bitmap(this, title, displayData.bitmaps[curImg])
                     }
                 }
