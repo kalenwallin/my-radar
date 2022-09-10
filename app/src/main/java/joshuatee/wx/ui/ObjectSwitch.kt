@@ -21,16 +21,11 @@
 
 package joshuatee.wx.ui
 
-//import android.Manifest
-//import androidx.appcompat.app.AppCompatActivity
 import android.app.NotificationManager
 import android.content.Context
-//import android.content.pm.PackageManager
 import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.CompoundButton
-//import androidx.activity.result.contract.ActivityResultContracts
-//import androidx.core.content.ContextCompat
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.radar.RadarGeometry
@@ -77,7 +72,6 @@ class ObjectSwitch(context: Context, label: String, pref: String, strId: Int) {
              || ( pref.startsWith(UtilityNavDrawer.getPrefVar("")) && Utility.readPref(context, pref, "") != "false")
         checkBox.setOnCheckedChangeListener { compoundButton, _ ->
             if (compoundButton.isChecked) {
-
                 //
                 // if enabled, check for notification
                 //
