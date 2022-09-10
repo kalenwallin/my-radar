@@ -39,6 +39,7 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
 class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
@@ -278,7 +279,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     }
 
     private fun adjustToolbarsLock() {
-        if (fullScreen || numPanes > 1) {
+        if (fullScreen || wxglRenders.size > 1) {
             if (!UIPreferences.lockToolbars) {
                 toolbar!!.visibility = View.GONE
                 toolbarBottom!!.visibility = View.GONE
@@ -417,7 +418,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     }
 
     private fun adjustToolbars() {
-        if (fullScreen || numPanes > 1) {
+        if (fullScreen || wxglRenders.size > 1) {
             toolbar!!.visibility = View.VISIBLE
             toolbarsHidden = false
             if (!archiveMode) {
