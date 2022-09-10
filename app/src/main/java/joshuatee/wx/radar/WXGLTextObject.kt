@@ -285,9 +285,9 @@ class WXGLTextObject(
     }
 
     private fun hideSpottersLabels() {
-        wxglSurfaceView.spotterLabels.indices.forEach {
-            wxglSurfaceView.spotterLabels[it].visibility = View.GONE
-            relativeLayout.removeView(wxglSurfaceView.spotterLabels[it])
+        wxglSurfaceView.spotterLabels.forEach {
+            it.visibility = View.GONE
+            relativeLayout.removeView(it)
         }
     }
 
