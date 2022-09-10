@@ -150,10 +150,10 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             val oldScaleFactor = mScaleFactor
             mScaleFactor *= detector.scaleFactor
             if (RadarPreferences.dualpaneshareposn) {
-                (0 until numPanes).forEach {
-                    wxglRenders[it].x *= mScaleFactor / oldScaleFactor
-                    wxglRenders[it].y *= mScaleFactor / oldScaleFactor
-                    wxglRenders[it].zoom = mScaleFactor
+                wxglRenders.forEach {
+                    it.x *= mScaleFactor / oldScaleFactor
+                    it.y *= mScaleFactor / oldScaleFactor
+                    it.zoom = mScaleFactor
                 }
             } else {
                 wxglRender.x *= mScaleFactor / oldScaleFactor
