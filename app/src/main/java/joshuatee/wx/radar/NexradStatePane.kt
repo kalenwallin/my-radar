@@ -294,9 +294,20 @@ class NexradStatePane(
             }
         } else if (numberOfPanes == 2) {
             title = if (RadarPreferences.dualpaneshareposn) {
-                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + ")"
+//                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + ")"
+                var s = (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "("
+                wxglRenders.forEach {
+                    s += it.product + ","
+                }
+                s = s.trimEnd(',')
+                "$s)"
             } else {
-                (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") "
+//                (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") "
+                var s = (curRadar + 1).toString() + ": "
+                wxglRenders.forEach {
+                    s += it.rid + "(" + it.product + ") "
+                }
+                s.trimEnd()
             }
         }
         if (updateWithWarnings) {
