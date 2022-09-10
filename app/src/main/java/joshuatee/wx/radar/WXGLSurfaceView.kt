@@ -425,8 +425,8 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         }
     }
 
-    fun setOnProgressChangeListener(l: OnProgressChangeListener) {
-        listener = l
+    fun setOnProgressChangeListener(listener: OnProgressChangeListener) {
+        this.listener = listener
     }
 
     interface OnProgressChangeListener {
