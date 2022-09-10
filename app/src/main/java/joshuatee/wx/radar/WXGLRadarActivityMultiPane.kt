@@ -371,7 +371,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_fav -> pauseButtonTapped()
             R.id.action_radar_4 -> startFourPaneNexrad()
             R.id.action_TDWR -> nexradUI.showTdwrDialog(::mapSwitch)
-            R.id.action_ridmap -> objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
+            R.id.action_ridmap -> objectImageMap.showMap(nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -546,7 +546,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
-            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.wxglTextObjects)
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) toggleAnimate()
             KeyEvent.KEYCODE_R -> if (event.isCtrlPressed) nexradState.getReflectivity(::getContentIntelligent)

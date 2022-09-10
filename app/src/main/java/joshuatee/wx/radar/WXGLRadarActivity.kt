@@ -330,7 +330,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_NVW -> getContentVwp()
             R.id.action_fav -> actionToggleFavorite()
             R.id.action_TDWR -> nexradUI.showTdwrDialog(::mapSwitch)
-            R.id.action_ridmap -> objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
+            R.id.action_ridmap -> objectImageMap.showMap(nexradState.wxglTextObjects)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -564,7 +564,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (keyCode) {
             KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar(2)
             KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) showMultipaneRadar(4)
-            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.numberOfPanes, nexradState.wxglTextObjects)
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.wxglTextObjects)
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) toggleAnimate()
             KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) actionToggleFavorite()

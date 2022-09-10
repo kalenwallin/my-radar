@@ -338,8 +338,8 @@ class NexradStatePane(
             draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 wxglSurfaceViews[it].resetView()
-                WXGLTextObject.hideLabels(it, wxglTextObjects)
-                WXGLTextObject.showLabels(it, wxglTextObjects)
+                WXGLTextObject.hideLabels(wxglTextObjects)
+                WXGLTextObject.showLabels(wxglTextObjects)
             }
         }
     }
@@ -348,8 +348,8 @@ class NexradStatePane(
         render.constructLocationDot(latD, lonD, nexradArguments.archiveMode)
         draw()
         if (RadarPreferences.wxoglCenterOnLocation) {
-            WXGLTextObject.hideLabels(1, wxglTextObjects)
-            WXGLTextObject.showLabels(1, wxglTextObjects)
+            WXGLTextObject.hideLabels(wxglTextObjects)
+            WXGLTextObject.showLabels(wxglTextObjects)
         }
     }
 

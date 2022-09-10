@@ -83,7 +83,7 @@ class ObjectImageMap(
         }
     }
 
-    fun showMap(numberOfPanes: Int, wxglTextObjects: List<WXGLTextObject>) {
+    fun showMap(wxglTextObjects: List<WXGLTextObject>) {
         toggleMap()
         if (visibility != View.GONE) {
             WXGLTextObject.hideLabels(wxglTextObjects)
