@@ -415,6 +415,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             requestRender()
         }
         scaleFactorGlobal = mScaleFactor
+        // TODO FIXME shared code move to method
         if (fullScreen || numPanes > 1) {
             toolbar!!.visibility = View.VISIBLE
             toolbarsHidden = false
@@ -429,10 +430,10 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     fun zoomOutByKey(paneScaleFactor: Float = 1.0f) {
         mScaleFactor /= 2.0f / paneScaleFactor
         if (RadarPreferences.dualpaneshareposn && !locationFragment) {
-            (0 until numPanes).forEach {
-                wxglRenders[it].setViewInitial(mScaleFactor, wxglRenders[it].x / 2.0f, wxglRenders[it].y / 2.0f)
-                wxglSurfaceViews[it].mScaleFactor = mScaleFactor
-                wxglSurfaceViews[it].requestRender()
+            wxglRenders.forEachIndexed { index, wxgl ->
+                wxgl.setViewInitial(mScaleFactor, wxgl.x / 2.0f, wxgl.y / 2.0f)
+                wxglSurfaceViews[index].mScaleFactor = mScaleFactor
+                wxglSurfaceViews[index].requestRender()
             }
         } else {
             wxglRender.setViewInitial(mScaleFactor, wxglRender.x / 2.0f, wxglRender.y / 2.0f)
