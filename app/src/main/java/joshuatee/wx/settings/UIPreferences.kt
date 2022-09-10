@@ -106,7 +106,7 @@ object UIPreferences {
     var checktor = false
     var vrButton = false
     var homescreenFav = ""
-    var locDisplayImg = false
+    var isNexradOnMainScreen = false
     var favorites = mutableMapOf<FavoriteType, String>()
     var wfoTextFav = ""
     var wpcTextFav = ""
@@ -200,7 +200,7 @@ object UIPreferences {
         }
         nwsIconSize = MyApplication.preferences.getInt("NWS_ICON_SIZE_PREF", nwsIconSizeDefault)
         homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", homeScreenFavDefault)
-        locDisplayImg = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
+        isNexradOnMainScreen = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
         FavoriteType.values().forEach {
             favorites[it] = getInitialPreferenceString(UtilityFavorites.getPrefToken(it), GlobalVariables.prefSeparator)
         }

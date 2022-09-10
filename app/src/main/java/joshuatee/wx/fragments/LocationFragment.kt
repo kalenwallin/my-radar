@@ -176,7 +176,7 @@ class LocationFragment : Fragment() {
         }
         addDynamicCards()
         getContent()
-        if (UIPreferences.locDisplayImg) {
+        if (UIPreferences.isNexradOnMainScreen) {
             nexradState.wxglSurfaceViews.indices.forEach {
                 nexradState.wxglSurfaceViews[it].index = it
                 glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)
@@ -197,7 +197,7 @@ class LocationFragment : Fragment() {
             if (oglrIdx != -1) {
                 radarLocationChangedAl[oglrIdx] = false
             }
-            if (UIPreferences.locDisplayImg && oglrIdx != -1) {
+            if (UIPreferences.isNexradOnMainScreen && oglrIdx != -1) {
                 nexradState.wxglSurfaceViews[oglrIdx].scaleFactor = RadarPreferences.wxoglSize / 10.0f
                 nexradState.wxglRenders[oglrIdx].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
             }
@@ -228,7 +228,7 @@ class LocationFragment : Fragment() {
         }
         x = Location.x
         y = Location.y
-        if (UIPreferences.locDisplayImg) {
+        if (UIPreferences.isNexradOnMainScreen) {
             getAllRadars()
         }
         val currentTime = ObjectDateTime.currentTimeMillis()
@@ -259,7 +259,7 @@ class LocationFragment : Fragment() {
         val refreshIntervalSec = (UIPreferences.refreshLocMin * 60).toLong()
         val xOld = x
         val yOld = y
-        if (UIPreferences.locDisplayImg) {
+        if (UIPreferences.isNexradOnMainScreen) {
             if (!glviewInitialized) {
                 nexradState.wxglSurfaceViews.indices.forEach {
                     glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)

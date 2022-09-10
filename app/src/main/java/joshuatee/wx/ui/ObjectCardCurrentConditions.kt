@@ -87,7 +87,7 @@ class ObjectCardCurrentConditions(val context: Context, version: Int) {
             dialogueItems.clear()
             dialogueItems.add("Edit Location...")
             dialogueItems.add("Force Data Refresh...")
-            if (UIPreferences.locDisplayImg && Location.isUS) {
+            if (UIPreferences.isNexradOnMainScreen && Location.isUS) {
                 dialogueItems.add("Radar type: Reflectivity")
                 dialogueItems.add("Radar type: Velocity")
                 dialogueItems.add("Reset zoom and center")
