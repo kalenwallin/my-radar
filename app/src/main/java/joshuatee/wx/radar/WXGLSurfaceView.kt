@@ -209,8 +209,8 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         if (!locationFragment && !RadarPreferences.wxoglCenterOnLocation) {
             if (distanceX != 0f) { // TODO FIXME ?
                 if (RadarPreferences.dualpaneshareposn) {
-                    (0 until numPanes).forEach {
-                        wxglRenders[it].x += -1.0f * distanceX
+                    wxglRenders.forEach {
+                        it.x += -1.0f * distanceX
                     }
                 } else {
                     wxglRender.x += -1.0f * distanceX
@@ -219,8 +219,8 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             }
             if (distanceY != 0f) { // TODO FIXME ?
                 if (RadarPreferences.dualpaneshareposn) {
-                    (0 until numPanes).forEach {
-                        wxglRenders[it].y += distanceY
+                    wxglRenders.forEach {
+                        it.y += distanceY
                     }
                 } else {
                     wxglRender.y += distanceY
@@ -229,8 +229,8 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             }
             if (panned) {
                 if (RadarPreferences.dualpaneshareposn) {
-                    (0 until numPanes).forEach {
-                        wxglSurfaceViews[it].requestRender()
+                    wxglSurfaceViews.forEach {
+                        it.requestRender()
                     }
                 } else {
                     requestRender()
