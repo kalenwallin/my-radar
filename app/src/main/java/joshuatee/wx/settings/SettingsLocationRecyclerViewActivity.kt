@@ -45,11 +45,11 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_recyclerview, null, false)
         ObjectFab(this, R.id.fab_add) { addLocation() }
         updateList()
-        recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
         settingsLocationAdapterList = SettingsLocationAdapterList(locations)
+        settingsLocationAdapterList.setListener(::itemSelected)
+        recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
         recyclerView.adapter = settingsLocationAdapterList
         updateTitle()
-        settingsLocationAdapterList.setListener(::itemSelected)
         getContent()
     }
 
@@ -60,14 +60,17 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
 
     private fun download() {
         Location.locations.indices.forEach { index ->
-            val objectForecastPackageCurrentConditions = ObjectCurrentConditions(this, index)
-            currentConditions.add(objectForecastPackageCurrentConditions)
-            objectForecastPackageCurrentConditions.format()
+            currentConditions.add(ObjectCurrentConditions(this, index))
+            currentConditions.last().format()
         }
     }
 
     private fun update() {
-        updateListWithCurrentConditions()
+        locations.clear()
+        Location.locations.forEachIndexed { index, location ->
+            location.updateObservation(currentConditions[index].topLine)
+            locations.add(currentConditions[index].topLine)
+        }
         settingsLocationAdapterList.notifyDataSetChanged()
     }
 
@@ -75,14 +78,6 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
         locations = MutableList(Location.numLocations) { "" }
         Location.locations.forEach {
             it.updateObservation("")
-        }
-    }
-
-    private fun updateListWithCurrentConditions() {
-        locations.clear()
-        Location.locations.forEachIndexed { index, location ->
-            location.updateObservation(currentConditions[index].topLine)
-            locations.add(currentConditions[index].topLine)
         }
     }
 
