@@ -182,7 +182,7 @@ class WXGLTextObject(
             wxglSurfaceView.spotterLabels.clear()
             scale = getScale()
             oglrZoom = 1.0f
-            if (wxglRender.zoom < 1.00f) {
+            if (wxglRender.zoom < 1.0f) {
                 oglrZoom = wxglRender.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeSmall * oglrZoom * RadarPreferences.textSize * 0.75f
@@ -393,7 +393,7 @@ class WXGLTextObject(
             wxglSurfaceView.pressureCenterLabels.clear()
             scale = getScale()
             oglrZoom = 1.0f
-            if (wxglRender.zoom < 1.00f) {
+            if (wxglRender.zoom < 1.0f) {
                 oglrZoom = wxglRender.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeNormal * RadarPreferences.textSize
