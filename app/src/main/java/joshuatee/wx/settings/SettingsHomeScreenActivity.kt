@@ -174,14 +174,11 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         UIPreferences.homescreenFav = favoriteString
     }
 
-    private fun findPositionTEXT(key: String) = UtilityWpcText.labels.indices
-            .firstOrNull {
-                UtilityWpcText.labels[it].startsWith(key.lowercase(Locale.US).replace("txt-", ""))
-            } ?.let { UtilityWpcText.labels[it] } ?: ""
+    private fun findPositionTEXT(key: String) = UtilityWpcText.labels
+            .firstOrNull { it.startsWith(key.lowercase(Locale.US).replace("txt-", "")) } ?.let { it } ?: ""
 
-    private fun findPositionIMG(key: String) = GlobalArrays.nwsImageProducts.indices
-            .firstOrNull { GlobalArrays.nwsImageProducts[it].startsWith(key.replace("IMG-", "")) }
-            ?.let { GlobalArrays.nwsImageProducts[it] } ?: ""
+    private fun findPositionIMG(key: String) = GlobalArrays.nwsImageProducts
+            .firstOrNull { it.startsWith(key.replace("IMG-", "")) } ?.let { it } ?: ""
 
     private fun findPositionIMG2(key: String): String {
         UtilityHomeScreen.localChoicesImg.forEach {
