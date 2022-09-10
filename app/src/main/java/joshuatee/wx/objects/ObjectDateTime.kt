@@ -157,16 +157,16 @@ class ObjectDateTime {
             if (radarTimeComponents.size < 3) {
                 return false
             }
-            val radarTimeHours = radarTimeComponents[0].toIntOrNull() ?: 0
-            val radarTimeMinutes = radarTimeComponents[1].toIntOrNull() ?: 0
+            val radarTimeHours = To.int(radarTimeComponents[0])
+            val radarTimeMinutes = To.int(radarTimeComponents[1])
             val radarTimeTotalMinutes = radarTimeHours * 60 + radarTimeMinutes
             val currentTime = getCurrentLocalTimeAsString().split(" ")[1]
             val currentTimeComponents = currentTime.split(":")
             if (currentTimeComponents.size < 3) {
                 return false
             }
-            val currentTimeHours = currentTimeComponents[0].toIntOrNull() ?: 0
-            val currentTimeMinutes = currentTimeComponents[1].toIntOrNull() ?: 0
+            val currentTimeHours = To.int(currentTimeComponents[0])
+            val currentTimeMinutes = To.int(currentTimeComponents[1])
             val currentTimeTotalMinutes = currentTimeHours * 60 + currentTimeMinutes
             if (currentTimeTotalMinutes < 30) {
                 return false
