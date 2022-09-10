@@ -31,7 +31,6 @@ object NexradLayerDownload {
 
     fun download(
             context: Context,
-            numberOfPanes: Int,
             wxglRender: WXGLRender,
             wxglSurfaceView: WXGLSurfaceView,
             wxglTextObjects: List<WXGLTextObject>,

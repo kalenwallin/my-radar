@@ -49,7 +49,7 @@ class NexradStatePane(
     var radarSitesForFavorites = listOf<String>()
     var oldProd = ""
 
-    // multipane only, single pane is "WXOGL" harcoded in methods
+    // multipane only, single pane is "WXOGL" hard coded in methods
     private var prefPrefix = "WXOGL_DUALPANE"
 
     init {

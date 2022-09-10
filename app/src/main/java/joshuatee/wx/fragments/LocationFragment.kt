@@ -320,7 +320,6 @@ class LocationFragment : Fragment() {
         }
         NexradLayerDownload.download(
                 MyApplication.appContext,
-                1,
                 nexradState.wxglRenders[idx],
                 nexradState.wxglSurfaceViews[idx],
                 nexradState.wxglTextObjects,

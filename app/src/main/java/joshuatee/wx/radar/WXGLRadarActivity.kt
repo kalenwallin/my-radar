@@ -198,7 +198,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.oldProd = nexradState.product
         NexradLayerDownload.download(
                 this,
-                nexradState.numberOfPanes,
                 nexradState.render,
                 nexradState.surface,
                 nexradState.wxglTextObjects,

@@ -225,7 +225,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
         NexradLayerDownload.download(
                 this,
-                nexradState.numberOfPanes,
                 nexradState.wxglRenders[z],
                 nexradState.wxglSurfaceViews[z],
                 nexradState.wxglTextObjects,
