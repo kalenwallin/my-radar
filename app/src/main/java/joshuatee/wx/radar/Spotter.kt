@@ -40,18 +40,15 @@ class Spotter internal constructor(
     private var email = ""
     private var phone = ""
     var unique = ""
-    var latLon: LatLon
+    val latLon = LatLon(lat, lon)
 
     init {
         this.firstName = firstName
         this.lastName = lastName.replace("^ ".toRegex(), "")
-        latLon = LatLon(lat, lon)
         this.reportAt = reportAt
         this.email = email
         this.phone = phone
         this.unique = unique
-//        latD = lat.toDoubleOrNull() ?: 0.0
-//        lonD = -1.0 * (lon.toDoubleOrNull() ?: 0.0)
     }
 
     override fun toString() = "$lastName, $firstName"
