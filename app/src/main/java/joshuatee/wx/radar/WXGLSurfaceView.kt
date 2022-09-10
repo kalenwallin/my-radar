@@ -161,9 +161,9 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                 wxglRender.zoom = mScaleFactor
             }
             if (RadarPreferences.dualpaneshareposn) {
-                (0 until numPanes).forEach {
-                    wxglSurfaceViews[it].mScaleFactor = mScaleFactor
-                    wxglSurfaceViews[it].requestRender()
+                wxglSurfaceViews.forEach {
+                    it.mScaleFactor = mScaleFactor
+                    it.requestRender()
                 }
             } else {
                 requestRender()
