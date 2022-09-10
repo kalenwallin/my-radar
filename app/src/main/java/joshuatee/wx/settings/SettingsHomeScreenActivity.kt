@@ -211,12 +211,9 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                 .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
                 ?.let { "$it (NEXRAD)" } ?: ""
 
-    private fun findPositionRadarTdwr(key: String): String {
-        val allRadars = GlobalArrays.tdwrRadarsForHomeScreen
-        return allRadars
+    private fun findPositionRadarTdwr(key: String) = GlobalArrays.tdwrRadarsForHomeScreen
                 .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
                 ?.let { "$it (TDWR)" } ?: ""
-    }
 
     override fun onStop() {
         if (favoriteString != homeScreenFavOrig) {
