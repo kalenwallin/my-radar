@@ -126,7 +126,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                         wxgl.displayHold = true
                     }
                 }
-                if (wxglRenders.size == 1 && fullScreen || wxglRenders.size > 1) {
+                if (!locationFragment && wxglRenders.size == 1 && fullScreen ||(wxglRenders.size > 1 && !locationFragment)) {
                     UtilityUI.immersiveMode(activity!!)
                 }
             }
@@ -416,7 +416,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     }
 
     private fun adjustToolbars() {
-        if (fullScreen || wxglRenders.size > 1) {
+        if (!locationFragment && (fullScreen || wxglRenders.size > 1)) {
             toolbar!!.visibility = View.VISIBLE
             toolbarsHidden = false
             if (!archiveMode) {
