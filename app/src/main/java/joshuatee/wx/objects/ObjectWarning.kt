@@ -128,7 +128,7 @@ class ObjectWarning() {
             val listOfPolygonRaw = UtilityString.parseColumn(data, RegExp.warningLatLonPattern)
             val vtecs = UtilityString.parseColumn(html, RegExp.warningVtecPattern)
             val geometryList = UtilityString.parseColumn(html, "\"geometry\": (.*?),")
-            for (index in urlList.indices) {
+            urlList.indices.forEach { index ->
                 warnings.add(ObjectWarning(
                         Utility.safeGet(urlList, index),
                         Utility.safeGet(titleList, index),
