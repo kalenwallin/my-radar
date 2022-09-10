@@ -66,7 +66,7 @@ object NexradLayerDownload {
             if (PolygonType.WPC_FRONTS.pref) {
                 FutureVoid(context, { UtilityWpcFronts.get(context) }, {
                     NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender)
-                    WXGLTextObject.updateWpcFronts(numberOfPanes, wxglTextObjects)
+                    WXGLTextObject.updateWpcFronts(wxglTextObjects)
                 })
             }
         }
@@ -88,7 +88,7 @@ object NexradLayerDownload {
                     wxglRender.constructWindBarbs()
                 }
                 if (PolygonType.OBS.pref) {
-                    WXGLTextObject.updateObservations(numberOfPanes, wxglTextObjects)
+                    WXGLTextObject.updateObservations(wxglTextObjects)
                 }
                 wxglSurfaceView.requestRender()
             }
@@ -136,7 +136,7 @@ object NexradLayerDownload {
             FutureVoid(context, { wxglRender.constructSpotters() }) {
                 wxglSurfaceView.requestRender()
                 if (PolygonType.SPOTTER_LABELS.pref) {
-                    WXGLTextObject.updateSpotterLabels(numberOfPanes, wxglTextObjects)
+                    WXGLTextObject.updateSpotterLabels(wxglTextObjects)
                 }
             }
         }

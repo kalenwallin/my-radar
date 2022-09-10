@@ -489,34 +489,34 @@ class WXGLTextObject(
 
     companion object {
 
-        fun hideLabels(numPanes: Int, textObjects: List<WXGLTextObject>) {
-            (0 until numPanes).forEach {
-                textObjects[it].hideLabels()
+        fun hideLabels(textObjects: List<WXGLTextObject>) {
+            textObjects.forEach {
+                it.hideLabels()
             }
         }
 
-        fun showLabels(numPanes: Int, textObjects: List<WXGLTextObject>) {
-            (0 until numPanes).forEach {
-                textObjects[it].addLabels()
+        fun showLabels(textObjects: List<WXGLTextObject>) {
+            textObjects.forEach {
+                it.addLabels()
             }
         }
 
-        fun updateSpotterLabels(numPanes: Int, textObjects: List<WXGLTextObject>) {
-            (0 until numPanes).forEach {
-                textObjects[it].addSpottersLabels()
+        fun updateSpotterLabels(textObjects: List<WXGLTextObject>) {
+            textObjects.forEach {
+                it.addSpottersLabels()
             }
         }
 
-        fun updateObservations(numPanes: Int, textObjects: List<WXGLTextObject>) {
-            (0 until numPanes).forEach {
-                textObjects[it].initializeObservations()
-                textObjects[it].addObservations()
+        fun updateObservations(textObjects: List<WXGLTextObject>) {
+            textObjects.forEach {
+                it.initializeObservations()
+                it.addObservations()
             }
         }
 
-        fun updateWpcFronts(numPanes: Int, textObjects: List<WXGLTextObject>) {
-            (0 until numPanes).forEach {
-                textObjects[it].addWpcPressureCenters()
+        fun updateWpcFronts(textObjects: List<WXGLTextObject>) {
+            textObjects.forEach {
+                it.addWpcPressureCenters()
             }
         }
     }
