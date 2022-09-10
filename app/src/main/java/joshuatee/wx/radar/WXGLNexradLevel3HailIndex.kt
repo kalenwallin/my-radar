@@ -44,18 +44,10 @@ internal object WXGLNexradLevel3HailIndex {
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite)
         WXGLDownload.getNidsTab(context, "HI", radarSite, fileName)
-        val posn: List<String>
-        val hailPercent: List<String>
-        val hailSize: List<String>
-        try {
-            val data = UtilityLevel3TextProduct.readFile(context, fileName)
-            posn = data.parseColumn(pattern1)
-            hailPercent = data.parseColumn(pattern2)
-            hailSize = data.parseColumn(pattern3)
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-            return listOf()
-        }
+        val data = UtilityLevel3TextProduct.readFile(context, fileName)
+        val posn = data.parseColumn(pattern1)
+        val hailPercent = data.parseColumn(pattern2)
+        val hailSize = data.parseColumn(pattern3)
         var posnStr = ""
         posn.forEach {
             posnStr += it.replace("/", " ")
