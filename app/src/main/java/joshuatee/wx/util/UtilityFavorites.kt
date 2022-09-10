@@ -59,19 +59,19 @@ object UtilityFavorites {
         favorites[1] = "Add..."
         favorites[2] = "Modify..."
         val returnList = MutableList(favorites.size) { "" }
-        favorites.indices.forEach { k ->
+        favorites.forEachIndexed { k, fav ->
             val name = when (type) {
-                FavoriteType.RID -> Utility.getRadarSiteName(favorites[k])
-                FavoriteType.WFO -> Utility.getWfoSiteName(favorites[k])
-                FavoriteType.SND -> Utility.getSoundingSiteName(favorites[k])
-                FavoriteType.NWS_TEXT -> UtilityWpcText.getLabel(favorites[k])
-                FavoriteType.SPCMESO -> UtilitySpcMeso.getLabelFromParam(favorites[k])
+                FavoriteType.RID -> Utility.getRadarSiteName(fav)
+                FavoriteType.WFO -> Utility.getWfoSiteName(fav)
+                FavoriteType.SND -> Utility.getSoundingSiteName(fav)
+                FavoriteType.NWS_TEXT -> UtilityWpcText.getLabel(fav)
+                FavoriteType.SPCMESO -> UtilitySpcMeso.getLabelFromParam(fav)
                 FavoriteType.SREF -> ""
             }
             if (k == 1 || k == 2) {
-                returnList[k] = favorites[k]
+                returnList[k] = fav
             } else {
-                returnList[k] = favorites[k] + " " + name
+                returnList[k] = "$fav $name"
             }
         }
         return returnList
