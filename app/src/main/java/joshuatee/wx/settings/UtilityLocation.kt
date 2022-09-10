@@ -123,8 +123,8 @@ object UtilityLocation {
         val sites = GlobalArrays.soundingSites.map {
             RID(it, getSiteLocation(it, "SND"), LatLon.distance(location, getSiteLocation(it, "SND"), DistanceUnit.KM))
         }.toMutableList()
-        GlobalArrays.soundingSites.indices.forEach {
-            sites[it].distance = LatLon.distance(location, sites[it].location, DistanceUnit.KM)
+        sites.forEach {
+            it.distance = LatLon.distance(location, it.location, DistanceUnit.KM)
         }
         sites.sortBy { it.distance }
         return sites[0].name

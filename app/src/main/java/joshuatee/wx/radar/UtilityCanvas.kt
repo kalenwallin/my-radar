@@ -73,11 +73,11 @@ internal object UtilityCanvas {
             paint.color = Color.rgb(0, 0, 0)
         }
         paint.textSize = textSize.toFloat()
-        UtilityCities.list.indices.forEach {
-            val coordinates = UtilityCanvasProjection.computeMercatorNumbers(UtilityCities.list[it].x, UtilityCities.list[it].y, projectionNumbers)
+        UtilityCities.list.forEach {
+            val coordinates = UtilityCanvasProjection.computeMercatorNumbers(it.x, it.y, projectionNumbers)
             if (textSize > 0) {
                 canvas.drawText(
-                        RegExp.comma.split(UtilityCities.list[it].city)[0],
+                        RegExp.comma.split(it.city)[0],
                         coordinates[0].toFloat() + 4.0f,
                         coordinates[1].toFloat() - 4.0f,
                         paint
