@@ -34,7 +34,6 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.Spotter
 import joshuatee.wx.radar.UtilitySpotter
-import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.BottomSheetFragment
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.BaseActivity
