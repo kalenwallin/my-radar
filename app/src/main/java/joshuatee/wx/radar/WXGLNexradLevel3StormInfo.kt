@@ -43,16 +43,9 @@ internal object WXGLNexradLevel3StormInfo {
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite)
         WXGLDownload.getNidsTab(context, "STI", projectionNumbers.radarSite.lowercase(Locale.US), fileName)
-        val posn: List<String>
-        val motion: List<String>
-        try {
-            val data = UtilityLevel3TextProduct.readFile(context, fileName)
-            posn = data.parseColumn(pattern1)
-            motion = data.parseColumn(pattern2)
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-            return listOf()
-        }
+        val data = UtilityLevel3TextProduct.readFile(context, fileName)
+        val posn = data.parseColumn(pattern1)
+        val motion = data.parseColumn(pattern2)
         var posnStr = ""
         posn.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
             .forEach {
