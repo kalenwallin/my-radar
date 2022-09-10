@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* [REF] find forEach loops that use .indices that should not
+* [REF] text object cleanup
 
 ## Bugs
 * [FIX] USAlerts state count is not accurate
