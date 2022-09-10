@@ -82,18 +82,18 @@ class ObjectCardCurrentConditions(val context: Context, version: Int) {
         text2.text = text
     }
 
-    fun connect(alertDialogStatus: ObjectDialogue?, alertDialogStatusAl: MutableList<String>, radarTimestamps: () -> List<String>) {
+    fun connect(objectDialogue: ObjectDialogue?, dialogueItems: MutableList<String>, radarTimestamps: () -> List<String>) {
         photo.connect {
-            alertDialogStatusAl.clear()
-            alertDialogStatusAl.add("Edit Location...")
-            alertDialogStatusAl.add("Force Data Refresh...")
+            dialogueItems.clear()
+            dialogueItems.add("Edit Location...")
+            dialogueItems.add("Force Data Refresh...")
             if (UIPreferences.locDisplayImg && Location.isUS) {
-                alertDialogStatusAl.add("Radar type: Reflectivity")
-                alertDialogStatusAl.add("Radar type: Velocity")
-                alertDialogStatusAl.add("Reset zoom and center")
-                alertDialogStatusAl += radarTimestamps()
+                dialogueItems.add("Radar type: Reflectivity")
+                dialogueItems.add("Radar type: Velocity")
+                dialogueItems.add("Reset zoom and center")
+                dialogueItems.addAll(radarTimestamps())
             }
-            alertDialogStatus?.show()
+            objectDialogue?.show()
         }
     }
 

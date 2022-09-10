@@ -31,7 +31,6 @@ class Card {
 
     companion object { private const val padding = 2 }
 
-//    private val card: MaterialCardView
     private val card: CardView
 
     constructor(context: Context) {
