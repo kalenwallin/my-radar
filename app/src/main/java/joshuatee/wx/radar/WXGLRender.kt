@@ -340,7 +340,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             chunkCount += 1
         }
         radarBuffers.setToPositionZero()
-//        tdwr = false
         totalBinsOgl = totalBins
     }
 
