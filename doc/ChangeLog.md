@@ -7,6 +7,7 @@
 * [FIX] legacy widget timestamp has dark text
 * [FIX] legacy widget icons are not the same color (white vs off-white)
 * [REF] Spotter / SpotterReports to store LatLon instead of String/Double
+* [REF] cleanup WXGLTextObject
 
 ## 55704 2022_09_09
 * [REF] misc refactor - settings->homescreen, reduction in url download methods in UtilityDownloadNws
