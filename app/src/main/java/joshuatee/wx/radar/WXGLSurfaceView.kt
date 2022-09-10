@@ -39,7 +39,6 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
 class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
@@ -75,7 +74,6 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     private var yMiddle = 0.0f
     private val scaleDetector: ScaleGestureDetector
     private val gestureDetector: GestureDetector
-    private var numPanes = 0
     private var wxglRenders = listOf<WXGLRender>()
     private lateinit var wxglRender: WXGLRender
     private var density = 0.0f
@@ -96,7 +94,6 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     constructor(context: Context, widthDivider: Int, numPanes: Int, heightDivider: Int) : super(context) {
         this.widthDivider = widthDivider
         this.heightDivider = heightDivider
-        this.numPanes = numPanes
         gestureDetector = GestureDetector(context, this)
         scaleDetector = ScaleGestureDetector(context, ScaleListener())
     }
@@ -128,7 +125,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                         wxgl.displayHold = true
                     }
                 }
-                if (numPanes == 1 && fullScreen || numPanes > 1) {
+                if (wxglRenders.size == 1 && fullScreen || wxglRenders.size > 1) {
                     UtilityUI.immersiveMode(activity!!)
                 }
             }
@@ -438,7 +435,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width: Int
         var height: Int
-        if (numPanes == 1) {
+        if (wxglRenders.size == 1) {
             if (fullScreen) {
                 super.onMeasure(widthMeasureSpec, heightMeasureSpec)
             } else {
@@ -453,7 +450,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                     MyApplication.dm.widthPixels / widthDivider
             if ((UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)) {
                 height = MyApplication.dm.heightPixels / heightDivider
-                if (numPanes == 2) {
+                if (wxglRenders.size == 2) {
                     height = MyApplication.dm.heightPixels / heightDivider
                 }
             } else {
