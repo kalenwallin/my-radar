@@ -381,10 +381,10 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         density = (wxglRender.ortInt * 2.0f) / width
         mScaleFactor *= 2.0f * paneScaleFactor
         if (RadarPreferences.dualpaneshareposn && !locationFragment) {
-            (0 until numPanes).forEach {
-                wxglRenders[it].setViewInitial(mScaleFactor, wxglRenders[it].x * 2.0f, wxglRenders[it].y * 2.0f)
-                wxglSurfaceViews[it].mScaleFactor = mScaleFactor
-                wxglSurfaceViews[it].requestRender()
+            wxglRenders.forEachIndexed { index, wxgl ->
+                wxgl.setViewInitial(mScaleFactor, wxgl.x * 2.0f, wxgl.y * 2.0f)
+                wxglSurfaceViews[index].mScaleFactor = mScaleFactor
+                wxglSurfaceViews[index].requestRender()
             }
         } else {
             wxglRender.setViewInitial(mScaleFactor, wxglRender.x * 2.0f, wxglRender.y * 2.0f)
@@ -405,10 +405,10 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     override fun onSingleTapConfirmed(event: MotionEvent): Boolean {
         mScaleFactor /= 2.0f
         if (RadarPreferences.dualpaneshareposn && !locationFragment) {
-            (0 until numPanes).forEach {
-                wxglRenders[it].setViewInitial(mScaleFactor, wxglRenders[it].x / 2.0f, wxglRenders[it].y / 2.0f)
-                wxglSurfaceViews[it].mScaleFactor = mScaleFactor
-                wxglSurfaceViews[it].requestRender()
+            wxglRenders.forEachIndexed { index, wxgl ->
+                wxgl.setViewInitial(mScaleFactor, wxgl.x / 2.0f, wxgl.y / 2.0f)
+                wxglSurfaceViews[index].mScaleFactor = mScaleFactor
+                wxglSurfaceViews[index].requestRender()
             }
         } else {
             wxglRender.setViewInitial(mScaleFactor, wxglRender.x / 2.0f, wxglRender.y / 2.0f)
