@@ -91,7 +91,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             labels = MutableList(favoriteList.size) {""}
             recyclerView.refreshList(labels)
             favoriteList.forEachIndexed { k, fav ->
-                labels[k] = findPositionAFD(fav)
+                labels[k] = findPositionAfd(fav)
                 if (labels[k] == "") labels[k] = findPositionText(fav)
                 if (labels[k] == "") labels[k] = findPositionImage(fav)
                 if (labels[k] == "") labels[k] = findPositionTextLocal(fav)
@@ -194,7 +194,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     private fun findPositionTextLocal(key: String) = UtilityHomeScreen.localChoicesText
             .firstOrNull { it.startsWith(key.replace("TXT-", "")) } ?: ""
 
-    private fun findPositionAFD(key: String): String {
+    private fun findPositionAfd(key: String): String {
         GlobalArrays.wfos.forEach {
             if (it.startsWith(key.replace("TXT-AFD", ""))) {
                 return "AFD $it"
