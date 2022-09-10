@@ -22,12 +22,12 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UtilityLocation
+import joshuatee.wx.util.To
 import java.util.regex.Pattern
 
 internal object WXGLNexradLevel3TVS {
@@ -41,23 +41,14 @@ internal object WXGLNexradLevel3TVS {
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite)
         WXGLDownload.getNidsTab(context, "TVS", radarSite, fileName)
-        val tvs: List<String>
-        try {
-            val data = UtilityLevel3TextProduct.readFile(context, fileName)
-            // P  TVS    R7   216/ 50    29    57    57/ 6.5    15.9    6.5/ 22.4    18/ 6.5    &#0;
-            tvs = data.parseColumn(pattern1)
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-            return listOf()
-        } catch (e: OutOfMemoryError) {
-            UtilityLog.handleException(e)
-            return listOf()
-        }
+        val data = UtilityLevel3TextProduct.readFile(context, fileName)
+        // P  TVS    R7   216/ 50    29    57    57/ 6.5    15.9    6.5/ 22.4    18/ 6.5    &#0;
+        val tvs = data.parseColumn(pattern1)
         tvs.forEach {
             val string = it.parse(pattern2)
             val items = RegExp.slash.split(string)
-            val degree = items[0].replace(" ", "").toIntOrNull() ?: 0
-            val nm = items[1].replace(" ", "").toIntOrNull() ?: 0
+            val degree = To.int(items[0].replace(" ", ""))
+            val nm = To.int(items[1].replace(" ", ""))
             val start = ExternalGlobalCoordinates(location)
             val externalGlobalCoordinates = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree.toDouble(), nm * 1852.0)
             stormList.add(externalGlobalCoordinates.latitude)
