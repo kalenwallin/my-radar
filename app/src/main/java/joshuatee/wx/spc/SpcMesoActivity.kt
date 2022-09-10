@@ -374,12 +374,11 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
-    private fun setAndLaunchSector(sectorNo: String) {
-        displayData.image[0].resetZoom()
-        if (numPanes > 1) {
-            displayData.image[1].resetZoom()
+    private fun setAndLaunchSector(sector: String) {
+        displayData.image.forEach {
+            it.resetZoom()
         }
-        sector = sectorNo
+        this.sector = sector
         Utility.writePref(this, prefSector, sector)
         getContent()
     }
