@@ -6,6 +6,19 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55705 2022_09_10 (BETA)
+* [FIX] seven day notification and legacy cc/7day widget has errant newlines in 7 day listing
+* [FIX] legacy widget timestamp had dark text making it mostly invisible
+* [FIX] legacy widget icons are not the same color (white vs off-white)
+* [FIX] update NWS Radar Mosaic URL in response to [PNS22-09](https://www.weather.gov/media/notification/pdf2/pns22-09_ridge_ii_public_local_standard_radar_pages_aaa.pdf)
+* [ADD] The location based "7day" notification will now open a normal forecast view instead of a plain text 7 day listing
+* [FIX] SPC Meso multipane not saving x/y/zoom on exit
+* [FIX] nexrad invoked from alert will not keep site when jump to multipane
+* [FIX] SPC Compmap navigation drawer on/off for each parameter was not showing correctly
+* [FIX] SPC Meso - layers topo and county were not working together
+* [ADD] SPC Meso - add more layers: Observations/Population (Topo and Population can't be shown together)
+* [ADD] Settings -> UI "Navigation Drawer Configuration" will show regardless of whether or not drawer is enabled
+
 ## 55697 2022_09_03 (BETA)
 * [ADD] Settings->Main, update Notifications label if App not allowed to send
 * [FIX] SPC convective outlook notif icon was displaying as all black
