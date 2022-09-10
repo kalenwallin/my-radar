@@ -6,6 +6,7 @@
 * [REF] toDoubleOrNull toIntOrNull
 
 ## Bugs
+* [FIX] GlobalArrays.nwsImageProducts - some elements lack space after first colon
 * [FIX] USAlerts state count is not accurate
 * [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 * [FIX] chromeOS: text size for observations in nexrad

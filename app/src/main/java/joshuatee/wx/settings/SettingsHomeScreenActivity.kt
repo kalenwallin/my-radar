@@ -30,7 +30,6 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.wpc.UtilityWpcText
 import java.util.*
 
@@ -93,10 +92,10 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             recyclerView.refreshList(labels)
             favoriteList.forEachIndexed { k, fav ->
                 labels[k] = findPositionAFD(fav)
-                if (labels[k] == "") labels[k] = findPositionTEXT(fav)
-                if (labels[k] == "") labels[k] = findPositionIMG(fav)
-                if (labels[k] == "") labels[k] = findPositionTEXTLOCAL(fav)
-                if (labels[k] == "") labels[k] = findPositionIMG2(fav)
+                if (labels[k] == "") labels[k] = findPositionText(fav)
+                if (labels[k] == "") labels[k] = findPositionImage(fav)
+                if (labels[k] == "") labels[k] = findPositionTextLocal(fav)
+                if (labels[k] == "") labels[k] = findPositionImage2(fav)
                 if (labels[k] == "") labels[k] = findPositionRadarNexrad(fav)
                 if (labels[k] == "") labels[k] = findPositionRadarTdwr(fav)
                 if (labels[k] == "") labels[k] = fav
@@ -174,13 +173,13 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         UIPreferences.homescreenFav = favoriteString
     }
 
-    private fun findPositionTEXT(key: String) = UtilityWpcText.labels
-            .firstOrNull { it.startsWith(key.lowercase(Locale.US).replace("txt-", "")) } ?.let { it } ?: ""
+    private fun findPositionText(key: String) = UtilityWpcText.labels
+            .firstOrNull { it.startsWith(key.lowercase(Locale.US).replace("txt-", "")) } ?: ""
 
-    private fun findPositionIMG(key: String) = GlobalArrays.nwsImageProducts
-            .firstOrNull { it.startsWith(key.replace("IMG-", "")) } ?.let { it } ?: ""
+    private fun findPositionImage(key: String) = GlobalArrays.nwsImageProducts
+            .firstOrNull { it.startsWith(key.replace("IMG-", "")) } ?: ""
 
-    private fun findPositionIMG2(key: String): String {
+    private fun findPositionImage2(key: String): String {
         UtilityHomeScreen.localChoicesImg.forEach {
             if (it.startsWith(key.replace("OGL-", ""))) {
                 return it
@@ -192,7 +191,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         return ""
     }
 
-    private fun findPositionTEXTLOCAL(key: String) = UtilityHomeScreen.localChoicesText
+    private fun findPositionTextLocal(key: String) = UtilityHomeScreen.localChoicesText
             .firstOrNull { it.startsWith(key.replace("TXT-", "")) } ?: ""
 
     private fun findPositionAFD(key: String): String {
