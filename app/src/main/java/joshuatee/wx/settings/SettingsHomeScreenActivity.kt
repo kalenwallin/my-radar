@@ -199,12 +199,12 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             .firstOrNull { it.startsWith(key.replace("TXT-", "")) } ?: ""
 
     private fun findPositionAFD(key: String): String {
-        GlobalArrays.wfos.indices.forEach {
-            if (GlobalArrays.wfos[it].startsWith(key.replace("TXT-AFD", ""))) {
-                return "AFD " + GlobalArrays.wfos[it]
+        GlobalArrays.wfos.forEach {
+            if (it.startsWith(key.replace("TXT-AFD", ""))) {
+                return "AFD $it"
             }
-            if (GlobalArrays.wfos[it].startsWith(key.replace("IMG-", ""))) {
-                return "VIS " + GlobalArrays.wfos[it]
+            if (it.startsWith(key.replace("IMG-", ""))) {
+                return "VIS $it"
             }
         }
         return ""
