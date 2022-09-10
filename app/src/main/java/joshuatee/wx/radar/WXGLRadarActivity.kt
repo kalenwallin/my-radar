@@ -193,10 +193,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             nexradState.draw()
             nexradUI.setSubTitle()
             UtilityRadarUI.updateLastRadarTime(this)
-            // TODO FIXME multipane has below
-//            if (RadarPreferences.wxoglCenterOnLocation) {
-//                nexradState.wxglSurfaceViews[z].resetView()
-//            }
         })
         nexradColorLegend.updateLegendAfterDownload()
         nexradState.oldProd = nexradState.product
