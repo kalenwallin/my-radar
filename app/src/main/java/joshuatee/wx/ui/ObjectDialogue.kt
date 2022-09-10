@@ -98,7 +98,6 @@ class ObjectDialogue {
 
     constructor(context: Context, text: String) {
         arrayAdapter = ArrayAdapter(context, R.layout.simple_spinner_item)
-//        alertDialog = AlertDialog.Builder(context)
         alertDialog = if (Utility.isThemeMaterial3()) {
             MaterialAlertDialogBuilder(context)
         } else {
