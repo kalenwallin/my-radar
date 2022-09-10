@@ -26,7 +26,7 @@ import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.To
 import java.util.regex.Pattern
 
 internal object WXGLNexradLevel3HailIndex {
@@ -70,9 +70,9 @@ internal object WXGLNexradLevel3HailIndex {
             var k = 0 // k is used to track hail size which is /2 of other 2 arrays
             for (s in posnNumbers.indices step 2) {
                 val hailSizeDbl = hailSizeNumbers[k].toDoubleOrNull() ?: 0.0
-                if (hailSizeDbl > 0.49 && ((hailPercentNumbers[s].toIntOrNull() ?: 0) > 60 || (hailPercentNumbers[s + 1].toDoubleOrNull() ?: 0.0) > 60)) {
-                    val degree = posnNumbers[s].toDoubleOrNull() ?: 0.0
-                    val nm = posnNumbers[s + 1].toDoubleOrNull() ?: 0.0
+                if (hailSizeDbl > 0.49 && (To.int(hailPercentNumbers[s]) > 60 || To.double(hailPercentNumbers[s + 1]) > 60.0)) {
+                    val degree = To.double(posnNumbers[s])
+                    val nm = To.double(posnNumbers[s + 1])
                     val start = ExternalGlobalCoordinates(location)
                     val ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
                     stormList.add(ec.latitude)
