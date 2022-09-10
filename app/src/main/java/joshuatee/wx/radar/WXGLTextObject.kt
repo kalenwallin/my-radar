@@ -50,8 +50,6 @@ class WXGLTextObject(
     private var citiesInitialized = false
     private var countyLabelsInitialized = false
     private var observationsInitialized = false
-//    private var spotterLat = 0.0
-//    private var spotterLon = 0.0
     private var maxCitiesPerGlview = 16
     private val glviewWidth: Int
     private val glviewHeight: Int
@@ -180,8 +178,6 @@ class WXGLTextObject(
     fun addSpottersLabels() {
         if (PolygonType.SPOTTER_LABELS.pref) {
             projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
-//            spotterLat = 0.0
-//            spotterLon = 0.0
             hideSpottersLabels()
             wxglSurfaceView.spotterLabels.clear()
             scale = getScale()
