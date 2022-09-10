@@ -272,8 +272,8 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             }
             if (panned) {
                 if (RadarPreferences.dualpaneshareposn) {
-                    (0 until numPanes).forEach {
-                        wxglSurfaceViews[it].requestRender()
+                    wxglSurfaceViews.forEach {
+                        it.requestRender()
                     }
                 } else {
                     requestRender()
