@@ -236,13 +236,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                     requestRender()
                 }
             }
-            if (fullScreen || numPanes > 1) {
-                if (!UIPreferences.lockToolbars) {
-                    toolbar!!.visibility = View.GONE
-                    toolbarBottom!!.visibility = View.GONE
-                    toolbarsHidden = true
-                }
-            }
+            adjustToolbarsLock()
         }
         return panned
     }
@@ -279,12 +273,16 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                     requestRender()
                 }
             }
-            if (fullScreen || numPanes > 1) {
-                if (!UIPreferences.lockToolbars) {
-                    toolbar!!.visibility = View.GONE
-                    toolbarBottom!!.visibility = View.GONE
-                    toolbarsHidden = true
-                }
+            adjustToolbarsLock()
+        }
+    }
+
+    private fun adjustToolbarsLock() {
+        if (fullScreen || numPanes > 1) {
+            if (!UIPreferences.lockToolbars) {
+                toolbar!!.visibility = View.GONE
+                toolbarBottom!!.visibility = View.GONE
+                toolbarsHidden = true
             }
         }
     }
@@ -313,13 +311,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
                 requestRender()
             }
             scaleFactorGlobal = mScaleFactor
-            if (fullScreen || numPanes > 1) {
-                toolbar!!.visibility = View.VISIBLE
-                toolbarsHidden = false
-                if (!archiveMode) {
-                    toolbarBottom!!.visibility = View.VISIBLE
-                }
-            }
+            adjustToolbars()
             listener?.onProgressChanged(50000, index, idxInt)
         }
     }
@@ -366,13 +358,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             }
         }
         scaleFactorGlobal = mScaleFactor
-        if (fullScreen || numPanes > 1) {
-            toolbar!!.visibility = View.VISIBLE
-            toolbarsHidden = false
-            if (!archiveMode) {
-                toolbarBottom!!.visibility = View.VISIBLE
-            }
-        }
+        adjustToolbars()
         listener?.onProgressChanged(50000, index, idxInt)
         return true
     }
@@ -391,13 +377,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             requestRender()
         }
         scaleFactorGlobal = mScaleFactor
-        if (fullScreen || numPanes > 1) {
-            toolbar!!.visibility = View.VISIBLE
-            toolbarsHidden = false
-            if (!archiveMode) {
-                toolbarBottom!!.visibility = View.VISIBLE
-            }
-        }
+        adjustToolbars()
     }
 
     override fun onDoubleTapEvent(event: MotionEvent) = true
@@ -415,14 +395,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             requestRender()
         }
         scaleFactorGlobal = mScaleFactor
-        // TODO FIXME shared code move to method
-        if (fullScreen || numPanes > 1) {
-            toolbar!!.visibility = View.VISIBLE
-            toolbarsHidden = false
-            if (!archiveMode) {
-                toolbarBottom!!.visibility = View.VISIBLE
-            }
-        }
+        adjustToolbars()
         listener?.onProgressChanged(50000, index, idxInt)
         return true
     }
@@ -440,6 +413,10 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             requestRender()
         }
         scaleFactorGlobal = mScaleFactor
+        adjustToolbars()
+    }
+
+    private fun adjustToolbars() {
         if (fullScreen || numPanes > 1) {
             toolbar!!.visibility = View.VISIBLE
             toolbarsHidden = false
