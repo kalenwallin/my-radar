@@ -284,16 +284,14 @@ class NexradStatePane(
     }
 
     fun setToolbarTitleMultipane(updateWithWarnings: Boolean): String {
-        // TODO FIXME refactor this mess
-        var title = ""
-        if (numberOfPanes == 4) {
-            title = if (RadarPreferences.dualpaneshareposn) {
-                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + "," + wxglRenders[2].product + "," + wxglRenders[3].product + ")"
-            } else {
-                (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") " + wxglRenders[2].rid + "(" + wxglRenders[2].product + ") " + wxglRenders[3].rid + "(" + wxglRenders[3].product + ")"
-            }
-        } else if (numberOfPanes == 2) {
-            title = if (RadarPreferences.dualpaneshareposn) {
+//        if (numberOfPanes == 4) {
+//            title = if (RadarPreferences.dualpaneshareposn) {
+//                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + "," + wxglRenders[2].product + "," + wxglRenders[3].product + ")"
+//            } else {
+//                (curRadar + 1).toString() + ": " + wxglRenders[0].rid + "(" + wxglRenders[0].product + ") " + wxglRenders[1].rid + "(" + wxglRenders[1].product + ") " + wxglRenders[2].rid + "(" + wxglRenders[2].product + ") " + wxglRenders[3].rid + "(" + wxglRenders[3].product + ")"
+//            }
+//        } else if (numberOfPanes == 2) {
+        var title = if (RadarPreferences.dualpaneshareposn) {
 //                (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "(" + wxglRenders[0].product + "," + wxglRenders[1].product + ")"
                 var s = (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "("
                 wxglRenders.forEach {
@@ -309,7 +307,7 @@ class NexradStatePane(
                 }
                 s.trimEnd()
             }
-        }
+//        }
         if (updateWithWarnings) {
             title += " " + WXGLPolygonWarnings.getCountString()
         }
