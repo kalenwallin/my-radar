@@ -447,10 +447,10 @@ class LocationFragment : Fragment() {
             if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, objectHazards.titles[z])) {
                 hazardsExpandedList.add(false)
                 hazardsCards.add(CardText(activityReference))
-                hazardsCards[z].setupHazard()
-                hazardsCards[z].text = objectHazards.titles[z].uppercase(Locale.US)
-                hazardsCards[z].connect { Route.hazard(activityReference, objectHazards.urls[z]) }
-                boxHazards?.addWidget(hazardsCards[z].get())
+                hazardsCards.last().setupHazard()
+                hazardsCards.last().text = objectHazards.titles[z].uppercase(Locale.US)
+                hazardsCards.last().connect { Route.hazard(activityReference, objectHazards.urls[z]) }
+                boxHazards?.addWidget(hazardsCards.last().get())
             } else {
                 hazardsExpandedList.add(false)
                 hazardsCards.add(CardText(activityReference))
