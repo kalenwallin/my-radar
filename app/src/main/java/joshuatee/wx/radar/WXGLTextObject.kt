@@ -191,12 +191,12 @@ class WXGLTextObject(
                 // multiple bug reports against this
                 // look at performance impact
                 val spotterListCopy = UtilitySpotter.spotterList.toList()
-                spotterListCopy.indices.forEach {
+                spotterListCopy.forEach {
                     checkAndDrawText(
                             wxglSurfaceView.spotterLabels,
-                            spotterListCopy[it].latLon.lat,
-                            spotterListCopy[it].latLon.lon * -1.0,
-                            spotterListCopy[it].lastName.replace("0FAV ", ""),
+                            it.latLon.lat,
+                            it.latLon.lon * -1.0,
+                            it.lastName.replace("0FAV ", ""),
                             RadarPreferences.colorSpotter
                     )
                 }
