@@ -117,9 +117,9 @@ class WXGLTextObject(
     }
 
     private fun hideCities() {
-        for (index in 0 until wxglSurfaceView.cities.size) {
-            wxglSurfaceView.cities[index].visibility = View.GONE
-            relativeLayout.removeView(wxglSurfaceView.cities[index])
+        wxglSurfaceView.cities.forEach {
+            it.visibility = View.GONE
+            relativeLayout.removeView(it)
         }
     }
 
@@ -169,9 +169,9 @@ class WXGLTextObject(
     }
 
     private fun hideCountyLabels() {
-        wxglSurfaceView.countyLabels.indices.forEach {
-            wxglSurfaceView.countyLabels[it].visibility = View.GONE
-            relativeLayout.removeView(wxglSurfaceView.countyLabels[it])
+        wxglSurfaceView.countyLabels.forEach {
+            it.visibility = View.GONE
+            relativeLayout.removeView(it)
         }
     }
 
