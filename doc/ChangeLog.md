@@ -2,6 +2,7 @@
 
 # Developer ChangeLog
 
+
 ## 55705 2022_09_10
 * [FIX] seven day notification and legacy cc/7day widget has errant newlines in 7 day listing
 * [FIX] legacy widget timestamp has dark text
