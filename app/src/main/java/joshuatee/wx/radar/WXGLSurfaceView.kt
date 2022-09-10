@@ -122,9 +122,9 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 if (!locationFragment) {
-                    (0 until numPanes).forEach {
-                        wxglTextObjects[it].hideLabels()
-                        wxglRenders[it].displayHold = true
+                    wxglRenders.forEachIndexed { index, wxgl ->
+                        wxglTextObjects[index].hideLabels()
+                        wxgl.displayHold = true
                     }
                 }
                 if (numPanes == 1 && fullScreen || numPanes > 1) {
@@ -134,9 +134,9 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             MotionEvent.ACTION_MOVE -> {}
             MotionEvent.ACTION_UP -> {
                 listener?.onProgressChanged(50000, index, idxInt)
-                (0 until numPanes).forEach {
-                    wxglRenders[it].displayHold = false
-                    wxglSurfaceViews[it].requestRender()
+                wxglRenders.forEachIndexed { index, wxgl ->
+                    wxgl.displayHold = false
+                    wxglSurfaceViews[index].requestRender()
                 }
             }
         }
