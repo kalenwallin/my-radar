@@ -87,21 +87,19 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         favoriteString = favoriteString.replace("^:".toRegex(), "")
         saveHomescreenList()
         val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-        UtilityLog.d("WXRADAR", tempList.toString())
         if (favoriteString != "") {
-            UtilityLog.d("WXRADAR", favoriteString)
             favoriteList = tempList.toMutableList()
             labels = MutableList(favoriteList.size) {""}
             recyclerView.refreshList(labels)
-            favoriteList.indices.forEach { k ->
-                labels[k] = findPositionAFD(favoriteList[k])
-                if (labels[k] == "") labels[k] = findPositionTEXT(favoriteList[k])
-                if (labels[k] == "") labels[k] = findPositionIMG(favoriteList[k])
-                if (labels[k] == "") labels[k] = findPositionTEXTLOCAL(favoriteList[k])
-                if (labels[k] == "") labels[k] = findPositionIMG2(favoriteList[k])
-                if (labels[k] == "") labels[k] = findPositionRadarNexrad(favoriteList[k])
-                if (labels[k] == "") labels[k] = findPositionRadarTdwr(favoriteList[k])
-                if (labels[k] == "") labels[k] = favoriteList[k]
+            favoriteList.forEachIndexed { k, fav ->
+                labels[k] = findPositionAFD(fav)
+                if (labels[k] == "") labels[k] = findPositionTEXT(fav)
+                if (labels[k] == "") labels[k] = findPositionIMG(fav)
+                if (labels[k] == "") labels[k] = findPositionTEXTLOCAL(fav)
+                if (labels[k] == "") labels[k] = findPositionIMG2(fav)
+                if (labels[k] == "") labels[k] = findPositionRadarNexrad(fav)
+                if (labels[k] == "") labels[k] = findPositionRadarTdwr(fav)
+                if (labels[k] == "") labels[k] = fav
             }
         } else {
             labels.clear()
