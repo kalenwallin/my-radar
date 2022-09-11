@@ -49,7 +49,7 @@ internal object UtilityNexradColors {
             } else {
                 transformedColor = a + (b - a) * proportion
                 if ( a > 270.0f && b < 90.0f) {
-                    transformedColor = (a + (360.0f - a + b) * proportion)
+                    transformedColor = a + (360.0f - a + b) * proportion
                 }
                 transformedColor
             }

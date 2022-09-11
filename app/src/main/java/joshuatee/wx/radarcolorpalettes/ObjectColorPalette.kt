@@ -216,7 +216,11 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
             var priorLineHas6 = false
             UtilityColorPalette.getColorMapStringFromDisk(context, colorMapProductCode, code).split("\n").forEach { line ->
                 if (line.contains("olor") && !line.contains("#")) {
-                    val items = if (line.contains(",")) line.split(",") else line.split(" ")
+                    val items = if (line.contains(",")) {
+                        line.split(",")
+                    } else {
+                        line.split(" ")
+                    }
                     if (items.size > 4) {
                         if (priorLineHas6) {
                             objectColorPaletteLines.add(ObjectColorPaletteLine((To.double(items[1]) * prodScale + prodOffset - 1).toInt(), r, g, b))
@@ -236,7 +240,7 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
             }
             if (colorMapProductCode == 161) {
                 // pad first 16, think this is needed
-                (0 until 10).forEach { _ ->
+                repeat(10) {
                     if (objectColorPaletteLines.size > 0) {
                         objectColorPalette.putLine(objectColorPaletteLines[0])
                     }
