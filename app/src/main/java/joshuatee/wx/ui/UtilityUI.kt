@@ -64,14 +64,8 @@ object UtilityUI {
     fun moveDown(context: Context, prefToken: String, itemList: MutableList<String>, pos: Int): String {
         if (pos != itemList.lastIndex) {
             itemList.swap(pos, pos + 1)
-//            val tmp = itemList[position + 1]
-//            itemList[position + 1] = itemList[position]
-//            itemList[position] = tmp
         } else {
             itemList.swap(0, itemList.lastIndex)
-//            val tmp = itemList.first()
-//            itemList[0] = itemList[position]
-//            itemList[itemList.lastIndex] = tmp
         }
         var value = ""
         itemList.forEach { item ->
