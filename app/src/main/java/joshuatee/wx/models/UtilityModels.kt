@@ -222,7 +222,7 @@ object UtilityModels {
                 y[it] = point[it].y
             }
             toolbar.subtitle = s
-            (0 until img.size).filter { !x[it].isNaN() && !y[it].isNaN() }.forEach {
+            img.indices.filter { !x[it].isNaN() && !y[it].isNaN() }.forEach {
                 img[it].setZoom(z[it], x[it], y[it])
             }
         }
