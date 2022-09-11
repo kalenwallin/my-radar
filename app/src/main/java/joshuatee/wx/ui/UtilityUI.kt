@@ -57,8 +57,8 @@ object UtilityUI {
             itemList[0] = tmp
         }
         var ridFav = ""
-        itemList.indices.forEach { item ->
-            ridFav = ridFav + ":" + itemList[item].split(";").dropLastWhile { it.isEmpty() }[0]
+        itemList.forEach { item ->
+            ridFav = ridFav + ":" + item.split(";").dropLastWhile { it.isEmpty() }[0]
         }
         Utility.writePref(context, prefToken, ridFav)
         return ridFav
