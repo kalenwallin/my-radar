@@ -59,7 +59,7 @@ internal class SevereNotice(val type: PolygonType) {
                 PolygonType.MPD -> RegExp.mpdPattern
                 else -> RegExp.mcdPatternUtilSpc
             }
-            numbers = UtilityString.parseColumnAl(html, pattern)
+            numbers = UtilityString.parseColumn(html, pattern).toMutableList()
         }
         numbers.indices.forEach { count ->
             if (type == PolygonType.WATCH) {

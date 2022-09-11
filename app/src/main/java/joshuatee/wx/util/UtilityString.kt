@@ -179,16 +179,16 @@ object UtilityString {
         return result
     }
 
-    fun parseColumnAl(data: String, pattern: Pattern): MutableList<String> {
-        val result = mutableListOf<String>()
-        try {
-            val m = pattern.matcher(data)
-            while (m.find()) result.add(m.group(1)!!)
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return result
-    }
+//    fun parseColumnAl(data: String, pattern: Pattern): MutableList<String> {
+//        val result = mutableListOf<String>()
+//        try {
+//            val m = pattern.matcher(data)
+//            while (m.find()) result.add(m.group(1)!!)
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return result
+//    }
 
     fun parseColumnAll(data: String, pattern: Pattern): List<String> {
         val result = mutableListOf<String>()
