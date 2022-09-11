@@ -48,10 +48,10 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_homescreen, R.menu.settings_homescreen, true)
-        toolbarBottom.setOnMenuItemClickListener(this)
-        homeScreenFavOrig = UIPreferences.homescreenFav
         setTitle("Manage Home Screen", "Tap item to delete or move.")
         ObjectFab(this, R.id.fab, GlobalVariables.ICON_ADD) { dialogueMain.show() }
+        objectToolbarBottom.connect(this)
+        homeScreenFavOrig = UIPreferences.homescreenFav
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
         updateList()
         setupDialogues()
