@@ -34,20 +34,15 @@ import joshuatee.wx.objects.Route
 
 class ObjectCanadaWarnings(private val activity: Activity, private val box: VBox, private val toolbar: Toolbar) {
 
-    private var listLocUrl = mutableListOf<String>()
-    private var listLocName = mutableListOf<String>()
-    private var listLocWarning = mutableListOf<String>()
-    private var listLocWatch = mutableListOf<String>()
-    private var listLocStatement = mutableListOf<String>()
+    private var listLocUrl = listOf<String>()
+    private var listLocName = listOf<String>()
+    private var listLocWarning = listOf<String>()
+    private var listLocWatch = listOf<String>()
+    private var listLocStatement = listOf<String>()
     private var bitmap = UtilityImg.getBlankBitmap()
     var province = "ca"
 
     fun getData() {
-        listLocUrl.clear()
-        listLocName.clear()
-        listLocWarning.clear()
-        listLocWatch.clear()
-        listLocStatement.clear()
         bitmap = if (province == "ca") {
             (GlobalVariables.canadaEcSitePrefix + "/data/warningmap/canada_e.png").getImage()
         } else {
@@ -58,11 +53,11 @@ class ObjectCanadaWarnings(private val activity: Activity, private val box: VBox
         } else {
             (GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html?prov=$province").getHtml()
         }
-        listLocUrl = html.parseColumnMutable("<tr><td><a href=\"(.*?)\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-        listLocName = html.parseColumnMutable("<tr><td><a href=\".*?\">(.*?)</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-        listLocWarning = html.parseColumnMutable("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-        listLocWatch = html.parseColumnMutable("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<tr>")
-        listLocStatement = html.parseColumnMutable("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<tr>")
+        listLocUrl = html.parseColumn("<tr><td><a href=\"(.*?)\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
+        listLocName = html.parseColumn("<tr><td><a href=\".*?\">(.*?)</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
+        listLocWarning = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
+        listLocWatch = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<tr>")
+        listLocStatement = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<tr>")
     }
 
     fun showData() {

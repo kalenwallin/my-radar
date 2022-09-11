@@ -78,7 +78,7 @@ class ObjectAlertSummary(private val context: Context, mainBox: VBox, private va
         val map = mutableMapOf<String, Int>()
         var i = 0
         try {
-            val alerts = UtilityString.parseColumnMutable(data, "<entry>(.*?)</entry>")
+            val alerts = UtilityString.parseColumn(data, "<entry>(.*?)</entry>")
             capAlerts = alerts.map { CapAlert.initializeFromCap(it) }
             capAlerts.forEach { capAlert ->
                 val zones = capAlert.zones.split(" ")

@@ -91,7 +91,7 @@ object UtilityUS {
 
     private fun get7DayExt(rawData: Array<String>): String {
         val forecast = UtilityString.parseXml(rawData[11], "text")
-        val timeP12n13List = UtilityString.parseColumnMutable(rawData[15], GlobalVariables.utilUSPeriodNamePattern)
+        val timeP12n13List = UtilityString.parseColumn(rawData[15], GlobalVariables.utilUSPeriodNamePattern).toMutableList()
         timeP12n13List.add(0, "")
         var forecastString = ""
         for (j in 1 until forecast.size) {
