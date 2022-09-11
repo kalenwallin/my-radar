@@ -68,13 +68,13 @@ class ObjectCurrentConditions {
         val windChill = objectMetar.windChill + GlobalVariables.degreeSymbol
         val heatIndex = objectMetar.heatIndex + GlobalVariables.degreeSymbol
         val dewPoint = objectMetar.dewPoint + GlobalVariables.degreeSymbol
-        val relativeHumidity = objectMetar.relativeHumidity + "%"
-        val seaLevelPressure = objectMetar.seaLevelPressure
-        val windDirection = objectMetar.windDirection
-        val windSpeed = objectMetar.windSpeed
-        val windGust = objectMetar.windGust
-        val visibility = objectMetar.visibility
-        val condition = objectMetar.condition
+//        val relativeHumidity = objectMetar.relativeHumidity + "%"
+//        val seaLevelPressure = objectMetar.seaLevelPressure
+//        val windDirection = objectMetar.windDirection
+//        val windSpeed = objectMetar.windSpeed
+//        val windGust = objectMetar.windGust
+//        val visibility = objectMetar.visibility
+//        val condition = objectMetar.condition
         timeStringUtc = objectMetar.timeStringUtc
         var sb = temperature
         if (objectMetar.windChill != "NA") {
@@ -82,12 +82,12 @@ class ObjectCurrentConditions {
         } else if (objectMetar.heatIndex != "NA" && (objectMetar.heatIndex + GlobalVariables.degreeSymbol) != temperature) {
             sb += "($heatIndex)"
         }
-        sb += " / $dewPoint($relativeHumidity) - "
-        sb += "$seaLevelPressure - $windDirection $windSpeed"
-        if (windGust != "") {
+        sb += " / $dewPoint(${objectMetar.relativeHumidity}%) - "
+        sb += "${objectMetar.seaLevelPressure} - ${objectMetar.windDirection} ${objectMetar.windSpeed}"
+        if (objectMetar.windGust != "") {
             sb += " G "
         }
-        sb += "$windGust mph - $visibility mi - $condition"
+        sb += "${objectMetar.windGust} mph - ${objectMetar.visibility} mi - ${objectMetar.condition}"
         data = sb
         iconUrl = objectMetar.icon
         status = UtilityUS.getStatusViaMetar(context, time, objectMetar.obsClosest.name)

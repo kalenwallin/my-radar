@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* [REF] 
+* [REF] remove intermediate vars in ObjectCurrentConditions.kt
 
 ## Bugs
 * [FIX] USAlerts state count is not accurate
