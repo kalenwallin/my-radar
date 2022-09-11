@@ -64,15 +64,15 @@ class ObjectCurrentConditions {
     private fun process(context: Context, latLon: LatLon, index: Int = 0) {
         val objectMetar = ObjectMetar(context, latLon, index)
         time = objectMetar.conditionsTimeStr
-        val temperature = objectMetar.temperature + GlobalVariables.degreeSymbol
-        val windChill = objectMetar.windChill + GlobalVariables.degreeSymbol
-        val heatIndex = objectMetar.heatIndex + GlobalVariables.degreeSymbol
+//        val temperature = objectMetar.temperature + GlobalVariables.degreeSymbol
+//        val windChill = objectMetar.windChill + GlobalVariables.degreeSymbol
+//        val heatIndex = objectMetar.heatIndex + GlobalVariables.degreeSymbol
         timeStringUtc = objectMetar.timeStringUtc
-        var sb = temperature
+        var sb = objectMetar.temperature + GlobalVariables.degreeSymbol
         if (objectMetar.windChill != "NA") {
-            sb += "($windChill)"
-        } else if (objectMetar.heatIndex != "NA" && (objectMetar.heatIndex + GlobalVariables.degreeSymbol) != temperature) {
-            sb += "($heatIndex)"
+            sb += "(${objectMetar.windChill}${GlobalVariables.degreeSymbol})"
+        } else if (objectMetar.heatIndex != "NA" && objectMetar.heatIndex != objectMetar.temperature) {
+            sb += "(${objectMetar.heatIndex}${GlobalVariables.degreeSymbol})"
         }
         sb += " / ${objectMetar.dewPoint}${GlobalVariables.degreeSymbol}(${objectMetar.relativeHumidity}%) - "
         sb += "${objectMetar.seaLevelPressure} - ${objectMetar.windDirection} ${objectMetar.windSpeed}"
