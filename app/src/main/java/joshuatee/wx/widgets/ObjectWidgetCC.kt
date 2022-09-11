@@ -38,7 +38,7 @@ class ObjectWidgetCC(context: Context) {
 
     init {
         val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
-        val widgetLocationNumberAsInteger = (widgetLocationNumber.toIntOrNull() ?: 0) - 1
+        val widgetLocationNumberAsInteger = To.int(widgetLocationNumber) - 1
         val currentConditionsString = Utility.readPref(context, "CC_WIDGET", "No data")
         val iconUrl = Utility.readPref(context, "CC_WIDGET_ICON_URL", "NULL")
         val updateTime = Utility.readPref(context, "UPDTIME_WIDGET", "No data")

@@ -42,7 +42,7 @@ internal object UtilityWidgetDownload {
         UtilityLog.d("WX", "background widget download")
         (1..Location.numLocations).forEach {
             val locNum = it.toString()
-            val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
+            val locNumInt = To.int(locNum) - 1
             val widgetLocNum = Utility.readPref(context, "WIDGET_LOCATION", "1")
             val widgetsEnabled = Utility.readPref(context, "WIDGETS_ENABLED", "false").startsWith("t")
             val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
