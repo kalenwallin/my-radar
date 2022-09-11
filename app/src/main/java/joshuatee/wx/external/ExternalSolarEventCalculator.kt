@@ -16,6 +16,7 @@
 
 package joshuatee.wx.external
 
+import joshuatee.wx.util.To
 import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
@@ -207,7 +208,9 @@ internal class ExternalSolarEventCalculator(private val location: ExternalSunris
      * @return `Calendar` representation of the local time as a calendar, or null for none.
      */
     private fun getLocalTimeAsCalendar(localTimeParam: BigDecimal?, date: Calendar): Calendar? {
-        if (localTimeParam == null) return null
+        if (localTimeParam == null) {
+            return null
+        }
         // Create a clone of the input calendar so we get locale/timezone information.
         val resultTime = date.clone() as Calendar
         var localTime: BigDecimal = localTimeParam
@@ -216,7 +219,7 @@ internal class ExternalSolarEventCalculator(private val location: ExternalSunris
             resultTime.add(Calendar.HOUR_OF_DAY, -24)
         }
         val timeComponents = localTime.toPlainString().split("\\.".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-        var hour = timeComponents[0].toIntOrNull() ?: 0
+        var hour = To.int(timeComponents[0])
         var minutes = BigDecimal("0." + timeComponents[1])
         minutes = minutes.multiply(BigDecimal.valueOf(60)).setScale(0, RoundingMode.HALF_EVEN)
         if (minutes.toInt() == 60) {

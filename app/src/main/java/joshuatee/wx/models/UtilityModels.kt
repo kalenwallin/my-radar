@@ -35,6 +35,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.ui.TouchImage
+import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
@@ -131,8 +132,8 @@ object UtilityModels {
         // 06 003
         // 006 009
         timeStr = timeStr.take(3)
-        val runInt = runStr.toIntOrNull() ?: 0
-        val timeInt = timeStr.toIntOrNull() ?: 0
+        val runInt = To.int(runStr)
+        val timeInt = To.int(timeStr)
         // realTimeGmt - the time in GMT as related to the current model run looking forward in hours
         val realTimeGmt = runInt + timeInt
         val tz = TimeZone.getDefault()
@@ -194,14 +195,13 @@ object UtilityModels {
         // in response to time_str coming in as the following on rare occasions we need to truncate
         // 000 Wed 8pm
         if (modelCurrentTime != "") {
-            if ((run.toIntOrNull() ?: 0) > (modelCurrentTime.toIntOrNull() ?: 0)) {
-                run = ((run.toIntOrNull() ?: 0) - 24).toString()
+            if (To.int(run) > To.int(modelCurrentTime)) {
+                run = (To.int(run) - 24).toString()
             }
-            (0 until listTime.size).forEach {
+            listTime.indices.forEach {
                 val tmpStr = RegExp.space.split(listTime[it])[0].replace(prefix, "")
                 listTime[it] = prefix + tmpStr + " " + convertTimeRunToTimeString(run, tmpStr, showDate)
             }
-            //dataAdapterTime.notifyDataSetChanged()
         }
     }
 
@@ -211,7 +211,7 @@ object UtilityModels {
         val z = FloatArray(img.size)
         val point = mutableListOf<PointF>()
         if (img.size > 0) {
-            (0 until img.size).forEach {
+            img.indices.forEach {
                 z[it] = img[it].currentZoom
                 if (img[it].scrollPosition != null) {
                     point.add(img[it].scrollPosition!!)
