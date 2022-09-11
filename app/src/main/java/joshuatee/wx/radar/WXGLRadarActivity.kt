@@ -321,7 +321,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a12 -> animateRadar(12)
             R.id.action_a18 -> animateRadar(18)
             R.id.action_a6_sm -> animateRadar(6)
-            R.id.action_a -> animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
+            R.id.action_a -> animateRadar(To.int(RadarPreferences.uiAnimIconFrames))
             R.id.action_a36 -> animateRadar(36)
             R.id.action_a72 -> animateRadar(72)
             R.id.action_a144 -> animateRadar(144)
@@ -542,7 +542,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (inOglAnim) {
             stopAnimationAndGetContent()
         } else {
-            animateRadar(RadarPreferences.uiAnimIconFrames.toIntOrNull() ?: 0)
+            animateRadar(To.int(RadarPreferences.uiAnimIconFrames))
         }
     }
 

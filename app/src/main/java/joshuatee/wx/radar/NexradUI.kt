@@ -29,6 +29,7 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.UtilityLog
 import java.io.File
@@ -112,7 +113,7 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
 
     // used by animation
     fun progressUpdate(vararg values: String) {
-        if ((values[1].toIntOrNull() ?: 0) > 1) {
+        if (To.int(values[1]) > 1) {
             val list = WXGLNexrad.getRadarInfo(activity, "").split(" ")
             if (list.size > 3)
                 activity.toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
@@ -160,7 +161,7 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
     }
 
     fun progressUpdateMultiPane(vararg values: String) {
-        if ((values[1].toIntOrNull() ?: 0) > 1) {
+        if (To.int(values[1]) > 1) {
             setSubTitleMultiPane(values[0], values[1])
         } else {
             activity.toolbar.subtitle = "Problem downloading"
