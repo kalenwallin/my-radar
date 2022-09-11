@@ -80,14 +80,13 @@ class ObjectCurrentConditions {
     }
 
     fun format() {
-        val dataList = data.split(" - ")
-        val string = if (dataList.size > 4) {
-            val items = dataList[0].split("/")
-            dataList[4].replace("^ ", "") + " " + items[0] + dataList[2]
+        val items = data.split(" - ")
+        topLine = if (items.size > 4) {
+            val items = items[0].split("/")
+            items[4].replace("^ ", "") + " " + items[0] + items[2]
         } else {
             ""
         }
-        topLine = string
     }
 
     // compare the timestamp in the metar to the current time
