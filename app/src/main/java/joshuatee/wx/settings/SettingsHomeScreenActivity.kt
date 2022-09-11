@@ -152,7 +152,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 //            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace(":$".toRegex(), "")
             recyclerView.deleteItem(pos)
             favoriteList.removeAt(pos)
-            recyclerView.notifyDataSetChanged()
+//            recyclerView.notifyDataSetChanged()
             writeData()
             updateList()
         }
