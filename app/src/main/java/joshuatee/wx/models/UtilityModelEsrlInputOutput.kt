@@ -71,7 +71,7 @@ internal object UtilityModelEsrlInputOutput {
         html = year + monthStr + day + hour
         runData.listRunAdd(html)
         runData.mostRecentRun = html
-        runData.imageCompleteInt = UtilityString.parseAndCount(htmlRunStatus, ".($param).") - 3
+        runData.imageCompleteInt = UtilityString.parseColumn(htmlRunStatus, ".($param).").size - 3
         runData.imageCompleteStr = runData.imageCompleteInt.toString()
         if (html != "") {
             var i = 0

@@ -179,17 +179,6 @@ object UtilityString {
         return result
     }
 
-//    fun parseColumnAl(data: String, pattern: Pattern): MutableList<String> {
-//        val result = mutableListOf<String>()
-//        try {
-//            val m = pattern.matcher(data)
-//            while (m.find()) result.add(m.group(1)!!)
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
-//        return result
-//    }
-
     fun parseColumnAll(data: String, pattern: Pattern): List<String> {
         val result = mutableListOf<String>()
         try {
@@ -199,18 +188,6 @@ object UtilityString {
             UtilityLog.handleException(e)
         }
         return result
-    }
-
-    fun parseAndCount(data: String, match: String): Int {
-        var i = 0
-        try {
-            val p = Pattern.compile(match)
-            val m = p.matcher(data)
-            while (m.find()) i += 1
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return i
     }
 
     fun getLastXChars(s: String, x: Int) = when {
