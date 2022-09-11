@@ -226,16 +226,16 @@ object Utility {
     }
 
     fun showVersion(activity: Activity): String {
-        var string = activity.resources.getString(R.string.about_wx) +
+        var s = activity.resources.getString(R.string.about_wx) +
                 GlobalVariables.newline + "Version " + getVersion(activity) + GlobalVariables.newline + GlobalVariables.newline +
                 "Use alt-? on the main screen and in nexrad radar to show keyboard shortcuts"
-        string += GlobalVariables.newline + GlobalVariables.newline + "Diagnostics information:" + GlobalVariables.newline
-        string += readPref(activity, "JOBSERVICE_TIME_LAST_RAN", "") + "  Last background update" + GlobalVariables.newline
-        string += UtilityRadarUI.getLastRadarTime(activity) + "  Last radar update" + GlobalVariables.newline
-        string += showDiagnostics(activity)
-        string += "Tablet: " + UtilityUI.isTablet().toString() + GlobalVariables.newline
-        string += "Notification Cancel String: " + readPref(activity, "NOTIF_STR", "") + GlobalVariables.newline
-        return string
+        s += GlobalVariables.newline + GlobalVariables.newline + "Diagnostics information:" + GlobalVariables.newline
+        s += readPref(activity, "JOBSERVICE_TIME_LAST_RAN", "") + "  Last background update" + GlobalVariables.newline
+        s += UtilityRadarUI.getLastRadarTime(activity) + "  Last radar update" + GlobalVariables.newline
+        s += showDiagnostics(activity)
+        s += "Tablet: " + UtilityUI.isTablet().toString() + GlobalVariables.newline
+        s += "Notification Cancel String: " + readPref(activity, "NOTIF_STR", "") + GlobalVariables.newline
+        return s
     }
 
     fun showMainScreenShortCuts() = "Ctrl-r: Nexrad radar" + GlobalVariables.newline +
