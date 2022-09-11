@@ -70,16 +70,16 @@ class ObjectCardCurrentConditions(val context: Context, version: Int) {
         text3.refreshTextSize(TextSize.SMALL)
     }
 
-    fun setStatus(text: String) {
-        text3.text = text
+    fun setStatus(s: String) {
+        text3.text = s
     }
 
-    fun setTopLine(text: String) {
-        text1.text = text
+    fun setTopLine(s: String) {
+        text1.text = s
     }
 
-    private fun setMiddleLine(text: String) {
-        text2.text = text
+    private fun setMiddleLine(s: String) {
+        text2.text = s
     }
 
     fun connect(objectDialogue: ObjectDialogue?, dialogueItems: MutableList<String>, radarTimestamps: () -> List<String>) {
