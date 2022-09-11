@@ -23,6 +23,7 @@ package joshuatee.wx.nhc
 
 import java.io.Serializable
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityMath
 import java.util.*
 
@@ -47,7 +48,7 @@ class ObjectNhcStormDetails(
 
     var center = "$lat $lon"
     var dateTime = lastUpdate
-    var movement = UtilityMath.convertWindDir(movementDir.toDoubleOrNull() ?: 0.0) + " at " + movementSpeed + " mph"
+    var movement = UtilityMath.convertWindDir(To.double(movementDir)) + " at " + movementSpeed + " mph"
     var baseUrl: String
     var goesUrl: String
     var advisoryNumber = advisoryUrl.split("/").last().replace(".shtml", "")
