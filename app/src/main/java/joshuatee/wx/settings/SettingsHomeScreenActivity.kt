@@ -81,7 +81,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         saveHomescreenList()
         if (UIPreferences.homescreenFav != "") {
             favoriteList = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
-            labels = MutableList(favoriteList.size) {""}
+            labels = MutableList(favoriteList.size) { "" }
             recyclerView.refreshList(labels)
             favoriteList.forEachIndexed { k, fav ->
                 labels[k] = findPositionAfd(fav)
