@@ -80,10 +80,10 @@ class ObjectCurrentConditions {
     }
 
     fun format() {
-        val items = data.split(" - ")
-        topLine = if (items.size > 4) {
-            val items = items[0].split("/")
-            items[4].replace("^ ", "") + " " + items[0] + items[2]
+        val dataList = data.split(" - ")
+        topLine = if (dataList.size > 4) {
+            val items = dataList[0].split("/")
+            dataList[4].replace("^ ", "") + " " + items[0] + dataList[2]
         } else {
             ""
         }
