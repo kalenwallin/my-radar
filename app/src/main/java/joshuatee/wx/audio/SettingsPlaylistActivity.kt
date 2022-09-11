@@ -94,7 +94,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 dialog.dismiss()
             } else {
                 dialog.dismiss()
-                val rootView: View = (this as Activity).window.decorView.findViewById(android.R.id.content)
+                val rootView: View = window.decorView.findViewById(android.R.id.content)
                 ObjectPopupMessage(rootView, "$product already in playlist")
             }
         }
@@ -111,7 +111,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 dialog.dismiss()
             } else {
                 dialog.dismiss()
-                val rootView: View = (this as Activity).window.decorView.findViewById(android.R.id.content)
+                val rootView: View = window.decorView.findViewById(android.R.id.content)
                 ObjectPopupMessage(rootView, "$product already in playlist")
             }
         }
