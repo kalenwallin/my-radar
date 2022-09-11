@@ -29,6 +29,7 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.util.To
 
 // Data file - https://www.wpc.ncep.noaa.gov/basicwx/coded_srp.txt
 // Decoder - https://www.wpc.ncep.noaa.gov/basicwx/read_coded_fcst_bull.shtml
@@ -182,11 +183,11 @@ object UtilityWpcFronts {
         return if (string.length != 7) {
             listOf(0.0, 0.0)
         } else {
-            val latitude = (string.substring(0, 2) + "." + string.substring(2, 3)).toDoubleOrNull() ?: 0.0
+            val latitude = To.double(string.substring(0, 2) + "." + string.substring(2, 3))
             val longitude = if (string[3] == '0') {
-                (string.substring(4, 6) + "." + string.substring(6, 7)).toDoubleOrNull() ?: 0.0
+                To.double(string.substring(4, 6) + "." + string.substring(6, 7))
             } else {
-                (string.substring(3, 6) + "." + string.substring(6, 7)).toDoubleOrNull() ?: 0.0
+                To.double(string.substring(3, 6) + "." + string.substring(6, 7))
             }
             listOf(latitude, longitude)
         }

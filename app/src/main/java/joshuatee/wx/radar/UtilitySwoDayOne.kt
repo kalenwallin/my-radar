@@ -29,6 +29,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.util.To
 
 internal object UtilitySwoDayOne {
 
@@ -74,8 +75,8 @@ internal object UtilitySwoDayOne {
                 if (polygons.isNotEmpty()) {
                     polygons.forEach { polygon ->
                         val numbers = RegExp.space.split(polygon)
-                        val x = numbers.filterIndexed { index: Int, _: String -> index and 1 == 0 }.map { it.toDoubleOrNull() ?: 0.0 }
-                        val y = numbers.filterIndexed { index: Int, _: String -> index and 1 != 0 }.map { (it.toDoubleOrNull() ?: 0.0) * -1.0 }
+                        val x = numbers.filterIndexed { index: Int, _: String -> index and 1 == 0 }.map { To.double(it) }
+                        val y = numbers.filterIndexed { index: Int, _: String -> index and 1 != 0 }.map { To.double(it) * -1.0 }
                         if (x.isNotEmpty() && y.isNotEmpty()) {
                             warningList.add(x[0])
                             warningList.add(y[0])
