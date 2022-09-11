@@ -24,6 +24,7 @@ package joshuatee.wx.radarcolorpalettes
 import android.content.Context
 import android.graphics.Color
 import joshuatee.wx.R
+import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityIO
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -218,11 +219,11 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
                     val items = if (line.contains(",")) line.split(",") else line.split(" ")
                     if (items.size > 4) {
                         if (priorLineHas6) {
-                            objectColorPaletteLines.add(ObjectColorPaletteLine(((items[1].toDoubleOrNull() ?: 0.0) * prodScale + prodOffset - 1).toInt(), r, g, b))
-                            objectColorPaletteLines.add(ObjectColorPaletteLine(((items[1].toDoubleOrNull() ?: 0.0) * prodScale + prodOffset).toInt(), items[2], items[3], items[4]))
+                            objectColorPaletteLines.add(ObjectColorPaletteLine((To.double(items[1]) * prodScale + prodOffset - 1).toInt(), r, g, b))
+                            objectColorPaletteLines.add(ObjectColorPaletteLine((To.double(items[1]) * prodScale + prodOffset).toInt(), items[2], items[3], items[4]))
                             priorLineHas6 = false
                         } else {
-                            objectColorPaletteLines.add(ObjectColorPaletteLine(((items[1].toDoubleOrNull() ?: 0.0) * prodScale + prodOffset).toInt(), items[2], items[3], items[4]))
+                            objectColorPaletteLines.add(ObjectColorPaletteLine((To.double(items[1]) * prodScale + prodOffset).toInt(), items[2], items[3], items[4]))
                         }
                         if (items.size > 7) {
                             priorLineHas6 = true
