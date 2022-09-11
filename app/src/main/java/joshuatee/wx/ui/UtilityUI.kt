@@ -24,16 +24,18 @@ package joshuatee.wx.ui
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
 import android.util.TypedValue
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import joshuatee.wx.Extensions.swap
-import kotlin.math.sqrt
-import kotlin.math.pow
 import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
+import kotlin.math.pow
+import kotlin.math.sqrt
+
 
 object UtilityUI {
 
@@ -84,8 +86,13 @@ object UtilityUI {
         }
     }
 
+    // only used to size multipane radar
     fun navigationBarHeight(context: Context): Int {
         val resourceId = context.resources.getIdentifier("navigation_bar_height", "dimen", "android")
+        // assume no nav bar in Android 13
+        if (Build.VERSION.SDK_INT > 32) {
+            return 0
+        }
         return if (resourceId > 0) {
             context.resources.getDimensionPixelSize(resourceId)
         } else {
