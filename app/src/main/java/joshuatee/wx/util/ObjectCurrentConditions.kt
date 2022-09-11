@@ -63,19 +63,18 @@ class ObjectCurrentConditions {
     private fun process(context: Context, latLon: LatLon, index: Int = 0) {
         val objectMetar = ObjectMetar(context, latLon, index)
         timeStringUtc = objectMetar.timeStringUtc
-        var sb = objectMetar.temperature + GlobalVariables.degreeSymbol
+        data = objectMetar.temperature + GlobalVariables.degreeSymbol
         if (objectMetar.windChill != "NA") {
-            sb += "(${objectMetar.windChill}${GlobalVariables.degreeSymbol})"
+            data += "(${objectMetar.windChill}${GlobalVariables.degreeSymbol})"
         } else if (objectMetar.heatIndex != "NA" && objectMetar.heatIndex != objectMetar.temperature) {
-            sb += "(${objectMetar.heatIndex}${GlobalVariables.degreeSymbol})"
+            data += "(${objectMetar.heatIndex}${GlobalVariables.degreeSymbol})"
         }
-        sb += " / ${objectMetar.dewPoint}${GlobalVariables.degreeSymbol}(${objectMetar.relativeHumidity}%) - "
-        sb += "${objectMetar.seaLevelPressure} - ${objectMetar.windDirection} ${objectMetar.windSpeed}"
+        data += " / ${objectMetar.dewPoint}${GlobalVariables.degreeSymbol}(${objectMetar.relativeHumidity}%) - "
+        data += "${objectMetar.seaLevelPressure} - ${objectMetar.windDirection} ${objectMetar.windSpeed}"
         if (objectMetar.windGust != "") {
-            sb += " G "
+            data += " G "
         }
-        sb += "${objectMetar.windGust} mph - ${objectMetar.visibility} mi - ${objectMetar.condition}"
-        data = sb
+        data += "${objectMetar.windGust} mph - ${objectMetar.visibility} mi - ${objectMetar.condition}"
         iconUrl = objectMetar.icon
         status = UtilityUS.getStatusViaMetar(context, objectMetar.conditionsTimeStr, objectMetar.obsClosest.name)
     }
