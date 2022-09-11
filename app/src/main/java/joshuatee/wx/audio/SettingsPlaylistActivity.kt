@@ -40,7 +40,6 @@ import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.UtilityLog
 
 class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
