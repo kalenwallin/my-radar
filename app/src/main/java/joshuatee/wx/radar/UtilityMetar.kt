@@ -265,8 +265,8 @@ internal object UtilityMetar {
     fun findClosestObservation(context: Context, location: LatLon, index: Int = 0): RID {
         readMetarData(context)
         val localMetarSites = metarSites.toMutableList()
-        localMetarSites.indices.forEach { i ->
-            localMetarSites[i].distance = LatLon.distance(location, localMetarSites[i].location, DistanceUnit.MILE)
+        localMetarSites.forEach {
+            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
         }
         localMetarSites.sortBy { it.distance }
         return localMetarSites[index]
