@@ -257,8 +257,8 @@ internal object UtilityMetar {
         if (metarSites.isEmpty()) {
             metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
             val metarDataAsList = metarDataRaw.split("\n").dropLastWhile { it.isEmpty() }
-            metarDataAsList.indices.forEach {
-                val tokens = metarDataAsList[it].split(" ")
+            metarDataAsList.forEach {
+                val tokens = it.split(" ")
                 metarSites.add(RID(tokens[0], LatLon(tokens[1], tokens[2]), 0.0))
             }
         }
