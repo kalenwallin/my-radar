@@ -66,21 +66,6 @@ object UtilityImg {
         )
     }
 
-    fun imgSavePosnZoom(context: Context, img: TouchImage, prefStr: String) {
-        val poi = img.scrollPosition
-        var z = img.currentZoom
-        if (poi != null) {
-            var x = poi.x
-            var y = poi.y
-            if (x.isNaN()) x = 1.0f
-            if (y.isNaN()) y = 1.0f
-            if (z.isNaN()) z = 1.0f
-            Utility.writePrefFloat(context, prefStr + "_X", x)
-            Utility.writePrefFloat(context, prefStr + "_Y", y)
-            Utility.writePrefFloat(context, prefStr + "_ZOOM", z)
-        }
-    }
-
     fun loadBitmap(context: Context, resourceId: Int, resize: Boolean): Bitmap {
         val inputStream = context.resources.openRawResource(resourceId)
         var options: BitmapFactory.Options? = null

@@ -228,9 +228,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onStop() {
-        if (om.imageLoaded) {
-            om.imgSavePosnZoom()
-        }
+        om.imgSavePosnZoom()
         super.onStop()
     }
 

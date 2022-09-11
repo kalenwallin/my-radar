@@ -66,7 +66,7 @@ object UtilityModels {
                 om.animRan = false
                 if (!om.firstRun) {
                     (0 until om.numPanes).forEach {
-                        UtilityImg.imgRestorePosnZoom(context, om.displayData.image[it], om.modelProvider + om.numPanes.toString() + it.toString())
+                        om.displayData.image[it].imgRestorePosnZoom(om.modelProvider + om.numPanes.toString() + it.toString())
                     }
                     if (UIPreferences.fabInModels && om.numPanes < 2) {
                         om.fab1?.visibility = View.VISIBLE

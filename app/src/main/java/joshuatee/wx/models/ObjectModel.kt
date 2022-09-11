@@ -535,7 +535,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
 
     fun imgSavePosnZoom() {
         (0 until numPanes).forEach {
-            UtilityImg.imgSavePosnZoom(activity, displayData.image[it], modelProvider + numPanes.toString() + it.toString())
+            displayData.image[it].imgSavePosnZoom(modelProvider + numPanes.toString() + it.toString())
         }
         Utility.writePrefInt(activity, prefRunPosn, timeIndex)
     }
