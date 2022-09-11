@@ -26,7 +26,6 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityString
 
 object UtilityHourlyOldApi {
