@@ -285,10 +285,10 @@ internal object UtilityMetar {
         readMetarData(context)
         val obsSiteRange = 200.0
         var currentDistance: Double
-        metarSites.indices.forEach {
-            currentDistance = LatLon.distance(radarLocation, metarSites[it].location, DistanceUnit.MILE)
+        metarSites.forEach {
+            currentDistance = LatLon.distance(radarLocation, it.location, DistanceUnit.MILE)
             if (currentDistance < obsSiteRange) {
-                obsListSb.append(metarSites[it].name)
+                obsListSb.append(it.name)
                 obsListSb.append(",")
             }
         }
