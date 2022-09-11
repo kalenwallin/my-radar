@@ -97,10 +97,11 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         pause = objectToolbarBottom.find(R.id.action_stop)
         val playlist = objectToolbarBottom.find(R.id.action_playlist)
         playlist.setIcon(R.drawable.ic_playlist_add_24dp)
-        if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying)
+        if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying) {
             pause.setIcon(pausePressedIcon)
-        else
+        } else {
             pause.setIcon(GlobalVariables.ICON_PAUSE)
+        }
     }
 
     protected fun audioPlayMenu(item: Int, txt: String, prod: String, playlistToken: String): Boolean {
