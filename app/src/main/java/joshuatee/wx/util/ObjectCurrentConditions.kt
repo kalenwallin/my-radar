@@ -67,14 +67,6 @@ class ObjectCurrentConditions {
         val temperature = objectMetar.temperature + GlobalVariables.degreeSymbol
         val windChill = objectMetar.windChill + GlobalVariables.degreeSymbol
         val heatIndex = objectMetar.heatIndex + GlobalVariables.degreeSymbol
-        val dewPoint = objectMetar.dewPoint + GlobalVariables.degreeSymbol
-//        val relativeHumidity = objectMetar.relativeHumidity + "%"
-//        val seaLevelPressure = objectMetar.seaLevelPressure
-//        val windDirection = objectMetar.windDirection
-//        val windSpeed = objectMetar.windSpeed
-//        val windGust = objectMetar.windGust
-//        val visibility = objectMetar.visibility
-//        val condition = objectMetar.condition
         timeStringUtc = objectMetar.timeStringUtc
         var sb = temperature
         if (objectMetar.windChill != "NA") {
@@ -82,7 +74,7 @@ class ObjectCurrentConditions {
         } else if (objectMetar.heatIndex != "NA" && (objectMetar.heatIndex + GlobalVariables.degreeSymbol) != temperature) {
             sb += "($heatIndex)"
         }
-        sb += " / $dewPoint(${objectMetar.relativeHumidity}%) - "
+        sb += " / ${objectMetar.dewPoint}${GlobalVariables.degreeSymbol}(${objectMetar.relativeHumidity}%) - "
         sb += "${objectMetar.seaLevelPressure} - ${objectMetar.windDirection} ${objectMetar.windSpeed}"
         if (objectMetar.windGust != "") {
             sb += " G "
