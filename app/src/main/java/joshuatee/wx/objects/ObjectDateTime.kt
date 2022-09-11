@@ -215,7 +215,7 @@ class ObjectDateTime {
             val year = To.int(originalTimeComponents[0])
             val month = To.int(originalTimeComponents[1])
             val day = To.int(originalTimeComponents[2])
-            val hour = originalTimeComponents[3].replace(":00:00", "").toIntOrNull() ?: 0
+            val hour = To.int(originalTimeComponents[3].replace(":00:00", ""))
             val hourString = hour.toString()
             val calendar = Calendar.getInstance()
             calendar.set(year - 1900, month - 1, day, 0, 0)
