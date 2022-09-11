@@ -28,6 +28,7 @@ import android.util.TypedValue
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import joshuatee.wx.Extensions.swap
 import kotlin.math.sqrt
 import kotlin.math.pow
 import joshuatee.wx.MyApplication
@@ -48,17 +49,13 @@ object UtilityUI {
 
     fun moveUp(context: Context, prefToken: String, itemList: MutableList<String>, position: Int): String {
         if (position != 0) {
-            val tmp = itemList[position - 1]
-            itemList[position - 1] = itemList[position]
-            itemList[position] = tmp
+            itemList.swap(position, position - 1)
         } else {
-            val tmp = itemList.last()
-            itemList[itemList.lastIndex] = itemList[position]
-            itemList[0] = tmp
+            itemList.swap(0, itemList.lastIndex)
         }
         var ridFav = ""
         itemList.forEach { item ->
-            ridFav = ridFav + ":" + item.split(";").dropLastWhile { it.isEmpty() }[0]
+            ridFav += ":" + item.split(";").dropLastWhile { it.isEmpty() }[0]
         }
         Utility.writePref(context, prefToken, ridFav)
         return ridFav
