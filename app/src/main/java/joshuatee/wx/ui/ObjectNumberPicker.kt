@@ -30,6 +30,7 @@ import android.widget.SeekBar
 import androidx.appcompat.widget.AppCompatSeekBar
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 
 internal class ObjectNumberPicker(
@@ -45,7 +46,7 @@ internal class ObjectNumberPicker(
     private val card = Card(context)
     private val initValue = when (pref) {
         "RADAR_TEXT_SIZE" -> (Utility.readPrefFloat(context, pref, defValue.toFloat()) * 10).toInt()
-        "UI_ANIM_ICON_FRAMES" -> (Utility.readPref(context, pref, RadarPreferences.uiAnimIconFrames)).toIntOrNull() ?: 0
+        "UI_ANIM_ICON_FRAMES" -> To.int(Utility.readPref(context, pref, RadarPreferences.uiAnimIconFrames))
         "CARD_CORNER_RADIUS" -> Utility.readPrefInt(context, pref, 0)
         else -> Utility.readPrefInt(context, pref, defValue)
     }
