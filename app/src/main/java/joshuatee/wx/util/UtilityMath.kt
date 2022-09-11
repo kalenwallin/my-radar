@@ -98,7 +98,6 @@ object UtilityMath {
         return table
     }
 
-//    internal fun pressureMBtoIn(value: String) = String.format(Locale.US, "%.2f", (To.double(value) / 33.8637526)) + " in"
     internal fun pressureMBtoIn(value: String) = To.stringFromFloatFixed((To.double(value) / 33.8637526), 2) + " in"
 
     fun pixPerDegreeLon(centerX: Double, factor: Double): Double {
