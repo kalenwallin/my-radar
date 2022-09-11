@@ -22,6 +22,7 @@
 package joshuatee.wx.radar
 
 import joshuatee.wx.settings.Location
+import joshuatee.wx.util.To
 
 class NexradArgumentsMultipane : NexradArguments() {
 
@@ -42,7 +43,7 @@ class NexradArgumentsMultipane : NexradArguments() {
                 useSinglePanePref = false
             }
         }
-        numberOfPanes = arguments!![2].toIntOrNull() ?: 0
+        numberOfPanes = To.int(arguments!![2])
         locXCurrent = Location.latLon.lat
         locYCurrent = Location.latLon.lon
     }

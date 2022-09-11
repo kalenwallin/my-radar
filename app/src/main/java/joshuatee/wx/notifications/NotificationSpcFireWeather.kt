@@ -33,6 +33,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.NotificationPreferences
+import joshuatee.wx.util.To
 
 internal object NotificationSpcFireWeather {
 
@@ -41,7 +42,7 @@ internal object NotificationSpcFireWeather {
     }
 
     private fun sendNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
-        val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
+        val locationIndex = To.int(locNum) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = "(" + Location.getName(locationIndex) + ") "
         val dayString = "SPC FWDY$day"
