@@ -47,33 +47,35 @@ object UtilityUI {
         }
     }
 
-    fun moveUp(context: Context, prefToken: String, itemList: MutableList<String>, position: Int): String {
-        if (position != 0) {
-            itemList.swap(position, position - 1)
+    fun moveUp(context: Context, prefToken: String, itemList: MutableList<String>, pos: Int): String {
+        if (pos != 0) {
+            itemList.swap(pos, pos - 1)
         } else {
             itemList.swap(0, itemList.lastIndex)
         }
-        var ridFav = ""
+        var value = ""
         itemList.forEach { item ->
-            ridFav += ":" + item.split(";").dropLastWhile { it.isEmpty() }[0]
+            value += ":" + item.split(";").dropLastWhile { it.isEmpty() }[0]
         }
-        Utility.writePref(context, prefToken, ridFav)
-        return ridFav
+        Utility.writePref(context, prefToken, value)
+        return value
     }
 
-    fun moveDown(context: Context, prefToken: String, itemList: MutableList<String>, position: Int): String {
-        if (position != itemList.lastIndex) {
-            val tmp = itemList[position + 1]
-            itemList[position + 1] = itemList[position]
-            itemList[position] = tmp
+    fun moveDown(context: Context, prefToken: String, itemList: MutableList<String>, pos: Int): String {
+        if (pos != itemList.lastIndex) {
+            itemList.swap(pos, pos + 1)
+//            val tmp = itemList[position + 1]
+//            itemList[position + 1] = itemList[position]
+//            itemList[position] = tmp
         } else {
-            val tmp = itemList.first()
-            itemList[0] = itemList[position]
-            itemList[itemList.lastIndex] = tmp
+            itemList.swap(0, itemList.lastIndex)
+//            val tmp = itemList.first()
+//            itemList[0] = itemList[position]
+//            itemList[itemList.lastIndex] = tmp
         }
         var value = ""
-        itemList.indices.forEach { item ->
-            value = value + ":" + itemList[item].split(";").dropLastWhile { it.isEmpty() }[0]
+        itemList.forEach { item ->
+            value += ":" + item.split(";").dropLastWhile { it.isEmpty() }[0]
         }
         Utility.writePref(context, prefToken, value)
         return value
