@@ -48,7 +48,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     //
 
     private var playListItems = mutableListOf<String>()
-    private var ridFav = ""
+    private var playListString = ""
     private val prefToken = "PLAYLIST"
     private lateinit var adapter: PlayListAdapter
     private lateinit var fabPause: ObjectFab
@@ -61,7 +61,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         objectToolbarBottom.connect(this)
         setupFab()
         setupDialogue()
-        ridFav = Utility.readPref(this, prefToken, "")
+        playListString = Utility.readPref(this, prefToken, "")
         updateList()
         setupRecyclerView()
         UtilityTts.initTts(this)
@@ -83,7 +83,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
         diaAfd.connect { dialog, index ->
             val product = "AFD" + diaAfd.getItem(index).split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
-            if (!ridFav.contains(product)) {
+            if (!playListString.contains(product)) {
                 updateFav(product)
                 dialog.dismiss()
             } else {
@@ -95,7 +95,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labels)
         diaMain.connect { dialog, index ->
             val product = diaMain.getItem(index).split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
-            if (!ridFav.contains(product)) {
+            if (!playListString.contains(product)) {
                 updateFav(product)
                 dialog.dismiss()
             } else {
@@ -107,10 +107,10 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun updateFav(product: String) {
-        ridFav = "$ridFav:$product"
-        Utility.writePref(this, prefToken, ridFav)
+        playListString += ":$product"
+        Utility.writePref(this, prefToken, playListString)
         playListItems.add(getLongString(product))
-        UIPreferences.playlistStr = ridFav
+        UIPreferences.playlistStr = playListString
         getContent()
     }
 
@@ -128,14 +128,14 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun updateList() {
-        UIPreferences.playlistStr = ridFav
-        val tempList = ridFav.split(":")
+        UIPreferences.playlistStr = playListString
+        val tempList = playListString.split(":")
         playListItems = (1 until tempList.size).map { getLongString(tempList[it]) }.toMutableList()
     }
 
     private fun updateListNoInit() {
-        UIPreferences.playlistStr = ridFav
-        val tempList = ridFav.split(":")
+        UIPreferences.playlistStr = playListString
+        val tempList = playListString.split(":")
         (1 until tempList.size).forEach {
             playListItems[it - 1] = getLongString(tempList[it])
         }
@@ -214,12 +214,12 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun deleteItem(position: Int) {
-        ridFav = Utility.readPref(this, prefToken, "")
-        ridFav = ridFav.replace(":" + playListItems[position].split(";").dropLastWhile { it.isEmpty() }[0], "")
-        Utility.writePref(this, prefToken, ridFav)
+        playListString = Utility.readPref(this, prefToken, "")
+        playListString = playListString.replace(":" + playListItems[position].split(";").dropLastWhile { it.isEmpty() }[0], "")
+        Utility.writePref(this, prefToken, playListString)
         Utility.removePref(this, "PLAYLIST_" + playListItems[position].split(";").dropLastWhile { it.isEmpty() }[0])
         adapter.deleteItem(position)
-        UIPreferences.playlistStr = ridFav
+        UIPreferences.playlistStr = playListString
     }
 
     private fun moveDownItem(position: Int) {
