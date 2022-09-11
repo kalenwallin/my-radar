@@ -141,13 +141,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun writeData() {
-//        UIPreferences.homescreenFav = ""
-//        // TODO FIXME joinTo
-//        favoriteList.forEach {
-//            UIPreferences.homescreenFav += ":$it"
-//        }
-//        UtilityLog.d("WXRADAR", UIPreferences.homescreenFav)
-//        UtilityLog.d("WXRADAR", favoriteList.joinToString(":"))
         UIPreferences.homescreenFav = ":" + favoriteList.joinToString(":")
         updateList()
     }
