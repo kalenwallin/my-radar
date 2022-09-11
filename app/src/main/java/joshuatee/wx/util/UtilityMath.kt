@@ -72,12 +72,9 @@ object UtilityMath {
     fun unitsPressure(value: String): String {
         val num = To.double(value)
         return if (UIPreferences.unitsM) {
-//            num *= 33.8637526
-//            String.format(Locale.US, "%.2f", num) + " mb"
             To.stringFromFloatFixed(num * 33.8637526, 2)
         } else {
             To.stringFromFloatFixed(num, 2)  + " in"
-//            String.format(Locale.US, "%.2f", num) + " in"
         }
     }
 
