@@ -34,7 +34,6 @@ import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityMetar {
@@ -164,7 +163,7 @@ internal object UtilityMetar {
                         validWind = true
                         windDir = windBlob.substring(0, 3)
                         windInKt = windBlob.substring(3, 5)
-                        val windDirD = windDir.toDoubleOrNull() ?: 0.0
+                        val windDirD = To.double(windDir)
                         windBlob = windDir + " (" + UtilityMath.convertWindDir(windDirD) + ") " + windInKt + " kt"
                     } else if (windBlob.contains("KT") && windBlob.length == 10) {
                         validWind = true
@@ -172,7 +171,7 @@ internal object UtilityMetar {
                         windDir = windBlob.substring(0, 3)
                         windInKt = windBlob.substring(3, 5)
                         windGustInKt = windBlob.substring(6, 8)
-                        val windDirD = windDir.toDoubleOrNull() ?: 0.0
+                        val windDirD = To.double(windDir)
                         windBlob = windDir + " (" + UtilityMath.convertWindDir(windDirD) + ") " + windInKt + " G " + windGustInKt + " kt"
                     }
                     if (tdArr.size > 1) {
@@ -193,8 +192,8 @@ internal object UtilityMetar {
                             )
                             if (validWind) {
                                 obsAlWb.add(latLon[0] + ":" + latLon[1] + ":" + windDir + ":" + windInKt)
-                                val x = latLon[0].toDoubleOrNull() ?: 0.0
-                                val y = (latLon[1].toDoubleOrNull() ?: 0.0) * -1.0
+                                val x = To.double(latLon[0])
+                                val y = To.double(latLon[1]) * -1.0
                                 obsAlX.add(x)
                                 obsAlY.add(y)
                                 obsAlAviationColor.add(aviationColor)

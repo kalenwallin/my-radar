@@ -124,17 +124,17 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
                 lineCount += 1
                 try {
                     if (list.size > 4) {
-                        if (priorValue >= (list[1].toDoubleOrNull() ?: 0.0)) {
+                        if (priorValue >= To.double(list[1])) {
                             errors += "The following lines do not have dbz values in increasing order: " + GlobalVariables.newline + priorValue + " " + list[1] + GlobalVariables.newline
                         }
-                        priorValue = list[1].toDoubleOrNull() ?: 0.0
-                        if ((list[2].toDoubleOrNull() ?: 0.0) > 255 || (list[2].toDoubleOrNull() ?: 0.0) < 0) {
+                        priorValue = To.double(list[1])
+                        if (To.double(list[2]) > 255.0 || To.double(list[2]) < 0.0) {
                             errors = errors + "Red value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
                         }
-                        if ((list[3].toDoubleOrNull() ?: 0.0) > 255 || (list[3].toDoubleOrNull() ?: 0.0) < 0) {
+                        if (To.double(list[3]) > 255.0 || To.double(list[3]) < 0.0) {
                             errors += "Green value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
                         }
-                        if ((list[4].toDoubleOrNull() ?: 0.0) > 255 || (list[4].toDoubleOrNull() ?: 0.0) < 0) {
+                        if (To.double(list[4]) > 255.0 || To.double(list[4]) < 0.0) {
                             errors += "Blue value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
                         }
                     } else {
