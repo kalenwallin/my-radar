@@ -44,7 +44,11 @@ object UtilitySpcMesoInputOutput {
 
     fun getImage(context: Context, param: String, sector: String, layers: Map<SpcMesoLayerType, SpcMesoLayer>): Bitmap {
         val drawables = mutableListOf<Drawable>()
-        val gifUrl = if (UtilitySpcMeso.imgSf.contains(param) && !layers[SpcMesoLayerType.Radar]!!.isEnabled) "_sf.gif" else ".gif"
+        val gifUrl = if (UtilitySpcMeso.imgSf.contains(param) && !layers[SpcMesoLayerType.Radar]!!.isEnabled) {
+            "_sf.gif"
+        } else {
+            ".gif"
+        }
         val imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/s$sector/$param/$param$gifUrl"
         val bitmap = imgUrl.getImage()
         drawables.add(ColorDrawable(Color.WHITE))

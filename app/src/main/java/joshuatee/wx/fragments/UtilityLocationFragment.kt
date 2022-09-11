@@ -292,21 +292,21 @@ object UtilityLocationFragment {
         }
     }
 
-    fun handleIconTap(stringName: String, wxglRender: WXGLRender?, activityReference: Context, fnRefresh: () -> Unit, fnResetRadarView: () -> Unit, fnGetRadars: () -> Unit) {
+    fun handleIconTap(s: String, wxglRender: WXGLRender?, activityReference: Context, fnRefresh: () -> Unit, fnResetRadarView: () -> Unit, fnGetRadars: () -> Unit) {
         when {
-            stringName.contains("Edit Location..") -> Route.locationEdit(activityReference, Location.currentLocationStr)
-            stringName.contains("Force Data Refresh") -> fnRefresh()
-            stringName.contains("Radar type: Reflectivity") -> {
+            s.contains("Edit Location..") -> Route.locationEdit(activityReference, Location.currentLocationStr)
+            s.contains("Force Data Refresh") -> fnRefresh()
+            s.contains("Radar type: Reflectivity") -> {
                 wxglRender?.product = "N0Q"
                 fnGetRadars()
             }
-            stringName.contains("Radar type: Velocity") -> {
+            s.contains("Radar type: Velocity") -> {
                 wxglRender?.product = "N0U"
                 fnGetRadars()
             }
-            stringName.contains("Reset zoom and center") -> fnResetRadarView()
+            s.contains("Reset zoom and center") -> fnResetRadarView()
             else -> {
-                val radarSite = stringName.split(":")[0]
+                val radarSite = s.split(":")[0]
                 val state = Utility.getRadarSiteName(radarSite).split(",")[0]
                 Route.radar(activityReference, arrayOf(radarSite, state, wxglRender!!.product, ""))
             }
