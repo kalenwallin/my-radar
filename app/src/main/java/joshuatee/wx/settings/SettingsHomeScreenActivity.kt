@@ -37,8 +37,6 @@ import java.util.*
 class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListener {
 
     private var favoriteList = mutableListOf<String>()
-    // TODO FIXME remove need for var favoriteString
-//    private var favoriteString = ""
     private val prefToken = "HOMESCREEN_FAV"
     private var labels = mutableListOf<String>()
     private var homeScreenFavOrig = ""
@@ -51,7 +49,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_homescreen, R.menu.settings_homescreen, true)
         toolbarBottom.setOnMenuItemClickListener(this)
-//        favoriteString = UIPreferences.homescreenFav
         homeScreenFavOrig = UIPreferences.homescreenFav
         setTitle("Manage Home Screen", "Tap item to delete or move.")
         ObjectFab(this, R.id.fab, GlobalVariables.ICON_ADD) { dialogueMain.show() }
