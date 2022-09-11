@@ -129,7 +129,7 @@ object UtilityString {
 
     internal fun getHtmlAndParseSep(url: String, pattern: Pattern) = url.getHtmlSep().parse(pattern)
 
-    fun parseMultiple(data: String, match: String, number: Int): MutableList<String> {
+    fun parseMultiple(data: String, match: String, number: Int): List<String> {
         val result = MutableList(number) { "" }
         try {
             val pattern = Pattern.compile(match)
@@ -143,7 +143,7 @@ object UtilityString {
         return result
     }
 
-    fun parseMultiple(data: String, pattern: Pattern, number: Int): MutableList<String> {
+    fun parseMultiple(data: String, pattern: Pattern, number: Int): List<String> {
         val result = MutableList(number) { "" }
         try {
             val m = pattern.matcher(data)
