@@ -3,7 +3,6 @@
 
 ## Refactor
 * [REF] text object cleanup
-* [REF] toDoubleOrNull toIntOrNull
 
 ## Bugs
 * [FIX] GlobalArrays.nwsImageProducts - some elements lack space after first colon
