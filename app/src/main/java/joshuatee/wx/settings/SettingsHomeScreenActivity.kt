@@ -21,6 +21,7 @@
 
 package joshuatee.wx.settings
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
@@ -62,23 +63,19 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     private fun setupDialogues() {
         dialogueMain = ObjectDialogue(this, "Select text products:", UtilityHomeScreen.localChoicesText + UtilityWpcText.labels)
         dialogueMain.connect { dialog, index ->
-            alertDialogClicked(dialogueMain, "TXT-", index)
-            dialog.dismiss()
+            alertDialogClicked(dialogueMain, "TXT-", index, dialog)
         }
         dialogueImages = ObjectDialogue(this, "Select image products:", UtilityHomeScreen.localChoicesImg + GlobalArrays.nwsImageProducts)
         dialogueImages.connect { dialog, index ->
-            alertDialogClicked(dialogueImages, "", index)
-            dialog.dismiss()
+            alertDialogClicked(dialogueImages, "", index, dialog)
         }
         dialogueAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
         dialogueAfd.connect { dialog, index ->
-            alertDialogClicked(dialogueAfd, "TXT-" + "AFD", index)
-            dialog.dismiss()
+            alertDialogClicked(dialogueAfd, "TXT-" + "AFD", index, dialog)
         }
         dialogueRadar = ObjectDialogue(this, "Select fixed location Nexrad products:", GlobalArrays.radars + GlobalArrays.tdwrRadarsForHomeScreen)
         dialogueRadar.connect { dialog, index ->
-            alertDialogClicked(dialogueRadar, "NXRD-", index)
-            dialog.dismiss()
+            alertDialogClicked(dialogueRadar, "NXRD-", index, dialog)
         }
     }
 
@@ -229,7 +226,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         bottomSheetFragment.show(supportFragmentManager, bottomSheetFragment.tag)
     }
 
-    private fun alertDialogClicked(dialogue: ObjectDialogue, token: String, index: Int) {
+    private fun alertDialogClicked(dialogue: ObjectDialogue, token: String, index: Int, dialog: DialogInterface) {
         val s = dialogue.getItem(index)
         var textProduct = token + s.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
         if (token == "") {
@@ -249,5 +246,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         } else {
             ObjectPopupMessage(recyclerView.get(), "$textProduct is already in home screen.")
         }
+        dialog.dismiss()
     }
 }
