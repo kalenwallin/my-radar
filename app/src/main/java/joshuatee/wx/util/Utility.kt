@@ -226,12 +226,6 @@ object Utility {
     }
 
     fun showVersion(activity: Activity): String {
-//        var version = ""
-//        try {
-//            version = activity.packageManager.getPackageInfo(activity.packageName, 0).versionName
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
         var string = activity.resources.getString(R.string.about_wx) +
                 GlobalVariables.newline + "Version " + getVersion(activity) + GlobalVariables.newline + GlobalVariables.newline +
                 "Use alt-? on the main screen and in nexrad radar to show keyboard shortcuts"
@@ -240,7 +234,6 @@ object Utility {
         string += UtilityRadarUI.getLastRadarTime(activity) + "  Last radar update" + GlobalVariables.newline
         string += showDiagnostics(activity)
         string += "Tablet: " + UtilityUI.isTablet().toString() + GlobalVariables.newline
-        //string += "Forecast zone: " + UtilityDownloadNws.forecastZone + GlobalVariables.newline
         string += "Notification Cancel String: " + readPref(activity, "NOTIF_STR", "") + GlobalVariables.newline
         return string
     }
