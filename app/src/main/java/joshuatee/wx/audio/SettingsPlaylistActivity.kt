@@ -40,6 +40,7 @@ import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.*
+import joshuatee.wx.util.UtilityLog
 
 class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
@@ -129,15 +130,15 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun updateList() {
         UIPreferences.playlistStr = playListString
-        val tempList = playListString.split(":")
-        playListItems = (1 until tempList.size).map { getLongString(tempList[it]) }.toMutableList()
+        val tempList = playListString.split(":").filter { it != "" }
+        playListItems = tempList.map { getLongString(it) }.toMutableList()
     }
 
     private fun updateListNoInit() {
         UIPreferences.playlistStr = playListString
-        val tempList = playListString.split(":")
-        (1 until tempList.size).forEach {
-            playListItems[it - 1] = getLongString(tempList[it])
+        val tempList = playListString.split(":").filter { it != "" }
+        tempList.indices.forEach {
+            playListItems[it] = getLongString(tempList[it])
         }
     }
 
