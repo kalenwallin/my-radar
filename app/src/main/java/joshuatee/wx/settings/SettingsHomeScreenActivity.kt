@@ -79,8 +79,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     private fun updateList() {
         UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("^:".toRegex(), "")
         saveHomescreenList()
-        val tempList = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }
         if (UIPreferences.homescreenFav != "") {
+            val tempList = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }
             favoriteList = tempList.toMutableList()
             labels = MutableList(favoriteList.size) {""}
             recyclerView.refreshList(labels)
