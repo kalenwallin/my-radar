@@ -22,6 +22,7 @@
 package joshuatee.wx.audio
 
 import android.Manifest
+import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.MenuItem
@@ -87,9 +88,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 updateFav(product)
                 dialog.dismiss()
             } else {
-                dialog.dismiss()
-                val rootView: View = window.decorView.findViewById(android.R.id.content)
-                ObjectPopupMessage(rootView, "$product already in playlist")
+                showAlreadyThere(product, dialog)
             }
         }
         diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labels)
@@ -99,9 +98,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 updateFav(product)
                 dialog.dismiss()
             } else {
-                dialog.dismiss()
-                val rootView: View = window.decorView.findViewById(android.R.id.content)
-                ObjectPopupMessage(rootView, "$product already in playlist")
+                showAlreadyThere(product, dialog)
             }
         }
     }
@@ -112,6 +109,12 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         playListItems.add(getLongString(product))
         UIPreferences.playlistStr = playListString
         getContent()
+    }
+
+    private fun showAlreadyThere(product: String, dialog: DialogInterface) {
+        dialog.dismiss()
+        val rootView: View = window.decorView.findViewById(android.R.id.content)
+        ObjectPopupMessage(rootView, "$product already in playlist", ObjectPopupMessage.short)
     }
 
     private fun setupRecyclerView() {

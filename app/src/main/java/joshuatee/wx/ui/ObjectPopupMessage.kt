@@ -28,10 +28,10 @@ import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
 import joshuatee.wx.settings.UIPreferences
 
-class ObjectPopupMessage(view: View, message: String) {
+class ObjectPopupMessage(view: View, message: String, duration: Int = indefinite) {
 
     init {
-        val snack = Snackbar.make(view, message, Snackbar.LENGTH_INDEFINITE)
+        val snack = Snackbar.make(view, message, duration)
         snack.setActionTextColor(Color.YELLOW)
         snack.setAction("DISMISS") { snack.dismiss() }
         val viewSnack = snack.view
@@ -40,5 +40,11 @@ class ObjectPopupMessage(view: View, message: String) {
         textView.setTextColor(fgColor)
         textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         snack.show()
+    }
+
+    companion object {
+
+        const val indefinite = Snackbar.LENGTH_INDEFINITE
+        const val short = Snackbar.LENGTH_SHORT
     }
 }

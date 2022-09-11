@@ -5,6 +5,8 @@
 ## 55706 2022_09_11
 * [REF] misc refactor - WXGLSurfaceView.kt
 * [ADD] utilUI assume gestures (no nav bar) are being used in Android 13 or higher (nexrad multipane sizing)
+* [ADD] Settings -> Playlist, if user adds a product that is already there, have the popup notification close after 3 sec instead of requiring user to close
+* [ADD] optional duration param to ObjectPopupMessage
 
 ## 55705 2022_09_10
 * [FIX] seven day notification and legacy cc/7day widget has errant newlines in 7 day listing
