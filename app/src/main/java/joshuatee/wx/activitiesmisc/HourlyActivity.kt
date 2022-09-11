@@ -42,6 +42,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.VBox
+import joshuatee.wx.util.To
 
 class HourlyActivity : BaseActivity() {
 
@@ -70,7 +71,7 @@ class HourlyActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_hourly, R.menu.shared_multigraphics, false)
-        locationNumber = (intent.getStringExtra(LOC_NUM)!!.toIntOrNull() ?: 0) - 1
+        locationNumber = To.int(intent.getStringExtra(LOC_NUM)!!) - 1
         setTitle("Hourly Forecast", Location.getName(locationNumber))
         card = Card(this, R.color.black, R.id.graphCard)
         scrollView = findViewById(R.id.scrollView)
@@ -122,7 +123,7 @@ class HourlyActivity : BaseActivity() {
         val linesOfData = objectHourly.temp.split(GlobalVariables.newline).dropLastWhile { it.isEmpty() }
         val dataPoints = mutableListOf<DataPoint>()
         (1 until linesOfData.lastIndex).forEach {
-            val temp = linesOfData[it].toIntOrNull() ?: 0
+            val temp = To.int(linesOfData[it])
             dataPoints.add(DataPoint(it.toDouble(), temp.toDouble()))
         }
         val series = LineGraphSeries(dataPoints.toTypedArray())
