@@ -36,7 +36,6 @@ class ObjectCurrentConditions {
         private set
     var iconUrl = ""
         private set
-    private var time = ""
     var status = ""
         private set
     private var timeStringUtc = ""
@@ -63,7 +62,6 @@ class ObjectCurrentConditions {
 
     private fun process(context: Context, latLon: LatLon, index: Int = 0) {
         val objectMetar = ObjectMetar(context, latLon, index)
-        time = objectMetar.conditionsTimeStr
         timeStringUtc = objectMetar.timeStringUtc
         var sb = objectMetar.temperature + GlobalVariables.degreeSymbol
         if (objectMetar.windChill != "NA") {
@@ -79,7 +77,7 @@ class ObjectCurrentConditions {
         sb += "${objectMetar.windGust} mph - ${objectMetar.visibility} mi - ${objectMetar.condition}"
         data = sb
         iconUrl = objectMetar.icon
-        status = UtilityUS.getStatusViaMetar(context, time, objectMetar.obsClosest.name)
+        status = UtilityUS.getStatusViaMetar(context, objectMetar.conditionsTimeStr, objectMetar.obsClosest.name)
     }
 
     fun format() {
