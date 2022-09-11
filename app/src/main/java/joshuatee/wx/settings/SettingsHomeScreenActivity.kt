@@ -38,7 +38,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     private var favoriteList = mutableListOf<String>()
     // TODO FIXME remove need for var favoriteString
-    private var favoriteString = ""
+//    private var favoriteString = ""
     private val prefToken = "HOMESCREEN_FAV"
     private var labels = mutableListOf<String>()
     private var homeScreenFavOrig = ""
@@ -51,8 +51,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_homescreen, R.menu.settings_homescreen, true)
         toolbarBottom.setOnMenuItemClickListener(this)
-        favoriteString = UIPreferences.homescreenFav
-        homeScreenFavOrig = favoriteString
+//        favoriteString = UIPreferences.homescreenFav
+        homeScreenFavOrig = UIPreferences.homescreenFav
         setTitle("Manage Home Screen", "Tap item to delete or move.")
         ObjectFab(this, R.id.fab, GlobalVariables.ICON_ADD) { dialogueMain.show() }
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
@@ -80,10 +80,10 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun updateList() {
-        favoriteString = favoriteString.replace("^:".toRegex(), "")
+        UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("^:".toRegex(), "")
         saveHomescreenList()
-        val tempList = favoriteString.split(":").dropLastWhile { it.isEmpty() }
-        if (favoriteString != "") {
+        val tempList = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }
+        if (UIPreferences.homescreenFav != "") {
             favoriteList = tempList.toMutableList()
             labels = MutableList(favoriteList.size) {""}
             recyclerView.refreshList(labels)
@@ -112,7 +112,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             R.id.action_help -> ObjectDialogue(this, resources.getString(R.string.homescreen_help_label))
             R.id.action_reset -> {
                 UIPreferences.homescreenFav = UIPreferences.homeScreenFavDefault
-                favoriteString = UIPreferences.homescreenFav
                 updateList()
             }
             else -> return super.onOptionsItemSelected(item)
@@ -141,24 +140,23 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun initData() {
-        favoriteString = UIPreferences.homescreenFav
-        favoriteList = favoriteString.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
+        favoriteList = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }.toMutableList()
     }
 
     private fun writeData() {
-        favoriteString = ""
+        UIPreferences.homescreenFav = ""
+        // TODO FIXME joinTo
         favoriteList.forEach {
-            favoriteString += ":$it"
+            UIPreferences.homescreenFav += ":$it"
         }
         updateList()
     }
 
     private fun deleteItem(position: Int) {
         if (position < favoriteList.size) {
-            favoriteString = UIPreferences.homescreenFav
-            favoriteString += ":"
-            favoriteString = favoriteString.replace(favoriteList[position] + ":", "")
-            favoriteString = favoriteString.replace(":$".toRegex(), "")
+            UIPreferences.homescreenFav += ":"
+            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace(favoriteList[position] + ":", "")
+            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace(":$".toRegex(), "")
             recyclerView.deleteItem(position)
             recyclerView.notifyDataSetChanged()
             updateList()
@@ -166,8 +164,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun saveHomescreenList() {
-        Utility.writePref(this, prefToken, favoriteString)
-        UIPreferences.homescreenFav = favoriteString
+        Utility.writePref(this, prefToken, UIPreferences.homescreenFav)
     }
 
     private fun findPositionText(key: String) = UtilityWpcText.labels
@@ -212,7 +209,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                 ?.let { "$it (TDWR)" } ?: ""
 
     override fun onStop() {
-        if (favoriteString != homeScreenFavOrig) {
+        if (UIPreferences.homescreenFav != homeScreenFavOrig) {
             Utility.restart()
         } else {
             super.onStop()
@@ -236,10 +233,9 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                 "OGL-" + textProduct.uppercase(Locale.US)
             }
         }
-        favoriteString = UIPreferences.homescreenFav
-        val homeScreenList = favoriteString.split(":")
+        val homeScreenList = UIPreferences.homescreenFav.split(":")
         if (!homeScreenList.contains(textProduct)) {
-            favoriteString = "$favoriteString:$textProduct"
+            UIPreferences.homescreenFav = "${UIPreferences.homescreenFav}:$textProduct"
             saveHomescreenList()
             labels.add(textProduct)
             updateList()
