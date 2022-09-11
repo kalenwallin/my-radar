@@ -33,6 +33,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
@@ -113,7 +114,7 @@ internal object UtilityMetar {
                     // might have 1/2 or 1/4 , just call it zero
                     val visInt = when {
                         visBlob.contains("/") -> 0
-                        visBlob != "" -> visBlob.toIntOrNull() ?: 0
+                        visBlob != "" -> To.int(visBlob)
                         else -> 20000
                     }
                     // ceiling can be deduced from the lowest height with broken (BKN) or overcast (OVC) reported.
@@ -123,13 +124,17 @@ internal object UtilityMetar {
                     var bknInt = 100000
                     if (ovcStr != "") {
                         ovcStr += "00"
-                        ovcInt = ovcStr.toIntOrNull() ?: 0
+                        ovcInt = To.int(ovcStr)
                     }
                     if (bknStr != "") {
                         bknStr += "00"
-                        bknInt = bknStr.toIntOrNull() ?: 0
+                        bknInt = To.int(bknStr)
                     }
-                    val lowestCig = if (bknInt < ovcInt) bknInt else ovcInt
+                    val lowestCig = if (bknInt < ovcInt) {
+                        bknInt
+                    } else {
+                        ovcInt
+                    }
                     val aviationColor = if (visInt > 5 && lowestCig > 3000) {
                         Color.GREEN
                     } else if (visInt in 3..5 || lowestCig in 1000..3000) {
