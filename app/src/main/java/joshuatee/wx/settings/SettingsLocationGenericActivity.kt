@@ -161,7 +161,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 this,
                 { Location.save(this, locationNumber, lat, lon, label) })
                 { saveStatus ->
-                    ObjectPopupMessage(relativeLayout, saveStatus)
+                    ObjectPopupMessage(relativeLayout, saveStatus, ObjectPopupMessage.short)
                     updateSubTitle()
                     if (lat.startsWith("CANADA:")) {
                         settingsLocationGenericSwitches.notificationsCanada(true)
