@@ -192,9 +192,8 @@ object NotificationLocal {
                 smallIconResource = if (Location.isUS(locationIndex)) {
                     UtilityTempIcon.getTempIcon(tmpArr[0])
                 } else {
-                    val d = tmpArr[0].toDoubleOrNull() ?: 0.0
-                    val ii = d.toInt()
-                    UtilityTempIcon.getTempIcon(ii.toString())
+                    val d = To.double(tmpArr[0])
+                    UtilityTempIcon.getTempIcon(d.toInt().toString())
                 }
             }
             //

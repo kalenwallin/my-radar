@@ -69,7 +69,7 @@ internal object WXGLNexradLevel3HailIndex {
         if (posnNumbers.size == hailPercentNumbers.size && posnNumbers.size > 1 && hailSizeNumbers.isNotEmpty()) {
             var k = 0 // k is used to track hail size which is /2 of other 2 arrays
             for (s in posnNumbers.indices step 2) {
-                val hailSizeDbl = hailSizeNumbers[k].toDoubleOrNull() ?: 0.0
+                val hailSizeDbl = To.double(hailSizeNumbers[k])
                 if (hailSizeDbl > 0.49 && (To.int(hailPercentNumbers[s]) > 60 || To.double(hailPercentNumbers[s + 1]) > 60.0)) {
                     val degree = To.double(posnNumbers[s])
                     val nm = To.double(posnNumbers[s + 1])

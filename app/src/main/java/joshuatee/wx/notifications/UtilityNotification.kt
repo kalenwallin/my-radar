@@ -272,14 +272,10 @@ object UtilityNotification {
             }
             xStrTmp = UtilityString.addPeriodBeforeLastTwoChars(xStrTmp)
             yStrTmp = UtilityString.addPeriodBeforeLastTwoChars(yStrTmp)
-            try {
-                var tmpDbl = yStrTmp.toDoubleOrNull() ?: 0.0
-                if (tmpDbl < 40.00) {
-                    tmpDbl += 100
-                    yStrTmp = tmpDbl.toString()
-                }
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
+            var tmpDbl = To.double(yStrTmp)
+            if (tmpDbl < 40.00) {
+                tmpDbl += 100.0
+                yStrTmp = tmpDbl.toString()
             }
             string = "$string$xStrTmp $yStrTmp "
         }

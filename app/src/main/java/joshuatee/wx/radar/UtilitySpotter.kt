@@ -24,6 +24,7 @@ package joshuatee.wx.radar
 import android.content.Context
 import joshuatee.wx.Extensions.getHtmlSep
 import joshuatee.wx.objects.DownloadTimer
+import joshuatee.wx.util.To
 
 object UtilitySpotter {
 
@@ -69,8 +70,8 @@ object UtilitySpotter {
                 x = DoubleArray(lats.size)
                 y = DoubleArray(lats.size)
                 lats.indices.forEach {
-                    x[it] = lats[it].toDoubleOrNull() ?: 0.0
-                    y[it] = (lons[it].toDoubleOrNull() ?: 0.0) * -1.0
+                    x[it] = To.double(lats[it])
+                    y[it] = To.double(lons[it]) * -1.0
                 }
             } else {
                 x = DoubleArray(1)
