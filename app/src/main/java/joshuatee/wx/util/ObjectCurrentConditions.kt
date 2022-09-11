@@ -64,9 +64,6 @@ class ObjectCurrentConditions {
     private fun process(context: Context, latLon: LatLon, index: Int = 0) {
         val objectMetar = ObjectMetar(context, latLon, index)
         time = objectMetar.conditionsTimeStr
-//        val temperature = objectMetar.temperature + GlobalVariables.degreeSymbol
-//        val windChill = objectMetar.windChill + GlobalVariables.degreeSymbol
-//        val heatIndex = objectMetar.heatIndex + GlobalVariables.degreeSymbol
         timeStringUtc = objectMetar.timeStringUtc
         var sb = objectMetar.temperature + GlobalVariables.degreeSymbol
         if (objectMetar.windChill != "NA") {
