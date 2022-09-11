@@ -83,15 +83,12 @@ object Utility {
         return site
     }
 
-    fun getVersion(context: Context): String {
-        var version = ""
-        try {
-            version = context.packageManager.getPackageInfo(context.packageName, 0).versionName
+    fun getVersion(context: Context): String = try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
         } catch (e: Exception) {
             UtilityLog.handleException(e)
+            ""
         }
-        return version
-    }
 
     @SuppressLint("ApplySharedPref")
     fun commitPref(context: Context) {
