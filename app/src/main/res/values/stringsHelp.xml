@@ -539,8 +539,7 @@ Control how much elevation is present in the UI. Default is 3.</string>
 
     <string name="homescreen_help_label">
 This activity is used to manage the cards ( if enabled ) on the \"home page\" (the first screen shown when the app is launched).
-By default when this activity is started the delete mode is enabled which means you can tap any entry to delete it. The up and down
-    arrows can be used to reorder entries. The plus floating action button is used to add text products while the map icon is used to add
+Tap on any entry to delete or move up and down. The plus floating action button is used to add text products while the map icon is used to add
     image based products. The \"i\" with a circle around it is used to add an AFD product for a specific location that will not change when
     the selected location is changed. The lightning bolt allows you to add additional OpenGL based nexrad radars. You can reset the cards shown to the default with the last entry under the submenu. Please note that any change in this list
     will require an app restart and after restart  you will be in the main settings activity.
