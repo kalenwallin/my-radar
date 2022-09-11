@@ -113,7 +113,7 @@ class WXGLDownload {
                 mostRecentSn = snFiles[it]
             }
             try {
-                val seq = mostRecentSn.replace("sn.", "").toIntOrNull() ?: 0
+                val seq = To.int(mostRecentSn.replace("sn.", ""))
                 var k = seq - frameCount + 1
                 repeat(frameCount) {
                     // files range from 0000 to 0250, if num is negative add 251
