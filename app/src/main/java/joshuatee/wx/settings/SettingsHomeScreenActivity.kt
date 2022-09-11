@@ -145,13 +145,15 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         updateList()
     }
 
-    private fun deleteItem(position: Int) {
-        if (position < favoriteList.size) {
-            UIPreferences.homescreenFav += ":"
-            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace(favoriteList[position] + ":", "")
-            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace(":$".toRegex(), "")
-            recyclerView.deleteItem(position)
+    private fun deleteItem(pos: Int) {
+        if (pos < favoriteList.size) {
+//            UIPreferences.homescreenFav += ":"
+//            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace(favoriteList[position] + ":", "")
+//            UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace(":$".toRegex(), "")
+            recyclerView.deleteItem(pos)
+            favoriteList.removeAt(pos)
             recyclerView.notifyDataSetChanged()
+            writeData()
             updateList()
         }
     }
