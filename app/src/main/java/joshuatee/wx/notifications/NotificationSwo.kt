@@ -34,6 +34,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.NotificationPreferences
+import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 
 internal object NotificationSwo {
@@ -154,7 +155,7 @@ internal object NotificationSwo {
     // used by both location based d1-3 and d4-8 to send notification
     // TODO FIXME can this shared with CONUS based notification
     private fun sendNotification(context: Context, locNum: String, day: Int, threatLevel: String, validTime: String): String {
-        val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
+        val locationIndex = To.int(locNum) - 1
         val locationString = Utility.readPref(context, "LOC" + locNum + "_LABEL", "")
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = "($locationString) "

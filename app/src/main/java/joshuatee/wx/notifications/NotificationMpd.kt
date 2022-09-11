@@ -35,6 +35,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
+import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityDownload
 import joshuatee.wx.util.UtilityLog
 
@@ -90,7 +91,7 @@ internal object NotificationMpd {
     }
 
     private fun sendMpd(context: Context, locNum: String, mdNo: String, bodyText: String = ""): String {
-        val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
+        val locationIndex = To.int(locNum) - 1
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val locationLabel = if (locNum == "CONUS") {
             "(CONUS) "

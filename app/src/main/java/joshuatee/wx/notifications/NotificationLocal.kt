@@ -136,7 +136,7 @@ object NotificationLocal {
     //    not sent as frequently as other notifications
     //
     internal fun sendCurrentConditionsAnd7Day(context: Context, locNum: String, x: Int, y: Int): String {
-        val locationIndex = (locNum.toIntOrNull() ?: 0) - 1
+        val locationIndex = To.int(locNum) - 1
         var notificationUrls = ""
         val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
         if (Location.locations.size > locationIndex && (Location.locations[locationIndex].ccNotification || Location.locations[locationIndex].sevenDayNotification)) {
