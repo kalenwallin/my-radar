@@ -31,6 +31,7 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.wpc.UtilityWpcText
 import java.util.*
 
@@ -140,11 +141,14 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun writeData() {
-        UIPreferences.homescreenFav = ""
-        // TODO FIXME joinTo
-        favoriteList.forEach {
-            UIPreferences.homescreenFav += ":$it"
-        }
+//        UIPreferences.homescreenFav = ""
+//        // TODO FIXME joinTo
+//        favoriteList.forEach {
+//            UIPreferences.homescreenFav += ":$it"
+//        }
+//        UtilityLog.d("WXRADAR", UIPreferences.homescreenFav)
+//        UtilityLog.d("WXRADAR", favoriteList.joinToString(":"))
+        UIPreferences.homescreenFav = ":" + favoriteList.joinToString(":")
         updateList()
     }
 
