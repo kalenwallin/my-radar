@@ -47,6 +47,7 @@ internal object UtilityMetar {
     private var initializedObsMap = false
     private val obsLatLon = mutableMapOf<String, Array<String>>()
     val timer = DownloadTimer("METAR")
+    private val metarSites = mutableListOf<RID>()
 
     private val pattern1: Pattern = Pattern.compile(".*? (M?../M?..) .*?")
     private val pattern2: Pattern = Pattern.compile(".*? A([0-9]{4})")
@@ -250,12 +251,9 @@ internal object UtilityMetar {
     // K1BW 41.5166666667 -104.0
     //
 
-    private var metarDataRaw = ""
-    private val metarSites = mutableListOf<RID>()
-
     @Synchronized private fun readMetarData(context: Context) {
         if (metarSites.isEmpty()) {
-            metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
+            val metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
             val metarDataAsList = metarDataRaw.split("\n").dropLastWhile { it.isEmpty() }
             metarDataAsList.forEach {
                 val tokens = it.split(" ")
