@@ -81,9 +81,8 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun setupDialogue() {
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
-        diaAfd.connect { dialog, which ->
-            val name = diaAfd.getItem(which)
-            val product = "AFD" + name.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
+        diaAfd.connect { dialog, index ->
+            val product = "AFD" + diaAfd.getItem(index).split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
             if (!ridFav.contains(product)) {
                 updateFav(product)
                 dialog.dismiss()
@@ -94,9 +93,8 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             }
         }
         diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labels)
-        diaMain.connect { dialog, which ->
-            val name = diaMain.getItem(which)
-            val product = name.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
+        diaMain.connect { dialog, index ->
+            val product = diaMain.getItem(index).split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
             if (!ridFav.contains(product)) {
                 updateFav(product)
                 dialog.dismiss()
