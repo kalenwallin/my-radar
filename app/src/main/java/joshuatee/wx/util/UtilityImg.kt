@@ -58,14 +58,6 @@ object UtilityImg {
     fun getBitmapAddWhiteBackground(context: Context, imgUrl: String) =
             layerDrawableToBitmap(listOf(ColorDrawable(Color.WHITE), BitmapDrawable(context.resources, imgUrl.getImage())))
 
-    fun imgRestorePosnZoom(context: Context, img: TouchImage, prefStr: String) {
-        img.setZoom(
-                Utility.readPrefFloat(context, prefStr + "_ZOOM", 1.0f),
-                Utility.readPrefFloat(context, prefStr + "_X", 0.5f),
-                Utility.readPrefFloat(context, prefStr + "_Y", 0.5f)
-        )
-    }
-
     fun loadBitmap(context: Context, resourceId: Int, resize: Boolean): Bitmap {
         val inputStream = context.resources.openRawResource(resourceId)
         var options: BitmapFactory.Options? = null
