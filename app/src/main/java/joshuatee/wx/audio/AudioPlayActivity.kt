@@ -94,10 +94,9 @@ abstract class AudioPlayActivity : AppCompatActivity() {
     }
 
     private fun initBottomToolbar() {
-        val menu = toolbarBottom.menu
-        pause = menu.findItem(R.id.action_stop)
-        val playlist = menu.findItem(R.id.action_playlist)
-        playlist.let { playlist.setIcon(R.drawable.ic_playlist_add_24dp) }
+        pause = objectToolbarBottom.find(R.id.action_stop)
+        val playlist = objectToolbarBottom.find(R.id.action_playlist)
+        playlist.setIcon(R.drawable.ic_playlist_add_24dp)
         if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying)
             pause.setIcon(pausePressedIcon)
         else
