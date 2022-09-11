@@ -31,6 +31,7 @@ import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectNavDrawer
 import joshuatee.wx.ui.TouchImage
+import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 
@@ -77,7 +78,7 @@ class SpcCompmapActivity : BaseActivity() {
         layerString = Utility.readPref(this, "SPCCOMPMAP_LAYERSTR", "a7:a19:") // mslp, hpc fronts
         val items = layerString.split(":").dropLastWhile { it.isEmpty() }
         items.forEach {
-            selectItemNoGet(it.replace("a", "").toIntOrNull() ?: 0)
+            selectItemNoGet(To.int(it.replace("a", "")))
         }
     }
 

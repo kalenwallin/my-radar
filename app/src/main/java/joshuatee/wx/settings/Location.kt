@@ -28,6 +28,7 @@ import joshuatee.wx.util.Utility
 import java.util.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalDictionaries
+import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityString
 
 object Location {
@@ -72,7 +73,7 @@ object Location {
 
     var currentLocationStr: String
         get() = (currentLocation + 1).toString()
-        set(currentLocationStr) { currentLocation = (currentLocationStr.toIntOrNull() ?: 0) - 1 }
+        set(currentLocationStr) { currentLocation = To.int(currentLocationStr) - 1 }
 
     val state get() = locations.getOrNull(currentLocation)?.state ?: "MI"
 
@@ -144,7 +145,7 @@ object Location {
         if (xStr == "" || yStr == "" || labelStr == "") {
             return "Location label, latitude, and longitude all must have valid values, please try again."
         }
-        val locNumInt = locNum.toIntOrNull() ?: 0
+        val locNumInt = To.int(locNum)
         val locNumIntCurrent = numLocations
         val locNumToSave = if (locNumInt == locNumIntCurrent + 1) locNumInt else locNumIntCurrent
         Utility.writePref(context, "LOC" + locNum + "_X", xStr)
@@ -213,7 +214,7 @@ object Location {
     }
 
     fun delete(context: Context, locToDeleteStr: String) {
-        val locToDeleteInt = locToDeleteStr.toIntOrNull() ?: 0
+        val locToDeleteInt = To.int(locToDeleteStr)
         val locNumIntCurrent = numLocations
         val locNumIntCurrentStr = locNumIntCurrent.toString()
         if (locToDeleteInt == locNumIntCurrent) {
@@ -282,7 +283,7 @@ object Location {
             currentLocationStr = shiftNum
         }
         val widgetLocNum = Utility.readPref(context, "WIDGET_LOCATION", "1")
-        val widgetLocNumInt = widgetLocNum.toIntOrNull() ?: 0
+        val widgetLocNumInt = To.int(widgetLocNum)
         if (locToDeleteInt == widgetLocNumInt) {
             Utility.writePref(context, "WIDGET_LOCATION", "1")
         } else if (widgetLocNumInt > locToDeleteInt) {

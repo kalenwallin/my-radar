@@ -276,7 +276,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (prod == "TR0" || prod == "TV0") {
             radarSite = WXGLNexrad.getTdwrFromRid(radarSite)
         }
-        if ((stormReports[id].time.toIntOrNull() ?: 0) < 1000) {
+        if (To.int(stormReports[id].time) < 1000) {
             monthStr = To.stringPadLeftZeros(month + 1, 2)
             dayStr = To.stringPadLeftZeros(day + 1, 2)
             yearStr = year.toString()
