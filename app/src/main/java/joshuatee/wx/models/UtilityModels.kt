@@ -205,16 +205,16 @@ object UtilityModels {
         }
     }
 
-    fun setSubtitleRestoreZoom(img: MutableList<TouchImage>, toolbar: Toolbar, s: String) {
-        val x = FloatArray(img.size)
-        val y = FloatArray(img.size)
-        val z = FloatArray(img.size)
+    fun setSubtitleRestoreZoom(touchImages: MutableList<TouchImage>, toolbar: Toolbar, s: String) {
+        val x = FloatArray(touchImages.size)
+        val y = FloatArray(touchImages.size)
+        val z = FloatArray(touchImages.size)
         val point = mutableListOf<PointF>()
-        if (img.size > 0) {
-            img.indices.forEach {
-                z[it] = img[it].currentZoom
-                if (img[it].scrollPosition != null) {
-                    point.add(img[it].scrollPosition!!)
+        if (touchImages.size > 0) {
+            touchImages.indices.forEach {
+                z[it] = touchImages[it].currentZoom
+                if (touchImages[it].scrollPosition != null) {
+                    point.add(touchImages[it].scrollPosition!!)
                 } else {
                     point.add(PointF(0.5f, 0.5f))
                 }
@@ -222,8 +222,8 @@ object UtilityModels {
                 y[it] = point[it].y
             }
             toolbar.subtitle = s
-            img.indices.filter { !x[it].isNaN() && !y[it].isNaN() }.forEach {
-                img[it].setZoom(z[it], x[it], y[it])
+            touchImages.indices.filter { !x[it].isNaN() && !y[it].isNaN() }.forEach {
+                touchImages[it].setZoom(z[it], x[it], y[it])
             }
         }
     }
