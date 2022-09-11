@@ -204,6 +204,7 @@ object Utility {
 
     fun isThemeAllWhite() = UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB
 
+    // TODO FIXME remove
     fun getHazards(url: String) = url.parse("<!-- AddThis Button END --> {3}<hr /><br />(.*?)</div>")
 
     fun fromHtml(source: String) = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -212,9 +213,17 @@ object Utility {
         Html.fromHtml(source).toString()
     }
 
-    fun safeGet(list: List<String>, index: Int) = if (list.size <= index || index < 0) "" else list[index]
+    fun safeGet(list: List<String>, index: Int) = if (list.size <= index || index < 0) {
+        ""
+    } else {
+        list[index]
+    }
 
-    fun safeGet(list: Array<String>, index: Int) = if (list.size <= index) "" else list[index]
+    fun safeGet(list: Array<String>, index: Int) = if (list.size <= index) {
+        ""
+    } else {
+        list[index]
+    }
 
     fun showVersion(activity: Activity): String {
         var version = ""
