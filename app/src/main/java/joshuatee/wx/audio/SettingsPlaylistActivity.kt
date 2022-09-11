@@ -86,11 +86,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             val name = diaAfd.getItem(which)
             val product = "AFD" + name.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
             if (!ridFav.contains(product)) {
-                ridFav = "$ridFav:$product"
-                Utility.writePref(this, prefToken, ridFav)
-                UIPreferences.playlistStr = ridFav
-                playListItems.add(getLongString(product))
-                getContent()
+                updateFav(product)
                 dialog.dismiss()
             } else {
                 dialog.dismiss()
@@ -103,11 +99,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             val name = diaMain.getItem(which)
             val product = name.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
             if (!ridFav.contains(product)) {
-                ridFav = "$ridFav:$product"
-                Utility.writePref(this, prefToken, ridFav)
-                playListItems.add(getLongString(product))
-                UIPreferences.playlistStr = ridFav
-                getContent()
+                updateFav(product)
                 dialog.dismiss()
             } else {
                 dialog.dismiss()
@@ -115,6 +107,14 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
                 ObjectPopupMessage(rootView, "$product already in playlist")
             }
         }
+    }
+
+    private fun updateFav(product: String) {
+        ridFav = "$ridFav:$product"
+        Utility.writePref(this, prefToken, ridFav)
+        playListItems.add(getLongString(product))
+        UIPreferences.playlistStr = ridFav
+        getContent()
     }
 
     private fun setupRecyclerView() {
