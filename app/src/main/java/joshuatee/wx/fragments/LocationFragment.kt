@@ -465,12 +465,8 @@ class LocationFragment : Fragment() {
     }
 
     private fun getCc() {
-        try {
-            objectCurrentConditions = ObjectCurrentConditions(MyApplication.appContext, Location.currentLocation)
-            objectCurrentConditions.timeCheck(MyApplication.appContext)
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
+        objectCurrentConditions = ObjectCurrentConditions(MyApplication.appContext, Location.currentLocation)
+        objectCurrentConditions.timeCheck(MyApplication.appContext)
     }
 
     private fun updateCc() {
