@@ -299,6 +299,7 @@ class LocationFragment : Fragment() {
             nexradState.wxglSurfaceViews[idx].requestRender()
             if (idx == radarForLocation) {
                 radarTime = getRadarTimeStampForHomescreen(nexradState.wxglRenders[radarForLocation].rid)
+                UtilityLog.d("WXRADAR TIME", radarTime + " " + radarForLocation.toString())
                 objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
             }
             if (RadarPreferences.wxoglCenterOnLocation) {
@@ -322,7 +323,7 @@ class LocationFragment : Fragment() {
             ""
         }
         return if (radarForLocation != -1) {
-            " " + nexradState.radarSite + ": " + timestamp
+            " " + nexradState.wxglRenders[radarForLocation].rid + ": " + timestamp
         } else {
             ""
         }

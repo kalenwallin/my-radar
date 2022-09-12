@@ -9,6 +9,7 @@
 * [ADD] optional duration param to ObjectPopupMessage
 * [ADD] Add location screen, save status popup now closes automatically after 3 seconds
 * [ADD] bring back prior back button handling in web based activities
+* [FIX] if multiple nexrad on homescreen in some situations radar label in top current conditions card was not fully correct
 
 ## 55705 2022_09_10
 * [FIX] seven day notification and legacy cc/7day widget has errant newlines in 7 day listing
