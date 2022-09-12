@@ -282,11 +282,6 @@ class LocationFragment : Fragment() {
                 ::getLatLon,
                 archived = false, forceReset = false)
         FutureVoid(MyApplication.appContext, {
-            // attempted bugfix for most plentiful crash
-            //kotlin.KotlinNullPointerException:
-            //at joshuatee.wx.fragments.LocationFragment.getActivityReference (LocationFragment.kt:783)
-            //at joshuatee.wx.fragments.LocationFragment.access$getActivityReference$p (LocationFragment.kt:65)
-            //at joshuatee.wx.fragments.LocationFragment$getRadar$1$3.invokeSuspend (LocationFragment.kt:440)
             if (Location.isUS && mActivity != null) {
                 NexradDraw.plotRadar(
                         nexradState.wxglRenders[idx],
