@@ -232,7 +232,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         if (!homeScreenList.contains(textProduct)) {
             UIPreferences.homescreenFav = "${UIPreferences.homescreenFav}:$textProduct"
             saveHomescreenList()
-            labels.add(textProduct)
             updateList()
         } else {
             ObjectPopupMessage(recyclerView.get(), "$textProduct is already in home screen.")
