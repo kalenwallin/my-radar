@@ -414,20 +414,6 @@ class LocationFragment : Fragment() {
         getRadar(nexradState.curRadar)
     }
 
-    private var mActivity: FragmentActivity? = null
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        if (context is FragmentActivity) {
-            mActivity = context
-        }
-    }
-
-    override fun onDetach() {
-        super.onDetach()
-        mActivity = null
-    }
-
     private fun setupHazardCards() {
         boxHazards?.removeChildrenAndLayout()
         hazardsCards.clear()
@@ -544,6 +530,20 @@ class LocationFragment : Fragment() {
     fun showLocations() {
         locationDialogue.show()
     }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is FragmentActivity) {
+            mActivity = context
+        }
+    }
+
+    override fun onDetach() {
+        super.onDetach()
+        mActivity = null
+    }
+
+    private var mActivity: FragmentActivity? = null
 
     // FIXME duplicate for 2 other areas
     private val activityReference: FragmentActivity
