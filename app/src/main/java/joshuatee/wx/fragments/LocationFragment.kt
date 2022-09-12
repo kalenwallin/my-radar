@@ -406,6 +406,7 @@ class LocationFragment : Fragment() {
         val newRadarSite = s.split(" ")[0]
         val oldRidIdx = nexradState.radarSite
         nexradState.adjustPaneTo(nexradState.curRadar, newRadarSite)
+        // if user changes any non-location based nexrad this change will be permanent via homescreen string change
         if (nexradState.curRadar != radarForLocation) {
             UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + nexradState.radarSite)
             Utility.writePref(activityReference, "HOMESCREEN_FAV", UIPreferences.homescreenFav)
