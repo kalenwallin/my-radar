@@ -431,16 +431,14 @@ class LocationFragment : Fragment() {
     }
 
     private fun getForecastData() {
-        FutureVoid(MyApplication.appContext, ::getCc, ::updateCc)
         if (locationChanged) {
             boxForecast?.removeChildren()
-        }
-        FutureVoid(MyApplication.appContext, ::get7day, ::update7day)
-        if (locationChanged) {
             boxHazards?.removeChildren()
             boxHazards?.visibility = View.GONE
             locationChanged = false
         }
+        FutureVoid(MyApplication.appContext, ::getCc, ::updateCc)
+        FutureVoid(MyApplication.appContext, ::get7day, ::update7day)
         FutureVoid(MyApplication.appContext, ::getHazards, ::updateHazards)
     }
 
