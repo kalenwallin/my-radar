@@ -431,11 +431,11 @@ class LocationFragment : Fragment() {
     private fun setupHazardCards() {
         boxHazards?.removeChildrenAndLayout()
         hazardsCards.clear()
-        objectHazards.titles.indices.forEach { z ->
-            if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, objectHazards.titles[z])) {
+        objectHazards.titles.forEachIndexed { z, title ->
+            if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, title)) {
                 hazardsCards.add(CardText(activityReference))
                 hazardsCards.last().setupHazard()
-                hazardsCards.last().text = objectHazards.titles[z].uppercase(Locale.US)
+                hazardsCards.last().text = title.uppercase(Locale.US)
                 hazardsCards.last().connect { Route.hazard(activityReference, objectHazards.urls[z]) }
                 boxHazards?.addWidget(hazardsCards.last().get())
             } else {
