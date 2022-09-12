@@ -55,8 +55,6 @@ class LocationFragment : Fragment() {
     private var lastRefresh = 0.toLong()
     private var currentConditionsTime = ""
     private var radarTime = ""
-    private var x = ""
-    private var y = ""
     private var glviewInitialized = false
     private var objectCardCurrentConditions: ObjectCardCurrentConditions? = null
     private lateinit var box: VBox
@@ -126,9 +124,9 @@ class LocationFragment : Fragment() {
                 val hsImage = CardHSImage(activityReference, token.replace("IMG-", ""))
                 box.addWidget(hsImage.get())
                 homeScreenImageCards.add(hsImage)
-                setImageOnClick()
             }
-        } // end of loop over HM tokens
+        }
+        setImageOnClick()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -142,8 +140,8 @@ class LocationFragment : Fragment() {
         }
         // The dialogue that opens when the user wants to change location
         locationDialogue = ObjectDialogue(activityReference, "Select location:", Location.listOf)
-        locationDialogue.connect { dialog, locationIndex ->
-            changeLocation(locationIndex)
+        locationDialogue.connect { dialog, index ->
+            changeLocation(index)
             dialog.dismiss()
         }
         // The main LinearLayout that holds all content
@@ -168,7 +166,7 @@ class LocationFragment : Fragment() {
             boxForecast = VBox(activityReference)
         }
         addDynamicCards()
-        getContent()
+//        getContent()
         if (UIPreferences.isNexradOnMainScreen) {
             nexradState.wxglSurfaceViews.indices.forEach {
                 nexradState.wxglSurfaceViews[it].index = it
@@ -181,15 +179,11 @@ class LocationFragment : Fragment() {
 
     private fun changeLocation(position: Int) {
         locationChanged = true
+        // If user did not choose the last option "Add Location..."
         if (position != Location.numLocations) {
-            Utility.writePref(activityReference, "CURRENT_LOC_FRAGMENT", (position + 1).toString())
-            Location.currentLocationStr = (position + 1).toString()
-            x = Location.x
-            y = Location.y
-            if (radarForLocation != -1) {
-                radarLocationChangedList[radarForLocation] = false
-            }
+            Location.setCurrentLocationStr(activityReference, (position + 1).toString())
             if (UIPreferences.isNexradOnMainScreen && radarForLocation != -1) {
+                radarLocationChangedList[radarForLocation] = false
                 nexradState.wxglSurfaceViews[radarForLocation].scaleFactor = RadarPreferences.wxoglSize / 10.0f
                 nexradState.wxglRenders[radarForLocation].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
             }
@@ -217,8 +211,8 @@ class LocationFragment : Fragment() {
                     { UtilityDownload.getImageProduct(MyApplication.appContext, it.product) },
                     it::set)
         }
-        x = Location.x
-        y = Location.y
+//        x = Location.x
+//        y = Location.y
         if (UIPreferences.isNexradOnMainScreen) {
             getAllRadars()
         }
@@ -248,8 +242,6 @@ class LocationFragment : Fragment() {
         val currentTime = ObjectDateTime.currentTimeMillis()
         val currentTimeSec = currentTime / 1000
         val refreshIntervalSec = (UIPreferences.refreshLocMin * 60).toLong()
-        val xOld = x
-        val yOld = y
         if (UIPreferences.isNexradOnMainScreen) {
             if (!glviewInitialized) {
                 nexradState.wxglSurfaceViews.indices.forEach {
@@ -258,7 +250,9 @@ class LocationFragment : Fragment() {
             }
         }
         if (UIPreferences.refreshLocMin != 0 || dataNotInitialized) {
-            if (currentTimeSec > lastRefresh + refreshIntervalSec || Location.x != xOld || Location.y != yOld) {
+            //if (currentTimeSec > lastRefresh + refreshIntervalSec || Location.x != xOld || Location.y != yOld) {
+            if (currentTimeSec > lastRefresh + refreshIntervalSec || objectCurrentConditions.latLon.toString() != Location.latLon.toString()) {
+                UtilityLog.d("WXRADAR", "GET")
                 getContent()
             }
             dataNotInitialized = false
@@ -441,12 +435,11 @@ class LocationFragment : Fragment() {
     private fun updateCc() {
         if (isAdded) {
             objectCardCurrentConditions?.let {
+                currentConditionsTime = objectCurrentConditions.status
                 if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
-                    currentConditionsTime = objectCurrentConditions.status
                     it.update(objectCurrentConditions, Location.isUS, radarTime)
                 } else {
                     it.setTopLine(objectCurrentConditions.data)
-                    currentConditionsTime = objectCurrentConditions.status
                     it.setStatus(currentConditionsTime + radarTime)
                 }
             }

@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* [REF] remove intermediate vars in ObjectCurrentConditions.kt
+* [REF] 
 
 ## Bugs
 * [FIX] if multiple nexrad on homescreen they are not centered properly

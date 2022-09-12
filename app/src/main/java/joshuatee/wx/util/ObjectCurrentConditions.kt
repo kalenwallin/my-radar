@@ -39,7 +39,7 @@ class ObjectCurrentConditions {
     var status = ""
         private set
     private var timeStringUtc = ""
-    lateinit var latLon: LatLon
+    var latLon = LatLon(0.0, 0.0)
 
     constructor()
 

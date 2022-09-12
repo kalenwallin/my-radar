@@ -438,11 +438,9 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         var height: Int
         if (wxglRenders.size == 1 || locationFragment) {
             if (fullScreen) {
-                UtilityLog.d("WXRADAR A", "")
                 super.onMeasure(widthMeasureSpec, heightMeasureSpec)
             } else {
                 width = MeasureSpec.getSize(widthMeasureSpec)
-                UtilityLog.d("WXRADAR 0", width.toString() + " " + width.toString())
                 this.setMeasuredDimension(width, width)
             }
         } else {
@@ -459,7 +457,6 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             } else {
                 height = MyApplication.dm.heightPixels / heightDivider - UIPreferences.actionBarHeight
             }
-            UtilityLog.d("WXRADAR 1", width.toString() + " " + height.toString())
             this.setMeasuredDimension(width, height)
         }
     }

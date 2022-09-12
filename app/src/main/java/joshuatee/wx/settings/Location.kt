@@ -208,7 +208,7 @@ object Location {
         return "Saving location $locNum as $labelStr ($xStr,$yStr) " + wfo.uppercase(Locale.US) + "(" + radarSite.uppercase(Locale.US) + ")"
     }
 
-    private fun setCurrentLocationStr(context: Context, locNum: String) {
+    fun setCurrentLocationStr(context: Context, locNum: String) {
         Utility.writePref(context, "CURRENT_LOC_FRAGMENT", locNum)
         currentLocationStr = locNum
     }
