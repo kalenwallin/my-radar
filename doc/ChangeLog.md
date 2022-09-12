@@ -2,6 +2,9 @@
 
 # Developer ChangeLog
 
+## 55708 2022_09_12
+* [REF] misc refactor
+
 ## 55707 2022_09_12
 * [REF] misc refactor - LocationFragment.kt
 
