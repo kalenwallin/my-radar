@@ -64,7 +64,7 @@ class LocationFragment : Fragment() {
     private val sevenDayCards = mutableListOf<SevenDayCard>()
     private val homeScreenTextCards = mutableListOf<CardHSText>()
     private val homeScreenImageCards = mutableListOf<CardHSImage>()
-    private val radarLocationChangedAl = mutableListOf<Boolean>()
+    private val radarLocationChangedList = mutableListOf<Boolean>()
     // used to track the wxogl # for the wxogl that is tied to current location
     private var radarForLocation = -1
     private var needForecastData = false
@@ -111,15 +111,15 @@ class LocationFragment : Fragment() {
                 }
             } else if (token == "OGL-RADAR" || token.contains("NXRD-")) {
                 if (token == "OGL-RADAR") {
-                    radarForLocation = radarLocationChangedAl.size
+                    radarForLocation = radarLocationChangedList.size
                 }
                 cards.add(Card(activityReference))
-                cards.last().addWidget(nexradState.relativeLayouts[radarLocationChangedAl.size])
+                cards.last().addWidget(nexradState.relativeLayouts[radarLocationChangedList.size])
                 cards.last().get().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
                 box.addWidget(cards.last().get())
-                radarLocationChangedAl.add(false)
+                radarLocationChangedList.add(false)
             } else if (token.contains("TXT-")) {
                 val hsText = CardHSText(activityReference, token.replace("TXT-", ""))
                 box.addWidget(hsText.get())
@@ -191,7 +191,7 @@ class LocationFragment : Fragment() {
             x = Location.x
             y = Location.y
             if (radarForLocation != -1) {
-                radarLocationChangedAl[radarForLocation] = false
+                radarLocationChangedList[radarForLocation] = false
             }
             if (UIPreferences.isNexradOnMainScreen && radarForLocation != -1) {
                 nexradState.wxglSurfaceViews[radarForLocation].scaleFactor = RadarPreferences.wxoglSize / 10.0f
@@ -273,7 +273,7 @@ class LocationFragment : Fragment() {
     private fun getRadar(idx: Int) {
         var radarTimeStampLocal = ""
         if (radarForLocation != -1)
-            if (!radarLocationChangedAl[radarForLocation]) {
+            if (!radarLocationChangedList[radarForLocation]) {
                 nexradState.wxglRenders[radarForLocation].rid = Location.rid
             }
         nexradState.adjustForTdwr(idx)
@@ -417,7 +417,7 @@ class LocationFragment : Fragment() {
             UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRidIdx", "NXRD-" + nexradState.radarSite)
             Utility.writePref(activityReference, "HOMESCREEN_FAV", UIPreferences.homescreenFav)
         }
-        radarLocationChangedAl[nexradState.curRadar] = true
+        radarLocationChangedList[nexradState.curRadar] = true
         getRadar(nexradState.curRadar)
     }
 
