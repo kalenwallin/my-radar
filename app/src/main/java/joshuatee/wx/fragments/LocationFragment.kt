@@ -68,7 +68,6 @@ class LocationFragment : Fragment() {
     // used to track the wxogl # for the wxogl that is tied to current location
     private var oglrIdx = -1
     // total # of wxogl
-    private var oglrCount = 0
     private var needForecastData = false
     private var boxForecast: VBox? = null
     private var boxHazards: VBox? = null
@@ -97,7 +96,6 @@ class LocationFragment : Fragment() {
         nexradArguments.locYCurrent = Location.latLon.lon
         nexradState = NexradStateMainScreen(MyApplication.appContext, numberOfRadars, homeScreenTokens)
         nexradLongPressMenu = NexradLongPressMenu(activityReference, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        var index = 0
         homeScreenTokens.forEach { token ->
             if (token == "TXT-CC" || token == "TXT-CC2") {
                 if (!currentConditionsAdded && objectCardCurrentConditions != null) {
@@ -114,17 +112,15 @@ class LocationFragment : Fragment() {
                 }
             } else if (token == "OGL-RADAR" || token.contains("NXRD-")) {
                 if (token == "OGL-RADAR") {
-                    oglrIdx = oglrCount
+                    oglrIdx = radarLocationChangedAl.size
                 }
-                oglrCount += 1
                 cards.add(Card(activityReference))
-                radarLocationChangedAl.add(false)
-                cards.last().addWidget(nexradState.relativeLayouts[index])
+                cards.last().addWidget(nexradState.relativeLayouts[radarLocationChangedAl.size])
                 cards.last().get().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
                 box.addWidget(cards.last().get())
-                index += 1
+                radarLocationChangedAl.add(false)
             } else if (token.contains("TXT-")) {
                 val hsText = CardHSText(activityReference, token.replace("TXT-", ""))
                 box.addWidget(hsText.get())
