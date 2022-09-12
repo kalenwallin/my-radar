@@ -365,9 +365,8 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun radarTimestamps(): List<String> {
-        return (0 until nexradState.wxglSurfaceViews.size).map { getRadarTimeStamp(nexradState.wxglRenders[it].wxglNexradLevel3.timestamp, it) }
-    }
+    private fun radarTimestamps() =
+            (0 until nexradState.wxglSurfaceViews.size).map { getRadarTimeStamp(nexradState.wxglRenders[it].wxglNexradLevel3.timestamp, it) }
 
     private fun setupHazardCardsCA(hazUrl: String) {
         boxHazards?.removeChildrenAndLayout()
