@@ -373,12 +373,12 @@ class LocationFragment : Fragment() {
         boxHazards?.removeChildrenAndLayout()
         hazardsCards.clear()
         hazardsCards.add(CardText(activityReference))
-        hazardsCards[0].setupHazard()
-        hazardsCards[0].text = hazUrl
+        hazardsCards.last().setupHazard()
+        hazardsCards.last().text = hazUrl
         val hazUrlCa = objectHazards.hazards
-        hazardsCards[0].connect { Route.text(activityReference, Utility.fromHtml(hazUrlCa), hazUrl) }
+        hazardsCards.last().connect { Route.text(activityReference, Utility.fromHtml(hazUrlCa), hazUrl) }
         if (!hazUrl.startsWith("NO WATCHES OR WARNINGS IN EFFECT")) {
-            boxHazards?.addWidget(hazardsCards[0].get())
+            boxHazards?.addWidget(hazardsCards.last().get())
         }
     }
 
