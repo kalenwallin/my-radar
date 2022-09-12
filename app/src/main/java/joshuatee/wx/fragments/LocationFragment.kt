@@ -266,7 +266,6 @@ class LocationFragment : Fragment() {
     }
 
     private fun getRadar(idx: Int) {
-        var radarTimeStampLocal = ""
         if (radarForLocation != -1)
             if (!radarLocationChangedList[radarForLocation]) {
                 nexradState.wxglRenders[radarForLocation].rid = Location.rid
@@ -297,12 +296,9 @@ class LocationFragment : Fragment() {
                         false)
             }
         }) {
-            if (idx == radarForLocation) {
-                radarTimeStampLocal = getRadarTimeStampForHomescreen(nexradState.wxglRenders[radarForLocation].rid)
-            }
             nexradState.wxglSurfaceViews[idx].requestRender()
             if (idx == radarForLocation) {
-                radarTime = radarTimeStampLocal
+                radarTime = getRadarTimeStampForHomescreen(nexradState.wxglRenders[radarForLocation].rid)
                 objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
             }
             if (RadarPreferences.wxoglCenterOnLocation) {

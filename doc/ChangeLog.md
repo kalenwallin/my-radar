@@ -8,6 +8,7 @@
 * [ADD] Settings -> Playlist, if user adds a product that is already there, have the popup notification close after 3 sec instead of requiring user to close
 * [ADD] optional duration param to ObjectPopupMessage
 * [ADD] Add location screen, save status popup now closes automatically after 3 seconds
+* [ADD] bring back prior back button handling in web based activities
 
 ## 55705 2022_09_10
 * [FIX] seven day notification and legacy cc/7day widget has errant newlines in 7 day listing
