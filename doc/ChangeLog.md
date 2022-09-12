@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55707 2022_09_12
+* [REF] misc refactor - LocationFragment.kt
 
 ## 55706 2022_09_12
 * [REF] misc refactor - WXGLSurfaceView.kt LocationFragment.kt
