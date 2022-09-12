@@ -70,7 +70,6 @@ class LocationFragment : Fragment() {
     private var boxForecast: VBox? = null
     private var boxHazards: VBox? = null
     private val hazardsCards = mutableListOf<CardText>()
-    private val hazardsExpandedList = mutableListOf<Boolean>()
     private var dataNotInitialized = true
     private var locationStatusDialogue: ObjectDialogue? = null
     private val locationStatusDialogueList = mutableListOf<String>()
@@ -372,9 +371,7 @@ class LocationFragment : Fragment() {
 
     private fun setupHazardCardsCA(hazUrl: String) {
         boxHazards?.removeChildrenAndLayout()
-        hazardsExpandedList.clear()
         hazardsCards.clear()
-        hazardsExpandedList.add(false)
         hazardsCards.add(CardText(activityReference))
         hazardsCards[0].setupHazard()
         hazardsCards[0].text = hazUrl
@@ -433,18 +430,15 @@ class LocationFragment : Fragment() {
 
     private fun setupHazardCards() {
         boxHazards?.removeChildrenAndLayout()
-        hazardsExpandedList.clear()
         hazardsCards.clear()
         objectHazards.titles.indices.forEach { z ->
             if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, objectHazards.titles[z])) {
-                hazardsExpandedList.add(false)
                 hazardsCards.add(CardText(activityReference))
                 hazardsCards.last().setupHazard()
                 hazardsCards.last().text = objectHazards.titles[z].uppercase(Locale.US)
                 hazardsCards.last().connect { Route.hazard(activityReference, objectHazards.urls[z]) }
                 boxHazards?.addWidget(hazardsCards.last().get())
             } else {
-                hazardsExpandedList.add(false)
                 hazardsCards.add(CardText(activityReference))
             }
         }
