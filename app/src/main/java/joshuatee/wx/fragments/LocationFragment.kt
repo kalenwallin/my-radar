@@ -72,9 +72,8 @@ class LocationFragment : Fragment() {
     private val hazardsCards = mutableListOf<CardText>()
     private val hazardsExpandedList = mutableListOf<Boolean>()
     private var dataNotInitialized = true
-    // FIXME TODO rename vars and methods around this dialogue
-    private var alertDialogStatus: ObjectDialogue? = null
-    private val alertDialogStatusList = mutableListOf<String>()
+    private var locationStatusDialogue: ObjectDialogue? = null
+    private val locationStatusDialogueList = mutableListOf<String>()
     private var objectHazards = ObjectHazards()
     private var objectSevenDay = ObjectSevenDay()
     private var locationChanged = false
@@ -134,7 +133,7 @@ class LocationFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        setupAlertDialogStatus()
+        setupLocationStatusDialogue()
         val view = inflater.inflate(R.layout.fragment_location, container, false)
         if (
                 UIPreferences.homescreenFav.contains("TXT-CC") ||
@@ -162,7 +161,7 @@ class LocationFragment : Fragment() {
         locationLabel.connect { locationDialogue.show() }
         if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
-            objectCardCurrentConditions?.connect(alertDialogStatus, alertDialogStatusList, ::radarTimestamps)
+            objectCardCurrentConditions?.connect(locationStatusDialogue, locationStatusDialogueList, ::radarTimestamps)
         } else {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 1)
         }
@@ -386,17 +385,17 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun setupAlertDialogStatus() {
-        alertDialogStatus = ObjectDialogue(activityReference, alertDialogStatusList)
-        alertDialogStatus!!.connect { dialog, which ->
-            val strName = alertDialogStatusList[which]
+    private fun setupLocationStatusDialogue() {
+        locationStatusDialogue = ObjectDialogue(activityReference, locationStatusDialogueList)
+        locationStatusDialogue!!.connect { dialog, index ->
+            val item = locationStatusDialogueList[index]
             val renderOrNull = if (nexradState.wxglRenders.size > 0) {
                 nexradState.wxglRenders[0]
             } else {
                 null
             }
             UtilityLocationFragment.handleIconTap(
-                    strName,
+                    item,
                     renderOrNull,
                     activityReference,
                     ::getContent,
