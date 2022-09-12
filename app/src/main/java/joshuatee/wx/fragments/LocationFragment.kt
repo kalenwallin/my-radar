@@ -77,8 +77,7 @@ class LocationFragment : Fragment() {
     private val alertDialogStatusList = mutableListOf<String>()
     private var objectHazards = ObjectHazards()
     private var objectSevenDay = ObjectSevenDay()
-    private var locationChangedSevenDay = false
-    private var locationChangedHazards = false
+    private var locationChanged = false
     private var objectCurrentConditions = ObjectCurrentConditions()
     private lateinit var nexradState: NexradStateMainScreen
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
@@ -183,8 +182,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun changeLocation(position: Int) {
-        locationChangedHazards = true
-        locationChangedSevenDay = true
+        locationChanged = true
         if (position != Location.numLocations) {
             Utility.writePref(activityReference, "CURRENT_LOC_FRAGMENT", (position + 1).toString())
             Location.currentLocationStr = (position + 1).toString()
@@ -456,15 +454,14 @@ class LocationFragment : Fragment() {
 
     private fun getForecastData() {
         FutureVoid(MyApplication.appContext, ::getCc, ::updateCc)
-        if (locationChangedSevenDay) {
+        if (locationChanged) {
             boxForecast?.removeChildren()
-            locationChangedSevenDay = false
         }
         FutureVoid(MyApplication.appContext, ::get7day, ::update7day)
-        if (locationChangedHazards) {
+        if (locationChanged) {
             boxHazards?.removeChildren()
             boxHazards?.visibility = View.GONE
-            locationChangedHazards = false
+            locationChanged = false
         }
         FutureVoid(MyApplication.appContext, ::getHazards, ::updateHazards)
     }
