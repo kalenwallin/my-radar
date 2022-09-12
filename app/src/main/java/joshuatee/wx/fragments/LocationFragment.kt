@@ -58,7 +58,6 @@ class LocationFragment : Fragment() {
     private var x = ""
     private var y = ""
     private var glviewInitialized = false
-    private var sevenDayExtShown = false
     private var objectCardCurrentConditions: ObjectCardCurrentConditions? = null
     private lateinit var box: VBox
     private val sevenDayCards = mutableListOf<SevenDayCard>()
@@ -209,7 +208,6 @@ class LocationFragment : Fragment() {
 
     fun getContent() {
         locationLabel.text = Location.name
-        sevenDayExtShown = false
         if (needForecastData) {
             getForecastData()
         }
