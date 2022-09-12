@@ -50,13 +50,5 @@ class SevereWarning(private val type: PolygonWarningType) {
         warningList = ObjectWarning.parseJson(html)
     }
 
-    fun getCount(): Int {
-        var i = 0
-        for (s in warningList) {
-            if (s.isCurrent) {
-                i += 1
-            }
-        }
-        return i
-    }
+    fun getCount() = warningList.count { it.isCurrent }
 }
