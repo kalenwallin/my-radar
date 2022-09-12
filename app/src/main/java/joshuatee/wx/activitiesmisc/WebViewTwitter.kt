@@ -90,11 +90,11 @@ class WebViewTwitter : BaseActivity() {
         webView.webViewClient = WebViewClient()
         getContent()
 
-        onBackPressedDispatcher.addCallback(this) {
-            if (webView.canGoBack()) {
-                webView.goBack()
-            }
-        }
+//        onBackPressedDispatcher.addCallback(this) {
+//            if (webView.canGoBack()) {
+//                webView.goBack()
+//            }
+//        }
     }
 
     fun getContent(index: Int) {
@@ -130,5 +130,13 @@ class WebViewTwitter : BaseActivity() {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
+    }
+
+    override fun onBackPressed() {
+        if (webView.canGoBack()) {
+            webView.goBack()
+        } else {
+            super.onBackPressed()
+        }
     }
 }

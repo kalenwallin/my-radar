@@ -82,11 +82,11 @@ class WebView : BaseActivity() {
             webView.loadData(url, "text/html", null)
         }
 
-        onBackPressedDispatcher.addCallback(this) {
-            if (webView.canGoBack()) {
-                webView.goBack()
-            }
-        }
+//        onBackPressedDispatcher.addCallback(this) {
+//            if (webView.canGoBack()) {
+//                webView.goBack()
+//            }
+//        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
@@ -95,5 +95,13 @@ class WebView : BaseActivity() {
             true
         }
         else -> super.onOptionsItemSelected(item)
+    }
+
+    override fun onBackPressed() {
+        if (webView.canGoBack()) {
+            webView.goBack()
+        } else {
+            super.onBackPressed()
+        }
     }
 }
