@@ -51,4 +51,6 @@ class ObjectToolbar(private val toolbar: Toolbar) {
     fun connectClick(fn: View.OnClickListener) {
         toolbar.setOnClickListener(fn)
     }
+
+    fun get() = toolbar
 }

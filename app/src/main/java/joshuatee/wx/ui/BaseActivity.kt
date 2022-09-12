@@ -31,6 +31,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
     protected lateinit var toolbar: Toolbar
     protected lateinit var toolbarBottom: Toolbar
+    protected lateinit var objectToolbar: ObjectToolbar
     protected lateinit var objectToolbarBottom: ObjectToolbar
 
     protected fun onCreate(savedInstanceState: Bundle?, layoutResId: Int, menuResId: Int?, bottomToolbar: Boolean) {
@@ -52,6 +53,7 @@ abstract class BaseActivity : AppCompatActivity() {
         } else {
             toolbarBottom = Toolbar(this)
         }
+        objectToolbar = ObjectToolbar(toolbar)
         objectToolbarBottom = ObjectToolbar(toolbarBottom)
         UtilityToolbar.setElevation(toolbar)
     }

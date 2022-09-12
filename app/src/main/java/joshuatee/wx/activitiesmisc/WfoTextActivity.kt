@@ -109,7 +109,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         setupProductSite()
         title = product
-        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(cardText.get(), scrollView))
+        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(cardText.get(), scrollView))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
     }

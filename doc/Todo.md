@@ -2,7 +2,9 @@
 # TODOs
 
 ## Refactor
-* [REF] 
+* [REF] nexrad - move imagemap into nexradUI
+* [REF] add ObjectToolbar for top toolbar in all base activities
+* [REF] use ObjectToolbar more (examples: UtilityToolbar and ObjectImageMap)
 
 ## Bugs
 * [FIX] if multiple nexrad on homescreen they are not centered properly

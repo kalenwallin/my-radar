@@ -85,7 +85,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         objectToolbarBottom.connect(this)
         star = objectToolbarBottom.getFavIcon()
         locations = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
-        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(scrollView))
+        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(scrollView))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
     }

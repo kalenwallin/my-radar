@@ -69,7 +69,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
         star = objectToolbarBottom.getFavIcon()
         touchImage = TouchImage(this, toolbar, toolbarBottom, R.id.iv)
         office = UtilityLocation.getNearestSoundingSite(Location.latLon)
-        imageMap = ObjectImageMap(this, R.id.map, toolbar, toolbarBottom, listOf<View>(touchImage.get()))
+        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(touchImage.get()))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToSnd)
         getContent()
     }

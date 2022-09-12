@@ -25,7 +25,6 @@ import android.app.Activity
 import android.graphics.Color
 import android.view.View
 import joshuatee.wx.util.ImageMap
-import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.MyApplication
 import joshuatee.wx.radar.WXGLTextObject
 import joshuatee.wx.util.Utility
@@ -33,8 +32,8 @@ import joshuatee.wx.util.Utility
 class ObjectImageMap(
     val activity: Activity,
     resId: Int,
-    val toolbar: Toolbar,
-    val toolbarBottom: Toolbar,
+    val toolbar: ObjectToolbar,
+    val toolbarBottom: ObjectToolbar,
     private val views: List<View>
 ) {
 
@@ -46,7 +45,7 @@ class ObjectImageMap(
     }
 
     fun toggleMap() {
-        val toolbarAlpha = toolbar.background.alpha
+        val toolbarAlpha = toolbar.get().background.alpha
         if (toolbarAlpha == 0) {
             isRadarWithTransparent = true
         }
@@ -54,11 +53,12 @@ class ObjectImageMap(
             setupMap()
             if (isRadarWithTransparent) {
                 if (Utility.isThemeAllWhite()) {
-                    toolbar.setBackgroundColor(Color.BLACK)
-                    toolbarBottom.setBackgroundColor(Color.BLACK)
+                    // TODO FIXME
+                    toolbar.get().setBackgroundColor(Color.BLACK)
+                    toolbarBottom.get().setBackgroundColor(Color.BLACK)
                 }
-                toolbar.background.mutate().alpha = 255
-                toolbarBottom.background.mutate().alpha = 255
+                toolbar.get().background.mutate().alpha = 255
+                toolbarBottom.get().background.mutate().alpha = 255
             }
         } else {
             map.visibility = View.GONE
@@ -66,7 +66,8 @@ class ObjectImageMap(
                 it.visibility = View.VISIBLE
             }
             if (isRadarWithTransparent) {
-                UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
+                // TODO FIXME
+                UtilityToolbar.transparentToolbars(toolbar.get(), toolbarBottom.get())
             }
         }
     }
@@ -78,7 +79,7 @@ class ObjectImageMap(
                 it.visibility = View.VISIBLE
             }
             if (isRadarWithTransparent) {
-                UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
+                UtilityToolbar.transparentToolbars(toolbar.get(), toolbarBottom.get())
             }
         }
     }
@@ -109,7 +110,7 @@ class ObjectImageMap(
             override fun onImageMapClicked(id: Int, im2: ImageMap) {
                 im2.visibility = View.GONE
                 if (isRadarWithTransparent) {
-                    UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
+                    UtilityToolbar.transparentToolbars(toolbar.get(), toolbarBottom.get())
                 }
                 fn(mapFn(id))
             }
@@ -118,9 +119,10 @@ class ObjectImageMap(
         })
     }
 
-    private fun setupImageMap(toolbar: Toolbar, toolbarBottom: Toolbar) {
+    private fun setupImageMap(toolbar: ObjectToolbar, toolbarBottom: ObjectToolbar) {
         val layoutParams = map.layoutParams
-        layoutParams.height = MyApplication.dm.heightPixels - toolbar.height - toolbarBottom.height - UtilityUI.statusBarHeight(activity)
+        // TODO FIXME
+        layoutParams.height = MyApplication.dm.heightPixels - toolbar.get().height - toolbarBottom.get().height - UtilityUI.statusBarHeight(activity)
         layoutParams.width = MyApplication.dm.widthPixels
         map.layoutParams = layoutParams
     }
