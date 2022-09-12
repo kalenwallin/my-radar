@@ -61,7 +61,6 @@ class LocationFragment : Fragment() {
     private var sevenDayExtShown = false
     private var objectCardCurrentConditions: ObjectCardCurrentConditions? = null
     private lateinit var box: VBox
-    private var homescreenFavLocal = ""
     private val sevenDayCards = mutableListOf<SevenDayCard>()
     private val homeScreenTextCards = mutableListOf<CardHSText>()
     private val homeScreenImageCards = mutableListOf<CardHSImage>()
@@ -91,7 +90,7 @@ class LocationFragment : Fragment() {
         var currentConditionsAdded = false
         var sevenDayAdded = false
         val cards = mutableListOf<Card>()
-        val homeScreenTokens = homescreenFavLocal.split(":").dropLastWhile { it.isEmpty() }
+        val homeScreenTokens = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }
         val numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
         nexradArguments = NexradArguments()
         nexradArguments.locXCurrent = Location.latLon.lat
@@ -143,8 +142,10 @@ class LocationFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         setupAlertDialogStatus()
         val view = inflater.inflate(R.layout.fragment_location, container, false)
-        homescreenFavLocal = UIPreferences.homescreenFav
-        if (homescreenFavLocal.contains("TXT-CC") || homescreenFavLocal.contains("TXT-HAZ") || homescreenFavLocal.contains("TXT-7DAY")) {
+        if (
+                UIPreferences.homescreenFav.contains("TXT-CC") ||
+                UIPreferences.homescreenFav.contains("TXT-HAZ") ||
+                UIPreferences.homescreenFav.contains("TXT-7DAY")) {
             needForecastData = true
         }
         // The dialogue that opens when the user wants to change location
@@ -165,13 +166,13 @@ class LocationFragment : Fragment() {
         locationLabel.setPaddingAmount(locationLabelPadding)
         locationLabel.setTextColor(UIPreferences.textHighlightColor)
         locationLabel.connect { locationDialogue.show() }
-        if (homescreenFavLocal.contains("TXT-CC2")) {
+        if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
             objectCardCurrentConditions?.connect(alertDialogStatus, alertDialogStatusList, ::radarTimestamps)
         } else {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 1)
         }
-        if (homescreenFavLocal.contains("TXT-7DAY")) {
+        if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
             boxForecast = VBox(activityReference)
         }
         addDynamicCards()
@@ -485,7 +486,7 @@ class LocationFragment : Fragment() {
     private fun updateCc() {
         if (isAdded) {
             objectCardCurrentConditions?.let {
-                if (homescreenFavLocal.contains("TXT-CC2")) {
+                if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
                     currentConditionsTime = objectCurrentConditions.status
                     it.update(objectCurrentConditions, Location.isUS, radarTime)
                 } else {
@@ -509,7 +510,7 @@ class LocationFragment : Fragment() {
 
     private fun update7day() {
         if (isAdded) {
-            if (homescreenFavLocal.contains("TXT-7DAY")) {
+            if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
                 boxForecast?.removeChildren()
                 sevenDayCards.clear()
                 objectSevenDay.icons.forEachIndexed { index, iconUrl ->
@@ -523,7 +524,7 @@ class LocationFragment : Fragment() {
                     boxForecast?.addWidget(sunRiseCard.get())
                 }
             }
-            if (!Location.isUS && homescreenFavLocal.contains("TXT-7DAY2")) {
+            if (!Location.isUS && UIPreferences.homescreenFav.contains("TXT-7DAY2")) {
                 ObjectCALegal(activityReference, boxForecast!!.get(), UtilityCanada.getLocationUrl(Location.x, Location.y))
             }
         }
@@ -546,12 +547,12 @@ class LocationFragment : Fragment() {
         if (isAdded) {
             if (Location.isUS) {
                 if (objectHazards.titles.isEmpty()) {
-                    if (homescreenFavLocal.contains("TXT-HAZ")) {
+                    if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
                         boxHazards?.removeChildrenAndLayout()
                         boxHazards?.visibility = View.GONE
                     }
                 } else {
-                    if (homescreenFavLocal.contains("TXT-HAZ")) {
+                    if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
                         boxHazards?.visibility = View.VISIBLE
                         setupHazardCards()
                     }
@@ -559,7 +560,7 @@ class LocationFragment : Fragment() {
             } else {
                 if (objectHazards.getHazardsShort() != "") {
                     val hazardsSum = objectHazards.getHazardsShort().uppercase(Locale.US)
-                    if (homescreenFavLocal.contains("TXT-HAZ")) {
+                    if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
                         boxHazards?.visibility = View.VISIBLE
                         setupHazardCardsCA(hazardsSum)
                     }
