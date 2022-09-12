@@ -2,6 +2,7 @@
 
 # Developer ChangeLog
 
+
 ## 55706 2022_09_12
 * [REF] misc refactor - WXGLSurfaceView.kt LocationFragment.kt
 * [ADD] utilUI assume gestures (no nav bar) are being used in Android 13 or higher (nexrad multipane sizing)
