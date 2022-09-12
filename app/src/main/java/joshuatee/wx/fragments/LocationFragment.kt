@@ -73,6 +73,7 @@ class LocationFragment : Fragment() {
     private val hazardsCards = mutableListOf<CardText>()
     private val hazardsExpandedList = mutableListOf<Boolean>()
     private var dataNotInitialized = true
+    // FIXME TODO rename vars and methods around this dialogue
     private var alertDialogStatus: ObjectDialogue? = null
     private val alertDialogStatusList = mutableListOf<String>()
     private var objectHazards = ObjectHazards()
