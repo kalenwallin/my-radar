@@ -489,12 +489,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun get7day() {
-        try {
-            objectSevenDay = ObjectSevenDay(Location.currentLocation)
-            Utility.writePref(MyApplication.appContext, "FCST", objectSevenDay.sevenDayLong)
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
+        objectSevenDay = ObjectSevenDay(Location.currentLocation)
         Utility.writePref(MyApplication.appContext, "FCST", objectSevenDay.sevenDayLong)
     }
 
@@ -521,15 +516,11 @@ class LocationFragment : Fragment() {
     }
 
     private fun getHazards() {
-        try {
-            objectHazards = if (Location.isUS(Location.currentLocation)) {
-                ObjectHazards(Location.currentLocation)
-            } else {
-                val html = UtilityCanada.getLocationHtml(Location.getLatLon(Location.currentLocation))
-                ObjectHazards(html)
-            }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
+        objectHazards = if (Location.isUS(Location.currentLocation)) {
+            ObjectHazards(Location.currentLocation)
+        } else {
+            val html = UtilityCanada.getLocationHtml(Location.getLatLon(Location.currentLocation))
+            ObjectHazards(html)
         }
     }
 
