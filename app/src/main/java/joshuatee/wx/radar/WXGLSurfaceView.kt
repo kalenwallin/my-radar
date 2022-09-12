@@ -39,6 +39,7 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
 class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
@@ -435,11 +436,13 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width: Int
         var height: Int
-        if (wxglRenders.size == 1) {
+        if (wxglRenders.size == 1 || locationFragment) {
             if (fullScreen) {
+                UtilityLog.d("WXRADAR A", "")
                 super.onMeasure(widthMeasureSpec, heightMeasureSpec)
             } else {
                 width = MeasureSpec.getSize(widthMeasureSpec)
+                UtilityLog.d("WXRADAR 0", width.toString() + " " + width.toString())
                 this.setMeasuredDimension(width, width)
             }
         } else {
@@ -456,6 +459,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
             } else {
                 height = MyApplication.dm.heightPixels / heightDivider - UIPreferences.actionBarHeight
             }
+            UtilityLog.d("WXRADAR 1", width.toString() + " " + height.toString())
             this.setMeasuredDimension(width, height)
         }
     }
