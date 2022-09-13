@@ -92,7 +92,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::mapSwitch, ::getContent)
+        nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::getContent)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferences(nexradArguments)
         nexradColorLegend = NexradColorLegend(this, nexradState)
@@ -302,11 +302,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
-    private fun mapSwitch(newRadarSite: String) {
-        nexradUI.hideMap()
-        nexradState.adjustPaneTo(newRadarSite)
-        getContent()
-    }
+//    private fun mapSwitch(newRadarSite: String) {
+//        nexradUI.hideMap()
+//        nexradState.adjustPaneTo(newRadarSite)
+//        getContent()
+//    }
 
     private fun toggleFavorite() {
         UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, FavoriteType.RID)
@@ -342,7 +342,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun longPressRadarSiteSwitch(s: String) {
         nexradState.radarSite = s.split(" ")[0]
         stopAnimation()
-        mapSwitch(nexradState.radarSite)
+        nexradUI.mapSwitch(nexradState.radarSite)
     }
 
     private fun stopAnimation() {
@@ -367,7 +367,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 } else {
                                     nexradState.radarSite = nexradState.radarSitesForFavorites[it].split(" ").getOrNull(0) ?: ""
                                 }
-                                mapSwitch(nexradState.radarSite)
+                                nexradUI.mapSwitch(nexradState.radarSite)
                             }
                         }
                     }

@@ -91,7 +91,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.setupMultiPaneObjects(nexradArguments)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::mapSwitch, ::getContentParallel)
+        nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::getContentParallel)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferencesMultipane(this, nexradArguments)
         getContentParallel()
@@ -373,15 +373,15 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradUI.setToolbarTitle()
     }
 
-    private fun mapSwitch(newRadarSite: String) {
-        nexradUI.hideMap()
-        if (RadarPreferences.dualpaneshareposn) {
-            nexradState.adjustAllPanesTo(newRadarSite)
-        } else {
-            nexradState.adjustOnePaneTo(nexradState.curRadar, newRadarSite)
-        }
-        getContentParallel()
-    }
+//    private fun mapSwitch(newRadarSite: String) {
+//        nexradUI.hideMap()
+//        if (RadarPreferences.dualpaneshareposn) {
+//            nexradState.adjustAllPanesTo(newRadarSite)
+//        } else {
+//            nexradState.adjustOnePaneTo(nexradState.curRadar, newRadarSite)
+//        }
+//        getContentParallel()
+//    }
 
     override fun onStop() {
         super.onStop()
@@ -413,10 +413,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         val newRadarSite = s.split(" ")[0]
         if (RadarPreferences.dualpaneshareposn) {
             nexradState.setAllPanesTo(newRadarSite)
-            mapSwitch(nexradState.radarSite)
+            nexradUI.mapSwitch(nexradState.radarSite)
         } else {
             nexradState.radarSite = newRadarSite
-            mapSwitch(nexradState.radarSite)
+            nexradUI.mapSwitch(nexradState.radarSite)
         }
     }
 

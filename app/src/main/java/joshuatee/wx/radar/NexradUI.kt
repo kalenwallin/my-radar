@@ -54,7 +54,6 @@ class NexradUI(
         val nexradState: NexradStatePane,
         private val nexradSubmenu: NexradSubmenu,
         val nexradArguments: NexradArguments,
-        val mapSwitch: (String) -> Unit,
         val getContent: () -> Unit
 ) {
 
@@ -78,7 +77,7 @@ class NexradUI(
     var settingsVisited = false
 
     init {
-        objectImageMap.connect(mapSwitch, UtilityImageMap::mapToRid)
+        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         UtilityToolbar.transparentToolbars(activity.toolbar, activity.toolbarBottom)
         activity.objectToolbar.setTextColor(Color.WHITE)
         activity.objectToolbar.connectClick { Route.severeDash(activity) }
@@ -355,5 +354,19 @@ class NexradUI(
         inOglAnim = false
         inOglAnimPaused = false
         hideMap()
+    }
+
+    fun mapSwitch(newRadarSite: String) {
+        hideMap()
+        if (nexradState.numberOfPanes == 1) {
+            nexradState.adjustPaneTo(newRadarSite)
+        } else {
+            if (RadarPreferences.dualpaneshareposn) {
+                nexradState.adjustAllPanesTo(newRadarSite)
+            } else {
+                nexradState.adjustOnePaneTo(nexradState.curRadar, newRadarSite)
+            }
+        }
+        getContent()
     }
 }
