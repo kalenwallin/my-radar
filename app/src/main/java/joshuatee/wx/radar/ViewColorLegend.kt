@@ -75,8 +75,8 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
 
     public override fun onDraw(canvas: Canvas) {
         paintText.style = Paint.Style.FILL
-        paintText.strokeWidth = 1f
-        paintText.textSize = 30f
+        paintText.strokeWidth = 1.0f
+        paintText.textSize = 30.0f
         paintText.color = Color.rgb(255, 255, 255)
         if (!RadarPreferences.blackBg) {
             paintText.color = Color.BLACK
@@ -185,7 +185,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
             }
             "EET" -> {
-                scaledHeight = (screenHeight - 2 * startHeight) / 70f
+                scaledHeight = (screenHeight - 2 * startHeight) / 70.0f
                 (0..70).forEach {
                     setColorWithBuffers(135, 70 - it)
                     canvas.drawRect(
@@ -290,7 +290,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
             }
             "H0C" -> {
-                scaledHeight = (screenHeight - 2 * startHeight) / 160f
+                scaledHeight = (screenHeight - 2 * startHeight) / 160.0f
                 (0..159).forEach {
                     setColorWithBuffers(165, 160 - it)
                     canvas.drawRect(
