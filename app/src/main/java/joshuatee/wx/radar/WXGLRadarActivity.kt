@@ -67,7 +67,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-    private var interval = 180000 // 180 seconds by default
     private val handler = Handler(Looper.getMainLooper())
     private var loopCount = 0
     private var inOglAnim = false
@@ -140,7 +139,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun checkForAutoRefresh() {
         if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
-            interval = 60000 * Utility.readPrefInt(this, "RADAR_REFRESH_INTERVAL", 3)
+            nexradUI.interval = 60000 * Utility.readPrefInt(this, "RADAR_REFRESH_INTERVAL", 3)
             locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
                     || ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -377,7 +376,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             loopCount += 1
-            handler.postDelayed(this, interval.toLong())
+            handler.postDelayed(this, nexradUI.interval.toLong())
         }
     }
 
