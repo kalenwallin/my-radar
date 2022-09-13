@@ -161,7 +161,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun setupWindowOptions() {
         objectToolbarBottom.connect(this)
-        toolbar.setOnClickListener { Route.severeDash(this) }
+        objectToolbar.connectClick { Route.severeDash(this) }
         UtilityUI.immersiveMode(this)
         UtilityFileManagement.deleteCacheFiles(this)
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
