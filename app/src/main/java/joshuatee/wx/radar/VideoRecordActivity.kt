@@ -51,8 +51,8 @@ abstract class VideoRecordActivity : AppCompatActivity() {
     protected var showDistanceTool = "false"
     lateinit var toolbar: Toolbar
     lateinit var toolbarBottom: Toolbar
-    protected lateinit var objectToolbar: ObjectToolbar
-    protected lateinit var objectToolbarBottom: ObjectToolbar
+    lateinit var objectToolbar: ObjectToolbar
+    lateinit var objectToolbarBottom: ObjectToolbar
 
     protected fun onCreate(savedInstanceState: Bundle?, layoutResId: Int, menuResId: Int?, iconsEvenlySpaced: Boolean, bottomToolbar: Boolean) {
         setTheme(UIPreferences.themeInt)

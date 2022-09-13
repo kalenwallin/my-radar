@@ -22,19 +22,28 @@
 package joshuatee.wx.radar
 
 import android.graphics.Color
+import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityFavorites
+import joshuatee.wx.util.UtilityImageMap
 import joshuatee.wx.util.UtilityLog
 import java.io.File
 
-class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, private val nexradSubmenu: NexradSubmenu) {
+class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, private val nexradSubmenu: NexradSubmenu, mapSwitch: (String) -> Unit) {
+
+    val objectImageMap = ObjectImageMap(activity, R.id.map, activity.objectToolbar, activity.objectToolbarBottom, nexradState.wxglSurfaceViews)
+
+    init {
+        objectImageMap.connect(mapSwitch, UtilityImageMap::mapToRid)
+    }
 
     fun getContentPrep() {
         nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(activity, nexradState.radarSite, FavoriteType.RID)
@@ -202,4 +211,12 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
     Radar Lat: 32.573
     Radar Lon: -97.303]
      */
+
+    fun hideMap() {
+        objectImageMap.hideMap()
+    }
+
+    fun showMap() {
+        objectImageMap.showMap(nexradState.wxglTextObjects)
+    }
 }

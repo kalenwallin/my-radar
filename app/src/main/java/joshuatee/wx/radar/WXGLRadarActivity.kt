@@ -77,7 +77,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var animTriggerDownloads = false
     private var delay = 0
     private var locationManager: LocationManager? = null
-    private lateinit var objectImageMap: ObjectImageMap
+//    private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradStatePane
@@ -102,10 +102,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this, nexradState, nexradSubmenu)
+        nexradUI = NexradUI(this, nexradState, nexradSubmenu, ::mapSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
-        objectImageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, nexradState.wxglSurfaceViews)
-        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
+//        objectImageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, nexradState.wxglSurfaceViews)
+//        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         nexradState.readPreferences(nexradArguments)
         nexradColorLegend = NexradColorLegend(this, nexradState)
         getContent()
@@ -147,7 +147,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         inOglAnimPaused = false
         nexradSubmenu.setStarButton()
         nexradSubmenu.setAnimateToPlay()
-        objectImageMap.hideMap()
+        nexradUI.hideMap()
         nexradState.wxglTextObjects.forEach {
             it.initializeLabels(this)
             it.addLabels()
@@ -210,7 +210,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradState.oldRadarSites,
                 nexradState.wxglRenders,
                 nexradState.wxglTextObjects,
-                objectImageMap,
+                nexradUI.objectImageMap,
                 nexradState.wxglSurfaceViews,
                 ::getGPSFromDouble,
                 nexradState::getLatLon,
@@ -329,7 +329,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_NVW -> getContentVwp()
             R.id.action_fav -> actionToggleFavorite()
             R.id.action_TDWR -> nexradUI.showTdwrDialog(::mapSwitch)
-            R.id.action_ridmap -> objectImageMap.showMap(nexradState.wxglTextObjects)
+            R.id.action_ridmap -> nexradUI.showMap()
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -361,7 +361,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun mapSwitch(newRadarSite: String) {
-        objectImageMap.hideMap()
+        nexradUI.hideMap()
         nexradState.adjustPaneTo(newRadarSite)
         getContent()
     }
@@ -563,7 +563,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (keyCode) {
             KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar(2)
             KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) showMultipaneRadar(4)
-            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.wxglTextObjects)
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) nexradUI.showMap()
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) toggleAnimate()
             KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) actionToggleFavorite()

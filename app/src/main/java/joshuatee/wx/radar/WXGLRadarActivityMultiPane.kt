@@ -41,7 +41,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
@@ -73,7 +72,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private var animTriggerDownloads = false
     private var delay = 0
     private var locationManager: LocationManager? = null
-    private lateinit var objectImageMap: ObjectImageMap
+//    private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
     private var landScape = false
     private var nexradArguments = NexradArgumentsMultipane()
@@ -106,10 +105,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.setupMultiPaneObjects(nexradArguments)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this, nexradState, nexradSubmenu)
+        nexradUI = NexradUI(this, nexradState, nexradSubmenu, ::mapSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
-        objectImageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, nexradState.wxglSurfaceViews)
-        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
+//        objectImageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, nexradState.wxglSurfaceViews)
+//        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         nexradState.readPreferencesMultipane(this, nexradArguments)
         getContentParallel()
     }
@@ -200,7 +199,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         inOglAnim = false
         inOglAnimPaused = false
         nexradSubmenu.setAnimateToPlay()
-        objectImageMap.hideMap()
+        nexradUI.hideMap()
         nexradState.wxglTextObjects.forEach {
             it.initializeLabels(this)
             it.addLabels()
@@ -236,7 +235,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 nexradState.oldRadarSites,
                 nexradState.wxglRenders,
                 nexradState.wxglTextObjects,
-                objectImageMap,
+                nexradUI.objectImageMap,
                 nexradState.wxglSurfaceViews,
                 ::getGpsFromDouble,
                 nexradState::getLatLon,
@@ -370,7 +369,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_fav -> pauseButtonTapped()
             R.id.action_radar_4 -> startFourPaneNexrad()
             R.id.action_TDWR -> nexradUI.showTdwrDialog(::mapSwitch)
-            R.id.action_ridmap -> objectImageMap.showMap(nexradState.wxglTextObjects)
+            R.id.action_ridmap -> nexradUI.showMap()
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -427,7 +426,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun mapSwitch(newRadarSite: String) {
-        objectImageMap.hideMap()
+        nexradUI.hideMap()
         if (RadarPreferences.dualpaneshareposn) {
             nexradState.adjustAllPanesTo(newRadarSite)
         } else {
@@ -545,7 +544,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
-            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) objectImageMap.showMap(nexradState.wxglTextObjects)
+            KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) nexradUI.showMap()
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) toggleAnimate()
             KeyEvent.KEYCODE_R -> if (event.isCtrlPressed) nexradState.getReflectivity(::getContentIntelligent)
