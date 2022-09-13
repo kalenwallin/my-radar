@@ -325,7 +325,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a3 -> animateRadar(3)
             R.id.action_NVW -> getContentVwp()
             R.id.action_fav -> actionToggleFavorite()
-            R.id.action_TDWR -> nexradUI.showTdwrDialog(::mapSwitch)
+            R.id.action_TDWR -> nexradUI.showTdwrDialog()
             R.id.action_ridmap -> nexradUI.showMap()
             else -> return super.onOptionsItemSelected(item)
         }

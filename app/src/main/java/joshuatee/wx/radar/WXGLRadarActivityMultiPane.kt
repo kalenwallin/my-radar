@@ -365,7 +365,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_a3 -> animateRadar(3)
             R.id.action_fav -> pauseButtonTapped()
             R.id.action_radar_4 -> startFourPaneNexrad()
-            R.id.action_TDWR -> nexradUI.showTdwrDialog(::mapSwitch)
+            R.id.action_TDWR -> nexradUI.showTdwrDialog()
             R.id.action_ridmap -> nexradUI.showMap()
             else -> return super.onOptionsItemSelected(item)
         }

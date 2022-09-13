@@ -37,7 +37,7 @@ import joshuatee.wx.util.UtilityImageMap
 import joshuatee.wx.util.UtilityLog
 import java.io.File
 
-class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, private val nexradSubmenu: NexradSubmenu, mapSwitch: (String) -> Unit) {
+class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, private val nexradSubmenu: NexradSubmenu, val mapSwitch: (String) -> Unit) {
 
     val objectImageMap = ObjectImageMap(activity, R.id.map, activity.objectToolbar, activity.objectToolbarBottom, nexradState.wxglSurfaceViews)
 
@@ -63,7 +63,7 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         activity.invalidateOptionsMenu()
     }
 
-    fun showTdwrDialog(mapSwitch: (String) -> Unit) {
+    fun showTdwrDialog() {
         val objectDialogue = ObjectDialogue(activity, GlobalArrays.tdwrRadars)
         objectDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
