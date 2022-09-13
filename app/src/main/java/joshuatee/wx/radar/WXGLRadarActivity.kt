@@ -77,7 +77,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var animTriggerDownloads = false
     private var delay = 0
     private var locationManager: LocationManager? = null
-//    private lateinit var objectImageMap: ObjectImageMap
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradStatePane
@@ -104,8 +103,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
         nexradUI = NexradUI(this, nexradState, nexradSubmenu, ::mapSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
-//        objectImageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, nexradState.wxglSurfaceViews)
-//        objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         nexradState.readPreferences(nexradArguments)
         nexradColorLegend = NexradColorLegend(this, nexradState)
         getContent()
