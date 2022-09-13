@@ -350,4 +350,10 @@ class NexradUI(
         handler.removeCallbacks(runnable)
     }
 
+    fun onRestart() {
+        delay = UtilityImg.animInterval(activity)
+        inOglAnim = false
+        inOglAnimPaused = false
+        hideMap()
+    }
 }

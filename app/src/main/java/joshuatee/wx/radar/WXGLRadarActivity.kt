@@ -109,11 +109,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onRestart() {
-        // TODO FIXME have nexradUI.onRestart
-        nexradUI.delay = UtilityImg.animInterval(this)
-        nexradUI.inOglAnim = false
-        nexradUI.inOglAnimPaused = false
-        nexradUI.hideMap()
+        nexradUI.onRestart()
         nexradSubmenu.setStarButton()
         nexradSubmenu.setAnimateToPlay()
         nexradState.wxglTextObjects.forEach {
