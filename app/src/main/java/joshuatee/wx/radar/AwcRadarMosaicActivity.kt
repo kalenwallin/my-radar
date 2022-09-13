@@ -69,7 +69,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
         objectNavDrawer = ObjectNavDrawer(this, UtilityAwcRadarMosaic.labels, UtilityAwcRadarMosaic.sectors) { getContent(product) }
         image = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
         objectAnimate = ObjectAnimate(this, image)
-        toolbar.setOnClickListener { objectNavDrawer.open() }
+        objectToolbar.connectClick { objectNavDrawer.open() }
         image.setMaxZoom(8.0f)
         image.connect(objectNavDrawer) { getContent(product) }
         sector = Utility.readPref(this, prefTokenSector, sector)

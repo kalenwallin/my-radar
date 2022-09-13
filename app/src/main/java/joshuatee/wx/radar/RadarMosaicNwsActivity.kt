@@ -71,7 +71,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
         objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
         touchImage = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
         objectAnimate = ObjectAnimate(this, touchImage)
-        toolbar.setOnClickListener { objectNavDrawer.open() }
+        objectToolbar.connectClick { objectNavDrawer.open() }
         touchImage.setMaxZoom(8.0f)
         touchImage.connect(objectNavDrawer) { getContent() }
         if (arguments.isNotEmpty() && arguments[0] != "") {

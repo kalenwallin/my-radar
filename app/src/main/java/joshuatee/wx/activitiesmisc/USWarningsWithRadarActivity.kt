@@ -73,7 +73,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
         box = VBox.fromResource(this)
         objectAlertSummary = ObjectAlertSummary(this, box, scrollView)
         setupNavDrawer()
-        toolbar.setOnClickListener { objectNavDrawer.open() }
+        objectToolbar.connectClick { objectNavDrawer.open() }
         getContent()
     }
 
