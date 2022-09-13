@@ -23,7 +23,6 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.content.pm.PackageManager
-import android.graphics.Color
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
@@ -33,7 +32,6 @@ import androidx.core.app.TaskStackBuilder
 import androidx.core.content.ContextCompat
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.*
-import androidx.core.view.WindowCompat
 import joshuatee.wx.R
 import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
@@ -119,18 +117,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupWindowOptions() {
         objectToolbarBottom.connect(this)
-//        if (UIPreferences.radarStatusBarTransparent) {
-////            This constant was deprecated in API level 30.
-////            Use Window#setStatusBarColor(int) with a half-translucent color instead.
-////            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-////            window.statusBarColor = Color.TRANSPARENT
-//            if (Build.VERSION.SDK_INT >= 30) {
-//                window.statusBarColor = Color.TRANSPARENT
-//                WindowCompat.setDecorFitsSystemWindows(window, false)
-//            } else {
-//                window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-//            }
-//        }
         if (nexradArguments.archiveMode && !spotterShowSelected) {
             toolbarBottom.visibility = View.GONE
         }
