@@ -223,7 +223,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         withContext(Dispatchers.IO) {
             var animArray = nexradUI.animateDownloadFiles(frameCount)
 //            var timeMilli: Long
-            var priorTime: Long
+//            var priorTime: Long
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
@@ -235,7 +235,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         SystemClock.sleep(delay.toLong())
                     }
                     // formerly priorTime was set at the end but that is goofed up with pause
-                    priorTime = ObjectDateTime.currentTimeMillis()
+                    val priorTime = ObjectDateTime.currentTimeMillis()
                     // added because if paused and then another icon life vel/ref it won't load correctly, likely timing issue
                     if (!inOglAnim) {
                         break
