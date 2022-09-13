@@ -94,7 +94,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
         setupLayout(savedInstanceState)
-        setupWindowOptions()
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
@@ -111,13 +110,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
         }
-    }
-
-    private fun setupWindowOptions() {
         objectToolbarBottom.connect(this)
-        if (nexradArguments.archiveMode && !spotterShowSelected) {
-            toolbarBottom.visibility = View.GONE
-        }
     }
 
     override fun onRestart() {

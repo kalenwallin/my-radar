@@ -93,7 +93,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         } else {
             1
         }
-        setupWindowOptions()
         nexradState = NexradStatePane(this,
                 nexradArguments.numberOfPanes,
                 listOf(R.id.rl1, R.id.rl2, R.id.rl3, R.id.rl4),
@@ -154,11 +153,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
             super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
         }
-        return heightDivider
-    }
-
-    private fun setupWindowOptions() {
         objectToolbarBottom.connect(this)
+        return heightDivider
     }
 
     private fun checkForAutoRefresh() {
