@@ -63,12 +63,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-//    private val handler = Handler(Looper.getMainLooper())
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private var animTriggerDownloads = false
-//    private var locationManager: LocationManager? = null
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradStatePane
