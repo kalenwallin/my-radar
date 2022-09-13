@@ -23,7 +23,6 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.content.pm.PackageManager
-import android.graphics.Color
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
@@ -41,7 +40,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
 import kotlinx.coroutines.*
@@ -101,7 +99,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.setupMultiPaneObjects(nexradArguments)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this, nexradState, nexradSubmenu, ::mapSwitch)
+        nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::mapSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferencesMultipane(this, nexradArguments)
         getContentParallel()
@@ -484,7 +482,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.latD = location.latitude
         nexradState.lonD = location.longitude
         getGpsFromDouble()
-        nexradState.updateLocationDotsMultipane()
+        nexradState.updateLocationDots(nexradArguments)
     }
 
     private fun getGpsFromDouble() {

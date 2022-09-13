@@ -97,7 +97,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this, nexradState, nexradSubmenu, ::mapSwitch)
+        nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::mapSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferences(nexradArguments)
         nexradColorLegend = NexradColorLegend(this, nexradState)

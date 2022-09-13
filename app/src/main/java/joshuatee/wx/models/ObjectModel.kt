@@ -31,7 +31,6 @@ import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.ui.ObjectFab
 import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityImg
 
 class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: String) {
 

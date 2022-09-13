@@ -49,7 +49,13 @@ import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
 import java.io.File
 
-class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, private val nexradSubmenu: NexradSubmenu, val mapSwitch: (String) -> Unit) {
+class NexradUI(
+        val activity: VideoRecordActivity,
+        val nexradState: NexradStatePane,
+        private val nexradSubmenu: NexradSubmenu,
+        val nexradArguments: NexradArguments,
+        val mapSwitch: (String) -> Unit
+) {
 
     // auto update interval, 180 seconds by default
     var interval = 180000
@@ -285,9 +291,9 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
 
     private val locationListener: LocationListener = object : LocationListener {
         override fun onLocationChanged(location: Location) {
-//            if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
-//                makeUseOfNewLocation(location)
-//            }
+            if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
+                makeUseOfNewLocation(location)
+            }
         }
 
         override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {}
@@ -301,13 +307,13 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         nexradState.latD = location.latitude
         nexradState.lonD = location.longitude
         getGPSFromDouble()
-//        nexradState.updateLocationDots(nexradArguments)
+        nexradState.updateLocationDots(nexradArguments)
     }
 
     private fun getGPSFromDouble() {
-//        if (!nexradArguments.archiveMode) {
-//            nexradArguments.locXCurrent = nexradState.latD
-//            nexradArguments.locYCurrent = nexradState.lonD
-//        }
+        if (!nexradArguments.archiveMode) {
+            nexradArguments.locXCurrent = nexradState.latD
+            nexradArguments.locYCurrent = nexradState.lonD
+        }
     }
 }

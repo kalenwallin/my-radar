@@ -332,9 +332,9 @@ class NexradStatePane(
         wxglRenders[index].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
     }
 
-    fun updateLocationDotsMultipane() {
+    fun updateLocationDots(nexradArguments: NexradArguments) {
         wxglRenders.indices.forEach {
-            wxglRenders[it].constructLocationDot(latD, lonD, false)
+            wxglRenders[it].constructLocationDot(latD, lonD, nexradArguments.archiveMode)
             draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 wxglSurfaceViews[it].resetView()
@@ -344,14 +344,15 @@ class NexradStatePane(
         }
     }
 
-    fun updateLocationDots(nexradArguments: NexradArgumentsSinglePane) {
-        render.constructLocationDot(latD, lonD, nexradArguments.archiveMode)
-        draw()
-        if (RadarPreferences.wxoglCenterOnLocation) {
-            WXGLTextObject.hideLabels(wxglTextObjects)
-            WXGLTextObject.showLabels(wxglTextObjects)
-        }
-    }
+    // formerly used just for single pane
+//    fun updateLocationDots(nexradArguments: NexradArgumentsSinglePane) {
+//        render.constructLocationDot(latD, lonD, nexradArguments.archiveMode)
+//        draw()
+//        if (RadarPreferences.wxoglCenterOnLocation) {
+//            WXGLTextObject.hideLabels(wxglTextObjects)
+//            WXGLTextObject.showLabels(wxglTextObjects)
+//        }
+//    }
 
     fun changeTilt(tiltStr: String) {
         tilt = tiltStr
