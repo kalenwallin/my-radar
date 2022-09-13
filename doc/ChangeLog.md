@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55708 2022_09_12
-* [REF] misc refactor
+## 55708 2022_09_13
+* [REF] misc refactor - nexrad
+* [FIX] attempted fix for quad pane nexrad frame sizing issue
 
 ## 55707 2022_09_12
 * [REF] misc refactor - LocationFragment.kt

@@ -31,6 +31,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import joshuatee.wx.Extensions.swap
 import joshuatee.wx.MyApplication
+import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
 import kotlin.math.pow
@@ -94,7 +95,8 @@ object UtilityUI {
 //            return 0
 //        }
         return if (resourceId > 0) {
-            context.resources.getDimensionPixelSize(resourceId)
+            // context.resources.getDimensionPixelSize(resourceId)
+            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, context.resources.getDimensionPixelSize(resourceId).toFloat(), MyApplication.dm).toInt()
         } else {
             0
         }
