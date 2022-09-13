@@ -222,8 +222,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         inOglAnim = true
         withContext(Dispatchers.IO) {
             var animArray = nexradUI.animateDownloadFiles(frameCount)
-//            var timeMilli: Long
-//            var priorTime: Long
             var loopCnt = 0
             while (inOglAnim) {
                 if (animTriggerDownloads) {
