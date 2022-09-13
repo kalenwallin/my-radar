@@ -278,7 +278,6 @@ internal object UtilityMetar {
     // Used only within this class in one spot
     // Used for nexrad radar when obs site is turn on
     //
-    //
     private fun getObservationSites(context: Context, radarSite: String): String {
         val radarLocation = UtilityLocation.getSiteLocation(radarSite)
         val obsListSb = StringBuilder(100)
