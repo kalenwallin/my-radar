@@ -246,8 +246,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
-//            var timeMilli: Long
-//            var priorTime: Long
             var animArray = nexradUI.animateDownloadFilesMultiPane(frameCount)
             var loopCnt = 0
             while (inOglAnim) {
