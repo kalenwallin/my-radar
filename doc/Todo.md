@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* [REF] use ObjectToolbar more (examples: UtilityToolbar and ObjectImageMap)
+* [REF] move auto-update infrastructure into NexradUI
 
 ## Bugs
 * [FIX] if multiple nexrad on homescreen they are not centered properly
