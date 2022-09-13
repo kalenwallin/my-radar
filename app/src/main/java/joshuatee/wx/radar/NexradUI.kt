@@ -21,14 +21,18 @@
 
 package joshuatee.wx.radar
 
+import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.location.Location
 import android.location.LocationListener
+import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.WindowManager
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
@@ -53,8 +57,9 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
     var delay = 0
     val objectImageMap = ObjectImageMap(activity, R.id.map, activity.objectToolbar, activity.objectToolbarBottom, nexradState.wxglSurfaceViews)
 
-    // not used
+    // not used - auto refresh and GPS location
     private val handler = Handler(Looper.getMainLooper())
+    private var locationManager: LocationManager? = null
 
     init {
         objectImageMap.connect(mapSwitch, UtilityImageMap::mapToRid)
@@ -256,6 +261,28 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
     }
 
     // not used
+    private fun checkForAutoRefresh(startRepeatingTask: () -> Unit) {
+        if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
+            interval = 60000 * Utility.readPrefInt(activity, "RADAR_REFRESH_INTERVAL", 3)
+            locationManager = activity.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            if (ContextCompat.checkSelfPermission(activity, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                    || ContextCompat.checkSelfPermission(activity, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            ) {
+                val gpsEnabled = locationManager?.isProviderEnabled(LocationManager.GPS_PROVIDER)
+                if (gpsEnabled != null && gpsEnabled) {
+                    locationManager?.requestLocationUpdates(
+                            LocationManager.GPS_PROVIDER,
+                            (RadarPreferences.locationUpdateInterval * 1000).toLong(),
+                            WXGLNexrad.radarLocationUpdateDistanceInMeters,
+                            locationListener
+                    )
+                }
+            }
+            activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            startRepeatingTask()
+        }
+    }
+
     private val locationListener: LocationListener = object : LocationListener {
         override fun onLocationChanged(location: Location) {
 //            if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
