@@ -164,8 +164,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         objectToolbar.connectClick { Route.severeDash(this) }
         UtilityUI.immersiveMode(this)
         UtilityFileManagement.deleteCacheFiles(this)
-        UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
-        objectToolbar.setTextColor(Color.WHITE)
         delay = UtilityImg.animInterval(this)
     }
 

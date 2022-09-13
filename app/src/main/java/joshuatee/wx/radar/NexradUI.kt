@@ -30,6 +30,7 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
+import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityFavorites
@@ -43,6 +44,8 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
 
     init {
         objectImageMap.connect(mapSwitch, UtilityImageMap::mapToRid)
+        UtilityToolbar.transparentToolbars(activity.toolbar, activity.toolbarBottom)
+        activity.objectToolbar.setTextColor(Color.WHITE)
     }
 
     fun getContentPrep() {

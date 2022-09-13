@@ -130,8 +130,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         UtilityFileManagement.deleteCacheFiles(this)
-        UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
-        objectToolbar.setTextColor(Color.WHITE)
         if (nexradArguments.archiveMode && !spotterShowSelected) {
             toolbarBottom.visibility = View.GONE
         }
