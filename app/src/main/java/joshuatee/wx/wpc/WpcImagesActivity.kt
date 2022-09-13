@@ -80,7 +80,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
         UtilityWpcImages.create()
         objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcImages.groups, UtilityWpcImages.longCodes, UtilityWpcImages.shortCodes, "WPG_IMG")
         objectNavDrawerCombo.connect { getContent() }
-        toolbar.setOnClickListener { objectNavDrawerCombo.open() }
+        objectToolbar.connectClick { objectNavDrawerCombo.open() }
         getContent()
     }
 

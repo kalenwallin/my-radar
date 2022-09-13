@@ -51,7 +51,7 @@ class SpcCompmapActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.shared_multigraphics, false)
         touchImage = TouchImage(this, R.id.iv)
         setupNavDrawer()
-        toolbar.setOnClickListener { objectNavDrawer.open() }
+        objectToolbar.connectClick { objectNavDrawer.open() }
         setupLayerString()
         getContent()
     }
