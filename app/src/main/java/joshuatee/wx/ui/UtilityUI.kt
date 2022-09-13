@@ -90,9 +90,9 @@ object UtilityUI {
     fun navigationBarHeight(context: Context): Int {
         val resourceId = context.resources.getIdentifier("navigation_bar_height", "dimen", "android")
         // assume no nav bar in Android 13
-        if (Build.VERSION.SDK_INT > 32) {
-            return 0
-        }
+//        if (Build.VERSION.SDK_INT > 32) {
+//            return 0
+//        }
         return if (resourceId > 0) {
             context.resources.getDimensionPixelSize(resourceId)
         } else {
