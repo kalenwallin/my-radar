@@ -246,8 +246,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.showViews()
         inOglAnim = true
         withContext(Dispatchers.IO) {
-            var timeMilli: Long
-            var priorTime: Long
+//            var timeMilli: Long
+//            var priorTime: Long
             var animArray = nexradUI.animateDownloadFilesMultiPane(frameCount)
             var loopCnt = 0
             while (inOglAnim) {
@@ -260,7 +260,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         SystemClock.sleep(delay.toLong())
                     }
                     // formerly priorTime was set at the end but that is goofed up with pause
-                    priorTime = ObjectDateTime.currentTimeMillis()
+                    val priorTime = ObjectDateTime.currentTimeMillis()
                     // added because if paused and then another icon life vel/ref it won't load correctly, likely
                     // timing issue
                     if (!inOglAnim) {
@@ -279,7 +279,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                         nexradUI.progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
                     }
                     nexradState.drawAll()
-                    timeMilli = ObjectDateTime.currentTimeMillis()
+                    val timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
                         SystemClock.sleep(delay - (timeMilli - priorTime))
                     }
