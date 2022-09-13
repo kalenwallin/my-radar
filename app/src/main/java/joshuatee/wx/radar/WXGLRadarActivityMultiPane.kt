@@ -157,6 +157,20 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         return heightDivider
     }
 
+    override fun onRestart() {
+        nexradUI.delay = UtilityImg.animInterval(this)
+        inOglAnim = false
+        inOglAnimPaused = false
+        nexradSubmenu.setAnimateToPlay()
+        nexradUI.hideMap()
+        nexradState.wxglTextObjects.forEach {
+            it.initializeLabels(this)
+            it.addLabels()
+        }
+        getContentParallel()
+        super.onRestart()
+    }
+
     private fun checkForAutoRefresh() {
         if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
             nexradUI.interval = 60000 * Utility.readPrefInt(this, "RADAR_REFRESH_INTERVAL", 3)
@@ -177,20 +191,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             startRepeatingTask()
         }
-    }
-
-    override fun onRestart() {
-        nexradUI.delay = UtilityImg.animInterval(this)
-        inOglAnim = false
-        inOglAnimPaused = false
-        nexradSubmenu.setAnimateToPlay()
-        nexradUI.hideMap()
-        nexradState.wxglTextObjects.forEach {
-            it.initializeLabels(this)
-            it.addLabels()
-        }
-        getContentParallel()
-        super.onRestart()
     }
 
     private fun getContent(z: Int) {
