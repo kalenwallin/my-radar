@@ -222,7 +222,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         inOglAnim = true
         withContext(Dispatchers.IO) {
             var animArray = nexradUI.animateDownloadFiles(frameCount)
-            var timeMilli: Long
+//            var timeMilli: Long
             var priorTime: Long
             var loopCnt = 0
             while (inOglAnim) {
@@ -250,7 +250,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         nexradUI.progressUpdate((r + 1).toString(), animArray.size.toString())
                     }
                     nexradState.draw()
-                    timeMilli = ObjectDateTime.currentTimeMillis()
+                    val timeMilli = ObjectDateTime.currentTimeMillis()
                     if ((timeMilli - priorTime) < delay) {
                         SystemClock.sleep(delay - (timeMilli - priorTime))
                     }
