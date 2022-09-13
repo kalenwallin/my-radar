@@ -128,7 +128,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
             }
         }
-        UtilityFileManagement.deleteCacheFiles(this)
         if (nexradArguments.archiveMode && !spotterShowSelected) {
             toolbarBottom.visibility = View.GONE
         }

@@ -33,10 +33,7 @@ import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityFavorites
-import joshuatee.wx.util.UtilityImageMap
-import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.*
 import java.io.File
 
 class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, private val nexradSubmenu: NexradSubmenu, val mapSwitch: (String) -> Unit) {
@@ -48,6 +45,7 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         UtilityToolbar.transparentToolbars(activity.toolbar, activity.toolbarBottom)
         activity.objectToolbar.setTextColor(Color.WHITE)
         activity.objectToolbar.connectClick { Route.severeDash(activity) }
+        UtilityFileManagement.deleteCacheFiles(activity)
 
     }
 

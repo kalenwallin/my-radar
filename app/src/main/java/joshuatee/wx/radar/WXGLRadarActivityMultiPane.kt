@@ -162,7 +162,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun setupWindowOptions() {
         objectToolbarBottom.connect(this)
         UtilityUI.immersiveMode(this)
-        UtilityFileManagement.deleteCacheFiles(this)
         delay = UtilityImg.animInterval(this)
     }
 
