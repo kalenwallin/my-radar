@@ -300,7 +300,14 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
     private fun makeUseOfNewLocation(location: Location) {
         nexradState.latD = location.latitude
         nexradState.lonD = location.longitude
-//        getGPSFromDouble()
+        getGPSFromDouble()
 //        nexradState.updateLocationDots(nexradArguments)
+    }
+
+    private fun getGPSFromDouble() {
+//        if (!nexradArguments.archiveMode) {
+//            nexradArguments.locXCurrent = nexradState.latD
+//            nexradArguments.locYCurrent = nexradState.lonD
+//        }
     }
 }
