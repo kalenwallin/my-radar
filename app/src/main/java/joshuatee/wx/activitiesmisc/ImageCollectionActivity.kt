@@ -77,7 +77,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
         touchImage = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, imageCollection.prefTokenIdx)
         touchImage.connect(objectNavDrawer, ::getContent)
         objectNavDrawer.index = Utility.readPrefInt(this, imageCollection.prefTokenIdx, 0)
-        toolbar.setOnClickListener { objectNavDrawer.open() }
+        objectToolbar.connectClick { objectNavDrawer.open() }
         getContent()
     }
 
