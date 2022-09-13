@@ -276,7 +276,7 @@ class NexradUI(
         objectImageMap.showMap(nexradState.wxglTextObjects)
     }
 
-    fun checkForAutoRefresh(startRepeatingTask: () -> Unit) {
+    fun checkForAutoRefresh() {
         if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
             interval = 60000 * Utility.readPrefInt(activity, "RADAR_REFRESH_INTERVAL", 3)
             locationManager = activity.getSystemService(Context.LOCATION_SERVICE) as LocationManager
@@ -339,4 +339,15 @@ class NexradUI(
             nexradArguments.locYCurrent = nexradState.lonD
         }
     }
+
+    private fun startRepeatingTask() {
+        loopCount = 0
+        handler.removeCallbacks(runnable)
+        runnable.run()
+    }
+
+    fun stopRepeatingTask() {
+        handler.removeCallbacks(runnable)
+    }
+
 }

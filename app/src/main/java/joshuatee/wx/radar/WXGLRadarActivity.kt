@@ -320,7 +320,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.writePreferences(this, nexradArguments)
         // otherwise cpu will spin with no fix but to kill app
         nexradUI.inOglAnim = false
-        stopRepeatingTask()
+        nexradUI.stopRepeatingTask()
         nexradUI.locationManager?.let {
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
                     || ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -345,27 +345,27 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 //        }
 //    }
 
-    private fun startRepeatingTask() {
-        // TODO FIXME move to NexradUI if possible
-        nexradUI.loopCount = 0
-        nexradUI.handler.removeCallbacks(nexradUI.runnable)
-        nexradUI.runnable.run()
-    }
+//    private fun startRepeatingTask() {
+//        // TODO FIXME move to NexradUI if possible
+//        nexradUI.loopCount = 0
+//        nexradUI.handler.removeCallbacks(nexradUI.runnable)
+//        nexradUI.runnable.run()
+//    }
 
-    private fun stopRepeatingTask() {
-        // TODO FIXME move to NexradUI if possible
-        nexradUI.handler.removeCallbacks(nexradUI.runnable)
-    }
+//    private fun stopRepeatingTask() {
+//        // TODO FIXME move to NexradUI if possible
+//        nexradUI.handler.removeCallbacks(nexradUI.runnable)
+//    }
 
     override fun onPause() {
-        stopRepeatingTask()
+        nexradUI.stopRepeatingTask()
         nexradState.onPause()
         super.onPause()
     }
 
     // https://developer.android.com/reference/android/app/Activity
     override fun onResume() {
-        nexradUI.checkForAutoRefresh(::startRepeatingTask)
+        nexradUI.checkForAutoRefresh()
         nexradState.onResume()
         super.onResume()
     }
