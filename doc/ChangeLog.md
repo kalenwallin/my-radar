@@ -2,6 +2,9 @@
 
 # Developer ChangeLog
 
+## 55709 2022_09_13
+* [REF] misc refactor - nexrad
+
 ## 55708 2022_09_13
 * [REF] misc refactor - nexrad
 * [FIX] attempted fix for quad pane nexrad frame sizing issue
