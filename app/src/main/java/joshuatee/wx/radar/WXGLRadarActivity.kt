@@ -97,7 +97,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
-        setupWindowOptions(savedInstanceState)
+        setupLayout(savedInstanceState)
+        setupWindowOptions()
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
@@ -108,14 +109,16 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
-    private fun setupWindowOptions(savedInstanceState: Bundle?) {
+    private fun setupLayout(savedInstanceState: Bundle?) {
         if (Utility.isThemeAllWhite()) {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl_white, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
         }
+    }
+
+    private fun setupWindowOptions() {
         objectToolbarBottom.connect(this)
-        UtilityUI.immersiveMode(this)
         if (UIPreferences.radarStatusBarTransparent) {
 //            This constant was deprecated in API level 30.
 //            Use Window#setStatusBarColor(int) with a half-translucent color instead.

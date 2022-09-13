@@ -161,7 +161,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     private fun setupWindowOptions() {
         objectToolbarBottom.connect(this)
-        UtilityUI.immersiveMode(this)
         delay = UtilityImg.animInterval(this)
     }
 

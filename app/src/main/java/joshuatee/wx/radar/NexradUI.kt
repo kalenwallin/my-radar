@@ -46,7 +46,6 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         activity.objectToolbar.setTextColor(Color.WHITE)
         activity.objectToolbar.connectClick { Route.severeDash(activity) }
         UtilityFileManagement.deleteCacheFiles(activity)
-
     }
 
     fun getContentPrep() {
