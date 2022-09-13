@@ -22,7 +22,12 @@
 package joshuatee.wx.radar
 
 import android.graphics.Color
+import android.location.Location
+import android.location.LocationListener
 import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
 import joshuatee.wx.R
@@ -47,6 +52,9 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
     // delay between animation frames
     var delay = 0
     val objectImageMap = ObjectImageMap(activity, R.id.map, activity.objectToolbar, activity.objectToolbarBottom, nexradState.wxglSurfaceViews)
+
+    // not used
+    private val handler = Handler(Looper.getMainLooper())
 
     init {
         objectImageMap.connect(mapSwitch, UtilityImageMap::mapToRid)
@@ -245,5 +253,27 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
 
     fun showMap() {
         objectImageMap.showMap(nexradState.wxglTextObjects)
+    }
+
+    // not used
+    private val locationListener: LocationListener = object : LocationListener {
+        override fun onLocationChanged(location: Location) {
+//            if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
+//                makeUseOfNewLocation(location)
+//            }
+        }
+
+        override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {}
+
+        override fun onProviderEnabled(provider: String) {}
+
+        override fun onProviderDisabled(provider: String) {}
+    }
+
+    private fun makeUseOfNewLocation(location: Location) {
+        nexradState.latD = location.latitude
+        nexradState.lonD = location.longitude
+//        getGPSFromDouble()
+//        nexradState.updateLocationDots(nexradArguments)
     }
 }
