@@ -42,7 +42,8 @@ import java.io.File
 
 class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePane, private val nexradSubmenu: NexradSubmenu, val mapSwitch: (String) -> Unit) {
 
-    var interval = 180000 // 180 seconds by default
+    // auto update interval, 180 seconds by default
+    var interval = 180000
     val objectImageMap = ObjectImageMap(activity, R.id.map, activity.objectToolbar, activity.objectToolbarBottom, nexradState.wxglSurfaceViews)
 
     init {
