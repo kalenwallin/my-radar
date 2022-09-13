@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55710 2022_09_13
+* [REF] nexrad - move more GPS/auto-update/animation code into NexradUI
 
 ## 55709 2022_09_13
 * [FIX] Hourly will remain a small text size regardless of text size chosen in settings->UI (which can lead to an unusable display of text if too large)

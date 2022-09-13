@@ -54,7 +54,8 @@ class NexradUI(
         val nexradState: NexradStatePane,
         private val nexradSubmenu: NexradSubmenu,
         val nexradArguments: NexradArguments,
-        val mapSwitch: (String) -> Unit
+        val mapSwitch: (String) -> Unit,
+        val getContent: () -> Unit
 ) {
 
     // auto update interval, 180 seconds by default
@@ -66,6 +67,15 @@ class NexradUI(
     // auto refresh and GPS location
     val handler = Handler(Looper.getMainLooper())
     var locationManager: LocationManager? = null
+    var loopCount = 0
+
+    // animation processing
+    var inOglAnim = false
+    var inOglAnimPaused = false
+    var animTriggerDownloads = false
+
+    //
+    var settingsVisited = false
 
     init {
         objectImageMap.connect(mapSwitch, UtilityImageMap::mapToRid)
@@ -285,6 +295,20 @@ class NexradUI(
             }
             activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             startRepeatingTask()
+        }
+    }
+
+    val runnable: Runnable = object : Runnable {
+        override fun run() {
+            if (loopCount > 0) {
+                if (inOglAnim) {
+                    animTriggerDownloads = true
+                } else {
+                    getContent()
+                }
+            }
+            loopCount += 1
+            handler.postDelayed(this, interval.toLong())
         }
     }
 

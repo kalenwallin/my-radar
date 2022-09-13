@@ -55,11 +55,12 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     companion object { const val RID = "" }
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-    private var loopCount = 0
-    private var inOglAnim = false
-    private var inOglAnimPaused = false
-    private var animTriggerDownloads = false
-    private var settingsVisited = false
+    // TODO FIXME move below 5 to NexradUI
+//    private var loopCount = 0
+//    private var inOglAnim = false
+//    private var inOglAnimPaused = false
+//    private var animTriggerDownloads = false
+//    private var settingsVisited = false
     private var landScape = false
     private var nexradArguments = NexradArgumentsMultipane()
     private lateinit var nexradState: NexradStatePane
@@ -90,7 +91,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradState.setupMultiPaneObjects(nexradArguments)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
-        nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::mapSwitch)
+        nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::mapSwitch, ::getContentParallel)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferencesMultipane(this, nexradArguments)
         getContentParallel()
@@ -147,9 +148,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     override fun onRestart() {
+        // FIXME TODO NexradUI
         nexradUI.delay = UtilityImg.animInterval(this)
-        inOglAnim = false
-        inOglAnimPaused = false
+        nexradUI.inOglAnim = false
+        nexradUI.inOglAnimPaused = false
         nexradSubmenu.setAnimateToPlay()
         nexradUI.hideMap()
         nexradState.wxglTextObjects.forEach {
@@ -192,31 +194,31 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 nexradUI::getGPSFromDouble,
                 nexradState::getLatLon,
                 false,
-                settingsVisited
+                nexradUI.settingsVisited
         )
-        settingsVisited = false
+        nexradUI.settingsVisited = false
     }
 
     private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         nexradState.showViews()
-        inOglAnim = true
+        nexradUI.inOglAnim = true
         withContext(Dispatchers.IO) {
             var animArray = nexradUI.animateDownloadFilesMultiPane(frameCount)
             var loopCnt = 0
-            while (inOglAnim) {
-                if (animTriggerDownloads) {
+            while (nexradUI.inOglAnim) {
+                if (nexradUI.animTriggerDownloads) {
                     animArray = nexradUI.animateDownloadFilesMultiPane(frameCount)
-                    animTriggerDownloads = false
+                    nexradUI.animTriggerDownloads = false
                 }
                 for (r in animArray[0].indices) {
-                    while (inOglAnimPaused) {
+                    while (nexradUI.inOglAnimPaused) {
                         SystemClock.sleep(nexradUI.delay.toLong())
                     }
                     // formerly priorTime was set at the end but that is goofed up with pause
                     val priorTime = ObjectDateTime.currentTimeMillis()
                     // added because if paused and then another icon life vel/ref it won't load correctly, likely
                     // timing issue
-                    if (!inOglAnim) {
+                    if (!nexradUI.inOglAnim) {
                         break
                     }
                     if (loopCnt > 0) {
@@ -236,7 +238,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     if ((timeMilli - priorTime) < nexradUI.delay) {
                         SystemClock.sleep(nexradUI.delay - (timeMilli - priorTime))
                     }
-                    if (!inOglAnim) {
+                    if (!nexradUI.inOglAnim) {
                         break
                     }
                     if (r == animArray[0].lastIndex) {
@@ -255,8 +257,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun stopAnimationAndGetContent() {
-        inOglAnim = false
-        inOglAnimPaused = false
+        nexradUI.inOglAnim = false
+        nexradUI.inOglAnimPaused = false
         // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
         // otherwise the new selection might overwrite in the OGLR object - hack
         if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
@@ -268,7 +270,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
-        if (inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
+        if (nexradUI.inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
             stopAnimationAndGetContent()
             if (item.itemId == R.id.action_a) {
                 return true
@@ -277,7 +279,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         when (item.itemId) {
             R.id.action_help -> UtilityRadarUI.showHelp(this)
             R.id.action_share -> startScreenRecord()
-            R.id.action_settings -> { settingsVisited = true; Route.settingsRadar(this) }
+            R.id.action_settings -> { nexradUI.settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, "raw:radar_legend", "Radar Markers")
             R.id.action_radar_site_status_l3 -> Route.webView(this, "http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended")
             R.id.action_radar_site_status_l2 -> Route.webView(this, "http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended")
@@ -341,8 +343,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun pauseButtonTapped() {
-        if (inOglAnim) {
-            inOglAnimPaused = if (!inOglAnimPaused) {
+        if (nexradUI.inOglAnim) {
+            nexradUI.inOglAnimPaused = if (!nexradUI.inOglAnimPaused) {
                 nexradSubmenu.setAnimateToResume()
                 true
             } else {
@@ -389,7 +391,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         super.onStop()
         nexradState.writePreferencesMultipaneOnStop(this, nexradArguments.doNotSavePref)
         // otherwise cpu will spin with no fix but to kill app
-        inOglAnim = false
+        nexradUI.inOglAnim = false
         stopRepeatingTask()
         nexradUI.locationManager?.let {
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -399,28 +401,30 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         }
     }
 
-    private val runnable: Runnable = object : Runnable {
-        override fun run() {
-            if (loopCount > 0) {
-                if (inOglAnim) {
-                    animTriggerDownloads = true
-                } else {
-                    getContentParallel()
-                }
-            }
-            loopCount += 1
-            nexradUI.handler.postDelayed(this, nexradUI.interval.toLong())
-        }
-    }
+//    private val runnable: Runnable = object : Runnable {
+//        override fun run() {
+//            if (loopCount > 0) {
+//                if (inOglAnim) {
+//                    animTriggerDownloads = true
+//                } else {
+//                    getContentParallel()
+//                }
+//            }
+//            loopCount += 1
+//            nexradUI.handler.postDelayed(this, nexradUI.interval.toLong())
+//        }
+//    }
 
     private fun startRepeatingTask() {
-        loopCount = 0
-        nexradUI.handler.removeCallbacks(runnable)
-        runnable.run()
+        // TODO FIXME NexradUI
+        nexradUI.loopCount = 0
+        nexradUI.handler.removeCallbacks(nexradUI.runnable)
+        nexradUI.runnable.run()
     }
 
     private fun stopRepeatingTask() {
-        nexradUI.handler.removeCallbacks(runnable)
+        // TODO FIXME NexradUI
+        nexradUI.handler.removeCallbacks(nexradUI.runnable)
     }
 
     override fun onPause() {
@@ -461,7 +465,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     }
 
     private fun toggleAnimate() {
-        if (inOglAnim) {
+        if (nexradUI.inOglAnim) {
             stopAnimationAndGetContent()
         } else {
             animateRadar(To.int(RadarPreferences.uiAnimIconFrames))

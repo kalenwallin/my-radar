@@ -25,7 +25,6 @@ import android.content.Context
 import android.view.Gravity
 import android.view.View
 import androidx.appcompat.widget.Toolbar
-import joshuatee.wx.objects.TextSize
 
 class CardVerticalText(context: Context, numberOfColumns: Int) {
 
