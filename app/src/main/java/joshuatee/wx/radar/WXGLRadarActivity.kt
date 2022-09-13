@@ -119,18 +119,18 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupWindowOptions() {
         objectToolbarBottom.connect(this)
-        if (UIPreferences.radarStatusBarTransparent) {
-//            This constant was deprecated in API level 30.
-//            Use Window#setStatusBarColor(int) with a half-translucent color instead.
-//            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-//            window.statusBarColor = Color.TRANSPARENT
-            if (Build.VERSION.SDK_INT >= 30) {
-                window.statusBarColor = Color.TRANSPARENT
-                WindowCompat.setDecorFitsSystemWindows(window, false)
-            } else {
-                window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            }
-        }
+//        if (UIPreferences.radarStatusBarTransparent) {
+////            This constant was deprecated in API level 30.
+////            Use Window#setStatusBarColor(int) with a half-translucent color instead.
+////            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+////            window.statusBarColor = Color.TRANSPARENT
+//            if (Build.VERSION.SDK_INT >= 30) {
+//                window.statusBarColor = Color.TRANSPARENT
+//                WindowCompat.setDecorFitsSystemWindows(window, false)
+//            } else {
+//                window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+//            }
+//        }
         if (nexradArguments.archiveMode && !spotterShowSelected) {
             toolbarBottom.visibility = View.GONE
         }

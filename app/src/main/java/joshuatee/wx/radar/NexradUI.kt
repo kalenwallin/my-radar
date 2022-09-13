@@ -22,6 +22,9 @@
 package joshuatee.wx.radar
 
 import android.graphics.Color
+import android.os.Build
+import android.view.WindowManager
+import androidx.core.view.WindowCompat
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
@@ -29,6 +32,7 @@ import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.UtilityToolbar
@@ -46,6 +50,21 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         activity.objectToolbar.setTextColor(Color.WHITE)
         activity.objectToolbar.connectClick { Route.severeDash(activity) }
         UtilityFileManagement.deleteCacheFiles(activity)
+
+        if (nexradState.numberOfPanes == 1) {
+            if (UIPreferences.radarStatusBarTransparent) {
+//            This constant was deprecated in API level 30.
+//            Use Window#setStatusBarColor(int) with a half-translucent color instead.
+//            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+//            window.statusBarColor = Color.TRANSPARENT
+                if (Build.VERSION.SDK_INT >= 30) {
+                    activity.window.statusBarColor = Color.TRANSPARENT
+                    WindowCompat.setDecorFitsSystemWindows(activity.window, false)
+                } else {
+                    activity.window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+                }
+            }
+        }
     }
 
     fun getContentPrep() {
