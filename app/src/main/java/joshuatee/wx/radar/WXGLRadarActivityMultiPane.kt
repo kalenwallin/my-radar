@@ -373,16 +373,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradUI.setToolbarTitle()
     }
 
-//    private fun mapSwitch(newRadarSite: String) {
-//        nexradUI.hideMap()
-//        if (RadarPreferences.dualpaneshareposn) {
-//            nexradState.adjustAllPanesTo(newRadarSite)
-//        } else {
-//            nexradState.adjustOnePaneTo(nexradState.curRadar, newRadarSite)
-//        }
-//        getContentParallel()
-//    }
-
     override fun onStop() {
         super.onStop()
         nexradState.writePreferencesMultipaneOnStop(this, nexradArguments.doNotSavePref)

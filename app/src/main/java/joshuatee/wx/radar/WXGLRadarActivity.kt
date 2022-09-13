@@ -302,12 +302,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
-//    private fun mapSwitch(newRadarSite: String) {
-//        nexradUI.hideMap()
-//        nexradState.adjustPaneTo(newRadarSite)
-//        getContent()
-//    }
-
     private fun toggleFavorite() {
         UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, FavoriteType.RID)
     }
