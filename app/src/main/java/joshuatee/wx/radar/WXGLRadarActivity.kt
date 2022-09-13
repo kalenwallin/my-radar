@@ -113,9 +113,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradUI.delay = UtilityImg.animInterval(this)
         nexradUI.inOglAnim = false
         nexradUI.inOglAnimPaused = false
+        nexradUI.hideMap()
         nexradSubmenu.setStarButton()
         nexradSubmenu.setAnimateToPlay()
-        nexradUI.hideMap()
         nexradState.wxglTextObjects.forEach {
             it.initializeLabels(this)
             it.addLabels()
