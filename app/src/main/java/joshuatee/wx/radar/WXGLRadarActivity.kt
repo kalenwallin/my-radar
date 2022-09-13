@@ -285,6 +285,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
+    // TODO FIXME next 8 methods
     private fun animateRadar(frameCount: Int) {
         nexradSubmenu.setAnimateToStop()
         nexradSubmenu.setAnimateToPause()
