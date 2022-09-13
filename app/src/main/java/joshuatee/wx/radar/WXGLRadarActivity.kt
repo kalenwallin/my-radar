@@ -72,7 +72,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private var animTriggerDownloads = false
-    private var delay = 0
     private var locationManager: LocationManager? = null
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsSinglePane()
@@ -119,11 +118,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (nexradArguments.archiveMode && !spotterShowSelected) {
             toolbarBottom.visibility = View.GONE
         }
-        delay = UtilityImg.animInterval(this)
     }
 
     override fun onRestart() {
-        delay = UtilityImg.animInterval(this)
+        nexradUI.delay = UtilityImg.animInterval(this)
         inOglAnim = false
         inOglAnimPaused = false
         nexradSubmenu.setStarButton()
@@ -214,7 +212,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
                 for (r in animArray.indices) {
                     while (inOglAnimPaused) {
-                        SystemClock.sleep(delay.toLong())
+                        SystemClock.sleep(nexradUI.delay.toLong())
                     }
                     // formerly priorTime was set at the end but that is goofed up with pause
                     val priorTime = ObjectDateTime.currentTimeMillis()
@@ -233,15 +231,15 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                     nexradState.draw()
                     val timeMilli = ObjectDateTime.currentTimeMillis()
-                    if ((timeMilli - priorTime) < delay) {
-                        SystemClock.sleep(delay - (timeMilli - priorTime))
+                    if ((timeMilli - priorTime) < nexradUI.delay) {
+                        SystemClock.sleep(nexradUI.delay - (timeMilli - priorTime))
                     }
                     if (!inOglAnim) {
                         break
                     }
                     // sleep twice as long after the last frame
                     if (r == animArray.lastIndex) {
-                        SystemClock.sleep(delay.toLong() * 2)
+                        SystemClock.sleep(nexradUI.delay.toLong() * 2)
                     }
                 }
                 loopCnt += 1

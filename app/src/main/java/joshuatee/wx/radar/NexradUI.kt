@@ -44,6 +44,8 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
 
     // auto update interval, 180 seconds by default
     var interval = 180000
+    // delay between animation frames
+    var delay = 0
     val objectImageMap = ObjectImageMap(activity, R.id.map, activity.objectToolbar, activity.objectToolbarBottom, nexradState.wxglSurfaceViews)
 
     init {
@@ -52,6 +54,7 @@ class NexradUI(val activity: VideoRecordActivity, val nexradState: NexradStatePa
         activity.objectToolbar.setTextColor(Color.WHITE)
         activity.objectToolbar.connectClick { Route.severeDash(activity) }
         UtilityFileManagement.deleteCacheFiles(activity)
+        delay = UtilityImg.animInterval(activity)
 
         if (nexradState.numberOfPanes == 1) {
             if (UIPreferences.radarStatusBarTransparent) {
