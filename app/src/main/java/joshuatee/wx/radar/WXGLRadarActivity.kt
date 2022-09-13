@@ -329,34 +329,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-//    private val runnable: Runnable = object : Runnable {
-//        override fun run() {
-//            if (loopCount > 0) {
-//                if (inOglAnim) {
-//                    animTriggerDownloads = true
-//                } else {
-//                    getContent()
-////                        val currentTime = ObjectDateTime.currentTimeMillis()
-////                        lastRefresh = currentTime / 1000
-//                }
-//            }
-//            loopCount += 1
-//            nexradUI.handler.postDelayed(this, nexradUI.interval.toLong())
-//        }
-//    }
-
-//    private fun startRepeatingTask() {
-//        // TODO FIXME move to NexradUI if possible
-//        nexradUI.loopCount = 0
-//        nexradUI.handler.removeCallbacks(nexradUI.runnable)
-//        nexradUI.runnable.run()
-//    }
-
-//    private fun stopRepeatingTask() {
-//        // TODO FIXME move to NexradUI if possible
-//        nexradUI.handler.removeCallbacks(nexradUI.runnable)
-//    }
-
     override fun onPause() {
         nexradUI.stopRepeatingTask()
         nexradState.onPause()
