@@ -63,9 +63,9 @@ class NexradUI(
     var delay = 0
     val objectImageMap = ObjectImageMap(activity, R.id.map, activity.objectToolbar, activity.objectToolbarBottom, nexradState.wxglSurfaceViews)
 
-    // not used - auto refresh and GPS location
-    private val handler = Handler(Looper.getMainLooper())
-    private var locationManager: LocationManager? = null
+    // auto refresh and GPS location
+    val handler = Handler(Looper.getMainLooper())
+    var locationManager: LocationManager? = null
 
     init {
         objectImageMap.connect(mapSwitch, UtilityImageMap::mapToRid)
@@ -266,8 +266,7 @@ class NexradUI(
         objectImageMap.showMap(nexradState.wxglTextObjects)
     }
 
-    // not used
-    private fun checkForAutoRefresh(startRepeatingTask: () -> Unit) {
+    fun checkForAutoRefresh(startRepeatingTask: () -> Unit) {
         if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
             interval = 60000 * Utility.readPrefInt(activity, "RADAR_REFRESH_INTERVAL", 3)
             locationManager = activity.getSystemService(Context.LOCATION_SERVICE) as LocationManager
@@ -289,7 +288,7 @@ class NexradUI(
         }
     }
 
-    private val locationListener: LocationListener = object : LocationListener {
+    val locationListener: LocationListener = object : LocationListener {
         override fun onLocationChanged(location: Location) {
             if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
                 makeUseOfNewLocation(location)
@@ -310,7 +309,7 @@ class NexradUI(
         nexradState.updateLocationDots(nexradArguments)
     }
 
-    private fun getGPSFromDouble() {
+    fun getGPSFromDouble() {
         if (!nexradArguments.archiveMode) {
             nexradArguments.locXCurrent = nexradState.latD
             nexradArguments.locYCurrent = nexradState.lonD

@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* [REF] move auto-update infrastructure into NexradUI
+* [REF] 
 
 ## Bugs
 * [FIX] if multiple nexrad on homescreen they are not centered properly

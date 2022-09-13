@@ -108,6 +108,11 @@ class Text(val context: Context) {
         refreshTextSize(size)
     }
 
+    fun setSizeHourly() {
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(14, context))
+//        UtilityUI.spToPx(14, context)
+    }
+
     var color
         get() = tv.currentTextColor
         set(newValue) { tv.setTextColor(newValue) }

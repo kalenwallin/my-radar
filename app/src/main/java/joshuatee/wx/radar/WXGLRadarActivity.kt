@@ -21,11 +21,7 @@
 
 package joshuatee.wx.radar
 
-import android.content.Context
 import android.content.pm.PackageManager
-import android.location.Location
-import android.location.LocationListener
-import android.location.LocationManager
 import android.os.*
 import androidx.core.app.NavUtils
 import androidx.core.app.TaskStackBuilder
@@ -67,12 +63,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-    private val handler = Handler(Looper.getMainLooper())
+//    private val handler = Handler(Looper.getMainLooper())
     private var loopCount = 0
     private var inOglAnim = false
     private var inOglAnimPaused = false
     private var animTriggerDownloads = false
-    private var locationManager: LocationManager? = null
+//    private var locationManager: LocationManager? = null
     private var settingsVisited = false
     private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradStatePane
@@ -128,27 +124,27 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         super.onRestart()
     }
 
-    private fun checkForAutoRefresh() {
-        if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
-            nexradUI.interval = 60000 * Utility.readPrefInt(this, "RADAR_REFRESH_INTERVAL", 3)
-            locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
-            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                    || ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-            ) {
-                val gpsEnabled = locationManager?.isProviderEnabled(LocationManager.GPS_PROVIDER)
-                if (gpsEnabled != null && gpsEnabled) {
-                    locationManager?.requestLocationUpdates(
-                            LocationManager.GPS_PROVIDER,
-                            (RadarPreferences.locationUpdateInterval * 1000).toLong(),
-                            WXGLNexrad.radarLocationUpdateDistanceInMeters,
-                            locationListener
-                    )
-                }
-            }
-            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            startRepeatingTask()
-        }
-    }
+//    private fun checkForAutoRefresh() {
+//        if (RadarPreferences.wxoglRadarAutoRefresh || RadarPreferences.locationDotFollowsGps) {
+//            nexradUI.interval = 60000 * Utility.readPrefInt(this, "RADAR_REFRESH_INTERVAL", 3)
+//            locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+//            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+//                    || ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+//            ) {
+//                val gpsEnabled = locationManager?.isProviderEnabled(LocationManager.GPS_PROVIDER)
+//                if (gpsEnabled != null && gpsEnabled) {
+//                    locationManager?.requestLocationUpdates(
+//                            LocationManager.GPS_PROVIDER,
+//                            (RadarPreferences.locationUpdateInterval * 1000).toLong(),
+//                            WXGLNexrad.radarLocationUpdateDistanceInMeters,
+//                            locationListener
+//                    )
+//                }
+//            }
+//            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+//            startRepeatingTask()
+//        }
+//    }
 
     @Synchronized private fun getContent() {
         nexradUI.getContentPrep()
@@ -157,7 +153,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             NexradDraw.plotRadar(
                     nexradState.render,
                     nexradArguments.urlStr,
-                    ::getGPSFromDouble,
+                    nexradUI::getGPSFromDouble,
                     nexradState::getLatLon,
                     nexradArguments.archiveMode
             )
@@ -184,7 +180,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 nexradState.wxglTextObjects,
                 nexradUI.objectImageMap,
                 nexradState.wxglSurfaceViews,
-                ::getGPSFromDouble,
+                nexradUI::getGPSFromDouble,
                 nexradState::getLatLon,
                 nexradArguments.archiveMode,
                 settingsVisited
@@ -347,11 +343,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         // otherwise cpu will spin with no fix but to kill app
         inOglAnim = false
         stopRepeatingTask()
-        locationManager?.let {
+        nexradUI.locationManager?.let {
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
                     || ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
             )
-                it.removeUpdates(locationListener)
+                it.removeUpdates(nexradUI.locationListener)
         }
     }
 
@@ -367,18 +363,18 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             loopCount += 1
-            handler.postDelayed(this, nexradUI.interval.toLong())
+            nexradUI.handler.postDelayed(this, nexradUI.interval.toLong())
         }
     }
 
     private fun startRepeatingTask() {
         loopCount = 0
-        handler.removeCallbacks(runnable)
+        nexradUI.handler.removeCallbacks(runnable)
         runnable.run()
     }
 
     private fun stopRepeatingTask() {
-        handler.removeCallbacks(runnable)
+        nexradUI.handler.removeCallbacks(runnable)
     }
 
     override fun onPause() {
@@ -389,40 +385,40 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     // https://developer.android.com/reference/android/app/Activity
     override fun onResume() {
-        checkForAutoRefresh()
+        nexradUI.checkForAutoRefresh(::startRepeatingTask)
         nexradState.onResume()
         super.onResume()
     }
 
-    private val locationListener: LocationListener = object : LocationListener {
-        override fun onLocationChanged(location: Location) {
-            if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
-                makeUseOfNewLocation(location)
-            }
-        }
-
-        override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {}
-
-        override fun onProviderEnabled(provider: String) {}
-
-        override fun onProviderDisabled(provider: String) {}
-    }
-
-    private fun makeUseOfNewLocation(location: Location) {
-        nexradState.latD = location.latitude
-        nexradState.lonD = location.longitude
-        getGPSFromDouble()
-        nexradState.updateLocationDots(nexradArguments)
-    }
-
-    // FIXME TODO in NexradArgumentsSinglePane, move archivedMode to parent class
-    // move this method to NexradUI
-    private fun getGPSFromDouble() {
-        if (!nexradArguments.archiveMode) {
-            nexradArguments.locXCurrent = nexradState.latD
-            nexradArguments.locYCurrent = nexradState.lonD
-        }
-    }
+//    private val locationListener: LocationListener = object : LocationListener {
+//        override fun onLocationChanged(location: Location) {
+//            if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
+//                makeUseOfNewLocation(location)
+//            }
+//        }
+//
+//        override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {}
+//
+//        override fun onProviderEnabled(provider: String) {}
+//
+//        override fun onProviderDisabled(provider: String) {}
+//    }
+//
+//    private fun makeUseOfNewLocation(location: Location) {
+//        nexradState.latD = location.latitude
+//        nexradState.lonD = location.longitude
+//        getGPSFromDouble()
+//        nexradState.updateLocationDots(nexradArguments)
+//    }
+//
+//    // FIXME TODO in NexradArgumentsSinglePane, move archivedMode to parent class
+//    // move this method to NexradUI
+//    private fun getGPSFromDouble() {
+//        if (!nexradArguments.archiveMode) {
+//            nexradArguments.locXCurrent = nexradState.latD
+//            nexradArguments.locYCurrent = nexradState.lonD
+//        }
+//    }
 
     private fun longPressRadarSiteSwitch(s: String) {
         nexradState.radarSite = s.split(" ")[0]

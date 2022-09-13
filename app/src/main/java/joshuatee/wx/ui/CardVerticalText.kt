@@ -58,7 +58,8 @@ class CardVerticalText(context: Context, numberOfColumns: Int) {
         if (list.size == textViews.size) {
             list.indices.forEach {
                 textViews[it].text = list[it]
-                textViews[it].refreshTextSize(TextSize.SMALL)
+                textViews[it].setSizeHourly()
+//                textViews[it].refreshTextSize(TextSize.SMALL)
             }
         }
     }
