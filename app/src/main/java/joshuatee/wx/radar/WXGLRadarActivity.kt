@@ -257,6 +257,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     if (!inOglAnim) {
                         break
                     }
+                    // sleep twice as long after the last frame
                     if (r == animArray.lastIndex) {
                         SystemClock.sleep(delay.toLong() * 2)
                     }
