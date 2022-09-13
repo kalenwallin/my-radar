@@ -165,7 +165,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityUI.immersiveMode(this)
         UtilityFileManagement.deleteCacheFiles(this)
         UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
-        toolbar.setTitleTextColor(Color.WHITE)
+        objectToolbar.setTextColor(Color.WHITE)
         delay = UtilityImg.animInterval(this)
     }
 

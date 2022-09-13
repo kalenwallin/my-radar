@@ -52,5 +52,9 @@ class ObjectToolbar(private val toolbar: Toolbar) {
         toolbar.setOnClickListener(fn)
     }
 
+    fun setTextColor(color: Int) {
+        toolbar.setTitleTextColor(color)
+    }
+
     fun get() = toolbar
 }
