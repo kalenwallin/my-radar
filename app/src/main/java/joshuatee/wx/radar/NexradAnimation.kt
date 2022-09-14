@@ -28,7 +28,7 @@ import java.io.File
 class NexradAnimation(
         val activity: VideoRecordActivity,
         val nexradState: NexradStatePane,
-        val nexradUI: NexradUI,
+        private val nexradUI: NexradUI,
         val nexradArguments: NexradArguments
 ) {
 
