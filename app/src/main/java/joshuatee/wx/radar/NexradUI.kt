@@ -207,6 +207,7 @@ class NexradUI(
             try {
                 animArray[z].indices.forEach { r ->
                     val file = File(activity.filesDir, animArray[z][r])
+                    // FIXME TODO method to gen filename here and in anim code
                     activity.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
                     if (!file.renameTo(File(activity.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
                         UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
