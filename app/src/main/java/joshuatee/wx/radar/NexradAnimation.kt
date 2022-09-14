@@ -66,8 +66,7 @@ class NexradAnimation(
         }
     }
 
-    // used by animation in single pane
-    private fun progressUpdate(vararg values: String) {
+    private fun progressUpdateSinglePane(vararg values: String) {
         if (To.int(values[1]) > 1) {
             val list = WXGLNexrad.getRadarInfo(activity, "").split(" ")
             if (list.size > 3)
@@ -112,9 +111,9 @@ class NexradAnimation(
                     }
                     launch(uiDispatcher) {
                         if (nexradState.numberOfPanes > 1) {
-                            progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
+                            progressUpdateMultiPane((r + 1).toString(), animArray[0].size.toString())
                         } else {
-                            progressUpdate((r + 1).toString(), animArray[0].size.toString())
+                            progressUpdateSinglePane((r + 1).toString(), animArray[0].size.toString())
                         }
                     }
                     nexradState.drawAll()
