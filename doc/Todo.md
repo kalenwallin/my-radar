@@ -2,12 +2,10 @@
 # TODOs
 
 ## Refactor
-* [REF]
+* [REF] wxglRender.constructPolygons - move urlStr to end and make default arg of ""
 
 ## Bugs
-* [FIX] animate and then hit product button - downloads twice
 * [FIX] location dot on main screen sometimes shows as black
-* [FIX] if multiple nexrad on homescreen they are not centered properly
 * [FIX] USAlerts state count is not accurate
 * [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 * [FIX] chromeOS: text size for observations in nexrad
@@ -20,7 +18,7 @@
 * [FIX] separate the cc/7day notif timer from the widget download timer
 * [ADD] UtilityWidget.uriShareAndGenerate try some new suggested code for grant perms on fileprovider
 * [ADD] debug option with circular log for downloads
-* [REF] migrate all to Future* (BackgroundFetch, Nexrad)
+* [REF] migrate all to Future* (BackgroundFetch)
 
 ## Deprecations
 * [FIX] onStop? (onBackPressedDispatcher see SettingsUI)onBackPressed deprecated

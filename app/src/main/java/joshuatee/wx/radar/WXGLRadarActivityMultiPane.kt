@@ -50,7 +50,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     companion object { const val RID = "" }
 
-//    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private var landScape = false
     private var nexradArguments = NexradArgumentsMultipane()
     private lateinit var nexradState: NexradStatePane

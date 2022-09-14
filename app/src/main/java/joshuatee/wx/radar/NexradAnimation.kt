@@ -43,13 +43,13 @@ class NexradAnimation(
         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
             animArray[paneIndex] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
             try {
-                // FIXME TODO rename indices z and r to something like paneIndex and frameIndex
-                animArray[paneIndex].indices.forEach { r ->
-                    val file = File(activity.filesDir, animArray[paneIndex][r])
-                    val fileName = getFilename(paneIndex, r, wxglRender)
+                animArray[paneIndex].indices.forEach { frameIndex ->
+                    val file = File(activity.filesDir, animArray[paneIndex][frameIndex])
+                    val fileName = getFilename(paneIndex, frameIndex, wxglRender)
                     activity.deleteFile(fileName)
-                    if (!file.renameTo(File(activity.filesDir, fileName)))
+                    if (!file.renameTo(File(activity.filesDir, fileName))) {
                         UtilityLog.d("wx", "Problem moving to $fileName")
+                    }
                 }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
@@ -58,7 +58,8 @@ class NexradAnimation(
         return animArray
     }
 
-    private fun getFilename(paneIndex: Int, r: Int, wxglRender: WXGLRender) = (paneIndex + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString()
+    private fun getFilename(paneIndex: Int, frameIndex: Int, wxglRender: WXGLRender) =
+            (paneIndex + 1).toString() + wxglRender.product + "nexrad_anim" + frameIndex.toString()
 
     private fun progressUpdateMultiPane(vararg values: String) {
         if (To.int(values[1]) > 1) {
@@ -91,8 +92,7 @@ class NexradAnimation(
                     animArray = animateDownloadFiles(frameCount)
                     nexradUI.animTriggerDownloads = false
                 }
-                // FIXME TODO rename indices z and r to something like paneIndex and frameIndex
-                for (r in animArray[0].indices) {
+                for (frameIndex in animArray[0].indices) {
                     while (nexradUI.inOglAnimPaused) {
                         SystemClock.sleep(nexradUI.delay.toLong())
                     }
@@ -105,18 +105,18 @@ class NexradAnimation(
                     }
                     if (loopCnt > 0) {
                         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-                            wxglRender.constructPolygons(getFilename(paneIndex, r, wxglRender), "", false)
+                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender), "", false)
                         }
                     } else {
                         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-                            wxglRender.constructPolygons(getFilename(paneIndex, r, wxglRender), "", true)
+                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender), "", true)
                         }
                     }
                     launch(uiDispatcher) {
                         if (nexradState.numberOfPanes > 1) {
-                            progressUpdateMultiPane((r + 1).toString(), animArray[0].size.toString())
+                            progressUpdateMultiPane((frameIndex + 1).toString(), animArray[0].size.toString())
                         } else {
-                            progressUpdateSinglePane((r + 1).toString(), animArray[0].size.toString())
+                            progressUpdateSinglePane((frameIndex + 1).toString(), animArray[0].size.toString())
                         }
                     }
                     nexradState.drawAll()
@@ -128,7 +128,7 @@ class NexradAnimation(
                         break
                     }
                     // sleep twice as long after the last frame
-                    if (r == animArray[0].lastIndex) {
+                    if (frameIndex == animArray[0].lastIndex) {
                         SystemClock.sleep(nexradUI.delay.toLong() * 2)
                     }
                 }

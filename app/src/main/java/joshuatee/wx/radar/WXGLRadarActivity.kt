@@ -45,7 +45,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     // 2: State - NO LONGER NEEDED
     // 3: Product ( optional )
     // 4: Fixed site ( simply having a 4th arg will prevent remember location from working )
-    // 4: URL String ( optional, archive )
+    // 4: URL String ( optional, archive from SPC Storm reports long-press (deprecated))
     // 5: X ( optional, archive )
     // 6: Y ( optional, archive )
     //
@@ -59,7 +59,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         var spotterShowSelected = false
     }
 
-//    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradStatePane
     private lateinit var nexradSubmenu: NexradSubmenu
@@ -163,7 +162,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
         if (nexradUI.inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
-            nexradUI.stopAnimationAndGetContent()
+            if (item.itemId == R.id.action_n0q || item.itemId == R.id.action_n0u) {
+                nexradUI.stopAnimation()
+            } else {
+                nexradUI.stopAnimationAndGetContent()
+            }
             if (item.itemId == R.id.action_a) {
                 return true
             }
