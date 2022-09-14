@@ -44,7 +44,6 @@ import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
-import java.io.File
 
 class NexradUI(
         val activity: VideoRecordActivity,
@@ -180,48 +179,6 @@ class NexradUI(
                 activity.toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
             else
                 activity.toolbar.subtitle = ""
-        } else {
-            activity.toolbar.subtitle = "Problem downloading"
-        }
-    }
-
-//    fun animateDownloadFiles(frameCount: Int): Array<String> {
-//        val animArray = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, nexradState.radarSite, nexradState.product).toTypedArray()
-//        try {
-//            animArray.indices.forEach {
-//                val file = File(activity.filesDir, animArray[it])
-//                activity.deleteFile("nexrad_anim$it")
-//                if (!file.renameTo(File(activity.filesDir, "nexrad_anim$it")))
-//                    UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
-//            }
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
-//        return animArray
-//    }
-
-    fun animateDownloadFiles(frameCount: Int): Array<Array<String>> {
-        val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
-        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-            animArray[z] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
-            try {
-                animArray[z].indices.forEach { r ->
-                    val file = File(activity.filesDir, animArray[z][r])
-                    // FIXME TODO method to gen filename here and in anim code
-                    activity.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-                    if (!file.renameTo(File(activity.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
-                        UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-                }
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
-            }
-        }
-        return animArray
-    }
-
-    fun progressUpdateMultiPane(vararg values: String) {
-        if (To.int(values[1]) > 1) {
-            setSubTitleMultiPane(values[0], values[1])
         } else {
             activity.toolbar.subtitle = "Problem downloading"
         }

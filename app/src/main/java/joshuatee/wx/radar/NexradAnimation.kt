@@ -21,6 +21,10 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.util.To
+import joshuatee.wx.util.UtilityLog
+import java.io.File
+
 class NexradAnimation(
         val activity: VideoRecordActivity,
         val nexradState: NexradStatePane,
@@ -28,4 +32,30 @@ class NexradAnimation(
         val nexradArguments: NexradArguments
 ) {
 
+    fun animateDownloadFiles(frameCount: Int): Array<Array<String>> {
+        val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
+        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+            animArray[z] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
+            try {
+                animArray[z].indices.forEach { r ->
+                    val file = File(activity.filesDir, animArray[z][r])
+                    // FIXME TODO method to gen filename here and in anim code
+                    activity.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                    if (!file.renameTo(File(activity.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
+                        UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                }
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+            }
+        }
+        return animArray
+    }
+
+    fun progressUpdateMultiPane(vararg values: String) {
+        if (To.int(values[1]) > 1) {
+            nexradUI.setSubTitleMultiPane(values[0], values[1])
+        } else {
+            activity.toolbar.subtitle = "Problem downloading"
+        }
+    }
 }

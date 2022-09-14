@@ -166,11 +166,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.showViews()
         nexradUI.inOglAnim = true
         withContext(Dispatchers.IO) {
-            var animArray = nexradUI.animateDownloadFiles(frameCount)
+            var animArray = nexradAnimation.animateDownloadFiles(frameCount)
             var loopCnt = 0
             while (nexradUI.inOglAnim) {
                 if (nexradUI.animTriggerDownloads) {
-                    animArray = nexradUI.animateDownloadFiles(frameCount)
+                    animArray = nexradAnimation.animateDownloadFiles(frameCount)
                     nexradUI.animTriggerDownloads = false
                 }
                 for (r in animArray[0].indices) {
