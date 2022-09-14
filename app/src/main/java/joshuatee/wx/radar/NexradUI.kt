@@ -426,4 +426,24 @@ class NexradUI(
         inOglAnimPaused = false
         nexradSubmenu.setAnimateToPlay()
     }
+
+    // single pane only
+    fun actionToggleFavorite() {
+        if (inOglAnim) {
+            inOglAnimPaused = if (!inOglAnimPaused) {
+                nexradSubmenu.setAnimateToResume()
+                true
+            } else {
+                nexradSubmenu.setAnimateToPause()
+                false
+            }
+        } else {
+            toggleFavorite()
+        }
+    }
+
+    private fun toggleFavorite() {
+        UtilityFavorites.toggle(activity, nexradState.radarSite, nexradSubmenu.starButton, FavoriteType.RID)
+    }
+
 }

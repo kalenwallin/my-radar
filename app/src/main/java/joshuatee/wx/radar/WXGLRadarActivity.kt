@@ -266,7 +266,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_a144 -> animateRadar(144)
             R.id.action_a3 -> animateRadar(3)
             R.id.action_NVW -> getContentVwp()
-            R.id.action_fav -> actionToggleFavorite()
+            R.id.action_fav -> nexradUI.actionToggleFavorite()
             R.id.action_TDWR -> nexradUI.showTdwrDialog()
             R.id.action_ridmap -> nexradUI.showMap()
             else -> return super.onOptionsItemSelected(item)
@@ -298,10 +298,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun changeProduct(product: String) {
         nexradState.product = product
         getContent()
-    }
-
-    private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, nexradState.radarSite, nexradSubmenu.starButton, FavoriteType.RID)
     }
 
     override fun onStop() {
@@ -373,20 +369,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 { data -> Route.text(this, data, nexradState.radarSite + " VAD Wind Profile") }
     }
 
-    private fun actionToggleFavorite() {
-        if (nexradUI.inOglAnim) {
-            nexradUI.inOglAnimPaused = if (!nexradUI.inOglAnimPaused) {
-                nexradSubmenu.setAnimateToResume()
-                true
-            } else {
-                nexradSubmenu.setAnimateToPause()
-                false
-            }
-        } else {
-            toggleFavorite()
-        }
-    }
-
     private fun showMultipaneRadar(numberOfPanes: Int) {
         if (!nexradArguments.fixedSite) {
             nexradState.writePreferences(this, nexradArguments)
@@ -411,7 +393,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             KeyEvent.KEYCODE_L -> if (event.isCtrlPressed) nexradUI.showMap()
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) toggleAnimate()
-            KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) actionToggleFavorite()
+            KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) nexradUI.actionToggleFavorite()
             KeyEvent.KEYCODE_R -> if (event.isCtrlPressed) nexradState.getReflectivity(::getContent)
             KeyEvent.KEYCODE_V -> if (event.isCtrlPressed) nexradState.getVelocity(::getContent)
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showRadarShortCuts())
