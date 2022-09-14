@@ -162,7 +162,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradUI.settingsVisited = false
     }
 
-    private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
+    private fun getAnimate1(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         nexradState.showViews()
         nexradUI.inOglAnim = true
         withContext(Dispatchers.IO) {
@@ -293,7 +293,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun animateRadar(frameCount: Int) {
         nexradSubmenu.setAnimateToStop()
         nexradSubmenu.setAnimateToPause()
-        getAnimate(frameCount)
+        nexradAnimation.getAnimate(frameCount)
     }
 
     private fun changeTilt(tiltStr: String) {

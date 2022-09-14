@@ -65,7 +65,7 @@ class NexradAnimation(
         }
     }
 
-    private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
+    fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         nexradState.showViews()
         nexradUI.inOglAnim = true
         withContext(Dispatchers.IO) {
