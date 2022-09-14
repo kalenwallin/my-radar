@@ -65,6 +65,19 @@ class NexradAnimation(
         }
     }
 
+    // used by animation in single pane
+    fun progressUpdate(vararg values: String) {
+        if (To.int(values[1]) > 1) {
+            val list = WXGLNexrad.getRadarInfo(activity, "").split(" ")
+            if (list.size > 3)
+                activity.toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
+            else
+                activity.toolbar.subtitle = ""
+        } else {
+            activity.toolbar.subtitle = "Problem downloading"
+        }
+    }
+
     fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         nexradState.showViews()
         nexradUI.inOglAnim = true
@@ -100,8 +113,7 @@ class NexradAnimation(
                         if (nexradState.numberOfPanes > 1) {
                             progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
                         } else {
-                            // FIXME TODO move to this class
-                            nexradUI.progressUpdate((r + 1).toString(), animArray[0].size.toString())
+                            progressUpdate((r + 1).toString(), animArray[0].size.toString())
                         }
                     }
                     nexradState.drawAll()

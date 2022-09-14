@@ -195,58 +195,58 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradUI.settingsVisited = false
     }
 
-    private fun getAnimate1(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
-        nexradState.showViews()
-        nexradUI.inOglAnim = true
-        withContext(Dispatchers.IO) {
-            var animArray = nexradAnimation.animateDownloadFiles(frameCount)
-            var loopCnt = 0
-            while (nexradUI.inOglAnim) {
-                if (nexradUI.animTriggerDownloads) {
-                    animArray = nexradAnimation.animateDownloadFiles(frameCount)
-                    nexradUI.animTriggerDownloads = false
-                }
-                for (r in animArray[0].indices) {
-                    while (nexradUI.inOglAnimPaused) {
-                        SystemClock.sleep(nexradUI.delay.toLong())
-                    }
-                    // formerly priorTime was set at the end but that is goofed up with pause
-                    val priorTime = ObjectDateTime.currentTimeMillis()
-                    // added because if paused and then another icon life vel/ref it won't load correctly, likely
-                    // timing issue
-                    if (!nexradUI.inOglAnim) {
-                        break
-                    }
-                    if (loopCnt > 0) {
-                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", false)
-                        }
-                    } else {
-                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", true)
-                        }
-                    }
-                    launch(uiDispatcher) {
-                        nexradAnimation.progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
-                    }
-                    nexradState.drawAll()
-                    val timeMilli = ObjectDateTime.currentTimeMillis()
-                    if ((timeMilli - priorTime) < nexradUI.delay) {
-                        SystemClock.sleep(nexradUI.delay - (timeMilli - priorTime))
-                    }
-                    if (!nexradUI.inOglAnim) {
-                        break
-                    }
-                    // sleep twice as long after the last frame
-                    if (r == animArray[0].lastIndex) {
-                        SystemClock.sleep(nexradUI.delay.toLong() * 2)
-                    }
-                }
-                loopCnt += 1
-            }
-        }
-        UtilityFileManagement.deleteCacheFiles(this@WXGLRadarActivityMultiPane)
-    }
+//    private fun getAnimate1(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
+//        nexradState.showViews()
+//        nexradUI.inOglAnim = true
+//        withContext(Dispatchers.IO) {
+//            var animArray = nexradAnimation.animateDownloadFiles(frameCount)
+//            var loopCnt = 0
+//            while (nexradUI.inOglAnim) {
+//                if (nexradUI.animTriggerDownloads) {
+//                    animArray = nexradAnimation.animateDownloadFiles(frameCount)
+//                    nexradUI.animTriggerDownloads = false
+//                }
+//                for (r in animArray[0].indices) {
+//                    while (nexradUI.inOglAnimPaused) {
+//                        SystemClock.sleep(nexradUI.delay.toLong())
+//                    }
+//                    // formerly priorTime was set at the end but that is goofed up with pause
+//                    val priorTime = ObjectDateTime.currentTimeMillis()
+//                    // added because if paused and then another icon life vel/ref it won't load correctly, likely
+//                    // timing issue
+//                    if (!nexradUI.inOglAnim) {
+//                        break
+//                    }
+//                    if (loopCnt > 0) {
+//                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+//                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", false)
+//                        }
+//                    } else {
+//                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+//                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", true)
+//                        }
+//                    }
+//                    launch(uiDispatcher) {
+//                        nexradAnimation.progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
+//                    }
+//                    nexradState.drawAll()
+//                    val timeMilli = ObjectDateTime.currentTimeMillis()
+//                    if ((timeMilli - priorTime) < nexradUI.delay) {
+//                        SystemClock.sleep(nexradUI.delay - (timeMilli - priorTime))
+//                    }
+//                    if (!nexradUI.inOglAnim) {
+//                        break
+//                    }
+//                    // sleep twice as long after the last frame
+//                    if (r == animArray[0].lastIndex) {
+//                        SystemClock.sleep(nexradUI.delay.toLong() * 2)
+//                    }
+//                }
+//                loopCnt += 1
+//            }
+//        }
+//        UtilityFileManagement.deleteCacheFiles(this@WXGLRadarActivityMultiPane)
+//    }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)

@@ -171,19 +171,6 @@ class NexradUI(
     // multipane end
     //
 
-    // used by animation
-    fun progressUpdate(vararg values: String) {
-        if (To.int(values[1]) > 1) {
-            val list = WXGLNexrad.getRadarInfo(activity, "").split(" ")
-            if (list.size > 3)
-                activity.toolbar.subtitle = list[3] + " (" + values[0] + "/" + values[1] + ")"
-            else
-                activity.toolbar.subtitle = ""
-        } else {
-            activity.toolbar.subtitle = "Problem downloading"
-        }
-    }
-
     fun setSubTitleMultiPane(a: String = "", b: String = "") {
         // take each radar timestamp and split into a list
         // make sure the list is the correct size (more then 3 elements)
