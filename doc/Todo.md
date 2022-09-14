@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* 
+* [FIX] radar time stamp not working for single pane radar after recent change
 
 ## Bugs
 * [FIX] if multiple nexrad on homescreen they are not centered properly
