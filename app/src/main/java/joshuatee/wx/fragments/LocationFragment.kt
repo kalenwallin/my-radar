@@ -130,7 +130,6 @@ class LocationFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        setupLocationStatusDialogue()
         val view = inflater.inflate(R.layout.fragment_location, container, false)
         if (UIPreferences.homescreenFav.contains("TXT-CC") ||
                 UIPreferences.homescreenFav.contains("TXT-HAZ") ||
@@ -141,15 +140,8 @@ class LocationFragment : Fragment() {
         box = VBox.fromViewResource(view)
         scrollView = view.findViewById(R.id.sv)
         setupLocationLabel()
-        if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
-            objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
-            objectCardCurrentConditions?.connect(locationStatusDialogue, locationStatusDialogueList, ::radarTimestamps)
-        } else {
-            objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 1)
-        }
-        if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
-            boxForecast = VBox(activityReference)
-        }
+        setupLocationStatusDialogue()
+        setupForecastUI()
         addDynamicCards()
 //        getContent()
         if (UIPreferences.isNexradOnMainScreen) {
@@ -178,6 +170,18 @@ class LocationFragment : Fragment() {
         locationLabel.setPaddingAmount(locationLabelPadding)
         locationLabel.setTextColor(UIPreferences.textHighlightColor)
         locationLabel.connect { locationDialogue.show() }
+    }
+
+    private fun setupForecastUI() {
+        if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
+            objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
+            objectCardCurrentConditions?.connect(locationStatusDialogue, locationStatusDialogueList, ::radarTimestamps)
+        } else {
+            objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 1)
+        }
+        if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
+            boxForecast = VBox(activityReference)
+        }
     }
 
     private fun changeLocation(position: Int) {
