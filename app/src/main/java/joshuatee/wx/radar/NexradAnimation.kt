@@ -45,7 +45,6 @@ class NexradAnimation(
             try {
                 animArray[z].indices.forEach { r ->
                     val file = File(activity.filesDir, animArray[z][r])
-                    // FIXME TODO method to gen filename here and in anim code
                     activity.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
                     if (!file.renameTo(File(activity.filesDir, getFilename(z, r, wxglRender))))
                         UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
@@ -104,11 +103,11 @@ class NexradAnimation(
                     }
                     if (loopCnt > 0) {
                         nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", false)
+                            wxglRender.constructPolygons(getFilename(z, r, wxglRender), "", false)
                         }
                     } else {
                         nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", true)
+                            wxglRender.constructPolygons(getFilename(z, r, wxglRender), "", true)
                         }
                     }
                     launch(uiDispatcher) {
