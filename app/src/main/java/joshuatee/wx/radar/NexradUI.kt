@@ -369,4 +369,16 @@ class NexradUI(
         }
         getContent()
     }
+
+    fun onStop() {
+        // otherwise cpu will spin with no fix but to kill app
+        inOglAnim = false
+        stopRepeatingTask()
+        locationManager?.let {
+            if (ContextCompat.checkSelfPermission(activity, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                    || ContextCompat.checkSelfPermission(activity, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            )
+                it.removeUpdates(locationListener)
+        }
+    }
 }

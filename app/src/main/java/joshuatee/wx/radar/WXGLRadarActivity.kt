@@ -309,15 +309,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onStop() {
         super.onStop()
         nexradState.writePreferences(this, nexradArguments)
-        // otherwise cpu will spin with no fix but to kill app
-        nexradUI.inOglAnim = false
-        nexradUI.stopRepeatingTask()
-        nexradUI.locationManager?.let {
-            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                    || ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-            )
-                it.removeUpdates(nexradUI.locationListener)
-        }
+        nexradUI.onStop()
     }
 
     override fun onPause() {
