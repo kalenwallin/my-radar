@@ -6,6 +6,7 @@
 * [REF]
 
 ## Bugs
+* [FIX] quad pane - check zoom cutoff values
 * [FIX] location dot on main screen sometimes shows as black (only on emulator API27?)
 * [FIX] USAlerts state count is not accurate
 * [FIX] chromeOS: text size for observations in nexrad
