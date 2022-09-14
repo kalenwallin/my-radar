@@ -57,7 +57,6 @@ class WXGLDownload {
         }
 
         fun getRadarFile(context: Context, urlStr: String, radarSite: String, product: String, indexString: String): String {
-//            val ridPrefix = getRidPrefix(radarSite, tdwr)
             val ridPrefix = getRidPrefix(radarSite, product)
             if (!product.contains("L2")) {
                 val inputStream = getRadarFileUrl(radarSite, product).getInputStream()

@@ -384,5 +384,4 @@ class NexradUI(
     private fun toggleFavorite() {
         UtilityFavorites.toggle(activity, nexradState.radarSite, nexradSubmenu.starButton, FavoriteType.RID)
     }
-
 }
