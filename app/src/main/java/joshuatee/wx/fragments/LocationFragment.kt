@@ -132,8 +132,7 @@ class LocationFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         setupLocationStatusDialogue()
         val view = inflater.inflate(R.layout.fragment_location, container, false)
-        if (
-                UIPreferences.homescreenFav.contains("TXT-CC") ||
+        if (UIPreferences.homescreenFav.contains("TXT-CC") ||
                 UIPreferences.homescreenFav.contains("TXT-HAZ") ||
                 UIPreferences.homescreenFav.contains("TXT-7DAY")) {
             needForecastData = true
