@@ -21,7 +21,7 @@
 
 package joshuatee.wx.radar
 
-import android.os.*
+import android.os.Bundle
 import androidx.core.app.NavUtils
 import androidx.core.app.TaskStackBuilder
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
@@ -33,7 +33,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
-import kotlinx.coroutines.*
 
 class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
@@ -60,13 +59,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         var spotterShowSelected = false
     }
 
-    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-    // TODO FIXME move below 5 to NexradUI
-//    private var loopCount = 0
-//    private var inOglAnim = false
-//    private var inOglAnimPaused = false
-//    private var animTriggerDownloads = false
-//    private var settingsVisited = false
+//    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private var nexradArguments = NexradArgumentsSinglePane()
     private lateinit var nexradState: NexradStatePane
     private lateinit var nexradSubmenu: NexradSubmenu
@@ -161,59 +154,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         )
         nexradUI.settingsVisited = false
     }
-
-//    private fun getAnimate1(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
-//        nexradState.showViews()
-//        nexradUI.inOglAnim = true
-//        withContext(Dispatchers.IO) {
-//            var animArray = nexradAnimation.animateDownloadFiles(frameCount)
-//            var loopCnt = 0
-//            while (nexradUI.inOglAnim) {
-//                if (nexradUI.animTriggerDownloads) {
-//                    animArray = nexradAnimation.animateDownloadFiles(frameCount)
-//                    nexradUI.animTriggerDownloads = false
-//                }
-//                for (r in animArray[0].indices) {
-//                    while (nexradUI.inOglAnimPaused) {
-//                        SystemClock.sleep(nexradUI.delay.toLong())
-//                    }
-//                    // formerly priorTime was set at the end but that is goofed up with pause
-//                    val priorTime = ObjectDateTime.currentTimeMillis()
-//                    // added because if paused and then another icon life vel/ref it won't load correctly, likely timing issue
-//                    if (!nexradUI.inOglAnim) {
-//                        break
-//                    }
-//                    // if the first pass has completed, for L2 no longer uncompress, use the existing decomp files
-//                    if (loopCnt > 0) {
-//                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-//                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim$r", nexradArguments.urlStr, false)
-//                        }
-//                    } else {
-//                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-//                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim$r", nexradArguments.urlStr, true)
-//                        }
-//                    }
-//                    launch(uiDispatcher) {
-//                        nexradUI.progressUpdate((r + 1).toString(), animArray[0].size.toString())
-//                    }
-//                    nexradState.draw()
-//                    val timeMilli = ObjectDateTime.currentTimeMillis()
-//                    if ((timeMilli - priorTime) < nexradUI.delay) {
-//                        SystemClock.sleep(nexradUI.delay - (timeMilli - priorTime))
-//                    }
-//                    if (!nexradUI.inOglAnim) {
-//                        break
-//                    }
-//                    // sleep twice as long after the last frame
-//                    if (r == animArray[0].lastIndex) {
-//                        SystemClock.sleep(nexradUI.delay.toLong() * 2)
-//                    }
-//                }
-//                loopCnt += 1
-//            }
-//        }
-//        UtilityFileManagement.deleteCacheFiles(this@WXGLRadarActivity)
-//    }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
