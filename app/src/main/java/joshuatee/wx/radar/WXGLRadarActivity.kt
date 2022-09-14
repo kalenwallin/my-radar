@@ -323,18 +323,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         super.onResume()
     }
 
-//    private fun longPressRadarSiteSwitch(s: String) {
-//        nexradState.radarSite = s.split(" ")[0]
-//        stopAnimation()
-//        nexradUI.mapSwitch(nexradState.radarSite)
-//    }
-//
-//    private fun stopAnimation() {
-//        nexradUI.inOglAnim = false
-//        nexradUI.inOglAnimPaused = false
-//        nexradSubmenu.setAnimateToPlay()
-//    }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, nexradState.radarSite, FavoriteType.RID)
         when (item.itemId) {
