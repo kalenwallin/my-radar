@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55710 2022_09_13
+## 55710 2022_09_14
 * [REF] nexrad - move more GPS/auto-update/animation code into NexradUI
+* [FIX] In multipane radar if animate and then longpress to switch radar site, animation keeps playing old site after switch
 
 ## 55709 2022_09_13
 * [FIX] Hourly will remain a small text size regardless of text size chosen in settings->UI (which can lead to an unusable display of text if too large)
