@@ -118,11 +118,10 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         FutureVoid(this, {
             NexradDraw.plotRadar(
                     nexradState.render,
-                    nexradArguments.urlStr,
                     nexradUI::getGPSFromDouble,
                     nexradState::getLatLon,
-                    nexradArguments.archiveMode
-            )
+                    nexradArguments.archiveMode,
+                    nexradArguments.urlStr)
         }, {
             nexradState.draw()
             nexradUI.setSubTitle()

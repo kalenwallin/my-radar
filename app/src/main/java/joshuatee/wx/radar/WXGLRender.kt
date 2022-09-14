@@ -111,6 +111,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
     private var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
     private var wpcFrontPaints = mutableListOf<Int>()
+    // FIXME TODO move
     private val colorSwo = intArrayOf(
             Color.MAGENTA,
             Color.RED,

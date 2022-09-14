@@ -279,7 +279,6 @@ class LocationFragment : Fragment() {
             if (Location.isUS && mActivity != null) {
                 NexradDraw.plotRadar(
                         nexradState.wxglRenders[idx],
-                        "",
                         ::getGPSFromDouble,
                         ::getLatLon,
                         false)

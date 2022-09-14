@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* [REF] wxglRender.constructPolygons - move urlStr to end and make default arg of ""
+* [REF] 
 
 ## Bugs
 * [FIX] location dot on main screen sometimes shows as black
