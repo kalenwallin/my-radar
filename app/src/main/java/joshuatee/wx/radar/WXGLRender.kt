@@ -49,6 +49,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     //
 
     companion object {
+        // all static used by RecordingSession.kt for draw tool
         var ridGlobal = ""
             private set
         var positionXGlobal = 0.0f
