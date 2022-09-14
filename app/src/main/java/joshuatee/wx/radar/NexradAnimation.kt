@@ -105,11 +105,11 @@ class NexradAnimation(
                     }
                     if (loopCnt > 0) {
                         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender), "", false)
+                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender), false)
                         }
                     } else {
                         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender), "", true)
+                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender), true)
                         }
                     }
                     launch(uiDispatcher) {

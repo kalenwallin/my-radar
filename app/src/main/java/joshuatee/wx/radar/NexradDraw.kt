@@ -171,10 +171,10 @@ internal object NexradDraw {
     }
 
     fun plotRadar(wxglRender: WXGLRender, url: String, fnGps: () -> Unit, fnGetLatLon: () -> LatLon, archived: Boolean) {
-        wxglRender.constructPolygons("", url, true)
+        wxglRender.constructPolygons("", true, url)
         // work-around for a bug in which raster doesn't show on first launch
         if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") {
-            wxglRender.constructPolygons("", url, true)
+            wxglRender.constructPolygons("", true, url)
         }
         if (RadarPreferences.locationDotFollowsGps) {
             fnGps()
