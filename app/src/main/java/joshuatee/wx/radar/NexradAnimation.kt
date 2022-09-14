@@ -97,7 +97,11 @@ class NexradAnimation(
                         }
                     }
                     launch(uiDispatcher) {
-                        progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
+                        if (nexradState.numberOfPanes > 1) {
+                            progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
+                        } else {
+                            nexradUI.progressUpdate((r + 1).toString(), animArray[0].size.toString())
+                        }
                     }
                     nexradState.drawAll()
                     val timeMilli = ObjectDateTime.currentTimeMillis()
