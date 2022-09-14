@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55711 2022_09_14
+* [REF] move animation code into new class NexradAnimation
 
 ## 55710 2022_09_14
 * [REF] nexrad - move more GPS/auto-update/animation code into NexradUI

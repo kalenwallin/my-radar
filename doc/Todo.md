@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* [REF] attempt moving animation code into new class NexradAnimation
+* 
 
 ## Bugs
 * [FIX] if multiple nexrad on homescreen they are not centered properly
