@@ -3,7 +3,7 @@
 # Developer ChangeLog
 
 ## 55712 2022_09_14
-* [REF] 
+* [FIX] In the main nexrad viewer (lightning icon), if you access settings->radar->colors and change the nexrad background the change will be immediate
 
 ## 55711 2022_09_14
 * [REF] move animation code into new class NexradAnimation

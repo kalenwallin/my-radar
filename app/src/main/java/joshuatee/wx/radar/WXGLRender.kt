@@ -174,9 +174,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         set(value) { prod = value }
 
     init {
-        bgColorFRed = Color.red(RadarPreferences.nexradBackgroundColor) / 255.0f
-        bgColorFGreen = Color.green(RadarPreferences.nexradBackgroundColor) / 255.0f
-        bgColorFBlue = Color.blue(RadarPreferences.nexradBackgroundColor) / 255.0f
         try {
             triangleIndexBuffer = ByteBuffer.allocateDirect(12 * breakSize15)
             lineIndexBuffer = ByteBuffer.allocateDirect(4 * breakSizeLine)
@@ -345,6 +342,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     override fun onSurfaceCreated(gl: GL10, config: EGLConfig) {
+        bgColorFRed = Color.red(RadarPreferences.nexradBackgroundColor) / 255.0f
+        bgColorFGreen = Color.green(RadarPreferences.nexradBackgroundColor) / 255.0f
+        bgColorFBlue = Color.blue(RadarPreferences.nexradBackgroundColor) / 255.0f
+        radarBuffers.bgColor = RadarPreferences.nexradBackgroundColor
         GLES20.glClearColor(bgColorFRed, bgColorFGreen, bgColorFBlue, 1.0f)
         OpenGLShader.sp_SolidColor = GLES20.glCreateProgram()
         GLES20.glAttachShader(OpenGLShader.sp_SolidColor, OpenGLShader.loadShader(GLES20.GL_VERTEX_SHADER, OpenGLShader.vs_SolidColor))
