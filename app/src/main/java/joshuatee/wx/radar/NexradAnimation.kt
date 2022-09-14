@@ -43,6 +43,7 @@ class NexradAnimation(
         nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
             animArray[z] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
             try {
+                // FIXME TODO rename indices z and r to something like paneIndex and frameIndex
                 animArray[z].indices.forEach { r ->
                     val file = File(activity.filesDir, animArray[z][r])
                     activity.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
