@@ -90,6 +90,7 @@ class NexradAnimation(
                     animArray = animateDownloadFiles(frameCount)
                     nexradUI.animTriggerDownloads = false
                 }
+                // FIXME TODO rename indices z and r to something like paneIndex and frameIndex
                 for (r in animArray[0].indices) {
                     while (nexradUI.inOglAnimPaused) {
                         SystemClock.sleep(nexradUI.delay.toLong())
