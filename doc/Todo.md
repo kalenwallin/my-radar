@@ -2,7 +2,8 @@
 # TODOs
 
 ## Refactor
-* [REF] 
+* [REF] long term - would be nice to use FileStorage class from wxqt for at least memory based radar files and not save to disk
+* [REF]
 
 ## Bugs
 * [FIX] location dot on main screen sometimes shows as black

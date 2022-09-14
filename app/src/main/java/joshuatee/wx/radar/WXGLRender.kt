@@ -174,6 +174,16 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         set(value) { prod = value }
 
     init {
+        initializeIndexBuffers()
+        ObjectPolygonWarning.polygonList.forEach {
+            warningBuffers[it] = ObjectOglBuffers(ObjectPolygonWarning.polygonDataByType[it]!!)
+        }
+        if (UtilityUI.isTablet()) {
+            zoomScreenScaleFactor = 2.0
+        }
+    }
+
+    private fun initializeIndexBuffers() {
         try {
             triangleIndexBuffer = ByteBuffer.allocateDirect(12 * breakSize15)
             lineIndexBuffer = ByteBuffer.allocateDirect(4 * breakSizeLine)
@@ -193,32 +203,32 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             Jni.genIndex(triangleIndexBuffer, breakSize15, breakSize15)
             Jni.genIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
         }
-        ObjectPolygonWarning.polygonList.forEach {
-            warningBuffers[it] = ObjectOglBuffers(ObjectPolygonWarning.polygonDataByType[it]!!)
-        }
-        if (UtilityUI.isTablet()) {
-            zoomScreenScaleFactor = 2.0
-        }
     }
 
+    // compute projection numbers based of LAT/LON of radar site
     fun initializeGeometry() {
         totalBins = 0
         if (WXGLNexrad.isProductTdwr(prod)) {
-            val oldRid = this.rid
-            if (this.rid == "") {
-                this.rid = oldRid
+            // not sure how we would get in a situation where rid == "" and a TDWR product is selected
+            // but no harm to leave it around
+            val oldRid = rid
+            if (rid == "") {
+                rid = oldRid
                 prod = "N0Q"
             }
         }
-        projectionNumbers = ProjectionNumbers(this.rid, projectionType)
+        projectionNumbers = ProjectionNumbers(rid, projectionType)
         oneDegreeScaleFactorGlobal = projectionNumbers.oneDegreeScaleFactorFloat
     }
 
-    // final arg is whether or not to perform decompression
+    // download/decode radar file
+    // 2nd to final arg is whether or not to perform decompression
+    // final arg is only used for level2 archive radar files from SPC Storm reports (deprecated)
     @Synchronized fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
         radarBuffers.fileName = fileName
         totalBins = 0
         // added to allow animations to skip a frame and continue
+        // comment2 - the comment above does not apply to the following 7 lines, not sure why this is here
         if (WXGLNexrad.isProductTdwr(product)) {
             val oldRid = this.rid
             if (this.rid == "") {
@@ -232,10 +242,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // if not empty, its part of an animation sequence
         //
         if (radarBuffers.fileName == "") {
-            ridPrefixGlobal = WXGLDownload.getRadarFile(context, urlStr, this.rid, prod, indexString)
+            ridPrefixGlobal = WXGLDownload.getRadarFile(context, urlStr, rid, prod, indexString)
             radarBuffers.fileName = if (!product.contains("L2")) {
-                val l3BaseFn = "nids"
-                l3BaseFn + indexString
+                "nids$indexString"
             } else {
                 "l2$indexString"
             }
@@ -270,7 +279,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         radarBuffers.initialize()
         radarBuffers.setToPositionZero()
         //
-        // decode the radar file
+        // decode the radar file after setting up the color map
         //
         val objectColorPalette =
                 if (ObjectColorPalette.colorMap.containsKey(radarBuffers.productCode.toInt())) {
