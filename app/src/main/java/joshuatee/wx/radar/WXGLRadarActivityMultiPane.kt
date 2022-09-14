@@ -22,7 +22,6 @@
 package joshuatee.wx.radar
 
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
@@ -33,7 +32,6 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
-import kotlinx.coroutines.*
 
 class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListener {
 
@@ -52,13 +50,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 
     companion object { const val RID = "" }
 
-    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-    // TODO FIXME move below 5 to NexradUI
-//    private var loopCount = 0
-//    private var inOglAnim = false
-//    private var inOglAnimPaused = false
-//    private var animTriggerDownloads = false
-//    private var settingsVisited = false
+//    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     private var landScape = false
     private var nexradArguments = NexradArgumentsMultipane()
     private lateinit var nexradState: NexradStatePane
