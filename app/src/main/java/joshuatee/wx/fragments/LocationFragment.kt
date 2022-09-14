@@ -139,6 +139,7 @@ class LocationFragment : Fragment() {
         }
         // The main LinearLayout that holds all content
         box = VBox.fromViewResource(view)
+        scrollView = view.findViewById(R.id.sv)
         setupLocationLabel()
         if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
@@ -157,7 +158,6 @@ class LocationFragment : Fragment() {
                 glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)
             }
         }
-        scrollView = view.findViewById(R.id.sv)
         return view
     }
 
