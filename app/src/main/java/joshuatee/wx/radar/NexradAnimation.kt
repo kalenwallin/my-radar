@@ -21,8 +21,12 @@
 
 package joshuatee.wx.radar
 
+import android.os.SystemClock
+import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.util.To
+import joshuatee.wx.util.UtilityFileManagement
 import joshuatee.wx.util.UtilityLog
+import kotlinx.coroutines.*
 import java.io.File
 
 class NexradAnimation(
@@ -31,6 +35,8 @@ class NexradAnimation(
         private val nexradUI: NexradUI,
         val nexradArguments: NexradArguments
 ) {
+
+    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
 
     fun animateDownloadFiles(frameCount: Int): Array<Array<String>> {
         val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
@@ -57,5 +63,58 @@ class NexradAnimation(
         } else {
             activity.toolbar.subtitle = "Problem downloading"
         }
+    }
+
+    private fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
+        nexradState.showViews()
+        nexradUI.inOglAnim = true
+        withContext(Dispatchers.IO) {
+            var animArray = animateDownloadFiles(frameCount)
+            var loopCnt = 0
+            while (nexradUI.inOglAnim) {
+                if (nexradUI.animTriggerDownloads) {
+                    animArray = animateDownloadFiles(frameCount)
+                    nexradUI.animTriggerDownloads = false
+                }
+                for (r in animArray[0].indices) {
+                    while (nexradUI.inOglAnimPaused) {
+                        SystemClock.sleep(nexradUI.delay.toLong())
+                    }
+                    // formerly priorTime was set at the end but that is goofed up with pause
+                    val priorTime = ObjectDateTime.currentTimeMillis()
+                    // added because if paused and then another icon life vel/ref it won't load correctly, likely
+                    // timing issue
+                    if (!nexradUI.inOglAnim) {
+                        break
+                    }
+                    if (loopCnt > 0) {
+                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", false)
+                        }
+                    } else {
+                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString(), "", true)
+                        }
+                    }
+                    launch(uiDispatcher) {
+                        progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
+                    }
+                    nexradState.drawAll()
+                    val timeMilli = ObjectDateTime.currentTimeMillis()
+                    if ((timeMilli - priorTime) < nexradUI.delay) {
+                        SystemClock.sleep(nexradUI.delay - (timeMilli - priorTime))
+                    }
+                    if (!nexradUI.inOglAnim) {
+                        break
+                    }
+                    // sleep twice as long after the last frame
+                    if (r == animArray[0].lastIndex) {
+                        SystemClock.sleep(nexradUI.delay.toLong() * 2)
+                    }
+                }
+                loopCnt += 1
+            }
+        }
+        UtilityFileManagement.deleteCacheFiles(activity)
     }
 }
