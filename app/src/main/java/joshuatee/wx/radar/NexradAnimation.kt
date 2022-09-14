@@ -47,7 +47,7 @@ class NexradAnimation(
                     val file = File(activity.filesDir, animArray[z][r])
                     // FIXME TODO method to gen filename here and in anim code
                     activity.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-                    if (!file.renameTo(File(activity.filesDir, (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())))
+                    if (!file.renameTo(File(activity.filesDir, getFilename(z, r, wxglRender))))
                         UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
                 }
             } catch (e: Exception) {
@@ -56,6 +56,8 @@ class NexradAnimation(
         }
         return animArray
     }
+
+    private fun getFilename(z: Int, r: Int, wxglRender: WXGLRender) = (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString()
 
     private fun progressUpdateMultiPane(vararg values: String) {
         if (To.int(values[1]) > 1) {
