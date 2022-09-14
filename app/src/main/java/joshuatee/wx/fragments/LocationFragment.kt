@@ -137,24 +137,9 @@ class LocationFragment : Fragment() {
                 UIPreferences.homescreenFav.contains("TXT-7DAY")) {
             needForecastData = true
         }
-        // The dialogue that opens when the user wants to change location
-        locationDialogue = ObjectDialogue(activityReference, "Select location:", Location.listOf)
-        locationDialogue.connect { dialog, index ->
-            changeLocation(index)
-            dialog.dismiss()
-        }
         // The main LinearLayout that holds all content
         box = VBox.fromViewResource(view)
-        // The button the user will tap to change the current location
-        locationLabel = CardText(activityReference, box.get(), Location.name, TextSize.MEDIUM)
-        val locationLabelPadding = if (UtilityUI.isTablet()) {
-            10
-        } else {
-            20
-        }
-        locationLabel.setPaddingAmount(locationLabelPadding)
-        locationLabel.setTextColor(UIPreferences.textHighlightColor)
-        locationLabel.connect { locationDialogue.show() }
+        setupLocationLabel()
         if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
             objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
             objectCardCurrentConditions?.connect(locationStatusDialogue, locationStatusDialogueList, ::radarTimestamps)
@@ -174,6 +159,25 @@ class LocationFragment : Fragment() {
         }
         scrollView = view.findViewById(R.id.sv)
         return view
+    }
+
+    private fun setupLocationLabel() {
+        // The dialogue that opens when the user wants to change location
+        locationDialogue = ObjectDialogue(activityReference, "Select location:", Location.listOf)
+        locationDialogue.connect { dialog, index ->
+            changeLocation(index)
+            dialog.dismiss()
+        }
+        // The button the user will tap to change the current location
+        locationLabel = CardText(activityReference, box.get(), Location.name, TextSize.MEDIUM)
+        val locationLabelPadding = if (UtilityUI.isTablet()) {
+            10
+        } else {
+            20
+        }
+        locationLabel.setPaddingAmount(locationLabelPadding)
+        locationLabel.setTextColor(UIPreferences.textHighlightColor)
+        locationLabel.connect { locationDialogue.show() }
     }
 
     private fun changeLocation(position: Int) {
