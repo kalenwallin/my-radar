@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55711 2022_09_14
+
 ## 55710 2022_09_14
 * [REF] nexrad - move more GPS/auto-update/animation code into NexradUI
 * [FIX] In multipane radar if animate and then longpress to switch radar site, animation keeps playing old site after switch
