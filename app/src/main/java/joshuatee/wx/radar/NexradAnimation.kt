@@ -100,6 +100,7 @@ class NexradAnimation(
                         if (nexradState.numberOfPanes > 1) {
                             progressUpdateMultiPane((r + 1).toString(), (animArray[0].size).toString())
                         } else {
+                            // FIXME TODO move to this class
                             nexradUI.progressUpdate((r + 1).toString(), animArray[0].size.toString())
                         }
                     }
