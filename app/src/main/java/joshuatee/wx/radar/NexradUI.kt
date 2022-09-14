@@ -58,17 +58,14 @@ class NexradUI(
     // delay between animation frames
     var delay = 0
     val objectImageMap = ObjectImageMap(activity, R.id.map, activity.objectToolbar, activity.objectToolbarBottom, nexradState.wxglSurfaceViews)
-
     // auto refresh and GPS location
     val handler = Handler(Looper.getMainLooper())
     private var locationManager: LocationManager? = null
     var loopCount = 0
-
     // animation processing
     var inOglAnim = false
     var inOglAnimPaused = false
     var animTriggerDownloads = false
-
     //
     var settingsVisited = false
 
