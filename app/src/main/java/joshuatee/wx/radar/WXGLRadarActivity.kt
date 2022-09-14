@@ -21,11 +21,9 @@
 
 package joshuatee.wx.radar
 
-import android.content.pm.PackageManager
 import android.os.*
 import androidx.core.app.NavUtils
 import androidx.core.app.TaskStackBuilder
-import androidx.core.content.ContextCompat
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.*
 import joshuatee.wx.R
@@ -218,7 +216,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
         if (nexradUI.inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
-            stopAnimationAndGetContent()
+            nexradUI.stopAnimationAndGetContent()
             if (item.itemId == R.id.action_a) {
                 return true
             }
@@ -412,24 +410,24 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun toggleAnimate() {
         if (nexradUI.inOglAnim) {
-            stopAnimationAndGetContent()
+            nexradUI.stopAnimationAndGetContent()
         } else {
             animateRadar(To.int(RadarPreferences.uiAnimIconFrames))
         }
     }
 
-    private fun stopAnimationAndGetContent() {
-        nexradUI.inOglAnim = false
-        nexradUI.inOglAnimPaused = false
-        // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
-        // otherwise the new selection might overwrite in the OGLR object - hack
-        if (nexradState.product.contains("L2")) {
-            SystemClock.sleep(2000)
-        }
-        nexradSubmenu.setStarButton()
-        nexradSubmenu.setAnimateToPlay()
-        getContent()
-    }
+//    private fun stopAnimationAndGetContent() {
+//        nexradUI.inOglAnim = false
+//        nexradUI.inOglAnimPaused = false
+//        // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
+//        // otherwise the new selection might overwrite in the OGLR object - hack
+//        if (nexradState.product.contains("L2")) {
+//            SystemClock.sleep(2000)
+//        }
+//        nexradSubmenu.setStarButton()
+//        nexradSubmenu.setAnimateToPlay()
+//        getContent()
+//    }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {

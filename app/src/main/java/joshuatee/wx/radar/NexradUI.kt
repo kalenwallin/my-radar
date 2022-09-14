@@ -27,10 +27,7 @@ import android.graphics.Color
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
-import android.os.Build
-import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
+import android.os.*
 import android.view.WindowManager
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
@@ -380,5 +377,24 @@ class NexradUI(
             )
                 it.removeUpdates(locationListener)
         }
+    }
+
+    fun stopAnimationAndGetContent() {
+        inOglAnim = false
+        inOglAnimPaused = false
+        // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
+        // otherwise the new selection might overwrite in the OGLR object - hack
+        if (nexradState.numberOfPanes > 1) {
+            if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
+                SystemClock.sleep(2000)
+            }
+        } else {
+            if (nexradState.product.contains("L2")) {
+                SystemClock.sleep(2000)
+            }
+            nexradSubmenu.setStarButton()
+        }
+        nexradSubmenu.setAnimateToPlay()
+        getContent()
     }
 }
