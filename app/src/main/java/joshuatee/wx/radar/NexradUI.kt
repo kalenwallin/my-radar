@@ -409,4 +409,21 @@ class NexradUI(
             }
         }
     }
+
+    fun longPressRadarSiteSwitch(s: String) {
+        nexradState.radarSite = s.split(" ")[0]
+        stopAnimation()
+        if (RadarPreferences.dualpaneshareposn && nexradState.numberOfPanes > 1) {
+            nexradState.setAllPanesTo(nexradState.radarSite)
+            mapSwitch(nexradState.radarSite)
+        } else {
+            mapSwitch(nexradState.radarSite)
+        }
+    }
+
+    fun stopAnimation() {
+        inOglAnim = false
+        inOglAnimPaused = false
+        nexradSubmenu.setAnimateToPlay()
+    }
 }

@@ -88,8 +88,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 heightDivider)
         nexradState.setupMultiPaneObjects(nexradArguments)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
-        nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
         nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::getContentParallel)
+        nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, nexradUI::longPressRadarSiteSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferencesMultipane(this, nexradArguments)
         getContentParallel()
@@ -363,17 +363,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradUI.checkForAutoRefresh()
         nexradState.onResume()
         super.onResume()
-    }
-
-    private fun longPressRadarSiteSwitch(s: String) {
-        val newRadarSite = s.split(" ")[0]
-        if (RadarPreferences.dualpaneshareposn) {
-            nexradState.setAllPanesTo(newRadarSite)
-            nexradUI.mapSwitch(nexradState.radarSite)
-        } else {
-            nexradState.radarSite = newRadarSite
-            nexradUI.mapSwitch(nexradState.radarSite)
-        }
     }
 
     @Synchronized private fun getContentParallel() {

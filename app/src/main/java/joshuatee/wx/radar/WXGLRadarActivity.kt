@@ -89,8 +89,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         setupLayout(savedInstanceState)
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
-        nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
         nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::getContent)
+        nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, nexradUI::longPressRadarSiteSwitch)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferences(nexradArguments)
         nexradColorLegend = NexradColorLegend(this, nexradState)
@@ -323,17 +323,17 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         super.onResume()
     }
 
-    private fun longPressRadarSiteSwitch(s: String) {
-        nexradState.radarSite = s.split(" ")[0]
-        stopAnimation()
-        nexradUI.mapSwitch(nexradState.radarSite)
-    }
-
-    private fun stopAnimation() {
-        nexradUI.inOglAnim = false
-        nexradUI.inOglAnimPaused = false
-        nexradSubmenu.setAnimateToPlay()
-    }
+//    private fun longPressRadarSiteSwitch(s: String) {
+//        nexradState.radarSite = s.split(" ")[0]
+//        stopAnimation()
+//        nexradUI.mapSwitch(nexradState.radarSite)
+//    }
+//
+//    private fun stopAnimation() {
+//        nexradUI.inOglAnim = false
+//        nexradUI.inOglAnimPaused = false
+//        nexradSubmenu.setAnimateToPlay()
+//    }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         nexradState.radarSitesForFavorites = UtilityFavorites.setupMenu(this, nexradState.radarSite, FavoriteType.RID)
@@ -341,7 +341,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_sector -> {
                 ObjectDialogue.generic(this, nexradState.radarSitesForFavorites, ::getContent) {
                     if (nexradState.radarSitesForFavorites.size > 2) {
-                        stopAnimation()
+                        nexradUI.stopAnimation()
                         when (it) {
                             1 -> Route.favoriteAdd(this, FavoriteType.RID)
                             2 -> Route.favoriteRemove(this, FavoriteType.RID)
