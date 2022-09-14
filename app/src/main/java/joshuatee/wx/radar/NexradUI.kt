@@ -62,7 +62,7 @@ class NexradUI(
 
     // auto refresh and GPS location
     val handler = Handler(Looper.getMainLooper())
-    var locationManager: LocationManager? = null
+    private var locationManager: LocationManager? = null
     var loopCount = 0
 
     // animation processing
@@ -308,7 +308,7 @@ class NexradUI(
         }
     }
 
-    val locationListener: LocationListener = object : LocationListener {
+    private val locationListener: LocationListener = object : LocationListener {
         override fun onLocationChanged(location: Location) {
             if (RadarPreferences.locationDotFollowsGps && !nexradArguments.archiveMode) {
                 makeUseOfNewLocation(location)
