@@ -2,6 +2,9 @@
 
 # Developer ChangeLog
 
+## 55713 2022_09_14
+* [REF]
+
 ## 55712 2022_09_14
 * [FIX] In the main nexrad viewer (lightning icon), if you access settings->radar->colors and change the nexrad background the change will be immediate
 
