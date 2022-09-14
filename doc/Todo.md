@@ -6,7 +6,7 @@
 * [REF]
 
 ## Bugs
-* [FIX] location dot on main screen sometimes shows as black
+* [FIX] location dot on main screen sometimes shows as black (only on emulator API27?)
 * [FIX] USAlerts state count is not accurate
 * [FIX] dual/quad pane radar don't take up the entire screen on pixel 6a
 * [FIX] chromeOS: text size for observations in nexrad
