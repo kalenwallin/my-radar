@@ -5,6 +5,7 @@
 * [REF]
 
 ## Bugs
+* [FIX] animate and then hit product button - downloads twice
 * [FIX] location dot on main screen sometimes shows as black
 * [FIX] if multiple nexrad on homescreen they are not centered properly
 * [FIX] USAlerts state count is not accurate

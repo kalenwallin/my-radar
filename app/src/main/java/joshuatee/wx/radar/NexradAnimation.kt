@@ -40,15 +40,16 @@ class NexradAnimation(
 
     fun animateDownloadFiles(frameCount: Int): Array<Array<String>> {
         val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
-        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-            animArray[z] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
+        nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
+            animArray[paneIndex] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
             try {
                 // FIXME TODO rename indices z and r to something like paneIndex and frameIndex
-                animArray[z].indices.forEach { r ->
-                    val file = File(activity.filesDir, animArray[z][r])
-                    activity.deleteFile((z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
-                    if (!file.renameTo(File(activity.filesDir, getFilename(z, r, wxglRender))))
-                        UtilityLog.d("wx", "Problem moving to " + (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString())
+                animArray[paneIndex].indices.forEach { r ->
+                    val file = File(activity.filesDir, animArray[paneIndex][r])
+                    val fileName = getFilename(paneIndex, r, wxglRender)
+                    activity.deleteFile(fileName)
+                    if (!file.renameTo(File(activity.filesDir, fileName)))
+                        UtilityLog.d("wx", "Problem moving to $fileName")
                 }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
@@ -57,7 +58,7 @@ class NexradAnimation(
         return animArray
     }
 
-    private fun getFilename(z: Int, r: Int, wxglRender: WXGLRender) = (z + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString()
+    private fun getFilename(paneIndex: Int, r: Int, wxglRender: WXGLRender) = (paneIndex + 1).toString() + wxglRender.product + "nexrad_anim" + r.toString()
 
     private fun progressUpdateMultiPane(vararg values: String) {
         if (To.int(values[1]) > 1) {
@@ -103,12 +104,12 @@ class NexradAnimation(
                         break
                     }
                     if (loopCnt > 0) {
-                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-                            wxglRender.constructPolygons(getFilename(z, r, wxglRender), "", false)
+                        nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
+                            wxglRender.constructPolygons(getFilename(paneIndex, r, wxglRender), "", false)
                         }
                     } else {
-                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
-                            wxglRender.constructPolygons(getFilename(z, r, wxglRender), "", true)
+                        nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
+                            wxglRender.constructPolygons(getFilename(paneIndex, r, wxglRender), "", true)
                         }
                     }
                     launch(uiDispatcher) {
