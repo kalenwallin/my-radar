@@ -57,7 +57,7 @@ class NexradAnimation(
         return animArray
     }
 
-    fun progressUpdateMultiPane(vararg values: String) {
+    private fun progressUpdateMultiPane(vararg values: String) {
         if (To.int(values[1]) > 1) {
             nexradUI.setSubTitleMultiPane(values[0], values[1])
         } else {
@@ -66,7 +66,7 @@ class NexradAnimation(
     }
 
     // used by animation in single pane
-    fun progressUpdate(vararg values: String) {
+    private fun progressUpdate(vararg values: String) {
         if (To.int(values[1]) > 1) {
             val list = WXGLNexrad.getRadarInfo(activity, "").split(" ")
             if (list.size > 3)
