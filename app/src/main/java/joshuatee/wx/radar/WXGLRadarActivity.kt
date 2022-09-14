@@ -173,7 +173,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     animArray = nexradUI.animateDownloadFiles(frameCount)
                     nexradUI.animTriggerDownloads = false
                 }
-                for (r in animArray.indices) {
+                for (r in animArray[0].indices) {
                     while (nexradUI.inOglAnimPaused) {
                         SystemClock.sleep(nexradUI.delay.toLong())
                     }
@@ -185,12 +185,16 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                     // if the first pass has completed, for L2 no longer uncompress, use the existing decomp files
                     if (loopCnt > 0) {
-                        nexradState.render.constructPolygons("nexrad_anim$r", nexradArguments.urlStr, false)
+                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim$r", nexradArguments.urlStr, false)
+                        }
                     } else {
-                        nexradState.render.constructPolygons("nexrad_anim$r", nexradArguments.urlStr, true)
+                        nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
+                            wxglRender.constructPolygons((z + 1).toString() + wxglRender.product + "nexrad_anim$r", nexradArguments.urlStr, true)
+                        }
                     }
                     launch(uiDispatcher) {
-                        nexradUI.progressUpdate((r + 1).toString(), animArray.size.toString())
+                        nexradUI.progressUpdate((r + 1).toString(), animArray[0].size.toString())
                     }
                     nexradState.draw()
                     val timeMilli = ObjectDateTime.currentTimeMillis()
@@ -201,13 +205,14 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         break
                     }
                     // sleep twice as long after the last frame
-                    if (r == animArray.lastIndex) {
+                    if (r == animArray[0].lastIndex) {
                         SystemClock.sleep(nexradUI.delay.toLong() * 2)
                     }
                 }
                 loopCnt += 1
             }
         }
+        UtilityFileManagement.deleteCacheFiles(this@WXGLRadarActivity)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

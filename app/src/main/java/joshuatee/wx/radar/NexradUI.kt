@@ -185,25 +185,22 @@ class NexradUI(
         }
     }
 
-    fun animateDownloadFiles(frameCount: Int): Array<String> {
-        val animArray = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, nexradState.radarSite, nexradState.product).toTypedArray()
-        try {
-            animArray.indices.forEach {
-                val file = File(activity.filesDir, animArray[it])
-                activity.deleteFile("nexrad_anim$it")
-                if (!file.renameTo(File(activity.filesDir, "nexrad_anim$it")))
-                    UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
-            }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return animArray
-    }
+//    fun animateDownloadFiles(frameCount: Int): Array<String> {
+//        val animArray = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, nexradState.radarSite, nexradState.product).toTypedArray()
+//        try {
+//            animArray.indices.forEach {
+//                val file = File(activity.filesDir, animArray[it])
+//                activity.deleteFile("nexrad_anim$it")
+//                if (!file.renameTo(File(activity.filesDir, "nexrad_anim$it")))
+//                    UtilityLog.d("wx", "Problem moving to nexrad_anim$it")
+//            }
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return animArray
+//    }
 
-    //
-    // multipane
-    //
-    fun animateDownloadFilesMultiPane(frameCount: Int): Array<Array<String>> {
+    fun animateDownloadFiles(frameCount: Int): Array<Array<String>> {
         val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
         nexradState.wxglRenders.forEachIndexed { z, wxglRender ->
             animArray[z] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
