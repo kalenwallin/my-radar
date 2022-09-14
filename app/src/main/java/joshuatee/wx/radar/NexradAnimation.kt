@@ -38,10 +38,10 @@ class NexradAnimation(
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
 
-    fun animateDownloadFiles(frameCount: Int): Array<Array<String>> {
-        val animArray = Array(nexradState.numberOfPanes) { Array(frameCount) { "" } }
+    fun animateDownloadFiles(frameCount: Int): List<List<String>> {
+        val animArray = List(nexradState.numberOfPanes) { List(frameCount) { "" } }.toMutableList()
         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-            animArray[paneIndex] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product).toTypedArray()
+            animArray[paneIndex] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product)
             try {
                 animArray[paneIndex].indices.forEach { frameIndex ->
                     val file = File(activity.filesDir, animArray[paneIndex][frameIndex])
