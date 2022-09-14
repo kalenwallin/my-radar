@@ -416,19 +416,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-//    private fun stopAnimationAndGetContent() {
-//        nexradUI.inOglAnim = false
-//        nexradUI.inOglAnimPaused = false
-//        // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
-//        // otherwise the new selection might overwrite in the OGLR object - hack
-//        if (nexradState.product.contains("L2")) {
-//            SystemClock.sleep(2000)
-//        }
-//        nexradSubmenu.setStarButton()
-//        nexradSubmenu.setAnimateToPlay()
-//        getContent()
-//    }
-
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
             KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) showMultipaneRadar(2)

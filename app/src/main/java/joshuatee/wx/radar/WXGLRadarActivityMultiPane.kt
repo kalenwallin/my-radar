@@ -250,18 +250,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         UtilityUI.immersiveMode(this)
     }
 
-//    private fun stopAnimationAndGetContent() {
-//        nexradUI.inOglAnim = false
-//        nexradUI.inOglAnimPaused = false
-//        // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
-//        // otherwise the new selection might overwrite in the OGLR object - hack
-//        if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
-//            SystemClock.sleep(2000)
-//        }
-//        nexradSubmenu.setAnimateToPlay()
-//        getContentParallel()
-//    }
-
     override fun onMenuItemClick(item: MenuItem): Boolean {
         UtilityUI.immersiveMode(this)
         if (nexradUI.inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
