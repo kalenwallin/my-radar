@@ -185,8 +185,8 @@ class NexradUI(
         }
     }
 
-    fun animateDownloadFiles(frameCount: Int): List<String> {
-        val animArray = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, nexradState.radarSite, nexradState.product)
+    fun animateDownloadFiles(frameCount: Int): Array<String> {
+        val animArray = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, nexradState.radarSite, nexradState.product).toTypedArray()
         try {
             animArray.indices.forEach {
                 val file = File(activity.filesDir, animArray[it])

@@ -73,6 +73,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
     private lateinit var nexradUI: NexradUI
     private lateinit var nexradColorLegend: NexradColorLegend
+    private lateinit var nexradAnimation: NexradAnimation
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.uswxoglradar_top, menu)
@@ -94,6 +95,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferences(nexradArguments)
         nexradColorLegend = NexradColorLegend(this, nexradState)
+        nexradAnimation = NexradAnimation(this, nexradState, nexradUI, nexradArguments)
         getContent()
     }
 
@@ -283,7 +285,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    // TODO FIXME next 8 methods
     private fun animateRadar(frameCount: Int) {
         nexradSubmenu.setAnimateToStop()
         nexradSubmenu.setAnimateToPause()

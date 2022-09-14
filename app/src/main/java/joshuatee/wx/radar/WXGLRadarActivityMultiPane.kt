@@ -65,6 +65,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private lateinit var nexradSubmenu: NexradSubmenu
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
     private lateinit var nexradUI: NexradUI
+    private lateinit var nexradAnimation: NexradAnimation
 
     override fun onCreate(savedInstanceState: Bundle?) {
         nexradArguments.processArguments(intent.getStringArrayExtra(RID))
@@ -90,6 +91,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::getContentParallel)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, nexradUI::longPressRadarSiteSwitch)
+        nexradAnimation = NexradAnimation(this, nexradState, nexradUI, nexradArguments)
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferencesMultipane(this, nexradArguments)
         getContentParallel()
@@ -235,6 +237,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                     if (!nexradUI.inOglAnim) {
                         break
                     }
+                    // sleep twice as long after the last frame
                     if (r == animArray[0].lastIndex) {
                         SystemClock.sleep(nexradUI.delay.toLong() * 2)
                     }
