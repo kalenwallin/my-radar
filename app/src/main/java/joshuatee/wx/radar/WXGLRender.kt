@@ -67,6 +67,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val matrixProjection = FloatArray(16)
     private val matrixView = FloatArray(16)
     private var matrixProjectionAndView = FloatArray(16)
+    // list of radar sites when long press occurs
     var ridNewList = listOf<RID>()
     private var radarChunkCnt = 0
     private var lineCnt = 0
