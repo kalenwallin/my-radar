@@ -397,4 +397,16 @@ class NexradUI(
         nexradSubmenu.setAnimateToPlay()
         getContent()
     }
+
+    fun pauseButtonTapped() {
+        if (inOglAnim) {
+            inOglAnimPaused = if (!inOglAnimPaused) {
+                nexradSubmenu.setAnimateToResume()
+                true
+            } else {
+                nexradSubmenu.setAnimateToPause()
+                false
+            }
+        }
+    }
 }

@@ -300,7 +300,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             R.id.action_a72 -> animateRadar(72)
             R.id.action_a144 -> animateRadar(144)
             R.id.action_a3 -> animateRadar(3)
-            R.id.action_fav -> pauseButtonTapped()
+            R.id.action_fav -> nexradUI.pauseButtonTapped()
             R.id.action_radar_4 -> startFourPaneNexrad()
             R.id.action_TDWR -> nexradUI.showTdwrDialog()
             R.id.action_ridmap -> nexradUI.showMap()
@@ -321,18 +321,6 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             checkOverlayPerms()
         } else {
             UtilityRadarUI.getImageForShare(this, nexradState.render, "1")
-        }
-    }
-
-    private fun pauseButtonTapped() {
-        if (nexradUI.inOglAnim) {
-            nexradUI.inOglAnimPaused = if (!nexradUI.inOglAnimPaused) {
-                nexradSubmenu.setAnimateToResume()
-                true
-            } else {
-                nexradSubmenu.setAnimateToPause()
-                false
-            }
         }
     }
 
