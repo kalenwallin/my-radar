@@ -91,7 +91,7 @@ class SevereDashboardActivity : BaseActivity() {
             listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
                 FutureVoid(this, { downloadWatch(it) }, ::showItems)
             }
-            FutureVoid(this, { bitmaps[0] = UtilityDownload.getImageProduct(this, "USWARN") }, ::showItems)
+            FutureVoid(this, { bitmaps[0] = DownloadImages.byProduct(this, "USWARN") }, ::showItems)
             FutureVoid(this, { bitmaps[1] = UtilitySpc.getStormReportsTodayUrl().getImage() }, ::showItems)
             warningsByType.forEach { (_, severeWarning) ->
                 FutureVoid(this, { severeWarning.download() }, ::updateWarnings)
