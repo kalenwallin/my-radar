@@ -137,7 +137,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
             }
         }
-    private var surfaceRatio = 0.0f
+    //private var surfaceRatio = 0.0f
     var x = 0.0f
         set(x) {
             field = x
@@ -530,7 +530,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     override fun onSurfaceChanged(gl: GL10, width: Int, height: Int) {
-        surfaceRatio = width.toFloat() / height
+        val surfaceRatio = width.toFloat() / height
         (0..15).forEach {
             matrixProjection[it] = 0.0f
             matrixView[it] = 0.0f
