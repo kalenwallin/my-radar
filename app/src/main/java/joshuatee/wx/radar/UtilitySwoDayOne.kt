@@ -35,7 +35,7 @@ import joshuatee.wx.util.To
 internal object UtilitySwoDayOne {
 
     val timer = DownloadTimer("SWO")
-    val hashSwo = mutableMapOf<Int, List<Double>>()
+    val polygonBy = mutableMapOf<Int, List<Double>>()
     val colors = intArrayOf(
             Color.MAGENTA,
             Color.RED,
@@ -103,10 +103,10 @@ internal object UtilitySwoDayOne {
                             warningList.add(x.last())
                             warningList.add(y[x.lastIndex])
                         }
-                        hashSwo[threatIndex] = warningList
+                        polygonBy[threatIndex] = warningList
                     }
                 } else {
-                    hashSwo[threatIndex] = listOf()
+                    polygonBy[threatIndex] = listOf()
                 }
             }
         }

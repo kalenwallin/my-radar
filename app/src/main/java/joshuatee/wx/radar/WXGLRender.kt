@@ -854,7 +854,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     @Synchronized fun constructSwoLines() {
         swoBuffers.isInitialized = false
-        val hashSwo = UtilitySwoDayOne.hashSwo.toMap()
+        val hashSwo = UtilitySwoDayOne.polygonBy.toMap()
         var coordinates: DoubleArray
         val fSize = (0..4).filter { hashSwo[it] != null }.sumOf { hashSwo.getOrElse(it) { listOf() }.size }
         swoBuffers.breakSize = 15000
