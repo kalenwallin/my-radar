@@ -140,7 +140,6 @@ class LocationFragment : Fragment() {
                 UIPreferences.homescreenFav.contains("TXT-7DAY")) {
             needForecastData = true
         }
-        // The main LinearLayout that holds all content
         box = VBox.fromViewResource(view)
         scrollView = view.findViewById(R.id.sv)
         setupLocationLabel()
