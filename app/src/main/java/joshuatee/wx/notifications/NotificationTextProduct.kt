@@ -31,7 +31,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.ui.ObjectPopupMessage
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityDownload
+import joshuatee.wx.util.DownloadText
 
 object NotificationTextProduct {
 
@@ -59,7 +59,7 @@ object NotificationTextProduct {
         val matchSize = 250
         TextUtils.split(NotificationPreferences.notifTextProdStr, ":").forEach { s ->
             if (s != "") {
-                val textProdChunk = UtilityDownload.getTextProduct(context, s)
+                val textProdChunk = DownloadText.byProduct(context, s)
                 val textProdFirstLine = if (textProdChunk.length > matchSize) {
                     textProdChunk.substring(0, matchSize - 2)
                 } else {

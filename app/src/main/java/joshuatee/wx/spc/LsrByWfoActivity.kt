@@ -164,7 +164,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun download(i: Int , version: Int) {
-        lsrList[i] = UtilityDownload.getTextProduct("LSR$wfo", version)
+        lsrList[i] = DownloadText.byProduct("LSR$wfo", version)
     }
 
     private fun update(i: Int) {

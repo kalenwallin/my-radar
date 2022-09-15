@@ -45,7 +45,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.*
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityShare
-import joshuatee.wx.util.UtilityDownload
+import joshuatee.wx.util.DownloadText
 import joshuatee.wx.util.UtilityShortcut
 import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.Utility
@@ -172,13 +172,13 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun download(): String {
         return when {
-            product == "CLI" -> UtilityDownload.getTextProduct(this, product + wfo + originalWfo)
-            product.startsWith("RTP") && product.length == 5 -> UtilityDownload.getTextProduct(this, product)
+            product == "CLI" -> DownloadText.byProduct(this, product + wfo + originalWfo)
+            product.startsWith("RTP") && product.length == 5 -> DownloadText.byProduct(this, product)
             else -> {
                 if (version == 1) {
-                    UtilityDownload.getTextProduct(this, product + wfo)
+                    DownloadText.byProduct(this, product + wfo)
                 } else {
-                    UtilityDownload.getTextProduct(product + wfo, version)
+                    DownloadText.byProduct(product + wfo, version)
                 }
             }
         }
@@ -303,9 +303,9 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun downloadState() {
         wfoListPerState.forEach {
             val html = if (version == 1) {
-                UtilityDownload.getTextProduct(this, product + it)
+                DownloadText.byProduct(this, product + it)
             } else {
-                UtilityDownload.getTextProduct(product + it, version)
+                DownloadText.byProduct(product + it, version)
             }
             wfoProd.add(html)
         }

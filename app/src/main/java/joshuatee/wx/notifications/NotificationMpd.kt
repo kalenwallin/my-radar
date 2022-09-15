@@ -36,7 +36,7 @@ import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.spc.SpcMcdWatchShowActivity
 import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityDownload
+import joshuatee.wx.util.DownloadText
 import joshuatee.wx.util.UtilityLog
 
 internal object NotificationMpd {
@@ -104,7 +104,7 @@ internal object NotificationMpd {
             GlobalVariables.ICON_ALERT
         }
         val text = if (bodyText == "") {
-            UtilityDownload.getTextProduct(context, "WPCMPD$mdNo").replace("<.*?>".toRegex(), " ")
+            DownloadText.byProduct(context, "WPCMPD$mdNo").replace("<.*?>".toRegex(), " ")
         } else {
             bodyText
         }

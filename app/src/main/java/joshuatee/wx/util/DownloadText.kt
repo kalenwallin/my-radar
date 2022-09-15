@@ -31,17 +31,17 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 
-object UtilityDownload {
+object DownloadText {
 
     private const val useNwsApi = false
 
-    fun getTextProduct(context: Context, prodF: String): String {
+    fun byProduct(context: Context, prodF: String): String {
         var text: String
         val prod = prodF.uppercase(Locale.US)
         when {
-            prod == "AFDLOC" -> text = getTextProduct(context, "afd" + Location.wfo.lowercase(Locale.US))
-            prod == "HWOLOC" -> text = getTextProduct(context, "hwo" + Location.wfo.lowercase(Locale.US))
-            prod == "VFDLOC" -> text = getTextProduct(context, "vfd" + Location.wfo.lowercase(Locale.US))
+            prod == "AFDLOC" -> text = byProduct(context, "afd" + Location.wfo.lowercase(Locale.US))
+            prod == "HWOLOC" -> text = byProduct(context, "hwo" + Location.wfo.lowercase(Locale.US))
+            prod == "VFDLOC" -> text = byProduct(context, "vfd" + Location.wfo.lowercase(Locale.US))
             prod == "SUNMOON" -> text = "Sun/Moon data: Content is no longer available from upstream provider."
             prod == "HOURLY" -> text = UtilityUSHourly.get(Location.currentLocation)[0]
             prod == "QPF94E" -> {
@@ -113,7 +113,7 @@ object UtilityDownload {
                     text = text.replace("<br>", " ")
                 }
             }
-            prod.startsWith("GLF") && !prod.contains("%") -> text = getTextProduct(context, "$prod%")
+            prod.startsWith("GLF") && !prod.contains("%") -> text = byProduct(context, "$prod%")
             prod.contains("FOCN45") -> text = "${GlobalVariables.nwsRadarPub}/data/raw/fo/focn45.cwwg..txt".getHtmlWithNewLine().removeLineBreaks()
             prod.startsWith("AWCN") -> text = ("${GlobalVariables.nwsRadarPub}/data/raw/aw/" + prod.lowercase(Locale.US) + ".cwwg..txt").getHtmlWithNewLine().removeLineBreaks()
             prod.contains("NFD") -> {
@@ -327,7 +327,7 @@ object UtilityDownload {
         return text
     }
 
-    fun getTextProduct(prodF: String, version: Int): String {
+    fun byProduct(prodF: String, version: Int): String {
         val prod = prodF.uppercase(Locale.US)
         val t1 = prod.substring(0, 3)
         val t2 = prod.substring(3)
@@ -344,12 +344,12 @@ object UtilityDownload {
         return text
     }
 
-    fun getRadarStatusMessage(context: Context, radarSite: String): String {
+    fun radarStatusMessage(context: Context, radarSite: String): String {
         val ridSmall = if (radarSite.length == 4) {
             radarSite.replace("^T".toRegex(), "")
         } else {
             radarSite
         }
-        return getTextProduct(context, "FTM" + ridSmall.uppercase(Locale.US))
+        return byProduct(context, "FTM" + ridSmall.uppercase(Locale.US))
     }
 }

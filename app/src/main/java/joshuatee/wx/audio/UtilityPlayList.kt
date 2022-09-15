@@ -30,7 +30,7 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectPopupMessage
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityDownload
+import joshuatee.wx.util.DownloadText
 
 object UtilityPlayList {
 
@@ -64,7 +64,7 @@ object UtilityPlayList {
         val items = RegExp.colon.split(UIPreferences.playlistStr)
         val formattedDate = ObjectDateTime.getDateAsString(FORMAT_TIME_STR)
         (1 until items.size).forEach {
-            var text = UtilityDownload.getTextProduct(context, items[it])
+            var text = DownloadText.byProduct(context, items[it])
             if (items[it].contains("SWO")) {
                 text = text.substring(text.indexOf('>') + 1)
                 text = text.replace("^<br>".toRegex(), "")

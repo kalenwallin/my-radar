@@ -119,7 +119,7 @@ class ObjectNhc(val context: Context, box: VBox) {
             }
             for (adv in publicAdvisories) {
                 val productToken = adv.split("/").last().replace(".shtml", "")
-                val text = UtilityDownload.getTextProduct(context, productToken)
+                val text = DownloadText.byProduct(context, productToken)
                 val status = text.replace("\n", " ").parseFirst("(\\.\\.\\..*?\\.\\.\\.)")
                 statusList.add(status)
             }

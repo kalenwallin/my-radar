@@ -23,7 +23,7 @@ package joshuatee.wx.spc
 
 import android.content.Context
 import android.graphics.Bitmap
-import joshuatee.wx.util.UtilityDownload
+import joshuatee.wx.util.DownloadText
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
@@ -57,7 +57,7 @@ object UtilitySpc {
         val enhStr = "THERE IS AN ENHANCED RISK OF"
         val marginalStr = "THERE IS A MARGINAL RISK OF"
         var returnStr = ""
-        var html = UtilityDownload.getTextProduct(context, prod)
+        var html = DownloadText.byProduct(context, prod)
         if (html.contains(marginalStr)) {
             returnStr = "marginal"
         }

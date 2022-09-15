@@ -75,7 +75,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
             var watchLatLon = ""
             var watchLatLonTor = ""
             numberList.forEach {
-                val watchHtml = UtilityDownload.getTextProduct(context, "SPCWAT$it")
+                val watchHtml = DownloadText.byProduct(context, "SPCWAT$it")
                 htmlList.add(watchHtml)
                 val latLonHtml = getLatLonWatch(it)
                 watchLatLonList += UtilityNotification.storeWatchMcdLatLon(latLonHtml)
@@ -134,7 +134,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
 
     // return the raw MPD text and the lat/lon as a list
     private fun getLatLon(context: Context, number: String): List<String> {
-        val html = UtilityDownload.getTextProduct(context, textPrefix[type] + number)
+        val html = DownloadText.byProduct(context, textPrefix[type] + number)
         return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
     }
 

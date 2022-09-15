@@ -156,14 +156,14 @@ internal object UtilityWidgetDownload {
         if (Utility.readPref(context, "WFO_REMEMBER_LOCATION", "") == "true") {
             wfo = Utility.readPref(context, "WFO_LAST_USED", wfo).uppercase(Locale.US)
         }
-        var hwoText = UtilityDownload.getTextProduct(context, "HWO$wfo")
+        var hwoText = DownloadText.byProduct(context, "HWO$wfo")
         hwoText = hwoText.replaceFirst("<BR>[A-Z][A-Z]Z.*?[0-9]{4}<BR>".toRegex(), "")
         Utility.writePref(context, "HWO_WIDGET", hwoText)
         Utility.commitPref(context)
     }
 
     private fun textWpc(context: Context) {
-        val text = UtilityDownload.getTextProduct(context, UIPreferences.wpcTextFav)
+        val text = DownloadText.byProduct(context, UIPreferences.wpcTextFav)
         Utility.writePref(context, "TEXTWPC_WIDGET", text)
         Utility.commitPref(context)
     }
@@ -175,9 +175,9 @@ internal object UtilityWidgetDownload {
             wfo = Utility.readPref(context, "WFO_LAST_USED", wfo).uppercase(Locale.US)
         }
         if (Utility.readPref(context, "WFO_TEXT_FAV", "").startsWith("VFD")) {
-            Utility.writePref(context, "AFD_WIDGET", UtilityDownload.getTextProduct(context, "VFD$wfo"))
+            Utility.writePref(context, "AFD_WIDGET", DownloadText.byProduct(context, "VFD$wfo"))
         } else {
-            Utility.writePref(context, "AFD_WIDGET", UtilityDownload.getTextProduct(context, "AFD$wfo"))
+            Utility.writePref(context, "AFD_WIDGET", DownloadText.byProduct(context, "AFD$wfo"))
         }
     }
 

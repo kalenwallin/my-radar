@@ -42,7 +42,7 @@ internal object UtilityRadarUI {
     fun getRadarStatus(activity: Activity, wxglRender: WXGLRender) {
         val radar = wxglRender.ridNewList[0].name
         FutureText2(activity,
-                { UtilityDownload.getRadarStatusMessage(activity, radar) })
+                { DownloadText.radarStatusMessage(activity, radar) })
                 { s ->
                     var radarStatus = s
                     if (radarStatus == "") {
