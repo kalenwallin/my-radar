@@ -207,7 +207,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         totalBins = 0
         if (WXGLNexrad.isProductTdwr(prod)) {
             // not sure how we would get in a situation where rid == "" and a TDWR product is selected
-            // but no harm to leave it around
+            // but no harm to leave it around for now
             val oldRid = rid
             if (rid == "") {
                 rid = oldRid
