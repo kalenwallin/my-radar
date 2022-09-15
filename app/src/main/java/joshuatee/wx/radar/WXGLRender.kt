@@ -601,8 +601,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.setToPositionZero()
     }
 
-
-
     @Synchronized fun constructWarningLines(polygonWarningType: PolygonWarningType) {
         if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
             construct.lines(warningBuffers[polygonWarningType]!!, indexString, projectionNumbers)
