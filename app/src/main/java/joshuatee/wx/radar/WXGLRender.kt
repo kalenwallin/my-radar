@@ -30,12 +30,10 @@ import android.graphics.Color
 import android.opengl.GLSurfaceView.Renderer
 import android.opengl.GLES20
 import android.opengl.Matrix
-import joshuatee.wx.Extensions.isEven
 import joshuatee.wx.Jni
 import joshuatee.wx.objects.*
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
 
