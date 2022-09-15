@@ -76,7 +76,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val matrixProjectionAndViewOrig = FloatArray(16)
     private var triangleIndexBuffer = ByteBuffer.allocate(0)
     private var lineIndexBuffer = ByteBuffer.allocate(0)
-    private var latLonGps = LatLon(0.0, 0.0)
+    var latLonGps = LatLon(0.0, 0.0)
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
     val geographicBuffers = mapOf(
@@ -107,8 +107,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
     )
     val swoBuffers = ObjectOglBuffers(PolygonType.SWO)
-    private val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
-    private val locCircleBuffers = ObjectOglBuffers()
+    val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
+    val locCircleBuffers = ObjectOglBuffers()
     private val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
     private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
     var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
@@ -645,44 +645,44 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
     }
 
-    fun constructLocationDot(locXCurrent: Double, locYCurrent: Double, archiveMode: Boolean) {
-        var locationMarkers = mutableListOf<Double>()
-        locationDotBuffers.lenInit = PolygonType.LOCDOT.size
-        if (PolygonType.LOCDOT.pref) {
-            locationMarkers = UtilityLocation.latLonAsDouble().toMutableList()
-        }
-        if (RadarPreferences.locationDotFollowsGps || archiveMode) {
-            locationMarkers.add(locXCurrent)
-            locationMarkers.add(locYCurrent * -1.0)
-            latLonGps.lat = locXCurrent
-            latLonGps.lon = locYCurrent * -1.0
-        }
-        locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
-        locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
-        locationDotBuffers.triangleCount = 12
-        constructTriangles(locationDotBuffers)
-        locCircleBuffers.triangleCount = 36
-        locCircleBuffers.initialize(
-                32 * locCircleBuffers.triangleCount,
-                8 * locCircleBuffers.triangleCount,
-                6 * locCircleBuffers.triangleCount,
-                RadarPreferences.colorLocdot
-        )
-        if (RadarPreferences.useJni) {
-            Jni.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
-        } else {
-            NexradDrawUtilities.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
-        }
-        if (RadarPreferences.locationDotFollowsGps) {
-            locCircleBuffers.lenInit = locationDotBuffers.lenInit
-            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLonGps.lat, latLonGps.lon, projectionNumbers)
-            gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
-            gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps.lat, latLonGps.lon)
-        }
-        locationDotBuffers.isInitialized = true
-        locCircleBuffers.isInitialized = true
-    }
+//    fun constructLocationDotDisable(locXCurrent: Double, locYCurrent: Double, archiveMode: Boolean) {
+//        var locationMarkers = mutableListOf<Double>()
+//        locationDotBuffers.lenInit = PolygonType.LOCDOT.size
+//        if (PolygonType.LOCDOT.pref) {
+//            locationMarkers = UtilityLocation.latLonAsDouble().toMutableList()
+//        }
+//        if (RadarPreferences.locationDotFollowsGps || archiveMode) {
+//            locationMarkers.add(locXCurrent)
+//            locationMarkers.add(locYCurrent * -1.0)
+//            latLonGps.lat = locXCurrent
+//            latLonGps.lon = locYCurrent * -1.0
+//        }
+//        locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
+//        locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
+//        locationDotBuffers.triangleCount = 12
+//        constructTriangles(locationDotBuffers)
+//        locCircleBuffers.triangleCount = 36
+//        locCircleBuffers.initialize(
+//                32 * locCircleBuffers.triangleCount,
+//                8 * locCircleBuffers.triangleCount,
+//                6 * locCircleBuffers.triangleCount,
+//                RadarPreferences.colorLocdot
+//        )
+//        if (RadarPreferences.useJni) {
+//            Jni.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
+//        } else {
+//            NexradDrawUtilities.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
+//        }
+//        if (RadarPreferences.locationDotFollowsGps) {
+//            locCircleBuffers.lenInit = locationDotBuffers.lenInit
+//            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLonGps.lat, latLonGps.lon, projectionNumbers)
+//            gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
+//            gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
+//            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps.lat, latLonGps.lon)
+//        }
+//        locationDotBuffers.isInitialized = true
+//        locCircleBuffers.isInitialized = true
+//    }
 
     fun deconstructLocationDot() {
         locationDotBuffers.isInitialized = false
@@ -722,7 +722,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //        constructTriangles(triangleBuffers[type]!!)
 //    }
 
-    private fun constructTriangles(buffers: ObjectOglBuffers) {
+    fun constructTriangles(buffers: ObjectOglBuffers) {
         buffers.count = buffers.xList.size
         val count = buffers.count * buffers.triangleCount
         when (buffers.type) {

@@ -124,7 +124,20 @@ internal object NexradDraw {
         }
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
-            wxglRenders[index].constructLocationDot(latLon.lat, latLon.lon, archived)
+//            wxglRenders[index].constructLocationDot(latLon.lat, latLon.lon, archived)
+
+            NexradRenderConstruct.constructLocationDot(
+                    latLon.lat,
+                    latLon.lon,
+                    archived,
+                    wxglRenders[index].locationDotBuffers,
+                    wxglRenders[index].latLonGps,
+                    wxglRenders[index].locCircleBuffers,
+                    wxglRenders[index].gpsLatLonTransformed,
+                    wxglRenders[index].projectionNumbers,
+                    wxglRenders[index]::constructTriangles,
+            )
+
         } else {
             wxglRenders[index].deconstructLocationDot()
         }
@@ -181,7 +194,18 @@ internal object NexradDraw {
         }
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
-            wxglRender.constructLocationDot(latLon.lat, latLon.lon, archived)
+//            wxglRender.constructLocationDot(latLon.lat, latLon.lon, archived)
+            NexradRenderConstruct.constructLocationDot(
+                    latLon.lat,
+                    latLon.lon,
+                    archived,
+                    wxglRender.locationDotBuffers,
+                    wxglRender.latLonGps,
+                    wxglRender.locCircleBuffers,
+                    wxglRender.gpsLatLonTransformed,
+                    wxglRender.projectionNumbers,
+                    wxglRender::constructTriangles,
+            )
         } else {
             wxglRender.deconstructLocationDot()
         }

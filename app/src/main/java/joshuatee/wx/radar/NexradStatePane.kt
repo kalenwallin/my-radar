@@ -336,7 +336,17 @@ class NexradStatePane(
 
     fun updateLocationDots(nexradArguments: NexradArguments) {
         wxglRenders.indices.forEach {
-            wxglRenders[it].constructLocationDot(latD, lonD, nexradArguments.archiveMode)
+            NexradRenderConstruct.constructLocationDot(
+                    latD,
+                    lonD,
+                    nexradArguments.archiveMode,
+                    wxglRenders[it].locationDotBuffers,
+                    wxglRenders[it].latLonGps,
+                    wxglRenders[it].locCircleBuffers,
+                    wxglRenders[it].gpsLatLonTransformed,
+                    wxglRenders[it].projectionNumbers,
+                    wxglRenders[it]::constructTriangles,
+            )
             draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 wxglSurfaceViews[it].resetView()
