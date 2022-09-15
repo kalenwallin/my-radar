@@ -22,7 +22,9 @@
 package joshuatee.wx.objects
 
 import android.content.Context
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 
 //
 // Used as an object to determine when data should be downloaded again
@@ -45,6 +47,9 @@ class DownloadTimer(private val identifier: String) {
         if (identifier == "NOTIFICATIONS_MAIN") {
             refreshDataInMinutes = 1
         }
+        if (identifier == "HOMESCREEN") {
+            refreshDataInMinutes = UIPreferences.refreshLocMin
+        }
         var refreshNeeded = false
         val currentTime = ObjectDateTime.currentTimeMillis()
         val currentTimeSeconds = currentTime / 1000
@@ -54,7 +59,7 @@ class DownloadTimer(private val identifier: String) {
             initialized = true
             lastRefresh = currentTime / 1000
         }
-//        UtilityLog.d("wxWARN2_DEBUG", "TIMER: $identifier $refreshNeeded")
+        UtilityLog.d("WXRADAR", "TIMER: $identifier $refreshNeeded" + " min: " + refreshDataInMinutes.toString())
         return refreshNeeded
     }
 

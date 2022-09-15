@@ -52,7 +52,8 @@ class LocationFragment : Fragment() {
     private lateinit var scrollView: ScrollView
     private lateinit var locationDialogue: ObjectDialogue
     private lateinit var locationLabel: CardText
-    private var lastRefresh = 0.toLong()
+//    private var lastRefresh = 0.toLong()
+    private var downloadTimer = DownloadTimer("HOMESCREEN")
     private var currentConditionsTime = ""
     private var radarTime = ""
     private var glviewInitialized = false
@@ -201,6 +202,7 @@ class LocationFragment : Fragment() {
                 it.resetZoom()
             }
             setImageOnClick()
+            downloadTimer.resetTimer()
             getContent()
         } else {
             Route.locationEdit(activityReference, (position + 1).toString())
@@ -224,8 +226,8 @@ class LocationFragment : Fragment() {
         if (UIPreferences.isNexradOnMainScreen) {
             getAllRadars()
         }
-        val currentTime = ObjectDateTime.currentTimeMillis()
-        lastRefresh = currentTime / 1000
+//        val currentTime = ObjectDateTime.currentTimeMillis()
+//        lastRefresh = currentTime / 1000
     }
 
     override fun onResume() {
@@ -247,7 +249,8 @@ class LocationFragment : Fragment() {
             }
         }
         if (UIPreferences.refreshLocMin != 0 || dataNotInitialized) {
-            if (currentTimeSec > lastRefresh + refreshIntervalSec || objectCurrentConditions.latLon.toString() != Location.latLon.toString()) {
+            //if (currentTimeSec > lastRefresh + refreshIntervalSec || objectCurrentConditions.latLon.toString() != Location.latLon.toString()) {
+            if (downloadTimer.isRefreshNeeded(MyApplication.appContext) || objectCurrentConditions.latLon.toString() != Location.latLon.toString()) {
                 getContent()
             }
             dataNotInitialized = false
