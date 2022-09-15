@@ -74,7 +74,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.SWO.pref) {
             FutureVoid(context, { UtilitySwoDayOne.get(context) }) {
-                NexradRenderConstruct.swoLines(wxglRender.swoBuffers, wxglRender.projectionNumbers)
+                wxglRender.construct.swoLines(wxglRender.swoBuffers, wxglRender.projectionNumbers)
                 wxglSurfaceView.requestRender()
             }
         }
@@ -97,7 +97,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.TVS.pref) {
             FutureVoid(context, {
-                NexradRenderConstruct.tvs(context, wxglRender.rid, wxglRender.indexString, wxglRender.tvsBuffers, wxglRender::constructTriangles)
+                wxglRender.construct.tvs(wxglRender.rid, wxglRender.indexString, wxglRender.tvsBuffers, wxglRender.projectionNumbers)
             }) {
                 wxglSurfaceView.requestRender()
             }
@@ -107,7 +107,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.HI.pref) {
             FutureVoid(context, {
-                NexradRenderConstruct.hailIndex(context, wxglRender.rid, wxglRender.indexString, wxglRender.hiBuffers, wxglRender::constructTriangles)
+                wxglRender.construct.hailIndex(wxglRender.rid, wxglRender.indexString, wxglRender.hiBuffers, wxglRender.projectionNumbers)
             }) {
                 wxglSurfaceView.requestRender()
             }
@@ -137,7 +137,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
             FutureVoid(context, {
-                NexradRenderConstruct.spotters(context, wxglRender.spotterBuffers, wxglRender::constructTriangles)
+                wxglRender.construct.spotters(wxglRender.spotterBuffers, wxglRender.projectionNumbers)
             }) {
                 wxglSurfaceView.requestRender()
                 if (PolygonType.SPOTTER_LABELS.pref) {

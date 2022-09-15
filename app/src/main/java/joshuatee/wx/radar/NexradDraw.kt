@@ -126,7 +126,7 @@ internal object NexradDraw {
             val latLon = fnGetLatLon()
 //            wxglRenders[index].constructLocationDot(latLon.lat, latLon.lon, archived)
 
-            NexradRenderConstruct.constructLocationDot(
+            wxglRenders[index].construct.locationDot(
                     latLon.lat,
                     latLon.lon,
                     archived,
@@ -135,7 +135,6 @@ internal object NexradDraw {
                     wxglRenders[index].locCircleBuffers,
                     wxglRenders[index].gpsLatLonTransformed,
                     wxglRenders[index].projectionNumbers,
-                    wxglRenders[index]::constructTriangles,
             )
 
         } else {
@@ -174,7 +173,7 @@ internal object NexradDraw {
         Thread {
             if (PolygonType.WPC_FRONTS.pref) {
                 try {
-                    NexradRenderConstruct.wpcFronts(wxglRender.wpcFrontBuffersList, wxglRender.wpcFrontPaints, wxglRender.projectionNumbers)
+                    wxglRender.construct.wpcFronts(wxglRender.wpcFrontBuffersList, wxglRender.wpcFrontPaints, wxglRender.projectionNumbers)
                     wxglSurfaceView.requestRender()
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
@@ -195,7 +194,7 @@ internal object NexradDraw {
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
 //            wxglRender.constructLocationDot(latLon.lat, latLon.lon, archived)
-            NexradRenderConstruct.constructLocationDot(
+            wxglRender.construct.locationDot(
                     latLon.lat,
                     latLon.lon,
                     archived,
@@ -204,7 +203,6 @@ internal object NexradDraw {
                     wxglRender.locCircleBuffers,
                     wxglRender.gpsLatLonTransformed,
                     wxglRender.projectionNumbers,
-                    wxglRender::constructTriangles,
             )
         } else {
             wxglRender.deconstructLocationDot()

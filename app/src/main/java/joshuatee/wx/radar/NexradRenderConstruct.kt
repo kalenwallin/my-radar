@@ -31,10 +31,19 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.ProjectionNumbers
 
-object NexradRenderConstruct {
+class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Float) {
 
-    // TODO FIXME turn into a class stored in WXGLRender with var name construct
-    // member vars would be the constructor methods shared in common: scaleLength constructTriangles
+    private fun constructTriangles(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+        buffers.count = buffers.xList.size
+        val count = buffers.count * buffers.triangleCount
+        when (buffers.type) {
+            PolygonType.LOCDOT, PolygonType.SPOTTER -> buffers.initialize(24 * count, 12 * count, 9 * count, buffers.type.color)
+            else -> buffers.initialize(4 * 6 * buffers.count, 4 * 3 * buffers.count, 9 * buffers.count, buffers.type.color)
+        }
+        buffers.lenInit = scaleLength(buffers.lenInit)
+        buffers.draw(projectionNumbers)
+        buffers.isInitialized = true
+    }
 
     @Synchronized fun swoLines(swoBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
         swoBuffers.isInitialized = false
@@ -119,7 +128,7 @@ object NexradRenderConstruct {
         }
     }
 
-    fun constructLocationDot(
+    fun locationDot(
             locXCurrent: Double,
             locYCurrent: Double,
             archiveMode: Boolean,
@@ -128,7 +137,6 @@ object NexradRenderConstruct {
             locCircleBuffers: ObjectOglBuffers,
             gpsLatLonTransformed: FloatArray,
             projectionNumbers: ProjectionNumbers,
-            constructTriangles: (ObjectOglBuffers) -> Unit,
     ) {
         var locationMarkers = mutableListOf<Double>()
         locationDotBuffers.lenInit = PolygonType.LOCDOT.size
@@ -144,7 +152,7 @@ object NexradRenderConstruct {
         locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
         locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
         locationDotBuffers.triangleCount = 12
-        constructTriangles(locationDotBuffers)
+        constructTriangles(locationDotBuffers, projectionNumbers)
         locCircleBuffers.triangleCount = 36
         locCircleBuffers.initialize(
                 32 * locCircleBuffers.triangleCount,
@@ -171,8 +179,7 @@ object NexradRenderConstruct {
     fun wBCircle(
             wbCircleBuffers: ObjectOglBuffers,
             paneNumber: Int,
-            projectionNumbers: ProjectionNumbers,
-            scaleLength: (Float) -> Float
+            projectionNumbers: ProjectionNumbers
     ) {
         wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
         wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
@@ -187,26 +194,25 @@ object NexradRenderConstruct {
         wbCircleBuffers.isInitialized = true
     }
 
-    fun tvs(context: Context, rid: String, indexString: String, tvsBuffers: ObjectOglBuffers, constructTriangles: (ObjectOglBuffers) -> Unit) {
+    fun tvs(rid: String, indexString: String, tvsBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
         tvsBuffers.lenInit = PolygonType.TVS.size
         tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
-        constructTriangles(tvsBuffers)
+        constructTriangles(tvsBuffers, projectionNumbers)
     }
 
-    fun hailIndex(context: Context, rid: String, indexString: String, hiBuffers: ObjectOglBuffers, constructTriangles: (ObjectOglBuffers) -> Unit) {
+    fun hailIndex(rid: String, indexString: String, hiBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
         hiBuffers.lenInit = PolygonType.HI.size
         hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
-        constructTriangles(hiBuffers)
+        constructTriangles(hiBuffers, projectionNumbers)
     }
 
-    fun spotters(context: Context, spotterBuffers: ObjectOglBuffers, constructTriangles: (ObjectOglBuffers) -> Unit) {
+    fun spotters(spotterBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
         spotterBuffers.isInitialized = false
         spotterBuffers.lenInit = PolygonType.SPOTTER.size
         spotterBuffers.triangleCount = 6
         UtilitySpotter.get(context)
         spotterBuffers.xList = UtilitySpotter.x
         spotterBuffers.yList = UtilitySpotter.y
-        constructTriangles(spotterBuffers)
+        constructTriangles(spotterBuffers, projectionNumbers)
     }
-
 }

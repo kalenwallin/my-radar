@@ -165,6 +165,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
     var projectionNumbers = ProjectionNumbers()
+    val construct = NexradRenderConstruct(context, ::scaleLength)
     // FIXME TODO remove prod and just use product
     var product
         get() = prod
@@ -547,7 +548,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
     }
 
-    fun scaleLength(currentLength: Float) = if (zoom > 1.01f) {
+    private fun scaleLength(currentLength: Float) = if (zoom > 1.01f) {
         currentLength / zoom * 2.0f
     } else {
         currentLength
@@ -665,18 +666,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //        constructTriangles(triangleBuffers[type]!!)
 //    }
 
-    fun constructTriangles(buffers: ObjectOglBuffers) {
-        buffers.count = buffers.xList.size
-        val count = buffers.count * buffers.triangleCount
-        when (buffers.type) {
-            PolygonType.LOCDOT, PolygonType.SPOTTER -> buffers.initialize(24 * count, 12 * count, 9 * count, buffers.type.color)
-            else -> buffers.initialize(4 * 6 * buffers.count, 4 * 3 * buffers.count, 9 * buffers.count, buffers.type.color)
-        }
-        buffers.lenInit = scaleLength(buffers.lenInit)
-        buffers.draw(projectionNumbers)
-        buffers.isInitialized = true
-    }
-
     fun constructLines(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
         // FIXME TODO rename list to points
@@ -733,7 +722,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     fun constructWindBarbs() {
         constructLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
         constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
-        NexradRenderConstruct.wBCircle(wbCircleBuffers, paneNumber, projectionNumbers, ::scaleLength)
+        construct.wBCircle(wbCircleBuffers, paneNumber, projectionNumbers)
     }
 
     fun setHiInit(hiInit: Boolean) {
