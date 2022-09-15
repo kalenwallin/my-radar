@@ -601,42 +601,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.setToPositionZero()
     }
 
-    private fun constructLinesShort(buffers: ObjectOglBuffers, list: List<Double>) {
-        val remainder: Int
-        buffers.initialize(4 * 4 * list.size, 0, 3 * 4 * list.size, buffers.type.color)
-        try {
-            if (RadarPreferences.useJni) {
-                Jni.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
-            } else {
-                NexradDrawUtilities.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
-            }
-        } catch (e: java.lang.Exception) { UtilityLog.handleException(e) }
-        buffers.breakSize = 15000
-        buffers.chunkCount = 1
-        val totalBinsSti = list.size / 4
-        if (totalBinsSti < buffers.breakSize) {
-            buffers.breakSize = totalBinsSti
-            remainder = buffers.breakSize
-        } else {
-            buffers.chunkCount = totalBinsSti / buffers.breakSize
-            remainder = totalBinsSti - buffers.breakSize * buffers.chunkCount
-            buffers.chunkCount += 1
-        }
-        var vList = 0
-        (0 until buffers.chunkCount).forEach {
-            if (it == buffers.chunkCount - 1) {
-                buffers.breakSize = remainder
-            }
-            for (notUsed in 0 until buffers.breakSize) {
-                buffers.putFloat(list[vList].toFloat())
-                buffers.putFloat(list[vList + 1].toFloat() * -1.0f)
-                buffers.putFloat(list[vList + 2].toFloat())
-                buffers.putFloat(list[vList + 3].toFloat() * -1.0f)
-                vList += 4
-            }
-        }
-        buffers.isInitialized = true
-    }
+
 
     @Synchronized fun constructWarningLines(polygonWarningType: PolygonWarningType) {
         if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
@@ -720,8 +685,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     // TODO FIXME move
     fun constructWindBarbs() {
-        constructLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
-        constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
+        construct.linesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
+        construct.linesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
         construct.wBCircle(wbCircleBuffers, paneNumber, projectionNumbers)
     }
 
