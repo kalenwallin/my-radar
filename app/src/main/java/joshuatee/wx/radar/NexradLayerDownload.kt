@@ -128,7 +128,7 @@ object NexradLayerDownload {
         // Storm Tracks (STI)
         //
         if (PolygonType.STI.pref) {
-            FutureVoid(context, { wxglRender.constructLines(wxglRender.stiBuffers) }) {
+            FutureVoid(context, { wxglRender.construct.lines(wxglRender.stiBuffers, wxglRender.indexString, wxglRender.projectionNumbers) }) {
                 wxglSurfaceView.requestRender()
             }
         }

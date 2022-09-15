@@ -605,7 +605,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     @Synchronized fun constructWarningLines(polygonWarningType: PolygonWarningType) {
         if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
-            constructLines(warningBuffers[polygonWarningType]!!)
+            construct.lines(warningBuffers[polygonWarningType]!!, indexString, projectionNumbers)
         }
     }
 
@@ -630,58 +630,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 //        }
 //        constructTriangles(triangleBuffers[type]!!)
 //    }
-
-    fun constructLines(buffers: ObjectOglBuffers) {
-        buffers.isInitialized = false
-        // FIXME TODO rename list to points
-        var list = listOf<Double>()
-        when (buffers.type) {
-            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type).toList()
-            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers).toList()
-            else -> if (buffers.warningType != null) {
-                list = WXGLPolygonWarnings.add(projectionNumbers, buffers.warningType!!).toList()
-            }
-        }
-        buffers.breakSize = 15000
-        buffers.chunkCount = 1
-        val totalBinsGeneric = list.size / 4
-        var remainder = 0
-        if (totalBinsGeneric < buffers.breakSize) {
-            buffers.breakSize = totalBinsGeneric
-            remainder = buffers.breakSize
-        } else if (buffers.breakSize > 0) {
-            buffers.chunkCount = totalBinsGeneric / buffers.breakSize
-            remainder = totalBinsGeneric - buffers.breakSize * buffers.chunkCount
-            buffers.chunkCount = buffers.chunkCount + 1
-        }
-        // FIXME need a better solution then this hack
-        if (buffers.warningType == null) {
-            buffers.initialize(4 * 4 * totalBinsGeneric, 0, 3 * 4 * totalBinsGeneric, buffers.type.color)
-        } else {
-            buffers.initialize(4 * 4 * totalBinsGeneric, 0, 3 * 4 * totalBinsGeneric, buffers.warningType!!.color)
-        }
-        if (RadarPreferences.useJni) {
-            Jni.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
-        } else {
-            NexradDrawUtilities.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
-        }
-        var vList = 0
-        (0 until buffers.chunkCount).forEach {
-            if (it == buffers.chunkCount - 1) {
-                buffers.breakSize = remainder
-            }
-            for (notUsed in 0 until buffers.breakSize) {
-                if (list.size > (vList + 3)) {
-                    buffers.putFloat(list[vList].toFloat())
-                    buffers.putFloat(list[vList + 1].toFloat() * -1.0f)
-                    buffers.putFloat(list[vList + 2].toFloat())
-                    buffers.putFloat(list[vList + 3].toFloat() * -1.0f)
-                    vList += 4
-                }
-            }
-        }
-        buffers.isInitialized = true
-    }
 
     // TODO FIXME move
     fun constructWindBarbs() {

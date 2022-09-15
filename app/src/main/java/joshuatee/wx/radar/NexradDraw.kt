@@ -105,13 +105,13 @@ internal object NexradDraw {
                 }
             }
             if (PolygonType.MCD.pref) {
-                wxglRenders[index].constructLines(wxglRenders[index].polygonBuffers[PolygonType.WATCH]!!)
-                wxglRenders[index].constructLines(wxglRenders[index].polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-                wxglRenders[index].constructLines(wxglRenders[index].polygonBuffers[PolygonType.MCD]!!)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH]!!, wxglRenders[index].indexString, wxglRenders[index].projectionNumbers)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH_TORNADO]!!, wxglRenders[index].indexString, wxglRenders[index].projectionNumbers)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MCD]!!, wxglRenders[index].indexString, wxglRenders[index].projectionNumbers)
 
             }
             if (PolygonType.MPD.pref) {
-                wxglRenders[index].constructLines(wxglRenders[index].polygonBuffers[PolygonType.MPD]!!)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MPD]!!, wxglRenders[index].indexString, wxglRenders[index].projectionNumbers)
             }
             try {
                 wxglSurfaceViews[index].requestRender()
@@ -157,13 +157,13 @@ internal object NexradDraw {
     fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         Thread {
             if (polygonType.pref) {
-                wxglRender.constructLines(wxglRender.polygonBuffers[polygonType]!!)
+                wxglRender.construct.lines(wxglRender.polygonBuffers[polygonType]!!, wxglRender.indexString, wxglRender.projectionNumbers)
             }
             //
             // PolygonType.WATCH and PolygonType.WATCH_TORNADO need to be handled together
             //
             if (polygonType == PolygonType.WATCH && polygonType.pref) {
-                wxglRender.constructLines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+                wxglRender.construct.lines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!, wxglRender.indexString, wxglRender.projectionNumbers)
             }
             wxglSurfaceView.requestRender()
         }.start()
