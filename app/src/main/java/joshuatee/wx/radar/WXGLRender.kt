@@ -62,6 +62,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     // this string is normally no string but for dual pane will be set to either 1 or 2 to differentiate timestamps
+    // TODO FIXME look at usage of radarStatusStr
     var radarStatusStr = ""
     var indexString = "0"
     private val matrixProjection = FloatArray(16)
