@@ -76,8 +76,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val matrixProjectionAndViewOrig = FloatArray(16)
     private var triangleIndexBuffer = ByteBuffer.allocate(0)
     private var lineIndexBuffer = ByteBuffer.allocate(0)
-//    private var gpsX = 0.0
-//    private var gpsY = 0.0
     private var latLonGps = LatLon(0.0, 0.0)
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
