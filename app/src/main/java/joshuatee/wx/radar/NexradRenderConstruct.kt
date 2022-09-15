@@ -1,0 +1,127 @@
+/*
+
+    Copyright 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022  joshua.tee@gmail.com
+
+    This file is part of wX.
+
+    wX is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    wX is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with wX.  If not, see <http://www.gnu.org/licenses/>.
+
+*/
+
+package joshuatee.wx.radar
+
+import android.graphics.Color
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.util.ProjectionNumbers
+
+object NexradRenderConstruct {
+
+    @Synchronized fun swoLines(swoBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+        swoBuffers.isInitialized = false
+        val hashSwo = UtilitySwoDayOne.polygonBy.toMap()
+        var coordinates: DoubleArray
+        val fSize = (0..4).filter { hashSwo[it] != null }.sumOf { hashSwo.getOrElse(it) { listOf() }.size }
+        swoBuffers.breakSize = 15000
+        swoBuffers.chunkCount = 1
+        val totalBinsSwo = fSize / 4
+        swoBuffers.initialize(4 * 4 * totalBinsSwo, 0, 3 * 2 * totalBinsSwo)
+        if (totalBinsSwo < swoBuffers.breakSize) {
+            swoBuffers.breakSize = totalBinsSwo
+        } else {
+            swoBuffers.chunkCount = totalBinsSwo / swoBuffers.breakSize
+            swoBuffers.chunkCount = swoBuffers.chunkCount + 1
+        }
+        (0..4).forEach {
+            if (hashSwo[it] != null) {
+                for (j in hashSwo.getOrElse(it) { listOf() }.indices step 4) {
+                    swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
+                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j], (hashSwo.getOrElse(it) { listOf() }[j + 1] * -1.0f), projectionNumbers)
+                    swoBuffers.putFloat(coordinates[0].toFloat())
+                    swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
+                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j + 2], (hashSwo.getOrElse(it) { listOf() }[j + 3] * -1.0f), projectionNumbers)
+                    swoBuffers.putFloat(coordinates[0].toFloat())
+                    swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
+                }
+            }
+        }
+        swoBuffers.isInitialized = true
+    }
+
+    @Synchronized fun wpcFronts(
+            wpcFrontBuffersList: MutableList<ObjectOglBuffers>,
+            wpcFrontPaints: MutableList<Int>,
+            projectionNumbers: ProjectionNumbers
+    ) {
+        wpcFrontBuffersList.clear()
+        wpcFrontPaints.clear()
+        var coordinates: DoubleArray
+        val fronts = UtilityWpcFronts.fronts.toList()
+        fronts.forEach { _ ->
+            val buff = ObjectOglBuffers()
+            buff.breakSize = 30000
+            buff.chunkCount = 1
+            wpcFrontBuffersList.add(buff)
+        }
+        fronts.indices.forEach { z ->
+            val front = fronts[z]
+            wpcFrontBuffersList[z].count = front.coordinates.size * 2
+            wpcFrontBuffersList[z].initialize(4 * wpcFrontBuffersList[z].count, 0, 3 * wpcFrontBuffersList[z].count)
+            wpcFrontBuffersList[z].isInitialized = true
+            when (front.type) {
+                FrontTypeEnum.COLD -> wpcFrontPaints.add(Color.rgb(0, 127, 255))
+                FrontTypeEnum.WARM -> wpcFrontPaints.add(Color.rgb(255, 0, 0))
+                FrontTypeEnum.STNRY -> wpcFrontPaints.add(Color.rgb(0, 127, 255))
+                FrontTypeEnum.STNRY_WARM -> wpcFrontPaints.add(Color.rgb(255, 0, 0))
+                FrontTypeEnum.OCFNT -> wpcFrontPaints.add(Color.rgb(255, 0, 255))
+                FrontTypeEnum.TROF -> wpcFrontPaints.add(Color.rgb(254, 216, 177))
+            }
+            for (j in 0 until front.coordinates.size step 2) {
+                if ( j < front.coordinates.size - 1) { // stationary front workaround
+                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j].lat, front.coordinates[j].lon, projectionNumbers)
+                    wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
+                    wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
+                    wpcFrontBuffersList[z].putColor(Color.red(wpcFrontPaints[z]).toByte())
+                    wpcFrontBuffersList[z].putColor(Color.green(wpcFrontPaints[z]).toByte())
+                    wpcFrontBuffersList[z].putColor(Color.blue(wpcFrontPaints[z]).toByte())
+                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j + 1].lat, front.coordinates[j + 1].lon, projectionNumbers)
+                    wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
+                    wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
+                    wpcFrontBuffersList[z].putColor(Color.red(wpcFrontPaints[z]).toByte())
+                    wpcFrontBuffersList[z].putColor(Color.green(wpcFrontPaints[z]).toByte())
+                    wpcFrontBuffersList[z].putColor(Color.blue(wpcFrontPaints[z]).toByte())
+                }
+            }
+        }
+    }
+
+//    private fun constructWBCircle(wbCircleBuffers: ObjectOglBuffers, paneNumber: Int, projectionNumbers: ProjectionNumbers) {
+//        wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
+//        wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
+//        wbCircleBuffers.yList = UtilityMetar.metarDataList[paneNumber].y
+//        wbCircleBuffers.colorIntArray = UtilityMetar.metarDataList[paneNumber].obsArrAviationColor
+//        wbCircleBuffers.count = wbCircleBuffers.xList.size
+//        wbCircleBuffers.triangleCount = 6
+//        val count = wbCircleBuffers.count * wbCircleBuffers.triangleCount
+//        wbCircleBuffers.initialize(24 * count, 12 * count, 9 * count)
+//        wbCircleBuffers.lenInit = scaleLength(wbCircleBuffers.lenInit)
+//        wbCircleBuffers.draw(projectionNumbers)
+//        wbCircleBuffers.isInitialized = true
+//    }
+
+}

@@ -161,7 +161,7 @@ internal object NexradDraw {
         Thread {
             if (PolygonType.WPC_FRONTS.pref) {
                 try {
-                    wxglRender.constructWpcFronts()
+                    NexradRenderConstruct.wpcFronts(wxglRender.wpcFrontBuffersList, wxglRender.wpcFrontPaints, wxglRender.projectionNumbers)
                     wxglSurfaceView.requestRender()
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)

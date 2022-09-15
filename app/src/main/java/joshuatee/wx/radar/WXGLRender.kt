@@ -76,8 +76,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val matrixProjectionAndViewOrig = FloatArray(16)
     private var triangleIndexBuffer = ByteBuffer.allocate(0)
     private var lineIndexBuffer = ByteBuffer.allocate(0)
-    private var gpsX = 0.0
-    private var gpsY = 0.0
+//    private var gpsX = 0.0
+//    private var gpsY = 0.0
+    private var latLonGps = LatLon(0.0, 0.0)
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
     val geographicBuffers = mapOf(
@@ -107,13 +108,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
             PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
     )
-    private val swoBuffers = ObjectOglBuffers(PolygonType.SWO)
+    val swoBuffers = ObjectOglBuffers(PolygonType.SWO)
     private val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
     private val locCircleBuffers = ObjectOglBuffers()
     private val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
     private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
-    private var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
-    private var wpcFrontPaints = mutableListOf<Int>()
+    var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
+    var wpcFrontPaints = mutableListOf<Int>()
     private var breakSize15 = 15000
     private val breakSizeRadar = 15000
     private var positionHandle = 0
@@ -135,7 +136,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
             if (locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 locCircleBuffers.lenInit = locationDotBuffers.lenInit
-                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
+                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps.lat, latLonGps.lon)
             }
         }
     var x = 0.0f
@@ -167,7 +168,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val projectionType = ProjectionType.WX_OGL
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
-    private var projectionNumbers = ProjectionNumbers()
+    var projectionNumbers = ProjectionNumbers()
     // FIXME TODO remove prod and just use product
     var product
         get() = prod
@@ -655,8 +656,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         if (RadarPreferences.locationDotFollowsGps || archiveMode) {
             locationMarkers.add(locXCurrent)
             locationMarkers.add(locYCurrent * -1.0)
-            gpsX = locXCurrent
-            gpsY = locYCurrent * -1.0
+            latLonGps.lat = locXCurrent
+            latLonGps.lon = locYCurrent * -1.0
         }
         locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
         locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
@@ -676,10 +677,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
         if (RadarPreferences.locationDotFollowsGps) {
             locCircleBuffers.lenInit = locationDotBuffers.lenInit
-            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(gpsX, gpsY, projectionNumbers)
+            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLonGps.lat, latLonGps.lon, projectionNumbers)
             gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
+            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps.lat, latLonGps.lon)
         }
         locationDotBuffers.isInitialized = true
         locCircleBuffers.isInitialized = true
@@ -743,6 +744,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     fun constructLines(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
+        // FIXME TODO rename list to points
         var list = listOf<Double>()
         when (buffers.type) {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type).toList()
@@ -798,6 +800,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         constructWBCircle()
     }
 
+    // TODO FIXME move to different file?
     private fun constructWBCircle() {
         wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
         wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
@@ -810,85 +813,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         wbCircleBuffers.lenInit = scaleLength(wbCircleBuffers.lenInit)
         wbCircleBuffers.draw(projectionNumbers)
         wbCircleBuffers.isInitialized = true
-    }
-
-    @Synchronized fun constructWpcFronts() {
-        wpcFrontBuffersList = mutableListOf()
-        wpcFrontPaints = mutableListOf()
-        var coordinates: DoubleArray
-        val fronts = UtilityWpcFronts.fronts.toList()
-        fronts.forEach { _ ->
-            val buff = ObjectOglBuffers()
-            buff.breakSize = 30000
-            buff.chunkCount = 1
-            wpcFrontBuffersList.add(buff)
-        }
-        fronts.indices.forEach { z ->
-            val front = fronts[z]
-            wpcFrontBuffersList[z].count = front.coordinates.size * 2
-            wpcFrontBuffersList[z].initialize(4 * wpcFrontBuffersList[z].count, 0, 3 * wpcFrontBuffersList[z].count)
-            wpcFrontBuffersList[z].isInitialized = true
-            when (front.type) {
-                FrontTypeEnum.COLD -> wpcFrontPaints.add(Color.rgb(0, 127, 255))
-                FrontTypeEnum.WARM -> wpcFrontPaints.add(Color.rgb(255, 0, 0))
-                FrontTypeEnum.STNRY -> wpcFrontPaints.add(Color.rgb(0, 127, 255))
-                FrontTypeEnum.STNRY_WARM -> wpcFrontPaints.add(Color.rgb(255, 0, 0))
-                FrontTypeEnum.OCFNT -> wpcFrontPaints.add(Color.rgb(255, 0, 255))
-                FrontTypeEnum.TROF -> wpcFrontPaints.add(Color.rgb(254, 216, 177))
-            }
-            for (j in 0 until front.coordinates.size step 2) {
-                if ( j < front.coordinates.size - 1) { // stationary front workaround
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j].lat, front.coordinates[j].lon, projectionNumbers)
-                    wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
-                    wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
-                    wpcFrontBuffersList[z].putColor(Color.red(wpcFrontPaints[z]).toByte())
-                    wpcFrontBuffersList[z].putColor(Color.green(wpcFrontPaints[z]).toByte())
-                    wpcFrontBuffersList[z].putColor(Color.blue(wpcFrontPaints[z]).toByte())
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j + 1].lat, front.coordinates[j + 1].lon, projectionNumbers)
-                    wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
-                    wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
-                    wpcFrontBuffersList[z].putColor(Color.red(wpcFrontPaints[z]).toByte())
-                    wpcFrontBuffersList[z].putColor(Color.green(wpcFrontPaints[z]).toByte())
-                    wpcFrontBuffersList[z].putColor(Color.blue(wpcFrontPaints[z]).toByte())
-                }
-            }
-        }
-    }
-
-    @Synchronized fun constructSwoLines() {
-        swoBuffers.isInitialized = false
-        val hashSwo = UtilitySwoDayOne.polygonBy.toMap()
-        var coordinates: DoubleArray
-        val fSize = (0..4).filter { hashSwo[it] != null }.sumOf { hashSwo.getOrElse(it) { listOf() }.size }
-        swoBuffers.breakSize = 15000
-        swoBuffers.chunkCount = 1
-        val totalBinsSwo = fSize / 4
-        swoBuffers.initialize(4 * 4 * totalBinsSwo, 0, 3 * 2 * totalBinsSwo)
-        if (totalBinsSwo < swoBuffers.breakSize) {
-            swoBuffers.breakSize = totalBinsSwo
-        } else {
-            swoBuffers.chunkCount = totalBinsSwo / swoBuffers.breakSize
-            swoBuffers.chunkCount = swoBuffers.chunkCount + 1
-        }
-        (0..4).forEach {
-            if (hashSwo[it] != null) {
-                for (j in hashSwo.getOrElse(it) { listOf() }.indices step 4) {
-                    swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
-                    swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
-                    swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
-                    swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
-                    swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
-                    swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j], (hashSwo.getOrElse(it) { listOf() }[j + 1] * -1.0f), projectionNumbers)
-                    swoBuffers.putFloat(coordinates[0].toFloat())
-                    swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j + 2], (hashSwo.getOrElse(it) { listOf() }[j + 3] * -1.0f), projectionNumbers)
-                    swoBuffers.putFloat(coordinates[0].toFloat())
-                    swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
-                }
-            }
-        }
-        swoBuffers.isInitialized = true
     }
 
     fun setHiInit(hiInit: Boolean) {
