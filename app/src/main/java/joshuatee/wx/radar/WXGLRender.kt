@@ -150,7 +150,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             field = rid
             ridGlobal = rid
         }
-    private var ridPrefixGlobal = ""
     private var bgColorFRed = 0.0f
     private var bgColorFGreen = 0.0f
     private var bgColorFBlue = 0.0f
@@ -234,7 +233,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // if not empty, its part of an animation sequence
         //
         if (radarBuffers.fileName == "") {
-            ridPrefixGlobal = WXGLDownload.getRadarFile(context, urlStr, rid, product, indexString)
+            WXGLDownload.getRadarFile(context, urlStr, rid, product, indexString)
             radarBuffers.fileName = if (!product.contains("L2")) {
                 "nids$indexString"
             } else {
