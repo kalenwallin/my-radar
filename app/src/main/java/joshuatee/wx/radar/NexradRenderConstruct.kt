@@ -170,7 +170,25 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
         buffers.isInitialized = true
     }
 
-    private fun constructTriangles(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    // FIXME TODO future use for HI/TVS/Spotter
+//    fun constructTrianglesGeneric(type: PolygonType) {
+//        triangleBuffers[type]!!.lenInit = type.size
+//        when (type) {
+//            PolygonType.HI -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
+//            PolygonType.SPOTTER -> {
+//                triangleBuffers[type]!!.isInitialized = false
+//                triangleBuffers[type]!!.triangleCount = 6
+//                UtilitySpotter.get(context)
+//                triangleBuffers[type]!!.xList = UtilitySpotter.x
+//                triangleBuffers[type]!!.yList = UtilitySpotter.y
+//            }
+//            PolygonType.TVS -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
+//            else -> {}
+//        }
+//        constructTriangles(triangleBuffers[type]!!)
+//    }
+
+    private fun triangles(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
         buffers.count = buffers.xList.size
         val count = buffers.count * buffers.triangleCount
         when (buffers.type) {
@@ -289,7 +307,7 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
         locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
         locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
         locationDotBuffers.triangleCount = 12
-        constructTriangles(locationDotBuffers, projectionNumbers)
+        triangles(locationDotBuffers, projectionNumbers)
         locCircleBuffers.triangleCount = 36
         locCircleBuffers.initialize(
                 32 * locCircleBuffers.triangleCount,
@@ -334,13 +352,13 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
     fun tvs(rid: String, indexString: String, tvsBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
         tvsBuffers.lenInit = PolygonType.TVS.size
         tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
-        constructTriangles(tvsBuffers, projectionNumbers)
+        triangles(tvsBuffers, projectionNumbers)
     }
 
     fun hailIndex(rid: String, indexString: String, hiBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
         hiBuffers.lenInit = PolygonType.HI.size
         hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
-        constructTriangles(hiBuffers, projectionNumbers)
+        triangles(hiBuffers, projectionNumbers)
     }
 
     fun spotters(spotterBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
@@ -350,6 +368,6 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
         UtilitySpotter.get(context)
         spotterBuffers.xList = UtilitySpotter.x
         spotterBuffers.yList = UtilitySpotter.y
-        constructTriangles(spotterBuffers, projectionNumbers)
+        triangles(spotterBuffers, projectionNumbers)
     }
 }
