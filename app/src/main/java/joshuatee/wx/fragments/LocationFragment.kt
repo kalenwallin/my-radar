@@ -221,14 +221,11 @@ class LocationFragment : Fragment() {
                     { UtilityDownload.getImageProduct(MyApplication.appContext, it.product) },
                     it::set)
         }
-//        x = Location.x
-//        y = Location.y
         if (UIPreferences.isNexradOnMainScreen) {
             getAllRadars()
         }
         val currentTime = ObjectDateTime.currentTimeMillis()
         lastRefresh = currentTime / 1000
-        // Utility.writePrefLong(MyApplication.appContext, "LOC_LAST_UPDATE", lastRefresh)
     }
 
     override fun onResume() {
