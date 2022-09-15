@@ -3,7 +3,7 @@
 
 ## Refactor
 * [REF] long term - would be nice to use FileStorage class from wxqt for at least memory based radar files and not save to disk
-* [REF]
+* [REF] break UtilityDownload into 2 files
 
 ## Bugs
 * [FIX] quad pane - check zoom cutoff values
