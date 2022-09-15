@@ -150,7 +150,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             field = rid
             ridGlobal = rid
         }
-//    private var prod = "N0Q"
     private var ridPrefixGlobal = ""
     private var bgColorFRed = 0.0f
     private var bgColorFGreen = 0.0f
@@ -167,8 +166,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     var projectionNumbers = ProjectionNumbers()
     val construct = NexradRenderConstruct(context, ::scaleLength)
     var product = "N0Q"
-//        get() = prod
-//        set(value) { prod = value }
 
     init {
         initializeIndexBuffers()
