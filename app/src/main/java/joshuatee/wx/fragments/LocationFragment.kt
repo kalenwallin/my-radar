@@ -233,7 +233,6 @@ class LocationFragment : Fragment() {
         if (glviewInitialized) {
             nexradState.onResume()
         }
-        objectCardCurrentConditions?.refreshTextSize()
         locationLabel.text = Location.name
         refreshTextSize()
         // TODO use a Timer class to handle the data refresh stuff
@@ -258,6 +257,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun refreshTextSize() {
+        objectCardCurrentConditions?.refreshTextSize()
         locationLabel.refreshTextSize(TextSize.MEDIUM)
         sevenDayCards.forEach {
             it.refreshTextSize()
