@@ -76,8 +76,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
     private fun getContent() {
         title = "SWO D$day"
         invalidateOptionsMenu()
-        val imgUrl = UtilitySpcSwo.getSwoStateUrl(state, day)
-        FutureBytes(this, imgUrl, ::showImage)
+        FutureBytes(this, UtilitySpcSwo.getSwoStateUrl(state, day), ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {
