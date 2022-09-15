@@ -147,7 +147,6 @@ class LocationFragment : Fragment() {
         setupLocationStatusDialogue()
         setupForecastUI()
         addDynamicCards()
-//        getContent()
         if (UIPreferences.isNexradOnMainScreen) {
             nexradState.wxglSurfaceViews.indices.forEach {
                 nexradState.wxglSurfaceViews[it].index = it
