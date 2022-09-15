@@ -234,17 +234,8 @@ class LocationFragment : Fragment() {
             nexradState.onResume()
         }
         objectCardCurrentConditions?.refreshTextSize()
-        locationLabel.refreshTextSize(TextSize.MEDIUM)
         locationLabel.text = Location.name
-        sevenDayCards.forEach {
-            it.refreshTextSize()
-        }
-        homeScreenTextCards.forEach {
-            it.refreshTextSize()
-        }
-        hazardsCards.forEach {
-            it.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-        }
+        refreshTextSize()
         // TODO use a Timer class to handle the data refresh stuff
         val currentTime = ObjectDateTime.currentTimeMillis()
         val currentTimeSec = currentTime / 1000
@@ -263,6 +254,19 @@ class LocationFragment : Fragment() {
                 getContent()
             }
             dataNotInitialized = false
+        }
+    }
+
+    private fun refreshTextSize() {
+        locationLabel.refreshTextSize(TextSize.MEDIUM)
+        sevenDayCards.forEach {
+            it.refreshTextSize()
+        }
+        homeScreenTextCards.forEach {
+            it.refreshTextSize()
+        }
+        hazardsCards.forEach {
+            it.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         }
     }
 
