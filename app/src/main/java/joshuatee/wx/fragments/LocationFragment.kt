@@ -85,11 +85,7 @@ class LocationFragment : Fragment() {
         val cards = mutableListOf<Card>()
         val homeScreenTokens = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }
         val numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
-        nexradArguments = NexradArguments()
-        nexradArguments.locXCurrent = Location.latLon.lat
-        nexradArguments.locYCurrent = Location.latLon.lon
-        nexradState = NexradStateMainScreen(MyApplication.appContext, numberOfRadars, homeScreenTokens)
-        nexradLongPressMenu = NexradLongPressMenu(activityReference, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
+        initNexrad(numberOfRadars, homeScreenTokens)
         homeScreenTokens.forEach { token ->
             if (token == "TXT-CC" || token == "TXT-CC2") {
                 if (!currentConditionsAdded && objectCardCurrentConditions != null) {
@@ -127,6 +123,14 @@ class LocationFragment : Fragment() {
             }
         }
         setImageOnClick()
+    }
+
+    private fun initNexrad(numberOfRadars: Int, homeScreenTokens: List<String>) {
+        nexradArguments = NexradArguments()
+        nexradArguments.locXCurrent = Location.latLon.lat
+        nexradArguments.locYCurrent = Location.latLon.lon
+        nexradState = NexradStateMainScreen(MyApplication.appContext, numberOfRadars, homeScreenTokens)
+        nexradLongPressMenu = NexradLongPressMenu(activityReference, nexradState, nexradArguments, ::longPressRadarSiteSwitch)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
