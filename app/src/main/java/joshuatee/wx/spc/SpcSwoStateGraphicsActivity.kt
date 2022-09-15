@@ -92,8 +92,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
         when (item.itemId) {
             R.id.action_sector -> ObjectDialogue.generic(this, statesLower48, ::getContent) {
                 touchImage.setZoom(1.0f)
-                state = GlobalArrays.states.filter { state ->
-                    !state.startsWith("AK") && !state.startsWith("HI") }[it].split(":")[0]
+                state = statesLower48[it].split(":")[0]
             }
             R.id.action_share -> UtilityShare.bitmap(this, "$state SWO D$day", touchImage)
             else -> return super.onOptionsItemSelected(item)
