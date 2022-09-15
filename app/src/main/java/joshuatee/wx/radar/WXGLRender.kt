@@ -164,7 +164,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
     private var projectionNumbers = ProjectionNumbers()
-    var product: String
+    // FIXME TODO remove prod and just use product
+    var product
         get() = prod
         set(value) { prod = value }
 
