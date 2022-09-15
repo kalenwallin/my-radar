@@ -22,6 +22,7 @@
 package joshuatee.wx.radar
 
 import android.graphics.Color
+import joshuatee.wx.objects.LatLon
 import java.nio.ByteBuffer
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityLog
@@ -239,14 +240,14 @@ internal object NexradDrawUtilities {
         }
     }
 
-    fun genCircleLocdot(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers, x: Double, y: Double) {
+    fun genCircleLocdot(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers, latLon: LatLon) {
         buffers.setToPositionZero()
-        val test1 = M_180_div_PI * log(tan(M_PI_div_4 + x * M_PI_div_360), E).toFloat()
+        val test1 = M_180_div_PI * log(tan(M_PI_div_4 + latLon.lat * M_PI_div_360), E).toFloat()
         val test2 = M_180_div_PI * log(tan(M_PI_div_4 + projectionNumbers.xDbl * M_PI_div_360), E).toFloat()
         val length = buffers.lenInit * 2.0f
         val triangleAmount = buffers.triangleCount
         var indexCount = 0
-        val pixXD = (-1.0 * ((y - projectionNumbers.yDbl) * projectionNumbers.oneDegreeScaleFactor) + projectionNumbers.xCenter).toFloat()
+        val pixXD = (-1.0 * ((latLon.lon - projectionNumbers.yDbl) * projectionNumbers.oneDegreeScaleFactor) + projectionNumbers.xCenter).toFloat()
         val pixYD = -1.0f * ((test1 - test2) * projectionNumbers.oneDegreeScaleFactorFloat) + projectionNumbers.yCenter.toFloat()
         (0 until triangleAmount).forEach {
             buffers.putFloat(pixXD + length * cos(it * TWICE_PI / triangleAmount))

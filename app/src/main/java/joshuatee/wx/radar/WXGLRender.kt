@@ -132,7 +132,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
             if (locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 locCircleBuffers.lenInit = locationDotBuffers.lenInit
-                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps.lat, latLonGps.lon)
+                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps)
             }
         }
     var x = 0.0f

@@ -6,6 +6,7 @@
 * [REF] rename radar/WXGL* to NexradUtil*
 * [REF] create NexradRenderState for x/y/zoom/etc
 * [REF] create NexradRenderData for buffers
+* [REF] rename NexradDrawUtilities to NexradRenderUtilities
 
 ## Bugs
 * [FIX] location dot on main screen sometimes shows as black (only on emulator API27?)

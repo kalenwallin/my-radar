@@ -325,7 +325,7 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
             val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLonGps.lat, latLonGps.lon, projectionNumbers)
             gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps.lat, latLonGps.lon)
+            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps)
         }
         locationDotBuffers.isInitialized = true
         locCircleBuffers.isInitialized = true
