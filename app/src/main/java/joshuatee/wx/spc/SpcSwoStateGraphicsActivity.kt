@@ -85,11 +85,12 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
         touchImage.firstRun(imgPrefToken)
     }
 
+    private val statesLower48
+        get() = GlobalArrays.states.filter { !it.startsWith("AK") && !it.startsWith("HI") }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_sector -> ObjectDialogue.generic(this,
-                    GlobalArrays.states.filter { !it.startsWith("AK") && !it.startsWith("HI") },
-                    ::getContent) {
+            R.id.action_sector -> ObjectDialogue.generic(this, statesLower48, ::getContent) {
                 touchImage.setZoom(1.0f)
                 state = GlobalArrays.states.filter { state ->
                     !state.startsWith("AK") && !state.startsWith("HI") }[it].split(":")[0]
