@@ -4,6 +4,7 @@
 
 ## 55714 2022_09_15
 * [REF] break UtilityDownload into 2 files (DownloadImage.kt and DownloadText.kt)
+* [REF] move WXGLRender.colorSwo to UtilitySwoDayOne.colors
 
 ## 55713 2022_09_15
 * [ADD] use DownloadTimer in LocationFragment.kt

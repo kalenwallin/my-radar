@@ -22,6 +22,7 @@
 package joshuatee.wx.radar
 
 import android.content.Context
+import android.graphics.Color
 import joshuatee.wx.Extensions.getHtmlSep
 import joshuatee.wx.Extensions.parse
 import joshuatee.wx.Extensions.parseColumn
@@ -35,6 +36,12 @@ internal object UtilitySwoDayOne {
 
     val timer = DownloadTimer("SWO")
     val hashSwo = mutableMapOf<Int, List<Double>>()
+    val colors = intArrayOf(
+            Color.MAGENTA,
+            Color.RED,
+            Color.rgb(255, 140, 0),
+            Color.YELLOW,
+            Color.rgb(0, 100, 0))
 
     fun get(context: Context) {
         if (timer.isRefreshNeeded(context)) {

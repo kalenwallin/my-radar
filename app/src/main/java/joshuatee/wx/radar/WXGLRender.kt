@@ -113,13 +113,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
     private var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
     private var wpcFrontPaints = mutableListOf<Int>()
-    // FIXME TODO move
-    private val colorSwo = intArrayOf(
-            Color.MAGENTA,
-            Color.RED,
-            Color.rgb(255, 140, 0),
-            Color.YELLOW,
-            Color.rgb(0, 100, 0))
     private var breakSize15 = 15000
     private val breakSizeRadar = 15000
     private var positionHandle = 0
@@ -877,12 +870,12 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         (0..4).forEach {
             if (hashSwo[it] != null) {
                 for (j in hashSwo.getOrElse(it) { listOf() }.indices step 4) {
-                    swoBuffers.putColor(Color.red(colorSwo[it]).toByte())
-                    swoBuffers.putColor(Color.green(colorSwo[it]).toByte())
-                    swoBuffers.putColor(Color.blue(colorSwo[it]).toByte())
-                    swoBuffers.putColor(Color.red(colorSwo[it]).toByte())
-                    swoBuffers.putColor(Color.green(colorSwo[it]).toByte())
-                    swoBuffers.putColor(Color.blue(colorSwo[it]).toByte())
+                    swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
+                    swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
                     coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j], (hashSwo.getOrElse(it) { listOf() }[j + 1] * -1.0f), projectionNumbers)
                     swoBuffers.putFloat(coordinates[0].toFloat())
                     swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
