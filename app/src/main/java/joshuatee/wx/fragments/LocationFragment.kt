@@ -242,7 +242,6 @@ class LocationFragment : Fragment() {
             }
         }
         if (UIPreferences.refreshLocMin != 0 || dataNotInitialized) {
-            //if (currentTimeSec > lastRefresh + refreshIntervalSec || objectCurrentConditions.latLon.toString() != Location.latLon.toString()) {
             if (downloadTimer.isRefreshNeeded(MyApplication.appContext) || objectCurrentConditions.latLon.toString() != Location.latLon.toString()) {
                 getContent()
             }
