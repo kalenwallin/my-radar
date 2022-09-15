@@ -247,9 +247,7 @@ class LocationFragment : Fragment() {
             }
         }
         if (UIPreferences.refreshLocMin != 0 || dataNotInitialized) {
-            //if (currentTimeSec > lastRefresh + refreshIntervalSec || Location.x != xOld || Location.y != yOld) {
             if (currentTimeSec > lastRefresh + refreshIntervalSec || objectCurrentConditions.latLon.toString() != Location.latLon.toString()) {
-                UtilityLog.d("WXRADAR", "GET")
                 getContent()
             }
             dataNotInitialized = false
