@@ -645,45 +645,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
     }
 
-//    fun constructLocationDotDisable(locXCurrent: Double, locYCurrent: Double, archiveMode: Boolean) {
-//        var locationMarkers = mutableListOf<Double>()
-//        locationDotBuffers.lenInit = PolygonType.LOCDOT.size
-//        if (PolygonType.LOCDOT.pref) {
-//            locationMarkers = UtilityLocation.latLonAsDouble().toMutableList()
-//        }
-//        if (RadarPreferences.locationDotFollowsGps || archiveMode) {
-//            locationMarkers.add(locXCurrent)
-//            locationMarkers.add(locYCurrent * -1.0)
-//            latLonGps.lat = locXCurrent
-//            latLonGps.lon = locYCurrent * -1.0
-//        }
-//        locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
-//        locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
-//        locationDotBuffers.triangleCount = 12
-//        constructTriangles(locationDotBuffers)
-//        locCircleBuffers.triangleCount = 36
-//        locCircleBuffers.initialize(
-//                32 * locCircleBuffers.triangleCount,
-//                8 * locCircleBuffers.triangleCount,
-//                6 * locCircleBuffers.triangleCount,
-//                RadarPreferences.colorLocdot
-//        )
-//        if (RadarPreferences.useJni) {
-//            Jni.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
-//        } else {
-//            NexradDrawUtilities.colorGen(locCircleBuffers.colorBuffer, 2 * locCircleBuffers.triangleCount, locCircleBuffers.colorArray)
-//        }
-//        if (RadarPreferences.locationDotFollowsGps) {
-//            locCircleBuffers.lenInit = locationDotBuffers.lenInit
-//            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLonGps.lat, latLonGps.lon, projectionNumbers)
-//            gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
-//            gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-//            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps.lat, latLonGps.lon)
-//        }
-//        locationDotBuffers.isInitialized = true
-//        locCircleBuffers.isInitialized = true
-//    }
-
     fun deconstructLocationDot() {
         locationDotBuffers.isInitialized = false
     }
