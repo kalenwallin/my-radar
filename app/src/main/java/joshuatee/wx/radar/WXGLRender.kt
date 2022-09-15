@@ -137,7 +137,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, gpsX, gpsY)
             }
         }
-    //private var surfaceRatio = 0.0f
     var x = 0.0f
         set(x) {
             field = x
