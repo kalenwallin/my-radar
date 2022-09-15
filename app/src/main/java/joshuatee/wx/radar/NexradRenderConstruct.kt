@@ -21,6 +21,7 @@
 
 package joshuatee.wx.radar
 
+import android.content.Context
 import android.graphics.Color
 import joshuatee.wx.Extensions.isEven
 import joshuatee.wx.Jni
@@ -31,6 +32,9 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.ProjectionNumbers
 
 object NexradRenderConstruct {
+
+    // TODO FIXME turn into a class stored in WXGLRender with var name construct
+    // member vars would be the constructor methods shared in common: scaleLength constructTriangles
 
     @Synchronized fun swoLines(swoBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
         swoBuffers.isInitialized = false
@@ -164,7 +168,7 @@ object NexradRenderConstruct {
         locCircleBuffers.isInitialized = true
     }
 
-    fun constructWBCircle(
+    fun wBCircle(
             wbCircleBuffers: ObjectOglBuffers,
             paneNumber: Int,
             projectionNumbers: ProjectionNumbers,
@@ -181,6 +185,28 @@ object NexradRenderConstruct {
         wbCircleBuffers.lenInit = scaleLength(wbCircleBuffers.lenInit)
         wbCircleBuffers.draw(projectionNumbers)
         wbCircleBuffers.isInitialized = true
+    }
+
+    fun tvs(context: Context, rid: String, indexString: String, tvsBuffers: ObjectOglBuffers, constructTriangles: (ObjectOglBuffers) -> Unit) {
+        tvsBuffers.lenInit = PolygonType.TVS.size
+        tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
+        constructTriangles(tvsBuffers)
+    }
+
+    fun hailIndex(context: Context, rid: String, indexString: String, hiBuffers: ObjectOglBuffers, constructTriangles: (ObjectOglBuffers) -> Unit) {
+        hiBuffers.lenInit = PolygonType.HI.size
+        hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
+        constructTriangles(hiBuffers)
+    }
+
+    fun spotters(context: Context, spotterBuffers: ObjectOglBuffers, constructTriangles: (ObjectOglBuffers) -> Unit) {
+        spotterBuffers.isInitialized = false
+        spotterBuffers.lenInit = PolygonType.SPOTTER.size
+        spotterBuffers.triangleCount = 6
+        UtilitySpotter.get(context)
+        spotterBuffers.xList = UtilitySpotter.x
+        spotterBuffers.yList = UtilitySpotter.y
+        constructTriangles(spotterBuffers)
     }
 
 }

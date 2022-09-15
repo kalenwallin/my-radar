@@ -86,12 +86,12 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             RadarGeometryTypeEnum.HwExtLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.00f),
             RadarGeometryTypeEnum.LakeLines to ObjectOglBuffers(RadarGeometryTypeEnum.LakeLines, zoomToHideMiscFeatures)
     )
-    private val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
+    val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
     val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
     private val wbBuffers = ObjectOglBuffers(PolygonType.WIND_BARB, zoomToHideMiscFeatures)
     private val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
-    private val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
-    private val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
+    val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
+    val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
     // FIXME TODO FUTURE USE
 //    val triangleBuffers = mapOf(
 //            PolygonType.HI to ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures),
@@ -547,7 +547,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
     }
 
-    private fun scaleLength(currentLength: Float) = if (zoom > 1.01f) {
+    fun scaleLength(currentLength: Float) = if (zoom > 1.01f) {
         currentLength / zoom * 2.0f
     } else {
         currentLength
@@ -647,21 +647,22 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         locationDotBuffers.isInitialized = false
     }
 
-    fun constructSpotters() {
-        spotterBuffers.isInitialized = false
-        spotterBuffers.lenInit = PolygonType.SPOTTER.size
-        spotterBuffers.triangleCount = 6
-        UtilitySpotter.get(context)
-        spotterBuffers.xList = UtilitySpotter.x
-        spotterBuffers.yList = UtilitySpotter.y
-        constructTriangles(spotterBuffers)
-    }
+    // TODO FIXME move
+//    fun constructSpotters() {
+//        spotterBuffers.isInitialized = false
+//        spotterBuffers.lenInit = PolygonType.SPOTTER.size
+//        spotterBuffers.triangleCount = 6
+//        UtilitySpotter.get(context)
+//        spotterBuffers.xList = UtilitySpotter.x
+//        spotterBuffers.yList = UtilitySpotter.y
+//        constructTriangles(spotterBuffers)
+//    }
 
-    fun constructHi() {
-        hiBuffers.lenInit = PolygonType.HI.size
-        hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
-        constructTriangles(hiBuffers)
-    }
+//    fun constructHi() {
+//        hiBuffers.lenInit = PolygonType.HI.size
+//        hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
+//        constructTriangles(hiBuffers)
+//    }
 
     // FIXME TODO future use for HI/TVS/Spotter
 //    fun constructTrianglesGeneric(type: PolygonType) {
@@ -693,11 +694,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
-    fun constructTvs() {
-        tvsBuffers.lenInit = PolygonType.TVS.size
-        tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
-        constructTriangles(tvsBuffers)
-    }
+//    fun constructTvs() {
+//        tvsBuffers.lenInit = PolygonType.TVS.size
+//        tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
+//        constructTriangles(tvsBuffers)
+//    }
 
     fun constructLines(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
@@ -751,25 +752,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.isInitialized = true
     }
 
+    // TODO FIXME move
     fun constructWindBarbs() {
         constructLinesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
         constructLinesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
-        constructWBCircle()
-    }
-
-    // TODO FIXME move to different file?
-    private fun constructWBCircle() {
-        wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
-        wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
-        wbCircleBuffers.yList = UtilityMetar.metarDataList[paneNumber].y
-        wbCircleBuffers.colorIntArray = UtilityMetar.metarDataList[paneNumber].obsArrAviationColor
-        wbCircleBuffers.count = wbCircleBuffers.xList.size
-        wbCircleBuffers.triangleCount = 6
-        val count = wbCircleBuffers.count * wbCircleBuffers.triangleCount
-        wbCircleBuffers.initialize(24 * count, 12 * count, 9 * count)
-        wbCircleBuffers.lenInit = scaleLength(wbCircleBuffers.lenInit)
-        wbCircleBuffers.draw(projectionNumbers)
-        wbCircleBuffers.isInitialized = true
+        NexradRenderConstruct.wBCircle(wbCircleBuffers, paneNumber, projectionNumbers, ::scaleLength)
     }
 
     fun setHiInit(hiInit: Boolean) {

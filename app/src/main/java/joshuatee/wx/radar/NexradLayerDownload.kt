@@ -96,7 +96,9 @@ object NexradLayerDownload {
         // TVS
         //
         if (PolygonType.TVS.pref) {
-            FutureVoid(context, { wxglRender.constructTvs() }) {
+            FutureVoid(context, {
+                NexradRenderConstruct.tvs(context, wxglRender.rid, wxglRender.indexString, wxglRender.tvsBuffers, wxglRender::constructTriangles)
+            }) {
                 wxglSurfaceView.requestRender()
             }
         }
@@ -104,7 +106,9 @@ object NexradLayerDownload {
         // Hail Index (HI)
         //
         if (PolygonType.HI.pref) {
-            FutureVoid(context, { wxglRender.constructHi() }) {
+            FutureVoid(context, {
+                NexradRenderConstruct.hailIndex(context, wxglRender.rid, wxglRender.indexString, wxglRender.hiBuffers, wxglRender::constructTriangles)
+            }) {
                 wxglSurfaceView.requestRender()
             }
         }
@@ -132,7 +136,9 @@ object NexradLayerDownload {
         // Spotters
         //
         if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
-            FutureVoid(context, { wxglRender.constructSpotters() }) {
+            FutureVoid(context, {
+                NexradRenderConstruct.spotters(context, wxglRender.spotterBuffers, wxglRender::constructTriangles)
+            }) {
                 wxglSurfaceView.requestRender()
                 if (PolygonType.SPOTTER_LABELS.pref) {
                     WXGLTextObject.updateSpotterLabels(wxglTextObjects)

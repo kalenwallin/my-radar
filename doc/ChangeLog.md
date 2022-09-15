@@ -3,7 +3,7 @@
 # Developer ChangeLog
 
 ## 55715 2022_09_15
-* [REF]
+* [REF] move additional to NexradRenderConstruct.kt
 
 ## 55714 2022_09_15
 * [REF] break UtilityDownload into 2 files (DownloadImage.kt and DownloadText.kt)
