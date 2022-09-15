@@ -119,20 +119,20 @@ internal object UtilityWidgetDownload {
     }
 
     private fun generic(context: Context, type: WidgetFile, product: String) {
-        val bitmap = UtilityDownload.getImageProduct(context, product)
+        val bitmap = DownloadImage.byProduct(context, product)
         saveImage(context, bitmap, type.fileName)
     }
 
     private fun downloadSpcSwo(context: Context) {
         listOf("1", "2", "3", "4").forEach {
-            val bitmap = UtilityDownload.getImageProduct(context, "SWOD$it")
+            val bitmap = DownloadImage.byProduct(context, "SWOD$it")
             saveImage(context, bitmap, WidgetFile.SPCSWO.fileName + it)
         }
     }
 
     private fun vis(context: Context) {
         try {
-            val bitmap = UtilityDownload.getImageProduct(context, "GOES16")
+            val bitmap = DownloadImage.byProduct(context, "GOES16")
             saveImage(context, bitmap, WidgetFile.VIS.fileName)
         } catch (e: Exception) {
             UtilityLog.handleException(e)
@@ -183,7 +183,7 @@ internal object UtilityWidgetDownload {
 
     private fun radarMosaic(context: Context) {
         try {
-            saveImage(context, UtilityDownload.getRadarMosaic(context), WidgetFile.MOSAIC_RADAR.fileName)
+            saveImage(context, DownloadImage.radarMosaic(context), WidgetFile.MOSAIC_RADAR.fileName)
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }

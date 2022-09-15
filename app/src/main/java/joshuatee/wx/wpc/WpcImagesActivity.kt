@@ -112,7 +112,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
             getUrl.getImage()
         } else {
             calledFromHomeScreen = false
-            UtilityDownload.getImageProduct(this, homeScreenId)
+            DownloadImage.byProduct(this, homeScreenId)
         }
     }
 

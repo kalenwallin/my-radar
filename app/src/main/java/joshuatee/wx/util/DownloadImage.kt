@@ -37,7 +37,7 @@ import joshuatee.wx.spc.*
 import joshuatee.wx.spc.UtilitySpcSwo
 import joshuatee.wx.vis.UtilityGoes
 
-object DownloadImages {
+object DownloadImage {
 
     fun radarMosaic(context: Context): Bitmap {
         return try {

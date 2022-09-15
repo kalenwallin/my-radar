@@ -218,7 +218,7 @@ class LocationFragment : Fragment() {
         }
         homeScreenImageCards.forEach {
             FutureBytes2(MyApplication.appContext,
-                    { UtilityDownload.getImageProduct(MyApplication.appContext, it.product) },
+                    { DownloadImage.byProduct(MyApplication.appContext, it.product) },
                     it::set)
         }
         if (UIPreferences.isNexradOnMainScreen) {
