@@ -150,7 +150,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             field = rid
             ridGlobal = rid
         }
-    private var prod = "N0Q"
+//    private var prod = "N0Q"
     private var ridPrefixGlobal = ""
     private var bgColorFRed = 0.0f
     private var bgColorFGreen = 0.0f
@@ -166,10 +166,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     val wxglNexradLevel3 = WXGLNexradLevel3()
     var projectionNumbers = ProjectionNumbers()
     val construct = NexradRenderConstruct(context, ::scaleLength)
-    // FIXME TODO remove prod and just use product
-    var product
-        get() = prod
-        set(value) { prod = value }
+    var product = "N0Q"
+//        get() = prod
+//        set(value) { prod = value }
 
     init {
         initializeIndexBuffers()
@@ -203,13 +202,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // compute projection numbers based of LAT/LON of radar site
     fun initializeGeometry() {
         totalBins = 0
-        if (WXGLNexrad.isProductTdwr(prod)) {
+        if (WXGLNexrad.isProductTdwr(product)) {
             // not sure how we would get in a situation where rid == "" and a TDWR product is selected
             // but no harm to leave it around for now
             val oldRid = rid
             if (rid == "") {
                 rid = oldRid
-                prod = "N0Q"
+                product = "N0Q"
             }
         }
         projectionNumbers = ProjectionNumbers(rid, projectionType)
@@ -238,7 +237,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // if not empty, its part of an animation sequence
         //
         if (radarBuffers.fileName == "") {
-            ridPrefixGlobal = WXGLDownload.getRadarFile(context, urlStr, rid, prod, indexString)
+            ridPrefixGlobal = WXGLDownload.getRadarFile(context, urlStr, rid, product, indexString)
             radarBuffers.fileName = if (!product.contains("L2")) {
                 "nids$indexString"
             } else {
@@ -253,7 +252,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             when {
                 // Level 2
                 product.contains("L2") -> {
-                    wxglNexradLevel2.decodeAndPlot(context, radarBuffers.fileName, prod, radarStatusStr, indexString, performDecomp)
+                    wxglNexradLevel2.decodeAndPlot(context, radarBuffers.fileName, product, radarStatusStr, indexString, performDecomp)
                     radarBuffers.extractL2Data(wxglNexradLevel2)
                 }
                 // 4bit products spectrum width, comp ref, storm relative mean velocity
