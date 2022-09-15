@@ -52,7 +52,6 @@ class LocationFragment : Fragment() {
     private lateinit var scrollView: ScrollView
     private lateinit var locationDialogue: ObjectDialogue
     private lateinit var locationLabel: CardText
-//    private var lastRefresh = 0.toLong()
     private var downloadTimer = DownloadTimer("HOMESCREEN")
     private var currentConditionsTime = ""
     private var radarTime = ""
@@ -226,8 +225,6 @@ class LocationFragment : Fragment() {
         if (UIPreferences.isNexradOnMainScreen) {
             getAllRadars()
         }
-//        val currentTime = ObjectDateTime.currentTimeMillis()
-//        lastRefresh = currentTime / 1000
     }
 
     override fun onResume() {
@@ -237,10 +234,6 @@ class LocationFragment : Fragment() {
         }
         locationLabel.text = Location.name
         refreshTextSize()
-        // TODO use a Timer class to handle the data refresh stuff
-        val currentTime = ObjectDateTime.currentTimeMillis()
-        val currentTimeSec = currentTime / 1000
-        val refreshIntervalSec = (UIPreferences.refreshLocMin * 60).toLong()
         if (UIPreferences.isNexradOnMainScreen) {
             if (!glviewInitialized) {
                 nexradState.wxglSurfaceViews.indices.forEach {
