@@ -159,7 +159,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var bgColorFGreen = 0.0f
     private var bgColorFBlue = 0.0f
     val ortInt = 400
-    var zoomScreenScaleFactor = 1.0
+    val zoomScreenScaleFactor = if (UtilityUI.isTablet()) {
+        2.0
+    } else {
+        1.0
+    }
     private val projectionType = ProjectionType.WX_OGL
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
@@ -173,9 +177,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         initializeIndexBuffers()
         ObjectPolygonWarning.polygonList.forEach {
             warningBuffers[it] = ObjectOglBuffers(ObjectPolygonWarning.polygonDataByType[it]!!)
-        }
-        if (UtilityUI.isTablet()) {
-            zoomScreenScaleFactor = 2.0
         }
     }
 
