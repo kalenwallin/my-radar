@@ -86,7 +86,7 @@ internal object NexradDraw {
             RadarGeometry.orderedTypes.forEach {
                 Thread {
                     if (RadarGeometry.dataByType[it]!!.isEnabled) {
-                        wxglRenders[index].constructGeographic(wxglRenders[index].geographicBuffers[it]!!, forceReset)
+                        wxglRenders[index].construct.geographic(wxglRenders[index].geographicBuffers[it]!!, wxglRenders[index].projectionNumbers, forceReset)
                         try {
                             wxglSurfaceViews[index].requestRender()
                         } catch (e: Exception) {

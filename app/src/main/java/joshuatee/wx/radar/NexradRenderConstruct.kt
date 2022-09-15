@@ -34,6 +34,53 @@ import joshuatee.wx.util.UtilityLog
 
 class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Float) {
 
+    //
+    // for types RadarGeometryTypeEnum
+    //   initialize the ObjectOglBuffers object for things like color and size
+    //
+    // TODO FIXME force a way to regen color
+    //
+    fun geographic(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers, forceColorReset: Boolean = false) {
+        if (!buffers.isInitialized) {
+            buffers.count = RadarGeometry.dataByType[buffers.geotype]!!.count
+            buffers.breakSize = 30000
+            buffers.initialize(4 * buffers.count, 0, 3 * buffers.breakSize * 2, RadarGeometry.dataByType[buffers.geotype]!!.colorInt)
+            // TODO FIXME should be?  3 * buffers.breakSize * 2
+            if (RadarPreferences.useJni) {
+                Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+            } else {
+                NexradDrawUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+            }
+            buffers.isInitialized = true
+        } else if (forceColorReset) {
+            buffers.initializeColor(RadarGeometry.dataByType[buffers.geotype]!!.colorInt)
+            buffers.setToPositionZero()
+            buffers.breakSize = 30000
+            if (RadarPreferences.useJni) {
+                // TODO FIXME should be?  3 * buffers.breakSize * 2
+                //Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+                NexradDrawUtilities.colorGen(buffers.colorBuffer,  buffers.breakSize * 2, buffers.colorArray)
+            } else {
+                NexradDrawUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+            }
+        }
+        if (!RadarPreferences.useJni) {
+            NexradDrawUtilities.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, projectionNumbers, buffers.count)
+        } else {
+            Jni.genMercato(
+                    RadarGeometry.dataByType[buffers.geotype]!!.lineData,
+                    buffers.floatBuffer,
+                    projectionNumbers.xFloat,
+                    projectionNumbers.yFloat,
+                    projectionNumbers.xCenter.toFloat(),
+                    projectionNumbers.yCenter.toFloat(),
+                    projectionNumbers.oneDegreeScaleFactorFloat,
+                    buffers.count
+            )
+        }
+        buffers.setToPositionZero()
+    }
+
     fun lines(buffers: ObjectOglBuffers, indexString: String, projectionNumbers: ProjectionNumbers) {
         buffers.isInitialized = false
         // FIXME TODO rename list to points
