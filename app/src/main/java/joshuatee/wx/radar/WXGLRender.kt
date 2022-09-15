@@ -647,23 +647,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         locationDotBuffers.isInitialized = false
     }
 
-    // TODO FIXME move
-//    fun constructSpotters() {
-//        spotterBuffers.isInitialized = false
-//        spotterBuffers.lenInit = PolygonType.SPOTTER.size
-//        spotterBuffers.triangleCount = 6
-//        UtilitySpotter.get(context)
-//        spotterBuffers.xList = UtilitySpotter.x
-//        spotterBuffers.yList = UtilitySpotter.y
-//        constructTriangles(spotterBuffers)
-//    }
-
-//    fun constructHi() {
-//        hiBuffers.lenInit = PolygonType.HI.size
-//        hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
-//        constructTriangles(hiBuffers)
-//    }
-
     // FIXME TODO future use for HI/TVS/Spotter
 //    fun constructTrianglesGeneric(type: PolygonType) {
 //        triangleBuffers[type]!!.lenInit = type.size
@@ -693,12 +676,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         buffers.draw(projectionNumbers)
         buffers.isInitialized = true
     }
-
-//    fun constructTvs() {
-//        tvsBuffers.lenInit = PolygonType.TVS.size
-//        tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
-//        constructTriangles(tvsBuffers)
-//    }
 
     fun constructLines(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
