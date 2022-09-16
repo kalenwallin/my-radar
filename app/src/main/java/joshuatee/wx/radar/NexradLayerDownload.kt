@@ -74,7 +74,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.SWO.pref) {
             FutureVoid(context, { UtilitySwoDayOne.get(context) }) {
-                wxglRender.construct.swoLines(wxglRender.swoBuffers)
+                wxglRender.construct.swoLines(wxglRender.data.swoBuffers)
                 wxglSurfaceView.requestRender()
             }
         }

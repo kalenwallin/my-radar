@@ -170,7 +170,7 @@ internal object NexradDraw {
         Thread {
             if (PolygonType.WPC_FRONTS.pref) {
                 try {
-                    wxglRender.construct.wpcFronts(wxglRender.wpcFrontBuffersList, wxglRender.wpcFrontPaints)
+                    wxglRender.construct.wpcFronts(wxglRender.data.wpcFrontBuffersList, wxglRender.data.wpcFrontPaints)
                     wxglSurfaceView.requestRender()
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)

@@ -22,6 +22,7 @@
 package joshuatee.wx.radar
 
 import android.content.Context
+import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.RadarPreferences
 
 class NexradRenderData(val context: Context) {
@@ -38,5 +39,8 @@ class NexradRenderData(val context: Context) {
             RadarGeometryTypeEnum.HwExtLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.00f),
             RadarGeometryTypeEnum.LakeLines to ObjectOglBuffers(RadarGeometryTypeEnum.LakeLines, zoomToHideMiscFeatures)
     )
+    val swoBuffers = ObjectOglBuffers(PolygonType.SWO)
+    var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
+    var wpcFrontPaints = mutableListOf<Int>()
 
 }

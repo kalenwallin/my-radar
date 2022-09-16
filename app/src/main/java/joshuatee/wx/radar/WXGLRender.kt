@@ -83,13 +83,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
             PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
     )
-    val swoBuffers = ObjectOglBuffers(PolygonType.SWO)
     val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
     val locCircleBuffers = ObjectOglBuffers()
     private val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
     private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
-    var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
-    var wpcFrontPaints = mutableListOf<Int>()
+
     private var breakSize15 = 15000
     private val breakSizeRadar = 15000
     private var positionHandle = 0
@@ -420,14 +418,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         //
         if (PolygonType.SWO.pref) {
             GLES20.glLineWidth(PolygonType.SWO.size)
-            drawPolygons(swoBuffers, 8)
+            drawPolygons(data.swoBuffers, 8)
         }
         //
         // WPC Fronts
         //
         if (PolygonType.WPC_FRONTS.pref && zoom < (0.50 / state.zoomScreenScaleFactor)) {
             GLES20.glLineWidth(PolygonType.WPC_FRONTS.size)
-            wpcFrontBuffersList.forEach {
+            data.wpcFrontBuffersList.forEach {
                 drawElement(it)
             }
         }
