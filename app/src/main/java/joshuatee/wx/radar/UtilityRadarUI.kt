@@ -40,7 +40,7 @@ internal object UtilityRadarUI {
     fun getLastRadarTime(context: Context) = Utility.readPref(context, lastRadarTimePref, "")
 
     fun getRadarStatus(activity: Activity, wxglRender: NexradRender) {
-        val radar = wxglRender.ridNewList[0].name
+        val radar = wxglRender.state.ridNewList.first().name
         FutureText2(activity,
                 { DownloadText.radarStatusMessage(activity, radar) })
                 { s ->

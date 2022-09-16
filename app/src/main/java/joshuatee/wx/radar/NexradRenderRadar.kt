@@ -1,0 +1,55 @@
+/*
+
+    Copyright 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022  joshua.tee@gmail.com
+
+    This file is part of wX.
+
+    wX is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    wX is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with wX.  If not, see <http://www.gnu.org/licenses/>.
+
+*/
+
+package joshuatee.wx.radar
+
+import android.content.Context
+
+object NexradRenderRadar {
+
+    fun downloadRadarFile(context: Context, data: NexradRenderData, state: NexradRenderState, fileName: String, urlStr: String) {
+        data.radarBuffers.fileName = fileName
+        // added to allow animations to skip a frame and continue
+        // comment2 - the comment above does not apply to the following 7 lines, not sure why this is here
+        if (WXGLNexrad.isProductTdwr(state.product)) {
+            val oldRid = state.rid
+            if (state.rid == "") {
+                state.rid = oldRid
+                state.product = "N0Q"
+            }
+        }
+        //
+        // Download the radar file
+        // if fileName is an empty string then we need to fetch the radar file
+        // if not empty, its part of an animation sequence
+        //
+        if (data.radarBuffers.fileName == "") {
+            // TODO FIXME have function accept state object
+            WXGLDownload.getRadarFile(context, urlStr, state.rid, state.product, state.indexString)
+            data.radarBuffers.fileName = if (!state.product.contains("L2")) {
+                "nids${state.indexString}"
+            } else {
+                "l2${state.indexString}"
+            }
+        }
+    }
+
+}

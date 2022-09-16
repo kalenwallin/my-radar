@@ -7,6 +7,8 @@
 * [REF] create NexradRenderState for x/y/zoom/etc
 * [REF] create NexradRenderData for buffers
 * [REF] rename NexradDrawUtilities to NexradRenderUtilities
+* [REF] see if WXGLSurfaceView can accept NexradRenderState instead of NexradRender (check other classes as well)
+* [REF] look for [0], change to .first()
 
 ## Bugs
 * [FIX] location dot on main screen sometimes shows as black (only on emulator API27?)

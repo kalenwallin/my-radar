@@ -75,4 +75,10 @@ class NexradRenderState(val paneNumber: Int) {
     // TODO FIXME look at usage of radarStatusStr, if still need (instead of using indexString), rename
     var radarStatusStr = ""
 
+    // list of radar sites when long press occurs
+    var ridNewList = listOf<RID>()
+
+    // TODO FIXME move to state
+    var displayHold = false
+
 }

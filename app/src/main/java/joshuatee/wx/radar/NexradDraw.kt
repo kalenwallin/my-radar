@@ -101,17 +101,17 @@ internal object NexradDraw {
         Thread {
             ObjectPolygonWarning.polygonDataByType.values.forEach {
                 if (it.isEnabled) {
-                    wxglRenders[index].constructWarningLines(it.type)
+                    wxglRenders[index].construct.warningLines(it.type)
                 }
             }
             if (PolygonType.MCD.pref) {
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH]!!)
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH_TORNADO]!!)
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MCD]!!)
+                wxglRenders[index].construct.lines(wxglRenders[index].data.polygonBuffers[PolygonType.WATCH]!!)
+                wxglRenders[index].construct.lines(wxglRenders[index].data.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+                wxglRenders[index].construct.lines(wxglRenders[index].data.polygonBuffers[PolygonType.MCD]!!)
 
             }
             if (PolygonType.MPD.pref) {
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MPD]!!)
+                wxglRenders[index].construct.lines(wxglRenders[index].data.polygonBuffers[PolygonType.MPD]!!)
             }
             try {
                 wxglSurfaceViews[index].requestRender()
@@ -137,7 +137,7 @@ internal object NexradDraw {
 
     fun plotWarningPolygon(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
         Thread {
-            wxglRender.constructWarningLines(polygonWarningType)
+            wxglRender.construct.warningLines(polygonWarningType)
             wxglSurfaceView.requestRender()
         }.start()
     }
@@ -145,13 +145,13 @@ internal object NexradDraw {
     fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
         Thread {
             if (polygonType.pref) {
-                wxglRender.construct.lines(wxglRender.polygonBuffers[polygonType]!!)
+                wxglRender.construct.lines(wxglRender.data.polygonBuffers[polygonType]!!)
             }
             //
             // PolygonType.WATCH and PolygonType.WATCH_TORNADO need to be handled together
             //
             if (polygonType == PolygonType.WATCH && polygonType.pref) {
-                wxglRender.construct.lines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+                wxglRender.construct.lines(wxglRender.data.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
             }
             wxglSurfaceView.requestRender()
         }.start()

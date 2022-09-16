@@ -50,23 +50,12 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     private val matrixProjection = FloatArray(16)
     private val matrixView = FloatArray(16)
     private var matrixProjectionAndView = FloatArray(16)
-    // list of radar sites when long press occurs
-    var ridNewList = listOf<RID>()
     private var radarChunkCnt = 0
     private var lineCnt = 0
     private val breakSizeLine = 30000
     private val matrixProjectionAndViewOrig = FloatArray(16)
     private var triangleIndexBuffer = ByteBuffer.allocate(0)
     private var lineIndexBuffer = ByteBuffer.allocate(0)
-
-    val polygonBuffers = mapOf(
-            PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
-            PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
-            PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
-            PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
-    )
-    private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
-
     private var breakSize15 = 15000
     private val breakSizeRadar = 15000
     private var positionHandle = 0
@@ -74,8 +63,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     private var chunkCount = 0
     private var totalBins = 0
     private var totalBinsOgl = 0
-    // TODO FIXME move to state
-    var displayHold = false
+
     var zoom = 1.0f
         set(scale) {
             field = scale
@@ -98,7 +86,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     init {
         initializeIndexBuffers()
         ObjectPolygonWarning.polygonList.forEach {
-            warningBuffers[it] = ObjectOglBuffers(ObjectPolygonWarning.polygonDataByType[it]!!)
+            data.warningBuffers[it] = ObjectOglBuffers(ObjectPolygonWarning.polygonDataByType[it]!!)
         }
     }
 
@@ -143,37 +131,19 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     // download/decode radar file
     // 2nd to final arg is whether or not to perform decompression
     // final arg is only used for level2 archive radar files from SPC Storm reports (deprecated)
-    // TODO FIXME move to separate file and then break method into 3: download, decodeHeader, createRadials
+    // TODO FIXME move to separate file
     @Synchronized fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
-        data.radarBuffers.fileName = fileName
         totalBins = 0
-        // added to allow animations to skip a frame and continue
-        // comment2 - the comment above does not apply to the following 7 lines, not sure why this is here
-        if (WXGLNexrad.isProductTdwr(state.product)) {
-            val oldRid = state.rid
-            if (state.rid == "") {
-                state.rid = oldRid
-                state.product = "N0Q"
-            }
-        }
-        //
-        // Download the radar file
-        // if fileName is an empty string then we need to fetch the radar file
-        // if not empty, its part of an animation sequence
-        //
-        if (data.radarBuffers.fileName == "") {
-            // TODO FIXME have function accept state object
-            WXGLDownload.getRadarFile(context, urlStr, state.rid, state.product, state.indexString)
-            data.radarBuffers.fileName = if (!state.product.contains("L2")) {
-                "nids${state.indexString}"
-            } else {
-                "l2${state.indexString}"
-            }
-        }
-        data.radarBuffers.setProductCodeFromString(state.product)
+        NexradRenderRadar.downloadRadarFile(context, data, state, fileName, urlStr)
+        decodeRadarHeader(performDecomp)
+        createRadials()
+    }
+
+    private fun decodeRadarHeader(performDecomp: Boolean) {
         //
         // extract information from the header
         //
+        data.radarBuffers.setProductCodeFromString(state.product)
         try {
             when {
                 // Level 2
@@ -199,6 +169,9 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         }
         data.radarBuffers.initialize()
         data.radarBuffers.setToPositionZero()
+    }
+
+    private fun createRadials() {
         //
         // decode the radar file after setting up the color map
         //
@@ -311,7 +284,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // Draw Nexrad radar
         //
-        if (!(displayHold && !RadarPreferences.showRadarWhenPan)) {
+        if (!(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
             (0 until chunkCount).forEach {
                 radarChunkCnt = if (it < chunkCount - 1) {
                     breakSizeRadar * 6
@@ -338,7 +311,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             }
         }
         // whether or not to respect the display being touched needs to be stored in object gl buffers
-        if (!displayHold) {
+        if (!state.displayHold) {
             GLES20.glLineWidth(3.0f)
             //
             // storm tracks, wind barbs
@@ -372,7 +345,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         // warnings
         //
         GLES20.glLineWidth(PolygonType.TOR.size)
-        warningBuffers.values.forEach {
+        data.warningBuffers.values.forEach {
             if (it.warningType!!.isEnabled) {
                 drawPolygons(it, 8)
             }
@@ -384,14 +357,14 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
         if (PolygonType.MCD.pref) {
             listOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
-                drawPolygons(polygonBuffers[it]!!, 8)
+                drawPolygons(data.polygonBuffers[it]!!, 8)
             }
         }
         //
         // MPD
         //
         if (PolygonType.MPD.pref) {
-            drawPolygons(polygonBuffers[PolygonType.MPD]!!, 8)
+            drawPolygons(data.polygonBuffers[PolygonType.MPD]!!, 8)
         }
         //
         // SPC Convective Outlook
@@ -477,12 +450,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         currentLength / zoom * 2.0f
     } else {
         currentLength
-    }
-
-    @Synchronized fun constructWarningLines(polygonWarningType: PolygonWarningType) {
-        if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
-            construct.lines(warningBuffers[polygonWarningType]!!)
-        }
     }
 
     fun setChunkCount(chunkCount: Int) {

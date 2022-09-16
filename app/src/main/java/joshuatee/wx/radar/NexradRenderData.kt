@@ -23,6 +23,7 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
 
 class NexradRenderData(val context: Context) {
@@ -52,6 +53,13 @@ class NexradRenderData(val context: Context) {
     val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
     val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
+    val polygonBuffers = mapOf(
+            PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
+            PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
+            PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
+            PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
+    )
+    val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
 
     // FIXME TODO FUTURE USE
 //    val triangleBuffers = mapOf(

@@ -26,6 +26,7 @@ import android.graphics.Color
 import joshuatee.wx.Extensions.isEven
 import joshuatee.wx.Jni
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.UtilityLog
@@ -77,6 +78,12 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             )
         }
         buffers.setToPositionZero()
+    }
+
+    @Synchronized fun warningLines(polygonWarningType: PolygonWarningType) {
+        if (data.warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
+            lines(data.warningBuffers[polygonWarningType]!!)
+        }
     }
 
     fun lines(buffers: ObjectOglBuffers) {
@@ -320,7 +327,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         data.locCircleBuffers.isInitialized = true
     }
 
-    fun wBCircle(paneNumber: Int) {
+    private fun wBCircle(paneNumber: Int) {
         val wbCircleBuffers = data.wbCircleBuffers
         wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
         wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
