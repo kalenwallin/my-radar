@@ -341,7 +341,6 @@ class NexradStatePane(
                     lonD,
                     nexradArguments.archiveMode,
                     wxglRenders[it].locationDotBuffers,
-                    wxglRenders[it].latLonGps,
                     wxglRenders[it].locCircleBuffers,
                     wxglRenders[it].gpsLatLonTransformed,
             )

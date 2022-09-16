@@ -62,7 +62,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val matrixProjectionAndViewOrig = FloatArray(16)
     private var triangleIndexBuffer = ByteBuffer.allocate(0)
     private var lineIndexBuffer = ByteBuffer.allocate(0)
-    var latLonGps = LatLon(0.0, 0.0)
     private val zoomToHideMiscFeatures = 0.5f
     private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
     val geographicBuffers = mapOf(
@@ -106,6 +105,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var chunkCount = 0
     private var totalBins = 0
     private var totalBinsOgl = 0
+    // TODO FIXME move to state
     var gpsLatLonTransformed = floatArrayOf(0.0f, 0.0f)
     var displayHold = false
     var zoom = 1.0f
@@ -120,7 +120,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             }
             if (locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 locCircleBuffers.lenInit = locationDotBuffers.lenInit
-                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, state.projectionNumbers, latLonGps)
+                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, state.projectionNumbers, state.latLonGps)
             }
         }
     private val wxglNexradLevel2 = WXGLNexradLevel2()
@@ -536,7 +536,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun setChunkCountSti(chunkCountSti: Int) {
-        this.stiBuffers.chunkCount = chunkCountSti
+        stiBuffers.chunkCount = chunkCountSti
     }
 
     fun setChunkCount(chunkCount: Int) {

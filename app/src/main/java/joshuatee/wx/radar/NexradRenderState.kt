@@ -21,6 +21,7 @@
 
 package joshuatee.wx.radar
 
+import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.ProjectionNumbers
@@ -64,5 +65,6 @@ class NexradRenderState {
     }
     var product = "N0Q"
     var projectionNumbers = ProjectionNumbers()
+    var latLonGps = LatLon(0.0, 0.0)
 
 }

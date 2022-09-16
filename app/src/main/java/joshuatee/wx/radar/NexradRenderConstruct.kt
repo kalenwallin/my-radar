@@ -287,7 +287,6 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             locYCurrent: Double,
             archiveMode: Boolean,
             locationDotBuffers: ObjectOglBuffers,
-            latLonGps: LatLon,
             locCircleBuffers: ObjectOglBuffers,
             gpsLatLonTransformed: FloatArray,
     ) {
@@ -299,8 +298,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         if (RadarPreferences.locationDotFollowsGps || archiveMode) {
             locationMarkers.add(locXCurrent)
             locationMarkers.add(locYCurrent * -1.0)
-            latLonGps.lat = locXCurrent
-            latLonGps.lon = locYCurrent * -1.0
+            state.latLonGps.lat = locXCurrent
+            state.latLonGps.lon = locYCurrent * -1.0
         }
         locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
         locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
@@ -320,10 +319,10 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         }
         if (RadarPreferences.locationDotFollowsGps) {
             locCircleBuffers.lenInit = locationDotBuffers.lenInit
-            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLonGps.lat, latLonGps.lon, state.projectionNumbers)
+            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(state.latLonGps.lat, state.latLonGps.lon, state.projectionNumbers)
             gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, state.projectionNumbers, latLonGps)
+            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, state.projectionNumbers, state.latLonGps)
         }
         locationDotBuffers.isInitialized = true
         locCircleBuffers.isInitialized = true
