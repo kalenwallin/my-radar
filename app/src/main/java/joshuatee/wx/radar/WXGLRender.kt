@@ -109,7 +109,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         }
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
-    val construct = NexradRenderConstruct(context, state, ::scaleLength)
+    val construct = NexradRenderConstruct(context, state, data, ::scaleLength)
 
     init {
         initializeIndexBuffers()
