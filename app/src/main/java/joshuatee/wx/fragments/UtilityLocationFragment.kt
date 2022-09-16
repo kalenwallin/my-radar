@@ -297,18 +297,18 @@ object UtilityLocationFragment {
             s.contains("Edit Location..") -> Route.locationEdit(activityReference, Location.currentLocationStr)
             s.contains("Force Data Refresh") -> fnRefresh()
             s.contains("Radar type: Reflectivity") -> {
-                wxglRender?.product = "N0Q"
+                wxglRender?.state?.product = "N0Q"
                 fnGetRadars()
             }
             s.contains("Radar type: Velocity") -> {
-                wxglRender?.product = "N0U"
+                wxglRender?.state?.product = "N0U"
                 fnGetRadars()
             }
             s.contains("Reset zoom and center") -> fnResetRadarView()
             else -> {
                 val radarSite = s.split(":")[0]
                 val state = Utility.getRadarSiteName(radarSite).split(",")[0]
-                Route.radar(activityReference, arrayOf(radarSite, state, wxglRender!!.product, ""))
+                Route.radar(activityReference, arrayOf(radarSite, state, wxglRender!!.state.product, ""))
             }
         }
     }

@@ -265,7 +265,7 @@ class LocationFragment : Fragment() {
     private fun getRadar(idx: Int) {
         if (radarForLocation != -1)
             if (!radarLocationChangedList[radarForLocation]) {
-                nexradState.wxglRenders[radarForLocation].rid = Location.rid
+                nexradState.wxglRenders[radarForLocation].state.rid = Location.rid
             }
         nexradState.adjustForTdwr(idx)
         NexradDraw.initGeom(
@@ -289,7 +289,7 @@ class LocationFragment : Fragment() {
         }) {
             nexradState.wxglSurfaceViews[idx].requestRender()
             if (idx == radarForLocation) {
-                radarTime = getRadarTimeStampForHomescreen(nexradState.wxglRenders[radarForLocation].rid)
+                radarTime = getRadarTimeStampForHomescreen(nexradState.wxglRenders[radarForLocation].state.rid)
                 objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
             }
             if (RadarPreferences.wxoglCenterOnLocation) {
@@ -313,7 +313,7 @@ class LocationFragment : Fragment() {
             ""
         }
         return if (radarForLocation != -1) {
-            " " + nexradState.wxglRenders[radarForLocation].rid + ": " + timestamp
+            " " + nexradState.wxglRenders[radarForLocation].state.rid + ": " + timestamp
         } else {
             ""
         }
@@ -325,7 +325,7 @@ class LocationFragment : Fragment() {
         if (tokens.size > 3) {
             timestamp = tokens[3]
         }
-        return nexradState.wxglRenders[j].rid + ": " + timestamp + " (" + Utility.getRadarSiteName(nexradState.wxglRenders[j].rid) + ")"
+        return nexradState.wxglRenders[j].state.rid + ": " + timestamp + " (" + Utility.getRadarSiteName(nexradState.wxglRenders[j].state.rid) + ")"
     }
 
     private fun getGPSFromDouble() {}

@@ -46,19 +46,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // and it's much easier to debug issue
     //
 
-    companion object {
-        // all static used by RecordingSession.kt for draw tool
-        var ridGlobal = ""
-            private set
-        var positionXGlobal = 0.0f
-            private set
-        var positionYGlobal = 0.0f
-            private set
-        const val ortIntGlobal = 400
-        var oneDegreeScaleFactorGlobal = 0.0f
-            private set
-    }
-
     // this string is normally no string but for dual pane will be set to either 1 or 2 to differentiate timestamps
     // TODO FIXME look at usage of radarStatusStr
     var radarStatusStr = ""
@@ -135,36 +122,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps)
             }
         }
-    var x = 0.0f
-        set(x) {
-            field = x
-            positionXGlobal = x
-        }
-    var y = 0.0f
-        set(y) {
-            field = y
-            positionYGlobal = y
-        }
-    var rid = ""
-        set(rid) {
-            field = rid
-            ridGlobal = rid
-        }
-    private var bgColorFRed = 0.0f
-    private var bgColorFGreen = 0.0f
-    private var bgColorFBlue = 0.0f
-    val ortInt = 400
-    val zoomScreenScaleFactor = if (UtilityUI.isTablet()) {
-        2.0
-    } else {
-        1.0
-    }
-    private val projectionType = ProjectionType.WX_OGL
+
+
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
     var projectionNumbers = ProjectionNumbers()
     val construct = NexradRenderConstruct(context, ::scaleLength)
-    var product = "N0Q"
+    val state = NexradRenderState()
 
     init {
         initializeIndexBuffers()
@@ -198,17 +162,17 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // compute projection numbers based of LAT/LON of radar site
     fun initializeGeometry() {
         totalBins = 0
-        if (WXGLNexrad.isProductTdwr(product)) {
+        if (WXGLNexrad.isProductTdwr(state.product)) {
             // not sure how we would get in a situation where rid == "" and a TDWR product is selected
             // but no harm to leave it around for now
-            val oldRid = rid
-            if (rid == "") {
-                rid = oldRid
-                product = "N0Q"
+            val oldRid = state.rid
+            if (state.rid == "") {
+                state.rid = oldRid
+                state.product = "N0Q"
             }
         }
-        projectionNumbers = ProjectionNumbers(rid, projectionType)
-        oneDegreeScaleFactorGlobal = projectionNumbers.oneDegreeScaleFactorFloat
+        projectionNumbers = ProjectionNumbers(state.rid, state.projectionType)
+        NexradRenderState.oneDegreeScaleFactorGlobal = projectionNumbers.oneDegreeScaleFactorFloat
     }
 
     // download/decode radar file
@@ -220,11 +184,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         totalBins = 0
         // added to allow animations to skip a frame and continue
         // comment2 - the comment above does not apply to the following 7 lines, not sure why this is here
-        if (WXGLNexrad.isProductTdwr(product)) {
-            val oldRid = this.rid
-            if (this.rid == "") {
-                this.rid = oldRid
-                product = "N0Q"
+        if (WXGLNexrad.isProductTdwr(state.product)) {
+            val oldRid = state.rid
+            if (state.rid == "") {
+                state.rid = oldRid
+                state.product = "N0Q"
             }
         }
         //
@@ -233,32 +197,32 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // if not empty, its part of an animation sequence
         //
         if (radarBuffers.fileName == "") {
-            WXGLDownload.getRadarFile(context, urlStr, rid, product, indexString)
-            radarBuffers.fileName = if (!product.contains("L2")) {
+            WXGLDownload.getRadarFile(context, urlStr, state.rid, state.product, indexString)
+            radarBuffers.fileName = if (!state.product.contains("L2")) {
                 "nids$indexString"
             } else {
                 "l2$indexString"
             }
         }
-        radarBuffers.setProductCodeFromString(product)
+        radarBuffers.setProductCodeFromString(state.product)
         //
         // extract information from the header
         //
         try {
             when {
                 // Level 2
-                product.contains("L2") -> {
-                    wxglNexradLevel2.decodeAndPlot(context, radarBuffers.fileName, product, radarStatusStr, indexString, performDecomp)
+                state.product.contains("L2") -> {
+                    wxglNexradLevel2.decodeAndPlot(context, radarBuffers.fileName, state.product, radarStatusStr, indexString, performDecomp)
                     radarBuffers.extractL2Data(wxglNexradLevel2)
                 }
                 // 4bit products spectrum width, comp ref, storm relative mean velocity
-                product.contains("NSW") || product.startsWith("NC") || product.matches(Regex("N[0-3]S")) -> {
-                    wxglNexradLevel3.decodeAndPlotFourBit(context, radarBuffers.fileName, rid, radarStatusStr)
+                state.product.contains("NSW") || state.product.startsWith("NC") || state.product.matches(Regex("N[0-3]S")) -> {
+                    wxglNexradLevel3.decodeAndPlotFourBit(context, radarBuffers.fileName, state.rid, radarStatusStr)
                     radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
                 // Level 3 8bit
                 else -> {
-                    wxglNexradLevel3.decodeAndPlot(context, radarBuffers.fileName, rid, radarStatusStr)
+                    wxglNexradLevel3.decodeAndPlot(context, radarBuffers.fileName, state.rid, radarStatusStr)
                     radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
             }
@@ -280,9 +244,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 }
         try {
             val fourBitProducts = listOf<Short>(56, 30, 181, 78, 80, 37, 38, 41, 57)
-            if (product.startsWith("NC") || radarBuffers.productCode.toInt() == 41 || radarBuffers.productCode.toInt() == 57) {
+            if (state.product.startsWith("NC") || radarBuffers.productCode.toInt() == 41 || radarBuffers.productCode.toInt() == 57) {
                 totalBins = UtilityWXOGLPerfRaster.generate(radarBuffers, wxglNexradLevel3.binWord)
-            } else if (!product.contains("L2")) {
+            } else if (!state.product.contains("L2")) {
                 totalBins = if (!fourBitProducts.contains(radarBuffers.productCode)) {
                     if (!RadarPreferences.useJni || radarBuffers.productCode.toInt() == 2153 || radarBuffers.productCode.toInt() == 2154)
                         UtilityWXOGLPerf.decode8BitAndGenRadials(context, radarBuffers)
@@ -342,11 +306,11 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     override fun onSurfaceCreated(gl: GL10, config: EGLConfig) {
-        bgColorFRed = Color.red(RadarPreferences.nexradBackgroundColor) / 255.0f
-        bgColorFGreen = Color.green(RadarPreferences.nexradBackgroundColor) / 255.0f
-        bgColorFBlue = Color.blue(RadarPreferences.nexradBackgroundColor) / 255.0f
+        state.bgColorFRed = Color.red(RadarPreferences.nexradBackgroundColor) / 255.0f
+        state.bgColorFGreen = Color.green(RadarPreferences.nexradBackgroundColor) / 255.0f
+        state.bgColorFBlue = Color.blue(RadarPreferences.nexradBackgroundColor) / 255.0f
         radarBuffers.bgColor = RadarPreferences.nexradBackgroundColor
-        GLES20.glClearColor(bgColorFRed, bgColorFGreen, bgColorFBlue, 1.0f)
+        GLES20.glClearColor(state.bgColorFRed, state.bgColorFGreen, state.bgColorFBlue, 1.0f)
         OpenGLShader.sp_SolidColor = GLES20.glCreateProgram()
         GLES20.glAttachShader(OpenGLShader.sp_SolidColor, OpenGLShader.loadShader(GLES20.GL_VERTEX_SHADER, OpenGLShader.vs_SolidColor))
         GLES20.glAttachShader(OpenGLShader.sp_SolidColor, OpenGLShader.loadShader(GLES20.GL_FRAGMENT_SHADER, OpenGLShader.fs_SolidColor))
@@ -362,7 +326,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     override fun onDrawFrame(gl: GL10) {
         GLES20.glUseProgram(OpenGLShader.sp_SolidColor)
-        GLES20.glClearColor(bgColorFRed, bgColorFGreen, bgColorFBlue, 1.0f)
+        GLES20.glClearColor(state.bgColorFRed, state.bgColorFGreen, state.bgColorFBlue, 1.0f)
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT or GLES20.GL_DEPTH_BUFFER_BIT)
         positionHandle = GLES20.glGetAttribLocation(OpenGLShader.sp_SolidColor, "vPosition")
         colorHandle = GLES20.glGetAttribLocation(OpenGLShader.sp_SolidColor, "a_Color")
@@ -372,7 +336,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         matrixProjectionAndView = matrixProjectionAndViewOrig
         Matrix.multiplyMM(matrixProjectionAndView, 0, matrixProjection, 0, matrixView, 0)
         if (!RadarPreferences.wxoglCenterOnLocation) {
-            Matrix.translateM(matrixProjectionAndView, 0, x, y, 0.0f)
+            Matrix.translateM(matrixProjectionAndView, 0, state.x, state.y, 0.0f)
         } else {
             Matrix.translateM(matrixProjectionAndView, 0, gpsLatLonTransformed[0] * zoom, gpsLatLonTransformed[1] * zoom, 0.0f)
         }
@@ -473,7 +437,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         //
         // WPC Fronts
         //
-        if (PolygonType.WPC_FRONTS.pref && zoom < (0.50 / zoomScreenScaleFactor)) {
+        if (PolygonType.WPC_FRONTS.pref && zoom < (0.50 / state.zoomScreenScaleFactor)) {
             GLES20.glLineWidth(PolygonType.WPC_FRONTS.size)
             wpcFrontBuffersList.forEach {
                 drawElement(it)
@@ -530,13 +494,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             matrixView[it] = 0.0f
             matrixProjectionAndView[it] = 0.0f
         }
-        Matrix.orthoM(matrixProjection, 0, (-1.0f * ortInt), ortInt.toFloat(), -1.0f * ortInt * (1.0f / surfaceRatio),
-                ortInt * (1.0f / surfaceRatio), 1.0f, -1.0f)
+        Matrix.orthoM(matrixProjection, 0, (-1.0f * state.ortInt), state.ortInt.toFloat(), -1.0f * state.ortInt * (1.0f / surfaceRatio),
+                state.ortInt * (1.0f / surfaceRatio), 1.0f, -1.0f)
         Matrix.setLookAtM(matrixView, 0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f)
         Matrix.multiplyMM(matrixProjectionAndView, 0, matrixProjection, 0, matrixView, 0)
         Matrix.multiplyMM(matrixProjectionAndViewOrig, 0, matrixProjection, 0, matrixView, 0)
         if (!RadarPreferences.wxoglCenterOnLocation) {
-            Matrix.translateM(matrixProjectionAndView, 0, x, y, 0.0f)
+            Matrix.translateM(matrixProjectionAndView, 0, state.x, state.y, 0.0f)
         } else {
             Matrix.translateM(matrixProjectionAndView, 0, gpsLatLonTransformed[0] * zoom, gpsLatLonTransformed[1] * zoom, 0.0f)
         }
@@ -561,8 +525,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     // TODO FIXME move
     fun constructWindBarbs() {
-        construct.linesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, false, paneNumber))
-        construct.linesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(rid, projectionType, true, paneNumber))
+        construct.linesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, false, paneNumber))
+        construct.linesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, true, paneNumber))
         construct.wBCircle(wbCircleBuffers, paneNumber, projectionNumbers)
     }
 
@@ -587,7 +551,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     fun setViewInitial(zoom: Float, x: Float, y: Float) {
         this.zoom = zoom
-        this.x = x
-        this.y = y
+        state.x = x
+        state.y = y
     }
 }

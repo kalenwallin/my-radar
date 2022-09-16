@@ -34,15 +34,15 @@ open class NexradState(val numberOfPanes: Int) {
     var isHomeScreen = false
 
     var product: String
-        get() = wxglRenders[curRadar].product
+        get() = wxglRenders[curRadar].state.product
         set(prod) {
-            wxglRenders[curRadar].product = prod
+            wxglRenders[curRadar].state.product = prod
         }
 
     var radarSite: String
-        get() = wxglRenders[curRadar].rid
+        get() = wxglRenders[curRadar].state.rid
         set(rid) {
-            wxglRenders[curRadar].rid = rid
+            wxglRenders[curRadar].state.rid = rid
         }
 
     val surface: WXGLSurfaceView

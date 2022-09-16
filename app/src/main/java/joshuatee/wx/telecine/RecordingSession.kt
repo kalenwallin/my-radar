@@ -67,6 +67,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.radar.NexradRenderState
 import joshuatee.wx.util.FileProvider
 
 internal class RecordingSession(
@@ -310,13 +311,12 @@ internal class RecordingSession(
                 TRANSLUCENT
             )
             params.gravity = Gravity.BOTTOM
-            distanceToolObject = DrawLineView(
-                context,
-                WXGLRender.ridGlobal, WXGLSurfaceView.scaleFactorGlobal,
-                WXGLRender.positionXGlobal,
-                WXGLRender.positionYGlobal,
-                WXGLRender.ortIntGlobal.toFloat(),
-                WXGLRender.oneDegreeScaleFactorGlobal
+            distanceToolObject = DrawLineView(context,
+                    NexradRenderState.ridGlobal, WXGLSurfaceView.scaleFactorGlobal,
+                    NexradRenderState.positionXGlobal,
+                    NexradRenderState.positionYGlobal,
+                    NexradRenderState.ortIntGlobal.toFloat(),
+                    NexradRenderState.oneDegreeScaleFactorGlobal
             )
             windowManager.addView(distanceToolObject, params)
             distanceToolActive = true

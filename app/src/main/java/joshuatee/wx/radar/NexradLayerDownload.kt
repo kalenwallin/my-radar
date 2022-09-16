@@ -82,7 +82,7 @@ object NexradLayerDownload {
         // Wind barbs and observations
         //
         if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
-            FutureVoid(context, { UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.rid, wxglRender.paneNumber) }) {
+            FutureVoid(context, { UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.state.rid, wxglRender.paneNumber) }) {
                 if (PolygonType.WIND_BARB.pref) {
                     wxglRender.constructWindBarbs()
                 }
@@ -97,7 +97,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.TVS.pref) {
             FutureVoid(context, {
-                wxglRender.construct.tvs(wxglRender.rid, wxglRender.indexString, wxglRender.tvsBuffers, wxglRender.projectionNumbers)
+                wxglRender.construct.tvs(wxglRender.state.rid, wxglRender.indexString, wxglRender.tvsBuffers, wxglRender.projectionNumbers)
             }) {
                 wxglSurfaceView.requestRender()
             }
@@ -107,7 +107,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.HI.pref) {
             FutureVoid(context, {
-                wxglRender.construct.hailIndex(wxglRender.rid, wxglRender.indexString, wxglRender.hiBuffers, wxglRender.projectionNumbers)
+                wxglRender.construct.hailIndex(wxglRender.state.rid, wxglRender.indexString, wxglRender.hiBuffers, wxglRender.projectionNumbers)
             }) {
                 wxglSurfaceView.requestRender()
             }

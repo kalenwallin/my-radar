@@ -43,9 +43,9 @@ class NexradStateMainScreen(
                 wxglSurfaceViews.add(WXGLSurfaceView(MyApplication.appContext, 1, 1))
                 wxglSurfaceViews[index].index = index
                 if (token.contains("NXRD-")) {
-                    wxglRenders[index].rid = token.replace("NXRD-", "")
+                    wxglRenders[index].state.rid = token.replace("NXRD-", "")
                 } else {
-                    wxglRenders[index].rid = ""
+                    wxglRenders[index].state.rid = ""
                 }
                 oldRadarSites[index] = ""
                 relativeLayouts.add(RelativeLayout(activityReference))
@@ -64,7 +64,7 @@ class NexradStateMainScreen(
     }
 
     fun adjustPaneTo(index: Int, newRadarSite: String) {
-        wxglRenders[index].rid = newRadarSite
+        wxglRenders[index].state.rid = newRadarSite
         wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
         wxglRenders[index].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
     }
@@ -82,17 +82,17 @@ class NexradStateMainScreen(
     }
 
     fun adjustForTdwr(idx: Int) {
-        if (wxglRenders[idx].product == "N0Q" && isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "TZL"
+        if (wxglRenders[idx].state.product == "N0Q" && isRidTdwr(wxglRenders[idx].state.rid)) {
+            wxglRenders[idx].state.product = "TZL"
         }
-        if (wxglRenders[idx].product == "TZL" && !isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "N0Q"
+        if (wxglRenders[idx].state.product == "TZL" && !isRidTdwr(wxglRenders[idx].state.rid)) {
+            wxglRenders[idx].state.product = "N0Q"
         }
-        if (wxglRenders[idx].product == "N0U" && isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "TV0"
+        if (wxglRenders[idx].state.product == "N0U" && isRidTdwr(wxglRenders[idx].state.rid)) {
+            wxglRenders[idx].state.product = "TV0"
         }
-        if (wxglRenders[idx].product == "TV0" && !isRidTdwr(wxglRenders[idx].rid)) {
-            wxglRenders[idx].product = "N0U"
+        if (wxglRenders[idx].state.product == "TV0" && !isRidTdwr(wxglRenders[idx].state.rid)) {
+            wxglRenders[idx].state.product = "N0U"
         }
     }
 

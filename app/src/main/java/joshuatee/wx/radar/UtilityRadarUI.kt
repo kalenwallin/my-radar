@@ -84,11 +84,11 @@ internal object UtilityRadarUI {
     fun getImageForShare(activity: Activity, wxglRender: WXGLRender, indexString: String) {
         FutureBytes2(activity, { UtilityUSImgWX.layeredImgFromFile(
                 activity,
-                wxglRender.rid,
-                wxglRender.product,
+                wxglRender.state.rid,
+                wxglRender.state.product,
                 indexString)
         }) { bitmapForShare -> UtilityShare.bitmap(activity,
-                wxglRender.rid + " (" + Utility.getRadarSiteName(wxglRender.rid) + ") " + wxglRender.product,
+                wxglRender.state.rid + " (" + Utility.getRadarSiteName(wxglRender.state.rid) + ") " + wxglRender.state.product,
                 bitmapForShare
         )}
     }

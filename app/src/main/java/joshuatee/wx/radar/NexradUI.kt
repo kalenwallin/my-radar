@@ -324,7 +324,7 @@ class NexradUI(
         // if an L2 anim is in process sleep for 1 second to let the current decode/render finish
         // otherwise the new selection might overwrite in the OGLR object - hack
         if (nexradState.numberOfPanes > 1) {
-            if (nexradState.wxglRenders[0].product.contains("L2") || nexradState.wxglRenders[1].product.contains("L2")) {
+            if (nexradState.wxglRenders[0].state.product.contains("L2") || nexradState.wxglRenders[1].state.product.contains("L2")) {
                 SystemClock.sleep(2000)
             }
         } else {

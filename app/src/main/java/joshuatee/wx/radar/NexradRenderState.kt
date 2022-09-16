@@ -1,0 +1,66 @@
+/*
+
+    Copyright 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022  joshua.tee@gmail.com
+
+    This file is part of wX.
+
+    wX is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    wX is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with wX.  If not, see <http://www.gnu.org/licenses/>.
+
+*/
+
+package joshuatee.wx.radar
+
+import joshuatee.wx.objects.ProjectionType
+import joshuatee.wx.ui.UtilityUI
+
+class NexradRenderState {
+
+    companion object {
+        // all static used by RecordingSession.kt for draw tool
+        var ridGlobal = ""
+        var positionXGlobal = 0.0f
+        var positionYGlobal = 0.0f
+        const val ortIntGlobal = 400
+        var oneDegreeScaleFactorGlobal = 0.0f
+    }
+
+    var x = 0.0f
+        set(x) {
+            field = x
+            positionXGlobal = x
+        }
+    var y = 0.0f
+        set(y) {
+            field = y
+            positionYGlobal = y
+        }
+    var rid = ""
+        set(rid) {
+            field = rid
+            ridGlobal = rid
+        }
+
+    val projectionType = ProjectionType.WX_OGL
+    var bgColorFRed = 0.0f
+    var bgColorFGreen = 0.0f
+    var bgColorFBlue = 0.0f
+    val ortInt = 400
+    val zoomScreenScaleFactor = if (UtilityUI.isTablet()) {
+        2.0
+    } else {
+        1.0
+    }
+    var product = "N0Q"
+
+}

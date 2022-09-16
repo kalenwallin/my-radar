@@ -102,14 +102,14 @@ class NexradLongPressMenu(
             val pointX = wxglSurfaceView.newY
             val pointY = wxglSurfaceView.newX * -1.0
             val dist = LatLon.distance(LatLon(locX, locY), LatLon(pointX, pointY), DistanceUnit.MILE)
-            val ridX = To.double(Utility.getRadarSiteX(wxglRender.rid))
-            val ridY = -1.0 * To.double(Utility.getRadarSiteY(wxglRender.rid))
+            val ridX = To.double(Utility.getRadarSiteX(wxglRender.state.rid))
+            val ridY = -1.0 * To.double(Utility.getRadarSiteY(wxglRender.state.rid))
             val distRid = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.MILE)
             val distRidKm = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.KM)
             val latLonTitle = wxglSurfaceView.newY.toString().take(6) + ", -" + wxglSurfaceView.newX.toString().take(6)
             longPressDialogue.setTitle(latLonTitle)
             longPressList.add(dist.toString().take(6) + " miles from location")
-            longPressList.add(distRid.toString().take(6) + " miles from " + wxglRender.rid)
+            longPressList.add(distRid.toString().take(6) + " miles from " + wxglRender.state.rid)
             val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree.toDouble(), distRidKm)
             val heightMsl = wxglRender.wxglNexradLevel3.radarHeight + heightAgl
             longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")

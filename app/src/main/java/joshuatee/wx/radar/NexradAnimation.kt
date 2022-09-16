@@ -41,7 +41,7 @@ class NexradAnimation(
     fun animateDownloadFiles(frameCount: Int): List<List<String>> {
         val animArray = List(nexradState.numberOfPanes) { List(frameCount) { "" } }.toMutableList()
         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-            animArray[paneIndex] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.rid, wxglRender.product)
+            animArray[paneIndex] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.state.rid, wxglRender.state.product)
             try {
                 animArray[paneIndex].indices.forEach { frameIndex ->
                     val file = File(activity.filesDir, animArray[paneIndex][frameIndex])
@@ -59,7 +59,7 @@ class NexradAnimation(
     }
 
     private fun getFilename(paneIndex: Int, frameIndex: Int, wxglRender: WXGLRender) =
-            (paneIndex + 1).toString() + wxglRender.product + "nexrad_anim" + frameIndex.toString()
+            (paneIndex + 1).toString() + wxglRender.state.product + "nexrad_anim" + frameIndex.toString()
 
     private fun progressUpdateMultiPane(vararg values: String) {
         if (To.int(values[1]) > 1) {

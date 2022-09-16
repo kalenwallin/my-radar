@@ -4,6 +4,7 @@
 
 ## 55715 2022_09_15
 * [REF] move additional to NexradRenderConstruct.kt
+* [ADD] NexradRenderState.kt
 
 ## 55714 2022_09_15
 * [REF] break UtilityDownload into 2 files (DownloadImage.kt and DownloadText.kt)

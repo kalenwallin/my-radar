@@ -162,18 +162,18 @@ class NexradStatePane(
                 initialRadarSite = joshuatee.wx.settings.Location.rid
             }
             if (!nexradArguments.useSinglePanePref) {
-                wxglRender.rid = Utility.readPref(context, prefPrefix + "_RID" + (index + 1).toString(), initialRadarSite)
+                wxglRender.state.rid = Utility.readPref(context, prefPrefix + "_RID" + (index + 1).toString(), initialRadarSite)
             } else {
-                wxglRender.rid = Utility.readPref(context, prefPrefix + "_RID", initialRadarSite)
+                wxglRender.state.rid = Utility.readPref(context, prefPrefix + "_RID", initialRadarSite)
             }
             // jump from single pane which is from an alert
             if (nexradArguments.doNotSavePref && !nexradArguments.useSinglePanePref) {
-                wxglRender.rid = initialRadarSite
+                wxglRender.state.rid = initialRadarSite
             }
         }
         if (RadarPreferences.dualpaneshareposn) {
             (1 until numberOfPanes).forEach {
-                wxglRenders[it].rid = wxglRenders[0].rid
+                wxglRenders[it].state.rid = wxglRenders[0].state.rid
             }
         }
         //
@@ -182,12 +182,12 @@ class NexradStatePane(
         val defaultProducts = listOf("N0Q", "N0U", "N0C", "DVL")
         wxglRenders.indices.forEach {
             oldRadarSites[it] = ""
-            wxglRenders[it].product = Utility.readPref(context, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
+            wxglRenders[it].state.product = Utility.readPref(context, prefPrefix + "_PROD" + (it + 1).toString(), defaultProducts[it])
         }
         // jump from single pane which is from an alert
         if (nexradArguments.doNotSavePref && !nexradArguments.useSinglePanePref) {
             wxglRenders.indices.forEach {
-                wxglRenders[it].product = defaultProducts[it]
+                wxglRenders[it].state.product = defaultProducts[it]
             }
         }
         //
@@ -212,7 +212,7 @@ class NexradStatePane(
                 wxglSurfaceViews[it].scaleFactor = wxglSurfaceViews[0].scaleFactor
                 wxglRenders[it].setViewInitial(
                         Utility.readPrefFloat(context, prefPrefix + zoomPref, RadarPreferences.wxoglSize.toFloat() / 10.0f),
-                        wxglRenders[0].x, wxglRenders[0].y
+                        wxglRenders[0].state.x, wxglRenders[0].state.y
                 )
             }
         } else {
@@ -261,42 +261,42 @@ class NexradStatePane(
     // single pane
     private fun savePrefs(context: Context, wxglRender: WXGLRender) {
         val prefToken = "WXOGL"
-        Utility.writePref(context, prefToken + "_RID", wxglRender.rid)
-        Utility.writePref(context, prefToken + "_PROD", wxglRender.product)
+        Utility.writePref(context, prefToken + "_RID", wxglRender.state.rid)
+        Utility.writePref(context, prefToken + "_PROD", wxglRender.state.product)
         Utility.writePrefFloat(context, prefToken + "_ZOOM", wxglRender.zoom)
-        Utility.writePrefFloat(context, prefToken + "_X", wxglRender.x)
-        Utility.writePrefFloat(context, prefToken + "_Y", wxglRender.y)
-        RadarPreferences.wxoglRid = wxglRender.rid
-        RadarPreferences.wxoglProd = wxglRender.product
+        Utility.writePrefFloat(context, prefToken + "_X", wxglRender.state.x)
+        Utility.writePrefFloat(context, prefToken + "_Y", wxglRender.state.y)
+        RadarPreferences.wxoglRid = wxglRender.state.rid
+        RadarPreferences.wxoglProd = wxglRender.state.product
         RadarPreferences.wxoglZoom = wxglRender.zoom
-        RadarPreferences.wxoglX = wxglRender.x
-        RadarPreferences.wxoglY = wxglRender.y
+        RadarPreferences.wxoglX = wxglRender.state.x
+        RadarPreferences.wxoglY = wxglRender.state.y
     }
 
     private fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {
-        Utility.writePref(context, prefPrefix + "_RID" + idx.toString(), wxglRender.rid)
-        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.product)
+        Utility.writePref(context, prefPrefix + "_RID" + idx.toString(), wxglRender.state.rid)
+        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.state.product)
         Utility.writePrefFloat(context, prefPrefix + "_ZOOM" + idx.toString(), wxglRender.zoom)
-        Utility.writePrefFloat(context, prefPrefix + "_X" + idx.toString(), wxglRender.x)
-        Utility.writePrefFloat(context, prefPrefix + "_Y" + idx.toString(), wxglRender.y)
+        Utility.writePrefFloat(context, prefPrefix + "_X" + idx.toString(), wxglRender.state.x)
+        Utility.writePrefFloat(context, prefPrefix + "_Y" + idx.toString(), wxglRender.state.y)
     }
 
     private fun saveProductPrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {
-        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.product)
+        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.state.product)
     }
 
     fun setToolbarTitleMultipane(updateWithWarnings: Boolean): String {
         var title = if (RadarPreferences.dualpaneshareposn) {
-            var s = (curRadar + 1).toString() + ":" + wxglRenders[0].rid + "("
+            var s = (curRadar + 1).toString() + ":" + wxglRenders[0].state.rid + "("
             wxglRenders.forEach {
-                s += it.product + ","
+                s += it.state.product + ","
             }
             s = s.trimEnd(',')
             "$s)"
         } else {
             var s = (curRadar + 1).toString() + ": "
             wxglRenders.forEach {
-                s += it.rid + "(" + it.product + ") "
+                s += it.state.rid + "(" + it.state.product + ") "
             }
             s.trimEnd()
         }
@@ -308,7 +308,7 @@ class NexradStatePane(
 
     fun setAllPanesTo(newRadarSite: String) {
         wxglRenders.forEach {
-            it.rid = newRadarSite
+            it.state.rid = newRadarSite
         }
     }
 
@@ -322,14 +322,14 @@ class NexradStatePane(
     // multi pane
     fun adjustAllPanesTo(newRadarSite: String) {
         wxglRenders.indices.forEach {
-            wxglRenders[it].rid = newRadarSite
+            wxglRenders[it].state.rid = newRadarSite
             wxglSurfaceViews[it].scaleFactor = RadarPreferences.wxoglSize / 10.0f
             wxglRenders[it].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         }
     }
 
     fun adjustOnePaneTo(index: Int, newRadarSite: String) {
-        wxglRenders[index].rid = newRadarSite
+        wxglRenders[index].state.rid = newRadarSite
         wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
         wxglRenders[index].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
     }
@@ -434,17 +434,17 @@ class NexradStatePane(
     }
 
     fun adjustForTdwrMultiPane(z: Int) {
-        if ((wxglRenders[z].product.matches(Regex("N[0-3]Q")) || wxglRenders[z].product == "L2REF") && isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "TZL"
+        if ((wxglRenders[z].state.product.matches(Regex("N[0-3]Q")) || wxglRenders[z].state.product == "L2REF") && isRidTdwr(wxglRenders[z].state.rid)) {
+            wxglRenders[z].state.product = "TZL"
         }
-        if (wxglRenders[z].product == "TZL" && !isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "N0Q"
+        if (wxglRenders[z].state.product == "TZL" && !isRidTdwr(wxglRenders[z].state.rid)) {
+            wxglRenders[z].state.product = "N0Q"
         }
-        if ((wxglRenders[z].product.matches(Regex("N[0-3]U")) || wxglRenders[z].product == "L2VEL") && isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "TV0"
+        if ((wxglRenders[z].state.product.matches(Regex("N[0-3]U")) || wxglRenders[z].state.product == "L2VEL") && isRidTdwr(wxglRenders[z].state.rid)) {
+            wxglRenders[z].state.product = "TV0"
         }
-        if (wxglRenders[z].product == "TV0" && !isRidTdwr(wxglRenders[z].rid)) {
-            wxglRenders[z].product = "N0U"
+        if (wxglRenders[z].state.product == "TV0" && !isRidTdwr(wxglRenders[z].state.rid)) {
+            wxglRenders[z].state.product = "N0U"
         }
     }
 

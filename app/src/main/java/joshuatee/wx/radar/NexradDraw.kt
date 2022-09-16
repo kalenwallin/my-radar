@@ -78,7 +78,7 @@ internal object NexradDraw {
             forceReset: Boolean
     ) {
         wxglRenders[index].initializeGeometry()
-        if (forceReset || (oldRadarSites[index] != wxglRenders[index].rid)) {
+        if (forceReset || (oldRadarSites[index] != wxglRenders[index].state.rid)) {
             wxglRenders[index].setChunkCount(0)
             wxglRenders[index].setChunkCountSti(0)
             wxglRenders[index].setHiInit(false)
@@ -96,7 +96,7 @@ internal object NexradDraw {
                 }.start()
             }
             wxglTextObjects[index].addLabels()
-            oldRadarSites[index] = wxglRenders[index].rid
+            oldRadarSites[index] = wxglRenders[index].state.rid
         }
         Thread {
             ObjectPolygonWarning.polygonDataByType.values.forEach {
@@ -185,7 +185,7 @@ internal object NexradDraw {
     fun plotRadar(wxglRender: WXGLRender, fnGps: () -> Unit, fnGetLatLon: () -> LatLon, archived: Boolean, url: String = "") {
         wxglRender.constructPolygons("", true, url)
         // work-around for a bug in which raster doesn't show on first launch
-        if (wxglRender.product == "NCR" || wxglRender.product == "NCZ") {
+        if (wxglRender.state.product == "NCR" || wxglRender.state.product == "NCZ") {
             wxglRender.constructPolygons("", true, url)
         }
         if (RadarPreferences.locationDotFollowsGps) {

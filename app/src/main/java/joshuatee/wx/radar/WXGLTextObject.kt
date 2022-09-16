@@ -75,7 +75,7 @@ class WXGLTextObject(
         } else {
             this.glviewHeight = MyApplication.dm.heightPixels
         }
-        projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
+        projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
         layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
         layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL)
         layoutParams.addRule(RelativeLayout.CENTER_VERTICAL)
@@ -83,7 +83,7 @@ class WXGLTextObject(
 
     private fun addCities() {
         if (RadarPreferences.cities && citiesInitialized) {
-            projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
             hideCities()
             wxglSurfaceView.cities.clear()
             scale = getScale()
@@ -141,7 +141,7 @@ class WXGLTextObject(
 
     private fun addCountyLabels() {
         if (RadarPreferences.countyLabels && countyLabelsInitialized) {
-            projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
             hideCountyLabels()
             wxglSurfaceView.countyLabels.clear()
             scale = getScale()
@@ -177,7 +177,7 @@ class WXGLTextObject(
 
     fun addSpottersLabels() {
         if (PolygonType.SPOTTER_LABELS.pref) {
-            projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
             hideSpottersLabels()
             wxglSurfaceView.spotterLabels.clear()
             scale = getScale()
@@ -216,8 +216,8 @@ class WXGLTextObject(
             renderX = wxglRender.gpsLatLonTransformed[0]
             renderY = wxglRender.gpsLatLonTransformed[1]
         } else {
-            renderX = wxglRender.x / wxglRender.zoom
-            renderY = wxglRender.y / wxglRender.zoom
+            renderX = wxglRender.state.x / wxglRender.zoom
+            renderY = wxglRender.state.y / wxglRender.zoom
         }
         coordinates[0] = coordinates[0] + renderX
         coordinates[1] = coordinates[1] - renderY
@@ -253,8 +253,8 @@ class WXGLTextObject(
             coordinates[0] = coordinates[0] + wxglRender.gpsLatLonTransformed[0]
             coordinates[1] = coordinates[1] - wxglRender.gpsLatLonTransformed[1]
         } else {
-            coordinates[0] = coordinates[0] + wxglRender.x / wxglRender.zoom
-            coordinates[1] = coordinates[1] - wxglRender.y / wxglRender.zoom
+            coordinates[0] = coordinates[0] + wxglRender.state.x / wxglRender.zoom
+            coordinates[1] = coordinates[1] - wxglRender.state.y / wxglRender.zoom
         }
         var drawText = false
         if (abs(coordinates[0] * scale) < glviewWidth && abs(coordinates[1] * scale) < glviewHeight) {
@@ -293,7 +293,7 @@ class WXGLTextObject(
 
     private fun addSpotter() {
         if (WXGLRadarActivity.spotterShowSelected) {
-            projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
             var report = false
             hideSpotter()
             wxglSurfaceView.spotterTextView.clear()
@@ -388,7 +388,7 @@ class WXGLTextObject(
 
     fun addWpcPressureCenters() {
         if (PolygonType.WPC_FRONTS.pref) {
-            projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
             hideWpcPressureCenters()
             wxglSurfaceView.pressureCenterLabels.clear()
             scale = getScale()
@@ -397,7 +397,7 @@ class WXGLTextObject(
                 oglrZoom = wxglRender.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeNormal * RadarPreferences.textSize
-            if (wxglRender.zoom < (0.5 / wxglRender.zoomScreenScaleFactor)) {
+            if (wxglRender.zoom < (0.5 / wxglRender.state.zoomScreenScaleFactor)) {
                 UtilityWpcFronts.pressureCenters.forEach {
                     var color = Color.rgb(0,127,225)
                     if (it.type == PressureCenterTypeEnum.LOW) {
@@ -422,7 +422,7 @@ class WXGLTextObject(
     fun addObservations() {
         if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && observationsInitialized) {
             val obsExtZoom = RadarPreferences.obsExtZoom.toDouble()
-            projectionNumbers = ProjectionNumbers(wxglRender.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
             var lat = 0.0
             var lon = 0.0
             val fontScaleFactorObs = 0.65f
