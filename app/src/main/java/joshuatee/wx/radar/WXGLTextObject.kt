@@ -213,8 +213,8 @@ class WXGLTextObject(
         val renderX: Float
         val renderY: Float
         if (RadarPreferences.wxoglCenterOnLocation) {
-            renderX = wxglRender.gpsLatLonTransformed[0]
-            renderY = wxglRender.gpsLatLonTransformed[1]
+            renderX = wxglRender.state.gpsLatLonTransformed[0]
+            renderY = wxglRender.state.gpsLatLonTransformed[1]
         } else {
             renderX = wxglRender.state.x / wxglRender.zoom
             renderY = wxglRender.state.y / wxglRender.zoom
@@ -250,8 +250,8 @@ class WXGLTextObject(
     private fun checkButDoNotDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, color: Int, textSizeTv: Float): Boolean {
         val coordinates = UtilityCanvasProjection.computeMercatorNumbers(lat, lon, projectionNumbers)
         if (RadarPreferences.wxoglCenterOnLocation) {
-            coordinates[0] = coordinates[0] + wxglRender.gpsLatLonTransformed[0]
-            coordinates[1] = coordinates[1] - wxglRender.gpsLatLonTransformed[1]
+            coordinates[0] = coordinates[0] + wxglRender.state.gpsLatLonTransformed[0]
+            coordinates[1] = coordinates[1] - wxglRender.state.gpsLatLonTransformed[1]
         } else {
             coordinates[0] = coordinates[0] + wxglRender.state.x / wxglRender.zoom
             coordinates[1] = coordinates[1] - wxglRender.state.y / wxglRender.zoom

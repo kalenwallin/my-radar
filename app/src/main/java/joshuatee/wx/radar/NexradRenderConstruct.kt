@@ -288,7 +288,6 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             archiveMode: Boolean,
             locationDotBuffers: ObjectOglBuffers,
             locCircleBuffers: ObjectOglBuffers,
-            gpsLatLonTransformed: FloatArray,
     ) {
         var locationMarkers = mutableListOf<Double>()
         locationDotBuffers.lenInit = PolygonType.LOCDOT.size
@@ -320,8 +319,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         if (RadarPreferences.locationDotFollowsGps) {
             locCircleBuffers.lenInit = locationDotBuffers.lenInit
             val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(state.latLonGps.lat, state.latLonGps.lon, state.projectionNumbers)
-            gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
-            gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
+            state.gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
+            state.gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
             NexradDrawUtilities.genCircleLocdot(locCircleBuffers, state.projectionNumbers, state.latLonGps)
         }
         locationDotBuffers.isInitialized = true

@@ -66,5 +66,6 @@ class NexradRenderState {
     var product = "N0Q"
     var projectionNumbers = ProjectionNumbers()
     var latLonGps = LatLon(0.0, 0.0)
+    var gpsLatLonTransformed = floatArrayOf(0.0f, 0.0f)
 
 }

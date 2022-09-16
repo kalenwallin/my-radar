@@ -132,7 +132,6 @@ internal object NexradDraw {
                     archived,
                     wxglRenders[index].locationDotBuffers,
                     wxglRenders[index].locCircleBuffers,
-                    wxglRenders[index].gpsLatLonTransformed,
             )
 
         } else {
@@ -198,7 +197,6 @@ internal object NexradDraw {
                     archived,
                     wxglRender.locationDotBuffers,
                     wxglRender.locCircleBuffers,
-                    wxglRender.gpsLatLonTransformed,
             )
         } else {
             wxglRender.deconstructLocationDot()

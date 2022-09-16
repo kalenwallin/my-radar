@@ -34,7 +34,6 @@ import joshuatee.wx.Jni
 import joshuatee.wx.objects.*
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.*
 
 class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
@@ -106,7 +105,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var totalBins = 0
     private var totalBinsOgl = 0
     // TODO FIXME move to state
-    var gpsLatLonTransformed = floatArrayOf(0.0f, 0.0f)
     var displayHold = false
     var zoom = 1.0f
         set(scale) {
@@ -335,7 +333,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         if (!RadarPreferences.wxoglCenterOnLocation) {
             Matrix.translateM(matrixProjectionAndView, 0, state.x, state.y, 0.0f)
         } else {
-            Matrix.translateM(matrixProjectionAndView, 0, gpsLatLonTransformed[0] * zoom, gpsLatLonTransformed[1] * zoom, 0.0f)
+            Matrix.translateM(matrixProjectionAndView, 0, state.gpsLatLonTransformed[0] * zoom, state.gpsLatLonTransformed[1] * zoom, 0.0f)
         }
         Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
         GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(OpenGLShader.sp_SolidColor, "uMVPMatrix"), 1, false, matrixProjectionAndView, 0)
@@ -499,7 +497,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         if (!RadarPreferences.wxoglCenterOnLocation) {
             Matrix.translateM(matrixProjectionAndView, 0, state.x, state.y, 0.0f)
         } else {
-            Matrix.translateM(matrixProjectionAndView, 0, gpsLatLonTransformed[0] * zoom, gpsLatLonTransformed[1] * zoom, 0.0f)
+            Matrix.translateM(matrixProjectionAndView, 0, state.gpsLatLonTransformed[0] * zoom, state.gpsLatLonTransformed[1] * zoom, 0.0f)
         }
         Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
     }

@@ -342,7 +342,6 @@ class NexradStatePane(
                     nexradArguments.archiveMode,
                     wxglRenders[it].locationDotBuffers,
                     wxglRenders[it].locCircleBuffers,
-                    wxglRenders[it].gpsLatLonTransformed,
             )
             draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {
@@ -352,16 +351,6 @@ class NexradStatePane(
             }
         }
     }
-
-    // formerly used just for single pane
-//    fun updateLocationDots(nexradArguments: NexradArgumentsSinglePane) {
-//        render.constructLocationDot(latD, lonD, nexradArguments.archiveMode)
-//        draw()
-//        if (RadarPreferences.wxoglCenterOnLocation) {
-//            WXGLTextObject.hideLabels(wxglTextObjects)
-//            WXGLTextObject.showLabels(wxglTextObjects)
-//        }
-//    }
 
     fun changeTilt(tiltStr: String) {
         tilt = tiltStr
