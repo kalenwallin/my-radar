@@ -199,6 +199,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                     UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
             } // level 2 , level 3 check
         } catch (e: Exception) { UtilityLog.handleException(e) }
+
         breakSize15 = 15000
         chunkCount = 1
         if (totalBins < breakSize15) {
