@@ -57,7 +57,6 @@ import android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
 import android.widget.Toast.LENGTH_SHORT
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.radar.WXGLRender
 import joshuatee.wx.radar.WXGLSurfaceView
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.ui.UtilityUI

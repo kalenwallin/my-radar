@@ -36,8 +36,7 @@ import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 
-// FIXME TODO rename to NexradRender
-class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
+class NexradRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     //
     // The is the OpenGL rendering engine that is used on the main screen and the main radar interface

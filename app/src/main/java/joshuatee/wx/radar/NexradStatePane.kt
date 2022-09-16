@@ -55,7 +55,7 @@ class NexradStatePane(
     init {
         repeat(numberOfPanes) {
             wxglSurfaceViews.add(WXGLSurfaceView(activity, widthDivider, heightDivider))
-            wxglRenders.add(WXGLRender(activity, it))
+            wxglRenders.add(NexradRender(activity, it))
         }
         wxglRenders.indices.forEach {
             relativeLayouts.add(activity.findViewById(relativeLayoutResIdList[it]))
@@ -260,7 +260,7 @@ class NexradStatePane(
     }
 
     // single pane
-    private fun savePrefs(context: Context, wxglRender: WXGLRender) {
+    private fun savePrefs(context: Context, wxglRender: NexradRender) {
         val prefToken = "WXOGL"
         Utility.writePref(context, prefToken + "_RID", wxglRender.state.rid)
         Utility.writePref(context, prefToken + "_PROD", wxglRender.state.product)
@@ -274,7 +274,7 @@ class NexradStatePane(
         RadarPreferences.wxoglY = wxglRender.state.y
     }
 
-    private fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {
+    private fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: NexradRender) {
         Utility.writePref(context, prefPrefix + "_RID" + idx.toString(), wxglRender.state.rid)
         Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.state.product)
         Utility.writePrefFloat(context, prefPrefix + "_ZOOM" + idx.toString(), wxglRender.zoom)
@@ -282,7 +282,7 @@ class NexradStatePane(
         Utility.writePrefFloat(context, prefPrefix + "_Y" + idx.toString(), wxglRender.state.y)
     }
 
-    private fun saveProductPrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: WXGLRender) {
+    private fun saveProductPrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: NexradRender) {
         Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.state.product)
     }
 

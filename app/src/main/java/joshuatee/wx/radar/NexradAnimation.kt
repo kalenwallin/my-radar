@@ -58,7 +58,7 @@ class NexradAnimation(
         return animArray
     }
 
-    private fun getFilename(paneIndex: Int, frameIndex: Int, wxglRender: WXGLRender) =
+    private fun getFilename(paneIndex: Int, frameIndex: Int, wxglRender: NexradRender) =
             (paneIndex + 1).toString() + wxglRender.state.product + "nexrad_anim" + frameIndex.toString()
 
     private fun progressUpdateMultiPane(vararg values: String) {

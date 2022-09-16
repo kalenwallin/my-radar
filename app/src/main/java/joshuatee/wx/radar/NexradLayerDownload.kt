@@ -31,7 +31,7 @@ object NexradLayerDownload {
 
     fun download(
             context: Context,
-            wxglRender: WXGLRender,
+            wxglRender: NexradRender,
             wxglSurfaceView: WXGLSurfaceView,
             wxglTextObjects: List<WXGLTextObject>,
             radarUpdateFn: () -> Unit,

@@ -39,7 +39,7 @@ internal object UtilityRadarUI {
 
     fun getLastRadarTime(context: Context) = Utility.readPref(context, lastRadarTimePref, "")
 
-    fun getRadarStatus(activity: Activity, wxglRender: WXGLRender) {
+    fun getRadarStatus(activity: Activity, wxglRender: NexradRender) {
         val radar = wxglRender.ridNewList[0].name
         FutureText2(activity,
                 { DownloadText.radarStatusMessage(activity, radar) })
@@ -81,7 +81,7 @@ internal object UtilityRadarUI {
         }
     }
 
-    fun getImageForShare(activity: Activity, wxglRender: WXGLRender, indexString: String) {
+    fun getImageForShare(activity: Activity, wxglRender: NexradRender, indexString: String) {
         FutureBytes2(activity, { UtilityUSImgWX.layeredImgFromFile(
                 activity,
                 wxglRender.state.rid,

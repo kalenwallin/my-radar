@@ -26,7 +26,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.Route
-import joshuatee.wx.radar.WXGLRender
+import joshuatee.wx.radar.NexradRender
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
@@ -292,7 +292,7 @@ object UtilityLocationFragment {
         }
     }
 
-    fun handleIconTap(s: String, wxglRender: WXGLRender?, activityReference: Context, fnRefresh: () -> Unit, fnResetRadarView: () -> Unit, fnGetRadars: () -> Unit) {
+    fun handleIconTap(s: String, wxglRender: NexradRender?, activityReference: Context, fnRefresh: () -> Unit, fnResetRadarView: () -> Unit, fnGetRadars: () -> Unit) {
         when {
             s.contains("Edit Location..") -> Route.locationEdit(activityReference, Location.currentLocationStr)
             s.contains("Force Data Refresh") -> fnRefresh()

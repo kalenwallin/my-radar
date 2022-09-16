@@ -74,8 +74,8 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     private var yMiddle = 0.0f
     private val scaleDetector: ScaleGestureDetector
     private val gestureDetector: GestureDetector
-    private var wxglRenders = listOf<WXGLRender>()
-    private lateinit var wxglRender: WXGLRender
+    private var wxglRenders = listOf<NexradRender>()
+    private lateinit var wxglRender: NexradRender
     private var density = 0.0f
     private var wxglSurfaceViews = listOf<WXGLSurfaceView>()
     var idxInt = 0
@@ -103,13 +103,13 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         scaleDetector = ScaleGestureDetector(context, ScaleListener())
     }
 
-    fun setRenderVar(wxglRender: WXGLRender, wxglRenders: List<WXGLRender>, wxglSurfaceViews: List<WXGLSurfaceView>) {
+    fun setRenderVar(wxglRender: NexradRender, wxglRenders: List<NexradRender>, wxglSurfaceViews: List<WXGLSurfaceView>) {
         this.wxglRenders = wxglRenders
         this.wxglRender = wxglRender
         this.wxglSurfaceViews = wxglSurfaceViews
     }
 
-    fun setRenderVar(wxglRender: WXGLRender, wxglRenders: List<WXGLRender>, wxglSurfaceViews: List<WXGLSurfaceView>, activity: Activity) {
+    fun setRenderVar(wxglRender: NexradRender, wxglRenders: List<NexradRender>, wxglSurfaceViews: List<WXGLSurfaceView>, activity: Activity) {
         this.wxglRenders = wxglRenders
         this.wxglRender = wxglRender
         this.wxglSurfaceViews = wxglSurfaceViews

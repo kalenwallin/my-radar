@@ -68,7 +68,7 @@ internal object NexradDraw {
     fun initGeom(
             index: Int,
             oldRadarSites: Array<String>,
-            wxglRenders: List<WXGLRender>,
+            wxglRenders: List<NexradRender>,
             wxglTextObjects: List<WXGLTextObject>,
             imageMap: ObjectImageMap?,
             wxglSurfaceViews: List<WXGLSurfaceView>,
@@ -135,14 +135,14 @@ internal object NexradDraw {
         }
     }
 
-    fun plotWarningPolygon(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
+    fun plotWarningPolygon(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
         Thread {
             wxglRender.constructWarningLines(polygonWarningType)
             wxglSurfaceView.requestRender()
         }.start()
     }
 
-    fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
+    fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
         Thread {
             if (polygonType.pref) {
                 wxglRender.construct.lines(wxglRender.polygonBuffers[polygonType]!!)
@@ -157,7 +157,7 @@ internal object NexradDraw {
         }.start()
     }
 
-    fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
+    fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
         Thread {
             if (PolygonType.WPC_FRONTS.pref) {
                 try {
@@ -170,7 +170,7 @@ internal object NexradDraw {
         }.start()
     }
 
-    fun plotRadar(wxglRender: WXGLRender, fnGps: () -> Unit, fnGetLatLon: () -> LatLon, archived: Boolean, url: String = "") {
+    fun plotRadar(wxglRender: NexradRender, fnGps: () -> Unit, fnGetLatLon: () -> LatLon, archived: Boolean, url: String = "") {
         wxglRender.constructPolygons("", true, url)
         // work-around for a bug in which raster doesn't show on first launch
         if (wxglRender.state.product == "NCR" || wxglRender.state.product == "NCZ") {
@@ -189,7 +189,7 @@ internal object NexradDraw {
     }
 
     // TODO FIXME move to NexradState
-    fun resetGlview(wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
+    fun resetGlview(wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
         wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
         wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         wxglSurfaceView.requestRender()

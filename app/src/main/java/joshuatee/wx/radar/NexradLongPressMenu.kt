@@ -95,7 +95,7 @@ class NexradLongPressMenu(
                 locY: Double,
                 context: Context,
                 wxglSurfaceView: WXGLSurfaceView,
-                wxglRender: WXGLRender,
+                wxglRender: NexradRender,
                 longPressDialogue: ObjectDialogue
         ) {
             longPressList.clear()
@@ -150,7 +150,7 @@ class NexradLongPressMenu(
                 s: String,
                 activity: Activity,
                 wxglSurfaceView: WXGLSurfaceView,
-                wxglRender: WXGLRender,
+                wxglRender: NexradRender,
                 function: (String) -> Unit
         ) {
             when {
