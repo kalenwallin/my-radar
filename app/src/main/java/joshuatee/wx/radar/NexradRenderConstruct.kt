@@ -138,7 +138,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         buffers.isInitialized = true
     }
 
-    fun linesShort(buffers: ObjectOglBuffers, list: List<Double>) {
+    private fun linesShort(buffers: ObjectOglBuffers, list: List<Double>) {
         val remainder: Int
         buffers.initialize(4 * 4 * list.size, 0, 3 * 4 * list.size, buffers.type.color)
         try {

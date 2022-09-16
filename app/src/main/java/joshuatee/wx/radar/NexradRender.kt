@@ -32,7 +32,6 @@ import android.opengl.GLES20
 import android.opengl.Matrix
 import joshuatee.wx.Jni
 import joshuatee.wx.objects.*
-import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 
@@ -149,8 +148,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         data.radarBuffers.setToPositionZero()
         totalBinsOgl = totalBins
     }
-
-
 
     override fun onSurfaceCreated(gl: GL10, config: EGLConfig) {
         state.bgColorFRed = Color.red(RadarPreferences.nexradBackgroundColor) / 255.0f
