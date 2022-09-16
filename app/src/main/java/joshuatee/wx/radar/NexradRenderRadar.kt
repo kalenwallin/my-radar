@@ -22,6 +22,7 @@
 package joshuatee.wx.radar
 
 import android.content.Context
+import joshuatee.wx.util.UtilityLog
 
 object NexradRenderRadar {
 
@@ -50,6 +51,45 @@ object NexradRenderRadar {
                 "l2${state.indexString}"
             }
         }
+    }
+
+    fun decodeRadarHeader(
+            context: Context,
+            data: NexradRenderData,
+            state: NexradRenderState,
+            wxglNexradLevel2: WXGLNexradLevel2,
+            wxglNexradLevel3: WXGLNexradLevel3,
+            performDecomp: Boolean
+    ) {
+        //
+        // extract information from the header
+        //
+        data.radarBuffers.setProductCodeFromString(state.product)
+        try {
+            when {
+                // Level 2
+                state.product.contains("L2") -> {
+                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, state.radarStatusStr, state.indexString, performDecomp)
+                    data.radarBuffers.extractL2Data(wxglNexradLevel2)
+                }
+                // 4bit products spectrum width, comp ref, storm relative mean velocity
+                state.product.contains("NSW") || state.product.startsWith("NC") || state.product.matches(Regex("N[0-3]S")) -> {
+                    wxglNexradLevel3.decodeAndPlotFourBit(context, data.radarBuffers.fileName, state.rid, state.radarStatusStr)
+                    data.radarBuffers.extractL3Data(wxglNexradLevel3)
+                }
+                // Level 3 8bit
+                else -> {
+                    wxglNexradLevel3.decodeAndPlot(context, data.radarBuffers.fileName, state.rid, state.radarStatusStr)
+                    data.radarBuffers.extractL3Data(wxglNexradLevel3)
+                }
+            }
+        } catch (e: Exception) { UtilityLog.handleException(e) }
+        if (data.radarBuffers.numRangeBins == 0) {
+            data.radarBuffers.numRangeBins = 460
+            data.radarBuffers.numberOfRadials = 360
+        }
+        data.radarBuffers.initialize()
+        data.radarBuffers.setToPositionZero()
     }
 
 }

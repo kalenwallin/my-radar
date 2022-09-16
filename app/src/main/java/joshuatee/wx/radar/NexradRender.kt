@@ -63,7 +63,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     private var chunkCount = 0
     private var totalBins = 0
     private var totalBinsOgl = 0
-
     var zoom = 1.0f
         set(scale) {
             field = scale
@@ -135,40 +134,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     @Synchronized fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
         totalBins = 0
         NexradRenderRadar.downloadRadarFile(context, data, state, fileName, urlStr)
-        decodeRadarHeader(performDecomp)
+        NexradRenderRadar.decodeRadarHeader(context, data, state, wxglNexradLevel2, wxglNexradLevel3, performDecomp)
         createRadials()
-    }
-
-    private fun decodeRadarHeader(performDecomp: Boolean) {
-        //
-        // extract information from the header
-        //
-        data.radarBuffers.setProductCodeFromString(state.product)
-        try {
-            when {
-                // Level 2
-                state.product.contains("L2") -> {
-                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, state.radarStatusStr, state.indexString, performDecomp)
-                    data.radarBuffers.extractL2Data(wxglNexradLevel2)
-                }
-                // 4bit products spectrum width, comp ref, storm relative mean velocity
-                state.product.contains("NSW") || state.product.startsWith("NC") || state.product.matches(Regex("N[0-3]S")) -> {
-                    wxglNexradLevel3.decodeAndPlotFourBit(context, data.radarBuffers.fileName, state.rid, state.radarStatusStr)
-                    data.radarBuffers.extractL3Data(wxglNexradLevel3)
-                }
-                // Level 3 8bit
-                else -> {
-                    wxglNexradLevel3.decodeAndPlot(context, data.radarBuffers.fileName, state.rid, state.radarStatusStr)
-                    data.radarBuffers.extractL3Data(wxglNexradLevel3)
-                }
-            }
-        } catch (e: Exception) { UtilityLog.handleException(e) }
-        if (data.radarBuffers.numRangeBins == 0) {
-            data.radarBuffers.numRangeBins = 460
-            data.radarBuffers.numberOfRadials = 360
-        }
-        data.radarBuffers.initialize()
-        data.radarBuffers.setToPositionZero()
     }
 
     private fun createRadials() {
