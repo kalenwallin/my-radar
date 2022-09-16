@@ -84,7 +84,7 @@ object NexradLayerDownload {
         if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
             FutureVoid(context, { UtilityMetar.getStateMetarArrayForWXOGL(context, wxglRender.state.rid, wxglRender.paneNumber) }) {
                 if (PolygonType.WIND_BARB.pref) {
-                    wxglRender.constructWindBarbs()
+                    wxglRender.construct.windBarbs()
                 }
                 if (PolygonType.OBS.pref) {
                     WXGLTextObject.updateObservations(wxglTextObjects)
@@ -137,7 +137,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
             FutureVoid(context, {
-                wxglRender.construct.spotters(wxglRender.data.spotterBuffers)
+                wxglRender.construct.spotters()
             }) {
                 wxglSurfaceView.requestRender()
                 if (PolygonType.SPOTTER_LABELS.pref) {

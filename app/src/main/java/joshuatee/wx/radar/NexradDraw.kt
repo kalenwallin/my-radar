@@ -80,9 +80,9 @@ internal object NexradDraw {
         wxglRenders[index].initializeGeometry()
         if (forceReset || (oldRadarSites[index] != wxglRenders[index].state.rid)) {
             wxglRenders[index].setChunkCount(0)
-            wxglRenders[index].setChunkCountSti(0)
-            wxglRenders[index].setHiInit(false)
-            wxglRenders[index].setTvsInit(false)
+            wxglRenders[index].construct.setChunkCountSti(0)
+            wxglRenders[index].construct.setHiInit(false)
+            wxglRenders[index].construct.setTvsInit(false)
             RadarGeometry.orderedTypes.forEach {
                 Thread {
                     if (RadarGeometry.dataByType[it]!!.isEnabled) {
@@ -126,7 +126,7 @@ internal object NexradDraw {
             val latLon = fnGetLatLon()
             wxglRenders[index].construct.locationDot(latLon.lat, latLon.lon, archived)
         } else {
-            wxglRenders[index].deconstructLocationDot()
+            wxglRenders[index].construct.deconstructLocationDot()
         }
         if ((imageMap != null) && (imageMap.visibility != View.VISIBLE)) {
             wxglSurfaceViews.forEach {
@@ -184,7 +184,7 @@ internal object NexradDraw {
 //            wxglRender.constructLocationDot(latLon.lat, latLon.lon, archived)
             wxglRender.construct.locationDot(latLon.lat, latLon.lon, archived)
         } else {
-            wxglRender.deconstructLocationDot()
+            wxglRender.construct.deconstructLocationDot()
         }
     }
 

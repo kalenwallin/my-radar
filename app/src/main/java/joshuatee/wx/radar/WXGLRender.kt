@@ -46,11 +46,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // and it's much easier to debug issue
     //
 
-    // this string is normally no string but for dual pane will be set to either 1 or 2 to differentiate timestamps
-    // TODO FIXE move to state
-    // TODO FIXME look at usage of radarStatusStr
-    var radarStatusStr = ""
-    val state = NexradRenderState()
+    val state = NexradRenderState(paneNumber)
     val data = NexradRenderData(context)
     private val matrixProjection = FloatArray(16)
     private val matrixView = FloatArray(16)
@@ -148,7 +144,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // download/decode radar file
     // 2nd to final arg is whether or not to perform decompression
     // final arg is only used for level2 archive radar files from SPC Storm reports (deprecated)
-    // TODO FIXME break method into 3: download, decodeHeader, createRadials
+    // TODO FIXME move to separate file and then break method into 3: download, decodeHeader, createRadials
     @Synchronized fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
         data.radarBuffers.fileName = fileName
         totalBins = 0
@@ -183,17 +179,17 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             when {
                 // Level 2
                 state.product.contains("L2") -> {
-                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, radarStatusStr, state.indexString, performDecomp)
+                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, state.radarStatusStr, state.indexString, performDecomp)
                     data.radarBuffers.extractL2Data(wxglNexradLevel2)
                 }
                 // 4bit products spectrum width, comp ref, storm relative mean velocity
                 state.product.contains("NSW") || state.product.startsWith("NC") || state.product.matches(Regex("N[0-3]S")) -> {
-                    wxglNexradLevel3.decodeAndPlotFourBit(context, data.radarBuffers.fileName, state.rid, radarStatusStr)
+                    wxglNexradLevel3.decodeAndPlotFourBit(context, data.radarBuffers.fileName, state.rid, state.radarStatusStr)
                     data.radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
                 // Level 3 8bit
                 else -> {
-                    wxglNexradLevel3.decodeAndPlot(context, data.radarBuffers.fileName, state.rid, radarStatusStr)
+                    wxglNexradLevel3.decodeAndPlot(context, data.radarBuffers.fileName, state.rid, state.radarStatusStr)
                     data.radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
             }
@@ -488,30 +484,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
             construct.lines(warningBuffers[polygonWarningType]!!)
         }
-    }
-
-    fun deconstructLocationDot() {
-        data.locationDotBuffers.isInitialized = false
-    }
-
-    // TODO FIXME move
-    fun constructWindBarbs() {
-        construct.linesShort(data.wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, false, paneNumber))
-        construct.linesShort(data.wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, true, paneNumber))
-        construct.wBCircle(data.wbCircleBuffers, paneNumber)
-    }
-
-    // TODO FIXME move 3 below
-    fun setHiInit(hiInit: Boolean) {
-        data.hiBuffers.isInitialized = hiInit
-    }
-
-    fun setTvsInit(tvsInit: Boolean) {
-        data.tvsBuffers.isInitialized = tvsInit
-    }
-
-    fun setChunkCountSti(chunkCountSti: Int) {
-        data.stiBuffers.chunkCount = chunkCountSti
     }
 
     fun setChunkCount(chunkCount: Int) {

@@ -26,7 +26,7 @@ import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.ProjectionNumbers
 
-class NexradRenderState {
+class NexradRenderState(val paneNumber: Int) {
 
     companion object {
         // all static used by RecordingSession.kt for draw tool
@@ -70,5 +70,9 @@ class NexradRenderState {
     // indexString is used in the filename for various radar files, possibly states at "1" and not "0"
     // FIXME TODO possibly convert to getter based off paneNumber
     var indexString = "0"
+
+    // this string is normally no string but for dual pane will be set to either 1 or 2 to differentiate timestamps
+    // TODO FIXME look at usage of radarStatusStr, if still need (instead of using indexString), rename
+    var radarStatusStr = ""
 
 }

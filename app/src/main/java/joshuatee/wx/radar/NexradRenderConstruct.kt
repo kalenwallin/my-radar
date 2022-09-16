@@ -320,11 +320,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         data.locCircleBuffers.isInitialized = true
     }
 
-    // FIXME TODO remove buffer as arg
-    fun wBCircle(
-            wbCircleBuffers: ObjectOglBuffers,
-            paneNumber: Int,
-    ) {
+    fun wBCircle(paneNumber: Int) {
+        val wbCircleBuffers = data.wbCircleBuffers
         wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
         wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
         wbCircleBuffers.yList = UtilityMetar.metarDataList[paneNumber].y
@@ -350,7 +347,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         triangles(data.hiBuffers)
     }
 
-    fun spotters(spotterBuffers: ObjectOglBuffers) {
+    fun spotters() {
+        val spotterBuffers = data.spotterBuffers
         spotterBuffers.isInitialized = false
         spotterBuffers.lenInit = PolygonType.SPOTTER.size
         spotterBuffers.triangleCount = 6
@@ -358,5 +356,28 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         spotterBuffers.xList = UtilitySpotter.x
         spotterBuffers.yList = UtilitySpotter.y
         triangles(spotterBuffers)
+    }
+
+    fun windBarbs() {
+        linesShort(data.wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, false, state.paneNumber))
+        linesShort(data.wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, true, state.paneNumber))
+        wBCircle(state.paneNumber)
+    }
+
+    fun setHiInit(hiInit: Boolean) {
+        data.hiBuffers.isInitialized = hiInit
+    }
+
+    fun setTvsInit(tvsInit: Boolean) {
+        data.tvsBuffers.isInitialized = tvsInit
+    }
+
+    fun setChunkCountSti(chunkCountSti: Int) {
+        data.stiBuffers.chunkCount = chunkCountSti
+    }
+
+    // TODO FIXME remove the need for this
+    fun deconstructLocationDot() {
+        data.locationDotBuffers.isInitialized = false
     }
 }
