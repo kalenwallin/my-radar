@@ -78,7 +78,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
             PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
     )
-
     private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
 
     private var breakSize15 = 15000
