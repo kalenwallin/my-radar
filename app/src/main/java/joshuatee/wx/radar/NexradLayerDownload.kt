@@ -97,7 +97,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.TVS.pref) {
             FutureVoid(context, {
-                wxglRender.construct.tvs(wxglRender.state.rid, wxglRender.indexString, wxglRender.tvsBuffers)
+                wxglRender.construct.tvs(wxglRender.indexString)
             }) {
                 wxglSurfaceView.requestRender()
             }
@@ -107,7 +107,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.HI.pref) {
             FutureVoid(context, {
-                wxglRender.construct.hailIndex(wxglRender.state.rid, wxglRender.indexString, wxglRender.hiBuffers)
+                wxglRender.construct.hailIndex(wxglRender.indexString)
             }) {
                 wxglSurfaceView.requestRender()
             }

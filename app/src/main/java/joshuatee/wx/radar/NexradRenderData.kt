@@ -50,6 +50,14 @@ class NexradRenderData(val context: Context) {
     val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
     val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
     val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
+    val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
+    val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
 
+    // FIXME TODO FUTURE USE
+//    val triangleBuffers = mapOf(
+//            PolygonType.HI to ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures),
+//            PolygonType.TVS to ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures),
+//            PolygonType.SPOTTER to ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures),
+//    )
 
 }

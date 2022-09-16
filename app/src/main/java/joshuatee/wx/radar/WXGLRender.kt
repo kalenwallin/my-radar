@@ -36,6 +36,7 @@ import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 
+// FIXME TODO rename to NexradRender
 class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     //
@@ -48,6 +49,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // this string is normally no string but for dual pane will be set to either 1 or 2 to differentiate timestamps
     // TODO FIXME look at usage of radarStatusStr
     var radarStatusStr = ""
+    // FIXME TODO move to NexradRenderState
     var indexString = "0"
     val state = NexradRenderState()
     val data = NexradRenderData(context)
@@ -62,16 +64,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val matrixProjectionAndViewOrig = FloatArray(16)
     private var triangleIndexBuffer = ByteBuffer.allocate(0)
     private var lineIndexBuffer = ByteBuffer.allocate(0)
-    // FIXME TODO move to data
-    private val zoomToHideMiscFeatures = 0.5f
-    val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
-    val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
-    // FIXME TODO FUTURE USE
-//    val triangleBuffers = mapOf(
-//            PolygonType.HI to ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures),
-//            PolygonType.TVS to ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures),
-//            PolygonType.SPOTTER to ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures),
-//    )
+
     val polygonBuffers = mapOf(
             PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
             PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
@@ -92,7 +85,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     var zoom = 1.0f
         set(scale) {
             field = scale
-            listOf(data.locationDotBuffers, hiBuffers, data.spotterBuffers, tvsBuffers, data.wbCircleBuffers).forEach {
+            listOf(data.locationDotBuffers, data.hiBuffers, data.spotterBuffers, data.tvsBuffers, data.wbCircleBuffers).forEach {
                 if (it.isInitialized) {
                     it.lenInit = it.type.size
                     it.lenInit = scaleLength(it.lenInit)
@@ -364,7 +357,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             //
             // spotters, hail index, tvs, wb circles
             //
-            listOf(data.spotterBuffers, hiBuffers, tvsBuffers, data.wbCircleBuffers).forEach {
+            listOf(data.spotterBuffers, data.hiBuffers, data.tvsBuffers, data.wbCircleBuffers).forEach {
                 if (it.type.pref && zoom > it.scaleCutOff) {
                     drawTriangles(it)
                 }
@@ -508,12 +501,13 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         construct.wBCircle(data.wbCircleBuffers, paneNumber)
     }
 
+    // TODO FIXME move 3 below
     fun setHiInit(hiInit: Boolean) {
-        hiBuffers.isInitialized = hiInit
+        data.hiBuffers.isInitialized = hiInit
     }
 
     fun setTvsInit(tvsInit: Boolean) {
-        tvsBuffers.isInitialized = tvsInit
+        data.tvsBuffers.isInitialized = tvsInit
     }
 
     fun setChunkCountSti(chunkCountSti: Int) {

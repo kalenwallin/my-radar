@@ -320,6 +320,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         data.locCircleBuffers.isInitialized = true
     }
 
+    // FIXME TODO remove buffer as arg
     fun wBCircle(
             wbCircleBuffers: ObjectOglBuffers,
             paneNumber: Int,
@@ -337,16 +338,16 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         wbCircleBuffers.isInitialized = true
     }
 
-    fun tvs(rid: String, indexString: String, tvsBuffers: ObjectOglBuffers) {
-        tvsBuffers.lenInit = PolygonType.TVS.size
-        tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
-        triangles(tvsBuffers)
+    fun tvs(indexString: String) {
+        data.tvsBuffers.lenInit = PolygonType.TVS.size
+        data.tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, state.rid, indexString))
+        triangles(data.tvsBuffers)
     }
 
-    fun hailIndex(rid: String, indexString: String, hiBuffers: ObjectOglBuffers) {
-        hiBuffers.lenInit = PolygonType.HI.size
-        hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
-        triangles(hiBuffers)
+    fun hailIndex(indexString: String) {
+        data.hiBuffers.lenInit = PolygonType.HI.size
+        data.hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, state.rid, indexString))
+        triangles(data.hiBuffers)
     }
 
     fun spotters(spotterBuffers: ObjectOglBuffers) {
