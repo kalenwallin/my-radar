@@ -43,4 +43,13 @@ class NexradRenderData(val context: Context) {
     var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
     var wpcFrontPaints = mutableListOf<Int>()
 
+    val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
+    val locCircleBuffers = ObjectOglBuffers()
+    val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
+    val wbBuffers = ObjectOglBuffers(PolygonType.WIND_BARB, zoomToHideMiscFeatures)
+    val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
+    val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
+    val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
+
+
 }

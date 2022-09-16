@@ -65,10 +65,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // FIXME TODO move to data
     private val zoomToHideMiscFeatures = 0.5f
 
-    val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
-    val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
-    private val wbBuffers = ObjectOglBuffers(PolygonType.WIND_BARB, zoomToHideMiscFeatures)
-    private val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
+
     val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
     // FIXME TODO FUTURE USE
@@ -83,9 +80,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
             PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
     )
-    val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
-    val locCircleBuffers = ObjectOglBuffers()
-    private val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
+
     private val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
 
     private var breakSize15 = 15000
@@ -100,16 +95,16 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     var zoom = 1.0f
         set(scale) {
             field = scale
-            listOf(locationDotBuffers, hiBuffers, spotterBuffers, tvsBuffers, wbCircleBuffers).forEach {
+            listOf(data.locationDotBuffers, hiBuffers, data.spotterBuffers, tvsBuffers, data.wbCircleBuffers).forEach {
                 if (it.isInitialized) {
                     it.lenInit = it.type.size
                     it.lenInit = scaleLength(it.lenInit)
                     it.draw(state.projectionNumbers)
                 }
             }
-            if (locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
-                locCircleBuffers.lenInit = locationDotBuffers.lenInit
-                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, state.projectionNumbers, state.latLonGps)
+            if (data.locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
+                data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
+                NexradDrawUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.latLonGps)
             }
         }
     private val wxglNexradLevel2 = WXGLNexradLevel2()
@@ -363,7 +358,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             //
             // storm tracks, wind barbs
             //
-            listOf(stiBuffers, wbGustsBuffers, wbBuffers).forEach {
+            listOf(data.stiBuffers, data.wbGustsBuffers, data.wbBuffers).forEach {
                 if (it.type.pref && zoom > it.scaleCutOff) {
                     GLES20.glLineWidth(it.type.size)
                     drawPolygons(it, 16)
@@ -372,7 +367,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             //
             // spotters, hail index, tvs, wb circles
             //
-            listOf(spotterBuffers, hiBuffers, tvsBuffers, wbCircleBuffers).forEach {
+            listOf(data.spotterBuffers, hiBuffers, tvsBuffers, data.wbCircleBuffers).forEach {
                 if (it.type.pref && zoom > it.scaleCutOff) {
                     drawTriangles(it)
                 }
@@ -383,10 +378,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         //
         // TODO FIXME convert pref to Float
         GLES20.glLineWidth(RadarPreferences.gpsCircleLineSize.toFloat())
-        drawTriangles(locationDotBuffers)
-        if (RadarPreferences.locationDotFollowsGps && locCircleBuffers.floatBuffer.capacity() != 0 && locCircleBuffers.indexBuffer.capacity() != 0 && locCircleBuffers.colorBuffer.capacity() != 0) {
-            locCircleBuffers.chunkCount = 1
-            drawPolygons(locCircleBuffers, 16)
+        drawTriangles(data.locationDotBuffers)
+        if (RadarPreferences.locationDotFollowsGps && data.locCircleBuffers.floatBuffer.capacity() != 0 && data.locCircleBuffers.indexBuffer.capacity() != 0 && data.locCircleBuffers.colorBuffer.capacity() != 0) {
+            data.locCircleBuffers.chunkCount = 1
+            drawPolygons(data.locCircleBuffers, 16)
         }
         //
         // warnings
@@ -506,14 +501,14 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun deconstructLocationDot() {
-        locationDotBuffers.isInitialized = false
+        data.locationDotBuffers.isInitialized = false
     }
 
     // TODO FIXME move
     fun constructWindBarbs() {
-        construct.linesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, false, paneNumber))
-        construct.linesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, true, paneNumber))
-        construct.wBCircle(wbCircleBuffers, paneNumber)
+        construct.linesShort(data.wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, false, paneNumber))
+        construct.linesShort(data.wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, true, paneNumber))
+        construct.wBCircle(data.wbCircleBuffers, paneNumber)
     }
 
     fun setHiInit(hiInit: Boolean) {
@@ -525,7 +520,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     fun setChunkCountSti(chunkCountSti: Int) {
-        stiBuffers.chunkCount = chunkCountSti
+        data.stiBuffers.chunkCount = chunkCountSti
     }
 
     fun setChunkCount(chunkCount: Int) {

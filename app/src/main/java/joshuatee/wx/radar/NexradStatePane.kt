@@ -340,8 +340,8 @@ class NexradStatePane(
                     latD,
                     lonD,
                     nexradArguments.archiveMode,
-                    wxglRenders[it].locationDotBuffers,
-                    wxglRenders[it].locCircleBuffers,
+                    wxglRenders[it].data.locationDotBuffers,
+                    wxglRenders[it].data.locCircleBuffers,
             )
             draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {
