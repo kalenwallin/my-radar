@@ -50,7 +50,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     var radarStatusStr = ""
     var indexString = "0"
     val state = NexradRenderState()
-    val data = NexradRenderData()
+    val data = NexradRenderData(context)
     private val matrixProjection = FloatArray(16)
     private val matrixView = FloatArray(16)
     private var matrixProjectionAndView = FloatArray(16)
@@ -63,7 +63,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var triangleIndexBuffer = ByteBuffer.allocate(0)
     private var lineIndexBuffer = ByteBuffer.allocate(0)
     private val zoomToHideMiscFeatures = 0.5f
-    private val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
     val geographicBuffers = mapOf(
             RadarGeometryTypeEnum.StateLines to ObjectOglBuffers(RadarGeometryTypeEnum.StateLines, 0.0f),
             RadarGeometryTypeEnum.CaLines to ObjectOglBuffers(RadarGeometryTypeEnum.CaLines, 0.0f),
@@ -176,7 +175,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // final arg is only used for level2 archive radar files from SPC Storm reports (deprecated)
     // TODO FIXME break method into 3: download, decodeHeader, createRadials
     @Synchronized fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
-        radarBuffers.fileName = fileName
+        data.radarBuffers.fileName = fileName
         totalBins = 0
         // added to allow animations to skip a frame and continue
         // comment2 - the comment above does not apply to the following 7 lines, not sure why this is here
@@ -192,15 +191,15 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // if fileName is an empty string then we need to fetch the radar file
         // if not empty, its part of an animation sequence
         //
-        if (radarBuffers.fileName == "") {
+        if (data.radarBuffers.fileName == "") {
             WXGLDownload.getRadarFile(context, urlStr, state.rid, state.product, indexString)
-            radarBuffers.fileName = if (!state.product.contains("L2")) {
+            data.radarBuffers.fileName = if (!state.product.contains("L2")) {
                 "nids$indexString"
             } else {
                 "l2$indexString"
             }
         }
-        radarBuffers.setProductCodeFromString(state.product)
+        data.radarBuffers.setProductCodeFromString(state.product)
         //
         // extract information from the header
         //
@@ -208,85 +207,85 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             when {
                 // Level 2
                 state.product.contains("L2") -> {
-                    wxglNexradLevel2.decodeAndPlot(context, radarBuffers.fileName, state.product, radarStatusStr, indexString, performDecomp)
-                    radarBuffers.extractL2Data(wxglNexradLevel2)
+                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, radarStatusStr, indexString, performDecomp)
+                    data.radarBuffers.extractL2Data(wxglNexradLevel2)
                 }
                 // 4bit products spectrum width, comp ref, storm relative mean velocity
                 state.product.contains("NSW") || state.product.startsWith("NC") || state.product.matches(Regex("N[0-3]S")) -> {
-                    wxglNexradLevel3.decodeAndPlotFourBit(context, radarBuffers.fileName, state.rid, radarStatusStr)
-                    radarBuffers.extractL3Data(wxglNexradLevel3)
+                    wxglNexradLevel3.decodeAndPlotFourBit(context, data.radarBuffers.fileName, state.rid, radarStatusStr)
+                    data.radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
                 // Level 3 8bit
                 else -> {
-                    wxglNexradLevel3.decodeAndPlot(context, radarBuffers.fileName, state.rid, radarStatusStr)
-                    radarBuffers.extractL3Data(wxglNexradLevel3)
+                    wxglNexradLevel3.decodeAndPlot(context, data.radarBuffers.fileName, state.rid, radarStatusStr)
+                    data.radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
             }
         } catch (e: Exception) { UtilityLog.handleException(e) }
-        if (radarBuffers.numRangeBins == 0) {
-            radarBuffers.numRangeBins = 460
-            radarBuffers.numberOfRadials = 360
+        if (data.radarBuffers.numRangeBins == 0) {
+            data.radarBuffers.numRangeBins = 460
+            data.radarBuffers.numberOfRadials = 360
         }
-        radarBuffers.initialize()
-        radarBuffers.setToPositionZero()
+        data.radarBuffers.initialize()
+        data.radarBuffers.setToPositionZero()
         //
         // decode the radar file after setting up the color map
         //
         val objectColorPalette =
-                if (ObjectColorPalette.colorMap.containsKey(radarBuffers.productCode.toInt())) {
-                    ObjectColorPalette.colorMap[radarBuffers.productCode.toInt()]!!
+                if (ObjectColorPalette.colorMap.containsKey(data.radarBuffers.productCode.toInt())) {
+                    ObjectColorPalette.colorMap[data.radarBuffers.productCode.toInt()]!!
                 } else {
                     ObjectColorPalette.colorMap[94]!!
                 }
         try {
             val fourBitProducts = listOf<Short>(56, 30, 181, 78, 80, 37, 38, 41, 57)
-            if (state.product.startsWith("NC") || radarBuffers.productCode.toInt() == 41 || radarBuffers.productCode.toInt() == 57) {
-                totalBins = UtilityWXOGLPerfRaster.generate(radarBuffers, wxglNexradLevel3.binWord)
+            if (state.product.startsWith("NC") || data.radarBuffers.productCode.toInt() == 41 || data.radarBuffers.productCode.toInt() == 57) {
+                totalBins = UtilityWXOGLPerfRaster.generate(data.radarBuffers, wxglNexradLevel3.binWord)
             } else if (!state.product.contains("L2")) {
-                totalBins = if (!fourBitProducts.contains(radarBuffers.productCode)) {
-                    if (!RadarPreferences.useJni || radarBuffers.productCode.toInt() == 2153 || radarBuffers.productCode.toInt() == 2154)
-                        UtilityWXOGLPerf.decode8BitAndGenRadials(context, radarBuffers)
+                totalBins = if (!fourBitProducts.contains(data.radarBuffers.productCode)) {
+                    if (!RadarPreferences.useJni || data.radarBuffers.productCode.toInt() == 2153 || data.radarBuffers.productCode.toInt() == 2154)
+                        UtilityWXOGLPerf.decode8BitAndGenRadials(context, data.radarBuffers)
                     else {
                         Jni.decode8BitAndGenRadials(
-                                UtilityIO.getFilePath(context, radarBuffers.fileName),
+                                UtilityIO.getFilePath(context, data.radarBuffers.fileName),
                                 wxglNexradLevel3.seekStart,
                                 wxglNexradLevel3.compressedFileSize,
                                 wxglNexradLevel3.iBuff,
                                 wxglNexradLevel3.oBuff,
-                                radarBuffers.floatBuffer,
-                                radarBuffers.colorBuffer,
-                                radarBuffers.binSize,
-                                Color.red(radarBuffers.bgColor).toByte(),
-                                Color.green(radarBuffers.bgColor).toByte(),
-                                Color.blue(radarBuffers.bgColor).toByte(),
+                                data.radarBuffers.floatBuffer,
+                                data.radarBuffers.colorBuffer,
+                                data.radarBuffers.binSize,
+                                Color.red(data.radarBuffers.bgColor).toByte(),
+                                Color.green(data.radarBuffers.bgColor).toByte(),
+                                Color.blue(data.radarBuffers.bgColor).toByte(),
                                 objectColorPalette.redValues,
                                 objectColorPalette.greenValues,
                                 objectColorPalette.blueValues,
-                                radarBuffers.productCode.toInt()
+                                data.radarBuffers.productCode.toInt()
                         )
                     }
                 } else {
-                    UtilityWXOGLPerf.genRadials(radarBuffers, wxglNexradLevel3.binWord, wxglNexradLevel3.radialStart)
+                    UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel3.binWord, wxglNexradLevel3.radialStart)
                 }
             } else {
                 wxglNexradLevel2.binWord.position(0)
                 totalBins = if (RadarPreferences.useJni)
                     Jni.level2GenRadials(
-                            radarBuffers.floatBuffer,
-                            radarBuffers.colorBuffer,
+                            data.radarBuffers.floatBuffer,
+                            data.radarBuffers.colorBuffer,
                             wxglNexradLevel2.binWord,
                             wxglNexradLevel2.radialStartAngle,
-                            radarBuffers.numberOfRadials,
-                            radarBuffers.numRangeBins,
-                            radarBuffers.binSize,
-                            radarBuffers.bgColor,
+                            data.radarBuffers.numberOfRadials,
+                            data.radarBuffers.numRangeBins,
+                            data.radarBuffers.binSize,
+                            data.radarBuffers.bgColor,
                             objectColorPalette.redValues,
                             objectColorPalette.greenValues,
                             objectColorPalette.blueValues,
-                            radarBuffers.productCode.toInt()
+                            data.radarBuffers.productCode.toInt()
                     )
                 else
-                    UtilityWXOGLPerf.genRadials(radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
+                    UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
             } // level 2 , level 3 check
         } catch (e: Exception) { UtilityLog.handleException(e) }
         breakSize15 = 15000
@@ -297,7 +296,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             chunkCount = totalBins / breakSize15
             chunkCount += 1
         }
-        radarBuffers.setToPositionZero()
+        data.radarBuffers.setToPositionZero()
         totalBinsOgl = totalBins
     }
 
@@ -305,7 +304,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         state.bgColorFRed = Color.red(RadarPreferences.nexradBackgroundColor) / 255.0f
         state.bgColorFGreen = Color.green(RadarPreferences.nexradBackgroundColor) / 255.0f
         state.bgColorFBlue = Color.blue(RadarPreferences.nexradBackgroundColor) / 255.0f
-        radarBuffers.bgColor = RadarPreferences.nexradBackgroundColor
+        data.radarBuffers.bgColor = RadarPreferences.nexradBackgroundColor
         GLES20.glClearColor(state.bgColorFRed, state.bgColorFGreen, state.bgColorFBlue, 1.0f)
         OpenGLShader.sp_SolidColor = GLES20.glCreateProgram()
         GLES20.glAttachShader(OpenGLShader.sp_SolidColor, OpenGLShader.loadShader(GLES20.GL_VERTEX_SHADER, OpenGLShader.vs_SolidColor))
@@ -349,10 +348,10 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                     6 * (totalBinsOgl - it * breakSizeRadar)
                 }
                 try {
-                    radarBuffers.floatBuffer.position(it * breakSizeRadar * 32)
-                    GLES20.glVertexAttribPointer(positionHandle, 2, GLES20.GL_FLOAT, false, 0, radarBuffers.floatBuffer.slice().asFloatBuffer())
-                    radarBuffers.colorBuffer.position(it * breakSizeRadar * 12)
-                    GLES20.glVertexAttribPointer(colorHandle, 3, GLES20.GL_UNSIGNED_BYTE, true, 0, radarBuffers.colorBuffer.slice())
+                    data.radarBuffers.floatBuffer.position(it * breakSizeRadar * 32)
+                    GLES20.glVertexAttribPointer(positionHandle, 2, GLES20.GL_FLOAT, false, 0, data.radarBuffers.floatBuffer.slice().asFloatBuffer())
+                    data.radarBuffers.colorBuffer.position(it * breakSizeRadar * 12)
+                    GLES20.glVertexAttribPointer(colorHandle, 3, GLES20.GL_UNSIGNED_BYTE, true, 0, data.radarBuffers.colorBuffer.slice())
                     triangleIndexBuffer.position(0)
                     GLES20.glDrawElements(GLES20.GL_TRIANGLES, radarChunkCnt, GLES20.GL_UNSIGNED_SHORT, triangleIndexBuffer.slice().asShortBuffer())
                 } catch (e: Exception) { UtilityLog.handleException(e) }

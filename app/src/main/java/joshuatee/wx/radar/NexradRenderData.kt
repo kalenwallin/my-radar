@@ -21,7 +21,12 @@
 
 package joshuatee.wx.radar
 
-class NexradRenderData {
+import android.content.Context
+import joshuatee.wx.settings.RadarPreferences
+
+class NexradRenderData(val context: Context) {
+
+    val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
 
 
 }
