@@ -64,8 +64,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private var lineIndexBuffer = ByteBuffer.allocate(0)
     // FIXME TODO move to data
     private val zoomToHideMiscFeatures = 0.5f
-
-
     val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
     val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
     // FIXME TODO FUTURE USE
