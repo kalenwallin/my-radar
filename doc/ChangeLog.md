@@ -4,6 +4,7 @@
 
 ## 55718 2022_09_17
 * [REF] Android Studio update to Dolphin
+* [REF] inspect code revealed resources that could be removed
 
 ```
 -distributionUrl=https\://services.gradle.org/distributions/gradle-7.3.3-all.zip

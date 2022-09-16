@@ -465,9 +465,6 @@ Controls whether WFO HWO data should be downloaded.</string>
 Choose which location is used for widget data.</string>
     <string name="nexrad_center_label">
 Center the nexrad site in a specific quadrant of the image.</string>
-    <string name="tile_img_resize_label">
-Controls whether the tile images in each tab are scaled down to save memory. Should not be needed on modern hardware.</string>
-
     <string name="alert_switch_text">
 Show NWS weather alerts for this location.</string>
     <string name="alert_cc_switch_text">
@@ -544,9 +541,6 @@ Tap on any entry to delete or move up and down. The plus floating action button 
     the selected location is changed. The lightning bolt allows you to add additional OpenGL based nexrad radars. You can reset the cards shown to the default with the last entry under the submenu. Please note that any change in this list
     will require an app restart and after restart  you will be in the main settings activity.
 </string>
-
-    <string name="loc1_radar_warnings_label">
-Show warnings and watches in radar mosaic products.</string>
 
     <string name="tts_speed_np_label">
 Controls the speed of text to speech, higher is faster. Default is 10.</string>

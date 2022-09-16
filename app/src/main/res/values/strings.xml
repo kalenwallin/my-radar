@@ -156,7 +156,6 @@
     <string name="label_delete_location">Delete location</string>
     <string name="label_ca_via_map">Canada via map</string>
     <string name="label_show_location_on_map">Show Current Location on Map</string>
-    <string name="label_radar_jellybean_drawtools">Draw/Distance Tool</string>
 
     <!-- telecine -->
     <string name="clear">Clear</string>
@@ -183,8 +182,6 @@
     <string name="toast_format_string">%1$s!</string>
     <string name="item_format_string">%2$s</string>
     <string name="header_format_string">%1$d\u00B0 in %2$s</string>
-    <string name="right_arrow">Right Arrow</string>
-    <string name="left_arrow">Left Arrow</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
     <string name="play_list">Play List</string>
@@ -196,7 +193,6 @@
     <string name="color_palette">Color Palette</string>
     <string name="esrl_hrrr_rap">ESRL HRRR/RAP</string>
     <string name="excessive_rainfall_outlook">Excessive Rainfall Outlook</string>
-    <string name="glcfs">GLCFS</string>
     <string name="global_satellite">Global Satellite</string>
     <string name="goes_conus_water_vapor">GOES Conus Water Vapor</string>
     <string name="lightning">Lightning</string>
@@ -317,11 +313,8 @@
     <string name="add_afd">Add afd</string>
     <string name="search">Search</string>
     <string name="locate">Locate</string>
-    <string name="web">Web</string>
     <string name="add_img">Add img</string>
     <string name="set_to_default">Set to default</string>
-    <string name="set_to_default_canada">Set to default (Canada)</string>
-    <string name="load_from_file">Load from file</string>
     <string name="map">Map</string>
     <string name="mute_notification">Mute notification</string>
     <string name="public_advisory">Public Advisory</string>
@@ -371,7 +364,6 @@
     <string name="latitude_you_are_not_required_to_enter">Latitude, you are not required to enter.</string>
     <string name="longitude_you_are_not_required_to_enter">Longitude, you are not required to enter.</string>
     <string name="notifications">Notifications</string>
-    <string name="radar_icon">Radar Icon</string>
     <string name="spc_convective_outlook_day_2">SPC Convective outlook day 2</string>
     <string name="spc_convective_outlook_day_1">SPC Convective outlook day 1</string>
     <string name="spc_convective_outlook_day_3">SPC Convective outlook day 3</string>
