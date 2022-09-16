@@ -24,6 +24,7 @@ package joshuatee.wx.radar
 import android.content.Context
 import joshuatee.wx.R
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 
 object WXGLNexrad {
 
@@ -173,6 +174,7 @@ object WXGLNexrad {
     fun getRadarInfo(context: Context, pane: String) = Utility.readPref(context, "WX_RADAR_CURRENT_INFO$pane", "")
 
     fun writeRadarInfo(context: Context, pane: String, info: String) {
+        UtilityLog.d("WXRADAR", "WX_RADAR_CURRENT_INFO$pane")
         Utility.writePref(context, "WX_RADAR_CURRENT_INFO$pane", info)
     }
 
