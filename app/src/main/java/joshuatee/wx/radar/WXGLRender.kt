@@ -62,16 +62,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     private val matrixProjectionAndViewOrig = FloatArray(16)
     private var triangleIndexBuffer = ByteBuffer.allocate(0)
     private var lineIndexBuffer = ByteBuffer.allocate(0)
+    // FIXME TODO move to data
     private val zoomToHideMiscFeatures = 0.5f
-    val geographicBuffers = mapOf(
-            RadarGeometryTypeEnum.StateLines to ObjectOglBuffers(RadarGeometryTypeEnum.StateLines, 0.0f),
-            RadarGeometryTypeEnum.CaLines to ObjectOglBuffers(RadarGeometryTypeEnum.CaLines, 0.0f),
-            RadarGeometryTypeEnum.MxLines to ObjectOglBuffers(RadarGeometryTypeEnum.MxLines, 0.0f),
-            RadarGeometryTypeEnum.CountyLines to ObjectOglBuffers(RadarGeometryTypeEnum.CountyLines, 0.75f),
-            RadarGeometryTypeEnum.HwLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwLines, 0.45f),
-            RadarGeometryTypeEnum.HwExtLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.00f),
-            RadarGeometryTypeEnum.LakeLines to ObjectOglBuffers(RadarGeometryTypeEnum.LakeLines, zoomToHideMiscFeatures)
-    )
+
     val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
     val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
     private val wbBuffers = ObjectOglBuffers(PolygonType.WIND_BARB, zoomToHideMiscFeatures)
@@ -361,9 +354,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // Geography
         //
         RadarGeometry.orderedTypes.forEach {
-            if (RadarGeometry.dataByType[it]!!.isEnabled && zoom > geographicBuffers[it]!!.scaleCutOff) {
+            if (RadarGeometry.dataByType[it]!!.isEnabled && zoom > data.geographicBuffers[it]!!.scaleCutOff) {
                 GLES20.glLineWidth(RadarGeometry.dataByType[it]!!.lineSize)
-                drawElement(geographicBuffers[it]!!)
+                drawElement(data.geographicBuffers[it]!!)
             }
         }
         // whether or not to respect the display being touched needs to be stored in object gl buffers

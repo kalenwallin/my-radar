@@ -26,7 +26,17 @@ import joshuatee.wx.settings.RadarPreferences
 
 class NexradRenderData(val context: Context) {
 
-    val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
+    private val zoomToHideMiscFeatures = 0.5f
 
+    val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
+    val geographicBuffers = mapOf(
+            RadarGeometryTypeEnum.StateLines to ObjectOglBuffers(RadarGeometryTypeEnum.StateLines, 0.0f),
+            RadarGeometryTypeEnum.CaLines to ObjectOglBuffers(RadarGeometryTypeEnum.CaLines, 0.0f),
+            RadarGeometryTypeEnum.MxLines to ObjectOglBuffers(RadarGeometryTypeEnum.MxLines, 0.0f),
+            RadarGeometryTypeEnum.CountyLines to ObjectOglBuffers(RadarGeometryTypeEnum.CountyLines, 0.75f),
+            RadarGeometryTypeEnum.HwLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwLines, 0.45f),
+            RadarGeometryTypeEnum.HwExtLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.00f),
+            RadarGeometryTypeEnum.LakeLines to ObjectOglBuffers(RadarGeometryTypeEnum.LakeLines, zoomToHideMiscFeatures)
+    )
 
 }
