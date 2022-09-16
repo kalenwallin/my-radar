@@ -535,9 +535,6 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         tvsBuffers.isInitialized = tvsInit
     }
 
-    val oneDegreeScaleFactor: Float
-        get() = state.projectionNumbers.oneDegreeScaleFactorFloat
-
     fun setChunkCountSti(chunkCountSti: Int) {
         this.stiBuffers.chunkCount = chunkCountSti
     }
