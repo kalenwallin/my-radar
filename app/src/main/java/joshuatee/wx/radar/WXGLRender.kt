@@ -50,6 +50,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     var radarStatusStr = ""
     var indexString = "0"
     val state = NexradRenderState()
+    val data = NexradRenderData()
     private val matrixProjection = FloatArray(16)
     private val matrixView = FloatArray(16)
     private var matrixProjectionAndView = FloatArray(16)
