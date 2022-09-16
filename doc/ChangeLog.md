@@ -3,7 +3,15 @@
 # Developer ChangeLog
 
 ## 55718 2022_09_17
-* [REF]
+* [REF] Android Studio update to Dolphin
+
+```
+-distributionUrl=https\://services.gradle.org/distributions/gradle-7.3.3-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-7.4-all.zip
+
+-        classpath 'com.android.tools.build:gradle:7.2.2'
++        classpath 'com.android.tools.build:gradle:7.3.0'
+```
 
 ## 55717 2022_09_17
 * [REF] move additional code to NexradRenderRadar.kt
