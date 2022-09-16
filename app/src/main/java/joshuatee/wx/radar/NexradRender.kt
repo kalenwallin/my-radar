@@ -133,72 +133,10 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     // TODO FIXME move to separate file
     @Synchronized fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
         totalBins = 0
+
         NexradRenderRadar.downloadRadarFile(context, data, state, fileName, urlStr)
         NexradRenderRadar.decodeRadarHeader(context, data, state, wxglNexradLevel2, wxglNexradLevel3, performDecomp)
-        createRadials()
-    }
-
-    private fun createRadials() {
-        //
-        // decode the radar file after setting up the color map
-        //
-        val objectColorPalette =
-                if (ObjectColorPalette.colorMap.containsKey(data.radarBuffers.productCode.toInt())) {
-                    ObjectColorPalette.colorMap[data.radarBuffers.productCode.toInt()]!!
-                } else {
-                    ObjectColorPalette.colorMap[94]!!
-                }
-        try {
-            val fourBitProducts = listOf<Short>(56, 30, 181, 78, 80, 37, 38, 41, 57)
-            if (state.product.startsWith("NC") || data.radarBuffers.productCode.toInt() == 41 || data.radarBuffers.productCode.toInt() == 57) {
-                totalBins = UtilityWXOGLPerfRaster.generate(data.radarBuffers, wxglNexradLevel3.binWord)
-            } else if (!state.product.contains("L2")) {
-                totalBins = if (!fourBitProducts.contains(data.radarBuffers.productCode)) {
-                    if (!RadarPreferences.useJni || data.radarBuffers.productCode.toInt() == 2153 || data.radarBuffers.productCode.toInt() == 2154)
-                        UtilityWXOGLPerf.decode8BitAndGenRadials(context, data.radarBuffers)
-                    else {
-                        Jni.decode8BitAndGenRadials(
-                                UtilityIO.getFilePath(context, data.radarBuffers.fileName),
-                                wxglNexradLevel3.seekStart,
-                                wxglNexradLevel3.compressedFileSize,
-                                wxglNexradLevel3.iBuff,
-                                wxglNexradLevel3.oBuff,
-                                data.radarBuffers.floatBuffer,
-                                data.radarBuffers.colorBuffer,
-                                data.radarBuffers.binSize,
-                                Color.red(data.radarBuffers.bgColor).toByte(),
-                                Color.green(data.radarBuffers.bgColor).toByte(),
-                                Color.blue(data.radarBuffers.bgColor).toByte(),
-                                objectColorPalette.redValues,
-                                objectColorPalette.greenValues,
-                                objectColorPalette.blueValues,
-                                data.radarBuffers.productCode.toInt()
-                        )
-                    }
-                } else {
-                    UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel3.binWord, wxglNexradLevel3.radialStart)
-                }
-            } else {
-                wxglNexradLevel2.binWord.position(0)
-                totalBins = if (RadarPreferences.useJni)
-                    Jni.level2GenRadials(
-                            data.radarBuffers.floatBuffer,
-                            data.radarBuffers.colorBuffer,
-                            wxglNexradLevel2.binWord,
-                            wxglNexradLevel2.radialStartAngle,
-                            data.radarBuffers.numberOfRadials,
-                            data.radarBuffers.numRangeBins,
-                            data.radarBuffers.binSize,
-                            data.radarBuffers.bgColor,
-                            objectColorPalette.redValues,
-                            objectColorPalette.greenValues,
-                            objectColorPalette.blueValues,
-                            data.radarBuffers.productCode.toInt()
-                    )
-                else
-                    UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
-            } // level 2 , level 3 check
-        } catch (e: Exception) { UtilityLog.handleException(e) }
+        totalBins = NexradRenderRadar.createRadials(context, data, state, wxglNexradLevel2, wxglNexradLevel3)
 
         breakSize15 = 15000
         chunkCount = 1
@@ -211,6 +149,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         data.radarBuffers.setToPositionZero()
         totalBinsOgl = totalBins
     }
+
+
 
     override fun onSurfaceCreated(gl: GL10, config: EGLConfig) {
         state.bgColorFRed = Color.red(RadarPreferences.nexradBackgroundColor) / 255.0f

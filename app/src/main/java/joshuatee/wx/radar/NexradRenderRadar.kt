@@ -22,6 +22,11 @@
 package joshuatee.wx.radar
 
 import android.content.Context
+import android.graphics.Color
+import joshuatee.wx.Jni
+import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
+import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 
 object NexradRenderRadar {
@@ -92,4 +97,74 @@ object NexradRenderRadar {
         data.radarBuffers.setToPositionZero()
     }
 
+    fun createRadials(
+            context: Context,
+            data: NexradRenderData,
+            state: NexradRenderState,
+            wxglNexradLevel2: WXGLNexradLevel2,
+            wxglNexradLevel3: WXGLNexradLevel3,
+    ): Int {
+        //
+        // decode the radar file after setting up the color map
+        //
+        var totalBins = 0
+        val objectColorPalette =
+                if (ObjectColorPalette.colorMap.containsKey(data.radarBuffers.productCode.toInt())) {
+                    ObjectColorPalette.colorMap[data.radarBuffers.productCode.toInt()]!!
+                } else {
+                    ObjectColorPalette.colorMap[94]!!
+                }
+        try {
+            val fourBitProducts = listOf<Short>(56, 30, 181, 78, 80, 37, 38, 41, 57)
+            if (state.product.startsWith("NC") || data.radarBuffers.productCode.toInt() == 41 || data.radarBuffers.productCode.toInt() == 57) {
+                totalBins = UtilityWXOGLPerfRaster.generate(data.radarBuffers, wxglNexradLevel3.binWord)
+            } else if (!state.product.contains("L2")) {
+                totalBins = if (!fourBitProducts.contains(data.radarBuffers.productCode)) {
+                    if (!RadarPreferences.useJni || data.radarBuffers.productCode.toInt() == 2153 || data.radarBuffers.productCode.toInt() == 2154)
+                        UtilityWXOGLPerf.decode8BitAndGenRadials(context, data.radarBuffers)
+                    else {
+                        Jni.decode8BitAndGenRadials(
+                                UtilityIO.getFilePath(context, data.radarBuffers.fileName),
+                                wxglNexradLevel3.seekStart,
+                                wxglNexradLevel3.compressedFileSize,
+                                wxglNexradLevel3.iBuff,
+                                wxglNexradLevel3.oBuff,
+                                data.radarBuffers.floatBuffer,
+                                data.radarBuffers.colorBuffer,
+                                data.radarBuffers.binSize,
+                                Color.red(data.radarBuffers.bgColor).toByte(),
+                                Color.green(data.radarBuffers.bgColor).toByte(),
+                                Color.blue(data.radarBuffers.bgColor).toByte(),
+                                objectColorPalette.redValues,
+                                objectColorPalette.greenValues,
+                                objectColorPalette.blueValues,
+                                data.radarBuffers.productCode.toInt()
+                        )
+                    }
+                } else {
+                    UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel3.binWord, wxglNexradLevel3.radialStart)
+                }
+            } else {
+                wxglNexradLevel2.binWord.position(0)
+                totalBins = if (RadarPreferences.useJni)
+                    Jni.level2GenRadials(
+                            data.radarBuffers.floatBuffer,
+                            data.radarBuffers.colorBuffer,
+                            wxglNexradLevel2.binWord,
+                            wxglNexradLevel2.radialStartAngle,
+                            data.radarBuffers.numberOfRadials,
+                            data.radarBuffers.numRangeBins,
+                            data.radarBuffers.binSize,
+                            data.radarBuffers.bgColor,
+                            objectColorPalette.redValues,
+                            objectColorPalette.greenValues,
+                            objectColorPalette.blueValues,
+                            data.radarBuffers.productCode.toInt()
+                    )
+                else
+                    UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
+            } // level 2 , level 3 check
+        } catch (e: Exception) { UtilityLog.handleException(e) }
+        return totalBins
+    }
 }
