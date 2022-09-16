@@ -121,7 +121,7 @@ class NexradLongPressMenu(
                 }
                 longPressList.add("WPC Fronts: $wpcFrontsTimeStamp")
             }
-            longPressList += wxglRender.state.ridNewList.map {
+            longPressList += wxglRender.state.closestRadarSites.map {
                 it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
             }
             val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
@@ -142,7 +142,7 @@ class NexradLongPressMenu(
             longPressList.add("Observation: " + obsSite.name + " (" + obsSite.distance.roundToInt() + " mi)")
             longPressList.add("Forecast: $latLonTitle")
             longPressList.add("Meteogram: " + obsSite.name)
-            longPressList.add("Radar status message: " + wxglRender.state.ridNewList.first().name)
+            longPressList.add("Radar status message: " + wxglRender.state.closestRadarSites.first().name)
             longPressDialogue.show()
         }
 
