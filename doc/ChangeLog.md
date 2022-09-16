@@ -3,7 +3,8 @@
 # Developer ChangeLog
 
 ## 55717 2022_09_17
-
+* [REF] move additional code to NexradRenderRadar.kt
+ 
 ## 55716 2022_09_16
 * [REF] move additional to NexradRenderConstruct.kt
 * [FIX] NHCStorm images 3,4 don't work in ImageViewer (filter causes some images to be skipped)
