@@ -74,7 +74,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.SWO.pref) {
             FutureVoid(context, { UtilitySwoDayOne.get(context) }) {
-                wxglRender.construct.swoLines(wxglRender.swoBuffers, wxglRender.projectionNumbers)
+                wxglRender.construct.swoLines(wxglRender.swoBuffers)
                 wxglSurfaceView.requestRender()
             }
         }
@@ -97,7 +97,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.TVS.pref) {
             FutureVoid(context, {
-                wxglRender.construct.tvs(wxglRender.state.rid, wxglRender.indexString, wxglRender.tvsBuffers, wxglRender.projectionNumbers)
+                wxglRender.construct.tvs(wxglRender.state.rid, wxglRender.indexString, wxglRender.tvsBuffers)
             }) {
                 wxglSurfaceView.requestRender()
             }
@@ -107,7 +107,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.HI.pref) {
             FutureVoid(context, {
-                wxglRender.construct.hailIndex(wxglRender.state.rid, wxglRender.indexString, wxglRender.hiBuffers, wxglRender.projectionNumbers)
+                wxglRender.construct.hailIndex(wxglRender.state.rid, wxglRender.indexString, wxglRender.hiBuffers)
             }) {
                 wxglSurfaceView.requestRender()
             }
@@ -128,7 +128,7 @@ object NexradLayerDownload {
         // Storm Tracks (STI)
         //
         if (PolygonType.STI.pref) {
-            FutureVoid(context, { wxglRender.construct.lines(wxglRender.stiBuffers, wxglRender.indexString, wxglRender.projectionNumbers) }) {
+            FutureVoid(context, { wxglRender.construct.lines(wxglRender.stiBuffers, wxglRender.indexString) }) {
                 wxglSurfaceView.requestRender()
             }
         }
@@ -137,7 +137,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.SPOTTER.pref || PolygonType.SPOTTER_LABELS.pref) {
             FutureVoid(context, {
-                wxglRender.construct.spotters(wxglRender.spotterBuffers, wxglRender.projectionNumbers)
+                wxglRender.construct.spotters(wxglRender.spotterBuffers)
             }) {
                 wxglSurfaceView.requestRender()
                 if (PolygonType.SPOTTER_LABELS.pref) {

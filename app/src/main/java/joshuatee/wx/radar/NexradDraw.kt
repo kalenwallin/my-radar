@@ -86,7 +86,7 @@ internal object NexradDraw {
             RadarGeometry.orderedTypes.forEach {
                 Thread {
                     if (RadarGeometry.dataByType[it]!!.isEnabled) {
-                        wxglRenders[index].construct.geographic(wxglRenders[index].geographicBuffers[it]!!, wxglRenders[index].projectionNumbers, forceReset)
+                        wxglRenders[index].construct.geographic(wxglRenders[index].geographicBuffers[it]!!, forceReset)
                         try {
                             wxglSurfaceViews[index].requestRender()
                         } catch (e: Exception) {
@@ -105,13 +105,13 @@ internal object NexradDraw {
                 }
             }
             if (PolygonType.MCD.pref) {
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH]!!, wxglRenders[index].indexString, wxglRenders[index].projectionNumbers)
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH_TORNADO]!!, wxglRenders[index].indexString, wxglRenders[index].projectionNumbers)
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MCD]!!, wxglRenders[index].indexString, wxglRenders[index].projectionNumbers)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH]!!, wxglRenders[index].indexString)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH_TORNADO]!!, wxglRenders[index].indexString)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MCD]!!, wxglRenders[index].indexString)
 
             }
             if (PolygonType.MPD.pref) {
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MPD]!!, wxglRenders[index].indexString, wxglRenders[index].projectionNumbers)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MPD]!!, wxglRenders[index].indexString)
             }
             try {
                 wxglSurfaceViews[index].requestRender()
@@ -134,7 +134,6 @@ internal object NexradDraw {
                     wxglRenders[index].latLonGps,
                     wxglRenders[index].locCircleBuffers,
                     wxglRenders[index].gpsLatLonTransformed,
-                    wxglRenders[index].projectionNumbers,
             )
 
         } else {
@@ -157,13 +156,13 @@ internal object NexradDraw {
     fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         Thread {
             if (polygonType.pref) {
-                wxglRender.construct.lines(wxglRender.polygonBuffers[polygonType]!!, wxglRender.indexString, wxglRender.projectionNumbers)
+                wxglRender.construct.lines(wxglRender.polygonBuffers[polygonType]!!, wxglRender.indexString)
             }
             //
             // PolygonType.WATCH and PolygonType.WATCH_TORNADO need to be handled together
             //
             if (polygonType == PolygonType.WATCH && polygonType.pref) {
-                wxglRender.construct.lines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!, wxglRender.indexString, wxglRender.projectionNumbers)
+                wxglRender.construct.lines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!, wxglRender.indexString)
             }
             wxglSurfaceView.requestRender()
         }.start()
@@ -173,7 +172,7 @@ internal object NexradDraw {
         Thread {
             if (PolygonType.WPC_FRONTS.pref) {
                 try {
-                    wxglRender.construct.wpcFronts(wxglRender.wpcFrontBuffersList, wxglRender.wpcFrontPaints, wxglRender.projectionNumbers)
+                    wxglRender.construct.wpcFronts(wxglRender.wpcFrontBuffersList, wxglRender.wpcFrontPaints)
                     wxglSurfaceView.requestRender()
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
@@ -202,7 +201,6 @@ internal object NexradDraw {
                     wxglRender.latLonGps,
                     wxglRender.locCircleBuffers,
                     wxglRender.gpsLatLonTransformed,
-                    wxglRender.projectionNumbers,
             )
         } else {
             wxglRender.deconstructLocationDot()

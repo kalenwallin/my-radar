@@ -344,7 +344,6 @@ class NexradStatePane(
                     wxglRenders[it].latLonGps,
                     wxglRenders[it].locCircleBuffers,
                     wxglRenders[it].gpsLatLonTransformed,
-                    wxglRenders[it].projectionNumbers,
             )
             draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {

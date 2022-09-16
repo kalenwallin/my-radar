@@ -50,6 +50,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     // TODO FIXME look at usage of radarStatusStr
     var radarStatusStr = ""
     var indexString = "0"
+    val state = NexradRenderState()
     private val matrixProjection = FloatArray(16)
     private val matrixView = FloatArray(16)
     private var matrixProjectionAndView = FloatArray(16)
@@ -114,19 +115,17 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 if (it.isInitialized) {
                     it.lenInit = it.type.size
                     it.lenInit = scaleLength(it.lenInit)
-                    it.draw(projectionNumbers)
+                    it.draw(state.projectionNumbers)
                 }
             }
             if (locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 locCircleBuffers.lenInit = locationDotBuffers.lenInit
-                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps)
+                NexradDrawUtilities.genCircleLocdot(locCircleBuffers, state.projectionNumbers, latLonGps)
             }
         }
     private val wxglNexradLevel2 = WXGLNexradLevel2()
     val wxglNexradLevel3 = WXGLNexradLevel3()
-    var projectionNumbers = ProjectionNumbers()
-    val construct = NexradRenderConstruct(context, ::scaleLength)
-    val state = NexradRenderState()
+    val construct = NexradRenderConstruct(context, state, ::scaleLength)
 
     init {
         initializeIndexBuffers()
@@ -169,8 +168,8 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
                 state.product = "N0Q"
             }
         }
-        projectionNumbers = ProjectionNumbers(state.rid, state.projectionType)
-        NexradRenderState.oneDegreeScaleFactorGlobal = projectionNumbers.oneDegreeScaleFactorFloat
+        state.projectionNumbers = ProjectionNumbers(state.rid, state.projectionType)
+        NexradRenderState.oneDegreeScaleFactorGlobal = state.projectionNumbers.oneDegreeScaleFactorFloat
     }
 
     // download/decode radar file
@@ -513,7 +512,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     @Synchronized fun constructWarningLines(polygonWarningType: PolygonWarningType) {
         if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
-            construct.lines(warningBuffers[polygonWarningType]!!, indexString, projectionNumbers)
+            construct.lines(warningBuffers[polygonWarningType]!!, indexString)
         }
     }
 
@@ -525,7 +524,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     fun constructWindBarbs() {
         construct.linesShort(wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, false, paneNumber))
         construct.linesShort(wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, true, paneNumber))
-        construct.wBCircle(wbCircleBuffers, paneNumber, projectionNumbers)
+        construct.wBCircle(wbCircleBuffers, paneNumber)
     }
 
     fun setHiInit(hiInit: Boolean) {
@@ -537,7 +536,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     }
 
     val oneDegreeScaleFactor: Float
-        get() = projectionNumbers.oneDegreeScaleFactorFloat
+        get() = state.projectionNumbers.oneDegreeScaleFactorFloat
 
     fun setChunkCountSti(chunkCountSti: Int) {
         this.stiBuffers.chunkCount = chunkCountSti

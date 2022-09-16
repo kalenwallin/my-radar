@@ -32,7 +32,7 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityLog
 
-class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Float) {
+class NexradRenderConstruct(val context: Context, val state: NexradRenderState, val scaleLength: (Float) -> Float) {
 
     //
     // for types RadarGeometryTypeEnum
@@ -40,7 +40,7 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
     //
     // TODO FIXME force a way to regen color
     //
-    fun geographic(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers, forceColorReset: Boolean = false) {
+    fun geographic(buffers: ObjectOglBuffers, forceColorReset: Boolean = false) {
         if (!buffers.isInitialized) {
             buffers.count = RadarGeometry.dataByType[buffers.geotype]!!.count
             buffers.breakSize = 30000
@@ -65,31 +65,31 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
             }
         }
         if (!RadarPreferences.useJni) {
-            NexradDrawUtilities.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, projectionNumbers, buffers.count)
+            NexradDrawUtilities.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, state.projectionNumbers, buffers.count)
         } else {
             Jni.genMercato(
                     RadarGeometry.dataByType[buffers.geotype]!!.lineData,
                     buffers.floatBuffer,
-                    projectionNumbers.xFloat,
-                    projectionNumbers.yFloat,
-                    projectionNumbers.xCenter.toFloat(),
-                    projectionNumbers.yCenter.toFloat(),
-                    projectionNumbers.oneDegreeScaleFactorFloat,
+                    state.projectionNumbers.xFloat,
+                    state.projectionNumbers.yFloat,
+                    state.projectionNumbers.xCenter.toFloat(),
+                    state.projectionNumbers.yCenter.toFloat(),
+                    state.projectionNumbers.oneDegreeScaleFactorFloat,
                     buffers.count
             )
         }
         buffers.setToPositionZero()
     }
 
-    fun lines(buffers: ObjectOglBuffers, indexString: String, projectionNumbers: ProjectionNumbers) {
+    fun lines(buffers: ObjectOglBuffers, indexString: String) {
         buffers.isInitialized = false
         // FIXME TODO rename list to points
         var list = listOf<Double>()
         when (buffers.type) {
-            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(projectionNumbers, buffers.type).toList()
-            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, projectionNumbers).toList()
+            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(state.projectionNumbers, buffers.type).toList()
+            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, state.projectionNumbers).toList()
             else -> if (buffers.warningType != null) {
-                list = WXGLPolygonWarnings.add(projectionNumbers, buffers.warningType!!).toList()
+                list = WXGLPolygonWarnings.add(state.projectionNumbers, buffers.warningType!!).toList()
             }
         }
         buffers.breakSize = 15000
@@ -188,7 +188,7 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
 //        constructTriangles(triangleBuffers[type]!!)
 //    }
 
-    private fun triangles(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    private fun triangles(buffers: ObjectOglBuffers) {
         buffers.count = buffers.xList.size
         val count = buffers.count * buffers.triangleCount
         when (buffers.type) {
@@ -196,11 +196,11 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
             else -> buffers.initialize(4 * 6 * buffers.count, 4 * 3 * buffers.count, 9 * buffers.count, buffers.type.color)
         }
         buffers.lenInit = scaleLength(buffers.lenInit)
-        buffers.draw(projectionNumbers)
+        buffers.draw(state.projectionNumbers)
         buffers.isInitialized = true
     }
 
-    @Synchronized fun swoLines(swoBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    @Synchronized fun swoLines(swoBuffers: ObjectOglBuffers) {
         swoBuffers.isInitialized = false
         val hashSwo = UtilitySwoDayOne.polygonBy.toMap()
         var coordinates: DoubleArray
@@ -224,10 +224,10 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
                     swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
                     swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
                     swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j], (hashSwo.getOrElse(it) { listOf() }[j + 1] * -1.0f), projectionNumbers)
+                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j], (hashSwo.getOrElse(it) { listOf() }[j + 1] * -1.0f), state.projectionNumbers)
                     swoBuffers.putFloat(coordinates[0].toFloat())
                     swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j + 2], (hashSwo.getOrElse(it) { listOf() }[j + 3] * -1.0f), projectionNumbers)
+                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j + 2], (hashSwo.getOrElse(it) { listOf() }[j + 3] * -1.0f), state.projectionNumbers)
                     swoBuffers.putFloat(coordinates[0].toFloat())
                     swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
                 }
@@ -239,7 +239,6 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
     @Synchronized fun wpcFronts(
             wpcFrontBuffersList: MutableList<ObjectOglBuffers>,
             wpcFrontPaints: MutableList<Int>,
-            projectionNumbers: ProjectionNumbers
     ) {
         wpcFrontBuffersList.clear()
         wpcFrontPaints.clear()
@@ -266,13 +265,13 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
             }
             for (j in 0 until front.coordinates.size step 2) {
                 if ( j < front.coordinates.size - 1) { // stationary front workaround
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j].lat, front.coordinates[j].lon, projectionNumbers)
+                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j].lat, front.coordinates[j].lon, state.projectionNumbers)
                     wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
                     wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
                     wpcFrontBuffersList[z].putColor(Color.red(wpcFrontPaints[z]).toByte())
                     wpcFrontBuffersList[z].putColor(Color.green(wpcFrontPaints[z]).toByte())
                     wpcFrontBuffersList[z].putColor(Color.blue(wpcFrontPaints[z]).toByte())
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j + 1].lat, front.coordinates[j + 1].lon, projectionNumbers)
+                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j + 1].lat, front.coordinates[j + 1].lon, state.projectionNumbers)
                     wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
                     wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
                     wpcFrontBuffersList[z].putColor(Color.red(wpcFrontPaints[z]).toByte())
@@ -291,7 +290,6 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
             latLonGps: LatLon,
             locCircleBuffers: ObjectOglBuffers,
             gpsLatLonTransformed: FloatArray,
-            projectionNumbers: ProjectionNumbers,
     ) {
         var locationMarkers = mutableListOf<Double>()
         locationDotBuffers.lenInit = PolygonType.LOCDOT.size
@@ -307,7 +305,7 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
         locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
         locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
         locationDotBuffers.triangleCount = 12
-        triangles(locationDotBuffers, projectionNumbers)
+        triangles(locationDotBuffers)
         locCircleBuffers.triangleCount = 36
         locCircleBuffers.initialize(
                 32 * locCircleBuffers.triangleCount,
@@ -322,10 +320,10 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
         }
         if (RadarPreferences.locationDotFollowsGps) {
             locCircleBuffers.lenInit = locationDotBuffers.lenInit
-            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLonGps.lat, latLonGps.lon, projectionNumbers)
+            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(latLonGps.lat, latLonGps.lon, state.projectionNumbers)
             gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, projectionNumbers, latLonGps)
+            NexradDrawUtilities.genCircleLocdot(locCircleBuffers, state.projectionNumbers, latLonGps)
         }
         locationDotBuffers.isInitialized = true
         locCircleBuffers.isInitialized = true
@@ -334,7 +332,6 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
     fun wBCircle(
             wbCircleBuffers: ObjectOglBuffers,
             paneNumber: Int,
-            projectionNumbers: ProjectionNumbers
     ) {
         wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
         wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
@@ -345,29 +342,29 @@ class NexradRenderConstruct(val context: Context, val scaleLength: (Float) -> Fl
         val count = wbCircleBuffers.count * wbCircleBuffers.triangleCount
         wbCircleBuffers.initialize(24 * count, 12 * count, 9 * count)
         wbCircleBuffers.lenInit = scaleLength(wbCircleBuffers.lenInit)
-        wbCircleBuffers.draw(projectionNumbers)
+        wbCircleBuffers.draw(state.projectionNumbers)
         wbCircleBuffers.isInitialized = true
     }
 
-    fun tvs(rid: String, indexString: String, tvsBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    fun tvs(rid: String, indexString: String, tvsBuffers: ObjectOglBuffers) {
         tvsBuffers.lenInit = PolygonType.TVS.size
         tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
-        triangles(tvsBuffers, projectionNumbers)
+        triangles(tvsBuffers)
     }
 
-    fun hailIndex(rid: String, indexString: String, hiBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    fun hailIndex(rid: String, indexString: String, hiBuffers: ObjectOglBuffers) {
         hiBuffers.lenInit = PolygonType.HI.size
         hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
-        triangles(hiBuffers, projectionNumbers)
+        triangles(hiBuffers)
     }
 
-    fun spotters(spotterBuffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    fun spotters(spotterBuffers: ObjectOglBuffers) {
         spotterBuffers.isInitialized = false
         spotterBuffers.lenInit = PolygonType.SPOTTER.size
         spotterBuffers.triangleCount = 6
         UtilitySpotter.get(context)
         spotterBuffers.xList = UtilitySpotter.x
         spotterBuffers.yList = UtilitySpotter.y
-        triangles(spotterBuffers, projectionNumbers)
+        triangles(spotterBuffers)
     }
 }

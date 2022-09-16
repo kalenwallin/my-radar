@@ -23,6 +23,7 @@ package joshuatee.wx.radar
 
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.util.ProjectionNumbers
 
 class NexradRenderState {
 
@@ -62,5 +63,6 @@ class NexradRenderState {
         1.0
     }
     var product = "N0Q"
+    var projectionNumbers = ProjectionNumbers()
 
 }
