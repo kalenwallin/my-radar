@@ -79,13 +79,13 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         buffers.setToPositionZero()
     }
 
-    fun lines(buffers: ObjectOglBuffers, indexString: String) {
+    fun lines(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
         // FIXME TODO rename list to points
         var list = listOf<Double>()
         when (buffers.type) {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(state.projectionNumbers, buffers.type).toList()
-            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, indexString, state.projectionNumbers).toList()
+            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, state.indexString, state.projectionNumbers).toList()
             else -> if (buffers.warningType != null) {
                 list = WXGLPolygonWarnings.add(state.projectionNumbers, buffers.warningType!!).toList()
             }
@@ -338,15 +338,15 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         wbCircleBuffers.isInitialized = true
     }
 
-    fun tvs(indexString: String) {
+    fun tvs() {
         data.tvsBuffers.lenInit = PolygonType.TVS.size
-        data.tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, state.rid, indexString))
+        data.tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, state.rid, state.indexString))
         triangles(data.tvsBuffers)
     }
 
-    fun hailIndex(indexString: String) {
+    fun hailIndex() {
         data.hiBuffers.lenInit = PolygonType.HI.size
-        data.hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, state.rid, indexString))
+        data.hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, state.rid, state.indexString))
         triangles(data.hiBuffers)
     }
 

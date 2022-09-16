@@ -47,10 +47,9 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
     //
 
     // this string is normally no string but for dual pane will be set to either 1 or 2 to differentiate timestamps
+    // TODO FIXE move to state
     // TODO FIXME look at usage of radarStatusStr
     var radarStatusStr = ""
-    // FIXME TODO move to NexradRenderState
-    var indexString = "0"
     val state = NexradRenderState()
     val data = NexradRenderData(context)
     private val matrixProjection = FloatArray(16)
@@ -168,11 +167,12 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
         // if not empty, its part of an animation sequence
         //
         if (data.radarBuffers.fileName == "") {
-            WXGLDownload.getRadarFile(context, urlStr, state.rid, state.product, indexString)
+            // TODO FIXME have function accept state object
+            WXGLDownload.getRadarFile(context, urlStr, state.rid, state.product, state.indexString)
             data.radarBuffers.fileName = if (!state.product.contains("L2")) {
-                "nids$indexString"
+                "nids${state.indexString}"
             } else {
-                "l2$indexString"
+                "l2${state.indexString}"
             }
         }
         data.radarBuffers.setProductCodeFromString(state.product)
@@ -183,7 +183,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
             when {
                 // Level 2
                 state.product.contains("L2") -> {
-                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, radarStatusStr, indexString, performDecomp)
+                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, radarStatusStr, state.indexString, performDecomp)
                     data.radarBuffers.extractL2Data(wxglNexradLevel2)
                 }
                 // 4bit products spectrum width, comp ref, storm relative mean velocity
@@ -486,7 +486,7 @@ class WXGLRender(private val context: Context, val paneNumber: Int) : Renderer {
 
     @Synchronized fun constructWarningLines(polygonWarningType: PolygonWarningType) {
         if (warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
-            construct.lines(warningBuffers[polygonWarningType]!!, indexString)
+            construct.lines(warningBuffers[polygonWarningType]!!)
         }
     }
 

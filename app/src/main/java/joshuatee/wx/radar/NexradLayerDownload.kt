@@ -97,7 +97,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.TVS.pref) {
             FutureVoid(context, {
-                wxglRender.construct.tvs(wxglRender.indexString)
+                wxglRender.construct.tvs()
             }) {
                 wxglSurfaceView.requestRender()
             }
@@ -107,7 +107,7 @@ object NexradLayerDownload {
         //
         if (PolygonType.HI.pref) {
             FutureVoid(context, {
-                wxglRender.construct.hailIndex(wxglRender.indexString)
+                wxglRender.construct.hailIndex()
             }) {
                 wxglSurfaceView.requestRender()
             }
@@ -128,7 +128,7 @@ object NexradLayerDownload {
         // Storm Tracks (STI)
         //
         if (PolygonType.STI.pref) {
-            FutureVoid(context, { wxglRender.construct.lines(wxglRender.data.stiBuffers, wxglRender.indexString) }) {
+            FutureVoid(context, { wxglRender.construct.lines(wxglRender.data.stiBuffers) }) {
                 wxglSurfaceView.requestRender()
             }
         }

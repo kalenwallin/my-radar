@@ -37,7 +37,7 @@ internal object NexradDraw {
     ): Boolean {
         nexradState.wxglSurfaceViews[index].setEGLContextClientVersion(2)
         nexradState.wxglTextObjects[index].setWXGLRender(nexradState.wxglRenders[index])
-        nexradState.wxglRenders[index].indexString = index.toString()
+        nexradState.wxglRenders[index].state.indexString = index.toString()
         nexradState.wxglSurfaceViews[index].setRenderer(nexradState.wxglRenders[index])
         nexradState.wxglSurfaceViews[index].setRenderVar(nexradState.wxglRenders[index], nexradState.wxglRenders, nexradState.wxglSurfaceViews)
         nexradState.wxglSurfaceViews[index].renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
@@ -105,13 +105,13 @@ internal object NexradDraw {
                 }
             }
             if (PolygonType.MCD.pref) {
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH]!!, wxglRenders[index].indexString)
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH_TORNADO]!!, wxglRenders[index].indexString)
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MCD]!!, wxglRenders[index].indexString)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH]!!)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.WATCH_TORNADO]!!)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MCD]!!)
 
             }
             if (PolygonType.MPD.pref) {
-                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MPD]!!, wxglRenders[index].indexString)
+                wxglRenders[index].construct.lines(wxglRenders[index].polygonBuffers[PolygonType.MPD]!!)
             }
             try {
                 wxglSurfaceViews[index].requestRender()
@@ -145,13 +145,13 @@ internal object NexradDraw {
     fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: WXGLRender) {
         Thread {
             if (polygonType.pref) {
-                wxglRender.construct.lines(wxglRender.polygonBuffers[polygonType]!!, wxglRender.indexString)
+                wxglRender.construct.lines(wxglRender.polygonBuffers[polygonType]!!)
             }
             //
             // PolygonType.WATCH and PolygonType.WATCH_TORNADO need to be handled together
             //
             if (polygonType == PolygonType.WATCH && polygonType.pref) {
-                wxglRender.construct.lines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!, wxglRender.indexString)
+                wxglRender.construct.lines(wxglRender.polygonBuffers[PolygonType.WATCH_TORNADO]!!)
             }
             wxglSurfaceView.requestRender()
         }.start()

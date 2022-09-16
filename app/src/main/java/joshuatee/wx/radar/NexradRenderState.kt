@@ -67,5 +67,8 @@ class NexradRenderState {
     var projectionNumbers = ProjectionNumbers()
     var latLonGps = LatLon(0.0, 0.0)
     var gpsLatLonTransformed = floatArrayOf(0.0f, 0.0f)
+    // indexString is used in the filename for various radar files, possibly states at "1" and not "0"
+    // FIXME TODO possibly convert to getter based off paneNumber
+    var indexString = "0"
 
 }
