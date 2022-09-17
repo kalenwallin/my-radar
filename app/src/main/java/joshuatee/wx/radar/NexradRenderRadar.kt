@@ -48,7 +48,6 @@ object NexradRenderRadar {
         // if not empty, its part of an animation sequence
         //
         if (data.radarBuffers.fileName == "") {
-            // TODO FIXME have function accept state object
             WXGLDownload.getRadarFile(context, urlStr, state.rid, state.product, state.indexString)
             data.radarBuffers.fileName = if (!state.product.contains("L2")) {
                 "nids${state.indexString}"
@@ -58,8 +57,7 @@ object NexradRenderRadar {
         }
     }
 
-    fun decodeRadarHeader(
-            context: Context,
+    fun decodeRadarHeader(context: Context,
             data: NexradRenderData,
             state: NexradRenderState,
             wxglNexradLevel2: WXGLNexradLevel2,
@@ -88,7 +86,9 @@ object NexradRenderRadar {
                     data.radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
             }
-        } catch (e: Exception) { UtilityLog.handleException(e) }
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
         if (data.radarBuffers.numRangeBins == 0) {
             data.radarBuffers.numRangeBins = 460
             data.radarBuffers.numberOfRadials = 360
@@ -97,8 +97,7 @@ object NexradRenderRadar {
         data.radarBuffers.setToPositionZero()
     }
 
-    fun createRadials(
-            context: Context,
+    fun createRadials(context: Context,
             data: NexradRenderData,
             state: NexradRenderState,
             wxglNexradLevel2: WXGLNexradLevel2,
