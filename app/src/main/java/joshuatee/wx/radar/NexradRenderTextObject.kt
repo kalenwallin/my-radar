@@ -94,14 +94,14 @@ class NexradRenderTextObject(
             textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.textSize
             val cityMinZoom = 0.50
             if (wxglRender.zoom > cityMinZoom) {
-                val cityExtLength = UtilityCitiesExtended.cities.size
+                val cityExtLength = CitiesExtended.cities.size
                 for (index in 0 until cityExtLength) {
                     if (wxglSurfaceView.cities.size < maxCitiesPerGlview) {
                         checkAndDrawText(
                                 wxglSurfaceView.cities,
-                                UtilityCitiesExtended.cityLat[index],
-                                UtilityCitiesExtended.cityLon[index],
-                                UtilityCitiesExtended.cityLabels[index],
+                                CitiesExtended.lat[index],
+                                CitiesExtended.lon[index],
+                                CitiesExtended.labels[index],
                                 RadarPreferences.colorCity
                         )
                     } else {
@@ -126,7 +126,7 @@ class NexradRenderTextObject(
     private fun initializeCities(context: Context) {
         if (RadarPreferences.cities) {
             citiesInitialized = true
-            UtilityCitiesExtended.create(context)
+            CitiesExtended.create(context)
         }
     }
 

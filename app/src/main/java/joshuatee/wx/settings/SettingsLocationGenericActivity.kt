@@ -41,7 +41,7 @@ import joshuatee.wx.canada.UtilityCitiesCanada
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.Route
-import joshuatee.wx.radar.UtilityCitiesExtended
+import joshuatee.wx.radar.CitiesExtended
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
@@ -112,7 +112,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
 
     private fun initializeDataStructures() {
         objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
-        UtilityCitiesExtended.create(this)
+        CitiesExtended.create(this)
         UtilityCitiesCanada.initialize()
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
         Utility.writePref(this, "LOCATION_CANADA_CITY", "")
@@ -184,7 +184,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.settings_location_generic, menu)
         val searchView = menu.findItem(R.id.ab_search).actionView as ArrayAdapterSearchView
-        val combinedCitiesList = UtilityCitiesExtended.cityLabels.toList()
+        val combinedCitiesList = CitiesExtended.labels.toList()
         val cityArrayAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, combinedCitiesList)
         cityArrayAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
         searchView.setAdapter(cityArrayAdapter)
@@ -197,11 +197,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                     break
                 }
             }
-            if (k < UtilityCitiesExtended.cityLabels.size) {
+            if (k < CitiesExtended.labels.size) {
                 searchView.setText(cityArrayAdapter.getItem(position)!!)
                 editTextLabel.setText(cityArrayAdapter.getItem(position))
-                editTextLat.setText(UtilityCitiesExtended.cityLat[k].toString())
-                val lonString = "-" + UtilityCitiesExtended.cityLon[k].toString()
+                editTextLat.setText(CitiesExtended.lat[k].toString())
+                val lonString = "-" + CitiesExtended.lon[k].toString()
                 editTextLon.setText(lonString)
                 val searchViewLocal = menuLocal!!.findItem(R.id.ab_search).actionView as SearchView
                 searchViewLocal.onActionViewCollapsed()

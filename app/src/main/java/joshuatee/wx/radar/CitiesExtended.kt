@@ -26,13 +26,13 @@ import joshuatee.wx.R
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.util.UtilityIO
 
-internal object UtilityCitiesExtended {
+internal object CitiesExtended {
 
     private var initialized = false
     val cities = mutableListOf<CityExt>()
-    var cityLabels = arrayOf<String>()
-    var cityLat = arrayOf<Double>()
-    var cityLon = arrayOf<Double>()
+    var labels = arrayOf<String>()
+    var lat = arrayOf<Double>()
+    var lon = arrayOf<Double>()
 
     fun create(context: Context) {
         if (!initialized) {
@@ -43,9 +43,9 @@ internal object UtilityCitiesExtended {
             var tokens: Array<String>
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.cityall)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
-            cityLabels = Array(lines.size) { "" }
-            cityLat = Array(lines.size) { 0.0 }
-            cityLon = Array(lines.size) { 0.0 }
+            labels = Array(lines.size) { "" }
+            lat = Array(lines.size) { 0.0 }
+            lon = Array(lines.size) { 0.0 }
             for (index in lines.indices) {
                 tokens = RegExp.comma.split(lines[index])
                 latitude = tokens[2].toDoubleOrNull() ?: 0.0
@@ -55,9 +55,9 @@ internal object UtilityCitiesExtended {
                 } else {
                     cities.add(CityExt(tokens[0], tokens[1]))
                 }
-                cityLabels[index] = tokens[1].trim() + ", " + tokens[0]
-                cityLat[index] = latitude
-                cityLon[index] = longitude
+                labels[index] = tokens[1].trim() + ", " + tokens[0]
+                lat[index] = latitude
+                lon[index] = longitude
             }
         }
     }
