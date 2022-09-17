@@ -55,10 +55,11 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
     private var rawMetar = ""
     private var metarSkyCondition = ""
     private var metarWeatherCondition = ""
+    // TODO FIXME change to String
     val obsClosest: RID
 
     init {
-        obsClosest = Metar.findClosestObservation(context, location, index)
+        obsClosest = Metar.findClosestObsSite(context, location, index)
         val urlMetar = "${GlobalVariables.nwsRadarPub}/data/observations/metar/decoded/" + obsClosest.name + ".TXT"
         val metarData = urlMetar.getHtmlSep().replace("<br>", GlobalVariables.newline)
         temperature = metarData.parse("Temperature: (.*?) F")

@@ -56,7 +56,7 @@ class NwsObsSitesActivity : BaseActivity() {
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        menu.findItem(R.id.action_lastused).title = "Last Used: " + Utility.readPref(this, prefToken, Metar.findClosestObservation(this, Location.latLon).name)
+        menu.findItem(R.id.action_lastused).title = "Last Used: " + Utility.readPref(this, prefToken, Metar.findClosestObsSite(this, Location.latLon).name)
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -116,7 +116,7 @@ class NwsObsSitesActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_lastused -> showObsSite(
-                    Utility.readPref(this, prefToken, Metar.findClosestObservation(this, Location.latLon).name))
+                    Utility.readPref(this, prefToken, Metar.findClosestObsSite(this, Location.latLon).name))
             R.id.action_map -> Route.webView(this,
                         "https://www.wrh.noaa.gov/map/?obs=true&wfo=" + Location.wfo.lowercase(Locale.US),
                                 "Observations near " + Location.wfo)

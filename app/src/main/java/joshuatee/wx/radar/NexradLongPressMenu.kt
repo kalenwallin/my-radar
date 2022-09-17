@@ -125,7 +125,7 @@ class NexradLongPressMenu(
             longPressList += closestRadarSites.map {
                 it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
             }
-            val obsSite = Metar.findClosestObservation(context, latLon)
+            val obsSite = Metar.findClosestObsSite(context, latLon)
             if ((RadarPreferences.warnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
                 longPressList.add("Show Warning")
             }

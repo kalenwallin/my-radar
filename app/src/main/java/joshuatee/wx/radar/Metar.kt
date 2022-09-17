@@ -234,7 +234,7 @@ internal object Metar {
 //        }
 //        localMetarSites.sortBy { it.distance }
 
-        val localMetarSite = findClosestObservation(context, location)
+        val localMetarSite = findClosestObsSite(context, location)
         // http://weather.noaa.gov/pub/data/observations/metar/decoded/KCSV.TXT
         return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSite.name + ".TXT").getHtmlSep().replace("<br>", GlobalVariables.newline)
     }
@@ -262,7 +262,7 @@ internal object Metar {
         }
     }
 
-    fun findClosestObservation(context: Context, location: LatLon, index: Int = 0): RID {
+    fun findClosestObsSite(context: Context, location: LatLon, index: Int = 0): RID {
         readData(context)
         val localMetarSites = metarSites.toMutableList()
         localMetarSites.forEach {
