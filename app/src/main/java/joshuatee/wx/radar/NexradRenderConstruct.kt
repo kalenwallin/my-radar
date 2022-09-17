@@ -88,18 +88,17 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
 
     fun lines(buffers: ObjectOglBuffers) {
         buffers.isInitialized = false
-        // FIXME TODO rename list to points
-        var list = listOf<Double>()
+        var points = listOf<Double>()
         when (buffers.type) {
-            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> list = UtilityWatch.add(state.projectionNumbers, buffers.type).toList()
-            PolygonType.STI -> list = WXGLNexradLevel3StormInfo.decodeAndPlot(context, state.indexString, state.projectionNumbers).toList()
+            PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> points = UtilityWatch.add(state.projectionNumbers, buffers.type).toList()
+            PolygonType.STI -> points = WXGLNexradLevel3StormInfo.decodeAndPlot(context, state.indexString, state.projectionNumbers).toList()
             else -> if (buffers.warningType != null) {
-                list = WXGLPolygonWarnings.add(state.projectionNumbers, buffers.warningType!!).toList()
+                points = WXGLPolygonWarnings.add(state.projectionNumbers, buffers.warningType!!).toList()
             }
         }
         buffers.breakSize = 15000
         buffers.chunkCount = 1
-        val totalBinsGeneric = list.size / 4
+        val totalBinsGeneric = points.size / 4
         val remainder: Int
         if (totalBinsGeneric < buffers.breakSize) {
             buffers.breakSize = totalBinsGeneric
@@ -126,11 +125,11 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
                 buffers.breakSize = remainder
             }
             for (notUsed in 0 until buffers.breakSize) {
-                if (list.size > (vList + 3)) {
-                    buffers.putFloat(list[vList].toFloat())
-                    buffers.putFloat(list[vList + 1].toFloat() * -1.0f)
-                    buffers.putFloat(list[vList + 2].toFloat())
-                    buffers.putFloat(list[vList + 3].toFloat() * -1.0f)
+                if (points.size > (vList + 3)) {
+                    buffers.putFloat(points[vList].toFloat())
+                    buffers.putFloat(points[vList + 1].toFloat() * -1.0f)
+                    buffers.putFloat(points[vList + 2].toFloat())
+                    buffers.putFloat(points[vList + 3].toFloat() * -1.0f)
                     vList += 4
                 }
             }
