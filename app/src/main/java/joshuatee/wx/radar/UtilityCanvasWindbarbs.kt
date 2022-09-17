@@ -39,7 +39,7 @@ object UtilityCanvasWindbarbs {
 
     fun draw(context: Context, projectionType: ProjectionType, bitmap: Bitmap, radarSite: String, isGust: Boolean, index: Int) {
         val textSize = 22
-        Metar.getStateMetarArrayForWXOGL(context, radarSite, 5)
+        Metar.get(context, radarSite, 5)
         val wbCircleXArr = Metar.data[index].x
         val wbCircleYArr = Metar.data[index].y
         val canvas = Canvas(bitmap)

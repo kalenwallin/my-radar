@@ -104,7 +104,7 @@ internal object UtilityWidgetDownload {
         // Wind barbs and observations
         //
         if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
-            Metar.getStateMetarArrayForWXOGL(context, rid, 5)
+            Metar.get(context, rid, 5)
         }
         try {
             val bitmap = if (Location.isUS(widgetLocationNumber)) {

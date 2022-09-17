@@ -82,7 +82,7 @@ object NexradLayerDownload {
         // Wind barbs and observations
         //
         if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
-            FutureVoid(context, { Metar.getStateMetarArrayForWXOGL(context, wxglRender.state.rid, wxglRender.paneNumber) }) {
+            FutureVoid(context, { Metar.get(context, wxglRender.state.rid, wxglRender.paneNumber) }) {
                 if (PolygonType.WIND_BARB.pref) {
                     wxglRender.construct.windBarbs()
                 }

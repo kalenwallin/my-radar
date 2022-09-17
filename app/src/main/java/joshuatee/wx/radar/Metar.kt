@@ -55,7 +55,7 @@ internal object Metar {
     private val pattern4: Pattern = Pattern.compile("Z ([0-9].*?KT) .*?")
     private val pattern5: Pattern = Pattern.compile("SM (.*?) M?[0-9]{2}/")
 
-    fun getStateMetarArrayForWXOGL(context: Context, rid: String, paneNumber: Int) {
+    fun get(context: Context, rid: String, paneNumber: Int) {
         if (timer.isRefreshNeeded(context) || rid != data[paneNumber].obsStateOld) {
             val obsAl = mutableListOf<String>()
             val obsAlExt = mutableListOf<String>()
