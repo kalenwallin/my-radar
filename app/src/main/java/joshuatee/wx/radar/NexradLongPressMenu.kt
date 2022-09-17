@@ -99,8 +99,6 @@ class NexradLongPressMenu(
                 longPressDialogue: ObjectDialogue
         ) {
             longPressList.clear()
-//            val pointX = wxglSurfaceView.newY
-//            val pointY = wxglSurfaceView.newX * -1.0
             val dist = LatLon.distance(LatLon(locX, locY), latLon, DistanceUnit.MILE)
             val ridX = To.double(Utility.getRadarSiteX(wxglRender.state.rid))
             val ridY = -1.0 * To.double(Utility.getRadarSiteY(wxglRender.state.rid))
