@@ -131,11 +131,9 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     // final arg is only used for level2 archive radar files from SPC Storm reports (deprecated)
     @Synchronized fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
         totalBins = 0
-
         NexradRenderRadar.downloadRadarFile(context, data, state, fileName, urlStr)
         NexradRenderRadar.decodeRadarHeader(context, data, state, wxglNexradLevel2, wxglNexradLevel3, performDecomp)
         totalBins = NexradRenderRadar.createRadials(context, data, state, wxglNexradLevel2, wxglNexradLevel3)
-
         breakSize15 = 15000
         chunkCount = 1
         if (totalBins < breakSize15) {
@@ -238,7 +236,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // location dots
         //
-        // TODO FIXME convert pref to Float
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             GLES20.glLineWidth(RadarPreferences.gpsCircleLineSize.toFloat())
             drawTriangles(data.locationDotBuffers)
@@ -259,9 +256,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // MCD, Watch
         //
-        // TODO FIXME move if inside loop and fold in MPD
-        GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
         if (PolygonType.MCD.pref) {
+            GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
             listOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
                 drawPolygons(data.polygonBuffers[it]!!, 8)
             }
@@ -270,6 +266,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         // MPD
         //
         if (PolygonType.MPD.pref) {
+            GLES20.glLineWidth(PolygonType.WATCH_TORNADO.size)
             drawPolygons(data.polygonBuffers[PolygonType.MPD]!!, 8)
         }
         //
