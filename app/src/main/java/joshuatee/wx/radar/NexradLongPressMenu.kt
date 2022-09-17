@@ -71,10 +71,10 @@ class NexradLongPressMenu(
                     nexradState.curRadar = idx
                 }
                 setupContextMenu(
+                        activity,
                         radarLongPressItems,
                         nexradArguments.locXCurrent,
                         nexradArguments.locYCurrent,
-                        activity,
                         nexradState.surface.latLon,
                         nexradState.render.wxglNexradLevel3,
                         nexradState.render.state.rid,
@@ -92,10 +92,10 @@ class NexradLongPressMenu(
     companion object {
 
         fun setupContextMenu(
+                context: Context,
                 longPressList: MutableList<String>,
                 locX: Double,
                 locY: Double,
-                context: Context,
                 latLon: LatLon,
                 wxglNexradLevel3: WXGLNexradLevel3,
                 radarSite: String,
