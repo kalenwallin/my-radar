@@ -29,7 +29,6 @@ import joshuatee.wx.settings.RadarPreferences
 class NexradRenderData(val context: Context) {
 
     private val zoomToHideMiscFeatures = 0.5f
-
     val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
     val geographicBuffers = mapOf(
             RadarGeometryTypeEnum.StateLines to ObjectOglBuffers(RadarGeometryTypeEnum.StateLines, 0.0f),
@@ -37,13 +36,12 @@ class NexradRenderData(val context: Context) {
             RadarGeometryTypeEnum.MxLines to ObjectOglBuffers(RadarGeometryTypeEnum.MxLines, 0.0f),
             RadarGeometryTypeEnum.CountyLines to ObjectOglBuffers(RadarGeometryTypeEnum.CountyLines, 0.75f),
             RadarGeometryTypeEnum.HwLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwLines, 0.45f),
-            RadarGeometryTypeEnum.HwExtLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.00f),
+            RadarGeometryTypeEnum.HwExtLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.0f),
             RadarGeometryTypeEnum.LakeLines to ObjectOglBuffers(RadarGeometryTypeEnum.LakeLines, zoomToHideMiscFeatures)
     )
     val swoBuffers = ObjectOglBuffers(PolygonType.SWO)
     var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
     var wpcFrontPaints = mutableListOf<Int>()
-
     val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
     val locCircleBuffers = ObjectOglBuffers()
     val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
@@ -60,12 +58,4 @@ class NexradRenderData(val context: Context) {
             PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
     )
     val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
-
-    // FIXME TODO FUTURE USE
-//    val triangleBuffers = mapOf(
-//            PolygonType.HI to ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures),
-//            PolygonType.TVS to ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures),
-//            PolygonType.SPOTTER to ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures),
-//    )
-
 }
