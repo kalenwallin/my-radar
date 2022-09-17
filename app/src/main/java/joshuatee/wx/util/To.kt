@@ -35,7 +35,5 @@ object To {
 
     fun stringPadLeftZeros(s: Int, padAmount: Int) = String.format("%0" + padAmount.toString() + "d", s)
 
-//    fun stringPadLeftZeros(s: String, padAmount: Int) = String.format("%0" + padAmount.toString() + "s", s)
-
     fun stringFromFloatFixed(d: Double, precision: Int) = String.format("%." + precision.toString() + "f", d)
 }
