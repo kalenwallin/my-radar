@@ -80,7 +80,7 @@ object UtilityLevel3TextProduct {
         val product = "VWP"
         val l3BaseFn = "nidsVWP"
         val indexString = "0"
-        val url = WXGLDownload.getRadarFileUrl(radarSite, product)
+        val url = NexradDownload.getRadarFileUrl(radarSite, product)
         val inputStream = url.getInputStream()
         if (inputStream != null) {
             UtilityIO.saveInputStream(context, inputStream, l3BaseFn + indexString + "_d")

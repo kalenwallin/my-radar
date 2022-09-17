@@ -41,7 +41,7 @@ class NexradAnimation(
     fun animateDownloadFiles(frameCount: Int): List<List<String>> {
         val animArray = List(nexradState.numberOfPanes) { List(frameCount) { "" } }.toMutableList()
         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-            animArray[paneIndex] = WXGLDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.state.rid, wxglRender.state.product)
+            animArray[paneIndex] = NexradDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.state.rid, wxglRender.state.product)
             try {
                 animArray[paneIndex].indices.forEach { frameIndex ->
                     val file = File(activity.filesDir, animArray[paneIndex][frameIndex])

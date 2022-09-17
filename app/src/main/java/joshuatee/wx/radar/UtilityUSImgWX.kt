@@ -57,11 +57,11 @@ object UtilityUSImgWX {
         }
         val inputStream: InputStream?
         if (!product.contains("L2")) {
-            val url = WXGLDownload.getRadarFileUrl(radarSite, product)
+            val url = NexradDownload.getRadarFileUrl(radarSite, product)
             inputStream = url.getInputStream()
             inputStream?.let { UtilityIO.saveInputStream(context, it, "nids") }
         } else {
-            val remoteFile = WXGLDownload.getLevel2Url(radarSite)
+            val remoteFile = NexradDownload.getLevel2Url(radarSite)
             inputStream = remoteFile.getInputStream()
             inputStream?.let { UtilityIO.saveInputStream(context, it, "l2") }
             try {

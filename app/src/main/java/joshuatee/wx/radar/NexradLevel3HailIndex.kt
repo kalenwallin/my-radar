@@ -43,7 +43,7 @@ internal object NexradLevel3HailIndex {
         val fileName = hiBaseFn + fnSuffix
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite)
-        WXGLDownload.getNidsTab(context, "HI", radarSite, fileName)
+        NexradDownload.getNidsTab(context, "HI", radarSite, fileName)
         val data = UtilityLevel3TextProduct.readFile(context, fileName)
         val posn = data.parseColumn(pattern1)
         val hailPercent = data.parseColumn(pattern2)

@@ -42,7 +42,7 @@ internal object NexradLevel3StormInfo {
         val fileName = stiBaseFileName + fileNameSuffix
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite)
-        WXGLDownload.getNidsTab(context, "STI", projectionNumbers.radarSite.lowercase(Locale.US), fileName)
+        NexradDownload.getNidsTab(context, "STI", projectionNumbers.radarSite.lowercase(Locale.US), fileName)
         val data = UtilityLevel3TextProduct.readFile(context, fileName)
         val posn = data.parseColumn(pattern1)
         val motion = data.parseColumn(pattern2)

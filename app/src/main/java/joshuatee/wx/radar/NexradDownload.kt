@@ -33,7 +33,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.*
 import java.util.regex.Pattern
 
-class WXGLDownload {
+class NexradDownload {
 
     companion object {
 

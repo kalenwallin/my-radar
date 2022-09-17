@@ -48,7 +48,7 @@ object NexradRenderRadar {
         // if not empty, its part of an animation sequence
         //
         if (data.radarBuffers.fileName == "") {
-            WXGLDownload.getRadarFile(context, urlStr, state.rid, state.product, state.indexString)
+            NexradDownload.getRadarFile(context, urlStr, state.rid, state.product, state.indexString)
             data.radarBuffers.fileName = if (!state.product.contains("L2")) {
                 "nids${state.indexString}"
             } else {

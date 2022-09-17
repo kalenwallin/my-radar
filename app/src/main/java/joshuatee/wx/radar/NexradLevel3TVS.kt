@@ -40,7 +40,7 @@ internal object NexradLevel3TVS {
         val fileName = tvsBaseFn + fnSuffix
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite)
-        WXGLDownload.getNidsTab(context, "TVS", radarSite, fileName)
+        NexradDownload.getNidsTab(context, "TVS", radarSite, fileName)
         val data = UtilityLevel3TextProduct.readFile(context, fileName)
         // P  TVS    R7   216/ 50    29    57    57/ 6.5    15.9    6.5/ 22.4    18/ 6.5    &#0;
         val tvs = data.parseColumn(pattern1)
