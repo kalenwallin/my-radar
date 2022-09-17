@@ -77,7 +77,7 @@ class NexradRenderState(val paneNumber: Int) {
     // list of radar sites when long press occurs
     var closestRadarSites = listOf<RID>()
 
-    // TODO FIXME move to state
+    // is the user pressing and holding on the screen
     var displayHold = false
 
 }
