@@ -38,7 +38,6 @@ import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.ObjectNhcStormDetails
 import joshuatee.wx.radar.AwcRadarMosaicActivity
-import joshuatee.wx.radar.NexradRenderSurfaceView
 import joshuatee.wx.radar.RadarMosaicNwsActivity
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.radar.WXGLRadarActivityMultiPane
@@ -138,8 +137,8 @@ class Route() {
             Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("GOESFD"))
         }
 
-        fun forecast(context: Context, wxglSurfaceView: NexradRenderSurfaceView) {
-            Route(context, ForecastActivity::class.java, ForecastActivity.URL, arrayOf(wxglSurfaceView.newY.toString(), "-" + wxglSurfaceView.newX.toString()))
+        fun forecast(context: Context, latLon: LatLon) {
+            Route(context, ForecastActivity::class.java, ForecastActivity.URL, arrayOf(latLon.latString, latLon.lonString))
         }
 
         fun lightning(context: Context) {
