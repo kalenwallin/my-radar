@@ -33,7 +33,7 @@ import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.bzip2.Compression
 import kotlin.math.*
 
-internal object UtilityWXOGLPerf {
+internal object NexradDecodeEightBit {
 
     private const val M_180_div_PI = (180.0 / PI).toFloat()
 

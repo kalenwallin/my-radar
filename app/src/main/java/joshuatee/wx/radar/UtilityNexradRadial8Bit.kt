@@ -81,7 +81,7 @@ internal object UtilityNexradRadial8Bit {
             val rBuff = ByteBuffer.allocateDirect(32)
             rBuff.order(ByteOrder.nativeOrder())
             rBuff.position(0)
-            val numberOfRangeBins = UtilityWXOGLPerf.decode8BitWX(context, fileName, radialStart, binWord)
+            val numberOfRangeBins = NexradDecodeEightBit.decode8BitWX(context, fileName, radialStart, binWord)
             val binSize = WXGLNexrad.getBinSize(productCode.toInt()) * 0.2f * UIPreferences.widgetNexradSize.toFloat()
             val centerX = 500 + UtilityCanvasMain.xOffset.toInt()
             val centerY = 500 + UtilityCanvasMain.yOffset.toInt()
@@ -120,7 +120,7 @@ internal object UtilityNexradRadial8Bit {
                     if (tmpVal == level) {
                         levelCount += 1
                     } else {
-                        UtilityWXOGLPerf.rect8bitwx(
+                        NexradDecodeEightBit.rect8bitwx(
                             rBuff,
                             binStart,
                             binSize,

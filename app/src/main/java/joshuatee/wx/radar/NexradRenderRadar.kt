@@ -120,7 +120,7 @@ object NexradRenderRadar {
             } else if (!state.product.contains("L2")) {
                 totalBins = if (!fourBitProducts.contains(data.radarBuffers.productCode)) {
                     if (!RadarPreferences.useJni || data.radarBuffers.productCode.toInt() == 2153 || data.radarBuffers.productCode.toInt() == 2154)
-                        UtilityWXOGLPerf.decode8BitAndGenRadials(context, data.radarBuffers)
+                        NexradDecodeEightBit.decode8BitAndGenRadials(context, data.radarBuffers)
                     else {
                         Jni.decode8BitAndGenRadials(
                                 UtilityIO.getFilePath(context, data.radarBuffers.fileName),
@@ -141,7 +141,7 @@ object NexradRenderRadar {
                         )
                     }
                 } else {
-                    UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel3.binWord, wxglNexradLevel3.radialStart)
+                    NexradDecodeEightBit.genRadials(data.radarBuffers, wxglNexradLevel3.binWord, wxglNexradLevel3.radialStart)
                 }
             } else {
                 wxglNexradLevel2.binWord.position(0)
@@ -161,7 +161,7 @@ object NexradRenderRadar {
                             data.radarBuffers.productCode.toInt()
                     )
                 else
-                    UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
+                    NexradDecodeEightBit.genRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
             } // level 2 , level 3 check
         } catch (e: Exception) {
             UtilityLog.handleException(e)
