@@ -52,7 +52,6 @@ class NexradRenderState(val paneNumber: Int) {
             field = rid
             ridGlobal = rid
         }
-
     val projectionType = ProjectionType.WX_OGL
     var bgColorFRed = 0.0f
     var bgColorFGreen = 0.0f
@@ -69,14 +68,10 @@ class NexradRenderState(val paneNumber: Int) {
     var gpsLatLonTransformed = floatArrayOf(0.0f, 0.0f)
     // used in the filename for various radar files, possibly states at "1" and not "0"
     var indexString = "0"
-
     // this string is normally no string but for dual pane will be set to either 1 or 2 to differentiate timestamps
     var timeStampId = ""
-
     // list of radar sites when long press occurs
     var closestRadarSites = listOf<RID>()
-
     // is the user pressing and holding on the screen
     var displayHold = false
-
 }

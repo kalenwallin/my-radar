@@ -163,7 +163,9 @@ object NexradRenderRadar {
                 else
                     UtilityWXOGLPerf.genRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
             } // level 2 , level 3 check
-        } catch (e: Exception) { UtilityLog.handleException(e) }
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
         return totalBins
     }
 }

@@ -262,7 +262,6 @@ internal object NexradRenderUtilities {
 
     fun colorGen(colorBuff: ByteBuffer, length: Int, colors: ByteArray) {
         try {
-            // TODO FIXME should be just length ?
             if (length * 3 <= colorBuff.limit()) {
                 for (notUsed in 0 until length) {
                     if (colorBuff.hasRemaining()) colorBuff.put(colors[0])
@@ -270,7 +269,9 @@ internal object NexradRenderUtilities {
                     if (colorBuff.hasRemaining()) colorBuff.put(colors[2])
                 }
             }
-        } catch (e: Exception) { UtilityLog.handleException(e) }
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
     }
 
     fun genMercator(inBuff: ByteBuffer, outBuff: ByteBuffer, pn: ProjectionNumbers, count: Int) {
