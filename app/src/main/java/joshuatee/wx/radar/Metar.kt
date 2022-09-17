@@ -226,8 +226,6 @@ internal object Metar {
     //
     // Long press in nexrad radar uses this to find closest observation and return obs data
     //
-    // Method below is similar, please see comments below for more information
-    //
     fun findClosestMetar(context: Context, location: LatLon): String {
 //        readData(context)
 //        val localMetarSites = metarSites.toMutableList()
