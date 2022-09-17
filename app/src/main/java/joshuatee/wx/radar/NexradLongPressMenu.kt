@@ -50,9 +50,8 @@ class NexradLongPressMenu(
         }
         longPressDialogue.connect { dialog, itemIndex ->
             val item = radarLongPressItems[itemIndex]
-            doLongPressAction(
+            doLongPressAction(activity,
                     item,
-                    activity,
                     nexradState.surface.latLon,
                     nexradState.render,
                     longPressRadarSiteSwitch
@@ -149,8 +148,8 @@ class NexradLongPressMenu(
         }
 
         fun doLongPressAction(
-                s: String,
                 activity: Activity,
+                s: String,
                 latLon: LatLon,
                 wxglRender: NexradRender,
                 function: (String) -> Unit
