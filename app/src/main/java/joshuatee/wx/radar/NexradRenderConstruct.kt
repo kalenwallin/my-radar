@@ -224,7 +224,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         data.wpcFrontBuffersList.clear()
         data.wpcFrontPaints.clear()
         var coordinates: DoubleArray
-        val fronts = UtilityWpcFronts.fronts.toList()
+        val fronts = WpcFronts.fronts.toList()
         repeat(fronts.size) {
             val buff = ObjectOglBuffers()
             buff.breakSize = 30000

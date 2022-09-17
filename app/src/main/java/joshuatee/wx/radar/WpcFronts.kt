@@ -72,7 +72,7 @@ import joshuatee.wx.util.To
  
  */
 
-object UtilityWpcFronts {
+object WpcFronts {
 
     val pressureCenters = mutableListOf<PressureCenter>()
     val fronts = mutableListOf<Fronts>()

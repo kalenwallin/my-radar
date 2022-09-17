@@ -63,7 +63,7 @@ object NexradLayerDownload {
         //
         if (showWpcFronts) {
             if (PolygonType.WPC_FRONTS.pref) {
-                FutureVoid(context, { UtilityWpcFronts.get(context) }, {
+                FutureVoid(context, { WpcFronts.get(context) }, {
                     NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender)
                     NexradRenderTextObject.updateWpcFronts(wxglTextObjects)
                 })

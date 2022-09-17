@@ -399,7 +399,7 @@ class NexradRenderTextObject(
             }
             textSize = UIPreferences.textSizeNormal * RadarPreferences.textSize
             if (wxglRender.zoom < (0.5 / wxglRender.state.zoomScreenScaleFactor)) {
-                UtilityWpcFronts.pressureCenters.forEach {
+                WpcFronts.pressureCenters.forEach {
                     var color = Color.rgb(0,127,225)
                     if (it.type == PressureCenterTypeEnum.LOW) {
                         color = Color.RED
