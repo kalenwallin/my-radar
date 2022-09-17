@@ -2,7 +2,6 @@
 # TODOs
 
 ## Refactor
-* [REF] long term - would be nice to use FileStorage class from wxqt for at least memory based radar files and not save to disk
 * [REF] rename radar/WXGL* to NexradUtil*
 * [REF] rename NexradDrawUtilities to NexradRenderUtilities
 * [REF] see if WXGLSurfaceView can accept NexradRenderState instead of NexradRender (check other classes as well)
