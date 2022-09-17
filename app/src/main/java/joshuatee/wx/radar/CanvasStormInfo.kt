@@ -62,7 +62,7 @@ object CanvasStormInfo {
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite)
         try {
-            val data = UtilityLevel3TextProduct.readFile(context, stiBaseFileName)
+            val data = NexradLevel3TextProduct.readFile(context, stiBaseFileName)
             val posn = data.parseColumn(pattern1)
             val motion = data.parseColumn(pattern2)
             var posnStr = ""

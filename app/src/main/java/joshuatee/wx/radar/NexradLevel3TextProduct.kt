@@ -30,7 +30,7 @@ import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import java.io.File
 
-object UtilityLevel3TextProduct {
+object NexradLevel3TextProduct {
 
     fun readFile(context: Context, fileName: String): String {
         val ucarRandomAccessFile = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName))

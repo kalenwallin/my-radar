@@ -313,7 +313,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getContentVwp() {
         FutureText2(this,
-                { UtilityLevel3TextProduct.getVwp(this, nexradState.radarSite) })
+                { NexradLevel3TextProduct.getVwp(this, nexradState.radarSite) })
                 { data -> Route.text(this, data, nexradState.radarSite + " VAD Wind Profile") }
     }
 
