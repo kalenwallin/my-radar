@@ -60,15 +60,15 @@ class WXGLTextObject(
     private val textViewFudgeFactor = 4.05f
 
     init {
-        this.maxCitiesPerGlview = maxCitiesPerGlview / numberOfPanes
+        maxCitiesPerGlview /= numberOfPanes
         // locfrag should show fewer then full screen wxogl
         if (numberOfPanes == 1 && !wxglSurfaceView.fullScreen) {
-            this.maxCitiesPerGlview = (maxCitiesPerGlview * 0.60).toInt()
+            maxCitiesPerGlview = (maxCitiesPerGlview * 0.6).toInt()
         }
-        if (numberOfPanes != 1) {
-            this.glviewWidth = MyApplication.dm.widthPixels / (numberOfPanes / 2)
+        glviewWidth = if (numberOfPanes != 1) {
+            MyApplication.dm.widthPixels / (numberOfPanes / 2)
         } else {
-            this.glviewWidth = MyApplication.dm.widthPixels
+            MyApplication.dm.widthPixels
         }
         if (numberOfPanes != 1) {
             this.glviewHeight = MyApplication.dm.heightPixels / 2
