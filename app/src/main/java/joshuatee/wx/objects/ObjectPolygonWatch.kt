@@ -120,8 +120,8 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         val listOriginal = UtilityString.parseColumn(
                 polygonDataByType[type]!!.storage.value,
                 regex[type]!!)
-        val listOfNumbers = listOriginal.map { String.format("%4s", it).replace(' ', '0') } // TODO FIXME
-        // val listOfNumbers = listOriginal.map { To.stringPadLeftZeros(it, 4) }
+//        val listOfNumbers = listOriginal.map { String.format("%4s", it).replace(' ', '0') } // TODO FIXME
+        val listOfNumbers = listOriginal.map { To.stringPadLeftZeros(To.int(it), 4) }
         var numbersAsString = ""
         listOfNumbers.forEach {
             numbersAsString += "$it:"

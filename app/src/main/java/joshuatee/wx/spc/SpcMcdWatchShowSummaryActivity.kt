@@ -107,7 +107,7 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
         mcdList.forEach {
             if (number.contains("at")) {
 //                val mcdNo2 = String.format("%4s", it).replace(' ', '0')
-                val mcdNumber = To.stringPadLeftZeros(it, 4)
+                val mcdNumber = To.stringPadLeftZeros(To.int(it), 4)
                 val imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww" + mcdNumber + "_radar.gif"
                 mcdNumbers.add(mcdNumber)
                 bitmaps.add(imgUrl.getImage())
