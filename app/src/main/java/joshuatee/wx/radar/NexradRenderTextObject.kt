@@ -38,7 +38,7 @@ import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
 import kotlin.math.*
 
-class WXGLTextObject(
+class NexradRenderTextObject(
         private val context: Context,
         private val relativeLayout: RelativeLayout,
         private val wxglSurfaceView: WXGLSurfaceView,
@@ -489,32 +489,32 @@ class WXGLTextObject(
 
     companion object {
 
-        fun hideLabels(textObjects: List<WXGLTextObject>) {
+        fun hideLabels(textObjects: List<NexradRenderTextObject>) {
             textObjects.forEach {
                 it.hideLabels()
             }
         }
 
-        fun showLabels(textObjects: List<WXGLTextObject>) {
+        fun showLabels(textObjects: List<NexradRenderTextObject>) {
             textObjects.forEach {
                 it.addLabels()
             }
         }
 
-        fun updateSpotterLabels(textObjects: List<WXGLTextObject>) {
+        fun updateSpotterLabels(textObjects: List<NexradRenderTextObject>) {
             textObjects.forEach {
                 it.addSpottersLabels()
             }
         }
 
-        fun updateObservations(textObjects: List<WXGLTextObject>) {
+        fun updateObservations(textObjects: List<NexradRenderTextObject>) {
             textObjects.forEach {
                 it.initializeObservations()
                 it.addObservations()
             }
         }
 
-        fun updateWpcFronts(textObjects: List<WXGLTextObject>) {
+        fun updateWpcFronts(textObjects: List<NexradRenderTextObject>) {
             textObjects.forEach {
                 it.addWpcPressureCenters()
             }

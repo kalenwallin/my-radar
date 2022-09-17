@@ -45,7 +45,7 @@ class NexradStateMainScreen(context: Context, numberOfPanes: Int, homeScreenToke
                 }
                 oldRadarSites[index] = ""
                 relativeLayouts.add(RelativeLayout(context))
-                wxglTextObjects.add(WXGLTextObject(context,
+                wxglTextObjects.add(NexradRenderTextObject(context,
                         relativeLayouts[index],
                         wxglSurfaceViews[index],
                         wxglRenders[index],

@@ -87,7 +87,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     val pressureCenterLabels = mutableListOf<TextView>()
     val spotterLabels = mutableListOf<TextView>()
     val spotterTextView = mutableListOf<TextView>()
-    var wxglTextObjects = mutableListOf<WXGLTextObject>()
+    var wxglTextObjects = mutableListOf<NexradRenderTextObject>()
     var locationFragment = false
     private var activity: Activity? = null
 

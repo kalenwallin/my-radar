@@ -69,7 +69,7 @@ internal object NexradDraw {
             index: Int,
             oldRadarSites: Array<String>,
             wxglRenders: List<NexradRender>,
-            wxglTextObjects: List<WXGLTextObject>,
+            wxglTextObjects: List<NexradRenderTextObject>,
             imageMap: ObjectImageMap?,
             wxglSurfaceViews: List<WXGLSurfaceView>,
             fnGps: () -> Unit,

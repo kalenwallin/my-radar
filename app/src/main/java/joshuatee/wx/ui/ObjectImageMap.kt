@@ -26,7 +26,7 @@ import android.graphics.Color
 import android.view.View
 import joshuatee.wx.util.ImageMap
 import joshuatee.wx.MyApplication
-import joshuatee.wx.radar.WXGLTextObject
+import joshuatee.wx.radar.NexradRenderTextObject
 import joshuatee.wx.util.Utility
 
 class ObjectImageMap(
@@ -84,12 +84,12 @@ class ObjectImageMap(
         }
     }
 
-    fun showMap(wxglTextObjects: List<WXGLTextObject>) {
+    fun showMap(wxglTextObjects: List<NexradRenderTextObject>) {
         toggleMap()
         if (visibility != View.GONE) {
-            WXGLTextObject.hideLabels(wxglTextObjects)
+            NexradRenderTextObject.hideLabels(wxglTextObjects)
         } else {
-            WXGLTextObject.showLabels(wxglTextObjects)
+            NexradRenderTextObject.showLabels(wxglTextObjects)
         }
     }
 

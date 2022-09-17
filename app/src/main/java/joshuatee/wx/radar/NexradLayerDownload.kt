@@ -33,7 +33,7 @@ object NexradLayerDownload {
             context: Context,
             wxglRender: NexradRender,
             wxglSurfaceView: WXGLSurfaceView,
-            wxglTextObjects: List<WXGLTextObject>,
+            wxglTextObjects: List<NexradRenderTextObject>,
             radarUpdateFn: () -> Unit,
             showWpcFronts: Boolean = true
     ) {
@@ -65,7 +65,7 @@ object NexradLayerDownload {
             if (PolygonType.WPC_FRONTS.pref) {
                 FutureVoid(context, { UtilityWpcFronts.get(context) }, {
                     NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender)
-                    WXGLTextObject.updateWpcFronts(wxglTextObjects)
+                    NexradRenderTextObject.updateWpcFronts(wxglTextObjects)
                 })
             }
         }
@@ -87,7 +87,7 @@ object NexradLayerDownload {
                     wxglRender.construct.windBarbs()
                 }
                 if (PolygonType.OBS.pref) {
-                    WXGLTextObject.updateObservations(wxglTextObjects)
+                    NexradRenderTextObject.updateObservations(wxglTextObjects)
                 }
                 wxglSurfaceView.requestRender()
             }
@@ -141,7 +141,7 @@ object NexradLayerDownload {
             }) {
                 wxglSurfaceView.requestRender()
                 if (PolygonType.SPOTTER_LABELS.pref) {
-                    WXGLTextObject.updateSpotterLabels(wxglTextObjects)
+                    NexradRenderTextObject.updateSpotterLabels(wxglTextObjects)
                 }
             }
         }

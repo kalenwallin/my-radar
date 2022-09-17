@@ -92,7 +92,7 @@ class NexradStatePane(
             }
         }
         wxglSurfaceViews.indices.forEach {
-            wxglTextObjects.add(WXGLTextObject(activity, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
+            wxglTextObjects.add(NexradRenderTextObject(activity, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects.last().initializeLabels(activity)
         }
@@ -344,8 +344,8 @@ class NexradStatePane(
             draw(it)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 wxglSurfaceViews[it].resetView()
-                WXGLTextObject.hideLabels(wxglTextObjects)
-                WXGLTextObject.showLabels(wxglTextObjects)
+                NexradRenderTextObject.hideLabels(wxglTextObjects)
+                NexradRenderTextObject.showLabels(wxglTextObjects)
             }
         }
     }
