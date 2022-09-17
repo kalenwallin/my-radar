@@ -28,7 +28,7 @@ import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.bzip2.CBZip2InputStream
 
-internal object NexradLevel2 {
+internal object NexradLevel2Util {
 
     /**
      * Size of the file header, aka title
