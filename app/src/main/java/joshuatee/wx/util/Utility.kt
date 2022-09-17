@@ -33,7 +33,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.radar.UtilityRadar
-import joshuatee.wx.radar.UtilityRadarUI
+import joshuatee.wx.radar.NexradRenderUI
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
 import joshuatee.wx.ui.UtilityUI
@@ -231,7 +231,7 @@ object Utility {
                 "Use alt-? on the main screen and in nexrad radar to show keyboard shortcuts"
         s += GlobalVariables.newline + GlobalVariables.newline + "Diagnostics information:" + GlobalVariables.newline
         s += readPref(activity, "JOBSERVICE_TIME_LAST_RAN", "") + "  Last background update" + GlobalVariables.newline
-        s += UtilityRadarUI.getLastRadarTime(activity) + "  Last radar update" + GlobalVariables.newline
+        s += NexradRenderUI.getLastRadarTime(activity) + "  Last radar update" + GlobalVariables.newline
         s += showDiagnostics(activity)
         s += "Tablet: " + UtilityUI.isTablet().toString() + GlobalVariables.newline
         s += "Notification Cancel String: " + readPref(activity, "NOTIF_STR", "") + GlobalVariables.newline

@@ -125,7 +125,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }, {
             nexradState.draw()
             nexradUI.setSubTitle()
-            UtilityRadarUI.updateLastRadarTime(this)
+            NexradRenderUI.updateLastRadarTime(this)
         })
         nexradColorLegend.updateLegendAfterDownload()
         nexradState.oldProd = nexradState.product
@@ -171,7 +171,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         when (item.itemId) {
-            R.id.action_help -> UtilityRadarUI.showHelp(this)
+            R.id.action_help -> NexradRenderUI.showHelp(this)
             R.id.action_share -> startScreenRecord()
             R.id.action_settings -> { nexradUI.settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this,"raw:radar_legend", "Radar Markers")
@@ -228,7 +228,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             showDistanceTool = "true"
             checkOverlayPerms()
         } else {
-            UtilityRadarUI.getImageForShare(this, "0", nexradState.render.state.rid, nexradState.render.state.product)
+            NexradRenderUI.getImageForShare(this, "0", nexradState.render.state.rid, nexradState.render.state.product)
         }
     }
 

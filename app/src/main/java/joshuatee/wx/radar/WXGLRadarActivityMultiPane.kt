@@ -158,7 +158,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             nexradState.showViews()
             nexradState.draw(z)
             nexradUI.setSubTitleMultiPane()
-            UtilityRadarUI.updateLastRadarTime(this)
+            NexradRenderUI.updateLastRadarTime(this)
             if (RadarPreferences.wxoglCenterOnLocation) {
                 nexradState.wxglSurfaceViews[z].resetView()
             }
@@ -200,7 +200,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             }
         }
         when (item.itemId) {
-            R.id.action_help -> UtilityRadarUI.showHelp(this)
+            R.id.action_help -> NexradRenderUI.showHelp(this)
             R.id.action_share -> startScreenRecord()
             R.id.action_settings -> { nexradUI.settingsVisited = true; Route.settingsRadar(this) }
             R.id.action_radar_markers -> Route.image(this, "raw:radar_legend", "Radar Markers")
@@ -261,7 +261,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 //            showDistanceTool = "true"
             checkOverlayPerms()
         } else {
-            UtilityRadarUI.getImageForShare(this, "1", nexradState.render.state.rid, nexradState.render.state.product)
+            NexradRenderUI.getImageForShare(this, "1", nexradState.render.state.rid, nexradState.render.state.product)
         }
     }
 

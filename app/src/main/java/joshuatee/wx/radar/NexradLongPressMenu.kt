@@ -156,14 +156,14 @@ class NexradLongPressMenu(
         ) {
             when {
                 s.contains("miles from") -> {}
-                s.contains("Show Warning") -> UtilityRadarUI.showNearestWarning(activity, latLon)
-                s.contains("Show Watch") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.WATCH, latLon)
-                s.contains("Show MCD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MCD, latLon)
-                s.contains("Show MPD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MPD, latLon)
-                s.startsWith("Observation") -> UtilityRadarUI.getMetar(activity, latLon)
+                s.contains("Show Warning") -> NexradRenderUI.showNearestWarning(activity, latLon)
+                s.contains("Show Watch") -> NexradRenderUI.showNearestMcd(activity, PolygonType.WATCH, latLon)
+                s.contains("Show MCD") -> NexradRenderUI.showNearestMcd(activity, PolygonType.MCD, latLon)
+                s.contains("Show MPD") -> NexradRenderUI.showNearestMcd(activity, PolygonType.MPD, latLon)
+                s.startsWith("Observation") -> NexradRenderUI.getMetar(activity, latLon)
                 s.startsWith("Forecast") -> Route.forecast(activity, latLon)
-                s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, latLon)
-                s.startsWith("Radar status message") -> UtilityRadarUI.getRadarStatus(activity, radarSite)
+                s.startsWith("Meteogram") -> NexradRenderUI.showNearestMeteogram(activity, latLon)
+                s.startsWith("Radar status message") -> NexradRenderUI.getRadarStatus(activity, radarSite)
                 s.startsWith("Beam") -> {}
                 else -> function(s)
             }

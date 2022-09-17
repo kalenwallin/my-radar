@@ -29,10 +29,11 @@ import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
 
-internal object UtilityRadarUI {
+internal object NexradRenderUI {
 
     private const val lastRadarTimePref = "NEXRADDOWNLOAD_TIME_LAST_RAN"
 
+    // TODO FIXME does not belong here (or is this even needed, appears to be for settings -> about using function below)
     fun updateLastRadarTime(context: Context) {
         Utility.writePref(context, lastRadarTimePref, ObjectDateTime.getCurrentLocalTimeAsString())
     }
