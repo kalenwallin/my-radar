@@ -65,7 +65,7 @@ internal object Metar {
             val obsAlY = mutableListOf<Double>()
             val obsAlAviationColor = mutableListOf<Int>()
             data[paneNumber].obsStateOld = rid
-            val obsList = getObservationSites(context, rid)
+            val obsList = getNearbyObsSites(context, rid)
             // https://www.aviationweather.gov/metar/data?ids=KDTW%2CKARB&format=raw&date=&hours=0
             // FIXME TODO new format? https://beta.aviationweather.gov/cgi-bin/data/metar.php?ids=KORD,KSEA,KATL
             // FIXME TODO new format has each obs on single line, no HTML tags
@@ -229,14 +229,16 @@ internal object Metar {
     // Method below is similar, please see comments below for more information
     //
     fun findClosestMetar(context: Context, location: LatLon): String {
-        readData(context)
-        val localMetarSites = metarSites.toMutableList()
-        localMetarSites.forEach {
-            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
-        }
-        localMetarSites.sortBy { it.distance }
+//        readData(context)
+//        val localMetarSites = metarSites.toMutableList()
+//        localMetarSites.forEach {
+//            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
+//        }
+//        localMetarSites.sortBy { it.distance }
+
+        val localMetarSite = findClosestObservation(context, location)
         // http://weather.noaa.gov/pub/data/observations/metar/decoded/KCSV.TXT
-        return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSites[0].name + ".TXT").getHtmlSep().replace("<br>", GlobalVariables.newline)
+        return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSite.name + ".TXT").getHtmlSep().replace("<br>", GlobalVariables.newline)
     }
 
     //
@@ -278,7 +280,7 @@ internal object Metar {
     // Used only within this class in one spot
     // Used for nexrad radar when obs site is turn on
     //
-    private fun getObservationSites(context: Context, radarSite: String): String {
+    private fun getNearbyObsSites(context: Context, radarSite: String): String {
         val radarLocation = UtilityLocation.getSiteLocation(radarSite)
         val obsListSb = StringBuilder(100)
         readData(context)
