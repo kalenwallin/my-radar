@@ -30,7 +30,7 @@ import androidx.recyclerview.widget.RecyclerView
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
-import joshuatee.wx.radar.WXGLNexrad
+import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectDialogue
@@ -65,7 +65,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
         type = intent.getStringArrayExtra(TYPE)!![0]
         typeAsInt = type.toIntOrNull() ?: 94
         cardList = findViewById(R.id.cardList)
-        setTitle(ObjectColorPalette.radarColorPalette[typeAsInt]!!, WXGLNexrad.productCodeStringToName[typeAsInt]!!)
+        setTitle(ObjectColorPalette.radarColorPalette[typeAsInt]!!, NexradUtil.productCodeStringToName[typeAsInt]!!)
         prefToken = "RADAR_COLOR_PALETTE_$type"
         setupFab()
         rowListItem = allItemList

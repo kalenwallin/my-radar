@@ -25,7 +25,7 @@ import android.content.Context
 import joshuatee.wx.R
 import joshuatee.wx.util.Utility
 
-object WXGLNexrad {
+object NexradUtil {
 
     fun isProductTdwr(product: String) = product.startsWith("TV") || product == "TZL" || product.startsWith("TZ")
 

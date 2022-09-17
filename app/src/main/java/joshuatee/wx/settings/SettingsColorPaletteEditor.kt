@@ -31,7 +31,7 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.radar.WXGLNexrad
+import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.radarcolorpalettes.UtilityColorPalette
 import joshuatee.wx.ui.BaseActivity
@@ -57,7 +57,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         arguments = intent.getStringArrayExtra(URL)!!
         type = arguments[0]
         typeAsInt = type.toIntOrNull() ?: 94
-        setTitle("Palette Editor", WXGLNexrad.productCodeStringToName[typeAsInt]!!)
+        setTitle("Palette Editor", NexradUtil.productCodeStringToName[typeAsInt]!!)
         setupUI()
         formattedDate = ObjectDateTime.getDateAsString("MMdd")
         name = if (arguments[2].contains("false")) {

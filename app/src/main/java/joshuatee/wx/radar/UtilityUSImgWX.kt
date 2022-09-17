@@ -45,14 +45,9 @@ object UtilityUSImgWX {
 
     fun layeredImg(context: Context, radarSiteArg: String, product: String): Bitmap {
         var radarSite = radarSiteArg
-//        var tdwr = false
-//        var ridTdwr = ""
         var scaleType = ProjectionType.WX_RENDER
-        if (WXGLNexrad.isProductTdwr(product)) {
-//            ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
-//            tdwr = true
-//            radarSite = ridTdwr
-            radarSite = WXGLNexrad.getTdwrFromRid(radarSite)
+        if (NexradUtil.isProductTdwr(product)) {
+            radarSite = NexradUtil.getTdwrFromRid(radarSite)
             scaleType = ProjectionType.WX_RENDER_48
         }
         val inputStream: InputStream?
@@ -82,9 +77,6 @@ object UtilityUSImgWX {
             } else {
                 UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
             }
-//            if (tdwr) {
-//                radarSite = ridTdwr
-//            }
             UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
             layers.add(colorDrawable)
@@ -99,14 +91,9 @@ object UtilityUSImgWX {
 
     fun layeredImgFromFile(context: Context, radarSiteArg: String, product: String, idxStr: String): Bitmap {
         var radarSite = radarSiteArg
-//        var tdwr = false
-//        var ridTdwr = ""
         var scaleType = ProjectionType.WX_RENDER
-        if (WXGLNexrad.isProductTdwr(product)) {
-//            ridTdwr = WXGLNexrad.getTdwrFromRid(radarSite)
-//            tdwr = true
-//            radarSite = ridTdwr
-            radarSite = WXGLNexrad.getTdwrFromRid(radarSite)
+        if (NexradUtil.isProductTdwr(product)) {
+            radarSite = NexradUtil.getTdwrFromRid(radarSite)
             scaleType = ProjectionType.WX_RENDER_48
         }
         val layers = mutableListOf<Drawable>()
@@ -134,7 +121,7 @@ object UtilityUSImgWX {
 
     fun bitmapForColorPalette(context: Context, product: Int): Bitmap {
         val fileName = "nids_dvn_" + product + "_archive"
-        UtilityIO.saveRawToInternalStorage(context, WXGLNexrad.productCodeStringToResourceFile[product] ?: R.raw.dvn94, fileName)
+        UtilityIO.saveRawToInternalStorage(context, NexradUtil.productCodeStringToResourceFile[product] ?: R.raw.dvn94, fileName)
         val layers = mutableListOf<Drawable>()
         val colorDrawable = if (RadarPreferences.blackBg) {
             ColorDrawable(Color.BLACK)
@@ -143,7 +130,7 @@ object UtilityUSImgWX {
         }
         try {
             val bitmapCanvas = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
-            UtilityNexradRadial8Bit.decodeAndPlot(context, bitmapCanvas, fileName, WXGLNexrad.productCodeStringToCode[product] ?: "N0Q")
+            UtilityNexradRadial8Bit.decodeAndPlot(context, bitmapCanvas, fileName, NexradUtil.productCodeStringToCode[product] ?: "N0Q")
             layers.add(colorDrawable)
             layers.add(BitmapDrawable(context.resources, bitmapCanvas))
         } catch (e: Exception) {

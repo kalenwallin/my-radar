@@ -50,7 +50,7 @@ class NexradDownload {
                 "HKI", "HMO", "HKM", "HWA", "APD", "ACG", "AIH", "AHG", "AKC", "ABC", "AEC", "GUA" -> "p"
                 else -> "k"
             }
-            if (WXGLNexrad.isProductTdwr(product)) {
+            if (NexradUtil.isProductTdwr(product)) {
                 ridPrefix = ""
             }
             return ridPrefix

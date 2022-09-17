@@ -138,8 +138,8 @@ class NexradLevel2 {
             val milliSeconds = msecs.int
             val date = ObjectDateTime.radarTimeL2(days2, milliSeconds)
             val radarInfo = date.toString() + GlobalVariables.newline + "Product Code: " + productCode.toString()
-            WXGLNexrad.writeRadarInfo(context, radarStatusStr, radarInfo)
-            binSize = WXGLNexrad.getBinSize(productCode.toInt())
+            NexradUtil.writeRadarInfo(context, radarStatusStr, radarInfo)
+            binSize = NexradUtil.getBinSize(productCode.toInt())
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }

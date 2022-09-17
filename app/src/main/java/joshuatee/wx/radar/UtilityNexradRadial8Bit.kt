@@ -68,7 +68,7 @@ internal object UtilityNexradRadial8Bit {
             val volumeScanDate = dis.readUnsignedShort().toShort()
             val volumeScanTime = dis.readInt()
             val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
-            WXGLNexrad.writeRadarTimeForWidget(context, date.toString())
+            NexradUtil.writeRadarTimeForWidget(context, date.toString())
 //            dis.skipBytes(74)
             dis.close()
             val rangeBinAlloc = 1390 // 460 for reflect, set to max possible for velocity - was 1200 for velocity, TZL requires 1390
@@ -82,7 +82,7 @@ internal object UtilityNexradRadial8Bit {
             rBuff.order(ByteOrder.nativeOrder())
             rBuff.position(0)
             val numberOfRangeBins = NexradDecodeEightBit.forCanvas(context, fileName, radialStart, binWord)
-            val binSize = WXGLNexrad.getBinSize(productCode.toInt()) * 0.2f * UIPreferences.widgetNexradSize.toFloat()
+            val binSize = NexradUtil.getBinSize(productCode.toInt()) * 0.2f * UIPreferences.widgetNexradSize.toFloat()
             val centerX = 500 + UtilityCanvasMain.xOffset.toInt()
             val centerY = 500 + UtilityCanvasMain.yOffset.toInt()
             val paint = Paint()

@@ -35,7 +35,7 @@ object NexradRenderRadar {
         data.radarBuffers.fileName = fileName
         // added to allow animations to skip a frame and continue
         // comment2 - the comment above does not apply to the following 7 lines, not sure why this is here
-        if (WXGLNexrad.isProductTdwr(state.product)) {
+        if (NexradUtil.isProductTdwr(state.product)) {
             val oldRid = state.rid
             if (state.rid == "") {
                 state.rid = oldRid

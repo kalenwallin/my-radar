@@ -80,7 +80,7 @@ internal object UtilityNexradRadial4Bit {
                         "Radar height: " + heightOfRadar.toInt().toString() + GlobalVariables.newline +
                         "Radar Lat: " + latitudeOfRadar.toString() + GlobalVariables.newline +
                         "Radar Lon: " + longitudeOfRadar.toString() + GlobalVariables.newline
-                WXGLNexrad.writeRadarInfo(context, "", radarInfo)
+                NexradUtil.writeRadarInfo(context, "", radarInfo)
                 dis.skipBytes(68)
                 dis.skipBytes(20)
                 val numberOfRangeBins = dis.readUnsignedShort()
@@ -152,7 +152,7 @@ internal object UtilityNexradRadial4Bit {
                 graphColor2[13] = Color.parseColor("#EF0000")
                 graphColor2[14] = Color.parseColor("#FE0000")
                 graphColor2[15] = Color.parseColor("#9000A0")
-                val binSize = WXGLNexrad.getBinSize(productCode.toInt())
+                val binSize = NexradUtil.getBinSize(productCode.toInt())
                 val centerX = 500
                 val centerY = 500
                 var xy1: FloatArray

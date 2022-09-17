@@ -128,9 +128,9 @@ class NexradUI(
 
     fun showRadarScanInfo() {
         if (nexradState.numberOfPanes == 1) {
-            ObjectDialogue(activity, WXGLNexrad.getRadarInfo(activity, ""))
+            ObjectDialogue(activity, NexradUtil.getRadarInfo(activity, ""))
         } else {
-            val scanInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(activity, (it + 1).toString()) }
+            val scanInfoList = nexradState.wxglRenders.indices.map { NexradUtil.getRadarInfo(activity, (it + 1).toString()) }
             ObjectDialogue(activity, scanInfoList.joinToString(GlobalVariables.newline + GlobalVariables.newline))
         }
     }
@@ -142,7 +142,7 @@ class NexradUI(
     }
 
     fun setSubTitle() {
-        val items = WXGLNexrad.getRadarInfo(activity,"").split(" ")
+        val items = NexradUtil.getRadarInfo(activity,"").split(" ")
         if (items.size > 3) {
             activity.toolbar.subtitle = items[3]
             if (ObjectDateTime.isRadarTimeOld(items[3]))
@@ -173,7 +173,7 @@ class NexradUI(
         // make sure the list is the correct size (more then 3 elements)
         // create another list consisting of the 4th item of each list (the HH:MM:SS)
         // set the subtitle to a string which is the new list joined by "/"
-        val radarInfoList = nexradState.wxglRenders.indices.map { WXGLNexrad.getRadarInfo(activity, (it + 1).toString()) }
+        val radarInfoList = nexradState.wxglRenders.indices.map { NexradUtil.getRadarInfo(activity, (it + 1).toString()) }
         val tmpArray = radarInfoList.map { it.split(" ") }
         if (tmpArray.all { it.size > 3}) {
             val tmpArray2 = tmpArray.map { it[3] }
@@ -223,7 +223,7 @@ class NexradUI(
                     locationManager?.requestLocationUpdates(
                             LocationManager.GPS_PROVIDER,
                             (RadarPreferences.locationUpdateInterval * 1000).toLong(),
-                            WXGLNexrad.radarLocationUpdateDistanceInMeters,
+                            NexradUtil.radarLocationUpdateDistanceInMeters,
                             locationListener
                     )
                 }

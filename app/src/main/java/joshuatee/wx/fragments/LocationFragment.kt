@@ -306,7 +306,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun getRadarTimeStampForHomescreen(radarSite: String): String {
-        val tokens = WXGLNexrad.getRadarInfo(MyApplication.appContext, radarSite).split(" ")
+        val tokens = NexradUtil.getRadarInfo(MyApplication.appContext, radarSite).split(" ")
         val timestamp = if (tokens.size > 3) {
             tokens[3]
         } else {

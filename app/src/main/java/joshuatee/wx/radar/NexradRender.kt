@@ -113,7 +113,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     // compute projection numbers based of LAT/LON of radar site
     fun initializeGeometry() {
         totalBins = 0
-        if (WXGLNexrad.isProductTdwr(state.product)) {
+        if (NexradUtil.isProductTdwr(state.product)) {
             // not sure how we would get in a situation where rid == "" and a TDWR product is selected
             // but no harm to leave it around for now
             val oldRid = state.rid

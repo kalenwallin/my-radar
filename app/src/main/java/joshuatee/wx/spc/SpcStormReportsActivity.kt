@@ -38,7 +38,7 @@ import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.radar.WXGLNexrad
+import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
@@ -274,7 +274,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         var radarSite = UtilityLocation.getNearestOffice("RADAR", LatLon(x, y))
         time = time.take(3)
         if (prod == "TR0" || prod == "TV0") {
-            radarSite = WXGLNexrad.getTdwrFromRid(radarSite)
+            radarSite = NexradUtil.getTdwrFromRid(radarSite)
         }
         if (To.int(stormReports[id].time) < 1000) {
             monthStr = To.stringPadLeftZeros(month + 1, 2)

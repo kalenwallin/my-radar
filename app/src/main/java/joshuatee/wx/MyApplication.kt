@@ -33,7 +33,7 @@ import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.RadarGeometry
-import joshuatee.wx.radar.WXGLNexrad
+import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radarcolorpalettes.ColorPalettes
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.settings.*
@@ -102,7 +102,7 @@ class MyApplication : Application() {
             UtilityHomeScreen.setupMap()
             RadarPreferences.radarGeometrySetColors()
             NotificationPreferences.initPreferences()
-            WXGLNexrad.colorPaletteProducts.forEach {
+            NexradUtil.colorPaletteProducts.forEach {
                 ObjectColorPalette.radarColorPalette[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
                 ObjectColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
             }

@@ -71,7 +71,7 @@ class NexradAnimation(
 
     private fun progressUpdateSinglePane(vararg values: String) {
         if (To.int(values[1]) > 1) {
-            val items = WXGLNexrad.getRadarInfo(activity, "").split(" ")
+            val items = NexradUtil.getRadarInfo(activity, "").split(" ")
             if (items.size > 3)
                 activity.toolbar.subtitle = items[3] + " (" + values[0] + "/" + values[1] + ")"
             else

@@ -169,8 +169,8 @@ class NexradLevel3 internal constructor() {
                 iBuff.order(ByteOrder.nativeOrder())
             }
             dis.close()
-            binSize = WXGLNexrad.getBinSize(productCode.toInt())
-            numberOfRangeBins = WXGLNexrad.getNumberRangeBins(productCode.toInt())
+            binSize = NexradUtil.getBinSize(productCode.toInt())
+            numberOfRangeBins = NexradUtil.getNumberRangeBins(productCode.toInt())
         } catch (e: IOException) {
             UtilityLog.handleException(e)
         } catch (e: OutOfMemoryError) {
@@ -183,9 +183,9 @@ class NexradLevel3 internal constructor() {
     private fun writeTime(context: Context, volumeScanDate: Short, volumeScanTime: Int, radarStatus: String, site: String) {
         val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
         val radarInfo = formatRadarString(date)
-        WXGLNexrad.writeRadarInfo(context, radarStatus, radarInfo)
+        NexradUtil.writeRadarInfo(context, radarStatus, radarInfo)
         // decodeAndPlotFourBit did not 2nd this 2nd write
-        WXGLNexrad.writeRadarInfo(context, radarStatus + site.uppercase(Locale.US), radarInfo)
+        NexradUtil.writeRadarInfo(context, radarStatus + site.uppercase(Locale.US), radarInfo)
         timestamp = radarInfo
     }
 
@@ -271,7 +271,7 @@ class NexradLevel3 internal constructor() {
             } else {
                 NexradDecodeFourBit.radial(context, fileName, radialStart, binWord)
             }
-            binSize = WXGLNexrad.getBinSize(productCode.toInt())
+            binSize = NexradUtil.getBinSize(productCode.toInt())
         } catch (e: IOException) {
             UtilityLog.handleException(e)
         }  catch (e: Exception) {

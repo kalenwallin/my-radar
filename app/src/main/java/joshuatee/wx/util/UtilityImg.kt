@@ -41,7 +41,7 @@ import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.MyApplication
 import joshuatee.wx.radar.UtilityUSImgWX
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.radar.WXGLNexrad
+import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.ui.UtilityUI
 
 object UtilityImg {
@@ -188,7 +188,7 @@ object UtilityImg {
 
     // used in UtilityUSImgWX for nexrad
     fun drawText(context: Context, bitmap: Bitmap): Bitmap {
-        val radarStatus = WXGLNexrad.readRadarTimeForWidget(context)
+        val radarStatus = NexradUtil.readRadarTimeForWidget(context)
         try {
             val scale = context.resources.displayMetrics.density
             val canvas = Canvas(bitmap)

@@ -85,7 +85,7 @@ internal object UtilityNexradL2 {
         Level2.decode(context, DECOMP_FN, binWord, radialStartAngle, productCode, days, msecs)
         val centerX = 500
         val centerY = 500
-        val binSize = WXGLNexrad.getBinSize(productCode)
+        val binSize = NexradUtil.getBinSize(productCode)
         var xy1: FloatArray
         var xy2: FloatArray
         var xy3: FloatArray
