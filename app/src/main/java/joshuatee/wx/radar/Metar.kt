@@ -78,7 +78,7 @@ internal object Metar {
 //            val html = "https://beta.aviationweather.gov/cgi-bin/data/metar.php?ids=$obsList".getHtmlWithNewLine()
 //            val metarsTmp = html.split(GlobalVariables.newline)
 
-            val metars = condenseObs(metarsTmp)
+            val metars = condense(metarsTmp)
 
             if (!initializedObsMap) {
                 val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
@@ -229,7 +229,7 @@ internal object Metar {
     // Method below is similar, please see comments below for more information
     //
     fun findClosestMetar(context: Context, location: LatLon): String {
-        readMetarData(context)
+        readData(context)
         val localMetarSites = metarSites.toMutableList()
         localMetarSites.forEach {
             it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
@@ -251,7 +251,7 @@ internal object Metar {
     // K1BW 41.5166666667 -104.0
     //
 
-    @Synchronized private fun readMetarData(context: Context) {
+    @Synchronized private fun readData(context: Context) {
         if (metarSites.isEmpty()) {
             val metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
             val metarDataAsList = metarDataRaw.split("\n").dropLastWhile { it.isEmpty() }
@@ -263,7 +263,7 @@ internal object Metar {
     }
 
     fun findClosestObservation(context: Context, location: LatLon, index: Int = 0): RID {
-        readMetarData(context)
+        readData(context)
         val localMetarSites = metarSites.toMutableList()
         localMetarSites.forEach {
             it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
@@ -281,7 +281,7 @@ internal object Metar {
     private fun getObservationSites(context: Context, radarSite: String): String {
         val radarLocation = UtilityLocation.getSiteLocation(radarSite)
         val obsListSb = StringBuilder(100)
-        readMetarData(context)
+        readData(context)
         val obsSiteRange = 200.0
         var currentDistance: Double
         metarSites.forEach {
@@ -296,7 +296,7 @@ internal object Metar {
     }
 
     // used to condense a list of metar that contains multiple entries for one site, newest is first so simply grab first/append
-    private fun condenseObs(list: List<String>): List<String> {
+    private fun condense(list: List<String>): List<String> {
         val siteMap = mutableMapOf<String, Boolean>()
         val goodObsList = mutableListOf<String>()
         list.forEach {
