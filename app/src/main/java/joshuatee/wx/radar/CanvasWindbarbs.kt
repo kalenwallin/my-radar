@@ -86,11 +86,11 @@ object CanvasWindbarbs {
                     val startLength = 0.0
                     var start = ExternalGlobalCoordinates(locXDbl, locYDbl)
                     var ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, 0.0, startLength)
-                    stormList += CanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
+                    stormList += Projection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
                     start = ExternalGlobalCoordinates(ec.latitude, ec.longitude)
                     ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, barbLength * nmScaleFactor * barbLengthScaleFactor)
                     val end = ExternalGlobalCoordinates(ec.latitude, ec.longitude)
-                    stormList += CanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
+                    stormList += Projection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
                     val barbCount = length / 10
                     var halfBarb = false
                     var oneHalfBarb = false
@@ -130,7 +130,7 @@ object CanvasWindbarbs {
         wbCircleXArr.indices.forEach { k ->
             if (Metar.data[index].obsArrAviationColor.size > k) {
                 paint.color = Metar.data[index].obsArrAviationColor[k]
-                val list = CanvasProjection.computeMercatorNumbers(wbCircleXArr[k].toFloat(), wbCircleYArr[k].toFloat(), projectionNumbers)
+                val list = Projection.computeMercatorNumbers(wbCircleXArr[k].toFloat(), wbCircleYArr[k].toFloat(), projectionNumbers)
                 val pixXInit = list[0]
                 val pixYInit = list[1]
                 canvas.drawCircle(pixXInit, pixYInit, 5.0f, paint)

@@ -30,7 +30,7 @@ import kotlin.math.sin
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
-import joshuatee.wx.radar.CanvasProjection
+import joshuatee.wx.radar.Projection
 
 class LatLon() {
 
@@ -175,10 +175,10 @@ class LatLon() {
         fun latLonListToListOfDoubles(latLons: List<LatLon>, projectionNumbers: ProjectionNumbers): List<Double> {
             val warningList = mutableListOf<Double>()
             if (latLons.isNotEmpty()) {
-                val startCoordinates = CanvasProjection.computeMercatorNumbers(latLons[0], projectionNumbers).toList()
+                val startCoordinates = Projection.computeMercatorNumbers(latLons[0], projectionNumbers).toList()
                 warningList += startCoordinates
                 (1 until latLons.size).forEach { index ->
-                    val coordinates = CanvasProjection.computeMercatorNumbers(latLons[index], projectionNumbers).toList()
+                    val coordinates = Projection.computeMercatorNumbers(latLons[index], projectionNumbers).toList()
                     warningList += coordinates
                     warningList += coordinates
                 }

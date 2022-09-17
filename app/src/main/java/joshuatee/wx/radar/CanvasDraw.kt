@@ -74,7 +74,7 @@ internal object CanvasDraw {
         }
         paint.textSize = textSize.toFloat()
         UtilityCities.list.forEach {
-            val coordinates = CanvasProjection.computeMercatorNumbers(it.x, it.y, projectionNumbers)
+            val coordinates = Projection.computeMercatorNumbers(it.x, it.y, projectionNumbers)
             if (textSize > 0) {
                 canvas.drawText(
                         RegExp.comma.split(it.city)[0],
@@ -100,7 +100,7 @@ internal object CanvasDraw {
         }
         val x = To.double(Location.x)
         val y = To.double(Location.y.replace("-", ""))
-        val coordinates = CanvasProjection.computeMercatorNumbers(x, y, projectionNumbers)
+        val coordinates = Projection.computeMercatorNumbers(x, y, projectionNumbers)
         paint.color = RadarPreferences.colorLocdot
         canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
     }
@@ -170,7 +170,7 @@ internal object CanvasDraw {
         genericByteBuffer.position(0)
         try {
             val tmpBuffer = ByteBuffer.allocateDirect(genericByteBuffer.capacity())
-            CanvasProjection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
+            Projection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
             tmpBuffer.position(0)
             while (tmpBuffer.position() < tmpBuffer.capacity()) {
                 path.moveTo(tmpBuffer.float, tmpBuffer.float)

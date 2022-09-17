@@ -109,9 +109,6 @@ object UtilityUSImgWX {
         } else {
             UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
         }
-//        if (tdwr) {
-//            radarSite = ridTdwr
-//        }
         CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
         layers.add(colorDrawable)

@@ -70,11 +70,11 @@ internal object NexradLevel3StormInfo {
                 val nm2 = motNumbers[s + 1].toDouble()
                 var start = ExternalGlobalCoordinates(location)
                 var ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
-                stormList += CanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toList()
+                stormList += Projection.computeMercatorNumbers(ec, projectionNumbers).toList()
                 start = ExternalGlobalCoordinates(ec)
                 ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, nm2 * 1852.0)
                 // mercator expects lat/lon to both be positive as many products have this
-                val coordinates = CanvasProjection.computeMercatorNumbers(ec, projectionNumbers)
+                val coordinates = Projection.computeMercatorNumbers(ec, projectionNumbers)
                 stormList += coordinates.toList()
                 val ecArr = mutableListOf<ExternalGlobalCoordinates>()
                 val latLons = mutableListOf<LatLon>()
@@ -85,7 +85,7 @@ internal object NexradLevel3StormInfo {
                             nm2 * 1852.0 * z.toDouble() * 0.25
                         )
                     )
-                    latLons.add(LatLon(CanvasProjection.computeMercatorNumbers(ecArr[z], projectionNumbers)))
+                    latLons.add(LatLon(Projection.computeMercatorNumbers(ecArr[z], projectionNumbers)))
                 }
                 if (nm2 > 0.01) {
                     start = ExternalGlobalCoordinates(ec)

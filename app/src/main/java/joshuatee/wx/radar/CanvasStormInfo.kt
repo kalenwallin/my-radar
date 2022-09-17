@@ -89,16 +89,16 @@ object CanvasStormInfo {
                     val nm2 = To.double(motNumbers[s + 1])
                     var start = ExternalGlobalCoordinates(location)
                     var ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
-                    stormList += CanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toList()
+                    stormList += Projection.computeMercatorNumbers(ec, projectionNumbers).toList()
                     start = ExternalGlobalCoordinates(ec)
                     ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, nm2 * 1852.0)
                     // mercator expects lat/lon to both be positive as many products have this
-                    val list = CanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
+                    val list = Projection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
                     val ecList = mutableListOf<ExternalGlobalCoordinates>()
                     val latLons = mutableListOf<LatLon>()
                     (0..3).forEach { z ->
                         ecList.add(ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, nm2 * 1852.0 * z.toDouble() * 0.25))
-                        latLons.add(LatLon(CanvasProjection.computeMercatorNumbers(ecList[z], projectionNumbers)))
+                        latLons.add(LatLon(Projection.computeMercatorNumbers(ecList[z], projectionNumbers)))
                     }
                     stormList += list
                     val endPoint = list.toDoubleArray()
@@ -134,11 +134,11 @@ object CanvasStormInfo {
             val list: List<Float>
             val list2: List<Float>
             if (projectionType.isMercator) {
-                list = CanvasProjection.computeMercatorNumbers(stormLists[i], stormLists[i + 1], projectionNumbers)
-                list2 = CanvasProjection.computeMercatorNumbers(stormLists[i + 2], stormLists[i + 3], projectionNumbers)
+                list = Projection.computeMercatorNumbers(stormLists[i], stormLists[i + 1], projectionNumbers)
+                list2 = Projection.computeMercatorNumbers(stormLists[i + 2], stormLists[i + 3], projectionNumbers)
             } else {
-                list = CanvasProjection.computeMercatorNumbers(stormLists[i], stormLists[i + 1], projectionNumbers)
-                list2 = CanvasProjection.computeMercatorNumbers(stormLists[i + 2], stormLists[i + 3], projectionNumbers)
+                list = Projection.computeMercatorNumbers(stormLists[i], stormLists[i + 1], projectionNumbers)
+                list2 = Projection.computeMercatorNumbers(stormLists[i + 2], stormLists[i + 3], projectionNumbers)
             }
             wallPath.reset()
             wallPath.moveTo(list[0], list[1])
@@ -160,7 +160,7 @@ object CanvasStormInfo {
         list.add(startPoint.lon)
         val start = ExternalGlobalCoordinates(ecArr)
         val ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, startBearing, distance)
-        list += CanvasProjection.computeMercatorNumbers(ec, pn).toList()
+        list += Projection.computeMercatorNumbers(ec, pn).toList()
     }
 
     private fun drawLine(
@@ -174,6 +174,6 @@ object CanvasStormInfo {
         list.add(startPoint[0])
         list.add(startPoint[1])
         val ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, startBearing, distance)
-        list += CanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1.0, pn).toList()
+        list += Projection.computeMercatorNumbers(ec.latitude, ec.longitude * -1.0, pn).toList()
     }
 }

@@ -27,7 +27,7 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.ProjectionNumbers
 import kotlin.math.*
 
-object CanvasProjection {
+object Projection {
 
     fun computeMercatorFloatToBuffer(numBuffer: ByteBuffer, tmpBuffer: ByteBuffer, projectionNumbers: ProjectionNumbers) {
         numBuffer.position(0)
