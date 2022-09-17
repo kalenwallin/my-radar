@@ -100,7 +100,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         buffers.breakSize = 15000
         buffers.chunkCount = 1
         val totalBinsGeneric = list.size / 4
-        var remainder = 0
+        val remainder: Int
         if (totalBinsGeneric < buffers.breakSize) {
             buffers.breakSize = totalBinsGeneric
             remainder = buffers.breakSize
