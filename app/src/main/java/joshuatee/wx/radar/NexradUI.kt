@@ -137,7 +137,7 @@ class NexradUI(
 
     fun setTitleWithWarningCounts() {
         if (RadarPreferences.warnings) {
-            activity.title = nexradState.product + " " + WXGLPolygonWarnings.getCountString()
+            activity.title = nexradState.product + " " + Warnings.getCountString()
         }
     }
 

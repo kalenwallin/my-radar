@@ -68,14 +68,14 @@ internal object NexradRenderUI {
     private fun getMeteogramUrl(obsSite: String) = "https://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=$obsSite"
 
     fun showNearestWarning(context: Context, latLon: LatLon) {
-        val url = WXGLPolygonWarnings.show(latLon)
+        val url = Warnings.show(latLon)
         if (url != "") {
             Route.hazard(context, url)
         }
     }
 
     fun showNearestMcd(context: Context, polygonType: PolygonType, latLon: LatLon) {
-        val numberString = UtilityWatch.show(latLon, polygonType)
+        val numberString = Watch.show(latLon, polygonType)
         if (numberString != "") {
             Route.mcd(context, numberString, polygonType.toString())
         }

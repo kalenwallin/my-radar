@@ -27,7 +27,7 @@ import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectPolygonWatch
 
-internal object UtilityWatch {
+internal object Watch {
 
     fun add(projectionNumbers: ProjectionNumbers, polygonType: PolygonType): List<Double> {
         val warningList = mutableListOf<Double>()

@@ -23,7 +23,7 @@ package joshuatee.wx.objects
 
 import android.content.Context
 import android.graphics.Color
-import joshuatee.wx.radar.WXGLPolygonWarnings
+import joshuatee.wx.radar.Warnings
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownloadNws
@@ -147,7 +147,7 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
             var count = 0
             polygonList.forEach {
                 if (polygonDataByType[it]!!.isEnabled) {
-                    count += WXGLPolygonWarnings.getCount(it)
+                    count += Warnings.getCount(it)
                 }
             }
             return count > 0

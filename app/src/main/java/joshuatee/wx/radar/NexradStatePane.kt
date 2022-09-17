@@ -301,7 +301,7 @@ class NexradStatePane(
             s.trimEnd()
         }
         if (updateWithWarnings) {
-            title += " " + WXGLPolygonWarnings.getCountString()
+            title += " " + Warnings.getCountString()
         }
         return title
     }

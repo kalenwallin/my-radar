@@ -29,7 +29,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
-import joshuatee.wx.radar.WXGLPolygonWarnings
+import joshuatee.wx.radar.Warnings
 
 object UtilitySpc {
 
@@ -141,10 +141,10 @@ object UtilitySpc {
         // US Warnings
         var usWarnPresent = false
         if (UIPreferences.checktor) {
-            usWarnPresent = WXGLPolygonWarnings.areWarningsPresent()
+            usWarnPresent = Warnings.arePresent()
         }
         val tabStr = if (usWarnPresent) {
-            UIPreferences.tabHeaders[2] + " W" + WXGLPolygonWarnings.getCountString()
+            UIPreferences.tabHeaders[2] + " W" + Warnings.getCountString()
         } else {
             UIPreferences.tabHeaders[2]
         }

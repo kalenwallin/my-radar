@@ -25,7 +25,7 @@ import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.objects.*
 import joshuatee.wx.util.ProjectionNumbers
 
-internal object WXGLPolygonWarnings {
+internal object Warnings {
 
     fun add(projectionNumbers: ProjectionNumbers, warn: ObjectPolygonWarning): List<Double> {
         val html = warn.getData()
@@ -57,7 +57,7 @@ internal object WXGLPolygonWarnings {
                 getCount(PolygonWarningType.TornadoWarning).toString() + "," +
                 getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
 
-    fun areWarningsPresent(): Boolean {
+    fun arePresent(): Boolean {
         val tStormCount = getCount(PolygonWarningType.ThunderstormWarning)
         val torCount = getCount(PolygonWarningType.TornadoWarning)
         val floodCount = getCount(PolygonWarningType.FlashFloodWarning)
