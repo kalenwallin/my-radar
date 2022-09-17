@@ -76,7 +76,9 @@ class NexradLongPressMenu(
                         nexradArguments.locYCurrent,
                         activity,
                         nexradState.surface.latLon,
-                        nexradState.render,
+                        nexradState.render.wxglNexradLevel3,
+                        nexradState.render.state.rid,
+                        nexradState.render.state.closestRadarSites,
                         longPressDialogue
                 )
             } else {
@@ -95,21 +97,23 @@ class NexradLongPressMenu(
                 locY: Double,
                 context: Context,
                 latLon: LatLon,
-                wxglRender: NexradRender,
+                wxglNexradLevel3: WXGLNexradLevel3,
+                radarSite: String,
+                closestRadarSites: List<RID>,
                 longPressDialogue: ObjectDialogue
         ) {
             longPressList.clear()
             val dist = LatLon.distance(LatLon(locX, locY), latLon, DistanceUnit.MILE)
-            val ridX = To.double(Utility.getRadarSiteX(wxglRender.state.rid))
-            val ridY = -1.0 * To.double(Utility.getRadarSiteY(wxglRender.state.rid))
+            val ridX = To.double(Utility.getRadarSiteX(radarSite))
+            val ridY = -1.0 * To.double(Utility.getRadarSiteY(radarSite))
             val distRid = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.MILE)
             val distRidKm = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.KM)
             val latLonTitle = latLon.prettyPrint()
             longPressDialogue.setTitle(latLonTitle)
             longPressList.add(dist.toString().take(6) + " miles from location")
-            longPressList.add(distRid.toString().take(6) + " miles from " + wxglRender.state.rid)
-            val heightAgl = UtilityMath.getRadarBeamHeight(wxglRender.wxglNexradLevel3.degree.toDouble(), distRidKm)
-            val heightMsl = wxglRender.wxglNexradLevel3.radarHeight + heightAgl
+            longPressList.add(distRid.toString().take(6) + " miles from " + radarSite)
+            val heightAgl = UtilityMath.getRadarBeamHeight(wxglNexradLevel3.degree.toDouble(), distRidKm)
+            val heightMsl = wxglNexradLevel3.radarHeight + heightAgl
             longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
             if (PolygonType.WPC_FRONTS.pref) {
                 var wpcFrontsTimeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
@@ -119,7 +123,7 @@ class NexradLongPressMenu(
                 }
                 longPressList.add("WPC Fronts: $wpcFrontsTimeStamp")
             }
-            longPressList += wxglRender.state.closestRadarSites.map {
+            longPressList += closestRadarSites.map {
                 it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
             }
             val obsSite = UtilityMetar.findClosestObservation(context, latLon)
@@ -140,7 +144,7 @@ class NexradLongPressMenu(
             longPressList.add("Observation: " + obsSite.name + " (" + obsSite.distance.roundToInt() + " mi)")
             longPressList.add("Forecast: $latLonTitle")
             longPressList.add("Meteogram: " + obsSite.name)
-            longPressList.add("Radar status message: " + wxglRender.state.closestRadarSites.first().name)
+            longPressList.add("Radar status message: " + closestRadarSites.first().name)
             longPressDialogue.show()
         }
 
