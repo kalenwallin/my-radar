@@ -2,6 +2,9 @@
 
 # Developer ChangeLog
 
+## 55719 2022_09_17
+* [REF] rename files in radar/ part2
+
 ## 55718 2022_09_17
 * [REF] Android Studio update to Dolphin
 * [REF] inspect code revealed resources that could be removed
