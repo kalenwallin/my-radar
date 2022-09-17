@@ -33,7 +33,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import java.util.*
 
-class WXGLNexradLevel3 internal constructor() {
+class NexradLevel3 internal constructor() {
 
     // https://www.roc.noaa.gov/WSR88D/BuildInfo/Files.aspx
     // https://www.roc.noaa.gov/wsr88d/PublicDocs/ICDs/2620001X.pdf

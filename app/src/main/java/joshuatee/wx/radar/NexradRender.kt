@@ -77,8 +77,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                 NexradRenderUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
             }
         }
-    private val wxglNexradLevel2 = WXGLNexradLevel2()
-    val wxglNexradLevel3 = WXGLNexradLevel3()
+    private val wxglNexradLevel2 = NexradLevel2()
+    val wxglNexradLevel3 = NexradLevel3()
     val construct = NexradRenderConstruct(context, state, data, ::scaleLength)
 
     init {

@@ -38,7 +38,7 @@ class ObjectOglRadarBuffers(val context: Context, var bgColor: Int) : ObjectOglB
     val colormap: ObjectColorPalette
         get() = ObjectColorPalette.colorMap[productCode.toInt()]!!
 
-    fun extractL3Data(rd: WXGLNexradLevel3) {
+    fun extractL3Data(rd: NexradLevel3) {
         productCode = rd.productCode
         binSize = rd.binSize
         numRangeBins = rd.numberOfRangeBins.toInt()
@@ -47,7 +47,7 @@ class ObjectOglRadarBuffers(val context: Context, var bgColor: Int) : ObjectOglB
         }
     }
 
-    fun extractL2Data(rd: WXGLNexradLevel2) {
+    fun extractL2Data(rd: NexradLevel2) {
         numberOfRadials = rd.radialStartAngle.capacity() / 4
         binSize = rd.binSize
         numRangeBins = rd.numberOfRangeBins

@@ -60,8 +60,8 @@ object NexradRenderRadar {
     fun decodeRadarHeader(context: Context,
             data: NexradRenderData,
             state: NexradRenderState,
-            wxglNexradLevel2: WXGLNexradLevel2,
-            wxglNexradLevel3: WXGLNexradLevel3,
+            wxglNexradLevel2: NexradLevel2,
+            wxglNexradLevel3: NexradLevel3,
             performDecomp: Boolean
     ) {
         //
@@ -100,8 +100,8 @@ object NexradRenderRadar {
     fun createRadials(context: Context,
             data: NexradRenderData,
             state: NexradRenderState,
-            wxglNexradLevel2: WXGLNexradLevel2,
-            wxglNexradLevel3: WXGLNexradLevel3,
+            wxglNexradLevel2: NexradLevel2,
+            wxglNexradLevel3: NexradLevel3,
     ): Int {
         //
         // decode the radar file after setting up the color map

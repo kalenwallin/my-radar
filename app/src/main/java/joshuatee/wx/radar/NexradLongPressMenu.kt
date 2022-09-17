@@ -96,7 +96,7 @@ class NexradLongPressMenu(
                 locX: Double,
                 locY: Double,
                 latLon: LatLon,
-                wxglNexradLevel3: WXGLNexradLevel3,
+                wxglNexradLevel3: NexradLevel3,
                 radarSite: String,
                 closestRadarSites: List<RID>,
                 longPressDialogue: ObjectDialogue

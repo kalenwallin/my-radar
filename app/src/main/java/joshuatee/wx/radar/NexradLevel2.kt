@@ -30,7 +30,7 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 
-class WXGLNexradLevel2 {
+class NexradLevel2 {
 
     val radialStartAngle: ByteBuffer = ByteBuffer.allocateDirect(720 * 4)
     var binSize = 0.0f
