@@ -26,7 +26,7 @@ import joshuatee.wx.Extensions.getHtmlSep
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.util.To
 
-object UtilitySpotter {
+object SpotterUtil {
 
     internal val spotterList = mutableListOf<Spotter>()
     private val reportsList = mutableListOf<SpotterReports>()

@@ -191,7 +191,7 @@ class NexradRenderTextObject(
                 // spotter list make copy first
                 // multiple bug reports against this
                 // look at performance impact
-                val spotterListCopy = UtilitySpotter.spotterList.toList()
+                val spotterListCopy = SpotterUtil.spotterList.toList()
                 spotterListCopy.forEach {
                     checkAndDrawText(
                             wxglSurfaceView.spotterLabels,
@@ -299,24 +299,24 @@ class NexradRenderTextObject(
             hideSpotter()
             wxglSurfaceView.spotterTextView.clear()
             var indexSpotter = 0
-            while (indexSpotter < UtilitySpotter.spotterList.size) {
-                if (UtilitySpotter.spotterList[indexSpotter].unique == WXGLRadarActivity.spotterId) {
+            while (indexSpotter < SpotterUtil.spotterList.size) {
+                if (SpotterUtil.spotterList[indexSpotter].unique == WXGLRadarActivity.spotterId) {
                     break
                 }
                 indexSpotter += 1
             }
             var indexSpotterReport = 0
-            while (indexSpotterReport < UtilitySpotter.reports.size) {
-                if (UtilitySpotter.reports[indexSpotterReport].uniq == WXGLRadarActivity.spotterId) {
+            while (indexSpotterReport < SpotterUtil.reports.size) {
+                if (SpotterUtil.reports[indexSpotterReport].uniq == WXGLRadarActivity.spotterId) {
                     report = true
                     break
                 }
                 indexSpotterReport += 1
             }
             val latLon = if (!report) {
-                UtilitySpotter.spotterList[indexSpotter].latLon
+                SpotterUtil.spotterList[indexSpotter].latLon
             } else {
-                UtilitySpotter.reports[indexSpotterReport].latLon
+                SpotterUtil.reports[indexSpotterReport].latLon
             }
             scale = getScale()
             oglrZoom = 1.0f
@@ -334,9 +334,9 @@ class NexradRenderTextObject(
                 if (drawText) {
                     if (!report) {
                         wxglSurfaceView.spotterTextView[0].text =
-                        UtilitySpotter.spotterList[indexSpotter].lastName.replace("0FAV ", "")
+                                SpotterUtil.spotterList[indexSpotter].lastName.replace("0FAV ", "")
                     } else {
-                        wxglSurfaceView.spotterTextView[0].text = UtilitySpotter.reports[indexSpotterReport].type
+                        wxglSurfaceView.spotterTextView[0].text = SpotterUtil.reports[indexSpotterReport].type
                     }
                 }
             } else {

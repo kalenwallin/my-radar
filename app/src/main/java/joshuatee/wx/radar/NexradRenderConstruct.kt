@@ -334,9 +334,9 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         spotterBuffers.isInitialized = false
         spotterBuffers.lenInit = PolygonType.SPOTTER.size
         spotterBuffers.triangleCount = 6
-        UtilitySpotter.get(context)
-        spotterBuffers.xList = UtilitySpotter.x
-        spotterBuffers.yList = UtilitySpotter.y
+        SpotterUtil.get(context)
+        spotterBuffers.xList = SpotterUtil.x
+        spotterBuffers.yList = SpotterUtil.y
         triangles(spotterBuffers)
     }
 

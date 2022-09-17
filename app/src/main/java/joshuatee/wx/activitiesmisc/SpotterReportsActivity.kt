@@ -24,7 +24,7 @@ package joshuatee.wx.activitiesmisc
 import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.objects.Route
-import joshuatee.wx.radar.UtilitySpotter
+import joshuatee.wx.radar.SpotterUtil
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.BaseActivity
@@ -41,7 +41,7 @@ class SpotterReportsActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
         objectRecyclerViewGeneric = ObjectRecyclerViewGeneric(this, R.id.card_list)
-        val adapterSpotterReports = AdapterSpotterReports(UtilitySpotter.reports)
+        val adapterSpotterReports = AdapterSpotterReports(SpotterUtil.reports)
         objectRecyclerViewGeneric.adapter = adapterSpotterReports
         updateTitles()
         adapterSpotterReports.setOnItemClickListener(object : AdapterSpotterReports.MyClickListener {
@@ -50,17 +50,17 @@ class SpotterReportsActivity : BaseActivity() {
     }
 
     override fun onRestart() {
-        objectRecyclerViewGeneric.adapter = AdapterSpotterReports(UtilitySpotter.reports)
+        objectRecyclerViewGeneric.adapter = AdapterSpotterReports(SpotterUtil.reports)
         updateTitles()
         super.onRestart()
     }
 
     private fun updateTitles() {
-        setTitle(UtilitySpotter.reports.size.toString() + " Spotter reports", ObjectDateTime.gmtTime("HH:mm") + " UTC")
+        setTitle(SpotterUtil.reports.size.toString() + " Spotter reports", ObjectDateTime.gmtTime("HH:mm") + " UTC")
     }
 
     private fun itemSelected(position: Int) {
-        val radarSite = UtilityLocation.getNearestOffice("RADAR", UtilitySpotter.reports[position].latLon)
-        Route.radarWithOneSpotter(this, radarSite, UtilitySpotter.reports[position].uniq)
+        val radarSite = UtilityLocation.getNearestOffice("RADAR", SpotterUtil.reports[position].latLon)
+        Route.radarWithOneSpotter(this, radarSite, SpotterUtil.reports[position].uniq)
     }
 }

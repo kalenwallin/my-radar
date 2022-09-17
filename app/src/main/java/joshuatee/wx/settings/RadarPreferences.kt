@@ -217,7 +217,7 @@ object RadarPreferences {
             it.timer.resetTimer()
         }
         Metar.timer.resetTimer()
-        UtilitySpotter.timer.resetTimer()
+        SpotterUtil.timer.resetTimer()
         SwoDayOne.timer.resetTimer()
     }
 

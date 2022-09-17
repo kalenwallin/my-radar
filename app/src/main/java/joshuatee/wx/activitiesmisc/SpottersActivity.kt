@@ -33,7 +33,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.Spotter
-import joshuatee.wx.radar.UtilitySpotter
+import joshuatee.wx.radar.SpotterUtil
 import joshuatee.wx.settings.BottomSheetFragment
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.BaseActivity
@@ -95,7 +95,7 @@ class SpottersActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureVoid(this, { spotterList = UtilitySpotter.get(this).toMutableList() }, ::showText)
+        FutureVoid(this, { spotterList = SpotterUtil.get(this).toMutableList() }, ::showText)
     }
 
     private fun showText() {
