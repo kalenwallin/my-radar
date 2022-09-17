@@ -51,10 +51,10 @@ internal object UtilityRadarUI {
                 }
     }
 
-    fun getMetar(activity: Context, latLon: LatLon) {
-        FutureText2(activity,
-                { UtilityMetar.findClosestMetar(activity, latLon) })
-                { s -> ObjectDialogue(activity, s) }
+    fun getMetar(context: Context, latLon: LatLon) {
+        FutureText2(context,
+                { UtilityMetar.findClosestMetar(context, latLon) })
+                { s -> ObjectDialogue(context, s) }
     }
 
     fun showNearestMeteogram(context: Context, latLon: LatLon) {
@@ -80,14 +80,13 @@ internal object UtilityRadarUI {
         }
     }
 
-    fun getImageForShare(activity: Activity, wxglRender: NexradRender, indexString: String) {
-        FutureBytes2(activity, { UtilityUSImgWX.layeredImgFromFile(
-                activity,
-                wxglRender.state.rid,
-                wxglRender.state.product,
+    fun getImageForShare(activity: Activity, indexString: String, radarSite: String, product: String) {
+        FutureBytes2(activity, { UtilityUSImgWX.layeredImgFromFile(activity,
+                radarSite,
+                product,
                 indexString)
         }) { bitmapForShare -> UtilityShare.bitmap(activity,
-                wxglRender.state.rid + " (" + Utility.getRadarSiteName(wxglRender.state.rid) + ") " + wxglRender.state.product,
+                radarSite + " (" + Utility.getRadarSiteName(radarSite) + ") " + product,
                 bitmapForShare
         )}
     }

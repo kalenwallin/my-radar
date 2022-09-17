@@ -228,7 +228,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             showDistanceTool = "true"
             checkOverlayPerms()
         } else {
-            UtilityRadarUI.getImageForShare(this, nexradState.render, "0")
+            UtilityRadarUI.getImageForShare(this, "0", nexradState.render.state.rid, nexradState.render.state.product)
         }
     }
 
