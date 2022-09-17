@@ -53,7 +53,7 @@ class NexradLongPressMenu(
             doLongPressAction(activity,
                     item,
                     nexradState.surface.latLon,
-                    nexradState.render,
+                    nexradState.render.state.closestRadarSites.first().name,
                     longPressRadarSiteSwitch
             )
             dialog.dismiss()
@@ -151,7 +151,7 @@ class NexradLongPressMenu(
                 activity: Activity,
                 s: String,
                 latLon: LatLon,
-                wxglRender: NexradRender,
+                radarSite: String,
                 function: (String) -> Unit
         ) {
             when {
@@ -163,7 +163,7 @@ class NexradLongPressMenu(
                 s.startsWith("Observation") -> UtilityRadarUI.getMetar(latLon, activity)
                 s.startsWith("Forecast") -> Route.forecast(activity, latLon)
                 s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, latLon)
-                s.startsWith("Radar status message") -> UtilityRadarUI.getRadarStatus(activity, wxglRender)
+                s.startsWith("Radar status message") -> UtilityRadarUI.getRadarStatus(activity, radarSite)
                 s.startsWith("Beam") -> {}
                 else -> function(s)
             }

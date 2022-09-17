@@ -39,14 +39,13 @@ internal object UtilityRadarUI {
 
     fun getLastRadarTime(context: Context) = Utility.readPref(context, lastRadarTimePref, "")
 
-    fun getRadarStatus(activity: Activity, wxglRender: NexradRender) {
-        val radar = wxglRender.state.closestRadarSites.first().name
+    fun getRadarStatus(activity: Activity, radarSite: String) {
         FutureText2(activity,
-                { DownloadText.radarStatusMessage(activity, radar) })
+                { DownloadText.radarStatusMessage(activity, radarSite) })
                 { s ->
                     var radarStatus = s
                     if (radarStatus == "") {
-                        radarStatus = "The current radar status for $radar is not available."
+                        radarStatus = "The current radar status for $radarSite is not available."
                     }
                     ObjectDialogue(activity, radarStatus)
                 }
