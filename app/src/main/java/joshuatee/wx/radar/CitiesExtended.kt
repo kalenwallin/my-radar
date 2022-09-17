@@ -38,8 +38,8 @@ internal object CitiesExtended {
         if (!initialized) {
             cities.clear()
             initialized = true
-            var latitude: Double
-            var longitude: Double
+//            var latitude: Double
+//            var longitude: Double
             var tokens: Array<String>
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.cityall)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
@@ -48,16 +48,16 @@ internal object CitiesExtended {
             lon = Array(lines.size) { 0.0 }
             for (index in lines.indices) {
                 tokens = RegExp.comma.split(lines[index])
-                latitude = tokens[2].toDoubleOrNull() ?: 0.0
-                longitude = (tokens[3].replace("-", "")).toDoubleOrNull() ?: 0.0
+//                latitude = tokens[2].toDoubleOrNull() ?: 0.0
+//                longitude = (tokens[3].replace("-", "")).toDoubleOrNull() ?: 0.0
                 if (tokens.size > 4) {
                     cities.add(CityExt(tokens[0], tokens[1]))
                 } else {
                     cities.add(CityExt(tokens[0], tokens[1]))
                 }
                 labels[index] = tokens[1].trim() + ", " + tokens[0]
-                lat[index] = latitude
-                lon[index] = longitude
+                lat[index] = tokens[2].toDoubleOrNull() ?: 0.0
+                lon[index] = (tokens[3].replace("-", "")).toDoubleOrNull() ?: 0.0
             }
         }
     }
