@@ -227,15 +227,7 @@ internal object Metar {
     // Long press in nexrad radar uses this to find closest observation and return obs data
     //
     fun findClosestMetar(context: Context, location: LatLon): String {
-//        readData(context)
-//        val localMetarSites = metarSites.toMutableList()
-//        localMetarSites.forEach {
-//            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
-//        }
-//        localMetarSites.sortBy { it.distance }
-
         val localMetarSite = findClosestObsSite(context, location)
-        // http://weather.noaa.gov/pub/data/observations/metar/decoded/KCSV.TXT
         return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSite.name + ".TXT").getHtmlSep().replace("<br>", GlobalVariables.newline)
     }
 
