@@ -114,17 +114,6 @@ object NexradLayerDownload {
         }
 
         //
-        // FIXME TODO future use, incorporate spotter as well
-        //
-//        listOf(PolygonType.TVS, PolygonType.HI).forEach {
-//            if (it.pref) {
-//                FutureVoid(context, { wxglRender.constructTrianglesGeneric(it) }) {
-//                    wxglSurfaceView.requestRender()
-//                }
-//            }
-//        }
-
-        //
         // Storm Tracks (STI)
         //
         if (PolygonType.STI.pref) {
