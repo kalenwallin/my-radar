@@ -267,9 +267,9 @@ class WXGLNexradLevel3 internal constructor() {
             dis.skipBytes(32)
             dis.close()
             numberOfRangeBins = if (productCode.toInt() == 37 || productCode.toInt() == 38 || productCode.toInt() == 41 || productCode.toInt() == 57) {
-                UtilityWXOGLPerfL3FourBit.decodeRaster(context, fileName, binWord)
+                NexradDecodeFourBit.raster(context, fileName, binWord)
             } else {
-                UtilityWXOGLPerfL3FourBit.decodeRadial(context, fileName, radialStart, binWord)
+                NexradDecodeFourBit.radial(context, fileName, radialStart, binWord)
             }
             binSize = WXGLNexrad.getBinSize(productCode.toInt())
         } catch (e: IOException) {
