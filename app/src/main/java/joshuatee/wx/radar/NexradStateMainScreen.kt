@@ -26,11 +26,7 @@ import android.widget.RelativeLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.RadarPreferences
 
-class NexradStateMainScreen(
-        activityReference: Context,
-        numberOfPanes: Int,
-        homeScreenTokens: List<String>
-) : NexradState(numberOfPanes) {
+class NexradStateMainScreen(context: Context, numberOfPanes: Int, homeScreenTokens: List<String>) : NexradState(numberOfPanes) {
 
     var oldRadarSites = Array(numberOfPanes) { "" }
 
@@ -48,15 +44,15 @@ class NexradStateMainScreen(
                     wxglRenders[index].state.rid = ""
                 }
                 oldRadarSites[index] = ""
-                relativeLayouts.add(RelativeLayout(activityReference))
-                wxglTextObjects.add(WXGLTextObject(activityReference,
+                relativeLayouts.add(RelativeLayout(context))
+                wxglTextObjects.add(WXGLTextObject(context,
                         relativeLayouts[index],
                         wxglSurfaceViews[index],
                         wxglRenders[index],
                         1, 4))
                 wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
                 wxglSurfaceViews[index].locationFragment = true
-                wxglTextObjects[index].initializeLabels(activityReference)
+                wxglTextObjects[index].initializeLabels(context)
                 relativeLayouts[index].addView(wxglSurfaceViews[index])
                 index += 1
             }
