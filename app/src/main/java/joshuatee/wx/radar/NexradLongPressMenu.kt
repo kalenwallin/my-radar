@@ -160,7 +160,7 @@ class NexradLongPressMenu(
                 s.contains("Show Watch") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.WATCH, latLon)
                 s.contains("Show MCD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MCD, latLon)
                 s.contains("Show MPD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MPD, latLon)
-                s.startsWith("Observation") -> UtilityRadarUI.getMetar(latLon, activity)
+                s.startsWith("Observation") -> UtilityRadarUI.getMetar(activity, latLon)
                 s.startsWith("Forecast") -> Route.forecast(activity, latLon)
                 s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, latLon)
                 s.startsWith("Radar status message") -> UtilityRadarUI.getRadarStatus(activity, radarSite)

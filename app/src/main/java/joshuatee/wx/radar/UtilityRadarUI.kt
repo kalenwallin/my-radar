@@ -51,7 +51,7 @@ internal object UtilityRadarUI {
                 }
     }
 
-    fun getMetar(latLon: LatLon, activity: Context) {
+    fun getMetar(activity: Context, latLon: LatLon) {
         FutureText2(activity,
                 { UtilityMetar.findClosestMetar(activity, latLon) })
                 { s -> ObjectDialogue(activity, s) }
