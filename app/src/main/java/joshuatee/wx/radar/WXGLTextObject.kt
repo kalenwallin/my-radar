@@ -70,10 +70,10 @@ class WXGLTextObject(
         } else {
             MyApplication.dm.widthPixels
         }
-        if (numberOfPanes != 1) {
-            this.glviewHeight = MyApplication.dm.heightPixels / 2
+        glviewHeight = if (numberOfPanes != 1) {
+            MyApplication.dm.heightPixels / 2
         } else {
-            this.glviewHeight = MyApplication.dm.heightPixels
+            MyApplication.dm.heightPixels
         }
         projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
         layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
