@@ -41,7 +41,7 @@ internal object Metar {
     // 0-3 are for nexrad radar
     // 4 is for the main screen
     // 5 is for canvas
-    val metarDataList = List(6) { MetarData() }
+    val data = List(6) { MetarData() }
     // A data structure (map) consisting of a Lat/Lon string array for each Obs site
     // A flag is used to track if it's been initialized
     private var initializedObsMap = false
@@ -56,7 +56,7 @@ internal object Metar {
     private val pattern5: Pattern = Pattern.compile("SM (.*?) M?[0-9]{2}/")
 
     fun getStateMetarArrayForWXOGL(context: Context, rid: String, paneNumber: Int) {
-        if (timer.isRefreshNeeded(context) || rid != metarDataList[paneNumber].obsStateOld) {
+        if (timer.isRefreshNeeded(context) || rid != data[paneNumber].obsStateOld) {
             val obsAl = mutableListOf<String>()
             val obsAlExt = mutableListOf<String>()
             val obsAlWb = mutableListOf<String>()
@@ -64,7 +64,7 @@ internal object Metar {
             val obsAlX = mutableListOf<Double>()
             val obsAlY = mutableListOf<Double>()
             val obsAlAviationColor = mutableListOf<Int>()
-            metarDataList[paneNumber].obsStateOld = rid
+            data[paneNumber].obsStateOld = rid
             val obsList = getObservationSites(context, rid)
             // https://www.aviationweather.gov/metar/data?ids=KDTW%2CKARB&format=raw&date=&hours=0
             // FIXME TODO new format? https://beta.aviationweather.gov/cgi-bin/data/metar.php?ids=KORD,KSEA,KATL
@@ -206,20 +206,20 @@ internal object Metar {
                     }
                 }
             }
-            metarDataList[paneNumber].obsArr = obsAl.toList()
-            metarDataList[paneNumber].obsArrExt = obsAlExt.toList()
-            metarDataList[paneNumber].obsArrWb = obsAlWb.toList()
-            metarDataList[paneNumber].x = DoubleArray(obsAlX.size)
+            data[paneNumber].obsArr = obsAl.toList()
+            data[paneNumber].obsArrExt = obsAlExt.toList()
+            data[paneNumber].obsArrWb = obsAlWb.toList()
+            data[paneNumber].x = DoubleArray(obsAlX.size)
 
             obsAlX.indices.forEach {
-                metarDataList[paneNumber].x[it] = obsAlX[it]
+                data[paneNumber].x[it] = obsAlX[it]
             }
-            metarDataList[paneNumber].y = DoubleArray(obsAlY.size)
+            data[paneNumber].y = DoubleArray(obsAlY.size)
             obsAlY.indices.forEach {
-                metarDataList[paneNumber].y[it] = obsAlY[it]
+                data[paneNumber].y[it] = obsAlY[it]
             }
-            metarDataList[paneNumber].obsArrWbGust = obsAlWbGust.toList()
-            metarDataList[paneNumber].obsArrAviationColor = obsAlAviationColor.toList()
+            data[paneNumber].obsArrWbGust = obsAlWbGust.toList()
+            data[paneNumber].obsArrAviationColor = obsAlAviationColor.toList()
         }
     }
 

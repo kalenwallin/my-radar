@@ -40,8 +40,8 @@ object UtilityCanvasWindbarbs {
     fun draw(context: Context, projectionType: ProjectionType, bitmap: Bitmap, radarSite: String, isGust: Boolean, index: Int) {
         val textSize = 22
         Metar.getStateMetarArrayForWXOGL(context, radarSite, 5)
-        val wbCircleXArr = Metar.metarDataList[index].x
-        val wbCircleYArr = Metar.metarDataList[index].y
+        val wbCircleXArr = Metar.data[index].x
+        val wbCircleYArr = Metar.data[index].y
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
@@ -56,9 +56,9 @@ object UtilityCanvasWindbarbs {
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         val stormList = mutableListOf<Double>()
         val arrWb = if (!isGust) {
-            Metar.metarDataList[index].obsArrWb
+            Metar.data[index].obsArrWb
         } else {
-            Metar.metarDataList[index].obsArrWbGust
+            Metar.data[index].obsArrWbGust
         }
         try {
             val degreeShift = 180.00
@@ -128,8 +128,8 @@ object UtilityCanvasWindbarbs {
         canvas.drawLines(stormListArr, paint)
         // draw aviation circle on top
         wbCircleXArr.indices.forEach { k ->
-            if (Metar.metarDataList[index].obsArrAviationColor.size > k) {
-                paint.color = Metar.metarDataList[index].obsArrAviationColor[k]
+            if (Metar.data[index].obsArrAviationColor.size > k) {
+                paint.color = Metar.data[index].obsArrAviationColor[k]
                 val list = UtilityCanvasProjection.computeMercatorNumbers(wbCircleXArr[k].toFloat(), wbCircleYArr[k].toFloat(), projectionNumbers)
                 val pixXInit = list[0]
                 val pixYInit = list[1]

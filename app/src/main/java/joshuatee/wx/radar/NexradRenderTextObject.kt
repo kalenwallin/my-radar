@@ -435,8 +435,8 @@ class NexradRenderTextObject(
                 oglrZoom = wxglRender.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.textSize
-            val obsArr = Metar.metarDataList[paneNumber].obsArr.toList()
-            val obsArrExt = Metar.metarDataList[paneNumber].obsArrExt.toList()
+            val obsArr = Metar.data[paneNumber].obsArr.toList()
+            val obsArrExt = Metar.data[paneNumber].obsArrExt.toList()
             if (wxglRender.zoom > 0.5) {
                 obsArr.indices.forEach {
                     if (it < obsArr.size && it < obsArrExt.size) {
