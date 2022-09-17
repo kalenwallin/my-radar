@@ -29,14 +29,12 @@ import joshuatee.wx.util.UtilityIO
 internal object CitiesExtended {
 
     private var initialized = false
-    val cities = mutableListOf<CityExt>()
     var labels = arrayOf<String>()
     var lat = arrayOf<Double>()
     var lon = arrayOf<Double>()
 
     fun create(context: Context) {
         if (!initialized) {
-            cities.clear()
             initialized = true
             var tokens: Array<String>
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.cityall)
@@ -46,11 +44,6 @@ internal object CitiesExtended {
             lon = Array(lines.size) { 0.0 }
             for (index in lines.indices) {
                 tokens = RegExp.comma.split(lines[index])
-                if (tokens.size > 4) {
-                    cities.add(CityExt(tokens[0], tokens[1]))
-                } else {
-                    cities.add(CityExt(tokens[0], tokens[1]))
-                }
                 labels[index] = tokens[1].trim() + ", " + tokens[0]
                 lat[index] = tokens[2].toDoubleOrNull() ?: 0.0
                 lon[index] = (tokens[3].replace("-", "")).toDoubleOrNull() ?: 0.0

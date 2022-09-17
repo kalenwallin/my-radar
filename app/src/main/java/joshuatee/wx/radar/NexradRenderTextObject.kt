@@ -94,7 +94,8 @@ class NexradRenderTextObject(
             textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.textSize
             val cityMinZoom = 0.50
             if (wxglRender.zoom > cityMinZoom) {
-                val cityExtLength = CitiesExtended.cities.size
+//                val cityExtLength = CitiesExtended.cities1.size
+                val cityExtLength = CitiesExtended.labels.size
                 for (index in 0 until cityExtLength) {
                     if (wxglSurfaceView.cities.size < maxCitiesPerGlview) {
                         checkAndDrawText(
