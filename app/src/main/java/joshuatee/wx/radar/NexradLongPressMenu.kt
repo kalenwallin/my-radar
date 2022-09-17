@@ -53,7 +53,7 @@ class NexradLongPressMenu(
             doLongPressAction(
                     item,
                     activity,
-                    nexradState.surface,
+                    nexradState.surface.latLon,
                     nexradState.render,
                     longPressRadarSiteSwitch
             )
@@ -149,19 +149,19 @@ class NexradLongPressMenu(
         fun doLongPressAction(
                 s: String,
                 activity: Activity,
-                wxglSurfaceView: NexradRenderSurfaceView,
+                latLon: LatLon,
                 wxglRender: NexradRender,
                 function: (String) -> Unit
         ) {
             when {
                 s.contains("miles from") -> {}
-                s.contains("Show Warning") -> UtilityRadarUI.showNearestWarning(activity, wxglSurfaceView.latLon)
-                s.contains("Show Watch") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.WATCH, wxglSurfaceView.latLon)
-                s.contains("Show MCD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MCD, wxglSurfaceView.latLon)
-                s.contains("Show MPD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MPD, wxglSurfaceView.latLon)
-                s.startsWith("Observation") -> UtilityRadarUI.getMetar(wxglSurfaceView.latLon, activity)
-                s.startsWith("Forecast") -> Route.forecast(activity, wxglSurfaceView.latLon)
-                s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, wxglSurfaceView.latLon)
+                s.contains("Show Warning") -> UtilityRadarUI.showNearestWarning(activity, latLon)
+                s.contains("Show Watch") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.WATCH, latLon)
+                s.contains("Show MCD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MCD, latLon)
+                s.contains("Show MPD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MPD, latLon)
+                s.startsWith("Observation") -> UtilityRadarUI.getMetar(latLon, activity)
+                s.startsWith("Forecast") -> Route.forecast(activity, latLon)
+                s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, latLon)
                 s.startsWith("Radar status message") -> UtilityRadarUI.getRadarStatus(activity, wxglRender)
                 s.startsWith("Beam") -> {}
                 else -> function(s)
