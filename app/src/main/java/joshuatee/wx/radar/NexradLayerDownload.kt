@@ -73,7 +73,7 @@ object NexradLayerDownload {
         // SPC Convective Outlook
         //
         if (PolygonType.SWO.pref) {
-            FutureVoid(context, { UtilitySwoDayOne.get(context) }) {
+            FutureVoid(context, { SwoDayOne.get(context) }) {
                 wxglRender.construct.swoLines()
                 wxglSurfaceView.requestRender()
             }

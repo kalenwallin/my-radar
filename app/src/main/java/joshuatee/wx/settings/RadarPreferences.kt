@@ -29,7 +29,7 @@ import joshuatee.wx.objects.ObjectPolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.*
 import joshuatee.wx.radar.Metar
-import joshuatee.wx.radar.UtilitySwoDayOne
+import joshuatee.wx.radar.SwoDayOne
 import joshuatee.wx.ui.UtilityUI
 
 object RadarPreferences {
@@ -218,7 +218,7 @@ object RadarPreferences {
         }
         Metar.timer.resetTimer()
         UtilitySpotter.timer.resetTimer()
-        UtilitySwoDayOne.timer.resetTimer()
+        SwoDayOne.timer.resetTimer()
     }
 
     private fun getInitialPreference(pref: String, initValue: Int) = MyApplication.preferences.getInt(pref, initValue)

@@ -32,7 +32,7 @@ import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.To
 
-internal object UtilitySwoDayOne {
+internal object SwoDayOne {
 
     val timer = DownloadTimer("SWO")
     val polygonBy = mutableMapOf<Int, List<Double>>()

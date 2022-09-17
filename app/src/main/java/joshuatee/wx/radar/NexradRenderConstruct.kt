@@ -186,7 +186,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
 
     @Synchronized fun swoLines() {
         data.swoBuffers.isInitialized = false
-        val hashSwo = UtilitySwoDayOne.polygonBy.toMap()
+        val hashSwo = SwoDayOne.polygonBy.toMap()
         var coordinates: DoubleArray
         val fSize = (0..4).filter { hashSwo[it] != null }.sumOf { hashSwo.getOrElse(it) { listOf() }.size }
         data.swoBuffers.breakSize = 15000
@@ -202,12 +202,12 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         (0..4).forEach {
             if (hashSwo[it] != null) {
                 for (j in hashSwo.getOrElse(it) { listOf() }.indices step 4) {
-                    data.swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
-                    data.swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
-                    data.swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
-                    data.swoBuffers.putColor(Color.red(UtilitySwoDayOne.colors[it]).toByte())
-                    data.swoBuffers.putColor(Color.green(UtilitySwoDayOne.colors[it]).toByte())
-                    data.swoBuffers.putColor(Color.blue(UtilitySwoDayOne.colors[it]).toByte())
+                    data.swoBuffers.putColor(Color.red(SwoDayOne.colors[it]).toByte())
+                    data.swoBuffers.putColor(Color.green(SwoDayOne.colors[it]).toByte())
+                    data.swoBuffers.putColor(Color.blue(SwoDayOne.colors[it]).toByte())
+                    data.swoBuffers.putColor(Color.red(SwoDayOne.colors[it]).toByte())
+                    data.swoBuffers.putColor(Color.green(SwoDayOne.colors[it]).toByte())
+                    data.swoBuffers.putColor(Color.blue(SwoDayOne.colors[it]).toByte())
                     coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j], (hashSwo.getOrElse(it) { listOf() }[j + 1] * -1.0f), state.projectionNumbers)
                     data.swoBuffers.putFloat(coordinates[0].toFloat())
                     data.swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
