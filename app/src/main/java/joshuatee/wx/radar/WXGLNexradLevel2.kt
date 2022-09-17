@@ -74,7 +74,7 @@ class WXGLNexradLevel2 {
                     val dis = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName), "r", 1024 * 256 * 10)
                     dis.bigEndian = true
                     dis.close()
-                    UtilityWXOGLPerfL2.level2Decompress(context, fileName, decompFileName, productCode.toInt())
+                    NexradLevel2.decompress(context, fileName, decompFileName, productCode.toInt())
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
                 } catch (e: OutOfMemoryError) {
@@ -112,7 +112,7 @@ class WXGLNexradLevel2 {
                         msecs
                     )
                     if (!decompFileName.contains("l2")) {
-                        UtilityWXOGLPerfL2.writeDecodedFile(
+                        NexradLevel2.writeDecodedFile(
                             context,
                             decompFileName + "bb",
                             binWord,
@@ -122,7 +122,7 @@ class WXGLNexradLevel2 {
                         )
                     }
                 } else {
-                    UtilityWXOGLPerfL2.readDecodedFile(
+                    NexradLevel2.readDecodedFile(
                         context,
                         decompFileName + "bb",
                         binWord,

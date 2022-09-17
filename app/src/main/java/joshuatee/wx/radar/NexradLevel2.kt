@@ -28,7 +28,7 @@ import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.bzip2.CBZip2InputStream
 
-internal object UtilityWXOGLPerfL2 {
+internal object NexradLevel2 {
 
     /**
      * Size of the file header, aka title
@@ -88,7 +88,7 @@ internal object UtilityWXOGLPerfL2 {
         }
     }
 
-    fun level2Decompress(context: Context, srcPath: String, dstPath: String, productCode: Int) {
+    fun decompress(context: Context, srcPath: String, dstPath: String, productCode: Int) {
         try {
             val ucarRandomAccessFile = UCARRandomAccessFile(UtilityIO.getFilePath(context, srcPath))
             ucarRandomAccessFile.bigEndian = true
