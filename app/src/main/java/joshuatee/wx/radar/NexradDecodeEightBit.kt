@@ -37,7 +37,7 @@ internal object NexradDecodeEightBit {
 
     private const val M_180_div_PI = (180.0 / PI).toFloat()
 
-    fun decode8BitAndGenRadials(context: Context, radarBuffers: ObjectOglRadarBuffers): Int {
+    fun andCreateRadials(context: Context, radarBuffers: ObjectOglRadarBuffers): Int {
         var totalBins = 0
         try {
             val dataInputStream = UtilityIO.uncompress(context, radarBuffers.fileName)
@@ -131,7 +131,8 @@ internal object NexradDecodeEightBit {
         return totalBins
     }
 
-    fun genRadials(radarBuffers: ObjectOglRadarBuffers, binBuff: ByteBuffer, radialStart: ByteBuffer): Int {
+    // level2
+    fun createRadials(radarBuffers: ObjectOglRadarBuffers, binBuff: ByteBuffer, radialStart: ByteBuffer): Int {
         radarBuffers.colormap.redValues.put(0, Color.red(radarBuffers.bgColor).toByte())
         radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
         radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())
@@ -209,7 +210,7 @@ internal object NexradDecodeEightBit {
     //
     // canvas based widget
     //
-    fun decode8BitWX(context: Context, src: String, radialStartAngle: ByteBuffer, binWord: ByteBuffer): Short {
+    fun forCanvas(context: Context, src: String, radialStartAngle: ByteBuffer, binWord: ByteBuffer): Short {
         var numberOfRangeBins = 0
         try {
             val ucarRandomAccessFile = UCARRandomAccessFile(UtilityIO.getFilePath(context, src))
@@ -274,7 +275,7 @@ internal object NexradDecodeEightBit {
     //
     // canvas based widget
     //
-    fun rect8bitwx(rBuff: ByteBuffer, binStart: Float, binSize: Float, levelCount: Int, angle: Float, angleV: Float, centerX: Int, centerY: Int) {
+    fun rect8bit(rBuff: ByteBuffer, binStart: Float, binSize: Float, levelCount: Int, angle: Float, angleV: Float, centerX: Int, centerY: Int) {
         rBuff.position(0)
         rBuff.putFloat(binStart * cos(angle / M_180_div_PI) + centerX)
         rBuff.putFloat((binStart * sin(angle / M_180_div_PI) - centerY) * -1.0f)

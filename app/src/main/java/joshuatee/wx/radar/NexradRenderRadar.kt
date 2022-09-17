@@ -116,11 +116,11 @@ object NexradRenderRadar {
         try {
             val fourBitProducts = listOf<Short>(56, 30, 181, 78, 80, 37, 38, 41, 57)
             if (state.product.startsWith("NC") || data.radarBuffers.productCode.toInt() == 41 || data.radarBuffers.productCode.toInt() == 57) {
-                totalBins = UtilityWXOGLPerfRaster.generate(data.radarBuffers, wxglNexradLevel3.binWord)
+                totalBins = NexradRaster.create(data.radarBuffers, wxglNexradLevel3.binWord)
             } else if (!state.product.contains("L2")) {
                 totalBins = if (!fourBitProducts.contains(data.radarBuffers.productCode)) {
                     if (!RadarPreferences.useJni || data.radarBuffers.productCode.toInt() == 2153 || data.radarBuffers.productCode.toInt() == 2154)
-                        NexradDecodeEightBit.decode8BitAndGenRadials(context, data.radarBuffers)
+                        NexradDecodeEightBit.andCreateRadials(context, data.radarBuffers)
                     else {
                         Jni.decode8BitAndGenRadials(
                                 UtilityIO.getFilePath(context, data.radarBuffers.fileName),
@@ -141,7 +141,7 @@ object NexradRenderRadar {
                         )
                     }
                 } else {
-                    NexradDecodeEightBit.genRadials(data.radarBuffers, wxglNexradLevel3.binWord, wxglNexradLevel3.radialStart)
+                    NexradDecodeEightBit.createRadials(data.radarBuffers, wxglNexradLevel3.binWord, wxglNexradLevel3.radialStart)
                 }
             } else {
                 wxglNexradLevel2.binWord.position(0)
@@ -161,7 +161,7 @@ object NexradRenderRadar {
                             data.radarBuffers.productCode.toInt()
                     )
                 else
-                    NexradDecodeEightBit.genRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
+                    NexradDecodeEightBit.createRadials(data.radarBuffers, wxglNexradLevel2.binWord, wxglNexradLevel2.radialStartAngle)
             } // level 2 , level 3 check
         } catch (e: Exception) {
             UtilityLog.handleException(e)
