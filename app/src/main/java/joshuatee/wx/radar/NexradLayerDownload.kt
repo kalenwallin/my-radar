@@ -32,7 +32,7 @@ object NexradLayerDownload {
     fun download(
             context: Context,
             wxglRender: NexradRender,
-            wxglSurfaceView: WXGLSurfaceView,
+            wxglSurfaceView: NexradRenderSurfaceView,
             wxglTextObjects: List<NexradRenderTextObject>,
             radarUpdateFn: () -> Unit,
             showWpcFronts: Boolean = true

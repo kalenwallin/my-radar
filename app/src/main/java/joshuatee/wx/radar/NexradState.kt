@@ -27,7 +27,7 @@ import joshuatee.wx.common.GlobalArrays
 open class NexradState(val numberOfPanes: Int) {
 
     val wxglRenders = mutableListOf<NexradRender>()
-    val wxglSurfaceViews = mutableListOf<WXGLSurfaceView>()
+    val wxglSurfaceViews = mutableListOf<NexradRenderSurfaceView>()
     var wxglTextObjects = mutableListOf<NexradRenderTextObject>()
     val relativeLayouts = mutableListOf<RelativeLayout>()
     var curRadar = 0
@@ -45,7 +45,7 @@ open class NexradState(val numberOfPanes: Int) {
             wxglRenders[curRadar].state.rid = rid
         }
 
-    val surface: WXGLSurfaceView
+    val surface: NexradRenderSurfaceView
         get() = wxglSurfaceViews[curRadar]
 
     val render: NexradRender

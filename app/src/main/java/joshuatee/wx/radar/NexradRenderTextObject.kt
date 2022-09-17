@@ -41,7 +41,7 @@ import kotlin.math.*
 class NexradRenderTextObject(
         private val context: Context,
         private val relativeLayout: RelativeLayout,
-        private val wxglSurfaceView: WXGLSurfaceView,
+        private val wxglSurfaceView: NexradRenderSurfaceView,
         private var wxglRender: NexradRender,
         private val numberOfPanes: Int,
         private val paneNumber: Int

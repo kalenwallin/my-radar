@@ -61,7 +61,7 @@ class NexradLongPressMenu(
         }
     }
 
-    val changeListener = object : WXGLSurfaceView.OnProgressChangeListener {
+    val changeListener = object : NexradRenderSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             if (progress != 50000) {
                 if (nexradState.numberOfPanes > 1) {
@@ -94,7 +94,7 @@ class NexradLongPressMenu(
                 locX: Double,
                 locY: Double,
                 context: Context,
-                wxglSurfaceView: WXGLSurfaceView,
+                wxglSurfaceView: NexradRenderSurfaceView,
                 wxglRender: NexradRender,
                 longPressDialogue: ObjectDialogue
         ) {
@@ -149,19 +149,19 @@ class NexradLongPressMenu(
         fun doLongPressAction(
                 s: String,
                 activity: Activity,
-                wxglSurfaceView: WXGLSurfaceView,
+                wxglSurfaceView: NexradRenderSurfaceView,
                 wxglRender: NexradRender,
                 function: (String) -> Unit
         ) {
             when {
                 s.contains("miles from") -> {}
-                s.contains("Show Warning") -> UtilityRadarUI.showNearestWarning(activity, wxglSurfaceView)
-                s.contains("Show Watch") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.WATCH, wxglSurfaceView)
-                s.contains("Show MCD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MCD, wxglSurfaceView)
-                s.contains("Show MPD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MPD, wxglSurfaceView)
-                s.startsWith("Observation") -> UtilityRadarUI.getMetar(wxglSurfaceView, activity)
+                s.contains("Show Warning") -> UtilityRadarUI.showNearestWarning(activity, wxglSurfaceView.latLon)
+                s.contains("Show Watch") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.WATCH, wxglSurfaceView.latLon)
+                s.contains("Show MCD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MCD, wxglSurfaceView.latLon)
+                s.contains("Show MPD") -> UtilityRadarUI.showNearestMcd(activity, PolygonType.MPD, wxglSurfaceView.latLon)
+                s.startsWith("Observation") -> UtilityRadarUI.getMetar(wxglSurfaceView.latLon, activity)
                 s.startsWith("Forecast") -> Route.forecast(activity, wxglSurfaceView)
-                s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, wxglSurfaceView)
+                s.startsWith("Meteogram") -> UtilityRadarUI.showNearestMeteogram(activity, wxglSurfaceView.latLon)
                 s.startsWith("Radar status message") -> UtilityRadarUI.getRadarStatus(activity, wxglRender)
                 s.startsWith("Beam") -> {}
                 else -> function(s)

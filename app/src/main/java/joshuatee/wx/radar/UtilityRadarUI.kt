@@ -52,30 +52,30 @@ internal object UtilityRadarUI {
                 }
     }
 
-    fun getMetar(wxglSurfaceView: WXGLSurfaceView, activity: Context) {
+    fun getMetar(latLon: LatLon, activity: Context) {
         FutureText2(activity,
-                { UtilityMetar.findClosestMetar(activity, wxglSurfaceView.latLon) })
+                { UtilityMetar.findClosestMetar(activity, latLon) })
                 { s -> ObjectDialogue(activity, s) }
     }
 
-    fun showNearestMeteogram(context: Context, wxglSurfaceView: WXGLSurfaceView) {
+    fun showNearestMeteogram(context: Context, latLon: LatLon) {
         // http://www.nws.noaa.gov/mdl/gfslamp/meteoform.php
         // http://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=KTEW
-        val obsSite = UtilityMetar.findClosestObservation(context, wxglSurfaceView.latLon)
+        val obsSite = UtilityMetar.findClosestObservation(context, latLon)
         Route.image(context, getMeteogramUrl(obsSite.name), obsSite.name + " Meteogram")
     }
 
     private fun getMeteogramUrl(obsSite: String) = "https://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=$obsSite"
 
-    fun showNearestWarning(context: Context, wxglSurfaceView: WXGLSurfaceView) {
-        val url = WXGLPolygonWarnings.show(wxglSurfaceView.latLon)
+    fun showNearestWarning(context: Context, latLon: LatLon) {
+        val url = WXGLPolygonWarnings.show(latLon)
         if (url != "") {
             Route.hazard(context, url)
         }
     }
 
-    fun showNearestMcd(context: Context, polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView) {
-        val numberString = UtilityWatch.show(wxglSurfaceView.latLon, polygonType)
+    fun showNearestMcd(context: Context, polygonType: PolygonType, latLon: LatLon) {
+        val numberString = UtilityWatch.show(latLon, polygonType)
         if (numberString != "") {
             Route.mcd(context, numberString, polygonType.toString())
         }

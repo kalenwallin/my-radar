@@ -37,7 +37,11 @@ import joshuatee.wx.models.ModelsSpcSrefActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.ObjectNhcStormDetails
-import joshuatee.wx.radar.*
+import joshuatee.wx.radar.AwcRadarMosaicActivity
+import joshuatee.wx.radar.NexradRenderSurfaceView
+import joshuatee.wx.radar.RadarMosaicNwsActivity
+import joshuatee.wx.radar.WXGLRadarActivity
+import joshuatee.wx.radar.WXGLRadarActivityMultiPane
 import joshuatee.wx.settings.*
 import joshuatee.wx.spc.*
 import joshuatee.wx.util.Utility
@@ -134,7 +138,7 @@ class Route() {
             Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("GOESFD"))
         }
 
-        fun forecast(context: Context, wxglSurfaceView: WXGLSurfaceView) {
+        fun forecast(context: Context, wxglSurfaceView: NexradRenderSurfaceView) {
             Route(context, ForecastActivity::class.java, ForecastActivity.URL, arrayOf(wxglSurfaceView.newY.toString(), "-" + wxglSurfaceView.newX.toString()))
         }
 

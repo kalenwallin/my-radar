@@ -41,7 +41,7 @@ import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import kotlin.math.*
 
-class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
+class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
 
     //
     // currently used in LocationFragment and WXGLRadarActivity / WXGLRadarActivityMultiPane to more clearly separate touch events
@@ -77,7 +77,7 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
     private var wxglRenders = listOf<NexradRender>()
     private lateinit var wxglRender: NexradRender
     private var density = 0.0f
-    private var wxglSurfaceViews = listOf<WXGLSurfaceView>()
+    private var wxglSurfaceViews = listOf<NexradRenderSurfaceView>()
     var idxInt = 0
     private var widthDivider = 0
     private var heightDivider = 2
@@ -103,13 +103,13 @@ class WXGLSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener, Gestur
         scaleDetector = ScaleGestureDetector(context, ScaleListener())
     }
 
-    fun setRenderVar(wxglRender: NexradRender, wxglRenders: List<NexradRender>, wxglSurfaceViews: List<WXGLSurfaceView>) {
+    fun setRenderVar(wxglRender: NexradRender, wxglRenders: List<NexradRender>, wxglSurfaceViews: List<NexradRenderSurfaceView>) {
         this.wxglRenders = wxglRenders
         this.wxglRender = wxglRender
         this.wxglSurfaceViews = wxglSurfaceViews
     }
 
-    fun setRenderVar(wxglRender: NexradRender, wxglRenders: List<NexradRender>, wxglSurfaceViews: List<WXGLSurfaceView>, activity: Activity) {
+    fun setRenderVar(wxglRender: NexradRender, wxglRenders: List<NexradRender>, wxglSurfaceViews: List<NexradRenderSurfaceView>, activity: Activity) {
         this.wxglRenders = wxglRenders
         this.wxglRender = wxglRender
         this.wxglSurfaceViews = wxglSurfaceViews

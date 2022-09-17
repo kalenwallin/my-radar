@@ -33,7 +33,7 @@ internal object NexradDraw {
     fun initGlviewMainScreen(
             index: Int,
             nexradState: NexradStateMainScreen,
-            changeListener: WXGLSurfaceView.OnProgressChangeListener
+            changeListener: NexradRenderSurfaceView.OnProgressChangeListener
     ): Boolean {
         nexradState.wxglSurfaceViews[index].setEGLContextClientVersion(2)
         nexradState.wxglTextObjects[index].setWXGLRender(nexradState.wxglRenders[index])
@@ -51,7 +51,7 @@ internal object NexradDraw {
             index: Int,
             nexradState: NexradState,
             activity: VideoRecordActivity,
-            changeListener: WXGLSurfaceView.OnProgressChangeListener,
+            changeListener: NexradRenderSurfaceView.OnProgressChangeListener,
             archived: Boolean = false
     ) {
         nexradState.wxglSurfaceViews[index].setEGLContextClientVersion(2)
@@ -71,7 +71,7 @@ internal object NexradDraw {
             wxglRenders: List<NexradRender>,
             wxglTextObjects: List<NexradRenderTextObject>,
             imageMap: ObjectImageMap?,
-            wxglSurfaceViews: List<WXGLSurfaceView>,
+            wxglSurfaceViews: List<NexradRenderSurfaceView>,
             fnGps: () -> Unit,
             fnGetLatLon: () -> LatLon,
             archived: Boolean,
@@ -133,14 +133,14 @@ internal object NexradDraw {
         }
     }
 
-    fun plotWarningPolygon(polygonWarningType: PolygonWarningType, wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
+    fun plotWarningPolygon(polygonWarningType: PolygonWarningType, wxglSurfaceView: NexradRenderSurfaceView, wxglRender: NexradRender) {
         Thread {
             wxglRender.construct.warningLines(polygonWarningType)
             wxglSurfaceView.requestRender()
         }.start()
     }
 
-    fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
+    fun plotPolygons(polygonType: PolygonType, wxglSurfaceView: NexradRenderSurfaceView, wxglRender: NexradRender) {
         Thread {
             if (polygonType.pref) {
                 wxglRender.construct.lines(wxglRender.data.polygonBuffers[polygonType]!!)
@@ -155,7 +155,7 @@ internal object NexradDraw {
         }.start()
     }
 
-    fun plotWpcFronts(wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
+    fun plotWpcFronts(wxglSurfaceView: NexradRenderSurfaceView, wxglRender: NexradRender) {
         Thread {
             if (PolygonType.WPC_FRONTS.pref) {
                 try {
@@ -183,7 +183,7 @@ internal object NexradDraw {
         }
     }
 
-    fun resetGlview(wxglSurfaceView: WXGLSurfaceView, wxglRender: NexradRender) {
+    fun resetGlview(wxglSurfaceView: NexradRenderSurfaceView, wxglRender: NexradRender) {
         wxglSurfaceView.scaleFactor = RadarPreferences.wxoglSize / 10.0f
         wxglRender.setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
         wxglSurfaceView.requestRender()

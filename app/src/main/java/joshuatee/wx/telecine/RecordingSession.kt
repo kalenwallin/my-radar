@@ -57,7 +57,7 @@ import android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
 import android.widget.Toast.LENGTH_SHORT
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.radar.WXGLSurfaceView
+import joshuatee.wx.radar.NexradRenderSurfaceView
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.fingerdraw.DrawLineView
@@ -311,7 +311,7 @@ internal class RecordingSession(
             )
             params.gravity = Gravity.BOTTOM
             distanceToolObject = DrawLineView(context,
-                    NexradRenderState.ridGlobal, WXGLSurfaceView.scaleFactorGlobal,
+                    NexradRenderState.ridGlobal, NexradRenderSurfaceView.scaleFactorGlobal,
                     NexradRenderState.positionXGlobal,
                     NexradRenderState.positionYGlobal,
                     NexradRenderState.ortIntGlobal.toFloat(),
