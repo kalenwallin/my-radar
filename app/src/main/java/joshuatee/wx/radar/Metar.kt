@@ -36,7 +36,7 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.To
 import java.util.regex.Pattern
 
-internal object UtilityMetar {
+internal object Metar {
 
     // 0-3 are for nexrad radar
     // 4 is for the main screen

@@ -30,7 +30,7 @@ import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.ObjectNhc
 import joshuatee.wx.objects.*
-import joshuatee.wx.radar.UtilityMetar
+import joshuatee.wx.radar.Metar
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.*
@@ -104,7 +104,7 @@ internal object UtilityWidgetDownload {
         // Wind barbs and observations
         //
         if (PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) {
-            UtilityMetar.getStateMetarArrayForWXOGL(context, rid, 5)
+            Metar.getStateMetarArrayForWXOGL(context, rid, 5)
         }
         try {
             val bitmap = if (Location.isUS(widgetLocationNumber)) {

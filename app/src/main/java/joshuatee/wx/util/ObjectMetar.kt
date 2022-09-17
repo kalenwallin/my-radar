@@ -23,7 +23,7 @@ package joshuatee.wx.util
 
 import android.content.Context
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.radar.UtilityMetar
+import joshuatee.wx.radar.Metar
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
@@ -58,7 +58,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
     val obsClosest: RID
 
     init {
-        obsClosest = UtilityMetar.findClosestObservation(context, location, index)
+        obsClosest = Metar.findClosestObservation(context, location, index)
         val urlMetar = "${GlobalVariables.nwsRadarPub}/data/observations/metar/decoded/" + obsClosest.name + ".TXT"
         val metarData = urlMetar.getHtmlSep().replace("<br>", GlobalVariables.newline)
         temperature = metarData.parse("Temperature: (.*?) F")

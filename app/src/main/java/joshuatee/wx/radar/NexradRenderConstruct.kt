@@ -305,9 +305,9 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
     private fun wBCircle(paneNumber: Int) {
         val wbCircleBuffers = data.wbCircleBuffers
         wbCircleBuffers.lenInit = PolygonType.WIND_BARB_CIRCLE.size
-        wbCircleBuffers.xList = UtilityMetar.metarDataList[paneNumber].x
-        wbCircleBuffers.yList = UtilityMetar.metarDataList[paneNumber].y
-        wbCircleBuffers.colorIntArray = UtilityMetar.metarDataList[paneNumber].obsArrAviationColor
+        wbCircleBuffers.xList = Metar.metarDataList[paneNumber].x
+        wbCircleBuffers.yList = Metar.metarDataList[paneNumber].y
+        wbCircleBuffers.colorIntArray = Metar.metarDataList[paneNumber].obsArrAviationColor
         wbCircleBuffers.count = wbCircleBuffers.xList.size
         wbCircleBuffers.triangleCount = 6
         val count = wbCircleBuffers.count * wbCircleBuffers.triangleCount

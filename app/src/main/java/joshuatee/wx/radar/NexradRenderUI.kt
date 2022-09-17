@@ -54,14 +54,14 @@ internal object NexradRenderUI {
 
     fun getMetar(context: Context, latLon: LatLon) {
         FutureText2(context,
-                { UtilityMetar.findClosestMetar(context, latLon) })
+                { Metar.findClosestMetar(context, latLon) })
                 { s -> ObjectDialogue(context, s) }
     }
 
     fun showNearestMeteogram(context: Context, latLon: LatLon) {
         // http://www.nws.noaa.gov/mdl/gfslamp/meteoform.php
         // http://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=KTEW
-        val obsSite = UtilityMetar.findClosestObservation(context, latLon)
+        val obsSite = Metar.findClosestObservation(context, latLon)
         Route.image(context, getMeteogramUrl(obsSite.name), obsSite.name + " Meteogram")
     }
 
