@@ -34,7 +34,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import java.nio.ByteBuffer
 
-internal object UtilityCanvas {
+internal object CanvasDraw {
 
     fun addWarnings(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers) {
         val canvas = Canvas(bitmap)
@@ -42,7 +42,7 @@ internal object UtilityCanvas {
         paint.style = Style.STROKE
         val path = Path()
         if (projectionType.needsCanvasShift) {
-            canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
+            canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
         listOf(PolygonWarningType.FlashFloodWarning, PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning).forEach {
@@ -56,25 +56,25 @@ internal object UtilityCanvas {
                     warningList += LatLon.latLonListToListOfDoubles(latLons, projectionNumbers)
                 }
             }
-            drawWarnings(warningList, canvas, path, paint)
+            warnings(warningList, canvas, path, paint)
         }
     }
 
-    fun drawCitiesUS(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, textSize: Int) {
+    fun citiesUS(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, textSize: Int) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
         paint.strokeWidth = 1.0f
         paint.color = RadarPreferences.colorCity
         if (projectionType.needsCanvasShift) {
-            canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
+            canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
         if (projectionType.needsBlackPaint) {
             paint.color = Color.rgb(0, 0, 0)
         }
         paint.textSize = textSize.toFloat()
         UtilityCities.list.forEach {
-            val coordinates = UtilityCanvasProjection.computeMercatorNumbers(it.x, it.y, projectionNumbers)
+            val coordinates = CanvasProjection.computeMercatorNumbers(it.x, it.y, projectionNumbers)
             if (textSize > 0) {
                 canvas.drawText(
                         RegExp.comma.split(it.city)[0],
@@ -89,18 +89,18 @@ internal object UtilityCanvas {
         }
     }
 
-    fun addLocationDotForCurrentLocation(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers) {
+    fun locationDotForCurrentLocation(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
         paint.strokeWidth = 1.0f
         paint.color = RadarPreferences.colorLocdot
         if (projectionType.needsCanvasShift) {
-            canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
+            canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
         val x = To.double(Location.x)
         val y = To.double(Location.y.replace("-", ""))
-        val coordinates = UtilityCanvasProjection.computeMercatorNumbers(x, y, projectionNumbers)
+        val coordinates = CanvasProjection.computeMercatorNumbers(x, y, projectionNumbers)
         paint.color = RadarPreferences.colorLocdot
         canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
     }
@@ -112,16 +112,16 @@ internal object UtilityCanvas {
         paint.color = Color.rgb(255, 0, 0)
         val path = Path()
         if (projectionType.needsCanvasShift) {
-            canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
+            canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
         paint.color = polygonType.color
         val prefToken = ObjectPolygonWatch.polygonDataByType[polygonType]!!.latLonList.value
         val list = prefToken.split(":").dropLastWhile { it.isEmpty() }
-        drawMcd(list, canvas, path, paint, projectionNumbers)
+        mcd(list, canvas, path, paint, projectionNumbers)
     }
 
-    private fun drawMcd(polygons: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
+    private fun mcd(polygons: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
         val warningList = mutableListOf<Double>()
         polygons.forEach { polygon ->
             val latLons = LatLon.parseStringToLatLons(polygon, 1.0, false)
@@ -138,7 +138,7 @@ internal object UtilityCanvas {
         }
     }
 
-    private fun drawWarnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint) {
+    private fun warnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint) {
         if (warnings.size > 3) {
             path.reset()
             warnings.indices.step(4).forEach {
@@ -150,7 +150,7 @@ internal object UtilityCanvas {
         }
     }
 
-    fun drawGeometry(
+    fun geometry(
             projectionType: ProjectionType,
             bitmap: Bitmap,
             radarSite: String,
@@ -163,14 +163,14 @@ internal object UtilityCanvas {
         paint.strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
         paint.color = RadarGeometry.dataByType[geographyType]!!.colorInt
         if (projectionType.needsCanvasShift) {
-            canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
+            canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
         val path = Path()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         genericByteBuffer.position(0)
         try {
             val tmpBuffer = ByteBuffer.allocateDirect(genericByteBuffer.capacity())
-            UtilityCanvasProjection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
+            CanvasProjection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
             tmpBuffer.position(0)
             while (tmpBuffer.position() < tmpBuffer.capacity()) {
                 path.moveTo(tmpBuffer.float, tmpBuffer.float)

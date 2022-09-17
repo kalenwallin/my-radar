@@ -31,7 +31,7 @@ import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import java.lang.Exception
 
-object UtilityCanvasMain {
+object CanvasMain {
 
     var xOffset = 0.0f
     var yOffset = 0.0f
@@ -91,7 +91,7 @@ object UtilityCanvasMain {
                 RadarGeometryTypeEnum.HwLines,
                 RadarGeometryTypeEnum.LakeLines
         ).forEach {
-            UtilityCanvas.drawGeometry(
+            CanvasDraw.geometry(
                 projectionType,
                 bitmapCanvas,
                 radarSite,
@@ -99,32 +99,32 @@ object UtilityCanvasMain {
             )
         }
         if (PolygonType.LOCDOT.pref) {
-            UtilityCanvas.addLocationDotForCurrentLocation(projectionType, bitmapCanvas, projectionNumbers)
+            CanvasDraw.locationDotForCurrentLocation(projectionType, bitmapCanvas, projectionNumbers)
         }
         if (PolygonType.WIND_BARB.pref) {
-            UtilityCanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, true, 5)
-            UtilityCanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, false, 5)
+            CanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, true, 5)
+            CanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, false, 5)
         }
         if (PolygonType.STI.pref) {
             try {
-                UtilityCanvasStormInfo.drawNexRadStormMotion(context, projectionType, bitmapCanvas, radarSite)
+                CanvasStormInfo.drawNexRadStormMotion(context, projectionType, bitmapCanvas, radarSite)
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
         }
         if (PolygonType.MCD.pref) {
             arrayOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
-                UtilityCanvas.addMcd(projectionType, bitmapCanvas, projectionNumbers, it)
+                CanvasDraw.addMcd(projectionType, bitmapCanvas, projectionNumbers, it)
             }
         }
         if (PolygonType.MPD.pref) {
-            UtilityCanvas.addMcd(projectionType, bitmapCanvas, projectionNumbers, PolygonType.MPD)
+            CanvasDraw.addMcd(projectionType, bitmapCanvas, projectionNumbers, PolygonType.MPD)
         }
         if (PolygonType.TST.pref) {
-            UtilityCanvas.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
+            CanvasDraw.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
         }
         if (RadarPreferences.cities) {
-            UtilityCanvas.drawCitiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
+            CanvasDraw.citiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
         }
     }
 }

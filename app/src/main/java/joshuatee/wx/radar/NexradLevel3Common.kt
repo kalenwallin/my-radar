@@ -40,7 +40,7 @@ internal object NexradLevel3Common {
             start,
             startBearing,
             distance)
-        return startPoint.asList() + UtilityCanvasProjection.computeMercatorNumbers(externalGlobalCoordinates, projectionNumbers).toList()
+        return startPoint.asList() + CanvasProjection.computeMercatorNumbers(externalGlobalCoordinates, projectionNumbers).toList()
     }
 
     //storm tracks
@@ -55,13 +55,13 @@ internal object NexradLevel3Common {
             start,
             startBearing,
             distance)
-        return startPoint.toList() + UtilityCanvasProjection.computeMercatorNumbers(externalGlobalCoordinates, projectionNumbers).toList()
+        return startPoint.toList() + CanvasProjection.computeMercatorNumbers(externalGlobalCoordinates, projectionNumbers).toList()
     }
 
     // wind barbs
     fun drawLine(startEc: ExternalGlobalCoordinates, pn: ProjectionNumbers, startBearing: Double, distance: Double): List<Double>  {
         val startPoint = ExternalGlobalCoordinates(startEc)
         val ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(startPoint, startBearing, distance)
-        return UtilityCanvasProjection.computeMercatorNumbers(startEc, pn).toList() + UtilityCanvasProjection.computeMercatorNumbers(ec, pn).toList()
+        return CanvasProjection.computeMercatorNumbers(startEc, pn).toList() + CanvasProjection.computeMercatorNumbers(ec, pn).toList()
     }
 }

@@ -35,7 +35,7 @@ import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
 
-object UtilityCanvasWindbarbs {
+object CanvasWindbarbs {
 
     fun draw(context: Context, projectionType: ProjectionType, bitmap: Bitmap, radarSite: String, isGust: Boolean, index: Int) {
         val textSize = 22
@@ -46,7 +46,7 @@ object UtilityCanvasWindbarbs {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
         paint.strokeWidth = 2.0f
-        canvas.translate(UtilityCanvasMain.xOffset, UtilityCanvasMain.yOffset)
+        canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         if (isGust) {
             paint.color = Color.RED
         } else {
@@ -86,11 +86,11 @@ object UtilityCanvasWindbarbs {
                     val startLength = 0.0
                     var start = ExternalGlobalCoordinates(locXDbl, locYDbl)
                     var ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, 0.0, startLength)
-                    stormList += UtilityCanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
+                    stormList += CanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
                     start = ExternalGlobalCoordinates(ec.latitude, ec.longitude)
                     ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, barbLength * nmScaleFactor * barbLengthScaleFactor)
                     val end = ExternalGlobalCoordinates(ec.latitude, ec.longitude)
-                    stormList += UtilityCanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
+                    stormList += CanvasProjection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
                     val barbCount = length / 10
                     var halfBarb = false
                     var oneHalfBarb = false
@@ -130,7 +130,7 @@ object UtilityCanvasWindbarbs {
         wbCircleXArr.indices.forEach { k ->
             if (Metar.data[index].obsArrAviationColor.size > k) {
                 paint.color = Metar.data[index].obsArrAviationColor[k]
-                val list = UtilityCanvasProjection.computeMercatorNumbers(wbCircleXArr[k].toFloat(), wbCircleYArr[k].toFloat(), projectionNumbers)
+                val list = CanvasProjection.computeMercatorNumbers(wbCircleXArr[k].toFloat(), wbCircleYArr[k].toFloat(), projectionNumbers)
                 val pixXInit = list[0]
                 val pixYInit = list[1]
                 canvas.drawCircle(pixXInit, pixYInit, 5.0f, paint)

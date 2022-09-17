@@ -210,7 +210,7 @@ class NexradRenderTextObject(
     }
 
     private fun checkAndDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, text: String, color: Int) {
-        val coordinates = UtilityCanvasProjection.computeMercatorNumbers(lat, lon, projectionNumbers)
+        val coordinates = CanvasProjection.computeMercatorNumbers(lat, lon, projectionNumbers)
         val renderX: Float
         val renderY: Float
         if (RadarPreferences.wxoglCenterOnLocation) {
@@ -249,7 +249,7 @@ class NexradRenderTextObject(
     }
 
     private fun checkButDoNotDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, color: Int, textSizeTv: Float): Boolean {
-        val coordinates = UtilityCanvasProjection.computeMercatorNumbers(lat, lon, projectionNumbers)
+        val coordinates = CanvasProjection.computeMercatorNumbers(lat, lon, projectionNumbers)
         if (RadarPreferences.wxoglCenterOnLocation) {
             coordinates[0] = coordinates[0] + wxglRender.state.gpsLatLonTransformed[0]
             coordinates[1] = coordinates[1] - wxglRender.state.gpsLatLonTransformed[1]

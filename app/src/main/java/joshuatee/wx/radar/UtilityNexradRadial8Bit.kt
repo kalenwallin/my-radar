@@ -41,7 +41,7 @@ internal object UtilityNexradRadial8Bit {
 
     // code below is used for nexrad widget and for notification that shows radar
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {
-        UtilityCanvasMain.setImageOffset(context)
+        CanvasMain.setImageOffset(context)
         try {
             val canvas = Canvas(bitmap)
             val zeroColor = RadarPreferences.nexradBackgroundColor
@@ -83,8 +83,8 @@ internal object UtilityNexradRadial8Bit {
             rBuff.position(0)
             val numberOfRangeBins = NexradDecodeEightBit.forCanvas(context, fileName, radialStart, binWord)
             val binSize = NexradUtil.getBinSize(productCode.toInt()) * 0.2f * UIPreferences.widgetNexradSize.toFloat()
-            val centerX = 500 + UtilityCanvasMain.xOffset.toInt()
-            val centerY = 500 + UtilityCanvasMain.yOffset.toInt()
+            val centerX = 500 + CanvasMain.xOffset.toInt()
+            val centerY = 500 + CanvasMain.yOffset.toInt()
             val paint = Paint()
             paint.style = Style.FILL
             val path = Path()

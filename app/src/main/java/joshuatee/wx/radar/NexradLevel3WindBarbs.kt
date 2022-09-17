@@ -62,14 +62,14 @@ internal object NexradLevel3WindBarbs {
                 val startLength = 0.0
                 var start = ExternalGlobalCoordinates(locXDbl, locYDbl)
                 var ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, 0.0, startLength)
-                stormList += UtilityCanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toList()
+                stormList += CanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toList()
                 start = ExternalGlobalCoordinates(ec.latitude, ec.longitude)
                 ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(
                     start,
                     degree2 + degreeShift,
                     barbLength * nmScaleFactor * barbLengthScaleFactor)
                 val end = ExternalGlobalCoordinates(ec.latitude, ec.longitude)
-                stormList += UtilityCanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toList()
+                stormList += CanvasProjection.computeMercatorNumbers(ec, projectionNumbers).toList()
                 var barbCount = length / 10
                 var halfBarb = false
                 var oneHalfBarb = false

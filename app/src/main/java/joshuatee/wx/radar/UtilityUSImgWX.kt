@@ -77,7 +77,7 @@ object UtilityUSImgWX {
             } else {
                 UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
             }
-            UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
+            CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
             layers.add(colorDrawable)
             layers.add(BitmapDrawable(context.resources, bitmapCanvas))
@@ -112,7 +112,7 @@ object UtilityUSImgWX {
 //        if (tdwr) {
 //            radarSite = ridTdwr
 //        }
-        UtilityCanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
+        CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
         layers.add(colorDrawable)
         layers.add(BitmapDrawable(context.resources, bitmapCanvas))

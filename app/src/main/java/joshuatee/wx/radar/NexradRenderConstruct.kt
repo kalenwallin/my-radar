@@ -208,10 +208,10 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
                     data.swoBuffers.putColor(Color.red(SwoDayOne.colors[it]).toByte())
                     data.swoBuffers.putColor(Color.green(SwoDayOne.colors[it]).toByte())
                     data.swoBuffers.putColor(Color.blue(SwoDayOne.colors[it]).toByte())
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j], (hashSwo.getOrElse(it) { listOf() }[j + 1] * -1.0f), state.projectionNumbers)
+                    coordinates = CanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j], (hashSwo.getOrElse(it) { listOf() }[j + 1] * -1.0f), state.projectionNumbers)
                     data.swoBuffers.putFloat(coordinates[0].toFloat())
                     data.swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j + 2], (hashSwo.getOrElse(it) { listOf() }[j + 3] * -1.0f), state.projectionNumbers)
+                    coordinates = CanvasProjection.computeMercatorNumbers(hashSwo.getOrElse(it) { listOf() }[j + 2], (hashSwo.getOrElse(it) { listOf() }[j + 3] * -1.0f), state.projectionNumbers)
                     data.swoBuffers.putFloat(coordinates[0].toFloat())
                     data.swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
                 }
@@ -246,13 +246,13 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             }
             for (j in 0 until front.coordinates.size step 2) {
                 if ( j < front.coordinates.size - 1) {
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j].lat, front.coordinates[j].lon, state.projectionNumbers)
+                    coordinates = CanvasProjection.computeMercatorNumbers(front.coordinates[j].lat, front.coordinates[j].lon, state.projectionNumbers)
                     data.wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
                     data.wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
                     data.wpcFrontBuffersList[z].putColor(Color.red(data.wpcFrontPaints[z]).toByte())
                     data.wpcFrontBuffersList[z].putColor(Color.green(data.wpcFrontPaints[z]).toByte())
                     data.wpcFrontBuffersList[z].putColor(Color.blue(data.wpcFrontPaints[z]).toByte())
-                    coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j + 1].lat, front.coordinates[j + 1].lon, state.projectionNumbers)
+                    coordinates = CanvasProjection.computeMercatorNumbers(front.coordinates[j + 1].lat, front.coordinates[j + 1].lon, state.projectionNumbers)
                     data.wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
                     data.wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
                     data.wpcFrontBuffersList[z].putColor(Color.red(data.wpcFrontPaints[z]).toByte())
@@ -293,7 +293,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         }
         if (RadarPreferences.locationDotFollowsGps) {
             data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
-            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(state.gpsLatLon.lat, state.gpsLatLon.lon, state.projectionNumbers)
+            val gpsCoordinates = CanvasProjection.computeMercatorNumbers(state.gpsLatLon.lat, state.gpsLatLon.lon, state.projectionNumbers)
             state.gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             state.gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
             NexradRenderUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
