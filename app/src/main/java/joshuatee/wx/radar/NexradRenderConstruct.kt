@@ -56,8 +56,6 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             buffers.setToPositionZero()
             buffers.breakSize = 30000
             if (RadarPreferences.useJni) {
-                // TODO FIXME should be?  3 * buffers.breakSize * 2
-                //Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
                 NexradRenderUtilities.colorGen(buffers.colorBuffer,  buffers.breakSize * 2, buffers.colorArray)
             } else {
                 NexradRenderUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
@@ -173,24 +171,6 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         }
         buffers.isInitialized = true
     }
-
-    // FIXME TODO future use for HI/TVS/Spotter
-//    fun constructTrianglesGeneric(type: PolygonType) {
-//        triangleBuffers[type]!!.lenInit = type.size
-//        when (type) {
-//            PolygonType.HI -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, rid, indexString))
-//            PolygonType.SPOTTER -> {
-//                triangleBuffers[type]!!.isInitialized = false
-//                triangleBuffers[type]!!.triangleCount = 6
-//                UtilitySpotter.get(context)
-//                triangleBuffers[type]!!.xList = UtilitySpotter.x
-//                triangleBuffers[type]!!.yList = UtilitySpotter.y
-//            }
-//            PolygonType.TVS -> triangleBuffers[type]!!.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, rid, indexString))
-//            else -> {}
-//        }
-//        constructTriangles(triangleBuffers[type]!!)
-//    }
 
     private fun triangles(buffers: ObjectOglBuffers) {
         buffers.count = buffers.xList.size
