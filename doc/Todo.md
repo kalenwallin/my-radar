@@ -5,6 +5,7 @@
 * [REF] rename radar/WXGL* to NexradUtil*
 * [REF] see if WXGLSurfaceView can accept NexradRenderState instead of NexradRender (check other classes as well)
 * [REF] look for [0], change to .first()
+* [REF] create list of map containing radarSite id mapped to RadarSite object (name, lat, lon)
 
 ## Bugs
 * [FIX] location dot on main screen sometimes shows as black (only on emulator API27?)
