@@ -53,7 +53,7 @@ import joshuatee.wx.util.UtilityMath
 
 // The code in this file is used exclusively by the code path that generates bitmaps ( ie not OpenGL radar )
 
-internal object UtilityNexradL2 {
+internal object CanvasLevel2 {
 
     private const val DECOMP_FN = "l2.decomp"
     // FIXME needs refactor - all utilNexrad*

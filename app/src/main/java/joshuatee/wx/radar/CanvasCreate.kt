@@ -37,13 +37,13 @@ import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.R
 import joshuatee.wx.settings.RadarPreferences
 
-object UtilityUSImgWX {
+object CanvasCreate {
 
     private const val imageWidth = 1000
     private const val imageHeight = 1000
     private const val citySize = 18
 
-    fun layeredImg(context: Context, radarSiteArg: String, product: String): Bitmap {
+    fun layeredImage(context: Context, radarSiteArg: String, product: String): Bitmap {
         var radarSite = radarSiteArg
         var scaleType = ProjectionType.WX_RENDER
         if (NexradUtil.isProductTdwr(product)) {
@@ -70,12 +70,12 @@ object UtilityUSImgWX {
             if (!product.startsWith("L2")) {
                 // TODO FIXME method to detect 4bit project?
                 if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
-                    UtilityNexradRadial4Bit.decodeAndPlot(context, bitmapCanvas, "nids", product)
+                    CanvasRadial4Bit.decodeAndPlot(context, bitmapCanvas, "nids", product)
                 } else {
-                    UtilityNexradRadial8Bit.decodeAndPlot(context, bitmapCanvas, "nids", product)
+                    CanvasRadial8Bit.decodeAndPlot(context, bitmapCanvas, "nids", product)
                 }
             } else {
-                UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
+                CanvasLevel2.decodeAndPlot(context, bitmapCanvas, product)
             }
             CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
@@ -89,7 +89,7 @@ object UtilityUSImgWX {
         return UtilityImg.layerDrawableToBitmap(layers)
     }
 
-    fun layeredImgFromFile(context: Context, radarSiteArg: String, product: String, idxStr: String): Bitmap {
+    fun layeredImageFromFile(context: Context, radarSiteArg: String, product: String, idxStr: String): Bitmap {
         var radarSite = radarSiteArg
         var scaleType = ProjectionType.WX_RENDER
         if (NexradUtil.isProductTdwr(product)) {
@@ -102,12 +102,12 @@ object UtilityUSImgWX {
         if (!product.startsWith("L2")) {
             // TODO FIXME method to detect 4bit project?
             if (product.contains("N0R") || product.contains("N0S") || product.contains("N0V") || product.startsWith("TV")) {
-                UtilityNexradRadial4Bit.decodeAndPlot(context, bitmapCanvas, "nids$idxStr", product)
+                CanvasRadial4Bit.decodeAndPlot(context, bitmapCanvas, "nids$idxStr", product)
             } else {
-                UtilityNexradRadial8Bit.decodeAndPlot(context, bitmapCanvas, "nids$idxStr", product)
+                CanvasRadial8Bit.decodeAndPlot(context, bitmapCanvas, "nids$idxStr", product)
             }
         } else {
-            UtilityNexradL2.decodeAndPlot(context, bitmapCanvas, product)
+            CanvasLevel2.decodeAndPlot(context, bitmapCanvas, product)
         }
         CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
@@ -127,7 +127,7 @@ object UtilityUSImgWX {
         }
         try {
             val bitmapCanvas = Bitmap.createBitmap(imageWidth, imageHeight, Config.ARGB_8888)
-            UtilityNexradRadial8Bit.decodeAndPlot(context, bitmapCanvas, fileName, NexradUtil.productCodeStringToCode[product] ?: "N0Q")
+            CanvasRadial8Bit.decodeAndPlot(context, bitmapCanvas, fileName, NexradUtil.productCodeStringToCode[product] ?: "N0Q")
             layers.add(colorDrawable)
             layers.add(BitmapDrawable(context.resources, bitmapCanvas))
         } catch (e: Exception) {

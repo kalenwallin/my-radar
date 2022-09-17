@@ -39,7 +39,7 @@ import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMath
 
-internal object UtilityNexradRadial4Bit {
+internal object CanvasRadial4Bit {
 
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {
         val canvas = Canvas(bitmap)

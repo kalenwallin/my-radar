@@ -25,7 +25,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.appcompat.widget.Toolbar
-import joshuatee.wx.radar.UtilityUSImgWX
+import joshuatee.wx.radar.CanvasCreate
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.util.UtilityFileManagement
 import joshuatee.wx.util.UtilityIO
@@ -55,7 +55,7 @@ internal class TileObjectColorPalette(
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
-            val bitmap = UtilityUSImgWX.bitmapForColorPalette(context, productAsInt)
+            val bitmap = CanvasCreate.bitmapForColorPalette(context, productAsInt)
             val textColor = if (builtin) {
                 Color.YELLOW
             } else {

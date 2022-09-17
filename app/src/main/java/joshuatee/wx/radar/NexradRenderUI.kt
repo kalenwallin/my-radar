@@ -82,7 +82,7 @@ internal object NexradRenderUI {
     }
 
     fun getImageForShare(activity: Activity, indexString: String, radarSite: String, product: String) {
-        FutureBytes2(activity, { UtilityUSImgWX.layeredImgFromFile(activity,
+        FutureBytes2(activity, { CanvasCreate.layeredImageFromFile(activity,
                 radarSite,
                 product,
                 indexString)

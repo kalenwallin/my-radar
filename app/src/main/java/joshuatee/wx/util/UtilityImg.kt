@@ -39,7 +39,7 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.MyApplication
-import joshuatee.wx.radar.UtilityUSImgWX
+import joshuatee.wx.radar.CanvasCreate
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.ui.UtilityUI
@@ -195,7 +195,7 @@ object UtilityImg {
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             paint.color = Color.WHITE
             paint.textSize = (12 * scale).toInt().toFloat()
-            paint.setShadowLayer(1f, 0f, 1f, Color.DKGRAY)
+            paint.setShadowLayer(1.0f, 0.0f, 1.0f, Color.DKGRAY)
             val bounds = Rect()
             paint.getTextBounds(radarStatus, 0, radarStatus.length, bounds)
             val x = (bitmap.width - bounds.width()) / 6
@@ -228,19 +228,20 @@ object UtilityImg {
                 width = it.width
             }
         }
-        if ( width == 0 || height == 0 ) {
+        if (width == 0 || height == 0) {
             return getBlankBitmap()
         }
         combinedImage = Bitmap.createBitmap(width, height, Config.ARGB_8888)
         val comboImage = Canvas(combinedImage!!)
-        var workingHeight = 0f
+        var workingHeight = 0.0f
         images.forEach {
-            comboImage.drawBitmap(it, 0f, workingHeight, null)
+            comboImage.drawBitmap(it, 0.0f, workingHeight, null)
             workingHeight += it.height
         }
         return combinedImage
     }
 
+    // FIXME TODO move elsewhere
     fun getNexradRefBitmap(context: Context, radarSite: String) =
-            UtilityUSImgWX.layeredImg(context, radarSite, "N0Q")
+            CanvasCreate.layeredImage(context, radarSite, "N0Q")
 }

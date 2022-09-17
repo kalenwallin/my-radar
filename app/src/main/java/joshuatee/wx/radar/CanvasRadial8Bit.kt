@@ -37,7 +37,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import java.io.IOException
 
-internal object UtilityNexradRadial8Bit {
+internal object CanvasRadial8Bit {
 
     // code below is used for nexrad widget and for notification that shows radar
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {
