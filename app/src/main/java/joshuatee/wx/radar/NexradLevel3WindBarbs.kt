@@ -27,7 +27,7 @@ import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
 
-internal object WXGLNexradLevel3WindBarbs {
+internal object NexradLevel3WindBarbs {
 
     fun decodeAndPlot(radarSite: String, projectionType: ProjectionType, isGust: Boolean, dataSetIndex: Int): List<Double> {
         val stormList = mutableListOf<Double>()
@@ -93,7 +93,7 @@ internal object WXGLNexradLevel3WindBarbs {
                         end,
                         degree2,
                         barbOffset + startLength + index.toDouble() * arrowSpacing * nmScaleFactor * barbLengthScaleFactor)
-                    stormList += WXGLNexradLevel3Common.drawLine(
+                    stormList += NexradLevel3Common.drawLine(
                         ec,
                         projectionNumbers,
                         degree2 - arrowBend * 2.0,
@@ -103,7 +103,7 @@ internal object WXGLNexradLevel3WindBarbs {
                         end,
                         degree2,
                         barbOffset + startLength + -1.0 * arrowSpacing * nmScaleFactor * barbLengthScaleFactor)
-                    stormList += WXGLNexradLevel3Common.drawLine(
+                    stormList += NexradLevel3Common.drawLine(
                         ec,
                         projectionNumbers,
                         degree2 - 90.0,
@@ -113,7 +113,7 @@ internal object WXGLNexradLevel3WindBarbs {
                         end,
                         degree2,
                         barbOffset + startLength + index.toDouble() * arrowSpacing * nmScaleFactor * barbLengthScaleFactor)
-                    stormList += WXGLNexradLevel3Common.drawLine(
+                    stormList += NexradLevel3Common.drawLine(
                         ec,
                         projectionNumbers,
                         degree2 - 180.0,
@@ -125,7 +125,7 @@ internal object WXGLNexradLevel3WindBarbs {
                         end,
                         degree2,
                         barbOffset + startLength + index.toDouble() * arrowSpacing * nmScaleFactor * barbLengthScaleFactor)
-                    stormList += WXGLNexradLevel3Common.drawLine(
+                    stormList += NexradLevel3Common.drawLine(
                         ec,
                         projectionNumbers,
                         degree2 - arrowBend * 2.0,
@@ -141,7 +141,7 @@ internal object WXGLNexradLevel3WindBarbs {
                         end,
                         degree2,
                         barbOffset + halfBarbOffsetFudge + startLength + index.toDouble() * arrowSpacing * nmScaleFactor * barbLengthScaleFactor)
-                    stormList += WXGLNexradLevel3Common.drawLine(
+                    stormList += NexradLevel3Common.drawLine(
                         ec,
                         projectionNumbers,
                         degree2 - arrowBend * 2.0,

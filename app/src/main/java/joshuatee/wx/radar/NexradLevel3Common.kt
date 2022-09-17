@@ -26,7 +26,7 @@ import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.*
 
-internal object WXGLNexradLevel3Common {
+internal object NexradLevel3Common {
 
     fun drawTickMarks(
             startPoint: LatLon,

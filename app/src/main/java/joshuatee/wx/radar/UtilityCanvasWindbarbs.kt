@@ -102,7 +102,7 @@ object UtilityCanvasWindbarbs {
                     }
                     (0 until barbCount).forEach { j ->
                         ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(end, degree2, barbOffset + startLength + j.toDouble() * arrowSpacing * nmScaleFactor * barbLengthScaleFactor)
-                        stormList += WXGLNexradLevel3Common.drawLine(ec, projectionNumbers, degree2 - arrowBend * 2.0, startLength + arrowLength * nmScaleFactor)
+                        stormList += NexradLevel3Common.drawLine(ec, projectionNumbers, degree2 - arrowBend * 2.0, startLength + arrowLength * nmScaleFactor)
                     }
                     var halfBarbOffsetFudge = 0.0
                     if (oneHalfBarb) {
@@ -114,7 +114,7 @@ object UtilityCanvasWindbarbs {
                                 degree2,
                                 barbOffset + halfBarbOffsetFudge + startLength + (barbCount - 1).toDouble() * arrowSpacing * nmScaleFactor * barbLengthScaleFactor
                         )
-                        stormList += WXGLNexradLevel3Common.drawLine(ec, projectionNumbers, degree2 - arrowBend * 2.0, startLength + arrowLength / 2.0 * nmScaleFactor)
+                        stormList += NexradLevel3Common.drawLine(ec, projectionNumbers, degree2 - arrowBend * 2.0, startLength + arrowLength / 2.0 * nmScaleFactor)
                     }
                 } // if length greater then 4
             } // loop over wind barbs

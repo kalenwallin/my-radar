@@ -31,7 +31,7 @@ import joshuatee.wx.settings.UtilityLocation
 import java.util.*
 import java.util.regex.Pattern
 
-internal object WXGLNexradLevel3StormInfo {
+internal object NexradLevel3StormInfo {
 
     private const val stiBaseFileName = "nids_sti_tab"
     private val pattern1: Pattern = Pattern.compile("AZ/RAN(.*?)V")
@@ -90,7 +90,7 @@ internal object WXGLNexradLevel3StormInfo {
                 if (nm2 > 0.01) {
                     start = ExternalGlobalCoordinates(ec)
                     listOf(degree2 + arrowBend, degree2 - arrowBend).forEach { startBearing ->
-                        stormList += WXGLNexradLevel3Common.drawLine(
+                        stormList += NexradLevel3Common.drawLine(
                                 coordinates,
                                 projectionNumbers,
                                 start,
@@ -106,7 +106,7 @@ internal object WXGLNexradLevel3StormInfo {
                                 degree2 - (90.0 - stormTrackTickMarkAngleOff90),
                                 degree2 + (90.0 + stormTrackTickMarkAngleOff90)
                         ).forEach {startBearing ->
-                            stormList += WXGLNexradLevel3Common.drawTickMarks(
+                            stormList += NexradLevel3Common.drawTickMarks(
                                     latLons[z],
                                     projectionNumbers,
                                     ecArr[z],

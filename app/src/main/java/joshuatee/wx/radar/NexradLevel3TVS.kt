@@ -30,7 +30,7 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
 import java.util.regex.Pattern
 
-internal object WXGLNexradLevel3TVS {
+internal object NexradLevel3TVS {
 
     private const val tvsBaseFn = "nids_tvs_tab"
     private val pattern1: Pattern = Pattern.compile("P {2}TVS(.{20})")

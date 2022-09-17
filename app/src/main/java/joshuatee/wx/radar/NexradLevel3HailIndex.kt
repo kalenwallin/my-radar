@@ -29,7 +29,7 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
 import java.util.regex.Pattern
 
-internal object WXGLNexradLevel3HailIndex {
+internal object NexradLevel3HailIndex {
 
     private const val hiBaseFn = "nids_hi_tab"
     private const val markerSize = 0.015

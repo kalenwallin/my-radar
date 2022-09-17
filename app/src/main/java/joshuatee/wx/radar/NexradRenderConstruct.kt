@@ -89,7 +89,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         var points = listOf<Double>()
         when (buffers.type) {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> points = Watch.add(state.projectionNumbers, buffers.type).toList()
-            PolygonType.STI -> points = WXGLNexradLevel3StormInfo.decodeAndPlot(context, state.indexString, state.projectionNumbers).toList()
+            PolygonType.STI -> points = NexradLevel3StormInfo.decodeAndPlot(context, state.indexString, state.projectionNumbers).toList()
             else -> if (buffers.warningType != null) {
                 points = Warnings.add(state.projectionNumbers, buffers.warningType!!).toList()
             }
@@ -319,13 +319,13 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
 
     fun tvs() {
         data.tvsBuffers.lenInit = PolygonType.TVS.size
-        data.tvsBuffers.setXYList(WXGLNexradLevel3TVS.decodeAndPlot(context, state.rid, state.indexString))
+        data.tvsBuffers.setXYList(NexradLevel3TVS.decodeAndPlot(context, state.rid, state.indexString))
         triangles(data.tvsBuffers)
     }
 
     fun hailIndex() {
         data.hiBuffers.lenInit = PolygonType.HI.size
-        data.hiBuffers.setXYList(WXGLNexradLevel3HailIndex.decodeAndPlot(context, state.rid, state.indexString))
+        data.hiBuffers.setXYList(NexradLevel3HailIndex.decodeAndPlot(context, state.rid, state.indexString))
         triangles(data.hiBuffers)
     }
 
@@ -341,8 +341,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
     }
 
     fun windBarbs() {
-        linesShort(data.wbBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, false, state.paneNumber))
-        linesShort(data.wbGustsBuffers, WXGLNexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, true, state.paneNumber))
+        linesShort(data.wbBuffers, NexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, false, state.paneNumber))
+        linesShort(data.wbGustsBuffers, NexradLevel3WindBarbs.decodeAndPlot(state.rid, state.projectionType, true, state.paneNumber))
         wBCircle(state.paneNumber)
     }
 
