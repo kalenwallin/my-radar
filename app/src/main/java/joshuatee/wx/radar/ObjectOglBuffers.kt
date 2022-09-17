@@ -182,7 +182,7 @@ open class ObjectOglBuffers() {
         // TVS
         private fun redrawTriangle(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
             if (!RadarPreferences.useJni) {
-                NexradDrawUtilities.genTriangle(buffers, projectionNumbers)
+                NexradRenderUtilities.genTriangle(buffers, projectionNumbers)
             } else {
                 Jni.genTriangle(
                         buffers.floatBuffer,
@@ -205,7 +205,7 @@ open class ObjectOglBuffers() {
         // HI
         private fun redrawTriangleUp(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
             if (!RadarPreferences.useJni) {
-                NexradDrawUtilities.genTriangleUp(buffers, projectionNumbers)
+                NexradRenderUtilities.genTriangleUp(buffers, projectionNumbers)
             } else {
                 Jni.genTriangleUp(
                         buffers.floatBuffer,
@@ -228,7 +228,7 @@ open class ObjectOglBuffers() {
         // LOCDOT, SPOTTER
         private fun redrawCircle(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
             if (!RadarPreferences.useJni) {
-                NexradDrawUtilities.genCircle(buffers, projectionNumbers)
+                NexradRenderUtilities.genCircle(buffers, projectionNumbers)
             } else {
                 Jni.genCircle(
                         buffers.floatBuffer,
@@ -252,7 +252,7 @@ open class ObjectOglBuffers() {
         // WIND BARB CIRCLE
         private fun redrawCircleWithColor(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
             if (!RadarPreferences.useJni) {
-                NexradDrawUtilities.genCircleWithColor(buffers, projectionNumbers)
+                NexradRenderUtilities.genCircleWithColor(buffers, projectionNumbers)
             } else {
                 Jni.genCircleWithColor(
                         buffers.floatBuffer,

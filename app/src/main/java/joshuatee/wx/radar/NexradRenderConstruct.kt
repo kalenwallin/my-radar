@@ -48,7 +48,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             if (RadarPreferences.useJni) {
                 Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             } else {
-                NexradDrawUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+                NexradRenderUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }
             buffers.isInitialized = true
         } else if (forceColorReset) {
@@ -58,13 +58,13 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             if (RadarPreferences.useJni) {
                 // TODO FIXME should be?  3 * buffers.breakSize * 2
                 //Jni.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
-                NexradDrawUtilities.colorGen(buffers.colorBuffer,  buffers.breakSize * 2, buffers.colorArray)
+                NexradRenderUtilities.colorGen(buffers.colorBuffer,  buffers.breakSize * 2, buffers.colorArray)
             } else {
-                NexradDrawUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
+                NexradRenderUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }
         }
         if (!RadarPreferences.useJni) {
-            NexradDrawUtilities.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, state.projectionNumbers, buffers.count)
+            NexradRenderUtilities.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, state.projectionNumbers, buffers.count)
         } else {
             Jni.genMercato(
                     RadarGeometry.dataByType[buffers.geotype]!!.lineData,
@@ -118,7 +118,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         if (RadarPreferences.useJni) {
             Jni.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
         } else {
-            NexradDrawUtilities.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
+            NexradRenderUtilities.colorGen(buffers.colorBuffer, 4 * totalBinsGeneric, buffers.colorArray)
         }
         var vList = 0
         (0 until buffers.chunkCount).forEach {
@@ -145,7 +145,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             if (RadarPreferences.useJni) {
                 Jni.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
             } else {
-                NexradDrawUtilities.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
+                NexradRenderUtilities.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
             }
         } catch (e: java.lang.Exception) { UtilityLog.handleException(e) }
         buffers.breakSize = 15000
@@ -314,14 +314,14 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         if (RadarPreferences.useJni) {
             Jni.colorGen(data.locCircleBuffers.colorBuffer, 2 * data.locCircleBuffers.triangleCount, data.locCircleBuffers.colorArray)
         } else {
-            NexradDrawUtilities.colorGen(data.locCircleBuffers.colorBuffer, 2 * data.locCircleBuffers.triangleCount, data.locCircleBuffers.colorArray)
+            NexradRenderUtilities.colorGen(data.locCircleBuffers.colorBuffer, 2 * data.locCircleBuffers.triangleCount, data.locCircleBuffers.colorArray)
         }
         if (RadarPreferences.locationDotFollowsGps) {
             data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
             val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(state.gpsLatLon.lat, state.gpsLatLon.lon, state.projectionNumbers)
             state.gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             state.gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-            NexradDrawUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
+            NexradRenderUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
         }
         data.locationDotBuffers.isInitialized = true
         data.locCircleBuffers.isInitialized = true

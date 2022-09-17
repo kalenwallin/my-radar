@@ -74,7 +74,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             }
             if (data.locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
-                NexradDrawUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
+                NexradRenderUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
             }
         }
     private val wxglNexradLevel2 = WXGLNexradLevel2()
@@ -102,8 +102,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         lineIndexBuffer.order(ByteOrder.nativeOrder())
         lineIndexBuffer.position(0)
         if (!RadarPreferences.useJni) {
-            NexradDrawUtilities.generateIndex(triangleIndexBuffer, breakSize15, breakSize15)
-            NexradDrawUtilities.generateIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
+            NexradRenderUtilities.generateIndex(triangleIndexBuffer, breakSize15, breakSize15)
+            NexradRenderUtilities.generateIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)
         } else {
             Jni.genIndex(triangleIndexBuffer, breakSize15, breakSize15)
             Jni.genIndexLine(lineIndexBuffer, breakSizeLine * 4, breakSizeLine * 2)

@@ -3,7 +3,6 @@
 
 ## Refactor
 * [REF] rename radar/WXGL* to NexradUtil*
-* [REF] rename NexradDrawUtilities to NexradRenderUtilities
 * [REF] see if WXGLSurfaceView can accept NexradRenderState instead of NexradRender (check other classes as well)
 * [REF] look for [0], change to .first()
 

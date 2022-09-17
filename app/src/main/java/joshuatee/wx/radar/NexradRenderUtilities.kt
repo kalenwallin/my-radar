@@ -28,7 +28,7 @@ import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
-internal object NexradDrawUtilities {
+internal object NexradRenderUtilities {
 
     private const val M_180_div_PI = (180.0 / PI).toFloat()
     private const val M_PI_div_4 = (PI / 4.0).toFloat()
