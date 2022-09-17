@@ -99,14 +99,14 @@ class NexradLongPressMenu(
                 longPressDialogue: ObjectDialogue
         ) {
             longPressList.clear()
-            val pointX = wxglSurfaceView.newY
-            val pointY = wxglSurfaceView.newX * -1.0
-            val dist = LatLon.distance(LatLon(locX, locY), LatLon(pointX, pointY), DistanceUnit.MILE)
+//            val pointX = wxglSurfaceView.newY
+//            val pointY = wxglSurfaceView.newX * -1.0
+            val dist = LatLon.distance(LatLon(locX, locY), wxglSurfaceView.latLon, DistanceUnit.MILE)
             val ridX = To.double(Utility.getRadarSiteX(wxglRender.state.rid))
             val ridY = -1.0 * To.double(Utility.getRadarSiteY(wxglRender.state.rid))
-            val distRid = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.MILE)
-            val distRidKm = LatLon.distance(LatLon(ridX, ridY), LatLon(pointX, pointY), DistanceUnit.KM)
-            val latLonTitle = wxglSurfaceView.newY.toString().take(6) + ", -" + wxglSurfaceView.newX.toString().take(6)
+            val distRid = LatLon.distance(LatLon(ridX, ridY), wxglSurfaceView.latLon, DistanceUnit.MILE)
+            val distRidKm = LatLon.distance(LatLon(ridX, ridY), wxglSurfaceView.latLon, DistanceUnit.KM)
+            val latLonTitle = wxglSurfaceView.latLon.latString.take(6) + ", " + wxglSurfaceView.latLon.lonString.take(6)
             longPressDialogue.setTitle(latLonTitle)
             longPressList.add(dist.toString().take(6) + " miles from location")
             longPressList.add(distRid.toString().take(6) + " miles from " + wxglRender.state.rid)
