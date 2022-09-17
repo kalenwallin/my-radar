@@ -239,8 +239,10 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         // location dots
         //
         // TODO FIXME convert pref to Float
-        GLES20.glLineWidth(RadarPreferences.gpsCircleLineSize.toFloat())
-        drawTriangles(data.locationDotBuffers)
+        if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
+            GLES20.glLineWidth(RadarPreferences.gpsCircleLineSize.toFloat())
+            drawTriangles(data.locationDotBuffers)
+        }
         if (RadarPreferences.locationDotFollowsGps && data.locCircleBuffers.floatBuffer.capacity() != 0 && data.locCircleBuffers.indexBuffer.capacity() != 0 && data.locCircleBuffers.colorBuffer.capacity() != 0) {
             data.locCircleBuffers.chunkCount = 1
             drawPolygons(data.locCircleBuffers, 16)

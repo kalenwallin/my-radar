@@ -382,9 +382,4 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
     fun setChunkCountSti(chunkCountSti: Int) {
         data.stiBuffers.chunkCount = chunkCountSti
     }
-
-    // TODO FIXME remove the need for this
-    fun deconstructLocationDot() {
-        data.locationDotBuffers.isInitialized = false
-    }
 }

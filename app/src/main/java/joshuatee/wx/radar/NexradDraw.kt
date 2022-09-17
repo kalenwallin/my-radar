@@ -125,8 +125,6 @@ internal object NexradDraw {
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
             wxglRenders[index].construct.locationDot(latLon.lat, latLon.lon, archived)
-        } else {
-            wxglRenders[index].construct.deconstructLocationDot()
         }
         if ((imageMap != null) && (imageMap.visibility != View.VISIBLE)) {
             wxglSurfaceViews.forEach {
@@ -181,10 +179,7 @@ internal object NexradDraw {
         }
         if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
             val latLon = fnGetLatLon()
-//            wxglRender.constructLocationDot(latLon.lat, latLon.lon, archived)
             wxglRender.construct.locationDot(latLon.lat, latLon.lon, archived)
-        } else {
-            wxglRender.construct.deconstructLocationDot()
         }
     }
 
