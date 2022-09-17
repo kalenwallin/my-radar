@@ -26,12 +26,12 @@ import joshuatee.wx.R
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.util.UtilityIO
 
-internal object UtilityCountyLabels {
+internal object CountyLabels {
 
     private var initialized = false
-    var countyName = Array(1) { "" }
-    var countyLat = DoubleArray(1)
-    var countyLon = DoubleArray(1)
+    var label = Array(1) { "" }
+    var lat = DoubleArray(1)
+    var lon = DoubleArray(1)
 
     fun create(context: Context) {
         if (!initialized) {
@@ -39,14 +39,14 @@ internal object UtilityCountyLabels {
             var tokens: Array<String>
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.gaz_counties_national)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
-            countyName = Array(lines.size) { "" }
-            countyLat = DoubleArray(lines.size)
-            countyLon = DoubleArray(lines.size)
+            label = Array(lines.size) { "" }
+            lat = DoubleArray(lines.size)
+            lon = DoubleArray(lines.size)
             lines.indices.forEach {
                 tokens = RegExp.comma.split(lines[it])
-                countyName[it] = tokens[1]
-                countyLat[it] = tokens[2].toDoubleOrNull() ?: 0.0
-                countyLon[it] = -1.0 * (tokens[3].toDoubleOrNull() ?: 0.0)
+                label[it] = tokens[1]
+                lat[it] = tokens[2].toDoubleOrNull() ?: 0.0
+                lon[it] = -1.0 * (tokens[3].toDoubleOrNull() ?: 0.0)
             }
         }
     }

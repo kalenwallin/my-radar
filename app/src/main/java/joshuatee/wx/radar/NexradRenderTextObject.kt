@@ -133,7 +133,7 @@ class NexradRenderTextObject(
 
     private fun initializeCountyLabels(context: Context) {
         if (RadarPreferences.countyLabels) {
-            UtilityCountyLabels.create(context)
+            CountyLabels.create(context)
             countyLabelsInitialized = true
         }
     }
@@ -152,12 +152,12 @@ class NexradRenderTextObject(
             }
             textSize = UIPreferences.textSizeSmall * oglrZoom * 0.65f * RadarPreferences.textSize
             if (wxglRender.zoom > 1.50) {
-                UtilityCountyLabels.countyName.indices.forEach {
+                CountyLabels.label.indices.forEach {
                     checkAndDrawText(
                             wxglSurfaceView.countyLabels,
-                            UtilityCountyLabels.countyLat[it],
-                            UtilityCountyLabels.countyLon[it],
-                            UtilityCountyLabels.countyName[it],
+                            CountyLabels.lat[it],
+                            CountyLabels.lon[it],
+                            CountyLabels.label[it],
                             RadarPreferences.colorCountyLabels
                     )
                 }
