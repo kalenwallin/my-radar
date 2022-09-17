@@ -245,7 +245,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
                 FrontTypeEnum.TROF -> data.wpcFrontPaints.add(Color.rgb(254, 216, 177))
             }
             for (j in 0 until front.coordinates.size step 2) {
-                if ( j < front.coordinates.size - 1) { // stationary front workaround
+                if ( j < front.coordinates.size - 1) {
                     coordinates = UtilityCanvasProjection.computeMercatorNumbers(front.coordinates[j].lat, front.coordinates[j].lon, state.projectionNumbers)
                     data.wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
                     data.wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
@@ -263,11 +263,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         }
     }
 
-    fun locationDot(
-            locXCurrent: Double,
-            locYCurrent: Double,
-            archiveMode: Boolean,
-    ) {
+    fun locationDot(locXCurrent: Double, locYCurrent: Double, archiveMode: Boolean) {
         var locationMarkers = mutableListOf<Double>()
         data.locationDotBuffers.lenInit = PolygonType.LOCDOT.size
         if (PolygonType.LOCDOT.pref) {
