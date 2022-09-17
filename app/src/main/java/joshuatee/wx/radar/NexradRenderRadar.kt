@@ -74,17 +74,17 @@ object NexradRenderRadar {
             when {
                 // Level 2
                 state.product.contains("L2") -> {
-                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, state.radarStatusStr, state.indexString, performDecomp)
+                    wxglNexradLevel2.decodeAndPlot(context, data.radarBuffers.fileName, state.product, state.timeStampId, state.indexString, performDecomp)
                     data.radarBuffers.extractL2Data(wxglNexradLevel2)
                 }
                 // 4bit products spectrum width, comp ref, storm relative mean velocity
                 state.product.contains("NSW") || state.product.startsWith("NC") || state.product.matches(Regex("N[0-3]S")) -> {
-                    wxglNexradLevel3.decodeAndPlotFourBit(context, data.radarBuffers.fileName, state.rid, state.radarStatusStr)
+                    wxglNexradLevel3.decodeAndPlotFourBit(context, data.radarBuffers.fileName, state.rid, state.timeStampId)
                     data.radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
                 // Level 3 8bit
                 else -> {
-                    wxglNexradLevel3.decodeAndPlot(context, data.radarBuffers.fileName, state.rid, state.radarStatusStr)
+                    wxglNexradLevel3.decodeAndPlot(context, data.radarBuffers.fileName, state.rid, state.timeStampId)
                     data.radarBuffers.extractL3Data(wxglNexradLevel3)
                 }
             }

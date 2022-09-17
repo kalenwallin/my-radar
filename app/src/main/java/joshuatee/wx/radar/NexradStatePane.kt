@@ -118,7 +118,7 @@ class NexradStatePane(
         repeat(numberOfPanes) {
             wxglSurfaceViews[it].idxInt = it
             // FIXME TODO
-            wxglRenders[it].state.radarStatusStr = (it + 1).toString()
+            wxglRenders[it].state.timeStampId = (it + 1).toString()
             wxglRenders[it].state.indexString = (it + 1).toString()
         }
     }

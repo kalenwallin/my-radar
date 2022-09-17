@@ -74,7 +74,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             }
             if (data.locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
-                NexradDrawUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.latLonGps)
+                NexradDrawUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
             }
         }
     private val wxglNexradLevel2 = WXGLNexradLevel2()

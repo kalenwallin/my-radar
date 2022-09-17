@@ -297,8 +297,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         if (RadarPreferences.locationDotFollowsGps || archiveMode) {
             locationMarkers.add(locXCurrent)
             locationMarkers.add(locYCurrent * -1.0)
-            state.latLonGps.lat = locXCurrent
-            state.latLonGps.lon = locYCurrent * -1.0
+            state.gpsLatLon.lat = locXCurrent
+            state.gpsLatLon.lon = locYCurrent * -1.0
         }
         data.locationDotBuffers.xList = locationMarkers.filterIndexed { index: Int, _: Double -> index.isEven() }.toDoubleArray()
         data.locationDotBuffers.yList = locationMarkers.filterIndexed { index: Int, _: Double -> !index.isEven() }.toDoubleArray()
@@ -318,10 +318,10 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         }
         if (RadarPreferences.locationDotFollowsGps) {
             data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
-            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(state.latLonGps.lat, state.latLonGps.lon, state.projectionNumbers)
+            val gpsCoordinates = UtilityCanvasProjection.computeMercatorNumbers(state.gpsLatLon.lat, state.gpsLatLon.lon, state.projectionNumbers)
             state.gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
             state.gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
-            NexradDrawUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.latLonGps)
+            NexradDrawUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
         }
         data.locationDotBuffers.isInitialized = true
         data.locCircleBuffers.isInitialized = true

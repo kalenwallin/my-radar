@@ -65,14 +65,13 @@ class NexradRenderState(val paneNumber: Int) {
     }
     var product = "N0Q"
     var projectionNumbers = ProjectionNumbers()
-    var latLonGps = LatLon(0.0, 0.0)
+    var gpsLatLon = LatLon(0.0, 0.0)
     var gpsLatLonTransformed = floatArrayOf(0.0f, 0.0f)
     // indexString is used in the filename for various radar files, possibly states at "1" and not "0"
     var indexString = "0"
 
     // this string is normally no string but for dual pane will be set to either 1 or 2 to differentiate timestamps
-    // TODO FIXME look at usage of radarStatusStr, if still need (instead of using indexString), rename
-    var radarStatusStr = ""
+    var timeStampId = ""
 
     // list of radar sites when long press occurs
     var closestRadarSites = listOf<RID>()
