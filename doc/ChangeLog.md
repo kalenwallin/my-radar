@@ -4,6 +4,7 @@
 
 ## 55721 2022_09_18
 * [FIX] nexrad - not all storm tracks were being drawn if enabled
+* [REF] use new Level 3 text product function for VWP and STI
 
 ## 55720 2022_09_18
 * [REF] rename files in radar/ part3
