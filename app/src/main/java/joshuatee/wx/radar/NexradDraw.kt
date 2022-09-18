@@ -36,7 +36,6 @@ internal object NexradDraw {
             changeListener: NexradRenderSurfaceView.OnProgressChangeListener
     ): Boolean {
         nexradState.wxglSurfaceViews[index].setEGLContextClientVersion(2)
-//        nexradState.wxglTextObjects[index].setWXGLRender(nexradState.wxglRenders[index].state)
         nexradState.wxglRenders[index].state.indexString = index.toString()
         nexradState.wxglSurfaceViews[index].setRenderer(nexradState.wxglRenders[index])
         nexradState.wxglSurfaceViews[index].setRenderVar(nexradState.wxglRenders[index], nexradState.wxglRenders, nexradState.wxglSurfaceViews)
