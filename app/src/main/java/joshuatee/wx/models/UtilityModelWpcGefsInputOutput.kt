@@ -70,7 +70,7 @@ internal object UtilityModelWpcGefsInputOutput {
         if (om.spinnerTimeValue == -1) {
             return AnimationDrawable()
         }
-        val bitmaps = (om.spinnerTimeValue until om.times.size).map {
+        val bitmaps = (om.timeIndex until om.times.size).map {
             getImage(om, om.times[it].split(" ").getOrNull(0) ?: "")
         }
         return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)

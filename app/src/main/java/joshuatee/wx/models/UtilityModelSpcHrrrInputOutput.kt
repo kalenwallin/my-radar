@@ -79,7 +79,7 @@ internal object UtilityModelSpcHrrrInputOutput {
         if (om.spinnerTimeValue == -1) {
             return AnimationDrawable()
         }
-        val bitmaps = (om.spinnerTimeValue until om.times.size).map { k ->
+        val bitmaps = (om.timeIndex until om.times.size).map { k ->
             getImage(context, om, om.times[k].split(" ").dropLastWhile { it.isEmpty() }.getOrNull(0) ?: "", overlayImg)
         }
         return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)

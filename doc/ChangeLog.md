@@ -4,6 +4,7 @@
 
 ## 55720 2022_09_17
 * [REF] rename files in radar/ part3
+* [FIX] model animations now start from current time position (not start) till end
 
 ## 55719 2022_09_17
 * [REF] rename files in radar/ part2

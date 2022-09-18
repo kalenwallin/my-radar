@@ -28,6 +28,7 @@ import java.util.Locale
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityImgAnim
+import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityModelNcepInputOutput {
@@ -77,7 +78,7 @@ internal object UtilityModelNcepInputOutput {
             return AnimationDrawable()
         }
         val timeList = om.times
-        val bitmaps = (om.spinnerTimeValue until timeList.size).map { getImage(om, timeList[it].split(" ").getOrNull(0) ?: "") }
+        val bitmaps = (om.timeIndex until timeList.size).map { getImage(om, timeList[it].split(" ").getOrNull(0) ?: "") }
         return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
 }
