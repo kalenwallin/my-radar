@@ -124,26 +124,19 @@ object NexradLevel3TextProduct {
         return stringBuilder.toString()
     }
 
-    fun getVwp(context: Context, radarSite: String): String {
+    fun getVwp(radarSite: String): String {
         // https://tgftp.nws.noaa.gov/SL.us008001/DF.of/DC.radar/DS.48vwp/SI.kccx/
         val product = "VWP"
-        val l3BaseFn = "nidsVWP"
-        val indexString = "0"
+        var output = ""
+        val dis: DataInputStream
         val url = NexradDownload.getRadarFileUrl(radarSite, product)
         val inputStream = url.getInputStream()
         if (inputStream != null) {
-            UtilityIO.saveInputStream(context, inputStream, l3BaseFn + indexString + "_d")
+            dis = DataInputStream(inputStream)
         } else {
             return ""
         }
-        val file = File(context.filesDir, l3BaseFn + indexString + "_d")
-        if (!file.renameTo(File(context.filesDir, l3BaseFn + indexString))) {
-            UtilityLog.d("wx", "Problem moving file to $l3BaseFn$indexString")
-        }
-        var output = ""
         try {
-            val dis = UCARRandomAccessFile(UtilityIO.getFilePath(context, l3BaseFn + indexString))
-            dis.bigEndian = true
             // ADVANCE PAST WMO HEADER
             while (true) {
                 if (dis.readShort().toInt() == -1) {
@@ -160,7 +153,7 @@ object NexradLevel3TextProduct {
             var vSpotted = false
             output += "<font face=monospace><small>"
             try {
-                while (!dis.isAtEndOfFile) {
+                while (true) {
                     byte = dis.readByte()
                     if (byte.toInt().toChar() == 'V') {
                         vSpotted = true
@@ -171,13 +164,14 @@ object NexradLevel3TextProduct {
                             output += if (byte == 0.toByte()) {
                                 "<br>"
                             } else {
-                                String(byteArrayOf(byte))
+                                String(byteArrayOf(byte), charset("ISO-8859-1"))
                             }
                         }
                     }
                 }
             } catch (e: EOFException) {
-                UtilityLog.handleException(e)
+                // getting to this point is on purpose
+                // UtilityLog.handleException(e)
             } finally {
                 try {
                     dis.close()
