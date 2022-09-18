@@ -115,12 +115,7 @@ class NexradLongPressMenu(
             val heightMsl = wxglNexradLevel3.radarHeight + heightAgl
             longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
             if (PolygonType.WPC_FRONTS.pref) {
-                var wpcFrontsTimeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
-                wpcFrontsTimeStamp = wpcFrontsTimeStamp.replace(ObjectDateTime.getYear().toString(), "")
-                if (wpcFrontsTimeStamp.length > 6) {
-                    wpcFrontsTimeStamp = wpcFrontsTimeStamp.insert(4, " ")
-                }
-                longPressList.add("WPC Fronts: $wpcFrontsTimeStamp")
+                longPressList.add("WPC Fronts: ${getWpcFrontTimeStamp(context)}")
             }
             longPressList += closestRadarSites.map {
                 it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
@@ -145,6 +140,15 @@ class NexradLongPressMenu(
             longPressList.add("Meteogram: " + obsSite.name)
             longPressList.add("Radar status message: " + closestRadarSites.first().name)
             longPressDialogue.show()
+        }
+
+        private fun getWpcFrontTimeStamp(context: Context): String {
+            var wpcFrontsTimeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
+            wpcFrontsTimeStamp = wpcFrontsTimeStamp.replace(ObjectDateTime.getYear().toString(), "")
+            if (wpcFrontsTimeStamp.length > 6) {
+                wpcFrontsTimeStamp = wpcFrontsTimeStamp.insert(4, " ")
+            }
+            return wpcFrontsTimeStamp
         }
 
         fun doLongPressAction(
