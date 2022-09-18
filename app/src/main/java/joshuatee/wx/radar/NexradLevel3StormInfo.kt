@@ -41,8 +41,9 @@ internal object NexradLevel3StormInfo {
         val fileName = "nids_sti_tab$fileNameSuffix"
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite)
-        NexradDownload.getNidsTab(context, "STI", projectionNumbers.radarSite.lowercase(Locale.US), fileName)
-        val data = NexradLevel3TextProduct.readFile(context, fileName)
+//        NexradDownload.getNidsTab(context, "STI", projectionNumbers.radarSite.lowercase(Locale.US), fileName)
+//        val data = NexradLevel3TextProduct.readFile(context, fileName)
+        val data = NexradLevel3TextProduct.downloadAndRead("STI", projectionNumbers.radarSite.lowercase(Locale.US))
         val posn = data.parseColumn(pattern1)
         val motion = data.parseColumn(pattern2)
         var posnStr = ""
@@ -62,7 +63,7 @@ internal object NexradLevel3StormInfo {
         val arrowBend = 20.0
         val sti15IncrementLength = 0.40
         if (posnNumbers.size == motNumbers.size && posnNumbers.size > 1) {
-            for (s in posnNumbers.indices step 2) {
+            (0 until (posnNumbers.size)).step(2).forEach { s ->
                 val degree = posnNumbers[s].toDouble()
                 val nm = posnNumbers[s + 1].toDouble()
                 val degree2 = motNumbers[s].toDouble()
@@ -86,7 +87,7 @@ internal object NexradLevel3StormInfo {
                     )
                     latLons.add(LatLon(Projection.computeMercatorNumbers(ecArr[z], projectionNumbers)))
                 }
-                if (nm2 > 0.01) {
+                if (nm2 > 0.0) {
                     start = ExternalGlobalCoordinates(ec)
                     listOf(degree2 + arrowBend, degree2 - arrowBend).forEach { startBearing ->
                         stormList += NexradLevel3Common.drawLine(
@@ -104,7 +105,7 @@ internal object NexradLevel3StormInfo {
                                 degree2 + (90.0 - stormTrackTickMarkAngleOff90),
                                 degree2 - (90.0 - stormTrackTickMarkAngleOff90),
                                 degree2 + (90.0 + stormTrackTickMarkAngleOff90)
-                        ).forEach {startBearing ->
+                        ).forEach { startBearing ->
                             stormList += NexradLevel3Common.drawTickMarks(
                                     latLons[z],
                                     projectionNumbers,

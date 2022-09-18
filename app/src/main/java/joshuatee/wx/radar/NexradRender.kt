@@ -203,7 +203,13 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             //
             // storm tracks, wind barbs
             //
-            listOf(data.stiBuffers, data.wbGustsBuffers, data.wbBuffers).forEach {
+            listOf(data.stiBuffers).forEach {
+                if (it.type.pref && state.zoom > it.scaleCutOff) {
+                    GLES20.glLineWidth(it.type.size)
+                    drawPolygons(it, 8)
+                }
+            }
+            listOf(data.wbGustsBuffers, data.wbBuffers).forEach {
                 if (it.type.pref && state.zoom > it.scaleCutOff) {
                     GLES20.glLineWidth(it.type.size)
                     drawPolygons(it, 16)

@@ -28,9 +28,21 @@ import java.io.IOException
 import joshuatee.wx.util.UCARRandomAccessFile
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
+import java.io.DataInputStream
 import java.io.File
+import java.io.InputStream
 
 object NexradLevel3TextProduct {
+
+    fun downloadAndRead(product: String, radarSite: String, ): String {
+        val url = NexradDownload.getRadarFileUrl(radarSite, product)
+        val inputStream = url.getInputStream()
+        return if (inputStream != null) {
+            readInputStream(DataInputStream(inputStream))
+        } else {
+            ""
+        }
+    }
 
     fun readFile(context: Context, fileName: String): String {
         val ucarRandomAccessFile = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName))
@@ -55,6 +67,43 @@ object NexradLevel3TextProduct {
                 }
                 try {
                     while (!it.isAtEndOfFile) {
+                        stringBuilder.append(String(byteArrayOf(it.readByte()), charset("ISO-8859-1")))
+                    }
+                } catch (e: EOFException) {
+                    UtilityLog.handleException(e)
+                } catch (e: OutOfMemoryError) {
+                    UtilityLog.handleException(e)
+                } finally {
+                    try {
+                        it.close()
+                    } catch (e: IOException) {
+                        UtilityLog.handleException(e)
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
+        return stringBuilder.toString()
+    }
+
+    private fun readInputStream(ucarRandomAccessFile: DataInputStream): String {
+        val stringBuilder = StringBuilder(1500)
+        try {
+            ucarRandomAccessFile?.let {
+                while (true) {
+                    if (it.readShort().toInt() == -1) {
+                        break
+                    }
+                }
+                it.skipBytes(26)
+                while (true) {
+                    if (it.readShort().toInt() == -1) {
+                        break
+                    }
+                }
+                try {
+                    while (it.available() > 0) {
                         stringBuilder.append(String(byteArrayOf(it.readByte()), charset("ISO-8859-1")))
                     }
                 } catch (e: EOFException) {
