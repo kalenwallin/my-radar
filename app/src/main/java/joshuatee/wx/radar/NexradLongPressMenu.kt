@@ -151,8 +151,7 @@ class NexradLongPressMenu(
             return wpcFrontsTimeStamp
         }
 
-        fun doLongPressAction(
-                activity: Activity,
+        fun doLongPressAction(activity: Activity,
                 s: String,
                 latLon: LatLon,
                 radarSite: String,
