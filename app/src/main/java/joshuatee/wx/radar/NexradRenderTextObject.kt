@@ -42,7 +42,7 @@ class NexradRenderTextObject(
         private val context: Context,
         private val relativeLayout: RelativeLayout,
         private val wxglSurfaceView: NexradRenderSurfaceView,
-        private var wxglRender: NexradRender,
+        private val state: NexradRenderState,
         private val numberOfPanes: Int,
         private val paneNumber: Int
 ) {
@@ -75,7 +75,7 @@ class NexradRenderTextObject(
         } else {
             MyApplication.dm.heightPixels
         }
-        projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
+        projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
         layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
         layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL)
         layoutParams.addRule(RelativeLayout.CENTER_VERTICAL)
@@ -83,18 +83,17 @@ class NexradRenderTextObject(
 
     private fun addCities() {
         if (RadarPreferences.cities && citiesInitialized) {
-            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
             hideCities()
             wxglSurfaceView.cities.clear()
             scale = getScale()
             oglrZoom = 1.0f
-            if (wxglRender.state.zoom < 1.00f) {
-                oglrZoom = wxglRender.state.zoom * 0.8f
+            if (state.zoom < 1.00f) {
+                oglrZoom = state.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.textSize
             val cityMinZoom = 0.50
-            if (wxglRender.state.zoom > cityMinZoom) {
-//                val cityExtLength = CitiesExtended.cities1.size
+            if (state.zoom > cityMinZoom) {
                 val cityExtLength = CitiesExtended.labels.size
                 for (index in 0 until cityExtLength) {
                     if (wxglSurfaceView.cities.size < maxCitiesPerGlview) {
@@ -138,20 +137,20 @@ class NexradRenderTextObject(
         }
     }
 
-    private fun getScale() = 8.1f * wxglRender.state.zoom / UIPreferences.deviceScale * (glviewWidth / 800.0f * UIPreferences.deviceScale) / textViewFudgeFactor
+    private fun getScale() = 8.1f * state.zoom / UIPreferences.deviceScale * (glviewWidth / 800.0f * UIPreferences.deviceScale) / textViewFudgeFactor
 
     private fun addCountyLabels() {
         if (RadarPreferences.countyLabels && countyLabelsInitialized) {
-            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
             hideCountyLabels()
             wxglSurfaceView.countyLabels.clear()
             scale = getScale()
             oglrZoom = 1.0f
-            if (wxglRender.state.zoom < 1.0f) {
-                oglrZoom = wxglRender.state.zoom * 0.8f
+            if (state.zoom < 1.0f) {
+                oglrZoom = state.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeSmall * oglrZoom * 0.65f * RadarPreferences.textSize
-            if (wxglRender.state.zoom > 1.50) {
+            if (state.zoom > 1.50) {
                 CountyLabels.label.indices.forEach {
                     checkAndDrawText(
                             wxglSurfaceView.countyLabels,
@@ -178,16 +177,16 @@ class NexradRenderTextObject(
 
     fun addSpottersLabels() {
         if (PolygonType.SPOTTER_LABELS.pref) {
-            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
             hideSpottersLabels()
             wxglSurfaceView.spotterLabels.clear()
             scale = getScale()
             oglrZoom = 1.0f
-            if (wxglRender.state.zoom < 1.0f) {
-                oglrZoom = wxglRender.state.zoom * 0.8f
+            if (state.zoom < 1.0f) {
+                oglrZoom = state.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeSmall * oglrZoom * RadarPreferences.textSize * 0.75f
-            if (wxglRender.state.zoom > 0.5) {
+            if (state.zoom > 0.5) {
                 // spotter list make copy first
                 // multiple bug reports against this
                 // look at performance impact
@@ -214,11 +213,11 @@ class NexradRenderTextObject(
         val renderX: Float
         val renderY: Float
         if (RadarPreferences.wxoglCenterOnLocation) {
-            renderX = wxglRender.state.gpsLatLonTransformed[0]
-            renderY = wxglRender.state.gpsLatLonTransformed[1]
+            renderX = state.gpsLatLonTransformed[0]
+            renderY = state.gpsLatLonTransformed[1]
         } else {
-            renderX = wxglRender.state.x / wxglRender.state.zoom
-            renderY = wxglRender.state.y / wxglRender.state.zoom
+            renderX = state.x / state.zoom
+            renderY = state.y / state.zoom
         }
         coordinates[0] = coordinates[0] + renderX
         coordinates[1] = coordinates[1] - renderY
@@ -251,11 +250,11 @@ class NexradRenderTextObject(
     private fun checkButDoNotDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, color: Int, textSizeTv: Float): Boolean {
         val coordinates = Projection.computeMercatorNumbers(lat, lon, projectionNumbers)
         if (RadarPreferences.wxoglCenterOnLocation) {
-            coordinates[0] = coordinates[0] + wxglRender.state.gpsLatLonTransformed[0]
-            coordinates[1] = coordinates[1] - wxglRender.state.gpsLatLonTransformed[1]
+            coordinates[0] = coordinates[0] + state.gpsLatLonTransformed[0]
+            coordinates[1] = coordinates[1] - state.gpsLatLonTransformed[1]
         } else {
-            coordinates[0] = coordinates[0] + wxglRender.state.x / wxglRender.state.zoom
-            coordinates[1] = coordinates[1] - wxglRender.state.y / wxglRender.state.zoom
+            coordinates[0] = coordinates[0] + state.x / state.zoom
+            coordinates[1] = coordinates[1] - state.y / state.zoom
         }
         var drawText = false
         if (abs(coordinates[0] * scale) < glviewWidth && abs(coordinates[1] * scale) < glviewHeight) {
@@ -294,7 +293,7 @@ class NexradRenderTextObject(
 
     private fun addSpotter() {
         if (WXGLRadarActivity.spotterShowSelected) {
-            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
             var report = false
             hideSpotter()
             wxglSurfaceView.spotterTextView.clear()
@@ -320,10 +319,10 @@ class NexradRenderTextObject(
             }
             scale = getScale()
             oglrZoom = 1.0f
-            if (wxglRender.state.zoom < 1.0f) {
-                oglrZoom = wxglRender.state.zoom * 0.8f
+            if (state.zoom < 1.0f) {
+                oglrZoom = state.zoom * 0.8f
             }
-            if (wxglRender.state.zoom > 0.5) {
+            if (state.zoom > 0.5) {
                 val drawText = checkButDoNotDrawText(
                     wxglSurfaceView.spotterTextView,
                     latLon.lat,
@@ -389,16 +388,16 @@ class NexradRenderTextObject(
 
     fun addWpcPressureCenters() {
         if (PolygonType.WPC_FRONTS.pref) {
-            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
             hideWpcPressureCenters()
             wxglSurfaceView.pressureCenterLabels.clear()
             scale = getScale()
             oglrZoom = 1.0f
-            if (wxglRender.state.zoom < 1.0f) {
-                oglrZoom = wxglRender.state.zoom * 0.8f
+            if (state.zoom < 1.0f) {
+                oglrZoom = state.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeNormal * RadarPreferences.textSize
-            if (wxglRender.state.zoom < (0.5 / wxglRender.state.zoomScreenScaleFactor)) {
+            if (state.zoom < (0.5 / state.zoomScreenScaleFactor)) {
                 WpcFronts.pressureCenters.forEach {
                     var color = Color.rgb(0,127,225)
                     if (it.type == PressureCenterTypeEnum.LOW) {
@@ -423,7 +422,7 @@ class NexradRenderTextObject(
     fun addObservations() {
         if ((PolygonType.OBS.pref || PolygonType.WIND_BARB.pref) && observationsInitialized) {
             val obsExtZoom = RadarPreferences.obsExtZoom.toDouble()
-            projectionNumbers = ProjectionNumbers(wxglRender.state.rid, ProjectionType.WX_OGL)
+            projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
             var lat = 0.0
             var lon = 0.0
             val fontScaleFactorObs = 0.65f
@@ -431,13 +430,13 @@ class NexradRenderTextObject(
             wxglSurfaceView.observations.clear()
             scale = getScale()
             oglrZoom = 1.0f
-            if (wxglRender.state.zoom < 1.0f) {
-                oglrZoom = wxglRender.state.zoom * 0.8f
+            if (state.zoom < 1.0f) {
+                oglrZoom = state.zoom * 0.8f
             }
             textSize = UIPreferences.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.textSize
             val obsArr = Metar.data[paneNumber].obsArr.toList()
             val obsArrExt = Metar.data[paneNumber].obsArrExt.toList()
-            if (wxglRender.state.zoom > 0.5) {
+            if (state.zoom > 0.5) {
                 obsArr.indices.forEach {
                     if (it < obsArr.size && it < obsArrExt.size) {
                         val observations = RegExp.colon.split(obsArr[it])
@@ -454,7 +453,7 @@ class NexradRenderTextObject(
                                 textSize
                         )
                         if (drawText) {
-                            if (wxglRender.state.zoom > obsExtZoom) {
+                            if (state.zoom > obsExtZoom) {
                                 wxglSurfaceView.observations.last().text = observationsExtended[2]
                             } else if (PolygonType.OBS.pref) {
                                 wxglSurfaceView.observations.last().text = observations[2]
@@ -482,10 +481,6 @@ class NexradRenderTextObject(
             it.visibility = View.GONE
             relativeLayout.removeView(it)
         }
-    }
-
-    fun setWXGLRender(wxglRender: NexradRender) {
-        this.wxglRender = wxglRender
     }
 
     companion object {

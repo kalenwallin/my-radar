@@ -48,7 +48,7 @@ class NexradStateMainScreen(context: Context, numberOfPanes: Int, homeScreenToke
                 wxglTextObjects.add(NexradRenderTextObject(context,
                         relativeLayouts[index],
                         wxglSurfaceViews[index],
-                        wxglRenders[index],
+                        wxglRenders[index].state,
                         1, 4))
                 wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
                 wxglSurfaceViews[index].locationFragment = true

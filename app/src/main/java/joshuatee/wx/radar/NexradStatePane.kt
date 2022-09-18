@@ -92,7 +92,12 @@ class NexradStatePane(
             }
         }
         wxglSurfaceViews.indices.forEach {
-            wxglTextObjects.add(NexradRenderTextObject(activity, relativeLayouts[it], wxglSurfaceViews[it], wxglRenders[it], numberOfPanes, it))
+            wxglTextObjects.add(NexradRenderTextObject(activity,
+                    relativeLayouts[it],
+                    wxglSurfaceViews[it],
+                    wxglRenders[it].state,
+                    numberOfPanes,
+                    it))
             wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
             wxglTextObjects.last().initializeLabels(activity)
         }
