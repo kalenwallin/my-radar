@@ -120,7 +120,6 @@ class NexradLongPressMenu(
             longPressList += closestRadarSites.map {
                 it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
             }
-            val obsSite = Metar.findClosestObsSite(context, latLon)
             if ((RadarPreferences.warnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
                 longPressList.add("Show Warning")
             }
@@ -135,6 +134,7 @@ class NexradLongPressMenu(
                 longPressList.add("Show MPD")
             }
             // end Thanks to Ely
+            val obsSite = Metar.findClosestObsSite(context, latLon)
             longPressList.add("Observation: " + obsSite.name + " (" + obsSite.distance.roundToInt() + " mi)")
             longPressList.add("Forecast: $latLonTitle")
             longPressList.add("Meteogram: " + obsSite.name)
