@@ -42,7 +42,7 @@ internal object NexradDraw {
         nexradState.wxglSurfaceViews[index].setRenderVar(nexradState.wxglRenders[index], nexradState.wxglRenders, nexradState.wxglSurfaceViews)
         nexradState.wxglSurfaceViews[index].renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
         nexradState.wxglSurfaceViews[index].setOnProgressChangeListener(changeListener)
-        nexradState.wxglRenders[index].zoom = RadarPreferences.wxoglSize / 10.0f
+        nexradState.wxglRenders[index].state.zoom = RadarPreferences.wxoglSize / 10.0f
         nexradState.wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
         return true
     }

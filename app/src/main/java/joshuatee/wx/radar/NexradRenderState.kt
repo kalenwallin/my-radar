@@ -23,10 +23,11 @@ package joshuatee.wx.radar
 
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ProjectionType
+import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.ProjectionNumbers
 
-class NexradRenderState(val paneNumber: Int) {
+class NexradRenderState(val paneNumber: Int, val data: NexradRenderData, val scaleLength: (Float) -> Float) {
 
     companion object {
         // all static used by RecordingSession.kt for draw tool
@@ -46,6 +47,21 @@ class NexradRenderState(val paneNumber: Int) {
         set(y) {
             field = y
             positionYGlobal = y
+        }
+    var zoom: Float = 1.0f
+        set(scale) {
+            field = scale
+            listOf(data.locationDotBuffers, data.hiBuffers, data.spotterBuffers, data.tvsBuffers, data.wbCircleBuffers).forEach {
+                if (it.isInitialized) {
+                    it.lenInit = it.type.size
+                    it.lenInit = scaleLength(it.lenInit)
+                    it.draw(projectionNumbers)
+                }
+            }
+            if (data.locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
+                data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
+                NexradRenderUtilities.genCircleLocdot(data.locCircleBuffers, projectionNumbers, gpsLatLon)
+            }
         }
     var rid = ""
         set(rid) {

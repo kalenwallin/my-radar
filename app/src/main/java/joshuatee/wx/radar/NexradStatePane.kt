@@ -263,12 +263,12 @@ class NexradStatePane(
         val prefToken = "WXOGL"
         Utility.writePref(context, prefToken + "_RID", wxglRender.state.rid)
         Utility.writePref(context, prefToken + "_PROD", wxglRender.state.product)
-        Utility.writePrefFloat(context, prefToken + "_ZOOM", wxglRender.zoom)
+        Utility.writePrefFloat(context, prefToken + "_ZOOM", wxglRender.state.zoom)
         Utility.writePrefFloat(context, prefToken + "_X", wxglRender.state.x)
         Utility.writePrefFloat(context, prefToken + "_Y", wxglRender.state.y)
         RadarPreferences.wxoglRid = wxglRender.state.rid
         RadarPreferences.wxoglProd = wxglRender.state.product
-        RadarPreferences.wxoglZoom = wxglRender.zoom
+        RadarPreferences.wxoglZoom = wxglRender.state.zoom
         RadarPreferences.wxoglX = wxglRender.state.x
         RadarPreferences.wxoglY = wxglRender.state.y
     }
@@ -276,7 +276,7 @@ class NexradStatePane(
     private fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: NexradRender) {
         Utility.writePref(context, prefPrefix + "_RID" + idx.toString(), wxglRender.state.rid)
         Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.state.product)
-        Utility.writePrefFloat(context, prefPrefix + "_ZOOM" + idx.toString(), wxglRender.zoom)
+        Utility.writePrefFloat(context, prefPrefix + "_ZOOM" + idx.toString(), wxglRender.state.zoom)
         Utility.writePrefFloat(context, prefPrefix + "_X" + idx.toString(), wxglRender.state.x)
         Utility.writePrefFloat(context, prefPrefix + "_Y" + idx.toString(), wxglRender.state.y)
     }

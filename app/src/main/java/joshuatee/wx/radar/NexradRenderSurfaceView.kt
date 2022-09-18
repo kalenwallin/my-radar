@@ -151,12 +151,12 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
                 wxglRenders.forEach {
                     it.state.x *= mScaleFactor / oldScaleFactor
                     it.state.y *= mScaleFactor / oldScaleFactor
-                    it.zoom = mScaleFactor
+                    it.state.zoom = mScaleFactor
                 }
             } else {
                 wxglRender.state.x *= mScaleFactor / oldScaleFactor
                 wxglRender.state.y *= mScaleFactor / oldScaleFactor
-                wxglRender.zoom = mScaleFactor
+                wxglRender.state.zoom = mScaleFactor
             }
             if (RadarPreferences.dualpaneshareposn) {
                 wxglSurfaceViews.forEach {

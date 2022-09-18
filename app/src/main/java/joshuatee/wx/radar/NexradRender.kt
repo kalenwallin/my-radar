@@ -44,8 +44,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     // and it's much easier to debug issue
     //
 
-    val state = NexradRenderState(paneNumber)
     val data = NexradRenderData(context)
+    val state = NexradRenderState(paneNumber, data, ::scaleLength)
     private val matrixProjection = FloatArray(16)
     private val matrixView = FloatArray(16)
     private var matrixProjectionAndView = FloatArray(16)
@@ -62,21 +62,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     private var chunkCount = 0
     private var totalBins = 0
     private var totalBinsOgl = 0
-    var zoom = 1.0f
-        set(scale) {
-            field = scale
-            listOf(data.locationDotBuffers, data.hiBuffers, data.spotterBuffers, data.tvsBuffers, data.wbCircleBuffers).forEach {
-                if (it.isInitialized) {
-                    it.lenInit = it.type.size
-                    it.lenInit = scaleLength(it.lenInit)
-                    it.draw(state.projectionNumbers)
-                }
-            }
-            if (data.locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
-                data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
-                NexradRenderUtilities.genCircleLocdot(data.locCircleBuffers, state.projectionNumbers, state.gpsLatLon)
-            }
-        }
     private val wxglNexradLevel2 = NexradLevel2()
     val wxglNexradLevel3 = NexradLevel3()
     val construct = NexradRenderConstruct(context, state, data, ::scaleLength)
@@ -179,9 +164,9 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         if (!RadarPreferences.wxoglCenterOnLocation) {
             Matrix.translateM(matrixProjectionAndView, 0, state.x, state.y, 0.0f)
         } else {
-            Matrix.translateM(matrixProjectionAndView, 0, state.gpsLatLonTransformed[0] * zoom, state.gpsLatLonTransformed[1] * zoom, 0.0f)
+            Matrix.translateM(matrixProjectionAndView, 0, state.gpsLatLonTransformed[0] * state.zoom, state.gpsLatLonTransformed[1] * state.zoom, 0.0f)
         }
-        Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
+        Matrix.scaleM(matrixProjectionAndView, 0, state.zoom, state.zoom, 1.0f)
         GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(OpenGLShader.sp_SolidColor, "uMVPMatrix"), 1, false, matrixProjectionAndView, 0)
         //
         // Draw Nexrad radar
@@ -207,7 +192,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         // Geography
         //
         RadarGeometry.orderedTypes.forEach {
-            if (RadarGeometry.dataByType[it]!!.isEnabled && zoom > data.geographicBuffers[it]!!.scaleCutOff) {
+            if (RadarGeometry.dataByType[it]!!.isEnabled && state.zoom > data.geographicBuffers[it]!!.scaleCutOff) {
                 GLES20.glLineWidth(RadarGeometry.dataByType[it]!!.lineSize)
                 drawElement(data.geographicBuffers[it]!!)
             }
@@ -219,7 +204,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             // storm tracks, wind barbs
             //
             listOf(data.stiBuffers, data.wbGustsBuffers, data.wbBuffers).forEach {
-                if (it.type.pref && zoom > it.scaleCutOff) {
+                if (it.type.pref && state.zoom > it.scaleCutOff) {
                     GLES20.glLineWidth(it.type.size)
                     drawPolygons(it, 16)
                 }
@@ -228,7 +213,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             // spotters, hail index, tvs, wb circles
             //
             listOf(data.spotterBuffers, data.hiBuffers, data.tvsBuffers, data.wbCircleBuffers).forEach {
-                if (it.type.pref && zoom > it.scaleCutOff) {
+                if (it.type.pref && state.zoom > it.scaleCutOff) {
                     drawTriangles(it)
                 }
             }
@@ -279,7 +264,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // WPC Fronts
         //
-        if (PolygonType.WPC_FRONTS.pref && zoom < (0.50 / state.zoomScreenScaleFactor)) {
+        if (PolygonType.WPC_FRONTS.pref && state.zoom < (0.50 / state.zoomScreenScaleFactor)) {
             GLES20.glLineWidth(PolygonType.WPC_FRONTS.size)
             data.wpcFrontBuffersList.forEach {
                 drawElement(it)
@@ -344,13 +329,13 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         if (!RadarPreferences.wxoglCenterOnLocation) {
             Matrix.translateM(matrixProjectionAndView, 0, state.x, state.y, 0.0f)
         } else {
-            Matrix.translateM(matrixProjectionAndView, 0, state.gpsLatLonTransformed[0] * zoom, state.gpsLatLonTransformed[1] * zoom, 0.0f)
+            Matrix.translateM(matrixProjectionAndView, 0, state.gpsLatLonTransformed[0] * state.zoom, state.gpsLatLonTransformed[1] * state.zoom, 0.0f)
         }
-        Matrix.scaleM(matrixProjectionAndView, 0, zoom, zoom, 1.0f)
+        Matrix.scaleM(matrixProjectionAndView, 0, state.zoom, state.zoom, 1.0f)
     }
 
-    private fun scaleLength(currentLength: Float) = if (zoom > 1.01f) {
-        currentLength / zoom * 2.0f
+    private fun scaleLength(currentLength: Float): Float = if (state.zoom > 1.01f) {
+        currentLength / state.zoom * 2.0f
     } else {
         currentLength
     }
@@ -360,7 +345,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     }
 
     fun setViewInitial(zoom: Float, x: Float, y: Float) {
-        this.zoom = zoom
+        state.zoom = zoom
         state.x = x
         state.y = y
     }
