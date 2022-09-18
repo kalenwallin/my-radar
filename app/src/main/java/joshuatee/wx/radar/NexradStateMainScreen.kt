@@ -50,7 +50,7 @@ class NexradStateMainScreen(context: Context, numberOfPanes: Int, homeScreenToke
                         wxglSurfaceViews[index],
                         wxglRenders[index].state,
                         1, 4))
-                wxglSurfaceViews[index].wxglTextObjects = wxglTextObjects
+                wxglSurfaceViews[index].textObjects = wxglTextObjects
                 wxglSurfaceViews[index].locationFragment = true
                 wxglTextObjects[index].initializeLabels(context)
                 relativeLayouts[index].addView(wxglSurfaceViews[index])

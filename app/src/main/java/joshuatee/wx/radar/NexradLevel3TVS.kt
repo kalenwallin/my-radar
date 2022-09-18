@@ -32,12 +32,11 @@ import java.util.regex.Pattern
 
 internal object NexradLevel3TVS {
 
-    private const val tvsBaseFn = "nids_tvs_tab"
     private val pattern1: Pattern = Pattern.compile("P {2}TVS(.{20})")
     private val pattern2: Pattern = Pattern.compile(".{9}(.{7})")
 
-    fun decodeAndPlot(context: Context, radarSite: String, fnSuffix: String): List<Double> {
-        val fileName = tvsBaseFn + fnSuffix
+    fun decode(context: Context, radarSite: String, fnSuffix: String): List<Double> {
+        val fileName = "nids_tvs_tab$fnSuffix"
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite)
         NexradDownload.getNidsTab(context, "TVS", radarSite, fileName)

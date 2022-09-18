@@ -33,13 +33,12 @@ import java.util.regex.Pattern
 
 internal object NexradLevel3StormInfo {
 
-    private const val stiBaseFileName = "nids_sti_tab"
     private val pattern1: Pattern = Pattern.compile("AZ/RAN(.*?)V")
     private val pattern2: Pattern = Pattern.compile("MVT(.*?)V")
     private val pattern3: Pattern = Pattern.compile("\\d+")
 
-    fun decodeAndPlot(context: Context, fileNameSuffix: String, projectionNumbers: ProjectionNumbers): List<Double> {
-        val fileName = stiBaseFileName + fileNameSuffix
+    fun decode(context: Context, fileNameSuffix: String, projectionNumbers: ProjectionNumbers): List<Double> {
+        val fileName = "nids_sti_tab$fileNameSuffix"
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite)
         NexradDownload.getNidsTab(context, "STI", projectionNumbers.radarSite.lowercase(Locale.US), fileName)

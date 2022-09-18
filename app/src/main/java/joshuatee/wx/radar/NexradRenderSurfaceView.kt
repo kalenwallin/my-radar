@@ -87,7 +87,7 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     val pressureCenterLabels = mutableListOf<TextView>()
     val spotterLabels = mutableListOf<TextView>()
     val spotterTextView = mutableListOf<TextView>()
-    var wxglTextObjects = mutableListOf<NexradRenderTextObject>()
+    var textObjects = mutableListOf<NexradRenderTextObject>()
     var locationFragment = false
     private var activity: Activity? = null
 
@@ -121,7 +121,7 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
             MotionEvent.ACTION_DOWN -> {
                 if (!locationFragment) {
                     wxglRenders.forEachIndexed { index, wxgl ->
-                        wxglTextObjects[index].hideLabels()
+                        textObjects[index].hideLabels()
                         wxgl.state.displayHold = true
                     }
                 }

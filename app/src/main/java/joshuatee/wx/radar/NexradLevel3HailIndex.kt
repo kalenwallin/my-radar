@@ -31,7 +31,6 @@ import java.util.regex.Pattern
 
 internal object NexradLevel3HailIndex {
 
-    private const val hiBaseFn = "nids_hi_tab"
     private const val markerSize = 0.015
     private val pattern1: Pattern = Pattern.compile("AZ/RAN(.*?)V")
     private val pattern2: Pattern = Pattern.compile("POSH/POH(.*?)V")
@@ -39,8 +38,8 @@ internal object NexradLevel3HailIndex {
     private val pattern4: Pattern = Pattern.compile("[0-9]*\\.?[0-9]+")
     private val pattern5: Pattern = Pattern.compile("\\d+")
 
-    fun decodeAndPlot(context: Context, radarSite: String, fnSuffix: String): List<Double> {
-        val fileName = hiBaseFn + fnSuffix
+    fun decode(context: Context, radarSite: String, fnSuffix: String): List<Double> {
+        val fileName = "nids_hi_tab$fnSuffix"
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite)
         NexradDownload.getNidsTab(context, "HI", radarSite, fileName)

@@ -98,10 +98,9 @@ class NexradStatePane(
                     wxglRenders[it].state,
                     numberOfPanes,
                     it))
-            wxglSurfaceViews[it].wxglTextObjects = wxglTextObjects
+            wxglSurfaceViews[it].textObjects = wxglTextObjects
             wxglTextObjects.last().initializeLabels(activity)
         }
-
         val latLonListAsDoubles = UtilityLocation.getGps(activity)
         latD = latLonListAsDoubles[0]
         lonD = latLonListAsDoubles[1]

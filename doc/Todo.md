@@ -3,6 +3,7 @@
 
 ## Refactor
 * [REF] create list of map containing radarSite id mapped to RadarSite object (name, lat, lon)
+* [REF] improve NexradDownload.getNidsTab
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
