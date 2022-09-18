@@ -37,12 +37,8 @@ internal object NexradLevel3StormInfo {
     private val pattern2: Pattern = Pattern.compile("MVT(.*?)V")
     private val pattern3: Pattern = Pattern.compile("\\d+")
 
-    fun decode(context: Context, fileNameSuffix: String, projectionNumbers: ProjectionNumbers): List<Double> {
-        val fileName = "nids_sti_tab$fileNameSuffix"
-        val stormList = mutableListOf<Double>()
+    fun decode(projectionNumbers: ProjectionNumbers): List<Double> {
         val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite)
-//        NexradDownload.getNidsTab(context, "STI", projectionNumbers.radarSite.lowercase(Locale.US), fileName)
-//        val data = NexradLevel3TextProduct.readFile(context, fileName)
         val data = NexradLevel3TextProduct.downloadAndRead("STI", projectionNumbers.radarSite.lowercase(Locale.US))
         val posn = data.parseColumn(pattern1)
         val motion = data.parseColumn(pattern2)
@@ -62,6 +58,7 @@ internal object NexradLevel3StormInfo {
         val arrowLength = 2.0
         val arrowBend = 20.0
         val sti15IncrementLength = 0.40
+        val stormList = mutableListOf<Double>()
         if (posnNumbers.size == motNumbers.size && posnNumbers.size > 1) {
             (0 until (posnNumbers.size)).step(2).forEach { s ->
                 val degree = posnNumbers[s].toDouble()

@@ -89,7 +89,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         var points = listOf<Double>()
         when (buffers.type) {
             PolygonType.MCD, PolygonType.MPD, PolygonType.WATCH, PolygonType.WATCH_TORNADO -> points = Watch.add(state.projectionNumbers, buffers.type).toList()
-            PolygonType.STI -> points = NexradLevel3StormInfo.decode(context, state.indexString, state.projectionNumbers).toList()
+            PolygonType.STI -> points = NexradLevel3StormInfo.decode(state.projectionNumbers).toList()
             else -> if (buffers.warningType != null) {
                 points = Warnings.add(state.projectionNumbers, buffers.warningType!!).toList()
             }
