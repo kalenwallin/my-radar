@@ -45,7 +45,7 @@ class NexradAnimation(
             try {
                 animArray[paneIndex].indices.forEach { frameIndex ->
                     val file = File(activity.filesDir, animArray[paneIndex][frameIndex])
-                    val fileName = getFilename(paneIndex, frameIndex, wxglRender)
+                    val fileName = getFilename(paneIndex, frameIndex, wxglRender.state)
                     activity.deleteFile(fileName)
                     if (!file.renameTo(File(activity.filesDir, fileName))) {
                         UtilityLog.d("wx", "Problem moving to $fileName")
@@ -58,8 +58,8 @@ class NexradAnimation(
         return animArray
     }
 
-    private fun getFilename(paneIndex: Int, frameIndex: Int, wxglRender: NexradRender) =
-            (paneIndex + 1).toString() + wxglRender.state.product + "nexrad_anim" + frameIndex.toString()
+    private fun getFilename(paneIndex: Int, frameIndex: Int, state: NexradRenderState) =
+            (paneIndex + 1).toString() + state.product + "nexrad_anim" + frameIndex.toString()
 
     private fun progressUpdateMultiPane(vararg values: String) {
         if (To.int(values[1]) > 1) {
@@ -105,11 +105,11 @@ class NexradAnimation(
                     }
                     if (loopCnt > 0) {
                         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender), false)
+                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender.state), false)
                         }
                     } else {
                         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender), true)
+                            wxglRender.constructPolygons(getFilename(paneIndex, frameIndex, wxglRender.state), true)
                         }
                     }
                     launch(uiDispatcher) {
