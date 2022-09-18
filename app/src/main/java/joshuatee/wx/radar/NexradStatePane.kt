@@ -229,18 +229,18 @@ class NexradStatePane(
 
     fun writePreferences(context: Context, nexradArguments: NexradArgumentsSinglePane) {
         if (!nexradArguments.archiveMode && !nexradArguments.fixedSite) {
-            savePrefs(context, render)
+            savePrefs(context, render.state)
         }
     }
 
     fun writePreferencesMultipane(context: Context, doNotSavePref: Boolean) {
         if (!doNotSavePref) {
             wxglRenders.forEachIndexed { index, wxglRender ->
-                savePrefs(context, prefPrefix, index + 1, wxglRender)
+                savePrefs(context, prefPrefix, index + 1, wxglRender.state)
             }
         } else {
             wxglRenders.forEachIndexed { index, wxglRender ->
-                saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
+                saveProductPrefs(context, prefPrefix, index + 1, wxglRender.state)
             }
         }
     }
@@ -248,41 +248,36 @@ class NexradStatePane(
     fun writePreferencesMultipaneOnStop(context: Context, doNotSavePref: Boolean) {
         if (!doNotSavePref) {
             wxglRenders.forEachIndexed { index, wxglRender ->
-                savePrefs(context, prefPrefix, index + 1, wxglRender)
+                savePrefs(context, prefPrefix, index + 1, wxglRender.state)
             }
-        } else {
-            // TODO FIXME why is this here?
-//            wxglRenders.forEachIndexed { index, wxglRender ->
-//                saveProductPrefs(context, prefPrefix, index + 1, wxglRender)
-//            }
         }
     }
 
     // single pane
-    private fun savePrefs(context: Context, wxglRender: NexradRender) {
+    private fun savePrefs(context: Context, state: NexradRenderState) {
         val prefToken = "WXOGL"
-        Utility.writePref(context, prefToken + "_RID", wxglRender.state.rid)
-        Utility.writePref(context, prefToken + "_PROD", wxglRender.state.product)
-        Utility.writePrefFloat(context, prefToken + "_ZOOM", wxglRender.state.zoom)
-        Utility.writePrefFloat(context, prefToken + "_X", wxglRender.state.x)
-        Utility.writePrefFloat(context, prefToken + "_Y", wxglRender.state.y)
-        RadarPreferences.wxoglRid = wxglRender.state.rid
-        RadarPreferences.wxoglProd = wxglRender.state.product
-        RadarPreferences.wxoglZoom = wxglRender.state.zoom
-        RadarPreferences.wxoglX = wxglRender.state.x
-        RadarPreferences.wxoglY = wxglRender.state.y
+        Utility.writePref(context, prefToken + "_RID", state.rid)
+        Utility.writePref(context, prefToken + "_PROD", state.product)
+        Utility.writePrefFloat(context, prefToken + "_ZOOM", state.zoom)
+        Utility.writePrefFloat(context, prefToken + "_X", state.x)
+        Utility.writePrefFloat(context, prefToken + "_Y", state.y)
+        RadarPreferences.wxoglRid = state.rid
+        RadarPreferences.wxoglProd = state.product
+        RadarPreferences.wxoglZoom = state.zoom
+        RadarPreferences.wxoglX = state.x
+        RadarPreferences.wxoglY = state.y
     }
 
-    private fun savePrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: NexradRender) {
-        Utility.writePref(context, prefPrefix + "_RID" + idx.toString(), wxglRender.state.rid)
-        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.state.product)
-        Utility.writePrefFloat(context, prefPrefix + "_ZOOM" + idx.toString(), wxglRender.state.zoom)
-        Utility.writePrefFloat(context, prefPrefix + "_X" + idx.toString(), wxglRender.state.x)
-        Utility.writePrefFloat(context, prefPrefix + "_Y" + idx.toString(), wxglRender.state.y)
+    private fun savePrefs(context: Context, prefPrefix: String, idx: Int, state: NexradRenderState) {
+        Utility.writePref(context, prefPrefix + "_RID" + idx.toString(), state.rid)
+        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), state.product)
+        Utility.writePrefFloat(context, prefPrefix + "_ZOOM" + idx.toString(), state.zoom)
+        Utility.writePrefFloat(context, prefPrefix + "_X" + idx.toString(), state.x)
+        Utility.writePrefFloat(context, prefPrefix + "_Y" + idx.toString(), state.y)
     }
 
-    private fun saveProductPrefs(context: Context, prefPrefix: String, idx: Int, wxglRender: NexradRender) {
-        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), wxglRender.state.product)
+    private fun saveProductPrefs(context: Context, prefPrefix: String, idx: Int, state: NexradRenderState) {
+        Utility.writePref(context, prefPrefix + "_PROD" + idx.toString(), state.product)
     }
 
     fun setToolbarTitleMultipane(updateWithWarnings: Boolean): String {
