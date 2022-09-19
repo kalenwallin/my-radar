@@ -325,7 +325,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
 
     fun hailIndex() {
         data.hiBuffers.lenInit = PolygonType.HI.size
-        data.hiBuffers.setXYList(NexradLevel3HailIndex.decode(context, state.rid, state.indexString))
+        data.hiBuffers.setXYList(NexradLevel3HailIndex.decode(state.rid))
         triangles(data.hiBuffers)
     }
 

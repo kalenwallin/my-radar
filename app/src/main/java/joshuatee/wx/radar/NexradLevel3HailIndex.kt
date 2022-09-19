@@ -21,13 +21,11 @@
 
 package joshuatee.wx.radar
 
-import android.content.Context
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
-import java.util.*
 import java.util.regex.Pattern
 
 internal object NexradLevel3HailIndex {
@@ -39,11 +37,8 @@ internal object NexradLevel3HailIndex {
     private val pattern4: Pattern = Pattern.compile("[0-9]*\\.?[0-9]+")
     private val pattern5: Pattern = Pattern.compile("\\d+")
 
-    fun decode(context: Context, radarSite: String, fnSuffix: String): List<Double> {
-//        val fileName = "nids_hi_tab$fnSuffix"
+    fun decode(radarSite: String): List<Double> {
         val location = UtilityLocation.getSiteLocation(radarSite)
-//        NexradDownload.getNidsTab(context, "HI", radarSite, fileName)
-//        val data = NexradLevel3TextProduct.readFile(context, fileName)
         val data = NexradLevel3TextProduct.downloadAndRead("HI", radarSite)
         val posn = data.parseColumn(pattern1)
         val hailPercent = data.parseColumn(pattern2)
