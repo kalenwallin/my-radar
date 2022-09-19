@@ -27,6 +27,7 @@ import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
+import java.util.*
 import java.util.regex.Pattern
 
 internal object NexradLevel3HailIndex {
@@ -39,11 +40,11 @@ internal object NexradLevel3HailIndex {
     private val pattern5: Pattern = Pattern.compile("\\d+")
 
     fun decode(context: Context, radarSite: String, fnSuffix: String): List<Double> {
-        val fileName = "nids_hi_tab$fnSuffix"
-        val stormList = mutableListOf<Double>()
+//        val fileName = "nids_hi_tab$fnSuffix"
         val location = UtilityLocation.getSiteLocation(radarSite)
-        NexradDownload.getNidsTab(context, "HI", radarSite, fileName)
-        val data = NexradLevel3TextProduct.readFile(context, fileName)
+//        NexradDownload.getNidsTab(context, "HI", radarSite, fileName)
+//        val data = NexradLevel3TextProduct.readFile(context, fileName)
+        val data = NexradLevel3TextProduct.downloadAndRead("HI", radarSite)
         val posn = data.parseColumn(pattern1)
         val hailPercent = data.parseColumn(pattern2)
         val hailSize = data.parseColumn(pattern3)
@@ -65,6 +66,7 @@ internal object NexradLevel3HailIndex {
         val posnNumbers = posnStr.parseColumnAll(pattern5)
         val hailPercentNumbers = hailPercentStr.parseColumnAll(pattern5)
         val hailSizeNumbers = hailSizeStr.parseColumnAll(pattern4)
+        val stormList = mutableListOf<Double>()
         if (posnNumbers.size == hailPercentNumbers.size && posnNumbers.size > 1 && hailSizeNumbers.isNotEmpty()) {
             var k = 0 // k is used to track hail size which is /2 of other 2 arrays
             for (s in posnNumbers.indices step 2) {
