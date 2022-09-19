@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.content.Context
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.Extensions.*
@@ -35,14 +34,12 @@ internal object NexradLevel3TVS {
     private val pattern1: Pattern = Pattern.compile("P {2}TVS(.{20})")
     private val pattern2: Pattern = Pattern.compile(".{9}(.{7})")
 
-    fun decode(context: Context, radarSite: String, fnSuffix: String): List<Double> {
-        val fileName = "nids_tvs_tab$fnSuffix"
-        val stormList = mutableListOf<Double>()
+    fun decode(radarSite: String): List<Double> {
         val location = UtilityLocation.getSiteLocation(radarSite)
-        NexradDownload.getNidsTab(context, "TVS", radarSite, fileName)
-        val data = NexradLevel3TextProduct.readFile(context, fileName)
+        val data = NexradLevel3TextProduct.downloadAndRead("TVS", radarSite)
         // P  TVS    R7   216/ 50    29    57    57/ 6.5    15.9    6.5/ 22.4    18/ 6.5    &#0;
         val tvs = data.parseColumn(pattern1)
+        val stormList = mutableListOf<Double>()
         tvs.forEach {
             val string = it.parse(pattern2)
             val items = RegExp.slash.split(string)

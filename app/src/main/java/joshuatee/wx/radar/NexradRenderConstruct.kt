@@ -319,7 +319,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
 
     fun tvs() {
         data.tvsBuffers.lenInit = PolygonType.TVS.size
-        data.tvsBuffers.setXYList(NexradLevel3TVS.decode(context, state.rid, state.indexString))
+        data.tvsBuffers.setXYList(NexradLevel3TVS.decode(state.rid))
         triangles(data.tvsBuffers)
     }
 
