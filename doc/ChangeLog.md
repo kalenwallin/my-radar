@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55722 2022_09_19
+
 ## 55721 2022_09_19
 * [FIX] nexrad - not all storm tracks were being drawn if enabled
 * [REF] use new Level 3 text product function for VWP, STI, HI, and TVS
