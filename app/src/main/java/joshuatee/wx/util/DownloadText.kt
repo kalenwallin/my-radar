@@ -37,6 +37,7 @@ object DownloadText {
 
     fun byProduct(context: Context, prodF: String): String {
         var text: String
+        // TODO FIXME rename to product
         val prod = prodF.uppercase(Locale.US)
         when {
             prod == "AFDLOC" -> text = byProduct(context, "afd" + Location.wfo.lowercase(Locale.US))
