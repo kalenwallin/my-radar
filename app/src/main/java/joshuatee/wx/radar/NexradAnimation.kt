@@ -81,6 +81,7 @@ class NexradAnimation(
         }
     }
 
+    // TODO FIXME rename - run?
     fun getAnimate(frameCount: Int) = GlobalScope.launch(uiDispatcher) {
         nexradState.showViews()
         nexradUI.inOglAnim = true
