@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55718 2022_09_19 (BETA)
+## 55721 2022_09_20 (BETA)
 * [FIX] NHCStorm images 3,4 don't work in ImageViewer (filter causes some images to be skipped)
 * [FIX] In the main nexrad viewer (lightning icon), if you access settings->radar->colors and change the nexrad background the change will be immediate
 * [FIX] In multipane radar if animate and then long press to switch radar site, animation keeps playing old site after switch
@@ -16,6 +16,8 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 * [ADD] Add location screen, save status popup now closes automatically after 3 seconds
 * [ADD] bring back prior back button handling in web based activities
 * [FIX] if multiple nexrad on homescreen in some situations radar label in top current conditions card was not fully correct
+* [FIX] nexrad - not all storm tracks were being drawn if enabled
+* [FIX] model animations now start from current time position (not start) till end
 
 ## 55705 2022_09_10 (BETA)
 * [FIX] seven day notification and legacy cc/7day widget has errant newlines in 7 day listing
