@@ -7,7 +7,8 @@
 * [REF] see if it makes sense to store prod/radarSite only in render in not in activity
 * [REF] Level 3 text prod decode is to complicated
 * [REF] rename ObjectSwitch and ObjectNumberPicker
-
+* [REF] use Interface and .getView similar to wxl23 to remove the need for .get()
+ 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
 * [FIX] nexrad with cities, zoom in on location and then long press to current radar - text objects don't refresh
