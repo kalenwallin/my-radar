@@ -6,7 +6,7 @@
 * [REF] improve NexradDownload.getNidsTab
 * [REF] see if it makes sense to store prod/radarSite only in render in not in activity
 * [REF] Level 3 text prod decode is to complicated
-* [REF] rename ObjectSwitch and ObjectNumberPicker
+* [REF] remove Object from all class names
 * [REF] use Interface and .getView similar to wxl23 to remove the need for .get()
  
 ## Bugs
