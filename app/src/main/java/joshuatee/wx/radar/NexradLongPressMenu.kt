@@ -103,6 +103,7 @@ class NexradLongPressMenu(
         ) {
             longPressList.clear()
             val dist = LatLon.distance(LatLon(locX, locY), latLon, DistanceUnit.MILE)
+            // TODO FIXME check swift let radarSiteLocation = UtilityLocation.getSiteLocation(nexradStateHS.wxMetal[index]!.state.radarSite, "RID")
             val ridX = To.double(Utility.getRadarSiteX(radarSite))
             val ridY = -1.0 * To.double(Utility.getRadarSiteY(radarSite))
             val distRid = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.MILE)
