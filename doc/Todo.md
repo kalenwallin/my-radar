@@ -10,6 +10,7 @@
 * [REF] use Interface and .getView similar to wxl23 to remove the need for .get()
 * [ADD] NHC needs onrestart 
 * [REF] sync DistanceUnit with swift
+* [REF] for UtilityLocation add OfficeTypeEnum with WFO, RADAR, SOUNDING (standardize case)
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
