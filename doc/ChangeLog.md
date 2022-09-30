@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55722 2022_09_19
+* [FIX] NWS radar mosaic sector lat/lon SOUTHMISSVLY
 
 ## 55721 2022_09_19
 * [FIX] nexrad - not all storm tracks were being drawn if enabled

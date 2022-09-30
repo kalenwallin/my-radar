@@ -104,7 +104,7 @@ object UtilityNwsRadarMosaic {
         "PACNORTHWEST" to LatLon(43.1995, -118.9174),
         "PACSOUTHWEST" to LatLon(35.8313, -119.2245),
         "SOUTHEAST"    to LatLon(30.2196, -82.1522),
-        "SOUTHMISSVLY" to LatLon(30.2196, -82.1522),
+        "SOUTHMISSVLY" to LatLon(33.2541, -89.8034),
         "SOUTHPLAINS"  to LatLon(32.4484, -99.7781),
         "SOUTHROCKIES" to LatLon(33.2210, -110.3162),
         "UPPERMISSVLY" to LatLon(42.9304, -95.7488)
