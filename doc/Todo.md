@@ -8,6 +8,8 @@
 * [REF] Level 3 text prod decode is to complicated
 * [REF] remove Object from all class names
 * [REF] in PolygonWaring/Watch rename to byType
+* [REF] move util get x,y for sites into UtilityLocation - make private if possible
+* [REF] breakup UtilityRadar
 * [REF] use Interface and .getView similar to wxl23 to remove the need for .get()
 * [ADD] NHC needs onrestart 
 * [ADD] NHC/NHC Storm Download Timer
