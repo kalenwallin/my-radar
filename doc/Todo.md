@@ -7,6 +7,7 @@
 * [REF] see if it makes sense to store prod/radarSite only in render in not in activity
 * [REF] Level 3 text prod decode is to complicated
 * [REF] remove Object from all class names
+* [REF] in PolygonWaring/Watch rename to byType
 * [REF] use Interface and .getView similar to wxl23 to remove the need for .get()
 * [ADD] NHC needs onrestart 
 * [ADD] NHC/NHC Storm Download Timer
