@@ -136,7 +136,8 @@ class NhcStormActivity : BaseActivity() {
 
     fun showText(s: String) {
         boxText.removeChildrenAndLayout()
-        cardText = CardText(this, boxText, toolbar, toolbarBottom)
+        cardText = CardText(this, toolbar, toolbarBottom)
+        boxText.addWidget(cardText)
         if (s.contains("<")) {
             cardText.text = Utility.fromHtml(s)
         } else {

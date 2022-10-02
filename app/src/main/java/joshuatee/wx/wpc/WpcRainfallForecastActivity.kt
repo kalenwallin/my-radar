@@ -72,7 +72,8 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
             Image(this)
         }
         box.addWidget(image)
-        cardText = CardText(this, box, toolbar, toolbarBottom)
+        cardText = CardText(this, toolbar, toolbarBottom)
+        box.addWidget(cardText)
         getContent()
     }
 

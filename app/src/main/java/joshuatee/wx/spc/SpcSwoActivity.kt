@@ -77,7 +77,8 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             boxRows.last().addWidget(images.last())
             images[it].visibility = View.GONE
         }
-        cardText = CardText(this, box, toolbar, toolbarBottom)
+        cardText = CardText(this, toolbar, toolbarBottom)
+        box.addWidget(cardText)
         setupShareMenu()
         getContent()
     }

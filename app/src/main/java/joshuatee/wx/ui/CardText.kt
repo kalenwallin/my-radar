@@ -56,13 +56,11 @@ class CardText(context: Context) : Widget {
         box.addWidget(getView())
     }
 
-    constructor(context: Context, box: VBox, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
-        box.addWidget(getView())
+    constructor(context: Context, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
-    constructor(context: Context, box: VBox, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
-        box.addWidget(getView())
+    constructor(context: Context, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
         text = textValue
     }

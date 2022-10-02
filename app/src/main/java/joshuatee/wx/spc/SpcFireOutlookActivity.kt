@@ -71,8 +71,9 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         } else {
             Image(this)
         }
+        cardText = CardText(this, toolbar, toolbarBottom)
         box.addWidget(image)
-        cardText = CardText(this, box, toolbar, toolbarBottom)
+        box.addWidget(cardText)
         getContent()
     }
 

@@ -58,7 +58,8 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         objectToolbarBottom.hide(R.id.action_playlist)
         objectToolbarBottom.connect(this)
-        cardText = CardText(this, box, toolbar, toolbarBottom)
+        cardText = CardText(this, toolbar, toolbarBottom)
+        box.addWidget(cardText)
         if (!url.startsWith("http")) {
             if (url.contains("<")) {
                 cardText.text = Utility.fromHtml(url)
