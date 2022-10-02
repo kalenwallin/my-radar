@@ -46,14 +46,13 @@ open class Image : Widget {
         card.addWidget(img)
     }
 
-    constructor(context: Context, box: VBox, bitmap: Bitmap, numberAcross: Int = 1) {
+    constructor(context: Context, bitmap: Bitmap, numberAcross: Int = 1) {
         this.context = context
         card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
         card.addWidget(img)
-        box.addWidget(getView())
     }
 
     constructor(context: Context, box: HBox, bitmap: Bitmap, numberAcross: Int = 1) {
@@ -94,12 +93,12 @@ open class Image : Widget {
         card = Card(context)
     }
 
-    constructor(context: Context, box: VBox) {
-        this.context = context
-        img = TouchImageView2(context)
-        card = Card(context)
-        box.addWidget(getView())
-    }
+//    constructor(context: Context, box: VBox) {
+//        this.context = context
+//        img = TouchImageView2(context)
+//        card = Card(context)
+//        box.addWidget(getView())
+//    }
 
     constructor(context: Context, box: HBox) {
         this.context = context

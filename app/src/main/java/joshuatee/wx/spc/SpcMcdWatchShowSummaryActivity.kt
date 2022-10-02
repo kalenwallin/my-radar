@@ -122,7 +122,8 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
     private fun update() {
         box.removeChildren()
         mcdList.indices.forEach { index ->
-            val image = Image(this, box, bitmaps[index])
+            val image = Image(this, bitmaps[index])
+            box.addWidget(image)
             image.connect { Route.mcd(this, mcdNumbers[index], polygonType.toString()) }
         }
         titleString = "$activityLabel " + mcdNumbers.toString().replace("[{}]".toRegex(), "").replace("\\[|\\]".toRegex(), "").replace("w", "")

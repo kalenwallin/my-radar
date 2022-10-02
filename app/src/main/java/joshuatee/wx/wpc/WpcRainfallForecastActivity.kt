@@ -67,10 +67,11 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         objectToolbarBottom.connect(this)
         image = if (tabletInLandscape) {
             box.makeHorizontal()
-            Image(this, box, UtilityImg.getBlankBitmap(), 2)
+            Image(this, UtilityImg.getBlankBitmap(), 2)
         } else {
-            Image(this, box)
+            Image(this)
         }
+        box.addWidget(image)
         cardText = CardText(this, box, toolbar, toolbarBottom)
         getContent()
     }
