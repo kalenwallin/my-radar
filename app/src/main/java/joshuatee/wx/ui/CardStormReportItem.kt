@@ -40,7 +40,7 @@ class CardStormReportItem(context: Context) : Widget {
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
-        vbox.addWidgets(listOf(textTop.get(), textTitle.get(), textBottom.get()))
+        vbox.addWidgets(listOf(textTop, textTitle, textBottom))
         card.addLayout(vbox)
     }
 

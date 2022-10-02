@@ -48,7 +48,7 @@ class Switch(context: Context, label: String, pref: String, strId: Int) : Widget
         text.connect { ObjectDialogue(context, strInner) }
         val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
-        hbox.addWidget(text.get())
+        hbox.addWidget(text)
         checkBox.gravity = Gravity.CENTER_VERTICAL
         val truePrefs = listOf(
                 "COD_HW_DEFAULT",

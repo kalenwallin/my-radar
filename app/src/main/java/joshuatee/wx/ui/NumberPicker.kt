@@ -60,7 +60,7 @@ internal class NumberPicker(
         text.connect { ObjectDialogue(context, context.resources.getString(strId)) }
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.matchParent()
-        vbox.addWidget(text.get())
+        vbox.addWidget(text)
         seekBar.max = highValue - lowValue
         seekBar.progress = convert(initValue)
         val padding = 30
@@ -73,7 +73,7 @@ internal class NumberPicker(
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
                 if (pref == "TEXTVIEW_FONT_SIZE") {
-                    text.get().setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(convertForSave(seekBar.progress), context))
+                    text.setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(convertForSave(seekBar.progress), context))
                 }
                 updateLabel()
             }

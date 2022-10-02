@@ -77,6 +77,10 @@ class Card {
         card.addView(view)
     }
 
+    fun addWidget(view: Widget) {
+        card.addView(view.getView())
+    }
+
     fun addLayout(objectLinearLayout: VBox) {
         card.addView(objectLinearLayout.get())
     }

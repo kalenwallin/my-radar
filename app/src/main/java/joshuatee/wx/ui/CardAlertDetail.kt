@@ -44,7 +44,7 @@ class CardAlertDetail(val context: Context) : Widget {
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
-        vbox.addWidgets(listOf(textViewTop.get(), textViewTitle.get(), textViewStart.get(), textViewEnd.get(), textViewBottom.get()))
+        vbox.addWidgets(listOf(textViewTop, textViewTitle, textViewStart, textViewEnd, textViewBottom))
         val hbox = HBox(context)
         hbox.wrap()
         hbox.addWidget(radarButton.get())

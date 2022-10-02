@@ -46,7 +46,7 @@ class ObjectSpinner(context: Context, label: String, pref: String, prefInit: Str
         text.connect { ObjectDialogue(context, context.resources.getString(strId)) }
         val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
-        hbox.addWidget(text.get())
+        hbox.addWidget(text)
         val spinner = AppCompatSpinner(context)
         if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB) {
             setupSpinner(spinner, false)

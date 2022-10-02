@@ -108,6 +108,10 @@ class Text(val context: Context) : Widget {
         refreshTextSize(size)
     }
 
+    fun setTextSize(unit: Int, size: Float) {
+        tv.setTextSize(unit, size)
+    }
+
     fun setSizeHourly() {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(14, context))
 //        UtilityUI.spToPx(14, context)
@@ -159,7 +163,7 @@ class Text(val context: Context) : Widget {
         tv.setTextColor(color)
     }
 
-    fun get() = tv
+//    fun get() = tv
 
     override fun getView() = tv
 }

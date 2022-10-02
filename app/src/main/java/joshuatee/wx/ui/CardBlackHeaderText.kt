@@ -34,7 +34,7 @@ class CardBlackHeaderText(context: Context, val title: String) : Widget {
 
     init {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
-        vbox.addWidget(text.get())
+        vbox.addWidget(text)
         card.addLayout(vbox)
         setTextHeader()
     }

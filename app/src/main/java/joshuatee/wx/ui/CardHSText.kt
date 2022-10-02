@@ -37,7 +37,7 @@ class CardHSText(context: Context, val product: String) {
     private var textShownSmall = true
 
     init {
-        card.addWidget(text.get())
+        card.addWidget(text)
     }
 
     fun toggleText() {

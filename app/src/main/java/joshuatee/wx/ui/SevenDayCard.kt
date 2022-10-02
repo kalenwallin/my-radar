@@ -41,7 +41,7 @@ class SevenDayCard(context: Context, iconUrl: String, isUS: Boolean, forecast: S
         val vbox = VBox(context)
         topLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         bottomLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
-        vbox.addWidgets(listOf(topLineText.get(), bottomLineText.get()))
+        vbox.addWidgets(listOf(topLineText, bottomLineText))
         if (!UIPreferences.locfragDontShowIcons) {
             hbox.addWidget(photo)
         }

@@ -39,7 +39,7 @@ class AlertDetail(val context: Context, box: VBox) {
     init {
         repeat(6) {
             objectTextViews.add(Text(context))
-            box.addWidget(objectTextViews.last().get())
+            box.addWidget(objectTextViews.last())
         }
         objectTextViews[0].setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
         objectTextViews[1].setPadding(UIPreferences.padding, 0, UIPreferences.padding, UIPreferences.padding)
