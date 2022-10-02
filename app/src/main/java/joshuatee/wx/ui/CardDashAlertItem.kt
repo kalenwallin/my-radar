@@ -47,8 +47,8 @@ class CardDashAlertItem(val context: Context, private val warning: ObjectWarning
         }
         val hbox = HBox(context)
         hbox.wrap()
-        hbox.addWidget(radarButton.get())
-        hbox.addWidget(detailsButton.get())
+        hbox.addWidget(radarButton)
+        hbox.addWidget(detailsButton)
         vbox.addLayout(hbox.get())
         card.addLayout(vbox)
         setTextFields()

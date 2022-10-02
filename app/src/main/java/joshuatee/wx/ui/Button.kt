@@ -29,7 +29,7 @@ import com.google.android.material.button.MaterialButton
 import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.util.Utility
 
-class Button(context: Context, title: String, icon: Int) {
+class Button(context: Context, title: String, icon: Int) : Widget {
 
     companion object { private const val padding = 15 }
 
@@ -56,5 +56,5 @@ class Button(context: Context, title: String, icon: Int) {
         get() = button.visibility
         set(value) { button.visibility = value }
 
-    fun get() = button
+    override fun getView() = button
 }
