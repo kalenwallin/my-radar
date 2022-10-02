@@ -21,7 +21,7 @@
 
 package joshuatee.wx.activitiesmisc
 
-internal class ObjectHourly(
+internal class Hourly(
     val time: String = "",
     val temp: String = "",
     val windSpeed: String = "",

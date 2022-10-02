@@ -28,9 +28,10 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.ui.Text
+import joshuatee.wx.ui.Widget
 import java.util.*
 
-class CardNhcStormReportItem(context: Context, box: VBox, stormData: NhcStormDetails) {
+class CardNhcStormReportItem(context: Context, stormData: NhcStormDetails) : Widget {
 
     private val card = Card(context)
     private val vbox = VBox(context, Gravity.CENTER_VERTICAL)
@@ -51,10 +52,9 @@ class CardNhcStormReportItem(context: Context, box: VBox, stormData: NhcStormDet
         textViewPressure.text = "Min pressure: " + stormData.pressure
         textViewWindSpeed.text = "Max sustained: " + stormData.intensity
         textViewBottom.text = stormData.status + " " + stormData.binNumber + " " + stormData.id.uppercase(Locale.US)
-        box.addWidget(card.get())
     }
 
-    fun get() = card.get()
+    override fun getView() = card.get()
 
     fun connect(fn: View.OnClickListener) {
         card.connect(fn)

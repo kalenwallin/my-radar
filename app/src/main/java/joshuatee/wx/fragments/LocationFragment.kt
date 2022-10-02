@@ -89,7 +89,7 @@ class LocationFragment : Fragment() {
         homeScreenTokens.forEach { token ->
             if (token == "TXT-CC" || token == "TXT-CC2") {
                 if (!currentConditionsAdded && cardCurrentConditions != null) {
-                    box.addWidget(cardCurrentConditions!!.get())
+                    box.addWidget(cardCurrentConditions!!)
                     currentConditionsAdded = true
                 }
             } else if (token == "TXT-HAZ") {

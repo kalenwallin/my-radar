@@ -32,7 +32,7 @@ import joshuatee.wx.util.UtilityDownloadNws
 
 object UtilityUSHourly {
 
-    internal fun getStringForActivity(html: String): ObjectHourly {
+    internal fun getStringForActivity(html: String): Hourly {
         val startTimes = html.parseColumn("\"startTime\": \"(.*?)\",")
         val temperatures = html.parseColumn("\"temperature\": (.*?),")
         val windSpeeds = html.parseColumn("\"windSpeed\": \"(.*?)\"")
@@ -55,10 +55,10 @@ object UtilityUSHourly {
             windDirData += windDirection + GlobalVariables.newline
             conditionData += shortenConditions(shortForecast) + GlobalVariables.newline
         }
-        return ObjectHourly(timeData, tempData, windSpeedData, windDirData, conditionData)
+        return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
     }
 
-    internal fun getStringForActivityFromOldApi(html: String): ObjectHourly {
+    internal fun getStringForActivityFromOldApi(html: String): Hourly {
         var timeData = "Time" + GlobalVariables.newline
         var tempData = "Temp" + GlobalVariables.newline
         var windSpeedData = "Dew" + GlobalVariables.newline
@@ -74,7 +74,7 @@ object UtilityUSHourly {
                 conditionData += items[6] + GlobalVariables.newline
             }
         }
-        return ObjectHourly(timeData, tempData, windSpeedData, windDirData, conditionData)
+        return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
     }
 
     private fun shortenConditions(s: String) = s.replace("Showers And Thunderstorms", "Sh/Tst")

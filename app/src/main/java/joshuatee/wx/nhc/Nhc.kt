@@ -163,7 +163,8 @@ class Nhc(val context: Context, box: VBox) {
             notificationCard?.visibility = View.GONE
         }
         nhcStormDetails.forEach { objectNhc ->
-            val card = CardNhcStormReportItem(context, boxText, objectNhc)
+            val card = CardNhcStormReportItem(context, objectNhc)
+            boxText.addWidget(card)
             card.connect { Route.nhcStorm(context, objectNhc) }
         }
     }
