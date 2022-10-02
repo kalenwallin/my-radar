@@ -163,7 +163,8 @@ class LocationFragment : Fragment() {
             dialog.dismiss()
         }
         // The button the user will tap to change the current location
-        locationLabel = CardText(activityReference, box.get(), Location.name, TextSize.MEDIUM)
+        locationLabel = CardText(activityReference, Location.name, TextSize.MEDIUM)
+        box.addWidget(locationLabel)
         val locationLabelPadding = if (UtilityUI.isTablet()) {
             10
         } else {

@@ -87,24 +87,23 @@ class CardText(context: Context) : Widget {
         tv.isFocusable = false
     }
 
-    constructor(context: Context, box: LinearLayout, text: String, textSize: Float) : this(
-            context,
-            text,
-            textSize
-    ) {
-        tv.text = text
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
-        tv.isFocusable = false
-        box.addView(getView())
-    }
+//    constructor(context: Context, box: LinearLayout, text: String, textSize: Float) : this(
+//            context,
+//            text,
+//            textSize
+//    ) {
+//        tv.text = text
+//        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+//        tv.isFocusable = false
+//        box.addView(getView())
+//    }
 
-    constructor(context: Context, box: LinearLayout, text: String, textSize: TextSize) : this(
+    constructor(context: Context, text: String, textSize: TextSize) : this(
             context,
             text
     ) {
         refreshTextSize(textSize)
         tv.isFocusable = false
-        box.addView(getView())
     }
 
     // used in SettingsNotificationsActivity

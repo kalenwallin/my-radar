@@ -129,7 +129,8 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
         titleString = "$activityLabel " + mcdNumbers.toString().replace("[{}]".toRegex(), "").replace("\\[|\\]".toRegex(), "").replace("w", "")
         title = titleString
         if (mcdList.isEmpty()) {
-            val nothingCard = CardText(this, box.get(), nothingPresentStr, TextSize.MEDIUM)
+            val nothingCard = CardText(this, nothingPresentStr, TextSize.MEDIUM)
+            box.addWidget(nothingCard)
             nothingCard.setPaddingAmount(UIPreferences.padding)
             nothingCard.setTextColor(UIPreferences.textHighlightColor)
         }
