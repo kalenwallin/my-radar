@@ -98,7 +98,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 Switch(this, "Tor warn override blackout", "ALERT_BLACKOUT_TORNADO", R.string.alert_blackout_tornado_label),
         )
         configs.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 

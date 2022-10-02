@@ -65,12 +65,12 @@ class SettingsRadarActivity : BaseActivity() {
 
     private fun addSwitch1() {
         box.addWidget(
-                Switch(this, "Warnings (TST/TOR/FFW)", "COD_WARNINGS_DEFAULT", R.string.cod_warnings_default_label).get()
+                Switch(this, "Warnings (TST/TOR/FFW)", "COD_WARNINGS_DEFAULT", R.string.cod_warnings_default_label)
         )
         PolygonWarning.byType.values.forEach {
             if (it.type != PolygonWarningType.FlashFloodWarning &&  it.type != PolygonWarningType.ThunderstormWarning && it.type != PolygonWarningType.TornadoWarning) {
                 box.addWidget(
-                        Switch(this, it.name, it.prefTokenEnabled, R.string.cod_warnings_default_label).get()
+                        Switch(this, it.name, it.prefTokenEnabled, R.string.cod_warnings_default_label)
                 )
             }
         }
@@ -80,13 +80,13 @@ class SettingsRadarActivity : BaseActivity() {
                 Switch(this, "Location marker", "COD_LOCDOT_DEFAULT", R.string.cod_locdot_default_label),
         )
         configs1.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 
     private fun addSwitchGps() {
         val gpsSw = Switch(this, "Location marker follows GPS", "LOCDOT_FOLLOWS_GPS", R.string.locdot_follows_gps_label)
-        box.addWidget(gpsSw.get())
+        box.addWidget(gpsSw)
         gpsSw.setOnCheckedChangeListener { compoundButton, _ ->
             RadarPreferences.locationDotFollowsGps = compoundButton.isChecked
             if (RadarPreferences.locationDotFollowsGps != Utility.readPref(
@@ -136,7 +136,7 @@ class SettingsRadarActivity : BaseActivity() {
                 Switch(this, "WPC Fronts and pressure highs and lows", "RADAR_SHOW_WPC_FRONTS", R.string.radar_show_wpc_fronts_label),
         )
         configs2.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 

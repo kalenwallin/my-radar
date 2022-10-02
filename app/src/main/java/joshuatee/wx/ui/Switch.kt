@@ -34,7 +34,7 @@ import joshuatee.wx.settings.UtilityNavDrawer
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 
-class Switch(context: Context, label: String, pref: String, strId: Int) {
+class Switch(context: Context, label: String, pref: String, strId: Int) : Widget {
 
     private val card = Card(context)
     private val checkBox = CheckBox(context)
@@ -133,7 +133,11 @@ class Switch(context: Context, label: String, pref: String, strId: Int) {
         checkBox.isChecked = value
     }
 
-    fun get() = card.get()
+    var visibility
+        get() = card.visibility
+        set(value) { card.visibility = value }
+
+    override fun getView() = card.get()
 
     internal fun setOnCheckedChangeListener(listener: CompoundButton.OnCheckedChangeListener) {
         checkBox.setOnCheckedChangeListener(listener)

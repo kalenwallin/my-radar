@@ -123,7 +123,7 @@ class SettingsLocationGenericSwitches(context: Context, box: VBox, locationNumbe
                 alertSpcfwSw,
                 alertWpcmpdSw
         ).forEach{
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 
@@ -138,7 +138,7 @@ class SettingsLocationGenericSwitches(context: Context, box: VBox, locationNumbe
                 alertSpcfwSw,
                 alertWpcmpdSw
         ).forEach{
-            it.get().visibility = visibility
+            it.visibility = visibility
         }
     }
 }

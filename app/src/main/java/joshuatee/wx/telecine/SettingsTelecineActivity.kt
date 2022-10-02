@@ -39,7 +39,7 @@ class SettingsTelecineActivity : BaseActivity() {
                 Switch(this, "Recording Notification","recording-notification", R.string.loc1_radar_label),
         )
         configs.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 

@@ -49,7 +49,7 @@ class SettingsNavDrawerActivity : BaseActivity() {
                             this,
                             it,
                             UtilityNavDrawer.getPrefVar(UtilityNavDrawer.labelToTokenMap[it] ?: ""),
-                            R.string.nav_drawer_main_screen_toggle).get()
+                            R.string.nav_drawer_main_screen_toggle)
             )
         }
     }

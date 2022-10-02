@@ -129,7 +129,7 @@ class SettingsUIActivity : BaseActivity() {
                 Switch(this, "Widgets: prevent opening app on tap", "UI_WIDGET_PREVENT_TAP", R.string.widget_prevent_tap),
         )
         configs.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 

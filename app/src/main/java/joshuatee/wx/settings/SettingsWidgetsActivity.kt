@@ -64,7 +64,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 Switch(this, "Download radar mosaic", WidgetFile.MOSAIC_RADAR.prefString, R.string.loc1_mosaics_rad_label),
         )
         configs.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 
