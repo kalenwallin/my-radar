@@ -27,7 +27,7 @@ import android.view.Gravity
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 
-class ObjectCardBlackHeaderText(context: Context, val box: VBox, val title: String) {
+class CardBlackHeaderText(context: Context, val box: VBox, val title: String) {
 
     private val card = Card(context)
     private val text = Text(context, UIPreferences.textHighlightColor)

@@ -32,7 +32,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.Route
 
-class ObjectCanadaWarnings(private val activity: Activity, private val box: VBox, private val toolbar: Toolbar) {
+class CanadaWarnings(private val activity: Activity, private val box: VBox, private val toolbar: Toolbar) {
 
     private var listLocUrl = listOf<String>()
     private var listLocName = listOf<String>()
