@@ -109,7 +109,7 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
                     val cardAlertDetail = CardAlertDetail(context)
                     cardAlertDetail.setTextFields(nwsOffice, nwsLoc, capAlert)
                     cardAlertDetail.connect { Route.hazard(context, capAlert.url) }
-                    textBox.addWidget(cardAlertDetail.get())
+                    textBox.addWidget(cardAlertDetail)
                     i += 1
                 }
             }

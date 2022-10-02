@@ -31,7 +31,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 
-class CardAlertDetail(val context: Context) {
+class CardAlertDetail(val context: Context) : Widget {
 
     private val card = Card(context)
     private val textViewTop = Text(context, UIPreferences.textHighlightColor)
@@ -53,7 +53,7 @@ class CardAlertDetail(val context: Context) {
         card.addLayout(vbox)
     }
 
-    fun get() = card.get()
+    override fun getView() = card.get()
 
     fun connect(fn: View.OnClickListener) {
         card.connect(fn)
