@@ -316,7 +316,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         cardText.visibility = View.GONE
         cardList.clear()
         wfoProd.forEach {
-            val textCard = CardText(this, box)
+            val textCard = CardText(this)
+            box.addWidget(textCard)
             textCard.setTextAndTranslate(it)
             cardList.add(textCard.getView())
         }

@@ -187,7 +187,8 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             var i = 0
             (1..maxVersions step 2).forEach { version ->
                 lsrList.add("")
-                textList.add(CardText(this, box))
+                textList.add(CardText(this))
+                box.addWidget(textList.last())
                 val iFinal = i
                 FutureVoid(this, { download(iFinal, version) }, { update(iFinal) })
                 i += 1

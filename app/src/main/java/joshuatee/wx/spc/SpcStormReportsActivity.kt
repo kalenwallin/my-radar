@@ -164,7 +164,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         mapState.clear()
         boxText.removeChildrenAndLayout()
         image.resetZoom()
-        val cardText = CardText(this, boxText)
+        val cardText = CardText(this)
+        boxText.addWidget(cardText)
         cardText.visibility = View.GONE
         cardText.connect {
             filter = "All"

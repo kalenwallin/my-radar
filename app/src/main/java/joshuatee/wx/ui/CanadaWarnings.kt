@@ -86,7 +86,8 @@ class CanadaWarnings(private val activity: Activity, private val box: VBox, priv
                 locStatement = locStatement.replace("<.*?>".toRegex(), "")
             }
             val province = listLocUrl[index].parse("report_e.html.([a-z]{2}).*?")
-            val cardText = CardText(activity, box)
+            val cardText = CardText(activity)
+            box.addWidget(cardText)
             cardText.text = Utility.fromHtml(province.uppercase(Locale.US) + ": " + locWarning + " " + locWatch + " " + locStatement)
             val url = GlobalVariables.canadaEcSitePrefix + listLocUrl[index]
             val location = listLocName[index]

@@ -51,11 +51,6 @@ class CardText(context: Context) : Widget {
         card.addWidget(tv)
     }
 
-    // TODO FIXME move box out of constructors
-    constructor(context: Context, box: VBox) : this(context) {
-        box.addWidget(getView())
-    }
-
     constructor(context: Context, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
