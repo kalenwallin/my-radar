@@ -28,7 +28,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.LatLon
 
-class ObjectSevenDay {
+class SevenDay {
 
     // UtilityWidget.kt writes pref "7DAY_ICONS_WIDGET", used by WeatherWidgetService.kt
     // separated by "!"

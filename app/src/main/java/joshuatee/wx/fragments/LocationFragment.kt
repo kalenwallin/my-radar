@@ -72,7 +72,7 @@ class LocationFragment : Fragment() {
     private var locationStatusDialogue: ObjectDialogue? = null
     private val locationStatusDialogueList = mutableListOf<String>()
     private var hazards = Hazards()
-    private var objectSevenDay = ObjectSevenDay()
+    private var sevenDay = SevenDay()
     private var locationChanged = false
     private var currentConditions = CurrentConditions()
     private lateinit var nexradState: NexradStateMainScreen
@@ -449,8 +449,8 @@ class LocationFragment : Fragment() {
     }
 
     private fun get7day() {
-        objectSevenDay = ObjectSevenDay(Location.currentLocation)
-        Utility.writePref(MyApplication.appContext, "FCST", objectSevenDay.sevenDayLong)
+        sevenDay = SevenDay(Location.currentLocation)
+        Utility.writePref(MyApplication.appContext, "FCST", sevenDay.sevenDayLong)
     }
 
     private fun update7day() {
@@ -458,8 +458,8 @@ class LocationFragment : Fragment() {
             if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
                 boxForecast?.removeChildren()
                 sevenDayCards.clear()
-                objectSevenDay.icons.forEachIndexed { index, iconUrl ->
-                    val objectCard7Day = SevenDayCard(activityReference, iconUrl, Location.isUS, objectSevenDay.forecastList[index])
+                sevenDay.icons.forEachIndexed { index, iconUrl ->
+                    val objectCard7Day = SevenDayCard(activityReference, iconUrl, Location.isUS, sevenDay.forecastList[index])
                     objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
                     boxForecast?.addWidget(objectCard7Day.get())
                     sevenDayCards.add(objectCard7Day)

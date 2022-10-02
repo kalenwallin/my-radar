@@ -103,7 +103,7 @@ object UtilityWidget {
         }
     }
 
-    fun widgetDownloadData(context: Context, objCc: CurrentConditions, objSevenDay: ObjectSevenDay, hazards: Hazards) {
+    fun widgetDownloadData(context: Context, objCc: CurrentConditions, objSevenDay: SevenDay, hazards: Hazards) {
         val hazardRaw = hazards.hazards
         Utility.writePref(context, "HAZARD_WIDGET", hazards.getHazardsShort())
         Utility.writePref(context, "7DAY_WIDGET", objSevenDay.sevenDayShort)

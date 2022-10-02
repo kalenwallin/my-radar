@@ -32,7 +32,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.Hazards
-import joshuatee.wx.util.ObjectSevenDay
+import joshuatee.wx.util.SevenDay
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.LatLon
@@ -51,7 +51,7 @@ class ForecastActivity : BaseActivity() {
     private var latLon = LatLon()
     private var currentConditions = CurrentConditions()
     private var hazards = Hazards()
-    private var objectSevenDay = ObjectSevenDay()
+    private var sevenDay = SevenDay()
     private lateinit var objectCardCurrentConditions: ObjectCardCurrentConditions
     private lateinit var boxForecast: VBox
     private lateinit var boxHazards: VBox
@@ -114,13 +114,13 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun download7Day() {
-        objectSevenDay = ObjectSevenDay(latLon)
+        sevenDay = SevenDay(latLon)
     }
 
     private fun update7Day() {
         boxForecast.removeChildrenAndLayout()
-        objectSevenDay.icons.forEachIndexed { index, iconUrl ->
-            val sevenDayCard = SevenDayCard(this, iconUrl, true, objectSevenDay.forecastList[index])
+        sevenDay.icons.forEachIndexed { index, iconUrl ->
+            val sevenDayCard = SevenDayCard(this, iconUrl, true, sevenDay.forecastList[index])
             sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(sevenDayCard.get())
         }

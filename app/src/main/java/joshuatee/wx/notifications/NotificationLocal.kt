@@ -222,7 +222,7 @@ object NotificationLocal {
     private fun send7Day(context: Context, locationIndex: Int, url: String) {
         if (Location.locations[locationIndex].sevenDayNotification) {
             val label = "(" + Location.getName(locationIndex) + ")" + " 7 day"
-            val objSevenDay = ObjectSevenDay(locationIndex)
+            val objSevenDay = SevenDay(locationIndex)
 //            val text = objSevenDay.sevenDayShort
 //            val resultIntent2 = Intent(context, ForecastActivity::class.java)
 //            resultIntent2.putExtra(ForecastActivity.URL, arrayOf(Location.locations[locationIndex].x, Location.locations[locationIndex].y))
