@@ -17,6 +17,7 @@
 * [REF] for UtilityLocation add OfficeTypeEnum with WFO, RADAR, SOUNDING (standardize case)
 * [REF] sync up tdwr array with swift port (GlobalArrays)
 * [REF] CardText - remove box from constructors
+* [REF] ObjectToolbar is using .get() for more then it should
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
