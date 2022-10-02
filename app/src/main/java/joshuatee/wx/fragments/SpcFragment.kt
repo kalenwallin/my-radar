@@ -46,7 +46,7 @@ class SpcFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_recyclerview, container, false)
-        ObjectTabScreen(requireActivity(), view, "FRAGMENT_SPC_ORDER", tileObjects)
+        TabScreen(requireActivity(), view, "FRAGMENT_SPC_ORDER", tileObjects)
         return view
     }
 
