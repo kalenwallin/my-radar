@@ -30,7 +30,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.UtilityForecastIcon
 
-class CardCurrentConditions(val context: Context, version: Int) {
+class CardCurrentConditions(val context: Context, version: Int) : Widget {
 
     private val card = Card(context)
     private val photo = Photo(context)
@@ -63,6 +63,8 @@ class CardCurrentConditions(val context: Context, version: Int) {
     }
 
     fun get() = card.get()
+
+    override fun getView() = card.get()
 
     fun refreshTextSize() {
         text1.refreshTextSize(TextSize.MEDIUM)

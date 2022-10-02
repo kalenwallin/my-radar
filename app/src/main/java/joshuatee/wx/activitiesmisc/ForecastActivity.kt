@@ -73,7 +73,7 @@ class ForecastActivity : BaseActivity() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         cardCurrentConditions = CardCurrentConditions(this, 2)
-        box.addWidget(cardCurrentConditions.get())
+        box.addWidget(cardCurrentConditions)
         boxHazards = VBox(this, box.get())
         boxForecast = VBox(this, box.get())
         getContent()

@@ -76,6 +76,10 @@ class VBox(val context: Context) {
         linearLayout.addView(child)
     }
 
+    fun addWidget(child: Widget) {
+        linearLayout.addView(child.getView())
+    }
+
     fun addLayout(child: LinearLayout) {
         linearLayout.addView(child)
     }
@@ -85,6 +89,12 @@ class VBox(val context: Context) {
             linearLayout.addView(it)
         }
     }
+
+//    fun addWidgets(children: List<Widget>) {
+//        children.forEach {
+//            linearLayout.addView(it.getView())
+//        }
+//    }
 
     fun removeChildrenAndLayout() {
         linearLayout.removeAllViews()

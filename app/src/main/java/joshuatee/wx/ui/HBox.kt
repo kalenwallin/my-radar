@@ -46,6 +46,10 @@ class HBox(val context: Context) {
         linearLayout.addView(child)
     }
 
+    fun addWidget(child: Widget) {
+        linearLayout.addView(child.getView())
+    }
+
     fun addLayout(objectLinearLayout: VBox) {
         linearLayout.addView(objectLinearLayout.get())
     }
@@ -55,6 +59,12 @@ class HBox(val context: Context) {
             linearLayout.addView(it)
         }
     }
+
+//    fun addWidgets(children: List<Widget>) {
+//        children.forEach {
+//            linearLayout.addView(it.getView())
+//        }
+//    }
 
     fun matchParent() {
         linearLayout.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
