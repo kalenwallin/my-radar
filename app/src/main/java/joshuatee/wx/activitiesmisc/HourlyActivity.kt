@@ -80,7 +80,8 @@ class HourlyActivity : BaseActivity() {
         graphCard.setCardBackgroundColor(Color.BLACK)
         graph = findViewById(R.id.graph)
         graphCard.visibility = View.GONE
-        cardVerticalText = CardVerticalText(this, 5, box, toolbar)
+        cardVerticalText = CardVerticalText(this, 5, toolbar)
+        box.addWidget(cardVerticalText)
         cardVerticalText.connect { scrollView.scrollTo(0, 0) }
         getContent()
     }

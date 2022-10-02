@@ -26,7 +26,7 @@ import android.view.Gravity
 import android.view.View
 import androidx.appcompat.widget.Toolbar
 
-class CardVerticalText(context: Context, numberOfColumns: Int) {
+class CardVerticalText(context: Context, numberOfColumns: Int) : Widget {
 
     private val card = Card(context)
     private val textViews = mutableListOf<Text>()
@@ -48,8 +48,7 @@ class CardVerticalText(context: Context, numberOfColumns: Int) {
         }
     }
 
-    constructor(context: Context, numberOfColumns: Int, box: VBox, toolbar: Toolbar) : this(context, numberOfColumns) {
-        box.addWidget(get())
+    constructor(context: Context, numberOfColumns: Int, toolbar: Toolbar) : this(context, numberOfColumns) {
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -63,7 +62,7 @@ class CardVerticalText(context: Context, numberOfColumns: Int) {
         }
     }
 
-    private fun get() = card.get()
+    override fun getView() = card.get()
 
     fun connect(fn: View.OnClickListener) {
         card.connect(fn)
