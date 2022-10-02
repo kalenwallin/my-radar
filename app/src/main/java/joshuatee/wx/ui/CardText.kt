@@ -77,12 +77,6 @@ class CardText(context: Context) : Widget {
         tv.isFocusable = false
     }
 
-    constructor(context: Context, box: VBox, text: String) : this(context) {
-        tv.text = text
-        tv.isFocusable = false
-        box.addWidget(getView())
-    }
-
     constructor(context: Context, text: String, textSize: Float) : this(context, text) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
