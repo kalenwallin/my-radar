@@ -41,12 +41,12 @@ class SevereWarning(private val type: PolygonWarningType) {
     }
 
     fun download() {
-        PolygonWarning.polygonDataByType[type]!!.download()
+        PolygonWarning.byType[type]!!.download()
         generateString()
     }
 
     private fun generateString() {
-        val html = PolygonWarning.polygonDataByType[type]!!.getData()
+        val html = PolygonWarning.byType[type]!!.getData()
         warningList = ObjectWarning.parseJson(html)
     }
 

@@ -47,7 +47,7 @@ internal object NotificationMpd {
         var notificationUrls = ""
         if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsMpd()) {
             try {
-                val mpdData = PolygonWatch.polygonDataByType[PolygonType.MPD]!!.getImmediate(context)
+                val mpdData = PolygonWatch.byType[PolygonType.MPD]!!.getImmediate(context)
                 mpdData.numberList.forEachIndexed { index, s ->
                     if (NotificationPreferences.alertWpcMpdNotification) {
                         notificationUrls += sendMpd(context, "CONUS", s, mpdData.htmlList[index].replace("<.*?>".toRegex(), " "))
@@ -61,8 +61,8 @@ internal object NotificationMpd {
     }
 
     fun sendLocation(context: Context): String {
-        val textMcd = PolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
-        val textMcdNoList = PolygonWatch.polygonDataByType[PolygonType.MPD]!!.numberList.value
+        val textMcd = PolygonWatch.byType[PolygonType.MPD]!!.latLonList.value
+        val textMcdNoList = PolygonWatch.byType[PolygonType.MPD]!!.numberList.value
         var notificationUrls = ""
         val items = RegExp.colon.split(textMcd)
         val mpdNumbers = RegExp.colon.split(textMcdNoList)

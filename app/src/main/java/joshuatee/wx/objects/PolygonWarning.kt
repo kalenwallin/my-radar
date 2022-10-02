@@ -78,7 +78,7 @@ class PolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     companion object {
 
-        var polygonDataByType = mutableMapOf<PolygonWarningType, PolygonWarning>()
+        var byType = mutableMapOf<PolygonWarningType, PolygonWarning>()
 
         // NWS default colors: https://www.weather.gov/help-map
         private val defaultColors = mapOf(
@@ -126,7 +126,7 @@ class PolygonWarning(val context: Context, val type: PolygonWarningType) {
         fun areAnyEnabled(): Boolean {
             var anyEnabled = false
             polygonList.forEach {
-                if (polygonDataByType[it]!!.isEnabled) {
+                if (byType[it]!!.isEnabled) {
                     anyEnabled = true
                 }
             }
@@ -135,10 +135,10 @@ class PolygonWarning(val context: Context, val type: PolygonWarningType) {
 
         fun load(context: Context) {
             polygonList.forEach {
-                if (!polygonDataByType.containsKey(it)) {
-                    polygonDataByType[it] = PolygonWarning(context, it)
+                if (!byType.containsKey(it)) {
+                    byType[it] = PolygonWarning(context, it)
                 } else {
-                    polygonDataByType[it]!!.update()
+                    byType[it]!!.update()
                 }
             }
         }
@@ -146,7 +146,7 @@ class PolygonWarning(val context: Context, val type: PolygonWarningType) {
         fun isCountNonZero(): Boolean {
             var count = 0
             polygonList.forEach {
-                if (polygonDataByType[it]!!.isEnabled) {
+                if (byType[it]!!.isEnabled) {
                     count += Warnings.getCount(it)
                 }
             }

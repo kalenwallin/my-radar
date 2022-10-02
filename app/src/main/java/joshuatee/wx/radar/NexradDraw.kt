@@ -98,7 +98,7 @@ internal object NexradDraw {
             oldRadarSites[index] = wxglRenders[index].state.rid
         }
         Thread {
-            PolygonWarning.polygonDataByType.values.forEach {
+            PolygonWarning.byType.values.forEach {
                 if (it.isEnabled) {
                     wxglRenders[index].construct.warningLines(it.type)
                 }

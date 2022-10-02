@@ -40,11 +40,11 @@ internal object NotificationTornado {
         var notificationUrls = ""
         if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor) {
             try {
-                PolygonWarning.polygonDataByType[PolygonWarningType.FlashFloodWarning]!!.download()
-                PolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.download()
-                PolygonWarning.polygonDataByType[PolygonWarningType.ThunderstormWarning]!!.download()
+                PolygonWarning.byType[PolygonWarningType.FlashFloodWarning]!!.download()
+                PolygonWarning.byType[PolygonWarningType.TornadoWarning]!!.download()
+                PolygonWarning.byType[PolygonWarningType.ThunderstormWarning]!!.download()
                 if (NotificationPreferences.alertTornadoNotification) {
-                    notificationUrls += checkAndSend(context, PolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.getData())
+                    notificationUrls += checkAndSend(context, PolygonWarning.byType[PolygonWarningType.TornadoWarning]!!.getData())
                 }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)

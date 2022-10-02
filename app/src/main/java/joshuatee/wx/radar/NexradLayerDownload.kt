@@ -40,7 +40,7 @@ object NexradLayerDownload {
         //
         // Warnings
         //
-        PolygonWarning.polygonDataByType.values.forEach {
+        PolygonWarning.byType.values.forEach {
             if (it.isEnabled) {
                 FutureVoid(context, it::download) {
                     NexradDraw.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
@@ -53,7 +53,7 @@ object NexradLayerDownload {
         //
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
             if (it.pref) {
-                FutureVoid(context, { PolygonWatch.polygonDataByType[it]!!.download(context) }) {
+                FutureVoid(context, { PolygonWatch.byType[it]!!.download(context) }) {
                     NexradDraw.plotPolygons(it, wxglSurfaceView, wxglRender)
                 }
             }

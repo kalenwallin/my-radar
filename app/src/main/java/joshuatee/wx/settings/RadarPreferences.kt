@@ -210,10 +210,10 @@ object RadarPreferences {
     }
 
     private fun resetTimerOnRadarPolygons() {
-        PolygonWatch.polygonDataByType[PolygonType.MCD]?.timer?.resetTimer()
-        PolygonWatch.polygonDataByType[PolygonType.MPD]?.timer?.resetTimer()
-        PolygonWatch.polygonDataByType[PolygonType.WATCH]?.timer?.resetTimer()
-        PolygonWarning.polygonDataByType.values.forEach {
+        PolygonWatch.byType[PolygonType.MCD]?.timer?.resetTimer()
+        PolygonWatch.byType[PolygonType.MPD]?.timer?.resetTimer()
+        PolygonWatch.byType[PolygonType.WATCH]?.timer?.resetTimer()
+        PolygonWarning.byType.values.forEach {
             it.timer.resetTimer()
         }
         Metar.timer.resetTimer()

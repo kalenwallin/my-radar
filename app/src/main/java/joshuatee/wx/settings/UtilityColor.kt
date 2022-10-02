@@ -64,7 +64,7 @@ internal object UtilityColor {
         "NEXRAD_RADAR_BACKGROUND_COLOR" -> Color.BLACK
         else -> {
             var color = Color.BLACK
-            PolygonWarning.polygonDataByType.values.forEach {
+            PolygonWarning.byType.values.forEach {
                 if (it.prefTokenColor == prefVal) {
                     color = it.color
                 }

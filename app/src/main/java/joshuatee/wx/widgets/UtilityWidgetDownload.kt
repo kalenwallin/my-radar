@@ -87,7 +87,7 @@ internal object UtilityWidgetDownload {
         //
         // Warnings
         //
-        PolygonWarning.polygonDataByType.values.forEach {
+        PolygonWarning.byType.values.forEach {
             if (it.isEnabled) {
                  it.download()
             }
@@ -97,7 +97,7 @@ internal object UtilityWidgetDownload {
         //
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
             if (it.pref) {
-                PolygonWatch.polygonDataByType[it]!!.download(context)
+                PolygonWatch.byType[it]!!.download(context)
             }
         }
         //

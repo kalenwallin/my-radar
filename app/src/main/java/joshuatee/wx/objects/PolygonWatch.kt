@@ -87,8 +87,8 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
             }
             if (PolygonType.MCD.pref) {
                 watchLatlonCombined.valueSet(context, watchLatLonList)
-                polygonDataByType[PolygonType.WATCH]!!.latLonList.valueSet(context, watchLatLon)
-                polygonDataByType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
+                byType[PolygonType.WATCH]!!.latLonList.valueSet(context, watchLatLon)
+                byType[PolygonType.WATCH_TORNADO]!!.latLonList.valueSet(context, watchLatLonTor)
             }
         } else {
             var latLonString = ""
@@ -118,7 +118,7 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
 
     private fun getListOfNumbersWatch(context: Context): List<String> {
         val listOriginal = UtilityString.parseColumn(
-                polygonDataByType[type]!!.storage.value,
+                byType[type]!!.storage.value,
                 regex[type]!!)
 //        val listOfNumbers = listOriginal.map { String.format("%4s", it).replace(' ', '0') }
         val listOfNumbers = listOriginal.map { To.stringPadLeftZeros(To.int(it), 4) }
@@ -177,7 +177,7 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
                 PolygonType.MCD,
                 PolygonType.MPD
         )
-        val polygonDataByType = mutableMapOf<PolygonType, PolygonWatch>()
+        val byType = mutableMapOf<PolygonType, PolygonWatch>()
 
         var watchLatlonCombined = DataStorage("WATCH_LATLON_COMBINED")
 
@@ -210,13 +210,13 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
 
         fun load(context: Context) {
             polygonList.forEach {
-                if (!polygonDataByType.containsKey(it)) {
-                    polygonDataByType[it] = PolygonWatch(context, it)
+                if (!byType.containsKey(it)) {
+                    byType[it] = PolygonWatch(context, it)
                 } else {
-                    polygonDataByType[it]!!.update()
+                    byType[it]!!.update()
                 }
             }
-            polygonDataByType[PolygonType.WATCH_TORNADO]!!.isEnabled = polygonDataByType[PolygonType.WATCH]!!.isEnabled
+            byType[PolygonType.WATCH_TORNADO]!!.isEnabled = byType[PolygonType.WATCH]!!.isEnabled
         }
 
         fun getLatLonWatch(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)

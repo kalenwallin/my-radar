@@ -46,8 +46,8 @@ internal object CanvasDraw {
         }
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
         listOf(PolygonWarningType.FlashFloodWarning, PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning).forEach {
-            paint.color = PolygonWarning.polygonDataByType[it]!!.color
-            val html = PolygonWarning.polygonDataByType[it]!!.getData()
+            paint.color = PolygonWarning.byType[it]!!.color
+            val html = PolygonWarning.byType[it]!!.getData()
             val warnings = ObjectWarning.parseJson(html)
             val warningList = mutableListOf<Double>()
             for (w in warnings) {
@@ -116,7 +116,7 @@ internal object CanvasDraw {
         }
         paint.strokeWidth = projectionNumbers.polygonWidth.toFloat()
         paint.color = polygonType.color
-        val prefToken = PolygonWatch.polygonDataByType[polygonType]!!.latLonList.value
+        val prefToken = PolygonWatch.byType[polygonType]!!.latLonList.value
         val list = prefToken.split(":").dropLastWhile { it.isEmpty() }
         mcd(list, canvas, path, paint, projectionNumbers)
     }

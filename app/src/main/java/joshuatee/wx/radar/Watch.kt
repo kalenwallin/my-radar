@@ -31,7 +31,7 @@ internal object Watch {
 
     fun add(projectionNumbers: ProjectionNumbers, polygonType: PolygonType): List<Double> {
         val warningList = mutableListOf<Double>()
-        val prefToken = PolygonWatch.polygonDataByType[polygonType]!!.latLonList.value
+        val prefToken = PolygonWatch.byType[polygonType]!!.latLonList.value
         if (prefToken != "") {
             val polygons = prefToken.split(":").dropLastWhile { it.isEmpty() }
             polygons.forEach { polygon ->
@@ -47,10 +47,10 @@ internal object Watch {
         val watchLatLon: String
         if (type == PolygonType.WATCH) {
             watchLatLon= PolygonWatch.watchLatlonCombined.value
-            numberList = PolygonWatch.polygonDataByType[PolygonType.WATCH]!!.numberList.value.split(":")
+            numberList = PolygonWatch.byType[PolygonType.WATCH]!!.numberList.value.split(":")
         } else {
-            numberList = PolygonWatch.polygonDataByType[type]!!.numberList.value.split(":")
-            watchLatLon= PolygonWatch.polygonDataByType[type]!!.latLonList.value
+            numberList = PolygonWatch.byType[type]!!.numberList.value.split(":")
+            watchLatLon= PolygonWatch.byType[type]!!.latLonList.value
         }
         val polygons = watchLatLon.split(":").dropLastWhile { it.isEmpty() }
         var notFound = true

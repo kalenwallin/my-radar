@@ -41,7 +41,7 @@ internal object Warnings {
     }
 
     fun getCount(type: PolygonWarningType): Int {
-        val html = PolygonWarning.polygonDataByType[type]!!.getData()
+        val html = PolygonWarning.byType[type]!!.getData()
         val warningList = ObjectWarning.parseJson(html)
         var i = 0
         for (s in warningList) {
@@ -66,7 +66,7 @@ internal object Warnings {
 
     fun show(latLon: LatLon): String {
         var html = ""
-        PolygonWarning.polygonDataByType.values.forEach {
+        PolygonWarning.byType.values.forEach {
             if (it.isEnabled) {
                 html += it.storage.value
             }

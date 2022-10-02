@@ -128,10 +128,10 @@ class NexradLongPressMenu(
             if (RadarPreferences.watMcd && PolygonWatch.watchLatlonCombined.value != "") {
                 longPressList.add("Show Watch")
             }
-            if (RadarPreferences.watMcd && PolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value != "") {
+            if (RadarPreferences.watMcd && PolygonWatch.byType[PolygonType.MCD]!!.latLonList.value != "") {
                 longPressList.add("Show MCD")
             }
-            if (RadarPreferences.mpd && PolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value != "") {
+            if (RadarPreferences.mpd && PolygonWatch.byType[PolygonType.MPD]!!.latLonList.value != "") {
                 longPressList.add("Show MPD")
             }
             // end Thanks to Ely

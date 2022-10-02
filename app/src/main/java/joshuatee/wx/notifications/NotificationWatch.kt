@@ -38,7 +38,7 @@ internal object NotificationWatch {
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc) {
             try {
-                val watchData = PolygonWatch.polygonDataByType[PolygonType.WATCH]!!.getImmediate(context)
+                val watchData = PolygonWatch.byType[PolygonType.WATCH]!!.getImmediate(context)
                 watchData.numberList.forEachIndexed { index, watchNumber ->
                     if (NotificationPreferences.alertSpcWatchNotification) {
                         val label = "(CONUS) SPC Watch #$watchNumber"

@@ -69,7 +69,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     init {
         initializeIndexBuffers()
         PolygonWarning.polygonList.forEach {
-            data.warningBuffers[it] = ObjectOglBuffers(PolygonWarning.polygonDataByType[it]!!)
+            data.warningBuffers[it] = ObjectOglBuffers(PolygonWarning.byType[it]!!)
         }
     }
 
