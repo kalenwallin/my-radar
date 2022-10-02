@@ -63,7 +63,7 @@ class SettingsRadarSizesActivity : BaseActivity() {
                 NumberPicker(this, "WPC Fronts line size", "RADAR_WPC_FRONT_LINESIZE", R.string.wpc_fronts_linesize_np, 4, 1, 10),
         )
         numberPickers.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 

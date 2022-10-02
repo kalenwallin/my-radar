@@ -150,7 +150,7 @@ class SettingsRadarActivity : BaseActivity() {
                 NumberPicker(this, "WXOGL initial view size", "WXOGL_SIZE", R.string.wxogl_size_np, RadarPreferences.wxoglSizeDefault, 5, 25),
         )
         numberPickers.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 

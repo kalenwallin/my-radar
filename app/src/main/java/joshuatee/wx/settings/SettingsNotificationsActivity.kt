@@ -109,7 +109,7 @@ class SettingsNotificationsActivity : BaseActivity() {
                 NumberPicker(this, "Notification blackout - PM(h)", "ALERT_BLACKOUT_PM", R.string.alert_blackout_pm_np_label, 22, 0, 23),
         )
         numberPickers.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 

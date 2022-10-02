@@ -41,7 +41,7 @@ internal class NumberPicker(
         private val defValue: Int,
         private val lowValue: Int,
         highValue: Int
-) {
+) : Widget {
 
     private val card = Card(context)
     private val initValue = when (pref) {
@@ -102,5 +102,5 @@ internal class NumberPicker(
         text.text = label + " (default is " + defValue.toString() + "): " + convertForSave(seekBar.progress).toString()
     }
 
-    fun get() = card.get()
+    override fun getView() = card.get()
 }
