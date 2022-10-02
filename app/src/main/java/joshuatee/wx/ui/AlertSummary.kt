@@ -106,10 +106,10 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
                         val prev1 = map.getOrDefault(state, 0)
                         map[state] = prev1 + 1
                     }
-                    val objectCardAlertSummaryItem = ObjectCardAlertDetail(context)
-                    objectCardAlertSummaryItem.setTextFields(nwsOffice, nwsLoc, capAlert)
-                    objectCardAlertSummaryItem.connect { Route.hazard(context, capAlert.url) }
-                    textBox.addWidget(objectCardAlertSummaryItem.get())
+                    val cardAlertDetail = CardAlertDetail(context)
+                    cardAlertDetail.setTextFields(nwsOffice, nwsLoc, capAlert)
+                    cardAlertDetail.connect { Route.hazard(context, capAlert.url) }
+                    textBox.addWidget(cardAlertDetail.get())
                     i += 1
                 }
             }

@@ -29,7 +29,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 
-class ObjectCALegal(context: Context, box: LinearLayout, url: String) {
+class CanadaLegal(context: Context, box: LinearLayout, url: String) {
 
     private val text = CardText(context)
 

@@ -27,7 +27,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectCALegal
+import joshuatee.wx.ui.CanadaLegal
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.VBox
 
@@ -45,7 +45,7 @@ class CanadaHourlyActivity : BaseActivity() {
         box = VBox.fromResource(this)
         locationNumber = (intent.getStringExtra(LOC_NUM)!!.toIntOrNull() ?: 0) - 1
         text = CardText(this, box, toolbar)
-        ObjectCALegal(this, box.get(), UtilityCanadaHourly.getUrl(Location.locationIndex))
+        CanadaLegal(this, box.get(), UtilityCanadaHourly.getUrl(Location.locationIndex))
         title = Location.getName(locationNumber) + " hourly forecast"
         getContent()
     }

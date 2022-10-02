@@ -470,7 +470,7 @@ class LocationFragment : Fragment() {
                 }
             }
             if (!Location.isUS && UIPreferences.homescreenFav.contains("TXT-7DAY2")) {
-                ObjectCALegal(activityReference, boxForecast!!.get(), UtilityCanada.getLocationUrl(Location.x, Location.y))
+                CanadaLegal(activityReference, boxForecast!!.get(), UtilityCanada.getLocationUrl(Location.x, Location.y))
             }
         }
     }

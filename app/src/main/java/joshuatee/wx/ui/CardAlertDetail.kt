@@ -31,7 +31,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 
-class ObjectCardAlertDetail(val context: Context) {
+class CardAlertDetail(val context: Context) {
 
     private val card = Card(context)
     private val textViewTop = Text(context, UIPreferences.textHighlightColor)

@@ -31,7 +31,7 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.ui.ObjectCALegal
+import joshuatee.wx.ui.CanadaLegal
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
@@ -55,7 +55,7 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
         cardText = CardText(this, box, toolbar, toolbarBottom)
-        ObjectCALegal(this, box.get(), GlobalVariables.canadaEcSitePrefix)
+        CanadaLegal(this, box.get(), GlobalVariables.canadaEcSitePrefix)
         product = Utility.readPref(this, "CA_TEXT_LASTUSED", product)
         getContent()
     }
