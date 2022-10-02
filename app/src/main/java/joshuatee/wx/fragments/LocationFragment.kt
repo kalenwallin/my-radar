@@ -459,10 +459,10 @@ class LocationFragment : Fragment() {
                 boxForecast?.removeChildren()
                 sevenDayCards.clear()
                 sevenDay.icons.forEachIndexed { index, iconUrl ->
-                    val objectCard7Day = SevenDayCard(activityReference, iconUrl, Location.isUS, sevenDay.forecastList[index])
-                    objectCard7Day.connect { scrollView.smoothScrollTo(0, 0) }
-                    boxForecast?.addWidget(objectCard7Day.get())
-                    sevenDayCards.add(objectCard7Day)
+                    val sevenDayCard = SevenDayCard(activityReference, iconUrl, Location.isUS, sevenDay.forecastList[index])
+                    sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
+                    boxForecast?.addWidget(sevenDayCard)
+                    sevenDayCards.add(sevenDayCard)
                 }
                 if (Location.isUS) {
                     val sunRiseCard = SunRiseCard(activityReference, Location.latLon, scrollView)

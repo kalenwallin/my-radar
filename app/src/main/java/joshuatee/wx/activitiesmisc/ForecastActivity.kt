@@ -122,7 +122,7 @@ class ForecastActivity : BaseActivity() {
         sevenDay.icons.forEachIndexed { index, iconUrl ->
             val sevenDayCard = SevenDayCard(this, iconUrl, true, sevenDay.forecastList[index])
             sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
-            boxForecast.addWidget(sevenDayCard.get())
+            boxForecast.addWidget(sevenDayCard)
         }
         boxForecast.addWidget(SunRiseCard(this, latLon, scrollView))
     }
