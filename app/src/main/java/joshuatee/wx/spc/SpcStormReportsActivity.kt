@@ -181,10 +181,10 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 }
                 val cardStormReportItem = CardStormReportItem(this)
                 cardStormReportItem.setId(k)
-                boxText.addWidget(cardStormReportItem.get())
+                boxText.addWidget(cardStormReportItem)
                 cardStormReportItem.setTextFields(stormReport)
                 if (!isHeader) {
-                    registerForContextMenu(cardStormReportItem.get())
+                    cardStormReportItem.registerForContextMenu(this)
                 }
                 val xStr = stormReport.lat
                 val yStr = stormReport.lon

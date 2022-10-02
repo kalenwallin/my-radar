@@ -21,6 +21,7 @@
 
 package joshuatee.wx.ui
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.Color
 import android.view.Gravity
@@ -30,7 +31,7 @@ import joshuatee.wx.objects.TextSize
 import joshuatee.wx.spc.StormReport
 import java.util.*
 
-class CardStormReportItem(context: Context) {
+class CardStormReportItem(context: Context) : Widget {
 
     private val card = Card(context)
     private val textTop = Text(context, UIPreferences.textHighlightColor)
@@ -43,7 +44,11 @@ class CardStormReportItem(context: Context) {
         card.addLayout(vbox)
     }
 
-    fun get() = card.get()
+    fun registerForContextMenu(activity: Activity) {
+        activity.registerForContextMenu(card.get())
+    }
+
+    override fun getView() = card.get()
 
     // This is needed for long press on the card for archived L2 radar (unreliable feature which should be removed)
     fun setId(id: Int) {
