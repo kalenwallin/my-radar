@@ -73,7 +73,8 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, box.get()))
             }
-            images.add(Image(this, boxRows.last()))
+            images.add(Image(this))
+            boxRows.last().addWidget(images.last())
             images[it].visibility = View.GONE
         }
         cardText = CardText(this, box, toolbar, toolbarBottom)

@@ -93,12 +93,12 @@ open class Image : Widget {
         card = Card(context)
     }
 
-    constructor(context: Context, box: HBox) {
-        this.context = context
-        img = TouchImageView2(context)
-        card = Card(context)
-        box.addWidget(getView())
-    }
+//    constructor(context: Context, box: HBox) {
+//        this.context = context
+//        img = TouchImageView2(context)
+//        card = Card(context)
+//        box.addWidget(getView())
+//    }
 
     open fun set(bitmap: Bitmap, numberAcross: Int = 1) {
         img = TouchImageView2(context)
