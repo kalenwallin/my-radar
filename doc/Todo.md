@@ -57,3 +57,5 @@
 * [ADD] user request for metar homescreen widget
 * [ADD] user request for dawn/dusk, look to migrate to: https://github.com/phototime/solarized-android
 * [ADD] user request for multiple nexrad widgets of different sites (products?)
+* [ADD] user request for no county lines in GOES
+* [ADD] multiple users request import/export of settings
