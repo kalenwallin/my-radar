@@ -25,7 +25,7 @@ import android.graphics.Bitmap
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 
-class ObjectNhcRegionSummary(region: NhcOceanEnum) {
+class NhcRegionSummary(region: NhcOceanEnum) {
 
     var urls: List<String>
     var titles: List<String>

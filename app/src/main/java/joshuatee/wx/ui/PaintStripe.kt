@@ -25,7 +25,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import joshuatee.wx.settings.UIPreferences
 
-class ObjectPaintStripe {
+class PaintStripe {
 
     private val paint = Paint()
 

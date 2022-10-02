@@ -27,7 +27,7 @@ import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityMath
 import java.util.*
 
-class ObjectNhcStormDetails(
+class NhcStormDetails(
         var name: String,
         movementDir: String,
         movementSpeed: String,

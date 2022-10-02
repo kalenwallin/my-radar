@@ -30,33 +30,33 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.*
 
-class ObjectNhc(val context: Context, box: VBox) {
+class Nhc(val context: Context, box: VBox) {
 
     private var notificationCard: CardText? = null
     private val cardNotificationHeaderText = "Currently blocked storm notifications, tap this text to clear all blocks "
     private var numberOfImages = 0
     private var imagesPerRow = 2
     private val boxRows = mutableListOf<HBox>()
-    private val regionMap = mutableMapOf<NhcOceanEnum, ObjectNhcRegionSummary>()
+    private val regionMap = mutableMapOf<NhcOceanEnum, NhcRegionSummary>()
     val bitmaps = mutableListOf<Bitmap>()
     private val images = mutableListOf<Image>()
     val urls = mutableListOf<String>()
     private val imageTitles = mutableListOf<String>()
     private val boxText = VBox(context, box.get())
     private val boxImages = VBox(context, box.get())
-    private var objectNhcStormDetails = mutableListOf<ObjectNhcStormDetails>()
+    private var nhcStormDetails = mutableListOf<NhcStormDetails>()
 
     init {
         if (UtilityUI.isLandScape(context)) {
             imagesPerRow = 3
         }
         NhcOceanEnum.values().forEach {
-            regionMap[it] = ObjectNhcRegionSummary(it)
+            regionMap[it] = NhcRegionSummary(it)
         }
         listOf(
-                ObjectNhcRegionSummary(NhcOceanEnum.ATL),
-                ObjectNhcRegionSummary(NhcOceanEnum.EPAC),
-                ObjectNhcRegionSummary(NhcOceanEnum.CPAC)).forEach {
+                NhcRegionSummary(NhcOceanEnum.ATL),
+                NhcRegionSummary(NhcOceanEnum.EPAC),
+                NhcRegionSummary(NhcOceanEnum.CPAC)).forEach {
             urls.addAll(it.urls)
             imageTitles.addAll(it.titles)
         }
@@ -64,7 +64,7 @@ class ObjectNhc(val context: Context, box: VBox) {
     }
 
     fun getText() {
-        objectNhcStormDetails = getTextData(context).toMutableList()
+        nhcStormDetails = getTextData(context).toMutableList()
     }
 
     companion object {
@@ -72,8 +72,8 @@ class ObjectNhc(val context: Context, box: VBox) {
         const val widgetImageUrlTop = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_0d0.png"
         const val widgetImageUrlBottom = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_0d0.png"
 
-        fun getTextData(context: Context): List<ObjectNhcStormDetails> {
-            val objectNhcStormDetails = mutableListOf<ObjectNhcStormDetails>()
+        fun getTextData(context: Context): List<NhcStormDetails> {
+            val nhcStormDetailsList = mutableListOf<NhcStormDetails>()
             val statusList = mutableListOf<String>()
             val publicAdvisories = mutableListOf<String>()
             val forecastAdvisories = mutableListOf<String>()
@@ -126,7 +126,7 @@ class ObjectNhc(val context: Context, box: VBox) {
 
             if (ids.isNotEmpty()) {
                 ids.indices.forEach { index ->
-                    val objectNhc = ObjectNhcStormDetails(
+                    val objectNhc = NhcStormDetails(
                             names[index],
                             movementDirs[index],
                             movementSpeeds[index],
@@ -144,10 +144,10 @@ class ObjectNhc(val context: Context, box: VBox) {
                             Utility.safeGet(forecastDiscussions, index),
                             Utility.safeGet(windSpeedProbabilities, index),
                     )
-                    objectNhcStormDetails.add(objectNhc)
+                    nhcStormDetailsList.add(objectNhc)
                 }
             }
-            return objectNhcStormDetails
+            return nhcStormDetailsList
         }
     }
 
@@ -162,8 +162,8 @@ class ObjectNhc(val context: Context, box: VBox) {
         } else {
             notificationCard?.visibility = View.GONE
         }
-        objectNhcStormDetails.forEach { objectNhc ->
-            val card = ObjectCardNhcStormReportItem(context, boxText, objectNhc)
+        nhcStormDetails.forEach { objectNhc ->
+            val card = CardNhcStormReportItem(context, boxText, objectNhc)
             card.connect { Route.nhcStorm(context, objectNhc) }
         }
     }

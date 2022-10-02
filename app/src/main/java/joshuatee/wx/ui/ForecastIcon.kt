@@ -35,7 +35,7 @@ class ForecastIcon {
     private var canvas: Canvas
     private var context: Context
     private val paint = ObjectPaint()
-    private val paintStripe = ObjectPaintStripe()
+    private val paintStripe = PaintStripe()
     private val nullImage = R.drawable.white_box
 
     constructor(context: Context, weatherCondition: String) {

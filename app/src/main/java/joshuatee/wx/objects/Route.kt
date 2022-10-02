@@ -36,7 +36,7 @@ import joshuatee.wx.models.ModelsSpcHrrrActivity
 import joshuatee.wx.models.ModelsSpcSrefActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.nhc.NhcStormActivity
-import joshuatee.wx.nhc.ObjectNhcStormDetails
+import joshuatee.wx.nhc.NhcStormDetails
 import joshuatee.wx.radar.AwcRadarMosaicActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity
 import joshuatee.wx.radar.WXGLRadarActivity
@@ -94,7 +94,7 @@ class Route() {
             Route(context, SettingsColorPickerActivity::class.java, SettingsColorPickerActivity.INFO, arrayOf(pref, label))
         }
 
-        fun nhcStorm(context: Context, stormData: ObjectNhcStormDetails) {
+        fun nhcStorm(context: Context, stormData: NhcStormDetails) {
             val intent = Intent(context, NhcStormActivity::class.java)
             intent.putExtra(NhcStormActivity.URL, stormData)
             context.startActivity(intent)

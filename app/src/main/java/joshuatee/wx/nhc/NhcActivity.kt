@@ -37,7 +37,7 @@ import joshuatee.wx.ui.VBox
 
 class NhcActivity : BaseActivity() {
 
-    private lateinit var objectNhc: ObjectNhc
+    private lateinit var nhc: Nhc
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
 
@@ -51,15 +51,15 @@ class NhcActivity : BaseActivity() {
         setTitle("NHC", "National Hurricane Center")
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
-        objectNhc = ObjectNhc(this, box)
+        nhc = Nhc(this, box)
         getContent()
     }
 
     private fun getContent() {
         scrollView.smoothScrollTo(0, 0)
-        FutureVoid(this, objectNhc::getText,  objectNhc::showText)
-        objectNhc.urls.forEachIndexed { index, url ->
-            FutureBytes(this, url) { s -> objectNhc.updateImageData(index, s) }
+        FutureVoid(this, nhc::getText,  nhc::showText)
+        nhc.urls.forEachIndexed { index, url ->
+            FutureBytes(this, url) { s -> nhc.updateImageData(index, s) }
         }
 
     }
@@ -77,7 +77,7 @@ class NhcActivity : BaseActivity() {
             R.id.action_atl_tws -> showTextProduct("MIATWSAT")
             R.id.action_epac_tws -> showTextProduct("MIATWSEP")
             R.id.action_cpac_two -> showTextProduct("HFOTWOCP")
-            R.id.action_share -> UtilityShare.text(this, "NHC", "", objectNhc.bitmaps)
+            R.id.action_share -> UtilityShare.text(this, "NHC", "", nhc.bitmaps)
             R.id.action_epac_daily -> Route.image(this, "https://www.ssd.noaa.gov/PS/TROP/DATA/RT/SST/PAC/20.jpg", "EPAC Daily Analysis")
             R.id.action_atl_daily -> Route.image(this, "https://www.ssd.noaa.gov/PS/TROP/DATA/RT/SST/ATL/20.jpg", "ATL Daily Analysis")
             R.id.action_epac_7daily -> Route.image(this, "${GlobalVariables.nwsNhcWebsitePrefix}/tafb/pac_anal.gif", "EPAC 7-Day Analysis")
@@ -90,7 +90,7 @@ class NhcActivity : BaseActivity() {
     }
 
     override fun onRestart() {
-        objectNhc.handleRestartForNotification()
+        nhc.handleRestartForNotification()
         super.onRestart()
     }
 }

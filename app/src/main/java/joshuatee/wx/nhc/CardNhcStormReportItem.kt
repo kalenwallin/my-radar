@@ -30,7 +30,7 @@ import joshuatee.wx.ui.VBox
 import joshuatee.wx.ui.Text
 import java.util.*
 
-class ObjectCardNhcStormReportItem(context: Context, box: VBox, stormData: ObjectNhcStormDetails) {
+class CardNhcStormReportItem(context: Context, box: VBox, stormData: NhcStormDetails) {
 
     private val card = Card(context)
     private val vbox = VBox(context, Gravity.CENTER_VERTICAL)

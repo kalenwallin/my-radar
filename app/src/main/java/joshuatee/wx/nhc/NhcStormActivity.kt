@@ -46,7 +46,7 @@ class NhcStormActivity : BaseActivity() {
 
     companion object { const val URL = "" }
 
-    private lateinit var stormData: ObjectNhcStormDetails
+    private lateinit var stormData: NhcStormDetails
     private var product = ""
     private val bitmaps = mutableListOf<Bitmap>()
     private lateinit var cardText: CardText
@@ -76,7 +76,7 @@ class NhcStormActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc_storm, false)
-        stormData = intent.getSerializableExtra(URL) as ObjectNhcStormDetails
+        stormData = intent.getSerializableExtra(URL) as NhcStormDetails
         setTitle(stormData.name + " " + stormData.classification, stormData.forTopHeader())
         box = VBox.fromResource(this)
         boxImage = VBox(this, box.get())
