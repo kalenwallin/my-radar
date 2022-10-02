@@ -80,7 +80,10 @@ class SettingsColorsActivity : BaseActivity() {
             }
         }
         objectSettingsColorLabels = mapColorToPref.keys.sorted().map {
-            ColorLabel(this, box, it, mapColorToPref[it]!!)
+            ColorLabel(this, it, mapColorToPref[it]!!)
+        }
+        objectSettingsColorLabels.forEach {
+            box.addWidget(it)
         }
     }
 

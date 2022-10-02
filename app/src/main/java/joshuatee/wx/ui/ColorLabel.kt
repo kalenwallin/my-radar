@@ -31,7 +31,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityColor
 import joshuatee.wx.util.Utility
 
-internal class ColorLabel(val context: Context, box: VBox, label: String, private val pref: String) {
+internal class ColorLabel(val context: Context, label: String, private val pref: String) : Widget {
 
     private val card = Card(context, R.color.black)
     private val text = Text(context)
@@ -46,7 +46,6 @@ internal class ColorLabel(val context: Context, box: VBox, label: String, privat
         text.gravity = Gravity.CENTER_VERTICAL
         card.addWidget(text.get())
         card.connect { Route.colorPicker(context, pref, label) }
-        box.addWidget(get())
     }
 
     fun refreshColor() {
@@ -58,5 +57,5 @@ internal class ColorLabel(val context: Context, box: VBox, label: String, privat
         }
     }
 
-    fun get() = card.get()
+    override fun getView() = card.get()
 }
