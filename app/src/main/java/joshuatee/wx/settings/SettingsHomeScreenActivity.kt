@@ -229,7 +229,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             saveHomescreenList()
             updateList()
         } else {
-            PopupMessage(recyclerView.get(), "$textProduct is already in home screen.")
+            PopupMessage(recyclerView.getView(), "$textProduct is already in home screen.")
         }
         dialog.dismiss()
     }

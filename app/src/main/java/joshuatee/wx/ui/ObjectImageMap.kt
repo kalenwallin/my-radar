@@ -133,6 +133,4 @@ class ObjectImageMap(
 
     val isHidden
         get() = visibility == View.GONE
-
-    fun get() = map
 }

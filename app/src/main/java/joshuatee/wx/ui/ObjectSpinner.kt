@@ -33,7 +33,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
 
-class ObjectSpinner(context: Context, label: String, pref: String, prefInit: String, strId: Int, spinnerArr: List<String>) {
+class ObjectSpinner(context: Context, label: String, pref: String, prefInit: String, strId: Int, spinnerArr: List<String>) : Widget {
 
     private val card = Card(context)
 
@@ -80,7 +80,7 @@ class ObjectSpinner(context: Context, label: String, pref: String, prefInit: Str
         card.addLayout(hbox)
     }
 
-    fun get() = card.get()
+    override fun getView() = card.get()
 
     companion object {
 

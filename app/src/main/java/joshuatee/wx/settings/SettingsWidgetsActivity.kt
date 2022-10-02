@@ -80,7 +80,7 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
                 ObjectSpinner(this, "Nexrad centered at:", "WIDGET_NEXRAD_CENTER", "", R.string.nexrad_center_label, nexradCenterList),
         )
         spinners.forEach {
-            box.addWidget(it.get())
+            box.addWidget(it)
         }
     }
 

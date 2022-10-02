@@ -30,7 +30,7 @@ class SettingsTelecineActivity : BaseActivity() {
     private fun addSpinner() {
         val vidSize = listOf("100", "75", "50")
         val vidSpinner = ObjectSpinner(this, "Video Size", "video-size", "100", R.string.widget_nexrad_size_label, vidSize)
-        box.addWidget(vidSpinner.get())
+        box.addWidget(vidSpinner)
     }
 
     private fun addSwitch() {

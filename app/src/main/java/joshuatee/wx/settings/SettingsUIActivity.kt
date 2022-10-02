@@ -80,7 +80,7 @@ class SettingsUIActivity : BaseActivity() {
                         "white",
                         R.string.spinner_theme_label,
                         colorArr
-                ).get()
+                )
         )
     }
 
