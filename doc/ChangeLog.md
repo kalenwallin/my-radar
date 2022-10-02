@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55722 2022_09_19
+## 55722 2022_10_02
 * [FIX] NWS radar mosaic sector lat/lon SOUTHMISSVLY
+* [REF] rename various classes to remove unnecessary "Object" verbiage
 
 ## 55721 2022_09_19
 * [FIX] nexrad - not all storm tracks were being drawn if enabled
