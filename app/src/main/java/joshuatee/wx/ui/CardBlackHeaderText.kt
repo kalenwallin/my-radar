@@ -27,7 +27,7 @@ import android.view.Gravity
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 
-class CardBlackHeaderText(context: Context, val box: VBox, val title: String) {
+class CardBlackHeaderText(context: Context, val title: String) : Widget {
 
     private val card = Card(context)
     private val text = Text(context, UIPreferences.textHighlightColor)
@@ -36,7 +36,6 @@ class CardBlackHeaderText(context: Context, val box: VBox, val title: String) {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.addWidget(text.get())
         card.addLayout(vbox)
-        box.addWidget(card.get())
         setTextHeader()
     }
 
@@ -48,4 +47,6 @@ class CardBlackHeaderText(context: Context, val box: VBox, val title: String) {
         text.setBackgroundColor(Color.BLACK)
         text.setTextColor(Color.WHITE)
     }
+
+    override fun getView() = card.get()
 }

@@ -109,10 +109,11 @@ class SevereDashboardActivity : BaseActivity() {
         listOf(PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning, PolygonWarningType.FlashFloodWarning).forEach {
             val severeWarning = warningsByType[it]!!
             if (severeWarning.getCount() > 0) {
-                CardBlackHeaderText(this, boxWarnings, "(" + severeWarning.getCount() + ") " + severeWarning.getName())
+                boxWarnings.addWidget(CardBlackHeaderText(this, "(" + severeWarning.getCount() + ") " + severeWarning.getName()))
                 severeWarning.warningList.forEach { w ->
                     if (w.isCurrent) {
-                        val cardDashAlertItem = CardDashAlertItem(this, boxWarnings, w)
+                        val cardDashAlertItem = CardDashAlertItem(this, w)
+                        boxWarnings.addWidget(cardDashAlertItem)
                         cardDashAlertItem.connect { Route.hazard(this, w.url)  }
                     }
                 }

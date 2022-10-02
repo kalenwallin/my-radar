@@ -29,7 +29,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ObjectWarning
 
-class CardDashAlertItem(val context: Context, val box: VBox, private val warning: ObjectWarning) {
+class CardDashAlertItem(val context: Context, private val warning: ObjectWarning) : Widget {
 
     private val card = Card(context)
     private val textTop = Text(context, UIPreferences.textHighlightColor)
@@ -52,7 +52,6 @@ class CardDashAlertItem(val context: Context, val box: VBox, private val warning
         vbox.addLayout(hbox.get())
         card.addLayout(vbox)
         setTextFields()
-        box.addWidget(card.get())
         radarButton.connect { Route.radarBySite(context, warning.getClosestRadar()) }
         detailsButton.connect { Route.hazard(context, warning.url) }
     }
@@ -68,4 +67,6 @@ class CardDashAlertItem(val context: Context, val box: VBox, private val warning
         textEnd.text = warning.expires.replace("T", " ").replace(Regex(":00-0[0-9]:00"), "").replace(Regex(":00-10:00"), "")
         textBottom.text = warning.area
     }
+
+    override fun getView() = card.get()
 }
