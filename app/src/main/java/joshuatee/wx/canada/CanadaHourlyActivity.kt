@@ -44,7 +44,8 @@ class CanadaHourlyActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         box = VBox.fromResource(this)
         locationNumber = (intent.getStringExtra(LOC_NUM)!!.toIntOrNull() ?: 0) - 1
-        text = CardText(this, box, toolbar)
+        text = CardText(this, toolbar)
+        box.addWidget(text)
         CanadaLegal(this, box, UtilityCanadaHourly.getUrl(Location.locationIndex))
         title = Location.getName(locationNumber) + " hourly forecast"
         getContent()

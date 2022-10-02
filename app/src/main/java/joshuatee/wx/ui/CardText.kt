@@ -67,8 +67,7 @@ class CardText(context: Context) : Widget {
         text = textValue
     }
 
-    constructor(context: Context, box: VBox, toolbar: Toolbar) : this(context) {
-        box.addWidget(getView())
+    constructor(context: Context, toolbar: Toolbar) : this(context) {
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
