@@ -28,7 +28,7 @@ import android.widget.TableLayout
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.util.UtilityImg
 
-open class Image {
+open class Image : Widget {
 
     protected val card: Card
     private val context: Context
@@ -53,7 +53,7 @@ open class Image {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
         card.addWidget(img)
-        box.addWidget(get())
+        box.addWidget(getView())
     }
 
     constructor(context: Context, box: HBox, bitmap: Bitmap, numberAcross: Int = 1) {
@@ -63,7 +63,7 @@ open class Image {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
         card.addWidget(img)
-        box.addWidget(get())
+        box.addWidget(getView())
     }
 
     constructor(context: Context, box: VBox, toolbar: Toolbar, bitmap: Bitmap) {
@@ -73,7 +73,7 @@ open class Image {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         card.addWidget(img)
-        box.addWidget(get())
+        box.addWidget(getView())
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -84,7 +84,7 @@ open class Image {
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         card.addWidget(img)
-        box.addWidget(get())
+        box.addWidget(getView())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
@@ -98,14 +98,14 @@ open class Image {
         this.context = context
         img = TouchImageView2(context)
         card = Card(context)
-        box.addWidget(get())
+        box.addWidget(getView())
     }
 
     constructor(context: Context, box: HBox) {
         this.context = context
         img = TouchImageView2(context)
         card = Card(context)
-        box.addWidget(get())
+        box.addWidget(getView())
     }
 
     open fun set(bitmap: Bitmap, numberAcross: Int = 1) {
@@ -129,7 +129,7 @@ open class Image {
         img.resetZoom()
     }
 
-    fun get() = card.get()
+    override fun getView() = card.get()
 
     var visibility
         get() = card.visibility

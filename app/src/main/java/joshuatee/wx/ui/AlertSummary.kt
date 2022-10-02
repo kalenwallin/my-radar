@@ -50,7 +50,7 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
             mainBox.makeHorizontal()
         }
         textBox.addWidget(cardText)
-        mainBox.addWidget(image.get())
+        mainBox.addWidget(image)
         mainBox.addLayout(textBox.get())
     }
 

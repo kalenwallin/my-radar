@@ -118,7 +118,7 @@ class LocationFragment : Fragment() {
                 hsText.connect { hsText.toggleText() }
             } else if (token.contains("IMG-")) {
                 val hsImage = CardHSImage(activityReference, token.replace("IMG-", ""))
-                box.addWidget(hsImage.get())
+                box.addWidget(hsImage)
                 homeScreenImageCards.add(hsImage)
             }
         }
