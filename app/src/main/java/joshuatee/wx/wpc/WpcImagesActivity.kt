@@ -42,7 +42,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     companion object { const val URL = "" }
 
     private var timePeriod = 1
-    private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
+    private lateinit var navDrawerCombo: NavDrawerCombo
     private lateinit var touchImage: TouchImage
     private var calledFromHomeScreen = false
     private var homeScreenId = ""
@@ -58,7 +58,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
         val actionForward = menu.findItem(R.id.action_forward)
         actionBack!!.isVisible = false
         actionForward!!.isVisible = false
-        if (objectNavDrawerCombo.getUrl().contains("https://graphical.weather.gov/images/conus/")) {
+        if (navDrawerCombo.getUrl().contains("https://graphical.weather.gov/images/conus/")) {
             actionBack.isVisible = true
             actionForward.isVisible = true
         }
@@ -78,9 +78,9 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
         touchImage.connectClick(this)
         touchImage.connect2(::showNextImg, ::showPrevImg)
         UtilityWpcImages.create()
-        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcImages.groups, UtilityWpcImages.longCodes, UtilityWpcImages.shortCodes, "WPG_IMG")
-        objectNavDrawerCombo.connect { getContent() }
-        objectToolbar.connectClick { objectNavDrawerCombo.open() }
+        navDrawerCombo = NavDrawerCombo(this, UtilityWpcImages.groups, UtilityWpcImages.longCodes, UtilityWpcImages.shortCodes, "WPG_IMG")
+        navDrawerCombo.connect { getContent() }
+        objectToolbar.connectClick { navDrawerCombo.open() }
         getContent()
     }
 
@@ -91,7 +91,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     private fun getContent() {
         if (!calledFromHomeScreen) {
-            setTitle("Images", objectNavDrawerCombo.getLabel())
+            setTitle("Images", navDrawerCombo.getLabel())
         } else {
             val subtitle = GlobalArrays.nwsImageProducts.findLast { it.startsWith("$homeScreenId:") }!!.split(":")[1]
             setTitle("Images", subtitle)
@@ -102,13 +102,13 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     private fun download(): Bitmap {
         return if (!calledFromHomeScreen) {
             val getUrl = when {
-                objectNavDrawerCombo.getUrl().contains("https://graphical.weather.gov/images/conus/") -> objectNavDrawerCombo.getUrl() + timePeriod + "_conus.png"
-                objectNavDrawerCombo.getUrl().contains("aviationweather") -> objectNavDrawerCombo.getUrl()
-                else -> objectNavDrawerCombo.getUrl()
+                navDrawerCombo.getUrl().contains("https://graphical.weather.gov/images/conus/") -> navDrawerCombo.getUrl() + timePeriod + "_conus.png"
+                navDrawerCombo.getUrl().contains("aviationweather") -> navDrawerCombo.getUrl()
+                else -> navDrawerCombo.getUrl()
             }
-            Utility.writePref(this, "WPG_IMG_FAV_URL", objectNavDrawerCombo.getUrl())
-            Utility.writePrefInt(this, "WPG_IMG_IDX", objectNavDrawerCombo.imgIdx)
-            Utility.writePrefInt(this, "WPG_IMG_GROUPIDX", objectNavDrawerCombo.imgGroupIdx)
+            Utility.writePref(this, "WPG_IMG_FAV_URL", navDrawerCombo.getUrl())
+            Utility.writePrefInt(this, "WPG_IMG_IDX", navDrawerCombo.imgIdx)
+            Utility.writePrefInt(this, "WPG_IMG_GROUPIDX", navDrawerCombo.imgGroupIdx)
             getUrl.getImage()
         } else {
             calledFromHomeScreen = false
@@ -124,16 +124,16 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawerCombo.syncState()
+        navDrawerCombo.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawerCombo.onConfigurationChanged(newConfig)
+        navDrawerCombo.onConfigurationChanged(newConfig)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
+        if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -149,7 +149,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else
-                    UtilityShare.bitmap(this, objectNavDrawerCombo.getLabel(), touchImage)
+                    UtilityShare.bitmap(this, navDrawerCombo.getLabel(), touchImage)
             }
             else -> return super.onOptionsItemSelected(item)
         }
@@ -168,19 +168,19 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     }
 
     private fun showNextImg() {
-        objectNavDrawerCombo.imgIdx += 1
-        if (UtilityWpcImages.shortCodes[objectNavDrawerCombo.imgGroupIdx][objectNavDrawerCombo.imgIdx] == "") {
-            objectNavDrawerCombo.imgIdx = 0
+        navDrawerCombo.imgIdx += 1
+        if (UtilityWpcImages.shortCodes[navDrawerCombo.imgGroupIdx][navDrawerCombo.imgIdx] == "") {
+            navDrawerCombo.imgIdx = 0
         }
         getContent()
     }
 
     private fun showPrevImg() {
-        objectNavDrawerCombo.imgIdx -= 1
-        if (objectNavDrawerCombo.imgIdx == -1) {
-            for (j in UtilityWpcImages.shortCodes[objectNavDrawerCombo.imgGroupIdx].indices) {
-                if (UtilityWpcImages.shortCodes[objectNavDrawerCombo.imgGroupIdx][j] == "") {
-                    objectNavDrawerCombo.imgIdx = j - 1
+        navDrawerCombo.imgIdx -= 1
+        if (navDrawerCombo.imgIdx == -1) {
+            for (j in UtilityWpcImages.shortCodes[navDrawerCombo.imgGroupIdx].indices) {
+                if (UtilityWpcImages.shortCodes[navDrawerCombo.imgGroupIdx][j] == "") {
+                    navDrawerCombo.imgIdx = j - 1
                     break
                 }
             }

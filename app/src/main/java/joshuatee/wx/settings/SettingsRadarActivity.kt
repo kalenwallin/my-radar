@@ -36,7 +36,7 @@ import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.telecine.SettingsTelecineActivity
 import joshuatee.wx.ui.*
-import joshuatee.wx.ui.ObjectNumberPicker
+import joshuatee.wx.ui.NumberPicker
 import joshuatee.wx.util.Utility
 
 class SettingsRadarActivity : BaseActivity() {
@@ -142,12 +142,12 @@ class SettingsRadarActivity : BaseActivity() {
 
     private fun addNumberPickers() {
         val numberPickers = listOf(
-                ObjectNumberPicker(this, "Animation speed", "ANIM_INTERVAL", R.string.animation_interval_np_label, UIPreferences.animationIntervalDefault, 1, 15),
-                ObjectNumberPicker(this, "GPS update interval", "RADAR_LOCATION_UPDATE_INTERVAL", R.string.gps_update_interval_label, 10, 1, 60),
-                ObjectNumberPicker(this, "Refresh interval", "RADAR_REFRESH_INTERVAL", R.string.wxogl_refresh_interval_label, 3, 1, 15),
-                ObjectNumberPicker(this, "Detailed observations Zoom", "RADAR_OBS_EXT_ZOOM", R.string.obs_ext_zoom_label, 7, 1, 10),
-                ObjectNumberPicker(this, "Text size", "RADAR_TEXT_SIZE", R.string.text_size_label, (RadarPreferences.textSizeDefault * 10).toInt(), 4, 40),
-                ObjectNumberPicker(this, "WXOGL initial view size", "WXOGL_SIZE", R.string.wxogl_size_np, RadarPreferences.wxoglSizeDefault, 5, 25),
+                NumberPicker(this, "Animation speed", "ANIM_INTERVAL", R.string.animation_interval_np_label, UIPreferences.animationIntervalDefault, 1, 15),
+                NumberPicker(this, "GPS update interval", "RADAR_LOCATION_UPDATE_INTERVAL", R.string.gps_update_interval_label, 10, 1, 60),
+                NumberPicker(this, "Refresh interval", "RADAR_REFRESH_INTERVAL", R.string.wxogl_refresh_interval_label, 3, 1, 15),
+                NumberPicker(this, "Detailed observations Zoom", "RADAR_OBS_EXT_ZOOM", R.string.obs_ext_zoom_label, 7, 1, 10),
+                NumberPicker(this, "Text size", "RADAR_TEXT_SIZE", R.string.text_size_label, (RadarPreferences.textSizeDefault * 10).toInt(), 4, 40),
+                NumberPicker(this, "WXOGL initial view size", "WXOGL_SIZE", R.string.wxogl_size_np, RadarPreferences.wxoglSizeDefault, 5, 25),
         )
         numberPickers.forEach {
             box.addWidget(it.get())

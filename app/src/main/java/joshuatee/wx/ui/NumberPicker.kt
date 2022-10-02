@@ -33,7 +33,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 
-internal class ObjectNumberPicker(
+internal class NumberPicker(
         context: Context,
         val label: String,
         pref: String,

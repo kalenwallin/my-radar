@@ -52,7 +52,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private var playListString = ""
     private val prefToken = "PLAYLIST"
     private lateinit var adapter: PlayListAdapter
-    private lateinit var fabPause: ObjectFab
+    private lateinit var fabPause: Fab
     private lateinit var diaMain: ObjectDialogue
     private lateinit var diaAfd: ObjectDialogue
 
@@ -70,8 +70,8 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun setupFab() {
-        ObjectFab(this, R.id.fab) { playAll() }
-        fabPause = ObjectFab(this, R.id.fab3) { playItemFab() }
+        Fab(this, R.id.fab) { playAll() }
+        fabPause = Fab(this, R.id.fab3) { playItemFab() }
         val icon = if (UtilityTts.mediaPlayer != null && !UtilityTts.mediaPlayer!!.isPlaying) {
             GlobalVariables.ICON_PAUSE_PRESSED
         } else {
@@ -114,7 +114,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private fun showAlreadyThere(product: String, dialog: DialogInterface) {
         dialog.dismiss()
         val rootView: View = window.decorView.findViewById(android.R.id.content)
-        ObjectPopupMessage(rootView, "$product already in playlist", ObjectPopupMessage.short)
+        PopupMessage(rootView, "$product already in playlist", PopupMessage.short)
     }
 
     private fun setupRecyclerView() {

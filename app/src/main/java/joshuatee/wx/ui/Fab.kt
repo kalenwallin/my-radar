@@ -30,7 +30,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 
-class ObjectFab {
+class Fab {
 
     private val fab: FloatingActionButton
     private val context: Context

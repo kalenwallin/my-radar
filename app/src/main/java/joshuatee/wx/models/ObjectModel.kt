@@ -29,7 +29,7 @@ import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.objects.DisplayData
-import joshuatee.wx.ui.ObjectFab
+import joshuatee.wx.ui.Fab
 import joshuatee.wx.util.To
 
 class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: String) {
@@ -73,12 +73,12 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     var imageLoaded = false
     lateinit var miStatusParam1: MenuItem
     lateinit var miStatusParam2: MenuItem
-    var fab1: ObjectFab? = null
-    var fab2: ObjectFab? = null
+    var fab1: Fab? = null
+    var fab2: Fab? = null
     lateinit var toolbar: Toolbar
     lateinit var getContent: () -> Unit
 
-    fun setUiElements(toolbar: Toolbar, fab1: ObjectFab?, fab2: ObjectFab?, miStatusParam1: MenuItem, miStatusParam2: MenuItem, getContent: () -> Unit) {
+    fun setUiElements(toolbar: Toolbar, fab1: Fab?, fab2: Fab?, miStatusParam1: MenuItem, miStatusParam2: MenuItem, getContent: () -> Unit) {
         this.miStatusParam1 = miStatusParam1
         this.miStatusParam2 = miStatusParam2
         this.fab1 = fab1

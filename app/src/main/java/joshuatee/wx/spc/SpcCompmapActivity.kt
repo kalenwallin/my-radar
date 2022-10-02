@@ -29,7 +29,7 @@ import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectNavDrawer
+import joshuatee.wx.ui.NavDrawer
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
@@ -39,7 +39,7 @@ class SpcCompmapActivity : BaseActivity() {
 
     private var layerString = ""
     private lateinit var touchImage: TouchImage
-    private lateinit var objectNavDrawer: ObjectNavDrawer
+    private lateinit var navDrawer: NavDrawer
     private val paramList = UtilitySpcCompmap.labels.toMutableList()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -51,16 +51,16 @@ class SpcCompmapActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.shared_multigraphics, false)
         touchImage = TouchImage(this, R.id.iv)
         setupNavDrawer()
-        objectToolbar.connectClick { objectNavDrawer.open() }
+        objectToolbar.connectClick { navDrawer.open() }
         setupLayerString()
         getContent()
     }
 
     private fun setupNavDrawer() {
-        objectNavDrawer = ObjectNavDrawer(this, paramList)
-        objectNavDrawer.connect { _, _, position, _ ->
-            objectNavDrawer.setItemChecked(position)
-            objectNavDrawer.close()
+        navDrawer = NavDrawer(this, paramList)
+        navDrawer.connect { _, _, position, _ ->
+            navDrawer.setItemChecked(position)
+            navDrawer.close()
             val positionStr = UtilitySpcCompmap.urlIndex[position]
             if (paramList[position].contains("(on)")) {
                 paramList[position] = paramList[position].replace("\\(on\\) ".toRegex(), "")
@@ -70,7 +70,7 @@ class SpcCompmapActivity : BaseActivity() {
                 layerString = layerString + "a" + positionStr + ":"
             }
             getContent()
-            objectNavDrawer.updateLists(paramList)
+            navDrawer.updateLists(paramList)
         }
     }
 
@@ -90,8 +90,8 @@ class SpcCompmapActivity : BaseActivity() {
                 break
             }
         }
-        objectNavDrawer.setItemChecked(position)
-        objectNavDrawer.close()
+        navDrawer.setItemChecked(position)
+        navDrawer.close()
         if (!paramList[position].contains("(on)")) {
             paramList[position] = "(on) " + paramList[position]
         }
@@ -114,16 +114,16 @@ class SpcCompmapActivity : BaseActivity() {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawer.syncState()
+        navDrawer.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawer.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {

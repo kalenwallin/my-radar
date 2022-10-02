@@ -56,7 +56,7 @@ class GoesActivity : VideoRecordActivity() {
 
     private lateinit var objectAnimate: ObjectAnimate
     private lateinit var touchImage: TouchImage
-    private lateinit var objectNavDrawer: ObjectNavDrawer
+    private lateinit var navDrawer: NavDrawer
     private var sector = "cgl"
     private var oldSector = "cgl"
     private var savePrefs = true
@@ -83,12 +83,12 @@ class GoesActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.goes16, iconsEvenlySpaced = true, bottomToolbar = false)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         arguments = intent.getStringArrayExtra(RID)!!
-        objectNavDrawer = ObjectNavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
-        touchImage = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
+        navDrawer = NavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
+        touchImage = TouchImage(this, toolbar, R.id.iv, navDrawer, "")
         objectAnimate = ObjectAnimate(this, touchImage)
-        objectToolbar.connectClick { objectNavDrawer.open() }
+        objectToolbar.connectClick { navDrawer.open() }
         touchImage.setMaxZoom(8.0f)
-        touchImage.connect(objectNavDrawer) { getContent(sector) }
+        touchImage.connect(navDrawer) { getContent(sector) }
         readPrefs()
         getContent(sector)
     }
@@ -96,11 +96,11 @@ class GoesActivity : VideoRecordActivity() {
     private fun getContent(sector: String) {
         this.sector = sector
         writePrefs()
-        setTitle(UtilityGoes.sectorToName[sector] ?: "", objectNavDrawer.getLabel())
+        setTitle(UtilityGoes.sectorToName[sector] ?: "", navDrawer.getLabel())
         if (!goesFloater) {
-            FutureBytes(this, UtilityGoes.getImage(objectNavDrawer.url, sector), ::display)
+            FutureBytes(this, UtilityGoes.getImage(navDrawer.url, sector), ::display)
         } else {
-            FutureBytes(this, UtilityGoes.getImageGoesFloater(goesFloaterUrl, objectNavDrawer.url), ::display)
+            FutureBytes(this, UtilityGoes.getImageGoesFloater(goesFloaterUrl, navDrawer.url), ::display)
         }
     }
 
@@ -115,36 +115,36 @@ class GoesActivity : VideoRecordActivity() {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawer.syncState()
+        navDrawer.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawer.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
     }
 
     private fun writePrefs() {
         if (savePrefs) {
             Utility.writePref(this, "GOES16_SECTOR", sector)
-            Utility.writePrefInt(this, "GOES16_IMG_FAV_IDX", objectNavDrawer.index)
+            Utility.writePrefInt(this, "GOES16_IMG_FAV_IDX", navDrawer.index)
         }
     }
 
     private fun readPrefs() {
         if (arguments.isNotEmpty() && arguments[0] == "") {
             sector = Utility.readPref(this, "GOES16_SECTOR", sector)
-            objectNavDrawer.index = Utility.readPrefInt(this, "GOES16_IMG_FAV_IDX", 0)
+            navDrawer.index = Utility.readPrefInt(this, "GOES16_IMG_FAV_IDX", 0)
         } else if (arguments.size > 1 && arguments[0].contains("http")) {
             // NHC floater
             goesFloater = true
             goesFloaterUrl = arguments[0]
-            objectNavDrawer.index = 0
+            navDrawer.index = 0
             sector = goesFloaterUrl
             savePrefs = false
         } else {
             if (arguments.size > 1) {
                 sector = arguments[0]
-                objectNavDrawer.index = To.int(arguments[1])
+                navDrawer.index = To.int(arguments[1])
                 savePrefs = false
             }
         }
@@ -152,7 +152,7 @@ class GoesActivity : VideoRecordActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -211,7 +211,7 @@ class GoesActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, objectNavDrawer.getLabel(), touchImage)
+                    UtilityShare.bitmap(this, navDrawer.getLabel(), touchImage)
                 }
             }
             else -> return super.onOptionsItemSelected(item)
@@ -231,9 +231,9 @@ class GoesActivity : VideoRecordActivity() {
 
     private fun getAnimate(frameCount: Int) {
         if (!goesFloater) {
-            objectAnimate.animateClicked({}) { UtilityGoes.getAnimation(objectNavDrawer.url, sector, frameCount) }
+            objectAnimate.animateClicked({}) { UtilityGoes.getAnimation(navDrawer.url, sector, frameCount) }
         } else {
-            objectAnimate.animateClicked({}) { UtilityGoes.getAnimationGoesFloater(objectNavDrawer.url, sector, frameCount) }
+            objectAnimate.animateClicked({}) { UtilityGoes.getAnimationGoesFloater(navDrawer.url, sector, frameCount) }
         }
     }
 }

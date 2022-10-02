@@ -30,12 +30,12 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectColorLabel
+import joshuatee.wx.ui.ColorLabel
 import joshuatee.wx.ui.VBox
 
 class SettingsColorsActivity : BaseActivity() {
 
-    private var objectSettingsColorLabels = listOf<ObjectColorLabel>()
+    private var objectSettingsColorLabels = listOf<ColorLabel>()
     private lateinit var box: VBox
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,7 +80,7 @@ class SettingsColorsActivity : BaseActivity() {
             }
         }
         objectSettingsColorLabels = mapColorToPref.keys.sorted().map {
-            ObjectColorLabel(this, box, it, mapColorToPref[it]!!)
+            ColorLabel(this, box, it, mapColorToPref[it]!!)
         }
     }
 

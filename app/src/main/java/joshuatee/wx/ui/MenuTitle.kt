@@ -21,11 +21,11 @@
 
 package joshuatee.wx.ui
 
-class ObjectMenuTitle(val title: String, val count: Int) {
+class MenuTitle(val title: String, val count: Int) {
 
     companion object {
 
-        fun getStart(titles: List<ObjectMenuTitle>, index: Int): Int {
+        fun getStart(titles: List<MenuTitle>, index: Int): Int {
             if (index == 0) {
                 return 0
             }

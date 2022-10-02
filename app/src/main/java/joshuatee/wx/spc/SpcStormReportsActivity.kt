@@ -75,13 +75,13 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var text = ""
     private val textForShare = StringBuilder(5000)
     private var stormReports = mutableListOf<StormReport>()
-    private lateinit var objectNavDrawer: ObjectNavDrawer
+    private lateinit var navDrawer: NavDrawer
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
     private lateinit var image: Image
     private lateinit var boxImages: VBox
     private lateinit var boxText: VBox
-    private lateinit var objectDatePicker: ObjectDatePicker
+    private lateinit var datePicker: DatePicker
     private val helpTitle = " - tap image for date picker"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -119,10 +119,10 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun setupNavDrawer() {
-        objectNavDrawer = ObjectNavDrawer(this, stateArray)
-        objectNavDrawer.connect { _, _, position, _ ->
-            objectNavDrawer.setItemChecked(position)
-            objectNavDrawer.close()
+        navDrawer = NavDrawer(this, stateArray)
+        navDrawer.connect { _, _, position, _ ->
+            navDrawer.setItemChecked(position)
+            navDrawer.close()
             filter = stateArray.getOrNull(position) ?: ""
             getContent()
         }
@@ -148,7 +148,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun updateImage(bitmap: Bitmap) {
         image.set2(bitmap)
-        image.connect { objectDatePicker = ObjectDatePicker(this, year, month, day, ::updateDisplay) }
+        image.connect { datePicker = DatePicker(this, year, month, day, ::updateDisplay) }
     }
 
     private fun download() {
@@ -208,7 +208,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 stateArrayLabel.add(stateArray[it] + ": " + mapState[stateArray[it]])
             }
             if (stateArrayLabel.size > 0) {
-                objectNavDrawer.updateLists(stateArrayLabel)
+                navDrawer.updateLists(stateArrayLabel)
             }
             firstRun = false
         }
@@ -221,9 +221,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun updateDisplay() {
-        year = objectDatePicker.year
-        month = objectDatePicker.month
-        day = objectDatePicker.day
+        year = datePicker.year
+        month = datePicker.month
+        day = datePicker.day
         if (previousMonth != month || previousYear != year || previousDay != day) {
             updateIowaMesoData()
             dayArgument = date + "_rpts"
@@ -240,12 +240,12 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawer.syncState()
+        navDrawer.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawer.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
     }
 
     override fun onCreateContextMenu(menu: ContextMenu, v: View, menuInfo: ContextMenuInfo?) {
@@ -304,7 +304,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         if (audioPlayMenu(item.itemId, textForShare.toString(), "spcstreports", "spcstreports")) {
@@ -321,7 +321,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         return super.onOptionsItemSelected(item)

@@ -30,7 +30,7 @@ import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.*
-import joshuatee.wx.ui.ObjectNumberPicker
+import joshuatee.wx.ui.NumberPicker
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 
@@ -135,15 +135,15 @@ class SettingsUIActivity : BaseActivity() {
 
     private fun addNumberPickers() {
         val numberPickers = listOf(
-                ObjectNumberPicker(this, "Animation - frames for toolbar icon", "UI_ANIM_ICON_FRAMES", R.string.np_anim_generic_label, 10, 2, 40),
-                ObjectNumberPicker(this, "Card corner radius", "CARD_CORNER_RADIUS", R.string.card_corner_radius_np_label, 0, 0, 10),
-                ObjectNumberPicker(this, "Home screen text length", "HOMESCREEN_TEXT_LENGTH_PREF", R.string.homescreen_text_length_np_label, 500, 50, 1000),
-                ObjectNumberPicker(this, "Image tiles per row", "UI_TILES_PER_ROW", R.string.tiles_per_row_label, UIPreferences.tilesPerRowDefault, 3, 10),
-                ObjectNumberPicker(this, "NWS icon size", "NWS_ICON_SIZE_PREF", R.string.nws_icon_size_np_label, UIPreferences.nwsIconSizeDefault, 1, 50),
-                ObjectNumberPicker(this, "Refresh interval for location in minutes", "REFRESH_LOC_MIN", R.string.refresh_loc_min_np_label, 10, 0, 120),
-                ObjectNumberPicker(this, "Text size", "TEXTVIEW_FONT_SIZE", R.string.textview_fontsize_np_label, UIPreferences.normalTextSizeDefault, 12, 25),
-                ObjectNumberPicker(this, "Text to speech speed, requires app restart","TTS_SPEED_PREF", R.string.tts_speed_np_label, 10, 1, 20),
-                ObjectNumberPicker(this, "UI elevation height", "ELEVATION_PREF", R.string.elevation_np_label, UIPreferences.elevationPrefDefault, 0, 30),
+                NumberPicker(this, "Animation - frames for toolbar icon", "UI_ANIM_ICON_FRAMES", R.string.np_anim_generic_label, 10, 2, 40),
+                NumberPicker(this, "Card corner radius", "CARD_CORNER_RADIUS", R.string.card_corner_radius_np_label, 0, 0, 10),
+                NumberPicker(this, "Home screen text length", "HOMESCREEN_TEXT_LENGTH_PREF", R.string.homescreen_text_length_np_label, 500, 50, 1000),
+                NumberPicker(this, "Image tiles per row", "UI_TILES_PER_ROW", R.string.tiles_per_row_label, UIPreferences.tilesPerRowDefault, 3, 10),
+                NumberPicker(this, "NWS icon size", "NWS_ICON_SIZE_PREF", R.string.nws_icon_size_np_label, UIPreferences.nwsIconSizeDefault, 1, 50),
+                NumberPicker(this, "Refresh interval for location in minutes", "REFRESH_LOC_MIN", R.string.refresh_loc_min_np_label, 10, 0, 120),
+                NumberPicker(this, "Text size", "TEXTVIEW_FONT_SIZE", R.string.textview_fontsize_np_label, UIPreferences.normalTextSizeDefault, 12, 25),
+                NumberPicker(this, "Text to speech speed, requires app restart","TTS_SPEED_PREF", R.string.tts_speed_np_label, 10, 1, 20),
+                NumberPicker(this, "UI elevation height", "ELEVATION_PREF", R.string.elevation_np_label, UIPreferences.elevationPrefDefault, 0, 30),
         )
         numberPickers.forEach {
             box.addWidget(it.get())

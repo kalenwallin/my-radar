@@ -28,7 +28,7 @@ import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
 import joshuatee.wx.settings.UIPreferences
 
-class ObjectPopupMessage(view: View, message: String, duration: Int = indefinite) {
+class PopupMessage(view: View, message: String, duration: Int = indefinite) {
 
     init {
         val snack = Snackbar.make(view, message, duration)

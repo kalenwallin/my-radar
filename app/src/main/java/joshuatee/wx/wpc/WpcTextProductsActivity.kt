@@ -61,7 +61,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var notificationToggle: MenuItem
     private var ridFavOld = ""
     private lateinit var cardText: CardText
-    private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
+    private lateinit var navDrawerCombo: NavDrawerCombo
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
 
@@ -91,8 +91,8 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         notificationToggle = objectToolbarBottom.find(R.id.action_notif_text_prod)
         cardText = CardText(this, box, toolbar, toolbarBottom)
         UtilityWpcText.create()
-        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilityWpcText.groups, UtilityWpcText.longCodes, UtilityWpcText.shortCodes, "")
-        objectNavDrawerCombo.connect(::changeProduct)
+        navDrawerCombo = NavDrawerCombo(this, UtilityWpcText.groups, UtilityWpcText.longCodes, UtilityWpcText.shortCodes, "")
+        navDrawerCombo.connect(::changeProduct)
         getContent()
     }
 
@@ -146,7 +146,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
+        if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         products = UtilityFavorites.setupMenu(this, product, FavoriteType.NWS_TEXT)
@@ -173,7 +173,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun changeProduct() {
-        product = objectNavDrawerCombo.getUrl()
+        product = navDrawerCombo.getUrl()
         getContent()
     }
 
@@ -187,11 +187,11 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawerCombo.syncState()
+        navDrawerCombo.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawerCombo.onConfigurationChanged(newConfig)
+        navDrawerCombo.onConfigurationChanged(newConfig)
     }
 }

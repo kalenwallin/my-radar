@@ -34,7 +34,7 @@ import joshuatee.wx.R
 import joshuatee.wx.util.Group
 import joshuatee.wx.util.Utility
 
-class ObjectNavDrawerCombo(
+class NavDrawerCombo(
     activity: Activity,
     items: SparseArray<Group>,
     private val labels: Array<Array<String>>,

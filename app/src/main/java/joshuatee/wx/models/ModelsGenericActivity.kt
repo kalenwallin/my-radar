@@ -53,13 +53,13 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     companion object { const val INFO = "" }
 
-    private var fab1: ObjectFab? = null
-    private var fab2: ObjectFab? = null
+    private var fab1: Fab? = null
+    private var fab2: Fab? = null
     private lateinit var miStatus: MenuItem
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
     private lateinit var om: ObjectModel
-    private lateinit var objectNavDrawer: ObjectNavDrawer
+    private lateinit var navDrawer: NavDrawer
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
     private var firstRunTimeSet = false
@@ -112,8 +112,8 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
         miStatusParam2 = objectToolbarBottom.find(R.id.action_status_param2)
         if (om.numPanes < 2) {
-            fab1 = ObjectFab(this, R.id.fab1) { om.leftClick() }
-            fab2 = ObjectFab(this, R.id.fab2) { om.rightClick() }
+            fab1 = Fab(this, R.id.fab1) { om.leftClick() }
+            fab2 = Fab(this, R.id.fab2) { om.rightClick() }
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
             if (UIPreferences.fabInModels) {
@@ -129,19 +129,19 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
 
-        objectNavDrawer = ObjectNavDrawer(this, om.labels, om.params)
+        navDrawer = NavDrawer(this, om.labels, om.params)
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        objectNavDrawer.connect { _, _, position, _ ->
-            objectNavDrawer.setItemChecked(position)
-            objectNavDrawer.close()
-            om.displayData.param[om.curImg] = objectNavDrawer.tokens[position]
-            om.displayData.paramLabel[om.curImg] = objectNavDrawer.getLabel(position)
+        navDrawer.connect { _, _, position, _ ->
+            navDrawer.setItemChecked(position)
+            navDrawer.close()
+            om.displayData.param[om.curImg] = navDrawer.tokens[position]
+            om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
             getContent()
         }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -170,7 +170,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -240,12 +240,12 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawer.syncState()
+        navDrawer.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawer.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
     }
 
     override fun onStop() {
@@ -271,7 +271,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.displayData.param[1] = om.params[0]
                 om.displayData.paramLabel[1] = om.labels[0]
             }
-        objectNavDrawer.updateLists(om.labels, om.params)
+        navDrawer.updateLists(om.labels, om.params)
         when (om.modelType) {
             ModelType.NCEP -> setupListRunZ(om.numberRuns)
             else -> {}
@@ -347,7 +347,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (keyCode) {
             KeyEvent.KEYCODE_J -> if (event.isCtrlPressed) om.leftClick()
             KeyEvent.KEYCODE_K -> if (event.isCtrlPressed) om.rightClick()
-            KeyEvent.KEYCODE_D -> if (event.isCtrlPressed) objectNavDrawer.openGravity(GravityCompat.START)
+            KeyEvent.KEYCODE_D -> if (event.isCtrlPressed) navDrawer.openGravity(GravityCompat.START)
             else -> super.onKeyUp(keyCode, event)
         }
         return true

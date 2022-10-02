@@ -62,7 +62,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private val prefModel = "SPCMESO"
     private lateinit var prefParam: String
     private lateinit var prefParamLabel: String
-    private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
+    private lateinit var navDrawerCombo: NavDrawerCombo
     private lateinit var displayData: DisplayData
     private var layers = mapOf<SpcMesoLayerType, SpcMesoLayer>()
 
@@ -160,10 +160,10 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupNavigationDrawer() {
-        objectNavDrawerCombo = ObjectNavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
-        objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
-            objectNavDrawerCombo.close()
-            setAndLaunchParam(objectNavDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
+        navDrawerCombo = NavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
+        navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
+            navDrawerCombo.close()
+            setAndLaunchParam(navDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
             true
         }
     }
@@ -222,7 +222,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
+        if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -303,7 +303,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
+        if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         favListParm = UtilityFavorites.setupMenu(this, displayData.param[curImg], FavoriteType.SPCMESO)
@@ -346,12 +346,12 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawerCombo.syncState()
+        navDrawerCombo.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawerCombo.onConfigurationChanged(newConfig)
+        navDrawerCombo.onConfigurationChanged(newConfig)
     }
 
     private fun getHelp() {

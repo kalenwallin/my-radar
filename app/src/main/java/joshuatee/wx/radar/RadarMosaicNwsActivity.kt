@@ -49,7 +49,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     private lateinit var objectAnimate: ObjectAnimate
     private lateinit var touchImage: TouchImage
-    private lateinit var objectNavDrawer: ObjectNavDrawer
+    private lateinit var navDrawer: NavDrawer
     private val prefImagePosition = "RADARMOSAICNWS"
     private val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
     private var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
@@ -68,17 +68,17 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(URL)!!
-        objectNavDrawer = ObjectNavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
-        touchImage = TouchImage(this, toolbar, R.id.iv, objectNavDrawer, "")
+        navDrawer = NavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
+        touchImage = TouchImage(this, toolbar, R.id.iv, navDrawer, "")
         objectAnimate = ObjectAnimate(this, touchImage)
-        objectToolbar.connectClick { objectNavDrawer.open() }
+        objectToolbar.connectClick { navDrawer.open() }
         touchImage.setMaxZoom(8.0f)
-        touchImage.connect(objectNavDrawer) { getContent() }
+        touchImage.connect(navDrawer) { getContent() }
         if (arguments.isNotEmpty() && arguments[0] != "") {
             sector = Utility.readPref(this, prefTokenSector, sector)
             saveLocation = true
         }
-        objectNavDrawer.index = UtilityNwsRadarMosaic.sectors.indexOf(sector)
+        navDrawer.index = UtilityNwsRadarMosaic.sectors.indexOf(sector)
         getContent()
     }
 
@@ -89,34 +89,34 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
 
     private fun getContent() {
         objectAnimate.stop()
-        title = objectNavDrawer.url
-        FutureBytes(this, UtilityNwsRadarMosaic.get(objectNavDrawer.url), ::showImage)
+        title = navDrawer.url
+        FutureBytes(this, UtilityNwsRadarMosaic.get(navDrawer.url), ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {
         touchImage.set(bitmap)
         touchImage.firstRun(prefImagePosition)
         if (saveLocation) {
-            Utility.writePref(this, prefTokenSector, objectNavDrawer.url)
+            Utility.writePref(this, prefTokenSector, navDrawer.url)
         }
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawer.syncState()
+        navDrawer.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawer.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
-            R.id.action_animate -> objectAnimate.animateClicked(::getContent) { UtilityNwsRadarMosaic.getAnimation(objectNavDrawer.url) }
+            R.id.action_animate -> objectAnimate.animateClicked(::getContent) { UtilityNwsRadarMosaic.getAnimation(navDrawer.url) }
             R.id.action_stop -> objectAnimate.stop()
             R.id.action_pause -> objectAnimate.pause()
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {

@@ -25,24 +25,24 @@ import joshuatee.wx.activitiesmisc.UtilityOpcImages
 import joshuatee.wx.activitiesmisc.UtilityObservations
 import joshuatee.wx.vis.UtilityGoesFullDisk
 
-class ObjectImagesCollection(val title: String, val urls: List<String>, val labels: List<String>, val prefTokenIdx: String, val prefImagePosition: String) {
+class ImagesCollection(val title: String, val urls: List<String>, val labels: List<String>, val prefTokenIdx: String, val prefImagePosition: String) {
 
     companion object {
 
         val map = mapOf(
-            "OPC" to ObjectImagesCollection(
+            "OPC" to ImagesCollection(
                     "OPC",
                     UtilityOpcImages.urls,
                     UtilityOpcImages.labels,
                     "OPC_IMG_FAV_IDX",
                     "OPCIMG"),
-            "OBSERVATIONS" to ObjectImagesCollection(
+            "OBSERVATIONS" to ImagesCollection(
                     "Observations",
                     UtilityObservations.urls,
                     UtilityObservations.labels,
                     "SFC_OBS_IMG_IDX",
                     "OBS"),
-            "GOESFD" to ObjectImagesCollection(
+            "GOESFD" to ImagesCollection(
                     "GOESFD",
                     UtilityGoesFullDisk.urls,
                     UtilityGoesFullDisk.labels,

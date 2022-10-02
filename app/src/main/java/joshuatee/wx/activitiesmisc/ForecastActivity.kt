@@ -149,6 +149,6 @@ class ForecastActivity : BaseActivity() {
 
     private fun saveLocation() {
         val message = Location.save(this, latLon)
-        ObjectPopupMessage(box.get(), message)
+        PopupMessage(box.get(), message)
     }
 }

@@ -40,7 +40,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
 
     private val bitmaps = MutableList(UtilityWpcRainfallForecast.urls.size) { UtilityImg.getBlankBitmap() }
     private lateinit var box: VBox
-    private lateinit var objectImageSummary: ObjectImageSummary
+    private lateinit var imageSummary: ImageSummary
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.shared_multigraphics, menu)
@@ -51,7 +51,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.shared_multigraphics, false)
         setTitle("Excessive Rainfall Outlooks", "WPC")
         box = VBox.fromResource(this)
-        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
+        imageSummary = ImageSummary(this, box, bitmaps)
         getContent()
     }
 
@@ -67,8 +67,8 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
     }
 
     private fun update(index: Int) {
-        objectImageSummary.set(index, bitmaps[index])
-        objectImageSummary.connect(index) { Route.wpcRainfallByDay(this, index.toString()) }
+        imageSummary.set(index, bitmaps[index])
+        imageSummary.connect(index) { Route.wpcRainfallByDay(this, index.toString()) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

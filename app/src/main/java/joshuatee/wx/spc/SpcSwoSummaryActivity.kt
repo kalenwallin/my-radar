@@ -38,7 +38,7 @@ class SpcSwoSummaryActivity : BaseActivity() {
 
     private val bitmaps = MutableList(8) { UtilityImg.getBlankBitmap() }
     private lateinit var box: VBox
-    private lateinit var objectImageSummary: ObjectImageSummary
+    private lateinit var imageSummary: ImageSummary
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.spc_swo_summary, menu)
@@ -50,7 +50,7 @@ class SpcSwoSummaryActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.spc_swo_summary, false)
         setTitle("Convective Outlooks", "SPC")
         box = VBox.fromResource(this)
-        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
+        imageSummary = ImageSummary(this, box, bitmaps)
         getContent()
     }
 
@@ -74,8 +74,8 @@ class SpcSwoSummaryActivity : BaseActivity() {
         } else {
             "4-8"
         }
-        objectImageSummary.set(index, bitmaps[index])
-        objectImageSummary.connect(index) { Route.spcSwo(this, day) }
+        imageSummary.set(index, bitmaps[index])
+        imageSummary.connect(index) { Route.spcSwo(this, day) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

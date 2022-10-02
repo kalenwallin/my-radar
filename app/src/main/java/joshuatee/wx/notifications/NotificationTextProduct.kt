@@ -29,7 +29,7 @@ import joshuatee.wx.R
 import joshuatee.wx.activitiesmisc.TextScreenActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.NotificationPreferences
-import joshuatee.wx.ui.ObjectPopupMessage
+import joshuatee.wx.ui.PopupMessage
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.DownloadText
 
@@ -42,11 +42,11 @@ object NotificationTextProduct {
         if (!NotificationPreferences.notifTextProdStr.contains(prod)) {
             Utility.writePref(context, PREF_TOKEN, NotificationPreferences.notifTextProdStr + ":" + prod)
             NotificationPreferences.notifTextProdStr = NotificationPreferences.notifTextProdStr + ":" + prod
-            ObjectPopupMessage(view, "$prod saved to notification list")
+            PopupMessage(view, "$prod saved to notification list")
         } else {
             NotificationPreferences.notifTextProdStr = NotificationPreferences.notifTextProdStr.replace(":$prod", "")
             Utility.writePref(context, PREF_TOKEN, NotificationPreferences.notifTextProdStr)
-            ObjectPopupMessage(view, "$prod removed from notification list")
+            PopupMessage(view, "$prod removed from notification list")
             Utility.removePref(context, PREF_TOKEN + "_" + prod)
         }
     }

@@ -79,7 +79,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private val wfoListPerState = mutableListOf<String>()
     private val cardList = mutableListOf<CardView>()
     private lateinit var cardText: CardText
-    private lateinit var objectNavDrawer: ObjectNavDrawer
+    private lateinit var navDrawer: NavDrawer
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
     private var originalWfo = ""
@@ -102,7 +102,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
-        objectNavDrawer = ObjectNavDrawer(this, UtilityWfoText.labels, UtilityWfoText.codes, ::changeProduct)
+        navDrawer = NavDrawer(this, UtilityWfoText.labels, UtilityWfoText.codes, ::changeProduct)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         cardText = CardText(this, box, toolbar, toolbarBottom)
         star = objectToolbarBottom.getFavIcon()
@@ -134,12 +134,12 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun changeProduct() {
         invalidateOptionsMenu()
-        when (objectNavDrawer.token) {
+        when (navDrawer.token) {
             "RTPZZ" -> {
                 val state = Utility.getWfoSiteName(wfo).split(",")[0]
-                getProduct(objectNavDrawer.token.replace("ZZ", state))
+                getProduct(navDrawer.token.replace("ZZ", state))
             }
-            else -> getProduct(objectNavDrawer.token)
+            else -> getProduct(navDrawer.token)
         }
     }
 
@@ -322,7 +322,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         locationList = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
@@ -350,18 +350,18 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawer.syncState()
+        navDrawer.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawer.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) toolbarBottom.showOverflowMenu()
-            KeyEvent.KEYCODE_D -> if (event.isCtrlPressed) objectNavDrawer.openGravity(GravityCompat.START)
+            KeyEvent.KEYCODE_D -> if (event.isCtrlPressed) navDrawer.openGravity(GravityCompat.START)
             KeyEvent.KEYCODE_F -> if (event.isCtrlPressed) toggleFavorite()
             KeyEvent.KEYCODE_P -> if (event.isCtrlPressed) audioPlayMenu(R.id.action_read_aloud, cardText.text, product, product + wfo)
             KeyEvent.KEYCODE_S -> if (event.isCtrlPressed) audioPlayMenu(R.id.action_stop, cardText.text, product, product + wfo)

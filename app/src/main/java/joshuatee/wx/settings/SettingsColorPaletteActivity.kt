@@ -34,7 +34,7 @@ import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.ui.ObjectFab
+import joshuatee.wx.ui.Fab
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFileManagement
 
@@ -51,8 +51,8 @@ class SettingsColorPaletteActivity : BaseActivity() {
     private var type = ""
     private var typeAsInt = 0
     private var globalPosition = 0
-    private lateinit var fab1: ObjectFab
-    private lateinit var fab2: ObjectFab
+    private lateinit var fab1: Fab
+    private lateinit var fab2: Fab
     private var builtinStr = ""
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -73,8 +73,8 @@ class SettingsColorPaletteActivity : BaseActivity() {
     }
 
     private fun setupFab() {
-        fab1 = ObjectFab(this, R.id.fab1, R.drawable.ic_reorder_24dp) { addPalFab() }
-        fab2 = ObjectFab(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE) { editPalFab() }
+        fab1 = Fab(this, R.id.fab1, R.drawable.ic_reorder_24dp) { addPalFab() }
+        fab2 = Fab(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE) { editPalFab() }
     }
 
     private fun setupUI() {

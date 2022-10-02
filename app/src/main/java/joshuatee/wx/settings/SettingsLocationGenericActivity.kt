@@ -93,7 +93,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         notifText = findViewById(R.id.notif_text_perm)
         requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
         objectToolbarBottom.connect(this)
-        ObjectFab(this, R.id.fab) { saveLocation() }
+        Fab(this, R.id.fab) { saveLocation() }
         Card(this, R.id.cv1)
     }
 
@@ -161,7 +161,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 this,
                 { Location.save(this, locationNumber, lat, lon, label) })
                 { saveStatus ->
-                    ObjectPopupMessage(relativeLayout, saveStatus, ObjectPopupMessage.short)
+                    PopupMessage(relativeLayout, saveStatus, PopupMessage.short)
                     updateSubTitle()
                     if (lat.startsWith("CANADA:")) {
                         settingsLocationGenericSwitches.notificationsCanada(true)

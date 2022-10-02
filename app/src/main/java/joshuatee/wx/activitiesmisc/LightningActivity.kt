@@ -30,7 +30,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.radar.VideoRecordActivity
-import joshuatee.wx.ui.ObjectNavDrawer
+import joshuatee.wx.ui.NavDrawer
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
@@ -46,7 +46,7 @@ class LightningActivity : VideoRecordActivity() {
     private var period = "0.25"
     private var periodPretty = "15 MIN"
     private lateinit var image: TouchImage
-    private lateinit var objectNavDrawer: ObjectNavDrawer
+    private lateinit var navDrawer: NavDrawer
     private val prefTokenIdx = "LIGHTNING_SECTOR_IDX"
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -56,9 +56,9 @@ class LightningActivity : VideoRecordActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.lightning_activity, iconsEvenlySpaced = true, bottomToolbar = false)
-        objectNavDrawer = ObjectNavDrawer(this, UtilityLightning.labels, UtilityLightning.urls, ::getContent)
-        image = TouchImage(this, toolbar, toolbarBottom, R.id.iv, objectNavDrawer, prefTokenIdx)
-        objectNavDrawer.index = Utility.readPrefInt(this, prefTokenIdx, 0)
+        navDrawer = NavDrawer(this, UtilityLightning.labels, UtilityLightning.urls, ::getContent)
+        image = TouchImage(this, toolbar, toolbarBottom, R.id.iv, navDrawer, prefTokenIdx)
+        navDrawer.index = Utility.readPrefInt(this, prefTokenIdx, 0)
         period = Utility.readPref(this, "LIGHTNING_PERIOD", period)
         periodPretty = UtilityLightning.getTimePretty(period)
         getContent()
@@ -70,9 +70,9 @@ class LightningActivity : VideoRecordActivity() {
     }
 
     private fun getContent() {
-        title = "Lightning " + objectNavDrawer.getLabel()
+        title = "Lightning " + navDrawer.getLabel()
         toolbar.subtitle = periodPretty
-        FutureVoid(this, { bitmap = UtilityLightning.getImage(objectNavDrawer.url, period) }, ::showImage)
+        FutureVoid(this, { bitmap = UtilityLightning.getImage(navDrawer.url, period) }, ::showImage)
     }
 
     private fun showImage() {
@@ -83,16 +83,16 @@ class LightningActivity : VideoRecordActivity() {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawer.syncState()
+        navDrawer.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawer.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -100,7 +100,7 @@ class LightningActivity : VideoRecordActivity() {
                 if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
-                    UtilityShare.bitmap(this, "Lightning Strikes " + objectNavDrawer.getLabel() + " $periodPretty", bitmap)
+                    UtilityShare.bitmap(this, "Lightning Strikes " + navDrawer.getLabel() + " $periodPretty", bitmap)
                 }
             }
             R.id.action_15min -> setPeriodGetContent("0.25")

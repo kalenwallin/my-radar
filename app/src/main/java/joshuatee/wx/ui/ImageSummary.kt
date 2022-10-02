@@ -25,7 +25,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
 
-class ObjectImageSummary(context: Context, box: VBox, bitmaps: List<Bitmap>) {
+class ImageSummary(context: Context, box: VBox, bitmaps: List<Bitmap>) {
 
     //
     // used by:

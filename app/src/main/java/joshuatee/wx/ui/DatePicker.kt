@@ -30,7 +30,7 @@ import java.util.*
 // Used in SpcStormReportsActivity
 //
 
-class ObjectDatePicker(context: Context, var year: Int, var month: Int, var day: Int, private val updateFunc: () -> Unit) {
+class DatePicker(context: Context, var year: Int, var month: Int, var day: Int, private val updateFunc: () -> Unit) {
 
     private val pDateSetListener =
             DatePickerDialog.OnDateSetListener { _, yearInDate, monthOfYear, dayOfMonth ->

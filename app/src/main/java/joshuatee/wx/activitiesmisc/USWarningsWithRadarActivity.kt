@@ -33,7 +33,7 @@ import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.AlertSummary
-import joshuatee.wx.ui.ObjectNavDrawer
+import joshuatee.wx.ui.NavDrawer
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityDownloadNws
 
@@ -54,7 +54,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
     private var filter = ""
     private var region = ""
     private var firstRun = true
-    private lateinit var objectNavDrawer: ObjectNavDrawer
+    private lateinit var navDrawer: NavDrawer
     private lateinit var alertSummary: AlertSummary
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
@@ -73,15 +73,15 @@ class USWarningsWithRadarActivity : BaseActivity() {
         box = VBox.fromResource(this)
         alertSummary = AlertSummary(this, box, scrollView)
         setupNavDrawer()
-        objectToolbar.connectClick { objectNavDrawer.open() }
+        objectToolbar.connectClick { navDrawer.open() }
         getContent()
     }
 
     private fun setupNavDrawer() {
-        objectNavDrawer = ObjectNavDrawer(this, alertSummary.filterArray)
-        objectNavDrawer.connect { _, _, position, _ ->
-            objectNavDrawer.setItemChecked(position)
-            objectNavDrawer.close()
+        navDrawer = NavDrawer(this, alertSummary.filterArray)
+        navDrawer.connect { _, _, position, _ ->
+            navDrawer.setItemChecked(position)
+            navDrawer.close()
             if (alertSummary.filterArray[position].length != 2) {
                 filter = "^" + alertSummary.filterArray[position]
                 region = "us"
@@ -121,23 +121,23 @@ class USWarningsWithRadarActivity : BaseActivity() {
         alertSummary.updateContent(html, filter, firstRun)
         title = alertSummary.getTitle(region)
         if (firstRun) {
-            objectNavDrawer.updateLists(alertSummary.navList)
+            navDrawer.updateLists(alertSummary.navList)
             firstRun = false
         }
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawer.syncState()
+        navDrawer.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawer.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawer.onOptionsItemSelected(item)) {
+        if (navDrawer.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {

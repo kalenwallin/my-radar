@@ -38,7 +38,7 @@ class TouchImage {
     var imageLoaded = false
     private var firstRun = false
     private var prefTokenIdx = ""
-    private var drw: ObjectNavDrawer? = null
+    private var drw: NavDrawer? = null
     var bitmap = UtilityImg.getBlankBitmap()
 
     constructor(context: Context) {
@@ -59,19 +59,19 @@ class TouchImage {
         connectClick { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
-    constructor(activity: Activity, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String) {
+    constructor(activity: Activity, resourceId: Int, drw: NavDrawer, prefTokenIdx: String) {
         img = activity.findViewById(resourceId)
         this.context = activity
         this.drw = drw
         this.prefTokenIdx = prefTokenIdx
     }
 
-    constructor(activity: Activity, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
+    constructor(activity: Activity, toolbar: Toolbar, toolbarBottom: Toolbar, resourceId: Int, drw: NavDrawer, prefTokenIdx: String
     ) : this(activity, resourceId, drw, prefTokenIdx) {
         connectClick { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
-    constructor(activity: Activity, toolbar: Toolbar, resourceId: Int, drw: ObjectNavDrawer, prefTokenIdx: String
+    constructor(activity: Activity, toolbar: Toolbar, resourceId: Int, drw: NavDrawer, prefTokenIdx: String
     ) : this(activity, resourceId, drw, prefTokenIdx) {
         connectClick { UtilityToolbar.showHide(toolbar) }
     }
@@ -127,17 +127,17 @@ class TouchImage {
         img.setZoom(x, y, z)
     }
 
-    fun connect(objectNavDrawer: ObjectNavDrawer, fn: () -> Unit) {
+    fun connect(navDrawer: NavDrawer, fn: () -> Unit) {
         img.setOnTouchListener(object : OnSwipeTouchListener(context) {
             override fun onSwipeLeft() {
                 if (img.currentZoom < 1.01f) {
-                    showNextImg(objectNavDrawer, fn)
+                    showNextImg(navDrawer, fn)
                 }
             }
 
             override fun onSwipeRight() {
                 if (img.currentZoom < 1.01f) {
-                    showPrevImg(objectNavDrawer, fn)
+                    showPrevImg(navDrawer, fn)
                 }
             }
         })
@@ -159,7 +159,7 @@ class TouchImage {
         })
     }
 
-    fun showNextImg(drw: ObjectNavDrawer, fn: () -> Unit) {
+    fun showNextImg(drw: NavDrawer, fn: () -> Unit) {
         drw.index += 1
         if (drw.index == drw.getUrlCount()) {
             drw.index = 0
@@ -167,7 +167,7 @@ class TouchImage {
         fn()
     }
 
-    fun showPrevImg(drw: ObjectNavDrawer, fn: () -> Unit) {
+    fun showPrevImg(drw: NavDrawer, fn: () -> Unit) {
         drw.index -= 1
         if (drw.index == -1) {
             drw.index = drw.getUrlCount() - 1

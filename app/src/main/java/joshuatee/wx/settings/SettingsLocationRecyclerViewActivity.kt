@@ -43,7 +43,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_recyclerview, null, false)
-        ObjectFab(this, R.id.fab_add) { addLocation() }
+        Fab(this, R.id.fab_add) { addLocation() }
         updateList()
         settingsLocationAdapterList = SettingsLocationAdapterList(locations)
         settingsLocationAdapterList.setListener(::itemSelected)
@@ -114,7 +114,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
             updateTitle()
             UtilityWXJobService.startService(this)
         } else {
-            ObjectPopupMessage(recyclerView.get(), "Must have at least one location.")
+            PopupMessage(recyclerView.get(), "Must have at least one location.")
         }
     }
 

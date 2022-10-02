@@ -28,7 +28,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.ui.ObjectPopupMessage
+import joshuatee.wx.ui.PopupMessage
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.DownloadText
 
@@ -41,9 +41,9 @@ object UtilityPlayList {
         if (!UIPreferences.playlistStr.contains(productUpperCase)) {
             Utility.writePref(context, "PLAYLIST", UIPreferences.playlistStr + ":" + productUpperCase)
             UIPreferences.playlistStr = UIPreferences.playlistStr + ":" + productUpperCase
-            ObjectPopupMessage(view, productUpperCase + " saved to playlist: " + text.length)
+            PopupMessage(view, productUpperCase + " saved to playlist: " + text.length)
         } else {
-            ObjectPopupMessage(view, productUpperCase + " already in playlist: " + text.length)
+            PopupMessage(view, productUpperCase + " already in playlist: " + text.length)
         }
         val formattedDate = ObjectDateTime.getDateAsString(FORMAT_TIME_STR)
         Utility.writePref(context, "PLAYLIST_$productUpperCase", text)

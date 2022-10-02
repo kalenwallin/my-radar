@@ -37,7 +37,7 @@ import joshuatee.wx.radar.SpotterUtil
 import joshuatee.wx.settings.BottomSheetFragment
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectFab
+import joshuatee.wx.ui.Fab
 import joshuatee.wx.ui.ObjectRecyclerViewGeneric
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMap
@@ -85,7 +85,7 @@ class SpottersActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar_with_onefab, null, false)
         setTitle(titleString, "Tap on name for actions.")
-        ObjectFab(this, R.id.fab, R.drawable.ic_info_outline_24dp_white) { reportFAB() }
+        Fab(this, R.id.fab, R.drawable.ic_info_outline_24dp_white) { reportFAB() }
         recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
         getContent()
     }

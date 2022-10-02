@@ -51,12 +51,12 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     companion object { const val INFO = "" }
 
-    private var fab1: ObjectFab? = null
-    private var fab2: ObjectFab? = null
+    private var fab1: Fab? = null
+    private var fab2: Fab? = null
     private lateinit var miStatus: MenuItem
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
-    private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
+    private lateinit var navDrawerCombo: NavDrawerCombo
     private lateinit var om: ObjectModel
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
@@ -100,8 +100,8 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
         miStatusParam2 = objectToolbarBottom.find(R.id.action_status_param2)
         if (om.numPanes < 2) {
-            fab1 = ObjectFab(this, R.id.fab1) { om.leftClick() }
-            fab2 = ObjectFab(this, R.id.fab2) { om.rightClick() }
+            fab1 = Fab(this, R.id.fab1) { om.leftClick() }
+            fab2 = Fab(this, R.id.fab2) { om.rightClick() }
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
             if (UIPreferences.fabInModels) {
@@ -118,7 +118,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatus.title = "in through"
         om.sector = Utility.readPref(this, om.prefSector, om.sectors[0])
         UtilityModelSpcHrefInterface.createData()
-        objectNavDrawerCombo = ObjectNavDrawerCombo(
+        navDrawerCombo = NavDrawerCombo(
                 this,
                 UtilityModelSpcHrefInterface.groups,
                 UtilityModelSpcHrefInterface.longCodes,
@@ -126,17 +126,17 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 ""
         )
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        objectNavDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
-            objectNavDrawerCombo.close()
-            om.displayData.param[om.curImg] = objectNavDrawerCombo.getToken(groupPosition, childPosition)
-            om.displayData.paramLabel[om.curImg] = objectNavDrawerCombo.getLabel(groupPosition, childPosition)
+        navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
+            navDrawerCombo.close()
+            om.displayData.param[om.curImg] = navDrawerCombo.getToken(groupPosition, childPosition)
+            om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel(groupPosition, childPosition)
             UtilityModels.getContent(this, om, listOf(""))
             true
         }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
+        if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -165,7 +165,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
+        if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -219,12 +219,12 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawerCombo.syncState()
+        navDrawerCombo.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawerCombo.onConfigurationChanged(newConfig)
+        navDrawerCombo.onConfigurationChanged(newConfig)
     }
 
     override fun onStop() {

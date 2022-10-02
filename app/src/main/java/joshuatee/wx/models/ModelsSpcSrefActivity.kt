@@ -54,12 +54,12 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private var favList = listOf<String>()
     private lateinit var star: MenuItem
-    private var fab1: ObjectFab? = null
-    private var fab2: ObjectFab? = null
+    private var fab1: Fab? = null
+    private var fab2: Fab? = null
     private lateinit var miStatus: MenuItem
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
-    private lateinit var objectNavDrawerCombo: ObjectNavDrawerCombo
+    private lateinit var navDrawerCombo: NavDrawerCombo
     private lateinit var om: ObjectModel
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
@@ -100,8 +100,8 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         star = objectToolbarBottom.getFavIcon()
         star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         if (om.numPanes < 2) {
-            fab1 = ObjectFab(this, R.id.fab1) { om.leftClick() }
-            fab2 = ObjectFab(this, R.id.fab2) { om.rightClick() }
+            fab1 = Fab(this, R.id.fab1) { om.leftClick() }
+            fab2 = Fab(this, R.id.fab2) { om.rightClick() }
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
             if (UIPreferences.fabInModels) {
@@ -120,14 +120,14 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         UtilityModelSpcSrefInterface.createData()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        objectNavDrawerCombo = ObjectNavDrawerCombo(
+        navDrawerCombo = NavDrawerCombo(
                 this,
                 UtilityModelSpcSrefInterface.groups,
                 UtilityModelSpcSrefInterface.longCodes,
                 UtilityModelSpcSrefInterface.shortCodes,
                 ""
         )
-        objectNavDrawerCombo.connect(::refreshSpinner)
+        navDrawerCombo.connect(::refreshSpinner)
     }
 
     private fun updateStarIcon() {
@@ -170,7 +170,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
+        if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         when (item.itemId) {
@@ -206,7 +206,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (objectNavDrawerCombo.onOptionsItemSelected(item)) {
+        if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
@@ -228,12 +228,12 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        objectNavDrawerCombo.syncState()
+        navDrawerCombo.syncState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        objectNavDrawerCombo.onConfigurationChanged(newConfig)
+        navDrawerCombo.onConfigurationChanged(newConfig)
     }
 
     private fun toggleFavorite() {
@@ -241,8 +241,8 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun refreshSpinner() {
-        om.displayData.param[om.curImg] = objectNavDrawerCombo.getUrl()
-        om.displayData.paramLabel[om.curImg] = objectNavDrawerCombo.getLabel()
+        om.displayData.param[om.curImg] = navDrawerCombo.getUrl()
+        om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel()
         getContent()
     }
 

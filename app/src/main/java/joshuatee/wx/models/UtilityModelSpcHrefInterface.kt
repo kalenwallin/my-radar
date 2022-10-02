@@ -22,7 +22,7 @@
 package joshuatee.wx.models
 
 import android.util.SparseArray
-import joshuatee.wx.ui.ObjectMenuTitle
+import joshuatee.wx.ui.MenuTitle
 import joshuatee.wx.util.Group
 
 internal object UtilityModelSpcHrefInterface {
@@ -30,13 +30,13 @@ internal object UtilityModelSpcHrefInterface {
     val models = listOf("HREF")
 
     private val titles = listOf(
-            ObjectMenuTitle("SPC Guidance", 10),
-            ObjectMenuTitle("Synoptic", 8),
-            ObjectMenuTitle("Severe", 12),
-            ObjectMenuTitle("Winter", 26),
-            ObjectMenuTitle("Fire", 12),
-            ObjectMenuTitle("Precipitation", 16),
-            ObjectMenuTitle("Storm Attributes", 16)
+            MenuTitle("SPC Guidance", 10),
+            MenuTitle("Synoptic", 8),
+            MenuTitle("Severe", 12),
+            MenuTitle("Winter", 26),
+            MenuTitle("Fire", 12),
+            MenuTitle("Precipitation", 16),
+            MenuTitle("Storm Attributes", 16)
     )
 
     var shortCodes = Array(13) { Array(30) { "" } }
@@ -48,10 +48,10 @@ internal object UtilityModelSpcHrefInterface {
         titles.indices.forEach { index ->
             val group = Group(titles[index].title)
             var m = 0
-            for (j in (ObjectMenuTitle.getStart(
+            for (j in (MenuTitle.getStart(
                     titles,
                     index
-            ) until titles[index].count + ObjectMenuTitle.getStart(titles, index))) {
+            ) until titles[index].count + MenuTitle.getStart(titles, index))) {
                 group.children.add(labels[j])
                 shortCodes[index][m] = params[k]
                 longCodes[index][m] = labels[k]

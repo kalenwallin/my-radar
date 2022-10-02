@@ -111,7 +111,7 @@ class WX : CommonActionBarFragment() {
         //
         // radar floating action button unless disabled
         //
-        val fab = ObjectFab(this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
+        val fab = Fab(this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
         if (UIPreferences.mainScreenRadarFab || UIPreferences.navDrawerMainScreen) {
             objectToolbarBottom.hideRadar()
         } else {
@@ -147,7 +147,7 @@ class WX : CommonActionBarFragment() {
         if (UIPreferences.navDrawerMainScreen) {
             toolbarBottom.visibility = View.GONE
             val drawer = Drawer(this)
-            ObjectFab(this, R.id.fab2, GlobalVariables.ICON_ADD2) {
+            Fab(this, R.id.fab2, GlobalVariables.ICON_ADD2) {
                 val statusList = UtilitySpc.checkSpc()
                 val headerSize = drawer.setStatusText(statusList[0], statusList[1])
                 drawer.setHeaderHeight(headerSize)
@@ -163,7 +163,7 @@ class WX : CommonActionBarFragment() {
     override fun onBackPressed() {
         if (UIPreferences.prefPreventAccidentalExit) {
             if (backButtonCounter < 1) {
-                ObjectPopupMessage(slidingTabLayout, "Please tap the back button one more time to close wX.")
+                PopupMessage(slidingTabLayout, "Please tap the back button one more time to close wX.")
                 backButtonCounter += 1
             } else {
                 finish()

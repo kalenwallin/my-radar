@@ -40,7 +40,7 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
 
     private val bitmaps = MutableList(UtilitySpcFireOutlook.urls.size) { UtilityImg.getBlankBitmap() }
     private lateinit var box: VBox
-    private lateinit var objectImageSummary: ObjectImageSummary
+    private lateinit var imageSummary: ImageSummary
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.shared_multigraphics, menu)
@@ -51,7 +51,7 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.shared_multigraphics, false)
         setTitle("Fire Weather Outlooks", "SPC")
         box = VBox.fromResource(this)
-        objectImageSummary = ObjectImageSummary(this, box, bitmaps)
+        imageSummary = ImageSummary(this, box, bitmaps)
         getContent()
     }
 
@@ -67,8 +67,8 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
     }
 
     private fun updateImage(index: Int) {
-        objectImageSummary.set(index, bitmaps[index])
-        objectImageSummary.connect(index) { Route.spcFireOutlookByDay(this, index) }
+        imageSummary.set(index, bitmaps[index])
+        imageSummary.connect(index) { Route.spcFireOutlookByDay(this, index) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
