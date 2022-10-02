@@ -43,7 +43,7 @@ class SevenDayCard(context: Context, iconUrl: String, isUS: Boolean, forecast: S
         bottomLineText.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
         vbox.addWidgets(listOf(topLineText.get(), bottomLineText.get()))
         if (!UIPreferences.locfragDontShowIcons) {
-            hbox.addWidget(photo.get())
+            hbox.addWidget(photo)
         }
         hbox.addLayout(vbox)
         card.addLayout(hbox)

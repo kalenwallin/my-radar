@@ -29,7 +29,7 @@ import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.fragments.UtilityLocationFragment
 import joshuatee.wx.settings.UIPreferences
 
-class Photo(context: Context) {
+class Photo(context: Context) : Widget {
 
     private val imageView = ImageView(context)
 
@@ -47,5 +47,5 @@ class Photo(context: Context) {
         imageView.setOnClickListener(fn)
     }
 
-    fun get() = imageView
+    override fun getView() = imageView
 }

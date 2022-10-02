@@ -46,7 +46,8 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
             text2.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
             text3.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, UIPreferences.paddingSmall)
             vbox.addWidgets(listOf(text1.get(), text2.get(), text3.get()))
-            hbox.addWidgets(listOf(photo.get(), vbox.get()))
+            // TODO FIXME
+            hbox.addWidgets(listOf(photo.getView(), vbox.get()))
         } else {
             // legacy code
             text1.gravity = Gravity.CENTER
