@@ -52,7 +52,7 @@ class ForecastActivity : BaseActivity() {
     private var currentConditions = CurrentConditions()
     private var hazards = Hazards()
     private var sevenDay = SevenDay()
-    private lateinit var objectCardCurrentConditions: ObjectCardCurrentConditions
+    private lateinit var cardCurrentConditions: CardCurrentConditions
     private lateinit var boxForecast: VBox
     private lateinit var boxHazards: VBox
     private val hazardCards = mutableListOf<CardText>()
@@ -72,8 +72,8 @@ class ForecastActivity : BaseActivity() {
         setTitle("Forecast for", latLon.prettyPrint())
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
-        objectCardCurrentConditions = ObjectCardCurrentConditions(this, 2)
-        box.addWidget(objectCardCurrentConditions.get())
+        cardCurrentConditions = CardCurrentConditions(this, 2)
+        box.addWidget(cardCurrentConditions.get())
         boxHazards = VBox(this, box.get())
         boxForecast = VBox(this, box.get())
         getContent()
@@ -96,7 +96,7 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun updateCc() {
-        objectCardCurrentConditions.update(currentConditions, true)
+        cardCurrentConditions.update(currentConditions, true)
     }
 
     private fun downloadHazards() {

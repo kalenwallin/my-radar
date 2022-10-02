@@ -30,7 +30,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.UtilityForecastIcon
 
-class ObjectCardCurrentConditions(val context: Context, version: Int) {
+class CardCurrentConditions(val context: Context, version: Int) {
 
     private val card = Card(context)
     private val photo = Photo(context)

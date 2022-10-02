@@ -56,7 +56,7 @@ class LocationFragment : Fragment() {
     private var currentConditionsTime = ""
     private var radarTime = ""
     private var glviewInitialized = false
-    private var objectCardCurrentConditions: ObjectCardCurrentConditions? = null
+    private var cardCurrentConditions: CardCurrentConditions? = null
     private lateinit var box: VBox
     private val sevenDayCards = mutableListOf<SevenDayCard>()
     private val homeScreenTextCards = mutableListOf<CardHSText>()
@@ -88,8 +88,8 @@ class LocationFragment : Fragment() {
         initNexrad(numberOfRadars, homeScreenTokens)
         homeScreenTokens.forEach { token ->
             if (token == "TXT-CC" || token == "TXT-CC2") {
-                if (!currentConditionsAdded && objectCardCurrentConditions != null) {
-                    box.addWidget(objectCardCurrentConditions!!.get())
+                if (!currentConditionsAdded && cardCurrentConditions != null) {
+                    box.addWidget(cardCurrentConditions!!.get())
                     currentConditionsAdded = true
                 }
             } else if (token == "TXT-HAZ") {
@@ -176,10 +176,10 @@ class LocationFragment : Fragment() {
 
     private fun setupForecastUI() {
         if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
-            objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 2)
-            objectCardCurrentConditions?.connect(locationStatusDialogue, locationStatusDialogueList, ::radarTimestamps)
+            cardCurrentConditions = CardCurrentConditions(activityReference, 2)
+            cardCurrentConditions?.connect(locationStatusDialogue, locationStatusDialogueList, ::radarTimestamps)
         } else {
-            objectCardCurrentConditions = ObjectCardCurrentConditions(activityReference, 1)
+            cardCurrentConditions = CardCurrentConditions(activityReference, 1)
         }
         if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
             boxForecast = VBox(activityReference)
@@ -249,7 +249,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun refreshTextSize() {
-        objectCardCurrentConditions?.refreshTextSize()
+        cardCurrentConditions?.refreshTextSize()
         locationLabel.refreshTextSize(TextSize.MEDIUM)
         sevenDayCards.forEach {
             it.refreshTextSize()
@@ -290,7 +290,7 @@ class LocationFragment : Fragment() {
             nexradState.wxglSurfaceViews[idx].requestRender()
             if (idx == radarForLocation) {
                 radarTime = getRadarTimeStampForHomescreen(nexradState.wxglRenders[radarForLocation].state.rid)
-                objectCardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
+                cardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
             }
             if (RadarPreferences.wxoglCenterOnLocation) {
                 nexradState.wxglSurfaceViews[idx].resetView()
@@ -436,7 +436,7 @@ class LocationFragment : Fragment() {
 
     private fun updateCc() {
         if (isAdded) {
-            objectCardCurrentConditions?.let {
+            cardCurrentConditions?.let {
                 currentConditionsTime = currentConditions.status
                 if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
                     it.update(currentConditions, Location.isUS, radarTime)
