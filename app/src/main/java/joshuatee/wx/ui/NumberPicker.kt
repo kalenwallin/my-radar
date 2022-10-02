@@ -102,5 +102,5 @@ internal class NumberPicker(
         text.text = label + " (default is " + defValue.toString() + "): " + convertForSave(seekBar.progress).toString()
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 }

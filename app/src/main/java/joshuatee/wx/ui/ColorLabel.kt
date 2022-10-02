@@ -57,5 +57,5 @@ internal class ColorLabel(val context: Context, label: String, private val pref:
         }
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 }

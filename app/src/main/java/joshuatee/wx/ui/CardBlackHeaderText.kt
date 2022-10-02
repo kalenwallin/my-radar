@@ -48,5 +48,5 @@ class CardBlackHeaderText(context: Context, val title: String) : Widget {
         text.setTextColor(Color.WHITE)
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 }

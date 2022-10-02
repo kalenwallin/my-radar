@@ -45,10 +45,10 @@ class CardStormReportItem(context: Context) : Widget {
     }
 
     fun registerForContextMenu(activity: Activity) {
-        activity.registerForContextMenu(card.get())
+        activity.registerForContextMenu(card.getView())
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 
     // This is needed for long press on the card for archived L2 radar (unreliable feature which should be removed)
     fun setId(id: Int) {

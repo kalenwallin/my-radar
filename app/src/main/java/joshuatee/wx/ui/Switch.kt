@@ -137,7 +137,7 @@ class Switch(context: Context, label: String, pref: String, strId: Int) : Widget
         get() = card.visibility
         set(value) { card.visibility = value }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 
     internal fun setOnCheckedChangeListener(listener: CompoundButton.OnCheckedChangeListener) {
         checkBox.setOnCheckedChangeListener(listener)

@@ -80,7 +80,7 @@ class ObjectSpinner(context: Context, label: String, pref: String, prefInit: Str
         card.addLayout(hbox)
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 
     companion object {
 

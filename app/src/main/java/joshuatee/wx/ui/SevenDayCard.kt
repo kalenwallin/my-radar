@@ -91,5 +91,5 @@ class SevenDayCard(context: Context, iconUrl: String, isUS: Boolean, forecast: S
         bottomLineText.refreshTextSize(TextSize.MEDIUM)
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 }

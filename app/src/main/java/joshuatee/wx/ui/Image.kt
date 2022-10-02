@@ -80,7 +80,7 @@ open class Image : Widget {
     }
 
     open fun set2(bitmap: Bitmap, numberAcross: Int = 1) {
-        card.get().removeAllViews()
+        card.removeAllViews()
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
@@ -92,7 +92,7 @@ open class Image : Widget {
         img.resetZoom()
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 
     var visibility
         get() = card.visibility

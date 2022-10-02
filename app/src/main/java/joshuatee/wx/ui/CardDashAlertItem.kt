@@ -68,5 +68,5 @@ class CardDashAlertItem(val context: Context, private val warning: ObjectWarning
         textBottom.text = warning.area
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 }

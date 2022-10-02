@@ -63,7 +63,7 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
         card.addLayout(hbox)
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 
     fun refreshTextSize() {
         text1.refreshTextSize(TextSize.MEDIUM)

@@ -62,7 +62,7 @@ class CardVerticalText(context: Context, numberOfColumns: Int) : Widget {
         }
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 
     fun connect(fn: View.OnClickListener) {
         card.connect(fn)

@@ -106,10 +106,10 @@ class LocationFragment : Fragment() {
                 }
                 cards.add(Card(activityReference))
                 cards.last().addWidget(nexradState.relativeLayouts[radarLocationChangedList.size])
-                cards.last().get().layoutParams = RelativeLayout.LayoutParams(
+                cards.last().layoutParams = RelativeLayout.LayoutParams(
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
                         MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
-                box.addWidget(cards.last().get())
+                box.addWidget(cards.last())
                 radarLocationChangedList.add(false)
             } else if (token.contains("TXT-")) {
                 val hsText = CardHSText(activityReference, token.replace("TXT-", ""))

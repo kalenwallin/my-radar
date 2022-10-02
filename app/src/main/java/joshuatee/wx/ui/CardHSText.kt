@@ -92,5 +92,5 @@ class CardHSText(context: Context, val product: String) : Widget {
         text.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 }

@@ -54,7 +54,7 @@ class CardNhcStormReportItem(context: Context, stormData: NhcStormDetails) : Wid
         textViewBottom.text = stormData.status + " " + stormData.binNumber + " " + stormData.id.uppercase(Locale.US)
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 
     fun connect(fn: View.OnClickListener) {
         card.connect(fn)

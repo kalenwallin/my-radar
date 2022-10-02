@@ -53,7 +53,7 @@ class CardAlertDetail(val context: Context) : Widget {
         card.addLayout(vbox)
     }
 
-    override fun getView() = card.get()
+    override fun getView() = card.getView()
 
     fun connect(fn: View.OnClickListener) {
         card.connect(fn)
