@@ -113,7 +113,7 @@ class LocationFragment : Fragment() {
                 radarLocationChangedList.add(false)
             } else if (token.contains("TXT-")) {
                 val hsText = CardHSText(activityReference, token.replace("TXT-", ""))
-                box.addWidget(hsText.get())
+                box.addWidget(hsText)
                 homeScreenTextCards.add(hsText)
                 hsText.connect { hsText.toggleText() }
             } else if (token.contains("IMG-")) {

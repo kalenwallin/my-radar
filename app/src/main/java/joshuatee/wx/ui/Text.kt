@@ -163,7 +163,5 @@ class Text(val context: Context) : Widget {
         tv.setTextColor(color)
     }
 
-//    fun get() = tv
-
     override fun getView() = tv
 }
