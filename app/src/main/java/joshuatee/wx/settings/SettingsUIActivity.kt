@@ -91,7 +91,7 @@ class SettingsUIActivity : BaseActivity() {
         if (UIPreferences.navDrawerMainScreen) {
             navDrawerStatus = ""
         }
-        CardText(this, box, "Navigation Drawer Configuration$navDrawerStatus", textSize, SettingsNavDrawerActivity::class.java, padding)
+        box.addWidget(CardText(this, "Navigation Drawer Configuration$navDrawerStatus", textSize, SettingsNavDrawerActivity::class.java, padding))
         Card(this, R.id.cv_tab_labels)
     }
 

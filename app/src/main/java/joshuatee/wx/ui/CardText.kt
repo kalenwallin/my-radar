@@ -80,22 +80,11 @@ class CardText(context: Context) : Widget {
         tv.isFocusable = false
     }
 
-    constructor(context: Context, text: String, textSize: Float, padding: Int) : this(context, text) {
-        tv.text = text
-        tv.setPadding(padding)
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
-        tv.isFocusable = false
-    }
-
-//    constructor(context: Context, box: LinearLayout, text: String, textSize: Float) : this(
-//            context,
-//            text,
-//            textSize
-//    ) {
+//    constructor(context: Context, text: String, textSize: Float, padding: Int) : this(context, text) {
 //        tv.text = text
+//        tv.setPadding(padding)
 //        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
 //        tv.isFocusable = false
-//        box.addView(getView())
 //    }
 
     constructor(context: Context, text: String, textSize: TextSize) : this(
@@ -107,7 +96,7 @@ class CardText(context: Context) : Widget {
     }
 
     // used in SettingsNotificationsActivity
-    constructor(context: Context, box: VBox, text: String, textSize: Float, padding: Int) : this(
+    constructor(context: Context, text: String, textSize: Float, padding: Int) : this(
             context,
             text,
             textSize
@@ -117,10 +106,9 @@ class CardText(context: Context) : Widget {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addWidget(getView())
     }
 
-    constructor(context: Context, box: VBox, text: String, textSize: Float, fn: () -> Unit, padding: Int) : this(
+    constructor(context: Context, text: String, textSize: Float, fn: () -> Unit, padding: Int) : this(
             context,
             text,
             textSize
@@ -130,12 +118,11 @@ class CardText(context: Context) : Widget {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addWidget(getView())
         connect { fn() }
     }
 
     // used in settings main
-    constructor(context: Context, box: VBox, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
+    constructor(context: Context, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
             context,
             text
     ) {
@@ -144,7 +131,6 @@ class CardText(context: Context) : Widget {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addWidget(getView())
         connect { Route(context, clazz) }
     }
 

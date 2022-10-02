@@ -63,13 +63,13 @@ class SettingsNotificationsActivity : BaseActivity() {
     }
 
     private fun addCards() {
-        CardText(this, box, "Notification sound chooser", UIPreferences.textSizeNormal, { notifSoundPicker() }, UIPreferences.paddingSettings)
-        CardText(this, box, "WFO notification filter", UIPreferences.textSizeNormal, { showWFONotificationFilterDialogue() }, UIPreferences.paddingSettings)
-        CardText(this, box,
-                "Text product notifications: " + NotificationTextProduct.showAll(),
-                UIPreferences.textSizeNormal,
-                UIPreferences.paddingSettings
-        )
+        box.addWidget(CardText(this, "Notification sound chooser", UIPreferences.textSizeNormal, { notifSoundPicker() }, UIPreferences.paddingSettings))
+        box.addWidget(CardText(this, "WFO notification filter", UIPreferences.textSizeNormal, { showWFONotificationFilterDialogue() }, UIPreferences.paddingSettings))
+        box.addWidget(CardText(this,
+            "Text product notifications: " + NotificationTextProduct.showAll(),
+            UIPreferences.textSizeNormal,
+            UIPreferences.paddingSettings
+        ))
     }
 
     private fun addSwitch() {

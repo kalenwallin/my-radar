@@ -51,17 +51,18 @@ class SettingsMainActivity : BaseActivity() {
     private fun addCards() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        CardText(this, box, "About wX", textSize, SettingsAboutActivity::class.java, padding)
-        CardText(this, box, "Celsius to fahrenheit table", textSize,
-                { Route.text(this, UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table") }, padding)
-        CardText(this, box, "Colors", textSize, SettingsColorsActivity::class.java, padding)
-        CardText(this, box, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding)
-        CardText(this, box, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding)
-        notifCard = CardText(this, box, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
-        CardText(this, box, "PlayList", textSize, { Route.playlist(this) }, padding)
-        CardText(this, box, "Radar", textSize, SettingsRadarActivity::class.java, padding)
-        CardText(this, box, "User Interface", textSize, SettingsUIActivity::class.java, padding)
-        CardText(this, box, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding)
+        box.addWidget(CardText(this, "About wX", textSize, SettingsAboutActivity::class.java, padding))
+        box.addWidget(CardText(this, "Celsius to fahrenheit table", textSize,
+                { Route.text(this, UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table") }, padding))
+        box.addWidget(CardText(this, "Colors", textSize, SettingsColorsActivity::class.java, padding))
+        box.addWidget(CardText(this, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding))
+        box.addWidget(CardText(this, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding))
+        notifCard = CardText(this, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
+        box.addWidget(notifCard)
+        box.addWidget(CardText(this, "PlayList", textSize, { Route.playlist(this) }, padding))
+        box.addWidget(CardText(this, "Radar", textSize, SettingsRadarActivity::class.java, padding))
+        box.addWidget(CardText(this, "User Interface", textSize, SettingsUIActivity::class.java, padding))
+        box.addWidget(CardText(this, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding))
     }
 
     private fun updateNotificationStatus() {

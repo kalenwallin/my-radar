@@ -39,12 +39,13 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         box = VBox.fromResource(this)
         NexradUtil.colorPaletteProducts.filter { it != 165 }.forEach { product ->
-            val card = CardText(this, box,
+            val card = CardText(this,
                     NexradUtil.productCodeStringToName[product] + ": " + ColorPalette.radarColorPalette[product],
                     UIPreferences.textSizeNormal,
                     { Route(this, SettingsColorPaletteActivity::class.java, SettingsColorPaletteActivity.TYPE, arrayOf(product.toString())) },
                     UIPreferences.paddingSettings
             )
+            box.addWidget(card)
             cardColorPalettes.add(card)
         }
     }
