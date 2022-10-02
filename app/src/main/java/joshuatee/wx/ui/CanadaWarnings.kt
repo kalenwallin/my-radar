@@ -92,7 +92,7 @@ class CanadaWarnings(private val activity: Activity, private val box: VBox, priv
             val location = listLocName[index]
             cardText.connect { getWarningDetail(url, location) }
         }
-        CanadaLegal(activity, box.get(), GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
+        CanadaLegal(activity, box, GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
     }
 
     val title get() = provinceToLabel[province] + " (" + listLocUrl.size + ")"

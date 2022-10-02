@@ -155,7 +155,7 @@ class Nhc(val context: Context, box: VBox) {
         boxText.removeChildren()
         val muteStr = Utility.readPref(context, "NOTIF_NHC_MUTE", "")
         notificationCard = CardText(context, cardNotificationHeaderText + muteStr)
-        boxText.addWidget(notificationCard!!.get())
+        boxText.addWidget(notificationCard!!)
         notificationCard?.connect { clearNhcNotificationBlock() }
         if (muteStr != "") {
             notificationCard?.visibility = View.VISIBLE

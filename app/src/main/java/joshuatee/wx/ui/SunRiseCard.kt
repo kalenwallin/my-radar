@@ -26,7 +26,7 @@ import android.widget.ScrollView
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.UtilityTimeSunMoon
 
-class SunRiseCard(context: Context, latLon: LatLon, scrollView: ScrollView) {
+class SunRiseCard(context: Context, latLon: LatLon, scrollView: ScrollView) : Widget {
 
     val sunriseCard = CardText(context)
 
@@ -36,5 +36,5 @@ class SunRiseCard(context: Context, latLon: LatLon, scrollView: ScrollView) {
         sunriseCard.text = UtilityTimeSunMoon.getForHomeScreen(context, latLon)
     }
 
-    fun get() = sunriseCard.get()
+    override fun getView() = sunriseCard.getView()
 }

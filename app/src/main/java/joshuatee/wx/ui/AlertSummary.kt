@@ -49,7 +49,7 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
         if (UtilityUI.isLandScape(context)) {
             mainBox.makeHorizontal()
         }
-        textBox.addWidget(cardText.get())
+        textBox.addWidget(cardText)
         mainBox.addWidget(image.get())
         mainBox.addLayout(textBox.get())
     }
@@ -66,7 +66,7 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
     fun updateContent(data: String, filterOriginal: String, firstRun: Boolean) {
         textBox.removeChildrenAndLayout()
         scrollView.smoothScrollTo(0, 0)
-        textBox.addWidget(cardText.get())
+        textBox.addWidget(cardText)
         if (UtilityUI.isLandScape(context)) {
             image.set2(bitmap, 2)
         } else {

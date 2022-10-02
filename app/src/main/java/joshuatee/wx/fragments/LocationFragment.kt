@@ -364,7 +364,7 @@ class LocationFragment : Fragment() {
         val hazUrlCa = hazards.hazards
         hazardsCards.last().connect { Route.text(activityReference, Utility.fromHtml(hazUrlCa), hazUrl) }
         if (!hazUrl.startsWith("NO WATCHES OR WARNINGS IN EFFECT")) {
-            boxHazards?.addWidget(hazardsCards.last().get())
+            boxHazards?.addWidget(hazardsCards.last())
         }
     }
 
@@ -410,7 +410,7 @@ class LocationFragment : Fragment() {
                 hazardsCards.last().setupHazard()
                 hazardsCards.last().text = title.uppercase(Locale.US)
                 hazardsCards.last().connect { Route.hazard(activityReference, hazards.urls[z]) }
-                boxHazards?.addWidget(hazardsCards.last().get())
+                boxHazards?.addWidget(hazardsCards.last())
             } else {
                 hazardsCards.add(CardText(activityReference))
             }
@@ -466,11 +466,11 @@ class LocationFragment : Fragment() {
                 }
                 if (Location.isUS) {
                     val sunRiseCard = SunRiseCard(activityReference, Location.latLon, scrollView)
-                    boxForecast?.addWidget(sunRiseCard.get())
+                    boxForecast?.addWidget(sunRiseCard)
                 }
             }
             if (!Location.isUS && UIPreferences.homescreenFav.contains("TXT-7DAY2")) {
-                CanadaLegal(activityReference, boxForecast!!.get(), UtilityCanada.getLocationUrl(Location.x, Location.y))
+                CanadaLegal(activityReference, boxForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
             }
         }
     }

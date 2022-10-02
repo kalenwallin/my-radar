@@ -29,7 +29,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 
-class CanadaLegal(context: Context, box: LinearLayout, url: String) {
+class CanadaLegal(context: Context, box: VBox, url: String) {
 
     private val text = CardText(context)
 
@@ -38,6 +38,6 @@ class CanadaLegal(context: Context, box: LinearLayout, url: String) {
         text.center()
         text.connect { Route(context, Intent.ACTION_VIEW, Uri.parse(url)) }
         text.text = context.resources.getText(R.string.main_screen_ca_disclaimor).toString()
-        box.addView(text.get())
+        box.addWidget(text)
     }
 }

@@ -35,7 +35,7 @@ import joshuatee.wx.audio.UtilityTtsTranslations
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 
-class CardText(context: Context) {
+class CardText(context: Context) : Widget {
 
     private val card = Card(context)
     private val tv = MaterialTextView(context)
@@ -51,23 +51,24 @@ class CardText(context: Context) {
         card.addWidget(tv)
     }
 
+    // TODO FIXME move box out of constructors
     constructor(context: Context, box: VBox) : this(context) {
-        box.addWidget(get())
+        box.addWidget(getView())
     }
 
     constructor(context: Context, box: VBox, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
-        box.addWidget(get())
+        box.addWidget(getView())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
     }
 
     constructor(context: Context, box: VBox, toolbar: Toolbar, toolbarBottom: Toolbar, textValue: String) : this(context) {
-        box.addWidget(get())
+        box.addWidget(getView())
         connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
         text = textValue
     }
 
     constructor(context: Context, box: VBox, toolbar: Toolbar) : this(context) {
-        box.addWidget(get())
+        box.addWidget(getView())
         connect { UtilityToolbar.showHide(toolbar) }
     }
 
@@ -79,7 +80,7 @@ class CardText(context: Context) {
     constructor(context: Context, box: VBox, text: String) : this(context) {
         tv.text = text
         tv.isFocusable = false
-        box.addWidget(get())
+        box.addWidget(getView())
     }
 
     constructor(context: Context, text: String, textSize: Float) : this(context, text) {
@@ -103,7 +104,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addView(get())
+        box.addView(getView())
     }
 
     constructor(context: Context, box: LinearLayout, text: String, textSize: TextSize) : this(
@@ -112,7 +113,7 @@ class CardText(context: Context) {
     ) {
         refreshTextSize(textSize)
         tv.isFocusable = false
-        box.addView(get())
+        box.addView(getView())
     }
 
     // used in SettingsNotificationsActivity
@@ -126,7 +127,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addWidget(get())
+        box.addWidget(getView())
     }
 
     constructor(context: Context, box: VBox, text: String, textSize: Float, fn: () -> Unit, padding: Int) : this(
@@ -139,7 +140,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addWidget(get())
+        box.addWidget(getView())
         connect { fn() }
     }
 
@@ -153,7 +154,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addWidget(get())
+        box.addWidget(getView())
         connect { Route(context, clazz) }
     }
 
@@ -176,7 +177,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addView(get())
+        box.addView(getView())
         connect { Route(context, clazz) }
     }
 
@@ -191,7 +192,7 @@ class CardText(context: Context) {
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
-        box.addView(get())
+        box.addView(getView())
         connect { Route(context, clazz) }
     }
 
@@ -233,7 +234,7 @@ class CardText(context: Context) {
         tv.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
     }
 
-    fun get() = card.get()
+    override fun getView() = card.get()
 
     var visibility
         get() = card.visibility

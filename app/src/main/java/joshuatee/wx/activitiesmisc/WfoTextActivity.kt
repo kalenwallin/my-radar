@@ -77,7 +77,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var oldProduct = ""
     private var oldWfo = ""
     private val wfoListPerState = mutableListOf<String>()
-    private val cardList = mutableListOf<CardView>()
+    private val cardList = mutableListOf<View>()
     private lateinit var cardText: CardText
     private lateinit var navDrawer: NavDrawer
     private lateinit var scrollView: ScrollView
@@ -109,7 +109,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
         setupProductSite()
         title = product
-        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(cardText.get(), scrollView))
+        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(cardText.getView(), scrollView))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
         getContent()
     }
@@ -317,7 +317,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         wfoProd.forEach {
             val textCard = CardText(this, box)
             textCard.setTextAndTranslate(it)
-            cardList.add(textCard.get())
+            cardList.add(textCard.getView())
         }
     }
 

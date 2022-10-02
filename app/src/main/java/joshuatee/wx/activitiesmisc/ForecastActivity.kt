@@ -124,7 +124,7 @@ class ForecastActivity : BaseActivity() {
             sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(sevenDayCard.get())
         }
-        boxForecast.addWidget(SunRiseCard(this, latLon, scrollView).get())
+        boxForecast.addWidget(SunRiseCard(this, latLon, scrollView))
     }
 
     private fun setupHazardCards() {
@@ -135,7 +135,7 @@ class ForecastActivity : BaseActivity() {
             hazardCards.last().setupHazard()
             hazardCards.last().text = hazards.titles[z].uppercase(Locale.US)
             hazardCards.last().connect { Route.hazard(this, hazards.urls[z]) }
-            boxHazards.addWidget(hazardCards.last().get())
+            boxHazards.addWidget(hazardCards.last())
         }
     }
 
