@@ -55,15 +55,14 @@ open class Image : Widget {
         card.addWidget(img)
     }
 
-    constructor(context: Context, box: HBox, bitmap: Bitmap, numberAcross: Int = 1) {
-        this.context = context
-        card = Card(context)
-        img = TouchImageView2(context)
-        img.layoutParams = layoutParams
-        UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
-        card.addWidget(img)
-        box.addWidget(getView())
-    }
+//    constructor(context: Context, bitmap: Bitmap, numberAcross: Int = 1) {
+//        this.context = context
+//        card = Card(context)
+//        img = TouchImageView2(context)
+//        img.layoutParams = layoutParams
+//        UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
+//        card.addWidget(img)
+//    }
 
     constructor(context: Context, box: VBox, toolbar: Toolbar, bitmap: Bitmap) {
         this.context = context

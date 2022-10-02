@@ -45,7 +45,8 @@ class ImageSummary(context: Context, box: VBox, bitmaps: List<Bitmap>) {
             if (index % imagesPerRow == 0) {
                 boxRows.add(HBox(context, box.get()))
             }
-            images.add(Image(context, boxRows.last(), bitmap, imagesPerRow))
+            images.add(Image(context, bitmap, imagesPerRow))
+            boxRows.last().addWidget(images.last())
         }
     }
 
