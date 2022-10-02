@@ -29,7 +29,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.external.ExternalPoint
 import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.NotificationPreferences
@@ -47,7 +47,7 @@ internal object NotificationMpd {
         var notificationUrls = ""
         if (NotificationPreferences.alertWpcMpdNotification || UIPreferences.checkwpc || locationNeedsMpd()) {
             try {
-                val mpdData = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.getImmediate(context)
+                val mpdData = PolygonWatch.polygonDataByType[PolygonType.MPD]!!.getImmediate(context)
                 mpdData.numberList.forEachIndexed { index, s ->
                     if (NotificationPreferences.alertWpcMpdNotification) {
                         notificationUrls += sendMpd(context, "CONUS", s, mpdData.htmlList[index].replace("<.*?>".toRegex(), " "))
@@ -61,8 +61,8 @@ internal object NotificationMpd {
     }
 
     fun sendLocation(context: Context): String {
-        val textMcd = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
-        val textMcdNoList = ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.numberList.value
+        val textMcd = PolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value
+        val textMcdNoList = PolygonWatch.polygonDataByType[PolygonType.MPD]!!.numberList.value
         var notificationUrls = ""
         val items = RegExp.colon.split(textMcd)
         val mpdNumbers = RegExp.colon.split(textMcdNoList)

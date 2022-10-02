@@ -25,7 +25,7 @@ import android.graphics.Color
 import android.os.Bundle
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.objects.ObjectPolygonWarning
+import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.RadarGeometry
@@ -74,7 +74,7 @@ class SettingsColorsActivity : BaseActivity() {
                 "NWS Forecast Icon Bottom color" to "NWS_ICON_BOTTOM_COLOR",
                 "Nexrad Radar Background color" to "NEXRAD_RADAR_BACKGROUND_COLOR"
         )
-        ObjectPolygonWarning.polygonDataByType.values.forEach {
+        PolygonWarning.polygonDataByType.values.forEach {
             if (it.type != PolygonWarningType.FlashFloodWarning &&  it.type != PolygonWarningType.ThunderstormWarning && it.type != PolygonWarningType.TornadoWarning) {
                 mapColorToPref[it.name + " color"] = it.prefTokenColor
             }

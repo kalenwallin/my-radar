@@ -29,7 +29,7 @@ import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.objects.ObjectPolygonWarning
+import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
@@ -40,11 +40,11 @@ internal object NotificationTornado {
         var notificationUrls = ""
         if (NotificationPreferences.alertTornadoNotification || UIPreferences.checktor) {
             try {
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.FlashFloodWarning]!!.download()
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.download()
-                ObjectPolygonWarning.polygonDataByType[PolygonWarningType.ThunderstormWarning]!!.download()
+                PolygonWarning.polygonDataByType[PolygonWarningType.FlashFloodWarning]!!.download()
+                PolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.download()
+                PolygonWarning.polygonDataByType[PolygonWarningType.ThunderstormWarning]!!.download()
                 if (NotificationPreferences.alertTornadoNotification) {
-                    notificationUrls += checkAndSend(context, ObjectPolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.getData())
+                    notificationUrls += checkAndSend(context, PolygonWarning.polygonDataByType[PolygonWarningType.TornadoWarning]!!.getData())
                 }
             } catch (e: Exception) {
                 UtilityLog.handleException(e)

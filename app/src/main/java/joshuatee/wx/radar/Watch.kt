@@ -25,13 +25,13 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.PolygonWatch
 
 internal object Watch {
 
     fun add(projectionNumbers: ProjectionNumbers, polygonType: PolygonType): List<Double> {
         val warningList = mutableListOf<Double>()
-        val prefToken = ObjectPolygonWatch.polygonDataByType[polygonType]!!.latLonList.value
+        val prefToken = PolygonWatch.polygonDataByType[polygonType]!!.latLonList.value
         if (prefToken != "") {
             val polygons = prefToken.split(":").dropLastWhile { it.isEmpty() }
             polygons.forEach { polygon ->
@@ -46,11 +46,11 @@ internal object Watch {
         val numberList: List<String>
         val watchLatLon: String
         if (type == PolygonType.WATCH) {
-            watchLatLon= ObjectPolygonWatch.watchLatlonCombined.value
-            numberList = ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.numberList.value.split(":")
+            watchLatLon= PolygonWatch.watchLatlonCombined.value
+            numberList = PolygonWatch.polygonDataByType[PolygonType.WATCH]!!.numberList.value.split(":")
         } else {
-            numberList = ObjectPolygonWatch.polygonDataByType[type]!!.numberList.value.split(":")
-            watchLatLon= ObjectPolygonWatch.polygonDataByType[type]!!.latLonList.value
+            numberList = PolygonWatch.polygonDataByType[type]!!.numberList.value.split(":")
+            watchLatLon= PolygonWatch.polygonDataByType[type]!!.latLonList.value
         }
         val polygons = watchLatLon.split(":").dropLastWhile { it.isEmpty() }
         var notFound = true

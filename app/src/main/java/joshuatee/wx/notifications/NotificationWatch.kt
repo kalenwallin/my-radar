@@ -24,7 +24,7 @@ package joshuatee.wx.notifications
 import android.content.Context
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
@@ -38,7 +38,7 @@ internal object NotificationWatch {
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         if (NotificationPreferences.alertSpcWatchNotification || UIPreferences.checkspc) {
             try {
-                val watchData = ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]!!.getImmediate(context)
+                val watchData = PolygonWatch.polygonDataByType[PolygonType.WATCH]!!.getImmediate(context)
                 watchData.numberList.forEachIndexed { index, watchNumber ->
                     if (NotificationPreferences.alertSpcWatchNotification) {
                         val label = "(CONUS) SPC Watch #$watchNumber"

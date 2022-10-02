@@ -24,8 +24,8 @@ package joshuatee.wx.settings
 import android.content.Context
 import android.graphics.Color
 import joshuatee.wx.MyApplication
-import joshuatee.wx.objects.ObjectPolygonWarning
-import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.PolygonWarning
+import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.*
 import joshuatee.wx.radar.Metar
@@ -206,14 +206,14 @@ object RadarPreferences {
     }
 
     fun initGenericRadarWarnings(context: Context) {
-        ObjectPolygonWarning.load(context)
+        PolygonWarning.load(context)
     }
 
     private fun resetTimerOnRadarPolygons() {
-        ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]?.timer?.resetTimer()
-        ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]?.timer?.resetTimer()
-        ObjectPolygonWatch.polygonDataByType[PolygonType.WATCH]?.timer?.resetTimer()
-        ObjectPolygonWarning.polygonDataByType.values.forEach {
+        PolygonWatch.polygonDataByType[PolygonType.MCD]?.timer?.resetTimer()
+        PolygonWatch.polygonDataByType[PolygonType.MPD]?.timer?.resetTimer()
+        PolygonWatch.polygonDataByType[PolygonType.WATCH]?.timer?.resetTimer()
+        PolygonWarning.polygonDataByType.values.forEach {
             it.timer.resetTimer()
         }
         Metar.timer.resetTimer()

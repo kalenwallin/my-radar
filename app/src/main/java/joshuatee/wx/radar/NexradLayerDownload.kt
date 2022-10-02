@@ -23,8 +23,8 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.ObjectPolygonWarning
-import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.PolygonWarning
+import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
 
 object NexradLayerDownload {
@@ -40,7 +40,7 @@ object NexradLayerDownload {
         //
         // Warnings
         //
-        ObjectPolygonWarning.polygonDataByType.values.forEach {
+        PolygonWarning.polygonDataByType.values.forEach {
             if (it.isEnabled) {
                 FutureVoid(context, it::download) {
                     NexradDraw.plotWarningPolygon(it.type, wxglSurfaceView, wxglRender)
@@ -53,7 +53,7 @@ object NexradLayerDownload {
         //
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
             if (it.pref) {
-                FutureVoid(context, { ObjectPolygonWatch.polygonDataByType[it]!!.download(context) }) {
+                FutureVoid(context, { PolygonWatch.polygonDataByType[it]!!.download(context) }) {
                     NexradDraw.plotPolygons(it, wxglSurfaceView, wxglRender)
                 }
             }

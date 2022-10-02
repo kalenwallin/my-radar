@@ -30,7 +30,7 @@ import android.util.DisplayMetrics
 import android.util.TypedValue
 import java.util.concurrent.TimeUnit
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.objects.ObjectPolygonWatch
+import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radar.NexradUtil
@@ -111,7 +111,7 @@ class MyApplication : Application() {
             UIPreferences.telecineSwitchShowCountdown = preferencesTelecine.getBoolean("show-countdown", false)
             UIPreferences.telecineSwitchRecordingNotification = preferencesTelecine.getBoolean("recording-notification", false)
             Location.currentLocationStr = getInitialPreferenceString("CURRENT_LOC_FRAGMENT", "1")
-            ObjectPolygonWatch.load(context)
+            PolygonWatch.load(context)
         }
 
         fun loadGeomAndColorBuffers(context: Context) {

@@ -121,17 +121,17 @@ class NexradLongPressMenu(
             longPressList += closestRadarSites.map {
                 it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
             }
-            if ((RadarPreferences.warnings || ObjectPolygonWarning.areAnyEnabled()) && ObjectPolygonWarning.isCountNonZero()) {
+            if ((RadarPreferences.warnings || PolygonWarning.areAnyEnabled()) && PolygonWarning.isCountNonZero()) {
                 longPressList.add("Show Warning")
             }
             // Thanks to Ely
-            if (RadarPreferences.watMcd && ObjectPolygonWatch.watchLatlonCombined.value != "") {
+            if (RadarPreferences.watMcd && PolygonWatch.watchLatlonCombined.value != "") {
                 longPressList.add("Show Watch")
             }
-            if (RadarPreferences.watMcd && ObjectPolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value != "") {
+            if (RadarPreferences.watMcd && PolygonWatch.polygonDataByType[PolygonType.MCD]!!.latLonList.value != "") {
                 longPressList.add("Show MCD")
             }
-            if (RadarPreferences.mpd && ObjectPolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value != "") {
+            if (RadarPreferences.mpd && PolygonWatch.polygonDataByType[PolygonType.MPD]!!.latLonList.value != "") {
                 longPressList.add("Show MPD")
             }
             // end Thanks to Ely

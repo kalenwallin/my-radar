@@ -27,7 +27,7 @@ import joshuatee.wx.util.ProjectionNumbers
 
 internal object Warnings {
 
-    fun add(projectionNumbers: ProjectionNumbers, warn: ObjectPolygonWarning): List<Double> {
+    fun add(projectionNumbers: ProjectionNumbers, warn: PolygonWarning): List<Double> {
         val html = warn.getData()
         val warnings = ObjectWarning.parseJson(html)
         val warningList = mutableListOf<Double>()
@@ -41,7 +41,7 @@ internal object Warnings {
     }
 
     fun getCount(type: PolygonWarningType): Int {
-        val html = ObjectPolygonWarning.polygonDataByType[type]!!.getData()
+        val html = PolygonWarning.polygonDataByType[type]!!.getData()
         val warningList = ObjectWarning.parseJson(html)
         var i = 0
         for (s in warningList) {
@@ -66,7 +66,7 @@ internal object Warnings {
 
     fun show(latLon: LatLon): String {
         var html = ""
-        ObjectPolygonWarning.polygonDataByType.values.forEach {
+        PolygonWarning.polygonDataByType.values.forEach {
             if (it.isEnabled) {
                 html += it.storage.value
             }

@@ -28,7 +28,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownloadNws
 
-class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
+class PolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     var color = 0
     val storage = DataStorage(prefTokenStorage)
@@ -78,7 +78,7 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     companion object {
 
-        var polygonDataByType = mutableMapOf<PolygonWarningType, ObjectPolygonWarning>()
+        var polygonDataByType = mutableMapOf<PolygonWarningType, PolygonWarning>()
 
         // NWS default colors: https://www.weather.gov/help-map
         private val defaultColors = mapOf(
@@ -136,7 +136,7 @@ class ObjectPolygonWarning(val context: Context, val type: PolygonWarningType) {
         fun load(context: Context) {
             polygonList.forEach {
                 if (!polygonDataByType.containsKey(it)) {
-                    polygonDataByType[it] = ObjectPolygonWarning(context, it)
+                    polygonDataByType[it] = PolygonWarning(context, it)
                 } else {
                     polygonDataByType[it]!!.update()
                 }

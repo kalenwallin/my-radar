@@ -31,7 +31,7 @@ import joshuatee.wx.notifications.NotificationMpd
 import joshuatee.wx.radar.WatchData
 import joshuatee.wx.util.*
 
-class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
+class PolygonWatch(val context: Context, val type: PolygonType) {
 
     val storage: DataStorage
     val latLonList: DataStorage
@@ -177,7 +177,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
                 PolygonType.MCD,
                 PolygonType.MPD
         )
-        val polygonDataByType = mutableMapOf<PolygonType, ObjectPolygonWatch>()
+        val polygonDataByType = mutableMapOf<PolygonType, PolygonWatch>()
 
         var watchLatlonCombined = DataStorage("WATCH_LATLON_COMBINED")
 
@@ -211,7 +211,7 @@ class ObjectPolygonWatch(val context: Context, val type: PolygonType) {
         fun load(context: Context) {
             polygonList.forEach {
                 if (!polygonDataByType.containsKey(it)) {
-                    polygonDataByType[it] = ObjectPolygonWatch(context, it)
+                    polygonDataByType[it] = PolygonWatch(context, it)
                 } else {
                     polygonDataByType[it]!!.update()
                 }

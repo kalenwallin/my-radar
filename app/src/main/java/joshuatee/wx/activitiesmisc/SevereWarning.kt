@@ -21,7 +21,7 @@
 
 package joshuatee.wx.activitiesmisc
 
-import joshuatee.wx.objects.ObjectPolygonWarning
+import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.objects.PolygonWarningType
 
@@ -41,12 +41,12 @@ class SevereWarning(private val type: PolygonWarningType) {
     }
 
     fun download() {
-        ObjectPolygonWarning.polygonDataByType[type]!!.download()
+        PolygonWarning.polygonDataByType[type]!!.download()
         generateString()
     }
 
     private fun generateString() {
-        val html = ObjectPolygonWarning.polygonDataByType[type]!!.getData()
+        val html = PolygonWarning.polygonDataByType[type]!!.getData()
         warningList = ObjectWarning.parseJson(html)
     }
 
