@@ -30,7 +30,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import joshuatee.wx.util.UtilityLog
 
-class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
+class ColorPalette(val context: Context, private val colormapCode: Int) {
 
     var redValues: ByteBuffer = ByteBuffer.allocateDirect(16)
         private set
@@ -80,8 +80,8 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
         putBytes(colors[0].toInt(), colors[1].toInt(), colors[2].toInt())
     }
 
-    fun putLine(objectColorPaletteLine: ObjectColorPaletteLine) {
-        putBytes(objectColorPaletteLine.red, objectColorPaletteLine.green, objectColorPaletteLine.blue)
+    fun putLine(colorPaletteLine: ColorPaletteLine) {
+        putBytes(colorPaletteLine.red, colorPaletteLine.green, colorPaletteLine.blue)
     }
 
     fun initialize() {
@@ -107,7 +107,7 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
 
     companion object {
 
-        val colorMap = mutableMapOf<Int, ObjectColorPalette>()
+        val colorMap = mutableMapOf<Int, ColorPalette>()
         val radarColorPalette = mutableMapOf<Int, String>()
         val radarColorPaletteList = mutableMapOf<Int, String>()
 
@@ -130,7 +130,7 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
             val radarColorPaletteCode = 165
             val objectColorPalette = colorMap[radarColorPaletteCode]!!
             objectColorPalette.position(0)
-            val objectColorPaletteLines = mutableListOf<ObjectColorPaletteLine>()
+            val colorPaletteLines = mutableListOf<ColorPaletteLine>()
             val text = UtilityColorPalette.getColorMapStringFromDisk(context, radarColorPaletteCode, code)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
             lines.forEach { line ->
@@ -141,12 +141,12 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
                         line.split(" ")
                     }
                     if (items.size > 4) {
-                        objectColorPaletteLines.add(ObjectColorPaletteLine(items))
+                        colorPaletteLines.add(ColorPaletteLine(items))
                     }
                 }
             }
             val diff = 10
-            objectColorPaletteLines.forEach {
+            colorPaletteLines.forEach {
                 (0 until diff).forEach { _ ->
                     objectColorPalette.putLine(it)
                 }
@@ -209,7 +209,7 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
                 }
             }
             objectColorPalette.position(0)
-            val objectColorPaletteLines = mutableListOf<ObjectColorPaletteLine>()
+            val colorPaletteLines = mutableListOf<ColorPaletteLine>()
             var r = "0"
             var g = "0"
             var b = "0"
@@ -223,11 +223,11 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
                     }
                     if (items.size > 4) {
                         if (priorLineHas6) {
-                            objectColorPaletteLines.add(ObjectColorPaletteLine((To.double(items[1]) * prodScale + prodOffset - 1).toInt(), r, g, b))
-                            objectColorPaletteLines.add(ObjectColorPaletteLine((To.double(items[1]) * prodScale + prodOffset).toInt(), items[2], items[3], items[4]))
+                            colorPaletteLines.add(ColorPaletteLine((To.double(items[1]) * prodScale + prodOffset - 1).toInt(), r, g, b))
+                            colorPaletteLines.add(ColorPaletteLine((To.double(items[1]) * prodScale + prodOffset).toInt(), items[2], items[3], items[4]))
                             priorLineHas6 = false
                         } else {
-                            objectColorPaletteLines.add(ObjectColorPaletteLine((To.double(items[1]) * prodScale + prodOffset).toInt(), items[2], items[3], items[4]))
+                            colorPaletteLines.add(ColorPaletteLine((To.double(items[1]) * prodScale + prodOffset).toInt(), items[2], items[3], items[4]))
                         }
                         if (items.size > 7) {
                             priorLineHas6 = true
@@ -241,36 +241,36 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
             if (colorMapProductCode == 161) {
                 // pad first 16, think this is needed
                 repeat(10) {
-                    if (objectColorPaletteLines.size > 0) {
-                        objectColorPalette.putLine(objectColorPaletteLines[0])
+                    if (colorPaletteLines.size > 0) {
+                        objectColorPalette.putLine(colorPaletteLines[0])
                     }
                 }
             }
             if (colorMapProductCode == 99 || colorMapProductCode == 135) {
                 // first two levels are range folder per ICD
-                if (objectColorPaletteLines.size > 0) {
-                    objectColorPalette.putLine(objectColorPaletteLines[0])
-                    objectColorPalette.putLine(objectColorPaletteLines[0])
+                if (colorPaletteLines.size > 0) {
+                    objectColorPalette.putLine(colorPaletteLines[0])
+                    objectColorPalette.putLine(colorPaletteLines[0])
                 }
             }
-            if (objectColorPaletteLines.size > 0) {
-                (lowerEnd until objectColorPaletteLines[0].dbz).forEach { _ ->
-                    objectColorPalette.putLine(objectColorPaletteLines[0])
+            if (colorPaletteLines.size > 0) {
+                (lowerEnd until colorPaletteLines[0].dbz).forEach { _ ->
+                    objectColorPalette.putLine(colorPaletteLines[0])
                     if (scale == 2) { // 94 reflectivity
-                        objectColorPalette.putLine(objectColorPaletteLines[0])
+                        objectColorPalette.putLine(colorPaletteLines[0])
                     }
                 }
             }
-            objectColorPaletteLines.indices.forEach { index ->
-                if (index < objectColorPaletteLines.lastIndex) {
-                    val low = objectColorPaletteLines[index].dbz
-                    val lowColor = objectColorPaletteLines[index].asInt
-                    val high = objectColorPaletteLines[index + 1].dbz
-                    val highColor = objectColorPaletteLines[index + 1].asInt
+            colorPaletteLines.indices.forEach { index ->
+                if (index < colorPaletteLines.lastIndex) {
+                    val low = colorPaletteLines[index].dbz
+                    val lowColor = colorPaletteLines[index].asInt
+                    val high = colorPaletteLines[index + 1].dbz
+                    val highColor = colorPaletteLines[index + 1].asInt
                     val diff = high - low
-                    objectColorPalette.putLine(objectColorPaletteLines[index])
+                    objectColorPalette.putLine(colorPaletteLines[index])
                     if (scale == 2) {
-                        objectColorPalette.putLine(objectColorPaletteLines[index])
+                        objectColorPalette.putLine(colorPaletteLines[index])
                     }
                     (1 until diff).forEach { j ->
                         if (scale == 1) {
@@ -284,9 +284,9 @@ class ObjectColorPalette(val context: Context, private val colormapCode: Int) {
                         }
                     }
                 } else {
-                    objectColorPalette.putLine(objectColorPaletteLines[index])
+                    objectColorPalette.putLine(colorPaletteLines[index])
                     if (scale == 2) {
-                        objectColorPalette.putLine(objectColorPaletteLines[index])
+                        objectColorPalette.putLine(colorPaletteLines[index])
                     }
                 }
             }

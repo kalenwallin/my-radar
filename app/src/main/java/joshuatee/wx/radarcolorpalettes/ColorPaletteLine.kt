@@ -26,7 +26,7 @@ import joshuatee.wx.util.To
 
 // represents the items in a single line of a colorpal file
 // dbz r g b
-class ObjectColorPaletteLine {
+class ColorPaletteLine {
 
     val dbz: Int
     val red: Int

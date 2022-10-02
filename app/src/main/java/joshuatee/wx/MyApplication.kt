@@ -35,7 +35,7 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radarcolorpalettes.ColorPalettes
-import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
+import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.settings.*
 import joshuatee.wx.settings.UtilityHomeScreen
 import okhttp3.Interceptor
@@ -103,8 +103,8 @@ class MyApplication : Application() {
             RadarPreferences.radarGeometrySetColors()
             NotificationPreferences.initPreferences()
             NexradUtil.colorPaletteProducts.forEach {
-                ObjectColorPalette.radarColorPalette[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
-                ObjectColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
+                ColorPalette.radarColorPalette[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
+                ColorPalette.radarColorPaletteList[it] = getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
             }
             UIPreferences.cardCorners = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, preferences.getInt("CARD_CORNER_RADIUS", 0).toFloat(), dm)
             UIPreferences.telecineVideoSizePercentage = preferencesTelecine.getInt("video-size", 100)

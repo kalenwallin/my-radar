@@ -27,7 +27,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.view.View
 import joshuatee.wx.MyApplication
-import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
+import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.UtilityLog
@@ -63,9 +63,9 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
     private fun setColorWithBuffers(prodId: Int, index: Int) {
         try {
             myPaint.color = Color.rgb(
-                    ObjectColorPalette.colorMap[prodId]!!.redValues.get(index).toInt() and 0xFF,
-                    ObjectColorPalette.colorMap[prodId]!!.greenValues.get(index).toInt() and 0xFF,
-                    ObjectColorPalette.colorMap[prodId]!!.blueValues.get(index).toInt() and 0xFF
+                    ColorPalette.colorMap[prodId]!!.redValues.get(index).toInt() and 0xFF,
+                    ColorPalette.colorMap[prodId]!!.greenValues.get(index).toInt() and 0xFF,
+                    ColorPalette.colorMap[prodId]!!.blueValues.get(index).toInt() and 0xFF
             )
         } catch (e: Exception) {
             UtilityLog.handleException(e)

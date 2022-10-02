@@ -32,7 +32,7 @@ import android.graphics.Path
 import android.graphics.Paint.Style
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
+import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.*
 import java.io.IOException
@@ -105,9 +105,9 @@ internal object CanvasRadial8Bit {
                 "DSA" ->  172
                 else ->  94
             }
-            val bufR = ObjectColorPalette.colorMap[colorMapProductCode]!!.redValues
-            val bufG = ObjectColorPalette.colorMap[colorMapProductCode]!!.greenValues
-            val bufB = ObjectColorPalette.colorMap[colorMapProductCode]!!.blueValues
+            val bufR = ColorPalette.colorMap[colorMapProductCode]!!.redValues
+            val bufG = ColorPalette.colorMap[colorMapProductCode]!!.greenValues
+            val bufB = ColorPalette.colorMap[colorMapProductCode]!!.blueValues
             for (g in 0 until numberOfRadials) {
                 val angle = radialStart.float
                 binWord.mark()

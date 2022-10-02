@@ -26,7 +26,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.radar.CanvasCreate
-import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
+import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.util.UtilityFileManagement
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityImg
@@ -48,10 +48,10 @@ internal class TileObjectColorPalette(
         if (UtilityFileManagement.internalFileExist(context, "colormap" + product + this.colorMapLabel)) {
             bitmapWithText = UtilityIO.bitmapFromInternalStorage(context, "colormap" + product + this.colorMapLabel)
         } else {
-            val oldMap = ObjectColorPalette.radarColorPalette[productAsInt]!!
-            ObjectColorPalette.radarColorPalette[productAsInt] = colorMapLabel
+            val oldMap = ColorPalette.radarColorPalette[productAsInt]!!
+            ColorPalette.radarColorPalette[productAsInt] = colorMapLabel
             try {
-                ObjectColorPalette.loadColorMap(context, productAsInt)
+                ColorPalette.loadColorMap(context, productAsInt)
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
@@ -63,7 +63,7 @@ internal class TileObjectColorPalette(
             }
             bitmapWithText = UtilityImg.drawTextToBitmap(context, bitmap, colorMapLabel, textColor)
             UtilityIO.bitmapToInternalStorage(context, bitmapWithText, "colormap$product$colorMapLabel")
-            ObjectColorPalette.radarColorPalette[productAsInt] = oldMap
+            ColorPalette.radarColorPalette[productAsInt] = oldMap
         }
     }
 }

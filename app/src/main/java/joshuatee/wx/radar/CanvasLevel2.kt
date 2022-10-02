@@ -47,7 +47,7 @@ import android.graphics.Path
 import android.graphics.Paint.Style
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
-import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
+import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMath
 
@@ -106,14 +106,14 @@ internal object CanvasLevel2 {
         val colorMapProductCode: Int
         if (productCode == 153) {
             colorMapProductCode = 94
-            cR = ObjectColorPalette.colorMap[colorMapProductCode]!!.redValues
-            cG = ObjectColorPalette.colorMap[colorMapProductCode]!!.greenValues
-            cB = ObjectColorPalette.colorMap[colorMapProductCode]!!.blueValues
+            cR = ColorPalette.colorMap[colorMapProductCode]!!.redValues
+            cG = ColorPalette.colorMap[colorMapProductCode]!!.greenValues
+            cB = ColorPalette.colorMap[colorMapProductCode]!!.blueValues
         } else {
             colorMapProductCode = 99
-            cR = ObjectColorPalette.colorMap[colorMapProductCode]!!.redValues
-            cG = ObjectColorPalette.colorMap[colorMapProductCode]!!.greenValues
-            cB = ObjectColorPalette.colorMap[colorMapProductCode]!!.blueValues
+            cR = ColorPalette.colorMap[colorMapProductCode]!!.redValues
+            cG = ColorPalette.colorMap[colorMapProductCode]!!.greenValues
+            cB = ColorPalette.colorMap[colorMapProductCode]!!.blueValues
         }
         var tmpVal: Int
         while (g < numberOfRadials) {

@@ -24,7 +24,7 @@ package joshuatee.wx.radar
 import android.content.Context
 import android.graphics.Color
 import joshuatee.wx.Jni
-import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
+import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
@@ -107,11 +107,11 @@ object NexradRenderRadar {
         // decode the radar file after setting up the color map
         //
         var totalBins = 0
-        val objectColorPalette =
-                if (ObjectColorPalette.colorMap.containsKey(data.radarBuffers.productCode.toInt())) {
-                    ObjectColorPalette.colorMap[data.radarBuffers.productCode.toInt()]!!
+        val colorPalette =
+                if (ColorPalette.colorMap.containsKey(data.radarBuffers.productCode.toInt())) {
+                    ColorPalette.colorMap[data.radarBuffers.productCode.toInt()]!!
                 } else {
-                    ObjectColorPalette.colorMap[94]!!
+                    ColorPalette.colorMap[94]!!
                 }
         try {
             val fourBitProducts = listOf<Short>(56, 30, 181, 78, 80, 37, 38, 41, 57)
@@ -134,9 +134,9 @@ object NexradRenderRadar {
                                 Color.red(data.radarBuffers.bgColor).toByte(),
                                 Color.green(data.radarBuffers.bgColor).toByte(),
                                 Color.blue(data.radarBuffers.bgColor).toByte(),
-                                objectColorPalette.redValues,
-                                objectColorPalette.greenValues,
-                                objectColorPalette.blueValues,
+                                colorPalette.redValues,
+                                colorPalette.greenValues,
+                                colorPalette.blueValues,
                                 data.radarBuffers.productCode.toInt()
                         )
                     }
@@ -155,9 +155,9 @@ object NexradRenderRadar {
                             data.radarBuffers.numRangeBins,
                             data.radarBuffers.binSize,
                             data.radarBuffers.bgColor,
-                            objectColorPalette.redValues,
-                            objectColorPalette.greenValues,
-                            objectColorPalette.blueValues,
+                            colorPalette.redValues,
+                            colorPalette.greenValues,
+                            colorPalette.blueValues,
                             data.radarBuffers.productCode.toInt()
                     )
                 else
