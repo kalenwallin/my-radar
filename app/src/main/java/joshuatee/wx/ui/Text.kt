@@ -32,7 +32,7 @@ import joshuatee.wx.Extensions.setPadding
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 
-class Text(val context: Context) {
+class Text(val context: Context) : Widget {
 
     private var tv = AppCompatTextView(context)
 
@@ -160,4 +160,6 @@ class Text(val context: Context) {
     }
 
     fun get() = tv
+
+    override fun getView() = tv
 }
