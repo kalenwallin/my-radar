@@ -4,6 +4,7 @@
 
 ## 55723 2022_10_02
 * [REF] rename various classes to remove unnecessary "Object" verbiage
+* [REF] add interface Widget and start to use
 
 ## 55722 2022_10_02
 * [FIX] NWS radar mosaic sector lat/lon SOUTHMISSVLY
