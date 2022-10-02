@@ -135,7 +135,7 @@ object NotificationLocal {
     // send notifications for current conditions or seven day if configured
     //    not sent as frequently as other notifications
     //
-    internal fun sendCurrentConditionsAnd7Day(context: Context, locNum: String, x: Int, y: Int): String {
+    internal fun sendCurrentConditionsAnd7Day(context: Context, locNum: String, x: Int): String {
         val locationIndex = To.int(locNum) - 1
         var notificationUrls = ""
         val ccUpdateInterval = Utility.readPrefInt(context, "CC_NOTIFICATION_INTERVAL", 30)
@@ -155,7 +155,7 @@ object NotificationLocal {
             if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
                 Utility.writePrefLong(context, "CC" + locNum + "_LAST_UPDATE", ObjectDateTime.currentTimeMillis())
                 sendCurrentConditions(context, locationIndex, locNum, url, x)
-                send7Day(context, locationIndex, url, y)
+                send7Day(context, locationIndex, url)
             } // end if current time
         } // end if alert on cc1
         return notificationUrls
@@ -165,8 +165,8 @@ object NotificationLocal {
         if (Location.locations[locationIndex].ccNotification) {
             val locLabel = " current conditions"
             val label = "(" + Location.getName(locationIndex) + ")" + locLabel
-            val objectCurrentConditions = ObjectCurrentConditions(context, locationIndex)
-            val text = objectCurrentConditions.data + GlobalVariables.newline + objectCurrentConditions.status
+            val currentConditions = CurrentConditions(context, locationIndex)
+            val text = currentConditions.data + GlobalVariables.newline + currentConditions.status
             val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val resultIntent: Intent
             if (Location.isUS(locationIndex)) {
@@ -200,9 +200,9 @@ object NotificationLocal {
             // get forecast icon
             //
             val bitmap = if (Location.isUS(locationIndex)) {
-                UtilityForecastIcon.getIcon(context, objectCurrentConditions.iconUrl)
+                UtilityForecastIcon.getIcon(context, currentConditions.iconUrl)
             } else {
-                UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objectCurrentConditions.data, objectCurrentConditions.status))
+                UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(currentConditions.data, currentConditions.status))
             }
             val notification = UtilityNotification.createNotificationBigTextBigIcon(
                     context,
@@ -219,7 +219,7 @@ object NotificationLocal {
         }
     }
 
-    private fun send7Day(context: Context, locationIndex: Int, url: String, y: Int) {
+    private fun send7Day(context: Context, locationIndex: Int, url: String) {
         if (Location.locations[locationIndex].sevenDayNotification) {
             val label = "(" + Location.getName(locationIndex) + ")" + " 7 day"
             val objSevenDay = ObjectSevenDay(locationIndex)
@@ -258,7 +258,7 @@ object NotificationLocal {
     //
     private fun checkForNotifications(context: Context, locationIndex: Int, inBlackout: Boolean): String {
         val tornadoWarningString = "Tornado Warning"
-        val html = ObjectHazards.getHazardsHtml(Location.getLatLon(locationIndex))
+        val html = Hazards.getHazardsHtml(Location.getLatLon(locationIndex))
         var notificationUrls = ""
         val locationLabel = "(" + Location.getName(locationIndex) + ") "
         val ids = html.parseColumn("\"@id\": \"(.*?)\"")

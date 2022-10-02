@@ -50,13 +50,13 @@ internal object UtilityWidgetDownload {
                 val currentUpdateTime = ObjectDateTime.currentTimeMillis()
                 val lastUpdateTime = Utility.readPrefLong(context, "WIDGET_DOWNLOAD" + locNum + "_LAST_UPDATE", 0.toLong())
                 if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
-                    val objCc = ObjectCurrentConditions(context, locNumInt)
-                    val objHazards = ObjectHazards(locNumInt)
-                    val objSevenDay = ObjectSevenDay(locNumInt)
+                    val currentConditions = CurrentConditions(context, locNumInt)
+                    val hazards = Hazards(locNumInt)
+                    val sevenDay = ObjectSevenDay(locNumInt)
                     val updateTime = ObjectDateTime.currentTimeMillis()
                     Utility.writePrefLong(context, "WIDGET_DOWNLOAD" + locNum + "_LAST_UPDATE", updateTime)
                     if (locNum == widgetLocNum && widgetsEnabled) {
-                        UtilityWidget.widgetDownloadData(context, objCc, objSevenDay, objHazards)
+                        UtilityWidget.widgetDownloadData(context, currentConditions, sevenDay, hazards)
                     }
                 }
             }

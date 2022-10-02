@@ -71,10 +71,10 @@ class LocationFragment : Fragment() {
     private var dataNotInitialized = true
     private var locationStatusDialogue: ObjectDialogue? = null
     private val locationStatusDialogueList = mutableListOf<String>()
-    private var objectHazards = ObjectHazards()
+    private var hazards = Hazards()
     private var objectSevenDay = ObjectSevenDay()
     private var locationChanged = false
-    private var objectCurrentConditions = ObjectCurrentConditions()
+    private var currentConditions = CurrentConditions()
     private lateinit var nexradState: NexradStateMainScreen
     private lateinit var nexradLongPressMenu: NexradLongPressMenu
     private lateinit var nexradArguments: NexradArguments
@@ -241,7 +241,7 @@ class LocationFragment : Fragment() {
             }
         }
         if (UIPreferences.refreshLocMin != 0 || dataNotInitialized) {
-            if (downloadTimer.isRefreshNeeded(MyApplication.appContext) || objectCurrentConditions.latLon.toString() != Location.latLon.toString()) {
+            if (downloadTimer.isRefreshNeeded(MyApplication.appContext) || currentConditions.latLon.toString() != Location.latLon.toString()) {
                 getContent()
             }
             dataNotInitialized = false
@@ -361,7 +361,7 @@ class LocationFragment : Fragment() {
         hazardsCards.add(CardText(activityReference))
         hazardsCards.last().setupHazard()
         hazardsCards.last().text = hazUrl
-        val hazUrlCa = objectHazards.hazards
+        val hazUrlCa = hazards.hazards
         hazardsCards.last().connect { Route.text(activityReference, Utility.fromHtml(hazUrlCa), hazUrl) }
         if (!hazUrl.startsWith("NO WATCHES OR WARNINGS IN EFFECT")) {
             boxHazards?.addWidget(hazardsCards.last().get())
@@ -404,12 +404,12 @@ class LocationFragment : Fragment() {
     private fun setupHazardCards() {
         boxHazards?.removeChildrenAndLayout()
         hazardsCards.clear()
-        objectHazards.titles.forEachIndexed { z, title ->
+        hazards.titles.forEachIndexed { z, title ->
             if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, title)) {
                 hazardsCards.add(CardText(activityReference))
                 hazardsCards.last().setupHazard()
                 hazardsCards.last().text = title.uppercase(Locale.US)
-                hazardsCards.last().connect { Route.hazard(activityReference, objectHazards.urls[z]) }
+                hazardsCards.last().connect { Route.hazard(activityReference, hazards.urls[z]) }
                 boxHazards?.addWidget(hazardsCards.last().get())
             } else {
                 hazardsCards.add(CardText(activityReference))
@@ -430,18 +430,18 @@ class LocationFragment : Fragment() {
     }
 
     private fun getCc() {
-        objectCurrentConditions = ObjectCurrentConditions(MyApplication.appContext, Location.currentLocation)
-        objectCurrentConditions.timeCheck(MyApplication.appContext)
+        currentConditions = CurrentConditions(MyApplication.appContext, Location.currentLocation)
+        currentConditions.timeCheck(MyApplication.appContext)
     }
 
     private fun updateCc() {
         if (isAdded) {
             objectCardCurrentConditions?.let {
-                currentConditionsTime = objectCurrentConditions.status
+                currentConditionsTime = currentConditions.status
                 if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
-                    it.update(objectCurrentConditions, Location.isUS, radarTime)
+                    it.update(currentConditions, Location.isUS, radarTime)
                 } else {
-                    it.setTopLine(objectCurrentConditions.data)
+                    it.setTopLine(currentConditions.data)
                     it.setStatus(currentConditionsTime + radarTime)
                 }
             }
@@ -476,18 +476,18 @@ class LocationFragment : Fragment() {
     }
 
     private fun getHazards() {
-        objectHazards = if (Location.isUS(Location.currentLocation)) {
-            ObjectHazards(Location.currentLocation)
+        hazards = if (Location.isUS(Location.currentLocation)) {
+            Hazards(Location.currentLocation)
         } else {
             val html = UtilityCanada.getLocationHtml(Location.getLatLon(Location.currentLocation))
-            ObjectHazards(html)
+            Hazards(html)
         }
     }
 
     private fun updateHazards() {
         if (isAdded) {
             if (Location.isUS) {
-                if (objectHazards.titles.isEmpty()) {
+                if (hazards.titles.isEmpty()) {
                     if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
                         boxHazards?.removeChildrenAndLayout()
                         boxHazards?.visibility = View.GONE
@@ -499,8 +499,8 @@ class LocationFragment : Fragment() {
                     }
                 }
             } else {
-                if (objectHazards.getHazardsShort() != "") {
-                    val hazardsSum = objectHazards.getHazardsShort().uppercase(Locale.US)
+                if (hazards.getHazardsShort() != "") {
+                    val hazardsSum = hazards.getHazardsShort().uppercase(Locale.US)
                     if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
                         boxHazards?.visibility = View.VISIBLE
                         setupHazardCardsCA(hazardsSum)

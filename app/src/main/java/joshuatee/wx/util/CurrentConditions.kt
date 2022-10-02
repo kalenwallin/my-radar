@@ -28,7 +28,7 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.Location
 import joshuatee.wx.objects.LatLon
 
-class ObjectCurrentConditions {
+class CurrentConditions {
 
     var isUS = true
     var topLine = ""

@@ -103,9 +103,9 @@ object UtilityWidget {
         }
     }
 
-    fun widgetDownloadData(context: Context, objCc: ObjectCurrentConditions, objSevenDay: ObjectSevenDay, objHazards: ObjectHazards) {
-        val hazardRaw = objHazards.hazards
-        Utility.writePref(context, "HAZARD_WIDGET", objHazards.getHazardsShort())
+    fun widgetDownloadData(context: Context, objCc: CurrentConditions, objSevenDay: ObjectSevenDay, hazards: Hazards) {
+        val hazardRaw = hazards.hazards
+        Utility.writePref(context, "HAZARD_WIDGET", hazards.getHazardsShort())
         Utility.writePref(context, "7DAY_WIDGET", objSevenDay.sevenDayShort)
         if (objCc.data != "") {
             Utility.writePref(context, "CC_WIDGET", objCc.data)
@@ -117,7 +117,7 @@ object UtilityWidget {
         if (objSevenDay.sevenDayLong != "") {
             Utility.writePref(context, "7DAY_EXT_WIDGET", objSevenDay.sevenDayLong)
         }
-        Utility.writePref(context, "HAZARD_URL_WIDGET", objHazards.hazards)
+        Utility.writePref(context, "HAZARD_URL_WIDGET", hazards.hazards)
         Utility.writePref(context, "HAZARD_RAW_WIDGET", hazardRaw)
         if (objSevenDay.iconsAsString != "") {
             Utility.writePref(context, "7DAY_ICONS_WIDGET", objSevenDay.iconsAsString)

@@ -21,7 +21,7 @@
 
 package joshuatee.wx.util
 
-internal class ObjectForecast(
+internal class Forecast(
     val name: String,
     val temperature: String,
     val shortForecast: String,

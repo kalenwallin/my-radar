@@ -30,8 +30,8 @@ import android.widget.ScrollView
 import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.settings.Location
-import joshuatee.wx.util.ObjectCurrentConditions
-import joshuatee.wx.util.ObjectHazards
+import joshuatee.wx.util.CurrentConditions
+import joshuatee.wx.util.Hazards
 import joshuatee.wx.util.ObjectSevenDay
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
@@ -49,8 +49,8 @@ class ForecastActivity : BaseActivity() {
     companion object { const val URL = "" }
 
     private var latLon = LatLon()
-    private var objectCurrentConditions = ObjectCurrentConditions()
-    private var objectHazards = ObjectHazards()
+    private var currentConditions = CurrentConditions()
+    private var hazards = Hazards()
     private var objectSevenDay = ObjectSevenDay()
     private lateinit var objectCardCurrentConditions: ObjectCardCurrentConditions
     private lateinit var boxForecast: VBox
@@ -91,20 +91,20 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun downloadCc() {
-        objectCurrentConditions = ObjectCurrentConditions(this, latLon)
-        objectCurrentConditions.timeCheck(this)
+        currentConditions = CurrentConditions(this, latLon)
+        currentConditions.timeCheck(this)
     }
 
     private fun updateCc() {
-        objectCardCurrentConditions.update(objectCurrentConditions, true)
+        objectCardCurrentConditions.update(currentConditions, true)
     }
 
     private fun downloadHazards() {
-        objectHazards = ObjectHazards(latLon)
+        hazards = Hazards(latLon)
     }
 
     private fun updateHazards() {
-        if (objectHazards.titles.isEmpty()) {
+        if (hazards.titles.isEmpty()) {
             boxHazards.removeChildrenAndLayout()
             boxHazards.visibility = View.GONE
         } else {
@@ -130,11 +130,11 @@ class ForecastActivity : BaseActivity() {
     private fun setupHazardCards() {
         boxHazards.removeChildrenAndLayout()
         hazardCards.clear()
-        objectHazards.titles.indices.forEach { z ->
+        hazards.titles.indices.forEach { z ->
             hazardCards.add(CardText(this))
             hazardCards.last().setupHazard()
-            hazardCards.last().text = objectHazards.titles[z].uppercase(Locale.US)
-            hazardCards.last().connect { Route.hazard(this, objectHazards.urls[z]) }
+            hazardCards.last().text = hazards.titles[z].uppercase(Locale.US)
+            hazardCards.last().connect { Route.hazard(this, hazards.urls[z]) }
             boxHazards.addWidget(hazardCards.last().get())
         }
     }

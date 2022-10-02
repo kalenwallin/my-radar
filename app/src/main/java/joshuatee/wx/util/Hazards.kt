@@ -28,7 +28,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.Location
 
-class ObjectHazards {
+class Hazards {
 
     private var hazardsShort = ""
     var urls = listOf<String>()

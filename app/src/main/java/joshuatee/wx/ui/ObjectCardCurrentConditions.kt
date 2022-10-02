@@ -27,7 +27,7 @@ import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.Location
-import joshuatee.wx.util.ObjectCurrentConditions
+import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.UtilityForecastIcon
 
 class ObjectCardCurrentConditions(val context: Context, version: Int) {
@@ -97,7 +97,7 @@ class ObjectCardCurrentConditions(val context: Context, version: Int) {
         }
     }
 
-    fun update(objCc: ObjectCurrentConditions, isUS: Boolean, radarTime: String = "") {
+    fun update(objCc: CurrentConditions, isUS: Boolean, radarTime: String = "") {
         if (isUS) {
             photo.set(UtilityForecastIcon.getIcon(context, objCc.iconUrl))
         } else {

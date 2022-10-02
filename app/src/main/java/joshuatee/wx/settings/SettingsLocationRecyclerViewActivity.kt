@@ -27,7 +27,7 @@ import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.ObjectCurrentConditions
+import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.To
 
 class SettingsLocationRecyclerViewActivity : BaseActivity() {
@@ -39,7 +39,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     private var locations = mutableListOf<String>()
     private lateinit var recyclerView: ObjectRecyclerViewGeneric
     private lateinit var settingsLocationAdapterList: SettingsLocationAdapterList
-    private var currentConditions = mutableListOf<ObjectCurrentConditions>()
+    private var currentConditionsList = mutableListOf<CurrentConditions>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_recyclerview, null, false)
@@ -54,22 +54,22 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        currentConditions.clear()
+        currentConditionsList.clear()
         FutureVoid(this, ::download, ::update)
     }
 
     private fun download() {
         Location.locations.indices.forEach { index ->
-            currentConditions.add(ObjectCurrentConditions(this, index))
-            currentConditions.last().format()
+            currentConditionsList.add(CurrentConditions(this, index))
+            currentConditionsList.last().format()
         }
     }
 
     private fun update() {
         locations.clear()
         Location.locations.forEachIndexed { index, location ->
-            location.updateObservation(currentConditions[index].topLine)
-            locations.add(currentConditions[index].topLine)
+            location.updateObservation(currentConditionsList[index].topLine)
+            locations.add(currentConditionsList[index].topLine)
         }
         settingsLocationAdapterList.notifyDataSetChanged()
     }
