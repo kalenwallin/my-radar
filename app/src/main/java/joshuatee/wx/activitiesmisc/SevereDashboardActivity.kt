@@ -163,7 +163,8 @@ class SevereDashboardActivity : BaseActivity() {
             if (it % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImages.get()))
             }
-            val card = Image(this, boxRows.last(), bitmaps[it], imagesPerRow)
+            val card = Image(this, bitmaps[it], imagesPerRow)
+            boxRows.last().addWidget(card)
             if (it < 2) {
                 if (it == 0) {
                     card.connect { Route.usAlerts(this) }

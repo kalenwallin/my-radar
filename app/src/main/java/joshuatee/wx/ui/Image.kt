@@ -37,6 +37,12 @@ open class Image : Widget {
     internal val layoutParams = TableLayout.LayoutParams(TableLayout.LayoutParams.WRAP_CONTENT, TableLayout.LayoutParams.WRAP_CONTENT)
     var bitmap = UtilityImg.getBlankBitmap()
 
+    constructor(context: Context) {
+        this.context = context
+        img = TouchImageView2(context)
+        card = Card(context)
+    }
+
     constructor(context: Context, bitmap: Bitmap) {
         this.context = context
         card = Card(context)
@@ -55,41 +61,14 @@ open class Image : Widget {
         card.addWidget(img)
     }
 
-//    constructor(context: Context, bitmap: Bitmap, numberAcross: Int = 1) {
-//        this.context = context
-//        card = Card(context)
-//        img = TouchImageView2(context)
-//        img.layoutParams = layoutParams
-//        UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
-//        card.addWidget(img)
-//    }
-
-    constructor(context: Context, box: VBox, toolbar: Toolbar, bitmap: Bitmap) {
+    constructor(context: Context, toolbar: Toolbar, bitmap: Bitmap) {
         this.context = context
         card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img)
         card.addWidget(img)
-        box.addWidget(getView())
         connect { UtilityToolbar.showHide(toolbar) }
-    }
-
-    constructor(context: Context, box: VBox, toolbar: Toolbar, toolbarBottom: Toolbar, bitmap: Bitmap) {
-        this.context = context
-        card = Card(context)
-        img = TouchImageView2(context)
-        img.layoutParams = layoutParams
-        UtilityImg.resizeViewSetImgInCard(bitmap, img)
-        card.addWidget(img)
-        box.addWidget(getView())
-        connect { UtilityToolbar.showHide(toolbar, toolbarBottom) }
-    }
-
-    constructor(context: Context) {
-        this.context = context
-        img = TouchImageView2(context)
-        card = Card(context)
     }
 
     open fun set(bitmap: Bitmap, numberAcross: Int = 1) {

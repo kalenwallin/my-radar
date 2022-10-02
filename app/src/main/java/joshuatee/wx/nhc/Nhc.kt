@@ -176,9 +176,13 @@ class Nhc(val context: Context, box: VBox) {
             val image = if (numberOfImages % imagesPerRow == 0) {
                 val hbox = HBox(context, boxImages.get())
                 boxRows.add(hbox)
-                Image(context, hbox, bitmap, imagesPerRow)
+                val image = Image(context, bitmap, imagesPerRow)
+                hbox.addWidget(image)
+                image
             } else {
-                Image(context, boxRows.last(), bitmap, imagesPerRow)
+                val image = Image(context, bitmap, imagesPerRow)
+                boxRows.last().addWidget(image)
+                image
             }
             numberOfImages += 1
             image.connect { Route.image(context, urls[index], imageTitles[index]) }

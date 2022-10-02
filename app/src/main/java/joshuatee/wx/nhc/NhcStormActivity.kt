@@ -120,7 +120,8 @@ class NhcStormActivity : BaseActivity() {
                 if (index % imagesPerRow == 0) {
                     boxRows.add(HBox(this, boxImage.get()))
                 }
-                val image = Image(this, boxRows.last(), bitmap, imagesPerRow)
+                val image = Image(this, bitmap, imagesPerRow)
+                boxRows.last().addWidget(image)
                 image.connect {
                     var url = stormData.baseUrl
                     if (imageUrls[index] == "WPCQPF_sm2.gif" || imageUrls[index] == "WPCERO_sm2.gif") {
@@ -132,24 +133,6 @@ class NhcStormActivity : BaseActivity() {
             }
         }
     }
-
-//    fun showImages() {
-//        boxImage.removeChildrenAndLayout()
-//        bitmaps.filter { it.width > 100 }.forEachIndexed { index, bitmap ->
-//            if (index % imagesPerRow == 0) {
-//                boxRows.add(HBox(this, boxImage.get()))
-//            }
-//            val image = Image(this, boxRows.last(), bitmap, imagesPerRow)
-//            image.connect {
-//                var url = stormData.baseUrl
-//                if (imageUrls[index] == "WPCQPF_sm2.gif" || imageUrls[index] == "WPCERO_sm2.gif") {
-//                    url = url.dropLast(2)
-//                }
-//                val fullUrl = url + imageUrls[index]
-//                Route.image(this, fullUrl, "")
-//            }
-//        }
-//    }
 
     fun showText(s: String) {
         boxText.removeChildrenAndLayout()

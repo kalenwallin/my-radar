@@ -62,7 +62,7 @@ class CanadaWarnings(private val activity: Activity, private val box: VBox, priv
 
     fun showData() {
         box.removeChildrenAndLayout()
-        Image(activity, box, toolbar, bitmap)
+        box.addWidget(Image(activity, toolbar, bitmap))
         var locWarning: String
         var locWatch: String
         var locStatement: String

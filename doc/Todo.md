@@ -16,7 +16,7 @@
 * [REF] sync DistanceUnit with swift
 * [REF] for UtilityLocation add OfficeTypeEnum with WFO, RADAR, SOUNDING (standardize case)
 * [REF] sync up tdwr array with swift port (GlobalArrays)
-* [REF] CardText and Image - remove box from constructors
+* [REF] CardText - remove box from constructors
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
