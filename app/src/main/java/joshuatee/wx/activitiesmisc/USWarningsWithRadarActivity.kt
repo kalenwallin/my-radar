@@ -32,7 +32,7 @@ import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectAlertSummary
+import joshuatee.wx.ui.AlertSummary
 import joshuatee.wx.ui.ObjectNavDrawer
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityDownloadNws
@@ -55,7 +55,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
     private var region = ""
     private var firstRun = true
     private lateinit var objectNavDrawer: ObjectNavDrawer
-    private lateinit var objectAlertSummary: ObjectAlertSummary
+    private lateinit var alertSummary: AlertSummary
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
 
@@ -71,23 +71,23 @@ class USWarningsWithRadarActivity : BaseActivity() {
         region = arguments[1]
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
-        objectAlertSummary = ObjectAlertSummary(this, box, scrollView)
+        alertSummary = AlertSummary(this, box, scrollView)
         setupNavDrawer()
         objectToolbar.connectClick { objectNavDrawer.open() }
         getContent()
     }
 
     private fun setupNavDrawer() {
-        objectNavDrawer = ObjectNavDrawer(this, objectAlertSummary.filterArray)
+        objectNavDrawer = ObjectNavDrawer(this, alertSummary.filterArray)
         objectNavDrawer.connect { _, _, position, _ ->
             objectNavDrawer.setItemChecked(position)
             objectNavDrawer.close()
-            if (objectAlertSummary.filterArray[position].length != 2) {
-                filter = "^" + objectAlertSummary.filterArray[position]
+            if (alertSummary.filterArray[position].length != 2) {
+                filter = "^" + alertSummary.filterArray[position]
                 region = "us"
             } else {
                 filter = ".*?"
-                region = objectAlertSummary.filterArray[position].lowercase(Locale.US)
+                region = alertSummary.filterArray[position].lowercase(Locale.US)
             }
             getContent()
         }
@@ -100,7 +100,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
 
     private fun getContent() {
         FutureText2(this, ::downloadText, ::updateText)
-        FutureBytes(this, "https://forecast.weather.gov/wwamap/png/US.png", objectAlertSummary::updateImage)
+        FutureBytes(this, "https://forecast.weather.gov/wwamap/png/US.png", alertSummary::updateImage)
     }
 
     private fun downloadText(): String {
@@ -118,10 +118,10 @@ class USWarningsWithRadarActivity : BaseActivity() {
     }
 
     private fun updateText(html: String) {
-        objectAlertSummary.updateContent(html, filter, firstRun)
-        title = objectAlertSummary.getTitle(region)
+        alertSummary.updateContent(html, filter, firstRun)
+        title = alertSummary.getTitle(region)
         if (firstRun) {
-            objectNavDrawer.updateLists(objectAlertSummary.navList)
+            objectNavDrawer.updateLists(alertSummary.navList)
             firstRun = false
         }
     }
