@@ -27,7 +27,7 @@ import java.nio.ByteOrder
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.radarcolorpalettes.ObjectColorPalette
 
-class ObjectOglRadarBuffers(val context: Context, var bgColor: Int) : ObjectOglBuffers() {
+class OglRadarBuffers(val context: Context, var bgColor: Int) : OglBuffers() {
 
     var fileName = "nids"
     var numberOfRadials = 360

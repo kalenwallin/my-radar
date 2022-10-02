@@ -37,7 +37,7 @@ internal object NexradDecodeEightBit {
 
     private const val M_180_div_PI = (180.0 / PI).toFloat()
 
-    fun andCreateRadials(context: Context, radarBuffers: ObjectOglRadarBuffers): Int {
+    fun andCreateRadials(context: Context, radarBuffers: OglRadarBuffers): Int {
         var totalBins = 0
         try {
             val dataInputStream = UtilityIO.uncompress(context, radarBuffers.fileName)
@@ -132,7 +132,7 @@ internal object NexradDecodeEightBit {
     }
 
     // level2
-    fun createRadials(radarBuffers: ObjectOglRadarBuffers, binBuff: ByteBuffer, radialStart: ByteBuffer): Int {
+    fun createRadials(radarBuffers: OglRadarBuffers, binBuff: ByteBuffer, radialStart: ByteBuffer): Int {
         radarBuffers.colormap.redValues.put(0, Color.red(radarBuffers.bgColor).toByte())
         radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
         radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())

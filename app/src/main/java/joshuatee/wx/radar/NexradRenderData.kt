@@ -29,33 +29,33 @@ import joshuatee.wx.settings.RadarPreferences
 class NexradRenderData(val context: Context) {
 
     private val zoomToHideMiscFeatures = 0.5f
-    val radarBuffers = ObjectOglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
+    val radarBuffers = OglRadarBuffers(context, RadarPreferences.nexradBackgroundColor)
     val geographicBuffers = mapOf(
-            RadarGeometryTypeEnum.StateLines to ObjectOglBuffers(RadarGeometryTypeEnum.StateLines, 0.0f),
-            RadarGeometryTypeEnum.CaLines to ObjectOglBuffers(RadarGeometryTypeEnum.CaLines, 0.0f),
-            RadarGeometryTypeEnum.MxLines to ObjectOglBuffers(RadarGeometryTypeEnum.MxLines, 0.0f),
-            RadarGeometryTypeEnum.CountyLines to ObjectOglBuffers(RadarGeometryTypeEnum.CountyLines, 0.75f),
-            RadarGeometryTypeEnum.HwLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwLines, 0.45f),
-            RadarGeometryTypeEnum.HwExtLines to ObjectOglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.0f),
-            RadarGeometryTypeEnum.LakeLines to ObjectOglBuffers(RadarGeometryTypeEnum.LakeLines, zoomToHideMiscFeatures)
+            RadarGeometryTypeEnum.StateLines to OglBuffers(RadarGeometryTypeEnum.StateLines, 0.0f),
+            RadarGeometryTypeEnum.CaLines to OglBuffers(RadarGeometryTypeEnum.CaLines, 0.0f),
+            RadarGeometryTypeEnum.MxLines to OglBuffers(RadarGeometryTypeEnum.MxLines, 0.0f),
+            RadarGeometryTypeEnum.CountyLines to OglBuffers(RadarGeometryTypeEnum.CountyLines, 0.75f),
+            RadarGeometryTypeEnum.HwLines to OglBuffers(RadarGeometryTypeEnum.HwLines, 0.45f),
+            RadarGeometryTypeEnum.HwExtLines to OglBuffers(RadarGeometryTypeEnum.HwExtLines, 3.0f),
+            RadarGeometryTypeEnum.LakeLines to OglBuffers(RadarGeometryTypeEnum.LakeLines, zoomToHideMiscFeatures)
     )
-    val swoBuffers = ObjectOglBuffers(PolygonType.SWO)
-    var wpcFrontBuffersList = mutableListOf<ObjectOglBuffers>()
+    val swoBuffers = OglBuffers(PolygonType.SWO)
+    var wpcFrontBuffersList = mutableListOf<OglBuffers>()
     var wpcFrontPaints = mutableListOf<Int>()
-    val locationDotBuffers = ObjectOglBuffers(PolygonType.LOCDOT)
-    val locCircleBuffers = ObjectOglBuffers()
-    val wbCircleBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
-    val wbBuffers = ObjectOglBuffers(PolygonType.WIND_BARB, zoomToHideMiscFeatures)
-    val wbGustsBuffers = ObjectOglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
-    val spotterBuffers = ObjectOglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
-    val stiBuffers = ObjectOglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
-    val hiBuffers = ObjectOglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
-    val tvsBuffers = ObjectOglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
+    val locationDotBuffers = OglBuffers(PolygonType.LOCDOT)
+    val locCircleBuffers = OglBuffers()
+    val wbCircleBuffers = OglBuffers(PolygonType.WIND_BARB_CIRCLE, zoomToHideMiscFeatures)
+    val wbBuffers = OglBuffers(PolygonType.WIND_BARB, zoomToHideMiscFeatures)
+    val wbGustsBuffers = OglBuffers(PolygonType.WIND_BARB_GUSTS, zoomToHideMiscFeatures)
+    val spotterBuffers = OglBuffers(PolygonType.SPOTTER, zoomToHideMiscFeatures)
+    val stiBuffers = OglBuffers(PolygonType.STI, zoomToHideMiscFeatures)
+    val hiBuffers = OglBuffers(PolygonType.HI, zoomToHideMiscFeatures)
+    val tvsBuffers = OglBuffers(PolygonType.TVS, zoomToHideMiscFeatures)
     val polygonBuffers = mapOf(
-            PolygonType.WATCH to ObjectOglBuffers(PolygonType.WATCH),
-            PolygonType.WATCH_TORNADO to ObjectOglBuffers(PolygonType.WATCH_TORNADO),
-            PolygonType.MCD to ObjectOglBuffers(PolygonType.MCD),
-            PolygonType.MPD to ObjectOglBuffers(PolygonType.MPD),
+            PolygonType.WATCH to OglBuffers(PolygonType.WATCH),
+            PolygonType.WATCH_TORNADO to OglBuffers(PolygonType.WATCH_TORNADO),
+            PolygonType.MCD to OglBuffers(PolygonType.MCD),
+            PolygonType.MPD to OglBuffers(PolygonType.MPD),
     )
-    val warningBuffers = mutableMapOf<PolygonWarningType, ObjectOglBuffers>()
+    val warningBuffers = mutableMapOf<PolygonWarningType, OglBuffers>()
 }

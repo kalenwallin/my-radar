@@ -95,7 +95,7 @@ internal object NexradRenderUtilities {
         }
     }
 
-    fun genTriangle(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    fun genTriangle(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
         var pixYD: Float
         var pixXD: Float
         var indexCount = 0
@@ -125,7 +125,7 @@ internal object NexradRenderUtilities {
         }
     }
 
-    fun genTriangleUp(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    fun genTriangleUp(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
         var pixYD: Float
         var pixXD: Float
         var indexCount = 0
@@ -155,7 +155,7 @@ internal object NexradRenderUtilities {
         }
     }
 
-    fun genCircle(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    fun genCircle(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
         var pixYD: Float
         var pixXD: Float
         var indexCount = 0
@@ -193,7 +193,7 @@ internal object NexradRenderUtilities {
         }
     }
 
-    fun genCircleWithColor(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+    fun genCircleWithColor(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
         var pixYD: Float
         var pixXD: Float
         var iCount: Int
@@ -240,7 +240,7 @@ internal object NexradRenderUtilities {
         }
     }
 
-    fun genCircleLocdot(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers, latLon: LatLon) {
+    fun genCircleLocdot(buffers: OglBuffers, projectionNumbers: ProjectionNumbers, latLon: LatLon) {
         buffers.setToPositionZero()
         val test1 = M_180_div_PI * log(tan(M_PI_div_4 + latLon.lat * M_PI_div_360), E).toFloat()
         val test2 = M_180_div_PI * log(tan(M_PI_div_4 + projectionNumbers.xDbl * M_PI_div_360), E).toFloat()

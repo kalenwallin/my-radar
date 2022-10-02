@@ -39,7 +39,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
     //
     // TODO FIXME force a way to regen color
     //
-    fun geographic(buffers: ObjectOglBuffers, forceColorReset: Boolean = false) {
+    fun geographic(buffers: OglBuffers, forceColorReset: Boolean = false) {
         if (!buffers.isInitialized) {
             buffers.count = RadarGeometry.dataByType[buffers.geotype]!!.count
             buffers.breakSize = 30000
@@ -84,7 +84,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         }
     }
 
-    fun lines(buffers: ObjectOglBuffers) {
+    fun lines(buffers: OglBuffers) {
         buffers.isInitialized = false
         var points = listOf<Double>()
         when (buffers.type) {
@@ -135,7 +135,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         buffers.isInitialized = true
     }
 
-    private fun linesShort(buffers: ObjectOglBuffers, list: List<Double>) {
+    private fun linesShort(buffers: OglBuffers, list: List<Double>) {
         val remainder: Int
         buffers.initialize(4 * 4 * list.size, 0, 3 * 4 * list.size, buffers.type.color)
         try {
@@ -172,7 +172,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         buffers.isInitialized = true
     }
 
-    private fun triangles(buffers: ObjectOglBuffers) {
+    private fun triangles(buffers: OglBuffers) {
         buffers.count = buffers.xList.size
         val count = buffers.count * buffers.triangleCount
         when (buffers.type) {
@@ -226,7 +226,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         var coordinates: DoubleArray
         val fronts = WpcFronts.fronts.toList()
         repeat(fronts.size) {
-            val buff = ObjectOglBuffers()
+            val buff = OglBuffers()
             buff.breakSize = 30000
             buff.chunkCount = 1
             data.wpcFrontBuffersList.add(buff)

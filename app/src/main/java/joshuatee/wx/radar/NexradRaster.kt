@@ -26,7 +26,7 @@ import java.nio.ByteBuffer
 
 internal object NexradRaster {
 
-    fun create(radarBuffers: ObjectOglRadarBuffers, binBuff: ByteBuffer): Int {
+    fun create(radarBuffers: OglRadarBuffers, binBuff: ByteBuffer): Int {
         radarBuffers.colormap.redValues.put(0, Color.red(radarBuffers.bgColor).toByte())
         radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
         radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())

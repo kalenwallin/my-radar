@@ -31,7 +31,7 @@ import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.settings.RadarPreferences
 
-open class ObjectOglBuffers() {
+open class OglBuffers() {
 
     var floatBuffer: ByteBuffer = ByteBuffer.allocate(0)
     var indexBuffer: ByteBuffer = ByteBuffer.allocate(0)
@@ -180,7 +180,7 @@ open class ObjectOglBuffers() {
 
     companion object {
         // TVS
-        private fun redrawTriangle(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+        private fun redrawTriangle(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
             if (!RadarPreferences.useJni) {
                 NexradRenderUtilities.genTriangle(buffers, projectionNumbers)
             } else {
@@ -203,7 +203,7 @@ open class ObjectOglBuffers() {
         }
 
         // HI
-        private fun redrawTriangleUp(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+        private fun redrawTriangleUp(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
             if (!RadarPreferences.useJni) {
                 NexradRenderUtilities.genTriangleUp(buffers, projectionNumbers)
             } else {
@@ -226,7 +226,7 @@ open class ObjectOglBuffers() {
         }
 
         // LOCDOT, SPOTTER
-        private fun redrawCircle(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+        private fun redrawCircle(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
             if (!RadarPreferences.useJni) {
                 NexradRenderUtilities.genCircle(buffers, projectionNumbers)
             } else {
@@ -250,7 +250,7 @@ open class ObjectOglBuffers() {
         }
 
         // WIND BARB CIRCLE
-        private fun redrawCircleWithColor(buffers: ObjectOglBuffers, projectionNumbers: ProjectionNumbers) {
+        private fun redrawCircleWithColor(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
             if (!RadarPreferences.useJni) {
                 NexradRenderUtilities.genCircleWithColor(buffers, projectionNumbers)
             } else {

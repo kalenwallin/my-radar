@@ -69,7 +69,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     init {
         initializeIndexBuffers()
         PolygonWarning.polygonList.forEach {
-            data.warningBuffers[it] = ObjectOglBuffers(PolygonWarning.byType[it]!!)
+            data.warningBuffers[it] = OglBuffers(PolygonWarning.byType[it]!!)
         }
     }
 
@@ -278,7 +278,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         }
     }
 
-    private fun drawTriangles(buffers: ObjectOglBuffers) {
+    private fun drawTriangles(buffers: OglBuffers) {
         if (buffers.isInitialized) {
             buffers.setToPositionZero()
             GLES20.glVertexAttribPointer(positionHandle, 2, GLES20.GL_FLOAT, false, 0, buffers.floatBuffer.slice().asFloatBuffer())
@@ -287,7 +287,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         }
     }
 
-    private fun drawPolygons(buffers: ObjectOglBuffers, countDivisor: Int) {
+    private fun drawPolygons(buffers: OglBuffers, countDivisor: Int) {
         if (buffers.isInitialized) {
             // FIXME is chunk count ever above one? "it" is never reference in the loop
             (0 until buffers.chunkCount).forEach { _ ->
@@ -300,7 +300,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         }
     }
 
-    private fun drawElement(buffers: ObjectOglBuffers) {
+    private fun drawElement(buffers: OglBuffers) {
         if (buffers.isInitialized) {
             (0 until buffers.chunkCount).forEach {
                 lineCnt = if (it < buffers.chunkCount - 1) {
