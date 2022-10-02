@@ -57,10 +57,10 @@ class SettingsRadarActivity : BaseActivity() {
     private fun addCards() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        CardText(this, box.get(), "Colors", textSize, SettingsColorsActivity::class.java, padding)
-        CardText(this, box.get(), "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding)
-        CardText(this, box.get(), "Line / Marker sizes", textSize, SettingsRadarSizesActivity::class.java, padding)
-        CardText(this, box.get(), "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding)
+        box.addWidget(CardText(this, "Colors", textSize, SettingsColorsActivity::class.java, padding))
+        box.addWidget(CardText(this, "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding))
+        box.addWidget(CardText(this, "Line / Marker sizes", textSize, SettingsRadarSizesActivity::class.java, padding))
+        box.addWidget(CardText(this, "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding))
     }
 
     private fun addSwitch1() {

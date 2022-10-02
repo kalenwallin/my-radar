@@ -144,33 +144,33 @@ class CardText(context: Context) : Widget {
         connect { Route(context, clazz) }
     }
 
-    constructor(context: Context, box: LinearLayout, text: String, textSize: Float, clazz: Class<*>) : this(
-            context,
-            text,
-            textSize,
-            clazz
-    ) {
-        tv.text = text
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
-        tv.isFocusable = false
-        box.addView(getView())
-        connect { Route(context, clazz) }
-    }
+//    constructor(context: Context, box: LinearLayout, text: String, textSize: Float, clazz: Class<*>) : this(
+//            context,
+//            text,
+//            textSize,
+//            clazz
+//    ) {
+//        tv.text = text
+//        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+//        tv.isFocusable = false
+//        box.addView(getView())
+//        connect { Route(context, clazz) }
+//    }
 
-    constructor(context: Context, box: LinearLayout, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
-            context,
-            text,
-            textSize,
-            clazz
-    ) {
-        this.padding = padding
-        tv.setPadding(padding)
-        tv.text = text
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
-        tv.isFocusable = false
-        box.addView(getView())
-        connect { Route(context, clazz) }
-    }
+//    constructor(context: Context, box: LinearLayout, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
+//            context,
+//            text,
+//            textSize,
+//            clazz
+//    ) {
+//        this.padding = padding
+//        tv.setPadding(padding)
+//        tv.text = text
+//        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+//        tv.isFocusable = false
+//        box.addView(getView())
+//        connect { Route(context, clazz) }
+//    }
 
     fun setPaddingAmount(padding: Int) {
         this.padding = padding
