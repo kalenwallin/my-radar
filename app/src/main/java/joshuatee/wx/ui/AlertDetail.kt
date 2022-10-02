@@ -28,7 +28,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.objects.TextSize
 
-class ObjectAlertDetail(val context: Context, box: VBox) {
+class AlertDetail(val context: Context, box: VBox) {
 
     private val objectTextViews = mutableListOf<Text>()
     var title = ""

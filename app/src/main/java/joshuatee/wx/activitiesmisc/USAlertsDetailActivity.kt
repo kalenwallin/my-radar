@@ -29,7 +29,7 @@ import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
-import joshuatee.wx.ui.ObjectAlertDetail
+import joshuatee.wx.ui.AlertDetail
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
@@ -49,7 +49,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private var alertUrl = ""
     private var capAlert = CapAlert()
-    private lateinit var objectAlertDetail: ObjectAlertDetail
+    private lateinit var alertDetail: AlertDetail
     private lateinit var box: VBox
     private lateinit var arguments: Array<String>
 
@@ -61,7 +61,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         Card(this, R.id.cardView)
         objectToolbarBottom.hide(R.id.action_playlist)
         objectToolbarBottom.connect(this)
-        objectAlertDetail = ObjectAlertDetail(this, box)
+        alertDetail = AlertDetail(this, box)
         getContent()
     }
 
@@ -78,8 +78,8 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (capAlert.getClosestRadar() == "") {
             objectToolbarBottom.hideRadar()
         }
-        objectAlertDetail.updateContent(capAlert, alertUrl)
-        setTitle(objectAlertDetail.title, objectAlertDetail.wfoTitle)
+        alertDetail.updateContent(capAlert, alertUrl)
+        setTitle(alertDetail.title, alertDetail.wfoTitle)
         UtilityTts.conditionalPlay(arguments, 1, applicationContext, Utility.fromHtml(capAlert.text), "alert")
     }
 
