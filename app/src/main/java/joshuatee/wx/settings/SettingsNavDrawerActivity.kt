@@ -25,7 +25,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectSwitch
+import joshuatee.wx.ui.Switch
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 
@@ -45,7 +45,7 @@ class SettingsNavDrawerActivity : BaseActivity() {
     private fun addCards() {
         UtilityNavDrawer.labels.forEach {
             box.addWidget(
-                    ObjectSwitch(
+                    Switch(
                             this,
                             it,
                             UtilityNavDrawer.getPrefVar(UtilityNavDrawer.labelToTokenMap[it] ?: ""),

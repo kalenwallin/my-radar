@@ -28,7 +28,7 @@ import joshuatee.wx.radar.SpotterUtil
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectRecyclerViewGeneric
+import joshuatee.wx.ui.RecyclerViewGeneric
 
 class SpotterReportsActivity : BaseActivity() {
 
@@ -36,13 +36,13 @@ class SpotterReportsActivity : BaseActivity() {
     // Show active spotter reports
     //
 
-    private lateinit var objectRecyclerViewGeneric: ObjectRecyclerViewGeneric
+    private lateinit var recyclerViewGeneric: RecyclerViewGeneric
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
-        objectRecyclerViewGeneric = ObjectRecyclerViewGeneric(this, R.id.card_list)
+        recyclerViewGeneric = RecyclerViewGeneric(this, R.id.card_list)
         val adapterSpotterReports = AdapterSpotterReports(SpotterUtil.reports)
-        objectRecyclerViewGeneric.adapter = adapterSpotterReports
+        recyclerViewGeneric.adapter = adapterSpotterReports
         updateTitles()
         adapterSpotterReports.setOnItemClickListener(object : AdapterSpotterReports.MyClickListener {
             override fun onItemClick(position: Int) { itemSelected(position) }
@@ -50,7 +50,7 @@ class SpotterReportsActivity : BaseActivity() {
     }
 
     override fun onRestart() {
-        objectRecyclerViewGeneric.adapter = AdapterSpotterReports(SpotterUtil.reports)
+        recyclerViewGeneric.adapter = AdapterSpotterReports(SpotterUtil.reports)
         updateTitles()
         super.onRestart()
     }

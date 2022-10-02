@@ -118,7 +118,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun setupRecyclerView() {
-        val recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
+        val recyclerView = RecyclerViewGeneric(this, R.id.card_list)
         adapter = PlayListAdapter(this, playListItems)
         recyclerView.adapter = adapter
         adapter.setListener(::itemSelected)

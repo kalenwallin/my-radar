@@ -37,7 +37,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
     //
 
     private var locations = mutableListOf<String>()
-    private lateinit var recyclerView: ObjectRecyclerViewGeneric
+    private lateinit var recyclerView: RecyclerViewGeneric
     private lateinit var settingsLocationAdapterList: SettingsLocationAdapterList
     private var currentConditionsList = mutableListOf<CurrentConditions>()
 
@@ -47,7 +47,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
         updateList()
         settingsLocationAdapterList = SettingsLocationAdapterList(locations)
         settingsLocationAdapterList.setListener(::itemSelected)
-        recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
+        recyclerView = RecyclerViewGeneric(this, R.id.card_list)
         recyclerView.adapter = settingsLocationAdapterList
         updateTitle()
         getContent()

@@ -38,7 +38,7 @@ import joshuatee.wx.settings.BottomSheetFragment
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Fab
-import joshuatee.wx.ui.ObjectRecyclerViewGeneric
+import joshuatee.wx.ui.RecyclerViewGeneric
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMap
 import java.util.*
@@ -54,7 +54,7 @@ class SpottersActivity : BaseActivity() {
     private lateinit var adapter: AdapterSpotter
     private var spotterList = mutableListOf<Spotter>()
     private var spotterList2 = mutableListOf<Spotter>()
-    private lateinit var recyclerView: ObjectRecyclerViewGeneric
+    private lateinit var recyclerView: RecyclerViewGeneric
     private var firstTime = true
     private val titleString = "Spotters active"
 
@@ -86,7 +86,7 @@ class SpottersActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar_with_onefab, null, false)
         setTitle(titleString, "Tap on name for actions.")
         Fab(this, R.id.fab, R.drawable.ic_info_outline_24dp_white) { reportFAB() }
-        recyclerView = ObjectRecyclerViewGeneric(this, R.id.card_list)
+        recyclerView = RecyclerViewGeneric(this, R.id.card_list)
         getContent()
     }
 

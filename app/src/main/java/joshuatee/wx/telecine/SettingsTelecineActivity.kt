@@ -13,7 +13,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.ui.ObjectSpinner
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ObjectSwitch
+import joshuatee.wx.ui.Switch
 import joshuatee.wx.ui.VBox
 
 class SettingsTelecineActivity : BaseActivity() {
@@ -35,8 +35,8 @@ class SettingsTelecineActivity : BaseActivity() {
 
     private fun addSwitch() {
         val configs = listOf(
-                ObjectSwitch(this, "Three Second Countdown", "show-countdown", R.string.loc1_radar_label),
-                ObjectSwitch(this, "Recording Notification","recording-notification", R.string.loc1_radar_label),
+                Switch(this, "Three Second Countdown", "show-countdown", R.string.loc1_radar_label),
+                Switch(this, "Recording Notification","recording-notification", R.string.loc1_radar_label),
         )
         configs.forEach {
             box.addWidget(it.get())

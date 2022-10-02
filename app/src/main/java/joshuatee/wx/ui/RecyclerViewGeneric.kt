@@ -25,7 +25,7 @@ import android.app.Activity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
-class ObjectRecyclerViewGeneric(activity: Activity, resourceId: Int) {
+class RecyclerViewGeneric(activity: Activity, resourceId: Int) {
 
     private val recyclerView: RecyclerView = activity.findViewById(resourceId)
 

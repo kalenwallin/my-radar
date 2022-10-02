@@ -31,15 +31,15 @@ import joshuatee.wx.util.Utility
 
 class SettingsLocationGenericSwitches(context: Context, box: VBox, locationNumber: String, editTextLabel: EditText) {
     
-    private var alertRadar1Sw: ObjectSwitch
-    private var alertSoundSw: ObjectSwitch
-    private var alert7Day1Sw: ObjectSwitch
-    private var alertCcSw: ObjectSwitch
-    private var alertSw: ObjectSwitch
-    private var alertMcdSw: ObjectSwitch
-    private var alertSwoSw: ObjectSwitch
-    private var alertSpcfwSw: ObjectSwitch
-    private var alertWpcmpdSw: ObjectSwitch
+    private var alertRadar1Sw: Switch
+    private var alertSoundSw: Switch
+    private var alert7Day1Sw: Switch
+    private var alertCcSw: Switch
+    private var alertSw: Switch
+    private var alertMcdSw: Switch
+    private var alertSwoSw: Switch
+    private var alertSpcfwSw: Switch
+    private var alertWpcmpdSw: Switch
     
     init {
         var alertNotificationCurrent = Utility.readPref(context, "ALERT" + locationNumber + "_NOTIFICATION", "false")
@@ -66,47 +66,47 @@ class SettingsLocationGenericSwitches(context: Context, box: VBox, locationNumbe
             alertNotificationWpcmpdCurrent = "false"
         }
         // FIXME TODO refactor this, use a map based off key
-        alertSw = ObjectSwitch(context,
+        alertSw = Switch(context,
                 "Alert",
                 "ALERT" + locationNumber + "_NOTIFICATION",
                 R.string.alert_switch_text)
         alertSw.isChecked(alertNotificationCurrent == "true")
-        alertCcSw = ObjectSwitch(context,
+        alertCcSw = Switch(context,
                 "Conditions",
                 "ALERT_CC" + locationNumber + "_NOTIFICATION",
                 R.string.alert_cc_switch_text)
         alertCcSw.isChecked(alertCcNotificationCurrent == "true")
-        alert7Day1Sw = ObjectSwitch(context,
+        alert7Day1Sw = Switch(context,
                 "7day",
                 "ALERT_7DAY_" + locationNumber + "_NOTIFICATION",
                 R.string.alert_7day_1_switch_text)
         alert7Day1Sw.isChecked(alert7Day1NotificationCurrent == "true")
-        alertSoundSw = ObjectSwitch(context,
+        alertSoundSw = Switch(context,
                 "Sound",
                 "ALERT_NOTIFICATION_SOUND$locationNumber",
                 R.string.alert_sound_switch_text)
         alertSoundSw.isChecked(alertNotificationSoundCurrent == "true")
-        alertRadar1Sw = ObjectSwitch(context,
+        alertRadar1Sw = Switch(context,
                 "Radar",
                 "ALERT_NOTIFICATION_RADAR$locationNumber",
                 R.string.alert_radar1_switch_text)
         alertRadar1Sw.isChecked(alertNotificationRadarCurrent == "true")
-        alertMcdSw = ObjectSwitch(context,
+        alertMcdSw = Switch(context,
                 "SPC MCD",
                 "ALERT_NOTIFICATION_MCD$locationNumber",
                 R.string.alert_mcd_switch_text)
         alertMcdSw.isChecked(alertNotificationMcdCurrent == "true")
-        alertSwoSw = ObjectSwitch(context,
+        alertSwoSw = Switch(context,
                 "SPC SWO",
                 "ALERT_NOTIFICATION_SWO$locationNumber",
                 R.string.alert_swo_switch_text)
         alertSwoSw.isChecked(alertNotificationSwoCurrent == "true")
-        alertSpcfwSw = ObjectSwitch(context,
+        alertSpcfwSw = Switch(context,
                 "SPC FW",
                 "ALERT_NOTIFICATION_SPCFW$locationNumber",
                 R.string.alert_spcfw_switch_text)
         alertSpcfwSw.isChecked(alertNotificationSpcfwCurrent == "true")
-        alertWpcmpdSw = ObjectSwitch(context,
+        alertWpcmpdSw = Switch(context,
                 "WPC MPD",
                 "ALERT_NOTIFICATION_WPCMPD$locationNumber",
                 R.string.alert_wpcmpd_switch_text

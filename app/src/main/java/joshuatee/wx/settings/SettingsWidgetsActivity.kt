@@ -56,12 +56,12 @@ class SettingsWidgetsActivity : BaseActivity(), CompoundButton.OnCheckedChangeLi
 
     private fun addSwitch() {
         val configs = listOf(
-                ObjectSwitch(this, "Do not show 7day in CC widget", "WIDGET_CC_DONOTSHOW_7_DAY", R.string.cc_widget_show_sevenday),
-                ObjectSwitch(this, "Download AFD", WidgetFile.AFD.prefString, R.string.loc1_txt_label),
-                ObjectSwitch(this, "Download HWO", WidgetFile.HWO.prefString, R.string.loc1_txt_hwo_label),
-                ObjectSwitch(this, "Download mosaics", WidgetFile.VIS.prefString, R.string.loc1_mosaics_label),
-                ObjectSwitch(this, "Download nexrad radar", WidgetFile.NEXRAD_RADAR.prefString, R.string.loc1_radar_label),
-                ObjectSwitch(this, "Download radar mosaic", WidgetFile.MOSAIC_RADAR.prefString, R.string.loc1_mosaics_rad_label),
+                Switch(this, "Do not show 7day in CC widget", "WIDGET_CC_DONOTSHOW_7_DAY", R.string.cc_widget_show_sevenday),
+                Switch(this, "Download AFD", WidgetFile.AFD.prefString, R.string.loc1_txt_label),
+                Switch(this, "Download HWO", WidgetFile.HWO.prefString, R.string.loc1_txt_hwo_label),
+                Switch(this, "Download mosaics", WidgetFile.VIS.prefString, R.string.loc1_mosaics_label),
+                Switch(this, "Download nexrad radar", WidgetFile.NEXRAD_RADAR.prefString, R.string.loc1_radar_label),
+                Switch(this, "Download radar mosaic", WidgetFile.MOSAIC_RADAR.prefString, R.string.loc1_mosaics_rad_label),
         )
         configs.forEach {
             box.addWidget(it.get())
