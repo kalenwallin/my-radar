@@ -30,7 +30,7 @@ import joshuatee.wx.objects.TextSize
 import joshuatee.wx.spc.StormReport
 import java.util.*
 
-class ObjectCardStormReportItem(context: Context) {
+class CardStormReportItem(context: Context) {
 
     private val card = Card(context)
     private val textTop = Text(context, UIPreferences.textHighlightColor)

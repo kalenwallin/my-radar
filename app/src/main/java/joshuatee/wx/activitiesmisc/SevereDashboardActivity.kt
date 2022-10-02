@@ -112,8 +112,8 @@ class SevereDashboardActivity : BaseActivity() {
                 CardBlackHeaderText(this, boxWarnings, "(" + severeWarning.getCount() + ") " + severeWarning.getName())
                 severeWarning.warningList.forEach { w ->
                     if (w.isCurrent) {
-                        val objectCardDashAlertItem = ObjectCardDashAlertItem(this, boxWarnings, w)
-                        objectCardDashAlertItem.connect { Route.hazard(this, w.url)  }
+                        val cardDashAlertItem = CardDashAlertItem(this, boxWarnings, w)
+                        cardDashAlertItem.connect { Route.hazard(this, w.url)  }
                     }
                 }
             }

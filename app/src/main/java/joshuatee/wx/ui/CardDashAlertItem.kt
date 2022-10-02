@@ -29,7 +29,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ObjectWarning
 
-class ObjectCardDashAlertItem(val context: Context, val box: VBox, private val warning: ObjectWarning) {
+class CardDashAlertItem(val context: Context, val box: VBox, private val warning: ObjectWarning) {
 
     private val card = Card(context)
     private val textTop = Text(context, UIPreferences.textHighlightColor)

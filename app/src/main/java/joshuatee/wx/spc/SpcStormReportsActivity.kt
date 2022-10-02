@@ -179,21 +179,21 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                     val freq3 = mapState[stormReport.state]
                     mapState[stormReport.state] = if (freq3 == null) 1 else freq3 + 1
                 }
-                val stormCard = ObjectCardStormReportItem(this)
-                stormCard.setId(k)
-                boxText.addWidget(stormCard.get())
-                stormCard.setTextFields(stormReport)
+                val cardStormReportItem = CardStormReportItem(this)
+                cardStormReportItem.setId(k)
+                boxText.addWidget(cardStormReportItem.get())
+                cardStormReportItem.setTextFields(stormReport)
                 if (!isHeader) {
-                    registerForContextMenu(stormCard.get())
+                    registerForContextMenu(cardStormReportItem.get())
                 }
                 val xStr = stormReport.lat
                 val yStr = stormReport.lon
-                stormCard.connect {
+                cardStormReportItem.connect {
                     Route.webView(this, UtilityMap.getUrl(xStr, yStr, "10"), "$xStr,$yStr")
                 }
                 if (!(stormReport.description.contains("(") && stormReport.description.contains(")"))) {
-                    stormCard.setTextHeader(stormReport)
-                    stormCard.connect { scrollView.smoothScrollTo(0, 0) }
+                    cardStormReportItem.setTextHeader(stormReport)
+                    cardStormReportItem.connect { scrollView.smoothScrollTo(0, 0) }
                 }
             }
         }
