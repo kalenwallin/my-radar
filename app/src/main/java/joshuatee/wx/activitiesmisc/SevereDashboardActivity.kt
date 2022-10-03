@@ -72,8 +72,8 @@ class SevereDashboardActivity : BaseActivity() {
         box = VBox.fromResource(this)
         boxImages = VBox(this)
         boxWarnings = VBox(this)
-        box.addWidget(boxImages)
-        box.addWidget(boxWarnings)
+        box.addLayout(boxImages)
+        box.addLayout(boxWarnings)
         if (UtilityUI.isLandScape(this)) {
             imagesPerRow = 3
         }

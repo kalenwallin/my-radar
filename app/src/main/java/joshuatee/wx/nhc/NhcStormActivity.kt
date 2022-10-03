@@ -81,8 +81,8 @@ class NhcStormActivity : BaseActivity() {
         box = VBox.fromResource(this)
         boxImage = VBox(this)
         boxText = VBox(this)
-        box.addLayout(boxImage.get())
-        box.addLayout(boxText.get())
+        box.addLayout(boxImage)
+        box.addLayout(boxText)
         product = "MIATCP${stormData.binNumber}"
         textProductUrl = stormData.advisoryNumber
         if (textProductUrl.startsWith("HFO")) {

@@ -47,8 +47,8 @@ class Nhc(val context: Context, box: VBox) {
     private var nhcStormDetails = mutableListOf<NhcStormDetails>()
 
     init {
-        box.addLayout(boxText.get())
-        box.addLayout(boxImages.get())
+        box.addLayout(boxText)
+        box.addLayout(boxImages)
         if (UtilityUI.isLandScape(context)) {
             imagesPerRow = 3
         }

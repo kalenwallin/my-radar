@@ -76,8 +76,8 @@ class ForecastActivity : BaseActivity() {
         boxHazards = VBox(this)
         boxForecast = VBox(this)
         box.addWidget(cardCurrentConditions)
-        box.addWidget(boxHazards)
-        box.addWidget(boxForecast)
+        box.addLayout(boxHazards)
+        box.addLayout(boxForecast)
         getContent()
     }
 
