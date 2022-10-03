@@ -37,11 +37,6 @@ class VBox(val context: Context) : Widget {
         linearLayout.orientation = LinearLayout.VERTICAL
     }
 
-//    constructor(context: Context, parentView: LinearLayout) : this(context) {
-//        linearLayout.orientation = LinearLayout.VERTICAL
-//        parentView.addView(linearLayout)
-//    }
-
     constructor(context: Context, orientation: Int, parentView: LinearLayout) : this(context) {
         linearLayout.orientation = orientation
         parentView.addView(linearLayout)
