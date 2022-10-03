@@ -28,6 +28,7 @@ import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.notifications.NotificationNhc
+import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
@@ -68,6 +69,7 @@ class NhcStormActivity : BaseActivity() {
     )
     private var textProductUrl = ""
     private var office = "MIA"
+    private var downloadTimer = DownloadTimer("NHC_ACTIVITY_STORM")
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.nhc_storm, menu)
@@ -100,8 +102,10 @@ class NhcStormActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureVoid(this, ::downloadImages, ::showImages)
-        FutureText(this, textProductUrl, ::showText)
+        if (downloadTimer.isRefreshNeeded(this)) {
+            FutureVoid(this, ::downloadImages, ::showImages)
+            FutureText(this, textProductUrl, ::showText)
+        }
     }
 
     private fun downloadImages() {

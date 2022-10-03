@@ -10,7 +10,6 @@
 * [REF] in PolygonWaring/Watch rename to byType
 * [REF] move util get x,y for sites into UtilityLocation - make private if possible
 * [REF] breakup UtilityRadar
-* [ADD] NHC Storm Download Timer
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
