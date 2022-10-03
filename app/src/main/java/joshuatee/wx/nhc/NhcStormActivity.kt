@@ -79,8 +79,10 @@ class NhcStormActivity : BaseActivity() {
         stormData = intent.getSerializableExtra(URL) as NhcStormDetails
         setTitle(stormData.name + " " + stormData.classification, stormData.forTopHeader())
         box = VBox.fromResource(this)
-        boxImage = VBox(this, box.get())
-        boxText = VBox(this, box.get())
+        boxImage = VBox(this)
+        boxText = VBox(this)
+        box.addLayout(boxImage.get())
+        box.addLayout(boxText.get())
         product = "MIATCP${stormData.binNumber}"
         textProductUrl = stormData.advisoryNumber
         if (textProductUrl.startsWith("HFO")) {

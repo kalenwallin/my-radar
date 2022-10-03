@@ -79,7 +79,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
     private lateinit var image: Image
-    private lateinit var boxImages: VBox
+    private lateinit var boxImage: VBox
     private lateinit var boxText: VBox
     private lateinit var datePicker: DatePicker
     private val helpTitle = " - tap image for date picker"
@@ -91,10 +91,12 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         setTitle("() Storm Reports -", dayArgument + helpTitle)
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
-        boxImages = VBox(this, box.get())
-        boxText = VBox(this, box.get())
+        boxImage = VBox(this)
+        boxText = VBox(this)
+        box.addLayout(boxImage.get())
+        box.addLayout(boxText.get())
         image = Image(this, UtilityImg.getBlankBitmap())
-        boxImages.addWidget(image)
+        boxImage.addWidget(image)
         objectToolbarBottom.connect(this)
         objectToolbarBottom.hide(R.id.action_playlist)
         initializeData()
