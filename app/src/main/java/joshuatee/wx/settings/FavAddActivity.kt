@@ -60,7 +60,7 @@ class FavAddActivity : BaseActivity() {
     private fun setupVars() {
         when (type) {
             FavoriteType.SND -> {
-                data = GlobalArrays.soundingSites.map { "$it " + Utility.getSoundingSiteName(it) }
+                data = GlobalArrays.soundingSites.map { "$it " + UtilityLocation.getSoundingSiteName(it) }
                 verboseTitle = "sounding site"
             }
             FavoriteType.WFO -> {

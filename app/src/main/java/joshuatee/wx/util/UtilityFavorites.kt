@@ -26,6 +26,7 @@ import android.view.MenuItem
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FavoriteType
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.wpc.UtilityWpcText
 
@@ -61,9 +62,9 @@ object UtilityFavorites {
         val returnList = MutableList(favorites.size) { "" }
         favorites.forEachIndexed { k, fav ->
             val name = when (type) {
-                FavoriteType.RID -> Utility.getRadarSiteName(fav)
-                FavoriteType.WFO -> Utility.getWfoSiteName(fav)
-                FavoriteType.SND -> Utility.getSoundingSiteName(fav)
+                FavoriteType.RID -> UtilityLocation.getRadarSiteName(fav)
+                FavoriteType.WFO -> UtilityLocation.getWfoSiteName(fav)
+                FavoriteType.SND -> UtilityLocation.getSoundingSiteName(fav)
                 FavoriteType.NWS_TEXT -> UtilityWpcText.getLabel(fav)
                 FavoriteType.SPCMESO -> UtilitySpcMeso.getLabelFromParam(fav)
                 FavoriteType.SREF -> ""

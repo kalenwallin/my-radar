@@ -31,9 +31,8 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.radar.RID
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.OfficeTypeEnum
-import joshuatee.wx.util.To
-import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.radar.RadarSites
+import joshuatee.wx.util.*
 import java.util.*
 
 object UtilityLocation {
@@ -142,19 +141,43 @@ object UtilityLocation {
         val y: String
         when (officeType) {
             OfficeTypeEnum.RADAR -> {
-                x = Utility.getRadarSiteX(site.uppercase(Locale.US))
-                y = addChar + Utility.getRadarSiteY(site.uppercase(Locale.US))
+                x = getRadarSiteX(site.uppercase(Locale.US))
+                y = addChar + getRadarSiteY(site.uppercase(Locale.US))
             }
             OfficeTypeEnum.WFO -> {
-                x = Utility.getWfoSiteX(site.uppercase(Locale.US))
-                y = addChar + Utility.getWfoSiteY(site.uppercase(Locale.US))
+                x = getWfoSiteX(site.uppercase(Locale.US))
+                y = addChar + getWfoSiteY(site.uppercase(Locale.US))
             }
             OfficeTypeEnum.SOUNDING -> {
-                x = Utility.getSoundingSiteX(site.uppercase(Locale.US))
-                y = addChar + Utility.getSoundingSiteY(site.uppercase(Locale.US))
+                x = getSoundingSiteX(site.uppercase(Locale.US))
+                y = addChar + getSoundingSiteY(site.uppercase(Locale.US))
             }
         }
         return LatLon(x, y)
+    }
+
+    fun getRadarSiteName(radarSite: String) = RadarSites.name[radarSite] ?: ""
+
+    fun getRadarSiteX(radarSite: String) = RadarSites.lat[radarSite] ?: ""
+
+    fun getRadarSiteY(radarSite: String) = RadarSites.lon[radarSite] ?: ""
+
+    private fun getWfoSiteX(site: String) = WfoSites.lat[site] ?: ""
+
+    private fun getWfoSiteY(site: String) = WfoSites.lon[site] ?: ""
+
+    fun getWfoSiteName(wfo: String) = WfoSites.name[wfo] ?: ""
+
+    private fun getSoundingSiteX(site: String) = SoundingSites.lat[site] ?: ""
+
+    private fun getSoundingSiteY(site: String) = SoundingSites.lon[site] ?: ""
+
+    fun getSoundingSiteName(wfo: String): String {
+        var site = WfoSites.name[wfo] ?: ""
+        if (site == "") {
+            site = SoundingSites.name[wfo] ?: ""
+        }
+        return site
     }
 
     fun hasAlerts(locNum: Int) = joshuatee.wx.settings.Location.locations[locNum].notification

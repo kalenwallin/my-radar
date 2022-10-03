@@ -30,6 +30,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.settings.UtilityLocation
 
 object DownloadText {
 
@@ -216,7 +217,7 @@ object DownloadText {
             prod.startsWith("RWR") -> {
                 val product = prod.substring(0, 3)
                 val location = prod.substring(3).replace("%", "")
-                val locationName = Utility.getWfoSiteName(location)
+                val locationName = UtilityLocation.getWfoSiteName(location)
                 val state = locationName.split(",")[0]
                 val url = "https://forecast.weather.gov/product.php?site=$location&issuedby=$state&product=$product"
                 // https://forecast.weather.gov/product.php?site=ILX&issuedby=IL&product=RWR

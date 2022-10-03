@@ -326,7 +326,7 @@ class LocationFragment : Fragment() {
         if (tokens.size > 3) {
             timestamp = tokens[3]
         }
-        return nexradState.wxglRenders[j].state.rid + ": " + timestamp + " (" + Utility.getRadarSiteName(nexradState.wxglRenders[j].state.rid) + ")"
+        return nexradState.wxglRenders[j].state.rid + ": " + timestamp + " (" + UtilityLocation.getRadarSiteName(nexradState.wxglRenders[j].state.rid) + ")"
     }
 
     private fun getGPSFromDouble() {}

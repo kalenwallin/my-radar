@@ -7,6 +7,7 @@ import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.settings.UtilityStorePreferences
 import joshuatee.wx.util.Utility
 
@@ -47,7 +48,7 @@ class StartupActivity : Activity() {
             Route(this, WX::class.java)
         } else {
             val wfo = Location.wfo
-            val state = Utility.getWfoSiteName(wfo).split(",")[0]
+            val state = UtilityLocation.getWfoSiteName(wfo).split(",")[0]
             val radarSite = Location.getRid(this, Location.currentLocationStr)
             Route.radar(this, arrayOf(radarSite, state))
         }

@@ -40,6 +40,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.NotificationPreferences
+import joshuatee.wx.settings.UtilityLocation
 
 object NotificationLocal {
 
@@ -106,7 +107,7 @@ object NotificationLocal {
             // Canada is no longer support
             //
             if (alertPresent && Location.locations[locationIndex].notificationRadar && Location.isUS(locationIndex)) {
-                val nwsLocation = Utility.getWfoSiteName(Location.locations[locationIndex].wfo)
+                val nwsLocation = UtilityLocation.getWfoSiteName(Location.locations[locationIndex].wfo)
                 val nwsLocationArr = RegExp.comma.split(nwsLocation)
                 val nws1StateCurrent = nwsLocationArr[0]
                 val url2 = Location.getRid(locationIndex) + "US"

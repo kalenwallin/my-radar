@@ -26,6 +26,7 @@ import android.content.Context
 import joshuatee.wx.Extensions.insert
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.To
@@ -104,8 +105,8 @@ class NexradLongPressMenu(
             longPressList.clear()
             val dist = LatLon.distance(LatLon(locX, locY), latLon, DistanceUnit.MILE)
             // TODO FIXME check swift let radarSiteLocation = UtilityLocation.getSiteLocation(nexradStateHS.wxMetal[index]!.state.radarSite, "RID")
-            val ridX = To.double(Utility.getRadarSiteX(radarSite))
-            val ridY = -1.0 * To.double(Utility.getRadarSiteY(radarSite))
+            val ridX = To.double(UtilityLocation.getRadarSiteX(radarSite))
+            val ridY = -1.0 * To.double(UtilityLocation.getRadarSiteY(radarSite))
             val distRid = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.MILE)
             val distRidKm = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.KM)
             val latLonTitle = latLon.prettyPrint()
@@ -119,7 +120,7 @@ class NexradLongPressMenu(
                 longPressList.add("WPC Fronts: ${getWpcFrontTimeStamp(context)}")
             }
             longPressList += closestRadarSites.map {
-                it.name + " " + Utility.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
+                it.name + " " + UtilityLocation.getRadarSiteName(it.name) + " " + it.distance.roundToInt().toString() + " mi"
             }
             if ((RadarPreferences.warnings || PolygonWarning.areAnyEnabled()) && PolygonWarning.isCountNonZero()) {
                 longPressList.add("Show Warning")

@@ -141,9 +141,9 @@ class FavRemoveActivity : BaseActivity() {
     }
 
     private fun getFullString(shortCode: String) = when (type) {
-            FavoriteType.SND -> Utility.getSoundingSiteName(shortCode)
-            FavoriteType.WFO -> shortCode + ": " + Utility.getWfoSiteName(shortCode)
-            FavoriteType.RID -> shortCode + ": " + Utility.getRadarSiteName(shortCode)
+            FavoriteType.SND -> UtilityLocation.getSoundingSiteName(shortCode)
+            FavoriteType.WFO -> shortCode + ": " + UtilityLocation.getWfoSiteName(shortCode)
+            FavoriteType.RID -> shortCode + ": " + UtilityLocation.getRadarSiteName(shortCode)
             FavoriteType.NWS_TEXT -> shortCode + ": " + UtilityWpcText.getLabel(shortCode)
             FavoriteType.SREF -> shortCode
             FavoriteType.SPCMESO -> findSpcMesoLabel(shortCode)

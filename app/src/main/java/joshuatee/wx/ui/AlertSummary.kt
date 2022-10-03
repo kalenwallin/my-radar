@@ -28,7 +28,7 @@ import java.util.Locale
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
-import joshuatee.wx.util.Utility
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityString
@@ -95,7 +95,7 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
                     val nwsLoc: String
                     if (capAlert.vtec.length > 15 && capAlert.event != "Special Weather Statement") {
                         nwsOffice = capAlert.vtec.substring(8, 11)
-                        nwsLoc = Utility.getWfoSiteName(nwsOffice)
+                        nwsLoc = UtilityLocation.getWfoSiteName(nwsOffice)
                     } else {
                         nwsOffice = ""
                         nwsLoc = ""

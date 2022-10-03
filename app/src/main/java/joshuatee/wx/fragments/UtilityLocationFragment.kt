@@ -28,8 +28,8 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.NexradRender
 import joshuatee.wx.settings.Location
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMath
 import java.util.*
 import java.util.regex.Pattern
@@ -307,7 +307,7 @@ object UtilityLocationFragment {
             s.contains("Reset zoom and center") -> fnResetRadarView()
             else -> {
                 val radarSite = s.split(":")[0]
-                val state = Utility.getRadarSiteName(radarSite).split(",")[0]
+                val state = UtilityLocation.getRadarSiteName(radarSite).split(",")[0]
                 Route.radar(activityReference, arrayOf(radarSite, state, wxglRender!!.state.product, ""))
             }
         }

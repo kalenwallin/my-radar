@@ -32,8 +32,8 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
-import joshuatee.wx.util.Utility
 import kotlin.math.*
 
 // this class implements the radial distance tool available in single pane radar
@@ -77,8 +77,8 @@ class DrawLineView : View {
         this.mPositionY = mPositionY
         this.ortInt = ortInt
         this.oneDegreeScaleFactor = oneDegreeScaleFactor
-        val xStr = Utility.getRadarSiteX(radarSite)
-        val yStr = Utility.getRadarSiteY(radarSite)
+        val xStr = UtilityLocation.getRadarSiteX(radarSite)
+        val yStr = UtilityLocation.getRadarSiteY(radarSite)
         centerX = To.float(xStr)
         centerY = To.float(yStr)
         xMiddle = width / 2.0f

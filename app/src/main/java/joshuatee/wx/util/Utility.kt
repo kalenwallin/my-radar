@@ -32,7 +32,6 @@ import joshuatee.wx.Extensions.parse
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.radar.UtilityRadar
 import joshuatee.wx.radar.NexradRenderUI
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
@@ -57,30 +56,6 @@ object Utility {
 
     fun logDownload(s: String) {
         UtilityLog.d("WXDOWNLOAD", s)
-    }
-
-    fun getRadarSiteName(radarSite: String) = UtilityRadar.radarIdToName[radarSite] ?: ""
-
-    fun getRadarSiteX(radarSite: String) = UtilityRadar.radarSiteToLat[radarSite] ?: ""
-
-    fun getRadarSiteY(radarSite: String) = UtilityRadar.radarSiteToLon[radarSite] ?: ""
-
-    fun getWfoSiteX(site: String) = UtilityRadar.wfoSiteToLat[site] ?: ""
-
-    fun getWfoSiteY(site: String) = UtilityRadar.wfoSiteToLon[site] ?: ""
-
-    fun getWfoSiteName(wfo: String) = UtilityRadar.wfoIdToName[wfo] ?: ""
-
-    fun getSoundingSiteX(site: String) = UtilityRadar.soundingSiteToLat[site] ?: ""
-
-    fun getSoundingSiteY(site: String) = UtilityRadar.soundingSiteToLon[site] ?: ""
-
-    fun getSoundingSiteName(wfo: String): String {
-        var site = UtilityRadar.wfoIdToName[wfo] ?: ""
-        if (site == "") {
-            site = UtilityRadar.soundingIdToName[wfo] ?: ""
-        }
-        return site
     }
 
     fun getVersion(context: Context): String = try {

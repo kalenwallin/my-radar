@@ -43,7 +43,6 @@ import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.radar.WXGLRadarActivityMultiPane
 import joshuatee.wx.settings.*
 import joshuatee.wx.spc.*
-import joshuatee.wx.util.Utility
 import joshuatee.wx.vis.GoesActivity
 import joshuatee.wx.wpc.WpcImagesActivity
 import joshuatee.wx.wpc.WpcRainfallForecastActivity
@@ -311,7 +310,7 @@ class Route() {
         }
 
         fun radarBySite(context: Context, radarSite: String) {
-            val radarLabel = Utility.getRadarSiteName(radarSite)
+            val radarLabel = UtilityLocation.getRadarSiteName(radarSite)
             val state = radarLabel.split(",")[0]
             radar(context, arrayOf(radarSite, state, "N0Q", ""))
         }

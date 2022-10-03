@@ -28,6 +28,7 @@ import joshuatee.wx.util.*
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*
+import joshuatee.wx.settings.UtilityLocation
 
 internal object NexradRenderUI {
 
@@ -87,7 +88,7 @@ internal object NexradRenderUI {
                 product,
                 indexString)
         }) { bitmapForShare -> UtilityShare.bitmap(activity,
-                radarSite + " (" + Utility.getRadarSiteName(radarSite) + ") " + product,
+                radarSite + " (" + UtilityLocation.getRadarSiteName(radarSite) + ") " + product,
                 bitmapForShare
         )}
     }

@@ -27,6 +27,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.spc.SpcMesoActivity
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.Route
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.Utility
 import joshuatee.wx.wpc.WpcTextProductsActivity
 
@@ -41,7 +42,7 @@ object UtilityVoiceCommand {
             var validRid = true
             if (tokens.size > 1) {
                 radarSite = tokens[1].uppercase(Locale.US)
-                if (Utility.getRadarSiteName(radarSite) == "") {
+                if (UtilityLocation.getRadarSiteName(radarSite) == "") {
                     validRid = false
                 }
             }

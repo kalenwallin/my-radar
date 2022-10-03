@@ -23,7 +23,6 @@ package joshuatee.wx.activitiesmisc
 
 import android.content.res.Configuration
 import java.util.Locale
-import androidx.cardview.widget.CardView
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.Menu
@@ -43,6 +42,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.*
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.util.DownloadText
@@ -128,7 +128,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
             arguments[1]
         }
         if (product.startsWith("RTP") && product.length == 5) {
-            val state = Utility.getWfoSiteName(wfo).split(",")[0]
+            val state = UtilityLocation.getWfoSiteName(wfo).split(",")[0]
             product = "RTP$state"
         }
     }
@@ -137,7 +137,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         invalidateOptionsMenu()
         when (navDrawer.token) {
             "RTPZZ" -> {
-                val state = Utility.getWfoSiteName(wfo).split(",")[0]
+                val state = UtilityLocation.getWfoSiteName(wfo).split(",")[0]
                 getProduct(navDrawer.token.replace("ZZ", state))
             }
             else -> getProduct(navDrawer.token)
@@ -338,7 +338,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
                             wfo = locationList[it].split(" ").getOrNull(0) ?: ""
                             originalWfo = wfo
                             if (product.startsWith("RTP") && product.length == 5) {
-                                val state = Utility.getWfoSiteName(wfo).split(",")[0]
+                                val state = UtilityLocation.getWfoSiteName(wfo).split(",")[0]
                                 product = "RTP$state"
                             }
                         }

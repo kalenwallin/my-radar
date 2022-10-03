@@ -31,8 +31,8 @@ import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.radar.VideoRecordActivity
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.Utility
 
 class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
 
@@ -63,7 +63,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_spcswostate, R.menu.spcswostate_top, iconsEvenlySpaced = true, bottomToolbar = false)
         day = intent.getStringArrayExtra(NO)!![0]
-        state = Utility.getWfoSiteName(Location.wfo).split(",")[0]
+        state = UtilityLocation.getWfoSiteName(Location.wfo).split(",")[0]
         touchImage = TouchImage(this, toolbar, R.id.iv)
         getContent()
     }
