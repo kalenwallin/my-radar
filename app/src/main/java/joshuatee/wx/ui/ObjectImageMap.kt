@@ -45,7 +45,7 @@ class ObjectImageMap(
     }
 
     fun toggleMap() {
-        val toolbarAlpha = toolbar.get().background.alpha
+        val toolbarAlpha = toolbar.background.alpha
         if (toolbarAlpha == 0) {
             isRadarWithTransparent = true
         }
@@ -53,12 +53,11 @@ class ObjectImageMap(
             setupMap()
             if (isRadarWithTransparent) {
                 if (Utility.isThemeAllWhite()) {
-                    // TODO FIXME
-                    toolbar.get().setBackgroundColor(Color.BLACK)
-                    toolbarBottom.get().setBackgroundColor(Color.BLACK)
+                    toolbar.setBackgroundColor(Color.BLACK)
+                    toolbarBottom.setBackgroundColor(Color.BLACK)
                 }
-                toolbar.get().background.mutate().alpha = 255
-                toolbarBottom.get().background.mutate().alpha = 255
+                toolbar.background.mutate().alpha = 255
+                toolbarBottom.background.mutate().alpha = 255
             }
         } else {
             map.visibility = View.GONE
@@ -66,8 +65,7 @@ class ObjectImageMap(
                 it.visibility = View.VISIBLE
             }
             if (isRadarWithTransparent) {
-                // TODO FIXME
-                UtilityToolbar.transparentToolbars(toolbar.get(), toolbarBottom.get())
+                UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
             }
         }
     }
@@ -79,7 +77,7 @@ class ObjectImageMap(
                 it.visibility = View.VISIBLE
             }
             if (isRadarWithTransparent) {
-                UtilityToolbar.transparentToolbars(toolbar.get(), toolbarBottom.get())
+                UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
             }
         }
     }
@@ -110,7 +108,7 @@ class ObjectImageMap(
             override fun onImageMapClicked(id: Int, im2: ImageMap) {
                 im2.visibility = View.GONE
                 if (isRadarWithTransparent) {
-                    UtilityToolbar.transparentToolbars(toolbar.get(), toolbarBottom.get())
+                    UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
                 }
                 fn(mapFn(id))
             }
@@ -121,8 +119,7 @@ class ObjectImageMap(
 
     private fun setupImageMap(toolbar: ObjectToolbar, toolbarBottom: ObjectToolbar) {
         val layoutParams = map.layoutParams
-        // TODO FIXME
-        layoutParams.height = MyApplication.dm.heightPixels - toolbar.get().height - toolbarBottom.get().height - UtilityUI.statusBarHeight(activity)
+        layoutParams.height = MyApplication.dm.heightPixels - toolbar.height - toolbarBottom.height - UtilityUI.statusBarHeight(activity)
         layoutParams.width = MyApplication.dm.widthPixels
         map.layoutParams = layoutParams
     }

@@ -71,7 +71,7 @@ class NexradUI(
 
     init {
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
-        UtilityToolbar.transparentToolbars(activity.toolbar, activity.toolbarBottom)
+        UtilityToolbar.transparentToolbars(activity.objectToolbar, activity.objectToolbarBottom)
         activity.objectToolbar.setTextColor(Color.WHITE)
         activity.objectToolbar.connectClick { Route.severeDash(activity) }
         UtilityFileManagement.deleteCacheFiles(activity)

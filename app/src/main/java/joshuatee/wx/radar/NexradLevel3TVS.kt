@@ -35,7 +35,7 @@ internal object NexradLevel3TVS {
     private val pattern2: Pattern = Pattern.compile(".{9}(.{7})")
 
     fun decode(radarSite: String): List<Double> {
-        val location = UtilityLocation.getSiteLocation(radarSite)
+        val location = UtilityLocation.getSiteLocation(radarSite, "RID")
         val data = NexradLevel3TextProduct.downloadAndRead("TVS", radarSite)
         // P  TVS    R7   216/ 50    29    57    57/ 6.5    15.9    6.5/ 22.4    18/ 6.5    &#0;
         val tvs = data.parseColumn(pattern1)

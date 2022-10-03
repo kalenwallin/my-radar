@@ -107,12 +107,12 @@ object UtilityLocation {
         val radarSites = mutableListOf<RID>()
         GlobalArrays.radars.forEach {
             val labels = it.split(":")
-            radarSites.add(RID(labels[0], getSiteLocation(labels[0]), LatLon.distance(location, getSiteLocation(labels[0]), DistanceUnit.MILE)))
+            radarSites.add(RID(labels[0], getSiteLocation(labels[0], "RID"), LatLon.distance(location, getSiteLocation(labels[0], "RID"), DistanceUnit.MILE)))
         }
         if (includeTdwr) {
             GlobalArrays.tdwrRadars.forEach {
                 val labels = it.split(" ")
-                radarSites.add(RID(labels[0], getSiteLocation(labels[0]), LatLon.distance(location, getSiteLocation(labels[0]), DistanceUnit.MILE)))
+                radarSites.add(RID(labels[0], getSiteLocation(labels[0], "RID"), LatLon.distance(location, getSiteLocation(labels[0], "RID"), DistanceUnit.MILE)))
             }
         }
         radarSites.sortBy { it.distance }
@@ -130,7 +130,7 @@ object UtilityLocation {
         return sites[0].name
     }
 
-    fun getSiteLocation(site: String, officeType: String = "RID"): LatLon {
+    fun getSiteLocation(site: String, officeType: String): LatLon {
         // SND, NWS, or RID
         val addChar = if (officeType == "NWS") {
             ""

@@ -271,7 +271,7 @@ internal object Metar {
     // Used for nexrad radar when obs site is turn on
     //
     private fun getNearbyObsSites(context: Context, radarSite: String): String {
-        val radarLocation = UtilityLocation.getSiteLocation(radarSite)
+        val radarLocation = UtilityLocation.getSiteLocation(radarSite, "RID")
         val obsListSb = StringBuilder(100)
         readData(context)
         val obsSiteRange = 200.0

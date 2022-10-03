@@ -60,7 +60,7 @@ object CanvasStormInfo {
         paint.textSize = textSize.toFloat()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         val stormList = mutableListOf<Double>()
-        val location = UtilityLocation.getSiteLocation(radarSite)
+        val location = UtilityLocation.getSiteLocation(radarSite, "RID")
         try {
             val data = NexradLevel3TextProduct.readFile(context, stiBaseFileName)
             val posn = data.parseColumn(pattern1)

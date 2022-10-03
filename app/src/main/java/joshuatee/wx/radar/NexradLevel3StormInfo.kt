@@ -37,7 +37,7 @@ internal object NexradLevel3StormInfo {
     private val pattern3: Pattern = Pattern.compile("\\d+")
 
     fun decode(projectionNumbers: ProjectionNumbers): List<Double> {
-        val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite)
+        val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite, "RID")
         val data = NexradLevel3TextProduct.downloadAndRead("STI", projectionNumbers.radarSite.lowercase(Locale.US))
         val posn = data.parseColumn(pattern1)
         val motion = data.parseColumn(pattern2)
