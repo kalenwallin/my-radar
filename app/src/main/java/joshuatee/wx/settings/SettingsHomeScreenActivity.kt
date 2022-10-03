@@ -70,7 +70,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         dialogueAfd.connect { dialog, index ->
             alertDialogClicked(dialogueAfd, "TXT-" + "AFD", index, dialog)
         }
-        dialogueRadar = ObjectDialogue(this, "Select fixed location Nexrad products:", GlobalArrays.radars + GlobalArrays.tdwrRadarsForHomeScreen)
+        dialogueRadar = ObjectDialogue(this, "Select fixed location Nexrad products:", GlobalArrays.radars + GlobalArrays.tdwrRadars)
         dialogueRadar.connect { dialog, index ->
             alertDialogClicked(dialogueRadar, "NXRD-", index, dialog)
         }
@@ -194,7 +194,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                 .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
                 ?.let { "$it (NEXRAD)" } ?: ""
 
-    private fun findPositionRadarTdwr(key: String) = GlobalArrays.tdwrRadarsForHomeScreen
+    private fun findPositionRadarTdwr(key: String) = GlobalArrays.tdwrRadars
                 .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
                 ?.let { "$it (TDWR)" } ?: ""
 

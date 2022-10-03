@@ -41,7 +41,7 @@ class DownloadTimer(private val identifier: String) {
         if (identifier.contains("WARNINGS")) {
             refreshDataInMinutes = 3
         }
-        if (identifier == "SEVERE_DASHBOARD_ACTIVITY") {
+        if (identifier == "SEVERE_DASHBOARD_ACTIVITY" || identifier == "NHC_ACTIVITY") {
             refreshDataInMinutes = 3
         }
         if (identifier == "NOTIFICATIONS_MAIN") {

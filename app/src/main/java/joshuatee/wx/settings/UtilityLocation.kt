@@ -112,7 +112,7 @@ object UtilityLocation {
         }
         if (includeTdwr) {
             GlobalArrays.tdwrRadars.forEach {
-                val labels = it.split(" ")
+                val labels = it.split(":")
                 radarSites.add(RID(labels[0], getSiteLocation(labels[0], OfficeTypeEnum.RADAR), LatLon.distance(location, getSiteLocation(labels[0], OfficeTypeEnum.RADAR), DistanceUnit.MILE)))
             }
         }

@@ -119,7 +119,7 @@ class NexradUI(
         }
         objectDialogue.connect { dialog, itemIndex ->
             val s = GlobalArrays.tdwrRadars[itemIndex]
-            nexradState.radarSite = s.split(" ")[0]
+            nexradState.radarSite = s.split(":")[0]
             mapSwitch(nexradState.radarSite)
             dialog.dismiss()
         }

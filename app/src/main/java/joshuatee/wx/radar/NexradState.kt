@@ -54,5 +54,5 @@ open class NexradState(val numberOfPanes: Int) {
     val isTdwr: Boolean
         get() = isRidTdwr(radarSite)
 
-    protected fun isRidTdwr(rid: String) = GlobalArrays.tdwrRadars.any { rid == it.split(" ")[0] }
+    protected fun isRidTdwr(rid: String) = GlobalArrays.tdwrRadars.any { rid == it.split(":")[0] }
 }

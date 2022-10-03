@@ -28,6 +28,7 @@ import android.widget.ScrollView
 import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.util.UtilityShare
@@ -40,6 +41,7 @@ class NhcActivity : BaseActivity() {
     private lateinit var nhc: Nhc
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
+    private var downloadTimer = DownloadTimer("NHC_ACTIVITY")
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.nhc, menu)
@@ -56,12 +58,13 @@ class NhcActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        scrollView.smoothScrollTo(0, 0)
-        FutureVoid(this, nhc::getText,  nhc::showText)
-        nhc.urls.forEachIndexed { index, url ->
-            FutureBytes(this, url) { s -> nhc.updateImageData(index, s) }
+        if (downloadTimer.isRefreshNeeded(this)) {
+            scrollView.smoothScrollTo(0, 0)
+            FutureVoid(this, nhc::getText, nhc::showText)
+            nhc.urls.forEachIndexed { index, url ->
+                FutureBytes(this, url) { s -> nhc.updateImageData(index, s) }
+            }
         }
-
     }
 
     private fun showTextProduct(prod: String) {
@@ -91,6 +94,7 @@ class NhcActivity : BaseActivity() {
 
     override fun onRestart() {
         nhc.handleRestartForNotification()
+        getContent()
         super.onRestart()
     }
 }

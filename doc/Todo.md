@@ -10,11 +10,7 @@
 * [REF] in PolygonWaring/Watch rename to byType
 * [REF] move util get x,y for sites into UtilityLocation - make private if possible
 * [REF] breakup UtilityRadar
-* [REF] use Interface and .getView similar to wxl23 to remove the need for .get()
-* [ADD] NHC needs onrestart 
-* [ADD] NHC/NHC Storm Download Timer
-* [REF] sync DistanceUnit with swift
-* [REF] sync up tdwr array with swift port (GlobalArrays.tdwrRadars - colon sep)
+* [ADD] NHC Storm Download Timer
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {

@@ -3,6 +3,9 @@
 # Developer ChangeLog
 
 ## 55724 2022_10_03
+* [REF] sync up tdwr array with swift port (GlobalArrays.tdwrRadars - colon sep)
+* [ADD] NHC Download Timer
+* [ADD] NHC needs onrestart
 
 ## 55723 2022_10_03
 * [REF] rename various classes to remove unnecessary "Object" verbiage
