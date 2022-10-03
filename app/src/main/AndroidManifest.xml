@@ -21,8 +21,8 @@
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="joshuatee.wx"
-    android:versionCode="55724"
-    android:versionName="55724"
+    android:versionCode="55725"
+    android:versionName="55725"
     >
 
  <uses-permission android:name="android.permission.INTERNET" />
