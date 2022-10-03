@@ -26,6 +26,7 @@ import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.util.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.settings.UtilityLocation
 import java.util.*
 import java.util.regex.Pattern
@@ -37,7 +38,7 @@ internal object NexradLevel3StormInfo {
     private val pattern3: Pattern = Pattern.compile("\\d+")
 
     fun decode(projectionNumbers: ProjectionNumbers): List<Double> {
-        val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite, "RID")
+        val location = UtilityLocation.getSiteLocation(projectionNumbers.radarSite, OfficeTypeEnum.RADAR)
         val data = NexradLevel3TextProduct.downloadAndRead("STI", projectionNumbers.radarSite.lowercase(Locale.US))
         val posn = data.parseColumn(pattern1)
         val motion = data.parseColumn(pattern2)

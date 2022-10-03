@@ -34,6 +34,7 @@ import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.util.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import java.util.*
@@ -60,7 +61,7 @@ object CanvasStormInfo {
         paint.textSize = textSize.toFloat()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         val stormList = mutableListOf<Double>()
-        val location = UtilityLocation.getSiteLocation(radarSite, "RID")
+        val location = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
         try {
             val data = NexradLevel3TextProduct.readFile(context, stiBaseFileName)
             val posn = data.parseColumn(pattern1)

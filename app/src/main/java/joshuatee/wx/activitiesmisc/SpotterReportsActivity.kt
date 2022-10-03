@@ -26,6 +26,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.SpotterUtil
 import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.RecyclerViewGeneric
@@ -60,7 +61,7 @@ class SpotterReportsActivity : BaseActivity() {
     }
 
     private fun itemSelected(position: Int) {
-        val radarSite = UtilityLocation.getNearestOffice("RADAR", SpotterUtil.reports[position].latLon)
+        val radarSite = UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, SpotterUtil.reports[position].latLon)
         Route.radarWithOneSpotter(this, radarSite, SpotterUtil.reports[position].uniq)
     }
 }

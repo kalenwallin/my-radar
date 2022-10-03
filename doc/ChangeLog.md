@@ -2,9 +2,10 @@
 
 # Developer ChangeLog
 
-## 55723 2022_10_02
+## 55723 2022_10_03
 * [REF] rename various classes to remove unnecessary "Object" verbiage
 * [REF] add interface Widget and start to use
+* [REF] for UtilityLocation add OfficeTypeEnum with WFO, RADAR, SOUNDING (standardize case)
 
 ## 55722 2022_10_02
 * [FIX] NWS radar mosaic sector lat/lon SOUTHMISSVLY

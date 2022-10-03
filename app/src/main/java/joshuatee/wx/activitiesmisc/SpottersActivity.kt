@@ -31,6 +31,7 @@ import android.widget.TextView
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.Spotter
 import joshuatee.wx.radar.SpotterUtil
@@ -175,7 +176,7 @@ class SpottersActivity : BaseActivity() {
     }
 
     private fun showItemOnRadar(position: Int) {
-        val radarSite = UtilityLocation.getNearestOffice("RADAR", spotterList[position].latLon)
+        val radarSite = UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, spotterList[position].latLon)
         Route.radarWithOneSpotter(this, radarSite, spotterList[position].unique)
     }
 

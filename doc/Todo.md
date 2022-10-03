@@ -14,7 +14,6 @@
 * [ADD] NHC needs onrestart 
 * [ADD] NHC/NHC Storm Download Timer
 * [REF] sync DistanceUnit with swift
-* [REF] for UtilityLocation add OfficeTypeEnum with WFO, RADAR, SOUNDING (standardize case)
 * [REF] sync up tdwr array with swift port (GlobalArrays.tdwrRadars - colon sep)
 
 ## Bugs

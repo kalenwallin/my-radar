@@ -33,6 +33,7 @@ import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.util.To
 import java.util.regex.Pattern
 
@@ -271,7 +272,7 @@ internal object Metar {
     // Used for nexrad radar when obs site is turn on
     //
     private fun getNearbyObsSites(context: Context, radarSite: String): String {
-        val radarLocation = UtilityLocation.getSiteLocation(radarSite, "RID")
+        val radarLocation = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
         val obsListSb = StringBuilder(100)
         readData(context)
         val obsSiteRange = 200.0

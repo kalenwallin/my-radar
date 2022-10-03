@@ -30,6 +30,7 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.radar.RID
 import joshuatee.wx.objects.DistanceUnit
+import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
@@ -87,12 +88,12 @@ object UtilityLocation {
         return gps
     }
 
-    fun getNearestOffice(officeType: String, location: LatLon): String {
+    fun getNearestOffice(officeType: OfficeTypeEnum, location: LatLon): String {
         var officeArray = GlobalArrays.radars
-        var prefToken = "RID"
-        if (officeType == "WFO") {
+        var prefToken = OfficeTypeEnum.RADAR
+        if (officeType == OfficeTypeEnum.WFO) {
             officeArray = GlobalArrays.wfos
-            prefToken = "NWS"
+            prefToken = OfficeTypeEnum.WFO
         }
         val sites = mutableListOf<RID>()
         officeArray.forEach {
@@ -107,12 +108,12 @@ object UtilityLocation {
         val radarSites = mutableListOf<RID>()
         GlobalArrays.radars.forEach {
             val labels = it.split(":")
-            radarSites.add(RID(labels[0], getSiteLocation(labels[0], "RID"), LatLon.distance(location, getSiteLocation(labels[0], "RID"), DistanceUnit.MILE)))
+            radarSites.add(RID(labels[0], getSiteLocation(labels[0], OfficeTypeEnum.RADAR), LatLon.distance(location, getSiteLocation(labels[0], OfficeTypeEnum.RADAR), DistanceUnit.MILE)))
         }
         if (includeTdwr) {
             GlobalArrays.tdwrRadars.forEach {
                 val labels = it.split(" ")
-                radarSites.add(RID(labels[0], getSiteLocation(labels[0], "RID"), LatLon.distance(location, getSiteLocation(labels[0], "RID"), DistanceUnit.MILE)))
+                radarSites.add(RID(labels[0], getSiteLocation(labels[0], OfficeTypeEnum.RADAR), LatLon.distance(location, getSiteLocation(labels[0], OfficeTypeEnum.RADAR), DistanceUnit.MILE)))
             }
         }
         radarSites.sortBy { it.distance }
@@ -121,7 +122,7 @@ object UtilityLocation {
 
     fun getNearestSoundingSite(location: LatLon): String {
         val sites = GlobalArrays.soundingSites.map {
-            RID(it, getSiteLocation(it, "SND"), LatLon.distance(location, getSiteLocation(it, "SND"), DistanceUnit.KM))
+            RID(it, getSiteLocation(it, OfficeTypeEnum.SOUNDING), LatLon.distance(location, getSiteLocation(it, OfficeTypeEnum.SOUNDING), DistanceUnit.KM))
         }.toMutableList()
         sites.forEach {
             it.distance = LatLon.distance(location, it.location, DistanceUnit.KM)
@@ -130,9 +131,9 @@ object UtilityLocation {
         return sites[0].name
     }
 
-    fun getSiteLocation(site: String, officeType: String): LatLon {
+    fun getSiteLocation(site: String, officeType: OfficeTypeEnum): LatLon {
         // SND, NWS, or RID
-        val addChar = if (officeType == "NWS") {
+        val addChar = if (officeType == OfficeTypeEnum.WFO) {
             ""
         } else {
             "-"
@@ -140,21 +141,17 @@ object UtilityLocation {
         val x: String
         val y: String
         when (officeType) {
-            "RID" -> {
+            OfficeTypeEnum.RADAR -> {
                 x = Utility.getRadarSiteX(site.uppercase(Locale.US))
                 y = addChar + Utility.getRadarSiteY(site.uppercase(Locale.US))
             }
-            "NWS" -> {
+            OfficeTypeEnum.WFO -> {
                 x = Utility.getWfoSiteX(site.uppercase(Locale.US))
                 y = addChar + Utility.getWfoSiteY(site.uppercase(Locale.US))
             }
-            "SND" -> {
+            OfficeTypeEnum.SOUNDING -> {
                 x = Utility.getSoundingSiteX(site.uppercase(Locale.US))
                 y = addChar + Utility.getSoundingSiteY(site.uppercase(Locale.US))
-            }
-            else -> {
-                x = "0.0"
-                y = "-0.0"
             }
         }
         return LatLon(x, y)

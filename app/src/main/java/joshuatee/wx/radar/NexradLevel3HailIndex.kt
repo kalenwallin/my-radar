@@ -24,6 +24,7 @@ package joshuatee.wx.radar
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
 import java.util.regex.Pattern
@@ -38,7 +39,7 @@ internal object NexradLevel3HailIndex {
     private val pattern5: Pattern = Pattern.compile("\\d+")
 
     fun decode(radarSite: String): List<Double> {
-        val location = UtilityLocation.getSiteLocation(radarSite, "RID")
+        val location = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
         val data = NexradLevel3TextProduct.downloadAndRead("HI", radarSite)
         val posn = data.parseColumn(pattern1)
         val hailPercent = data.parseColumn(pattern2)
