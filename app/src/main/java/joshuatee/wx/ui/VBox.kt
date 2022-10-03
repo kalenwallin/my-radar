@@ -29,7 +29,7 @@ import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 
-class VBox(val context: Context) {
+class VBox(val context: Context) : Widget {
 
     private var linearLayout = LinearLayout(context)
 
@@ -121,6 +121,8 @@ class VBox(val context: Context) {
     }
 
     fun get() = linearLayout
+
+    override fun getView() = linearLayout
 
     var visibility
         get() = linearLayout.visibility

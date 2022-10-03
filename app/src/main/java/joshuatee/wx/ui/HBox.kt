@@ -54,9 +54,9 @@ class HBox(val context: Context) {
         linearLayout.addView(objectLinearLayout.get())
     }
 
-    fun addWidgets(children: List<View>) {
+    fun addWidgets(children: List<Widget>) {
         children.forEach {
-            linearLayout.addView(it)
+            linearLayout.addView(it.getView())
         }
     }
 
