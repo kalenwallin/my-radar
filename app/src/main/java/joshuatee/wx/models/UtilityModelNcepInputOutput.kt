@@ -28,7 +28,6 @@ import java.util.Locale
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityImgAnim
-import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityModelNcepInputOutput {

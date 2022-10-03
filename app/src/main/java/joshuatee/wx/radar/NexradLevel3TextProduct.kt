@@ -29,12 +29,10 @@ import joshuatee.wx.util.UCARRandomAccessFile
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import java.io.DataInputStream
-import java.io.File
-import java.io.InputStream
 
 object NexradLevel3TextProduct {
 
-    fun downloadAndRead(product: String, radarSite: String, ): String {
+    fun downloadAndRead(product: String, radarSite: String): String {
         val url = NexradDownload.getRadarFileUrl(radarSite, product)
         val inputStream = url.getInputStream()
         return if (inputStream != null) {
@@ -90,7 +88,7 @@ object NexradLevel3TextProduct {
     private fun readInputStream(ucarRandomAccessFile: DataInputStream): String {
         val stringBuilder = StringBuilder(1500)
         try {
-            ucarRandomAccessFile?.let {
+            ucarRandomAccessFile.let {
                 while (true) {
                     if (it.readShort().toInt() == -1) {
                         break

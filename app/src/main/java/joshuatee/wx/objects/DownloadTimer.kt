@@ -59,7 +59,7 @@ class DownloadTimer(private val identifier: String) {
             initialized = true
             lastRefresh = currentTime / 1000
         }
-        UtilityLog.d("WXRADAR", "TIMER: $identifier $refreshNeeded" + " min: " + refreshDataInMinutes.toString())
+        UtilityLog.d("WXRADAR", "TIMER: $identifier $refreshNeeded min: $refreshDataInMinutes")
         return refreshNeeded
     }
 

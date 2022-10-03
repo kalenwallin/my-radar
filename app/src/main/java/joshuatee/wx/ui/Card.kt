@@ -26,7 +26,6 @@ import android.content.Context
 import androidx.cardview.widget.CardView
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import joshuatee.wx.settings.UIPreferences
 
 class Card : Widget {

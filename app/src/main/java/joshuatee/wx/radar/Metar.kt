@@ -265,6 +265,24 @@ internal object Metar {
         return localMetarSites[index]
     }
 
+    // OLD
+//    fun findClosestObservation(context: Context, location: LatLon): RID {
+//        readMetarData(context)
+//        var shortestDistance = 1000.00
+//        var currentDistance: Double
+//        var bestRid = -1
+//        metarSites.indices.forEach {
+//            currentDistance = LatLon.distance(location, metarSites[it].location, DistanceUnit.MILE)
+//            metarSites[it].distance = currentDistance.toInt()
+//            if (currentDistance < shortestDistance) {
+//                shortestDistance = currentDistance
+//                bestRid = it
+//            }
+//        }
+//        // In the unlikely event no closest site is found just return the first one
+//        return if (bestRid == -1) metarSites[0] else metarSites[bestRid]
+//    }
+
     //
     // Returns a comma separated list of the closest obs to a particular radar site
     // obs site must be within 200 miles of location
