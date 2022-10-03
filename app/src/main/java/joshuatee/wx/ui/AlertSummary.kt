@@ -51,7 +51,7 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
         }
         textBox.addWidget(cardText)
         mainBox.addWidget(image)
-        mainBox.addLayout(textBox.get())
+        mainBox.addLayout(textBox)
     }
 
     fun updateImage(bitmap: Bitmap) {

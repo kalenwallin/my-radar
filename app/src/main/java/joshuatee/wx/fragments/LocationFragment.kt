@@ -97,7 +97,7 @@ class LocationFragment : Fragment() {
                 box.addWidget(boxHazards!!.get())
             } else if (token == "TXT-7DAY" || token == "TXT-7DAY2") {
                 if (!sevenDayAdded) {
-                    box.addLayout(boxForecast!!.get())
+                    box.addLayout(boxForecast!!)
                     sevenDayAdded = true
                 }
             } else if (token == "OGL-RADAR" || token.contains("NXRD-")) {

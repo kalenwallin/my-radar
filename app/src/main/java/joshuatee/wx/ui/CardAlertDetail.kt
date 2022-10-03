@@ -49,7 +49,7 @@ class CardAlertDetail(val context: Context) : Widget {
         hbox.wrap()
         hbox.addWidget(radarButton)
         hbox.addWidget(detailsButton)
-        vbox.addLayout(hbox.get())
+        vbox.addLayout(hbox)
         card.addLayout(vbox)
     }
 
