@@ -18,7 +18,6 @@
 * [REF] sync up tdwr array with swift port (GlobalArrays)
 * [REF] CardText - remove box from constructors
 * [REF] ObjectToolbar is using .get() for more then it should
-* [REF] Interface for HBox VBox to avoid .get() in addLayout
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
