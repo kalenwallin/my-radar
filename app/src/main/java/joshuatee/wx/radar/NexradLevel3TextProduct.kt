@@ -22,6 +22,7 @@
 package joshuatee.wx.radar
 
 import android.content.Context
+import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.Extensions.getInputStream
 import java.io.EOFException
 import java.io.IOException
@@ -32,14 +33,25 @@ import java.io.DataInputStream
 
 object NexradLevel3TextProduct {
 
+//    fun downloadAndRead(product: String, radarSite: String): String {
+//        val url = NexradDownload.getRadarFileUrl(radarSite, product)
+//        val inputStream = url.getInputStream()
+//        return if (inputStream != null) {
+//            readInputStream(DataInputStream(inputStream))
+//        } else {
+//            ""
+//        }
+//    }
+
     fun downloadAndRead(product: String, radarSite: String): String {
         val url = NexradDownload.getRadarFileUrl(radarSite, product)
-        val inputStream = url.getInputStream()
-        return if (inputStream != null) {
-            readInputStream(DataInputStream(inputStream))
-        } else {
-            ""
-        }
+        return url.getHtml()
+//        val inputStream = url.getInputStream()
+//        return if (inputStream != null) {
+//            readInputStream(DataInputStream(inputStream))
+//        } else {
+//            ""
+//        }
     }
 
     fun readFile(context: Context, fileName: String): String {
