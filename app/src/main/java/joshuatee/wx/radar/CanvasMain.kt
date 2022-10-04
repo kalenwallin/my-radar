@@ -107,24 +107,24 @@ object CanvasMain {
         }
         if (PolygonType.STI.pref) {
             try {
-                CanvasStormInfo.drawNexRadStormMotion(context, projectionType, bitmapCanvas, radarSite)
+                CanvasStormInfo.draw(projectionType, bitmapCanvas, radarSite)
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
         }
         if (PolygonType.MCD.pref) {
             arrayOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
-                CanvasDraw.addMcd(projectionType, bitmapCanvas, projectionNumbers, it)
+                CanvasDraw.mcd(projectionType, bitmapCanvas, projectionNumbers, it)
             }
         }
         if (PolygonType.MPD.pref) {
-            CanvasDraw.addMcd(projectionType, bitmapCanvas, projectionNumbers, PolygonType.MPD)
+            CanvasDraw.mcd(projectionType, bitmapCanvas, projectionNumbers, PolygonType.MPD)
         }
         if (PolygonType.TST.pref) {
-            CanvasDraw.addWarnings(projectionType, bitmapCanvas, projectionNumbers)
+            CanvasDraw.warnings(projectionType, bitmapCanvas, projectionNumbers)
         }
         if (RadarPreferences.cities) {
-            CanvasDraw.citiesUS(projectionType, bitmapCanvas, projectionNumbers, citySize)
+            CanvasDraw.cities(projectionType, bitmapCanvas, projectionNumbers, citySize)
         }
     }
 }

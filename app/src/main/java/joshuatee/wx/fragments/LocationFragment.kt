@@ -356,18 +356,18 @@ class LocationFragment : Fragment() {
     private fun radarTimestamps() =
             (0 until nexradState.wxglSurfaceViews.size).map { getRadarTimeStamp(nexradState.wxglRenders[it].wxglNexradLevel3.timestamp, it) }
 
-    private fun setupHazardCardsCA(hazUrl: String) {
-        boxHazards?.removeChildrenAndLayout()
-        hazardsCards.clear()
-        hazardsCards.add(CardText(activityReference))
-        hazardsCards.last().setupHazard()
-        hazardsCards.last().text = hazUrl
-        val hazUrlCa = hazards.hazards
-        hazardsCards.last().connect { Route.text(activityReference, Utility.fromHtml(hazUrlCa), hazUrl) }
-        if (!hazUrl.startsWith("NO WATCHES OR WARNINGS IN EFFECT")) {
-            boxHazards?.addWidget(hazardsCards.last())
-        }
-    }
+//    private fun setupHazardCardsCA(hazUrl: String) {
+//        boxHazards?.removeChildrenAndLayout()
+//        hazardsCards.clear()
+//        hazardsCards.add(CardText(activityReference))
+//        hazardsCards.last().setupHazard()
+//        hazardsCards.last().text = hazUrl
+//        val hazUrlCa = hazards.hazards
+//        hazardsCards.last().connect { Route.text(activityReference, Utility.fromHtml(hazUrlCa), hazUrl) }
+//        if (!hazUrl.startsWith("NO WATCHES OR WARNINGS IN EFFECT")) {
+//            boxHazards?.addWidget(hazardsCards.last())
+//        }
+//    }
 
     private fun setupLocationStatusDialogue() {
         locationStatusDialogue = ObjectDialogue(activityReference, locationStatusDialogueList)
@@ -402,21 +402,21 @@ class LocationFragment : Fragment() {
         getRadar(nexradState.curRadar)
     }
 
-    private fun setupHazardCards() {
-        boxHazards?.removeChildrenAndLayout()
-        hazardsCards.clear()
-        hazards.titles.forEachIndexed { z, title ->
-            if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, title)) {
-                hazardsCards.add(CardText(activityReference))
-                hazardsCards.last().setupHazard()
-                hazardsCards.last().text = title.uppercase(Locale.US)
-                hazardsCards.last().connect { Route.hazard(activityReference, hazards.urls[z]) }
-                boxHazards?.addWidget(hazardsCards.last())
-            } else {
-                hazardsCards.add(CardText(activityReference))
-            }
-        }
-    }
+//    private fun setupHazardCards() {
+//        boxHazards?.removeChildrenAndLayout()
+//        hazardsCards.clear()
+//        hazards.titles.forEachIndexed { z, title ->
+//            if (UtilityNotificationTools.nwsLocalAlertNotFiltered(activityReference, title)) {
+//                hazardsCards.add(CardText(activityReference))
+//                hazardsCards.last().setupHazard()
+//                hazardsCards.last().text = title.uppercase(Locale.US)
+//                hazardsCards.last().connect { Route.hazard(activityReference, hazards.urls[z]) }
+//                boxHazards?.addWidget(hazardsCards.last())
+//            } else {
+//                hazardsCards.add(CardText(activityReference))
+//            }
+//        }
+//    }
 
     private fun getForecastData() {
         if (locationChanged) {
@@ -496,7 +496,8 @@ class LocationFragment : Fragment() {
                 } else {
                     if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
                         boxHazards?.visibility = View.VISIBLE
-                        setupHazardCards()
+                        CardHazards(activityReference, boxHazards, hazards)
+                        //setupHazardCards()
                     }
                 }
             } else {
@@ -504,7 +505,8 @@ class LocationFragment : Fragment() {
                     val hazardsSum = hazards.getHazardsShort().uppercase(Locale.US)
                     if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
                         boxHazards?.visibility = View.VISIBLE
-                        setupHazardCardsCA(hazardsSum)
+                        CardHazardsCA(activityReference, boxHazards, hazards, hazardsSum)
+//                        setupHazardCardsCA(hazardsSum)
                     }
                 }
             }

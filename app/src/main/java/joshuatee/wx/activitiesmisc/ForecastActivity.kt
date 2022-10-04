@@ -27,14 +27,12 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.ScrollView
-import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.Hazards
 import joshuatee.wx.util.SevenDay
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.ui.*
 
@@ -55,7 +53,7 @@ class ForecastActivity : BaseActivity() {
     private lateinit var cardCurrentConditions: CardCurrentConditions
     private lateinit var boxForecast: VBox
     private lateinit var boxHazards: VBox
-    private val hazardCards = mutableListOf<CardText>()
+//    private val hazardCards = mutableListOf<CardText>()
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
 
@@ -111,7 +109,8 @@ class ForecastActivity : BaseActivity() {
             boxHazards.visibility = View.GONE
         } else {
             boxHazards.visibility = View.VISIBLE
-            setupHazardCards()
+            CardHazards(this, boxHazards, hazards)
+//            setupHazardCards()
         }
     }
 
@@ -129,17 +128,17 @@ class ForecastActivity : BaseActivity() {
         boxForecast.addWidget(SunRiseCard(this, latLon, scrollView))
     }
 
-    private fun setupHazardCards() {
-        boxHazards.removeChildrenAndLayout()
-        hazardCards.clear()
-        hazards.titles.indices.forEach { z ->
-            hazardCards.add(CardText(this))
-            hazardCards.last().setupHazard()
-            hazardCards.last().text = hazards.titles[z].uppercase(Locale.US)
-            hazardCards.last().connect { Route.hazard(this, hazards.urls[z]) }
-            boxHazards.addWidget(hazardCards.last())
-        }
-    }
+//    private fun setupHazardCards() {
+//        boxHazards.removeChildrenAndLayout()
+//        hazardCards.clear()
+//        hazards.titles.indices.forEach { z ->
+//            hazardCards.add(CardText(this))
+//            hazardCards.last().setupHazard()
+//            hazardCards.last().text = hazards.titles[z].uppercase(Locale.US)
+//            hazardCards.last().connect { Route.hazard(this, hazards.urls[z]) }
+//            boxHazards.addWidget(hazardCards.last())
+//        }
+//    }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {

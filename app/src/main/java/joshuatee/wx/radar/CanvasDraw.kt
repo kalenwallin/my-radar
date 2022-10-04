@@ -36,7 +36,7 @@ import java.nio.ByteBuffer
 
 internal object CanvasDraw {
 
-    fun addWarnings(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers) {
+    fun warnings(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.STROKE
@@ -56,11 +56,11 @@ internal object CanvasDraw {
                     warningList += LatLon.latLonListToListOfDoubles(latLons, projectionNumbers)
                 }
             }
-            warnings(warningList, canvas, path, paint)
+            addWarnings(warningList, canvas, path, paint)
         }
     }
 
-    fun citiesUS(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, textSize: Int) {
+    fun cities(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, textSize: Int) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
@@ -105,7 +105,7 @@ internal object CanvasDraw {
         canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
     }
 
-    fun addMcd(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, polygonType: PolygonType) {
+    fun mcd(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, polygonType: PolygonType) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.STROKE
@@ -118,10 +118,10 @@ internal object CanvasDraw {
         paint.color = polygonType.color
         val prefToken = PolygonWatch.byType[polygonType]!!.latLonList.value
         val list = prefToken.split(":").dropLastWhile { it.isEmpty() }
-        mcd(list, canvas, path, paint, projectionNumbers)
+        drawMcd(list, canvas, path, paint, projectionNumbers)
     }
 
-    private fun mcd(polygons: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
+    private fun drawMcd(polygons: List<String>, canvas: Canvas, path: Path, paint: Paint, projectionNumbers: ProjectionNumbers) {
         val warningList = mutableListOf<Double>()
         polygons.forEach { polygon ->
             val latLons = LatLon.parseStringToLatLons(polygon, 1.0, false)
@@ -138,7 +138,7 @@ internal object CanvasDraw {
         }
     }
 
-    private fun warnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint) {
+    private fun addWarnings(warnings: List<Double>, canvas: Canvas, path: Path, paint: Paint) {
         if (warnings.size > 3) {
             path.reset()
             warnings.indices.step(4).forEach {

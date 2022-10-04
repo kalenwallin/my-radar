@@ -148,7 +148,11 @@ object Location {
         }
         val locNumInt = To.int(locNum)
         val locNumIntCurrent = numLocations
-        val locNumToSave = if (locNumInt == locNumIntCurrent + 1) locNumInt else locNumIntCurrent
+        val locNumToSave = if (locNumInt == locNumIntCurrent + 1) {
+            locNumInt
+        } else {
+            locNumIntCurrent
+        }
         Utility.writePref(context, "LOC" + locNum + "_X", xStr)
         Utility.writePref(context, "LOC" + locNum + "_Y", yStr)
         Utility.writePref(context, "LOC" + locNum + "_LABEL", labelStr)

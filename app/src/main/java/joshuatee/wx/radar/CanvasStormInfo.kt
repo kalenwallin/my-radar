@@ -46,7 +46,7 @@ object CanvasStormInfo {
     private val pattern2: Pattern = Pattern.compile("MVT(.*?)V")
     private val pattern3: Pattern = Pattern.compile("\\d+")
 
-    fun drawNexRadStormMotion(context: Context, projectionType: ProjectionType, bitmap: Bitmap, radarSite: String) {
+    fun draw(projectionType: ProjectionType, bitmap: Bitmap, radarSite: String) {
         val textSize = 22
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -60,7 +60,7 @@ object CanvasStormInfo {
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
-        val data = NexradLevel3TextProduct.downloadAndRead("STI", radarSite.lowercase(Locale.US))
+        val data = NexradLevel3TextProduct.download("STI", radarSite.lowercase(Locale.US))
         val posn = data.parseColumn(pattern1)
         val motion = data.parseColumn(pattern2)
         var posnStr = ""
