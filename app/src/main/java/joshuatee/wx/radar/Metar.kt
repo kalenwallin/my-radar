@@ -250,7 +250,7 @@ internal object Metar {
             val metarDataAsList = metarDataRaw.split("\n").dropLastWhile { it.isEmpty() }
             metarDataAsList.forEach {
                 val tokens = it.split(" ")
-                metarSites.add(RID(tokens[0], LatLon(tokens[1], tokens[2]), 0.0))
+                metarSites.add(RID(tokens[0], LatLon(tokens[1], tokens[2]),0))
             }
         }
     }
@@ -263,7 +263,7 @@ internal object Metar {
         readData(context)
         val localMetarSites = metarSites.toMutableList()
         localMetarSites.forEach {
-            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE)
+            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE).toInt()
         }
         localMetarSites.sortBy { it.distance }
         return localMetarSites[index]
