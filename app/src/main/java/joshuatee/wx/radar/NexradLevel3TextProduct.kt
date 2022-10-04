@@ -43,7 +43,7 @@ object NexradLevel3TextProduct {
 //        }
 //    }
 
-    fun downloadAndRead(product: String, radarSite: String): String {
+    fun download(product: String, radarSite: String): String {
         val url = NexradDownload.getRadarFileUrl(radarSite, product)
         return url.getHtml()
 //        val inputStream = url.getInputStream()
@@ -97,42 +97,42 @@ object NexradLevel3TextProduct {
         return stringBuilder.toString()
     }
 
-    private fun readInputStream(ucarRandomAccessFile: DataInputStream): String {
-        val stringBuilder = StringBuilder(1500)
-        try {
-            ucarRandomAccessFile.let {
-                while (true) {
-                    if (it.readShort().toInt() == -1) {
-                        break
-                    }
-                }
-                it.skipBytes(26)
-                while (true) {
-                    if (it.readShort().toInt() == -1) {
-                        break
-                    }
-                }
-                try {
-                    while (it.available() > 0) {
-                        stringBuilder.append(String(byteArrayOf(it.readByte()), charset("ISO-8859-1")))
-                    }
-                } catch (e: EOFException) {
-                    UtilityLog.handleException(e)
-                } catch (e: OutOfMemoryError) {
-                    UtilityLog.handleException(e)
-                } finally {
-                    try {
-                        it.close()
-                    } catch (e: IOException) {
-                        UtilityLog.handleException(e)
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return stringBuilder.toString()
-    }
+//    private fun readInputStream(ucarRandomAccessFile: DataInputStream): String {
+//        val stringBuilder = StringBuilder(1500)
+//        try {
+//            ucarRandomAccessFile.let {
+//                while (true) {
+//                    if (it.readShort().toInt() == -1) {
+//                        break
+//                    }
+//                }
+//                it.skipBytes(26)
+//                while (true) {
+//                    if (it.readShort().toInt() == -1) {
+//                        break
+//                    }
+//                }
+//                try {
+//                    while (it.available() > 0) {
+//                        stringBuilder.append(String(byteArrayOf(it.readByte()), charset("ISO-8859-1")))
+//                    }
+//                } catch (e: EOFException) {
+//                    UtilityLog.handleException(e)
+//                } catch (e: OutOfMemoryError) {
+//                    UtilityLog.handleException(e)
+//                } finally {
+//                    try {
+//                        it.close()
+//                    } catch (e: IOException) {
+//                        UtilityLog.handleException(e)
+//                    }
+//                }
+//            }
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return stringBuilder.toString()
+//    }
 
     fun getVwp(radarSite: String): String {
         // https://tgftp.nws.noaa.gov/SL.us008001/DF.of/DC.radar/DS.48vwp/SI.kccx/

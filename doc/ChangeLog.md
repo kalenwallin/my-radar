@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55726 2022_10_04
+* [REF] Level 3 text prod decode is to complicated
 
 ## 55725 2022_10_04
 * [FIX] Change RID distance from Double to Int to see if it helps with crash reports in Metar.kt

@@ -40,7 +40,7 @@ internal object NexradLevel3HailIndex {
 
     fun decode(radarSite: String): List<Double> {
         val location = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
-        val data = NexradLevel3TextProduct.downloadAndRead("HI", radarSite)
+        val data = NexradLevel3TextProduct.download("HI", radarSite)
         val posn = data.parseColumn(pattern1)
         val hailPercent = data.parseColumn(pattern2)
         val hailSize = data.parseColumn(pattern3)
