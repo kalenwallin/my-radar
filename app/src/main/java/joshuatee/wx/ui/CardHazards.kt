@@ -33,25 +33,16 @@ class CardHazards(context: Context, boxHazards: VBox?, hazards: Hazards) {
 
     init {
         boxHazards?.removeChildrenAndLayout()
-//        hazardCards.clear()
-        hazards.titles.indices.forEach { z ->
-//            hazardCards.add(CardText(context))
-//            hazardCards.last().setupHazard()
-//            hazardCards.last().text = hazards.titles[z].uppercase(Locale.US)
-//            hazardCards.last().connect { Route.hazard(context, hazards.urls[z]) }
-//            boxHazards?.addWidget(hazardCards.last())
-
-            if (UtilityNotificationTools.nwsLocalAlertNotFiltered(context, hazards.titles[z])) {
+        hazards.titles.forEachIndexed { z, title ->
+            if (UtilityNotificationTools.nwsLocalAlertNotFiltered(context, title)) {
                 hazardCards.add(CardText(context))
                 hazardCards.last().setupHazard()
-                hazardCards.last().text = hazards.titles[z].uppercase(Locale.US)
+                hazardCards.last().text = title.uppercase(Locale.US)
                 hazardCards.last().connect { Route.hazard(context, hazards.urls[z]) }
                 boxHazards?.addWidget(hazardCards.last())
             } else {
                 hazardCards.add(CardText(context))
             }
         }
-
-
     }
 }

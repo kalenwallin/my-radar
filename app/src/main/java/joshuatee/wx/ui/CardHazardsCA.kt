@@ -22,11 +22,9 @@
 package joshuatee.wx.ui
 
 import android.content.Context
-import joshuatee.wx.notifications.UtilityNotificationTools
 import joshuatee.wx.objects.Route
 import joshuatee.wx.util.Hazards
 import joshuatee.wx.util.Utility
-import java.util.*
 
 class CardHazardsCA(context: Context, boxHazards: VBox?, hazards: Hazards, hazUrl: String) {
 

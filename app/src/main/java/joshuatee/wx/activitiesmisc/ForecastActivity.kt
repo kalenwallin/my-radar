@@ -53,7 +53,6 @@ class ForecastActivity : BaseActivity() {
     private lateinit var cardCurrentConditions: CardCurrentConditions
     private lateinit var boxForecast: VBox
     private lateinit var boxHazards: VBox
-//    private val hazardCards = mutableListOf<CardText>()
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
 
@@ -110,7 +109,6 @@ class ForecastActivity : BaseActivity() {
         } else {
             boxHazards.visibility = View.VISIBLE
             CardHazards(this, boxHazards, hazards)
-//            setupHazardCards()
         }
     }
 
@@ -127,18 +125,6 @@ class ForecastActivity : BaseActivity() {
         }
         boxForecast.addWidget(SunRiseCard(this, latLon, scrollView))
     }
-
-//    private fun setupHazardCards() {
-//        boxHazards.removeChildrenAndLayout()
-//        hazardCards.clear()
-//        hazards.titles.indices.forEach { z ->
-//            hazardCards.add(CardText(this))
-//            hazardCards.last().setupHazard()
-//            hazardCards.last().text = hazards.titles[z].uppercase(Locale.US)
-//            hazardCards.last().connect { Route.hazard(this, hazards.urls[z]) }
-//            boxHazards.addWidget(hazardCards.last())
-//        }
-//    }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
