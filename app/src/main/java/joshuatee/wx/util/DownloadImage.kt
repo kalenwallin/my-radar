@@ -49,7 +49,7 @@ object DownloadImage {
                 UtilityAwcRadarMosaic.get(sector, product).getImage()
             } else {
                 val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
-                val sector = Utility.readPref(context, prefTokenSector, UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon))
+                val sector = Utility.readPref(context, prefTokenSector, UtilityNwsRadarMosaic.getNearest(Location.latLon))
                 UtilityNwsRadarMosaic.get(sector).getImage()
             }
         } catch (e: Exception) {

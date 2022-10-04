@@ -255,7 +255,6 @@ internal object Metar {
         }
     }
 
-
     // causing crash reports in the current condition notification for
     // Exception java.lang.IllegalArgumentException: Comparison method violates its general contract!
     // possibly reverting to older code below

@@ -52,7 +52,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     private lateinit var navDrawer: NavDrawer
     private val prefImagePosition = "RADARMOSAICNWS"
     private val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
-    private var sector = UtilityNwsRadarMosaic.getNearestMosaic(Location.latLon)
+    private var sector = UtilityNwsRadarMosaic.getNearest(Location.latLon)
     private var saveLocation = false
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
