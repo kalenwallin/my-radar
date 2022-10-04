@@ -145,12 +145,12 @@ class NexradLongPressMenu(
         }
 
         private fun getWpcFrontTimeStamp(context: Context): String {
-            var wpcFrontsTimeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
-            wpcFrontsTimeStamp = wpcFrontsTimeStamp.replace(ObjectDateTime.getYear().toString(), "")
-            if (wpcFrontsTimeStamp.length > 6) {
-                wpcFrontsTimeStamp = wpcFrontsTimeStamp.insert(4, " ")
+            var timeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
+            timeStamp = timeStamp.replace(ObjectDateTime.getYear().toString(), "")
+            if (timeStamp.length > 6) {
+                timeStamp = timeStamp.insert(4, " ")
             }
-            return wpcFrontsTimeStamp
+            return timeStamp
         }
 
         fun doLongPressAction(activity: Activity,
