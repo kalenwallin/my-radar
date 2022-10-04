@@ -4,7 +4,6 @@
 ## Refactor
 * [REF] create list of map containing radarSite id mapped to RadarSite object (name, lat, lon)
 * [REF] see if it makes sense to store prod/radarSite only in render in not in activity
-* [ADD] dedicated class for HazardCard
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
