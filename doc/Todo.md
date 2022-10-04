@@ -3,10 +3,8 @@
 
 ## Refactor
 * [REF] create list of map containing radarSite id mapped to RadarSite object (name, lat, lon)
-* [REF] improve NexradDownload.getNidsTab
 * [REF] see if it makes sense to store prod/radarSite only in render in not in activity
 * [REF] Level 3 text prod decode is to complicated
-* [REF] remove Object from all class names
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {

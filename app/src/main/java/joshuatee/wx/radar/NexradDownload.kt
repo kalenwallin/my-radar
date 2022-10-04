@@ -57,7 +57,6 @@ class NexradDownload {
         }
 
         fun getRadarFile(context: Context, urlStr: String, radarSite: String, product: String, indexString: String) {
-            //val ridPrefix = getRidPrefix(radarSite, product)
             if (!product.contains("L2")) {
                 val inputStream = getRadarFileUrl(radarSite, product).getInputStream()
                 val l3BaseFn = "nids"
@@ -73,7 +72,6 @@ class NexradDownload {
                 }
                 UtilityFileManagement.moveFile(context, "l2_d$indexString", "l2$indexString", 1024)
             }
-            //return ridPrefix
         }
 
         // Download a list of files and return the list as a list of Strings
@@ -207,11 +205,11 @@ class NexradDownload {
             return baseUrl + tmpStr.parse(regexp)
         }
 
-        fun getNidsTab(context: Context, product: String, radarSite: String, fileName: String) {
-            val url = getRadarFileUrl(radarSite, product)
-            val inputStream = url.getInputStream()
-            inputStream?.let { UtilityIO.saveInputStream(context, it, fileName) }
-        }
+//        fun getNidsTab(context: Context, product: String, radarSite: String, fileName: String) {
+//            val url = getRadarFileUrl(radarSite, product)
+//            val inputStream = url.getInputStream()
+//            inputStream?.let { UtilityIO.saveInputStream(context, it, fileName) }
+//        }
 
         fun getRadarFileUrl(radarSite: String, product: String): String {
             val ridPrefix = getRidPrefix(radarSite, product)

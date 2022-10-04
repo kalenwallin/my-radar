@@ -42,14 +42,15 @@ import java.util.regex.Pattern
 
 object CanvasStormInfo {
 
-    private const val stiBaseFileName = "nids_sti_tab"
+//    private const val stiBaseFileName = "nids_sti_tab"
     private val pattern1: Pattern = Pattern.compile("AZ/RAN(.*?)V")
     private val pattern2: Pattern = Pattern.compile("MVT(.*?)V")
     private val pattern3: Pattern = Pattern.compile("\\d+")
 
     fun drawNexRadStormMotion(context: Context, projectionType: ProjectionType, bitmap: Bitmap, radarSite: String) {
         val textSize = 22
-        NexradDownload.getNidsTab(context, "STI", radarSite.lowercase(Locale.US), stiBaseFileName + "")
+//        NexradDownload.getNidsTab(context, "STI", radarSite.lowercase(Locale.US), stiBaseFileName + "")
+        val data = NexradLevel3TextProduct.downloadAndRead("STI", radarSite.lowercase(Locale.US))
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
@@ -63,7 +64,7 @@ object CanvasStormInfo {
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
         try {
-            val data = NexradLevel3TextProduct.readFile(context, stiBaseFileName)
+//            val data = NexradLevel3TextProduct.readFile(context, stiBaseFileName)
             val posn = data.parseColumn(pattern1)
             val motion = data.parseColumn(pattern2)
             var posnStr = ""
