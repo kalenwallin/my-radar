@@ -205,12 +205,6 @@ class NexradDownload {
             return baseUrl + tmpStr.parse(regexp)
         }
 
-//        fun getNidsTab(context: Context, product: String, radarSite: String, fileName: String) {
-//            val url = getRadarFileUrl(radarSite, product)
-//            val inputStream = url.getInputStream()
-//            inputStream?.let { UtilityIO.saveInputStream(context, it, fileName) }
-//        }
-
         fun getRadarFileUrl(radarSite: String, product: String): String {
             val ridPrefix = getRidPrefix(radarSite, product)
             return GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/sn.last"
