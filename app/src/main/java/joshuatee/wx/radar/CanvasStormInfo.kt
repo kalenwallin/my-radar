@@ -42,15 +42,12 @@ import java.util.regex.Pattern
 
 object CanvasStormInfo {
 
-//    private const val stiBaseFileName = "nids_sti_tab"
     private val pattern1: Pattern = Pattern.compile("AZ/RAN(.*?)V")
     private val pattern2: Pattern = Pattern.compile("MVT(.*?)V")
     private val pattern3: Pattern = Pattern.compile("\\d+")
 
     fun drawNexRadStormMotion(context: Context, projectionType: ProjectionType, bitmap: Bitmap, radarSite: String) {
         val textSize = 22
-//        NexradDownload.getNidsTab(context, "STI", radarSite.lowercase(Locale.US), stiBaseFileName + "")
-        val data = NexradLevel3TextProduct.downloadAndRead("STI", radarSite.lowercase(Locale.US))
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.style = Style.FILL
@@ -63,66 +60,62 @@ object CanvasStormInfo {
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         val stormList = mutableListOf<Double>()
         val location = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
-        try {
-//            val data = NexradLevel3TextProduct.readFile(context, stiBaseFileName)
-            val posn = data.parseColumn(pattern1)
-            val motion = data.parseColumn(pattern2)
-            var posnStr = ""
-            var motionStr = ""
-            posn.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
-                .forEach {
-                    posnStr += it.replace("/", " ")
+        val data = NexradLevel3TextProduct.downloadAndRead("STI", radarSite.lowercase(Locale.US))
+        val posn = data.parseColumn(pattern1)
+        val motion = data.parseColumn(pattern2)
+        var posnStr = ""
+        var motionStr = ""
+        posn.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
+            .forEach {
+                posnStr += it.replace("/", " ")
+            }
+        motion.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
+            .forEach {
+                motionStr += it.replace("/", " ")
+            }
+        val posnNumbers = posnStr.parseColumnAll(pattern3)
+        val motNumbers = motionStr.parseColumnAll(pattern3)
+        val degreeShift = 180.00
+        val arrowLength = 2.0
+        val arrowBend = 20.0
+        val sti15IncrementLength = 0.40
+        if (posnNumbers.size == motNumbers.size && posnNumbers.size > 1) {
+            for (s in posnNumbers.indices step 2) {
+                val degree = To.double(posnNumbers[s])
+                val nm = To.double(posnNumbers[s + 1])
+                val degree2 = To.double(motNumbers[s])
+                val nm2 = To.double(motNumbers[s + 1])
+                var start = ExternalGlobalCoordinates(location)
+                var ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
+                stormList += Projection.computeMercatorNumbers(ec, projectionNumbers).toList()
+                start = ExternalGlobalCoordinates(ec)
+                ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, nm2 * 1852.0)
+                // mercator expects lat/lon to both be positive as many products have this
+                val list = Projection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
+                val ecList = mutableListOf<ExternalGlobalCoordinates>()
+                val latLons = mutableListOf<LatLon>()
+                (0..3).forEach { z ->
+                    ecList.add(ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, nm2 * 1852.0 * z.toDouble() * 0.25))
+                    latLons.add(LatLon(Projection.computeMercatorNumbers(ecList[z], projectionNumbers)))
                 }
-            motion.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
-                .forEach {
-                    motionStr += it.replace("/", " ")
-                }
-            val posnNumbers = posnStr.parseColumnAll(pattern3)
-            val motNumbers = motionStr.parseColumnAll(pattern3)
-            val degreeShift = 180.00
-            val arrowLength = 2.0
-            val arrowBend = 20.0
-            val sti15IncrementLength = 0.40
-            if (posnNumbers.size == motNumbers.size && posnNumbers.size > 1) {
-                for (s in posnNumbers.indices step 2) {
-                    val degree = To.double(posnNumbers[s])
-                    val nm = To.double(posnNumbers[s + 1])
-                    val degree2 = To.double(motNumbers[s])
-                    val nm2 = To.double(motNumbers[s + 1])
-                    var start = ExternalGlobalCoordinates(location)
-                    var ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
-                    stormList += Projection.computeMercatorNumbers(ec, projectionNumbers).toList()
+                stormList += list
+                val endPoint = list.toDoubleArray()
+                if (nm2 > 0.01) {
                     start = ExternalGlobalCoordinates(ec)
-                    ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, nm2 * 1852.0)
-                    // mercator expects lat/lon to both be positive as many products have this
-                    val list = Projection.computeMercatorNumbers(ec.latitude, ec.longitude * -1, projectionNumbers).toList()
-                    val ecList = mutableListOf<ExternalGlobalCoordinates>()
-                    val latLons = mutableListOf<LatLon>()
-                    (0..3).forEach { z ->
-                        ecList.add(ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree2 + degreeShift, nm2 * 1852.0 * z.toDouble() * 0.25))
-                        latLons.add(LatLon(Projection.computeMercatorNumbers(ecList[z], projectionNumbers)))
-                    }
-                    stormList += list
-                    val endPoint = list.toDoubleArray()
-                    if (nm2 > 0.01) {
-                        start = ExternalGlobalCoordinates(ec)
-                        drawLine(stormList, endPoint, projectionNumbers, start, degree2 + arrowBend, arrowLength * 1852.0)
-                        drawLine(stormList, endPoint, projectionNumbers, start, degree2 - arrowBend, arrowLength * 1852.0)
-                        // 15,30,45 min ticks
-                        val stormTrackTickMarkAngleOff90 = 45.0
-                        latLons.indices.forEach { z ->
-                            // first line
-                            drawTickMarks(stormList, latLons[z], projectionNumbers, ecList[z], degree2 - (90.0 + stormTrackTickMarkAngleOff90), arrowLength * 1852.0 * sti15IncrementLength)
-                            drawTickMarks(stormList, latLons[z], projectionNumbers, ecList[z], degree2 + (90.0 - stormTrackTickMarkAngleOff90), arrowLength * 1852.0 * sti15IncrementLength)
-                            // 2nd line
-                            drawTickMarks(stormList, latLons[z], projectionNumbers, ecList[z], degree2 - (90.0 - stormTrackTickMarkAngleOff90), arrowLength * 1852.0 * sti15IncrementLength)
-                            drawTickMarks(stormList, latLons[z], projectionNumbers, ecList[z], degree2 + (90.0 + stormTrackTickMarkAngleOff90), arrowLength * 1852.0 * sti15IncrementLength)
-                        }
+                    drawLine(stormList, endPoint, projectionNumbers, start, degree2 + arrowBend, arrowLength * 1852.0)
+                    drawLine(stormList, endPoint, projectionNumbers, start, degree2 - arrowBend, arrowLength * 1852.0)
+                    // 15,30,45 min ticks
+                    val stormTrackTickMarkAngleOff90 = 45.0
+                    latLons.indices.forEach { z ->
+                        // first line
+                        drawTickMarks(stormList, latLons[z], projectionNumbers, ecList[z], degree2 - (90.0 + stormTrackTickMarkAngleOff90), arrowLength * 1852.0 * sti15IncrementLength)
+                        drawTickMarks(stormList, latLons[z], projectionNumbers, ecList[z], degree2 + (90.0 - stormTrackTickMarkAngleOff90), arrowLength * 1852.0 * sti15IncrementLength)
+                        // 2nd line
+                        drawTickMarks(stormList, latLons[z], projectionNumbers, ecList[z], degree2 - (90.0 - stormTrackTickMarkAngleOff90), arrowLength * 1852.0 * sti15IncrementLength)
+                        drawTickMarks(stormList, latLons[z], projectionNumbers, ecList[z], degree2 + (90.0 + stormTrackTickMarkAngleOff90), arrowLength * 1852.0 * sti15IncrementLength)
                     }
                 }
             }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
         }
         val stormLists = FloatArray(stormList.size)
         stormList.indices.forEach {
