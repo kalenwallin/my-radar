@@ -255,6 +255,10 @@ internal object Metar {
         }
     }
 
+
+    // causing crash reports in the current condition notification for
+    // Exception java.lang.IllegalArgumentException: Comparison method violates its general contract!
+    // possibly reverting to older code below
     fun findClosestObsSite(context: Context, location: LatLon, index: Int = 0): RID {
         readData(context)
         val localMetarSites = metarSites.toMutableList()
@@ -266,14 +270,14 @@ internal object Metar {
     }
 
     // OLD
-//    fun findClosestObservation(context: Context, location: LatLon): RID {
-//        readMetarData(context)
+//    fun findClosestObsSite(context: Context, location: LatLon, index: Int = 0): RID {
+//        readData(context)
 //        var shortestDistance = 1000.00
 //        var currentDistance: Double
 //        var bestRid = -1
 //        metarSites.indices.forEach {
 //            currentDistance = LatLon.distance(location, metarSites[it].location, DistanceUnit.MILE)
-//            metarSites[it].distance = currentDistance.toInt()
+//            metarSites[it].distance = currentDistance
 //            if (currentDistance < shortestDistance) {
 //                shortestDistance = currentDistance
 //                bestRid = it
