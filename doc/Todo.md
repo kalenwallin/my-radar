@@ -13,7 +13,6 @@
 * [FIX] SPC HREF radar stuff
 
 ## Features
-* [ADD] moved rarely used settings to advanced area
 * [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 * [FIX] separate the cc/7day notif timer from the widget download timer
 * [ADD] UtilityWidget.uriShareAndGenerate try some new suggested code for grant perms on fileprovider
