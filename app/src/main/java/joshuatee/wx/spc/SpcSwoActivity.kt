@@ -30,6 +30,7 @@ import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
@@ -57,12 +58,14 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var box: VBox
     private val images = mutableListOf<Image>()
     private var imagesPerRow = 2
+    private lateinit var downloadTimer: DownloadTimer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcswo)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         day = arguments[0]
         title = "Day $day Convective Outlook"
+        downloadTimer = DownloadTimer("ACTIVITY_SPC_SWO_SUMMARY_$day")
         box = VBox.fromResource(this)
         if (UtilityUI.isLandScape(this) && UtilityUI.isTablet()) {
             imagesPerRow = 4
@@ -120,13 +123,15 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        val textUrl = if (day == "4-8") {
-            "SWOD48"
-        } else {
-            "SWODY$day"
+        if (downloadTimer.isRefreshNeeded(this)) {
+            val textUrl = if (day == "4-8") {
+                "SWOD48"
+            } else {
+                "SWODY$day"
+            }
+            FutureVoid(this, ::downloadImages) {}
+            FutureText(this, textUrl, ::showText)
         }
-        FutureVoid(this, ::downloadImages) {}
-        FutureText(this, textUrl, ::showText)
     }
 
     private fun showText(html: String) {
