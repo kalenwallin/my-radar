@@ -26,6 +26,7 @@ import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
+import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
@@ -41,6 +42,7 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
     private val bitmaps = MutableList(UtilitySpcFireOutlook.urls.size) { UtilityImg.getBlankBitmap() }
     private lateinit var box: VBox
     private lateinit var imageSummary: ImageSummary
+    private var downloadTimer = DownloadTimer("ACTIVITY_SPC_FIRE_SUMMARY")
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.shared_multigraphics, menu)
@@ -61,8 +63,10 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        UtilitySpcFireOutlook.urls.forEachIndexed { index, url ->
-            FutureVoid(this, { bitmaps[index] = url.getImage() }) { updateImage(index) }
+        if (downloadTimer.isRefreshNeeded(this)) {
+            UtilitySpcFireOutlook.urls.forEachIndexed { index, url ->
+                FutureVoid(this, { bitmaps[index] = url.getImage() }) { updateImage(index) }
+            }
         }
     }
 

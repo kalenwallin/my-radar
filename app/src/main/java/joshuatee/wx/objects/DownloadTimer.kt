@@ -31,17 +31,14 @@ import joshuatee.wx.util.UtilityLog
 // particularly in nexrad radar
 //
 
-class DownloadTimer(private val identifier: String) {
+class DownloadTimer(private val identifier: String, private var refreshDataInMinutes: Int = 3) {
 
     private var initialized = false
     private var lastRefresh = 0.toLong()
 
     fun isRefreshNeeded(context: Context): Boolean {
-        var refreshDataInMinutes: Int = maxOf(Utility.readPrefInt(context, "RADAR_REFRESH_INTERVAL", 3), 6)
+        //var refreshDataInMinutes: Int = maxOf(Utility.readPrefInt(context, "RADAR_REFRESH_INTERVAL", 3), 6)
         if (identifier.contains("WARNINGS")) {
-            refreshDataInMinutes = 3
-        }
-        if (identifier == "SEVERE_DASHBOARD_ACTIVITY" || identifier.startsWith("NHC_ACTIVITY")) {
             refreshDataInMinutes = 3
         }
         if (identifier == "NOTIFICATIONS_MAIN") {

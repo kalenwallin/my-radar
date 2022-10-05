@@ -26,6 +26,7 @@ import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
+import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ShortcutType
@@ -39,6 +40,7 @@ class SpcSwoSummaryActivity : BaseActivity() {
     private val bitmaps = MutableList(8) { UtilityImg.getBlankBitmap() }
     private lateinit var box: VBox
     private lateinit var imageSummary: ImageSummary
+    private var downloadTimer = DownloadTimer("ACTIVITY_SPC_SWO_SUMMARY")
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.spc_swo_summary, menu)
@@ -60,11 +62,13 @@ class SpcSwoSummaryActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        (0..2).forEach {
-            FutureVoid(this, { bitmaps[it] = UtilitySpcSwo.getUrls((it + 1).toString())[0].getImage() }) { update(it) }
-        }
-        (3..7).forEach {
-            FutureVoid(this, { bitmaps[it] = UtilitySpcSwo.getImageUrlsDays48((it + 1).toString()).getImage() }) { update(it) }
+        if (downloadTimer.isRefreshNeeded(this)) {
+            (0..2).forEach {
+                FutureVoid(this, { bitmaps[it] = UtilitySpcSwo.getUrls((it + 1).toString())[0].getImage() }) { update(it) }
+            }
+            (3..7).forEach {
+                FutureVoid(this, { bitmaps[it] = UtilitySpcSwo.getImageUrlsDays48((it + 1).toString()).getImage() }) { update(it) }
+            }
         }
     }
 
