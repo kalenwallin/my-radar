@@ -151,12 +151,12 @@ class NexradRenderTextObject(
             }
             textSize = UIPreferences.textSizeSmall * oglrZoom * 0.65f * RadarPreferences.textSize
             if (state.zoom > 1.50) {
-                CountyLabels.label.indices.forEach {
+                CountyLabels.labels.indices.forEach {
                     checkAndDrawText(
                             wxglSurfaceView.countyLabels,
                             CountyLabels.lat[it],
                             CountyLabels.lon[it],
-                            CountyLabels.label[it],
+                            CountyLabels.labels[it],
                             RadarPreferences.colorCountyLabels
                     )
                 }

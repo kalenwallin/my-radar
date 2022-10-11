@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55727 2022_10_05
+## 55727 2022_10_11
+* [REF] in CitiesExtended.kt CountyLabels.kt Metar.kt
  
 ## 55726 2022_10_05
 * [REF] Level 3 text prod decode is to complicated

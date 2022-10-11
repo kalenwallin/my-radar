@@ -28,14 +28,12 @@ import joshuatee.wx.util.UtilityIO
 
 internal object CitiesExtended {
 
-    private var initialized = false
     var labels = arrayOf<String>()
     var lat = arrayOf<Double>()
     var lon = arrayOf<Double>()
 
     fun create(context: Context) {
-        if (!initialized) {
-            initialized = true
+        if (labels.isEmpty()) {
             var tokens: Array<String>
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.cityall)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
