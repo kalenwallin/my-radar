@@ -80,17 +80,7 @@ internal object Metar {
 //            val metarsTmp = html.split(GlobalVariables.newline)
 
             val metars = condense(metarsTmp)
-
-            if (!initializedObsMap) {
-                val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
-                val lines = text.split("\n").dropLastWhile { it.isEmpty() }
-                var tokens: List<String>
-                lines.forEach { line ->
-                    tokens = line.split(" ")
-                    obsLatLon[tokens[0]] = arrayOf(tokens[1], tokens[2])
-                }
-                initializedObsMap = true
-            }
+            initObsMap(context)
             metars.forEach { z ->
                 var validWind = false
                 var validWindGust = false
@@ -221,6 +211,19 @@ internal object Metar {
             }
             data[paneNumber].obsArrWbGust = obsAlWbGust.toList()
             data[paneNumber].obsArrAviationColor = obsAlAviationColor.toList()
+        }
+    }
+
+    private fun initObsMap(context: Context) {
+        if (!initializedObsMap) {
+            val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
+            val lines = text.split("\n").dropLastWhile { it.isEmpty() }
+            var tokens: List<String>
+            lines.forEach { line ->
+                tokens = line.split(" ")
+                obsLatLon[tokens[0]] = arrayOf(tokens[1], tokens[2])
+            }
+            initializedObsMap = true
         }
     }
 
