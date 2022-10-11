@@ -45,7 +45,7 @@ internal object Metar {
     val data = List(6) { MetarData() }
     // A data structure (map) consisting of a Lat/Lon string array for each Obs site
     // A flag is used to track if it's been initialized
-    private var initializedObsMap = false
+//    private var initializedObsMap = false
     private val obsLatLon = mutableMapOf<String, Array<String>>()
     val timer = DownloadTimer("METAR")
     private val metarSites = mutableListOf<RID>()
@@ -214,8 +214,9 @@ internal object Metar {
         }
     }
 
+    @Synchronized
     private fun initObsMap(context: Context) {
-        if (!initializedObsMap) {
+        if (obsLatLon.isEmpty()) {
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
             var tokens: List<String>
@@ -223,7 +224,6 @@ internal object Metar {
                 tokens = line.split(" ")
                 obsLatLon[tokens[0]] = arrayOf(tokens[1], tokens[2])
             }
-            initializedObsMap = true
         }
     }
 
