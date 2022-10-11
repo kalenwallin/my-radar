@@ -44,8 +44,6 @@ internal object Metar {
     // 5 is for canvas
     val data = List(6) { MetarData() }
     // A data structure (map) consisting of a Lat/Lon string array for each Obs site
-    // A flag is used to track if it's been initialized
-//    private var initializedObsMap = false
     private val obsLatLon = mutableMapOf<String, Array<String>>()
     val timer = DownloadTimer("METAR")
     private val metarSites = mutableListOf<RID>()
