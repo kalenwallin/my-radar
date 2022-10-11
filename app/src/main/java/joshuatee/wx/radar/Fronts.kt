@@ -28,8 +28,10 @@ class Fronts(val type: FrontTypeEnum) {
     val coordinates = mutableListOf<LatLon>()
 
     override fun toString(): String {
-        var string = ""
-        coordinates.forEach { string += "$it " }
-        return string
+        var s = ""
+        coordinates.forEach {
+            s += "$it "
+        }
+        return s
     }
 }
