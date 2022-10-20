@@ -2,7 +2,13 @@
 
 # Developer ChangeLog
 
-## 55728 2022_10_11
+## 55728 2022_10_20
+```
+-        classpath 'com.android.tools.build:gradle:7.3.0'
+-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.10"
++        classpath 'com.android.tools.build:gradle:7.3.1'
++        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.20"
+```
 
 ## 55727 2022_10_11
 * [REF] in CitiesExtended.kt CountyLabels.kt Metar.kt
