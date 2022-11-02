@@ -2,6 +2,9 @@
 
 # Developer ChangeLog
 
+## 55730 2022_11_02
+*
+
 ## 55729 2022_11_02
 * [ADD] back SPC HREF "Reflectivity: stamps" including proper background
 * [ADD] remove option in Settings->UI, "GOES GLM for lightning (requires restart)". Lightning Maps is being phased out and is no longer an option.
