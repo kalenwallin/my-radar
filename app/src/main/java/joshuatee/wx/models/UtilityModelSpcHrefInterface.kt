@@ -36,7 +36,7 @@ internal object UtilityModelSpcHrefInterface {
             MenuTitle("Winter", 26),
             MenuTitle("Fire", 12),
             MenuTitle("Precipitation", 16),
-            MenuTitle("Storm Attributes", 16),
+            MenuTitle("Storm Attributes", 17),
             MenuTitle("Member Viewer", 5)
     )
 
@@ -180,6 +180,7 @@ internal object UtilityModelSpcHrefInterface {
             "qpf_012h_pmm",
             "qpf_012h_ps",
 
+            "cref_ps",
             "ref1km_004hmax_max",
             "ref1km_024hmax_max",
             "uh25_004hmax_max",
@@ -297,6 +298,7 @@ internal object UtilityModelSpcHrefInterface {
             "24-hr QPF: pmm",
             "24-hr QPF: stamps",
 
+            "Reflectivity: stamps",
             "4-hr max Reflectivity: max",
             "24-hr max Reflectivity: max",
             "4-hr max Updraft Helicity (2-5 km): max",

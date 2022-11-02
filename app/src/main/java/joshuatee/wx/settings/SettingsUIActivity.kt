@@ -103,7 +103,7 @@ class SettingsUIActivity : BaseActivity() {
                 Switch(this, "Dual-pane radar from main screen", "DUALPANE_RADAR_ICON", R.string.dualpane_radar_icon_tv),
                 Switch(this, "Fahrenheit in current conditions/7day", "UNITS_F", R.string.units_f_label),
                 Switch(this, "Fullscreen mode", "FULLSCREEN_MODE", R.string.fullscreen_mode_label),
-                Switch(this, "GOES GLM for lightning (requires restart)", "LIGHTNING_USE_GOES", R.string.use_goes_for_lightning),
+//                Switch(this, "GOES GLM for lightning (requires restart)", "LIGHTNING_USE_GOES", R.string.use_goes_for_lightning),
                 Switch(this, "Hide top toolbar (restarts app)", "HIDE_TOP_TOOLBAR", R.string.hide_top_toolbar_label),
                 Switch(this, "Icons evenly spaced", "UI_ICONS_EVENLY_SPACED", R.string.icons_spacing_label),
                 Switch(this, "Lock toolbars", "LOCK_TOOLBARS", R.string.lock_toolbars_label),

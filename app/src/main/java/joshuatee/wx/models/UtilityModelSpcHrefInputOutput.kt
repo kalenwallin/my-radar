@@ -95,7 +95,11 @@ internal object UtilityModelSpcHrefInputOutput {
             }
             urls.add(url)
         }
-        urls.add("${GlobalVariables.nwsSPCwebsitePrefix}/exper/href/graphics/blank_maps/$sector.png")
+        if (products.contains("cref_ps")) {
+            urls.add("${GlobalVariables.nwsSPCwebsitePrefix}/exper/href/graphics/blank_maps/$sector.ps.href.png")
+        } else {
+            urls.add("${GlobalVariables.nwsSPCwebsitePrefix}/exper/href/graphics/blank_maps/$sector.png")
+        }
         urls.forEach {
             bitmaps.add(it.getImage())
         }
