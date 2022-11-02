@@ -3,7 +3,7 @@
 # Developer ChangeLog
 
 ## 55730 2022_11_02
-*
+* [ADD] SPC HREF now has image layers stored in the application bundle so response should be slightly better with less data downloaded.
 
 ## 55729 2022_11_02
 * [ADD] back SPC HREF "Reflectivity: stamps" including proper background

@@ -30,6 +30,7 @@ import java.util.Locale
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 
@@ -68,10 +69,11 @@ internal object UtilityModelSpcHrefInputOutput {
         val hour = om.run.substring(8, 10)
         val products = om.currentParam.split(",")
         val bitmaps = mutableListOf<Bitmap>()
-        val urls = mutableListOf(
-                "${GlobalVariables.nwsSPCwebsitePrefix}/exper/href/graphics/spc_white_1050px.png",
-                "${GlobalVariables.nwsSPCwebsitePrefix}/exper/href/graphics/noaa_overlay_1050px.png"
-        )
+        val urls = mutableListOf<String>()
+//        val urls = mutableListOf(
+//                "${GlobalVariables.nwsSPCwebsitePrefix}/exper/href/graphics/spc_white_1050px.png",
+//                "${GlobalVariables.nwsSPCwebsitePrefix}/exper/href/graphics/noaa_overlay_1050px.png"
+//        )
         products.forEach {
             val url = if (it.contains("cref_members")) {
                 val paramArr = it.split(" ")
@@ -104,6 +106,13 @@ internal object UtilityModelSpcHrefInputOutput {
             bitmaps.add(it.getImage())
         }
         val layers = mutableListOf<Drawable>()
+        val resIds = mutableListOf(
+                R.drawable.spc_white_1050px,
+                R.drawable.noaa_overlay_1050px
+        )
+        resIds.forEach {
+            layers.add(BitmapDrawable(context.resources, UtilityImg.loadBitmap(context, it, false)))
+        }
         bitmaps.forEach {
             layers.add(BitmapDrawable(context.resources, it))
         }
