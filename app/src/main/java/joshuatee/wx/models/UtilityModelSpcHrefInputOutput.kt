@@ -86,7 +86,6 @@ internal object UtilityModelSpcHrefInputOutput {
                         "/" + month + "/" + day + "/" + hour + "00/f0" + time + "00/" + it +
                         "." + sector.lowercase(Locale.US) + ".f0" + time + "00.png"
             }
-            // https://www.spc.noaa.gov/exper/href/graphics/models/href/2022/11/02/1200/f02100/cref_members.conus.f02100.png
             if (it.contains("cref_members")) {
                 val paramArr = it.split(" ")
                 val infoUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/href/graphics/models/href/" + year +
