@@ -56,6 +56,7 @@ object UtilityLocationFragment {
     private val sevenDayWind7: Pattern = Pattern.compile("around ([0-9]*) mph")
     private val sevenDayWind8: Pattern = Pattern.compile("Winds could gust as high as ([0-9]*) mph\\.")
     private val sevenDayWind9: Pattern = Pattern.compile(" ([0-9]*) to ([0-9]*) mph.")
+    private val sevenDayWinddir0: Pattern = Pattern.compile("Light (.*?) wind increasing")
     private val sevenDayWinddir1: Pattern = Pattern.compile("\\. (\\w+\\s?\\w*) wind ")
     private val sevenDayWinddir2: Pattern = Pattern.compile("wind becoming (.*?) [0-9]")
     private val sevenDayWinddir3: Pattern = Pattern.compile("wind becoming (\\w+\\s?\\w*) around")
@@ -160,6 +161,7 @@ object UtilityLocationFragment {
     fun setNwsIconSize() = (MyApplication.dm.widthPixels * (UIPreferences.nwsIconSize / 100.0f)).toInt()
 
     fun extractWindDirection(chunk: String): String {
+        val windDir0 = chunk.parseLastMatch(sevenDayWinddir0)
         val windDir1 = chunk.parseLastMatch(sevenDayWinddir1)
         val windDir2 = chunk.parseLastMatch(sevenDayWinddir2)
         val windDir3 = chunk.parseLastMatch(sevenDayWinddir3)
@@ -169,6 +171,7 @@ object UtilityLocationFragment {
         val windDir7 = chunk.parseLastMatch(sevenDayWinddir7)
         var retStr = ""
         when {
+            windDir0 != "" -> retStr = windDir0
             windDir4 != "" -> retStr = windDir4
             windDir3 != "" -> retStr = windDir3
             windDir2 != "" -> retStr = windDir2

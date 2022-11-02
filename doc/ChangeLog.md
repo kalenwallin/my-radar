@@ -2,13 +2,16 @@
 
 # Developer ChangeLog
 
-## 55728 2022_10_20
+## 55728 2022_11_02
 ```
 -        classpath 'com.android.tools.build:gradle:7.3.0'
 -        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.10"
 +        classpath 'com.android.tools.build:gradle:7.3.1'
 +        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.20"
 ```
+* [ADD] back SPC HREF reflectivity under heading "member viewer" including an additional layer that shows the colormap and time
+* [FIX] from the national text product viewer remove the following which retired some time ago: "pmdsa: South American Synoptic Discussion"
+* [FIX] seven day forecast with verbiage "Light (.*?) wind increasing" was not being parsed and displayed in the 7 day card header with temp/wind speed
 
 ## 55727 2022_10_11
 * [REF] in CitiesExtended.kt CountyLabels.kt Metar.kt

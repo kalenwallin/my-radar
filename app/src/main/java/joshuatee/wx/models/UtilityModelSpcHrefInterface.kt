@@ -36,7 +36,8 @@ internal object UtilityModelSpcHrefInterface {
             MenuTitle("Winter", 26),
             MenuTitle("Fire", 12),
             MenuTitle("Precipitation", 16),
-            MenuTitle("Storm Attributes", 16)
+            MenuTitle("Storm Attributes", 16),
+            MenuTitle("Member Viewer", 5)
     )
 
     var shortCodes = Array(13) { Array(30) { "" } }
@@ -194,7 +195,15 @@ internal object UtilityModelSpcHrefInterface {
             "wspd_004hmax_max",
             "wspd_004hmax_pb30_members",
             "wspd_024hmax_max",
-            "wspd_024hmax_pb30_members"
+            "wspd_024hmax_pb30_members",
+
+            "cref_members hrrr",
+            "cref_members hrwnssl",
+            "cref_members hrwarw",
+            "cref_members hrwfv3",
+            "cref_members namnest",
+//            "cref_pb40_members",
+//            "cref_ps",
     )
 
     private val labels = listOf(
@@ -303,6 +312,14 @@ internal object UtilityModelSpcHrefInterface {
             "10m 4-hr max Wind Speed: max",
             "10m 4-hr max Wind Speed: PB[>30]",
             "10m 24-hr max Wind Speed: max",
-            "10m 24-hr max Wind Speed: PB[>30]"
+            "10m 24-hr max Wind Speed: PB[>30]",
+
+            "Reflectivity: hrrr",
+            "Reflectivity: hrwnssl",
+            "Reflectivity: hrwarw",
+            "Reflectivity: hrwfv3",
+            "Reflectivity: namnest",
+//            "Reflectivity: PB{>40}",
+//            "Reflectivity: stamps",
     )
 }

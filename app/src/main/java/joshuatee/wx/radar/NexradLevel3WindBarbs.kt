@@ -132,6 +132,7 @@ internal object NexradLevel3WindBarbs {
                         startLength + arrowLength * nmScaleFactor)
                     index += 1
                 }
+                // TODO ternary
                 var halfBarbOffsetFudge = 0.0
                 if (oneHalfBarb) {
                     halfBarbOffsetFudge = nmScaleFactor * 1.0

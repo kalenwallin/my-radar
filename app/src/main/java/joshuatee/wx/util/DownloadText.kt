@@ -156,11 +156,11 @@ object DownloadText {
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }
             prod.startsWith("FXCN01") -> {
-                text = ("http://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/").getHtmlSep()
+                text = ("https://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/").getHtmlSep()
                 val dateList = UtilityString.parseColumn(text, "href=\"([0-9]{8})/\"")
                 val dateString = dateList.last()
                 val daysAndRegion = prod.replace("FXCN01_", "").lowercase(Locale.US)
-                text = ("http://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/" + dateString + "/fx_" + daysAndRegion + "_" + dateString + "00.html")
+                text = ("https://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/" + dateString + "/fx_" + daysAndRegion + "_" + dateString + "00.html")
                         .getHtml()
                         .replace(GlobalVariables.newline + GlobalVariables.newline, GlobalVariables.newline)
                 text = Utility.fromHtml(text)
