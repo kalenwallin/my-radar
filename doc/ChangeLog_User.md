@@ -6,6 +6,15 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55730 2022_11_03 (BETA)
+* [ADD] SPC HREF now has image layers stored in the application bundle so response should be slightly better with less data downloaded.
+* [ADD] bring back SPC HREF "Reflectivity: stamps" including proper background
+* [ADD] remove option in Settings->UI, "GOES GLM for lightning (requires restart)". Lightning Maps is being phased out and is no longer an option.
+* [ADD] back SPC HREF reflectivity under heading "member viewer" including an additional layer that shows the colormap and time
+* [FIX] from the national text product viewer remove the following which retired some time ago: "pmdsa: South American Synoptic Discussion"
+* [ADD] SPC Fire Sum, SPC Swo Sum/Day, NHC, and WPC Rainfall Sum - avoid unnecessary downloads when switching back from other apps or power on/off
+* [FIX] NWS radar mosaic sector was not being properly detected for locations in scope of sector SOUTHMISSVLY
+
 ## 55721 2022_10_01
 This releases has been impacted by a significant re-write (ie refactor) of many parts of the program.
 This was necessary to make the code base easier to understand/maintain and be more consistent with newer versions such as the
