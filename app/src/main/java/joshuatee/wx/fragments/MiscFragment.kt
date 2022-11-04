@@ -114,23 +114,13 @@ class MiscFragment : Fragment() {
                     arrayOf("CONUS", "9"),
                     "goes", "GOES"
             )
-            if (UIPreferences.lightningUseGoes) {
-                hm["lightning"] = TileObject(
-                    R.drawable.lightning,
-                    GoesActivity::class.java,
-                    GoesActivity.RID,
-                    arrayOf("CONUS", "23"),
-                    "lightning", "lightning"
-                )
-            } else {
-                hm["lightning"] = TileObject(
-                    R.drawable.lightning,
-                    LightningActivity::class.java,
-                    "",
-                    arrayOf(),
-                    "lightning", "lightning"
-                )
-            }
+            hm["lightning"] = TileObject(
+                R.drawable.lightning,
+                GoesActivity::class.java,
+                GoesActivity.RID,
+                arrayOf("CONUS", "23"),
+                "lightning", "lightning"
+            )
             hm["wpcimages"] = TileObject(
                     R.drawable.fmap,
                     WpcImagesActivity::class.java,

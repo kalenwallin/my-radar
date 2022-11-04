@@ -24,7 +24,6 @@ package joshuatee.wx.util
 import java.util.Locale
 import android.content.Context
 import android.graphics.Bitmap
-import joshuatee.wx.activitiesmisc.UtilityLightning
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation
@@ -231,15 +230,8 @@ object DownloadImage {
                 bitmap = UtilityGoes.getImage("09", "CONUS").getImage()
             }
             "LTG" -> {
-                if (UIPreferences.lightningUseGoes) {
-                    needsBitmap = false
-                    bitmap = UtilityGoes.getImage("GLM", "CONUS").getImage()
-                } else {
-                    needsBitmap = false
-                    bitmap = UtilityLightning.getImage(
-                            Utility.readPref(context, "LIGHTNING_SECTOR", "usa_big"), Utility.readPref(context, "LIGHTNING_PERIOD", "0.25")
-                    )
-                }
+                needsBitmap = false
+                bitmap = UtilityGoes.getImage("GLM", "CONUS").getImage()
             }
             "SND" -> {
                 needsBitmap = false

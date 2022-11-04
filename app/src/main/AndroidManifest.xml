@@ -334,11 +334,6 @@
       android:name=".activitiesmisc.ImageShowActivity"
       android:parentActivityName="WX" >
   </activity>
-  <activity
-      android:name=".activitiesmisc.LightningActivity"
-      android:parentActivityName="WX" >
-  </activity>
-
   <receiver android:name="joshuatee.wx.Widget" android:exported="true">
    <intent-filter>
     <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

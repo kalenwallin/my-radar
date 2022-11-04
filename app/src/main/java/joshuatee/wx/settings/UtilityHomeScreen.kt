@@ -24,7 +24,6 @@ package joshuatee.wx.settings
 import android.content.Context
 import android.content.Intent
 import joshuatee.wx.MyApplication
-import joshuatee.wx.activitiesmisc.LightningActivity
 import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
@@ -143,15 +142,9 @@ internal object UtilityHomeScreen {
         classArgs["STRPT"] = arrayOf("today")
         classId["STRPT"] = SpcStormReportsActivity.DAY
 
-        if (UIPreferences.lightningUseGoes) {
-            classes["LTG"] = GoesActivity::class.java
-            classArgs["LTG"] = arrayOf("CONUS", "21")
-            classId["LTG"] = GoesActivity.RID
-        } else {
-            classes["LTG"] = LightningActivity::class.java
-            classArgs["LTG"] = arrayOf("")
-            classId["LTG"] = ""
-        }
+        classes["LTG"] = GoesActivity::class.java
+        classArgs["LTG"] = arrayOf("CONUS", "21")
+        classId["LTG"] = GoesActivity.RID
 
         classes["CONUSWV"] = GoesActivity::class.java
         classArgs["CONUSWV"] = arrayOf("CONUS", "09")

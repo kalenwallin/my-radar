@@ -141,11 +141,7 @@ class Route() {
         }
 
         fun lightning(context: Context) {
-            if (UIPreferences.lightningUseGoes) {
-                Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "23"))
-            } else {
-                Route(context, LightningActivity::class.java)
-            }
+            Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "23"))
         }
 
         fun opc(context: Context) {
