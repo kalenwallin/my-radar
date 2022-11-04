@@ -3,7 +3,7 @@
 # Developer ChangeLog
 
 ## 55731 2022_11_02
-*
+* remove lightning maps stuff
 
 ## 55730 2022_11_02 
 * [ADD] SPC HREF now has image layers stored in the application bundle so response should be slightly better with less data downloaded.
