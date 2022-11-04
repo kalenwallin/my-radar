@@ -120,18 +120,10 @@ object UtilityUSHourly {
         startTime.indices.forEach {
             val time = ObjectDateTime.translateTimeForHourly(startTime[it].replace(Regex("-0[0-9]:00"), ""))
             content += To.stringPadLeft(time, 8)
-            if (temperature.size > it) {
-                content += To.stringPadLeft(temperature[it].replace("\"",""), 5)
-            }
-            if (windSpeed.size > it) {
-                content += To.stringPadLeft(windSpeed[it], 9)
-            }
-            if (windDirection.size > it) {
-                content += To.stringPadLeft(windDirection[it], 7)
-            }
-            if (shortForecast.size > it) {
-                content += To.stringPadLeft(shortenConditions(shortForecast[it]), 12)
-            }
+            if (temperature.size > it)   content += To.stringPadLeft(temperature[it].replace("\"",""), 5)
+            if (windSpeed.size > it)     content += To.stringPadLeft(windSpeed[it], 9)
+            if (windDirection.size > it) content += To.stringPadLeft(windDirection[it], 7)
+            if (shortForecast.size > it) content += To.stringPadLeft(shortenConditions(shortForecast[it]), 12)
             content += GlobalVariables.newline
         }
         return content
