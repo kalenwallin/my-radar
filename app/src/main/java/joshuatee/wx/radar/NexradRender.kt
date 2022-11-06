@@ -172,7 +172,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         // Draw Nexrad radar
         //
         if (!(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
-            (0 until chunkCount).forEach {
+            for (it in 0 until chunkCount) {
                 radarChunkCnt = if (it < chunkCount - 1) {
                     breakSizeRadar * 6
                 } else {
