@@ -4,6 +4,16 @@
 
 ## 55732 2022_11_06
 
+app/build.gradle
+
+-    implementation 'com.google.android.material:material:1.6.1'
++ implementation 'com.google.android.material:material:1.7.0'
+
+this caused an error (Duplicate class androidx.lifecycle.ViewTreeViewModelKt found in modules jetified-lifecycle-viewmodel-ktx-2.3.1-runtime) so had to add
+implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1"
+might be this
+https://issuetracker.google.com/issues/238425626?pli=1
+
 ## 55731 2022_11_06
 * [REF] remove lightning maps stuff
 * [REF] move bzip2 from util/ to externalBzip2/
