@@ -208,35 +208,7 @@ internal object NexradDecodeEightBit {
     fun forCanvas(context: Context, src: String, radialStartAngle: ByteBuffer, binWord: ByteBuffer): Short {
         var numberOfRangeBins = 0
         try {
-//            val ucarRandomAccessFile = UCARRandomAccessFile(UtilityIO.getFilePath(context, src))
-//            ucarRandomAccessFile.bigEndian = true
-//            // ADVANCE PAST WMO HEADER
-//            while (ucarRandomAccessFile.readShort().toInt() != -1) {
-//                // while (dis.readUnsignedShort() != 16) {
-//            }
-//            // the following chunk was added to analyze the header so that status info could be extracted
-//            // index 4 is radar height
-//            // index 0,1 is lat as Int
-//            // index 2,3 is long as Int
-//
-//            val dataInputStream = UtilityIO.uncompress(context, radarBuffers.fileName)
-//            dataInputStream.skipBytes(30)
-//
-//            ucarRandomAccessFile.skipBytes(100)
-//            val magic = ByteArray(3)
-//            magic[0] = 'B'.code.toByte()
-//            magic[1] = 'Z'.code.toByte()
-//            magic[2] = 'h'.code.toByte()
-//            val compression = Compression.getCompression(magic)
-//            val compressedFileSize = ucarRandomAccessFile.length() - ucarRandomAccessFile.filePointer
-//            val buf = ByteArray(compressedFileSize.toInt())
-//            ucarRandomAccessFile.read(buf)
-//            ucarRandomAccessFile.close()
-//            val decompStream = compression.decompress(ByteArrayInputStream(buf))
-//            val dataInputStream = DataInputStream(BufferedInputStream(decompStream))
-
             val dataInputStream = UtilityIO.uncompress(context, src)
-
             dataInputStream.skipBytes(20)
             numberOfRangeBins = dataInputStream.readUnsignedShort()
             dataInputStream.skipBytes(6)
