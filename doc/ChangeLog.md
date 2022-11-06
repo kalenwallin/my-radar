@@ -7,7 +7,7 @@
 * [REF] move bzip2 from util/ to externalBzip2/
 * [REF] canvas nexrad now uses UtilityIO.uncompress
 * [REF] sunrise/sunset and icon determination work - ObjectMetar.kt UtilityTimeSunMoon.kt
-* [ADD] replace ExternalSunriseLocation/ExternalSunriseSunsetCalculator/ExternalSolarEventCalculator with externalSolarized/
+* [ADD] replace ExternalSunriseLocation/ExternalSunriseSunsetCalculator/ExternalSolarEventCalculator/ExternalZenith with externalSolarized/
 
 ## 55730 2022_11_02 
 * [ADD] SPC HREF now has image layers stored in the application bundle so response should be slightly better with less data downloaded.
