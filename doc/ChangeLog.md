@@ -4,7 +4,7 @@
 
 ## 55733 2022_11_06
 * [ADD] Dawn/Dusk to sunrise card on main screen
-
+ 
 ## 55732 2022_11_06
 app/build.gradle
 
