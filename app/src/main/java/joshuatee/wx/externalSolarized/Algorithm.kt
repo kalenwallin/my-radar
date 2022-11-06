@@ -21,13 +21,15 @@
 //0. You just DO WHAT THE FUCK YOU WANT TO.
 
 //package dev.zotov.phototime.solarized
+@file:Suppress("LocalVariableName")
+
 package joshuatee.wx.externalSolarized
 
 //import androidx.annotation.FloatRange
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
-import java.time.temporal.TemporalUnit
+//import java.time.temporal.TemporalUnit
 import java.util.*
 import java.util.concurrent.TimeUnit
 import kotlin.math.*

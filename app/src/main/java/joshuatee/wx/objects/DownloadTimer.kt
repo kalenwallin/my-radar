@@ -23,7 +23,6 @@ package joshuatee.wx.objects
 
 import android.content.Context
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 
 //
