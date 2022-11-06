@@ -35,6 +35,7 @@ import java.util.TimeZone
 
 object UtilityTimeSunMoon {
 
+    // used in ObjectMetar
     fun getSunriseSunsetFromObs(obs: RID): List<Calendar> {
         val location = ExternalSunriseLocation(obs.location.latString, obs.location.lonString)
         val calculator = ExternalSunriseSunsetCalculator(location, TimeZone.getDefault())
@@ -49,47 +50,8 @@ object UtilityTimeSunMoon {
 //        return listOf(sunrise, sunset)
 //    }
 
-    fun getSunriseSunset(context: Context, locNum: String, shortFormat: Boolean): String {
-        val locNumInt = To.int(locNum) - 1
-        val lat: String
-        val lon: String
-        if (!Location.isUS(locNumInt)) {
-            val latItems = Location.getX(locNumInt).split(":").dropLastWhile { it.isEmpty() }
-            val lonItems = Location.getY(locNumInt).split(":").dropLastWhile { it.isEmpty() }
-            if (latItems.size > 2 && lonItems.size > 1) {
-                lat = latItems[2]
-                lon = lonItems[1]
-            } else
-                return ""
-        } else {
-            lat = Location.getX(locNumInt)
-            lon = Location.getY(locNumInt)
-        }
-        val location = ExternalSunriseLocation(lat, lon)
-        val calculator = ExternalSunriseSunsetCalculator(location, TimeZone.getDefault())
-        val officialSunriseCal = calculator.getOfficialSunriseCalendarForDate(Calendar.getInstance())
-        val officialSunsetCal = calculator.getOfficialSunsetCalendarForDate(Calendar.getInstance())
-        val sunRiseTime: String
-        val sunSetTime: String
-        var am = ""
-        var pm = ""
-        if (!DateFormat.is24HourFormat(context)) {
-            am = "am"
-            pm = "pm"
-            sunRiseTime = officialSunriseCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
-            sunSetTime = officialSunsetCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
-        } else {
-            sunRiseTime = officialSunriseCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
-            sunSetTime = officialSunsetCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
-        }
-        return if (shortFormat) {
-            "$sunRiseTime$am / $sunSetTime$pm"
-        } else {
-            "Sunrise: $sunRiseTime$am   Sunset: $sunSetTime$pm"
-        }
-    }
-
-    private fun getSunriseSunset(context: Context, latLon: LatLon): String {
+    // used by function below and ObjectWidgetCC
+    fun getSunriseSunset(context: Context, latLon: LatLon, shortFormat: Boolean = false): String {
         val lat = latLon.latString
         val lon = latLon.lonString
         val location = ExternalSunriseLocation(lat, lon)
@@ -101,15 +63,20 @@ object UtilityTimeSunMoon {
         var am = ""
         var pm = ""
         if (!DateFormat.is24HourFormat(context)) {
-            am = "am"
-            pm = "pm"
+            am = "AM"
+            pm = "PM"
             sunRiseTime = officialSunriseCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
             sunSetTime = officialSunsetCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
         } else {
             sunRiseTime = officialSunriseCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
             sunSetTime = officialSunsetCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
         }
-        return "Sunrise: $sunRiseTime$am   Sunset: $sunSetTime$pm"
+        return if (shortFormat) {
+            "$sunRiseTime$am / $sunSetTime$pm"
+        } else {
+            "Sunrise: $sunRiseTime $am   Sunset: $sunSetTime $pm"
+        }
+//        return "Sunrise: $sunRiseTime$am   Sunset: $sunSetTime$pm"
     }
 
 //    fun getSunTimes(latLon: LatLon) = try {
@@ -135,6 +102,7 @@ object UtilityTimeSunMoon {
 //        ""
 //    }
 
+    // used by SunRiseCard
     fun getForHomeScreen(context: Context, latLon: LatLon) =
             getSunriseSunset(context, latLon) + GlobalVariables.newline + ObjectDateTime.gmtTime()
 }

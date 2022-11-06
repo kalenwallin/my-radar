@@ -136,19 +136,53 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
 
     private fun decodeIconFromMetar(condition: String, obs: RID): String {
         // https://api.weather.gov/icons/land/day/ovc?size=medium
-        val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(obs)
+//        val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(obs)
+//        val sunRiseDate = sunTimes[0].time
+//        val sunSetDate = sunTimes[1].time
+//        val currentTime = Date()
+//        val fallsBetween = currentTime.after(sunRiseDate) && currentTime.before(sunSetDate)
+//        val currentCal = Calendar.getInstance()
+//        currentCal.time = Date()
+//        currentCal.add(Calendar.DATE, 1)
+//        val currentTimeTomorrow = currentCal.time
+//        val fallsBetweenTomorrow = currentTimeTomorrow.after(sunRiseDate) && currentTimeTomorrow.before(sunSetDate)
+//        val timeOfDay = if (fallsBetween || fallsBetweenTomorrow) "day" else "night"
+        var timeOfDay = "night"
+        if (isDaytime(obs)) {
+            timeOfDay = "day"
+        }
+        val conditionModified = condition.split(";")[0]
+        val shortCondition = UtilityMetarConditions.iconFromCondition[conditionModified] ?: ""
+        return GlobalVariables.nwsApiUrl + "/icons/land/$timeOfDay/$shortCondition?size=medium"
+    }
+
+    fun isDaytime(location: RID): Boolean {
+        val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(location)
         val sunRiseDate = sunTimes[0].time
         val sunSetDate = sunTimes[1].time
-        val currentTime = Date()
+        val currentTime  = Date()
         val fallsBetween = currentTime.after(sunRiseDate) && currentTime.before(sunSetDate)
         val currentCal = Calendar.getInstance()
         currentCal.time = Date()
         currentCal.add(Calendar.DATE, 1)
         val currentTimeTomorrow = currentCal.time
         val fallsBetweenTomorrow = currentTimeTomorrow.after(sunRiseDate) && currentTimeTomorrow.before(sunSetDate)
-        val timeOfDay = if (fallsBetween || fallsBetweenTomorrow) "day" else "night"
-        val conditionModified = condition.split(";")[0]
-        val shortCondition = UtilityMetarConditions.iconFromCondition[conditionModified] ?: ""
-        return GlobalVariables.nwsApiUrl + "/icons/land/$timeOfDay/$shortCondition?size=medium"
+        return fallsBetween || fallsBetweenTomorrow
     }
+
+//    fun isDaytime(location: RID): Boolean {
+//        val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(location)
+//        val sunRiseDate = ObjectDateTime(sunTimes[0])
+//        val sunSetDate = ObjectDateTime(sunTimes[1])
+//        val currentTime  = ObjectDateTime()
+//        val fallsBetween = currentTime.isAfter(sunRiseDate) && currentTime.isBefore(sunSetDate)
+//        val currentTimeTomorrow = ObjectDateTime()
+//        currentTimeTomorrow.addHours(24)
+//        val fallsBetweenTomorrow = currentTimeTomorrow.isAfter(sunRiseDate) && currentTimeTomorrow.isBefore(sunSetDate)
+////        println(currentTime)
+////        println(sunRiseDate)
+////        println(sunSetDate)
+////        println(currentTimeTomorrow)
+//        return fallsBetween || fallsBetweenTomorrow
+//    }
 }
