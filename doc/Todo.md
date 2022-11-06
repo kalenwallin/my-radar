@@ -27,9 +27,6 @@ Setting the namespace via a source AndroidManifest.xml's package attribute is de
 Please instead set the namespace (or testNamespace) in the module's build.gradle file, as described here: https://developer.android.com/studio/build/configure-app-module#set-namespace
 This migration can be done automatically using the AGP Upgrade Assistant, please refer to https://developer.android.com/studio/build/agp-upgrade-assistant for more information.
 
-
-
-
 * [FIX] onStop? (onBackPressedDispatcher see SettingsUI)onBackPressed deprecated
   https://stackoverflow.com/questions/72634225/onbackpressed-deprecated-what-is-the-alternative
   wX
