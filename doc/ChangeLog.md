@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55732 2022_11_06
+
 ## 55731 2022_11_06
 * [REF] remove lightning maps stuff
 * [REF] move bzip2 from util/ to externalBzip2/
