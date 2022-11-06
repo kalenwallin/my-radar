@@ -31,11 +31,41 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.*
 
-class ObjectDateTime {
+class ObjectDateTime() {
 
     var dateTime: LocalDateTime = LocalDateTime.now()
 
+    constructor(dateTime: LocalDateTime) : this() {
+        this.dateTime = dateTime
+    }
+
+    override fun toString() = dateTime.toString()
+
+//    fun addDays(d: Long) {
+//        dateTime = dateTime.plusDays(d)
+//    }
+
+    fun addHours(d: Long) {
+        dateTime = dateTime.plusHours(d)
+    }
+
+    fun isAfter(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).toSeconds() < 0
+
+    fun isBefore(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).toSeconds() > 0
+
+    fun format(pattern: String): String {
+        val formatter = DateTimeFormatter.ofPattern(pattern) //"yyyy.MM.dd HHmm")
+        return dateTime.format(formatter)
+    }
+
+    fun get(): LocalDateTime = dateTime
+
     companion object {
+
+        fun parse(timeString: String, pattern: String): ObjectDateTime {
+            val formatter = DateTimeFormatter.ofPattern(pattern) //"yyyy.MM.dd HHmm")
+            return ObjectDateTime(LocalDateTime.parse(timeString, formatter))
+        }
 
         fun fromObs(time: String): ObjectDateTime {
             // time comes in as follows 2018.02.11 2353 UTC

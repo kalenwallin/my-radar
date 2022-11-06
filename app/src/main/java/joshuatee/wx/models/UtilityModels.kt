@@ -205,12 +205,12 @@ object UtilityModels {
         }
     }
 
-    fun setSubtitleRestoreZoom(touchImages: MutableList<TouchImage>, toolbar: Toolbar, s: String) {
+    fun setSubtitleRestoreZoom(touchImages: List<TouchImage>, toolbar: Toolbar, s: String) {
         val x = FloatArray(touchImages.size)
         val y = FloatArray(touchImages.size)
         val z = FloatArray(touchImages.size)
         val point = mutableListOf<PointF>()
-        if (touchImages.size > 0) {
+        if (touchImages.isNotEmpty()) {
             touchImages.indices.forEach {
                 z[it] = touchImages[it].currentZoom
                 if (touchImages[it].scrollPosition != null) {

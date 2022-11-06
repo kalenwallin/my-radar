@@ -74,7 +74,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var filter = "All"
     private var text = ""
     private val textForShare = StringBuilder(5000)
-    private var stormReports = mutableListOf<StormReport>()
+    private var stormReports = listOf<StormReport>()
     private lateinit var navDrawer: NavDrawer
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox

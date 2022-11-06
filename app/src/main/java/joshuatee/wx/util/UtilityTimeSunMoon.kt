@@ -43,6 +43,12 @@ object UtilityTimeSunMoon {
         return listOf(officialSunriseCal, officialSunsetCal)
     }
 
+//    fun getSunriseSunsetFromObs(obs: RID): List<LocalDateTime> {
+//        val sunrise = Solarized(obs.location.lat, obs.location.lon, ObjectDateTime().get()).sunrise?.date ?: LocalDateTime.now()
+//        val sunset = Solarized(obs.location.lat, obs.location.lon, ObjectDateTime().get()).sunset?.date ?: LocalDateTime.now()
+//        return listOf(sunrise, sunset)
+//    }
+
     fun getSunriseSunset(context: Context, locNum: String, shortFormat: Boolean): String {
         val locNumInt = To.int(locNum) - 1
         val lat: String
@@ -105,6 +111,29 @@ object UtilityTimeSunMoon {
         }
         return "Sunrise: $sunRiseTime$am   Sunset: $sunSetTime$pm"
     }
+
+//    fun getSunTimes(latLon: LatLon) = try {
+//        val lat = latLon.latString
+//        val lon = latLon.lonString
+//        val location = ExternalSunriseLocation(lat, lon)
+//        val calculator = ExternalSunriseSunsetCalculator(location, TimeZone.getDefault())
+//        val officialSunriseCal = calculator.getOfficialSunriseCalendarForDate(Calendar.getInstance())
+//        val officialSunsetCal = calculator.getOfficialSunsetCalendarForDate(Calendar.getInstance())
+//        val srTime = To.string(officialSunriseCal.get(Calendar.HOUR)) + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
+//        val ssTime = To.string(officialSunsetCal.get(Calendar.HOUR)) + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
+//
+//        // sunrise and sunset
+//        val sunrise = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunrise?.date?.format(DateTimeFormatter.ofPattern("h:mm"))
+//        val sunset = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunset?.date?.format(DateTimeFormatter.ofPattern("h:mm"))
+//        val firstLight = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).firstLight?.date?.format(DateTimeFormatter.ofPattern("h:mm"))
+//        val lastLight = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).lastLight?.date?.format(DateTimeFormatter.ofPattern("h:mm"))
+////        println("Solarized: Sunrise: ${sunrise} AM   Sunset: ${sunset} PM")
+////        println("OLD:       Sunrise: ${srTime}am   Sunset: ${ssTime}pm")
+////        "Sunrise: ${srTime}am   Sunset: ${ssTime}pm"
+//        "\nSunrise: $sunrise AM   Sunset: $sunset PM\nDawn: $firstLight AM   Dusk: $lastLight PM"
+//    } catch (e: Exception) {
+//        ""
+//    }
 
     fun getForHomeScreen(context: Context, latLon: LatLon) =
             getSunriseSunset(context, latLon) + GlobalVariables.newline + ObjectDateTime.gmtTime()
