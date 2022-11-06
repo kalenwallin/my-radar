@@ -3,7 +3,6 @@
 # Developer ChangeLog
 
 ## 55732 2022_11_06
-
 app/build.gradle
 
 -    implementation 'com.google.android.material:material:1.6.1'
