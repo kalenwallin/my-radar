@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55731 2022_11_05
+## 55731 2022_11_06
 * [REF] remove lightning maps stuff
 * [REF] move bzip2 from util/ to externalBzip2/
 * [REF] canvas nexrad now uses UtilityIO.uncompress

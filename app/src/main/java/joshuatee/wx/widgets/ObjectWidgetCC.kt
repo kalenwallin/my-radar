@@ -53,11 +53,6 @@ class ObjectWidgetCC(context: Context) {
         if (Location.isUS(widgetLocationNumberAsInteger)) {
             remoteViews.setTextViewText(
                     R.id.location,
-//                    Location.getName(widgetLocationNumberAsInteger) + " " + UtilityTimeSunMoon.getSunriseSunset(
-//                            context,
-//                            (widgetLocationNumberAsInteger + 1).toString(),
-//                            true
-//                    )
                     Location.getName(widgetLocationNumberAsInteger) + " " + UtilityTimeSunMoon.getSunriseSunset(
                             context, Location.getLatLon(widgetLocationNumberAsInteger), true)
             )
