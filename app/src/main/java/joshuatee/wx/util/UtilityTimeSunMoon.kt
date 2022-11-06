@@ -24,26 +24,14 @@ package joshuatee.wx.util
 import android.content.Context
 import android.text.format.DateFormat
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.external.ExternalSunriseLocation
-import joshuatee.wx.external.ExternalSunriseSunsetCalculator
 import joshuatee.wx.externalSolarized.Solarized
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.radar.RID
 import java.time.LocalDateTime
-import java.util.Calendar
-import java.util.TimeZone
+import java.time.format.DateTimeFormatter
 
 object UtilityTimeSunMoon {
-
-    // used in ObjectMetar
-    fun getSunriseSunsetFromObsOLD(obs: RID): List<Calendar> {
-        val location = ExternalSunriseLocation(obs.location.latString, obs.location.lonString)
-        val calculator = ExternalSunriseSunsetCalculator(location, TimeZone.getDefault())
-        val officialSunriseCal = calculator.getOfficialSunriseCalendarForDate(Calendar.getInstance())
-        val officialSunsetCal = calculator.getOfficialSunsetCalendarForDate(Calendar.getInstance())
-        return listOf(officialSunriseCal, officialSunsetCal)
-    }
 
     // used in ObjectMetar
     fun getSunriseSunsetFromObs(obs: RID): List<LocalDateTime> {
@@ -52,14 +40,7 @@ object UtilityTimeSunMoon {
         return listOf(sunrise, sunset)
     }
 
-    // used by function below and ObjectWidgetCC
     fun getSunriseSunset(context: Context, latLon: LatLon, shortFormat: Boolean = false): String {
-        val lat = latLon.latString
-        val lon = latLon.lonString
-        val location = ExternalSunriseLocation(lat, lon)
-        val calculator = ExternalSunriseSunsetCalculator(location, TimeZone.getDefault())
-        val officialSunriseCal = calculator.getOfficialSunriseCalendarForDate(Calendar.getInstance())
-        val officialSunsetCal = calculator.getOfficialSunsetCalendarForDate(Calendar.getInstance())
         val sunRiseTime: String
         val sunSetTime: String
         var am = ""
@@ -67,42 +48,18 @@ object UtilityTimeSunMoon {
         if (!DateFormat.is24HourFormat(context)) {
             am = "AM"
             pm = "PM"
-            sunRiseTime = officialSunriseCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
-            sunSetTime = officialSunsetCal.get(Calendar.HOUR).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
+            sunRiseTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunrise?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern("h:mm")).toString()
+            sunSetTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunset?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern("h:mm")).toString()
         } else {
-            sunRiseTime = officialSunriseCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
-            sunSetTime = officialSunsetCal.get(Calendar.HOUR_OF_DAY).toString() + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
+            sunRiseTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunrise?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern("H:mm")).toString()
+            sunSetTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunset?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern("H:mm")).toString()
         }
         return if (shortFormat) {
             "$sunRiseTime$am / $sunSetTime$pm"
         } else {
             "Sunrise: $sunRiseTime $am   Sunset: $sunSetTime $pm"
         }
-//        return "Sunrise: $sunRiseTime$am   Sunset: $sunSetTime$pm"
     }
-
-//    fun getSunTimes(latLon: LatLon) = try {
-//        val lat = latLon.latString
-//        val lon = latLon.lonString
-//        val location = ExternalSunriseLocation(lat, lon)
-//        val calculator = ExternalSunriseSunsetCalculator(location, TimeZone.getDefault())
-//        val officialSunriseCal = calculator.getOfficialSunriseCalendarForDate(Calendar.getInstance())
-//        val officialSunsetCal = calculator.getOfficialSunsetCalendarForDate(Calendar.getInstance())
-//        val srTime = To.string(officialSunriseCal.get(Calendar.HOUR)) + ":" + To.stringPadLeftZeros(officialSunriseCal.get(Calendar.MINUTE), 2)
-//        val ssTime = To.string(officialSunsetCal.get(Calendar.HOUR)) + ":" + To.stringPadLeftZeros(officialSunsetCal.get(Calendar.MINUTE), 2)
-//
-//        // sunrise and sunset
-//        val sunrise = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunrise?.date?.format(DateTimeFormatter.ofPattern("h:mm"))
-//        val sunset = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunset?.date?.format(DateTimeFormatter.ofPattern("h:mm"))
-//        val firstLight = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).firstLight?.date?.format(DateTimeFormatter.ofPattern("h:mm"))
-//        val lastLight = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).lastLight?.date?.format(DateTimeFormatter.ofPattern("h:mm"))
-////        println("Solarized: Sunrise: ${sunrise} AM   Sunset: ${sunset} PM")
-////        println("OLD:       Sunrise: ${srTime}am   Sunset: ${ssTime}pm")
-////        "Sunrise: ${srTime}am   Sunset: ${ssTime}pm"
-//        "\nSunrise: $sunrise AM   Sunset: $sunset PM\nDawn: $firstLight AM   Dusk: $lastLight PM"
-//    } catch (e: Exception) {
-//        ""
-//    }
 
     // used by SunRiseCard
     fun getForHomeScreen(context: Context, latLon: LatLon) =

@@ -29,7 +29,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.radar.RID
-import java.util.*
 import kotlin.math.roundToInt
 
 internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
@@ -136,39 +135,13 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
 
     private fun decodeIconFromMetar(condition: String, obs: RID): String {
         // https://api.weather.gov/icons/land/day/ovc?size=medium
-//        val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(obs)
-//        val sunRiseDate = sunTimes[0].time
-//        val sunSetDate = sunTimes[1].time
-//        val currentTime = Date()
-//        val fallsBetween = currentTime.after(sunRiseDate) && currentTime.before(sunSetDate)
-//        val currentCal = Calendar.getInstance()
-//        currentCal.time = Date()
-//        currentCal.add(Calendar.DATE, 1)
-//        val currentTimeTomorrow = currentCal.time
-//        val fallsBetweenTomorrow = currentTimeTomorrow.after(sunRiseDate) && currentTimeTomorrow.before(sunSetDate)
-//        val timeOfDay = if (fallsBetween || fallsBetweenTomorrow) "day" else "night"
-        var timeOfDay = "night"
-        if (ObjectDateTime.isDaytime(obs)) {
-            timeOfDay = "day"
+        val timeOfDay = if (ObjectDateTime.isDaytime(obs)) {
+            "day"
+        } else {
+            "night"
         }
         val conditionModified = condition.split(";")[0]
         val shortCondition = UtilityMetarConditions.iconFromCondition[conditionModified] ?: ""
         return GlobalVariables.nwsApiUrl + "/icons/land/$timeOfDay/$shortCondition?size=medium"
     }
-
-//    fun isDaytime(location: RID): Boolean {
-//        val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(location)
-//        val sunRiseDate = sunTimes[0].time
-//        val sunSetDate = sunTimes[1].time
-//        val currentTime  = Date()
-//        val fallsBetween = currentTime.after(sunRiseDate) && currentTime.before(sunSetDate)
-//        val currentCal = Calendar.getInstance()
-//        currentCal.time = Date()
-//        currentCal.add(Calendar.DATE, 1)
-//        val currentTimeTomorrow = currentCal.time
-//        val fallsBetweenTomorrow = currentTimeTomorrow.after(sunRiseDate) && currentTimeTomorrow.before(sunSetDate)
-//        return fallsBetween || fallsBetweenTomorrow
-//    }
-
-
 }
