@@ -59,6 +59,10 @@ Sunrise,Sunset calc - APL 2.0
 mikereedell
 https://github.com/mikereedell/sunrisesunsetlib-java
 
+Solarized
+Yaroslav Zotov m@zotov.dev
+https://github.com/phototime/solarized-android
+
 FingerDraw 
 Chris Lizon
 https://github.com/ChrisLizon/FingerDraw
