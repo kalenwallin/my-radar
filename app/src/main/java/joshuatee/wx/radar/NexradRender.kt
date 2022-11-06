@@ -322,7 +322,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
 
     override fun onSurfaceChanged(gl: GL10, width: Int, height: Int) {
         val surfaceRatio = width.toFloat() / height
-        (0..15).forEach {
+        for (it in 0..15) {
             matrixProjection[it] = 0.0f
             matrixView[it] = 0.0f
             matrixProjectionAndView[it] = 0.0f
