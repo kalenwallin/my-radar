@@ -1,10 +1,9 @@
 // The following is applicable to files in src/main/kotlin/joshuatee/wx/externalSolarized/
 // downloaded from https://github.com/phototime/solarized-android on 2022-11-05
 
-	new file:   README_SOLARIZED.md
-	new file:   src/main/kotlin/joshuatee/wx/externalSolarized/Algorithm.kt
-	new file:   src/main/kotlin/joshuatee/wx/externalSolarized/Models.kt
-	new file:   src/main/kotlin/joshuatee/wx/externalSolarized/Solarized.kt
+	new file:   app/src/main/java/joshuatee/wx/externalSolarized/Algorithm.kt
+	new file:   app/src/main/java/joshuatee/wx/externalSolarized/Models.kt
+	new file:   app/src/main/java/joshuatee/wx/externalSolarized/Solarized.kt
 
 
            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE

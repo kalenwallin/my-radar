@@ -22,8 +22,10 @@
 package joshuatee.wx.objects
 
 import joshuatee.wx.Extensions.parse
+import joshuatee.wx.radar.RID
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.UtilityTimeSunMoon
 import java.text.SimpleDateFormat
 import java.time.Duration
 import java.time.LocalDateTime
@@ -49,9 +51,10 @@ class ObjectDateTime() {
         dateTime = dateTime.plusHours(d)
     }
 
-    fun isAfter(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).toSeconds() < 0
+    // toSeconds() changed to getSeconds()
+    fun isAfter(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).seconds < 0
 
-    fun isBefore(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).toSeconds() > 0
+    fun isBefore(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).seconds > 0
 
     fun format(pattern: String): String {
         val formatter = DateTimeFormatter.ofPattern(pattern) //"yyyy.MM.dd HHmm")
@@ -297,6 +300,23 @@ class ObjectDateTime() {
                 listRun.add(format.format(Date(t - 60 * oneMinuteInMillis * it.toLong() * hours.toLong())))
             }
             return listRun
+        }
+
+        // used in ObjectMetar for CC icon
+        fun isDaytime(location: RID): Boolean {
+            val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(location)
+            val sunRiseDate = ObjectDateTime(sunTimes[0])
+            val sunSetDate = ObjectDateTime(sunTimes[1])
+            val currentTime  = ObjectDateTime()
+            val fallsBetween = currentTime.isAfter(sunRiseDate) && currentTime.isBefore(sunSetDate)
+            val currentTimeTomorrow = ObjectDateTime()
+            currentTimeTomorrow.addHours(24)
+            val fallsBetweenTomorrow = currentTimeTomorrow.isAfter(sunRiseDate) && currentTimeTomorrow.isBefore(sunSetDate)
+            UtilityLog.d("wx", currentTime.toString())
+            UtilityLog.d("wx", sunRiseDate.toString())
+            UtilityLog.d("wx", sunSetDate.toString())
+            UtilityLog.d("wx", currentTimeTomorrow.toString())
+            return fallsBetween || fallsBetweenTomorrow
         }
     }
 }

@@ -148,7 +148,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
 //        val fallsBetweenTomorrow = currentTimeTomorrow.after(sunRiseDate) && currentTimeTomorrow.before(sunSetDate)
 //        val timeOfDay = if (fallsBetween || fallsBetweenTomorrow) "day" else "night"
         var timeOfDay = "night"
-        if (isDaytime(obs)) {
+        if (ObjectDateTime.isDaytime(obs)) {
             timeOfDay = "day"
         }
         val conditionModified = condition.split(";")[0]
@@ -156,33 +156,19 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
         return GlobalVariables.nwsApiUrl + "/icons/land/$timeOfDay/$shortCondition?size=medium"
     }
 
-    fun isDaytime(location: RID): Boolean {
-        val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(location)
-        val sunRiseDate = sunTimes[0].time
-        val sunSetDate = sunTimes[1].time
-        val currentTime  = Date()
-        val fallsBetween = currentTime.after(sunRiseDate) && currentTime.before(sunSetDate)
-        val currentCal = Calendar.getInstance()
-        currentCal.time = Date()
-        currentCal.add(Calendar.DATE, 1)
-        val currentTimeTomorrow = currentCal.time
-        val fallsBetweenTomorrow = currentTimeTomorrow.after(sunRiseDate) && currentTimeTomorrow.before(sunSetDate)
-        return fallsBetween || fallsBetweenTomorrow
-    }
-
 //    fun isDaytime(location: RID): Boolean {
 //        val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(location)
-//        val sunRiseDate = ObjectDateTime(sunTimes[0])
-//        val sunSetDate = ObjectDateTime(sunTimes[1])
-//        val currentTime  = ObjectDateTime()
-//        val fallsBetween = currentTime.isAfter(sunRiseDate) && currentTime.isBefore(sunSetDate)
-//        val currentTimeTomorrow = ObjectDateTime()
-//        currentTimeTomorrow.addHours(24)
-//        val fallsBetweenTomorrow = currentTimeTomorrow.isAfter(sunRiseDate) && currentTimeTomorrow.isBefore(sunSetDate)
-////        println(currentTime)
-////        println(sunRiseDate)
-////        println(sunSetDate)
-////        println(currentTimeTomorrow)
+//        val sunRiseDate = sunTimes[0].time
+//        val sunSetDate = sunTimes[1].time
+//        val currentTime  = Date()
+//        val fallsBetween = currentTime.after(sunRiseDate) && currentTime.before(sunSetDate)
+//        val currentCal = Calendar.getInstance()
+//        currentCal.time = Date()
+//        currentCal.add(Calendar.DATE, 1)
+//        val currentTimeTomorrow = currentCal.time
+//        val fallsBetweenTomorrow = currentTimeTomorrow.after(sunRiseDate) && currentTimeTomorrow.before(sunSetDate)
 //        return fallsBetween || fallsBetweenTomorrow
 //    }
+
+
 }

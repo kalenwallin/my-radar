@@ -26,17 +26,18 @@ import android.text.format.DateFormat
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.external.ExternalSunriseLocation
 import joshuatee.wx.external.ExternalSunriseSunsetCalculator
+import joshuatee.wx.externalSolarized.Solarized
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.radar.RID
-import joshuatee.wx.settings.Location
+import java.time.LocalDateTime
 import java.util.Calendar
 import java.util.TimeZone
 
 object UtilityTimeSunMoon {
 
     // used in ObjectMetar
-    fun getSunriseSunsetFromObs(obs: RID): List<Calendar> {
+    fun getSunriseSunsetFromObsOLD(obs: RID): List<Calendar> {
         val location = ExternalSunriseLocation(obs.location.latString, obs.location.lonString)
         val calculator = ExternalSunriseSunsetCalculator(location, TimeZone.getDefault())
         val officialSunriseCal = calculator.getOfficialSunriseCalendarForDate(Calendar.getInstance())
@@ -44,11 +45,12 @@ object UtilityTimeSunMoon {
         return listOf(officialSunriseCal, officialSunsetCal)
     }
 
-//    fun getSunriseSunsetFromObs(obs: RID): List<LocalDateTime> {
-//        val sunrise = Solarized(obs.location.lat, obs.location.lon, ObjectDateTime().get()).sunrise?.date ?: LocalDateTime.now()
-//        val sunset = Solarized(obs.location.lat, obs.location.lon, ObjectDateTime().get()).sunset?.date ?: LocalDateTime.now()
-//        return listOf(sunrise, sunset)
-//    }
+    // used in ObjectMetar
+    fun getSunriseSunsetFromObs(obs: RID): List<LocalDateTime> {
+        val sunrise = Solarized(obs.location.lat, obs.location.lon, ObjectDateTime().get()).sunrise?.date ?: LocalDateTime.now()
+        val sunset = Solarized(obs.location.lat, obs.location.lon, ObjectDateTime().get()).sunset?.date ?: LocalDateTime.now()
+        return listOf(sunrise, sunset)
+    }
 
     // used by function below and ObjectWidgetCC
     fun getSunriseSunset(context: Context, latLon: LatLon, shortFormat: Boolean = false): String {
