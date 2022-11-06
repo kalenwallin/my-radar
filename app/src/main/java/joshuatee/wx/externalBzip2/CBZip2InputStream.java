@@ -66,7 +66,7 @@
  * the superclass catches and discards IOExceptions.
  */
 
-package joshuatee.wx.util.bzip2;
+package joshuatee.wx.externalBzip2;
 
 import java.io.InputStream;
 import java.io.IOException;

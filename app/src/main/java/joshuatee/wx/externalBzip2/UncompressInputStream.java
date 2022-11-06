@@ -38,7 +38,7 @@
  *   - overriding InputStream's markSupported method to return false
  */
 
-package joshuatee.wx.util.bzip2;
+package joshuatee.wx.externalBzip2;
 
 import java.io.EOFException;
 import java.io.FileInputStream;

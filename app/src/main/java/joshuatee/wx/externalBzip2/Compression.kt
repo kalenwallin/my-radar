@@ -1,4 +1,4 @@
-package joshuatee.wx.util.bzip2
+package joshuatee.wx.externalBzip2
 
 import java.io.IOException
 import java.io.InputStream

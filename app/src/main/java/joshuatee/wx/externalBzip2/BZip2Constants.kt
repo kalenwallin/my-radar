@@ -58,7 +58,7 @@
  * great code.
  */
 
-package joshuatee.wx.util.bzip2
+package joshuatee.wx.externalBzip2
 
 /**
  * Base class for both the compress and decompress classes.

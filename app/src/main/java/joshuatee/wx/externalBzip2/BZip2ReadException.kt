@@ -33,10 +33,7 @@
  * WITH THE ACCESS, USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-
-
-
-package joshuatee.wx.util.bzip2
+package joshuatee.wx.externalBzip2
 
 
 /**

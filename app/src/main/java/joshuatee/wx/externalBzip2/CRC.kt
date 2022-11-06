@@ -58,7 +58,7 @@
  * great code.
  */
 
-package joshuatee.wx.util.bzip2
+package joshuatee.wx.externalBzip2
 
 /**
  * A simple class the hold and calculate the CRC for sanity checking

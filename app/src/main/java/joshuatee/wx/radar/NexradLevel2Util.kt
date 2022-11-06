@@ -26,7 +26,7 @@ import java.nio.ByteBuffer
 import joshuatee.wx.util.UCARRandomAccessFile
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
-import joshuatee.wx.util.bzip2.CBZip2InputStream
+import joshuatee.wx.externalBzip2.CBZip2InputStream
 
 internal object NexradLevel2Util {
 

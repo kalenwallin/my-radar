@@ -25,7 +25,7 @@ import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import joshuatee.wx.util.bzip2.Compression
+import joshuatee.wx.externalBzip2.Compression
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.io.BufferedInputStream
