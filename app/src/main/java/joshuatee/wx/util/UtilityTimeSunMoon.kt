@@ -41,23 +41,26 @@ object UtilityTimeSunMoon {
     }
 
     fun getSunriseSunset(context: Context, latLon: LatLon, shortFormat: Boolean = false): String {
-        val sunRiseTime: String
-        val sunSetTime: String
         var am = ""
         var pm = ""
+        val timePattern = if (!DateFormat.is24HourFormat(context)) {
+            "h:mm"
+        } else {
+            "H:mm"
+        }
         if (!DateFormat.is24HourFormat(context)) {
             am = "AM"
             pm = "PM"
-            sunRiseTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunrise?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern("h:mm")).toString()
-            sunSetTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunset?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern("h:mm")).toString()
-        } else {
-            sunRiseTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunrise?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern("H:mm")).toString()
-            sunSetTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunset?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern("H:mm")).toString()
         }
+        val sunRiseTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunrise?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern(timePattern)).toString()
+        val sunSetTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).sunset?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern(timePattern)).toString()
+        val dawnTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).firstLight?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern(timePattern)).toString()
+        val duskTime = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get()).lastLight?.date?.plusSeconds(30)?.format(DateTimeFormatter.ofPattern(timePattern)).toString()
         return if (shortFormat) {
             "$sunRiseTime$am / $sunSetTime$pm"
         } else {
-            "Sunrise: $sunRiseTime $am   Sunset: $sunSetTime $pm"
+            "Sunrise: $sunRiseTime $am   Sunset: $sunSetTime $pm" + GlobalVariables.newline +
+                    "Dawn: $dawnTime $am   Dusk: $duskTime $pm"
         }
     }
 

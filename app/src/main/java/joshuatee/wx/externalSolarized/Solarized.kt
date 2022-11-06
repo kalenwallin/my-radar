@@ -20,6 +20,8 @@
 //
 //0. You just DO WHAT THE FUCK YOU WANT TO.
 
+// joshua.tee@gmail.com made 3 changes below 2022-11-06
+
 //package dev.zotov.phototime.solarized
 package joshuatee.wx.externalSolarized
 
@@ -215,7 +217,7 @@ class Solarized(
                 date = date,
                 latitude = latitude,
                 longitude = longitude,
-                twilight = Twilight.Astronomical,
+                twilight = Twilight.Civil, // joshua.tee@gmail.com was Twilight.Astronomical
                 timeZone = timeZone,
             ) ?: return null
             return SunPhase.FirstLight(firstLightDate)
@@ -280,11 +282,11 @@ class Solarized(
     val lastLight: SunPhase.LastLight?
         get() {
             val sunsetDate = algorithm(
-                time = DateTime.Morning,
+                time = DateTime.Evening, // joshua.tee@gmail.com was DateTime.Morning
                 date = date,
                 latitude = latitude,
                 longitude = longitude,
-                twilight = Twilight.Astronomical,
+                twilight = Twilight.Civil, // joshua.tee@gmail.com was Twilight.Astronomical
                 timeZone = timeZone,
             ) ?: return null
             return SunPhase.LastLight(sunsetDate)
