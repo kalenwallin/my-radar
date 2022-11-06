@@ -186,7 +186,7 @@ internal object NexradDecodeEightBit {
                     radarBuffers.floatBuffer.putFloat(radialIndex + 24, binStart * angleCos)
                     radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
                     radialIndex += 32
-                    repeat(4) {
+                    for (ci in 0..3) {
                         radarBuffers.colorBuffer.put(colorIndex, radarBuffers.colormap.redValues.get(level and 0xFF))
                         radarBuffers.colorBuffer.put(colorIndex + 1, radarBuffers.colormap.greenValues.get(level and 0xFF))
                         radarBuffers.colorBuffer.put(colorIndex + 2, radarBuffers.colormap.blueValues.get(level and 0xFF))
