@@ -29,6 +29,7 @@ import joshuatee.wx.util.UtilityTimeSunMoon
 import java.text.SimpleDateFormat
 import java.time.Duration
 import java.time.LocalDateTime
+import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.*
@@ -143,6 +144,9 @@ class ObjectDateTime() {
         // UtilityModelWpcGefsInputOutput
         val currentHourInUtc: Int
             get() = Calendar.getInstance(TimeZone.getTimeZone("GMT")).get(Calendar.HOUR_OF_DAY)
+
+        // UtilityModelWpcGefsInputOutput
+        fun currentHourInUtc(): Int = OffsetDateTime.now(ZoneOffset.UTC).hour
 
         // UtilityNotificationUtils
         val currentHourIn24: Int

@@ -2,7 +2,8 @@
 # TODOs
 
 ## Refactor
-* 
+* [REF] UtilityModelWpcGefsInputOutput.getImage remove 2nd arg
+* [REF] ObjectDateTime use new currentHourInUtc()
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
