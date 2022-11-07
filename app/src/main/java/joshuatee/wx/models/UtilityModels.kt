@@ -166,6 +166,7 @@ object UtilityModels {
         if (runInt >= 0 && runInt < -offsetFromUtc / 60 / 60 && hourOfDayLocal - offsetFromUtc / 60 / 60 >= 24) {
             day += 1
         }
+        // TODO FIXME
         var futureDay = ""
         when ((dayOfWeek + day) % 7) {
             Calendar.SUNDAY -> futureDay = "Sun"
