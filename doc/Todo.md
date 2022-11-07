@@ -2,7 +2,7 @@
 # TODOs
 
 ## Refactor
-* [REF] UtilityModelWpcGefsInputOutput.getImage remove 2nd arg
+* [REF] UtilityModelWpcGefsInputOutput.getImage remove 2nd arg (and UtilityModelNsslWrfInputOutput)
 * [REF] ObjectDateTime use new currentHourInUtc()
 
 ## Bugs
