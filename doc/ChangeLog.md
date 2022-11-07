@@ -2,7 +2,10 @@
 
 # Developer ChangeLog
 
-## 55734 2022_11_06
+## 55734 2022_11_07
+* [ADD] NCEP HREF now goes out to 48 hours (was 36)
+* [ADD] (in progress) color and spacing changes for SPC Meso, SPC SREF, WPC Images, National Text
+          nav drawer in files: MyExpandableListAdapter.kt activity_spcmeso.xml listrow_details.xml listrow_group.xml
 
 ## 55733 2022_11_06
 * [ADD] Dawn/Dusk to sunrise card on main screen

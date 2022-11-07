@@ -376,7 +376,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                         labels = UtilityModelNcepInterface.labelsHref
                         sectors = UtilityModelNcepInterface.sectorsHref
                         startStep = 0
-                        endStep = 36
+                        endStep = 48
                         stepAmount = 1
                         numberRuns = 4
                     }
