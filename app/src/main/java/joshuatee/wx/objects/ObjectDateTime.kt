@@ -66,19 +66,15 @@ class ObjectDateTime() {
 
     companion object {
 
-        fun parse(timeString: String, pattern: String): ObjectDateTime {
-            val formatter = DateTimeFormatter.ofPattern(pattern) //"yyyy.MM.dd HHmm")
-            return ObjectDateTime(LocalDateTime.parse(timeString, formatter))
-        }
+        fun parse(timeString: String, pattern: String) = ObjectDateTime(LocalDateTime.parse(timeString, DateTimeFormatter.ofPattern(pattern)))
 
         fun fromObs(time: String): ObjectDateTime {
             // time comes in as follows 2018.02.11 2353 UTC
             // https://en.wikipedia.org/wiki/ISO_8601
-            var returnTime = time.trim()
-            returnTime = returnTime.replace(" UTC", "")
-            returnTime = returnTime.replace(".", "")
-            // returnTime = returnTime.replace(" ", "T") + "00.000Z"
-            returnTime = returnTime.replace(" ", " ") + "00"
+            val returnTime = time.trim()
+                                    .replace(" UTC", "")
+                                    .replace(".", "")
+                                    .replace(" ", " ") + "00"
             // time should now be as "20220225T095300.000Z"
             // text has a timezone "Z" so 2nd arg is null
             // time converted to the following to parse 20220226 115300
@@ -97,11 +93,7 @@ class ObjectDateTime() {
         fun getCurrentTimeInUTC(): LocalDateTime = LocalDateTime.now(ZoneOffset.UTC)
 
         // is t1 greater then t2 by m minutes
-        fun timeDifference(t1: LocalDateTime, t2: LocalDateTime, m: Int): Boolean {
-            val duration = Duration.between(t1, t2)
-            // minutes between from and to
-            return duration.toMinutes() > m * -1
-        }
+        fun timeDifference(t1: LocalDateTime, t2: LocalDateTime, m: Int): Boolean = Duration.between(t1, t2).toMinutes() > m * -1
 
         //
         // Misc
@@ -128,15 +120,10 @@ class ObjectDateTime() {
         }
 
         // UtilityPlayList / SettingsColorPaletteEditor / ObjectWidgetCCLegacy / UtilityShare
-        fun getDateAsString(format: String): String {
-            val cal = Calendar.getInstance()
-            val df = SimpleDateFormat(format, Locale.US)
-            return df.format(cal.time)
-        }
+        fun getDateAsString(format: String): String = ObjectDateTime().format(format)
 
         // this class / AlertReceiver / WXJobService / UtilityRadarUI
         fun getCurrentLocalTimeAsString(): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
-
 
         // hourly old / UtilityRadarUI
         fun getYear() = Calendar.getInstance().get(Calendar.YEAR)
