@@ -3,6 +3,8 @@
 # Developer ChangeLog
 
 ## 55735 2022_11_07
+* [REF] UtilityModelSpcHrrrInputOutput.getValidTime - use ObjectDateTime
+* [REF] UtilityForecastIcon - chain up replace
 
 ## 55734 2022_11_07
 * [ADD] NCEP HREF now goes out to 48 hours (was 36)
