@@ -27,10 +27,7 @@ import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityTimeSunMoon
 import java.text.SimpleDateFormat
-import java.time.Duration
-import java.time.LocalDateTime
-import java.time.OffsetDateTime
-import java.time.ZoneOffset
+import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.*
 
@@ -171,13 +168,23 @@ class ObjectDateTime() {
             return cal.time
         }
 
-        // TODO FIXME
-        fun radarTimeL2(days: Short, milliSeconds: Int): Date {
+        // Tue Nov 08 12:32:53 EST 2022
+        fun radarTimeL2(days: Short, milliSeconds: Int): String {
             val sec = (days - 1).toLong() * 24 * 3600 * 1000 + milliSeconds
-            val cal = Calendar.getInstance()
-            cal.timeInMillis = sec
-            return cal.time
+            val nowFromMilli = ObjectDateTime(LocalDateTime.ofInstant(Instant.ofEpochMilli(sec), ZoneId.systemDefault()))
+            return nowFromMilli.format("E MMM dd HH:mm:SS YYYY") // + ZoneId.systemDefault().toString()
         }
+
+        // TODO FIXME  Tue Nov 08 12:32:53 EST 2022
+//        fun radarTimeL2(days: Short, milliSeconds: Int): Date {
+//            val sec = (days - 1).toLong() * 24 * 3600 * 1000 + milliSeconds
+//            val cal = Calendar.getInstance()
+//            cal.timeInMillis = sec
+//            val nowFromMilli = ObjectDateTime(LocalDateTime.ofInstant(Instant.ofEpochMilli(sec), ZoneId.systemDefault()))
+//            val nowFromMilliAsString = nowFromMilli.format("E MMM dd HH:mm:SS YYYY")
+//            UtilityLog.d("wx",  nowFromMilliAsString + ":::")
+//            return cal.time
+//        }
 
         fun isRadarTimeOld(radarTime: String): Boolean {
             val radarTimeComponents = radarTime.split(":")
