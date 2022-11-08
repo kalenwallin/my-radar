@@ -135,6 +135,7 @@ class ObjectDateTime() {
         fun currentHourInUtc(): Int = OffsetDateTime.now(ZoneOffset.UTC).hour
 
         // UtilityNotificationUtils
+        // TODO FIXME
         val currentHourIn24: Int
             get() {
                 val calendar = GregorianCalendar()
@@ -143,6 +144,7 @@ class ObjectDateTime() {
                 return calendar.get(Calendar.HOUR_OF_DAY)
             }
 
+        // TODO FIXME
         fun convertFromUtcForMetar(time: String): String {
             var returnTime = time
             val inputFormat = SimpleDateFormat("yyyy.MM.dd' 'HHmm", Locale.US)
@@ -160,6 +162,7 @@ class ObjectDateTime() {
         //
         // Nexrad Radar
         //
+        // TODO FIXME
         fun radarTime(volumeScanDate: Short, volumeScanTime: Int): Date {
             val sec = ((volumeScanDate - 1) * 60 * 60 * 24 + volumeScanTime).toLong()
             val milli = sec * 1000
@@ -168,6 +171,7 @@ class ObjectDateTime() {
             return cal.time
         }
 
+        // TODO FIXME
         fun radarTimeL2(days: Short, milliSeconds: Int): Date {
             val sec = (days - 1).toLong() * 24 * 3600 * 1000 + milliSeconds
             val cal = Calendar.getInstance()
@@ -211,6 +215,7 @@ class ObjectDateTime() {
             return currentTimeInMinutes.before(timeInMinutes)
         }
 
+        // TODO FIXME
         private fun decodeVtecTime(timeRangeOriginal: String): Calendar {
             // Y2K issue
             val timeRange = timeRangeOriginal.replace("T","")
@@ -224,15 +229,19 @@ class ObjectDateTime() {
             return cal
         }
 
-        private fun getGmtTimeForVtec(): String {
-            val dateFormatGmt = SimpleDateFormat("yyMMddHHmm", Locale.US)
-            dateFormatGmt.timeZone = TimeZone.getTimeZone("GMT")
-            return dateFormatGmt.format(Date())
-        }
+        private fun getGmtTimeForVtec() = nowUtc().format("yyMMddHHmm")
+
+//        private fun getGmtTimeForVtec(): String {
+//            val dateFormatGmt = SimpleDateFormat("yyMMddHHmm", Locale.US)
+//            dateFormatGmt.timeZone = TimeZone.getTimeZone("GMT")
+//            UtilityLog.d("wx", dateFormatGmt.format(Date()) + " ::: " + ObjectDateTime.nowUtc().format("yyMMddHHmm"))
+//            return dateFormatGmt.format(Date())
+//        }
 
         //
         // Hourly
         //
+        // TODO FIXME
         fun translateTimeForHourly(originalTime: String): String {
             val originalTimeComponents = originalTime.replace("T", "-").split("-")
             val year = To.int(originalTimeComponents[0])
