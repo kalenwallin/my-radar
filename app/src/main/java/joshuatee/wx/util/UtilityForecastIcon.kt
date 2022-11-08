@@ -51,35 +51,32 @@ object UtilityForecastIcon {
     //  ntsra,80
     // legacy: i=nsn;j=nsn;ip=60;jp=30
     // legacy add - 2nd condition
-    private fun parseBitmapString(context: Context, url: String): Bitmap {
-
-        return if (url.contains("/") || url.contains(";j=") || (url.contains("i=") && url.contains("j="))) {
-            val conditions = url.split("/").dropLastWhile { it.isEmpty() } //  snow,20/ovc,20
-            if (conditions.size > 1) {
-                getDualBitmapWithNumbers(context, conditions[0], conditions[1])
-            } else {
-                // legacy add
-                val urlTmp = url.replace("i=", "")
-                                .replace("j=", "")
-                                .replace("ip=", "")
-                                .replace("jp=", "")
-                val items = urlTmp.split(";")
-                return if (items.size > 3) {
-                    getDualBitmapWithNumbers(context, items[0] + items[2], items[1] + items[3])
-                } else if (items.size > 2) {
-                    if (url.contains(";jp=")) {
-                         getDualBitmapWithNumbers(context, items[0], items[1] + items[2])
-                    } else {
-                         getDualBitmapWithNumbers(context, items[0] + items[2], items[1])
-                    }
-                } else {
-                     getDualBitmapWithNumbers(context, items[0], items[1])
-                }
-                // legacy add end
-            }
+    private fun parseBitmapString(context: Context, url: String): Bitmap = if (url.contains("/") || url.contains(";j=") || (url.contains("i=") && url.contains("j="))) {
+        val conditions = url.split("/").dropLastWhile { it.isEmpty() } //  snow,20/ovc,20
+        if (conditions.size > 1) {
+            getDualBitmapWithNumbers(context, conditions[0], conditions[1])
         } else {
-            getBitmapWithOneNumber(context, url)
+            // legacy add
+            val urlTmp = url.replace("i=", "")
+                            .replace("j=", "")
+                            .replace("ip=", "")
+                            .replace("jp=", "")
+            val items = urlTmp.split(";")
+            if (items.size > 3) {
+                getDualBitmapWithNumbers(context, items[0] + items[2], items[1] + items[3])
+            } else if (items.size > 2) {
+                if (url.contains(";jp=")) {
+                     getDualBitmapWithNumbers(context, items[0], items[1] + items[2])
+                } else {
+                     getDualBitmapWithNumbers(context, items[0] + items[2], items[1])
+                }
+            } else {
+                 getDualBitmapWithNumbers(context, items[0], items[1])
+            }
+            // legacy add end
         }
+    } else {
+        getBitmapWithOneNumber(context, url)
     }
 
     // Given two strings return a custom bitmap made of two bitmaps with optional numeric label
