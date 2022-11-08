@@ -59,10 +59,10 @@ object UtilityForecastIcon {
                 getDualBitmapWithNumbers(context, conditions[0], conditions[1])
             } else {
                 // legacy add
-                var urlTmp = url.replace("i=", "")
-                urlTmp = urlTmp.replace("j=", "")
-                urlTmp = urlTmp.replace("ip=", "")
-                urlTmp = urlTmp.replace("jp=", "")
+                val urlTmp = url.replace("i=", "")
+                                .replace("j=", "")
+                                .replace("ip=", "")
+                                .replace("jp=", "")
                 val items = urlTmp.split(";")
                 return if (items.size > 3) {
                     getDualBitmapWithNumbers(context, items[0] + items[2], items[1] + items[3])
@@ -153,18 +153,18 @@ object UtilityForecastIcon {
 
     private fun getFilename(url: String): String {
         var fileName = url.replace("?size=medium", "")
-        fileName = fileName.replace("?size=small", "")
-        fileName = fileName.replace("https://api.weather.gov/icons/land/", "")
-        fileName = fileName.replace("http://api.weather.gov/icons/land/", "")
-        fileName = fileName.replace("http://nids-wapiapp.bldr.ncep.noaa.gov:9000/icons/land/", "")
-        fileName = fileName.replace("day/", "")
-        // legacy add
-        fileName = fileName.replace("http://forecast.weather.gov/newimages/medium/", "")
-        fileName = fileName.replace("https://forecast.weather.gov/newimages/medium/", "")
-        fileName = fileName.replace(".png", "")
-        fileName = fileName.replace("http://forecast.weather.gov/DualImage.php?", "")
-        fileName = fileName.replace("https://forecast.weather.gov/DualImage.php?", "")
-        fileName = fileName.replace("&amp", "")
+                            .replace("?size=small", "")
+                            .replace("https://api.weather.gov/icons/land/", "")
+                            .replace("http://api.weather.gov/icons/land/", "")
+                            .replace("http://nids-wapiapp.bldr.ncep.noaa.gov:9000/icons/land/", "")
+                            .replace("day/", "")
+                            // legacy add
+                            .replace("http://forecast.weather.gov/newimages/medium/", "")
+                            .replace("https://forecast.weather.gov/newimages/medium/", "")
+                            .replace(".png", "")
+                            .replace("http://forecast.weather.gov/DualImage.php?", "")
+                            .replace("https://forecast.weather.gov/DualImage.php?", "")
+                            .replace("&amp", "")
         // legacy add end
         if (fileName.contains("night")) {
             fileName = fileName.replace("night/", "n").replace("/", "/n")
