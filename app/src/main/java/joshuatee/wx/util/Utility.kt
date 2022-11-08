@@ -115,25 +115,17 @@ object Utility {
     fun readPref(context: Context, key: String, value: String): String =
         PreferenceManager.getDefaultSharedPreferences(context).getString(key, value)!!
 
-    fun readPrefInt(context: Context, key: String, value: Int): Int {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-        return preferences.getInt(key, value)
-    }
+    fun readPrefInt(context: Context, key: String, value: Int): Int =
+        PreferenceManager.getDefaultSharedPreferences(context).getInt(key, value)
 
-    fun readPrefFloat(context: Context, key: String, value: Float): Float {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-        return preferences.getFloat(key, value)
-    }
+    fun readPrefFloat(context: Context, key: String, value: Float): Float =
+        PreferenceManager.getDefaultSharedPreferences(context).getFloat(key, value)
 
-    fun readPrefLong(context: Context, key: String, value: Long): Long {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-        return preferences.getLong(key, value)
-    }
+    fun readPrefLong(context: Context, key: String, value: Long): Long =
+        PreferenceManager.getDefaultSharedPreferences(context).getLong(key, value)
 
-    fun readPrefWithNull(context: Context, key: String, value: String?): String? {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-        return preferences.getString(key, value)
-    }
+    fun readPrefWithNull(context: Context, key: String, value: String?): String? =
+        PreferenceManager.getDefaultSharedPreferences(context).getString(key, value)
 
     fun removePref(context: Context, key: String) {
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
