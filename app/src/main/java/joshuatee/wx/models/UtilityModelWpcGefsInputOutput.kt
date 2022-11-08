@@ -38,7 +38,7 @@ internal object UtilityModelWpcGefsInputOutput {
     val runTime: RunTimeData
         get() {
             val runData = RunTimeData()
-            val currentHour = ObjectDateTime.currentHourInUtc
+            val currentHour = ObjectDateTime.currentHourInUtc()
             runData.mostRecentRun = "00"
             if (currentHour in 12..17) {
                 runData.mostRecentRun = "06"

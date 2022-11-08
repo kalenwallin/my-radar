@@ -142,10 +142,6 @@ class ObjectDateTime() {
         fun getYear() = Calendar.getInstance().get(Calendar.YEAR)
 
         // UtilityModelWpcGefsInputOutput
-        val currentHourInUtc: Int
-            get() = Calendar.getInstance(TimeZone.getTimeZone("GMT")).get(Calendar.HOUR_OF_DAY)
-
-        // UtilityModelWpcGefsInputOutput
         fun currentHourInUtc(): Int = OffsetDateTime.now(ZoneOffset.UTC).hour
 
         // UtilityNotificationUtils
