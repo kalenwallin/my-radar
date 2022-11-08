@@ -28,14 +28,13 @@ import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
-import java.text.SimpleDateFormat
 import java.util.Locale
-import java.util.Date
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.util.To
 
 internal object UtilityModelSpcHrrrInputOutput {
 
@@ -91,18 +90,25 @@ internal object UtilityModelSpcHrrrInputOutput {
             ?.let { UtilityModelSpcHrrrInterface.sectorCodes[it] }
             ?: "S19"
 
+//    private fun getValidTime(run: String, validTimeForecast: String): String {
+//        val format = SimpleDateFormat("yyyyMMddHH", Locale.US)
+//        val parsed: Date
+//        val oneMinuteInMillis: Long = 60000
+//        try {
+//            parsed = format.parse(run)!!
+//            val t = parsed.time
+//            return format.format(Date(t  + 60 * oneMinuteInMillis * validTimeForecast.toLong()))
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return ""
+//    }
+
     private fun getValidTime(run: String, validTimeForecast: String): String {
-        val format = SimpleDateFormat("yyyyMMddHH", Locale.US)
-        val parsed: Date
-        val oneMinuteInMillis: Long = 60000
-        try {
-            parsed = format.parse(run)!!
-            val t = parsed.time
-            return format.format(Date(t  + 60 * oneMinuteInMillis * validTimeForecast.toLong()))
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return ""
+        val timeFormatString = "yyyyMMddHH"
+        val time = ObjectDateTime.parse(run, timeFormatString)
+        time.addHours(To.int(validTimeForecast).toLong())
+        return time.format(timeFormatString)
     }
 
     private fun formatTime(time: String) = "0$time"
