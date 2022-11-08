@@ -88,75 +88,71 @@ class SevenDay {
         icons.joinToString("!")
     }
 
-    private fun get7DayShort(html: String): String {
-        if (UIPreferences.useNwsApi) {
-            val names = html.parseColumn("\"name\": \"(.*?)\",")
-            val temperatures = html.parseColumn("\"temperature\": (.*?),")
-            val shortForecasts = html.parseColumn("\"shortForecast\": \"(.*?)\",")
-            val detailedForecasts = html.parseColumn("\"detailedForecast\": \"(.*?)\"")
-            return if ((names.size == temperatures.size) && (temperatures.size == shortForecasts.size) && (shortForecasts.size == detailedForecasts.size)) {
-                val objectForecasts = names.indices.map { Forecast(names[it], temperatures[it], shortForecasts[it], detailedForecasts[it]) }
-                var forecasts = GlobalVariables.newline + GlobalVariables.newline
-                objectForecasts.forEach {
-                    forecasts += it.name + "(" + it.temperature + "): " + it.shortForecast
-                    forecasts += GlobalVariables.newline + GlobalVariables.newline
-                }
-                forecasts
-            } else {
-                ""
+    private fun get7DayShort(html: String): String = if (UIPreferences.useNwsApi) {
+        val names = html.parseColumn("\"name\": \"(.*?)\",")
+        val temperatures = html.parseColumn("\"temperature\": (.*?),")
+        val shortForecasts = html.parseColumn("\"shortForecast\": \"(.*?)\",")
+        val detailedForecasts = html.parseColumn("\"detailedForecast\": \"(.*?)\"")
+        if ((names.size == temperatures.size) && (temperatures.size == shortForecasts.size) && (shortForecasts.size == detailedForecasts.size)) {
+            val objectForecasts = names.indices.map { Forecast(names[it], temperatures[it], shortForecasts[it], detailedForecasts[it]) }
+            var forecasts = GlobalVariables.newline + GlobalVariables.newline
+            objectForecasts.forEach {
+                forecasts += it.name + "(" + it.temperature + "): " + it.shortForecast
+                forecasts += GlobalVariables.newline + GlobalVariables.newline
             }
+            forecasts
         } else {
-            val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
-            val forecastString = sevenDayDataLegacy.sevenDayShort
-            val forecasts = forecastString.split("\n").dropLastWhile { it.isEmpty() }
-            var forecast = GlobalVariables.newline + GlobalVariables.newline
-            forecasts.forEach { s ->
-                if (s != "") {
-                    forecast += s.trim() + GlobalVariables.newline
-                }
-            }
-            return forecast
+            ""
         }
+    } else {
+        val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
+        val forecastString = sevenDayDataLegacy.sevenDayShort
+        val forecasts = forecastString.split("\n").dropLastWhile { it.isEmpty() }
+        var forecast = GlobalVariables.newline + GlobalVariables.newline
+        forecasts.forEach { s ->
+            if (s != "") {
+                forecast += s.trim() + GlobalVariables.newline
+            }
+        }
+        forecast
     }
 
-    private fun get7DayExtended(html: String): String {
-        if (UIPreferences.useNwsApi) {
-            val names = html.parseColumn("\"name\": \"(.*?)\",")
-            val temperatures = html.parseColumn("\"temperature\": (.*?),")
-            this.icons = html.parseColumn("\"icon\": \"(.*?)\",").toMutableList()
-            val shortForecasts = html.parseColumn("\"shortForecast\": \"(.*?)\",")
-            val detailedForecastsLocal = html.parseColumn("\"detailedForecast\": \"(.*?)\"")
-            var forecast = GlobalVariables.newline + GlobalVariables.newline
-            if (names.size == temperatures.size && temperatures.size == shortForecasts.size && shortForecasts.size == detailedForecastsLocal.size) {
-                val forecasts = names.indices.map { Forecast(names[it], temperatures[it], shortForecasts[it], detailedForecastsLocal[it]) }
-                forecasts.forEach {
-                    forecast += it.name + ": " + it.detailedForecast
-                    forecast += GlobalVariables.newline + GlobalVariables.newline
-                    detailedForecasts.add(it.name + ": " + it.detailedForecast)
-                }
+    private fun get7DayExtended(html: String): String = if (UIPreferences.useNwsApi) {
+        val names = html.parseColumn("\"name\": \"(.*?)\",")
+        val temperatures = html.parseColumn("\"temperature\": (.*?),")
+        this.icons = html.parseColumn("\"icon\": \"(.*?)\",").toMutableList()
+        val shortForecasts = html.parseColumn("\"shortForecast\": \"(.*?)\",")
+        val detailedForecastsLocal = html.parseColumn("\"detailedForecast\": \"(.*?)\"")
+        var forecast = GlobalVariables.newline + GlobalVariables.newline
+        if (names.size == temperatures.size && temperatures.size == shortForecasts.size && shortForecasts.size == detailedForecastsLocal.size) {
+            val forecasts = names.indices.map { Forecast(names[it], temperatures[it], shortForecasts[it], detailedForecastsLocal[it]) }
+            forecasts.forEach {
+                forecast += it.name + ": " + it.detailedForecast
+                forecast += GlobalVariables.newline + GlobalVariables.newline
+                detailedForecasts.add(it.name + ": " + it.detailedForecast)
             }
-            return forecast
-        } else {
-            icons.clear()
-            detailedForecasts.clear()
-            val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
-            val forecastString = sevenDayDataLegacy.sevenDayExtended
-            val iconString = sevenDayDataLegacy.iconString
-            val forecasts = forecastString.split("\n").dropLastWhile { it.isEmpty() }
-            val iconList = UtilityString.parseColumn(iconString, "<icon-link>(.*?)</icon-link>")
-            var forecast = GlobalVariables.newline + GlobalVariables.newline
-            forecasts.forEachIndexed { index, s ->
-                if (s != "") {
-                    detailedForecasts.add(s.trim())
-                    forecast += s.trim()
-                    forecast += GlobalVariables.newline + GlobalVariables.newline
-                    if (iconList.size > index) {
-                        icons.add(iconList[index])
-                    }
-                }
-            }
-            return forecast
         }
+        forecast
+    } else {
+        icons.clear()
+        detailedForecasts.clear()
+        val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
+        val forecastString = sevenDayDataLegacy.sevenDayExtended
+        val iconString = sevenDayDataLegacy.iconString
+        val forecasts = forecastString.split("\n").dropLastWhile { it.isEmpty() }
+        val iconList = UtilityString.parseColumn(iconString, "<icon-link>(.*?)</icon-link>")
+        var forecast = GlobalVariables.newline + GlobalVariables.newline
+        forecasts.forEachIndexed { index, s ->
+            if (s != "") {
+                detailedForecasts.add(s.trim())
+                forecast += s.trim()
+                forecast += GlobalVariables.newline + GlobalVariables.newline
+                if (iconList.size > index) {
+                    icons.add(iconList[index])
+                }
+            }
+        }
+        forecast
     }
 }
 
