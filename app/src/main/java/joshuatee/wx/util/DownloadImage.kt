@@ -38,23 +38,21 @@ import joshuatee.wx.vis.UtilityGoes
 
 object DownloadImage {
 
-    fun radarMosaic(context: Context): Bitmap {
-        return try {
-            if (UIPreferences.useAwcMosaic) {
-                val prefTokenSector = "AWCMOSAIC_SECTOR_LAST_USED"
-                val prefTokenProduct = "AWCMOSAIC_PRODUCT_LAST_USED"
-                val sector = Utility.readPref(context, prefTokenSector, "us")
-                val product = Utility.readPref(context, prefTokenProduct, "rad_rala")
-                UtilityAwcRadarMosaic.get(sector, product).getImage()
-            } else {
-                val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
-                val sector = Utility.readPref(context, prefTokenSector, UtilityNwsRadarMosaic.getNearest(Location.latLon))
-                UtilityNwsRadarMosaic.get(sector).getImage()
-            }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-            UtilityImg.getBlankBitmap()
+    fun radarMosaic(context: Context): Bitmap = try {
+        if (UIPreferences.useAwcMosaic) {
+            val prefTokenSector = "AWCMOSAIC_SECTOR_LAST_USED"
+            val prefTokenProduct = "AWCMOSAIC_PRODUCT_LAST_USED"
+            val sector = Utility.readPref(context, prefTokenSector, "us")
+            val product = Utility.readPref(context, prefTokenProduct, "rad_rala")
+            UtilityAwcRadarMosaic.get(sector, product).getImage()
+        } else {
+            val prefTokenSector = "REMEMBER_NWSMOSAIC_SECTOR"
+            val sector = Utility.readPref(context, prefTokenSector, UtilityNwsRadarMosaic.getNearest(Location.latLon))
+            UtilityNwsRadarMosaic.get(sector).getImage()
         }
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        UtilityImg.getBlankBitmap()
     }
 
     fun byProduct(context: Context, product: String): Bitmap {
