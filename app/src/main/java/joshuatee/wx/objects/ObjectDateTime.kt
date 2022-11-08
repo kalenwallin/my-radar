@@ -144,13 +144,19 @@ class ObjectDateTime() {
         //
         // Nexrad Radar
         //
-        // TODO FIXME
-        fun radarTime(volumeScanDate: Short, volumeScanTime: Int): Date {
+//        fun radarTime(volumeScanDate: Short, volumeScanTime: Int): Date {
+//            val sec = ((volumeScanDate - 1) * 60 * 60 * 24 + volumeScanTime).toLong()
+//            val milli = sec * 1000
+//            val cal = Calendar.getInstance()
+//            cal.timeInMillis = milli
+//            return cal.time
+//        }
+
+        fun radarTime(volumeScanDate: Short, volumeScanTime: Int): String {
             val sec = ((volumeScanDate - 1) * 60 * 60 * 24 + volumeScanTime).toLong()
             val milli = sec * 1000
-            val cal = Calendar.getInstance()
-            cal.timeInMillis = milli
-            return cal.time
+            val nowFromMilli = ObjectDateTime(LocalDateTime.ofInstant(Instant.ofEpochMilli(milli), ZoneId.systemDefault()))
+            return nowFromMilli.format("E MMM dd HH:mm:ss YYYY") // + ZoneId.systemDefault().toString()
         }
 
         // WAS Tue Nov 08 12:32:53 EST 2022

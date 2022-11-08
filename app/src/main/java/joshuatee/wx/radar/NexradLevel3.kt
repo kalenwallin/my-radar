@@ -279,15 +279,13 @@ class NexradLevel3 internal constructor() {
         }
     }
 
-    private fun formatRadarString(date: Date) = try {
-            date.toString() + GlobalVariables.newline +
+    private fun formatRadarString(date: String) =
+            date + GlobalVariables.newline +
                     "Radar Mode: " + operationalMode + GlobalVariables.newline +
                     "VCP: " + volumeCoveragePattern + GlobalVariables.newline +
                     "Product Code: " + productCode + GlobalVariables.newline +
                     "Radar height: " + radarHeight + GlobalVariables.newline +
                     "Radar Lat: " + latitudeOfRadar + GlobalVariables.newline +
                     "Radar Lon: " + longitudeOfRadar
-        } catch (e: AssertionError) {
-            ""
-        }
+
 }

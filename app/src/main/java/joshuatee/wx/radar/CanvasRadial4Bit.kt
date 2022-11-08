@@ -74,7 +74,7 @@ internal object CanvasRadial4Bit {
                 val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
                 dis.skipBytes(2)
                 dis.skipBytes(4)
-                val radarInfo = date.toString() + GlobalVariables.newline +
+                val radarInfo = date + GlobalVariables.newline +
                         "Radar Mode: " + operationalMode.toInt().toString() + GlobalVariables.newline +
                         "Product Code: " + productCode.toInt().toString() + GlobalVariables.newline +
                         "Radar height: " + heightOfRadar.toInt().toString() + GlobalVariables.newline +

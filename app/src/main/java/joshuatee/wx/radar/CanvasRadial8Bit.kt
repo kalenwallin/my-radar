@@ -68,7 +68,7 @@ internal object CanvasRadial8Bit {
             val volumeScanDate = dis.readUnsignedShort().toShort()
             val volumeScanTime = dis.readInt()
             val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
-            NexradUtil.writeRadarTimeForWidget(context, date.toString())
+            NexradUtil.writeRadarTimeForWidget(context, date)
 //            dis.skipBytes(74)
             dis.close()
             val rangeBinAlloc = 1390 // 460 for reflect, set to max possible for velocity - was 1200 for velocity, TZL requires 1390
