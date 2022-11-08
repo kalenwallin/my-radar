@@ -78,16 +78,14 @@ class SevenDay {
         detailedForecasts = sevenDayLong.split(GlobalVariables.newline + GlobalVariables.newline).dropLastWhile { it.isEmpty() }.toMutableList()
     }
 
-    private fun getIcons7Day(html: String): String {
-        return if (UIPreferences.useNwsApi) {
-            val icons = html.parseColumn("\"icon\": \"(.*?)\",")
-            icons.joinToString("!")
-        } else {
-            val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
-            val iconString = sevenDayDataLegacy.iconString
-            val icons = UtilityString.parseColumn(iconString, "<icon-link>(.*?)</icon-link>")
-            icons.joinToString("!")
-        }
+    private fun getIcons7Day(html: String): String = if (UIPreferences.useNwsApi) {
+        val icons = html.parseColumn("\"icon\": \"(.*?)\",")
+        icons.joinToString("!")
+    } else {
+        val sevenDayDataLegacy = UtilityUS.getSevenDayLegacy(html)
+        val iconString = sevenDayDataLegacy.iconString
+        val icons = UtilityString.parseColumn(iconString, "<icon-link>(.*?)</icon-link>")
+        icons.joinToString("!")
     }
 
     private fun get7DayShort(html: String): String {
