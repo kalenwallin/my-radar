@@ -90,20 +90,6 @@ internal object UtilityModelSpcHrrrInputOutput {
             ?.let { UtilityModelSpcHrrrInterface.sectorCodes[it] }
             ?: "S19"
 
-//    private fun getValidTime(run: String, validTimeForecast: String): String {
-//        val format = SimpleDateFormat("yyyyMMddHH", Locale.US)
-//        val parsed: Date
-//        val oneMinuteInMillis: Long = 60000
-//        try {
-//            parsed = format.parse(run)!!
-//            val t = parsed.time
-//            return format.format(Date(t  + 60 * oneMinuteInMillis * validTimeForecast.toLong()))
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
-//        return ""
-//    }
-
     private fun getValidTime(run: String, validTimeForecast: String): String {
         val timeFormatString = "yyyyMMddHH"
         val time = ObjectDateTime.parse(run, timeFormatString)
