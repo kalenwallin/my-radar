@@ -5,6 +5,8 @@
 ## 55735 2022_11_07
 * [REF] UtilityModelSpcHrrrInputOutput.getValidTime - use ObjectDateTime
 * [REF] UtilityForecastIcon - chain up replace
+* [FIX] NSSL WRF (and other NSSL models) run only once per day, not twice
+* [REF] implement new ObjectDateTime.generateModelRuns using LocalDateTime
 
 ## 55734 2022_11_07
 * [ADD] NCEP HREF now goes out to 48 hours (was 36)

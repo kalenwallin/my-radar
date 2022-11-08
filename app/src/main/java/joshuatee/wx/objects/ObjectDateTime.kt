@@ -289,19 +289,34 @@ class ObjectDateTime() {
         // Models
         //
         // used by SPC HREF and NSSL WRF
-        fun genModelRuns(time: String, hours: Int, timeStr: String): List<String> {
+//        fun genModelRuns(time: String, hours: Int, timeStr: String): List<String> {
+//            val listRun = mutableListOf<String>()
+//            val format = SimpleDateFormat(timeStr, Locale.US)
+//            val oneMinuteInMillis: Long = 60000
+//            var t: Long = 0
+//            (1 until 4).forEach {
+//                try {
+//                    val parsed = format.parse(time)!!
+//                    t = parsed.time
+//                } catch (e: Exception) {
+//                    UtilityLog.handleException(e)
+//                }
+//                listRun.add(format.format(Date(t - 60 * oneMinuteInMillis * it.toLong() * hours.toLong())))
+//            }
+//            return listRun
+//        }
+
+        //
+        // Models
+        //
+        // used by SPC HREF and NSSL WRF
+        fun generateModelRuns(time: String, hours: Int, pattern: String): List<String> {
             val listRun = mutableListOf<String>()
-            val format = SimpleDateFormat(timeStr, Locale.US)
-            val oneMinuteInMillis: Long = 60000
-            var t: Long = 0
-            (1 until 4).forEach {
-                try {
-                    val parsed = format.parse(time)!!
-                    t = parsed.time
-                } catch (e: Exception) {
-                    UtilityLog.handleException(e)
-                }
-                listRun.add(format.format(Date(t - 60 * oneMinuteInMillis * it.toLong() * hours.toLong())))
+            val currentTime = parse(time, pattern)
+            for (it in 1 until 4) {
+                currentTime.addHours(-1 * hours.toLong())
+                val timeString = currentTime.format(pattern)
+                listRun.add(timeString)
             }
             return listRun
         }
