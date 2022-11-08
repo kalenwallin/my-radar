@@ -32,18 +32,17 @@ object UtilityForecastIcon {
     //  https://api.weather.gov/icons/land/day/rain_showers,60/rain_showers,30?size=medium
     //  https://api.weather.gov/icons/land/night/bkn?size=medium
     //  https://api.weather.gov/icons/land/day/tsra_hi,40?size=medium
-    fun getIcon(context: Context, url: String): Bitmap {
-        if (url == "NULL" || url == "") {
-            return ForecastIcon.blankBitmap()
-        }
-        val fileName = getFilename(url)
-        val fileId = UtilityNwsIcon.iconMap["$fileName.png"]
-        return if (fileId == null || fileName.contains(",")) {
-            parseBitmapString(context, fileName)
+    fun getIcon(context: Context, url: String): Bitmap = if (url == "NULL" || url == "") {
+            ForecastIcon.blankBitmap()
         } else {
-            UtilityImg.loadBitmap(context, fileId, false)
+            val fileName = getFilename(url)
+            val fileId = UtilityNwsIcon.iconMap["$fileName.png"]
+            if (fileId == null || fileName.contains(",")) {
+                parseBitmapString(context, fileName)
+            } else {
+                UtilityImg.loadBitmap(context, fileId, false)
+            }
         }
-    }
 
     // Given one string that does not have a match on disk, decode and return a bitmap with textual labels
     // it could be composed of 2 bitmaps with one or more textual labels (if string has a "/" ) or just one bitmap with label
