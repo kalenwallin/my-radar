@@ -112,10 +112,8 @@ object Utility {
         MyApplication.editor.apply()
     }
 
-    fun readPref(context: Context, key: String, value: String): String {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-        return preferences.getString(key, value)!!
-    }
+    fun readPref(context: Context, key: String, value: String): String =
+        PreferenceManager.getDefaultSharedPreferences(context).getString(key, value)!!
 
     fun readPrefInt(context: Context, key: String, value: Int): Int {
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
