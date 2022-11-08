@@ -121,7 +121,11 @@ class ObjectDateTime() {
         fun getDateAsString(format: String): String = ObjectDateTime().format(format)
 
         // this class / AlertReceiver / WXJobService / UtilityRadarUI
-        fun getCurrentLocalTimeAsString(): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
+        // TODO FIXME
+        fun getCurrentLocalTimeAsString(): String {
+            //UtilityLog.d("wx", SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date()))
+            return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
+        }
 
         // hourly old / UtilityRadarUI
         fun getYear() = Calendar.getInstance().get(Calendar.YEAR)
