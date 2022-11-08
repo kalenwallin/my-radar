@@ -124,11 +124,12 @@ class ObjectDateTime() {
         // TODO FIXME
         fun getCurrentLocalTimeAsString(): String {
             //UtilityLog.d("wx", SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date()))
+            // ObjectDateTime().format("yyyy-MM-dd HH:mm:ss")
             return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
         }
 
         // hourly old / UtilityRadarUI
-        fun getYear() = Calendar.getInstance().get(Calendar.YEAR)
+        fun getYear() = ObjectDateTime().dateTime.year
 
         // UtilityModelWpcGefsInputOutput
         fun currentHourInUtc(): Int = OffsetDateTime.now(ZoneOffset.UTC).hour
