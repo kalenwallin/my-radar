@@ -66,7 +66,7 @@ class ObjectDateTime() {
 
         fun parse(timeString: String, pattern: String) = ObjectDateTime(LocalDateTime.parse(timeString, DateTimeFormatter.ofPattern(pattern)))
 
-        fun nowUtc(): ObjectDateTime = ObjectDateTime(getCurrentTimeInUTC())
+        private fun nowUtc(): ObjectDateTime = ObjectDateTime(getCurrentTimeInUTC())
 
         fun fromObs(time: String): ObjectDateTime {
             // time comes in as follows 2018.02.11 2353 UTC
@@ -106,11 +106,7 @@ class ObjectDateTime() {
         fun currentTimeMillis() = System.currentTimeMillis() // Long
 
         // ForecastActivity / UtilityTimeSunMoon
-        fun gmtTime(): String {
-            val dateFormatGmt = SimpleDateFormat("MM/dd/yyyy HH:mm", Locale.US)
-            dateFormatGmt.timeZone = TimeZone.getTimeZone("GMT")
-            return "GMT: " + dateFormatGmt.format(Date())
-        }
+        fun gmtTime(): String = nowUtc().format("MM/dd/yyyy HH:mm")
 
         // SpotterReportsActivity
         fun gmtTime(format: String): String = nowUtc().format(format)
