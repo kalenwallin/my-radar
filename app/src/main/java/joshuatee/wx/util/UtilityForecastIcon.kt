@@ -49,9 +49,10 @@ object UtilityForecastIcon {
     // input examples
     //  rain_showers,70/tsra,80
     //  ntsra,80
+    // legacy: i=nsn;j=nsn;ip=60;jp=30
+    // legacy add - 2nd condition
     private fun parseBitmapString(context: Context, url: String): Bitmap {
-        // legacy: i=nsn;j=nsn;ip=60;jp=30
-        // legacy add - 2nd condition
+
         return if (url.contains("/") || url.contains(";j=") || (url.contains("i=") && url.contains("j="))) {
             val conditions = url.split("/").dropLastWhile { it.isEmpty() } //  snow,20/ovc,20
             if (conditions.size > 1) {
