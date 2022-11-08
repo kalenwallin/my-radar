@@ -29,7 +29,6 @@ import joshuatee.wx.util.UtilityString
 import joshuatee.wx.util.UtilityTimeSunMoon
 import java.time.*
 import java.time.format.DateTimeFormatter
-import java.util.*
 
 class ObjectDateTime() {
 
@@ -144,14 +143,6 @@ class ObjectDateTime() {
         //
         // Nexrad Radar
         //
-//        fun radarTime(volumeScanDate: Short, volumeScanTime: Int): Date {
-//            val sec = ((volumeScanDate - 1) * 60 * 60 * 24 + volumeScanTime).toLong()
-//            val milli = sec * 1000
-//            val cal = Calendar.getInstance()
-//            cal.timeInMillis = milli
-//            return cal.time
-//        }
-
         fun radarTime(volumeScanDate: Short, volumeScanTime: Int): String {
             val sec = ((volumeScanDate - 1) * 60 * 60 * 24 + volumeScanTime).toLong()
             val milli = sec * 1000
