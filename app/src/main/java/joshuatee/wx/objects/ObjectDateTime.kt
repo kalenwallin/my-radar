@@ -27,7 +27,6 @@ import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityString
 import joshuatee.wx.util.UtilityTimeSunMoon
-import java.text.SimpleDateFormat
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.*
