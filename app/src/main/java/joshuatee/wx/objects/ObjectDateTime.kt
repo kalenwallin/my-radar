@@ -25,6 +25,7 @@ import joshuatee.wx.Extensions.parse
 import joshuatee.wx.radar.RID
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.UtilityString
 import joshuatee.wx.util.UtilityTimeSunMoon
 import java.text.SimpleDateFormat
 import java.time.*
@@ -117,43 +118,56 @@ class ObjectDateTime() {
         // UtilityPlayList / SettingsColorPaletteEditor / ObjectWidgetCCLegacy / UtilityShare
         fun getDateAsString(format: String): String = ObjectDateTime().format(format)
 
-        // this class / AlertReceiver / WXJobService / UtilityRadarUI
-        // TODO FIXME
-        fun getCurrentLocalTimeAsString(): String {
-            //UtilityLog.d("wx", SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date()))
-            // ObjectDateTime().format("yyyy-MM-dd HH:mm:ss")
-            return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
-        }
+        // this class / AlertReceiver / WXJobService / NexradRenderUI
+        fun getCurrentLocalTimeAsString(): String = ObjectDateTime().format("yyyy-MM-dd HH:mm:ss")
+//            //UtilityLog.d("wx", SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date()))
+//            // ObjectDateTime().format("yyyy-MM-dd HH:mm:ss")
+//            return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
+//        }
 
         // hourly old / UtilityRadarUI
         fun getYear() = ObjectDateTime().dateTime.year
+
+        private fun getHour() = ObjectDateTime().dateTime.hour
 
         // UtilityModelWpcGefsInputOutput
         fun currentHourInUtc(): Int = OffsetDateTime.now(ZoneOffset.UTC).hour
 
         // UtilityNotificationUtils
-        // TODO FIXME
         val currentHourIn24: Int
             get() {
-                val calendar = GregorianCalendar()
-                val time = Date()
-                calendar.time = time
-                return calendar.get(Calendar.HOUR_OF_DAY)
+                return getHour()
+//                val calendar = GregorianCalendar()
+//                val time = Date()
+//                calendar.time = time
+//                UtilityLog.d("wx", calendar.get(Calendar.HOUR_OF_DAY).toString() + " 1:::")
+//                UtilityLog.d("wx", ObjectDateTime.getHour().toString() + " 2:::")
+//                return calendar.get(Calendar.HOUR_OF_DAY)
             }
 
-        // TODO FIXME
-        fun convertFromUtcForMetar(time: String): String {
-            var returnTime = time
-            val inputFormat = SimpleDateFormat("yyyy.MM.dd' 'HHmm", Locale.US)
-            inputFormat.timeZone = TimeZone.getTimeZone("UTC")
-            val outputFormat = SimpleDateFormat("MM-dd h:mm a", Locale.US)
-            try {
-                val date = inputFormat.parse(time)
-                returnTime = outputFormat.format(date!!)
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
-            }
-            return returnTime
+//        fun convertFromUtcForMetar(time: String): String {
+//            var returnTime = time
+//            val inputFormat = SimpleDateFormat("yyyy.MM.dd' 'HHmm", Locale.US)
+//            inputFormat.timeZone = TimeZone.getTimeZone("UTC")
+//            val outputFormat = SimpleDateFormat("MM-dd h:mm a", Locale.US)
+//            try {
+//                val date = inputFormat.parse(time)
+//                returnTime = outputFormat.format(date!!)
+//            } catch (e: Exception) {
+//                UtilityLog.handleException(e)
+//            }
+//            return returnTime
+//        }
+
+        fun convertFromUtcForMetar(time: String): String = try {
+            val ccTime = parse(time.trim(), "yyyy.MM.dd HHmm")
+            val localZone = ZoneId.systemDefault()
+            val localTime = ccTime.get().atZone(ZoneOffset.UTC).withZoneSameInstant(localZone)
+            val formatter = DateTimeFormatter.ofPattern("MM-dd h:mm a")
+            localTime.format(formatter)
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+            time
         }
 
         //
@@ -168,23 +182,14 @@ class ObjectDateTime() {
             return cal.time
         }
 
-        // Tue Nov 08 12:32:53 EST 2022
+        // WAS Tue Nov 08 12:32:53 EST 2022
+        // NOW Tue Nov 08 12:32:53 2022
+        // return a time string based on Level 2 radar data
         fun radarTimeL2(days: Short, milliSeconds: Int): String {
             val sec = (days - 1).toLong() * 24 * 3600 * 1000 + milliSeconds
             val nowFromMilli = ObjectDateTime(LocalDateTime.ofInstant(Instant.ofEpochMilli(sec), ZoneId.systemDefault()))
             return nowFromMilli.format("E MMM dd HH:mm:SS YYYY") // + ZoneId.systemDefault().toString()
         }
-
-        // TODO FIXME  Tue Nov 08 12:32:53 EST 2022
-//        fun radarTimeL2(days: Short, milliSeconds: Int): Date {
-//            val sec = (days - 1).toLong() * 24 * 3600 * 1000 + milliSeconds
-//            val cal = Calendar.getInstance()
-//            cal.timeInMillis = sec
-//            val nowFromMilli = ObjectDateTime(LocalDateTime.ofInstant(Instant.ofEpochMilli(sec), ZoneId.systemDefault()))
-//            val nowFromMilliAsString = nowFromMilli.format("E MMM dd HH:mm:SS YYYY")
-//            UtilityLog.d("wx",  nowFromMilliAsString + ":::")
-//            return cal.time
-//        }
 
         fun isRadarTimeOld(radarTime: String): Boolean {
             val radarTimeComponents = radarTime.split(":")
@@ -214,27 +219,58 @@ class ObjectDateTime() {
             return false
         }
 
-        fun isVtecCurrent(vtec: String ): Boolean {
+        fun isVtecCurrent(vtec: String): Boolean {
             // example 190512T1252Z-190512T1545Z
-            val timeRange = vtec.parse("-([0-9]{6}T[0-9]{4})Z")
-            val timeInMinutes = decodeVtecTime(timeRange)
-            val currentTimeInMinutes = decodeVtecTime(getGmtTimeForVtec())
-            return currentTimeInMinutes.before(timeInMinutes)
+            val vtecTimeRange = vtec.parse("-([0-9]{6}T[0-9]{4})Z")
+            val vtecTime = decodeVtecTime(vtecTimeRange)
+            val currentTime = decodeVtecTime(getGmtTimeForVtec())
+            UtilityLog.d("wx", "vtec   :::" + vtecTime.toString())
+            UtilityLog.d("wx", "current:::" + currentTime.toString())
+            return currentTime.isBefore(vtecTime)
         }
 
-        // TODO FIXME
-        private fun decodeVtecTime(timeRangeOriginal: String): Calendar {
+        private fun decodeVtecTime(timeRangeOriginal: String): ObjectDateTime {
             // Y2K issue
             val timeRange = timeRangeOriginal.replace("T","")
-            val year = To.int("20" + timeRange.parse("([0-9]{2})[0-9]{4}[0-9]{4}"))
-            val month = To.int(timeRange.parse("[0-9]{2}([0-9]{2})[0-9]{2}[0-9]{4}"))
-            val day = To.int(timeRange.parse("[0-9]{4}([0-9]{2})[0-9]{4}"))
-            val hour = To.int(timeRange.parse("[0-9]{6}([0-9]{2})[0-9]{2}"))
-            val minute = To.int(timeRange.parse("[0-9]{6}[0-9]{2}([0-9]{2})"))
-            val cal = Calendar.getInstance()
-            cal.set(year, month - 1, day, hour, minute)
-            return cal
+            val year = To.int("20" + UtilityString.parse(timeRange, "([0-9]{2})[0-9]{4}[0-9]{4}"))
+            val month = To.int(UtilityString.parse(timeRange, "[0-9]{2}([0-9]{2})[0-9]{2}[0-9]{4}"))
+            val day = To.int(UtilityString.parse(timeRange, "[0-9]{4}([0-9]{2})[0-9]{4}"))
+            val hour = To.int(UtilityString.parse(timeRange, "[0-9]{6}([0-9]{2})[0-9]{2}"))
+            val minute = To.int(UtilityString.parse(timeRange, "[0-9]{6}[0-9]{2}([0-9]{2})"))
+            return try {
+                val dateTime = LocalDateTime.of(year, month, day, hour, minute)
+                ObjectDateTime(dateTime)
+            } catch (e: Exception) {
+                val dateTime = getCurrentTimeInUTC()
+//                println("error $timeRangeOriginal")
+                val objectDateTime = ObjectDateTime(dateTime)
+                objectDateTime.addHours(1)
+                objectDateTime
+            }
         }
+
+        // OLD
+//        fun isVtecCurrent(vtec: String ): Boolean {
+//            // example 190512T1252Z-190512T1545Z
+//            val timeRange = vtec.parse("-([0-9]{6}T[0-9]{4})Z")
+//            val timeInMinutes = decodeVtecTime(timeRange)
+//            val currentTimeInMinutes = decodeVtecTime(getGmtTimeForVtec())
+//            return currentTimeInMinutes.before(timeInMinutes)
+//        }
+
+        // OLD
+//        private fun decodeVtecTime(timeRangeOriginal: String): Calendar {
+//            // Y2K issue
+//            val timeRange = timeRangeOriginal.replace("T","")
+//            val year = To.int("20" + timeRange.parse("([0-9]{2})[0-9]{4}[0-9]{4}"))
+//            val month = To.int(timeRange.parse("[0-9]{2}([0-9]{2})[0-9]{2}[0-9]{4}"))
+//            val day = To.int(timeRange.parse("[0-9]{4}([0-9]{2})[0-9]{4}"))
+//            val hour = To.int(timeRange.parse("[0-9]{6}([0-9]{2})[0-9]{2}"))
+//            val minute = To.int(timeRange.parse("[0-9]{6}[0-9]{2}([0-9]{2})"))
+//            val cal = Calendar.getInstance()
+//            cal.set(year, month - 1, day, hour, minute)
+//            return cal
+//        }
 
         private fun getGmtTimeForVtec() = nowUtc().format("yyMMddHHmm")
 
@@ -248,7 +284,29 @@ class ObjectDateTime() {
         //
         // Hourly
         //
-        // TODO FIXME
+//        fun translateTimeForHourly(originalTime: String): String {
+//            val originalTimeComponents = originalTime.replace("T", "-").split("-")
+//            val year = To.int(originalTimeComponents[0])
+//            val month = To.int(originalTimeComponents[1])
+//            val day = To.int(originalTimeComponents[2])
+//            val hour = To.int(originalTimeComponents[3].replace(":00:00", ""))
+//            val hourString = hour.toString()
+//            val calendar = Calendar.getInstance()
+//            calendar.set(year - 1900, month - 1, day, 0, 0)
+//            val dayOfTheWeek = when (calendar.get(Calendar.DAY_OF_WEEK)) {
+//                6 -> "Mon"
+//                7 -> "Tue"
+//                1 -> "Wed"
+//                2 -> "Thu"
+//                3 -> "Fri"
+//                4 -> "Sat"
+//                5 -> "Sun"
+//                else -> ""
+//            }
+//            return "$dayOfTheWeek $hourString"
+//        }
+
+        // UtilityHourly
         fun translateTimeForHourly(originalTime: String): String {
             val originalTimeComponents = originalTime.replace("T", "-").split("-")
             val year = To.int(originalTimeComponents[0])
@@ -256,37 +314,30 @@ class ObjectDateTime() {
             val day = To.int(originalTimeComponents[2])
             val hour = To.int(originalTimeComponents[3].replace(":00:00", ""))
             val hourString = hour.toString()
-            val calendar = Calendar.getInstance()
-            calendar.set(year - 1900, month - 1, day, 0, 0)
-            val dayOfTheWeek = when (calendar.get(Calendar.DAY_OF_WEEK)) {
-                6 -> "Mon"
-                7 -> "Tue"
-                1 -> "Wed"
-                2 -> "Thu"
-                3 -> "Fri"
-                4 -> "Sat"
-                5 -> "Sun"
-                else -> ""
-            }
+            val localDate = LocalDate.of(year, month, day)
+            val dayOfTheWeek = localDate.format(DateTimeFormatter.ofPattern("E"))
             return "$dayOfTheWeek $hourString"
         }
 
         // Hourly old
-        // TODO FIXME
-        fun dayOfWeek(year: Int, month: Int, day: Int): String {
-            val calendar = Calendar.getInstance()
-            calendar.set(year - 1900, month - 1, day, 0, 0)
-            return when (calendar.get(Calendar.DAY_OF_WEEK)) {
-                6 -> "Mon"
-                7 -> "Tue"
-                1 -> "Wed"
-                2 -> "Thu"
-                3 -> "Fri"
-                4 -> "Sat"
-                5 -> "Sun"
-                else -> ""
-            }
-        }
+//        fun dayOfWeek(year: Int, month: Int, day: Int): String {
+//            val calendar = Calendar.getInstance()
+//            calendar.set(year - 1900, month - 1, day, 0, 0)
+//            return when (calendar.get(Calendar.DAY_OF_WEEK)) {
+//                6 -> "Mon"
+//                7 -> "Tue"
+//                1 -> "Wed"
+//                2 -> "Thu"
+//                3 -> "Fri"
+//                4 -> "Sat"
+//                5 -> "Sun"
+//                else -> ""
+//            }
+//        }
+
+        // UtilityHourlyOldApi
+        fun dayOfWeekAbbreviation(year: Int, month: Int, day: Int): String =
+                LocalDate.of(year, month, day).format(DateTimeFormatter.ofPattern("E"))
 
         //
         // Models

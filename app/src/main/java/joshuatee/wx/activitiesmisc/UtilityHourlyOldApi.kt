@@ -72,7 +72,7 @@ object UtilityHourlyOldApi {
             val timeSplit2 = timeSplit[0].split("-")
             val month = To.int(timeSplit2[0])
             val day = To.int(timeSplit2[1])
-            val dayOfTheWeek = ObjectDateTime.dayOfWeek(year, month, day)
+            val dayOfTheWeek = ObjectDateTime.dayOfWeekAbbreviation(year, month, day)
             var temp3Val = "."
             var temp4Val = "."
             var temp5Val = "."
