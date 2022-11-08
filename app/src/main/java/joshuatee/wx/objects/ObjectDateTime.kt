@@ -306,10 +306,6 @@ class ObjectDateTime() {
             val currentTimeTomorrow = ObjectDateTime()
             currentTimeTomorrow.addHours(24)
             val fallsBetweenTomorrow = currentTimeTomorrow.isAfter(sunRiseDate) && currentTimeTomorrow.isBefore(sunSetDate)
-//            UtilityLog.d("wx time", currentTime.toString())
-//            UtilityLog.d("wx time", sunRiseDate.toString())
-//            UtilityLog.d("wx time", sunSetDate.toString())
-//            UtilityLog.d("wx time", currentTimeTomorrow.toString())
             return fallsBetween || fallsBetweenTomorrow
         }
     }
