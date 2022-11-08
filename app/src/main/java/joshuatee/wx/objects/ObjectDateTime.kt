@@ -68,6 +68,8 @@ class ObjectDateTime() {
 
         fun parse(timeString: String, pattern: String) = ObjectDateTime(LocalDateTime.parse(timeString, DateTimeFormatter.ofPattern(pattern)))
 
+        fun nowUtc(): ObjectDateTime = ObjectDateTime(getCurrentTimeInUTC())
+
         fun fromObs(time: String): ObjectDateTime {
             // time comes in as follows 2018.02.11 2353 UTC
             // https://en.wikipedia.org/wiki/ISO_8601
@@ -113,11 +115,7 @@ class ObjectDateTime() {
         }
 
         // SpotterReportsActivity
-        fun gmtTime(format: String): String {
-            val dateFormatGmt = SimpleDateFormat(format, Locale.US)
-            dateFormatGmt.timeZone = TimeZone.getTimeZone("GMT")
-            return dateFormatGmt.format(Date())
-        }
+        fun gmtTime(format: String): String = nowUtc().format(format)
 
         // UtilityPlayList / SettingsColorPaletteEditor / ObjectWidgetCCLegacy / UtilityShare
         fun getDateAsString(format: String): String = ObjectDateTime().format(format)
