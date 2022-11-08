@@ -165,7 +165,7 @@ class ObjectDateTime() {
         fun radarTimeL2(days: Short, milliSeconds: Int): String {
             val sec = (days - 1).toLong() * 24 * 3600 * 1000 + milliSeconds
             val nowFromMilli = ObjectDateTime(LocalDateTime.ofInstant(Instant.ofEpochMilli(sec), ZoneId.systemDefault()))
-            return nowFromMilli.format("E MMM dd HH:mm:SS YYYY") // + ZoneId.systemDefault().toString()
+            return nowFromMilli.format("E MMM dd HH:mm:ss YYYY") // + ZoneId.systemDefault().toString()
         }
 
         fun isRadarTimeOld(radarTime: String): Boolean {
