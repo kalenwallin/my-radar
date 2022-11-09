@@ -138,12 +138,10 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
         return listOf(html, UtilityNotification.storeWatchMcdLatLon(html))
     }
 
-    private fun locationNotification(): Boolean {
-        return when(type) {
-            PolygonType.MCD -> NotificationMcd.locationNeedsMcd()
-            PolygonType.MPD -> NotificationMpd.locationNeedsMpd()
-            else -> false
-        }
+    private fun locationNotification(): Boolean = when(type) {
+        PolygonType.MCD -> NotificationMcd.locationNeedsMcd()
+        PolygonType.MPD -> NotificationMpd.locationNeedsMpd()
+        else -> false
     }
 
     private fun prefTokenEnabled() = "RADAR_SHOW_" + getTypeName().uppercase()
