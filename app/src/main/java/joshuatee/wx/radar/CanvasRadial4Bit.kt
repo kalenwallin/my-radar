@@ -72,8 +72,7 @@ internal object CanvasRadial4Bit {
                 val volumeScanDate = dis.readUnsignedShort().toShort()
                 val volumeScanTime = dis.readInt()
                 val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
-                dis.skipBytes(2)
-                dis.skipBytes(4)
+                dis.skipBytes(6)
                 val radarInfo = date + GlobalVariables.newline +
                         "Radar Mode: " + operationalMode.toInt().toString() + GlobalVariables.newline +
                         "Product Code: " + productCode.toInt().toString() + GlobalVariables.newline +
@@ -81,8 +80,7 @@ internal object CanvasRadial4Bit {
                         "Radar Lat: " + latitudeOfRadar.toString() + GlobalVariables.newline +
                         "Radar Lon: " + longitudeOfRadar.toString() + GlobalVariables.newline
                 NexradUtil.writeRadarInfo(context, "", radarInfo)
-                dis.skipBytes(68)
-                dis.skipBytes(20)
+                dis.skipBytes(88)
                 val numberOfRangeBins = dis.readUnsignedShort()
                 dis.skipBytes(6)
                 val numberOfRadials = dis.readUnsignedShort()
