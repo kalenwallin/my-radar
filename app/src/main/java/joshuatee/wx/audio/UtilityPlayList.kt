@@ -75,7 +75,7 @@ object UtilityPlayList {
             }
             s += items[it] + " " + text.length.toString() + " "
         }
-        val date = ObjectDateTime.getDateAsString("MM-dd-yy HH:mm:SS Z")
+        val date = ObjectDateTime.getDateAsString("MM-dd-yy HH:mm:ss")
         Utility.writePref(context, "PLAYLIST_STATUS", date + GlobalVariables.newline + s)
         return s
     }

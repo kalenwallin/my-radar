@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55737 2022_11_09
+* [FIX] playlist fix (bad time string)
 
 ## 55736 2022_11_09
 * [REF] misc refactor
