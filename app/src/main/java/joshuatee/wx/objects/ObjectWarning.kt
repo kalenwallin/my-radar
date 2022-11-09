@@ -96,20 +96,18 @@ class ObjectWarning() {
 
     companion object {
 
-        fun getClosestRadarCompute(points: List<String>): String {
-            return if (points.size > 2) {
-                val lat = points[1]
-                val lon = "-" + points[0]
-                val latLon = LatLon(lat, lon)
-                val radarSites = UtilityLocation.getNearestRadarSites(latLon, 1, false)
-                if (radarSites.isEmpty()) {
-                    ""
-                } else {
-                    radarSites[0].name
-                }
-            } else {
+        fun getClosestRadarCompute(points: List<String>): String = if (points.size > 2) {
+            val lat = points[1]
+            val lon = "-" + points[0]
+            val latLon = LatLon(lat, lon)
+            val radarSites = UtilityLocation.getNearestRadarSites(latLon, 1, false)
+            if (radarSites.isEmpty()) {
                 ""
+            } else {
+                radarSites[0].name
             }
+        } else {
+            ""
         }
 
         fun parseJson(htmlF: String): List<ObjectWarning> {
@@ -122,9 +120,9 @@ class ObjectWarning() {
             val expiresList = UtilityString.parseColumn(html, "\"expires\": \"(.*?)\"")
             val eventList = UtilityString.parseColumn(html, "\"event\": \"(.*?)\"")
             val senderNameList = UtilityString.parseColumn(html, "\"senderName\": \"(.*?)\"")
-            var data = html
-            data = data.replace("\n", "")
-            data = data.replace(" ", "")
+            val data = html
+                        .replace("\n", "")
+                        .replace(" ", "")
             val listOfPolygonRaw = UtilityString.parseColumn(data, RegExp.warningLatLonPattern)
             val vtecs = UtilityString.parseColumn(html, RegExp.warningVtecPattern)
             val geometryList = UtilityString.parseColumn(html, "\"geometry\": (.*?),")
