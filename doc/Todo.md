@@ -6,6 +6,10 @@
 * [REF] ObjectDateTime use new currentHourInUtc()
 * [REF] ObjectDateTime can be more concise
 
+./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
+./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
+./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
+
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
 * [FIX] nexrad with cities, zoom in on location and then long press to current radar - text objects don't refresh
