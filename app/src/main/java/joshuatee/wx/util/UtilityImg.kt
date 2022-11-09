@@ -166,46 +166,42 @@ object UtilityImg {
         return output
     }
 
-    fun drawTextToBitmap(context: Context, bitmap: Bitmap, text: String, textColor: Int): Bitmap {
-        try {
-            val scale = context.resources.displayMetrics.density
-            val canvas = Canvas(bitmap)
-            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-            paint.color = textColor
-            paint.textSize = 12 * scale
-            paint.setShadowLayer(1.0f, 0.0f, 1.0f, Color.DKGRAY)
-            val bounds = Rect()
-            paint.getTextBounds(text, 0, text.length, bounds)
-            val x = (bitmap.width - bounds.width()) / 6
-            val y = 15
-            canvas.drawText(text, x * scale, y * scale, paint)
-            return bitmap
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-            return Bitmap.createBitmap(10, 10, Config.ARGB_8888)
-        }
+    fun drawTextToBitmap(context: Context, bitmap: Bitmap, text: String, textColor: Int): Bitmap = try {
+        val scale = context.resources.displayMetrics.density
+        val canvas = Canvas(bitmap)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.color = textColor
+        paint.textSize = 12 * scale
+        paint.setShadowLayer(1.0f, 0.0f, 1.0f, Color.DKGRAY)
+        val bounds = Rect()
+        paint.getTextBounds(text, 0, text.length, bounds)
+        val x = (bitmap.width - bounds.width()) / 6
+        val y = 15
+        canvas.drawText(text, x * scale, y * scale, paint)
+        bitmap
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        Bitmap.createBitmap(10, 10, Config.ARGB_8888)
     }
 
     // used in UtilityUSImgWX for nexrad
-    fun drawText(context: Context, bitmap: Bitmap): Bitmap {
+    fun drawText(context: Context, bitmap: Bitmap): Bitmap = try {
         val radarStatus = NexradUtil.readRadarTimeForWidget(context)
-        try {
-            val scale = context.resources.displayMetrics.density
-            val canvas = Canvas(bitmap)
-            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-            paint.color = Color.WHITE
-            paint.textSize = (12 * scale).toInt().toFloat()
-            paint.setShadowLayer(1.0f, 0.0f, 1.0f, Color.DKGRAY)
-            val bounds = Rect()
-            paint.getTextBounds(radarStatus, 0, radarStatus.length, bounds)
-            val x = (bitmap.width - bounds.width()) / 6
-            val y = 15
-            canvas.drawText(radarStatus, x * scale, y * scale, paint)
-            return bitmap
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-            return Bitmap.createBitmap(10, 10, Config.ARGB_8888)
-        }
+        val scale = context.resources.displayMetrics.density
+        val canvas = Canvas(bitmap)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.color = Color.WHITE
+        paint.textSize = (12 * scale).toInt().toFloat()
+        paint.setShadowLayer(1.0f, 0.0f, 1.0f, Color.DKGRAY)
+        val bounds = Rect()
+        paint.getTextBounds(radarStatus, 0, radarStatus.length, bounds)
+        val x = (bitmap.width - bounds.width()) / 6
+        val y = 15
+        canvas.drawText(radarStatus, x * scale, y * scale, paint)
+        bitmap
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        Bitmap.createBitmap(10, 10, Config.ARGB_8888)
     }
 
     fun vectorDrawableToBitmap(context: Context, resourceDrawable: Int, color: Int): Bitmap {

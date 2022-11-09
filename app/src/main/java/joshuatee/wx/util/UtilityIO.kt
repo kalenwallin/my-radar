@@ -42,11 +42,7 @@ object UtilityIO {
             // while (dis.readUnsignedShort() != 16) {
         }
         dis.skipBytes(100)
-        val magic = ByteArray(3)
-        magic[0] = 'B'.code.toByte()
-        magic[1] = 'Z'.code.toByte()
-        magic[2] = 'h'.code.toByte()
-        val compression = Compression.getCompression(magic)
+        val compression = Compression.getCompression(byteArrayOf('B'.code.toByte(), 'Z'.code.toByte(), 'h'.code.toByte()))
         val compressedFileSize = dis.length() - dis.filePointer
         val buf = ByteArray(compressedFileSize.toInt())
         dis.read(buf)
