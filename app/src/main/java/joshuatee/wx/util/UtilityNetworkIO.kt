@@ -104,31 +104,31 @@ object UtilityNetworkIO {
 
     // String.getImage()
     fun getBitmapFromUrl(url: String): Bitmap = try {
-            Utility.logDownload("getBitmapFromUrl: $url")
-            val request = Request.Builder().url(url).build()
-            val response = MyApplication.httpClient.newCall(request).execute()
-            if (url.contains("hazards_d8_14_contours.png")) {
-                val options = BitmapFactory.Options()
-                options.inPreferredConfig = Bitmap.Config.RGB_565
-                BitmapFactory.decodeStream(BufferedInputStream(response.body!!.byteStream()), null, options)!!
-            } else {
-                BitmapFactory.decodeStream(BufferedInputStream(response.body!!.byteStream()))
-            }
-        } catch (e: Exception) {
-            UtilityImg.getBlankBitmap()
-        } catch (e: OutOfMemoryError) {
-            UtilityImg.getBlankBitmap()
+        Utility.logDownload("getBitmapFromUrl: $url")
+        val request = Request.Builder().url(url).build()
+        val response = MyApplication.httpClient.newCall(request).execute()
+        if (url.contains("hazards_d8_14_contours.png")) {
+            val options = BitmapFactory.Options()
+            options.inPreferredConfig = Bitmap.Config.RGB_565
+            BitmapFactory.decodeStream(BufferedInputStream(response.body!!.byteStream()), null, options)!!
+        } else {
+            BitmapFactory.decodeStream(BufferedInputStream(response.body!!.byteStream()))
         }
+    } catch (e: Exception) {
+        UtilityImg.getBlankBitmap()
+    } catch (e: OutOfMemoryError) {
+        UtilityImg.getBlankBitmap()
+    }
 
     // String.getInputStream()
     // raw downloads - nexrad radar files, etc
     fun getInputStreamFromUrl(url: String): InputStream? = try {
-            Utility.logDownload("getInputStreamFromUrl: $url")
-            val request = Request.Builder().url(url).build()
-            val response = MyApplication.httpClient.newCall(request).execute()
-            response.body!!.byteStream()
+        Utility.logDownload("getInputStreamFromUrl: $url")
+        val request = Request.Builder().url(url).build()
+        val response = MyApplication.httpClient.newCall(request).execute()
+        response.body!!.byteStream()
     } catch (e: IOException) {
-            UtilityLog.handleException(e)
-            null
+        UtilityLog.handleException(e)
+        null
     }
 }
