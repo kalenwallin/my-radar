@@ -89,12 +89,11 @@ object UtilityUSHourly {
             .replace("Freezing", "Frz")
             .replace("T-storms", "Tst")
 
-    fun get(locationNumber: Int): List<String> {
-        if (UIPreferences.useNwsApiForHourly) {
-            return getString(locationNumber)
-        }
+    fun get(locationNumber: Int): List<String> = if (UIPreferences.useNwsApiForHourly) {
+        getString(locationNumber)
+    } else {
         val data = UtilityHourlyOldApi.getHourlyString(locationNumber)
-        return listOf(data, data)
+        listOf(data, data)
     }
 
     private fun getString(locationNumber: Int): List<String> {

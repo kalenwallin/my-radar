@@ -62,25 +62,23 @@ class CapAlert {
     // used for XML
     private var polygon = ""
 
-    fun getClosestRadar(): String {
-        return ObjectWarning.getClosestRadarCompute(points)
-    }
+    fun getClosestRadar(): String = ObjectWarning.getClosestRadarCompute(points)
 
-    fun getClosestRadarXml(): String {
-        if (points.size > 2) {
-            val latTmp = points[0]
-            val list1 = latTmp.split(",")
-            val lat = list1[0]
-            val lonTmp = points[0]
-            val list2 = lonTmp.split(",")
-            val lon = list2[1]
-            val radarSites = UtilityLocation.getNearestRadarSites(LatLon(lat, lon), 1, false)
-            if (radarSites.isEmpty()) {
-                return ""
-            }
-            return radarSites[0].name
+    fun getClosestRadarXml(): String = if (points.size > 2) {
+        val latTmp = points[0]
+        val list1 = latTmp.split(",")
+        val lat = list1[0]
+        val lonTmp = points[0]
+        val list2 = lonTmp.split(",")
+        val lon = list2[1]
+        val radarSites = UtilityLocation.getNearestRadarSites(LatLon(lat, lon), 1, false)
+        if (radarSites.isEmpty()) {
+            ""
+        } else {
+            radarSites[0].name
         }
-        return ""
+    } else {
+        ""
     }
 
     companion object {
