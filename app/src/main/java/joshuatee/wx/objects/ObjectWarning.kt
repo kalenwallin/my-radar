@@ -77,20 +77,20 @@ class ObjectWarning() {
     }
 
     fun getClosestRadar(): String {
-        var data = polygon
-        data = data.replace("[", "")
-        data = data.replace("]", "")
-        data = data.replace(",", " ")
-        data = data.replace("-", "")
+        val data = polygon
+                    .replace("[", "")
+                    .replace("]", "")
+                    .replace(",", " ")
+                    .replace("-", "")
         val points = data.split(" ")
         return getClosestRadarCompute(points)
     }
 
     fun getPolygonAsLatLons(multiplier: Int): List<LatLon> {
-        var polygonTmp = polygon
-        polygonTmp = polygonTmp.replace("[", "")
-        polygonTmp = polygonTmp.replace("]", "")
-        polygonTmp = polygonTmp.replace(",", " ")
+        val polygonTmp = polygon
+                            .replace("[", "")
+                            .replace("]", "")
+                            .replace(",", " ")
         return LatLon.parseStringToLatLons(polygonTmp, multiplier.toDouble(), true)
     }
 
