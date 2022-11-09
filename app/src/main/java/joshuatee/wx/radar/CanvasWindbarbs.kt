@@ -55,11 +55,7 @@ object CanvasWindbarbs {
         paint.textSize = textSize.toFloat()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         val stormList = mutableListOf<Double>()
-        val arrWb = if (!isGust) {
-            Metar.data[index].obsArrWb
-        } else {
-            Metar.data[index].obsArrWbGust
-        }
+        val arrWb = if (!isGust) Metar.data[index].obsArrWb else Metar.data[index].obsArrWbGust
         try {
             val degreeShift = 180.00
             val arrowLength = 2.5

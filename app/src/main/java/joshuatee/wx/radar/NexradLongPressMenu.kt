@@ -146,7 +146,7 @@ class NexradLongPressMenu(
 
         private fun getWpcFrontTimeStamp(context: Context): String {
             var timeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
-            timeStamp = timeStamp.replace(ObjectDateTime.getYear().toString(), "")
+                                    .replace(ObjectDateTime.getYear().toString(), "")
             if (timeStamp.length > 6) {
                 timeStamp = timeStamp.insert(4, " ")
             }

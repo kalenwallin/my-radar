@@ -320,10 +320,11 @@ class LocationFragment : Fragment() {
     }
 
     private fun getRadarTimeStamp(string: String, j: Int): String {
-        var timestamp = ""
         val tokens = string.split(" ")
-        if (tokens.size > 3) {
-            timestamp = tokens[3]
+        val timestamp = if (tokens.size > 3) {
+            tokens[3]
+        } else {
+            ""
         }
         return nexradState.wxglRenders[j].state.rid + ": " + timestamp + " (" + UtilityLocation.getRadarSiteName(nexradState.wxglRenders[j].state.rid) + ")"
     }
