@@ -170,10 +170,10 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
     companion object {
 
         private val polygonList = listOf(
-                PolygonType.WATCH,
-                PolygonType.WATCH_TORNADO,
-                PolygonType.MCD,
-                PolygonType.MPD
+            PolygonType.WATCH,
+            PolygonType.WATCH_TORNADO,
+            PolygonType.MCD,
+            PolygonType.MPD
         )
         val byType = mutableMapOf<PolygonType, PolygonWatch>()
 
@@ -200,9 +200,9 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
         )
 
         val regex = mapOf(
-                PolygonType.MCD to RegExp.mcdPatternAlerts,
-                PolygonType.MPD to RegExp.mpdPattern,
-                PolygonType.WATCH to RegExp.watchPattern,
+            PolygonType.MCD to RegExp.mcdPatternAlerts,
+            PolygonType.MPD to RegExp.mpdPattern,
+            PolygonType.WATCH to RegExp.watchPattern,
 //            PolygonType.WatchTornado to "RADAR_COLOR_TOR_WATCH",
         )
 
