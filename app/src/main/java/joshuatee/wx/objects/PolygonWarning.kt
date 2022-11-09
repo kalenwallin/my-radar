@@ -50,9 +50,7 @@ class PolygonWarning(val context: Context, val type: PolygonWarningType) {
         }
     }
 
-    fun getData(): String {
-        return storage.value
-    }
+    fun getData(): String = storage.value
 
     fun getUrlToken() = longName[type] ?: ""
 
@@ -82,23 +80,23 @@ class PolygonWarning(val context: Context, val type: PolygonWarningType) {
 
         // NWS default colors: https://www.weather.gov/help-map
         private val defaultColors = mapOf(
-                PolygonWarningType.TornadoWarning to Color.rgb(243, 85, 243),
-                PolygonWarningType.ThunderstormWarning to Color.rgb(255, 255, 0),
-                PolygonWarningType.FlashFloodWarning to Color.rgb(0, 255, 0),
-                PolygonWarningType.SpecialMarineWarning to Color.rgb(255, 165, 0),
-                PolygonWarningType.SnowSquallWarning to Color.rgb(199, 21, 133),
-                PolygonWarningType.DustStormWarning to Color.rgb(255, 228, 196),
-                PolygonWarningType.SpecialWeatherStatement to Color.rgb(255, 228, 181)
+            PolygonWarningType.TornadoWarning to Color.rgb(243, 85, 243),
+            PolygonWarningType.ThunderstormWarning to Color.rgb(255, 255, 0),
+            PolygonWarningType.FlashFloodWarning to Color.rgb(0, 255, 0),
+            PolygonWarningType.SpecialMarineWarning to Color.rgb(255, 165, 0),
+            PolygonWarningType.SnowSquallWarning to Color.rgb(199, 21, 133),
+            PolygonWarningType.DustStormWarning to Color.rgb(255, 228, 196),
+            PolygonWarningType.SpecialWeatherStatement to Color.rgb(255, 228, 181)
         )
 
         val namesByEnumId = mapOf(
-                PolygonWarningType.ThunderstormWarning to "TSTORM",
-                PolygonWarningType.TornadoWarning to "TOR",
-                PolygonWarningType.FlashFloodWarning to "FFW",
-                PolygonWarningType.SnowSquallWarning to "SQW",
-                PolygonWarningType.DustStormWarning to "DSW",
-                PolygonWarningType.SpecialWeatherStatement to "SPS",
-                PolygonWarningType.SpecialMarineWarning to "SMW"
+            PolygonWarningType.ThunderstormWarning to "TSTORM",
+            PolygonWarningType.TornadoWarning to "TOR",
+            PolygonWarningType.FlashFloodWarning to "FFW",
+            PolygonWarningType.SnowSquallWarning to "SQW",
+            PolygonWarningType.DustStormWarning to "DSW",
+            PolygonWarningType.SpecialWeatherStatement to "SPS",
+            PolygonWarningType.SpecialMarineWarning to "SMW"
         )
 
         val polygonList = listOf(
