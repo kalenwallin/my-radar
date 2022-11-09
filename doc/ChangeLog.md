@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55736 2022_11_08
+## 55736 2022_11_09
+* [REF] misc refactor
 
 ## 55735 2022_11_08
 * [REF] UtilityModelSpcHrrrInputOutput.getValidTime - use ObjectDateTime
