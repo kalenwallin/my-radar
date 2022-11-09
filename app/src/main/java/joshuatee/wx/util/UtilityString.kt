@@ -203,7 +203,7 @@ object UtilityString {
     //
     // Legacy forecast support
     //
-    fun parseXml(payloadF: String?, delimF: String?): Array<String> {
+    fun parseXml(payloadF: String?, delimF: String?): List<String> {
         var payload = payloadF
         var delim = delimF
         if ( payloadF == null ) {
@@ -216,7 +216,7 @@ object UtilityString {
             payload = payload!!.replace( "<end-valid-time>.*?</end-valid-time>".toRegex() , "").replace( "<layout-key>.*?</layout-key>".toRegex() , "")
         }
         payload = payload!!.replace( "<name>.*?</name>".toRegex() , "").replace( "</" + delim + ">".toRegex() , "")
-        return payload.split("<$delim>").toTypedArray()
+        return payload.split("<$delim>")
     }
 
     fun parseXmlValue(payloadF: String?): List<String> {

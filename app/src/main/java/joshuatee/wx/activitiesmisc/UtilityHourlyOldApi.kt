@@ -54,7 +54,7 @@ object UtilityHourlyOldApi {
         val rawData = UtilityString.parseXmlExt(regexpList, html)
         val temp2List = UtilityString.parseXmlValue(rawData[0])
         val temp3List = UtilityString.parseXmlValue(rawData[1])
-        val time2List = UtilityString.parseXml(rawData[2], "start-valid-time")
+        val time2List = UtilityString.parseXml(rawData[2], "start-valid-time").toTypedArray()
         val temp4List = UtilityString.parseXmlValue(rawData[3])
         val temp5List = UtilityString.parseXmlValue(rawData[4])
         var sb = ""
