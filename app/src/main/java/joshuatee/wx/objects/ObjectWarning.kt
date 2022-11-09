@@ -137,8 +137,7 @@ class ObjectWarning() {
                         Utility.safeGet(senderNameList, index),
                         Utility.safeGet(listOfPolygonRaw, index),
                         Utility.safeGet(vtecs, index),
-                        Utility.safeGet(geometryList, index)
-                ))
+                        Utility.safeGet(geometryList, index)))
             }
             return warnings
         }
