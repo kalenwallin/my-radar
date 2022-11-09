@@ -79,10 +79,10 @@ object UtilityMath {
     }
 
     fun celsiusToFahrenheit(value: String) = if (UIPreferences.unitsF) {
-            (To.double(value) * 9.0 / 5.0 + 32.0).roundToInt().toString()
-        } else {
-            value
-        }
+        (To.double(value) * 9.0 / 5.0 + 32.0).roundToInt().toString()
+    } else {
+        value
+    }
 
     internal fun fahrenheitToCelsius(value: Double) = ((value - 32.0) * 5.0 / 9.0).roundToInt().toString()
 
