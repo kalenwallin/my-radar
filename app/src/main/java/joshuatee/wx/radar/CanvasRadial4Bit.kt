@@ -53,12 +53,12 @@ internal object CanvasRadial4Bit {
         if (product.contains("S") || product.contains("V") || product.contains("U")) {
             isVelocity = true
         }
-        var dis: DataInputStream? = null
-        try {
+        val dis = try {
             val fis = context.openFileInput(fileName)
-            dis = DataInputStream(BufferedInputStream(fis))
+            DataInputStream(BufferedInputStream(fis))
         } catch (e: Exception) {
             UtilityLog.handleException(e)
+            null
         }
         try {
             if (dis != null) {

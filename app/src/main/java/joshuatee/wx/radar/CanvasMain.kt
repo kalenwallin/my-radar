@@ -113,7 +113,7 @@ object CanvasMain {
             }
         }
         if (PolygonType.MCD.pref) {
-            arrayOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
+            listOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
                 CanvasDraw.mcd(projectionType, bitmapCanvas, projectionNumbers, it)
             }
         }
