@@ -219,16 +219,16 @@ object UtilityString {
         return payload.split("<$delim>").toTypedArray()
     }
 
-    fun parseXmlValue(payloadF: String?): Array<String> {
+    fun parseXmlValue(payloadF: String?): List<String> {
         var payload = payloadF
         if (payload == null ) {
             payload = ""
         }
         payload = payload.replace("<name>.*?</name>".toRegex() , "").replace( "</value>" , "")
-        return GlobalVariables.xmlValuePattern.split(payload)
+        return GlobalVariables.xmlValuePattern.split(payload).toList()
     }
 
-    fun parseXmlExt (regexpList: Array<String>, html: String): Array<String> {
+    fun parseXmlExt (regexpList: Array<String>, html: String): List<String> {
         val items = Array(regexpList.size) {""}
         var p: Pattern
         for (i in regexpList.indices) {
@@ -241,6 +241,6 @@ object UtilityString {
             } catch (e: Exception) {
             }
         }
-        return items
+        return items.toList()
     }
 }
