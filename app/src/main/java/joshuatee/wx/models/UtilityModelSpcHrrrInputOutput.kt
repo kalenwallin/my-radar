@@ -84,8 +84,8 @@ internal object UtilityModelSpcHrrrInputOutput {
         return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
 
-    private fun getSectorCode(sectorName: String) =
-        (UtilityModelSpcHrrrInterface.sectors.indices)
+    private fun getSectorCode(sectorName: String): String =
+        UtilityModelSpcHrrrInterface.sectors.indices
             .firstOrNull { sectorName == UtilityModelSpcHrrrInterface.sectors[it] }
             ?.let { UtilityModelSpcHrrrInterface.sectorCodes[it] }
             ?: "S19"
