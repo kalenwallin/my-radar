@@ -4,7 +4,7 @@
 
 ## 55738 2022_11_09
 
-## 55737 2022_11_09
+## 55737 2022_11_10
 * [FIX] playlist fix (bad time string)
 * [FIX] ESRL RAP model was not working correctly
 
