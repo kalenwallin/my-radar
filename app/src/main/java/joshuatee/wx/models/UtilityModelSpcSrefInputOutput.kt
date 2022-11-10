@@ -39,14 +39,12 @@ internal object UtilityModelSpcSrefInputOutput {
             val runData = RunTimeData()
             val html = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/sref/".getHtml()
             val tmpTxt = html.parse(pattern1)
-            val result = html.parseColumn(pattern2)
+            val runTimes = html.parseColumn(pattern2)
             val latestRunAl = tmpTxt.split("</a>").dropLastWhile { it.isEmpty() }
             if (latestRunAl.isNotEmpty()) {
                 runData.listRunAdd(latestRunAl[0])
             }
-            if (result.isNotEmpty()) {
-                result.forEach { runData.listRunAdd(it) }
-            }
+            runData.listRunAddAll(runTimes)
             runData.imageCompleteStr = tmpTxt
             runData.mostRecentRun = runData.listRun.first()
             return runData
