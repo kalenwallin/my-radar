@@ -51,7 +51,7 @@ internal object UtilityModelEsrlInputOutput {
         runData.listRunAddAll(ObjectDateTime.generateModelRuns(mostRecentRunString, 1, "d MMM yyyy' - 'HH'Z'", "yyyyMMddHH", 12))
         runData.mostRecentRun = runData.listRun.first()
         // <option selected>10 Nov 2022 - 11Z</option>
-        runData.imageCompleteInt = UtilityString.parseColumn(htmlRunStatus, ".($param).").size - 3
+        runData.imageCompleteInt = UtilityString.parseColumn(htmlRunStatus, "(=${param}&)").size - 3
         runData.imageCompleteStr = runData.imageCompleteInt.toString()
         if (mostRecentRunString != "") {
             runData.timeStrConv = mostRecentRunString.parse("([0-9]{2})$")
