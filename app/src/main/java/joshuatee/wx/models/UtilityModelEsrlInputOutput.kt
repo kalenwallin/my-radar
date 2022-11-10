@@ -101,17 +101,17 @@ internal object UtilityModelEsrlInputOutput {
     }
 
     fun getImage(om: ObjectModel, time: String): Bitmap {
-        var parentModel = ""
-        when (om.model) {
-            "RAP_NCEP" -> parentModel = "RAP"
-            "HRRR_NCEP" -> parentModel = "HRRR"
-            else -> {}
+//        var parentModel = ""
+        val parentModel = when (om.model) {
+            "RAP_NCEP" -> "RAP"
+            "HRRR_NCEP" ->  "HRRR"
+            else -> ""
         }
         val onDemandUrl: String
         val imgUrl: String
-        var sectorLocal = om.sector.replace(" ", "")
-        sectorLocal = sectorLocal.replace("Full", "full")
-        sectorLocal = sectorLocal.replace("CONUS", "conus")
+        val sectorLocal = om.sector.replace(" ", "")
+                                    .replace("Full", "full")
+                                    .replace("CONUS", "conus")
         val param = om.currentParam.replace("_full_", "_" + sectorLocal + "_")
         if (parentModel.contains("RAP")) {
             imgUrl = "$urlBase/" + parentModel + "/for_web/" + om.model.lowercase(Locale.US) +
