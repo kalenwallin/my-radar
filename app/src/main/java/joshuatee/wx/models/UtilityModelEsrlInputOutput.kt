@@ -29,7 +29,6 @@ import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.util.UtilityString
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityModelEsrlInputOutput {
@@ -40,10 +39,8 @@ internal object UtilityModelEsrlInputOutput {
     fun getRunTime(model: String, param: String): RunTimeData {
         val runData = RunTimeData()
         val htmlRunStatus = when (model) {
-            "HRRR_AK" -> "$urlBase/alaska/".getHtml()
             // https://rapidrefresh.noaa.gov/RAP/Welcome.cgi?dsKey=rap_jet&domain=full&run_time=23+Nov+2018+-+08Z
             "RAP_NCEP" -> ("$urlBase/RAP/Welcome.cgi?dsKey=" + model.lowercase(Locale.US) + "_jet&domain=full").getHtml()
-            "RAP" -> "$urlBase/RAP/".getHtml()
             "HRRR_NCEP" -> ("$urlBase/hrrr/HRRR/Welcome.cgi?dsKey=" + model.lowercase(Locale.US) + "_jet&domain=full").getHtml()
             else -> ("$urlBase/" + model.lowercase(Locale.US) + "/" + model + "/Welcome.cgi?dsKey=" + model.lowercase(Locale.US) + "_jet&domain=full").getHtml()
         }
@@ -51,7 +48,8 @@ internal object UtilityModelEsrlInputOutput {
         runData.listRunAddAll(ObjectDateTime.generateModelRuns(mostRecentRunString, 1, "d MMM yyyy' - 'HH'Z'", "yyyyMMddHH", 12))
         runData.mostRecentRun = runData.listRun.first()
         // <option selected>10 Nov 2022 - 11Z</option>
-        runData.imageCompleteInt = UtilityString.parseColumn(htmlRunStatus, "(=${param}&)").size - 3
+        val runOffset = if (model.contains("HRRR")) 2 else 0
+        runData.imageCompleteInt = UtilityString.parseColumn(htmlRunStatus, "(=${param}&)").size - runOffset
         runData.imageCompleteStr = runData.imageCompleteInt.toString()
         if (mostRecentRunString != "") {
             runData.timeStrConv = mostRecentRunString.parse("([0-9]{2})$")
@@ -99,12 +97,13 @@ internal object UtilityModelEsrlInputOutput {
         return imgUrl.getImage()
     }
 
-    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable {
-        if (om.spinnerTimeValue == -1) {
-            return AnimationDrawable()
-        }
+    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+        AnimationDrawable()
+    } else {
         val timeList = om.times
-        val bitmaps = (om.timeIndex until timeList.size).map { getImage(om, timeList[it].split(" ").getOrNull(0) ?: "") }
-        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+        val bitmaps = (om.timeIndex until timeList.size).map {
+            getImage(om, timeList[it].split(" ").getOrNull(0) ?: "")
+        }
+        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
 }
