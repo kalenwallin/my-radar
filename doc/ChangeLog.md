@@ -2,11 +2,13 @@
 
 # Developer ChangeLog
 
-## 55738 2022_11_09
+## 55739 2022_11_10
 
-## 55737 2022_11_10
-* [FIX] playlist fix (bad time string)
+## 55738 2022_11_10
 * [FIX] ESRL RAP model was not working correctly
+
+## 55737 2022_11_09
+* [FIX] playlist fix (bad time string)
 
 ## 55736 2022_11_09
 * [REF] misc refactor
