@@ -216,10 +216,12 @@ class ObjectDateTime() {
             val minute = To.int(UtilityString.parse(timeRange, "[0-9]{6}[0-9]{2}([0-9]{2})"))
             return try {
                 val dateTime = LocalDateTime.of(year, month, day, hour, minute)
+//                val dateTime = LocalDateTime.parse(timeRange, DateTimeFormatter.ofPattern("yyMMdd'T'HHmm"))
                 ObjectDateTime(dateTime)
             } catch (e: Exception) {
                 val dateTime = getCurrentTimeInUTC()
                 val objectDateTime = ObjectDateTime(dateTime)
+//                val objectDateTime = nowUtc()
                 objectDateTime.addHours(1)
                 objectDateTime
             }
