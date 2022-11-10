@@ -57,10 +57,11 @@ object UtilityTimeSunMoon {
         }
         val solarized = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get())
         val formatter = DateTimeFormatter.ofPattern(timeFormat)
-        val sunRiseTime = solarized.sunrise?.date?.plusSeconds(30)?.format(formatter)
-        val sunSetTime = solarized.sunset?.date?.plusSeconds(30)?.format(formatter)
-        val dawnTime = solarized.firstLight?.date?.plusSeconds(30)?.format(formatter)
-        val duskTime = solarized.lastLight?.date?.plusSeconds(30)?.format(formatter)
+        val roundingAdd = 30L
+        val sunRiseTime = solarized.sunrise?.date?.plusSeconds(roundingAdd)?.format(formatter)
+        val sunSetTime = solarized.sunset?.date?.plusSeconds(roundingAdd)?.format(formatter)
+        val dawnTime = solarized.firstLight?.date?.plusSeconds(roundingAdd)?.format(formatter)
+        val duskTime = solarized.lastLight?.date?.plusSeconds(roundingAdd)?.format(formatter)
         return if (shortFormat) {
             "$sunRiseTime$am / $sunSetTime$pm"
         } else {
