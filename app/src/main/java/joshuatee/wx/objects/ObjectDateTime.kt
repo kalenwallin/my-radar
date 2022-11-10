@@ -206,28 +206,28 @@ class ObjectDateTime() {
             return currentTime.isBefore(vtecTime)
         }
 
-        private fun decodeVtecTime(timeRangeOriginal: String): ObjectDateTime {
+        private fun decodeVtecTime(timeRange: String): ObjectDateTime {
             // Y2K issue
-            val timeRange = timeRangeOriginal.replace("T","")
-            val year = To.int("20" + UtilityString.parse(timeRange, "([0-9]{2})[0-9]{4}[0-9]{4}"))
-            val month = To.int(UtilityString.parse(timeRange, "[0-9]{2}([0-9]{2})[0-9]{2}[0-9]{4}"))
-            val day = To.int(UtilityString.parse(timeRange, "[0-9]{4}([0-9]{2})[0-9]{4}"))
-            val hour = To.int(UtilityString.parse(timeRange, "[0-9]{6}([0-9]{2})[0-9]{2}"))
-            val minute = To.int(UtilityString.parse(timeRange, "[0-9]{6}[0-9]{2}([0-9]{2})"))
+//            val timeRange = timeRangeOriginal.replace("T","")
+//            val year = To.int("20" + UtilityString.parse(timeRange, "([0-9]{2})[0-9]{4}[0-9]{4}"))
+//            val month = To.int(UtilityString.parse(timeRange, "[0-9]{2}([0-9]{2})[0-9]{2}[0-9]{4}"))
+//            val day = To.int(UtilityString.parse(timeRange, "[0-9]{4}([0-9]{2})[0-9]{4}"))
+//            val hour = To.int(UtilityString.parse(timeRange, "[0-9]{6}([0-9]{2})[0-9]{2}"))
+//            val minute = To.int(UtilityString.parse(timeRange, "[0-9]{6}[0-9]{2}([0-9]{2})"))
             return try {
-                val dateTime = LocalDateTime.of(year, month, day, hour, minute)
-//                val dateTime = LocalDateTime.parse(timeRange, DateTimeFormatter.ofPattern("yyMMdd'T'HHmm"))
+//                val dateTime = LocalDateTime.of(year, month, day, hour, minute)
+                val dateTime = LocalDateTime.parse(timeRange, DateTimeFormatter.ofPattern("yyMMdd'T'HHmm"))
                 ObjectDateTime(dateTime)
             } catch (e: Exception) {
-                val dateTime = getCurrentTimeInUTC()
-                val objectDateTime = ObjectDateTime(dateTime)
-//                val objectDateTime = nowUtc()
+//                val dateTime = getCurrentTimeInUTC()
+//                val objectDateTime = ObjectDateTime(dateTime)
+                val objectDateTime = nowUtc()
                 objectDateTime.addHours(1)
                 objectDateTime
             }
         }
 
-        private fun getGmtTimeForVtec() = nowUtc().format("yyMMddHHmm")
+        private fun getGmtTimeForVtec() = nowUtc().format("yyMMdd'T'HHmm")
 
         // UtilityHourly
         fun translateTimeForHourly(originalTime: String): String {
