@@ -31,16 +31,15 @@ import joshuatee.wx.common.GlobalVariables
 
 internal object UtilityModelSpcSrefInputOutput {
 
-    private const val pattern1 = "([0-9]{2}z)"
-    private const val pattern2 = "([0-9]{10}z</a>&nbsp in through <b>f[0-9]{3})"
-    private const val pattern3 = "<tr><td class=.previous.><a href=.sref.php\\?run=[0-9]{10}&id=SREF_H5__.>([0-9]{10}z)</a></td></tr>"
+    private const val pattern1 = "([0-9]{10}z</a>&nbsp in through <b>f[0-9]{3})"
+    private const val pattern2 = "<tr><td class=.previous.><a href=.sref.php\\?run=[0-9]{10}&id=SREF_H5__.>([0-9]{10}z)</a></td></tr>"
 
     val runTime: RunTimeData
         get() {
             val runData = RunTimeData()
             val html = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/sref/".getHtml()
-            val tmpTxt = html.parse(pattern2)
-            val result = html.parseColumn(pattern3)
+            val tmpTxt = html.parse(pattern1)
+            val result = html.parseColumn(pattern2)
             val latestRunAl = tmpTxt.split("</a>").dropLastWhile { it.isEmpty() }
             if (latestRunAl.isNotEmpty()) {
                 runData.listRunAdd(latestRunAl[0])
@@ -49,7 +48,7 @@ internal object UtilityModelSpcSrefInputOutput {
                 result.forEach { runData.listRunAdd(it) }
             }
             runData.imageCompleteStr = tmpTxt
-            runData.mostRecentRun = tmpTxt.parseLastMatch(pattern1)
+            runData.mostRecentRun = runData.listRun.first()
             return runData
         }
 

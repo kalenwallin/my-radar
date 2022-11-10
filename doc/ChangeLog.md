@@ -3,7 +3,7 @@
 # Developer ChangeLog
 
 ## 55739 2022_11_10
-* [REF] SPC HRRR RunTimeData refactor
+* [REF] SPC HRRR / SREF RunTimeData refactor
 
 ## 55738 2022_11_10
 * [FIX] ESRL RAP model was not working correctly
