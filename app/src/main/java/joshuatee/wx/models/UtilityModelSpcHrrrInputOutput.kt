@@ -46,12 +46,8 @@ internal object UtilityModelSpcHrrrInputOutput {
             runData.mostRecentRun = runData.validTime
             runData.listRunAdd(runData.mostRecentRun)
             val runTimes = htmlRunStatus.parseColumn("Run: ([0-9]{8}/[0-9]{4})")
-            for (time in runTimes.reversed()) {
-                var t = time.replace("/", "")
-                if (t != (runData.mostRecentRun + "00")) {
-                    t = t.dropLast(2)
-                    runData.listRunAdd(t)
-                }
+            runTimes.reversed().filterNot { it.contains("Latest Run:") }.forEach {
+                runData.listRunAdd(it.replace("/", "").dropLast(2))
             }
             return runData
         }
