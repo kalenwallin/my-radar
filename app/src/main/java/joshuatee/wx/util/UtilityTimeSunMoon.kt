@@ -42,8 +42,8 @@ object UtilityTimeSunMoon {
 
     fun getSunriseSunsetFromObs(obs: RID): List<ObjectDateTime> {
         val solarized = Solarized(obs.location.lat, obs.location.lon, ObjectDateTime().now)
-        val sunrise = ObjectDateTime(solarized.sunrise?.date ?: LocalDateTime.now())
-        val sunset = ObjectDateTime(solarized.sunset?.date ?: LocalDateTime.now())
+        val sunrise = ObjectDateTime(solarized.sunrise?.date ?: ObjectDateTime().now)
+        val sunset = ObjectDateTime(solarized.sunset?.date ?: ObjectDateTime().now)
         return listOf(sunrise, sunset)
     }
 
