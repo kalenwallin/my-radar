@@ -48,8 +48,8 @@ object UtilityTimeSunMoon {
     }
 
     fun getSunriseSunset(context: Context, latLon: LatLon, shortFormat: Boolean = false): String {
-        var am = ""
-        var pm = ""
+        val am: String
+        val pm: String
         val timeFormat = if (!DateFormat.is24HourFormat(context)) {
             "h:mm"
         } else {
@@ -58,6 +58,9 @@ object UtilityTimeSunMoon {
         if (!DateFormat.is24HourFormat(context)) {
             am = "AM"
             pm = "PM"
+        } else {
+            am = ""
+            pm = ""
         }
         val solarized = Solarized(latLon.lat, latLon.lon, ObjectDateTime().get())
         val formatter = DateTimeFormatter.ofPattern(timeFormat)
