@@ -64,6 +64,8 @@ class ObjectDateTime() {
         return dateTime.format(formatter)
     }
 
+    val now: LocalDateTime get() = LocalDateTime.now()
+
     fun get(): LocalDateTime = dateTime
 
     companion object {
@@ -259,8 +261,8 @@ class ObjectDateTime() {
         // used in ObjectMetar for CC icon
         fun isDaytime(location: RID): Boolean {
             val sunTimes = UtilityTimeSunMoon.getSunriseSunsetFromObs(location)
-            val sunRiseDate = ObjectDateTime(sunTimes[0])
-            val sunSetDate = ObjectDateTime(sunTimes[1])
+            val sunRiseDate = sunTimes[0]
+            val sunSetDate = sunTimes[1]
             val currentTime  = ObjectDateTime()
             val fallsBetween = currentTime.isAfter(sunRiseDate) && currentTime.isBefore(sunSetDate)
             val currentTimeTomorrow = ObjectDateTime()
