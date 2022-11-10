@@ -248,13 +248,28 @@ class ObjectDateTime() {
         // Models
         //
         // used by SPC HREF and NSSL WRF
-        fun generateModelRuns(time: String, hours: Int, pattern: String): List<String> {
+//        fun generateModelRuns(time: String, hours: Int, pattern: String): List<String> {
+//            val listRun = mutableListOf<String>()
+//            val currentTime = parse(time, pattern)
+//            for (it in 1 until 4) {
+//                currentTime.addHours(-1 * hours.toLong())
+//                val timeString = currentTime.format(pattern)
+//                listRun.add(timeString)
+//            }
+//            return listRun
+//        }
+
+        //
+        // Models
+        //
+        // used by SPC HREF, ESRL, and NSSL WRF
+        fun generateModelRuns(time: String, hours: Int, fromPattern: String, toPattern: String, totalNumber: Int): List<String> {
             val listRun = mutableListOf<String>()
-            val currentTime = parse(time, pattern)
-            for (it in 1 until 4) {
+            val currentTime = parse(time, fromPattern)
+            listRun.add(currentTime.format(toPattern))
+            for (it in 0 until totalNumber) {
                 currentTime.addHours(-1 * hours.toLong())
-                val timeString = currentTime.format(pattern)
-                listRun.add(timeString)
+                listRun.add(currentTime.format(toPattern))
             }
             return listRun
         }

@@ -43,8 +43,7 @@ internal object UtilityModelNsslWrfInputOutput {
             val day = html.parse("rd:.(.*?),.*?").replace("\"", "")
             val time = html.parse("rt:.(.*?)00.,.*?").replace("\"", "")
             val mostRecentRun = day + time
-            runData.listRunAdd(mostRecentRun)
-            runData.listRunAddAll(ObjectDateTime.generateModelRuns(mostRecentRun, 24, "yyyyMMddHH"))
+            runData.listRunAddAll(ObjectDateTime.generateModelRuns(mostRecentRun, 24, "yyyyMMddHH","yyyyMMddHH", 4))
             runData.mostRecentRun = mostRecentRun
             return runData
         }
