@@ -60,7 +60,7 @@ class ObjectDateTime() {
     fun isBefore(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).seconds > 0
 
     fun format(pattern: String): String {
-        val formatter = DateTimeFormatter.ofPattern(pattern) //"yyyy.MM.dd HHmm")
+        val formatter = DateTimeFormatter.ofPattern(pattern)
         return dateTime.format(formatter)
     }
 
@@ -91,9 +91,10 @@ class ObjectDateTime() {
                 UtilityLog.handleException(e)
                 getCurrentTimeInUTC()
             }
-            val objectDateTime = ObjectDateTime()
-            objectDateTime.dateTime = dateTime
-            return objectDateTime
+            return ObjectDateTime(dateTime)
+//            val objectDateTime = ObjectDateTime()
+//            objectDateTime.dateTime = dateTime
+//            return objectDateTime
         }
 
         fun getCurrentTimeInUTC(): LocalDateTime = LocalDateTime.now(ZoneOffset.UTC)
