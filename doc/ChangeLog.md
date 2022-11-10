@@ -6,6 +6,7 @@
 
 ## 55737 2022_11_09
 * [FIX] playlist fix (bad time string)
+* [FIX] ESRL RAP model was not working correctly
 
 ## 55736 2022_11_09
 * [REF] misc refactor

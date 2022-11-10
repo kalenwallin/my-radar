@@ -453,17 +453,6 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
             ModelType.ESRL -> {
                 when (selectedItemPosition) {
                     1 -> {
-                        model = "RAP"
-                        params = UtilityModelEsrlInterface.paramsRap
-                        labels = UtilityModelEsrlInterface.labelsRap
-                        sectors = UtilityModelEsrlInterface.sectorsRap
-                        startStep = 0
-                        endStep = 39
-                        stepAmount = 1
-                        format = "%03d"
-                        timeTruncate = 3
-                    }
-                    2 -> {
                         model = "RAP_NCEP"
                         params = UtilityModelEsrlInterface.paramsRap
                         labels = UtilityModelEsrlInterface.labelsRap

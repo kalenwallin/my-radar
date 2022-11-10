@@ -28,6 +28,7 @@ import java.util.Locale
 import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.util.UtilityString
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityModelEsrlInputOutput {
@@ -102,6 +103,7 @@ internal object UtilityModelEsrlInputOutput {
 
     fun getImage(om: ObjectModel, time: String): Bitmap {
 //        var parentModel = ""
+        UtilityLog.d("wx", "::: " + om.model)
         val parentModel = when (om.model) {
             "RAP_NCEP" -> "RAP"
             "HRRR_NCEP" ->  "HRRR"
