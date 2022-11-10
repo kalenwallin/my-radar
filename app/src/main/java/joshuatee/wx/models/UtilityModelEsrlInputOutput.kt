@@ -36,11 +36,6 @@ internal object UtilityModelEsrlInputOutput {
 
     private const val urlBase = "https://rapidrefresh.noaa.gov"
     private val pattern1: Pattern = Pattern.compile("<option selected>([0-9]{2} \\w{3} [0-9]{4} - [0-9]{2}Z)<.option>")
-//    private val pattern2: Pattern = Pattern.compile("<option>([0-9]{2} \\w{3} [0-9]{4} - [0-9]{2}Z)<.option>")
-//    private val pattern3: Pattern = Pattern.compile("[0-9]{2} \\w{3} ([0-9]{4}) - [0-9]{2}Z")
-//    private val pattern4: Pattern = Pattern.compile("([0-9]{2}) \\w{3} [0-9]{4} - [0-9]{2}Z")
-//    private val pattern5: Pattern = Pattern.compile("[0-9]{2} \\w{3} [0-9]{4} - ([0-9]{2})Z")
-//    private val pattern6: Pattern = Pattern.compile("[0-9]{2} (\\w{3}) [0-9]{4} - [0-9]{2}Z")
 
     fun getRunTime(model: String, param: String): RunTimeData {
         val runData = RunTimeData()
@@ -62,59 +57,9 @@ internal object UtilityModelEsrlInputOutput {
             runData.timeStrConv = mostRecentRunString.parse("([0-9]{2})$")
         }
         return runData
-//        var html = htmlRunStatus.parse(pattern1)
-//        val oldRunTimes = htmlRunStatus.parseColumn(pattern2)
-//        var year = html.parse(pattern3)
-//        var day = html.parse(pattern4)
-//        var hour = html.parse(pattern5)
-//        var monthStr = html.parse(pattern6)
-//        monthStr = monthStr.replace("Jan", "01")
-//                .replace("Feb", "02")
-//                .replace("Mar", "03")
-//                .replace("Apr", "04")
-//                .replace("May", "05")
-//                .replace("Jun", "06")
-//                .replace("Jul", "07")
-//                .replace("Aug", "08")
-//                .replace("Sep", "09")
-//                .replace("Oct", "10")
-//                .replace("Nov", "11")
-//                .replace("Dec", "12")
-//        html = year + monthStr + day + hour
-//        runData.listRunAdd(html)
-//        runData.mostRecentRun = html
-//        runData.imageCompleteInt = UtilityString.parseColumn(htmlRunStatus, ".($param).").size - 3
-//        runData.imageCompleteStr = runData.imageCompleteInt.toString()
-//        if (html != "") {
-//            var i = 0
-//            while (i < 12 && i < oldRunTimes.size) {
-//                year = oldRunTimes[i].parse(pattern3)
-//                day = oldRunTimes[i].parse(pattern4)
-//                hour = oldRunTimes[i].parse(pattern5)
-//                monthStr = oldRunTimes[i].parse(pattern6)
-//                monthStr = monthStr.replace("Jan", "01")
-//                        .replace("Feb", "02")
-//                        .replace("Mar", "03")
-//                        .replace("Apr", "04")
-//                        .replace("May", "05")
-//                        .replace("Jun", "06")
-//                        .replace("Jul", "07")
-//                        .replace("Aug", "08")
-//                        .replace("Sep", "09")
-//                        .replace("Oct", "10")
-//                        .replace("Nov", "11")
-//                        .replace("Dec", "12")
-//                runData.listRunAdd(year + monthStr + day + hour)
-//                i += 1
-//            }
-//            runData.timeStrConv = html.parse("([0-9]{2})$")
-//        }
-//        return runData
     }
 
     fun getImage(om: ObjectModel, time: String): Bitmap {
-//        var parentModel = ""
-        UtilityLog.d("wx", "::: " + om.model)
         val parentModel = when (om.model) {
             "RAP_NCEP" -> "RAP"
             "HRRR_NCEP" ->  "HRRR"
