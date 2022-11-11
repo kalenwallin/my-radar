@@ -117,7 +117,7 @@ object UtilityUSHourly {
         val shortForecast = html.parseColumn("\"shortForecast\": \"(.*?)\"")
         var content = ""
         startTime.indices.forEach {
-            val time = ObjectDateTime.translateTimeForHourly(startTime[it].replace(Regex("-0[0-9]:00"), ""))
+            val time = ObjectDateTime.translateTimeForHourly(startTime[it]) //.replace(Regex("-0[0-9]:00"), ""))
             content += To.stringPadLeft(time, 8)
             if (temperature.size > it)   content += To.stringPadLeft(temperature[it].replace("\"",""), 5)
             if (windSpeed.size > it)     content += To.stringPadLeft(windSpeed[it], 9)

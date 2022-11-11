@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55739 2022_11_10
+## 55739 2022_11_11
 * [REF] SPC HRRR / SREF RunTimeData refactor
+* [REF] ObjectDateTime.translateTimeForHourly
 
 ## 55738 2022_11_10
 * [FIX] ESRL RAP model was not working correctly

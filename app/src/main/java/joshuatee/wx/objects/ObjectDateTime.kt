@@ -70,7 +70,13 @@ class ObjectDateTime() {
 
     companion object {
 
-        fun parse(timeString: String, pattern: String) = ObjectDateTime(LocalDateTime.parse(timeString, DateTimeFormatter.ofPattern(pattern)))
+        fun parse(timeString: String, pattern: String) = try {
+            ObjectDateTime(LocalDateTime.parse(timeString, DateTimeFormatter.ofPattern(pattern)))
+        } catch (e: Exception) {
+            UtilityLog.d("wx", "failed to parse:$timeString $pattern")
+            UtilityLog.handleException(e)
+            ObjectDateTime()
+        }
 
         private fun nowUtc(): ObjectDateTime = ObjectDateTime(getCurrentTimeInUTC())
 
@@ -229,17 +235,25 @@ class ObjectDateTime() {
 
         private fun getGmtTimeForVtec() = nowUtc().format("yyMMdd'T'HHmm")
 
+        // UtilityHourly OLD
+//        fun translateTimeForHourly(originalTime: String): String {
+//            val originalTimeComponents = originalTime.replace("T", "-").split("-")
+//            val year = To.int(originalTimeComponents[0])
+//            val month = To.int(originalTimeComponents[1])
+//            val day = To.int(originalTimeComponents[2])
+//            val hour = To.int(originalTimeComponents[3].replace(":00:00", ""))
+//            val hourString = hour.toString()
+//            val localDate = LocalDate.of(year, month, day)
+//            val dayOfTheWeek = localDate.format(DateTimeFormatter.ofPattern("E"))
+//            return "$dayOfTheWeek $hourString"
+//        }
+
         // UtilityHourly
         fun translateTimeForHourly(originalTime: String): String {
-            val originalTimeComponents = originalTime.replace("T", "-").split("-")
-            val year = To.int(originalTimeComponents[0])
-            val month = To.int(originalTimeComponents[1])
-            val day = To.int(originalTimeComponents[2])
-            val hour = To.int(originalTimeComponents[3].replace(":00:00", ""))
-            val hourString = hour.toString()
-            val localDate = LocalDate.of(year, month, day)
-            val dayOfTheWeek = localDate.format(DateTimeFormatter.ofPattern("E"))
-            return "$dayOfTheWeek $hourString"
+            UtilityLog.d("wx", ":::" + originalTime)
+            val timeNoTz = originalTime.split("-").dropLast(1).joinToString("-")
+            val objectDateTime = parse(timeNoTz, "yyyy'-'MM'-'dd'T'HH':'mm':'ss")
+            return objectDateTime.format("E HH")
         }
 
         // UtilityHourlyOldApi
