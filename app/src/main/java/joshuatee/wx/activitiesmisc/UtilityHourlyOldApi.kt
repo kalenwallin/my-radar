@@ -35,7 +35,7 @@ object UtilityHourlyOldApi {
         val html = ("https://forecast.weather.gov/MapClick.php?lat=" +
                 latLon.latString + "&lon=" +
                 latLon.lonString + "&FcstType=digitalDWML").getHtml()
-        val header = To.stringPadLeft("Time", 16) + " " +
+        val header = To.stringPadLeft("Time", 12) + " " +
                 To.stringPadLeft("Temp", 8) +
                 To.stringPadLeft("Dew", 8) +
                 To.stringPadLeft("Precip%", 8) +
@@ -58,21 +58,21 @@ object UtilityHourlyOldApi {
         val temp4List = UtilityString.parseXmlValue(rawData[3])
         val temp5List = UtilityString.parseXmlValue(rawData[4])
         var sb = ""
-        val year = ObjectDateTime.getYear()
+//        val year = ObjectDateTime.getYear()
         val temp2Len = temp2List.size
         val temp3Len = temp3List.size
         val temp4Len = temp4List.size
         val temp5Len = temp5List.size
         for (j in 1 until temp2Len) {
-            time2List[j] = UtilityString.replaceAllRegexp(time2List[j], "-0[0-9]:00", "")
-            time2List[j] = UtilityString.replaceAllRegexp(time2List[j], "^.*?-", "")
-            time2List[j] = time2List[j].replace("T", " ")
-            time2List[j] = time2List[j].replace("00:00", "00")
-            val timeSplit = time2List[j].split(" ")
-            val timeSplit2 = timeSplit[0].split("-")
-            val month = To.int(timeSplit2[0])
-            val day = To.int(timeSplit2[1])
-            val dayOfTheWeek = ObjectDateTime.dayOfWeekAbbreviation(year, month, day)
+//            time2List[j] = UtilityString.replaceAllRegexp(time2List[j], "-0[0-9]:00", "")
+//            time2List[j] = UtilityString.replaceAllRegexp(time2List[j], "^.*?-", "")
+//            time2List[j] = time2List[j].replace("T", " ")
+//            time2List[j] = time2List[j].replace("00:00", "00")
+//            val timeSplit = time2List[j].split(" ")
+//            val timeSplit2 = timeSplit[0].split("-")
+//            val month = To.int(timeSplit2[0])
+//            val day = To.int(timeSplit2[1])
+//            val dayOfTheWeek = ObjectDateTime.dayOfWeekAbbreviation(year, month, day)
             var temp3Val = "."
             var temp4Val = "."
             var temp5Val = "."
@@ -85,9 +85,11 @@ object UtilityHourlyOldApi {
             if (temp2Len <= temp5Len) {
                 temp5Val = temp5List[j]
             }
-            time2List[j] = time2List[j].replace(":00", "")
-            time2List[j] = time2List[j].trim()
-            sb += To.stringPadLeft(dayOfTheWeek + " " + time2List[j], 14)
+//            time2List[j] = time2List[j].replace(":00", "")
+//            time2List[j] = time2List[j].trim()
+            val time = ObjectDateTime.translateTimeForHourly(time2List[j])
+            sb += To.stringPadLeft(time, 10)
+//            sb += To.stringPadLeft(dayOfTheWeek + " " + time2List[j], 14)
             sb += "   "
             sb += To.stringPadLeft(temp2List[j], 8)
             sb += To.stringPadLeft(temp3Val, 8)

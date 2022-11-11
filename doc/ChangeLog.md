@@ -5,6 +5,7 @@
 ## 55739 2022_11_11
 * [REF] SPC HRRR / SREF RunTimeData refactor
 * [REF] ObjectDateTime.translateTimeForHourly
+* [ADD] Hourly using old API no longer shows the date, just weekday/hour similar to Hourly with new API (uses ObjectDateTime.translateTimeForHourly)
 
 ## 55738 2022_11_10
 * [FIX] ESRL RAP model was not working correctly

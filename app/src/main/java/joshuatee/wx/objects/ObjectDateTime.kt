@@ -250,7 +250,7 @@ class ObjectDateTime() {
 
         // UtilityHourly
         fun translateTimeForHourly(originalTime: String): String {
-            UtilityLog.d("wx", ":::" + originalTime)
+//            UtilityLog.d("wx", ":::" + originalTime)
             val timeNoTz = originalTime.split("-").dropLast(1).joinToString("-")
             val objectDateTime = parse(timeNoTz, "yyyy'-'MM'-'dd'T'HH':'mm':'ss")
             return objectDateTime.format("E HH")

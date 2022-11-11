@@ -29,6 +29,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownloadNws
+import joshuatee.wx.util.UtilityLog
 
 object UtilityUSHourly {
 
@@ -64,14 +65,14 @@ object UtilityUSHourly {
         var windSpeedData = "Dew" + GlobalVariables.newline
         var windDirData = "Precip%" + GlobalVariables.newline
         var conditionData = "Cloud%" + GlobalVariables.newline
-        html.split(GlobalVariables.newline).forEach {
+        html.split(GlobalVariables.newline).drop(2).forEach {
             val items = it.split("\\s+".toRegex())
-            if (items.size > 6) {
-                timeData += items[0] + " " + items[1] + " " + items[2] + GlobalVariables.newline
-                tempData += items[3] + GlobalVariables.newline
-                windSpeedData += items[4] + GlobalVariables.newline
-                windDirData += items[5] + GlobalVariables.newline
-                conditionData += items[6] + GlobalVariables.newline
+            if (items.size > 5) {
+                timeData += items[0] + " " + " " + items[1] + GlobalVariables.newline
+                tempData += items[2] + GlobalVariables.newline
+                windSpeedData += items[3] + GlobalVariables.newline
+                windDirData += items[4] + GlobalVariables.newline
+                conditionData += items[5] + GlobalVariables.newline
             }
         }
         return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
