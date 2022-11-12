@@ -78,28 +78,30 @@ object UtilityString {
         return content
     }
 
-    fun parseLastMatch(string: String, match: String): String {
+    fun parseLastMatch(string: String, match: String): String = try {
         var content = ""
-        try {
-            val p = Pattern.compile(match)
-            val m = p.matcher(string)
-            while (m.find()) content = m.group(1)!!
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
+        val p = Pattern.compile(match)
+        val m = p.matcher(string)
+        while (m.find()) {
+            content = m.group(1)!!
         }
-        return content
+        content
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        ""
     }
 
-    fun parse(data: String, match: String): String {
+    fun parse(data: String, match: String): String = try {
         var content = ""
-        try {
-            val p = Pattern.compile(match)
-            val m = p.matcher(data)
-            if (m.find()) content = m.group(1)!!
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
+        val p = Pattern.compile(match)
+        val m = p.matcher(data)
+        if (m.find()) {
+            content = m.group(1)!!
         }
-        return content
+        content
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        ""
     }
 
     internal fun parseAcrossLines(data: String, match: String): String = try {
