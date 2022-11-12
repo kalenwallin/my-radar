@@ -190,8 +190,8 @@ class CapAlert {
 
         private fun getWarningsFromJson(html: String): List<String> {
             val data = html.replace("\n", "").replace(" ", "")
-            var points = data.parseFirst(RegExp.warningLatLonPattern)
-            points = points.replace("[", "")
+            val points = data.parseFirst(RegExp.warningLatLonPattern)
+                    .replace("[", "")
                     .replace("]", "")
                     .replace(",", " ")
                     .replace("-", "")
