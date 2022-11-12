@@ -4,7 +4,6 @@
 ## Refactor
 * [REF] UtilityModelWpcGefsInputOutput.getImage remove 2nd arg (and UtilityModelNsslWrfInputOutput)
 * [REF] ObjectDateTime use new currentHourInUtc()
-* [REF] ObjectDateTime can be more concise
 
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
