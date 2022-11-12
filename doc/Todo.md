@@ -16,7 +16,6 @@
 * [FIX] USAlerts state count is not accurate
 * [FIX] chromeOS: text size for observations in nexrad
 * [FIX] storm reports - having location follow gps breaks the location marker
-* [FIX] SPC HREF radar stuff
 
 ## Features
 * [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
