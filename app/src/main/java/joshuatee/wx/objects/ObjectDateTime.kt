@@ -59,10 +59,7 @@ class ObjectDateTime() {
 
     fun isBefore(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).seconds > 0
 
-    fun format(pattern: String): String {
-        val formatter = DateTimeFormatter.ofPattern(pattern)
-        return dateTime.format(formatter)
-    }
+    fun format(pattern: String): String = dateTime.format(DateTimeFormatter.ofPattern(pattern))
 
     val now: LocalDateTime get() = LocalDateTime.now()
 

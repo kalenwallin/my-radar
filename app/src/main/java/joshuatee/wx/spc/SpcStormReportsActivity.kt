@@ -109,6 +109,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         year = cal.get(Calendar.YEAR)
         month = cal.get(Calendar.MONTH)
         day = cal.get(Calendar.DAY_OF_MONTH)
+        UtilityLog.d("wx :::", year.toString())
+        UtilityLog.d("wx :::", month.toString())
+        UtilityLog.d("wx :::", day.toString())
         if (dayArgument == "yesterday") {
             day -= 1
         }
