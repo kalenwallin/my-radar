@@ -29,8 +29,8 @@ import joshuatee.wx.util.UtilityIO
 internal object CitiesExtended {
 
     var labels = arrayOf<String>()
-    var lat = arrayOf<Double>()
-    var lon = arrayOf<Double>()
+    var lat = DoubleArray(0)
+    var lon = DoubleArray(0)
 
     fun create(context: Context) {
         if (labels.isEmpty()) {
@@ -38,8 +38,8 @@ internal object CitiesExtended {
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.cityall)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
             labels = Array(lines.size) { "" }
-            lat = Array(lines.size) { 0.0 }
-            lon = Array(lines.size) { 0.0 }
+            lat = DoubleArray(lines.size)
+            lon = DoubleArray(lines.size)
             for (index in lines.indices) {
                 tokens = RegExp.comma.split(lines[index])
                 labels[index] = tokens[1].trim() + ", " + tokens[0]

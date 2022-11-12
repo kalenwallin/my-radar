@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55741 2022_11_11
+* [REF] CitiesExtended.kt, CountyLabels.kt use DoubleArray instead of Array<Double>
 
 ## 55740 2022_11_11
 * [FIX] TVS was not working

@@ -29,8 +29,8 @@ import joshuatee.wx.util.UtilityIO
 internal object CountyLabels {
 
     var labels = arrayOf<String>()
-    var lat = arrayOf<Double>()
-    var lon = arrayOf<Double>()
+    var lat = DoubleArray(0)
+    var lon = DoubleArray(0)
 
     fun create(context: Context) {
         if (labels.isEmpty()) {
@@ -38,8 +38,8 @@ internal object CountyLabels {
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.gaz_counties_national)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
             labels = Array(lines.size) { "" }
-            lat = Array(lines.size) { 0.0 }
-            lon = Array(lines.size) { 0.0 }
+            lat = DoubleArray(lines.size)
+            lon = DoubleArray(lines.size)
             lines.indices.forEach {
                 tokens = RegExp.comma.split(lines[it])
                 labels[it] = tokens[1]
