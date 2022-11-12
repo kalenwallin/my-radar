@@ -95,9 +95,6 @@ class ObjectDateTime() {
                 getCurrentTimeInUTC()
             }
             return ObjectDateTime(dateTime)
-//            val objectDateTime = ObjectDateTime()
-//            objectDateTime.dateTime = dateTime
-//            return objectDateTime
         }
 
         fun getCurrentTimeInUTC(): LocalDateTime = LocalDateTime.now(ZoneOffset.UTC)
@@ -210,20 +207,10 @@ class ObjectDateTime() {
         }
 
         private fun decodeVtecTime(timeRange: String): ObjectDateTime {
-            // Y2K issue
-//            val timeRange = timeRangeOriginal.replace("T","")
-//            val year = To.int("20" + UtilityString.parse(timeRange, "([0-9]{2})[0-9]{4}[0-9]{4}"))
-//            val month = To.int(UtilityString.parse(timeRange, "[0-9]{2}([0-9]{2})[0-9]{2}[0-9]{4}"))
-//            val day = To.int(UtilityString.parse(timeRange, "[0-9]{4}([0-9]{2})[0-9]{4}"))
-//            val hour = To.int(UtilityString.parse(timeRange, "[0-9]{6}([0-9]{2})[0-9]{2}"))
-//            val minute = To.int(UtilityString.parse(timeRange, "[0-9]{6}[0-9]{2}([0-9]{2})"))
             return try {
-//                val dateTime = LocalDateTime.of(year, month, day, hour, minute)
                 val dateTime = LocalDateTime.parse(timeRange, DateTimeFormatter.ofPattern("yyMMdd'T'HHmm"))
                 ObjectDateTime(dateTime)
             } catch (e: Exception) {
-//                val dateTime = getCurrentTimeInUTC()
-//                val objectDateTime = ObjectDateTime(dateTime)
                 val objectDateTime = nowUtc()
                 objectDateTime.addHours(1)
                 objectDateTime
