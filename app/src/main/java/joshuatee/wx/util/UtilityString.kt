@@ -79,10 +79,10 @@ object UtilityString {
         ""
     }
 
-    fun parseLastMatch(string: String, match: String): String = try {
+    fun parseLastMatch(s: String, match: String): String = try {
         var content = ""
         val p = Pattern.compile(match)
-        val m = p.matcher(string)
+        val m = p.matcher(s)
         while (m.find()) {
             content = m.group(1)!!
         }
@@ -92,10 +92,10 @@ object UtilityString {
         ""
     }
 
-    fun parse(data: String, match: String): String = try {
+    fun parse(s: String, match: String): String = try {
         var content = ""
         val p = Pattern.compile(match)
-        val m = p.matcher(data)
+        val m = p.matcher(s)
         if (m.find()) {
             content = m.group(1)!!
         }
@@ -105,10 +105,10 @@ object UtilityString {
         ""
     }
 
-    internal fun parseAcrossLines(data: String, match: String): String = try {
+    internal fun parseAcrossLines(s: String, match: String): String = try {
         var content = ""
         val pattern = Pattern.compile(match, Pattern.DOTALL)
-        val m = pattern.matcher(data)
+        val m = pattern.matcher(s)
         if (m.find()) {
             content = m.group(1)!!
         }
@@ -118,9 +118,9 @@ object UtilityString {
         ""
     }
 
-    fun parse(data: String, pattern: Pattern): String = try {
+    fun parse(s: String, pattern: Pattern): String = try {
         var content = ""
-        val m = pattern.matcher(data)
+        val m = pattern.matcher(s)
         if (m.find()) {
             content = m.group(1)!!
         }
@@ -134,10 +134,10 @@ object UtilityString {
 
     internal fun getHtmlAndParseSep(url: String, pattern: Pattern) = url.getHtmlSep().parse(pattern)
 
-    fun parseMultiple(data: String, match: String, number: Int): List<String> = try {
+    fun parseMultiple(s: String, match: String, number: Int): List<String> = try {
         val result = MutableList(number) { "" }
         val pattern = Pattern.compile(match)
-        val m = pattern.matcher(data)
+        val m = pattern.matcher(s)
         while (m.find()) {
             (0 until number).forEach {
                 result[it] = m.group(it + 1)!!
@@ -149,9 +149,9 @@ object UtilityString {
         List(number) { "" }
     }
 
-    fun parseMultiple(data: String, pattern: Pattern, number: Int): List<String> = try {
+    fun parseMultiple(s: String, pattern: Pattern, number: Int): List<String> = try {
         val result = MutableList(number) { "" }
-        val m = pattern.matcher(data)
+        val m = pattern.matcher(s)
         while (m.find()) {
             (0 until number).forEach {
                 result[it] = m.group(it + 1)!!
@@ -163,30 +163,34 @@ object UtilityString {
         List(number) { "" }
     }
 
-    fun parseColumn(data: String, match: String): List<String> = try {
+    fun parseColumn(s: String, match: String): List<String> = try {
         val result = mutableListOf<String>()
         val pattern = Pattern.compile(match)
-        val m = pattern.matcher(data)
-        while (m.find()) result.add(m.group(1)!!)
+        val m = pattern.matcher(s)
+        while (m.find()) {
+            result.add(m.group(1)!!)
+        }
         result
     } catch (e: Exception) {
         UtilityLog.handleException(e)
         emptyList()
     }
 
-    fun parseColumn(data: String, pattern: Pattern): List<String> = try {
+    fun parseColumn(s: String, pattern: Pattern): List<String> = try {
         val result = mutableListOf<String>()
-        val m = pattern.matcher(data)
-        while (m.find()) result.add(m.group(1)!!)
+        val m = pattern.matcher(s)
+        while (m.find()) {
+            result.add(m.group(1)!!)
+        }
         result
     } catch (e: Exception) {
         UtilityLog.handleException(e)
         emptyList()
     }
 
-    fun parseColumnAll(data: String, pattern: Pattern): List<String> = try {
+    fun parseColumnAll(s: String, pattern: Pattern): List<String> = try {
         val result = mutableListOf<String>()
-        val m = pattern.matcher(data)
+        val m = pattern.matcher(s)
         while (m.find()) result.add(m.group())
         result
     } catch (e: Exception) {
@@ -243,6 +247,7 @@ object UtilityString {
                     items[i] = m.group(1) ?: ""
                 }
             } catch (e: Exception) {
+                UtilityLog.handleException(e)
             }
         }
         return items.toList()
