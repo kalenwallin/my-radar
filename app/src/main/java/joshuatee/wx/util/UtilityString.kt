@@ -212,45 +212,20 @@ object UtilityString {
     // Legacy forecast support
     //
     fun parseXml(payloadF: String?, delimF: String?): List<String> {
-        var payload = payloadF
-        var delim = delimF
-        if ( payloadF == null ) {
-            payload = ""
-        }
-        if ( delimF == null ) {
-            delim = ""
-        }
+        var payload = payloadF ?: ""
+        val delim = delimF ?: ""
         if (delim == "start-valid-time") {
-            payload = payload!!.replace( "<end-valid-time>.*?</end-valid-time>".toRegex() , "").replace( "<layout-key>.*?</layout-key>".toRegex() , "")
+            payload = payload.replace( "<end-valid-time>.*?</end-valid-time>".toRegex() , "").replace( "<layout-key>.*?</layout-key>".toRegex() , "")
         }
-        payload = payload!!.replace( "<name>.*?</name>".toRegex() , "").replace( "</" + delim + ">".toRegex() , "")
+        payload = payload.replace( "<name>.*?</name>".toRegex() , "").replace( "</" + delim + ">".toRegex() , "")
         return payload.split("<$delim>")
     }
 
     fun parseXmlValue(payloadF: String?): List<String> {
-        var payload = payloadF
-        if (payload == null ) {
-            payload = ""
-        }
+        var payload = payloadF ?: ""
         payload = payload.replace("<name>.*?</name>".toRegex() , "").replace( "</value>" , "")
         return GlobalVariables.xmlValuePattern.split(payload).toList()
     }
 
-    fun parseXmlExt (regexpList: List<String>, html: String): List<String> =
-        regexpList.map { parseAcrossLines(html, it) }
-
-//        val items = Array(regexpList.size) {""}
-//        var p: Pattern
-//        for (i in regexpList.indices) {
-//            try {
-//                p = Pattern.compile(regexpList[i], Pattern.DOTALL)
-//                val m = p.matcher(html)
-//                while (m.find()) {
-//                    items[i] = m.group(1) ?: ""
-//                }
-//            } catch (e: Exception) {
-//                UtilityLog.handleException(e)
-//            }
-//        }
-//        return items.toList()
+    fun parseXmlExt (regexpList: List<String>, html: String): List<String> = regexpList.map { parseAcrossLines(html, it) }
 }
