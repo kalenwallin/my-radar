@@ -219,45 +219,12 @@ class ObjectDateTime() {
 
         private fun getGmtTimeForVtec() = nowUtc().format("yyMMdd'T'HHmm")
 
-        // UtilityHourly OLD
-//        fun translateTimeForHourly(originalTime: String): String {
-//            val originalTimeComponents = originalTime.replace("T", "-").split("-")
-//            val year = To.int(originalTimeComponents[0])
-//            val month = To.int(originalTimeComponents[1])
-//            val day = To.int(originalTimeComponents[2])
-//            val hour = To.int(originalTimeComponents[3].replace(":00:00", ""))
-//            val hourString = hour.toString()
-//            val localDate = LocalDate.of(year, month, day)
-//            val dayOfTheWeek = localDate.format(DateTimeFormatter.ofPattern("E"))
-//            return "$dayOfTheWeek $hourString"
-//        }
-
         // UtilityHourly
         fun translateTimeForHourly(originalTime: String): String {
-//            UtilityLog.d("wx", ":::" + originalTime)
             val timeNoTz = originalTime.split("-").dropLast(1).joinToString("-")
             val objectDateTime = parse(timeNoTz, "yyyy'-'MM'-'dd'T'HH':'mm':'ss")
             return objectDateTime.format("E HH")
         }
-
-        // UtilityHourlyOldApi
-        fun dayOfWeekAbbreviation(year: Int, month: Int, day: Int): String =
-                LocalDate.of(year, month, day).format(DateTimeFormatter.ofPattern("E"))
-
-        //
-        // Models
-        //
-        // used by SPC HREF and NSSL WRF
-//        fun generateModelRuns(time: String, hours: Int, pattern: String): List<String> {
-//            val listRun = mutableListOf<String>()
-//            val currentTime = parse(time, pattern)
-//            for (it in 1 until 4) {
-//                currentTime.addHours(-1 * hours.toLong())
-//                val timeString = currentTime.format(pattern)
-//                listRun.add(timeString)
-//            }
-//            return listRun
-//        }
 
         //
         // Models
