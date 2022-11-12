@@ -236,20 +236,21 @@ object UtilityString {
         return GlobalVariables.xmlValuePattern.split(payload).toList()
     }
 
-    fun parseXmlExt (regexpList: List<String>, html: String): List<String> {
-        val items = Array(regexpList.size) {""}
-        var p: Pattern
-        for (i in regexpList.indices) {
-            try {
-                p = Pattern.compile(regexpList[i], Pattern.DOTALL)
-                val m = p.matcher(html)
-                while (m.find()) {
-                    items[i] = m.group(1) ?: ""
-                }
-            } catch (e: Exception) {
-                UtilityLog.handleException(e)
-            }
-        }
-        return items.toList()
-    }
+    fun parseXmlExt (regexpList: List<String>, html: String): List<String> =
+        regexpList.map { parseAcrossLines(html, it) }
+
+//        val items = Array(regexpList.size) {""}
+//        var p: Pattern
+//        for (i in regexpList.indices) {
+//            try {
+//                p = Pattern.compile(regexpList[i], Pattern.DOTALL)
+//                val m = p.matcher(html)
+//                while (m.find()) {
+//                    items[i] = m.group(1) ?: ""
+//                }
+//            } catch (e: Exception) {
+//                UtilityLog.handleException(e)
+//            }
+//        }
+//        return items.toList()
 }
