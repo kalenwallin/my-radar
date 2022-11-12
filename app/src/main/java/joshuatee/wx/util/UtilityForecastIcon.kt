@@ -33,24 +33,24 @@ object UtilityForecastIcon {
     //  https://api.weather.gov/icons/land/night/bkn?size=medium
     //  https://api.weather.gov/icons/land/day/tsra_hi,40?size=medium
     fun getIcon(context: Context, url: String): Bitmap = if (url == "NULL" || url == "") {
-            ForecastIcon.blankBitmap()
+        ForecastIcon.blankBitmap()
+    } else {
+        val fileName = getFilename(url)
+        val fileId = UtilityNwsIcon.iconMap["$fileName.png"]
+        if (fileId == null || fileName.contains(",")) {
+            parseBitmapString(context, fileName)
         } else {
-            val fileName = getFilename(url)
-            val fileId = UtilityNwsIcon.iconMap["$fileName.png"]
-            if (fileId == null || fileName.contains(",")) {
-                parseBitmapString(context, fileName)
-            } else {
-                UtilityImg.loadBitmap(context, fileId, false)
-            }
+            UtilityImg.loadBitmap(context, fileId, false)
         }
+    }
 
     // Given one string that does not have a match on disk, decode and return a bitmap with textual labels
     // it could be composed of 2 bitmaps with one or more textual labels (if string has a "/" ) or just one bitmap with label
     // input examples
     //  rain_showers,70/tsra,80
     //  ntsra,80
-    // legacy: i=nsn;j=nsn;ip=60;jp=30
-    // legacy add - 2nd condition
+    //  legacy: i=nsn;j=nsn;ip=60;jp=30
+    //  legacy add - 2nd condition
     private fun parseBitmapString(context: Context, url: String): Bitmap = if (url.contains("/") || url.contains(";j=") || (url.contains("i=") && url.contains("j="))) {
         val conditions = url.split("/").dropLastWhile { it.isEmpty() } //  snow,20/ovc,20
         if (conditions.size > 1) {
