@@ -156,16 +156,15 @@ object UtilityString {
         return result
     }
 
-    fun parseColumn(data: String, match: String): List<String> {
+    fun parseColumn(data: String, match: String): List<String> = try {
         val result = mutableListOf<String>()
-        try {
-            val pattern = Pattern.compile(match)
-            val m = pattern.matcher(data)
-            while (m.find()) result.add(m.group(1)!!)
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return result
+        val pattern = Pattern.compile(match)
+        val m = pattern.matcher(data)
+        while (m.find()) result.add(m.group(1)!!)
+        result
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        listOf()
     }
 
     fun parseColumn(data: String, pattern: Pattern): List<String> {
