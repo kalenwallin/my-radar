@@ -488,19 +488,19 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
 
     fun setTimeIdx(timeIdx: Int) {
         if (timeIdx > -1 && timeIdx < times.size) {
-            this.timeIndex = timeIdx
-            this.time = this.times[timeIdx]
+            timeIndex = timeIdx
+            time = times[timeIdx]
         }
     }
 
     private fun timeIdxIncr() {
-        this.timeIndex += 1
-        this.time = this.times.safeGet(timeIndex)
+        timeIndex += 1
+        time = times.safeGet(timeIndex)
     }
 
     private fun timeIdxDecr() {
-        this.timeIndex -= 1
-        this.time = this.times.safeGet(timeIndex)
+        timeIndex -= 1
+        time = times.safeGet(timeIndex)
     }
 
     fun leftClick() {
