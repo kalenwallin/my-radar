@@ -57,7 +57,7 @@ object UtilityGoes {
         var url = GlobalVariables.goes16Url + "/" + satellite + "/ABI/" + sectorLocal + "/" + product + "/" + getImageFileName(sector)
         if (product == "GLM") {
             url = url.replace("ABI", "GLM")
-            url = url.replace("$sectorLocal/GLM", "$sectorLocal/EXTENT3")
+                     .replace("$sectorLocal/GLM", "$sectorLocal/EXTENT3")
         }
         return url
     }
