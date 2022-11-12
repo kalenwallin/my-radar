@@ -143,19 +143,18 @@ object UtilityString {
         return result
     }
 
-    fun parseMultiple(data: String, pattern: Pattern, number: Int): List<String> {
+    fun parseMultiple(data: String, pattern: Pattern, number: Int): List<String> = try {
         val result = MutableList(number) { "" }
-        try {
-            val m = pattern.matcher(data)
-            while (m.find()) {
-                (0 until number).forEach {
-                    result[it] = m.group(it + 1)!!
-                }
+        val m = pattern.matcher(data)
+        while (m.find()) {
+            (0 until number).forEach {
+                result[it] = m.group(it + 1)!!
             }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
         }
-        return result
+        result
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        MutableList(number) { "" }
     }
 
     fun parseColumn(data: String, match: String): List<String> = try {
