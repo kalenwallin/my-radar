@@ -154,7 +154,7 @@ object UtilityString {
         result
     } catch (e: Exception) {
         UtilityLog.handleException(e)
-        MutableList(number) { "" }
+        List(number) { "" }
     }
 
     fun parseColumn(data: String, match: String): List<String> = try {
