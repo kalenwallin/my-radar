@@ -67,15 +67,16 @@ object UtilityString {
 
     fun getHtmlAndParseLastMatch(url: String, pattern: Pattern) = url.getHtml().parseLastMatch(pattern)
 
-    fun parseLastMatch(str: String, pattern: Pattern): String {
+    fun parseLastMatch(s: String, pattern: Pattern): String = try {
         var content = ""
-        try {
-            val m = pattern.matcher(str)
-            while (m.find()) content = m.group(1)!!
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
+        val m = pattern.matcher(s)
+        while (m.find()) {
+            content = m.group(1)!!
         }
-        return content
+        content
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        ""
     }
 
     fun parseLastMatch(string: String, match: String): String = try {
