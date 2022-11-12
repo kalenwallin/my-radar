@@ -114,15 +114,16 @@ object UtilityString {
         return content
     }
 
-    fun parse(data: String, pattern: Pattern): String {
+    fun parse(data: String, pattern: Pattern): String = try {
         var content = ""
-        try {
-            val m = pattern.matcher(data)
-            if (m.find()) content = m.group(1)!!
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
+        val m = pattern.matcher(data)
+        if (m.find()) {
+            content = m.group(1)!!
         }
-        return content
+        content
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        ""
     }
 
     fun getHtmlAndParseSep(url: String, match: String) = url.getHtmlSep().parse(match)
