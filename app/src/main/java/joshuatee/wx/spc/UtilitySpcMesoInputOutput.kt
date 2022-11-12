@@ -79,13 +79,13 @@ object UtilitySpcMesoInputOutput {
         BitmapDrawable(context.resources, UtilityImg.eraseBackground(url.getImage(), -1))
 
     fun getAnimation(product: String, sector: String, frameCount: Int): List<String> {
-        var urls = listOf<String>()
         val timeList = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/new/archiveviewer.php?sector=19&parm=pmsl".getHtml().parseColumn("dattim\\[[0-9]{1,2}\\].*?=.*?([0-9]{8})")
-        if (timeList.size > frameCount) {
-            urls = (frameCount - 1 downTo 0).map {
+        return if (timeList.size > frameCount) {
+            (frameCount - 1 downTo 0).map {
                 "${GlobalVariables.nwsSPCwebsitePrefix}/exper/mesoanalysis/s" + sector + "/" + product + "/" + product + "_" + timeList[it] + ".gif"
             }
+        } else {
+            emptyList()
         }
-        return urls
     }
 }
