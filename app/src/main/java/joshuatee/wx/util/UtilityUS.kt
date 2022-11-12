@@ -61,7 +61,7 @@ object UtilityUS {
         "https://forecast.weather.gov/MapClick.php?lat=$x&lon=$y&unit=0&lg=english&FcstType=dwml".getHtmlWithNewLine()
 
     fun getSevenDayLegacy(html: String): SevenDayDataLegacy {
-        val regexpList = arrayOf(
+        val regexpList = listOf(
             "<temperature type=.apparent. units=.Fahrenheit..*?>(.*?)</temperature>",
             "<temperature type=.dew point. units=.Fahrenheit..*?>(.*?)</temperature>",
             "<direction type=.wind.*?>(.*?)</direction>",

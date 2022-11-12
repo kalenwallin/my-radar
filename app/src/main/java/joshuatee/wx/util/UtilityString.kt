@@ -236,7 +236,7 @@ object UtilityString {
         return GlobalVariables.xmlValuePattern.split(payload).toList()
     }
 
-    fun parseXmlExt (regexpList: Array<String>, html: String): List<String> {
+    fun parseXmlExt (regexpList: List<String>, html: String): List<String> {
         val items = Array(regexpList.size) {""}
         var p: Pattern
         for (i in regexpList.indices) {
