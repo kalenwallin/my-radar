@@ -102,16 +102,17 @@ object UtilityString {
         return content
     }
 
-    internal fun parseAcrossLines(data: String, match: String): String {
+    internal fun parseAcrossLines(data: String, match: String): String = try {
         var content = ""
-        try {
-            val pattern = Pattern.compile(match, Pattern.DOTALL)
-            val m = pattern.matcher(data)
-            if (m.find()) content = m.group(1)!!
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
+        val pattern = Pattern.compile(match, Pattern.DOTALL)
+        val m = pattern.matcher(data)
+        if (m.find()) {
+            content = m.group(1)!!
         }
-        return content
+        content
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        ""
     }
 
     fun parse(data: String, pattern: Pattern): String = try {
