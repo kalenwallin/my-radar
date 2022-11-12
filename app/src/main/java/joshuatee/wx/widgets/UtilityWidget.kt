@@ -55,13 +55,6 @@ object UtilityWidget {
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
-//        val intent = Intent(Intent.ACTION_MAIN)
-//        intent.addCategory(Intent.CATEGORY_HOME)
-//        val resInfoList = context.packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
-//        for (resolveInfo in resInfoList) {
-//            val packageName = resolveInfo.activityInfo.packageName
-//            context.grantUriPermission(packageName, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-//        }
         return uri
     }
 
