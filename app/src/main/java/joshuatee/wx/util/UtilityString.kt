@@ -177,15 +177,14 @@ object UtilityString {
         emptyList()
     }
 
-    fun parseColumnAll(data: String, pattern: Pattern): List<String> {
+    fun parseColumnAll(data: String, pattern: Pattern): List<String> = try {
         val result = mutableListOf<String>()
-        try {
-            val m = pattern.matcher(data)
-            while (m.find()) result.add(m.group())
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return result
+        val m = pattern.matcher(data)
+        while (m.find()) result.add(m.group())
+        result
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        emptyList()
     }
 
     fun getLastXChars(s: String, x: Int) = when {
