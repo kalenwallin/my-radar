@@ -31,8 +31,8 @@ object UtilityNwsRadarMosaic {
 
     fun getNearest(latLon: LatLon): String {
         val sites = mutableListOf<RID>()
-        cityToLatLon.forEach { m ->
-            sites.add(RID(m.key, m.value, LatLon.distance(latLon, m.value, DistanceUnit.MILE).toInt()))
+        cityToLatLon.forEach { (k, v) ->
+            sites.add(RID(k, v, LatLon.distance(latLon, v, DistanceUnit.MILE).toInt()))
         }
         sites.sortBy { it.distance }
         return sites[0].name
