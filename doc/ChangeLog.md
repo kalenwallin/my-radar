@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55741 2022_11_11
+## 55741 2022_11_12
 * [REF] CitiesExtended.kt, CountyLabels.kt use DoubleArray instead of Array<Double>
 * [REF] UtilityString
 
