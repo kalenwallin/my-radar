@@ -34,7 +34,13 @@ import joshuatee.wx.util.Hazards
 import joshuatee.wx.util.SevenDay
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.CardCurrentConditions
+import joshuatee.wx.ui.CardHazards
+import joshuatee.wx.ui.PopupMessage
+import joshuatee.wx.ui.SevenDayCard
+import joshuatee.wx.ui.SunRiseCard
+import joshuatee.wx.ui.VBox
 
 class ForecastActivity : BaseActivity() {
 

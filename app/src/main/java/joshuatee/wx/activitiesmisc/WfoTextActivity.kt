@@ -47,7 +47,11 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.CardText
+import joshuatee.wx.ui.NavDrawer
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.ObjectImageMap
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.util.DownloadText
 import joshuatee.wx.util.UtilityShortcut
