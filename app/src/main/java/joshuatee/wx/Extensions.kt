@@ -26,7 +26,11 @@ import android.view.View
 import java.util.regex.Pattern
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.ui.TouchImageView2
-import joshuatee.wx.util.*
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityDownloadNws
+import joshuatee.wx.util.UtilityImgAnim
+import joshuatee.wx.util.UtilityNetworkIO
+import joshuatee.wx.util.UtilityString
 
 fun Array<String>.safeGet(index: Int) = Utility.safeGet(this, index)
 
