@@ -26,12 +26,7 @@ import joshuatee.wx.radar.RID
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityTimeSunMoon
-import java.time.LocalDateTime
-import java.time.Duration
-import java.time.Instant
-import java.time.OffsetDateTime
-import java.time.ZoneId
-import java.time.ZoneOffset
+import java.time.*
 import java.time.format.DateTimeFormatter
 
 class ObjectDateTime() {
@@ -40,6 +35,10 @@ class ObjectDateTime() {
 
     constructor(dateTime: LocalDateTime) : this() {
         this.dateTime = dateTime
+    }
+
+    constructor(hours: Int, minutes: Int) : this() {
+        this.dateTime = LocalDate.now().atTime(hours, minutes)
     }
 
     override fun toString() = dateTime.toString()
@@ -132,6 +131,9 @@ class ObjectDateTime() {
         fun getYear() = ObjectDateTime().dateTime.year
 
         private fun getHour() = ObjectDateTime().dateTime.hour
+
+        // UtilityModels
+        fun offsetFromUtcInSeconds() = ZonedDateTime.now().offset.totalSeconds
 
         // UtilityModelWpcGefsInputOutput
         fun currentHourInUtc(): Int = OffsetDateTime.now(ZoneOffset.UTC).hour
