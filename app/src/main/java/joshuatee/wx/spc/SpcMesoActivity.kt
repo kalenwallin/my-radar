@@ -39,7 +39,11 @@ import joshuatee.wx.objects.*
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFavorites
+import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityShare
 
 class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
