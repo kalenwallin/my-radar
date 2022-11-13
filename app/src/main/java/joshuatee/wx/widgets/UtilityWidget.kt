@@ -34,7 +34,12 @@ import joshuatee.wx.WeatherDataProviderObserver
 import joshuatee.wx.WeatherWidgetProvider
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.util.*
+import joshuatee.wx.util.CurrentConditions
+import joshuatee.wx.util.FileProvider
+import joshuatee.wx.util.Hazards
+import joshuatee.wx.util.SevenDay
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.widgets.WidgetFile.*
 import java.io.File
 

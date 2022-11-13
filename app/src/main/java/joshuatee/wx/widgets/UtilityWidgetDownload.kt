@@ -36,7 +36,15 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.radar.Metar
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.util.*
+import joshuatee.wx.util.CurrentConditions
+import joshuatee.wx.util.DownloadImage
+import joshuatee.wx.util.DownloadText
+import joshuatee.wx.util.Hazards
+import joshuatee.wx.util.SevenDay
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.wpc.UtilityWpcImages
 
 internal object UtilityWidgetDownload {
