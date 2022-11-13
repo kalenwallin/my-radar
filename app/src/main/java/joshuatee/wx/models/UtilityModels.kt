@@ -38,6 +38,7 @@ import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityShare
 
 object UtilityModels {
@@ -123,7 +124,9 @@ object UtilityModels {
         UtilityShare.bitmap(activity, om.prefModel + " " + om.displayData.paramLabel[0] + " " + om.timeIndex.toString(), om.displayData.bitmaps[0])
     }
 
-    fun convertTimeRunToTimeString(runStr: String, timeStringOriginal: String, showDate: Boolean): String {
+    fun convertTimeRunToTimeString(runStrOriginal: String, timeStringOriginal: String, showDate: Boolean): String {
+        UtilityLog.d("wx", "::: " + runStrOriginal + " " + timeStringOriginal)
+        var runStr = runStrOriginal.takeLast(2)
         var timeStr = timeStringOriginal
         // in response to timeStr coming in as the following on rare occasions we need to truncate
         // 000 Wed 8pm
