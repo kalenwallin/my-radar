@@ -26,7 +26,8 @@ import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.net.Uri
 import android.widget.RemoteViews
-import joshuatee.wx.*
+import joshuatee.wx.R
+import joshuatee.wx.WX
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences
