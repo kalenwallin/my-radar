@@ -31,8 +31,15 @@ import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.settings.Location
-import joshuatee.wx.util.*
-import joshuatee.wx.*
+import joshuatee.wx.util.CurrentConditions
+import joshuatee.wx.util.Hazards
+import joshuatee.wx.util.SevenDay
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityForecastIcon
+import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.R
+import joshuatee.wx.WX
 import joshuatee.wx.Extensions.*
 import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.activitiesmisc.*
