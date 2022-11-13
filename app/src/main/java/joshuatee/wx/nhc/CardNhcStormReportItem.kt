@@ -29,7 +29,7 @@ import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.ui.Text
 import joshuatee.wx.ui.Widget
-import java.util.*
+import java.util.Locale
 
 class CardNhcStormReportItem(context: Context, stormData: NhcStormDetails) : Widget {
 

@@ -42,7 +42,7 @@ import joshuatee.wx.ui.Fab
 import joshuatee.wx.ui.RecyclerViewGeneric
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMap
-import java.util.*
+import java.util.Locale
 
 class SpottersActivity : BaseActivity() {
 

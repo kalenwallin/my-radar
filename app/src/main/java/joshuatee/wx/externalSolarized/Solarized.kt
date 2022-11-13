@@ -27,7 +27,7 @@ package joshuatee.wx.externalSolarized
 
 //import androidx.annotation.FloatRange
 import java.time.LocalDateTime
-import java.util.*
+import java.util.TimeZone
 
 /**
  * Main class that used to calculate sun phases like golden hour, blue hour, sunrise, sunset etc

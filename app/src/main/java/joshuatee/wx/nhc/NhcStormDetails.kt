@@ -25,7 +25,7 @@ import java.io.Serializable
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityMath
-import java.util.*
+import java.util.Locale
 
 class NhcStormDetails(
         var name: String,

@@ -31,7 +31,7 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityMath
-import java.util.*
+import java.util.Locale
 import java.util.regex.Pattern
 
 object UtilityLocationFragment {
