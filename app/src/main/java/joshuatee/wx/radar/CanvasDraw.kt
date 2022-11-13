@@ -29,7 +29,13 @@ import android.graphics.Path
 import android.graphics.Paint.Style
 import joshuatee.wx.settings.Location
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.ObjectWarning
+import joshuatee.wx.objects.PolygonWatch
+import joshuatee.wx.objects.PolygonWarning
+import joshuatee.wx.objects.PolygonWarningType
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
