@@ -28,7 +28,7 @@ import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.MyApplication
-import joshuatee.wx.Extensions.*
+import joshuatee.wx.Extensions.parse
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.ImageMap
 import joshuatee.wx.util.Utility
