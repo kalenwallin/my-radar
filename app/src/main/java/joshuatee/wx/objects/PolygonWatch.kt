@@ -25,11 +25,14 @@ import android.content.Context
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.notifications.*
+import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.notifications.NotificationMcd
 import joshuatee.wx.notifications.NotificationMpd
 import joshuatee.wx.radar.WatchData
-import joshuatee.wx.util.*
+import joshuatee.wx.util.DownloadText
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityString
 
 class PolygonWatch(val context: Context, val type: PolygonType) {
 
