@@ -25,7 +25,7 @@ import android.content.Context
 import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.Utility
-import java.util.*
+import java.util.Locale
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.objects.OfficeTypeEnum
