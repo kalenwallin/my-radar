@@ -32,7 +32,10 @@ import joshuatee.wx.radar.RID
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.radar.RadarSites
-import joshuatee.wx.util.*
+import joshuatee.wx.util.To
+import joshuatee.wx.util.SoundingSites
+import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.WfoSites
 import java.util.Locale
 
 object UtilityLocation {
