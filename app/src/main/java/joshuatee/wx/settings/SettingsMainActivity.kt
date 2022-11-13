@@ -31,7 +31,8 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.UtilityTheme
 import joshuatee.wx.ui.VBox
-import joshuatee.wx.util.*
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityMath
 
 class SettingsMainActivity : BaseActivity() {
 
