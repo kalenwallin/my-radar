@@ -31,7 +31,8 @@ import android.opengl.GLSurfaceView.Renderer
 import android.opengl.GLES20
 import android.opengl.Matrix
 import joshuatee.wx.Jni
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityLog

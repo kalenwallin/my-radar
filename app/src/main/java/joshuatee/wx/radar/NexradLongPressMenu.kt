@@ -24,7 +24,13 @@ package joshuatee.wx.radar
 import android.app.Activity
 import android.content.Context
 import joshuatee.wx.Extensions.insert
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.DistanceUnit
+import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarning
+import joshuatee.wx.objects.PolygonWatch
+import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
