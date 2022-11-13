@@ -21,7 +21,7 @@
 
 package joshuatee.wx.fragments
 
-import android.content.*
+import android.content.Context
 import java.util.Locale
 import android.os.Bundle
 import androidx.fragment.app.FragmentActivity
@@ -35,9 +35,24 @@ import androidx.fragment.app.Fragment
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.canada.UtilityCanada
-import joshuatee.wx.util.*
-import joshuatee.wx.objects.*
-import joshuatee.wx.radar.*
+import joshuatee.wx.util.CurrentConditions
+import joshuatee.wx.util.DownloadImage
+import joshuatee.wx.util.Hazards
+import joshuatee.wx.util.SevenDay
+import joshuatee.wx.util.Utility
+import joshuatee.wx.objects.DownloadTimer
+import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureText
+import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.Route
+import joshuatee.wx.objects.TextSize
+import joshuatee.wx.radar.NexradArguments
+import joshuatee.wx.radar.NexradDraw
+import joshuatee.wx.radar.NexradLayerDownload
+import joshuatee.wx.radar.NexradLongPressMenu
+import joshuatee.wx.radar.NexradStateMainScreen
+import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
