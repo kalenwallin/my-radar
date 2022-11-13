@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package joshuatee.wx.ui
+package joshuatee.wx.externalColorChooser
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -33,7 +33,7 @@ import joshuatee.wx.R
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-class ValueBar : View {
+class SVBar : View {
 
     // FIXME reformat whole file
 
@@ -103,19 +103,19 @@ class ValueBar : View {
 
     /**
      * An array of floats that can be build into a `Color` <br></br>
-     * Where we can extract the color from.
+     * Where we can extract the Saturation and Value from.
      */
     private val mHSVColor = FloatArray(3)
 
     /**
-     * Factor used to calculate the position to the Opacity on the bar.
+     * Factor used to calculate the position to the Saturation/Value on the bar.
      */
-    private var mPosToSatFactor = 0.toFloat()
+    private var mPosToSVFactor = 0.toFloat()
 
     /**
-     * Factor used to calculate the Opacity to the postion on the bar.
+     * Factor used to calculate the Saturation/Value to the postion on the bar.
      */
-    private var mSatToPosFactor = 0.toFloat()
+    private var mSVToPosFactor = 0.toFloat()
 
     /**
      * `ColorPicker` instance used to control the ColorPicker.
@@ -126,29 +126,6 @@ class ValueBar : View {
      * Used to toggle orientation between vertical and horizontal.
      */
     private var mOrientation = false
-
-    /**
-     * Interface and listener so that changes in ValueBar are sent
-     * to the host activity/fragment
-     */
-    private val onValueChangedListener: OnValueChangedListener? = null
-
-    /**
-     * Value of the latest entry of the onValueChangedListener.
-     */
-    private var oldChangedListenerValue = 0
-
-    interface OnValueChangedListener {
-        fun onValueChanged(value: Int)
-    }
-
-    /*public void setOnValueChangedListener(OnValueChangedListener listener) {
-		this.onValueChangedListener = listener;
-	}
-
-	public OnValueChangedListener getOnValueChangedListener() {
-		return this.onValueChangedListener;
-	}*/
 
     constructor(context: Context) : super(context) {
         init(null, 0)
@@ -169,23 +146,43 @@ class ValueBar : View {
     private fun init(attrs: AttributeSet?, defStyle: Int) {
         val a = context.obtainStyledAttributes(attrs, R.styleable.ColorBars, defStyle, 0)
         val b = context.resources
-        mBarThickness = a.getDimensionPixelSize(R.styleable.ColorBars_bar_thickness, b.getDimensionPixelSize(R.dimen.bar_thickness))
-        mBarLength = a.getDimensionPixelSize(R.styleable.ColorBars_bar_length, b.getDimensionPixelSize(R.dimen.bar_length))
+        mBarThickness = a.getDimensionPixelSize(
+            R.styleable.ColorBars_bar_thickness,
+            b.getDimensionPixelSize(R.dimen.bar_thickness)
+        )
+        mBarLength = a.getDimensionPixelSize(
+            R.styleable.ColorBars_bar_length,
+            b.getDimensionPixelSize(R.dimen.bar_length)
+        )
         mPreferredBarLength = mBarLength
-        mBarPointerRadius = a.getDimensionPixelSize(R.styleable.ColorBars_bar_pointer_radius, b.getDimensionPixelSize(R.dimen.bar_pointer_radius))
-        mBarPointerHaloRadius = a.getDimensionPixelSize(R.styleable.ColorBars_bar_pointer_halo_radius, b.getDimensionPixelSize(R.dimen.bar_pointer_halo_radius))
-        mOrientation = a.getBoolean(R.styleable.ColorBars_bar_orientation_horizontal, ORIENTATION_DEFAULT)
+        mBarPointerRadius = a.getDimensionPixelSize(
+            R.styleable.ColorBars_bar_pointer_radius,
+            b.getDimensionPixelSize(R.dimen.bar_pointer_radius)
+        )
+        mBarPointerHaloRadius = a.getDimensionPixelSize(
+            R.styleable.ColorBars_bar_pointer_halo_radius,
+            b.getDimensionPixelSize(R.dimen.bar_pointer_halo_radius)
+        )
+        mOrientation = a.getBoolean(
+            R.styleable.ColorBars_bar_orientation_horizontal, ORIENTATION_DEFAULT
+        )
+
         a.recycle()
+
         mBarPaint = Paint(Paint.ANTI_ALIAS_FLAG)
         mBarPaint!!.shader = shader
-        mBarPointerPosition = mBarPointerHaloRadius
+
+        mBarPointerPosition = mBarLength / 2 + mBarPointerHaloRadius
+
         mBarPointerHaloPaint = Paint(Paint.ANTI_ALIAS_FLAG)
         mBarPointerHaloPaint!!.color = Color.BLACK
         mBarPointerHaloPaint!!.alpha = 0x50
+
         mBarPointerPaint = Paint(Paint.ANTI_ALIAS_FLAG)
         mBarPointerPaint!!.color = 0xff81ff00.toInt()
-        mPosToSatFactor = 1 / mBarLength.toFloat()
-        mSatToPosFactor = mBarLength.toFloat() / 1
+
+        mPosToSVFactor = 1 / (mBarLength.toFloat() / 2)
+        mSVToPosFactor = mBarLength.toFloat() / 2 / 1
     }
 
     @SuppressLint("SwitchIntDef")
@@ -254,29 +251,35 @@ class ValueBar : View {
                 0f,
                 x1.toFloat(),
                 y1.toFloat(),
-                intArrayOf(Color.HSVToColor(0xFF, mHSVColor), Color.BLACK),
+                intArrayOf(0xffffffff.toInt(), Color.HSVToColor(mHSVColor), 0xff000000.toInt()),
                 null,
                 Shader.TileMode.CLAMP
             )
         } else {
             shader = LinearGradient(
-                mBarPointerHaloRadius.toFloat(), 0f,
-                x1.toFloat(), y1.toFloat(),
-                intArrayOf(0xff81ff00.toInt(), Color.BLACK), null,
+                mBarPointerHaloRadius.toFloat(),
+                0f,
+                x1.toFloat(),
+                y1.toFloat(),
+                intArrayOf(0xffffffff.toInt(), 0xff81ff00.toInt(), 0xff000000.toInt()),
+                null,
                 Shader.TileMode.CLAMP
             )
             Color.colorToHSV(0xff81ff00.toInt(), mHSVColor)
         }
 
         mBarPaint!!.shader = shader
-        mPosToSatFactor = 1 / mBarLength.toFloat()
-        mSatToPosFactor = mBarLength.toFloat() / 1
+        mPosToSVFactor = 1 / (mBarLength.toFloat() / 2)
+        mSVToPosFactor = mBarLength.toFloat() / 2 / 1
         val hsvColor = FloatArray(3)
         Color.colorToHSV(mColor, hsvColor)
-        mBarPointerPosition = if (!isInEditMode) {
-            (mBarLength - mSatToPosFactor * hsvColor[2] + mBarPointerHaloRadius).roundToInt()
+        mBarPointerPosition = if (hsvColor[1] < hsvColor[2]) {
+            (mSVToPosFactor * hsvColor[1] + mBarPointerHaloRadius).roundToInt()
         } else {
-            mBarPointerHaloRadius
+            (mSVToPosFactor * (1 - hsvColor[2]) + mBarPointerHaloRadius.toFloat() + (mBarLength / 2).toFloat()).roundToInt()
+        }
+        if (isInEditMode) {
+            mBarPointerPosition = mBarLength / 2 + mBarPointerHaloRadius
         }
     }
 
@@ -322,7 +325,7 @@ class ValueBar : View {
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
                 mIsMovingPointer = true
-                // Check whether the user pressed on (or near) the pointer
+                // Check whether the user pressed on the pointer
                 if (dimen >= mBarPointerHaloRadius && dimen <= mBarPointerHaloRadius + mBarLength) {
                     mBarPointerPosition = dimen.roundToInt()
                     calculateColor(dimen.roundToInt())
@@ -330,41 +333,35 @@ class ValueBar : View {
                     invalidate()
                 }
             }
-            MotionEvent.ACTION_MOVE -> {
-                if (mIsMovingPointer) {
-                    // Move the the pointer on the bar.
-                    if (dimen >= mBarPointerHaloRadius && dimen <= mBarPointerHaloRadius + mBarLength) {
-                        mBarPointerPosition = dimen.roundToInt()
-                        calculateColor(dimen.roundToInt())
-                        mBarPointerPaint!!.color = mColor
-                        if (mPicker != null) {
-                            mPicker!!.setNewCenterColor(mColor)
-                            mPicker!!.changeOpacityBarColor(mColor)
-                        }
-                        invalidate()
-                    } else if (dimen < mBarPointerHaloRadius) {
-                        mBarPointerPosition = mBarPointerHaloRadius
-                        mColor = Color.HSVToColor(mHSVColor)
-                        mBarPointerPaint!!.color = mColor
-                        if (mPicker != null) {
-                            mPicker!!.setNewCenterColor(mColor)
-                            mPicker!!.changeOpacityBarColor(mColor)
-                        }
-                        invalidate()
-                    } else if (dimen > mBarPointerHaloRadius + mBarLength) {
-                        mBarPointerPosition = mBarPointerHaloRadius + mBarLength
-                        mColor = Color.BLACK
-                        mBarPointerPaint!!.color = mColor
-                        if (mPicker != null) {
-                            mPicker!!.setNewCenterColor(mColor)
-                            mPicker!!.changeOpacityBarColor(mColor)
-                        }
-                        invalidate()
+            MotionEvent.ACTION_MOVE -> if (mIsMovingPointer) {
+                // Move the the pointer on the bar.
+                if (dimen >= mBarPointerHaloRadius && dimen <= mBarPointerHaloRadius + mBarLength) {
+                    mBarPointerPosition = dimen.roundToInt()
+                    calculateColor(dimen.roundToInt())
+                    mBarPointerPaint!!.color = mColor
+                    if (mPicker != null) {
+                        mPicker!!.setNewCenterColor(mColor)
+                        mPicker!!.changeOpacityBarColor(mColor)
                     }
-                }
-                if (onValueChangedListener != null && oldChangedListenerValue != mColor) {
-                    onValueChangedListener.onValueChanged(mColor)
-                    oldChangedListenerValue = mColor
+                    invalidate()
+                } else if (dimen < mBarPointerHaloRadius) {
+                    mBarPointerPosition = mBarPointerHaloRadius
+                    mColor = Color.WHITE
+                    mBarPointerPaint!!.color = mColor
+                    if (mPicker != null) {
+                        mPicker!!.setNewCenterColor(mColor)
+                        mPicker!!.changeOpacityBarColor(mColor)
+                    }
+                    invalidate()
+                } else if (dimen > mBarPointerHaloRadius + mBarLength) {
+                    mBarPointerPosition = mBarPointerHaloRadius + mBarLength
+                    mColor = Color.BLACK
+                    mBarPointerPaint!!.color = mColor
+                    if (mPicker != null) {
+                        mPicker!!.setNewCenterColor(mColor)
+                        mPicker!!.changeOpacityBarColor(mColor)
+                    }
+                    invalidate()
                 }
             }
             MotionEvent.ACTION_UP -> mIsMovingPointer = false
@@ -373,15 +370,36 @@ class ValueBar : View {
     }
 
     /**
-     * Set the pointer on the bar. With the opacity value.
+     * Set the pointer on the bar. With the saturation value.
+
+     * @param saturation
+     * *            float between 0 > 1
+     */
+    fun setSaturation(saturation: Float) {
+        mBarPointerPosition = (mSVToPosFactor * saturation + mBarPointerHaloRadius).roundToInt()
+        calculateColor(mBarPointerPosition)
+        mBarPointerPaint!!.color = mColor
+        // Check whether the Saturation/Value bar is added to the ColorPicker
+        // wheel
+        if (mPicker != null) {
+            mPicker!!.setNewCenterColor(mColor)
+            mPicker!!.changeOpacityBarColor(mColor)
+        }
+        invalidate()
+    }
+
+    /**
+     * Set the pointer on the bar. With the Value value.
 
      * @param value
      * *            float between 0 > 1
      */
     fun setValue(value: Float) {
-        mBarPointerPosition = (mBarLength - mSatToPosFactor * value + mBarPointerHaloRadius).roundToInt()
+        mBarPointerPosition = (mSVToPosFactor * (1 - value) + mBarPointerHaloRadius.toFloat() + (mBarLength / 2).toFloat()).roundToInt()
         calculateColor(mBarPointerPosition)
         mBarPointerPaint!!.color = mColor
+        // Check whether the Saturation/Value bar is added to the ColorPicker
+        // wheel
         if (mPicker != null) {
             mPicker!!.setNewCenterColor(mColor)
             mPicker!!.changeOpacityBarColor(mColor)
@@ -403,13 +421,27 @@ class ValueBar : View {
         } else if (coord > mBarLength) {
             coord = mBarLength
         }
-        mColor = Color.HSVToColor(
-            floatArrayOf(
-                mHSVColor[0],
-                mHSVColor[1],
-                1 - mPosToSatFactor * coord
+        if (coord > mBarPointerHaloRadius + mBarLength / 2 && coord < mBarPointerHaloRadius + mBarLength) {
+            mColor = Color.HSVToColor(
+                floatArrayOf(
+                    mHSVColor[0],
+                    1f,
+                    1 - mPosToSVFactor * (coord - (mBarPointerHaloRadius + mBarLength / 2))
+                )
             )
-        )
+        } else if (coord > mBarPointerHaloRadius && coord < mBarPointerHaloRadius + mBarLength) {
+            mColor = Color.HSVToColor(
+                floatArrayOf(
+                    mHSVColor[0],
+                    mPosToSVFactor * (coord - mBarPointerHaloRadius),
+                    1f
+                )
+            )
+        } else if (coord == mBarPointerHaloRadius) {
+            mColor = Color.WHITE
+        } else if (coord == mBarPointerHaloRadius + mBarLength) {
+            mColor = Color.BLACK
+        }
     }
 
     /**
@@ -443,7 +475,7 @@ class ValueBar : View {
                 0f,
                 x1.toFloat(),
                 y1.toFloat(),
-                intArrayOf(color, Color.BLACK),
+                intArrayOf(0xffffffff.toInt(), color, 0xff000000.toInt()),
                 null,
                 Shader.TileMode.CLAMP
             )
@@ -477,10 +509,13 @@ class ValueBar : View {
         val state = Bundle()
         state.putParcelable(STATE_PARENT, superState)
         state.putFloatArray(STATE_COLOR, mHSVColor)
-
         val hsvColor = FloatArray(3)
         Color.colorToHSV(mColor, hsvColor)
-        state.putFloat(STATE_VALUE, hsvColor[2])
+        if (hsvColor[1] < hsvColor[2]) {
+            state.putFloat(STATE_SATURATION, hsvColor[1])
+        } else {
+            state.putFloat(STATE_VALUE, hsvColor[2])
+        }
 
         return state
     }
@@ -492,7 +527,11 @@ class ValueBar : View {
         super.onRestoreInstanceState(superState)
 
         color = Color.HSVToColor(savedState.getFloatArray(STATE_COLOR))
-        setValue(savedState.getFloat(STATE_VALUE))
+        if (savedState.containsKey(STATE_SATURATION)) {
+            setSaturation(savedState.getFloat(STATE_SATURATION))
+        } else {
+            setValue(savedState.getFloat(STATE_VALUE))
+        }
     }
 
     companion object {
@@ -502,6 +541,7 @@ class ValueBar : View {
 	 */
         private const val STATE_PARENT = "parent"
         private const val STATE_COLOR = "color"
+        private const val STATE_SATURATION = "saturation"
         private const val STATE_VALUE = "value"
         //private static final String STATE_ORIENTATION = "orientation";
 

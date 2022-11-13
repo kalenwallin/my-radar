@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package joshuatee.wx.ui
+package joshuatee.wx.externalColorChooser
 
 import android.annotation.SuppressLint
 import android.content.Context

@@ -29,7 +29,6 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownloadNws
-import joshuatee.wx.util.UtilityLog
 
 object UtilityUSHourly {
 

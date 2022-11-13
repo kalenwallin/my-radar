@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55744 2022_11_13
+* [REF] move colorpicker stuff to externalColorChooser/
 
 ## 55743 2022_11_13
 * [REF] DatePicker.kt - don't use java.util.Calendar

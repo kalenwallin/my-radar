@@ -22,15 +22,15 @@
 package joshuatee.wx.settings
 
 import joshuatee.wx.R
-import joshuatee.wx.ui.ColorPicker.OnColorChangedListener
 import joshuatee.wx.MyApplication
 import android.os.Bundle
 import android.graphics.Color
 import android.widget.Button
+import joshuatee.wx.externalColorChooser.ColorPicker
+import joshuatee.wx.externalColorChooser.ColorPicker.OnColorChangedListener
+import joshuatee.wx.externalColorChooser.SaturationBar
+import joshuatee.wx.externalColorChooser.ValueBar
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.ColorPicker
-import joshuatee.wx.ui.SaturationBar
-import joshuatee.wx.ui.ValueBar
 import joshuatee.wx.util.Utility
 
 // was inherited from AppCompatActivity
