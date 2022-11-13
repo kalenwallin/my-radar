@@ -31,7 +31,7 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.*
-import java.util.*
+import java.util.Locale
 
 class SettingsLocationCanadaMapActivity : BaseActivity(), OnClickListener {
 

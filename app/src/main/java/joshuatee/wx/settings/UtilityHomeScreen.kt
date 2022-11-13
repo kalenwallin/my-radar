@@ -32,12 +32,16 @@ import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.AwcRadarMosaicActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity
 import joshuatee.wx.radar.WXGLRadarActivityMultiPane
-import joshuatee.wx.spc.*
+import joshuatee.wx.spc.SpcSwoActivity
+import joshuatee.wx.spc.SpcStormReportsActivity
+import joshuatee.wx.spc.SpcMesoActivity
+import joshuatee.wx.spc.SpcSoundingsActivity
+import joshuatee.wx.spc.SpcThunderStormOutlookActivity
 import joshuatee.wx.ui.CardHSImage
 import joshuatee.wx.vis.GoesActivity
 import joshuatee.wx.wpc.WpcImagesActivity
 import joshuatee.wx.wpc.WpcTextProductsActivity
-import java.util.*
+import java.util.Locale
 
 internal object UtilityHomeScreen {
 
