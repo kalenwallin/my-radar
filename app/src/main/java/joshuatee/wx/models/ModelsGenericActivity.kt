@@ -216,7 +216,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
             (0 until om.times.size).forEach {
                 om.times[it] = om.times[it] + " " + UtilityModels.convertTimeRunToTimeString(
-                        om.rtd.timeStrConv.replace("Z", ""),
+                        om.rtd.mostRecentRun.replace("Z", ""),
                         om.times[it],
                         false
                 )

@@ -4,6 +4,7 @@
 
 ## 55744 2022_11_13
 * [REF] move colorpicker stuff to externalColorChooser/
+* [FIX] run time translation fix for SREF/ESRL/NSSL
 
 ## 55743 2022_11_13
 * [REF] DatePicker.kt - don't use java.util.Calendar

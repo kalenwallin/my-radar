@@ -125,8 +125,7 @@ object UtilityModels {
     }
 
     fun convertTimeRunToTimeString(runStrOriginal: String, timeStringOriginal: String, showDate: Boolean): String {
-        UtilityLog.d("wx", "::: " + runStrOriginal + " " + timeStringOriginal)
-        var runStr = runStrOriginal.takeLast(2)
+        val runStr = runStrOriginal.takeLast(2)
         var timeStr = timeStringOriginal
         // in response to timeStr coming in as the following on rare occasions we need to truncate
         // 000 Wed 8pm
