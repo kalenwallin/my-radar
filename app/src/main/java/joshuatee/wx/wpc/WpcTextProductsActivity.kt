@@ -38,7 +38,10 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.Route
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.CardText
+import joshuatee.wx.ui.NavDrawerCombo
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.UtilityShare

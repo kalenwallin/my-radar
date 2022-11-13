@@ -37,7 +37,7 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.audio.UtilityVoiceCommand
 import joshuatee.wx.objects.Route
-import joshuatee.wx.settings.*
+import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityHomeScreen
 
 open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListener {
