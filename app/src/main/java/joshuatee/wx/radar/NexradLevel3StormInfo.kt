@@ -23,12 +23,12 @@ package joshuatee.wx.radar
 
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
-import joshuatee.wx.util.*
+import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.settings.UtilityLocation
-import java.util.*
+import java.util.Locale
 import java.util.regex.Pattern
 
 internal object NexradLevel3StormInfo {

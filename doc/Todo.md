@@ -7,6 +7,7 @@
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
 
 * [REF] DatePicker uses Cal
+* [REF] look at import joshuatee.wx.util.*
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
