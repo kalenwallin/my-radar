@@ -30,8 +30,10 @@ import android.content.Context
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.*
-import java.util.*
+import joshuatee.wx.util.UCARRandomAccessFile
+import joshuatee.wx.util.UtilityIO
+import joshuatee.wx.util.UtilityLog
+import java.util.Locale
 
 class NexradLevel3 internal constructor() {
 
