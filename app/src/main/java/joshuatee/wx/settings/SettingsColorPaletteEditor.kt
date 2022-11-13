@@ -38,7 +38,11 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.Fab
-import joshuatee.wx.util.*
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFileManagement
+import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.UtilityShare
 
 class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
 
