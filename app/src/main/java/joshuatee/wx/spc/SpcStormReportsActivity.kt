@@ -36,7 +36,12 @@ import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.OfficeTypeEnum
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.settings.Location

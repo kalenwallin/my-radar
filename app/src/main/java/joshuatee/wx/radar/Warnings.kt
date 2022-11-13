@@ -22,7 +22,10 @@
 package joshuatee.wx.radar
 
 import joshuatee.wx.external.ExternalPolygon
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.ObjectWarning
+import joshuatee.wx.objects.PolygonWarning
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.util.ProjectionNumbers
 
 internal object Warnings {
