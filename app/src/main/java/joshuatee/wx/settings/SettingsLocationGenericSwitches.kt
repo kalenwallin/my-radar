@@ -25,7 +25,8 @@ import android.content.Context
 import android.view.View
 import android.widget.EditText
 import joshuatee.wx.R
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.Switch
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 

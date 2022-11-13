@@ -29,8 +29,13 @@ import androidx.core.app.NavUtils
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.Card
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.NumberPicker
+import joshuatee.wx.ui.ObjectSpinner
+import joshuatee.wx.ui.Switch
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 

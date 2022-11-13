@@ -35,8 +35,11 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.telecine.SettingsTelecineActivity
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.NumberPicker
+import joshuatee.wx.ui.Switch
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 
 class SettingsRadarActivity : BaseActivity() {

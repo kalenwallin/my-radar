@@ -43,8 +43,11 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.notifications.NotificationTextProduct
 import joshuatee.wx.notifications.UtilityWXJobService
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.NumberPicker
+import joshuatee.wx.ui.Switch
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 
 class SettingsNotificationsActivity : BaseActivity() {

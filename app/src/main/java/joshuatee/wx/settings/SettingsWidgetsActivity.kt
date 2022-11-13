@@ -30,7 +30,10 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.widgets.WidgetFile
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.ObjectSpinner
+import joshuatee.wx.ui.Switch
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.ui.NumberPicker
 import joshuatee.wx.util.Utility
 
