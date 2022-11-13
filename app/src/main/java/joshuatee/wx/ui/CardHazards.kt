@@ -25,7 +25,7 @@ import android.content.Context
 import joshuatee.wx.notifications.UtilityNotificationTools
 import joshuatee.wx.objects.Route
 import joshuatee.wx.util.Hazards
-import java.util.*
+import java.util.Locale
 
 class CardHazards(context: Context, boxHazards: VBox?, hazards: Hazards) {
 

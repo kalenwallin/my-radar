@@ -29,7 +29,7 @@ import android.view.View
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.spc.StormReport
-import java.util.*
+import java.util.Locale
 
 class CardStormReportItem(context: Context) : Widget {
 
