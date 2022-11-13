@@ -32,8 +32,10 @@ import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.Location
-import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.ui.NavDrawer
+import joshuatee.wx.ui.TouchImage
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityShare
 
 class RadarMosaicNwsActivity : VideoRecordActivity() {
 

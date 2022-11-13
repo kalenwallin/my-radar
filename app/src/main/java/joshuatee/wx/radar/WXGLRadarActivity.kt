@@ -29,7 +29,8 @@ import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.R
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FavoriteType
