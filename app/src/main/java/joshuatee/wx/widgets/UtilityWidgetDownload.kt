@@ -29,7 +29,10 @@ import android.graphics.Bitmap
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.Nhc
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarning
+import joshuatee.wx.objects.PolygonWatch
+import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.radar.Metar
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UIPreferences

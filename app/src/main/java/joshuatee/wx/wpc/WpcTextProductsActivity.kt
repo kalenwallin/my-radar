@@ -39,7 +39,9 @@ import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFavorites
+import joshuatee.wx.util.UtilityShare
 
 class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 

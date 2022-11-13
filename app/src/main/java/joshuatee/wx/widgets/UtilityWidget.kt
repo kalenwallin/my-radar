@@ -38,7 +38,6 @@ import joshuatee.wx.util.*
 import joshuatee.wx.widgets.WidgetFile.*
 import java.io.File
 
-
 object UtilityWidget {
 
     private fun uriShareAndGenerate(context: Context, fileName: String): Uri {

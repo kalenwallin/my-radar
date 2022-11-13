@@ -34,8 +34,12 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.VideoRecordActivity
-import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.ui.NavDrawerCombo
+import joshuatee.wx.ui.TouchImage
+import joshuatee.wx.ui.UtilityToolbar
+import joshuatee.wx.util.DownloadImage
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityShare
 
 class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 

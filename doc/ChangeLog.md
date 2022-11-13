@@ -4,6 +4,7 @@
 
 ## 55743 2022_11_13
 * [REF] DatePicker.kt - don't use java.util.Calendar
+* [REF] reduce import joshuatee.wx.util.*
 
 ## 55742 2022_11_13
 * [FIX] HREF did not have drawer with correct colors (55734)
