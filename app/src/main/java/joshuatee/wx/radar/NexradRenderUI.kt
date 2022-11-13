@@ -24,7 +24,9 @@ package joshuatee.wx.radar
 import android.app.Activity
 import android.content.Context
 import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.util.*
+import joshuatee.wx.util.DownloadText
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.*

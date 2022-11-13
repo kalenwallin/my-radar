@@ -43,7 +43,11 @@ import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.*
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFavorites
+import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityImageMap
+import joshuatee.wx.util.UtilityFileManagement
 
 class NexradUI(
         val activity: VideoRecordActivity,

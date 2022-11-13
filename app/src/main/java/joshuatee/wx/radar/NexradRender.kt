@@ -33,7 +33,8 @@ import android.opengl.Matrix
 import joshuatee.wx.Jni
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.*
+import joshuatee.wx.util.ProjectionNumbers
+import joshuatee.wx.util.UtilityLog
 
 class NexradRender(private val context: Context, val paneNumber: Int) : Renderer {
 
