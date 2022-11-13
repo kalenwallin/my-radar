@@ -34,7 +34,8 @@ import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.NavDrawer
+import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.util.UtilityShortcut
