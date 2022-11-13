@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55743 2022_11_13
+* [REF] DatePicker.kt - don't use java.util.Calendar
 
 ## 55742 2022_11_13
 * [FIX] HREF did not have drawer with correct colors (55734)

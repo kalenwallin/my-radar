@@ -59,6 +59,10 @@ class ObjectDateTime() {
 
     fun format(pattern: String): String = dateTime.format(DateTimeFormatter.ofPattern(pattern))
 
+    // same as ZoneOffset.UTC
+    // milliseconds since epoch
+    fun toEpochMilli(): Long = dateTime.toInstant(ZoneOffset.ofTotalSeconds(0)).toEpochMilli()
+
     val now: LocalDateTime get() = LocalDateTime.now()
 
     fun get(): LocalDateTime = dateTime
@@ -74,6 +78,8 @@ class ObjectDateTime() {
         }
 
         private fun nowUtc(): ObjectDateTime = ObjectDateTime(getCurrentTimeInUTC())
+
+        fun from(year: Int, month: Int, day: Int): ObjectDateTime = ObjectDateTime(LocalDateTime.of(year, month, day, 0, 0))
 
         fun fromObs(time: String): ObjectDateTime {
             // time comes in as follows 2018.02.11 2353 UTC
