@@ -41,7 +41,12 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityMap
+import joshuatee.wx.util.UtilityShare
 
 class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 

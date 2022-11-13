@@ -35,7 +35,9 @@ import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityShare
+import joshuatee.wx.util.UtilityShortcut
 import joshuatee.wx.util.To
 
 class GoesActivity : VideoRecordActivity() {

@@ -36,9 +36,14 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.objects.Route
-import joshuatee.wx.settings.*
+import joshuatee.wx.settings.Location
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFavorites
+import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityImageMap
+import joshuatee.wx.util.UtilityShare
 
 class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 
