@@ -30,7 +30,9 @@ import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.ShortcutType
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.ImageSummary
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.util.UtilityShortcut

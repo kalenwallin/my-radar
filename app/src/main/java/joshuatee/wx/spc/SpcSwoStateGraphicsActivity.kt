@@ -32,7 +32,8 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.TouchImage
 
 class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
 
