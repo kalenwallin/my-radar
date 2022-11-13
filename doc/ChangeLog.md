@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55742 2022_11_12
+## 55742 2022_11_13
+* [FIX] HREF did not have drawer with correct colors (55734)
 
 ## 55741 2022_11_12
 * [REF] CitiesExtended.kt, CountyLabels.kt use DoubleArray instead of Array<Double>
