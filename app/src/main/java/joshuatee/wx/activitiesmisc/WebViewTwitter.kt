@@ -36,7 +36,9 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.Location
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 
 class WebViewTwitter : BaseActivity() {
