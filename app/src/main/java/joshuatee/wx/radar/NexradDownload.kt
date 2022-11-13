@@ -30,7 +30,11 @@ import okhttp3.Request
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.util.*
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFileManagement
+import joshuatee.wx.util.UtilityIO
+import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 class NexradDownload {

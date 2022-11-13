@@ -24,7 +24,7 @@ package joshuatee.wx.radar
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.util.*
+import joshuatee.wx.util.ProjectionNumbers
 
 internal object NexradLevel3Common {
 

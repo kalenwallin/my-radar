@@ -28,7 +28,10 @@ import joshuatee.wx.Jni
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.*
+import joshuatee.wx.util.UCARRandomAccessFile
+import joshuatee.wx.util.UtilityFileManagement
+import joshuatee.wx.util.UtilityLog
+import joshuatee.wx.util.UtilityIO
 
 class NexradLevel2 {
 
