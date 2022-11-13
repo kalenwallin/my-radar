@@ -58,7 +58,19 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.settings.UtilityHomeScreen
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.CanadaLegal
+import joshuatee.wx.ui.Card
+import joshuatee.wx.ui.CardCurrentConditions
+import joshuatee.wx.ui.CardHazards
+import joshuatee.wx.ui.CardHazardsCA
+import joshuatee.wx.ui.CardHSImage
+import joshuatee.wx.ui.CardHSText
+import joshuatee.wx.ui.CardText
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.SevenDayCard
+import joshuatee.wx.ui.SunRiseCard
+import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.ui.VBox
 
 class LocationFragment : Fragment() {
 

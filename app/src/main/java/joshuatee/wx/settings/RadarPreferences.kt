@@ -27,8 +27,8 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.radar.*
 import joshuatee.wx.radar.Metar
+import joshuatee.wx.radar.SpotterUtil
 import joshuatee.wx.radar.SwoDayOne
 import joshuatee.wx.ui.UtilityUI
 
