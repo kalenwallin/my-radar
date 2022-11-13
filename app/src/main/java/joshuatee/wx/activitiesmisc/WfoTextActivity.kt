@@ -41,7 +41,11 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.FavoriteType
+import joshuatee.wx.objects.FutureText2
+import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.Route
+import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.*
 import joshuatee.wx.util.UtilityShare
