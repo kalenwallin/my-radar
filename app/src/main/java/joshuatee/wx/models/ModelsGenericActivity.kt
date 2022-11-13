@@ -37,7 +37,11 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.Fab
+import joshuatee.wx.ui.NavDrawer
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 

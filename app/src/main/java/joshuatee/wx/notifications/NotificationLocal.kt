@@ -42,7 +42,11 @@ import joshuatee.wx.R
 import joshuatee.wx.WX
 import joshuatee.wx.Extensions.*
 import androidx.core.app.NotificationManagerCompat
-import joshuatee.wx.activitiesmisc.*
+import joshuatee.wx.activitiesmisc.CapAlert
+import joshuatee.wx.activitiesmisc.HourlyActivity
+import joshuatee.wx.activitiesmisc.ForecastActivity
+import joshuatee.wx.activitiesmisc.TextScreenActivity
+import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectDateTime
