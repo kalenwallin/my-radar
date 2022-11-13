@@ -27,10 +27,25 @@ import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.spc.UtilitySpc
-import joshuatee.wx.ui.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.CardBlackHeaderText
+import joshuatee.wx.ui.CardDashAlertItem
+import joshuatee.wx.ui.HBox
+import joshuatee.wx.ui.Image
+import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.ui.VBox
 import joshuatee.wx.R
-import joshuatee.wx.objects.*
-import joshuatee.wx.util.*
+import joshuatee.wx.objects.DownloadTimer
+import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarningType
+import joshuatee.wx.objects.PolygonWatch
+import joshuatee.wx.objects.Route
+import joshuatee.wx.objects.ShortcutType
+import joshuatee.wx.util.DownloadImage
+import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityShare
+import joshuatee.wx.util.UtilityShortcut
 
 class SevereDashboardActivity : BaseActivity() {
 
