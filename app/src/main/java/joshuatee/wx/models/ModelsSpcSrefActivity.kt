@@ -38,7 +38,9 @@ import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFavorites
 
 class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 

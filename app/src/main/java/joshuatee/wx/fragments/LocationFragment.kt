@@ -38,7 +38,11 @@ import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.util.*
 import joshuatee.wx.objects.*
 import joshuatee.wx.radar.*
-import joshuatee.wx.settings.*
+import joshuatee.wx.settings.Location
+import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.settings.UtilityLocation
+import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.*
 
 class LocationFragment : Fragment() {
