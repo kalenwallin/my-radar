@@ -28,10 +28,12 @@ import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.DownloadTimer
+import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.NotificationPreferences
-import joshuatee.wx.util.*
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.widgets.UtilityWidgetDownload
 import kotlinx.coroutines.*
 
