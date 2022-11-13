@@ -23,7 +23,7 @@ package joshuatee.wx.util
 
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
-import java.util.*
+import java.util.Locale
 import kotlin.math.*
 
 object UtilityMath {

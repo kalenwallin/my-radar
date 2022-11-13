@@ -24,7 +24,7 @@ package joshuatee.wx.ui
 import android.app.DatePickerDialog
 import android.content.Context
 import joshuatee.wx.objects.ObjectDateTime
-import java.util.*
+import java.util.Calendar
 
 //
 // Used in SpcStormReportsActivity
@@ -42,6 +42,7 @@ class DatePicker(context: Context, var year: Int, var month: Int, var day: Int, 
 
     init {
         val datePickerDialog = DatePickerDialog(context, pDateSetListener, year, month, day)
+        // TODO FIXME
         val calendar = Calendar.getInstance()
         calendar.set(Calendar.YEAR, 2004) // 2011-05-27 was the earliest date for filtered, moved to non-filtered and can go back to 2004-03-23
         calendar.set(Calendar.MONTH, 2)

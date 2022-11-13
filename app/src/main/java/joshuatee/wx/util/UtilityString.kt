@@ -25,7 +25,7 @@ import java.util.regex.Pattern
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.common.GlobalVariables
-import java.util.*
+import java.util.Locale
 
 object UtilityString {
 
