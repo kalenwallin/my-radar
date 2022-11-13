@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55745 2022_11_13
+
 ## 55744 2022_11_13
 * [REF] move colorpicker stuff to externalColorChooser/
 * [FIX] run time translation fix for SREF/ESRL/NSSL
