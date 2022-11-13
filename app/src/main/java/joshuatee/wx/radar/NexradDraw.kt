@@ -23,7 +23,10 @@ package joshuatee.wx.radar
 
 import android.opengl.GLSurfaceView
 import android.view.View
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarning
+import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.UtilityLog
