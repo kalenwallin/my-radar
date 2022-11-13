@@ -25,14 +25,21 @@ import android.os.Bundle
 import androidx.core.app.NavUtils
 import androidx.core.app.TaskStackBuilder
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
-import android.view.*
+import android.view.KeyEvent
+import android.view.Menu
+import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.ui.*
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.FavoriteType
+import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.FutureText2
+import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.*
+import joshuatee.wx.util.To
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFavorites
 
 class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
