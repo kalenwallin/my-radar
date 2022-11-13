@@ -36,7 +36,10 @@ import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radarcolorpalettes.ColorPalettes
 import joshuatee.wx.radarcolorpalettes.ColorPalette
-import joshuatee.wx.settings.*
+import joshuatee.wx.settings.Location
+import joshuatee.wx.settings.NotificationPreferences
+import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityHomeScreen
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
