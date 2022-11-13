@@ -29,7 +29,12 @@ import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.*
+import joshuatee.wx.objects.FutureText2
+import joshuatee.wx.objects.FutureBytes2
+import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UtilityLocation
 
 internal object NexradRenderUI {
