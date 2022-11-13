@@ -27,8 +27,13 @@ import android.content.Context
 import android.content.Intent
 import android.view.View
 import android.widget.RemoteViews
-import joshuatee.wx.*
-import joshuatee.wx.activitiesmisc.*
+import joshuatee.wx.R
+import joshuatee.wx.Widget
+import joshuatee.wx.activitiesmisc.HourlyActivity
+import joshuatee.wx.activitiesmisc.SevereDashboardActivity
+import joshuatee.wx.activitiesmisc.TextScreenActivity
+import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
+import joshuatee.wx.activitiesmisc.WfoTextActivity
 import joshuatee.wx.canada.CanadaAlertsActivity
 import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.CanadaTextActivity

@@ -32,7 +32,10 @@ import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.UtilityAwcRadarMosaic
 import joshuatee.wx.radar.UtilityNwsRadarMosaic
-import joshuatee.wx.spc.*
+import joshuatee.wx.spc.UtilitySpc
+import joshuatee.wx.spc.UtilitySpcMeso
+import joshuatee.wx.spc.UtilitySpcMesoInputOutput
+import joshuatee.wx.spc.UtilitySpcSoundings
 import joshuatee.wx.spc.UtilitySpcSwo
 import joshuatee.wx.vis.UtilityGoes
 
