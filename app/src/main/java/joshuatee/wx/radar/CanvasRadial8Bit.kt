@@ -34,7 +34,9 @@ import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.*
+import joshuatee.wx.util.UCARRandomAccessFile
+import joshuatee.wx.util.UtilityIO
+import joshuatee.wx.util.UtilityLog
 import java.io.IOException
 
 internal object CanvasRadial8Bit {

@@ -31,7 +31,10 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.*
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.*
+import joshuatee.wx.util.ProjectionNumbers
+import joshuatee.wx.util.To
+import joshuatee.wx.util.UtilityCities
+import joshuatee.wx.util.UtilityLog
 import java.nio.ByteBuffer
 
 internal object CanvasDraw {
