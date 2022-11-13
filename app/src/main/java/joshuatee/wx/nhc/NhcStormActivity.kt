@@ -32,8 +32,14 @@ import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
-import joshuatee.wx.ui.*
-import joshuatee.wx.util.*
+import joshuatee.wx.ui.BaseActivity
+import joshuatee.wx.ui.CardText
+import joshuatee.wx.ui.HBox
+import joshuatee.wx.ui.Image
+import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.ui.VBox
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityShare
 
 class NhcStormActivity : BaseActivity() {
 
