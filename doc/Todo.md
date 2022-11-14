@@ -6,6 +6,8 @@
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
 
+CurrentConditions - metarSiteCache
+
 
 * [REF] look at import joshuatee.wx.util.*  -- grep -R "import joshuatee.wx.util.\*"|sort
 
