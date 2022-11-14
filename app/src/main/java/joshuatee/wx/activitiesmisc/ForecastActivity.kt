@@ -38,8 +38,7 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.CardCurrentConditions
 import joshuatee.wx.ui.CardHazards
 import joshuatee.wx.ui.PopupMessage
-import joshuatee.wx.ui.SevenDayCard
-import joshuatee.wx.ui.SunRiseCard
+import joshuatee.wx.ui.SevenDayCollection
 import joshuatee.wx.ui.VBox
 
 class ForecastActivity : BaseActivity() {
@@ -61,6 +60,7 @@ class ForecastActivity : BaseActivity() {
     private lateinit var boxHazards: VBox
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
+    private lateinit var sevenDayCollection: SevenDayCollection
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.adhoc_forecast, menu)
@@ -78,6 +78,7 @@ class ForecastActivity : BaseActivity() {
         cardCurrentConditions = CardCurrentConditions(this, 2)
         boxHazards = VBox(this)
         boxForecast = VBox(this)
+        sevenDayCollection = SevenDayCollection(this, boxForecast, scrollView)
         box.addWidget(cardCurrentConditions)
         box.addLayout(boxHazards)
         box.addLayout(boxForecast)
@@ -123,13 +124,14 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun update7Day() {
-        boxForecast.removeChildrenAndLayout()
-        sevenDay.icons.forEachIndexed { index, iconUrl ->
-            val sevenDayCard = SevenDayCard(this, iconUrl, true, sevenDay.forecastList[index])
-            sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
-            boxForecast.addWidget(sevenDayCard)
-        }
-        boxForecast.addWidget(SunRiseCard(this, latLon, scrollView))
+        sevenDayCollection.update(sevenDay, latLon)
+//        boxForecast.removeChildrenAndLayout()
+//        sevenDay.icons.forEachIndexed { index, iconUrl ->
+//            val sevenDayCard = SevenDayCard(this, iconUrl, true, sevenDay.forecastList[index])
+//            sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
+//            boxForecast.addWidget(sevenDayCard)
+//        }
+//        boxForecast.addWidget(SunRiseCard(this, latLon, scrollView))
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

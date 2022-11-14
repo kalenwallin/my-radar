@@ -6,6 +6,7 @@
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
 
+SevenDayCollection.kt use in LocationFragment
 CurrentConditions - metarSiteCache
 
 

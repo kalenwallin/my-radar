@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55745 2022_11_13
+## 55745 2022_11_14
+* [ADD] SevenDayCollection.kt , use in ForecastActivity.kt
 
 ## 55744 2022_11_13
 * [REF] move colorpicker stuff to externalColorChooser/
