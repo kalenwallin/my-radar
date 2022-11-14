@@ -462,18 +462,19 @@ class LocationFragment : Fragment() {
     private fun update7day() {
         if (isAdded) {
             if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
-                boxForecast?.removeChildren()
-                sevenDayCards.clear()
-                sevenDay.icons.forEachIndexed { index, iconUrl ->
-                    val sevenDayCard = SevenDayCard(activityReference, iconUrl, Location.isUS, sevenDay.forecastList[index])
-                    sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
-                    boxForecast?.addWidget(sevenDayCard)
-                    sevenDayCards.add(sevenDayCard)
-                }
-                if (Location.isUS) {
-                    val sunRiseCard = SunRiseCard(activityReference, Location.latLon, scrollView)
-                    boxForecast?.addWidget(sunRiseCard)
-                }
+                sevenDayCollection?.update(sevenDay, Location.latLon, Location.isUS)
+//                boxForecast?.removeChildren()
+//                sevenDayCards.clear()
+//                sevenDay.icons.forEachIndexed { index, iconUrl ->
+//                    val sevenDayCard = SevenDayCard(activityReference, iconUrl, Location.isUS, sevenDay.forecastList[index])
+//                    sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
+//                    boxForecast?.addWidget(sevenDayCard)
+//                    sevenDayCards.add(sevenDayCard)
+//                }
+//                if (Location.isUS) {
+//                    val sunRiseCard = SunRiseCard(activityReference, Location.latLon, scrollView)
+//                    boxForecast?.addWidget(sunRiseCard)
+//                }
             }
             if (!Location.isUS && UIPreferences.homescreenFav.contains("TXT-7DAY2")) {
                 CanadaLegal(activityReference, boxForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
