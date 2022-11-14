@@ -28,13 +28,16 @@ import joshuatee.wx.util.SevenDay
 
 class SevenDayCollection(val context: Context, val boxForecast: VBox, val scrollView: ScrollView) {
 
-    fun update(sevenDay: SevenDay, latLon: LatLon) {
-        boxForecast.removeChildrenAndLayout()
+    fun update(sevenDay: SevenDay, latLon: LatLon, showSunriseCard: Boolean) {
+//        boxForecast.removeChildrenAndLayout()
+        boxForecast.removeChildren()
         sevenDay.icons.forEachIndexed { index, iconUrl ->
             val sevenDayCard = SevenDayCard(context, iconUrl, true, sevenDay.forecastList[index])
             sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
             boxForecast.addWidget(sevenDayCard)
         }
-        boxForecast.addWidget(SunRiseCard(context, latLon, scrollView))
+        if (showSunriseCard) {
+            boxForecast.addWidget(SunRiseCard(context, latLon, scrollView))
+        }
     }
 }

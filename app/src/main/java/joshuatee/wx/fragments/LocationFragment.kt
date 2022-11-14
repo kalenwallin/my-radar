@@ -68,6 +68,7 @@ import joshuatee.wx.ui.CardHSText
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.SevenDayCard
+import joshuatee.wx.ui.SevenDayCollection
 import joshuatee.wx.ui.SunRiseCard
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
@@ -96,6 +97,7 @@ class LocationFragment : Fragment() {
     private var radarForLocation = -1
     private var needForecastData = false
     private var boxForecast: VBox? = null
+    private var sevenDayCollection: SevenDayCollection? = null
     private var boxHazards: VBox? = null
     private val hazardsCards = mutableListOf<CardText>()
     private var dataNotInitialized = true
@@ -214,6 +216,7 @@ class LocationFragment : Fragment() {
         }
         if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
             boxForecast = VBox(activityReference)
+            sevenDayCollection = SevenDayCollection(activityReference, boxForecast!!, scrollView)
         }
     }
 

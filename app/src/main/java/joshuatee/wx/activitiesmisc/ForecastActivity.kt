@@ -124,7 +124,7 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun update7Day() {
-        sevenDayCollection.update(sevenDay, latLon)
+        sevenDayCollection.update(sevenDay, latLon, true)
 //        boxForecast.removeChildrenAndLayout()
 //        sevenDay.icons.forEachIndexed { index, iconUrl ->
 //            val sevenDayCard = SevenDayCard(this, iconUrl, true, sevenDay.forecastList[index])
