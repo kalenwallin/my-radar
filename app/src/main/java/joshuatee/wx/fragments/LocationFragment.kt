@@ -69,7 +69,6 @@ import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.SevenDayCard
 import joshuatee.wx.ui.SevenDayCollection
-import joshuatee.wx.ui.SunRiseCard
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
 
@@ -463,22 +462,13 @@ class LocationFragment : Fragment() {
         if (isAdded) {
             if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
                 sevenDayCollection?.update(sevenDay, Location.latLon, Location.isUS)
-//                boxForecast?.removeChildren()
-//                sevenDayCards.clear()
-//                sevenDay.icons.forEachIndexed { index, iconUrl ->
-//                    val sevenDayCard = SevenDayCard(activityReference, iconUrl, Location.isUS, sevenDay.forecastList[index])
-//                    sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
-//                    boxForecast?.addWidget(sevenDayCard)
-//                    sevenDayCards.add(sevenDayCard)
-//                }
-//                if (Location.isUS) {
-//                    val sunRiseCard = SunRiseCard(activityReference, Location.latLon, scrollView)
-//                    boxForecast?.addWidget(sunRiseCard)
-//                }
+                if (!Location.isUS) {
+                    CanadaLegal(activityReference, boxForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
+                }
             }
-            if (!Location.isUS && UIPreferences.homescreenFav.contains("TXT-7DAY2")) {
-                CanadaLegal(activityReference, boxForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
-            }
+//            if (!Location.isUS && UIPreferences.homescreenFav.contains("TXT-7DAY2")) {
+//                CanadaLegal(activityReference, boxForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
+//            }
         }
     }
 

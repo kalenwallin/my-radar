@@ -125,13 +125,6 @@ class ForecastActivity : BaseActivity() {
 
     private fun update7Day() {
         sevenDayCollection.update(sevenDay, latLon, true)
-//        boxForecast.removeChildrenAndLayout()
-//        sevenDay.icons.forEachIndexed { index, iconUrl ->
-//            val sevenDayCard = SevenDayCard(this, iconUrl, true, sevenDay.forecastList[index])
-//            sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
-//            boxForecast.addWidget(sevenDayCard)
-//        }
-//        boxForecast.addWidget(SunRiseCard(this, latLon, scrollView))
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
