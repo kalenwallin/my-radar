@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55746 2022_11_14
+* [FIX] Local text product viewer navigation drawer background color was not consistent with rest of app
 
 ## 55745 2022_11_14
 * [ADD] SevenDayCollection.kt , use in ForecastActivity.kt / LocationFragment.kt
