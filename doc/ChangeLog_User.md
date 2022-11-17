@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55742 2022_11_TBD (BETA)
+## 55746 2022_11_TBD (BETA)
 * [FIX] TVS was not working
 * [ADD] Hourly using old API no longer shows the date, just weekday/hour similar to Hourly with new API (uses ObjectDateTime.translateTimeForHourly)
 * [FIX] ESRL RAP model was not working correctly
