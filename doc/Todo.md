@@ -5,12 +5,7 @@
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
-
-SevenDayCollection.kt use in LocationFragment
 CurrentConditions - metarSiteCache
-
-
-* [REF] look at import joshuatee.wx.util.*  -- grep -R "import joshuatee.wx.util.\*"|sort
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {
