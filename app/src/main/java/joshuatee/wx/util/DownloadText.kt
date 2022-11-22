@@ -172,11 +172,6 @@ object DownloadText {
                 text = text.replace(Regex("<br>\\s+<br>\\s+"), GlobalVariables.newline).removeHtml()
             }
             prod.contains("FPCN48") -> text = "${GlobalVariables.nwsRadarPub}/data/raw/fp/fpcn48.cwao..txt".getHtmlSep()
-            prod.contains("QPFPFD") -> {
-                val textUrl = GlobalVariables.nwsWPCwebsitePrefix + "/discussions/hpcdiscussions.php?disc=qpfpfd"
-                text = textUrl.getHtmlSep()
-                text = text.parse(RegExp.pre2Pattern)
-            }
             prod.contains("PMDTHR") -> {
                 val url = GlobalVariables.nwsCPCNcepWebsitePrefix + "/products/predictions/threats/threats.php"
                 text = url.getHtmlSep()

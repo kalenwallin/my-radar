@@ -3,6 +3,8 @@
 # Developer ChangeLog
 
 ## 55747 2022_11_22
+* [ADD] RTMA add sectors
+* [REF] DownloadText - remove QPFPFD, product is no longer offered and was removed from WpcText some time ago
 
 ## 55746 2022_11_22
 * [FIX] Local text product viewer navigation drawer background color was not consistent with rest of app
