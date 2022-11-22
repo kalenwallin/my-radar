@@ -176,7 +176,25 @@ class RtmaActivity : VideoRecordActivity() {
 //            R.id.action_a12 -> getAnimate(12)
 //            R.id.action_pause -> objectAnimate.pause()
 
+
+            R.id.action_alaska -> getContentBySector("alaska")
             R.id.action_ca -> getContentBySector("ca")
+            R.id.action_co -> getContentBySector("co")
+            R.id.action_fl -> getContentBySector("fl")
+            R.id.action_guam -> getContentBySector("guam")
+            R.id.action_gulf_coast -> getContentBySector("gulf-coast")
+            R.id.action_mi -> getContentBySector("mi")
+            R.id.action_mid_atl -> getContentBySector("mid-atl")
+            R.id.action_mid_west -> getContentBySector("mid-west")
+            R.id.action_mt -> getContentBySector("mt")
+            R.id.action_nc_sc -> getContentBySector("nc_sc")
+            R.id.action_nd_sd -> getContentBySector("nd_sd")
+            R.id.action_new_eng -> getContentBySector("new-eng")
+            R.id.action_nw_pacific -> getContentBySector("nw-pacific")
+            R.id.action_ohio_valley -> getContentBySector("ohio-valley")
+            R.id.action_sw_us -> getContentBySector("sw_us")
+            R.id.action_tx -> getContentBySector("tx")
+            R.id.action_wi -> getContentBySector("wi")
 
 
             R.id.action_share -> {

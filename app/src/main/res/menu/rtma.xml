@@ -37,6 +37,7 @@
         app:showAsAction="ifRoom" />
 
     <group android:id="@+id/sectors">
+
         <item
             android:id="@+id/action_alaska"
             android:title="Alaska"
@@ -63,7 +64,7 @@
             app:showAsAction="never" />
 
         <item
-            android:id="@+id/action_gulf-coast"
+            android:id="@+id/action_gulf_coast"
             android:title="Gulf Coast"
             app:showAsAction="never" />
 
@@ -73,12 +74,12 @@
             app:showAsAction="never" />
 
         <item
-            android:id="@+id/action_mid-atl"
+            android:id="@+id/action_mid_atl"
             android:title="Mid Atl"
             app:showAsAction="never" />
 
         <item
-            android:id="@+id/action_mid-west"
+            android:id="@+id/action_mid_west"
             android:title="Mid West"
             app:showAsAction="never" />
 
@@ -98,17 +99,17 @@
             app:showAsAction="never" />
 
         <item
-            android:id="@+id/action_new-eng"
+            android:id="@+id/action_new_eng"
             android:title="New Eng"
             app:showAsAction="never" />
 
         <item
-            android:id="@+id/action_nw-pacific"
+            android:id="@+id/action_nw_pacific"
             android:title="Nw Pacific"
             app:showAsAction="never" />
 
         <item
-            android:id="@+id/action_ohio-valley"
+            android:id="@+id/action_ohio_valley"
             android:title="Ohio Valley"
             app:showAsAction="never" />
 

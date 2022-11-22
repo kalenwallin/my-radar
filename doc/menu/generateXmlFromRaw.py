@@ -9,7 +9,7 @@ from typing import List
 
 lines: List[str] = list(open("raw.txt"))
 for line in lines:
-    sector: str = line.strip().strip(",").strip('"')
+    sector: str = line.strip().strip(",").strip('"').replace("-", "_")
     fullName: str = sector.replace("-", " ").replace("_", " ").title()
     print(" " * 8 + "<item")
     print(" " * 12 + "android:id=\"@+id/action_" + sector + "\"")
