@@ -21,22 +21,24 @@
 
 package joshuatee.wx.radar
 
-import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
 
 object UtilityNwsRadarMosaic {
 
     const val baseUrl = "https://radar.weather.gov/ridge/standard/"
 
-    fun getNearest(latLon: LatLon): String {
-        val sites = mutableListOf<RID>()
-        cityToLatLon.forEach { (k, v) ->
-            sites.add(RID(k, v, LatLon.distance(latLon, v, DistanceUnit.MILE).toInt()))
-        }
-        sites.sortBy { it.distance }
-        return sites[0].name
-    }
+//    fun getNearest(latLon: LatLon): String {
+//        val sites = mutableListOf<RID>()
+//        cityToLatLon.forEach { (k, v) ->
+//            sites.add(RID(k, v, LatLon.distance(latLon, v, DistanceUnit.MILE).toInt()))
+//        }
+//        sites.sortBy { it.distance }
+//        return sites[0].name
+//    }
+
+    fun getNearest(latLon: LatLon): String = UtilityLocation.getNearest(latLon, cityToLatLon)
 
     fun get(sector: String) = if (sector == "CONUS") {
         baseUrl + "CONUS-LARGE_0.gif"

@@ -183,6 +183,15 @@ object UtilityLocation {
         return site
     }
 
+    fun getNearest(latLon: LatLon, sectorToLatLon: Map<String, LatLon>): String {
+        val sites = mutableListOf<RID>()
+        sectorToLatLon.forEach { (k, v) ->
+            sites.add(RID(k, v, LatLon.distance(latLon, v, DistanceUnit.MILE).toInt()))
+        }
+        sites.sortBy { it.distance }
+        return sites[0].name
+    }
+
     fun hasAlerts(locNum: Int) = joshuatee.wx.settings.Location.locations[locNum].notification
         || joshuatee.wx.settings.Location.locations[locNum].notificationMcd
         || joshuatee.wx.settings.Location.locations[locNum].ccNotification

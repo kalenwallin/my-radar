@@ -24,6 +24,7 @@ package joshuatee.wx.settings
 import android.content.Context
 import android.content.Intent
 import joshuatee.wx.MyApplication
+import joshuatee.wx.activitiesmisc.RtmaActivity
 import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
@@ -60,10 +61,12 @@ internal object UtilityHomeScreen {
             "HOURLY: Hourly Forecast",
             "CTOF: Celsius to Fahrenheit table"
     )
+
     val localChoicesImg = listOf(
             "RADAR: Local NEXRAD Radar",
             "WEATHERSTORY: Local NWS Weather Story",
-            "WFOWARNINGS: Local NWS Office Warnings"
+            "WFOWARNINGS: Local NWS Office Warnings",
+            "RTMA_TEMP: Real-Time Mesoscale Analysis Temperature"
     )
 
     fun launchOnHomescreen(context: Context, homeScreenImageCards: List<CardHSImage>) {
@@ -169,6 +172,10 @@ internal object UtilityHomeScreen {
         classes["OBS"] = SpcSoundingsActivity::class.java
         classArgs["OBS"] = arrayOf("STATE_LOWER", "")
         classId["OBS"] = SpcSoundingsActivity.URL
+
+        classes["RTMA_TEMP"] = RtmaActivity::class.java
+        classArgs["RTMA_TEMP"] = arrayOf("CONUS", "09")
+        classId["RTMA_TEMP"] = RtmaActivity.RID
 
         if (UIPreferences.useAwcMosaic) {
             classes["RAD_2KM"] = AwcRadarMosaicActivity::class.java

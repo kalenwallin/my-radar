@@ -28,6 +28,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.Extensions.*
+import joshuatee.wx.activitiesmisc.UtilityRtma
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.UtilityAwcRadarMosaic
@@ -74,6 +75,10 @@ object DownloadImage {
                 bitmap = radarMosaic(context)
             }
             "IR_2KM", "WV_2KM", "VIS_2KM" -> needsBitmap = false
+            "RTMA_TEMP" -> {
+                val sector = UtilityRtma.getNearest(Location.latLon)
+                url = UtilityRtma.getUrlForHomeScreen(sector)
+            }
             "VIS_CONUS" -> {
                 needsBitmap = false
                 bitmap = UtilityGoes.getImage("02", "CONUS").getImage()
@@ -241,9 +246,10 @@ object DownloadImage {
             "STRPT" -> url = UtilitySpc.getStormReportsTodayUrl()
             else -> needsBitmap = false
         }
-        if (needsBitmap) {
-            bitmap = url.getImage()
+        return if (needsBitmap) {
+            url.getImage()
+        } else {
+            bitmap
         }
-        return bitmap
     }
 }
