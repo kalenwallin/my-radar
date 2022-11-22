@@ -96,10 +96,10 @@ object UtilityRtma {
         return "https://mag.ncep.noaa.gov/data/rtma/${currentRun}/rtma_${sector}_000_${code}.gif"
     }
 
-    fun getUrlForHomeScreen(sector: String): String {
+    fun getUrlForHomeScreen(product: String, sector: String): String {
         val runTimes = getTimes()
         val runTime = runTimes.first()
         val currentRun = runTime.split(" ").getOrNull(1) ?: ""
-        return "https://mag.ncep.noaa.gov/data/rtma/$currentRun/rtma_${sector}_000_2m_temp.gif"
+        return "https://mag.ncep.noaa.gov/data/rtma/$currentRun/rtma_${sector}_000_${product}.gif"
     }
 }

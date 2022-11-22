@@ -66,7 +66,9 @@ internal object UtilityHomeScreen {
             "RADAR: Local NEXRAD Radar",
             "WEATHERSTORY: Local NWS Weather Story",
             "WFOWARNINGS: Local NWS Office Warnings",
-            "RTMA_TEMP: Real-Time Mesoscale Analysis Temperature"
+            "RTMA_DEW: Real-Time Mesoscale Analysis Dew Point",
+            "RTMA_TEMP: Real-Time Mesoscale Analysis Temperature",
+            "RTMA_WIND: Real-Time Mesoscale Analysis Wind"
     )
 
     fun launchOnHomescreen(context: Context, homeScreenImageCards: List<CardHSImage>) {
@@ -173,9 +175,17 @@ internal object UtilityHomeScreen {
         classArgs["OBS"] = arrayOf("STATE_LOWER", "")
         classId["OBS"] = SpcSoundingsActivity.URL
 
+        classes["RTMA_DEW"] = RtmaActivity::class.java
+        classArgs["RTMA_DEW"] = arrayOf("RTMA_DEW", "09")
+        classId["RTMA_DEW"] = RtmaActivity.RID
+
         classes["RTMA_TEMP"] = RtmaActivity::class.java
-        classArgs["RTMA_TEMP"] = arrayOf("CONUS", "09")
+        classArgs["RTMA_TEMP"] = arrayOf("RTMA_TEMP", "09")
         classId["RTMA_TEMP"] = RtmaActivity.RID
+
+        classes["RTMA_WIND"] = RtmaActivity::class.java
+        classArgs["RTMA_WIND"] = arrayOf("RTMA_WIND", "09")
+        classId["RTMA_WIND"] = RtmaActivity.RID
 
         if (UIPreferences.useAwcMosaic) {
             classes["RAD_2KM"] = AwcRadarMosaicActivity::class.java

@@ -4,6 +4,7 @@
 
 ## 55747 2022_11_22
 * [ADD] RTMA add sectors
+* [ADD] RTMA add dew/wind as homescreen options
 * [REF] DownloadText - remove QPFPFD, product is no longer offered and was removed from WpcText some time ago
 
 ## 55746 2022_11_22
