@@ -75,9 +75,9 @@ object DownloadImage {
                 bitmap = radarMosaic(context)
             }
             "IR_2KM", "WV_2KM", "VIS_2KM" -> needsBitmap = false
-            "RTMA_DEW" -> url = UtilityRtma.getUrlForHomeScreen("2m_dwpt", UtilityRtma.getNearest(Location.latLon))
-            "RTMA_TEMP" -> url = UtilityRtma.getUrlForHomeScreen("2m_temp", UtilityRtma.getNearest(Location.latLon))
-            "RTMA_WIND" -> url = UtilityRtma.getUrlForHomeScreen("10m_wnd", UtilityRtma.getNearest(Location.latLon))
+            "RTMA_DEW" -> url = UtilityRtma.getUrlForHomeScreen("2m_dwpt")
+            "RTMA_TEMP" -> url = UtilityRtma.getUrlForHomeScreen("2m_temp")
+            "RTMA_WIND" -> url = UtilityRtma.getUrlForHomeScreen("10m_wnd")
             "VIS_CONUS" -> {
                 needsBitmap = false
                 bitmap = UtilityGoes.getImage("02", "CONUS").getImage()

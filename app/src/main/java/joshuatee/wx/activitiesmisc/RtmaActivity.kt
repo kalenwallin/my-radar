@@ -90,10 +90,9 @@ class RtmaActivity : VideoRecordActivity() {
         objectToolbar.connectClick { navDrawer.open() }
         touchImage.setMaxZoom(8.0f)
         touchImage.connect(navDrawer) { getContent() }
-        //readPrefs()
+        readPrefs()
         sector = UtilityRtma.getNearest(Location.latLon)
         FutureVoid(this, ::getRunTime, ::getContent)
-        //getContent(sector)
     }
 
     private fun getRunTime() {
@@ -101,15 +100,13 @@ class RtmaActivity : VideoRecordActivity() {
     }
 
     private fun getContent() {
-//        this.sector = sector
-        //writePrefs()
-        //setTitle(UtilityGoes.sectorToName[sector] ?: "","RTMA" + navDrawer.getLabel())
+        setTitle(sector, navDrawer.getLabel())
         FutureBytes(this, UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(0) ?: ""), ::display)
     }
 
     private fun getContentBySector(sector: String) {
         this.sector = sector
-        //setTitle(UtilityGoes.sectorToName[sector] ?: "","RTMA" + navDrawer.getLabel())
+        setTitle(sector, navDrawer.getLabel())
         FutureBytes(this, UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(0) ?: ""), ::display)
     }
 
@@ -140,24 +137,9 @@ class RtmaActivity : VideoRecordActivity() {
     }
 
     private fun readPrefs() {
-        if (arguments.isNotEmpty() && arguments[0] == "") {
-            sector = Utility.readPref(this, "GOES16_SECTOR", sector)
-            navDrawer.index = Utility.readPrefInt(this, "GOES16_IMG_FAV_IDX", 0)
-        } else if (arguments.size > 1 && arguments[0].contains("http")) {
-            // NHC floater
-            goesFloater = true
-            goesFloaterUrl = arguments[0]
-            navDrawer.index = 0
-            sector = goesFloaterUrl
-            savePrefs = false
-        } else {
-            if (arguments.size > 1) {
-                sector = arguments[0]
-                navDrawer.index = To.int(arguments[1])
-                savePrefs = false
-            }
+        if (arguments.isNotEmpty()) {
+            navDrawer.index = UtilityRtma.codes.indexOf(arguments[0])
         }
-        oldSector = sector
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -166,13 +148,13 @@ class RtmaActivity : VideoRecordActivity() {
         }
         when (item.itemId) {
             R.id.action_pin -> UtilityShortcut.create(this, ShortcutType.GOES16)
-            R.id.action_animate -> {
-                if (objectAnimate.isRunning()) {
-                    objectAnimate.stop()
-                } else {
-                    getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
-                }
-            }
+//            R.id.action_animate -> {
+//                if (objectAnimate.isRunning()) {
+//                    objectAnimate.stop()
+//                } else {
+//                    getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
+//                }
+//            }
 //            R.id.action_a12 -> getAnimate(12)
 //            R.id.action_pause -> objectAnimate.pause()
 
@@ -220,11 +202,11 @@ class RtmaActivity : VideoRecordActivity() {
         super.onStop()
     }
 
-    private fun getAnimate(frameCount: Int) {
-        if (!goesFloater) {
-            objectAnimate.animateClicked({}) { UtilityGoes.getAnimation(navDrawer.url, sector, frameCount) }
-        } else {
-            objectAnimate.animateClicked({}) { UtilityGoes.getAnimationGoesFloater(navDrawer.url, sector, frameCount) }
-        }
-    }
+//    private fun getAnimate(frameCount: Int) {
+//        if (!goesFloater) {
+//            objectAnimate.animateClicked({}) { UtilityGoes.getAnimation(navDrawer.url, sector, frameCount) }
+//        } else {
+//            objectAnimate.animateClicked({}) { UtilityGoes.getAnimationGoesFloater(navDrawer.url, sector, frameCount) }
+//        }
+//    }
 }

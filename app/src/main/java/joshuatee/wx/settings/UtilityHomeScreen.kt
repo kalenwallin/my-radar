@@ -176,15 +176,15 @@ internal object UtilityHomeScreen {
         classId["OBS"] = SpcSoundingsActivity.URL
 
         classes["RTMA_DEW"] = RtmaActivity::class.java
-        classArgs["RTMA_DEW"] = arrayOf("RTMA_DEW", "09")
+        classArgs["RTMA_DEW"] = arrayOf("2m_dwpt")
         classId["RTMA_DEW"] = RtmaActivity.RID
 
         classes["RTMA_TEMP"] = RtmaActivity::class.java
-        classArgs["RTMA_TEMP"] = arrayOf("RTMA_TEMP", "09")
+        classArgs["RTMA_TEMP"] = arrayOf("2m_temp")
         classId["RTMA_TEMP"] = RtmaActivity.RID
 
         classes["RTMA_WIND"] = RtmaActivity::class.java
-        classArgs["RTMA_WIND"] = arrayOf("RTMA_WIND", "09")
+        classArgs["RTMA_WIND"] = arrayOf("10m_wnd")
         classId["RTMA_WIND"] = RtmaActivity.RID
 
         if (UIPreferences.useAwcMosaic) {

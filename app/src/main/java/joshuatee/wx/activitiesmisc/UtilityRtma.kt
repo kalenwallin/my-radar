@@ -23,6 +23,7 @@ package joshuatee.wx.activitiesmisc
 
 import joshuatee.wx.Extensions.getHtml
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.UtilityString
 
@@ -96,7 +97,8 @@ object UtilityRtma {
         return "https://mag.ncep.noaa.gov/data/rtma/${currentRun}/rtma_${sector}_000_${code}.gif"
     }
 
-    fun getUrlForHomeScreen(product: String, sector: String): String {
+    fun getUrlForHomeScreen(product: String): String {
+        val sector = getNearest(Location.latLon)
         val runTimes = getTimes()
         val runTime = runTimes.first()
         val currentRun = runTime.split(" ").getOrNull(1) ?: ""

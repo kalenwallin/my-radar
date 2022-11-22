@@ -13,7 +13,10 @@
 ## 55746 2022_11_22
 * [FIX] Local text product viewer navigation drawer background color was not consistent with rest of app
 * [ADD] RTMA_TEMP (Real-Time Mesoscale Analysis) as a Homescreen option in the generic images menu
-        more details on the product [https://nws.weather.gov/products/viewItem.php?selrow=539](https://nws.weather.gov/products/viewItem.php?selrow=539)
+
+        more details on the product: [https://nws.weather.gov/products/viewItem.php?selrow=539](https://nws.weather.gov/products/viewItem.php?selrow=539)
+
+        graphics are from here: [https://mag.ncep.noaa.gov/observation-type-area.php](https://mag.ncep.noaa.gov/observation-type-area.php)
 
 ## 55745 2022_11_14
 * [ADD] SevenDayCollection.kt , use in ForecastActivity.kt / LocationFragment.kt
