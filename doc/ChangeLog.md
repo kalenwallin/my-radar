@@ -2,6 +2,9 @@
 
 # Developer ChangeLog
 
+## 55748 2022_11_22
+*
+
 ## 55747 2022_11_22
 * [ADD] RTMA add sectors
 * [ADD] RTMA add dew/wind as homescreen options
