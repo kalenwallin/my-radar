@@ -38,21 +38,94 @@
 
     <group android:id="@+id/sectors">
         <item
-            android:id="@+id/action_FD"
-            android:title="@string/full_disk_goes_east"
+            android:id="@+id/action_alaska"
+            android:title="Alaska"
             app:showAsAction="never" />
+
         <item
-            android:id="@+id/action_FD_G17"
-            android:title="@string/full_disk_goes_west"
+            android:id="@+id/action_ca"
+            android:title="Ca"
             app:showAsAction="never" />
+
         <item
-            android:id="@+id/action_CONUS"
-            android:title="@string/conus_goes_east"
+            android:id="@+id/action_co"
+            android:title="Co"
             app:showAsAction="never" />
+
         <item
-            android:id="@+id/action_CONUS_G17"
-            android:title="@string/pacus_goes_west"
+            android:id="@+id/action_fl"
+            android:title="Fl"
             app:showAsAction="never" />
-        
+
+        <item
+            android:id="@+id/action_guam"
+            android:title="Guam"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_gulf-coast"
+            android:title="Gulf Coast"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_mi"
+            android:title="Mi"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_mid-atl"
+            android:title="Mid Atl"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_mid-west"
+            android:title="Mid West"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_mt"
+            android:title="Mt"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_nc_sc"
+            android:title="Nc Sc"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_nd_sd"
+            android:title="Nd Sd"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_new-eng"
+            android:title="New Eng"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_nw-pacific"
+            android:title="Nw Pacific"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_ohio-valley"
+            android:title="Ohio Valley"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_sw_us"
+            android:title="Sw Us"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_tx"
+            android:title="Tx"
+            app:showAsAction="never" />
+
+        <item
+            android:id="@+id/action_wi"
+            android:title="Wi"
+            app:showAsAction="never" />
+
     </group>
 </menu>
