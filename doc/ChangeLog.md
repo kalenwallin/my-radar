@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55747 2022_11_22
+
 ## 55746 2022_11_22
 * [FIX] Local text product viewer navigation drawer background color was not consistent with rest of app
 * [ADD] RTMA_TEMP (Real-Time Mesoscale Analysis) as a Homescreen option in the generic images menu
