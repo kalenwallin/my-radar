@@ -2,8 +2,8 @@
 
 # Developer ChangeLog
 
-## 55748 2022_11_22
-*
+## 55748 2022_11_23
+* [ADD] RTMA add times
 
 ## 55747 2022_11_22
 * [ADD] RTMA add sectors
