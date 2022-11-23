@@ -32,6 +32,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.ui.ImagesCollection
 import joshuatee.wx.ui.NavDrawer
@@ -65,6 +66,9 @@ class ImageCollectionActivity : VideoRecordActivity() {
         actionAnimate.isVisible = false
         if (navDrawer.url.contains("jma") && imageCollection.title == "GOESFD") {
             actionAnimate.isVisible = true
+        }
+        if (imageCollection.title != "Observations") {
+            menu.findItem(R.id.action_rtma).isVisible = false
         }
         return super.onPrepareOptionsMenu(menu)
     }
@@ -118,6 +122,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
         }
         when (item.itemId) {
             R.id.action_animate -> getAnimate()
+            R.id.action_rtma -> Route.rtma(this)
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {

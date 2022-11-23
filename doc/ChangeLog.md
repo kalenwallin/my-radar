@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55749 2022_11_23
+* [ADD] RTMA accessible via Observations (main submenu)
 
 ## 55748 2022_11_23
 * [ADD] RTMA add times
