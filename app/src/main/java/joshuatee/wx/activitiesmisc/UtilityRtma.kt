@@ -89,7 +89,7 @@ object UtilityRtma {
     fun getTimes(): List<String> {
         val html = "https://mag.ncep.noaa.gov/observation-parameter.php?group=Observations%20and%20Analyses&obstype=RTMA&area=MI&ps=area".getHtml()
         // title="20221116 00 UTC"
-        return UtilityString.parseColumn(html, "([0-9]{8} [0-9]{2} UTC)")
+        return UtilityString.parseColumn(html, "([0-9]{8} [0-9]{2} UTC)").distinct()
     }
 
     fun getUrl(code: String, sector: String, runTime: String): String {

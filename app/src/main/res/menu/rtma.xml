@@ -31,6 +31,10 @@
 <!--        android:title="@string/label_pause"-->
 <!--        app:showAsAction="always" />-->
     <item
+        android:id="@+id/action_time"
+        android:title=""
+        app:showAsAction="always" />
+    <item
         android:id="@+id/action_share"
         android:icon="@drawable/ic_share_24dp"
         android:title="@string/label_share"

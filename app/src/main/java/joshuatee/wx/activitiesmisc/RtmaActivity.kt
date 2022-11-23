@@ -32,27 +32,19 @@ import joshuatee.wx.objects.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.settings.Location
-import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.NavDrawer
+import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.TouchImage
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 import joshuatee.wx.util.UtilityShortcut
-import joshuatee.wx.util.To
-import joshuatee.wx.vis.UtilityGoes
 
 class RtmaActivity : VideoRecordActivity() {
 
     //
-    // GOES 16 / GOES 17 image viewer
-    // https://www.star.nesdis.noaa.gov/GOES/index.php
+    // RTMA
+    // https://mag.ncep.noaa.gov/observation-type-area.php
     //
-    // Misc tab, ObjectWidgetGeneric.kt have: arrayOf("CONUS", "09")
-    // NHC has arrayOf(url, "")
-    // Cloud icon has arrayOf("")
-    //
-    //  arg1: sector or url(NHC) (ie "CONUS") or ""
-    //  arg2 (optional): product (ie "09", "23" is lightning) or for NHC ""
+    //  arg1: product (ex. "10m_wnd")
     //
 
     companion object { const val RID = "" }
@@ -60,15 +52,12 @@ class RtmaActivity : VideoRecordActivity() {
     private lateinit var objectAnimate: ObjectAnimate
     private lateinit var touchImage: TouchImage
     private lateinit var navDrawer: NavDrawer
-    private var sector = "cgl"
-    private var oldSector = "cgl"
-    private var savePrefs = true
+    private var sector = ""
+    private var oldSector = ""
     private lateinit var arguments: Array<String>
-    private val prefImagePosition = "GOES16_IMG"
-    // NHC
-    var goesFloater = false
-    private var goesFloaterUrl = ""
+    private val prefImagePosition = "RTMA_IMG"
     private var runTimes = listOf<String>()
+    private var runTimeIndex = 0
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.rtma, menu)
@@ -77,6 +66,7 @@ class RtmaActivity : VideoRecordActivity() {
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         objectAnimate.setButton(menu)
+        menu.findItem(R.id.action_time).title = runTimes.firstOrNull() ?: ""
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -92,16 +82,18 @@ class RtmaActivity : VideoRecordActivity() {
         touchImage.connect(navDrawer) { getContent() }
         readPrefs()
         sector = UtilityRtma.getNearest(Location.latLon)
+        oldSector = sector
         FutureVoid(this, ::getRunTime, ::getContent)
     }
 
     private fun getRunTime() {
         runTimes = UtilityRtma.getTimes()
+        invalidateOptionsMenu()
     }
 
     private fun getContent() {
         setTitle(sector, navDrawer.getLabel())
-        FutureBytes(this, UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(0) ?: ""), ::display)
+        FutureBytes(this, UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(runTimeIndex) ?: ""), ::display)
     }
 
     private fun getContentBySector(sector: String) {
@@ -129,13 +121,6 @@ class RtmaActivity : VideoRecordActivity() {
         navDrawer.onConfigurationChanged(newConfig)
     }
 
-    private fun writePrefs() {
-//        if (savePrefs) {
-//            Utility.writePref(this, "GOES16_SECTOR", sector)
-//            Utility.writePrefInt(this, "GOES16_IMG_FAV_IDX", navDrawer.index)
-//        }
-    }
-
     private fun readPrefs() {
         if (arguments.isNotEmpty()) {
             navDrawer.index = UtilityRtma.codes.indexOf(arguments[0])
@@ -147,18 +132,7 @@ class RtmaActivity : VideoRecordActivity() {
             return true
         }
         when (item.itemId) {
-            R.id.action_pin -> UtilityShortcut.create(this, ShortcutType.GOES16)
-//            R.id.action_animate -> {
-//                if (objectAnimate.isRunning()) {
-//                    objectAnimate.stop()
-//                } else {
-//                    getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
-//                }
-//            }
-//            R.id.action_a12 -> getAnimate(12)
-//            R.id.action_pause -> objectAnimate.pause()
-
-
+            R.id.action_time -> ObjectDialogue.generic(this, runTimes, ::getContent) { i -> runTimeIndex = i }
             R.id.action_alaska -> getContentBySector("alaska")
             R.id.action_ca -> getContentBySector("ca")
             R.id.action_co -> getContentBySector("co")
@@ -177,8 +151,6 @@ class RtmaActivity : VideoRecordActivity() {
             R.id.action_sw_us -> getContentBySector("sw_us")
             R.id.action_tx -> getContentBySector("tx")
             R.id.action_wi -> getContentBySector("wi")
-
-
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
@@ -201,12 +173,4 @@ class RtmaActivity : VideoRecordActivity() {
         touchImage.imgSavePosnZoom(prefImagePosition)
         super.onStop()
     }
-
-//    private fun getAnimate(frameCount: Int) {
-//        if (!goesFloater) {
-//            objectAnimate.animateClicked({}) { UtilityGoes.getAnimation(navDrawer.url, sector, frameCount) }
-//        } else {
-//            objectAnimate.animateClicked({}) { UtilityGoes.getAnimationGoesFloater(navDrawer.url, sector, frameCount) }
-//        }
-//    }
 }
