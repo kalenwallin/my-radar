@@ -52,14 +52,14 @@ object UtilityRtma {
         "mid-atl",
         "mid-west",
         "mt",
-        "nc",
-        "nd",
+        "nc_sc",
+        "nd_sd",
         "new-eng",
         "nw-pacific",
         "ohio-valley",
-        "sw",
+        "sw_us",
         "tx",
-        "wx"
+        "wi"
     )
 
     // approx based off inspection
