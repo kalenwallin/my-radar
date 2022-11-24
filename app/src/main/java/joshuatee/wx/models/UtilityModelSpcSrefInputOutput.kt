@@ -56,12 +56,12 @@ internal object UtilityModelSpcSrefInputOutput {
         return UtilityImg.getBitmapAddWhiteBackground(context, url)
     }
 
-    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
-        AnimationDrawable()
-    } else {
-        val bitmaps = (om.timeIndex until om.times.size).map {
-            getImage(context, om, om.times[it].split(" ").getOrNull(0) ?: "")
-        }
-        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
-    }
+//    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+//        AnimationDrawable()
+//    } else {
+//        val bitmaps = (om.timeIndex until om.times.size).map {
+//            getImage(context, om, om.times[it].split(" ").getOrNull(0) ?: "")
+//        }
+//        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+//    }
 }

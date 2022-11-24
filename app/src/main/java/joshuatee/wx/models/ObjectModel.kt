@@ -173,7 +173,8 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
             ModelType.ESRL -> UtilityModelEsrlInputOutput.getAnimation(activity, this)
             ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getAnimation(activity, this)
             ModelType.NCEP -> UtilityModelNcepInputOutput.getAnimation(activity, this)
-            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getAnimation(activity, this)
+//            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getAnimation(activity, this)
+            ModelType.SPCSREF -> UtilityModels.getAnimation(activity, this, UtilityModelSpcSrefInputOutput::getImage)
             ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getAnimation(activity, this)
             ModelType.SPCHRRR -> UtilityModelSpcHrrrInputOutput.getAnimation(activity, this, overlayImg)
         }
