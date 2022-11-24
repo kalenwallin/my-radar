@@ -92,5 +92,5 @@ internal object UtilityModelSpcHrrrInputOutput {
         return time.format(timeFormatString)
     }
 
-    private fun formatTime(time: String) = "0$time"
+    private fun formatTime(time: String): String = "0$time"
 }
