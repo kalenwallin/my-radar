@@ -169,18 +169,11 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     fun getAnimate(index: Int, overlayImg: List<String>): AnimationDrawable {
         currentParam = displayData.param[index]
         return when (modelType) {
-//            ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getAnimation(activity, this)
             ModelType.WPCGEFS -> UtilityModels.getAnimation(activity, this, UtilityModelWpcGefsInputOutput::getImage)
-//            ModelType.ESRL -> UtilityModelEsrlInputOutput.getAnimation(activity, this)
             ModelType.ESRL -> UtilityModels.getAnimation(activity, this, UtilityModelEsrlInputOutput::getImage)
-
-//            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getAnimation(activity, this)
             ModelType.NSSL -> UtilityModels.getAnimation(activity, this, UtilityModelNsslWrfInputOutput::getImage)
-//            ModelType.NCEP -> UtilityModelNcepInputOutput.getAnimation(activity, this)
             ModelType.NCEP -> UtilityModels.getAnimation(activity, this, UtilityModelNcepInputOutput::getImage)
-//            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getAnimation(activity, this)
             ModelType.SPCSREF -> UtilityModels.getAnimation(activity, this, UtilityModelSpcSrefInputOutput::getImage)
-//            ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getAnimation(activity, this)
             ModelType.SPCHREF -> UtilityModels.getAnimation(activity, this, UtilityModelSpcHrefInputOutput::getImage)
             ModelType.SPCHRRR -> UtilityModelSpcHrrrInputOutput.getAnimation(activity, this, overlayImg)
         }
