@@ -57,7 +57,7 @@ object UtilityUS {
     //
     // Legacy forecast support
     //
-    fun getLocationHtml(x: String, y: String) =
+    fun getLocationHtml(x: String, y: String): String =
         "https://forecast.weather.gov/MapClick.php?lat=$x&lon=$y&unit=0&lg=english&FcstType=dwml".getHtmlWithNewLine()
 
     fun getSevenDayLegacy(html: String): SevenDayDataLegacy {
@@ -100,6 +100,7 @@ object UtilityUS {
                 weatherSummaryList.add((m.group(1) ?: "").replace("\"",""))
             }
         } catch (e: Exception) {
+            UtilityLog.handleException(e)
         }
         try {
             m = GlobalVariables.utilUSPeriodNamePattern.matcher(raw_data[15])
@@ -108,6 +109,7 @@ object UtilityUS {
                 timeP12n13List.add((m.group(1) ?: "").replace("\"",""))
             }
         } catch (e: Exception) {
+            UtilityLog.handleException(e)
         }
         try {
             m = GlobalVariables.utilUSPeriodNamePattern.matcher(raw_data[16])
@@ -116,6 +118,7 @@ object UtilityUS {
                 timeP24n7List.add((m.group(1) ?: "").replace("\"",""))
             }
         } catch (e: Exception) {
+            UtilityLog.handleException(e)
         }
         if (timeP24n7List.size > 1 && timeP24n7List[1].contains("night")) {
             minTemp[1] = minTemp[1].replace("\\s*".toRegex(),"")
@@ -182,7 +185,7 @@ object UtilityUS {
         return sb.toString().replace("Chance","Chc").replace("Thunderstorms","Tstorms")
     }
 
-    val regexpList = listOf(
+    private val regexpList = listOf(
             "<temperature type=.apparent. units=.Fahrenheit..*?>(.*?)</temperature>",
             "<temperature type=.dew point. units=.Fahrenheit..*?>(.*?)</temperature>",
             "<direction type=.wind.*?>(.*?)</direction>",
