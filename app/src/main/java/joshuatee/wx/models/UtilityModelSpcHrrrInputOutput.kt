@@ -44,7 +44,6 @@ internal object UtilityModelSpcHrrrInputOutput {
             val htmlRunStatus = (GlobalVariables.nwsSPCwebsitePrefix + "/exper/hrrr/data/hrrr3/cron.log").getHtml()
             runData.validTime = htmlRunStatus.parse("Latest Run: ([0-9]{10})")
             runData.mostRecentRun = runData.validTime
-            runData.listRunAdd(runData.mostRecentRun)
             val runTimes = htmlRunStatus.parseColumn("Run: ([0-9]{8}/[0-9]{4})")
             runTimes.reversed().filterNot { it.contains("Latest Run:") }.forEach {
                 runData.listRunAdd(it.replace("/", "").dropLast(2))
