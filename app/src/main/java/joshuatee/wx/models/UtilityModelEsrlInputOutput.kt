@@ -21,11 +21,9 @@
 
 package joshuatee.wx.models
 
-import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.drawable.AnimationDrawable
+import android.content.Context
 import java.util.Locale
-import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.util.UtilityString
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.ObjectDateTime
@@ -59,7 +57,7 @@ internal object UtilityModelEsrlInputOutput {
         return runData
     }
 
-    fun getImage(om: ObjectModel, time: String): Bitmap {
+    fun getImage(context: Context, om: ObjectModel, time: String): Bitmap {
         val parentModel = when (om.model) {
             "RAP_NCEP" -> "RAP"
             "HRRR_NCEP" ->  "HRRR"
@@ -99,13 +97,13 @@ internal object UtilityModelEsrlInputOutput {
         return imgUrl.getImage()
     }
 
-    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
-        AnimationDrawable()
-    } else {
-        val timeList = om.times
-        val bitmaps = (om.timeIndex until timeList.size).map {
-            getImage(om, timeList[it].split(" ").getOrNull(0) ?: "")
-        }
-        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
-    }
+//    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+//        AnimationDrawable()
+//    } else {
+//        //val timeList = om.times
+//        val bitmaps = (om.timeIndex until om.times.size).map {
+//            getImage(om, om.times[it].split(" ").getOrNull(0) ?: "")
+//        }
+//        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+//    }
 }

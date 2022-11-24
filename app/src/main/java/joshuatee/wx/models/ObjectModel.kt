@@ -157,7 +157,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
         currentParam = displayData.param[index]
         return when (modelType) {
             ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getImage(activity,this, time)
-            ModelType.ESRL -> UtilityModelEsrlInputOutput.getImage(this, time)
+            ModelType.ESRL -> UtilityModelEsrlInputOutput.getImage(activity,this, time)
             ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getImage(activity, this, time)
             ModelType.NCEP -> UtilityModelNcepInputOutput.getImage(this, time)
             ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getImage(activity, this, time)
@@ -171,7 +171,9 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
         return when (modelType) {
 //            ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getAnimation(activity, this)
             ModelType.WPCGEFS -> UtilityModels.getAnimation(activity, this, UtilityModelWpcGefsInputOutput::getImage)
-            ModelType.ESRL -> UtilityModelEsrlInputOutput.getAnimation(activity, this)
+//            ModelType.ESRL -> UtilityModelEsrlInputOutput.getAnimation(activity, this)
+            ModelType.ESRL -> UtilityModels.getAnimation(activity, this, UtilityModelEsrlInputOutput::getImage)
+
 //            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getAnimation(activity, this)
             ModelType.NSSL -> UtilityModels.getAnimation(activity, this, UtilityModelNsslWrfInputOutput::getImage)
             ModelType.NCEP -> UtilityModelNcepInputOutput.getAnimation(activity, this)
