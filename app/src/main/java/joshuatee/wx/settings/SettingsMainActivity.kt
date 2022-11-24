@@ -90,6 +90,4 @@ class SettingsMainActivity : BaseActivity() {
             Utility.writePref(this, "RESTART_NOTIF", "false")
         }
     }
-
-
 }

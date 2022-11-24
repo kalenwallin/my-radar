@@ -72,12 +72,13 @@ internal object UtilityModelNcepInputOutput {
         return imgUrl.getImage()
     }
 
-    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable {
-        if (om.spinnerTimeValue == -1) {
-            return AnimationDrawable()
-        }
+    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+        AnimationDrawable()
+    } else {
         val timeList = om.times
-        val bitmaps = (om.timeIndex until timeList.size).map { getImage(om, timeList[it].split(" ").getOrNull(0) ?: "") }
-        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+        val bitmaps = (om.timeIndex until timeList.size).map {
+            getImage(om, timeList[it].split(" ").getOrNull(0) ?: "")
+        }
+        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
 }
