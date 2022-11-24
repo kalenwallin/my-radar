@@ -70,14 +70,14 @@ internal object UtilityModelSpcHrrrInputOutput {
         return UtilityImg.layerDrawableToBitmap(layers)
     }
 
-    fun getAnimation(context: Context, om: ObjectModel, overlayImg: List<String>): AnimationDrawable {
-        if (om.spinnerTimeValue == -1) {
-            return AnimationDrawable()
-        }
+    fun getAnimation(context: Context, om: ObjectModel, overlayImg: List<String>): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+        AnimationDrawable()
+    } else {
         val bitmaps = (om.timeIndex until om.times.size).map { k ->
-            getImage(context, om, om.times[k].split(" ").dropLastWhile { it.isEmpty() }.getOrNull(0) ?: "", overlayImg)
+            getImage(context, om, om.times[k].split(" ").dropLastWhile { it.isEmpty() }.getOrNull(0)
+                    ?: "", overlayImg)
         }
-        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
 
     private fun getSectorCode(sectorName: String): String =

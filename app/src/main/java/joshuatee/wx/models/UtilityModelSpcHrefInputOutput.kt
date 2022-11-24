@@ -117,13 +117,12 @@ internal object UtilityModelSpcHrefInputOutput {
         return UtilityImg.layerDrawableToBitmap(layers)
     }
 
-    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable {
-        if (om.spinnerTimeValue == -1) {
-            return AnimationDrawable()
-        }
+    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+        AnimationDrawable()
+    } else {
         val bitmaps = (om.timeIndex until om.times.size).map {
             getImage(context, om, om.times[it].split(" ").getOrNull(0) ?: "")
         }
-        return UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
 }
