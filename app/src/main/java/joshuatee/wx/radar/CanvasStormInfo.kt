@@ -65,6 +65,7 @@ object CanvasStormInfo {
         val motion = data.parseColumn(pattern2)
         var posnStr = ""
         var motionStr = ""
+        // TODO FIXME
         posn.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
             .forEach {
                 posnStr += it.replace("/", " ")

@@ -47,11 +47,7 @@ object CanvasWindbarbs {
         paint.style = Style.FILL
         paint.strokeWidth = 2.0f
         canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
-        if (isGust) {
-            paint.color = Color.RED
-        } else {
-            paint.color = RadarPreferences.colorObsWindbarbs
-        }
+        paint.color = if (isGust) Color.RED else RadarPreferences.colorObsWindbarbs
         paint.textSize = textSize.toFloat()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         val stormList = mutableListOf<Double>()
@@ -100,10 +96,7 @@ object CanvasWindbarbs {
                         ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(end, degree2, barbOffset + startLength + j.toDouble() * arrowSpacing * nmScaleFactor * barbLengthScaleFactor)
                         stormList += NexradLevel3Common.drawLine(ec, projectionNumbers, degree2 - arrowBend * 2.0, startLength + arrowLength * nmScaleFactor)
                     }
-                    var halfBarbOffsetFudge = 0.0
-                    if (oneHalfBarb) {
-                        halfBarbOffsetFudge = nmScaleFactor * 1.0
-                    }
+                    val halfBarbOffsetFudge = if (oneHalfBarb) nmScaleFactor * 1.0 else 0.0
                     if (halfBarb) {
                         ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(
                                 end,
