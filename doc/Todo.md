@@ -1,9 +1,6 @@
 
 # TODOs
 
-## RTMA
-* ability to choose older times
-
 ## Refactor
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
