@@ -132,11 +132,7 @@ internal object NexradLevel3WindBarbs {
                         startLength + arrowLength * nmScaleFactor)
                     index += 1
                 }
-                // TODO ternary
-                var halfBarbOffsetFudge = 0.0
-                if (oneHalfBarb) {
-                    halfBarbOffsetFudge = nmScaleFactor * 1.0
-                }
+                val halfBarbOffsetFudge = if (oneHalfBarb) nmScaleFactor * 1.0 else 0.0
                 if (halfBarb) {
                     ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(
                         end,
