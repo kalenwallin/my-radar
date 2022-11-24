@@ -61,43 +61,21 @@ object UtilityUS {
         "https://forecast.weather.gov/MapClick.php?lat=$x&lon=$y&unit=0&lg=english&FcstType=dwml".getHtmlWithNewLine()
 
     fun getSevenDayLegacy(html: String): SevenDayDataLegacy {
-        val regexpList = listOf(
-            "<temperature type=.apparent. units=.Fahrenheit..*?>(.*?)</temperature>",
-            "<temperature type=.dew point. units=.Fahrenheit..*?>(.*?)</temperature>",
-            "<direction type=.wind.*?>(.*?)</direction>",
-            "<wind-speed type=.gust.*?>(.*?)</wind-speed>",
-            "<wind-speed type=.sustained.*?>(.*?)</wind-speed>",
-            "<pressure type=.barometer.*?>(.*?)</pressure>",
-            "<visibility units=.*?>(.*?)</visibility>",
-            "<weather-conditions weather-summary=.(.*?)./>.*?<weather-conditions>",
-            "<temperature type=.maximum..*?>(.*?)</temperature>",
-            "<temperature type=.minimum..*?>(.*?)</temperature>",
-            "<conditions-icon type=.forecast-NWS. time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</conditions-icon>", // index 10
-            "<wordedForecast time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</wordedForecast>",                       // index 11
-            "<data type=.current observations.>.*?<area-description>(.*)</area-description>.*?</location>",
-            "<moreWeatherInformation applicable-location=.point1.>http://www.nws.noaa.gov/data/obhistory/(.*).html</moreWeatherInformation>",
-            "<data type=.current observations.>.*?<start-valid-time period-name=.current.>(.*)</start-valid-time>",
-            "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p12h-n1[0-9]-1</layout-key>(.*?)</time-layout>", // index 15
-            "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p24h-n[678]-1</layout-key>(.*?)</time-layout>",
-            "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p24h-n[678]-2</layout-key>(.*?)</time-layout>",
-            "<weather time-layout=.k-p12h-n1[0-9]-1.>.*?<name>.*?</name>(.*)</weather>", // 3 to [0-9] 3 places
-            "<hazards time-layout.*?>(.*)</hazards>.*?<wordedF",
-            "<data type=.forecast.>.*?<area-description>(.*?)</area-description>",
-            "<humidity type=.relative..*?>(.*?)</humidity>"
-        )
         val rawData = UtilityString.parseXmlExt(regexpList, html)
         return SevenDayDataLegacy(rawData[10], get7Day(rawData), get7DayExt(rawData))
     }
 
     private fun get7DayExt(rawData: List<String>): String {
         val forecast = UtilityString.parseXml(rawData[11], "text")
-        val timeP12n13List = UtilityString.parseColumn(rawData[15], GlobalVariables.utilUSPeriodNamePattern).toMutableList()
-        timeP12n13List.add(0, "")
-        var forecastString = ""
-        for (j in 1 until forecast.size) {
-            forecastString += timeP12n13List[j].replace("\"", "") + ": " + forecast[j]
-        }
-        return forecastString
+        val timeP12n13List = listOf("") + UtilityString.parseColumn(rawData[15], GlobalVariables.utilUSPeriodNamePattern)
+        return (1 until forecast.size).map { it -> timeP12n13List[it].replace("\"", "") + ": " + forecast[it] }.joinToString("")
+//        val timeP12n13List = UtilityString.parseColumn(rawData[15], GlobalVariables.utilUSPeriodNamePattern).toMutableList()
+//        timeP12n13List.add(0, "")
+//        var forecastString = ""
+//        for (j in 1 until forecast.size) {
+//            forecastString += timeP12n13List[j].replace("\"", "") + ": " + forecast[j]
+//        }
+//        return forecastString
     }
 
     // TODO FIXME it would be nice to get rid of this
@@ -210,4 +188,29 @@ object UtilityUS {
         sb.append(")")
         return sb.toString().replace("Chance","Chc").replace("Thunderstorms","Tstorms")
     }
+
+    val regexpList = listOf(
+            "<temperature type=.apparent. units=.Fahrenheit..*?>(.*?)</temperature>",
+            "<temperature type=.dew point. units=.Fahrenheit..*?>(.*?)</temperature>",
+            "<direction type=.wind.*?>(.*?)</direction>",
+            "<wind-speed type=.gust.*?>(.*?)</wind-speed>",
+            "<wind-speed type=.sustained.*?>(.*?)</wind-speed>",
+            "<pressure type=.barometer.*?>(.*?)</pressure>",
+            "<visibility units=.*?>(.*?)</visibility>",
+            "<weather-conditions weather-summary=.(.*?)./>.*?<weather-conditions>",
+            "<temperature type=.maximum..*?>(.*?)</temperature>",
+            "<temperature type=.minimum..*?>(.*?)</temperature>",
+            "<conditions-icon type=.forecast-NWS. time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</conditions-icon>", // index 10
+            "<wordedForecast time-layout=.k-p12h-n1[0-9]-1..*?>(.*?)</wordedForecast>",                       // index 11
+            "<data type=.current observations.>.*?<area-description>(.*)</area-description>.*?</location>",
+            "<moreWeatherInformation applicable-location=.point1.>http://www.nws.noaa.gov/data/obhistory/(.*).html</moreWeatherInformation>",
+            "<data type=.current observations.>.*?<start-valid-time period-name=.current.>(.*)</start-valid-time>",
+            "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p12h-n1[0-9]-1</layout-key>(.*?)</time-layout>", // index 15
+            "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p24h-n[678]-1</layout-key>(.*?)</time-layout>",
+            "<time-layout time-coordinate=.local. summarization=.12hourly.>.*?<layout-key>k-p24h-n[678]-2</layout-key>(.*?)</time-layout>",
+            "<weather time-layout=.k-p12h-n1[0-9]-1.>.*?<name>.*?</name>(.*)</weather>", // 3 to [0-9] 3 places
+            "<hazards time-layout.*?>(.*)</hazards>.*?<wordedF",
+            "<data type=.forecast.>.*?<area-description>(.*?)</area-description>",
+            "<humidity type=.relative..*?>(.*?)</humidity>"
+    )
 }
