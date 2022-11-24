@@ -23,7 +23,9 @@ package joshuatee.wx.models
 
 import android.app.Activity
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.PointF
+import android.graphics.drawable.AnimationDrawable
 import android.view.View
 import androidx.appcompat.widget.Toolbar
 import java.sql.Date
@@ -38,6 +40,7 @@ import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityShare
 
@@ -258,5 +261,15 @@ object UtilityModels {
                 touchImages[it].setZoom(z[it], x[it], y[it])
             }
         }
+    }
+
+    fun getAnimation(context: Context, om: ObjectModel, getImage: (Context, ObjectModel, String) -> Bitmap): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+        AnimationDrawable()
+    } else {
+        val bitmaps = (om.timeIndex until om.times.size).map {
+            getImage(context, om, om.times[it].split(" ").getOrNull(0)
+                    ?: "")
+        }
+        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
 }
