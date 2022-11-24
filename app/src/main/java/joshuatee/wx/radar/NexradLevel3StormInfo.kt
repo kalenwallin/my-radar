@@ -67,7 +67,6 @@ internal object NexradLevel3StormInfo {
                 .replace("\\s+".toRegex(), " ")
                 .replace("/", " ")
 
-
         val posnNumbers = posnString.parseColumnAll(pattern3)
         val motNumbers = motionString.parseColumnAll(pattern3)
         val degreeShift = 180.00
