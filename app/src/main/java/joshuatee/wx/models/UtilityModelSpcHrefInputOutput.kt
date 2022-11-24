@@ -23,12 +23,10 @@ package joshuatee.wx.models
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import java.util.Locale
 import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.util.UtilityImgAnim
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
@@ -117,12 +115,12 @@ internal object UtilityModelSpcHrefInputOutput {
         return UtilityImg.layerDrawableToBitmap(layers)
     }
 
-    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
-        AnimationDrawable()
-    } else {
-        val bitmaps = (om.timeIndex until om.times.size).map {
-            getImage(context, om, om.times[it].split(" ").getOrNull(0) ?: "")
-        }
-        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
-    }
+//    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+//        AnimationDrawable()
+//    } else {
+//        val bitmaps = (om.timeIndex until om.times.size).map {
+//            getImage(context, om, om.times[it].split(" ").getOrNull(0) ?: "")
+//        }
+//        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+//    }
 }

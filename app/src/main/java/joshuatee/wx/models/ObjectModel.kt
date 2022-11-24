@@ -156,7 +156,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     fun getImage(index: Int, overlayImg: List<String>): Bitmap {
         currentParam = displayData.param[index]
         return when (modelType) {
-            ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getImage(this, time)
+            ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getImage(activity,this, time)
             ModelType.ESRL -> UtilityModelEsrlInputOutput.getImage(this, time)
             ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getImage(activity, this, time)
             ModelType.NCEP -> UtilityModelNcepInputOutput.getImage(this, time)
@@ -169,13 +169,16 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     fun getAnimate(index: Int, overlayImg: List<String>): AnimationDrawable {
         currentParam = displayData.param[index]
         return when (modelType) {
-            ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getAnimation(activity, this)
+//            ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getAnimation(activity, this)
+            ModelType.WPCGEFS -> UtilityModels.getAnimation(activity, this, UtilityModelWpcGefsInputOutput::getImage)
             ModelType.ESRL -> UtilityModelEsrlInputOutput.getAnimation(activity, this)
-            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getAnimation(activity, this)
+//            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getAnimation(activity, this)
+            ModelType.NSSL -> UtilityModels.getAnimation(activity, this, UtilityModelNsslWrfInputOutput::getImage)
             ModelType.NCEP -> UtilityModelNcepInputOutput.getAnimation(activity, this)
 //            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getAnimation(activity, this)
             ModelType.SPCSREF -> UtilityModels.getAnimation(activity, this, UtilityModelSpcSrefInputOutput::getImage)
-            ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getAnimation(activity, this)
+//            ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getAnimation(activity, this)
+            ModelType.SPCHREF -> UtilityModels.getAnimation(activity, this, UtilityModelSpcHrefInputOutput::getImage)
             ModelType.SPCHRRR -> UtilityModelSpcHrrrInputOutput.getAnimation(activity, this, overlayImg)
         }
     }

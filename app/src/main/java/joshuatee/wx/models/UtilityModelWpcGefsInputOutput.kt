@@ -23,11 +23,9 @@ package joshuatee.wx.models
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.drawable.AnimationDrawable
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.util.UtilityImgAnim
 
 internal object UtilityModelWpcGefsInputOutput {
 
@@ -56,7 +54,7 @@ internal object UtilityModelWpcGefsInputOutput {
             return runData
         }
 
-    fun getImage(om: ObjectModel, time: String): Bitmap {
+    fun getImage(context: Context, om: ObjectModel, time: String): Bitmap {
         val sectorAdd = if (om.sector == "AK") {
             "_ak"
         } else {
@@ -66,12 +64,12 @@ internal object UtilityModelWpcGefsInputOutput {
         return url.getImage()
     }
 
-    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
-        AnimationDrawable()
-    } else {
-        val bitmaps = (om.timeIndex until om.times.size).map {
-            getImage(om, om.times[it].split(" ").getOrNull(0) ?: "")
-        }
-        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
-    }
+//    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
+//        AnimationDrawable()
+//    } else {
+//        val bitmaps = (om.timeIndex until om.times.size).map {
+//            getImage(om, om.times[it].split(" ").getOrNull(0) ?: "")
+//        }
+//        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
+//    }
 }
