@@ -42,18 +42,34 @@ internal object NexradLevel3StormInfo {
         val data = NexradLevel3TextProduct.download("STI", projectionNumbers.radarSite.lowercase(Locale.US))
         val posn = data.parseColumn(pattern1)
         val motion = data.parseColumn(pattern2)
-        var posnStr = ""
-        posn.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
-            .forEach {
-                posnStr += it.replace("/", " ")
-            }
-        var motionStr = ""
-        motion.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
-            .forEach {
-                motionStr += it.replace("/", " ")
-            }
-        val posnNumbers = posnStr.parseColumnAll(pattern3)
-        val motNumbers = motionStr.parseColumnAll(pattern3)
+
+//        var posnStr = ""
+//        posn.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
+//            .forEach {
+//                posnStr += it.replace("/", " ")
+//            }
+//
+//        var motionStr = ""
+//        motion.map { it.replace("NEW", "0/ 0").replace("/ ", "/").replace("\\s+".toRegex(), " ") }
+//            .forEach {
+//                motionStr += it.replace("/", " ")
+//            }
+
+        val posnString = posn.joinToString("")
+                .replace("NEW", "0/ 0")
+                .replace("/ ", "/")
+                .replace("\\s+".toRegex(), " ")
+                .replace("/", " ")
+
+        val motionString = motion.joinToString("")
+                .replace("NEW", "0/ 0")
+                .replace("/ ", "/")
+                .replace("\\s+".toRegex(), " ")
+                .replace("/", " ")
+
+
+        val posnNumbers = posnString.parseColumnAll(pattern3)
+        val motNumbers = motionString.parseColumnAll(pattern3)
         val degreeShift = 180.00
         val arrowLength = 2.0
         val arrowBend = 20.0
