@@ -82,11 +82,11 @@ object NexradLevel3TextProduct {
     fun getVwp(radarSite: String): String {
         // https://tgftp.nws.noaa.gov/SL.us008001/DF.of/DC.radar/DS.48vwp/SI.kccx/
         val product = "VWP"
-        var output = ""
         val url = NexradDownload.getRadarFileUrl(radarSite, product)
         val inputStream = url.getInputStream()
         if (inputStream != null) {
             val dis = DataInputStream(inputStream)
+            var output = "<font face=monospace><small>"
             try {
                 // ADVANCE PAST WMO HEADER
                 while (true) {
@@ -102,7 +102,6 @@ object NexradLevel3TextProduct {
                 }
                 var byte: Byte?
                 var vSpotted = false
-                output += "<font face=monospace><small>"
                 try {
                     while (true) {
                         byte = dis.readByte()
@@ -138,6 +137,5 @@ object NexradLevel3TextProduct {
         } else {
             return ""
         }
-
     }
 }
