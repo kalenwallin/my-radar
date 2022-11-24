@@ -30,7 +30,7 @@ import joshuatee.wx.util.UtilityString
 object UtilityRtma {
 
     val labels = listOf(
-        "2-Meter Temperator (F)",
+        "2-Meter Temperature (F)",
         "10-Meter Wind Speed (Knots) / Direction",
         "2-Meter Dew Point (F)",
     )

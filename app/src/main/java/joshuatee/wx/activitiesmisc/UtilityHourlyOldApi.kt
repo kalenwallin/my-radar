@@ -44,13 +44,6 @@ object UtilityHourlyOldApi {
     }
 
     private fun parseHourly(html: String): String {
-        val regexpList = listOf(
-            "<temperature type=.hourly.*?>(.*?)</temperature>",
-            "<temperature type=.dew point.*?>(.*?)</temperature>",
-            "<time-layout.*?>(.*?)</time-layout>",
-            "<probability-of-precipitation.*?>(.*?)</probability-of-precipitation>",
-            "<cloud-amount type=.total.*?>(.*?)</cloud-amount>"
-        )
         val rawData = UtilityString.parseXmlExt(regexpList, html)
         val temp2List = UtilityString.parseXmlValue(rawData[0])
         val temp3List = UtilityString.parseXmlValue(rawData[1])
@@ -86,4 +79,12 @@ object UtilityHourlyOldApi {
         }
         return sb
     }
+
+    private val regexpList = listOf(
+            "<temperature type=.hourly.*?>(.*?)</temperature>",
+            "<temperature type=.dew point.*?>(.*?)</temperature>",
+            "<time-layout.*?>(.*?)</time-layout>",
+            "<probability-of-precipitation.*?>(.*?)</probability-of-precipitation>",
+            "<cloud-amount type=.total.*?>(.*?)</cloud-amount>"
+    )
 }
