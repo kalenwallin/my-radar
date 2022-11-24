@@ -59,6 +59,24 @@ internal object NexradLevel3HailIndex {
         }
         hailSizeStr = hailSizeStr.replace("UNKNOWN", " 0.00 ")
         hailSizeStr = hailSizeStr.replace("<0.50", " 0.49 ")
+
+//        val posn = UtilityString.parseColumn(data, "AZ/RAN(.*?)V")
+//        val posnStr = posn.joinToString("")
+//                .replace("/", " ")
+//                .replace("\\s+", " ")
+//
+//        val hailPercent = UtilityString.parseColumn(data, "POSH/POH(.*?)V")
+//        val hailPercentStr = hailPercent.joinToString("")
+//                .replace("/", " ")
+//                .replace("UNKNOWN", " 0 0 ")
+//                .replace("\\s+", " ")
+//
+//        val hailSize = UtilityString.parseColumn(data, "MAX HAIL SIZE(.*?)V")
+//        val hailSizeStr = hailSize.joinToString("")
+//                .replace("/", " ")
+//                .replace("UNKNOWN", " 0.00 ")
+//                .replace("<0.50", " 0.49 ")
+
         val posnNumbers = posnStr.parseColumnAll(pattern5)
         val hailPercentNumbers = hailPercentStr.parseColumnAll(pattern5)
         val hailSizeNumbers = hailSizeStr.parseColumnAll(pattern4)
