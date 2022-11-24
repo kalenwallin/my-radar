@@ -49,17 +49,17 @@
 
         <item
             android:id="@+id/action_ca"
-            android:title="Ca"
+            android:title="California"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_co"
-            android:title="Co"
+            android:title="Colorado"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_fl"
-            android:title="Fl"
+            android:title="Florida"
             app:showAsAction="never" />
 
         <item
@@ -74,12 +74,12 @@
 
         <item
             android:id="@+id/action_mi"
-            android:title="Mi"
+            android:title="Michigan"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_mid_atl"
-            android:title="Mid Atl"
+            android:title="Mid Atlantic"
             app:showAsAction="never" />
 
         <item
@@ -89,27 +89,27 @@
 
         <item
             android:id="@+id/action_mt"
-            android:title="Mt"
+            android:title="Montana"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_nc_sc"
-            android:title="Nc Sc"
+            android:title="North/South Carolina"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_nd_sd"
-            android:title="Nd Sd"
+            android:title="North/South Dakota"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_new_eng"
-            android:title="New Eng"
+            android:title="New England"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_nw_pacific"
-            android:title="Nw Pacific"
+            android:title="NW Pacific"
             app:showAsAction="never" />
 
         <item
@@ -119,17 +119,17 @@
 
         <item
             android:id="@+id/action_sw_us"
-            android:title="Sw Us"
+            android:title="SW US"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_tx"
-            android:title="Tx"
+            android:title="Texas"
             app:showAsAction="never" />
 
         <item
             android:id="@+id/action_wi"
-            android:title="Wi"
+            android:title="Wisconsin"
             app:showAsAction="never" />
 
     </group>
