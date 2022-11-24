@@ -33,10 +33,8 @@ import java.io.DataInputStream
 
 object NexradLevel3TextProduct {
 
-    fun download(product: String, radarSite: String): String {
-        val url = NexradDownload.getRadarFileUrl(radarSite, product)
-        return url.getHtml()
-    }
+    fun download(product: String, radarSite: String): String =
+        NexradDownload.getRadarFileUrl(radarSite, product).getHtml()
 
     fun readFile(context: Context, fileName: String): String {
         val ucarRandomAccessFile = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName))
@@ -85,61 +83,61 @@ object NexradLevel3TextProduct {
         // https://tgftp.nws.noaa.gov/SL.us008001/DF.of/DC.radar/DS.48vwp/SI.kccx/
         val product = "VWP"
         var output = ""
-        val dis: DataInputStream
         val url = NexradDownload.getRadarFileUrl(radarSite, product)
         val inputStream = url.getInputStream()
         if (inputStream != null) {
-            dis = DataInputStream(inputStream)
-        } else {
-            return ""
-        }
-        try {
-            // ADVANCE PAST WMO HEADER
-            while (true) {
-                if (dis.readShort().toInt() == -1) {
-                    break
-                }
-            }
-            dis.skipBytes(26) // 3 int (12) + 7*2 (14)
-            while (true) {
-                if (dis.readShort().toInt() == -1) {
-                    break
-                }
-            }
-            var byte: Byte?
-            var vSpotted = false
-            output += "<font face=monospace><small>"
+            val dis = DataInputStream(inputStream)
             try {
+                // ADVANCE PAST WMO HEADER
                 while (true) {
-                    byte = dis.readByte()
-                    if (byte.toInt().toChar() == 'V') {
-                        vSpotted = true
+                    if (dis.readShort().toInt() == -1) {
+                        break
                     }
-                    if (Character.isAlphabetic(byte.toInt()) || Character.isWhitespace(byte.toInt())
-                            || Character.isDigit(byte.toInt()) || Character.isISOControl(byte.toInt()) || Character.isDefined(byte.toInt())) {
-                        if (vSpotted) {
-                            output += if (byte == 0.toByte()) {
-                                "<br>"
-                            } else {
-                                String(byteArrayOf(byte), charset("ISO-8859-1"))
+                }
+                dis.skipBytes(26) // 3 int (12) + 7*2 (14)
+                while (true) {
+                    if (dis.readShort().toInt() == -1) {
+                        break
+                    }
+                }
+                var byte: Byte?
+                var vSpotted = false
+                output += "<font face=monospace><small>"
+                try {
+                    while (true) {
+                        byte = dis.readByte()
+                        if (byte.toInt().toChar() == 'V') {
+                            vSpotted = true
+                        }
+                        if (Character.isAlphabetic(byte.toInt()) || Character.isWhitespace(byte.toInt())
+                                || Character.isDigit(byte.toInt()) || Character.isISOControl(byte.toInt()) || Character.isDefined(byte.toInt())) {
+                            if (vSpotted) {
+                                output += if (byte == 0.toByte()) {
+                                    "<br>"
+                                } else {
+                                    String(byteArrayOf(byte), charset("ISO-8859-1"))
+                                }
                             }
                         }
                     }
+                } catch (e: EOFException) {
+                    // getting to this point is on purpose
+                    // UtilityLog.handleException(e)
+                } finally {
+                    try {
+                        dis.close()
+                    } catch (e: IOException) {
+                        UtilityLog.handleException(e)
+                    }
                 }
-            } catch (e: EOFException) {
-                // getting to this point is on purpose
-                // UtilityLog.handleException(e)
-            } finally {
-                try {
-                    dis.close()
-                } catch (e: IOException) {
-                    UtilityLog.handleException(e)
-                }
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
             }
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
+            output += "</small></font>"
+            return output
+        } else {
+            return ""
         }
-        output += "</small></font>"
-        return output
+
     }
 }
