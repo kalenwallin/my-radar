@@ -69,13 +69,6 @@ object UtilityUS {
         val forecast = UtilityString.parseXml(rawData[11], "text")
         val timeP12n13List = listOf("") + UtilityString.parseColumn(rawData[15], GlobalVariables.utilUSPeriodNamePattern)
         return (1 until forecast.size).joinToString("") { timeP12n13List[it].replace("\"", "") + ": " + forecast[it] }
-//        val timeP12n13List = UtilityString.parseColumn(rawData[15], GlobalVariables.utilUSPeriodNamePattern).toMutableList()
-//        timeP12n13List.add(0, "")
-//        var forecastString = ""
-//        for (j in 1 until forecast.size) {
-//            forecastString += timeP12n13List[j].replace("\"", "") + ": " + forecast[j]
-//        }
-//        return forecastString
     }
 
     // TODO FIXME it would be nice to get rid of this
