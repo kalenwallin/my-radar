@@ -110,10 +110,6 @@ object CanvasWindbarbs {
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
-//        val stormListArr = FloatArray(stormList.size)
-//        stormList.indices.forEach {
-//            stormListArr[it] = stormList[it].toFloat()
-//        }
         val stormListArr = stormList.map { it.toFloat() }.toFloatArray()
         canvas.drawLines(stormListArr, paint)
         // draw aviation circle on top
