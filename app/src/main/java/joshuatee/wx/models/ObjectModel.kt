@@ -159,7 +159,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
             ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getImage(activity,this, time)
             ModelType.ESRL -> UtilityModelEsrlInputOutput.getImage(activity,this, time)
             ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getImage(activity, this, time)
-            ModelType.NCEP -> UtilityModelNcepInputOutput.getImage(this, time)
+            ModelType.NCEP -> UtilityModelNcepInputOutput.getImage(activity,this, time)
             ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getImage(activity, this, time)
             ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getImage(activity, this, time)
             ModelType.SPCHRRR -> UtilityModelSpcHrrrInputOutput.getImage(activity, this, time, overlayImg)
@@ -176,7 +176,8 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
 
 //            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.getAnimation(activity, this)
             ModelType.NSSL -> UtilityModels.getAnimation(activity, this, UtilityModelNsslWrfInputOutput::getImage)
-            ModelType.NCEP -> UtilityModelNcepInputOutput.getAnimation(activity, this)
+//            ModelType.NCEP -> UtilityModelNcepInputOutput.getAnimation(activity, this)
+            ModelType.NCEP -> UtilityModels.getAnimation(activity, this, UtilityModelNcepInputOutput::getImage)
 //            ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.getAnimation(activity, this)
             ModelType.SPCSREF -> UtilityModels.getAnimation(activity, this, UtilityModelSpcSrefInputOutput::getImage)
 //            ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.getAnimation(activity, this)
