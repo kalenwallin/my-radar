@@ -73,6 +73,10 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         myPaint.strokeWidth = 10.0f
     }
 
+    private fun drawRect(canvas: Canvas, top: Float, right: Float, bottom: Float) {
+        canvas.drawRect(0.0f, top, right, bottom, myPaint)
+    }
+
     public override fun onDraw(canvas: Canvas) {
         paintText.style = Paint.Style.FILL
         paintText.strokeWidth = 1.0f
@@ -97,12 +101,10 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "N0Q", "L2REF", "TZL" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(94, 255 - it)
-                    canvas.drawRect(
-                        widthStarting,
+                    drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width + widthStarting,
-                        it * scaledHeight + scaledHeight + startHeight,
-                        myPaint
+                        width,
+                        it * scaledHeight + scaledHeight + startHeight
                     )
                 }
                 var units = " dBZ"
@@ -124,12 +126,10 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "N0U", "L2VEL", "TV0" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(99, 255 - it)
-                    canvas.drawRect(
-                        widthStarting,
+                    drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width + widthStarting,
-                        it * scaledHeight + scaledHeight + startHeight,
-                        myPaint
+                        width,
+                        it * scaledHeight + scaledHeight + startHeight
                     )
                 }
                 var units = " KT"
