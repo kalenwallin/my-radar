@@ -43,7 +43,6 @@ class PopupMessage(view: View, message: String, duration: Int = indefinite) {
     }
 
     companion object {
-
         const val indefinite = Snackbar.LENGTH_INDEFINITE
         const val short = Snackbar.LENGTH_SHORT
     }
