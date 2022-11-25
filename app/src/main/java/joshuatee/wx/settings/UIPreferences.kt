@@ -223,5 +223,4 @@ object UIPreferences {
 
     private fun getInitialPreferenceString(pref: String, initValue: String): String =
             MyApplication.preferences.getString(pref, initValue) ?: initValue
-
 }
