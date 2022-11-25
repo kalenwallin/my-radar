@@ -171,10 +171,10 @@ private constructor(ucarRandomAccessFile: UCARRandomAccessFile, record: Int, mes
     }
 
     private fun getDataOffset(dataType: Int) = when (dataType) {
-            REFLECTIVITY_HIGH -> reflectHROffset
-            VELOCITY_HIGH -> velocityHROffset
-            else -> Short.MIN_VALUE
-        }
+        REFLECTIVITY_HIGH -> reflectHROffset
+        VELOCITY_HIGH -> velocityHROffset
+        else -> Short.MIN_VALUE
+    }
 
     @Throws(IOException::class)
     private fun getDataBlockValue(ucarRandomAccessFile: UCARRandomAccessFile, offset: Short, skip: Int): Short {
