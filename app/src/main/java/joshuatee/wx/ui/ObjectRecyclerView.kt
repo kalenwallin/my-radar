@@ -54,7 +54,7 @@ class ObjectRecyclerView(activity: Activity, resourceId: Int, list: MutableList<
         adapter.setItem(index, str)
     }
 
-    fun getItem(index: Int) = adapter.getItem(index)
+    fun getItem(index: Int): String = adapter.getItem(index)
 
     fun deleteItem(index: Int) {
         adapter.deleteItem(index)
@@ -62,5 +62,5 @@ class ObjectRecyclerView(activity: Activity, resourceId: Int, list: MutableList<
 
     override fun getView() = recyclerView
 
-    override fun toString() = adapter.toString()
+    override fun toString(): String = adapter.toString()
 }
