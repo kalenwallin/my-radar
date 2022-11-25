@@ -49,15 +49,16 @@ class NexradDownload {
         private val pattern2: Pattern = Pattern.compile(".*?([0-9]{2}-[A-Za-z]{3}-[0-9]{4} [0-9]{2}:[0-9]{2}).*?")
 
         private fun getRidPrefix(radarSite: String, product: String): String {
-            var ridPrefix = when (radarSite) {
+            val ridPrefix = when (radarSite) {
                 "JUA" -> "t"
                 "HKI", "HMO", "HKM", "HWA", "APD", "ACG", "AIH", "AHG", "AKC", "ABC", "AEC", "GUA" -> "p"
                 else -> "k"
             }
-            if (NexradUtil.isProductTdwr(product)) {
-                ridPrefix = ""
+            return if (NexradUtil.isProductTdwr(product)) {
+                ""
+            } else {
+                ridPrefix
             }
-            return ridPrefix
         }
 
         fun getRadarFile(context: Context, urlStr: String, radarSite: String, product: String, indexString: String) {
