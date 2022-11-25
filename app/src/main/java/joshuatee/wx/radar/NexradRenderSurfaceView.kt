@@ -62,7 +62,6 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     private var toolbarsHidden = false
     private var mScaleFactor = 1.0f
     private var newX = 0.0
-        //private set
     var newY = 0.0
         private set
     private var centerX = 0.0f
@@ -170,9 +169,9 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
         }
     }
 
-    override fun onDown(event: MotionEvent) = true
+    override fun onDown(event: MotionEvent): Boolean = true
 
-    override fun onFling(event1: MotionEvent, event2: MotionEvent, velocityX: Float, velocityY: Float) = true
+    override fun onFling(event1: MotionEvent, event2: MotionEvent, velocityX: Float, velocityY: Float): Boolean = true
 
     override fun onLongPress(event: MotionEvent) {
         if (fullScreen) {
