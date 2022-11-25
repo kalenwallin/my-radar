@@ -102,10 +102,7 @@ internal object UtilityModelSpcHrefInputOutput {
             bitmaps.add(it.getImage())
         }
         val layers = mutableListOf<Drawable>()
-        val resIds = listOf(
-                R.drawable.spc_white_1050px,
-                R.drawable.noaa_overlay_1050px
-        )
+        val resIds = listOf(R.drawable.spc_white_1050px, R.drawable.noaa_overlay_1050px)
         resIds.forEach {
             layers.add(BitmapDrawable(context.resources, UtilityImg.loadBitmap(context, it, false)))
         }
