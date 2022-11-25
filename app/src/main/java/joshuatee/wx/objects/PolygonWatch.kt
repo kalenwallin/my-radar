@@ -147,15 +147,15 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
         else -> false
     }
 
-    private fun prefTokenEnabled() = "RADAR_SHOW_" + getTypeName().uppercase()
+    private fun prefTokenEnabled(): String = "RADAR_SHOW_" + getTypeName().uppercase()
 
-    private fun prefTokenLatLon() = getTypeName() + "LATLON"
+    private fun prefTokenLatLon(): String = getTypeName() + "LATLON"
 
-    private fun prefTokenNumberList() = getTypeName() + "NOLIST"
+    private fun prefTokenNumberList(): String = getTypeName() + "NOLIST"
 
-    private fun prefTokenStorage() = "SEVEREDASHBOARD_" + getTypeName()
+    private fun prefTokenStorage(): String = "SEVEREDASHBOARD_" + getTypeName()
 
-    private fun getTypeName() = type.toString().replace("PolygonType.", "")
+    private fun getTypeName(): String = type.toString().replace("PolygonType.", "")
 
     fun getUrl() = when (type) {
         PolygonType.MCD -> GlobalVariables.nwsSPCwebsitePrefix + "/products/md/"
