@@ -26,7 +26,7 @@ import kotlin.math.absoluteValue
 
 internal object UtilityNexradColors {
 
-    private fun interpolate(a: Float, b: Float, proportion: Float) = a + (b - a) * proportion
+    private fun interpolate(a: Float, b: Float, proportion: Float): Float = a + (b - a) * proportion
 
     private fun interpolateHue(a: Float, b: Float, proportion: Float): Float {
         val diff = b - a
