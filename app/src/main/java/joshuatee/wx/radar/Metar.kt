@@ -241,7 +241,6 @@ internal object Metar {
     // K1BM 47.2833333333 -110.366666667
     // K1BW 41.5166666667 -104.0
     //
-
     @Synchronized private fun readData(context: Context) {
         if (metarSites.isEmpty()) {
             val metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)

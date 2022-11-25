@@ -58,7 +58,7 @@ class NexradAnimation(
         return animArray
     }
 
-    private fun getFilename(paneIndex: Int, frameIndex: Int, state: NexradRenderState) =
+    private fun getFilename(paneIndex: Int, frameIndex: Int, state: NexradRenderState): String =
             (paneIndex + 1).toString() + state.product + "nexrad_anim" + frameIndex.toString()
 
     private fun progressUpdateMultiPane(vararg values: String) {
