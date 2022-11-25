@@ -133,12 +133,11 @@ class LatLon() {
             dist = acos(dist)
             dist = UtilityMath.rad2deg(dist)
             dist *= 60.0 * 1.1515
-            when (unit) {
-                DistanceUnit.KM -> dist *= 1.609344
-                DistanceUnit.NAUTICAL_MILE -> dist *= 0.8684
-                else -> {}
+            return when (unit) {
+                DistanceUnit.KM -> dist * 1.609344
+                DistanceUnit.NAUTICAL_MILE -> dist * 0.8684
+                else -> dist
             }
-            return dist
         }
 
         // take a space separated list of numbers and return a list of LatLon, list is of the format
