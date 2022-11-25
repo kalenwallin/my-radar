@@ -50,11 +50,7 @@ internal class ColorLabel(val context: Context, label: String, private val pref:
 
     fun refreshColor() {
         val colorInt = Utility.readPrefInt(context, pref, UtilityColor.setColor(pref))
-        if (colorInt != Color.BLACK) {
-            text.color = colorInt
-        } else {
-            text.color = Color.WHITE
-        }
+        text.color = if (colorInt != Color.BLACK) colorInt else Color.WHITE
     }
 
     override fun getView() = card.getView()

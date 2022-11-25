@@ -57,7 +57,6 @@ class CardVerticalText(context: Context, numberOfColumns: Int) : Widget {
             list.indices.forEach {
                 textViews[it].text = list[it]
                 textViews[it].setSizeHourly()
-//                textViews[it].refreshTextSize(TextSize.SMALL)
             }
         }
     }
