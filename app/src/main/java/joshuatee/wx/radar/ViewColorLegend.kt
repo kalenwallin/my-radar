@@ -114,9 +114,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 var units = " dBZ"
                 (95 downTo 1).forEach {
                     if (it % 10 == 0) {
-                        drawText(canvas,
-                            it.toString() + units,
-                            scaledHeightText * (95 - it) + heightFudge)
+                        drawText(canvas, it.toString() + units, scaledHeightText * (95 - it) + heightFudge)
                         units = ""
                     }
                 }
@@ -129,9 +127,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 var units = " KT"
                 (122 downTo -129).forEach {
                     if (it % 10 == 0) {
-                        drawText(canvas,
-                            it.toString() + units,
-                            scaledHeightVel * (122 - it) + heightFudge)
+                        drawText(canvas, it.toString() + units, scaledHeightVel * (122 - it) + heightFudge)
                         units = ""
                     }
                 }
@@ -144,9 +140,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 var units = " kg/m2"
                 (70 downTo 1).forEach {
                     if (it % 5 == 0) {
-                        drawText(canvas,
-                            it.toString() + units,
-                            3.64f * scaledHeightVel * (70 - it) + heightFudge)
+                        drawText(canvas, it.toString() + units, 3.64f * scaledHeightVel * (70 - it) + heightFudge)
                         units = ""
                     }
                 }
@@ -160,9 +154,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 var units = " K FT"
                 (70 downTo 1).forEach {
                     if (it % 5 == 0) {
-                        drawText(canvas,
-                            it.toString() + units,
-                            3.64f * scaledHeightVel * (70 - it) + heightFudge)
+                        drawText(canvas, it.toString() + units, 3.64f * scaledHeightVel * (70 - it) + heightFudge)
                         units = ""
                     }
                 }
@@ -174,9 +166,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
                 var units = " dB"
                 (8 downTo -8 + 1).forEach {
-                    drawText(canvas,
-                        it.toString() + units,
-                        16.0f * scaledHeightVel * (8 - it) + heightFudge)
+                    drawText(canvas, it.toString() + units, 16.0f * scaledHeightVel * (8 - it) + heightFudge)
                     units = ""
                 }
             }
@@ -188,9 +178,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 var units = " CC"
                 (100 downTo -1 step 1).forEach {
                     if (it % 5 == 0) {
-                        drawText(canvas,
-                            (it / 100.0).toString().take(4) + units,
-                            3.0f * scaledHeightVel * (100 - it) + heightFudge)
+                        drawText(canvas, (it / 100.0).toString().take(4) + units, 3.0f * scaledHeightVel * (100 - it) + heightFudge)
                         units = ""
                     }
                 }
@@ -202,9 +190,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
                 var units = " PHAS"
                 (10 downTo -3 + 1).forEach {
-                    drawText(canvas,
-                        it.toString() + units,
-                        20.0f * scaledHeightVel * (10 - it) + heightFudge)
+                    drawText(canvas, it.toString() + units, 20.0f * scaledHeightVel * (10 - it) + heightFudge)
                     units = ""
                 }
             }
@@ -216,9 +202,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
                 (159 downTo -1 + 1).forEach {
                     if (it % 10 == 0) {
-                        drawText(canvas,
-                            h0CLabels[it / 10],
-                            scaledHeight * (159 - it))
+                        drawText(canvas, h0CLabels[it / 10], scaledHeight * (159 - it))
                     }
                 }
             }
@@ -230,8 +214,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 var units = " IN"
                 var j = WXGLRadarActivity.dspLegendMax
                 while (j > 0) {
-                    drawText(canvas,
-                        j.toString().take(4) + units,
+                    drawText(canvas, j.toString().take(4) + units,
                         255.0f / WXGLRadarActivity.dspLegendMax * scaledHeightVel * (WXGLRadarActivity.dspLegendMax - j) + heightFudge)
                     units = ""
                     j -= WXGLRadarActivity.dspLegendMax / 16.0f
