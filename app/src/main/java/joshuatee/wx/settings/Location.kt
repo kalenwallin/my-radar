@@ -34,7 +34,7 @@ import joshuatee.wx.util.UtilityString
 
 object Location {
 
-    val locations = mutableListOf<ObjectLocation>()
+    var locations = listOf<ObjectLocation>()
     var numLocations = 1
     var currentLocation = 0
         private set
@@ -122,9 +122,9 @@ object Location {
 
     fun refreshLocationData(context: Context) {
         initNumLocations(context)
-        locations.clear()
+//        locations.clear()
         clearListOfNames()
-        (0 until numLocations).mapTo(locations) { ObjectLocation(context, it) }
+        locations = (0 until numLocations).map { ObjectLocation(context, it) }
         addToListOfNames(ADD_LOC_STR)
         checkCurrentLocationValidity()
     }
