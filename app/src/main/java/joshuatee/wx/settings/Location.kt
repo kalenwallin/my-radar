@@ -41,7 +41,7 @@ object Location {
 
     val listOf = mutableListOf<String>()
 
-    fun us(xStr: String) = if (xStr.isNotEmpty()) {
+    fun us(xStr: String): Boolean = if (xStr.isNotEmpty()) {
         Character.isDigit(xStr[0])
     } else {
         true
@@ -90,19 +90,19 @@ object Location {
 
     val name get() = locations.getOrNull(currentLocation)?.name ?: ""
 
-    fun getName(locNum: Int) = locations.getOrNull(locNum)?.name ?: "0.0"
+    fun getName(locNum: Int): String = locations.getOrNull(locNum)?.name ?: "0.0"
 
-    fun getX(locNum: Int) = locations.getOrNull(locNum)?.x ?: "0.0"
+    fun getX(locNum: Int): String = locations.getOrNull(locNum)?.x ?: "0.0"
 
-    fun getY(locNum: Int) = locations.getOrNull(locNum)?.y ?: "-0.0"
+    fun getY(locNum: Int): String = locations.getOrNull(locNum)?.y ?: "-0.0"
 
-    fun getRid(locNum: Int) = locations.getOrNull(locNum)?.rid ?: "DTX"
+    fun getRid(locNum: Int): String = locations.getOrNull(locNum)?.rid ?: "DTX"
 
-    fun getWfo(locNum: Int) = locations.getOrNull(locNum)?.wfo ?: "DTX"
+    fun getWfo(locNum: Int): String = locations.getOrNull(locNum)?.wfo ?: "DTX"
 
-    fun getObservation(locNum: Int) = locations.getOrNull(locNum)?.observation ?: ""
+    fun getObservation(locNum: Int): String = locations.getOrNull(locNum)?.observation ?: ""
 
-    fun getLatLon(locNum: Int) = LatLon(getX(locNum), getY(locNum))
+    fun getLatLon(locNum: Int): LatLon = LatLon(getX(locNum), getY(locNum))
 
     fun getIdentifier(locNum: Int): String {
         val lat = locations.getOrNull(locNum)?.x ?: ""
