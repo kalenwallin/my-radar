@@ -37,6 +37,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
     private val myPaint = Paint()
     private val paintText = Paint(Paint.ANTI_ALIAS_FLAG)
     private val width = 50.0f
+    private val textFromLegend = 10.0f
     private val startHeight = UIPreferences.actionBarHeight.toFloat()
     private val h0CLabels = listOf(
         "ND",
@@ -82,6 +83,15 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 index * scaledHeight + scaledHeight + startHeight, myPaint)
     }
 
+    private fun drawText(canvas: Canvas, label: String, y: Float) {
+        canvas.drawText(
+                label,
+                width + textFromLegend,
+                y + startHeight,
+                paintText
+        )
+    }
+
     public override fun onDraw(canvas: Canvas) {
         paintText.style = Paint.Style.FILL
         paintText.strokeWidth = 1.0f
@@ -93,7 +103,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         }
         // TODO FIXME remove
         //val widthStarting = 0.0f
-        val textFromLegend = 10.0f
         val heightFudge = 30.0f
         val screenHeight = MyApplication.dm.heightPixels.toFloat()
         var scaledHeight = (screenHeight - 2.0f * startHeight) / 256.0f
@@ -109,12 +118,9 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 var units = " dBZ"
                 (95 downTo 1).forEach {
                     if (it % 10 == 0) {
-                        canvas.drawText(
+                        drawText(canvas,
                             it.toString() + units,
-                            width + textFromLegend,
-                            scaledHeightText * (95 - it) + heightFudge + startHeight,
-                            paintText
-                        )
+                            scaledHeightText * (95 - it) + heightFudge)
                         if (!unitsDrawn) {
                             unitsDrawn = true
                             units = ""
@@ -133,12 +139,9 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 val stepSize = 10
                 (max downTo min).forEach {
                     if (it % stepSize == 0) {
-                        canvas.drawText(
+                        drawText(canvas,
                             it.toString() + units,
-                            width + textFromLegend,
-                            scaledHeightVel * (122 - it) + heightFudge + startHeight,
-                            paintText
-                        )
+                            scaledHeightVel * (122 - it) + heightFudge)
                         if (!unitsDrawn) {
                             unitsDrawn = true
                             units = ""
