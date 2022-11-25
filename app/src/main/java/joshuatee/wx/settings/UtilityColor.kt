@@ -26,7 +26,7 @@ import joshuatee.wx.objects.PolygonWarning
 
 internal object UtilityColor {
 
-    fun setColor(prefVal: String) = when (prefVal) {
+    fun setColor(prefVal: String): Int = when (prefVal) {
         "RADAR_COLOR_HW" -> if (RadarPreferences.blackBg) {
             Color.rgb(135, 135, 135)
         } else {

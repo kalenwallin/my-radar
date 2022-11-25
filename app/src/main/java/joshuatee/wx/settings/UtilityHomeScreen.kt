@@ -51,24 +51,24 @@ internal object UtilityHomeScreen {
     val classId = mutableMapOf<String, String>()
     
     val localChoicesText = listOf(
-            "CC: Current Conditions",
-            "CC2: Current Conditions with image",
-            "HAZ: Hazards",
-            "7DAY2: 7 Day Forecast with images",
-            "AFDLOC: Area Forecast Discussion",
-            "HWOLOC: Hazardous Weather Outlook",
-            "VFDLOC: Aviation only Area Forecast Discussion",
-            "HOURLY: Hourly Forecast",
-            "CTOF: Celsius to Fahrenheit table"
+        "CC: Current Conditions",
+        "CC2: Current Conditions with image",
+        "HAZ: Hazards",
+        "7DAY2: 7 Day Forecast with images",
+        "AFDLOC: Area Forecast Discussion",
+        "HWOLOC: Hazardous Weather Outlook",
+        "VFDLOC: Aviation only Area Forecast Discussion",
+        "HOURLY: Hourly Forecast",
+        "CTOF: Celsius to Fahrenheit table"
     )
 
     val localChoicesImg = listOf(
-            "RADAR: Local NEXRAD Radar",
-            "WEATHERSTORY: Local NWS Weather Story",
-            "WFOWARNINGS: Local NWS Office Warnings",
-            "RTMA_DEW: Real-Time Mesoscale Analysis Dew Point",
-            "RTMA_TEMP: Real-Time Mesoscale Analysis Temperature",
-            "RTMA_WIND: Real-Time Mesoscale Analysis Wind"
+        "RADAR: Local NEXRAD Radar",
+        "WEATHERSTORY: Local NWS Weather Story",
+        "WFOWARNINGS: Local NWS Office Warnings",
+        "RTMA_DEW: Real-Time Mesoscale Analysis Dew Point",
+        "RTMA_TEMP: Real-Time Mesoscale Analysis Temperature",
+        "RTMA_WIND: Real-Time Mesoscale Analysis Wind"
     )
 
     fun launchOnHomescreen(context: Context, homeScreenImageCards: List<CardHSImage>) {
