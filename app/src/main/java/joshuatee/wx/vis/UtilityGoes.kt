@@ -32,7 +32,7 @@ object UtilityGoes {
         return "$size.jpg"
     }
 
-    fun getImageGoesFloater(url: String, product: String) = url.replace("GEOCOLOR", product)
+    fun getImageGoesFloater(url: String, product: String): String = url.replace("GEOCOLOR", product)
 
     fun getImage(product: String, sector: String): String {
         var sectorLocal = if (sector == "FD" || sector == "CONUS" || sector == "CONUS-G17") {
@@ -78,7 +78,9 @@ object UtilityGoes {
             "CONUS", "CONUS-G17" -> GlobalVariables.goes16AnimUrl + "/GOES/conus_band.php?sat=$satellite&band=$productLocal&length=$frameCountString"
             else -> GlobalVariables.goes16AnimUrl + "/GOES/sector_band.php?sat=$satellite&sector=$sector&band=$productLocal&length=$frameCountString"
         }
-        val html = url.getHtml().replace("\n", "").replace("\r", "")
+        val html = url.getHtml()
+                        .replace("\n", "")
+                        .replace("\r", "")
         val imageHtml = html.parse("animationImages = \\[(.*?)\\];")
         return imageHtml.parseColumn("'(https.*?jpg)'")
     }
