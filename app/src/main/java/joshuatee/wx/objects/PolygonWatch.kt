@@ -157,7 +157,7 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
 
     private fun getTypeName(): String = type.toString().replace("PolygonType.", "")
 
-    fun getUrl() = when (type) {
+    fun getUrl(): String = when (type) {
         PolygonType.MCD -> GlobalVariables.nwsSPCwebsitePrefix + "/products/md/"
         PolygonType.WATCH -> GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/"
         PolygonType.WATCH_TORNADO -> GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/"
@@ -220,7 +220,8 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
             byType[PolygonType.WATCH_TORNADO]!!.isEnabled = byType[PolygonType.WATCH]!!.isEnabled
         }
 
-        fun getLatLonWatch(number: String) = UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
+        fun getLatLonWatch(number: String): String =
+            UtilityString.getHtmlAndParseLastMatch("${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/wou$number.html", RegExp.pre2Pattern)
 
     }
 }
