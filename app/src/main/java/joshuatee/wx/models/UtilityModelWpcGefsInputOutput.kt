@@ -63,13 +63,4 @@ internal object UtilityModelWpcGefsInputOutput {
         val url = "${GlobalVariables.nwsWPCwebsitePrefix}/exper/gefs/" + om.run + "/GEFS_" + om.currentParam + "_" + om.run + "Z_f" + time + sectorAdd + ".gif"
         return url.getImage()
     }
-
-//    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
-//        AnimationDrawable()
-//    } else {
-//        val bitmaps = (om.timeIndex until om.times.size).map {
-//            getImage(om, om.times[it].split(" ").getOrNull(0) ?: "")
-//        }
-//        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
-//    }
 }
