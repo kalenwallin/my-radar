@@ -59,9 +59,10 @@ internal object CanvasLevel2 {
     // FIXME needs refactor - all utilNexrad*
     fun decodeAndPlot(context: Context, bitmap: Bitmap, prod: String) {
         val canvas = Canvas(bitmap)
-        var productCode = 153
-        if (prod == "L2VEL") {
-            productCode = 154
+        val productCode = if (prod == "L2VEL") {
+            154
+        } else {
+            153
         }
         val numberOfRadials = 720
         val numberOfRangeBins = 916
