@@ -74,20 +74,13 @@ class CardText(context: Context) : Widget {
         tv.isFocusable = false
     }
 
-    constructor(context: Context, text: String, textSize: TextSize) : this(
-            context,
-            text
-    ) {
+    constructor(context: Context, text: String, textSize: TextSize) : this(context, text) {
         refreshTextSize(textSize)
         tv.isFocusable = false
     }
 
     // used in SettingsNotificationsActivity
-    constructor(context: Context, text: String, textSize: Float, padding: Int) : this(
-            context,
-            text,
-            textSize
-    ) {
+    constructor(context: Context, text: String, textSize: Float, padding: Int) : this(context, text, textSize) {
         this.padding = padding
         tv.setPadding(padding)
         tv.text = text
