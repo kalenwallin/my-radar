@@ -162,12 +162,10 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "DVL" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(134, 255 - it)
-                    canvas.drawRect(
-                        widthStarting,
+                    drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width + widthStarting,
-                        it * scaledHeight + scaledHeight + startHeight,
-                        myPaint
+                        width,
+                        it * scaledHeight + scaledHeight + startHeight
                     )
                 }
                 var units = " kg/m2"
