@@ -55,7 +55,7 @@ internal object UtilityModelEsrlInputOutput {
         return runData
     }
 
-    fun getImage(context: Context, om: ObjectModel, time: String): Bitmap {
+    fun getImage(@Suppress("UNUSED_PARAMETER") context: Context, om: ObjectModel, time: String): Bitmap {
         val parentModel = when (om.model) {
             "RAP_NCEP" -> "RAP"
             "HRRR_NCEP" ->  "HRRR"

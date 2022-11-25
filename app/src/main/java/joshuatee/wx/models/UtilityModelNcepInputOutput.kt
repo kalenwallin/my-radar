@@ -52,7 +52,7 @@ internal object UtilityModelNcepInputOutput {
         return runData
     }
 
-    fun getImage(context: Context, om: ObjectModel, time: String): Bitmap {
+    fun getImage(@Suppress("UNUSED_PARAMETER") context: Context, om: ObjectModel, time: String): Bitmap {
         val modifiedTime = if (om.model == "HRRR" && time.length == 3) {
             time + "00"
         } else {
