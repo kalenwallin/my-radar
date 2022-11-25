@@ -30,7 +30,7 @@ import joshuatee.wx.objects.TextSize
 
 class AlertDetail(val context: Context, box: VBox) {
 
-    private val objectTextViews = mutableListOf<Text>()
+    private val textViews = mutableListOf<Text>()
     var title = ""
         private set
     var wfoTitle = ""
@@ -38,13 +38,13 @@ class AlertDetail(val context: Context, box: VBox) {
 
     init {
         repeat(6) {
-            objectTextViews.add(Text(context))
-            box.addWidget(objectTextViews.last())
+            textViews.add(Text(context))
+            box.addWidget(textViews.last())
         }
-        objectTextViews[0].setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
-        objectTextViews[1].setPadding(UIPreferences.padding, 0, UIPreferences.padding, UIPreferences.padding)
+        textViews[0].setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
+        textViews[1].setPadding(UIPreferences.padding, 0, UIPreferences.padding, UIPreferences.padding)
         (2..5).forEach {
-            objectTextViews[it].setPadding(UIPreferences.padding)
+            textViews[it].setPadding(UIPreferences.padding)
         }
     }
 
@@ -53,8 +53,8 @@ class AlertDetail(val context: Context, box: VBox) {
         var endTime = ""
         var wfo = ""
         if (capAlert.text.contains("This alert has expired")) {
-            objectTextViews[0].text = capAlert.text
-            objectTextViews[0].setSize(TextSize.LARGE)
+            textViews[0].text = capAlert.text
+            textViews[0].setSize(TextSize.LARGE)
         } else {
             if (!url.contains("urn:oid")) {
                 if (capAlert.title.contains("until")) {
@@ -93,13 +93,13 @@ class AlertDetail(val context: Context, box: VBox) {
                     }
                 }
             }
-            objectTextViews[0].text = context.resources.getString(R.string.uswarn_start_time, startTime)
-            objectTextViews[1].text = context.resources.getString(R.string.uswarn_end_time, endTime)
-            objectTextViews[2].text = capAlert.area
-            objectTextViews[2].color = UIPreferences.textHighlightColor
-            objectTextViews[3].text = capAlert.summary
-            objectTextViews[4].text = capAlert.instructions
-            objectTextViews[5].text = capAlert.extended
+            textViews[0].text = context.resources.getString(R.string.uswarn_start_time, startTime)
+            textViews[1].text = context.resources.getString(R.string.uswarn_end_time, endTime)
+            textViews[2].text = capAlert.area
+            textViews[2].color = UIPreferences.textHighlightColor
+            textViews[3].text = capAlert.summary
+            textViews[4].text = capAlert.instructions
+            textViews[5].text = capAlert.extended
         }
         wfoTitle = wfo
     }
