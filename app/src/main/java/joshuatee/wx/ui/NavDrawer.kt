@@ -112,9 +112,9 @@ class NavDrawer(val activity: Activity, private var labels: List<String>) {
     val url: String
         get() = tokens[index]
 
-    fun getUrlCount() = tokens.size
+    fun getUrlCount(): Int = tokens.size
 
-    fun getLabel(position: Int) = labels[position]
+    fun getLabel(position: Int): String = labels[position]
 
     fun getLabel(): String {
         if (index >= labels.size) {
