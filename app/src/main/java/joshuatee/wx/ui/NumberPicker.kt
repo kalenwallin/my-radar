@@ -94,9 +94,9 @@ internal class NumberPicker(
         })
     }
 
-    private fun convert(value: Int) = value - lowValue
+    private fun convert(value: Int): Int = value - lowValue
 
-    private fun convertForSave(value: Int) = value + lowValue
+    private fun convertForSave(value: Int): Int = value + lowValue
 
     fun updateLabel() {
         text.text = label + " (default is " + defValue.toString() + "): " + convertForSave(seekBar.progress).toString()
