@@ -61,11 +61,11 @@ object UtilityString {
         return String(chars)
     }
 
-    fun getHtmlAndParse(url: String, match: String) = url.getHtml().parse(match)
+    fun getHtmlAndParse(url: String, match: String): String = url.getHtml().parse(match)
 
-    fun getHtmlAndParseLastMatch(url: String, match: String) = url.getHtml().parseLastMatch(match)
+    fun getHtmlAndParseLastMatch(url: String, match: String): String = url.getHtml().parseLastMatch(match)
 
-    fun getHtmlAndParseLastMatch(url: String, pattern: Pattern) = url.getHtml().parseLastMatch(pattern)
+    fun getHtmlAndParseLastMatch(url: String, pattern: Pattern): String = url.getHtml().parseLastMatch(pattern)
 
     fun parseLastMatch(s: String, pattern: Pattern): String = try {
         var content = ""
@@ -130,9 +130,9 @@ object UtilityString {
         ""
     }
 
-    fun getHtmlAndParseSep(url: String, match: String) = url.getHtmlSep().parse(match)
+    fun getHtmlAndParseSep(url: String, match: String): String = url.getHtmlSep().parse(match)
 
-    internal fun getHtmlAndParseSep(url: String, pattern: Pattern) = url.getHtmlSep().parse(pattern)
+    internal fun getHtmlAndParseSep(url: String, pattern: Pattern): String = url.getHtmlSep().parse(pattern)
 
     fun parseMultiple(s: String, match: String, number: Int): List<String> = try {
         val result = MutableList(number) { "" }
