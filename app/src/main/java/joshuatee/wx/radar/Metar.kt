@@ -215,9 +215,8 @@ internal object Metar {
         if (obsLatLon.isEmpty()) {
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
-            var tokens: List<String>
             lines.forEach { line ->
-                tokens = line.split(" ")
+                val tokens = line.split(" ")
                 obsLatLon[tokens[0]] = arrayOf(tokens[1], tokens[2])
             }
         }

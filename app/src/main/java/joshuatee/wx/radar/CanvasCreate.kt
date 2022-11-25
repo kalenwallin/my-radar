@@ -53,6 +53,7 @@ object CanvasCreate {
             val url = NexradDownload.getRadarFileUrl(radarSite, product)
             val inputStream = url.getInputStream()
             inputStream?.let { UtilityIO.saveInputStream(context, it, "nids") }
+            inputStream?.close()
         } else {
             val remoteFile = NexradDownload.getLevel2Url(radarSite)
             val inputStream = remoteFile.getInputStream()
