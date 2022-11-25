@@ -138,7 +138,7 @@ object Location {
         return listOf(wfo, radarStation)
     }
 
-    fun save(context: Context, latLon: LatLon) =
+    fun save(context: Context, latLon: LatLon): String =
             save(context, (numLocations + 1).toString(), latLon.latString, latLon.lonString, latLon.toString())
 
     fun save(context: Context, locNum: String, xStr: String, yStr: String, labelStr: String): String {
