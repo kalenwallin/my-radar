@@ -36,6 +36,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
 
     private val myPaint = Paint()
     private val paintText = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val width = 50.0f
     private val h0CLabels = listOf(
         "ND",
         "BI",
@@ -73,8 +74,8 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         myPaint.strokeWidth = 10.0f
     }
 
-    private fun drawRect(canvas: Canvas, top: Float, right: Float, bottom: Float) {
-        canvas.drawRect(0.0f, top, right, bottom, myPaint)
+    private fun drawRect(canvas: Canvas, top: Float, bottom: Float) {
+        canvas.drawRect(0.0f, top, width, bottom, myPaint)
     }
 
     public override fun onDraw(canvas: Canvas) {
@@ -87,7 +88,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             Color.rgb(255, 255, 255)
         }
         val startHeight = UIPreferences.actionBarHeight.toFloat()
-        val width = 50.0f
         // TODO FIXME remove
         val widthStarting = 0.0f
         val textFromLegend = 10.0f
@@ -103,7 +103,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(94, 255 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
@@ -128,7 +127,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(99, 255 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
@@ -164,7 +162,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(134, 255 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
@@ -190,7 +187,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(135, 70 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
@@ -215,7 +211,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(159, 255 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
@@ -238,7 +233,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(161, 255 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
@@ -263,7 +257,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(163, 255 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
@@ -287,7 +280,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(165, 160 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
@@ -312,7 +304,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(172, 255 - it)
                     drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width,
                         it * scaledHeight + scaledHeight + startHeight
                     )
                 }
