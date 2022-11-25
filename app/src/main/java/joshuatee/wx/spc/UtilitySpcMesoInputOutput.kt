@@ -56,11 +56,11 @@ object UtilitySpcMesoInputOutput {
             layers[SpcMesoLayerType.Radar]!!.isEnabled = true
         }
         listOf(
-                SpcMesoLayerType.Population,
-                SpcMesoLayerType.Topography,
-                SpcMesoLayerType.County,
-                SpcMesoLayerType.Radar,
-                SpcMesoLayerType.Observations,
+            SpcMesoLayerType.Population,
+            SpcMesoLayerType.Topography,
+            SpcMesoLayerType.County,
+            SpcMesoLayerType.Radar,
+            SpcMesoLayerType.Observations,
         ).forEach {
             if (layers[it]!!.isEnabled) {
                 drawables.add(getDrawable(context, layers[it]!!.getUrl(sector)))
@@ -75,7 +75,7 @@ object UtilitySpcMesoInputOutput {
         return UtilityImg.layerDrawableToBitmap(drawables)
     }
 
-    private fun getDrawable(context: Context, url: String) =
+    private fun getDrawable(context: Context, url: String): BitmapDrawable =
         BitmapDrawable(context.resources, UtilityImg.eraseBackground(url.getImage(), -1))
 
     fun getAnimation(product: String, sector: String, frameCount: Int): List<String> {
