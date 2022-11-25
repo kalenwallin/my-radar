@@ -80,11 +80,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 index * scaledHeight + startHeight,
                 width,
                 index * scaledHeight + scaledHeight + startHeight, myPaint)
-
-//        drawRect(canvas,
-//                it * scaledHeight + startHeight,
-//                it * scaledHeight + scaledHeight + startHeight
-//        )
     }
 
     public override fun onDraw(canvas: Canvas) {
