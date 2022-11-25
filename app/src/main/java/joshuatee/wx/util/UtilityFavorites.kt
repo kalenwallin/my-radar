@@ -90,5 +90,5 @@ object UtilityFavorites {
         savePref(context, favoriteString, type)
     }
 
-    fun getPrefToken(type: FavoriteType) = type.name + "_FAV"
+    fun getPrefToken(type: FavoriteType): String = type.name + "_FAV"
 }
