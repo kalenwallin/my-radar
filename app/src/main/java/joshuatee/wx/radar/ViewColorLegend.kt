@@ -127,11 +127,8 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     drawRect(canvas, it, scaledHeight)
                 }
                 var units = " KT"
-                val max = 122
-                val min = -129
-                val stepSize = 10
-                (max downTo min).forEach {
-                    if (it % stepSize == 0) {
+                (122 downTo -129).forEach {
+                    if (it % 10 == 0) {
                         drawText(canvas,
                             it.toString() + units,
                             scaledHeightVel * (122 - it) + heightFudge)
