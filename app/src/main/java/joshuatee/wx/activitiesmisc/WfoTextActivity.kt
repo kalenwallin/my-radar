@@ -288,8 +288,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val state = locationList[0].split(" ")[1]
         wfoListPerState.clear()
         GlobalArrays.wfos.filter { it.contains(state) }.forEach {
-                    wfoListPerState.add(RegExp.space.split(it)[0].replace(":", ""))
-                }
+            wfoListPerState.add(RegExp.space.split(it)[0].replace(":", ""))
+        }
         wfoListPerState.sort()
     }
 
