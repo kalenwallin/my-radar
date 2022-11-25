@@ -27,7 +27,8 @@ import joshuatee.wx.common.GlobalVariables
 
 internal object UtilitySpcSwo {
 
-    fun getSwoStateUrl(state: String, day: String) = "${GlobalVariables.nwsSPCwebsitePrefix}/public/state/images/" + state + "_swody" + day + ".png"
+    fun getSwoStateUrl(state: String, day: String): String =
+            "${GlobalVariables.nwsSPCwebsitePrefix}/public/state/images/" + state + "_swody" + day + ".png"
 
     fun getImages(day: String, getAllImages: Boolean): List<Bitmap> {
         val imgUrls = mutableListOf<String>()
@@ -74,22 +75,16 @@ internal object UtilitySpcSwo {
                     val urls = mutableListOf(GlobalVariables.nwsSPCwebsitePrefix + "/products/outlook/day" + day + "otlk_" + time + ".gif")
                     urls += day1Urls.map { day1BaseUrl + time + it }
                     urls
-//                    imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/day${day}otlk_$time.gif")
-//                    imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/day${day}probotlk_" + time + "_torn.gif")
-//                    imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/day${day}probotlk_" + time + "_hail.gif")
-//                    imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/day${day}probotlk_" + time + "_wind.gif")
                 }
                 "3" -> {
                     listOf("otlk_", "prob_").map {
                         GlobalVariables.nwsSPCwebsitePrefix + "/products/outlook/day" + day + it + time + ".gif"
                     }
-//                    imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/day3otlk_$time.gif")
-//                    imgUrls.add("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/day3prob_$time.gif")
                 }
                 else -> emptyList()
             }
         }
     }
 
-    fun getImageUrlsDays48(day: String) = GlobalVariables.nwsSPCwebsitePrefix + "/products/exper/day4-8/day" + day + "prob.gif"
+    fun getImageUrlsDays48(day: String): String = GlobalVariables.nwsSPCwebsitePrefix + "/products/exper/day4-8/day" + day + "prob.gif"
 }
