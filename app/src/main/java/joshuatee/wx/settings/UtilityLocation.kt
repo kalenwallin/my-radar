@@ -192,7 +192,7 @@ object UtilityLocation {
         return sites[0].name
     }
 
-    fun hasAlerts(locNum: Int) = joshuatee.wx.settings.Location.locations[locNum].notification
+    fun hasAlerts(locNum: Int): Boolean = joshuatee.wx.settings.Location.locations[locNum].notification
         || joshuatee.wx.settings.Location.locations[locNum].notificationMcd
         || joshuatee.wx.settings.Location.locations[locNum].ccNotification
         || joshuatee.wx.settings.Location.locations[locNum].sevenDayNotification
