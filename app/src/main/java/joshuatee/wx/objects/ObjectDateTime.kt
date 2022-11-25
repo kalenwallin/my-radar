@@ -207,20 +207,16 @@ class ObjectDateTime() {
             val vtecTimeRange = vtec.parse("-([0-9]{6}T[0-9]{4})Z")
             val vtecTime = decodeVtecTime(vtecTimeRange)
             val currentTime = decodeVtecTime(getGmtTimeForVtec())
-//            UtilityLog.d("wx", "vtec   :::" + vtecTime.toString())
-//            UtilityLog.d("wx", "current:::" + currentTime.toString())
             return currentTime.isBefore(vtecTime)
         }
 
-        private fun decodeVtecTime(timeRange: String): ObjectDateTime {
-            return try {
-                val dateTime = LocalDateTime.parse(timeRange, DateTimeFormatter.ofPattern("yyMMdd'T'HHmm"))
-                ObjectDateTime(dateTime)
-            } catch (e: Exception) {
-                val objectDateTime = nowUtc()
-                objectDateTime.addHours(1)
-                objectDateTime
-            }
+        private fun decodeVtecTime(timeRange: String): ObjectDateTime = try {
+            val dateTime = LocalDateTime.parse(timeRange, DateTimeFormatter.ofPattern("yyMMdd'T'HHmm"))
+            ObjectDateTime(dateTime)
+        } catch (e: Exception) {
+            val objectDateTime = nowUtc()
+            objectDateTime.addHours(1)
+            objectDateTime
         }
 
         private fun getGmtTimeForVtec(): String = nowUtc().format("yyMMdd'T'HHmm")
