@@ -40,10 +40,10 @@ object UtilityDownloadNws {
     private const val userAgent = "Android ${GlobalVariables.packageNameAsString} ${GlobalVariables.emailAsString}"
     private const val acceptHeader = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9"
 
-    fun getHazardData(url: String) = url.getNwsHtml()
+    fun getHazardData(url: String): String = url.getNwsHtml()
 
     // used for CapAlert (XML) - CONUS wide alerts activity
-    fun getCap(sector: String) = if (sector == "us") {
+    fun getCap(sector: String): String = if (sector == "us") {
         getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active?region_type=land")
     } else {
         getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active/area/" + sector.uppercase(Locale.US))
@@ -156,16 +156,15 @@ object UtilityDownloadNws {
         return hourlyUrl.getNwsHtml()
     }
 
-    fun get7DayData(latLon: LatLon) =
-            if (UIPreferences.useNwsApi) {
-                val pointsData = getLocationPointData(latLon)
-                val forecastUrl = pointsData.parse("\"forecast\": \"(.*?)\"")
-                // set static var at object level for use elsewhere (settings->about)
-                // forecastZone = forecastUrl
-                forecastUrl.getNwsHtml()
-            } else {
-                UtilityUS.getLocationHtml(latLon.latString, latLon.lonString)
-            }
+    fun get7DayData(latLon: LatLon): String = if (UIPreferences.useNwsApi) {
+        val pointsData = getLocationPointData(latLon)
+        val forecastUrl = pointsData.parse("\"forecast\": \"(.*?)\"")
+        // set static var at object level for use elsewhere (settings->about)
+        // forecastZone = forecastUrl
+        forecastUrl.getNwsHtml()
+    } else {
+        UtilityUS.getLocationHtml(latLon.latString, latLon.lonString)
+    }
 
     private fun getLocationPointData(latLon: LatLon) = (GlobalVariables.nwsApiUrl + "/points/" + latLon.latString + "," + latLon.lonString).getNwsHtml()
 }
