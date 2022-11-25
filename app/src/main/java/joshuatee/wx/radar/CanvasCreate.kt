@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import java.io.InputStream
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Bitmap.Config
@@ -50,14 +49,13 @@ object CanvasCreate {
             radarSite = NexradUtil.getTdwrFromRid(radarSite)
             scaleType = ProjectionType.WX_RENDER_48
         }
-        val inputStream: InputStream?
         if (!product.contains("L2")) {
             val url = NexradDownload.getRadarFileUrl(radarSite, product)
-            inputStream = url.getInputStream()
+            val inputStream = url.getInputStream()
             inputStream?.let { UtilityIO.saveInputStream(context, it, "nids") }
         } else {
             val remoteFile = NexradDownload.getLevel2Url(radarSite)
-            inputStream = remoteFile.getInputStream()
+            val inputStream = remoteFile.getInputStream()
             inputStream?.let { UtilityIO.saveInputStream(context, it, "l2") }
             try {
                 inputStream?.close()
