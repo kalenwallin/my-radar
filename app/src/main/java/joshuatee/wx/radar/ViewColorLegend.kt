@@ -103,8 +103,8 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         val heightFudge = 30.0f
         val screenHeight = MyApplication.dm.heightPixels.toFloat()
         var scaledHeight = (screenHeight - 2.0f * startHeight) / 256.0f
-        val scaledHeightText = (screenHeight - 2.0f * startHeight) / (95.0f + 32.0f) // 95- -32
-        val scaledHeightVel = (screenHeight - 2.0f * startHeight) / (127.0f * 2.0f) // 95- -32
+        val scaledHeightText = (screenHeight - 2.0f * startHeight) / (95.0f + 32.0f)
+        val scaledHeightVel = (screenHeight - 2.0f * startHeight) / (127.0f * 2.0f)
         when (product) {
             "N0Q", "L2REF", "TZL" -> {
                 (0 until 256).forEach {
