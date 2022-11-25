@@ -41,7 +41,7 @@ class ObjectDateTime() {
         this.dateTime = LocalDate.now().atTime(hours, minutes)
     }
 
-    override fun toString() = dateTime.toString()
+    override fun toString(): String = dateTime.toString()
 
 //    fun addDays(d: Long) {
 //        dateTime = dateTime.plusDays(d)
@@ -52,9 +52,9 @@ class ObjectDateTime() {
     }
 
     // toSeconds() changed to getSeconds()
-    fun isAfter(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).seconds < 0
+    fun isAfter(dt: ObjectDateTime): Boolean = Duration.between(dateTime, dt.get()).seconds < 0
 
-    fun isBefore(dt: ObjectDateTime) = Duration.between(dateTime, dt.get()).seconds > 0
+    fun isBefore(dt: ObjectDateTime): Boolean = Duration.between(dateTime, dt.get()).seconds > 0
 
     fun format(pattern: String): String = dateTime.format(DateTimeFormatter.ofPattern(pattern))
 
