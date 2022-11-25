@@ -31,7 +31,7 @@ object UtilityNwsRadarMosaic {
 
     fun getNearest(latLon: LatLon): String = UtilityLocation.getNearest(latLon, cityToLatLon)
 
-    fun get(sector: String) = if (sector == "CONUS") {
+    fun get(sector: String): String = if (sector == "CONUS") {
         baseUrl + "CONUS-LARGE_0.gif"
     } else {
         baseUrl + sector + "_0.gif"
