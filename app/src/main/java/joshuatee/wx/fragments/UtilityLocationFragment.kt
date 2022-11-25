@@ -158,7 +158,7 @@ object UtilityLocationFragment {
         }
     }
 
-    fun setNwsIconSize() = (MyApplication.dm.widthPixels * (UIPreferences.nwsIconSize / 100.0f)).toInt()
+    fun setNwsIconSize(): Int = (MyApplication.dm.widthPixels * (UIPreferences.nwsIconSize / 100.0f)).toInt()
 
     fun extractWindDirection(chunk: String): String {
         val windDir0 = chunk.parseLastMatch(sevenDayWinddir0)
@@ -192,21 +192,22 @@ object UtilityLocationFragment {
         }
     }
 
+    val tempList = listOf(
+        nws7DayTemp1,
+        nws7DayTemp2,
+        nws7DayTemp3,
+        nws7DayTemp4,
+        nws7DayTemp5,
+        nws7DayTemp6,
+        nws7DayTemp7,
+        nws7DayTemp8,
+        nws7DayTemp9,
+        nws7DayTemp10,
+        nws7DayTemp11
+    )
+
     fun extractTemperature(blob: String): String {
-        val list = listOf(
-                nws7DayTemp1,
-                nws7DayTemp2,
-                nws7DayTemp3,
-                nws7DayTemp4,
-                nws7DayTemp5,
-                nws7DayTemp6,
-                nws7DayTemp7,
-                nws7DayTemp8,
-                nws7DayTemp9,
-                nws7DayTemp10,
-                nws7DayTemp11
-        )
-        list.forEach {
+        tempList.forEach {
             val temp = blob.parse(it)
             if (temp != "") {
                 return if (UIPreferences.unitsF) {
