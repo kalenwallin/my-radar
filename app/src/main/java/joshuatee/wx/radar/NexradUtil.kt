@@ -27,7 +27,8 @@ import joshuatee.wx.util.Utility
 
 object NexradUtil {
 
-    fun isProductTdwr(product: String) = !product.startsWith("TVS") && (product.startsWith("TV") || product == "TZL" || product.startsWith("TZ"))
+    fun isProductTdwr(product: String): Boolean =
+            !product.startsWith("TVS") && (product.startsWith("TV") || product == "TZL" || product.startsWith("TZ"))
 
     // next 3 maps are for color palette editor : Map<String, String>
     val productCodeStringToName = mapOf(
