@@ -112,13 +112,13 @@ object Location {
 
     val locationIndex get() = currentLocation
 
-    fun isUS(locationNumber: Int) = locations.getOrNull(locationNumber)?.isUS ?: true
+    fun isUS(locationNumber: Int): Boolean = locations.getOrNull(locationNumber)?.isUS ?: true
 
-    fun isUS(locationNumberString: String) = locations[locationNumberString.toInt() - 1].isUS
+    fun isUS(locationNumberString: String): Boolean = locations[locationNumberString.toInt() - 1].isUS
 
     val isUS get() = locations.getOrNull(currentLocation)?.isUS ?: true
 
-    fun getRid(context: Context, locNum: String) = Utility.readPref(context, "RID$locNum", "")
+    fun getRid(context: Context, locNum: String): String = Utility.readPref(context, "RID$locNum", "")
 
     fun refreshLocationData(context: Context) {
         initNumLocations(context)
