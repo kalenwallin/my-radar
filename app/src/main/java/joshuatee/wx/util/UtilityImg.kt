@@ -46,15 +46,15 @@ import joshuatee.wx.ui.UtilityUI
 
 object UtilityImg {
 
-    fun mergeImages(context: Context, imageA: Bitmap, imageB: Bitmap) =
+    fun mergeImages(context: Context, imageA: Bitmap, imageB: Bitmap): Bitmap =
             layerDrawableToBitmap(listOf(BitmapDrawable(context.resources, imageA), BitmapDrawable(context.resources, imageB)))
 
-    fun addColorBackground(context: Context, bitmap: Bitmap, color: Int) =
+    fun addColorBackground(context: Context, bitmap: Bitmap, color: Int): Bitmap =
             layerDrawableToBitmap(listOf(ColorDrawable(color), BitmapDrawable(context.resources, bitmap)))
 
     fun getBlankBitmap(): Bitmap = Bitmap.createBitmap(10, 10, Config.ARGB_8888)
 
-    fun getBitmapAddWhiteBackground(context: Context, imgUrl: String) =
+    fun getBitmapAddWhiteBackground(context: Context, imgUrl: String): Bitmap =
             layerDrawableToBitmap(listOf(ColorDrawable(Color.WHITE), BitmapDrawable(context.resources, imgUrl.getImage())))
 
     fun loadBitmap(context: Context, resourceId: Int, resize: Boolean): Bitmap {
@@ -82,9 +82,11 @@ object UtilityImg {
         }
     }
 
-    fun animInterval(context: Context) = 50 * Utility.readPrefInt(context, "ANIM_INTERVAL", UIPreferences.animationIntervalDefault)
+    fun animInterval(context: Context): Int =
+            50 * Utility.readPrefInt(context, "ANIM_INTERVAL", UIPreferences.animationIntervalDefault)
 
-    fun bitmapToLayerDrawable(context: Context, bitmap: Bitmap) = LayerDrawable(arrayOf(BitmapDrawable(context.resources, bitmap)))
+    fun bitmapToLayerDrawable(context: Context, bitmap: Bitmap): LayerDrawable =
+            LayerDrawable(arrayOf(BitmapDrawable(context.resources, bitmap)))
 
     fun layerDrawableToBitmap(layers: List<Drawable>): Bitmap {
         val drawable = LayerDrawable(layers.toTypedArray())
@@ -238,6 +240,6 @@ object UtilityImg {
     }
 
     // FIXME TODO move elsewhere
-    fun getNexradRefBitmap(context: Context, radarSite: String) =
+    fun getNexradRefBitmap(context: Context, radarSite: String): Bitmap =
             CanvasCreate.layeredImage(context, radarSite, "N0Q")
 }
