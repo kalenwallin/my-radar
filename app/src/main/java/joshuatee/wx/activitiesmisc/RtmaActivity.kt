@@ -163,11 +163,10 @@ class RtmaActivity : VideoRecordActivity() {
         return true
     }
 
-    // TODO FIXME
-//    override fun onRestart() {
-//        getContent(sector)
-//        super.onRestart()
-//    }
+    override fun onRestart() {
+        FutureVoid(this, ::getRunTime, ::getContent)
+        super.onRestart()
+    }
 
     override fun onStop() {
         touchImage.imgSavePosnZoom(prefImagePosition)
