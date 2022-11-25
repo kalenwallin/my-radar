@@ -57,12 +57,14 @@ object Projection {
         }
     }
 
-    fun computeMercatorNumbers(latLon: LatLon, projectionNumbers: ProjectionNumbers) = computeMercatorNumbers(latLon.lat, latLon.lon, projectionNumbers)
+    fun computeMercatorNumbers(latLon: LatLon, projectionNumbers: ProjectionNumbers): DoubleArray =
+            computeMercatorNumbers(latLon.lat, latLon.lon, projectionNumbers)
 
-    fun computeMercatorNumbers(ec: ExternalGlobalCoordinates, pn: ProjectionNumbers) = computeMercatorNumbers(ec.latitude, ec.longitude * -1.0, pn)
+    fun computeMercatorNumbers(ec: ExternalGlobalCoordinates, pn: ProjectionNumbers): DoubleArray =
+            computeMercatorNumbers(ec.latitude, ec.longitude * -1.0, pn)
 
     // TODO FIXME returning a List<Float> would remove some boilerplate but would likely require changes in quite a few spots and may not be worth it
-    fun computeMercatorNumbers(x: Double, y: Double, pn: ProjectionNumbers) =
+    fun computeMercatorNumbers(x: Double, y: Double, pn: ProjectionNumbers): DoubleArray =
         doubleArrayOf(
             (-1.0 * ((y - pn.yDbl) * pn.oneDegreeScaleFactor)) + pn.xCenter.toFloat(),
             (-1.0 * ((180.0 / PI * log(
