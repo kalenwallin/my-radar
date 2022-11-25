@@ -159,21 +159,21 @@ object UtilityLocation {
         return LatLon(x, y)
     }
 
-    fun getRadarSiteName(radarSite: String) = RadarSites.name[radarSite] ?: ""
+    fun getRadarSiteName(radarSite: String): String = RadarSites.name[radarSite] ?: ""
 
-    fun getRadarSiteX(radarSite: String) = RadarSites.lat[radarSite] ?: ""
+    fun getRadarSiteX(radarSite: String): String = RadarSites.lat[radarSite] ?: ""
 
-    fun getRadarSiteY(radarSite: String) = RadarSites.lon[radarSite] ?: ""
+    fun getRadarSiteY(radarSite: String): String = RadarSites.lon[radarSite] ?: ""
 
-    private fun getWfoSiteX(site: String) = WfoSites.lat[site] ?: ""
+    private fun getWfoSiteX(site: String): String = WfoSites.lat[site] ?: ""
 
-    private fun getWfoSiteY(site: String) = WfoSites.lon[site] ?: ""
+    private fun getWfoSiteY(site: String): String = WfoSites.lon[site] ?: ""
 
-    fun getWfoSiteName(wfo: String) = WfoSites.name[wfo] ?: ""
+    fun getWfoSiteName(wfo: String): String = WfoSites.name[wfo] ?: ""
 
-    private fun getSoundingSiteX(site: String) = SoundingSites.lat[site] ?: ""
+    private fun getSoundingSiteX(site: String): String = SoundingSites.lat[site] ?: ""
 
-    private fun getSoundingSiteY(site: String) = SoundingSites.lon[site] ?: ""
+    private fun getSoundingSiteY(site: String): String = SoundingSites.lon[site] ?: ""
 
     fun getSoundingSiteName(wfo: String): String {
         var site = WfoSites.name[wfo] ?: ""
