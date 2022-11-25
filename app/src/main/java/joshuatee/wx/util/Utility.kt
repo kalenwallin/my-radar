@@ -133,9 +133,9 @@ object Utility {
     }
 
     // FIXME deprecate these
-    fun readPref(key: String, value: String) = MyApplication.preferences.getString(key, value)!!
+    fun readPref(key: String, value: String): String = MyApplication.preferences.getString(key, value)!!
 
-    fun theme(themeStr: String) = when {
+    fun theme(themeStr: String): Int = when {
         themeStr.startsWith("blue") -> R.style.MyCustomTheme_NOAB
         themeStr == "black" -> R.style.MyCustomTheme_Holo_Dark_NOAB
         themeStr == "allBlack" -> R.style.MyCustomTheme_Holo_Darkest_NOAB
@@ -151,7 +151,7 @@ object Utility {
         else -> R.style.MyCustomTheme_NOAB
     }
 
-    fun isThemeMaterial3() = when (UIPreferences.themeInt) {
+    fun isThemeMaterial3(): Boolean = when (UIPreferences.themeInt) {
         R.style.MyCustomTheme_whiter_NOAB -> true
         R.style.MyCustomTheme_NOAB -> true
         R.style.MyCustomTheme_Green_NOAB -> true
@@ -165,26 +165,28 @@ object Utility {
         else -> false
     }
 
-    fun isThemeAllBlack() = UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Dark_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Darkest_NOAB
+    fun isThemeAllBlack(): Boolean =
+            UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Dark_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Darkest_NOAB
 
-    fun isThemeAllWhite() = UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB
+    fun isThemeAllWhite(): Boolean =
+            UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB
 
     // TODO FIXME remove
-    fun getHazards(url: String) = url.parse("<!-- AddThis Button END --> {3}<hr /><br />(.*?)</div>")
+    fun getHazards(url: String): String = url.parse("<!-- AddThis Button END --> {3}<hr /><br />(.*?)</div>")
 
-    fun fromHtml(source: String) = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+    fun fromHtml(source: String): String = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
         Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY).toString()
     } else {
         Html.fromHtml(source).toString()
     }
 
-    fun safeGet(list: List<String>, index: Int) = if (list.size <= index || index < 0) {
+    fun safeGet(list: List<String>, index: Int): String = if (list.size <= index || index < 0) {
         ""
     } else {
         list[index]
     }
 
-    fun safeGet(list: Array<String>, index: Int) = if (list.size <= index) {
+    fun safeGet(list: Array<String>, index: Int): String = if (list.size <= index) {
         ""
     } else {
         list[index]
@@ -203,45 +205,49 @@ object Utility {
         return s
     }
 
-    fun showMainScreenShortCuts() = "Ctrl-r: Nexrad radar" + GlobalVariables.newline +
-                "Ctrl-m: Show submenu" + GlobalVariables.newline +
-                "Ctrl-d: Severe Dashboard" + GlobalVariables.newline +
-                "Ctrl-c: Goes Viewer" + GlobalVariables.newline +
-                "Ctrl-a: Local text product viewer" + GlobalVariables.newline +
-                "Ctrl-s: Settings" + GlobalVariables.newline +
-                "Ctrl-2: Dual Pane Radar" + GlobalVariables.newline +
-                "Ctrl-4: Quad Pane Radar" + GlobalVariables.newline +
-                "Ctrl-e: SPC Mesoanalysis" + GlobalVariables.newline +
-                "Ctrl-n: NCEP Models" + GlobalVariables.newline +
-                "Ctrl-h: Hourly" + GlobalVariables.newline +
-                "Ctrl-o: NHC" + GlobalVariables.newline +
-                "Ctrl-l: Show locations" + GlobalVariables.newline +
-                "Ctrl-i: National images" + GlobalVariables.newline +
-                "Ctrl-z: National text discussions" + GlobalVariables.newline +
-                "Ctrl-j: Previous tab" + GlobalVariables.newline +
-                "Ctrl-k: Next tab" + GlobalVariables.newline
+    fun showMainScreenShortCuts(): String =
+        "Ctrl-r: Nexrad radar" + GlobalVariables.newline +
+        "Ctrl-m: Show submenu" + GlobalVariables.newline +
+        "Ctrl-d: Severe Dashboard" + GlobalVariables.newline +
+        "Ctrl-c: Goes Viewer" + GlobalVariables.newline +
+        "Ctrl-a: Local text product viewer" + GlobalVariables.newline +
+        "Ctrl-s: Settings" + GlobalVariables.newline +
+        "Ctrl-2: Dual Pane Radar" + GlobalVariables.newline +
+        "Ctrl-4: Quad Pane Radar" + GlobalVariables.newline +
+        "Ctrl-e: SPC Mesoanalysis" + GlobalVariables.newline +
+        "Ctrl-n: NCEP Models" + GlobalVariables.newline +
+        "Ctrl-h: Hourly" + GlobalVariables.newline +
+        "Ctrl-o: NHC" + GlobalVariables.newline +
+        "Ctrl-l: Show locations" + GlobalVariables.newline +
+        "Ctrl-i: National images" + GlobalVariables.newline +
+        "Ctrl-z: National text discussions" + GlobalVariables.newline +
+        "Ctrl-j: Previous tab" + GlobalVariables.newline +
+        "Ctrl-k: Next tab" + GlobalVariables.newline
 
-    fun showRadarShortCuts() = "Ctrl-l: Show map" + GlobalVariables.newline +
-                "Ctrl-m: Show submenu" + GlobalVariables.newline +
-                "Ctrl-a: Animate / stop animate" + GlobalVariables.newline +
-                "Ctrl-r: Show reflectivity" + GlobalVariables.newline +
-                "Ctrl-v: Show velocity" + GlobalVariables.newline +
-                "Ctrl-f: Toggle favorite" + GlobalVariables.newline +
-                "Ctrl-2: Show dual pane radar" + GlobalVariables.newline +
-                "Ctrl-4: Show quad pane radar" + GlobalVariables.newline +
-                "Ctrl-UpArrow: Zoom out" + GlobalVariables.newline +
-                "Ctrl-DownArrow: Zoom in" + GlobalVariables.newline +
-                "Arrow keys: pan radar" + GlobalVariables.newline +
-                "Reload key: reload radar" + GlobalVariables.newline
+    fun showRadarShortCuts(): String =
+        "Ctrl-l: Show map" + GlobalVariables.newline +
+        "Ctrl-m: Show submenu" + GlobalVariables.newline +
+        "Ctrl-a: Animate / stop animate" + GlobalVariables.newline +
+        "Ctrl-r: Show reflectivity" + GlobalVariables.newline +
+        "Ctrl-v: Show velocity" + GlobalVariables.newline +
+        "Ctrl-f: Toggle favorite" + GlobalVariables.newline +
+        "Ctrl-2: Show dual pane radar" + GlobalVariables.newline +
+        "Ctrl-4: Show quad pane radar" + GlobalVariables.newline +
+        "Ctrl-UpArrow: Zoom out" + GlobalVariables.newline +
+        "Ctrl-DownArrow: Zoom in" + GlobalVariables.newline +
+        "Arrow keys: pan radar" + GlobalVariables.newline +
+        "Reload key: reload radar" + GlobalVariables.newline
 
-    fun showWfoTextShortCuts() = "Ctrl-l: Show map" + GlobalVariables.newline +
-                "Ctrl-m: Show submenu" + GlobalVariables.newline +
-                "Ctrl-f: Toggle favorite" + GlobalVariables.newline +
-                "Ctrl-p: Play audio - TTS" + GlobalVariables.newline +
-                "Ctrl-s: Stop audio - TTS" + GlobalVariables.newline +
-                "Ctrl-d: Show navigation drawer" + GlobalVariables.newline
+    fun showWfoTextShortCuts(): String =
+        "Ctrl-l: Show map" + GlobalVariables.newline +
+        "Ctrl-m: Show submenu" + GlobalVariables.newline +
+        "Ctrl-f: Toggle favorite" + GlobalVariables.newline +
+        "Ctrl-p: Play audio - TTS" + GlobalVariables.newline +
+        "Ctrl-s: Stop audio - TTS" + GlobalVariables.newline +
+        "Ctrl-d: Show navigation drawer" + GlobalVariables.newline
 
-    fun showLocationEditShortCuts() = "Ctrl-g: Use GPS to find location" + GlobalVariables.newline + "Ctrl-m: Show submenu" + GlobalVariables.newline
+    fun showLocationEditShortCuts(): String =
+        "Ctrl-g: Use GPS to find location" + GlobalVariables.newline + "Ctrl-m: Show submenu" + GlobalVariables.newline
 
     fun restart() {
         exitProcess(0)
