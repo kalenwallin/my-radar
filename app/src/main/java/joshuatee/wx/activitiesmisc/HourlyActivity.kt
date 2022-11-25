@@ -102,11 +102,11 @@ class HourlyActivity : BaseActivity() {
             UtilityUSHourly.getStringForActivityFromOldApi(htmlShare[1])
         }
         cardVerticalText.set(listOf(
-                hourly.time,
-                hourly.temp,
-                hourly.windSpeed,
-                hourly.windDir,
-                hourly.conditions))
+            hourly.time,
+            hourly.temp,
+            hourly.windSpeed,
+            hourly.windDir,
+            hourly.conditions))
         plotData()
         graphCard.visibility = View.VISIBLE
     }
