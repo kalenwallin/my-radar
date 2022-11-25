@@ -84,6 +84,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         }
         val startHeight = UIPreferences.actionBarHeight.toFloat()
         val width = 50.0f
+        // TODO FIXME remove
         val widthStarting = 0.0f
         val textFromLegend = 10.0f
         val heightFudge = 30.0f
