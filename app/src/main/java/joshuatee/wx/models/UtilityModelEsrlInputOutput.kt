@@ -27,7 +27,6 @@ import java.util.Locale
 import joshuatee.wx.util.UtilityString
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object UtilityModelEsrlInputOutput {
@@ -53,7 +52,6 @@ internal object UtilityModelEsrlInputOutput {
         if (mostRecentRunString != "") {
             runData.timeStrConv = mostRecentRunString.parse("([0-9]{2})$")
         }
-        UtilityLog.d("wx", "ESRL:::" + runData.mostRecentRun)
         return runData
     }
 
@@ -96,14 +94,4 @@ internal object UtilityModelEsrlInputOutput {
         onDemandUrl.getHtml()
         return imgUrl.getImage()
     }
-
-//    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
-//        AnimationDrawable()
-//    } else {
-//        //val timeList = om.times
-//        val bitmaps = (om.timeIndex until om.times.size).map {
-//            getImage(om, om.times[it].split(" ").getOrNull(0) ?: "")
-//        }
-//        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
-//    }
 }

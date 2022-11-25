@@ -102,7 +102,7 @@ internal object UtilityModelSpcHrefInputOutput {
             bitmaps.add(it.getImage())
         }
         val layers = mutableListOf<Drawable>()
-        val resIds = mutableListOf(
+        val resIds = listOf(
                 R.drawable.spc_white_1050px,
                 R.drawable.noaa_overlay_1050px
         )
@@ -114,13 +114,4 @@ internal object UtilityModelSpcHrefInputOutput {
         }
         return UtilityImg.layerDrawableToBitmap(layers)
     }
-
-//    fun getAnimation(context: Context, om: ObjectModel): AnimationDrawable = if (om.spinnerTimeValue == -1) {
-//        AnimationDrawable()
-//    } else {
-//        val bitmaps = (om.timeIndex until om.times.size).map {
-//            getImage(context, om, om.times[it].split(" ").getOrNull(0) ?: "")
-//        }
-//        UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
-//    }
 }
