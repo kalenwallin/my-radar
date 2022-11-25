@@ -50,7 +50,7 @@ internal object NexradDecodeEightBit {
             var binStart: Float
             var colorIndex = 0
             var radialIndex = 0
-            var curLevel = 0.toByte()
+            var curLevel: Byte
             var angleSin: Float
             var angleCos: Float
             var angleVSin: Float
