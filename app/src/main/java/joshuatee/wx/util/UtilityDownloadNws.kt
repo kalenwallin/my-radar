@@ -166,5 +166,6 @@ object UtilityDownloadNws {
         UtilityUS.getLocationHtml(latLon.latString, latLon.lonString)
     }
 
-    private fun getLocationPointData(latLon: LatLon) = (GlobalVariables.nwsApiUrl + "/points/" + latLon.latString + "," + latLon.lonString).getNwsHtml()
+    private fun getLocationPointData(latLon: LatLon): String =
+            (GlobalVariables.nwsApiUrl + "/points/" + latLon.latString + "," + latLon.lonString).getNwsHtml()
 }
