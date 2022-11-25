@@ -127,7 +127,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
         return newValue
     }
 
-    private fun changePressureUnits(value: String) = if (!UIPreferences.unitsM) {
+    private fun changePressureUnits(value: String): String = if (!UIPreferences.unitsM) {
         UtilityMath.pressureMBtoIn(value)
     } else {
         "$value mb"

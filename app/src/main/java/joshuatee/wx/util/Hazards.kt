@@ -61,7 +61,7 @@ class Hazards {
         titles = hazards.parseColumn("\"event\": \"(.*?)\"")
     }
 
-    fun getHazardsShort() = hazardsShort.replace("^<BR>".toRegex(), "")
+    fun getHazardsShort(): String = hazardsShort.replace("^<BR>".toRegex(), "")
 
     companion object {
         fun getHazardsHtml(latLon: LatLon): String {
