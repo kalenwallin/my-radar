@@ -137,7 +137,7 @@ class NexradRenderTextObject(
         }
     }
 
-    private fun getScale() = 8.1f * state.zoom / UIPreferences.deviceScale * (glviewWidth / 800.0f * UIPreferences.deviceScale) / textViewFudgeFactor
+    private fun getScale(): Float = 8.1f * state.zoom / UIPreferences.deviceScale * (glviewWidth / 800.0f * UIPreferences.deviceScale) / textViewFudgeFactor
 
     private fun addCountyLabels() {
         if (RadarPreferences.countyLabels && countyLabelsInitialized) {
