@@ -458,5 +458,5 @@ class NexradStatePane(
         getContent()
     }
 
-    fun getLatLon() = LatLon(latD, lonD)
+    fun getLatLon(): LatLon = LatLon(latD, lonD)
 }
