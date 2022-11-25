@@ -67,9 +67,10 @@ internal object CanvasLevel2 {
         val numberOfRadials = 720
         val numberOfRangeBins = 916
         // 1832 vel 1192 vel
-        var zeroColor = ContextCompat.getColor(context, R.color.black)
-        if (Utility.readPref(context, "NWS_RADAR_BG_BLACK", "") != "true") {
-            zeroColor = ContextCompat.getColor(context, R.color.white)
+        val zeroColor = if (Utility.readPref(context, "NWS_RADAR_BG_BLACK", "") != "true") {
+            ContextCompat.getColor(context, R.color.white)
+        } else {
+            ContextCompat.getColor(context, R.color.black)
         }
         val radialStartAngle = ByteBuffer.allocateDirect(720 * 4)
         radialStartAngle.order(ByteOrder.nativeOrder())
