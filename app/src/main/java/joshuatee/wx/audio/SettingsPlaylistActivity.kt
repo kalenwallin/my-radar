@@ -163,11 +163,12 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         super.onRestart()
     }
 
-    private fun getLongString(code: String) = "$code;" + Utility.readPref(
+    private fun getLongString(code: String): String =
+            "$code;" + Utility.readPref(
             this,
             "PLAYLIST_" + code + "_TIME",
             "unknown"
-    ) + "  (size: " + Utility.readPref(this, "PLAYLIST_$code", "").length + ")"
+            ) + "  (size: " + Utility.readPref(this, "PLAYLIST_$code", "").length + ")"
 
     private val isStoragePermissionGranted: Boolean
         get() {
