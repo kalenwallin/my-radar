@@ -188,12 +188,10 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 scaledHeight = (screenHeight - 2 * startHeight) / 70.0f
                 (0..70).forEach {
                     setColorWithBuffers(135, 70 - it)
-                    canvas.drawRect(
-                        widthStarting,
+                    drawRect(canvas,
                         it * scaledHeight + startHeight,
-                        width + widthStarting,
-                        it * scaledHeight + scaledHeight + startHeight,
-                        myPaint
+                        width,
+                        it * scaledHeight + scaledHeight + startHeight
                     )
                 }
                 var units = " K FT"
