@@ -133,5 +133,6 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
         }
     }
 
-    fun getTitle(title: String) = "(" + capAlerts.size + ") " + title.uppercase(Locale.US) + " Alerts"
+    fun getTitle(title: String): String =
+            "(" + capAlerts.size + ") " + title.uppercase(Locale.US) + " Alerts"
 }
