@@ -34,7 +34,7 @@ internal class TileAdapter(
         holder.imageView.contentDescription = itemList[position].description
     }
 
-    override fun getItemCount() = this.itemList.size
+    override fun getItemCount(): Int = this.itemList.size
     
     override fun onItemDismiss(position: Int) {
         itemList.removeAt(position)
