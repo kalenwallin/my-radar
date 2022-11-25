@@ -138,11 +138,6 @@
     <string name="label_image">Image</string>
     <string name="label_url">URL</string>
     <string name="label_blank"> </string>
-    <string name="label_min_15">15 min</string>
-    <string name="label_hr_2">2 hrs</string>
-    <string name="label_hr_12">12 hrs</string>
-    <string name="label_hr_24">24 hrs</string>
-    <string name="label_hr_48">48 hrs</string>
     <string name="label_layers">Layers</string>
     <string name="label_cwa">CWA Boundaries</string>
     <string name="label_cities">Cities</string>
