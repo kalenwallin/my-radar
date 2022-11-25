@@ -107,12 +107,13 @@ object UtilityMath {
         return radius * (PI / 180.0) * cos(Math.toRadians(centerX))
     }
 
-    fun deg2rad(deg: Double) = deg * PI / 180.0
+    fun deg2rad(deg: Double): Double = deg * PI / 180.0
 
-    fun rad2deg(rad: Double) = rad * 180.0 / PI
+    fun rad2deg(rad: Double): Double = rad * 180.0 / PI
+
+    private val windDirections = listOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", "N")
 
     fun convertWindDir(direction: Double): String {
-        val windDirections = listOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", "N")
         val normalizedDirection = direction.toInt() % 360
         val listIndex = (normalizedDirection.toDouble() / 22.5).roundToInt()
         return windDirections[listIndex]
