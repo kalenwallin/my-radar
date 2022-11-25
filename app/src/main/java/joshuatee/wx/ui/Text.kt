@@ -114,7 +114,6 @@ class Text(val context: Context) : Widget {
 
     fun setSizeHourly() {
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UtilityUI.spToPx(14, context))
-//        UtilityUI.spToPx(14, context)
     }
 
     var color
