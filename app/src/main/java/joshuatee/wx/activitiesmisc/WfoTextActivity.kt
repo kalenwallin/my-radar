@@ -179,16 +179,14 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         FutureText2(this, ::download, ::update)
     }
 
-    private fun download(): String {
-        return when {
-            product == "CLI" -> DownloadText.byProduct(this, product + wfo + originalWfo)
-            product.startsWith("RTP") && product.length == 5 -> DownloadText.byProduct(this, product)
-            else -> {
-                if (version == 1) {
-                    DownloadText.byProduct(this, product + wfo)
-                } else {
-                    DownloadText.byProduct(product + wfo, version)
-                }
+    private fun download(): String = when {
+        product == "CLI" -> DownloadText.byProduct(this, product + wfo + originalWfo)
+        product.startsWith("RTP") && product.length == 5 -> DownloadText.byProduct(this, product)
+        else -> {
+            if (version == 1) {
+                DownloadText.byProduct(this, product + wfo)
+            } else {
+                DownloadText.byProduct(product + wfo, version)
             }
         }
     }
