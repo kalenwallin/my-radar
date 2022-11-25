@@ -132,6 +132,7 @@ class MyApplication : Application() {
             RadarGeometry.initialize(context)
         }
 
-        private fun getInitialPreferenceString(pref: String, initValue: String) = preferences.getString(pref, initValue) ?: initValue
+        private fun getInitialPreferenceString(pref: String, initValue: String): String =
+                preferences.getString(pref, initValue) ?: initValue
     }
 }
