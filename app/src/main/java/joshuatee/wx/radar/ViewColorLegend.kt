@@ -75,9 +75,11 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         myPaint.strokeWidth = 10.0f
     }
 
-    private fun drawRect(canvas: Canvas, top: Float, bottom: Float) {
-        canvas.drawRect(0.0f, top, width, bottom, myPaint)
-
+    private fun drawRect(canvas: Canvas, index: Int, scaledHeight: Float) {
+        canvas.drawRect(0.0f,
+                index * scaledHeight + startHeight,
+                width,
+                index * scaledHeight + scaledHeight + startHeight, myPaint)
 
 //        drawRect(canvas,
 //                it * scaledHeight + startHeight,
@@ -107,10 +109,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "N0Q", "L2REF", "TZL" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(94, 255 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = " dBZ"
                 (95 downTo 1).forEach {
@@ -131,10 +130,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "N0U", "L2VEL", "TV0" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(99, 255 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = " KT"
                 val max = 122
@@ -166,10 +162,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "DVL" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(134, 255 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = " kg/m2"
                 (70 downTo 1).forEach {
@@ -191,10 +184,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 scaledHeight = (screenHeight - 2 * startHeight) / 70.0f
                 (0..70).forEach {
                     setColorWithBuffers(135, 70 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = " K FT"
                 (70 downTo 1).forEach {
@@ -215,10 +205,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "N0X" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(159, 255 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = " dB"
                 (8 downTo -8 + 1).forEach {
@@ -237,10 +224,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "N0C" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(161, 255 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = " CC"
                 (100 downTo -1 step 1).forEach {
@@ -261,10 +245,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "N0K" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(163, 255 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = " PHAS"
                 (10 downTo -3 + 1).forEach {
@@ -284,10 +265,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 scaledHeight = (screenHeight - 2 * startHeight) / 160.0f
                 (0..159).forEach {
                     setColorWithBuffers(165, 160 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = ""
                 (159 downTo -1 + 1).forEach {
@@ -308,10 +286,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             "DSA", "DAA" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(172, 255 - it)
-                    drawRect(canvas,
-                        it * scaledHeight + startHeight,
-                        it * scaledHeight + scaledHeight + startHeight
-                    )
+                    drawRect(canvas, it, scaledHeight)
                 }
                 var units = " IN"
                 var j = WXGLRadarActivity.dspLegendMax
