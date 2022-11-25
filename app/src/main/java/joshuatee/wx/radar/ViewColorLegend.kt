@@ -77,9 +77,10 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         paintText.style = Paint.Style.FILL
         paintText.strokeWidth = 1.0f
         paintText.textSize = 30.0f
-        paintText.color = Color.rgb(255, 255, 255)
-        if (!RadarPreferences.blackBg) {
-            paintText.color = Color.BLACK
+        paintText.color = if (!RadarPreferences.blackBg) {
+            Color.BLACK
+        } else {
+            Color.rgb(255, 255, 255)
         }
         val startHeight = UIPreferences.actionBarHeight.toFloat()
         val width = 50.0f
