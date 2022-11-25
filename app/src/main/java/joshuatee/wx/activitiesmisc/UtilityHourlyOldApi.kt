@@ -81,10 +81,10 @@ object UtilityHourlyOldApi {
     }
 
     private val regexpList = listOf(
-            "<temperature type=.hourly.*?>(.*?)</temperature>",
-            "<temperature type=.dew point.*?>(.*?)</temperature>",
-            "<time-layout.*?>(.*?)</time-layout>",
-            "<probability-of-precipitation.*?>(.*?)</probability-of-precipitation>",
-            "<cloud-amount type=.total.*?>(.*?)</cloud-amount>"
+        "<temperature type=.hourly.*?>(.*?)</temperature>",
+        "<temperature type=.dew point.*?>(.*?)</temperature>",
+        "<time-layout.*?>(.*?)</time-layout>",
+        "<probability-of-precipitation.*?>(.*?)</probability-of-precipitation>",
+        "<cloud-amount type=.total.*?>(.*?)</cloud-amount>"
     )
 }
