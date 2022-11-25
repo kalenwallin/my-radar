@@ -159,7 +159,7 @@ object NexradUtil {
     private const val binSize16 = 0.590022f
     private const val binSize110 = 2.0f * binSize54
 
-    fun getBinSize(prodId: Int) = when (prodId) {
+    fun getBinSize(prodId: Int): Float = when (prodId) {
         134, 135 -> binSize54
         186 -> binSize16
         159, 161, 163, 165, 99, 170, 172 -> binSize13
@@ -169,9 +169,10 @@ object NexradUtil {
         else -> binSize54
     }
 
-    fun getTdwrFromRid(rid: String) = closestTdwrToNexrad[rid] ?: ""
+    fun getTdwrFromRid(rid: String): String = closestTdwrToNexrad[rid] ?: ""
 
-    fun getRadarInfo(context: Context, pane: String) = Utility.readPref(context, "WX_RADAR_CURRENT_INFO$pane", "")
+    fun getRadarInfo(context: Context, pane: String): String =
+            Utility.readPref(context, "WX_RADAR_CURRENT_INFO$pane", "")
 
     fun writeRadarInfo(context: Context, pane: String, info: String) {
         Utility.writePref(context, "WX_RADAR_CURRENT_INFO$pane", info)
@@ -181,5 +182,6 @@ object NexradUtil {
         Utility.writePref(context, "WX_RADAR_CURRENT_INFO_WIDGET_TIME", time)
     }
 
-    fun readRadarTimeForWidget(context: Context) = Utility.readPref(context, "WX_RADAR_CURRENT_INFO_WIDGET_TIME", "")
+    fun readRadarTimeForWidget(context: Context): String =
+            Utility.readPref(context, "WX_RADAR_CURRENT_INFO_WIDGET_TIME", "")
 }
