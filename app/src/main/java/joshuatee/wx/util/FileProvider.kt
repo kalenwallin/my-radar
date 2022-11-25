@@ -23,7 +23,7 @@ class FileProvider : androidx.core.content.FileProvider() {
         sortOrder: String?
     ): Cursor {
         val source = super.query(uri, projection, selection, selectionArgs, sortOrder)
-        val columnNames = source!!.columnNames
+        val columnNames = source.columnNames
         val newColumnNames = columnNamesWithData(columnNames)
         val cursor = MatrixCursor(newColumnNames, source.count)
         source.moveToPosition(-1)

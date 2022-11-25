@@ -35,7 +35,7 @@ class DownloadTimer(private val identifier: String, private var refreshDataInMin
     private var initialized = false
     private var lastRefresh = 0.toLong()
 
-    fun isRefreshNeeded(context: Context): Boolean {
+    fun isRefreshNeeded(@Suppress("UNUSED_PARAMETER") context: Context): Boolean {
         //var refreshDataInMinutes: Int = maxOf(Utility.readPrefInt(context, "RADAR_REFRESH_INTERVAL", 3), 6)
         if (identifier.contains("WARNINGS")) {
             refreshDataInMinutes = 3
