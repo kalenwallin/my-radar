@@ -144,11 +144,11 @@ internal object UtilityNavDrawer {
 
     // The Pref ver below is important, it must stay as is and no other prefs must start with XZ_
     // This is referenced in ObjectSettingsCheckBox so that they are all true by default
-    fun getPrefVar(token: String) = "XZ_NAV_DRAWER_$token"
+    fun getPrefVar(token: String): String = "XZ_NAV_DRAWER_$token"
 
     private const val navDrawerTokenPref = "NAV_DRAWER_TOKEN_LIST"
 
-    fun getNavDrawerTokenList(context: Context) = Utility.readPref(context, navDrawerTokenPref, "")
+    fun getNavDrawerTokenList(context: Context): String = Utility.readPref(context, navDrawerTokenPref, "")
 
     private fun setNavDrawerTokenList(context: Context, value: String) {
         Utility.writePref(context, navDrawerTokenPref, value)
