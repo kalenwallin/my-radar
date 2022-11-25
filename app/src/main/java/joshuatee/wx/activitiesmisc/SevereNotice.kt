@@ -76,7 +76,7 @@ internal class SevereNotice(val type: PolygonType) {
         }
     }
 
-    fun getCount() = bitmaps.size
+    fun getCount(): Int = bitmaps.size
 
-    override fun toString() = typeAsString
+    override fun toString(): String = typeAsString
 }

@@ -33,7 +33,7 @@ class SevereWarning(private val type: PolygonWarningType) {
 
     var warningList = listOf<ObjectWarning>()
 
-    fun getName() = when (type) {
+    fun getName(): String = when (type) {
         PolygonWarningType.TornadoWarning -> "Tornado Warning"
         PolygonWarningType.ThunderstormWarning -> "Severe Thunderstorm Warning"
         PolygonWarningType.FlashFloodWarning -> "Flash Flood Warning"
@@ -50,5 +50,5 @@ class SevereWarning(private val type: PolygonWarningType) {
         warningList = ObjectWarning.parseJson(html)
     }
 
-    fun getCount() = warningList.count { it.isCurrent }
+    fun getCount(): Int = warningList.count { it.isCurrent }
 }
