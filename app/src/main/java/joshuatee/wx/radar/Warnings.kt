@@ -55,7 +55,8 @@ internal object Warnings {
         return i
     }
 
-    fun getCountString() = "(" +
+    fun getCountString(): String =
+            "(" +
                 getCount(PolygonWarningType.ThunderstormWarning).toString() + "," +
                 getCount(PolygonWarningType.TornadoWarning).toString() + "," +
                 getCount(PolygonWarningType.FlashFloodWarning).toString() + ")"
