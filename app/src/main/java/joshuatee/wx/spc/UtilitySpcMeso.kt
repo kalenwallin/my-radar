@@ -147,17 +147,16 @@ object UtilitySpcMeso {
     )
 
     internal fun setParamFromFav(token: String): String {
-        var param = ""
         val tmpArr = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":").dropLastWhile { it.isEmpty() }
-        when (token) {
-            "SPCMESO1" -> param = if (tmpArr.size > 3) tmpArr[3] else "500mb"
-            "SPCMESO2" -> param = if (tmpArr.size > 4) tmpArr[4] else "pmsl"
-            "SPCMESO3" -> param = if (tmpArr.size > 5) tmpArr[5] else "ttd"
-            "SPCMESO4" -> param = if (tmpArr.size > 6) tmpArr[6] else "rgnlrad"
-            "SPCMESO5" -> param = if (tmpArr.size > 7) tmpArr[7] else "lllr"
-            "SPCMESO6" -> param = if (tmpArr.size > 8) tmpArr[8] else "laps"
+        return when (token) {
+            "SPCMESO1" -> if (tmpArr.size > 3) tmpArr[3] else "500mb"
+            "SPCMESO2" -> if (tmpArr.size > 4) tmpArr[4] else "pmsl"
+            "SPCMESO3" -> if (tmpArr.size > 5) tmpArr[5] else "ttd"
+            "SPCMESO4" -> if (tmpArr.size > 6) tmpArr[6] else "rgnlrad"
+            "SPCMESO5" -> if (tmpArr.size > 7) tmpArr[7] else "lllr"
+            "SPCMESO6" -> if (tmpArr.size > 8) tmpArr[8] else "laps"
+            else -> ""
         }
-        return param
     }
 
     var shortCodes: Array<Array<String>> = Array(12) { Array(25) { "" } }
