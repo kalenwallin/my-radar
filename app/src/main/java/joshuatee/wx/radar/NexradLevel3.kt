@@ -281,7 +281,7 @@ class NexradLevel3 internal constructor() {
         }
     }
 
-    private fun formatRadarString(date: String) =
+    private fun formatRadarString(date: String): String =
             date + GlobalVariables.newline +
                     "Radar Mode: " + operationalMode + GlobalVariables.newline +
                     "VCP: " + volumeCoveragePattern + GlobalVariables.newline +
