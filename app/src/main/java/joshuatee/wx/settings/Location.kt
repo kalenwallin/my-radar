@@ -122,7 +122,6 @@ object Location {
 
     fun refreshLocationData(context: Context) {
         initNumLocations(context)
-//        locations.clear()
         clearListOfNames()
         locations = (0 until numLocations).map { ObjectLocation(context, it) }
         addToListOfNames(ADD_LOC_STR)
