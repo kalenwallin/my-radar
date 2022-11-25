@@ -141,9 +141,7 @@ object UtilitySpcMeso {
         "peff",
         "fzlv",
         "les1",
-        "tadv_925",
-//        "7tad",
-//        "tadv"
+        "tadv_925"
     )
 
     internal fun setParamFromFav(token: String): String {
