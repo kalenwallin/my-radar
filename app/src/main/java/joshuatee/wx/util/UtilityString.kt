@@ -198,15 +198,16 @@ object UtilityString {
         emptyList()
     }
 
-    fun getLastXChars(s: String, x: Int) = when {
+    fun getLastXChars(s: String, x: Int): String = when {
         s.length == x -> s
         s.length > x -> s.substring(s.length - x)
         else -> s
     }
 
-    fun addPeriodBeforeLastTwoChars(string: String) = StringBuilder(string).insert(string.length - 2, ".").toString()
+    fun addPeriodBeforeLastTwoChars(string: String): String =
+        StringBuilder(string).insert(string.length - 2, ".").toString()
 
-    fun replaceAllRegexp(s: String, a: String, b: String) = s.replace(Regex(a), b)
+    fun replaceAllRegexp(s: String, a: String, b: String): String = s.replace(Regex(a), b)
 
     //
     // Legacy forecast support
