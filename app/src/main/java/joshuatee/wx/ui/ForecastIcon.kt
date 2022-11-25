@@ -120,7 +120,7 @@ class ForecastIcon {
         private const val middlePointInt = 45
         private const val yText = 84.0f
 
-        fun blankBitmap() : Bitmap = Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888)
+        fun blankBitmap(): Bitmap = Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888)
     }
 }
 
