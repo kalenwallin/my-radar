@@ -214,13 +214,11 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     setColorWithBuffers(165, 160 - it)
                     drawRect(canvas, it, scaledHeight)
                 }
-                var units = ""
                 (159 downTo -1 + 1).forEach {
                     if (it % 10 == 0) {
                         drawText(canvas,
-                            h0CLabels[it / 10] + units,
+                            h0CLabels[it / 10],
                             scaledHeight * (159 - it))
-                        units = ""
                     }
                 }
             }
