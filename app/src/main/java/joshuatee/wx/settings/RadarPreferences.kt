@@ -221,11 +221,15 @@ object RadarPreferences {
         SwoDayOne.timer.resetTimer()
     }
 
-    private fun getInitialPreference(pref: String, initValue: Int) = MyApplication.preferences.getInt(pref, initValue)
+    private fun getInitialPreference(pref: String, initValue: Int): Int =
+            MyApplication.preferences.getInt(pref, initValue)
 
-    private fun getInitialPreference(pref: String, initValue: Float) = MyApplication.preferences.getFloat(pref, initValue)
+    private fun getInitialPreference(pref: String, initValue: Float): Float =
+            MyApplication.preferences.getFloat(pref, initValue)
 
-    private fun getInitialPreference(pref: String, initValue: String) = (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
+    private fun getInitialPreference(pref: String, initValue: String): Boolean =
+            (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
 
-    private fun getInitialPreferenceString(pref: String, initValue: String) = MyApplication.preferences.getString(pref, initValue) ?: initValue
+    private fun getInitialPreferenceString(pref: String, initValue: String): String =
+            MyApplication.preferences.getString(pref, initValue) ?: initValue
 }
