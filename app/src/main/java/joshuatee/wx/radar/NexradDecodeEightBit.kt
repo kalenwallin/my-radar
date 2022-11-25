@@ -84,11 +84,7 @@ internal object NexradDecodeEightBit {
                 angleCos = cos(angle / M_180_div_PI)
                 angleSin = sin(angle / M_180_div_PI)
                 for (bin in 0 until numberOfRleHalfWords) {
-//                    try {
                     curLevel = (dataInputStream.readUnsignedByte() and 0xFF).toByte()
-//                    } catch (e: Exception) {
-//                        UtilityLog.handleException(e)
-//                    }
                     if (bin == 0) {
                         level = curLevel
                     }
