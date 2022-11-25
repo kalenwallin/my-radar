@@ -94,22 +94,22 @@ object UtilityLocationFragment {
     private val ca7DayWindspd3: Pattern = Pattern.compile("gusting to ([0-9]{2,3})")
 
     private val windDirectionMap = mapOf(
-            "north" to "N",
-            "north northeast" to "NNE",
-            "northeast" to "NE",
-            "east northeast" to "ENE",
-            "east" to "E",
-            "east southeast" to "ESE",
-            "south southeast" to "SSE",
-            "southeast" to "SE",
-            "south" to "S",
-            "south southwest" to "SSW",
-            "southwest" to "SW",
-            "west southwest" to "WSW",
-            "west" to "W",
-            "west northwest" to "WNW",
-            "northwest" to "NW",
-            "north northwest" to "NNW"
+        "north" to "N",
+        "north northeast" to "NNE",
+        "northeast" to "NE",
+        "east northeast" to "ENE",
+        "east" to "E",
+        "east southeast" to "ESE",
+        "south southeast" to "SSE",
+        "southeast" to "SE",
+        "south" to "S",
+        "south southwest" to "SSW",
+        "southwest" to "SW",
+        "west southwest" to "WSW",
+        "west" to "W",
+        "west northwest" to "WNW",
+        "northwest" to "NW",
+        "north northwest" to "NNW"
     )
 
     fun extract7DayMetrics(chunk: String): String {
