@@ -25,10 +25,12 @@ import joshuatee.wx.objects.LatLon
 
 object UtilityMap {
 
-    fun getUrl(latLon: LatLon, zoomLevel: String) = "http://www.openstreetmap.org/?mlat=${latLon.latString}&mlon=${latLon.lonString}&zoom=$zoomLevel&layers=M"
+    fun getUrl(latLon: LatLon, zoomLevel: String): String =
+            "http://www.openstreetmap.org/?mlat=${latLon.latString}&mlon=${latLon.lonString}&zoom=$zoomLevel&layers=M"
 
-    fun getUrl(x: String, y: String, zoomLevel: String) = "http://www.openstreetmap.org/?mlat=${x}&mlon=${y}&zoom=$zoomLevel&layers=M"
+    fun getUrl(x: String, y: String, zoomLevel: String): String =
+            "http://www.openstreetmap.org/?mlat=${x}&mlon=${y}&zoom=$zoomLevel&layers=M"
 
-    fun getUrlFromAddress(streetAddress: String) =
+    fun getUrlFromAddress(streetAddress: String): String =
         "http://www.openstreetmap.org/search?query=" + streetAddress.replace(",", "%2C").replace(" ", "%20")
 }
