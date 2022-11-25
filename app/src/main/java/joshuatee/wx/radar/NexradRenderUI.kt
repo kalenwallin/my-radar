@@ -46,9 +46,9 @@ internal object NexradRenderUI {
         Utility.writePref(context, lastRadarTimePref, ObjectDateTime.getCurrentLocalTimeAsString())
     }
 
-    fun getLastRadarTime(context: Context) = Utility.readPref(context, lastRadarTimePref, "")
+    fun getLastRadarTime(context: Context): String = Utility.readPref(context, lastRadarTimePref, "")
 
-    fun getRadarStatus(activity: Activity, radarSite: String) {
+    fun showRadarStatus(activity: Activity, radarSite: String) {
         FutureText2(activity,
                 { DownloadText.radarStatusMessage(activity, radarSite) })
                 { s ->
@@ -60,7 +60,7 @@ internal object NexradRenderUI {
                 }
     }
 
-    fun getMetar(context: Context, latLon: LatLon) {
+    fun showMetar(context: Context, latLon: LatLon) {
         FutureText2(context,
                 { Metar.findClosestMetar(context, latLon) })
                 { s -> ObjectDialogue(context, s) }
@@ -73,7 +73,7 @@ internal object NexradRenderUI {
         Route.image(context, getMeteogramUrl(obsSite), "$obsSite Meteogram")
     }
 
-    private fun getMeteogramUrl(obsSite: String) = "https://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=$obsSite"
+    private fun getMeteogramUrl(obsSite: String): String = "https://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=$obsSite"
 
     fun showNearestWarning(context: Context, latLon: LatLon) {
         val url = Warnings.show(latLon)
@@ -89,7 +89,7 @@ internal object NexradRenderUI {
         }
     }
 
-    fun getImageForShare(activity: Activity, indexString: String, radarSite: String, product: String) {
+    fun showImageForShare(activity: Activity, indexString: String, radarSite: String, product: String) {
         FutureBytes2(activity, { CanvasCreate.layeredImageFromFile(activity,
                 radarSite,
                 product,

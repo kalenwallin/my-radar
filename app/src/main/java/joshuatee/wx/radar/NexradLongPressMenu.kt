@@ -171,10 +171,10 @@ class NexradLongPressMenu(
                 s.contains("Show Watch") -> NexradRenderUI.showNearestMcd(activity, PolygonType.WATCH, latLon)
                 s.contains("Show MCD") -> NexradRenderUI.showNearestMcd(activity, PolygonType.MCD, latLon)
                 s.contains("Show MPD") -> NexradRenderUI.showNearestMcd(activity, PolygonType.MPD, latLon)
-                s.startsWith("Observation") -> NexradRenderUI.getMetar(activity, latLon)
+                s.startsWith("Observation") -> NexradRenderUI.showMetar(activity, latLon)
                 s.startsWith("Forecast") -> Route.forecast(activity, latLon)
                 s.startsWith("Meteogram") -> NexradRenderUI.showNearestMeteogram(activity, latLon)
-                s.startsWith("Radar status message") -> NexradRenderUI.getRadarStatus(activity, radarSite)
+                s.startsWith("Radar status message") -> NexradRenderUI.showRadarStatus(activity, radarSite)
                 s.startsWith("Beam") -> {}
                 else -> function(s)
             }
