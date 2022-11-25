@@ -285,7 +285,7 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
 
     override fun onShowPress(event: MotionEvent) {}
 
-    override fun onSingleTapUp(event: MotionEvent) = true
+    override fun onSingleTapUp(event: MotionEvent): Boolean = true
 
     // used only if center on location enabled
     fun resetView() {
@@ -376,7 +376,7 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
         adjustToolbars()
     }
 
-    override fun onDoubleTapEvent(event: MotionEvent) = true
+    override fun onDoubleTapEvent(event: MotionEvent): Boolean = true
 
     override fun onSingleTapConfirmed(event: MotionEvent): Boolean {
         mScaleFactor /= 2.0f
