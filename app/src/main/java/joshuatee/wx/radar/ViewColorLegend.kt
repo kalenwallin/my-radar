@@ -88,8 +88,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 label,
                 width + textFromLegend,
                 y + startHeight,
-                paintText
-        )
+                paintText)
     }
 
     public override fun onDraw(canvas: Canvas) {
@@ -101,14 +100,11 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         } else {
             Color.rgb(255, 255, 255)
         }
-        // TODO FIXME remove
-        //val widthStarting = 0.0f
         val heightFudge = 30.0f
         val screenHeight = MyApplication.dm.heightPixels.toFloat()
         var scaledHeight = (screenHeight - 2.0f * startHeight) / 256.0f
         val scaledHeightText = (screenHeight - 2.0f * startHeight) / (95.0f + 32.0f) // 95- -32
         val scaledHeightVel = (screenHeight - 2.0f * startHeight) / (127.0f * 2.0f) // 95- -32
-        var unitsDrawn = false
         when (product) {
             "N0Q", "L2REF", "TZL" -> {
                 (0 until 256).forEach {
@@ -121,10 +117,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(canvas,
                             it.toString() + units,
                             scaledHeightText * (95 - it) + heightFudge)
-                        if (!unitsDrawn) {
-                            unitsDrawn = true
-                            units = ""
-                        }
+                        units = ""
                     }
                 }
             }
@@ -142,10 +135,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(canvas,
                             it.toString() + units,
                             scaledHeightVel * (122 - it) + heightFudge)
-                        if (!unitsDrawn) {
-                            unitsDrawn = true
-                            units = ""
-                        }
+                        units = ""
                     }
                 }
             }
@@ -160,10 +150,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(canvas,
                             it.toString() + units,
                             3.64f * scaledHeightVel * (70 - it) + heightFudge)
-                        if (!unitsDrawn) {
-                            unitsDrawn = true
-                            units = ""
-                        }
+                        units = ""
                     }
                 }
             }
@@ -179,10 +166,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(canvas,
                             it.toString() + units,
                             3.64f * scaledHeightVel * (70 - it) + heightFudge)
-                        if (!unitsDrawn) {
-                            unitsDrawn = true
-                            units = ""
-                        }
+                        units = ""
                     }
                 }
             }
@@ -196,10 +180,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     drawText(canvas,
                         it.toString() + units,
                         16.0f * scaledHeightVel * (8 - it) + heightFudge)
-                    if (!unitsDrawn) {
-                        unitsDrawn = true
-                        units = ""
-                    }
+                    units = ""
                 }
             }
             "N0C" -> {
@@ -213,10 +194,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(canvas,
                             (it / 100.0).toString().take(4) + units,
                             3.0f * scaledHeightVel * (100 - it) + heightFudge)
-                        if (!unitsDrawn) {
-                            unitsDrawn = true
-                            units = ""
-                        }
+                        units = ""
                     }
                 }
             }
@@ -230,10 +208,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     drawText(canvas,
                         it.toString() + units,
                         20.0f * scaledHeightVel * (10 - it) + heightFudge)
-                    if (!unitsDrawn) {
-                        unitsDrawn = true
-                        units = ""
-                    }
+                    units = ""
                 }
             }
             "H0C" -> {
@@ -248,10 +223,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(canvas,
                             h0CLabels[it / 10] + units,
                             scaledHeight * (159 - it))
-                        if (!unitsDrawn) {
-                            unitsDrawn = true
-                            units = ""
-                        }
+                        units = ""
                     }
                 }
             }
@@ -266,10 +238,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     drawText(canvas,
                         j.toString().take(4) + units,
                         255.0f / WXGLRadarActivity.dspLegendMax * scaledHeightVel * (WXGLRadarActivity.dspLegendMax - j) + heightFudge)
-                    if (!unitsDrawn) {
-                        unitsDrawn = true
-                        units = ""
-                    }
+                    units = ""
                     j -= WXGLRadarActivity.dspLegendMax / 16.0f
                 }
             }
