@@ -35,7 +35,8 @@ import joshuatee.wx.ui.TouchImage
 
 object UtilityShare {
 
-    fun prepTextForShare(text: String) = text.replace(GlobalVariables.newline, GlobalVariables.newline + GlobalVariables.newline)
+    fun prepTextForShare(text: String): String =
+        text.replace(GlobalVariables.newline, GlobalVariables.newline + GlobalVariables.newline)
 
     fun textAsAttachment(context: Context, subject: String, text: String, filename: String) {
         val dir = File(context.filesDir.toString() + "/shared")
