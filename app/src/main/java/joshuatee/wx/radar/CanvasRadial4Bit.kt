@@ -49,10 +49,7 @@ internal object CanvasRadial4Bit {
         } else {
             ContextCompat.getColor(context, R.color.black)
         }
-        var isVelocity = false
-        if (product.contains("S") || product.contains("V") || product.contains("U")) {
-            isVelocity = true
-        }
+        val isVelocity = product.contains("S") || product.contains("V") || product.contains("U")
         val dis = try {
             val fis = context.openFileInput(fileName)
             DataInputStream(BufferedInputStream(fis))
