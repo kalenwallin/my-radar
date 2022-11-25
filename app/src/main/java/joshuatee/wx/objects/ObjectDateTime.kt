@@ -68,7 +68,7 @@ class ObjectDateTime() {
 
     companion object {
 
-        fun parse(timeString: String, pattern: String) = try {
+        fun parse(timeString: String, pattern: String): ObjectDateTime = try {
             ObjectDateTime(LocalDateTime.parse(timeString, DateTimeFormatter.ofPattern(pattern)))
         } catch (e: Exception) {
             UtilityLog.d("wx", "failed to parse:$timeString $pattern")
@@ -113,7 +113,7 @@ class ObjectDateTime() {
         // BackgroundFetch / ObjectPendingIntents / UtilityNotification / UtilityNotificationSpc
         // DownloadTimer / WXGLRadarActivity / WXGLRadarActivityMultiPane / WXGLRadarActivityNew
         // RecordingSession / TelecineService / ObjectDatePicker / TouchImageView2
-        fun currentTimeMillis() = System.currentTimeMillis() // Long
+        fun currentTimeMillis(): Long = System.currentTimeMillis() // Long
 
         // ForecastActivity / UtilityTimeSunMoon
         fun gmtTime(): String = nowUtc().format("MM/dd/yyyy HH:mm")
@@ -128,12 +128,12 @@ class ObjectDateTime() {
         fun getCurrentLocalTimeAsString(): String = ObjectDateTime().format("yyyy-MM-dd HH:mm:ss")
 
         // hourly old / UtilityRadarUI
-        fun getYear() = ObjectDateTime().dateTime.year
+        fun getYear(): Int = ObjectDateTime().dateTime.year
 
-        private fun getHour() = ObjectDateTime().dateTime.hour
+        private fun getHour(): Int = ObjectDateTime().dateTime.hour
 
         // UtilityModels
-        fun offsetFromUtcInSeconds() = ZonedDateTime.now().offset.totalSeconds
+        fun offsetFromUtcInSeconds(): Int = ZonedDateTime.now().offset.totalSeconds
 
         // UtilityModelWpcGefsInputOutput
         fun currentHourInUtc(): Int = OffsetDateTime.now(ZoneOffset.UTC).hour
@@ -223,7 +223,7 @@ class ObjectDateTime() {
             }
         }
 
-        private fun getGmtTimeForVtec() = nowUtc().format("yyMMdd'T'HHmm")
+        private fun getGmtTimeForVtec(): String = nowUtc().format("yyMMdd'T'HHmm")
 
         // UtilityHourly
         fun translateTimeForHourly(originalTime: String): String {
