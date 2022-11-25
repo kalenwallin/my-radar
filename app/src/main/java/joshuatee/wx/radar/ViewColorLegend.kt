@@ -37,6 +37,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
     private val myPaint = Paint()
     private val paintText = Paint(Paint.ANTI_ALIAS_FLAG)
     private val width = 50.0f
+    private val startHeight = UIPreferences.actionBarHeight.toFloat()
     private val h0CLabels = listOf(
         "ND",
         "BI",
@@ -76,6 +77,12 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
 
     private fun drawRect(canvas: Canvas, top: Float, bottom: Float) {
         canvas.drawRect(0.0f, top, width, bottom, myPaint)
+
+
+//        drawRect(canvas,
+//                it * scaledHeight + startHeight,
+//                it * scaledHeight + scaledHeight + startHeight
+//        )
     }
 
     public override fun onDraw(canvas: Canvas) {
@@ -87,7 +94,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         } else {
             Color.rgb(255, 255, 255)
         }
-        val startHeight = UIPreferences.actionBarHeight.toFloat()
         // TODO FIXME remove
         val widthStarting = 0.0f
         val textFromLegend = 10.0f
