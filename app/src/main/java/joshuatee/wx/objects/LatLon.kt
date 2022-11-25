@@ -113,15 +113,15 @@ class LatLon() {
             lonNum = To.double(newValue)
         }
 
-    fun asList() = listOf(lat, lon)
+    fun asList(): List<Double> = listOf(lat, lon)
 
-    fun asPoint() = ExternalPoint(this)
+    fun asPoint(): ExternalPoint = ExternalPoint(this)
 
-    override fun toString() = "$latString:$lonString"
+    override fun toString(): String = "$latString:$lonString"
 
-    fun print()= "$latString $lonString "
+    fun print(): String = "$latString $lonString "
 
-    fun prettyPrint()= "${latString.take(6)}, ${lonString.take(7)}"
+    fun prettyPrint(): String = "${latString.take(6)}, ${lonString.take(7)}"
 
     companion object {
         // 1.1515 is the number of statute miles in a nautical mile
