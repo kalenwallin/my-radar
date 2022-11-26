@@ -73,7 +73,7 @@ class NexradAnimation(
         if (To.int(values[1]) > 1) {
             val items = NexradUtil.getRadarInfo(activity, "").split(" ")
             if (items.size > 3)
-                activity.toolbar.subtitle = items[3] + " (" + values[0] + "/" + values[1] + ")"
+                activity.toolbar.subtitle = "${items[3]} (${values[0]}/${values[1]})"
             else
                 activity.toolbar.subtitle = ""
         } else {
