@@ -41,10 +41,12 @@ class CardVerticalText(context: Context, numberOfColumns: Int) : Widget {
             hbox.wrap()
             box.addLayout(hbox)
             val textView = Text(context)
-            textViews.add(textView)
-            textView.gravity = Gravity.START
-            textView.wrap()
-            hbox.addWidget(textView)
+            with (textView) {
+                textViews.add(this)
+                gravity = Gravity.START
+                wrap()
+                hbox.addWidget(this)
+            }
         }
     }
 

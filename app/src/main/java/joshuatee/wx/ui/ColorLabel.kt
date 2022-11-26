@@ -38,13 +38,15 @@ internal class ColorLabel(val context: Context, label: String, private val pref:
 
     init {
         refreshColor()
-        text.setPadding(UIPreferences.paddingSettings)
-        text.wrap()
-        text.text = label
-        text.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
+        with (text) {
+            setPadding(UIPreferences.paddingSettings)
+            wrap()
+            text = label
+            setBackgroundColor(ContextCompat.getColor(context, R.color.black))
+            gravity = Gravity.CENTER_VERTICAL
+            card.addWidget(this)
+        }
         card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.black))
-        text.gravity = Gravity.CENTER_VERTICAL
-        card.addWidget(text)
         card.connect { Route.colorPicker(context, pref, label) }
     }
 
