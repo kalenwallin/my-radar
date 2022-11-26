@@ -104,22 +104,22 @@ class CanadaWarnings(private val activity: Activity, private val box: VBox, priv
 
     companion object {
         private val provinceToLabel = mapOf(
-                "ca" to "Canada",
-                "ab" to "Alberta",
-                "bc" to "British Columbia",
-                "mb" to "Manitoba",
-                "nb" to "New Brunswick",
-                "nl" to "Newfoundland and Labrador",
-                "ns" to "Nova Scotia",
-                "nt" to "Northwest Territories",
-                "nu" to "Nunavut",
-                "son" to "Ontario - South",
-                "non" to "Ontario - North",
-                "pei" to "Prince Edward Island",
-                "sqc" to "Quebec - South",
-                "nqc" to "Quebec - North",
-                "sk" to "Saskatchewan",
-                "yt" to "Yukon"
+            "ca" to "Canada",
+            "ab" to "Alberta",
+            "bc" to "British Columbia",
+            "mb" to "Manitoba",
+            "nb" to "New Brunswick",
+            "nl" to "Newfoundland and Labrador",
+            "ns" to "Nova Scotia",
+            "nt" to "Northwest Territories",
+            "nu" to "Nunavut",
+            "son" to "Ontario - South",
+            "non" to "Ontario - North",
+            "pei" to "Prince Edward Island",
+            "sqc" to "Quebec - South",
+            "nqc" to "Quebec - North",
+            "sk" to "Saskatchewan",
+            "yt" to "Yukon"
         )
     }
 }

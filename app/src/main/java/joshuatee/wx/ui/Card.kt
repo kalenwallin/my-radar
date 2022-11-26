@@ -40,12 +40,14 @@ class Card : Widget {
     }
 
     private fun setupCard() {
-        card.setCardBackgroundColor(UtilityTheme.primaryColorFromSelectedTheme)
-        card.cardElevation = UIPreferences.cardElevation
-        card.setContentPadding(padding, padding, padding, padding)
-        card.radius = UIPreferences.cardCorners
-        card.useCompatPadding = true
-        card.preventCornerOverlap = true
+        with (card) {
+            setCardBackgroundColor(UtilityTheme.primaryColorFromSelectedTheme)
+            cardElevation = UIPreferences.cardElevation
+            setContentPadding(padding, padding, padding, padding)
+            radius = UIPreferences.cardCorners
+            useCompatPadding = true
+            preventCornerOverlap = true
+        }
     }
 
     constructor(context: Context, color: Int) : this(context) {
