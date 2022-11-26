@@ -46,10 +46,12 @@ class CardDashAlertItem(val context: Context, private val warning: ObjectWarning
             vbox.addWidget(it)
         }
         val hbox = HBox(context)
-        hbox.wrap()
-        hbox.addWidget(radarButton)
-        hbox.addWidget(detailsButton)
-        vbox.addLayout(hbox)
+        with (hbox) {
+            wrap()
+            addWidget(radarButton)
+            addWidget(detailsButton)
+            vbox.addLayout(this)
+        }
         card.addLayout(vbox)
         setTextFields()
         radarButton.connect { Route.radarBySite(context, warning.getClosestRadar()) }
