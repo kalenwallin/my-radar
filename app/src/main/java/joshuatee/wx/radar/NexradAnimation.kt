@@ -38,7 +38,7 @@ class NexradAnimation(
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
 
-    fun animateDownloadFiles(frameCount: Int): List<List<String>> {
+    private fun downloadFiles(frameCount: Int): List<List<String>> {
         val animArray = List(nexradState.numberOfPanes) { List(frameCount) { "" } }.toMutableList()
         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
             animArray[paneIndex] = NexradDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.state.rid, wxglRender.state.product)
@@ -61,7 +61,7 @@ class NexradAnimation(
     private fun getFilename(paneIndex: Int, frameIndex: Int, state: NexradRenderState): String =
             (paneIndex + 1).toString() + state.product + "nexrad_anim" + frameIndex.toString()
 
-    private fun progressUpdateMultiPane(vararg values: String) {
+    private fun updateMultiPane(vararg values: String) {
         if (To.int(values[1]) > 1) {
             nexradUI.setSubTitleMultiPane(values[0], values[1])
         } else {
@@ -69,7 +69,7 @@ class NexradAnimation(
         }
     }
 
-    private fun progressUpdateSinglePane(vararg values: String) {
+    private fun updateSinglePane(vararg values: String) {
         if (To.int(values[1]) > 1) {
             val items = NexradUtil.getRadarInfo(activity, "").split(" ")
             if (items.size > 3)
@@ -85,11 +85,11 @@ class NexradAnimation(
         nexradState.showViews()
         nexradUI.inOglAnim = true
         withContext(Dispatchers.IO) {
-            var animArray = animateDownloadFiles(frameCount)
+            var animArray = downloadFiles(frameCount)
             var loopCnt = 0
             while (nexradUI.inOglAnim) {
                 if (nexradUI.animTriggerDownloads) {
-                    animArray = animateDownloadFiles(frameCount)
+                    animArray = downloadFiles(frameCount)
                     nexradUI.animTriggerDownloads = false
                 }
                 for (frameIndex in animArray[0].indices) {
@@ -114,9 +114,9 @@ class NexradAnimation(
                     }
                     launch(uiDispatcher) {
                         if (nexradState.numberOfPanes > 1) {
-                            progressUpdateMultiPane((frameIndex + 1).toString(), animArray[0].size.toString())
+                            updateMultiPane((frameIndex + 1).toString(), animArray[0].size.toString())
                         } else {
-                            progressUpdateSinglePane((frameIndex + 1).toString(), animArray[0].size.toString())
+                            updateSinglePane((frameIndex + 1).toString(), animArray[0].size.toString())
                         }
                     }
                     nexradState.drawAll()
