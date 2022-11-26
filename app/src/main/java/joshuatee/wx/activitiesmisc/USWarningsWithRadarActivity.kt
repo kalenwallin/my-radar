@@ -79,17 +79,19 @@ class USWarningsWithRadarActivity : BaseActivity() {
 
     private fun setupNavDrawer() {
         navDrawer = NavDrawer(this, alertSummary.filterArray)
-        navDrawer.connect { _, _, position, _ ->
-            navDrawer.setItemChecked(position)
-            navDrawer.close()
-            if (alertSummary.filterArray[position].length != 2) {
-                filter = "^" + alertSummary.filterArray[position]
-                region = "us"
-            } else {
-                filter = ".*?"
-                region = alertSummary.filterArray[position].lowercase(Locale.US)
+        with (navDrawer) {
+            connect { _, _, position, _ ->
+                setItemChecked(position)
+                close()
+                if (alertSummary.filterArray[position].length != 2) {
+                    filter = "^" + alertSummary.filterArray[position]
+                    region = "us"
+                } else {
+                    filter = ".*?"
+                    region = alertSummary.filterArray[position].lowercase(Locale.US)
+                }
+                getContent()
             }
-            getContent()
         }
     }
 
