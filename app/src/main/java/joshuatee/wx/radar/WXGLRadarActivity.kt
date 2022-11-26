@@ -243,7 +243,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun animateRadar(frameCount: Int) {
         nexradSubmenu.setAnimateToStop()
         nexradSubmenu.setAnimateToPause()
-        nexradAnimation.getAnimate(frameCount)
+        nexradAnimation.run(frameCount)
     }
 
     private fun changeTilt(tiltStr: String) {
