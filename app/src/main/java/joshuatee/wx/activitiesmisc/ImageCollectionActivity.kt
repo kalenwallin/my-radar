@@ -96,13 +96,15 @@ class ImageCollectionActivity : VideoRecordActivity() {
     }
 
     private fun showImage(bitmap: Bitmap) {
-        if (navDrawer.url.contains("large_latestsfc.gif")) {
-            touchImage.setMaxZoom(16.0f)
-        } else {
-            touchImage.setMaxZoom(4.0f)
+        with (touchImage) {
+            if (navDrawer.url.contains("large_latestsfc.gif")) {
+                setMaxZoom(16.0f)
+            } else {
+                setMaxZoom(4.0f)
+            }
+            set(bitmap)
+            firstRun(imageCollection.prefImagePosition)
         }
-        touchImage.set(bitmap)
-        touchImage.firstRun(imageCollection.prefImagePosition)
         invalidateOptionsMenu()
     }
 
