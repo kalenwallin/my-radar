@@ -96,5 +96,4 @@ object SpotterUtil {
 
     val reports: List<SpotterReports>
         get() = reportsList
-
 }
