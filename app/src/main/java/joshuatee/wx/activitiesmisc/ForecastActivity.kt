@@ -79,9 +79,11 @@ class ForecastActivity : BaseActivity() {
         boxHazards = VBox(this)
         boxForecast = VBox(this)
         sevenDayCollection = SevenDayCollection(this, boxForecast, scrollView)
-        box.addWidget(cardCurrentConditions)
-        box.addLayout(boxHazards)
-        box.addLayout(boxForecast)
+        with (box) {
+            addWidget(cardCurrentConditions)
+            addLayout(boxHazards)
+            addLayout(boxForecast)
+        }
         getContent()
     }
 
