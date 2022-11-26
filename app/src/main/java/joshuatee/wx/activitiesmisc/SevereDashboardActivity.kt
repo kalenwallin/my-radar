@@ -102,9 +102,10 @@ class SevereDashboardActivity : BaseActivity() {
 
     private fun getContent() {
         if (downloadTimer.isRefreshNeeded(this)) {
-            bitmaps.clear()
-            bitmaps.add(UtilityImg.getBlankBitmap())
-            bitmaps.add(UtilityImg.getBlankBitmap())
+            bitmaps = MutableList(2) { UtilityImg.getBlankBitmap() }
+//            bitmaps.clear()
+//            bitmaps.add(UtilityImg.getBlankBitmap())
+//            bitmaps.add(UtilityImg.getBlankBitmap())
             listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
                 FutureVoid(this, { downloadWatch(it) }, ::showItems)
             }
