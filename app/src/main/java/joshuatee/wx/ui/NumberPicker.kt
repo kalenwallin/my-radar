@@ -54,10 +54,12 @@ internal class NumberPicker(
     private val seekBar = AppCompatSeekBar(context)
 
     init {
-        text.setPadding(UIPreferences.padding)
-        text.wrap()
-        text.gravity = Gravity.TOP
-        text.connect { ObjectDialogue(context, context.resources.getString(strId)) }
+        with (text) {
+            setPadding(UIPreferences.padding)
+            wrap()
+            gravity = Gravity.TOP
+            connect { ObjectDialogue(context, context.resources.getString(strId)) }
+        }
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.matchParent()
         vbox.addWidget(text)
