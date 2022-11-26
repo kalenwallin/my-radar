@@ -40,12 +40,14 @@ class CardBlackHeaderText(context: Context, val title: String) : Widget {
     }
 
     private fun setTextHeader() {
-        text.text = title
-        text.setSize(TextSize.LARGE)
-        text.setPadding(20)
-        text.color = UIPreferences.textHighlightColor
-        text.setBackgroundColor(Color.BLACK)
-        text.setTextColor(Color.WHITE)
+        with (text) {
+            text = title
+            setSize(TextSize.LARGE)
+            setPadding(20)
+            color = UIPreferences.textHighlightColor
+            setBackgroundColor(Color.BLACK)
+            setTextColor(Color.WHITE)
+        }
     }
 
     override fun getView() = card.getView()

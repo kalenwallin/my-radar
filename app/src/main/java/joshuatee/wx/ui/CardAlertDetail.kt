@@ -46,10 +46,12 @@ class CardAlertDetail(val context: Context) : Widget {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.addWidgets(listOf(textViewTop, textViewTitle, textViewStart, textViewEnd, textViewBottom))
         val hbox = HBox(context)
-        hbox.wrap()
-        hbox.addWidget(radarButton)
-        hbox.addWidget(detailsButton)
-        vbox.addLayout(hbox)
+        with (hbox) {
+            wrap()
+            addWidget(radarButton)
+            addWidget(detailsButton)
+            vbox.addLayout(this)
+        }
         card.addLayout(vbox)
     }
 
