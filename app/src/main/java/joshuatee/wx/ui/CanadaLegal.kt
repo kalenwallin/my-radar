@@ -33,10 +33,12 @@ class CanadaLegal(context: Context, box: VBox, url: String) {
     private val text = CardText(context)
 
     init {
-        text.refreshTextSize(TextSize.SMALL)
-        text.center()
-        text.connect { Route(context, Intent.ACTION_VIEW, Uri.parse(url)) }
-        text.text = context.resources.getText(R.string.main_screen_ca_disclaimor).toString()
-        box.addWidget(text)
+        with (text) {
+            refreshTextSize(TextSize.SMALL)
+            center()
+            connect { Route(context, Intent.ACTION_VIEW, Uri.parse(url)) }
+            text = context.resources.getText(R.string.main_screen_ca_disclaimor).toString()
+            box.addWidget(this)
+        }
     }
 }
