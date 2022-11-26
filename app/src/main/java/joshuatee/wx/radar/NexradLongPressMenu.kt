@@ -40,12 +40,7 @@ import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMath
 import kotlin.math.roundToInt
 
-class NexradLongPressMenu(
-        val activity: Activity,
-        val nexradState: NexradState,
-        nexradArguments: NexradArguments,
-        longPressFunction: (String) -> Unit
-) {
+class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, nexradArguments: NexradArguments, longPressFunction: (String) -> Unit) {
 
     private val radarLongPressItems = mutableListOf<String>()
     private var longPressDialogue = ObjectDialogue(activity, radarLongPressItems)
@@ -160,12 +155,7 @@ class NexradLongPressMenu(
             return timeStamp
         }
 
-        fun doLongPressAction(activity: Activity,
-                s: String,
-                latLon: LatLon,
-                radarSite: String,
-                function: (String) -> Unit
-        ) {
+        fun doLongPressAction(activity: Activity, s: String, latLon: LatLon, radarSite: String, function: (String) -> Unit) {
             when {
                 s.contains("miles from") -> {}
                 s.contains("Show Warning") -> NexradRenderUI.showNearestWarning(activity, latLon)
