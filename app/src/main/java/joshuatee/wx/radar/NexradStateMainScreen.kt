@@ -78,17 +78,19 @@ class NexradStateMainScreen(context: Context, numberOfPanes: Int, homeScreenToke
     }
 
     fun adjustForTdwr(idx: Int) {
-        if (wxglRenders[idx].state.product == "N0Q" && isRidTdwr(wxglRenders[idx].state.rid)) {
-            wxglRenders[idx].state.product = "TZL"
-        }
-        if (wxglRenders[idx].state.product == "TZL" && !isRidTdwr(wxglRenders[idx].state.rid)) {
-            wxglRenders[idx].state.product = "N0Q"
-        }
-        if (wxglRenders[idx].state.product == "N0U" && isRidTdwr(wxglRenders[idx].state.rid)) {
-            wxglRenders[idx].state.product = "TV0"
-        }
-        if (wxglRenders[idx].state.product == "TV0" && !isRidTdwr(wxglRenders[idx].state.rid)) {
-            wxglRenders[idx].state.product = "N0U"
+        with (wxglRenders[idx]) {
+            if (state.product == "N0Q" && isRidTdwr(state.rid)) {
+                state.product = "TZL"
+            }
+            if (state.product == "TZL" && !isRidTdwr(state.rid)) {
+                state.product = "N0Q"
+            }
+            if (state.product == "N0U" && isRidTdwr(state.rid)) {
+                state.product = "TV0"
+            }
+            if (state.product == "TV0" && !isRidTdwr(state.rid)) {
+                state.product = "N0U"
+            }
         }
     }
 
