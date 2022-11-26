@@ -56,9 +56,8 @@ class NexradLongPressMenu(
             UtilityUI.immersiveMode(activity)
         }
         longPressDialogue.connect { dialog, itemIndex ->
-            val item = radarLongPressItems[itemIndex]
             doLongPressAction(activity,
-                    item,
+                    radarLongPressItems[itemIndex],
                     nexradState.surface.latLon,
                     nexradState.render.state.closestRadarSites.first().name,
                     longPressRadarSiteSwitch
