@@ -39,12 +39,12 @@ class NexradAnimation(
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
 
     private fun downloadFiles(frameCount: Int): List<List<String>> {
-        val animArray = List(nexradState.numberOfPanes) { List(frameCount) { "" } }.toMutableList()
+        val listOfUrls = List(nexradState.numberOfPanes) { List(frameCount) { "" } }.toMutableList()
         nexradState.wxglRenders.forEachIndexed { paneIndex, wxglRender ->
-            animArray[paneIndex] = NexradDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.state.rid, wxglRender.state.product)
+            listOfUrls[paneIndex] = NexradDownload.getRadarFilesForAnimation(activity, frameCount, wxglRender.state.rid, wxglRender.state.product)
             try {
-                animArray[paneIndex].indices.forEach { frameIndex ->
-                    val file = File(activity.filesDir, animArray[paneIndex][frameIndex])
+                listOfUrls[paneIndex].indices.forEach { frameIndex ->
+                    val file = File(activity.filesDir, listOfUrls[paneIndex][frameIndex])
                     val fileName = getFilename(paneIndex, frameIndex, wxglRender.state)
                     activity.deleteFile(fileName)
                     if (!file.renameTo(File(activity.filesDir, fileName))) {
@@ -55,7 +55,7 @@ class NexradAnimation(
                 UtilityLog.handleException(e)
             }
         }
-        return animArray
+        return listOfUrls
     }
 
     private fun getFilename(paneIndex: Int, frameIndex: Int, state: NexradRenderState): String =
