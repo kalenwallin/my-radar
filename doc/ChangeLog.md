@@ -4,6 +4,7 @@
 
 ## 55752 2022_11_25
 * [FIX] Settings -> Playlist: buttons were not aligned correctly
+* [FIX] Nexrad - crash if enabling a geometry such as county lines
 
 ## 55751 2022_11_25
 * [ADD] UtilityModels.getAnimation and use in most models
