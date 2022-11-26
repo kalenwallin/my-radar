@@ -40,13 +40,6 @@ object UtilityToolbar {
         }
     }
 
-//    fun transparentToolbars1(toolbar: Toolbar, toolbarBottom: Toolbar) {
-//        if (UIPreferences.radarToolbarTransparent) {
-//            toolbar.background.mutate().alpha = 0
-//            toolbarBottom.background.mutate().alpha = 0
-//        }
-//    }
-
     fun fullScreenMode(toolbar: Toolbar, toolbarBottom: Toolbar) {
         toolbar.elevation = UIPreferences.elevationPref
         toolbarBottom.elevation = UIPreferences.elevationPref
