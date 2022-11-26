@@ -86,7 +86,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        nexradArguments.processArguments(intent.getStringArrayExtra(RID))
+        nexradArguments.process(intent.getStringArrayExtra(RID))
         setupLayout(savedInstanceState)
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)

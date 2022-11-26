@@ -32,7 +32,7 @@ class NexradArgumentsSinglePane : NexradArguments() {
     var originalRadarSite = ""
     var arguments: Array<String>? = null
 
-    fun processArguments(arguments: Array<String>?) {
+    fun process(arguments: Array<String>?) {
         this.arguments = arguments
         // set static var to false on start of activity
         WXGLRadarActivity.spotterShowSelected = false

@@ -61,7 +61,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private lateinit var nexradAnimation: NexradAnimation
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        nexradArguments.processArguments(intent.getStringArrayExtra(RID))
+        nexradArguments.process(intent.getStringArrayExtra(RID))
         landScape = UtilityUI.isLandScape(this)
         var heightDivider = 2
         //

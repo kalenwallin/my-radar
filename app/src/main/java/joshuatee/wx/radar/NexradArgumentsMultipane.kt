@@ -31,7 +31,7 @@ class NexradArgumentsMultipane : NexradArguments() {
     var numberOfPanes = 0
     var arguments: Array<String>? = null
 
-    fun processArguments(arguments: Array<String>?) {
+    fun process(arguments: Array<String>?) {
         this.arguments = arguments
         if (arguments != null && arguments.size > 3 ) {
             if (arguments[3] == "true") { // invoked from single pane radar
