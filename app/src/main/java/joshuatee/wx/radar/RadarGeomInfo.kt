@@ -49,6 +49,9 @@ class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnu
 
     fun update() {
         isEnabled = Utility.readPref(context, prefToken[type]!!, defaultPref[type]!!).startsWith("t")
+        if (isEnabled && lineData.capacity() == 0) {
+            loadData(context)
+        }
         lineSize = Utility.readPrefInt(context, prefTokenLineSize[type]!!, lineSizeDefault).toFloat()
         colorInt = Utility.readPrefInt(context, prefTokenColorInt[type]!!, prefTokenColorIntDefault[type]!!)
     }
