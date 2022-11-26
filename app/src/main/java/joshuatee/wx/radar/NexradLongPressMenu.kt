@@ -118,8 +118,8 @@ class NexradLongPressMenu(
             val distRidKm = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.KM)
             val latLonTitle = latLon.prettyPrint()
             longPressDialogue.setTitle(latLonTitle)
-            longPressList.add(dist.toString().take(6) + " miles from location")
-            longPressList.add(distRid.toString().take(6) + " miles from " + radarSite)
+            longPressList.add("${dist.toString().take(6)} miles from location")
+            longPressList.add("${distRid.toString().take(6)} miles from $radarSite")
             val heightAgl = UtilityMath.getRadarBeamHeight(wxglNexradLevel3.degree.toDouble(), distRidKm)
             val heightMsl = wxglNexradLevel3.radarHeight + heightAgl
             longPressList.add("Beam Height MSL: ${heightMsl.roundToInt()} ft, AGL: ${heightAgl.roundToInt()} ft")
