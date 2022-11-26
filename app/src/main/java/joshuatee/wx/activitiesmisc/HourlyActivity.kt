@@ -129,27 +129,29 @@ class HourlyActivity : BaseActivity() {
         }
         val series = LineGraphSeries(dataPoints.toTypedArray())
         series.color = Color.BLACK
-        graph.removeAllSeries()
-        graph.viewport.isXAxisBoundsManual = true
-        graph.viewport.backgroundColor = Color.LTGRAY
-        graph.viewport.setMinX(0.0)
-        graph.viewport.setMaxX(160.0)
-        graph.gridLabelRenderer.numHorizontalLabels = 10
-        graph.gridLabelRenderer.labelFormatter = object : DefaultLabelFormatter() {
-            override fun formatLabel(value: Double, isValueX: Boolean): String {
-                return if (isValueX) {
-                    // show normal x values
-                    if ((value.toInt() % 10) == 0) {
-                        super.formatLabel(value, isValueX)
+        with (graph) {
+            removeAllSeries()
+            viewport.isXAxisBoundsManual = true
+            viewport.backgroundColor = Color.LTGRAY
+            viewport.setMinX(0.0)
+            viewport.setMaxX(160.0)
+            gridLabelRenderer.numHorizontalLabels = 10
+            gridLabelRenderer.labelFormatter = object : DefaultLabelFormatter() {
+                override fun formatLabel(value: Double, isValueX: Boolean): String {
+                    return if (isValueX) {
+                        // show normal x values
+                        if ((value.toInt() % 10) == 0) {
+                            super.formatLabel(value, isValueX)
+                        } else {
+                            ""
+                        }
                     } else {
-                        ""
+                        // show currency for y values
+                        super.formatLabel(value, isValueX)
                     }
-                } else {
-                    // show currency for y values
-                    super.formatLabel(value, isValueX)
                 }
             }
+            addSeries(series)
         }
-        graph.addSeries(series)
     }
 }
