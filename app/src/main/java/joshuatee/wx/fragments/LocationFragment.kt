@@ -211,7 +211,7 @@ class LocationFragment : Fragment() {
     private fun setupForecastUI() {
         if (UIPreferences.homescreenFav.contains("TXT-CC2")) {
             cardCurrentConditions = CardCurrentConditions(activityReference, 2)
-            cardCurrentConditions?.connect(locationStatusDialogue, locationStatusDialogueList, ::radarTimestamps)
+            cardCurrentConditions!!.connect(locationStatusDialogue, locationStatusDialogueList, ::radarTimestamps)
         } else {
             cardCurrentConditions = CardCurrentConditions(activityReference, 1)
         }
