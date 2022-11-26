@@ -201,9 +201,11 @@ class LocationFragment : Fragment() {
         } else {
             20
         }
-        locationLabel.setPaddingAmount(locationLabelPadding)
-        locationLabel.setTextColor(UIPreferences.textHighlightColor)
-        locationLabel.connect { locationDialogue.show() }
+        with (locationLabel) {
+            setPaddingAmount(locationLabelPadding)
+            setTextColor(UIPreferences.textHighlightColor)
+            connect { locationDialogue.show() }
+        }
     }
 
     private fun setupForecastUI() {
