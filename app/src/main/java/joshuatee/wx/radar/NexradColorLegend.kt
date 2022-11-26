@@ -32,11 +32,11 @@ class NexradColorLegend(val activity: VideoRecordActivity, val nexradState: Nexr
 
     init {
         if (RadarPreferences.showLegend) {
-            showLegend()
+            show()
         }
     }
 
-    fun showLegend() {
+    fun show() {
         if (!legendShown) {
             if (nexradState.product == "DSA" || nexradState.product == "DAA") {
                 WXGLRadarActivity.dspLegendMax = (255.0f / nexradState.render.wxglNexradLevel3.halfword3132) * 0.01f
