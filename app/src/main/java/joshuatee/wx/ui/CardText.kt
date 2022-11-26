@@ -41,13 +41,15 @@ class CardText(context: Context) : Widget {
     private var padding = UIPreferences.padding
 
     init {
-        tv.setPadding(padding)
-        tv.gravity = Gravity.START
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
-        tv.setTextColor(UIPreferences.backgroundColor)
-        tv.setTextIsSelectable(true)
-        tv.isFocusable = false
-        card.addWidget(tv)
+        with (tv) {
+            setPadding(padding)
+            gravity = Gravity.START
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+            setTextColor(UIPreferences.backgroundColor)
+            setTextIsSelectable(true)
+            isFocusable = false
+            card.addWidget(this)
+        }
     }
 
     constructor(context: Context, toolbar: Toolbar, toolbarBottom: Toolbar) : this(context) {
