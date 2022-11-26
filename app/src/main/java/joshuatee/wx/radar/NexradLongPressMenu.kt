@@ -27,6 +27,7 @@ import joshuatee.wx.Extensions.insert
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonWatch
@@ -35,7 +36,6 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMath
 import kotlin.math.roundToInt
@@ -109,11 +109,13 @@ class NexradLongPressMenu(
         ) {
             longPressList.clear()
             val dist = LatLon.distance(LatLon(locX, locY), latLon, DistanceUnit.MILE)
-            // TODO FIXME check swift let radarSiteLocation = UtilityLocation.getSiteLocation(nexradStateHS.wxMetal[index]!.state.radarSite, "RID")
-            val ridX = To.double(UtilityLocation.getRadarSiteX(radarSite))
-            val ridY = -1.0 * To.double(UtilityLocation.getRadarSiteY(radarSite))
-            val distRid = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.MILE)
-            val distRidKm = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.KM)
+//            val ridX = To.double(UtilityLocation.getRadarSiteX(radarSite))
+//            val ridY = -1.0 * To.double(UtilityLocation.getRadarSiteY(radarSite))
+//            val distRid = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.MILE)
+//            val distRidKm = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.KM)
+            val radarSiteLatLon = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
+            val distRid = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.MILE)
+            val distRidKm = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.KM)
             val latLonTitle = latLon.prettyPrint()
             longPressDialogue.setTitle(latLonTitle)
             longPressList.add(dist.toString().take(6) + " miles from location")
