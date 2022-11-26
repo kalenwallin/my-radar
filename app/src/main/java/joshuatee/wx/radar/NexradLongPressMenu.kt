@@ -44,7 +44,7 @@ class NexradLongPressMenu(
         val activity: Activity,
         val nexradState: NexradState,
         nexradArguments: NexradArguments,
-        longPressRadarSiteSwitch: (String) -> Unit
+        longPressFunction: (String) -> Unit
 ) {
 
     private val radarLongPressItems = mutableListOf<String>()
@@ -60,7 +60,7 @@ class NexradLongPressMenu(
                     radarLongPressItems[itemIndex],
                     nexradState.surface.latLon,
                     nexradState.render.state.closestRadarSites.first().name,
-                    longPressRadarSiteSwitch
+                    longPressFunction
             )
             dialog.dismiss()
         }
