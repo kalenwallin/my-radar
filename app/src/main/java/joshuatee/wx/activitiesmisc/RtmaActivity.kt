@@ -103,11 +103,13 @@ class RtmaActivity : VideoRecordActivity() {
     }
 
     private fun display(bitmap: Bitmap) {
-        touchImage.set(bitmap)
-        touchImage.firstRun(prefImagePosition)
-        if (oldSector != sector) {
-            touchImage.setZoom(1.0f)
-            oldSector = sector
+        with (touchImage) {
+            set(bitmap)
+            firstRun(prefImagePosition)
+            if (oldSector != sector) {
+                setZoom(1.0f)
+                oldSector = sector
+            }
         }
     }
 
