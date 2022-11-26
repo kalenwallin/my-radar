@@ -216,6 +216,6 @@ class NexradDownload {
         }
 
         private fun getRadarDirectoryUrl(radarSite: String, product: String, ridPrefix: String): String =
-                GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/"
+            GlobalVariables.nwsRadarPub + "SL.us008001/DF.of/DC.radar/" + GlobalDictionaries.nexradProductString[product] + "/SI." + ridPrefix + radarSite.lowercase(Locale.US) + "/"
     }
 }
