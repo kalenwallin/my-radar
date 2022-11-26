@@ -164,9 +164,11 @@ class SpottersActivity : BaseActivity() {
 
     private fun itemClicked(position: Int) {
         val bottomSheetFragment = BottomSheetFragment(this, position, adapter.getItem(position).toString(), false)
-        bottomSheetFragment.functions = listOf(::showItemOnRadar, ::showItemOnMap, ::toggleFavorite)
-        bottomSheetFragment.labelList = listOf("Show on radar", "Show on map", "Toggle favorite")
-        bottomSheetFragment.show(supportFragmentManager, bottomSheetFragment.tag)
+        with (bottomSheetFragment) {
+            functions = listOf(::showItemOnRadar, ::showItemOnMap, ::toggleFavorite)
+            labelList = listOf("Show on radar", "Show on map", "Toggle favorite")
+            show(supportFragmentManager, bottomSheetFragment.tag)
+        }
     }
 
     private fun showItemOnMap(position: Int) {
