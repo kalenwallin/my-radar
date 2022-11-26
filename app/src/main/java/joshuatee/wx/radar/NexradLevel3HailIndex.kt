@@ -41,40 +41,40 @@ internal object NexradLevel3HailIndex {
     fun decode(radarSite: String): List<Double> {
         val location = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
         val data = NexradLevel3TextProduct.download("HI", radarSite)
-        val posn = data.parseColumn(pattern1)
-        val hailPercent = data.parseColumn(pattern2)
-        val hailSize = data.parseColumn(pattern3)
-        var posnStr = ""
-        posn.forEach {
-            posnStr += it.replace("/", " ")
-        }
-        var hailPercentStr = ""
-        hailPercent.forEach {
-            hailPercentStr += it.replace("/", " ")
-        }
-        hailPercentStr = hailPercentStr.replace("UNKNOWN", " 0 0 ")
-        var hailSizeStr = ""
-        hailSize.forEach {
-            hailSizeStr += it.replace("/", " ")
-        }
-        hailSizeStr = hailSizeStr.replace("UNKNOWN", " 0.00 ")
-        hailSizeStr = hailSizeStr.replace("<0.50", " 0.49 ")
-
 //        val posn = data.parseColumn(pattern1)
-//        val posnStr = posn.joinToString("")
-//                .replace("/", " ")
-//
 //        val hailPercent = data.parseColumn(pattern2)
-//        val hailPercentStr = hailPercent.joinToString("")
-//                .replace("/", " ")
-//                .replace("UNKNOWN", " 0 0 ")
-//                .replace("\\s+", " ")
-//
 //        val hailSize = data.parseColumn(pattern3)
-//        val hailSizeStr = hailSize.joinToString("")
-//                .replace("/", " ")
-//                .replace("UNKNOWN", " 0.00 ")
-//                .replace("<0.50", " 0.49 ")
+//        var posnStr = ""
+//        posn.forEach {
+//            posnStr += it.replace("/", " ")
+//        }
+//        var hailPercentStr = ""
+//        hailPercent.forEach {
+//            hailPercentStr += it.replace("/", " ")
+//        }
+//        hailPercentStr = hailPercentStr.replace("UNKNOWN", " 0 0 ")
+//        var hailSizeStr = ""
+//        hailSize.forEach {
+//            hailSizeStr += it.replace("/", " ")
+//        }
+//        hailSizeStr = hailSizeStr.replace("UNKNOWN", " 0.00 ")
+//        hailSizeStr = hailSizeStr.replace("<0.50", " 0.49 ")
+
+        val posn = data.parseColumn(pattern1)
+        val posnStr = posn.joinToString("")
+                .replace("/", " ")
+
+        val hailPercent = data.parseColumn(pattern2)
+        val hailPercentStr = hailPercent.joinToString("")
+                .replace("/", " ")
+                .replace("UNKNOWN", " 0 0 ")
+//                .replace("\\s+", " ")
+
+        val hailSize = data.parseColumn(pattern3)
+        val hailSizeStr = hailSize.joinToString("")
+                .replace("/", " ")
+                .replace("UNKNOWN", " 0.00 ")
+                .replace("<0.50", " 0.49 ")
 
         val posnNumbers = posnStr.parseColumnAll(pattern5)
         val hailPercentNumbers = hailPercentStr.parseColumnAll(pattern5)
