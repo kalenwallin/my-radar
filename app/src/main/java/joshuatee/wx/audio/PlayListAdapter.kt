@@ -42,10 +42,12 @@ internal class PlayListAdapter(val context: Context, private val dataSet: Mutabl
 
     override fun onBindViewHolder(holder: DataObjectHolder, position: Int) {
         val items = dataSet[position].split(";")
-        holder.label.text = items[0]
-        holder.timeAndSize.text = items[1]
-        val string = Utility.fromHtml(Utility.readPref(context, "PLAYLIST_" + items[0], ""))
-        holder.contentPreview.text = string.replace(GlobalVariables.newline, " ").take(maxLength)
+        with (holder) {
+            label.text = items[0]
+            timeAndSize.text = items[1]
+            val string = Utility.fromHtml(Utility.readPref(context, "PLAYLIST_" + items[0], ""))
+            contentPreview.text = string.replace(GlobalVariables.newline, " ").take(maxLength)
+        }
     }
 
     fun deleteItem(index: Int) {
