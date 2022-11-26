@@ -122,12 +122,12 @@ class NexradLongPressMenu(
             longPressList.add(distRid.toString().take(6) + " miles from " + radarSite)
             val heightAgl = UtilityMath.getRadarBeamHeight(wxglNexradLevel3.degree.toDouble(), distRidKm)
             val heightMsl = wxglNexradLevel3.radarHeight + heightAgl
-            longPressList.add("Beam Height MSL: " + heightMsl.roundToInt().toString() + " ft, AGL: " + heightAgl.roundToInt().toString() + " ft")
+            longPressList.add("Beam Height MSL: ${heightMsl.roundToInt()} ft, AGL: ${heightAgl.roundToInt()} ft")
             if (PolygonType.WPC_FRONTS.pref) {
                 longPressList.add("WPC Fronts: ${getWpcFrontTimeStamp(context)}")
             }
             longPressList += closestRadarSites.map {
-                it.name + " " + UtilityLocation.getRadarSiteName(it.name) + " " + it.distance.toString() + " mi"
+                "${it.name} ${UtilityLocation.getRadarSiteName(it.name)} ${it.distance} mi"
             }
             if ((RadarPreferences.warnings || PolygonWarning.areAnyEnabled()) && PolygonWarning.isCountNonZero()) {
                 longPressList.add("Show Warning")
