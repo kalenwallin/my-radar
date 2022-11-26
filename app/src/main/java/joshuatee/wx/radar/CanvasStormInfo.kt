@@ -136,9 +136,11 @@ object CanvasStormInfo {
                 list = Projection.computeMercatorNumbers(stormLists[i], stormLists[i + 1], projectionNumbers)
                 list2 = Projection.computeMercatorNumbers(stormLists[i + 2], stormLists[i + 3], projectionNumbers)
             }
-            wallPath.reset()
-            wallPath.moveTo(list[0], list[1])
-            wallPath.lineTo(list2[0], list2[1])
+            with (wallPath) {
+                reset()
+                moveTo(list[0], list[1])
+                lineTo(list2[0], list2[1])
+            }
             canvas.drawPath(wallPath, paint)
         }
     }

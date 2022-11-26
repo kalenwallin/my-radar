@@ -38,17 +38,19 @@ import joshuatee.wx.util.To
 object CanvasWindbarbs {
 
     fun draw(context: Context, projectionType: ProjectionType, bitmap: Bitmap, radarSite: String, isGust: Boolean, index: Int) {
-        val textSize = 22
+        val paintTextSize = 22
         Metar.get(context, radarSite, index)
         val wbCircleXArr = Metar.data[index].x
         val wbCircleYArr = Metar.data[index].y
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.style = Style.FILL
-        paint.strokeWidth = 2.0f
+        with (paint) {
+            style = Style.FILL
+            strokeWidth = 2.0f
+            color = if (isGust) Color.RED else RadarPreferences.colorObsWindbarbs
+            textSize = paintTextSize.toFloat()
+        }
         canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
-        paint.color = if (isGust) Color.RED else RadarPreferences.colorObsWindbarbs
-        paint.textSize = textSize.toFloat()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         val stormList = mutableListOf<Double>()
         val arrWb = if (!isGust) Metar.data[index].obsArrWb else Metar.data[index].obsArrWbGust
