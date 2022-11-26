@@ -418,17 +418,19 @@ class NexradStatePane(
     }
 
     fun adjustForTdwrMultiPane(z: Int) {
-        if ((wxglRenders[z].state.product.matches(Regex("N[0-3]Q")) || wxglRenders[z].state.product == "L2REF") && isRidTdwr(wxglRenders[z].state.rid)) {
-            wxglRenders[z].state.product = "TZL"
-        }
-        if (wxglRenders[z].state.product == "TZL" && !isRidTdwr(wxglRenders[z].state.rid)) {
-            wxglRenders[z].state.product = "N0Q"
-        }
-        if ((wxglRenders[z].state.product.matches(Regex("N[0-3]U")) || wxglRenders[z].state.product == "L2VEL") && isRidTdwr(wxglRenders[z].state.rid)) {
-            wxglRenders[z].state.product = "TV0"
-        }
-        if (wxglRenders[z].state.product == "TV0" && !isRidTdwr(wxglRenders[z].state.rid)) {
-            wxglRenders[z].state.product = "N0U"
+        with (wxglRenders[z]) {
+            if ((state.product.matches(Regex("N[0-3]Q")) || state.product == "L2REF") && isRidTdwr(state.rid)) {
+                state.product = "TZL"
+            }
+            if (state.product == "TZL" && !isRidTdwr(state.rid)) {
+                state.product = "N0Q"
+            }
+            if ((state.product.matches(Regex("N[0-3]U")) || state.product == "L2VEL") && isRidTdwr(state.rid)) {
+                state.product = "TV0"
+            }
+            if (state.product == "TV0" && !isRidTdwr(state.rid)) {
+                state.product = "N0U"
+            }
         }
     }
 
