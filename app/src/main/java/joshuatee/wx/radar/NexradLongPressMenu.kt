@@ -144,10 +144,10 @@ class NexradLongPressMenu(
             }
             // end Thanks to Ely
             val obsSite = Metar.findClosestObsSite(context, latLon)
-            longPressList.add("Observation: " + obsSite.name + " (" + obsSite.distance + " mi)")
+            longPressList.add("Observation: ${obsSite.name} (${obsSite.distance} mi)")
             longPressList.add("Forecast: $latLonTitle")
-            longPressList.add("Meteogram: " + obsSite.name)
-            longPressList.add("Radar status message: " + closestRadarSites.first().name)
+            longPressList.add("Meteogram: ${obsSite.name}")
+            longPressList.add("Radar status message: ${closestRadarSites.first().name}")
             longPressDialogue.show()
         }
 
