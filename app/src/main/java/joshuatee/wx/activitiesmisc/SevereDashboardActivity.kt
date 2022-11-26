@@ -57,8 +57,8 @@ class SevereDashboardActivity : BaseActivity() {
     //
 
     private var bitmaps = mutableListOf<Bitmap>()
-    private val numbers = mutableListOf<String>()
-    private val types = mutableListOf<String>()
+    private var numbers = mutableListOf<String>()
+    private var types = mutableListOf<String>()
     private val boxRows = mutableListOf<HBox>()
     private var imagesPerRow = 2
     private lateinit var box: VBox
@@ -111,6 +111,7 @@ class SevereDashboardActivity : BaseActivity() {
             }
             FutureVoid(this, { bitmaps[0] = DownloadImage.byProduct(this, "USWARN") }, ::showItems)
             FutureVoid(this, { bitmaps[1] = UtilitySpc.getStormReportsTodayUrl().getImage() }, ::showItems)
+            // TODO FIXME .values()
             warningsByType.forEach { (_, severeWarning) ->
                 FutureVoid(this, { severeWarning.download() }, ::updateWarnings)
             }
@@ -163,12 +164,14 @@ class SevereDashboardActivity : BaseActivity() {
     @Synchronized private fun showItems() {
         boxImages.removeChildrenAndLayout()
         boxRows.clear()
-        numbers.clear()
-        types.clear()
-        numbers.add("USWARN")
-        numbers.add("STORM_REPORTS")
-        types.add("")
-        types.add("")
+        numbers = mutableListOf("USWARN", "STORM_REPORTS")
+        types = mutableListOf("", "")
+//        numbers.clear()
+//        types.clear()
+//        numbers.add("USWARN")
+//        numbers.add("STORM_REPORTS")
+//        types.add("")
+//        types.add("")
         bitmaps = bitmaps.subList(0, 2)
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
             bitmaps.addAll(watchesByType[type]!!.bitmaps)
