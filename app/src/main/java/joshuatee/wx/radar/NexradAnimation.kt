@@ -85,14 +85,14 @@ class NexradAnimation(
         nexradState.showViews()
         nexradUI.inOglAnim = true
         withContext(Dispatchers.IO) {
-            var animArray = downloadFiles(frameCount)
+            var listOfUrls = downloadFiles(frameCount)
             var loopCnt = 0
             while (nexradUI.inOglAnim) {
                 if (nexradUI.animTriggerDownloads) {
-                    animArray = downloadFiles(frameCount)
+                    listOfUrls = downloadFiles(frameCount)
                     nexradUI.animTriggerDownloads = false
                 }
-                for (frameIndex in animArray[0].indices) {
+                for (frameIndex in listOfUrls[0].indices) {
                     while (nexradUI.inOglAnimPaused) {
                         SystemClock.sleep(nexradUI.delay.toLong())
                     }
@@ -114,9 +114,9 @@ class NexradAnimation(
                     }
                     launch(uiDispatcher) {
                         if (nexradState.numberOfPanes > 1) {
-                            updateMultiPane((frameIndex + 1).toString(), animArray[0].size.toString())
+                            updateMultiPane((frameIndex + 1).toString(), listOfUrls[0].size.toString())
                         } else {
-                            updateSinglePane((frameIndex + 1).toString(), animArray[0].size.toString())
+                            updateSinglePane((frameIndex + 1).toString(), listOfUrls[0].size.toString())
                         }
                     }
                     nexradState.drawAll()
@@ -128,7 +128,7 @@ class NexradAnimation(
                         break
                     }
                     // sleep twice as long after the last frame
-                    if (frameIndex == animArray[0].lastIndex) {
+                    if (frameIndex == listOfUrls[0].lastIndex) {
                         SystemClock.sleep(nexradUI.delay.toLong() * 2)
                     }
                 }
