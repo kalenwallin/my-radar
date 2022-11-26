@@ -36,15 +36,17 @@ class Button(context: Context, title: String, icon: Int) : Widget {
     private val button = MaterialButton(context)
 
     init {
-        button.text = title
-        button.setIconResource(icon)
-        button.setBackgroundColor(Color.TRANSPARENT)
-        button.setPadding(padding)
-        if (Utility.isThemeAllWhite()) {
-            button.iconTintMode = PorterDuff.Mode.DARKEN
-        }
-        if (Utility.isThemeAllBlack()) {
-            button.iconTintMode = PorterDuff.Mode.LIGHTEN
+        with (button) {
+            text = title
+            setIconResource(icon)
+            setBackgroundColor(Color.TRANSPARENT)
+            button.setPadding(padding)
+            if (Utility.isThemeAllWhite()) {
+                iconTintMode = PorterDuff.Mode.DARKEN
+            }
+            if (Utility.isThemeAllBlack()) {
+                iconTintMode = PorterDuff.Mode.LIGHTEN
+            }
         }
     }
 
