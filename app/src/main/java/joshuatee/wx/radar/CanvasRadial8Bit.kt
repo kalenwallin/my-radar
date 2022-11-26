@@ -147,11 +147,13 @@ internal object CanvasRadial8Bit {
                         rBuff.position(0)
                         val x1 = rBuff.float
                         val y1 = rBuff.float
-                        path.moveTo(x1, y1)
-                        path.lineTo(rBuff.float, rBuff.float)
-                        path.lineTo(rBuff.float, rBuff.float)
-                        path.lineTo(rBuff.float, rBuff.float)
-                        path.lineTo(x1, y1)
+                        with (path) {
+                            moveTo(x1, y1)
+                            lineTo(rBuff.float, rBuff.float)
+                            lineTo(rBuff.float, rBuff.float)
+                            lineTo(rBuff.float, rBuff.float)
+                            lineTo(x1, y1)
+                        }
                         canvas.drawPath(path, paint)
                         level = tmpVal
                         binStart = bin * binSize
@@ -162,6 +164,8 @@ internal object CanvasRadial8Bit {
                     binWord.position(binWord.position() + 4)
                 }
             }
-        } catch (e: IOException) { UtilityLog.handleException(e) }
+        } catch (e: IOException) {
+            UtilityLog.handleException(e)
+        }
     }
 }

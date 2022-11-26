@@ -193,12 +193,14 @@ internal object CanvasRadial4Bit {
                                     paint.color = graphColor[level]
                                 }
                             }
-                            path.rewind()
-                            path.moveTo(xy1[0], xy1[1])
-                            path.lineTo(xy2[0], xy2[1])
-                            path.lineTo(xy3[0], xy3[1])
-                            path.lineTo(xy4[0], xy4[1])
-                            path.lineTo(xy1[0], xy1[1])
+                            with (path) {
+                                rewind()
+                                moveTo(xy1[0], xy1[1])
+                                lineTo(xy2[0], xy2[1])
+                                lineTo(xy3[0], xy3[1])
+                                lineTo(xy4[0], xy4[1])
+                                lineTo(xy1[0], xy1[1])
+                            }
                             canvas.drawPath(path, paint)
                             level = binWord[g][bin]
                             binStart = bin * binSize
@@ -207,6 +209,8 @@ internal object CanvasRadial4Bit {
                     }
                 }
             }
-        } catch (e: IOException) { UtilityLog.handleException(e) }
+        } catch (e: IOException) {
+            UtilityLog.handleException(e)
+        }
     }
 }

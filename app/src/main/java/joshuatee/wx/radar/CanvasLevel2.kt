@@ -152,12 +152,14 @@ internal object CanvasLevel2 {
                             cG.get(level).toInt() and 0xFF,
                             cB.get(level).toInt() and 0xFF
                         )
-                    path.rewind() // only needed when reusing this path for a new build
-                    path.moveTo(xy1[0], xy1[1])
-                    path.lineTo(xy2[0], xy2[1])
-                    path.lineTo(xy3[0], xy3[1])
-                    path.lineTo(xy4[0], xy4[1])
-                    path.lineTo(xy1[0], xy1[1])
+                    with (path) {
+                        rewind() // only needed when reusing this path for a new build
+                        moveTo(xy1[0], xy1[1])
+                        lineTo(xy2[0], xy2[1])
+                        lineTo(xy3[0], xy3[1])
+                        lineTo(xy4[0], xy4[1])
+                        lineTo(xy1[0], xy1[1])
+                    }
                     canvas.drawPath(path, paint)
                     level = tmpVal
                     binStart = bin * binSize

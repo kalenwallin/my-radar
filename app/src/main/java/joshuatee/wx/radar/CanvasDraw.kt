@@ -72,9 +72,11 @@ internal object CanvasDraw {
     fun cities(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers, textSize: Int) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.style = Style.FILL
-        paint.strokeWidth = 1.0f
-        paint.color = RadarPreferences.colorCity
+        with (paint) {
+            style = Style.FILL
+            strokeWidth = 1.0f
+            color = RadarPreferences.colorCity
+        }
         if (projectionType.needsCanvasShift) {
             canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
@@ -101,9 +103,11 @@ internal object CanvasDraw {
     fun locationDotForCurrentLocation(projectionType: ProjectionType, bitmap: Bitmap, projectionNumbers: ProjectionNumbers) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.style = Style.FILL
-        paint.strokeWidth = 1.0f
-        paint.color = RadarPreferences.colorLocdot
+        with (paint) {
+            style = Style.FILL
+            strokeWidth = 1.0f
+            color = RadarPreferences.colorLocdot
+        }
         if (projectionType.needsCanvasShift) {
             canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
@@ -168,9 +172,11 @@ internal object CanvasDraw {
     ) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.style = Style.STROKE
-        paint.strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
-        paint.color = RadarGeometry.dataByType[geographyType]!!.colorInt
+        with (paint) {
+            style = Style.STROKE
+            strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
+            color = RadarGeometry.dataByType[geographyType]!!.colorInt
+        }
         if (projectionType.needsCanvasShift) {
             canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
