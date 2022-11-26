@@ -83,11 +83,13 @@ class WebViewTwitter : BaseActivity() {
         sectorList = GlobalArrays.states + canadianSectors
         sector = Utility.readPref(this, prefToken, Location.state)
         val webSettings = webView.settings
-        webSettings.javaScriptEnabled = true
-        if (UtilityUI.isTablet()) {
-            webSettings.textZoom = (120 * (UIPreferences.normalTextSize.toDouble() / UIPreferences.normalTextSizeDefault.toDouble())).toInt()
-        } else {
-            webSettings.textZoom = (100 * (UIPreferences.normalTextSize.toDouble() / UIPreferences.normalTextSizeDefault.toDouble())).toInt()
+        with (webSettings) {
+            javaScriptEnabled = true
+            textZoom = if (UtilityUI.isTablet()) {
+                (120 * (UIPreferences.normalTextSize.toDouble() / UIPreferences.normalTextSizeDefault.toDouble())).toInt()
+            } else {
+                (100 * (UIPreferences.normalTextSize.toDouble() / UIPreferences.normalTextSizeDefault.toDouble())).toInt()
+            }
         }
         webView.webViewClient = WebViewClient()
         getContent()

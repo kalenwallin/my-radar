@@ -63,17 +63,19 @@ class WebView : BaseActivity() {
         title = arguments[1]
         webView = findViewById(R.id.webView)
         val webSettings = webView.settings
-        webSettings.javaScriptEnabled = true
-        if (arguments.size > 2) {
-            webSettings.builtInZoomControls = true
-            webSettings.displayZoomControls = false
-            webSettings.useWideViewPort = true
-            webSettings.loadWithOverviewMode = true
-        }
-        if (UtilityUI.isTablet()) {
-            webSettings.textZoom = (120 * (UIPreferences.normalTextSize.toDouble() / UIPreferences.normalTextSizeDefault.toDouble())).toInt()
-        } else {
-            webSettings.textZoom = (100 * (UIPreferences.normalTextSize.toDouble() / UIPreferences.normalTextSizeDefault.toDouble())).toInt()
+        with (webSettings) {
+            javaScriptEnabled = true
+            if (arguments.size > 2) {
+                builtInZoomControls = true
+                displayZoomControls = false
+                useWideViewPort = true
+                loadWithOverviewMode = true
+            }
+            textZoom = if (UtilityUI.isTablet()) {
+                (120 * (UIPreferences.normalTextSize.toDouble() / UIPreferences.normalTextSizeDefault.toDouble())).toInt()
+            } else {
+                (100 * (UIPreferences.normalTextSize.toDouble() / UIPreferences.normalTextSizeDefault.toDouble())).toInt()
+            }
         }
         webView.webViewClient = WebViewClient()
         if (url.startsWith("http")) {
