@@ -55,9 +55,11 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
             text1.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
             text3.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 2)
             text2.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
-            hbox.makeVertical()
-            hbox.addWidget(text1)
-            hbox.addWidget(text3)
+            with (hbox) {
+                makeVertical()
+                addWidget(text1)
+                addWidget(text3)
+            }
         }
         card.addLayout(hbox)
     }
@@ -84,14 +86,16 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
 
     fun connect(objectDialogue: ObjectDialogue?, dialogueItems: MutableList<String>, radarTimestamps: () -> List<String>) {
         photo.connect {
-            dialogueItems.clear()
-            dialogueItems.add("Edit Location...")
-            dialogueItems.add("Force Data Refresh...")
-            if (UIPreferences.isNexradOnMainScreen && Location.isUS) {
-                dialogueItems.add("Radar type: Reflectivity")
-                dialogueItems.add("Radar type: Velocity")
-                dialogueItems.add("Reset zoom and center")
-                dialogueItems.addAll(radarTimestamps())
+            with (dialogueItems) {
+                clear()
+                add("Edit Location...")
+                add("Force Data Refresh...")
+                if (UIPreferences.isNexradOnMainScreen && Location.isUS) {
+                    add("Radar type: Reflectivity")
+                    add("Radar type: Velocity")
+                    add("Reset zoom and center")
+                    addAll(radarTimestamps())
+                }
             }
             objectDialogue?.show()
         }
