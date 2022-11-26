@@ -38,14 +38,16 @@ internal object NexradDraw {
             nexradState: NexradStateMainScreen,
             changeListener: NexradRenderSurfaceView.OnProgressChangeListener
     ): Boolean {
-        nexradState.wxglSurfaceViews[index].setEGLContextClientVersion(2)
-        nexradState.wxglRenders[index].state.indexString = index.toString()
-        nexradState.wxglSurfaceViews[index].setRenderer(nexradState.wxglRenders[index])
-        nexradState.wxglSurfaceViews[index].setRenderVar(nexradState.wxglRenders[index], nexradState.wxglRenders, nexradState.wxglSurfaceViews)
-        nexradState.wxglSurfaceViews[index].renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
-        nexradState.wxglSurfaceViews[index].setOnProgressChangeListener(changeListener)
-        nexradState.wxglRenders[index].state.zoom = RadarPreferences.wxoglSize / 10.0f
-        nexradState.wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+        with (nexradState) {
+            wxglSurfaceViews[index].setEGLContextClientVersion(2)
+            wxglRenders[index].state.indexString = index.toString()
+            wxglSurfaceViews[index].setRenderer(nexradState.wxglRenders[index])
+            wxglSurfaceViews[index].setRenderVar(nexradState.wxglRenders[index], nexradState.wxglRenders, nexradState.wxglSurfaceViews)
+            wxglSurfaceViews[index].renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
+            wxglSurfaceViews[index].setOnProgressChangeListener(changeListener)
+            wxglRenders[index].state.zoom = RadarPreferences.wxoglSize / 10.0f
+            wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+        }
         return true
     }
 
