@@ -47,7 +47,6 @@ class DrawLineView : View {
     private val drawListener = DrawListener()
     private val paint = Paint()
     private val paintText = Paint()
-    //private val textSize = UIPreferences.textSizeLarge
     private var xMiddle = 0.0f
     private var yMiddle = 0.0f
     private var centerX = 0.0f
