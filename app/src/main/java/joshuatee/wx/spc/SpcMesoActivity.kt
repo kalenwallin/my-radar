@@ -173,13 +173,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupNavigationDrawer() {
         navDrawerCombo = NavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
-        navDrawerCombo.connect { //2 { _, _, groupPosition, childPosition, _ ->
-//            navDrawerCombo.close()
-            setAndLaunchParam(navDrawerCombo.getUrl())
-//            UtilityLog.d("wx", ":::" + navDrawerCombo.getUrl())
-//            setAndLaunchParam(navDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
-//            true
-        }
+        navDrawerCombo.connect { changeProduct(navDrawerCombo.getUrl()) }
     }
 
     fun getFavList() = favListParm
@@ -247,70 +241,43 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_togglePopulation -> layers[SpcMesoLayerType.Population]!!.toggle()
             R.id.action_toggleSPCOutlook -> layers[SpcMesoLayerType.Outlook]!!.toggle()
             R.id.action_toggleWatWarn -> layers[SpcMesoLayerType.Watwarn]!!.toggle()
-            R.id.action_mslp -> setAndLaunchParam("pmsl")
-            R.id.action_ttd -> setAndLaunchParam("ttd")
-            R.id.action_thea -> setAndLaunchParam("thea")
-            R.id.action_bigsfc -> setAndLaunchParam("bigsfc")
-            R.id.action_rgnlrad -> setAndLaunchParam("rgnlrad")
-            R.id.action_1kmv -> setAndLaunchParam("1kmv")
-            R.id.action_300mb -> setAndLaunchParam("300mb")
-            R.id.action_500mb -> setAndLaunchParam("500mb")
-            R.id.action_700mb -> setAndLaunchParam("700mb")
-            R.id.action_850mb2 -> setAndLaunchParam("850mb")
-            R.id.action_850mb -> setAndLaunchParam("850mb")
-            R.id.action_925mb -> setAndLaunchParam("925mb")
-            R.id.action_muli -> setAndLaunchParam("muli")
-            R.id.action_pwtr -> setAndLaunchParam("pwtr")
-            R.id.action_scp -> setAndLaunchParam("scp")
-            R.id.action_sigh -> setAndLaunchParam("sigh")
-            R.id.action_stpc -> setAndLaunchParam("stpc")
-            R.id.action_eshr -> setAndLaunchParam("eshr")
-            R.id.action_shr6 -> setAndLaunchParam("shr6")
-            R.id.action_srh1 -> setAndLaunchParam("srh1")
-            R.id.action_srh3 -> setAndLaunchParam("srh3")
-            R.id.action_mucp -> setAndLaunchParam("mucp")
-            R.id.action_sbcp -> setAndLaunchParam("sbcp")
-            R.id.action_mlcp -> setAndLaunchParam("mlcp")
-            R.id.action_laps -> setAndLaunchParam("laps")
-            R.id.action_lllr -> setAndLaunchParam("lllr")
-            R.id.action_lclh -> setAndLaunchParam("lclh")
-//            R.id.action_mslp -> setAndLaunchParam("pmsl", 1, 0)
-//            R.id.action_ttd -> setAndLaunchParam("ttd", 1, 1)
-//            R.id.action_thea -> setAndLaunchParam("thea", 1, 3)
-//            R.id.action_bigsfc -> setAndLaunchParam("bigsfc", 0, 0)
-//            R.id.action_rgnlrad -> setAndLaunchParam("rgnlrad", 0, 2)
-//            R.id.action_1kmv -> setAndLaunchParam("1kmv", 0, 1)
-//            R.id.action_300mb -> setAndLaunchParam("300mb", 2, 5)
-//            R.id.action_500mb -> setAndLaunchParam("500mb", 2, 4)
-//            R.id.action_700mb -> setAndLaunchParam("700mb", 2, 3)
-//            R.id.action_850mb2 -> setAndLaunchParam("850mb", 2, 2)
-//            R.id.action_850mb -> setAndLaunchParam("850mb", 2, 1)
-//            R.id.action_925mb -> setAndLaunchParam("925mb", 2, 0)
-//            R.id.action_muli -> setAndLaunchParam("muli", 3, 5)
-//            R.id.action_pwtr -> setAndLaunchParam("pwtr", 8, 0)
-//            R.id.action_scp -> setAndLaunchParam("scp", 5, 0)
-//            R.id.action_sigh -> setAndLaunchParam("sigh", 5, 7)
-//            R.id.action_stpc -> setAndLaunchParam("stpc", 5, 3)
-//            R.id.action_eshr -> setAndLaunchParam("eshr", 4, 0)
-//            R.id.action_shr6 -> setAndLaunchParam("shr6", 4, 1)
-//            R.id.action_srh1 -> setAndLaunchParam("srh1", 4, 7)
-//            R.id.action_srh3 -> setAndLaunchParam("srh3", 4, 6)
-//            R.id.action_mucp -> setAndLaunchParam("mucp", 3, 2)
-//            R.id.action_sbcp -> setAndLaunchParam("sbcp", 3, 0)
-//            R.id.action_mlcp -> setAndLaunchParam("mlcp", 3, 1)
-//            R.id.action_laps -> setAndLaunchParam("laps", 3, 6)
-//            R.id.action_lllr -> setAndLaunchParam("lllr", 3, 7)
-//            R.id.action_lclh -> setAndLaunchParam("lclh", 3, 9)
-            R.id.action_US -> setAndLaunchSector("19")
-            R.id.action_MW -> setAndLaunchSector("20")
-            R.id.action_NC -> setAndLaunchSector("13")
-            R.id.action_C -> setAndLaunchSector("14")
-            R.id.action_SC -> setAndLaunchSector("15")
-            R.id.action_NE -> setAndLaunchSector("16")
-            R.id.action_CE -> setAndLaunchSector("17")
-            R.id.action_SE -> setAndLaunchSector("18")
-            R.id.action_SW -> setAndLaunchSector("12")
-            R.id.action_NW -> setAndLaunchSector("11")
+            R.id.action_mslp -> changeProduct("pmsl")
+            R.id.action_ttd -> changeProduct("ttd")
+            R.id.action_thea -> changeProduct("thea")
+            R.id.action_bigsfc -> changeProduct("bigsfc")
+            R.id.action_rgnlrad -> changeProduct("rgnlrad")
+            R.id.action_1kmv -> changeProduct("1kmv")
+            R.id.action_300mb -> changeProduct("300mb")
+            R.id.action_500mb -> changeProduct("500mb")
+            R.id.action_700mb -> changeProduct("700mb")
+            R.id.action_850mb2 -> changeProduct("850mb")
+            R.id.action_850mb -> changeProduct("850mb")
+            R.id.action_925mb -> changeProduct("925mb")
+            R.id.action_muli -> changeProduct("muli")
+            R.id.action_pwtr -> changeProduct("pwtr")
+            R.id.action_scp -> changeProduct("scp")
+            R.id.action_sigh -> changeProduct("sigh")
+            R.id.action_stpc -> changeProduct("stpc")
+            R.id.action_eshr -> changeProduct("eshr")
+            R.id.action_shr6 -> changeProduct("shr6")
+            R.id.action_srh1 -> changeProduct("srh1")
+            R.id.action_srh3 -> changeProduct("srh3")
+            R.id.action_mucp -> changeProduct("mucp")
+            R.id.action_sbcp -> changeProduct("sbcp")
+            R.id.action_mlcp -> changeProduct("mlcp")
+            R.id.action_laps -> changeProduct("laps")
+            R.id.action_lllr -> changeProduct("lllr")
+            R.id.action_lclh -> changeProduct("lclh")
+            R.id.action_US -> changeSector("19")
+            R.id.action_MW -> changeSector("20")
+            R.id.action_NC -> changeSector("13")
+            R.id.action_C -> changeSector("14")
+            R.id.action_SC -> changeSector("15")
+            R.id.action_NE -> changeSector("16")
+            R.id.action_CE -> changeSector("17")
+            R.id.action_SE -> changeSector("18")
+            R.id.action_SW -> changeSector("12")
+            R.id.action_NW -> changeSector("11")
             R.id.action_help -> getHelp()
             R.id.action_multipane -> Route.spcMesoDualPane(this)
             R.id.action_fav -> toggleFavorite()
@@ -409,20 +376,14 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         )
     }
 
-//    private fun setAndLaunchParam(param: String, a: Int, b: Int) {
-//        displayData.param[curImg] = param
-//        displayData.paramLabel[curImg] = UtilitySpcMeso.longCodes[a][b]
-//        getContent()
-//    }
-
-    private fun setAndLaunchParam(param: String) {
+    private fun changeProduct(param: String) {
         displayData.param[curImg] = param
         val index = UtilitySpcMeso.params.indexOf(param)
         displayData.paramLabel[curImg] = UtilitySpcMeso.labels[index]
         getContent()
     }
 
-    private fun setAndLaunchSector(sector: String) {
+    private fun changeSector(sector: String) {
         displayData.image.forEach {
             it.resetZoom()
         }
