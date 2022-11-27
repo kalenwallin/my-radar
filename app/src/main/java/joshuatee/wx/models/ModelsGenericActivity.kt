@@ -115,6 +115,9 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupUI() {
+        if (om.prefModel == "SPCHRRR") {
+            overlayImg.addAll(listOf(*TextUtils.split(Utility.readPref(this, "SPCHRRR_OVERLAY", ""), ":")))
+        }
         with (objectToolbarBottom) {
             timeMenuItem = find(R.id.action_time)
             runMenuItem = find(R.id.action_run)
@@ -150,7 +153,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        UtilityModels.getContent(this, om, listOf(""))
+        UtilityModels.getContent(this, om, overlayImg)
         updateMenuTitles()
     }
 
