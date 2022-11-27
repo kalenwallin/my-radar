@@ -126,7 +126,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatus.title = "in through"
         setupModel()
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
-        UtilityModelSpcSrefInterface.createData()
+        om.createDataFn()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         navDrawerCombo = NavDrawerCombo(
                 this,

@@ -123,7 +123,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
         om.sector = Utility.readPref(this, om.prefSector, om.sectors[0])
-        UtilityModelSpcHrefInterface.createData()
+        om.createDataFn()
         navDrawerCombo = NavDrawerCombo(
                 this,
                 UtilityModelSpcHrefInterface.groups,

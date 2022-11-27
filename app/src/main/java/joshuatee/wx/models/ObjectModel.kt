@@ -67,6 +67,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     var ncepRuns = mutableListOf("")
     var times = mutableListOf("")
     var timeIndex = 0
+    var createDataFn: () -> Unit = {}
     private var defaultModel = ""
     var spinnerTimeValue = 0
     var animRan = false
@@ -119,6 +120,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                 startStep = 0
                 endStep = 88
                 stepAmount = 3
+                createDataFn = UtilityModelSpcSrefInterface::createData
             }
             "SPCHREF" -> {
                 modelType = ModelType.SPCHREF
@@ -130,6 +132,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                 startStep = 1
                 endStep = 49
                 stepAmount = 1
+                createDataFn = UtilityModelSpcHrefInterface::createData
             }
             "SPCHRRR" -> {
                 modelType = ModelType.SPCHRRR
