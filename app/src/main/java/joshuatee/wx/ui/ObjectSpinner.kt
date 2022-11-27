@@ -39,11 +39,13 @@ class ObjectSpinner(context: Context, label: String, pref: String, prefInit: Str
 
     init {
         val text = Text(context)
-        text.setPadding(UIPreferences.paddingSettings)
-        text.wrap()
-        text.text = label
-        text.gravity = Gravity.CENTER_VERTICAL
-        text.connect { ObjectDialogue(context, context.resources.getString(strId)) }
+        with (text) {
+            setPadding(UIPreferences.paddingSettings)
+            wrap()
+            text.text = label
+            gravity = Gravity.CENTER_VERTICAL
+            connect { ObjectDialogue(context, context.resources.getString(strId)) }
+        }
         val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
         hbox.addWidget(text)
