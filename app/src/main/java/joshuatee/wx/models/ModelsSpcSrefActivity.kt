@@ -144,9 +144,9 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getContent() {
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
-        updateMenuTitles()
         updateStarIcon()
         UtilityModels.getContent(this, om, listOf(""))
+        updateMenuTitles()
     }
 
     private fun setupModel() {
