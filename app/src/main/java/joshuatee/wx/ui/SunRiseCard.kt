@@ -31,9 +31,11 @@ class SunRiseCard(context: Context, latLon: LatLon, scrollView: ScrollView) : Wi
     val sunriseCard = CardText(context)
 
     init {
-        sunriseCard.center()
-        sunriseCard.connect { scrollView.smoothScrollTo(0, 0) }
-        sunriseCard.text = UtilityTimeSunMoon.getForHomeScreen(context, latLon)
+        with (sunriseCard) {
+            center()
+            connect { scrollView.smoothScrollTo(0, 0) }
+            text = UtilityTimeSunMoon.getForHomeScreen(context, latLon)
+        }
     }
 
     override fun getView() = sunriseCard.getView()
