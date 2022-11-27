@@ -135,10 +135,9 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun setupModel() {
         with (om.displayData) {
             (0 until om.numPanes).forEach {
-                param[it] = "500w_mean,500h_mean"
-                param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), param[it])
-                paramLabel[it] = "500 mb Height/Wind"
-                paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), paramLabel[it])
+                param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), "500w_mean,500h_mean")
+                paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), "500 mb Height/Wind")
+                // Not Needed?
                 if (!UtilityModelSpcHrefInterface.params.contains(param[it])) {
                     param[it] = "500w_mean,500h_mean"
                     paramLabel[it] = "500 mb Height/Wind"
