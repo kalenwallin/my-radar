@@ -119,12 +119,10 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             miStatusParam1 = find(R.id.action_status_param1)
             miStatusParam2 = find(R.id.action_status_param2)
         }
-        // SREF
         if (om.prefModel == "SPCSREF") {
             star = objectToolbarBottom.getFavIcon()
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
-        //
         if (om.numPanes < 2) {
             fab1 = Fab(this, R.id.fab1) { om.leftClick() }
             fab2 = Fab(this, R.id.fab2) { om.rightClick() }
