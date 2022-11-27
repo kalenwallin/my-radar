@@ -147,10 +147,10 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatus.title = "in through"
         navDrawer = NavDrawer(this, om.labels, om.params)
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        navDrawer.connect2(::refreshSpinner)
+        navDrawer.connect(::navDrawerSelected)
     }
 
-    private fun refreshSpinner(position: Int) {
+    private fun navDrawerSelected(position: Int) {
         om.displayData.param[om.curImg] = navDrawer.tokens[position]
         om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
         getContent()

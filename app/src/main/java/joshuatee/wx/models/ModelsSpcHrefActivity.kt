@@ -148,10 +148,10 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         om.createDataFn()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
-        navDrawerCombo.connect(::refreshSpinner)
+        navDrawerCombo.connect(::navDrawerSelected)
     }
 
-    private fun refreshSpinner() {
+    private fun navDrawerSelected() {
         om.displayData.param[om.curImg] = navDrawerCombo.getUrl()
         om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel()
         getContent()

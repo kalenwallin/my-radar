@@ -58,7 +58,7 @@ class SpcCompmapActivity : BaseActivity() {
 
     private fun setupNavDrawer() {
         navDrawer = NavDrawer(this, paramList)
-        navDrawer.connect2(::navDrawerSelected)
+        navDrawer.connect(::navDrawerSelected)
 //        navDrawer.connect { _, _, position, _ ->
 //            navDrawer.setItemChecked(position)
 //            navDrawer.close()

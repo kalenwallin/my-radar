@@ -7,7 +7,7 @@
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
 CurrentConditions - metarSiteCache
 HREF - reset zoom when change sector
-use NavDrawer connect2 like hrrr more often
+remove NavDrawerCombo connect2 - spcmeso, others
 
 ## Bugs
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender: data.wpcFrontBuffersList.forEach {

@@ -79,7 +79,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
 
     private fun setupNavDrawer() {
         navDrawer = NavDrawer(this, alertSummary.filterArray)
-        navDrawer.connect2(::navDrawerSelected)
+        navDrawer.connect(::navDrawerSelected)
 
 //        with (navDrawer) {
 //            connect { _, _, position, _ ->
