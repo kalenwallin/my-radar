@@ -92,21 +92,11 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 box.makeHorizontal()
             }
         }
-//        val numberOfPanes = To.int(arguments[0])
-//        if (numberOfPanes == 1) {
-//            super.onCreate(savedInstanceState, R.layout.activity_models_spchref, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
-//        } else {
-//            super.onCreate(savedInstanceState, R.layout.activity_models_spchrefmultipane, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
-//            val box = VBox.fromResource(this)
-//            if (UtilityUI.isLandScape(this)) {
-//                box.makeHorizontal()
-//            }
-//        }
         om = ObjectModel(this, arguments[1], arguments[0])
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
+        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun setupUI() {
@@ -138,20 +128,28 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         navDrawerCombo.connect(::refreshSpinner)
-//        navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
-//            navDrawerCombo.close()
-//            om.displayData.param[om.curImg] = navDrawerCombo.getToken(groupPosition, childPosition)
-//            om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel(groupPosition, childPosition)
-//            UtilityModels.getContent(this, om, listOf(""))
-//            true
-//        }
     }
 
-    private fun getRunStatusDownload() {
+    private fun setupModel() {
+        with (om.displayData) {
+            (0 until om.numPanes).forEach {
+                param[it] = "500w_mean,500h_mean"
+                param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), param[it])
+                paramLabel[it] = "500 mb Height/Wind"
+                paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), paramLabel[it])
+                if (!UtilityModelSpcHrefInterface.params.contains(param[it])) {
+                    param[it] = "500w_mean,500h_mean"
+                    paramLabel[it] = "500 mb Height/Wind"
+                }
+            }
+        }
+    }
+
+    private fun runStatusDownload() {
         om.rtd = om.getRunTime()
     }
 
-    private fun getRunStatusUpdate() {
+    private fun runStatusUpdate() {
         miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
         om.run = om.rtd.mostRecentRun
         (om.startStep until om.endStep).forEach {
@@ -213,21 +211,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-    private fun setupModel() {
-        with (om.displayData) {
-            (0 until om.numPanes).forEach {
-                param[it] = "500w_mean,500h_mean"
-                param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), param[it])
-                paramLabel[it] = "500 mb Height/Wind"
-                paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), paramLabel[it])
-                if (!UtilityModelSpcHrefInterface.params.contains(param[it])) {
-                    param[it] = "500w_mean,500h_mean"
-                    paramLabel[it] = "500 mb Height/Wind"
-                }
-            }
-        }
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {

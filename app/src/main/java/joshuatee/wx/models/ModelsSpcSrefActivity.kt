@@ -97,7 +97,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
+        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun setupUI() {
@@ -151,11 +151,11 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
     }
 
-    private fun getRunStatusDownload() {
+    private fun runStatusDownload() {
         om.rtd = om.getRunTime()
     }
 
-    private fun getRunStatusUpdate() {
+    private fun runStatusUpdate() {
         (0 until om.times.size).forEach {
             om.times[it] = om.times[it] + " " +
             UtilityModels.convertTimeRunToTimeString(
