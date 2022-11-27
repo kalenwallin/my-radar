@@ -146,119 +146,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
-    override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (navDrawer.onOptionsItemSelected(item)) {
-            return true
-        }
-        when (item.itemId) {
-            R.id.action_back -> om.leftClick()
-            R.id.action_forward -> om.rightClick()
-            R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
-            R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
-            R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
-            R.id.action_img1 -> {
-                om.curImg = 0
-                om.setSubtitleRestoreZoom()
-            }
-            R.id.action_img2 -> {
-                om.curImg = 1
-                om.setSubtitleRestoreZoom()
-            }
-            R.id.action_multipane -> Route.model(this, "2", prefModelToken, titleString)
-            R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
-                    checkOverlayPerms()
-                } else {
-                    UtilityModels.legacyShare(this, om)
-                }
-            else -> return super.onOptionsItemSelected(item)
-        }
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (navDrawer.onOptionsItemSelected(item)) {
-            return true
-        }
-        when (item.itemId) {
-            R.id.action_region -> ObjectDialogue.generic(this, om.sectors, ::getContent) {
-                om.sector = om.sectors[it]
-                om.sectorInt = it
-            }
-            R.id.action_model -> ObjectDialogue.generic(this, om.models, {}) {
-                om.model = om.models[it]
-                Utility.writePref(this, om.prefModel, om.model)
-                Utility.writePrefInt(this, om.prefModelIndex, it)
-                setupModel()
-            }
-            else -> return super.onOptionsItemSelected(item)
-        }
-        return true
-    }
-
-    private fun getRunStatusDownload() {
-        if (om.modelType == ModelType.NCEP) {
-            om.rtd = UtilityModelNcepInputOutput.getRunTime(om.model, om.displayData.param[0], om.sectors[0])
-        } else {
-            om.rtd = om.getRunTime()
-        }
-    }
-
-    private fun getRunStatusUpdate() {
-        if (om.modelType == ModelType.NCEP) {
-            om.run = om.rtd.mostRecentRun
-            om.rtd.listRun = om.ncepRuns
-            miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
-            (0 until om.times.size).forEach {
-                val items = RegExp.space.split(om.times[it])[0]
-                om.times[it] = "$items " + UtilityModels.convertTimeRunToTimeString(om.rtd.mostRecentRun.replace("Z", ""), items, true)
-            }
-        } else {
-            om.run = om.rtd.mostRecentRun
-            miStatus.isVisible = true
-            miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
-            (0 until om.times.size).forEach {
-                om.times[it] = om.times[it] + " " + UtilityModels.convertTimeRunToTimeString(
-                        om.rtd.mostRecentRun.replace("Z", ""),
-                        om.times[it],
-                        false
-                )
-            }
-        }
-        if (!firstRunTimeSet) {
-            firstRunTimeSet = true
-            om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
-        } else {
-            om.setTimeIdx(1)
-        }
-        getContent()
-    }
-
-    private fun getContent() {
-        UtilityModels.getContent(this, om, listOf(""))
-        updateMenuTitles()
-    }
-
-    private fun updateMenuTitles() {
-        invalidateOptionsMenu()
-        timeMenuItem.title = om.getTimeLabel()
-        runMenuItem.title = om.run
-    }
-
-    override fun onPostCreate(savedInstanceState: Bundle?) {
-        super.onPostCreate(savedInstanceState)
-        navDrawer.syncState()
-    }
-
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        navDrawer.onConfigurationChanged(newConfig)
-    }
-
-    override fun onStop() {
-        om.imgSavePosnZoom()
-        super.onStop()
-    }
-
     private fun setupModel() {
         val modelPosition = Utility.readPrefInt(this, om.prefModelIndex, 0)
         om.setParams(modelPosition)
@@ -322,7 +209,120 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         Utility.writePref(this, om.prefModel, om.model)
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
+        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
+    }
+
+    private fun runStatusDownload() {
+        if (om.modelType == ModelType.NCEP) {
+            om.rtd = UtilityModelNcepInputOutput.getRunTime(om.model, om.displayData.param[0], om.sectors[0])
+        } else {
+            om.rtd = om.getRunTime()
+        }
+    }
+
+    private fun runStatusUpdate() {
+        if (om.modelType == ModelType.NCEP) {
+            om.run = om.rtd.mostRecentRun
+            om.rtd.listRun = om.ncepRuns
+            miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
+            (0 until om.times.size).forEach {
+                val items = RegExp.space.split(om.times[it])[0]
+                om.times[it] = "$items " + UtilityModels.convertTimeRunToTimeString(om.rtd.mostRecentRun.replace("Z", ""), items, true)
+            }
+        } else {
+            om.run = om.rtd.mostRecentRun
+            miStatus.isVisible = true
+            miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
+            (0 until om.times.size).forEach {
+                om.times[it] = om.times[it] + " " + UtilityModels.convertTimeRunToTimeString(
+                        om.rtd.mostRecentRun.replace("Z", ""),
+                        om.times[it],
+                        false
+                )
+            }
+        }
+        if (!firstRunTimeSet) {
+            firstRunTimeSet = true
+            om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
+        } else {
+            om.setTimeIdx(1)
+        }
+        getContent()
+    }
+
+    override fun onMenuItemClick(item: MenuItem): Boolean {
+        if (navDrawer.onOptionsItemSelected(item)) {
+            return true
+        }
+        when (item.itemId) {
+            R.id.action_back -> om.leftClick()
+            R.id.action_forward -> om.rightClick()
+            R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
+            R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
+            R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
+            R.id.action_img1 -> {
+                om.curImg = 0
+                om.setSubtitleRestoreZoom()
+            }
+            R.id.action_img2 -> {
+                om.curImg = 1
+                om.setSubtitleRestoreZoom()
+            }
+            R.id.action_multipane -> Route.model(this, "2", prefModelToken, titleString)
+            R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
+                    checkOverlayPerms()
+                } else {
+                    UtilityModels.legacyShare(this, om)
+                }
+            else -> return super.onOptionsItemSelected(item)
+        }
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (navDrawer.onOptionsItemSelected(item)) {
+            return true
+        }
+        when (item.itemId) {
+            R.id.action_region -> ObjectDialogue.generic(this, om.sectors, ::getContent) {
+                om.sector = om.sectors[it]
+                om.sectorInt = it
+            }
+            R.id.action_model -> ObjectDialogue.generic(this, om.models, {}) {
+                om.model = om.models[it]
+                Utility.writePref(this, om.prefModel, om.model)
+                Utility.writePrefInt(this, om.prefModelIndex, it)
+                setupModel()
+            }
+            else -> return super.onOptionsItemSelected(item)
+        }
+        return true
+    }
+
+    private fun getContent() {
+        UtilityModels.getContent(this, om, listOf(""))
+        updateMenuTitles()
+    }
+
+    private fun updateMenuTitles() {
+        invalidateOptionsMenu()
+        timeMenuItem.title = om.getTimeLabel()
+        runMenuItem.title = om.run
+    }
+
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        navDrawer.syncState()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        navDrawer.onConfigurationChanged(newConfig)
+    }
+
+    override fun onStop() {
+        om.imgSavePosnZoom()
+        super.onStop()
     }
 
     private fun setupListRunZ(numberRuns: Int) {

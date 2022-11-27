@@ -99,6 +99,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
+        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun setupUI() {
@@ -135,6 +136,21 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
             UtilityModels.getContent(this, om, overlayImg)
             updateMenuTitles()
+        }
+    }
+
+    private fun setupModel() {
+        with (om.displayData) {
+            (0 until om.numPanes).forEach {
+                param[it] = om.params[0]
+                param[it] = Utility.readPref(this@ModelsSpcHrrrActivity, om.prefParam + it.toString(), param[it])
+                paramLabel[it] = om.labels[0]
+                paramLabel[it] = Utility.readPref(this@ModelsSpcHrrrActivity, om.prefParamLabel + it.toString(), paramLabel[it])
+                if (!om.params.contains(param[it])) {
+                    param[it] = om.params[0]
+                    paramLabel[it] = om.labels[0]
+                }
+            }
         }
     }
 
@@ -202,11 +218,11 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         getContent()
     }
 
-    private fun getRunStatusDownload() {
+    private fun runStatusDownload() {
         om.rtd = om.getRunTime()
     }
 
-    private fun getRunStatusUpdate() {
+    private fun runStatusUpdate() {
         miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
         om.run = om.rtd.mostRecentRun
         (om.startStep until om.endStep).forEach {
@@ -226,22 +242,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         invalidateOptionsMenu()
         timeMenuItem.title = om.getTimeLabel()
         runMenuItem.title = om.run
-    }
-
-    private fun setupModel() {
-        with (om.displayData) {
-            (0 until om.numPanes).forEach {
-                param[it] = om.params[0]
-                param[it] = Utility.readPref(this@ModelsSpcHrrrActivity, om.prefParam + it.toString(), param[it])
-                paramLabel[it] = om.labels[0]
-                paramLabel[it] = Utility.readPref(this@ModelsSpcHrrrActivity, om.prefParamLabel + it.toString(), paramLabel[it])
-                if (!om.params.contains(param[it])) {
-                    param[it] = om.params[0]
-                    paramLabel[it] = om.labels[0]
-                }
-            }
-        }
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
