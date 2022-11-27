@@ -164,13 +164,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
-    private fun updateStarIcon() {
-        if (UIPreferences.favorites[FavoriteType.SREF]!!.contains(":" + om.displayData.param[om.curImg] + ":"))
-            star.setIcon(GlobalVariables.STAR_ICON)
-        else
-            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
-    }
-
     private fun runStatusDownload() {
         om.rtd = om.getRunTime()
     }
@@ -228,6 +221,13 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun toggleFavorite() {
         UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, FavoriteType.SREF)
+    }
+
+    private fun updateStarIcon() {
+        if (UIPreferences.favorites[FavoriteType.SREF]!!.contains(":" + om.displayData.param[om.curImg] + ":"))
+            star.setIcon(GlobalVariables.STAR_ICON)
+        else
+            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
