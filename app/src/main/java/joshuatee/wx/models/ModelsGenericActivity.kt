@@ -76,6 +76,9 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.models_generic_top, menu)
+        if (om.prefModel == "SPCHRRR") {
+            menu.findItem(R.id.action_model).isVisible = false
+        }
         return true
     }
 
