@@ -83,10 +83,11 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         val arguments = intent.getStringArrayExtra(INFO)!!
         title = arguments[2]
+        val objectModelLayout = ObjectModelLayout(this, arguments[1], arguments[0])
         if (To.int(arguments[0]) == 1) {
-            super.onCreate(savedInstanceState, R.layout.activity_models_spcsref, R.menu.models_spcsref, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, objectModelLayout.layoutSinglePane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
-            super.onCreate(savedInstanceState, R.layout.activity_models_spcsrefmultipane, R.menu.models_spcsref, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, objectModelLayout.layoutMultiPane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
             val box = VBox.fromResource(this)
             if (UtilityUI.isLandScape(this)) {
                 box.makeHorizontal()

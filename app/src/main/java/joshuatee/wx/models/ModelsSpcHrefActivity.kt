@@ -82,17 +82,27 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             arguments = arrayOf("1", "SPCHREF", "SPC HREF")
         }
         title = arguments[2]
-        val numberOfPanes = To.int(arguments[0])
-        if (numberOfPanes == 1) {
-            super.onCreate(savedInstanceState, R.layout.activity_models_spchref, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
+        val objectModelLayout = ObjectModelLayout(this, arguments[1], arguments[0])
+        if (To.int(arguments[0]) == 1) {
+            super.onCreate(savedInstanceState, objectModelLayout.layoutSinglePane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
-            super.onCreate(savedInstanceState, R.layout.activity_models_spchrefmultipane, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, objectModelLayout.layoutMultiPane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
             val box = VBox.fromResource(this)
             if (UtilityUI.isLandScape(this)) {
                 box.makeHorizontal()
             }
         }
-        om = ObjectModel(this, arguments[1], numberOfPanes.toString())
+//        val numberOfPanes = To.int(arguments[0])
+//        if (numberOfPanes == 1) {
+//            super.onCreate(savedInstanceState, R.layout.activity_models_spchref, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
+//        } else {
+//            super.onCreate(savedInstanceState, R.layout.activity_models_spchrefmultipane, R.menu.models_spchref, iconsEvenlySpaced = false, bottomToolbar = true)
+//            val box = VBox.fromResource(this)
+//            if (UtilityUI.isLandScape(this)) {
+//                box.makeHorizontal()
+//            }
+//        }
+        om = ObjectModel(this, arguments[1], arguments[0])
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
