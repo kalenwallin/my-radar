@@ -136,6 +136,12 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         navDrawerCombo.connect(::refreshSpinner)
     }
 
+    private fun refreshSpinner() {
+        om.displayData.param[om.curImg] = navDrawerCombo.getUrl()
+        om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel()
+        getContent()
+    }
+
     private fun setupModel() {
         // SREF
         (om.startStep..om.endStep step om.stepAmount).forEach {
@@ -253,12 +259,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun toggleFavorite() {
         UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, FavoriteType.SREF)
-    }
-
-    private fun refreshSpinner() {
-        om.displayData.param[om.curImg] = navDrawerCombo.getUrl()
-        om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel()
-        getContent()
     }
 
     override fun onStop() {

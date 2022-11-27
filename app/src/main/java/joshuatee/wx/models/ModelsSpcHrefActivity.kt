@@ -131,6 +131,12 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         navDrawerCombo.connect(::refreshSpinner)
     }
 
+    private fun refreshSpinner() {
+        om.displayData.param[om.curImg] = navDrawerCombo.getUrl()
+        om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel()
+        getContent()
+    }
+
     private fun setupModel() {
         with (om.displayData) {
             (0 until om.numPanes).forEach {
@@ -222,12 +228,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         navDrawerCombo.onConfigurationChanged(newConfig)
-    }
-
-    private fun refreshSpinner() {
-        om.displayData.param[om.curImg] = navDrawerCombo.getUrl()
-        om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel()
-        getContent()
     }
 
     override fun onStop() {
