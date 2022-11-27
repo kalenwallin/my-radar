@@ -227,14 +227,16 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     }
 
     private fun setupModel() {
-        (0 until om.numPanes).forEach {
-            om.displayData.param[it] = om.params[0]
-            om.displayData.param[it] = Utility.readPref(this, om.prefParam + it.toString(), om.displayData.param[it])
-            om.displayData.paramLabel[it] = om.labels[0]
-            om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), om.displayData.paramLabel[it])
-            if (!om.params.contains(om.displayData.param[it])) {
-                om.displayData.param[it] = om.params[0]
-                om.displayData.paramLabel[it] = om.labels[0]
+        with (om.displayData) {
+            (0 until om.numPanes).forEach {
+                param[it] = om.params[0]
+                param[it] = Utility.readPref(this@ModelsSpcHrrrActivity, om.prefParam + it.toString(), param[it])
+                paramLabel[it] = om.labels[0]
+                paramLabel[it] = Utility.readPref(this@ModelsSpcHrrrActivity, om.prefParamLabel + it.toString(), paramLabel[it])
+                if (!om.params.contains(param[it])) {
+                    param[it] = om.params[0]
+                    paramLabel[it] = om.labels[0]
+                }
             }
         }
         FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
