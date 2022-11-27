@@ -34,13 +34,15 @@ class Photo(context: Context) : Widget {
     private val imageView = ImageView(context)
 
     fun set(bitmap: Bitmap) {
-        imageView.setImageBitmap(bitmap)
-        imageView.setPadding(UIPreferences.paddingSmall)
-        val layoutParams = imageView.layoutParams
-        val imageSize = UtilityLocationFragment.setNwsIconSize()
-        layoutParams.width = imageSize
-        layoutParams.height = imageSize
-        imageView.layoutParams = layoutParams
+        with (imageView) {
+            setImageBitmap(bitmap)
+            setPadding(UIPreferences.paddingSmall)
+            val layoutParams = this.layoutParams
+            val imageSize = UtilityLocationFragment.setNwsIconSize()
+            layoutParams.width = imageSize
+            layoutParams.height = imageSize
+            this.layoutParams = layoutParams
+        }
     }
 
     fun connect(fn: View.OnClickListener) {
