@@ -126,13 +126,14 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         om.createDataFn()
         navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
-            navDrawerCombo.close()
-            om.displayData.param[om.curImg] = navDrawerCombo.getToken(groupPosition, childPosition)
-            om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel(groupPosition, childPosition)
-            UtilityModels.getContent(this, om, listOf(""))
-            true
-        }
+        navDrawerCombo.connect(::refreshSpinner)
+//        navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
+//            navDrawerCombo.close()
+//            om.displayData.param[om.curImg] = navDrawerCombo.getToken(groupPosition, childPosition)
+//            om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel(groupPosition, childPosition)
+//            UtilityModels.getContent(this, om, listOf(""))
+//            true
+//        }
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
@@ -227,6 +228,20 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         navDrawerCombo.onConfigurationChanged(newConfig)
+    }
+
+    private fun refreshSpinner() {
+        om.displayData.param[om.curImg] = navDrawerCombo.getUrl()
+        om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel()
+        getContent()
+
+//        navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
+//            navDrawerCombo.close()
+//            om.displayData.param[om.curImg] = navDrawerCombo.getToken(groupPosition, childPosition)
+//            om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel(groupPosition, childPosition)
+//            UtilityModels.getContent(this, om, listOf(""))
+//            true
+//        }
     }
 
     override fun onStop() {
