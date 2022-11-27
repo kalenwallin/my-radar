@@ -75,7 +75,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var runMenuItem: MenuItem
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(objectModelLayout.topMenuResid, menu)
+        menuInflater.inflate(objectModelLayout.topMenuResId, menu)
         return true
     }
 
@@ -98,9 +98,9 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         title = arguments[2]
         objectModelLayout = ObjectModelLayout(this, arguments[1], arguments[0])
         if (To.int(arguments[0]) == 1) {
-            super.onCreate(savedInstanceState, objectModelLayout.layoutSinglePane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, objectModelLayout.layoutSinglePane, objectModelLayout.menuResId, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
-            super.onCreate(savedInstanceState, objectModelLayout.layoutMultiPane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, objectModelLayout.layoutMultiPane, objectModelLayout.menuResId, iconsEvenlySpaced = false, bottomToolbar = true)
             val box = VBox.fromResource(this)
             if (UtilityUI.isLandScape(this)) {
                 box.makeHorizontal()

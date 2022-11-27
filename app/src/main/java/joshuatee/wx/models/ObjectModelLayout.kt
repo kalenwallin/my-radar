@@ -30,8 +30,8 @@ class ObjectModelLayout(val activity: Activity, prefModel: String, numPanesStr: 
     val numPanes: Int
     var layoutSinglePane = R.layout.activity_models_generic_nospinner
     var layoutMultiPane = R.layout.activity_models_generic_multipane_nospinner
-    var menuResid = R.menu.models_generic
-    var topMenuResid = R.menu.models_generic_top
+    var menuResId = R.menu.models_generic
+    var topMenuResId = R.menu.models_generic_top
 
     init {
         numPanes = To.int(numPanesStr)
@@ -51,19 +51,18 @@ class ObjectModelLayout(val activity: Activity, prefModel: String, numPanesStr: 
             "SPCSREF" -> {
                 layoutSinglePane = R.layout.activity_models_spcsref
                 layoutMultiPane = R.layout.activity_models_spcsrefmultipane
-                menuResid = R.menu.models_spcsref
-                topMenuResid = R.menu.models_spcsref_top
+                menuResId = R.menu.models_spcsref
+                topMenuResId = R.menu.models_spcsref_top
             }
             "SPCHREF" -> {
                 layoutSinglePane = R.layout.activity_models_spchref
                 layoutMultiPane = R.layout.activity_models_spchrefmultipane
-                menuResid = R.menu.models_spchref
-                topMenuResid = R.menu.models_spchref_top
+                menuResId = R.menu.models_spchref
+                topMenuResId = R.menu.models_spchref_top
             }
             "SPCHRRR" -> {
-                menuResid = R.menu.models_spchref
-                topMenuResid = R.menu.models_spchrrr_top
-                menuResid = R.menu.models_spchrrr
+                topMenuResId = R.menu.models_spchrrr_top
+                menuResId = R.menu.models_spchrrr
             }
         }
 
