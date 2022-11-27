@@ -249,7 +249,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         return true
     }
 
-    // SREF only for now
+    // SREF only
     private fun toggleFavorite() {
         UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, FavoriteType.SREF)
     }
