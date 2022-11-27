@@ -111,13 +111,15 @@ class DrawLineView : View {
     public override fun onDraw(canvas: Canvas) {
         val distance = distanceBetweenTwoPoints(startX, startY, endX, endY)
         paint.alpha = 255
-        canvas.drawLine(startX, startY, endX, endY, paint)
-        canvas.drawText("mi: " + round(calcMiles()).toString(), startX, startY - 25, paintText)
-        val circleEndRadius = 10.0f
-        canvas.drawCircle(startX, startY, circleEndRadius, paint)
-        canvas.drawCircle(endX, endY, circleEndRadius, paint)
-        paint.alpha = 50
-        canvas.drawCircle(startX, startY, distance, paint)
+        with (canvas) {
+            drawLine(startX, startY, endX, endY, paint)
+            drawText("mi: " + round(calcMiles()).toString(), startX, startY - 25, paintText)
+            val circleEndRadius = 10.0f
+            drawCircle(startX, startY, circleEndRadius, paint)
+            drawCircle(endX, endY, circleEndRadius, paint)
+            paint.alpha = 50
+            drawCircle(startX, startY, distance, paint)
+        }
     }
 
     private fun calcMiles(): Float {
