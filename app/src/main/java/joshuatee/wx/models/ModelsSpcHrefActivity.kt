@@ -136,6 +136,32 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 //        }
     }
 
+    private fun getRunStatusDownload() {
+        om.rtd = om.getRunTime()
+    }
+
+    private fun getRunStatusUpdate() {
+        miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
+        om.run = om.rtd.mostRecentRun
+        (om.startStep until om.endStep).forEach {
+            om.times.add(To.stringPadLeftZeros(it, 2))
+        }
+        UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
+        om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
+        getContent()
+    }
+
+    private fun getContent() {
+        UtilityModels.getContent(this, om, listOf(""))
+        updateMenuTitles()
+    }
+
+    private fun updateMenuTitles() {
+        invalidateOptionsMenu()
+        timeMenuItem.title = om.getTimeLabel()
+        runMenuItem.title = om.run
+    }
+
     override fun onMenuItemClick(item: MenuItem): Boolean {
         if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
@@ -176,32 +202,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-    private fun getRunStatusDownload() {
-        om.rtd = om.getRunTime()
-    }
-
-    private fun getRunStatusUpdate() {
-        miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
-        om.run = om.rtd.mostRecentRun
-        (om.startStep until om.endStep).forEach {
-            om.times.add(To.stringPadLeftZeros(it, 2))
-        }
-        UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
-        om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
-        getContent()
-    }
-
-    private fun getContent() {
-        UtilityModels.getContent(this, om, listOf(""))
-        updateMenuTitles()
-    }
-
-    private fun updateMenuTitles() {
-        invalidateOptionsMenu()
-        timeMenuItem.title = om.getTimeLabel()
-        runMenuItem.title = om.run
     }
 
     private fun setupModel() {

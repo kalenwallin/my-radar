@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55753 2022_11_26
- 
+## 55753 2022_11_27
+* [REF] start to converge ModelsSpcHrefActivity.kt / ModelsSpcSrefActivity.kt
+
 ## 55752 2022_11_26
 * [FIX] Settings -> Playlist: buttons were not aligned correctly
 * [FIX] Nexrad - crash if enabling a geometry such as county lines

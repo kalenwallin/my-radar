@@ -176,14 +176,8 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             return true
         }
         when (item.itemId) {
-            R.id.action_back -> {
-                om.leftClick()
-                getContent()
-            }
-            R.id.action_forward -> {
-                om.rightClick()
-                getContent()
-            }
+            R.id.action_back -> om.leftClick()
+            R.id.action_forward -> om.rightClick()
             R.id.action_img1 -> {
                 om.curImg = 0
                 om.setSubtitleRestoreZoom()
