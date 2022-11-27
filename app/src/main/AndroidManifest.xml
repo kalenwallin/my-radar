@@ -240,10 +240,6 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
-      android:name=".models.ModelsSpcHrrrActivity"
-      android:parentActivityName="WX" >
-  </activity>
-  <activity
       android:name=".models.ModelsSpcHrefActivity"
       android:parentActivityName="WX" >
   </activity>

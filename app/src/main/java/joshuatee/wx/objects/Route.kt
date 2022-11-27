@@ -291,10 +291,6 @@ class Route() {
             model(context, "1", "SPCHRRR", "SPC HRRR")
         }
 
-//        fun spcHrrrDualPane(context: Context) {
-//            model(context, "2", "SPCHRRR", "SPC HRRR")
-//        }
-
         fun spcMeso(context: Context) {
             Route(context, SpcMesoActivity::class.java, SpcMesoActivity.INFO, arrayOf("", "1", "SPCMESO"))
         }
