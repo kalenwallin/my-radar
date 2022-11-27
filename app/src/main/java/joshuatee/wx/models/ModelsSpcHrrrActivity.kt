@@ -134,9 +134,13 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             navDrawer.close()
             om.displayData.param[om.curImg] = navDrawer.tokens[position]
             om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
-            UtilityModels.getContent(this, om, overlayImg)
-            updateMenuTitles()
+            getContent()
         }
+    }
+
+    private fun getContent() {
+        UtilityModels.getContent(this, om, overlayImg)
+        updateMenuTitles()
     }
 
     private fun setupModel() {
@@ -231,11 +235,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
         om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
         getContent()
-    }
-
-    private fun getContent() {
-        UtilityModels.getContent(this, om, overlayImg)
-        updateMenuTitles()
     }
 
     private fun updateMenuTitles() {
