@@ -141,9 +141,11 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         (om.startStep..om.endStep step om.stepAmount).forEach {
             om.times.add("f" + To.stringPadLeftZeros(it, 3))
         }
-        (0 until om.numPanes).forEach {
-            om.displayData.param[it] = Utility.readPref(this, om.prefParam + it.toString(), "SREF_H5__")
-            om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
+        with (om.displayData) {
+            (0 until om.numPanes).forEach {
+                param[it] = Utility.readPref(this@ModelsSpcSrefActivity, om.prefParam + it.toString(), "SREF_H5__")
+                paramLabel[it] = Utility.readPref(this@ModelsSpcSrefActivity, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
+            }
         }
     }
 
