@@ -137,15 +137,15 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
         navDrawer = NavDrawer(this, om.labels, om.params)
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        navDrawer.connect { _, _, position, _ ->
-            navDrawer.setItemChecked(position)
-            navDrawer.close()
-            om.displayData.param[om.curImg] = navDrawer.tokens[position]
-            om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
-            getContent()
-        }
+//        navDrawer.connect { _, _, position, _ ->
+//            navDrawer.setItemChecked(position)
+//            navDrawer.close()
+//            om.displayData.param[om.curImg] = navDrawer.tokens[position]
+//            om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
+//            getContent()
+//        }
 
-//        navDrawer.connect2(::refreshSpinner)
+        navDrawer.connect2(::refreshSpinner)
     }
 
     private fun refreshSpinner(position: Int) {
