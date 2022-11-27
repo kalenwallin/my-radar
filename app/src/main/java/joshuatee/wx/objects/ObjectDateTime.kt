@@ -133,7 +133,7 @@ class ObjectDateTime() {
         private fun getHour(): Int = ObjectDateTime().dateTime.hour
 
         // UtilityModels
-        fun offsetFromUtcInSeconds(): Int = ZonedDateTime.now().offset.totalSeconds
+        // fun offsetFromUtcInSeconds(): Int = ZonedDateTime.now().offset.totalSeconds
 
         // UtilityModelWpcGefsInputOutput
         fun currentHourInUtc(): Int = OffsetDateTime.now(ZoneOffset.UTC).hour

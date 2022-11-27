@@ -47,7 +47,7 @@ class DrawLineView : View {
     private val drawListener = DrawListener()
     private val paint = Paint()
     private val paintText = Paint()
-    private val textSize = UIPreferences.textSizeLarge
+    //private val textSize = UIPreferences.textSizeLarge
     private var xMiddle = 0.0f
     private var yMiddle = 0.0f
     private var centerX = 0.0f
@@ -94,7 +94,7 @@ class DrawLineView : View {
             color = RadarPreferences.drawToolColor
             isAntiAlias = true
             strokeWidth = RadarPreferences.drawToolSize.toFloat()
-            this.textSize = textSize
+            this.textSize = UIPreferences.textSizeLarge
         }
         with (paintText) {
             color = if (!RadarPreferences.blackBg) {
@@ -104,7 +104,7 @@ class DrawLineView : View {
             }
             isAntiAlias = true
             strokeWidth = 4.5f
-            this.textSize = textSize
+            this.textSize = UIPreferences.textSizeLarge
         }
     }
 
