@@ -129,13 +129,20 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         miStatus.title = "in through"
         navDrawer = NavDrawer(this, UtilityModelSpcHrrrInterface.labels, UtilityModelSpcHrrrInterface.params)
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        navDrawer.connect { _, _, position, _ ->
-            navDrawer.setItemChecked(position)
-            navDrawer.close()
-            om.displayData.param[om.curImg] = navDrawer.tokens[position]
-            om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
-            getContent()
-        }
+//        navDrawer.connect { _, _, position, _ ->
+//            navDrawer.setItemChecked(position)
+//            navDrawer.close()
+//            om.displayData.param[om.curImg] = navDrawer.tokens[position]
+//            om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
+//            getContent()
+//        }
+        navDrawer.connect2(::refreshSpinner)
+    }
+
+    private fun refreshSpinner(position: Int) {
+        om.displayData.param[om.curImg] = navDrawer.tokens[position]
+        om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
+        getContent()
     }
 
     private fun getContent() {
