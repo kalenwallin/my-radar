@@ -64,23 +64,25 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
     val changeListener = object : NexradRenderSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             if (progress != 50000) {
-                if (nexradState.numberOfPanes > 1) {
-                    nexradState.curRadar = idxInt
+                with (nexradState) {
+                    if (numberOfPanes > 1) {
+                        curRadar = idxInt
+                    }
+                    if (isHomeScreen) {
+                        curRadar = idx
+                    }
+                    setupContextMenu(
+                            activity,
+                            radarLongPressItems,
+                            nexradArguments.locXCurrent,
+                            nexradArguments.locYCurrent,
+                            surface.latLon,
+                            render.wxglNexradLevel3,
+                            render.state.rid,
+                            render.state.closestRadarSites,
+                            longPressDialogue
+                    )
                 }
-                if (nexradState.isHomeScreen) {
-                    nexradState.curRadar = idx
-                }
-                setupContextMenu(
-                        activity,
-                        radarLongPressItems,
-                        nexradArguments.locXCurrent,
-                        nexradArguments.locYCurrent,
-                        nexradState.surface.latLon,
-                        nexradState.render.wxglNexradLevel3,
-                        nexradState.render.state.rid,
-                        nexradState.render.state.closestRadarSites,
-                        longPressDialogue
-                )
             } else {
                 nexradState.wxglTextObjects.forEach {
                     it.addLabels()
