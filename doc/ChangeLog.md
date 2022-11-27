@@ -5,7 +5,7 @@
 ## 55753 2022_11_27
 * [REF] converge ModelsSpcHrefActivity.kt / ModelsSpcSrefActivity.kt(delete)
 * [REF] converge ModelsGenericActivity.kt / ModelsSpcHrrrActivity.kt(delete)
-* [REF] NavDrawer.connect2 in USWarningsWithRadarActivity.kt SpcCompmapActivity.kt SpcStormReportsActivity.kt
+* [REF] NavDrawer.connect2 (rename to connect) in USWarningsWithRadarActivity.kt SpcCompmapActivity.kt SpcStormReportsActivity.kt
 
 ## 55752 2022_11_26
 * [FIX] Settings -> Playlist: buttons were not aligned correctly
