@@ -106,6 +106,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
+        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     private fun setupUI() {
@@ -227,7 +228,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
         }
-        FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {

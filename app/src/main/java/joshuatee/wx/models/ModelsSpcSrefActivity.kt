@@ -96,6 +96,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         om = ObjectModel(this, arguments[1], arguments[0])
         objectToolbarBottom.connect(this)
         setupUI()
+        setupModel()
         FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
     }
 
@@ -125,12 +126,22 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
-        setupModel()
+//        setupModel()
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         om.createDataFn()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
         navDrawerCombo.connect(::refreshSpinner)
+    }
+
+    private fun setupModel() {
+        (om.startStep..om.endStep step om.stepAmount).forEach {
+            om.times.add("f" + To.stringPadLeftZeros(it, 3))
+        }
+        (0 until om.numPanes).forEach {
+            om.displayData.param[it] = Utility.readPref(this, om.prefParam + it.toString(), "SREF_H5__")
+            om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
+        }
     }
 
     private fun updateStarIcon() {
@@ -246,16 +257,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onStop() {
         om.imgSavePosnZoom()
         super.onStop()
-    }
-
-    private fun setupModel() {
-        (om.startStep..om.endStep step om.stepAmount).forEach {
-            om.times.add("f" + To.stringPadLeftZeros(it, 3))
-        }
-        (0 until om.numPanes).forEach {
-            om.displayData.param[it] = Utility.readPref(this, om.prefParam + it.toString(), "SREF_H5__")
-            om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
-        }
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
