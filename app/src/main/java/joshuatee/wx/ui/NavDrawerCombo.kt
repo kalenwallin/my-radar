@@ -89,9 +89,9 @@ class NavDrawerCombo(
         }
     }
 
-    fun connect2(fn: ExpandableListView.OnChildClickListener) {
-        listView.setOnChildClickListener(fn)
-    }
+//    fun connect2(fn: ExpandableListView.OnChildClickListener) {
+//        listView.setOnChildClickListener(fn)
+//    }
 
     fun open() {
         drawerLayout.openDrawer(listView)
