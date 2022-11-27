@@ -138,9 +138,11 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupModel() {
+        // SREF
         (om.startStep..om.endStep step om.stepAmount).forEach {
             om.times.add("f" + To.stringPadLeftZeros(it, 3))
         }
+        //
         with (om.displayData) {
             (0 until om.numPanes).forEach {
                 param[it] = Utility.readPref(this@ModelsSpcSrefActivity, om.prefParam + it.toString(), "SREF_H5__")
