@@ -187,10 +187,10 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.curImg = 1
                 om.setSubtitleRestoreZoom()
             }
+            R.id.action_multipane -> Route.spcHrefDualPane(this)
             R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
-            R.id.action_multipane -> Route.spcHrefDualPane(this)
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
@@ -228,14 +228,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         om.displayData.param[om.curImg] = navDrawerCombo.getUrl()
         om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel()
         getContent()
-
-//        navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
-//            navDrawerCombo.close()
-//            om.displayData.param[om.curImg] = navDrawerCombo.getToken(groupPosition, childPosition)
-//            om.displayData.paramLabel[om.curImg] = navDrawerCombo.getLabel(groupPosition, childPosition)
-//            UtilityModels.getContent(this, om, listOf(""))
-//            true
-//        }
     }
 
     override fun onStop() {
