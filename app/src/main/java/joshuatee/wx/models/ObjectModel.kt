@@ -481,10 +481,10 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     }
 
     fun getTimeLabel() = if (timeIndex > -1 && timeIndex < times.size) {
-            times[timeIndex]
-        } else {
-            ""
-        }
+        times[timeIndex]
+    } else {
+        ""
+    }
 
     fun setTimeIdx(timeIdx: Int) {
         if (timeIdx > -1 && timeIdx < times.size) {
