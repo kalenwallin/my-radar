@@ -242,7 +242,8 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         }
         when (item.itemId) {
             R.id.action_region -> ObjectDialogue.generic(this, UtilityModelSpcHrrrInterface.sectors, ::getContent) {
-                om.sector = UtilityModelSpcHrrrInterface.sectors[it]
+                om.sector = om.sectors[it]
+                om.sectorInt = it
             }
             else -> return super.onOptionsItemSelected(item)
         }
