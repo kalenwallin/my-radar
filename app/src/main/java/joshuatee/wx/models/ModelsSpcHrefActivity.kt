@@ -30,7 +30,9 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
 import android.view.View
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.VideoRecordActivity
@@ -41,6 +43,7 @@ import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.UtilityString
 
 class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
@@ -55,6 +58,10 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     companion object { const val INFO = "" }
 
+    // SREF ONLY
+    private var favList = listOf<String>()
+    private lateinit var star: MenuItem
+    // END SREF ONLY
     private var fab1: Fab? = null
     private var fab2: Fab? = null
     private lateinit var miStatus: MenuItem
@@ -105,6 +112,12 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             miStatusParam1 = find(R.id.action_status_param1)
             miStatusParam2 = find(R.id.action_status_param2)
         }
+        // SREF
+        if (om.prefModel == "SPCSREF") {
+            star = objectToolbarBottom.getFavIcon()
+            star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
+        }
+        //
         if (om.numPanes < 2) {
             fab1 = Fab(this, R.id.fab1) { om.leftClick() }
             fab2 = Fab(this, R.id.fab2) { om.rightClick() }
@@ -122,6 +135,9 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
+        if (om.prefModel == "SPCSREF") {
+            favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
+        }
         om.createDataFn()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
@@ -145,10 +161,10 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), "500w_mean,500h_mean")
                 paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), "500 mb Height/Wind")
                 // Not Needed?
-                if (!UtilityModelSpcHrefInterface.params.contains(param[it])) {
-                    param[it] = "500w_mean,500h_mean"
-                    paramLabel[it] = "500 mb Height/Wind"
-                }
+                // if (!UtilityModelSpcHrefInterface.params.contains(param[it])) {
+                //     param[it] = "500w_mean,500h_mean"
+                //     paramLabel[it] = "500 mb Height/Wind"
+                // }
             }
         }
         FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
