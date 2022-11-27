@@ -50,7 +50,7 @@ import joshuatee.wx.util.UtilityString
 class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     //
-    // native interface to the mobile SPC HREF website
+    // native interface to the mobile SPC HREF/SREF website
     //
     // arg1 - number of panes, 1 or 2
     // arg2 - pref model token and hash lookup
