@@ -133,18 +133,20 @@ class WX : CommonActionBarFragment() {
         viewPager.offscreenPageLimit = 4
         vpa = ViewPagerAdapter(this)
         viewPager.adapter = vpa
-        slidingTabLayout.tabGravity = TabLayout.GRAVITY_FILL
-        TabLayoutMediator(slidingTabLayout, viewPager) { tab, position ->
-            tab.text = "OBJECT ${(position + 1)}"
-        }.attach()
-        slidingTabLayout.elevation = UIPreferences.elevationPref
-        if (UIPreferences.simpleMode || UIPreferences.hideTopToolbar || UIPreferences.navDrawerMainScreen) {
-            slidingTabLayout.visibility = View.GONE
+        with (slidingTabLayout) {
+            tabGravity = TabLayout.GRAVITY_FILL
+            TabLayoutMediator(this, viewPager) { tab, position ->
+                tab.text = "OBJECT ${(position + 1)}"
+            }.attach()
+            elevation = UIPreferences.elevationPref
+            if (UIPreferences.simpleMode || UIPreferences.hideTopToolbar || UIPreferences.navDrawerMainScreen) {
+                visibility = View.GONE
+            }
+            //
+            // Tab indicator color
+            //
+            setSelectedTabIndicatorColor(UtilityTheme.getPrimaryColorFromSelectedTheme(this@WX, 0))
         }
-        //
-        // Tab indicator color
-        //
-        slidingTabLayout.setSelectedTabIndicatorColor(UtilityTheme.getPrimaryColorFromSelectedTheme(this, 0))
     }
 
     private fun setupNavDrawer() {
