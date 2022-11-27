@@ -175,8 +175,8 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             return true
         }
         when (item.itemId) {
-            R.id.action_region -> ObjectDialogue.generic(this, UtilityModelSpcHrefInterface.sectorsLong, ::getContent) {
-                om.sector = UtilityModelSpcHrefInterface.sectorsLong[it]
+            R.id.action_region -> ObjectDialogue.generic(this, om.sectorsLong, ::getContent) {
+                om.sector = om.sectorsLong[it]
             }
             else -> return super.onOptionsItemSelected(item)
         }

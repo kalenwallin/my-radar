@@ -60,6 +60,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     var rtd = RunTimeData()
     val displayData: DisplayData
     var sectors = listOf("")
+    var sectorsLong = listOf("")
     var labels = listOf("")
     var params = listOf("")
     var models = listOf("")
@@ -123,6 +124,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                 modelType = ModelType.SPCHREF
                 models = UtilityModelSpcHrefInterface.models
                 sectors = UtilityModelSpcHrefInterface.sectors
+                sectorsLong = UtilityModelSpcHrefInterface.sectorsLong
                 defaultModel = "HREF"
                 timeTruncate = 2
                 startStep = 1

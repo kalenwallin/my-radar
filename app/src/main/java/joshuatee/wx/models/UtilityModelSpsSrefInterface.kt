@@ -30,17 +30,17 @@ object UtilityModelSpcSrefInterface {
     val models = listOf("SREF")
 
     private val titles = listOf(
-            MenuTitle("SPC Guidance", 11),
-            MenuTitle("Overview", 24),
-            MenuTitle("Moisture", 23),
-            MenuTitle("Instability", 40),
-            MenuTitle("Kinematic", 34),
-            MenuTitle("Lift", 10),
-            MenuTitle("Precip", 43),
-            MenuTitle("Severe", 45),
-            MenuTitle("Winter", 38),
-            MenuTitle("Fire", 48),
-            MenuTitle("Aviation", 9)
+        MenuTitle("SPC Guidance", 11),
+        MenuTitle("Overview", 24),
+        MenuTitle("Moisture", 23),
+        MenuTitle("Instability", 40),
+        MenuTitle("Kinematic", 34),
+        MenuTitle("Lift", 10),
+        MenuTitle("Precip", 43),
+        MenuTitle("Severe", 45),
+        MenuTitle("Winter", 38),
+        MenuTitle("Fire", 48),
+        MenuTitle("Aviation", 9)
     )
 
     val params = listOf(
