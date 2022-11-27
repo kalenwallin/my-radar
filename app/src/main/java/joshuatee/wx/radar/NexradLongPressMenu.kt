@@ -72,15 +72,15 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
                         curRadar = idx
                     }
                     setupContextMenu(
-                            activity,
-                            radarLongPressItems,
-                            nexradArguments.locXCurrent,
-                            nexradArguments.locYCurrent,
-                            surface.latLon,
-                            render.wxglNexradLevel3,
-                            render.state.rid,
-                            render.state.closestRadarSites,
-                            longPressDialogue
+                        activity,
+                        radarLongPressItems,
+                        nexradArguments.locXCurrent,
+                        nexradArguments.locYCurrent,
+                        surface.latLon,
+                        render.wxglNexradLevel3,
+                        render.state.rid,
+                        render.state.closestRadarSites,
+                        longPressDialogue
                     )
                 }
             } else {
