@@ -176,6 +176,22 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
+    private fun runStatusDownload() {
+        om.rtd = om.getRunTime()
+    }
+
+    private fun runStatusUpdate() {
+        om.run = om.rtd.mostRecentRun
+        miStatus.isVisible = true
+        miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
+        (om.startStep until om.endStep).forEach {
+            om.times.add(To.stringPadLeftZeros(it,2))
+        }
+        UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
+        om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
+        getContent()
+    }
+
     override fun onMenuItemClick(item: MenuItem): Boolean {
         if (navDrawer.onOptionsItemSelected(item)) {
             return true
@@ -237,21 +253,6 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         } else {
             overlayImg.add(overlay)
         }
-        getContent()
-    }
-
-    private fun runStatusDownload() {
-        om.rtd = om.getRunTime()
-    }
-
-    private fun runStatusUpdate() {
-        miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
-        om.run = om.rtd.mostRecentRun
-        (om.startStep until om.endStep).forEach {
-            om.times.add(To.stringPadLeftZeros(it,2))
-        }
-        UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
-        om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
         getContent()
     }
 
