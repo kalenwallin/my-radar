@@ -25,11 +25,13 @@ import android.app.Activity
 import joshuatee.wx.util.Utility
 import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
+import android.util.SparseArray
 import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.ui.Fab
+import joshuatee.wx.util.Group
 import joshuatee.wx.util.To
 
 class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: String) {
@@ -67,7 +69,12 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     var ncepRuns = mutableListOf("")
     var times = mutableListOf("")
     var timeIndex = 0
+    // HREF SREF
     var createDataFn: () -> Unit = {}
+    var shortCodes = arrayOf<Array<String>>()
+    var longCodes = arrayOf<Array<String>>()
+    var groups = SparseArray<Group>()
+    //
     private var defaultModel = ""
     var spinnerTimeValue = 0
     var animRan = false
@@ -121,6 +128,9 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                 endStep = 88
                 stepAmount = 3
                 createDataFn = UtilityModelSpcSrefInterface::createData
+                groups = UtilityModelSpcSrefInterface.groups
+                longCodes = UtilityModelSpcSrefInterface.longCodes
+                shortCodes = UtilityModelSpcSrefInterface.shortCodes
             }
             "SPCHREF" -> {
                 modelType = ModelType.SPCHREF
@@ -133,6 +143,9 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                 endStep = 49
                 stepAmount = 1
                 createDataFn = UtilityModelSpcHrefInterface::createData
+                groups = UtilityModelSpcHrefInterface.groups
+                longCodes = UtilityModelSpcHrefInterface.longCodes
+                shortCodes = UtilityModelSpcHrefInterface.shortCodes
             }
             "SPCHRRR" -> {
                 modelType = ModelType.SPCHRRR

@@ -128,13 +128,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         om.createDataFn()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        navDrawerCombo = NavDrawerCombo(
-                this,
-                UtilityModelSpcSrefInterface.groups,
-                UtilityModelSpcSrefInterface.longCodes,
-                UtilityModelSpcSrefInterface.shortCodes,
-                ""
-        )
+        navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
         navDrawerCombo.connect(::refreshSpinner)
     }
 

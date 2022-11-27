@@ -124,13 +124,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         miStatus.title = "in through"
         om.sector = Utility.readPref(this, om.prefSector, om.sectors[0])
         om.createDataFn()
-        navDrawerCombo = NavDrawerCombo(
-                this,
-                UtilityModelSpcHrefInterface.groups,
-                UtilityModelSpcHrefInterface.longCodes,
-                UtilityModelSpcHrefInterface.shortCodes,
-                ""
-        )
+        navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
             navDrawerCombo.close()
