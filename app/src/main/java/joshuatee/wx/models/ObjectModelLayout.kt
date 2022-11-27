@@ -22,20 +22,10 @@
 package joshuatee.wx.models
 
 import android.app.Activity
-import joshuatee.wx.util.Utility
-import android.graphics.Bitmap
-import android.graphics.drawable.AnimationDrawable
-import android.util.SparseArray
-import android.view.MenuItem
-import androidx.appcompat.widget.Toolbar
-import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
-import joshuatee.wx.objects.DisplayData
-import joshuatee.wx.ui.Fab
-import joshuatee.wx.util.Group
 import joshuatee.wx.util.To
 
-class ObjectModelLayout(val activity: Activity, var prefModel: String, numPanesStr: String) {
+class ObjectModelLayout(val activity: Activity, prefModel: String, numPanesStr: String) {
 
     val numPanes: Int
     var layoutSinglePane = R.layout.activity_models_generic_nospinner

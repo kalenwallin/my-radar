@@ -35,7 +35,6 @@ import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Fab
 import joshuatee.wx.util.Group
 import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityLog
 
 class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: String) {
 
