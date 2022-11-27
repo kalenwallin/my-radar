@@ -94,13 +94,17 @@ class ColorPalette(val context: Context, private val colormapCode: Int) {
                 setupBuffers(256)
                 try {
                     loadColorMap165(context, radarColorPalette[165]!!)
-                } catch (e: Exception) { UtilityLog.handleException(e) }
+                } catch (e: Exception) {
+                    UtilityLog.handleException(e)
+                }
             }
             else -> {
                 setupBuffers(256)
                 try {
                     loadColorMap(context, colormapCode)
-                } catch (e: Exception) { UtilityLog.handleException(e) }
+                } catch (e: Exception) {
+                    UtilityLog.handleException(e)
+                }
             }
         }
     }
