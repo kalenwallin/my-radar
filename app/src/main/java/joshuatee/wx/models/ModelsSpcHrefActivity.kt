@@ -241,9 +241,19 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         return true
     }
 
-    // SREF only
+    // SREF only for now
     private fun toggleFavorite() {
         UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, FavoriteType.SREF)
+    }
+
+    private fun updateStarIcon() {
+        if (om.prefModel == "SPCSREF") {
+            if (UIPreferences.favorites[FavoriteType.SREF]!!.contains(":" + om.displayData.param[om.curImg] + ":")) {
+                star.setIcon(GlobalVariables.STAR_ICON)
+            } else {
+                star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
+            }
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -253,6 +263,17 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_region -> ObjectDialogue.generic(this, om.sectorsLong, ::getContent) {
                 om.sector = om.sectorsLong[it]
+            }
+            // SREF only
+            R.id.action_param -> ObjectDialogue.generic(this, favList, ::getContent) {
+                when (it) {
+                    1 -> Route.favoriteAdd(this, FavoriteType.SREF)
+                    2 -> Route.favoriteRemove(this, FavoriteType.SREF)
+                    else -> {
+                        om.displayData.param[om.curImg] = favList[it].split(" ").safeGet(0)
+                        getContent()
+                    }
+                }
             }
             else -> return super.onOptionsItemSelected(item)
         }
