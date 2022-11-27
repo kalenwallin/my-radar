@@ -208,14 +208,16 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupModel() {
-        (0 until om.numPanes).forEach {
-            om.displayData.param[it] = "500w_mean,500h_mean"
-            om.displayData.param[it] = Utility.readPref(this, om.prefParam + it.toString(), om.displayData.param[it])
-            om.displayData.paramLabel[it] = "500 mb Height/Wind"
-            om.displayData.paramLabel[it] = Utility.readPref(this, om.prefParamLabel + it.toString(), om.displayData.paramLabel[it])
-            if (!UtilityModelSpcHrefInterface.params.contains(om.displayData.param[it])) {
-                om.displayData.param[it] = "500w_mean,500h_mean"
-                om.displayData.paramLabel[it] = "500 mb Height/Wind"
+        with (om.displayData) {
+            (0 until om.numPanes).forEach {
+                param[it] = "500w_mean,500h_mean"
+                param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), param[it])
+                paramLabel[it] = "500 mb Height/Wind"
+                paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), paramLabel[it])
+                if (!UtilityModelSpcHrefInterface.params.contains(param[it])) {
+                    param[it] = "500w_mean,500h_mean"
+                    paramLabel[it] = "500 mb Height/Wind"
+                }
             }
         }
         FutureVoid(this, ::getRunStatusDownload, ::getRunStatusUpdate)
