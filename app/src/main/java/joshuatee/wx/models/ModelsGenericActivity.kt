@@ -146,6 +146,12 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
+    private fun refreshSpinner(position: Int) {
+        om.displayData.param[om.curImg] = navDrawer.tokens[position]
+        om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
+        getContent()
+    }
+
     private fun getContent() {
         UtilityModels.getContent(this, om, listOf(""))
         updateMenuTitles()
