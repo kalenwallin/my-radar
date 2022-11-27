@@ -211,7 +211,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.curImg = 1
                 om.setSubtitleRestoreZoom()
             }
-            R.id.action_multipane -> Route.spcSrefDualPane(this)
+            R.id.action_multipane -> om.routeFn(this)
             R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
@@ -224,6 +224,10 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
+    }
+
+    private fun toggleFavorite() {
+        UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, FavoriteType.SREF)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -255,10 +259,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         navDrawerCombo.onConfigurationChanged(newConfig)
-    }
-
-    private fun toggleFavorite() {
-        UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, FavoriteType.SREF)
     }
 
     override fun onStop() {

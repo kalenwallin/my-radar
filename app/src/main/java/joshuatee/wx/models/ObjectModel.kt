@@ -22,6 +22,7 @@
 package joshuatee.wx.models
 
 import android.app.Activity
+import android.content.Context
 import joshuatee.wx.util.Utility
 import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
@@ -30,6 +31,7 @@ import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.objects.DisplayData
+import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Fab
 import joshuatee.wx.util.Group
 import joshuatee.wx.util.To
@@ -74,6 +76,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     var shortCodes = arrayOf<Array<String>>()
     var longCodes = arrayOf<Array<String>>()
     var groups = SparseArray<Group>()
+    var routeFn: (Context) -> Unit = {}
     //
     private var defaultModel = ""
     var spinnerTimeValue = 0
@@ -131,6 +134,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                 groups = UtilityModelSpcSrefInterface.groups
                 longCodes = UtilityModelSpcSrefInterface.longCodes
                 shortCodes = UtilityModelSpcSrefInterface.shortCodes
+                routeFn = { c -> Route.spcSrefDualPane(c) }
             }
             "SPCHREF" -> {
                 modelType = ModelType.SPCHREF
@@ -146,6 +150,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                 groups = UtilityModelSpcHrefInterface.groups
                 longCodes = UtilityModelSpcHrefInterface.longCodes
                 shortCodes = UtilityModelSpcHrefInterface.shortCodes
+                routeFn = { c -> Route.spcHrefDualPane(c) }
             }
             "SPCHRRR" -> {
                 modelType = ModelType.SPCHRRR

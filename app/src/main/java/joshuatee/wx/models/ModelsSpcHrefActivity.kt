@@ -193,7 +193,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.curImg = 1
                 om.setSubtitleRestoreZoom()
             }
-            R.id.action_multipane -> Route.spcHrefDualPane(this)
+            R.id.action_multipane -> om.routeFn(this)
             R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
