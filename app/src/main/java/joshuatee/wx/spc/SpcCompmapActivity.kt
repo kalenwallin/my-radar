@@ -58,20 +58,34 @@ class SpcCompmapActivity : BaseActivity() {
 
     private fun setupNavDrawer() {
         navDrawer = NavDrawer(this, paramList)
-        navDrawer.connect { _, _, position, _ ->
-            navDrawer.setItemChecked(position)
-            navDrawer.close()
-            val positionStr = UtilitySpcCompmap.urlIndex[position]
-            if (paramList[position].contains("(on)")) {
-                paramList[position] = paramList[position].replace("\\(on\\) ".toRegex(), "")
-                layerString = layerString.replace("a$positionStr:", "")
-            } else {
-                paramList[position] = "(on) " + paramList[position]
-                layerString = layerString + "a" + positionStr + ":"
-            }
-            getContent()
-            navDrawer.updateLists(paramList)
+        navDrawer.connect2(::navDrawerSelected)
+//        navDrawer.connect { _, _, position, _ ->
+//            navDrawer.setItemChecked(position)
+//            navDrawer.close()
+//            val positionStr = UtilitySpcCompmap.urlIndex[position]
+//            if (paramList[position].contains("(on)")) {
+//                paramList[position] = paramList[position].replace("\\(on\\) ".toRegex(), "")
+//                layerString = layerString.replace("a$positionStr:", "")
+//            } else {
+//                paramList[position] = "(on) " + paramList[position]
+//                layerString = layerString + "a" + positionStr + ":"
+//            }
+//            getContent()
+//            navDrawer.updateLists(paramList)
+//        }
+    }
+
+    private fun navDrawerSelected(position: Int) {
+        val positionStr = UtilitySpcCompmap.urlIndex[position]
+        if (paramList[position].contains("(on)")) {
+            paramList[position] = paramList[position].replace("\\(on\\) ".toRegex(), "")
+            layerString = layerString.replace("a$positionStr:", "")
+        } else {
+            paramList[position] = "(on) " + paramList[position]
+            layerString = layerString + "a" + positionStr + ":"
         }
+        getContent()
+        navDrawer.updateLists(paramList)
     }
 
     private fun setupLayerString() {

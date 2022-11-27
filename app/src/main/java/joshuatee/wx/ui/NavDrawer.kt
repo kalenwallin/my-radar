@@ -140,9 +140,9 @@ class NavDrawer(val activity: Activity, private var labels: List<String>) {
         }
     }
 
-    fun connect(fn: AdapterView.OnItemClickListener) {
-        listView.onItemClickListener = fn
-    }
+//    fun connect(fn: AdapterView.OnItemClickListener) {
+//        listView.onItemClickListener = fn
+//    }
 
     fun connect2(fn: (Int) -> Unit) {
         listView.setOnItemClickListener { _, _, position, _ ->

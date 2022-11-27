@@ -141,12 +141,18 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun setupNavDrawer() {
         navDrawer = NavDrawer(this, stateArray)
-        navDrawer.connect { _, _, position, _ ->
-            navDrawer.setItemChecked(position)
-            navDrawer.close()
-            filter = stateArray.getOrNull(position) ?: ""
-            getContent()
-        }
+        navDrawer.connect2(::navDrawerSelected)
+//        navDrawer.connect { _, _, position, _ ->
+//            navDrawer.setItemChecked(position)
+//            navDrawer.close()
+//            filter = stateArray.getOrNull(position) ?: ""
+//            getContent()
+//        }
+    }
+
+    private fun navDrawerSelected(position: Int) {
+        filter = stateArray.getOrNull(position) ?: ""
+        getContent()
     }
 
     override fun onRestart() {
