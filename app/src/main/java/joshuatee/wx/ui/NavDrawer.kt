@@ -133,8 +133,8 @@ class NavDrawer(val activity: Activity, private var labels: List<String>) {
 
     private fun connectInternal(fn: () -> Unit) {
         listView.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
-            listView.setItemChecked(position, false)
-            drawerLayout.closeDrawer(listView)
+            setItemChecked(position)
+            close()
             index = position
             fn()
         }
@@ -150,7 +150,6 @@ class NavDrawer(val activity: Activity, private var labels: List<String>) {
             close()
             index = position
             fn(position)
-//            true
         }
     }
 
