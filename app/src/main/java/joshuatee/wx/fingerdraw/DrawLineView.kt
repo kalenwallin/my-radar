@@ -141,7 +141,7 @@ class DrawLineView : View {
         return LatLon.distance(LatLon(newY, newX * -1.0f), LatLon(newY2, newX2 * -1.0f), DistanceUnit.MILE).toFloat()
     }
 
-    private fun distanceBetweenTwoPoints(x1: Float, y1: Float, x2: Float, y2: Float) =
+    private fun distanceBetweenTwoPoints(x1: Float, y1: Float, x2: Float, y2: Float): Float =
         sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2))
 
     private inner class DrawListener : OnTouchListener {
