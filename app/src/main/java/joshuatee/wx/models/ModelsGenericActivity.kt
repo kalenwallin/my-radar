@@ -106,11 +106,11 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         om = ObjectModel(this, prefModelToken, numberOfPanes)
         objectToolbarBottom.connect(this)
-        initializeUI()
+        setupUI()
         setupModel()
     }
 
-    private fun initializeUI() {
+    private fun setupUI() {
         with (objectToolbarBottom) {
             timeMenuItem = find(R.id.action_time)
             runMenuItem = find(R.id.action_run)
