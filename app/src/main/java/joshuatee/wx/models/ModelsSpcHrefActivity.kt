@@ -99,10 +99,12 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupUI() {
-        timeMenuItem = objectToolbarBottom.find(R.id.action_time)
-        runMenuItem = objectToolbarBottom.find(R.id.action_run)
-        miStatusParam1 = objectToolbarBottom.find(R.id.action_status_param1)
-        miStatusParam2 = objectToolbarBottom.find(R.id.action_status_param2)
+        with (objectToolbarBottom) {
+            timeMenuItem = find(R.id.action_time)
+            runMenuItem = find(R.id.action_run)
+            miStatusParam1 = find(R.id.action_status_param1)
+            miStatusParam2 = find(R.id.action_status_param2)
+        }
         if (om.numPanes < 2) {
             fab1 = Fab(this, R.id.fab1) { om.leftClick() }
             fab2 = Fab(this, R.id.fab2) { om.rightClick() }
