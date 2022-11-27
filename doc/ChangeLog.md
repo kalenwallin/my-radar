@@ -1,7 +1,7 @@
 [[_TOC_]]
 
 # Developer ChangeLog
-
+ 
 ## 55752 2022_11_25
 * [FIX] Settings -> Playlist: buttons were not aligned correctly
 * [FIX] Nexrad - crash if enabling a geometry such as county lines
