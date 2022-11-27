@@ -90,17 +90,22 @@ class DrawLineView : View {
         isFocusable = true
         isFocusableInTouchMode = true
         this.setOnTouchListener(drawListener)
-        paint.color = RadarPreferences.drawToolColor
-        paint.isAntiAlias = true
-        paint.strokeWidth = RadarPreferences.drawToolSize.toFloat()
-        paint.textSize = textSize
-        paintText.color = Color.WHITE
-        if (!RadarPreferences.blackBg) {
-            paintText.color = Color.BLACK
+        with (paint) {
+            color = RadarPreferences.drawToolColor
+            isAntiAlias = true
+            strokeWidth = RadarPreferences.drawToolSize.toFloat()
+            this.textSize = textSize
         }
-        paintText.isAntiAlias = true
-        paintText.strokeWidth = 4.5f
-        paintText.textSize = textSize
+        with (paintText) {
+            color = if (!RadarPreferences.blackBg) {
+                Color.BLACK
+            } else {
+                Color.WHITE
+            }
+            isAntiAlias = true
+            strokeWidth = 4.5f
+            this.textSize = textSize
+        }
     }
 
     public override fun onDraw(canvas: Canvas) {
