@@ -197,14 +197,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
             return true
         }
         when (item.itemId) {
-            R.id.action_img1 -> {
-                om.curImg = 0
-                om.setSubtitleRestoreZoom()
-            }
-            R.id.action_img2 -> {
-                om.curImg = 1
-                om.setSubtitleRestoreZoom()
-            }
+
             R.id.action_layer_obs -> overlaySelected("bigsfc")
             R.id.action_layer_topo -> overlaySelected("topo")
             R.id.action_layer_rgnlrad -> overlaySelected("rgnlrad")
@@ -218,12 +211,21 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
                 overlayImg.clear()
                 UtilityModels.getContent(this, om, overlayImg)
             }
-            R.id.action_multipane -> Route.spcHrrrDualPane(this)
+
             R.id.action_back -> om.leftClick()
             R.id.action_forward -> om.rightClick()
-            R.id.action_animate -> UtilityModels.getAnimate(this, om, overlayImg)
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
+            R.id.action_animate -> UtilityModels.getAnimate(this, om, overlayImg)
+            R.id.action_img1 -> {
+                om.curImg = 0
+                om.setSubtitleRestoreZoom()
+            }
+            R.id.action_img2 -> {
+                om.curImg = 1
+                om.setSubtitleRestoreZoom()
+            }
+            R.id.action_multipane -> Route.spcHrrrDualPane(this)
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {

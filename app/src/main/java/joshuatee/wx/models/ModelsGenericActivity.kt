@@ -59,6 +59,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private var fab1: Fab? = null
     private var fab2: Fab? = null
+    private val overlayImg = mutableListOf<String>()
     private lateinit var miStatus: MenuItem
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
@@ -259,6 +260,22 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             return true
         }
         when (item.itemId) {
+            // SPCHRRR
+            R.id.action_layer_obs -> overlaySelected("bigsfc")
+            R.id.action_layer_topo -> overlaySelected("topo")
+            R.id.action_layer_rgnlrad -> overlaySelected("rgnlrad")
+            R.id.action_layer_warns -> overlaySelected("warns")
+            R.id.action_layer_otlk -> overlaySelected("otlk")
+            R.id.action_layer_cwa -> overlaySelected("cwa")
+            R.id.action_layer_hiway -> overlaySelected("hiway")
+            R.id.action_layer_population -> overlaySelected("population")
+            R.id.action_layer_cnty -> overlaySelected("cnty")
+            R.id.action_layer_clear -> {
+                overlayImg.clear()
+                UtilityModels.getContent(this, om, overlayImg)
+            }
+            // SPCHRRR END
+
             R.id.action_back -> om.leftClick()
             R.id.action_forward -> om.rightClick()
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
@@ -301,6 +318,16 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
+    }
+
+    // SPCHRRR ONLY
+    private fun overlaySelected(overlay: String) {
+        if (overlayImg.contains(overlay)) {
+            overlayImg.remove(overlay)
+        } else {
+            overlayImg.add(overlay)
+        }
+        getContent()
     }
 
     private fun updateMenuTitles() {
