@@ -32,7 +32,6 @@ import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.models.ModelsSpcHrefActivity
-import joshuatee.wx.models.ModelsSpcHrrrActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.NhcStormDetails
@@ -289,12 +288,12 @@ class Route() {
         }
 
         fun spcHrrr(context: Context) {
-            Route(context, ModelsSpcHrrrActivity::class.java, "", arrayOf("1", "SPCHRRR", "SPC HRRR"))
+            model(context, "1", "SPCHRRR", "SPC HRRR")
         }
 
-        fun spcHrrrDualPane(context: Context) {
-            Route(context, ModelsSpcHrrrActivity::class.java, "", arrayOf("2", "SPCHRRR", "SPC HRRR"))
-        }
+//        fun spcHrrrDualPane(context: Context) {
+//            model(context, "2", "SPCHRRR", "SPC HRRR")
+//        }
 
         fun spcMeso(context: Context) {
             Route(context, SpcMesoActivity::class.java, SpcMesoActivity.INFO, arrayOf("", "1", "SPCMESO"))

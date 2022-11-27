@@ -27,7 +27,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import joshuatee.wx.R
-import joshuatee.wx.models.ModelsSpcHrrrActivity
+import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.models.ModelsSpcHrefActivity
 import joshuatee.wx.spc.SpcCompmapActivity
 import joshuatee.wx.spc.SpcFireOutlookSummaryActivity
@@ -127,8 +127,8 @@ class SpcFragment : Fragment() {
             )
             hm["spchrrr"] = TileObject(
                     R.drawable.spchrrr,
-                    ModelsSpcHrrrActivity::class.java,
-                    "",
+                    ModelsGenericActivity::class.java,
+                    ModelsGenericActivity.INFO,
                     arrayOf("1", "SPCHRRR", "SPC HRRR"),
                     "spchrrr", "HRRR"
             )

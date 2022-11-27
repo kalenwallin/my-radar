@@ -44,7 +44,7 @@ import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityString
 
-class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { // OnItemSelectedListener
+class ModelsSpcHrrrActivity1 : VideoRecordActivity(), OnMenuItemClickListener { // OnItemSelectedListener
 
     //
     // This code provides a native android interface to SPC HRRR
@@ -164,9 +164,9 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
         with (om.displayData) {
             (0 until om.numPanes).forEach {
                 param[it] = om.params[0]
-                param[it] = Utility.readPref(this@ModelsSpcHrrrActivity, om.prefParam + it.toString(), param[it])
+                param[it] = Utility.readPref(this@ModelsSpcHrrrActivity1, om.prefParam + it.toString(), param[it])
                 paramLabel[it] = om.labels[0]
-                paramLabel[it] = Utility.readPref(this@ModelsSpcHrrrActivity, om.prefParamLabel + it.toString(), paramLabel[it])
+                paramLabel[it] = Utility.readPref(this@ModelsSpcHrrrActivity1, om.prefParamLabel + it.toString(), paramLabel[it])
                 if (!om.params.contains(param[it])) {
                     param[it] = om.params[0]
                     paramLabel[it] = om.labels[0]
@@ -225,7 +225,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
                 om.curImg = 1
                 om.setSubtitleRestoreZoom()
             }
-            R.id.action_multipane -> Route.spcHrrrDualPane(this)
+            //R.id.action_multipane -> Route.spcHrrrDualPane(this)
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else {
