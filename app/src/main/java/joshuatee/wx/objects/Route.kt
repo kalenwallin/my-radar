@@ -33,7 +33,6 @@ import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.models.ModelsSpcHrefActivity
 import joshuatee.wx.models.ModelsSpcHrrrActivity
-import joshuatee.wx.models.ModelsSpcSrefActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.NhcStormDetails
@@ -306,11 +305,11 @@ class Route() {
         }
 
         fun spcSref(context: Context) {
-            Route(context, ModelsSpcSrefActivity::class.java, ModelsSpcSrefActivity.INFO, arrayOf("1", "SPCSREF", "SPCSREF"))
+            Route(context, ModelsSpcHrefActivity::class.java, ModelsSpcHrefActivity.INFO, arrayOf("1", "SPCSREF", "SPCSREF"))
         }
 
         fun spcSrefDualPane(context: Context) {
-            Route(context, ModelsSpcSrefActivity::class.java, ModelsSpcSrefActivity.INFO, arrayOf("2", "SPCSREF", "SPCSREF"))
+            Route(context, ModelsSpcHrefActivity::class.java, ModelsSpcHrefActivity.INFO, arrayOf("2", "SPCSREF", "SPCSREF"))
         }
 
         fun spcStormReports(context: Context) {

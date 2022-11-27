@@ -46,7 +46,7 @@ import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFavorites
 
-class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
+class ModelsSpcSrefActivity1 : VideoRecordActivity(), OnMenuItemClickListener {
 
     //
     // native interface to the mobile SPC SREF website
@@ -161,8 +161,8 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         //
         with (om.displayData) {
             (0 until om.numPanes).forEach {
-                param[it] = Utility.readPref(this@ModelsSpcSrefActivity, om.prefParam + it.toString(), "SREF_H5__")
-                paramLabel[it] = Utility.readPref(this@ModelsSpcSrefActivity, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
+                param[it] = Utility.readPref(this@ModelsSpcSrefActivity1, om.prefParam + it.toString(), "SREF_H5__")
+                paramLabel[it] = Utility.readPref(this@ModelsSpcSrefActivity1, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
             }
         }
         FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)

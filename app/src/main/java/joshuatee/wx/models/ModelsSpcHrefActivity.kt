@@ -70,16 +70,22 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var miStatusParam2: MenuItem
     private lateinit var navDrawerCombo: NavDrawerCombo
     private lateinit var om: ObjectModel
+    private lateinit var objectModelLayout: ObjectModelLayout
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.models_spchref_top, menu)
+        menuInflater.inflate(objectModelLayout.topMenuResid, menu)
         return true
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        menu.findItem(R.id.action_region).title = om.sector
+        if (om.prefModel == "SPCHREF") {
+            menu.findItem(R.id.action_region).title = om.sector
+        }
+        if (om.prefModel == "SPCSREF") {
+            menu.findItem(R.id.action_param).title = om.displayData.param.safeGet(0)
+        }
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -90,7 +96,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             arguments = arrayOf("1", "SPCHREF", "SPC HREF")
         }
         title = arguments[2]
-        val objectModelLayout = ObjectModelLayout(this, arguments[1], arguments[0])
+        objectModelLayout = ObjectModelLayout(this, arguments[1], arguments[0])
         if (To.int(arguments[0]) == 1) {
             super.onCreate(savedInstanceState, objectModelLayout.layoutSinglePane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
@@ -152,6 +158,10 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
+        if (om.prefModel == "SPCSREF") {
+            favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
+            updateStarIcon()
+        }
         UtilityModels.getContent(this, om, listOf(""))
         updateMenuTitles()
     }
@@ -274,6 +284,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     2 -> Route.favoriteRemove(this, FavoriteType.SREF)
                     else -> {
                         om.displayData.param[om.curImg] = favList[it].split(" ").safeGet(0)
+//                        om.displayData.paramLabel[om.curImg] = om.labels
                         getContent()
                     }
                 }

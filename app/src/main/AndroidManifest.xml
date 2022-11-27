@@ -253,10 +253,6 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
-      android:name=".models.ModelsSpcSrefActivity"
-      android:parentActivityName="WX" >
-  </activity>
-  <activity
       android:name=".models.ModelsGenericActivity"
       android:parentActivityName="WX" >
   </activity>

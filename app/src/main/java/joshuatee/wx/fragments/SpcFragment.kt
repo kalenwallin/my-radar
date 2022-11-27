@@ -28,7 +28,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import joshuatee.wx.R
 import joshuatee.wx.models.ModelsSpcHrrrActivity
-import joshuatee.wx.models.ModelsSpcSrefActivity
 import joshuatee.wx.models.ModelsSpcHrefActivity
 import joshuatee.wx.spc.SpcCompmapActivity
 import joshuatee.wx.spc.SpcFireOutlookSummaryActivity
@@ -54,8 +53,8 @@ class SpcFragment : Fragment() {
         get() {
             hm["spcsref"] = TileObject(
                     R.drawable.spcsref,
-                    ModelsSpcSrefActivity::class.java,
-                    ModelsSpcSrefActivity.INFO,
+                    ModelsSpcHrefActivity::class.java,
+                    ModelsSpcHrefActivity.INFO,
                     arrayOf("1", "SPCSREF", "SPCSREF"),
                     "spcsref", "SREF"
             )
