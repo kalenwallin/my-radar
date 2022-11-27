@@ -144,6 +144,8 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             om.displayData.paramLabel[om.curImg] = navDrawer.getLabel(position)
             getContent()
         }
+
+//        navDrawer.connect2(::refreshSpinner)
     }
 
     private fun refreshSpinner(position: Int) {
