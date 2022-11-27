@@ -163,12 +163,6 @@ class SevereDashboardActivity : BaseActivity() {
         boxRows.clear()
         numbers = mutableListOf("USWARN", "STORM_REPORTS")
         types = mutableListOf("", "")
-//        numbers.clear()
-//        types.clear()
-//        numbers.add("USWARN")
-//        numbers.add("STORM_REPORTS")
-//        types.add("")
-//        types.add("")
         bitmaps = bitmaps.subList(0, 2)
         listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach { type ->
             bitmaps.addAll(watchesByType[type]!!.bitmaps)
