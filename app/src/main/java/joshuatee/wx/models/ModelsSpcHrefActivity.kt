@@ -30,6 +30,7 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
 import android.view.View
 import joshuatee.wx.R
+import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FavoriteType
@@ -156,15 +157,19 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupModel() {
+        var defaultParam = "500w_mean,500h_mean"
+        var defaultLabel = "500 mb Height/Wind"
+        if (om.prefModel == "SPCSREF") {
+            (om.startStep..om.endStep step om.stepAmount).forEach {
+                om.times.add("f" + To.stringPadLeftZeros(it, 3))
+            }
+            defaultParam = "SREF_H5__"
+            defaultLabel = "[MN]:500MB Height~Wind~Temp~Isotach"
+        }
         with (om.displayData) {
             (0 until om.numPanes).forEach {
-                param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), "500w_mean,500h_mean")
-                paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), "500 mb Height/Wind")
-                // Not Needed?
-                // if (!UtilityModelSpcHrefInterface.params.contains(param[it])) {
-                //     param[it] = "500w_mean,500h_mean"
-                //     paramLabel[it] = "500 mb Height/Wind"
-                // }
+                param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), defaultParam)
+                paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), defaultLabel)
             }
         }
         FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
@@ -175,14 +180,29 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun runStatusUpdate() {
-        miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
-        om.run = om.rtd.mostRecentRun
-        (om.startStep until om.endStep).forEach {
-            om.times.add(To.stringPadLeftZeros(it, 2))
+        if (om.prefModel == "SPCSREF") {
+            (0 until om.times.size).forEach {
+                om.times[it] = om.times[it] + " " +
+                UtilityModels.convertTimeRunToTimeString(
+                        om.rtd.mostRecentRun.replace("z", ""),
+                        om.times[it].replace("f", ""),
+                        false
+                )
+            }
+            miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr.replace("</a>&nbsp in through <b>", " ")
+            om.run = om.rtd.listRun.safeGet(0)
+            om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
+            getContent()
+        } else {
+            miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
+            om.run = om.rtd.mostRecentRun
+            (om.startStep until om.endStep).forEach {
+                om.times.add(To.stringPadLeftZeros(it, 2))
+            }
+            UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
+            om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
+            getContent()
         }
-        UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
-        om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
-        getContent()
     }
 
     private fun updateMenuTitles() {
