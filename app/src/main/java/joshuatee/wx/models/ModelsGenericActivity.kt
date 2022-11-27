@@ -158,69 +158,89 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupModel() {
-        val modelPosition = Utility.readPrefInt(this, om.prefModelIndex, 0)
-        om.setParams(modelPosition)
-        with (om.displayData) {
-            (0 until om.numPanes).forEach {
-                param[it] = om.params[0]
-                param[it] = Utility.readPref(this@ModelsGenericActivity, om.prefParam + it.toString(), param[0])
-                paramLabel[it] = om.params[0]
-                paramLabel[it] = Utility.readPref(this@ModelsGenericActivity, om.prefParamLabel + it.toString(), paramLabel[0])
-            }
-            if (!om.params.contains(param[0])) {
-                param[0] = om.params[0]
-                paramLabel[0] = om.labels[0]
-            }
-            if (om.numPanes > 1)
-                if (!om.params.contains(param[1])) {
-                    param[1] = om.params[0]
-                    paramLabel[1] = om.labels[0]
-                }
-        }
-        navDrawer.updateLists(om.labels, om.params)
-        when (om.modelType) {
-            ModelType.NCEP -> setupListRunZ(om.numberRuns)
-            else -> {}
-        }
-        if (!om.sectors.contains(om.sector)) {
-            om.sector = om.sectors[0]
-        }
-        om.times.clear()
-        when (om.modelType) {
-            ModelType.NCEP -> {
-                when (om.model) {
-                    "HRRR" -> {
-                        (om.startStep..om.endStep step om.stepAmount).forEach {
-                            om.times.add(To.stringPadLeftZeros(it, 3) + "00")
-                        }
-                    }
-                    "GEFS-SPAG", "GEFS-MEAN-SPRD" -> {
-                        (0..181 step 6).forEach {
-                            om.times.add(To.stringPadLeftZeros(it, 3))
-                        }
-                        (192..385 step 12).forEach {
-                            om.times.add(To.stringPadLeftZeros(it, 3))
-                        }
-                    }
-                    "GFS" -> {
-                        (0..241 step 3).forEach {
-                            om.times.add(To.stringPadLeftZeros(it, 3))
-                        }
-                        (252..385 step 12).forEach {
-                            om.times.add(To.stringPadLeftZeros(it, 3))
-                        }
-                    }
-                    else -> (om.startStep..om.endStep step om.stepAmount).forEach {
-                        om.times.add(String.format(Locale.US, om.format, it))
+
+        if (om.prefModel == "SPCHRRR") {
+            with (om.displayData) {
+                (0 until om.numPanes).forEach {
+                    param[it] = om.params[0]
+                    param[it] = Utility.readPref(this@ModelsGenericActivity, om.prefParam + it.toString(), param[it])
+                    paramLabel[it] = om.labels[0]
+                    paramLabel[it] = Utility.readPref(this@ModelsGenericActivity, om.prefParamLabel + it.toString(), paramLabel[it])
+                    if (!om.params.contains(param[it])) {
+                        param[it] = om.params[0]
+                        paramLabel[it] = om.labels[0]
                     }
                 }
             }
-            else -> (om.startStep..om.endStep step om.stepAmount).forEach {
-                om.times.add(String.format(Locale.US, om.format, it))
+            FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
+
+        } else {
+
+            val modelPosition = Utility.readPrefInt(this, om.prefModelIndex, 0)
+            om.setParams(modelPosition)
+            with (om.displayData) {
+                (0 until om.numPanes).forEach {
+                    param[it] = om.params[0]
+                    param[it] = Utility.readPref(this@ModelsGenericActivity, om.prefParam + it.toString(), param[0])
+                    paramLabel[it] = om.params[0]
+                    paramLabel[it] = Utility.readPref(this@ModelsGenericActivity, om.prefParamLabel + it.toString(), paramLabel[0])
+                }
+                if (!om.params.contains(param[0])) {
+                    param[0] = om.params[0]
+                    paramLabel[0] = om.labels[0]
+                }
+                if (om.numPanes > 1)
+                    if (!om.params.contains(param[1])) {
+                        param[1] = om.params[0]
+                        paramLabel[1] = om.labels[0]
+                    }
             }
+            navDrawer.updateLists(om.labels, om.params)
+            when (om.modelType) {
+                ModelType.NCEP -> setupListRunZ(om.numberRuns)
+                else -> {}
+            }
+            if (!om.sectors.contains(om.sector)) {
+                om.sector = om.sectors[0]
+            }
+            om.times.clear()
+            when (om.modelType) {
+                ModelType.NCEP -> {
+                    when (om.model) {
+                        "HRRR" -> {
+                            (om.startStep..om.endStep step om.stepAmount).forEach {
+                                om.times.add(To.stringPadLeftZeros(it, 3) + "00")
+                            }
+                        }
+                        "GEFS-SPAG", "GEFS-MEAN-SPRD" -> {
+                            (0..181 step 6).forEach {
+                                om.times.add(To.stringPadLeftZeros(it, 3))
+                            }
+                            (192..385 step 12).forEach {
+                                om.times.add(To.stringPadLeftZeros(it, 3))
+                            }
+                        }
+                        "GFS" -> {
+                            (0..241 step 3).forEach {
+                                om.times.add(To.stringPadLeftZeros(it, 3))
+                            }
+                            (252..385 step 12).forEach {
+                                om.times.add(To.stringPadLeftZeros(it, 3))
+                            }
+                        }
+                        else -> (om.startStep..om.endStep step om.stepAmount).forEach {
+                            om.times.add(String.format(Locale.US, om.format, it))
+                        }
+                    }
+                }
+                else -> (om.startStep..om.endStep step om.stepAmount).forEach {
+                    om.times.add(String.format(Locale.US, om.format, it))
+                }
+            }
+            Utility.writePref(this, om.prefModel, om.model)
+            FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
+
         }
-        Utility.writePref(this, om.prefModel, om.model)
-        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun runStatusDownload() {
