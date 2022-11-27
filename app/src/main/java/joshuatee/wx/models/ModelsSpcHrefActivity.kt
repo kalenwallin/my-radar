@@ -96,7 +96,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
-        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun setupUI() {
@@ -144,6 +143,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
         }
+        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun runStatusDownload() {

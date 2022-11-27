@@ -97,7 +97,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
-        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun setupUI() {
@@ -149,6 +148,7 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 paramLabel[it] = Utility.readPref(this@ModelsSpcSrefActivity, om.prefParamLabel + it.toString(), "[MN]:500MB Height~Wind~Temp~Isotach")
             }
         }
+        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun updateStarIcon() {
