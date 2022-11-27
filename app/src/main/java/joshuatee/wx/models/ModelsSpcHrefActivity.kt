@@ -173,9 +173,9 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun updateMenuTitles() {
-        invalidateOptionsMenu()
         timeMenuItem.title = om.getTimeLabel()
         runMenuItem.title = om.run
+        invalidateOptionsMenu()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
