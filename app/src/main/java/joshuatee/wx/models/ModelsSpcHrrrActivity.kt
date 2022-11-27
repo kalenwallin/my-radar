@@ -69,6 +69,10 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
 
+    private var firstRunTimeSet = false
+    private var prefModelToken = ""
+    private var titleString = ""
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.models_spchrrr_top, menu)
         return true
@@ -84,9 +88,22 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val arguments = intent.getStringArrayExtra(INFO)!!
-        title = arguments[2]
-        if (To.int(arguments[0]) == 1) {
+        // val arguments = intent.getStringArrayExtra(INFO)!!
+        // title = arguments[2]
+        val arguments = intent.getStringArrayExtra(INFO)
+        val numberOfPanes: String
+        // Keep for static pinned shortcuts
+        if (arguments == null) {
+            numberOfPanes = "1"
+            prefModelToken = "NCEP"
+            titleString = "NCEP"
+        } else {
+            numberOfPanes = arguments[0]
+            prefModelToken = arguments[1]
+            titleString = arguments[2]
+        }
+        title = titleString
+        if (To.int(numberOfPanes) == 1) {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_nospinner, R.menu.models_spchrrr, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
             super.onCreate(savedInstanceState, R.layout.activity_models_generic_multipane_nospinner, R.menu.models_spchrrr, iconsEvenlySpaced = false, bottomToolbar = true)
@@ -95,11 +112,11 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
                 box.makeHorizontal()
             }
         }
-        om = ObjectModel(this, arguments[1], arguments[0])
+        // om = ObjectModel(this, arguments[1], arguments[0])
+        om = ObjectModel(this, prefModelToken, numberOfPanes)
         objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
-        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun setupUI() {
@@ -163,6 +180,7 @@ class ModelsSpcHrrrActivity : VideoRecordActivity(), OnMenuItemClickListener { /
                 }
             }
         }
+        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
