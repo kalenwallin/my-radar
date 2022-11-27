@@ -3,7 +3,8 @@
 # Developer ChangeLog
 
 ## 55753 2022_11_27
-* [REF] start to converge ModelsSpcHrefActivity.kt / ModelsSpcSrefActivity.kt
+* [REF] converge ModelsSpcHrefActivity.kt / ModelsSpcSrefActivity.kt
+* [REF] converge ModelsGenericActivity.kt / ModelsSpcHrrrActivity.kt
 
 ## 55752 2022_11_26
 * [FIX] Settings -> Playlist: buttons were not aligned correctly
