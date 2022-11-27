@@ -235,9 +235,15 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 } else {
                     UtilityModels.legacyShare(this, om)
                 }
+            R.id.action_fav -> toggleFavorite()
             else -> return super.onOptionsItemSelected(item)
         }
         return true
+    }
+
+    // SREF only
+    private fun toggleFavorite() {
+        UtilityFavorites.toggle(this, om.displayData.param[om.curImg], star, FavoriteType.SREF)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
