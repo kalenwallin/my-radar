@@ -45,6 +45,7 @@ import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityString
 
 class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
@@ -252,33 +253,48 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun runStatusUpdate() {
-        if (om.modelType == ModelType.NCEP) {
-            om.run = om.rtd.mostRecentRun
-            om.rtd.listRun = om.ncepRuns
-            miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
-            (0 until om.times.size).forEach {
-                val items = RegExp.space.split(om.times[it])[0]
-                om.times[it] = "$items " + UtilityModels.convertTimeRunToTimeString(om.rtd.mostRecentRun.replace("Z", ""), items, true)
-            }
-        } else {
+
+        if (om.prefModel == "SPCHRRR") {
             om.run = om.rtd.mostRecentRun
             miStatus.isVisible = true
             miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
-            (0 until om.times.size).forEach {
-                om.times[it] = om.times[it] + " " + UtilityModels.convertTimeRunToTimeString(
-                        om.rtd.mostRecentRun.replace("Z", ""),
-                        om.times[it],
-                        false
-                )
+            (om.startStep until om.endStep).forEach {
+                om.times.add(To.stringPadLeftZeros(it,2))
             }
-        }
-        if (!firstRunTimeSet) {
-            firstRunTimeSet = true
+            UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
             om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
+            getContent()
+
         } else {
-            om.setTimeIdx(1)
+
+            if (om.modelType == ModelType.NCEP) {
+                om.run = om.rtd.mostRecentRun
+                om.rtd.listRun = om.ncepRuns
+                miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
+                (0 until om.times.size).forEach {
+                    val items = RegExp.space.split(om.times[it])[0]
+                    om.times[it] = "$items " + UtilityModels.convertTimeRunToTimeString(om.rtd.mostRecentRun.replace("Z", ""), items, true)
+                }
+            } else {
+                om.run = om.rtd.mostRecentRun
+                miStatus.isVisible = true
+                miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
+                (0 until om.times.size).forEach {
+                    om.times[it] = om.times[it] + " " + UtilityModels.convertTimeRunToTimeString(
+                            om.rtd.mostRecentRun.replace("Z", ""),
+                            om.times[it],
+                            false
+                    )
+                }
+            }
+            if (!firstRunTimeSet) {
+                firstRunTimeSet = true
+                om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
+            } else {
+                om.setTimeIdx(1)
+            }
+            getContent()
         }
-        getContent()
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
