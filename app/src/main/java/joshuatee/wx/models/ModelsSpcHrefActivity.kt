@@ -45,6 +45,7 @@ import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFavorites
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityString
 
 class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
@@ -284,7 +285,8 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     2 -> Route.favoriteRemove(this, FavoriteType.SREF)
                     else -> {
                         om.displayData.param[om.curImg] = favList[it].split(" ").safeGet(0)
-//                        om.displayData.paramLabel[om.curImg] = om.labels
+                        val index = om.params.indexOf(om.displayData.param[om.curImg])
+                        om.displayData.paramLabel[om.curImg] = om.labels[index]
                         getContent()
                     }
                 }

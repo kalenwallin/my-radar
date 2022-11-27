@@ -371,7 +371,7 @@ object UtilityModelSpcSrefInterface {
         "SREF_maxtop_prob_high_"
     )
 
-    private val labels = listOf(
+    val labels = listOf(
         "[PR]:3hr Calibrated Thunderstorm",
         "[PR]:3hr Calibrated Severe Thunderstorm",
         "[PR]:3hr Calibrated Conditional Severe Tstm",

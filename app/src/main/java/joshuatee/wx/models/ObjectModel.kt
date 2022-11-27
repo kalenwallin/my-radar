@@ -35,6 +35,7 @@ import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Fab
 import joshuatee.wx.util.Group
 import joshuatee.wx.util.To
+import joshuatee.wx.util.UtilityLog
 
 class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: String) {
 
@@ -134,6 +135,8 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                 groups = UtilityModelSpcSrefInterface.groups
                 longCodes = UtilityModelSpcSrefInterface.longCodes
                 shortCodes = UtilityModelSpcSrefInterface.shortCodes
+                params = UtilityModelSpcSrefInterface.params
+                labels = UtilityModelSpcSrefInterface.labels
                 routeFn = { c -> Route.spcSrefDualPane(c) }
             }
             "SPCHREF" -> {
