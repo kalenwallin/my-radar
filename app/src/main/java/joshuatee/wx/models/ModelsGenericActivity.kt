@@ -24,6 +24,7 @@ package joshuatee.wx.models
 import android.os.Bundle
 import android.content.res.Configuration
 import android.os.Build
+import android.text.TextUtils
 import android.view.KeyEvent
 import android.view.Menu
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
@@ -64,6 +65,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private lateinit var miStatusParam1: MenuItem
     private lateinit var miStatusParam2: MenuItem
     private lateinit var om: ObjectModel
+    private lateinit var objectModelLayout: ObjectModelLayout
     private lateinit var navDrawer: NavDrawer
     private lateinit var timeMenuItem: MenuItem
     private lateinit var runMenuItem: MenuItem
@@ -96,10 +98,11 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             titleString = arguments[2]
         }
         title = titleString
+        objectModelLayout = ObjectModelLayout(this, prefModelToken, numberOfPanes)
         if (To.int(numberOfPanes) == 1) {
-            super.onCreate(savedInstanceState, R.layout.activity_models_generic_nospinner, R.menu.models_generic, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, objectModelLayout.layoutSinglePane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {
-            super.onCreate(savedInstanceState, R.layout.activity_models_generic_multipane_nospinner, R.menu.models_generic, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, objectModelLayout.layoutMultiPane, objectModelLayout.menuResid, iconsEvenlySpaced = false, bottomToolbar = true)
             val box = VBox.fromResource(this)
             if (UtilityUI.isLandScape(this)) {
                 box.makeHorizontal()
@@ -347,6 +350,9 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onStop() {
+        if (om.prefModel == "SPCHRRR") {
+            Utility.writePref(this, "SPCHRRR_OVERLAY", TextUtils.join(":", overlayImg))
+        }
         om.imgSavePosnZoom()
         super.onStop()
     }

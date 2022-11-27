@@ -38,10 +38,10 @@ import joshuatee.wx.util.To
 class ObjectModelLayout(val activity: Activity, var prefModel: String, numPanesStr: String) {
 
     val numPanes: Int
-    var layoutSinglePane = 0
-    var layoutMultiPane = 0
-    var menuResid = 0
-    var topMenuResid = 0
+    var layoutSinglePane = R.layout.activity_models_generic_nospinner
+    var layoutMultiPane = R.layout.activity_models_generic_multipane_nospinner
+    var menuResid = R.menu.models_generic
+    var topMenuResid = R.menu.models_generic_top
 
     init {
         numPanes = To.int(numPanesStr)
@@ -71,7 +71,9 @@ class ObjectModelLayout(val activity: Activity, var prefModel: String, numPanesS
                 topMenuResid = R.menu.models_spchref_top
             }
             "SPCHRRR" -> {
-
+                menuResid = R.menu.models_spchref
+                topMenuResid = R.menu.models_spchrrr_top
+                menuResid = R.menu.models_spchrrr
             }
         }
 
