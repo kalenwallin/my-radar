@@ -83,7 +83,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
         touchImage.connect2(::showNextImg, ::showPrevImg)
         UtilityWpcImages.create()
         navDrawerCombo = NavDrawerCombo(this, UtilityWpcImages.groups, UtilityWpcImages.longCodes, UtilityWpcImages.shortCodes, "WPG_IMG")
-        navDrawerCombo.connect { getContent() }
+        navDrawerCombo.connect(::getContent)
         objectToolbar.connectClick { navDrawerCombo.open() }
         getContent()
     }
