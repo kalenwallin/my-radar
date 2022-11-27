@@ -49,9 +49,11 @@ class Text(val context: Context) : Widget {
         set(value) { tv.visibility = value }
 
     init {
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-        tv.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
-        tv.gravity = Gravity.START
+        with (tv) {
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+            setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
+            gravity = Gravity.START
+        }
     }
 
     constructor(context: Context, text: String) : this(context) {

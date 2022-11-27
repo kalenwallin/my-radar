@@ -41,11 +41,13 @@ class Switch(context: Context, label: String, pref: String, strId: Int) : Widget
 
     init {
         val text = Text(context)
-        text.wrap()
-        text.setPadding(UIPreferences.paddingSettings)
-        text.text = label
-        val strInner = context.resources.getString(strId)
-        text.connect { ObjectDialogue(context, strInner) }
+        with (text) {
+            wrap()
+            setPadding(UIPreferences.paddingSettings)
+            text.text = label
+            val strInner = context.resources.getString(strId)
+            connect { ObjectDialogue(context, strInner) }
+        }
         val hbox = HBox(context, Gravity.CENTER_VERTICAL)
         hbox.matchParent()
         hbox.addWidget(text)
