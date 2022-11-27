@@ -92,13 +92,15 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
     }
 
     public override fun onDraw(canvas: Canvas) {
-        paintText.style = Paint.Style.FILL
-        paintText.strokeWidth = 1.0f
-        paintText.textSize = 30.0f
-        paintText.color = if (!RadarPreferences.blackBg) {
-            Color.BLACK
-        } else {
-            Color.rgb(255, 255, 255)
+        with (paintText) {
+            style = Paint.Style.FILL
+            strokeWidth = 1.0f
+            textSize = 30.0f
+            color = if (!RadarPreferences.blackBg) {
+                Color.BLACK
+            } else {
+                Color.rgb(255, 255, 255)
+            }
         }
         val heightFudge = 30.0f
         val screenHeight = MyApplication.dm.heightPixels.toFloat()
