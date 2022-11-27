@@ -260,6 +260,9 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
+        if (om.prefModel == "SPCSREF") {
+            favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
+        }
         when (item.itemId) {
             R.id.action_region -> ObjectDialogue.generic(this, om.sectorsLong, ::getContent) {
                 om.sector = om.sectorsLong[it]
