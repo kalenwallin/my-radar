@@ -203,12 +203,12 @@ object WpcFronts {
             fronts.clear()
             val urlBlob = GlobalVariables.nwsWPCwebsitePrefix + "/basicwx/coded_srp.txt"
             var html = urlBlob.getHtmlSep()
-                                .replace("<br>", GlobalVariables.newline)
-                                .replace(GlobalVariables.newline, GlobalVariables.sep)
+                              .replace("<br>", GlobalVariables.newline)
+                              .replace(GlobalVariables.newline, GlobalVariables.sep)
             val timestamp = html.parseFirst("SURFACE PROG VALID ([0-9]{12}Z)")
             Utility.writePref("WPC_FRONTS_TIMESTAMP", timestamp)
             html = html.parseFirst("SURFACE PROG VALID [0-9]{12}Z(.*?)" + GlobalVariables.sep + " " + GlobalVariables.sep)
-                        .replace(GlobalVariables.sep, GlobalVariables.newline)
+                       .replace(GlobalVariables.sep, GlobalVariables.newline)
             val lines = html.split(GlobalVariables.newline).toMutableList()
             lines.indices.forEach { index ->
                 if (index < lines.size - 1) {
