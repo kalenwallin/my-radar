@@ -107,8 +107,10 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             miStatusParam1 = find(R.id.action_status_param1)
             miStatusParam2 = find(R.id.action_status_param2)
         }
+        // SREF
         star = objectToolbarBottom.getFavIcon()
         star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
+        //
         if (om.numPanes < 2) {
             fab1 = Fab(this, R.id.fab1) { om.leftClick() }
             fab2 = Fab(this, R.id.fab2) { om.rightClick() }
@@ -126,7 +128,9 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
+        // SREF
         favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
+        //
         om.createDataFn()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
         navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
