@@ -468,9 +468,6 @@ class LocationFragment : Fragment() {
                     CanadaLegal(activityReference, boxForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
                 }
             }
-//            if (!Location.isUS && UIPreferences.homescreenFav.contains("TXT-7DAY2")) {
-//                CanadaLegal(activityReference, boxForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
-//            }
         }
     }
 
