@@ -173,11 +173,12 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupNavigationDrawer() {
         navDrawerCombo = NavDrawerCombo(this, UtilitySpcMeso.groups, UtilitySpcMeso.longCodes, UtilitySpcMeso.shortCodes, "")
-        navDrawerCombo.connect2 { _, _, groupPosition, childPosition, _ ->
-            navDrawerCombo.close()
-            setAndLaunchParam(navDrawerCombo.getToken(groupPosition, childPosition))
+        navDrawerCombo.connect { //2 { _, _, groupPosition, childPosition, _ ->
+//            navDrawerCombo.close()
+            setAndLaunchParam(navDrawerCombo.getUrl())
+//            UtilityLog.d("wx", ":::" + navDrawerCombo.getUrl())
 //            setAndLaunchParam(navDrawerCombo.getToken(groupPosition, childPosition), groupPosition, childPosition)
-            true
+//            true
         }
     }
 
