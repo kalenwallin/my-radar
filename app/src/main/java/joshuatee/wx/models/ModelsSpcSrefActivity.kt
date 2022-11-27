@@ -81,7 +81,11 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val arguments = intent.getStringArrayExtra(INFO)!!
+        var arguments = intent.getStringArrayExtra(INFO)
+        // Keep for static pinned shortcuts
+        if (arguments == null) {
+            arguments = arrayOf("1", "SPCHREF", "SPC HREF")
+        }
         title = arguments[2]
         val objectModelLayout = ObjectModelLayout(this, arguments[1], arguments[0])
         if (To.int(arguments[0]) == 1) {
