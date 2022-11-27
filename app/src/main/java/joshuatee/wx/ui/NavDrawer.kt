@@ -148,6 +148,7 @@ class NavDrawer(val activity: Activity, private var labels: List<String>) {
         listView.setOnItemClickListener { _, _, position, _ ->
             setItemChecked(position)
             close()
+            index = position
             fn(position)
 //            true
         }
