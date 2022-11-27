@@ -146,6 +146,11 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
     }
 
+    private fun getContent() {
+        UtilityModels.getContent(this, om, listOf(""))
+        updateMenuTitles()
+    }
+
     private fun setupModel() {
         val modelPosition = Utility.readPrefInt(this, om.prefModelIndex, 0)
         om.setParams(modelPosition)
@@ -297,11 +302,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-    private fun getContent() {
-        UtilityModels.getContent(this, om, listOf(""))
-        updateMenuTitles()
     }
 
     private fun updateMenuTitles() {

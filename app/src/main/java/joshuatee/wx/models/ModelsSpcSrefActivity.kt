@@ -142,6 +142,13 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
+    private fun getContent() {
+        favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
+        updateMenuTitles()
+        updateStarIcon()
+        UtilityModels.getContent(this, om, listOf(""))
+    }
+
     private fun setupModel() {
         // SREF
         (om.startStep..om.endStep step om.stepAmount).forEach {
@@ -181,13 +188,6 @@ class ModelsSpcSrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         om.run = om.rtd.listRun.safeGet(0)
         om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
         getContent()
-    }
-
-    private fun getContent() {
-        favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
-        updateMenuTitles()
-        updateStarIcon()
-        UtilityModels.getContent(this, om, listOf(""))
     }
 
     private fun updateMenuTitles() {

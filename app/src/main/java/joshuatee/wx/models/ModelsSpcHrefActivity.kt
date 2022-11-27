@@ -137,6 +137,11 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
+    private fun getContent() {
+        UtilityModels.getContent(this, om, listOf(""))
+        updateMenuTitles()
+    }
+
     private fun setupModel() {
         with (om.displayData) {
             (0 until om.numPanes).forEach {
@@ -165,11 +170,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
         om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
         getContent()
-    }
-
-    private fun getContent() {
-        UtilityModels.getContent(this, om, listOf(""))
-        updateMenuTitles()
     }
 
     private fun updateMenuTitles() {
