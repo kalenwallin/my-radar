@@ -117,39 +117,46 @@ class LocationFragment : Fragment() {
         val homeScreenTokens = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }
         initNexrad(homeScreenTokens)
         homeScreenTokens.forEach { token ->
-            if (token == "TXT-CC" || token == "TXT-CC2") {
-                if (!currentConditionsAdded && cardCurrentConditions != null) {
-                    box.addWidget(cardCurrentConditions!!)
-                    currentConditionsAdded = true
+            when {
+                token == "TXT-CC" || token == "TXT-CC2" -> {
+                    if (!currentConditionsAdded && cardCurrentConditions != null) {
+                        box.addWidget(cardCurrentConditions!!)
+                        currentConditionsAdded = true
+                    }
                 }
-            } else if (token == "TXT-HAZ") {
-                boxHazards = VBox(activityReference)
-                box.addWidget(boxHazards!!.get())
-            } else if (token == "TXT-7DAY" || token == "TXT-7DAY2") {
-                if (!sevenDayAdded) {
-                    box.addLayout(boxForecast!!)
-                    sevenDayAdded = true
+                token == "TXT-HAZ" -> {
+                    boxHazards = VBox(activityReference)
+                    box.addWidget(boxHazards!!.get())
                 }
-            } else if (token == "OGL-RADAR" || token.contains("NXRD-")) {
-                if (token == "OGL-RADAR") {
-                    radarForLocation = radarLocationChangedList.size
+                token == "TXT-7DAY" || token == "TXT-7DAY2" -> {
+                    if (!sevenDayAdded) {
+                        box.addLayout(boxForecast!!)
+                        sevenDayAdded = true
+                    }
                 }
-                cards.add(Card(activityReference))
-                cards.last().addWidget(nexradState.relativeLayouts[radarLocationChangedList.size])
-                cards.last().layoutParams = RelativeLayout.LayoutParams(
-                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
-                        MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
-                box.addWidget(cards.last())
-                radarLocationChangedList.add(false)
-            } else if (token.contains("TXT-")) {
-                val card = CardHSText(activityReference, token.replace("TXT-", ""))
-                box.addWidget(card)
-                textCards.add(card)
-                card.connect { card.toggleText() }
-            } else if (token.contains("IMG-")) {
-                val card = CardHSImage(activityReference, token.replace("IMG-", ""))
-                box.addWidget(card)
-                imageCards.add(card)
+                token == "OGL-RADAR" || token.contains("NXRD-") -> {
+                    if (token == "OGL-RADAR") {
+                        radarForLocation = radarLocationChangedList.size
+                    }
+                    cards.add(Card(activityReference))
+                    cards.last().addWidget(nexradState.relativeLayouts[radarLocationChangedList.size])
+                    cards.last().layoutParams = RelativeLayout.LayoutParams(
+                            MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt(),
+                            MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt())
+                    box.addWidget(cards.last())
+                    radarLocationChangedList.add(false)
+                }
+                token.contains("TXT-") -> {
+                    val card = CardHSText(activityReference, token.replace("TXT-", ""))
+                    box.addWidget(card)
+                    textCards.add(card)
+                    card.connect { card.toggleText() }
+                }
+                token.contains("IMG-") -> {
+                    val card = CardHSImage(activityReference, token.replace("IMG-", ""))
+                    box.addWidget(card)
+                    imageCards.add(card)
+                }
             }
         }
         setImageOnClick()
