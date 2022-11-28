@@ -69,11 +69,6 @@ class SettingsColorPaletteActivity : BaseActivity() {
         setupUI()
     }
 
-    private fun setupFab() {
-        fab1 = Fab(this, R.id.fab1, R.drawable.ic_reorder_24dp) { addPalFab() }
-        fab2 = Fab(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE) { editPalFab() }
-    }
-
     private fun setupUI() {
         setupFab()
         rowListItem = allItemList
@@ -84,6 +79,11 @@ class SettingsColorPaletteActivity : BaseActivity() {
         tileAdapterColorPalette = TileAdapterColorPalette(rowListItem, UIPreferences.tilesPerRow)
         cardList.adapter = tileAdapterColorPalette
         tileAdapterColorPalette.setListener(::itemClicked)
+    }
+
+    private fun setupFab() {
+        fab1 = Fab(this, R.id.fab1, R.drawable.ic_reorder_24dp) { addPalFab() }
+        fab2 = Fab(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE) { editPalFab() }
     }
 
     private val allItemList: List<TileObjectColorPalette>
