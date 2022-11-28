@@ -305,10 +305,11 @@ class LocationFragment : Fragment() {
     }
 
     private fun getRadar(idx: Int) {
-        if (radarForLocation != -1)
-            if (!radarLocationChangedList[radarForLocation]) {
-                nexradState.wxglRenders[radarForLocation].state.rid = Location.rid
-            }
+        // if radarForLocation is not equal to -1 it means the user has a radar for the current location (default)
+        //if (radarForLocation != -1)
+        if (radarForLocation != -1 && !radarLocationChangedList[radarForLocation]) {
+            nexradState.wxglRenders[radarForLocation].state.rid = Location.rid
+        }
         nexradState.adjustForTdwr(idx)
         NexradDraw.initGeom(
                 idx,
