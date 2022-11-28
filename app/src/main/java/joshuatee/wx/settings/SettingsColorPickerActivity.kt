@@ -69,11 +69,13 @@ class SettingsColorPickerActivity : BaseActivity(), OnColorChangedListener {
         color = UtilityColor.setColor(prefVal)
         val currentColor = Utility.readPrefInt(this, prefVal, color)
         buttonDefault.setTextColor(color)
-        colorPicker.oldCenterColor = currentColor
-        colorPicker.color = currentColor
-        colorPicker.addValueBar(vBar)
-        colorPicker.addSaturationBar(sBar)
-        colorPicker.setOnColorChangedListener(this)
+        with (colorPicker) {
+            oldCenterColor = currentColor
+            this.color = currentColor
+            addValueBar(vBar)
+            addSaturationBar(sBar)
+            setOnColorChangedListener(this@SettingsColorPickerActivity)
+        }
         buttonDefault.setOnClickListener {
             colorPicker.oldCenterColor = color
             Utility.writePrefInt(this, prefVal, color)
