@@ -64,11 +64,8 @@ class SettingsColorPaletteActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar_with_twofab, null, false)
         type = intent.getStringArrayExtra(TYPE)!![0]
         typeAsInt = type.toIntOrNull() ?: 94
-        cardList = findViewById(R.id.cardList)
         setTitle(ColorPalette.radarColorPalette[typeAsInt]!!, NexradUtil.productCodeStringToName[typeAsInt]!!)
         prefToken = "RADAR_COLOR_PALETTE_$type"
-        setupFab()
-        rowListItem = allItemList
         setupUI()
     }
 
@@ -78,6 +75,9 @@ class SettingsColorPaletteActivity : BaseActivity() {
     }
 
     private fun setupUI() {
+        setupFab()
+        rowListItem = allItemList
+        cardList = findViewById(R.id.cardList)
         val gridLayoutManager = GridLayoutManager(this, UIPreferences.tilesPerRow)
         cardList.setHasFixedSize(true)
         cardList.layoutManager = gridLayoutManager
