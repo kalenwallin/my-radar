@@ -61,7 +61,7 @@ object UtilityVoiceCommand {
                     Route.wfoText(context, arrayOf(wfo, "AFD", "sound"))
                 }
             }
-            vrStringOriginal.contains("cloud") -> { Route.vis(context) }
+            vrStringOriginal.contains("cloud") -> Route.vis(context)
             vrStringOriginal.uppercase(Locale.US).contains("SPC") -> {
                 if (tokens.size > 1) {
                     when {
