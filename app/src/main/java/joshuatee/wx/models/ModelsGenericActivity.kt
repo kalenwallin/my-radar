@@ -119,7 +119,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupUI() {
-        if (om.prefModel == "SPCHRRR") {
+        if (om.modelType == ModelType.SPCHRRR) {
             overlayImg.addAll(listOf(*TextUtils.split(Utility.readPref(this, "SPCHRRR_OVERLAY", ""), ":")))
         }
         with (objectToolbarBottom) {
@@ -162,8 +162,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun setupModel() {
-
-        if (om.prefModel == "SPCHRRR") {
+        if (om.modelType == ModelType.SPCHRRR) {
             with (om.displayData) {
                 (0 until om.numPanes).forEach {
                     param[it] = om.params[0]
@@ -177,9 +176,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
-
         } else {
-
             val modelPosition = Utility.readPrefInt(this, om.prefModelIndex, 0)
             om.setParams(modelPosition)
             with (om.displayData) {
@@ -243,7 +240,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
             Utility.writePref(this, om.prefModel, om.model)
             FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
-
         }
     }
 
@@ -256,8 +252,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun runStatusUpdate() {
-
-        if (om.prefModel == "SPCHRRR") {
+        if (om.modelType == ModelType.SPCHRRR) {
             om.run = om.rtd.mostRecentRun
             miStatus.isVisible = true
             miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
@@ -267,9 +262,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
             om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
             getContent()
-
         } else {
-
             if (om.modelType == ModelType.NCEP) {
                 om.run = om.rtd.mostRecentRun
                 om.rtd.listRun = om.ncepRuns
@@ -320,7 +313,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 UtilityModels.getContent(this, om, overlayImg)
             }
             // SPCHRRR END
-
             R.id.action_back -> om.leftClick()
             R.id.action_forward -> om.rightClick()
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
@@ -392,7 +384,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onStop() {
-        if (om.prefModel == "SPCHRRR") {
+        if (om.modelType == ModelType.SPCHRRR) {
             Utility.writePref(this, "SPCHRRR_OVERLAY", TextUtils.join(":", overlayImg))
         }
         om.imgSavePosnZoom()
