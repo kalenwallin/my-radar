@@ -80,10 +80,10 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        if (om.prefModel == "SPCHREF") {
+        if (om.modelType == ModelType.SPCHREF) {
             menu.findItem(R.id.action_region).title = om.sector
         }
-        if (om.prefModel == "SPCSREF") {
+        if (om.modelType == ModelType.SPCSREF) {
             menu.findItem(R.id.action_param).title = om.displayData.param.safeGet(0)
         }
         return super.onPrepareOptionsMenu(menu)
@@ -119,7 +119,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             miStatusParam1 = find(R.id.action_status_param1)
             miStatusParam2 = find(R.id.action_status_param2)
         }
-        if (om.prefModel == "SPCSREF") {
+        if (om.modelType == ModelType.SPCSREF) {
             star = objectToolbarBottom.getFavIcon()
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
@@ -140,7 +140,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         miStatus = objectToolbarBottom.find(R.id.action_status)
         miStatus.title = "in through"
-        if (om.prefModel == "SPCSREF") {
+        if (om.modelType == ModelType.SPCSREF) {
             favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         }
         om.createDataFn()
@@ -156,7 +156,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        if (om.prefModel == "SPCSREF") {
+        if (om.modelType == ModelType.SPCSREF) {
             favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
             updateStarIcon()
         }
@@ -167,7 +167,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun setupModel() {
         var defaultParam = "500w_mean,500h_mean"
         var defaultLabel = "500 mb Height/Wind"
-        if (om.prefModel == "SPCSREF") {
+        if (om.modelType == ModelType.SPCSREF) {
             (om.startStep..om.endStep step om.stepAmount).forEach {
                 om.times.add("f" + To.stringPadLeftZeros(it, 3))
             }
@@ -188,7 +188,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun runStatusUpdate() {
-        if (om.prefModel == "SPCSREF") {
+        if (om.modelType == ModelType.SPCSREF) {
             (0 until om.times.size).forEach {
                 om.times[it] = om.times[it] + " " +
                 UtilityModels.convertTimeRunToTimeString(
@@ -255,7 +255,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun updateStarIcon() {
-        if (om.prefModel == "SPCSREF") {
+        if (om.modelType == ModelType.SPCSREF) {
             if (UIPreferences.favorites[FavoriteType.SREF]!!.contains(":" + om.displayData.param[om.curImg] + ":")) {
                 star.setIcon(GlobalVariables.STAR_ICON)
             } else {
@@ -268,7 +268,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (navDrawerCombo.onOptionsItemSelected(item)) {
             return true
         }
-        if (om.prefModel == "SPCSREF") {
+        if (om.modelType == ModelType.SPCSREF) {
             favList = UtilityFavorites.setupMenu(this, om.displayData.param[om.curImg], FavoriteType.SREF)
         }
         when (item.itemId) {
