@@ -46,6 +46,7 @@ import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.PopupMessage
 import joshuatee.wx.ui.RecyclerViewGeneric
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.util.UtilityLog
 
 class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
@@ -88,7 +89,8 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private fun setupDialogue() {
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
         diaAfd.connect { dialog, index ->
-            val product = "AFD" + diaAfd.getItem(index).split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
+            val product = "AFD" + diaAfd.getItem(index).split(":")[0].uppercase(Locale.US)
+            UtilityLog.d("wx", ":::$product:")
             if (!playListString.contains(product)) {
                 updateFav(product)
                 dialog.dismiss()
@@ -98,7 +100,8 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         }
         diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labels)
         diaMain.connect { dialog, index ->
-            val product = diaMain.getItem(index).split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
+            val product = diaMain.getItem(index).split(":")[0].uppercase(Locale.US)
+            UtilityLog.d("wx", ":::$product:")
             if (!playListString.contains(product)) {
                 updateFav(product)
                 dialog.dismiss()
