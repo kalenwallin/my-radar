@@ -88,8 +88,8 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun setupDialogue() {
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
-        diaAfd.connect { dialog, index ->
-            val product = "AFD" + diaAfd.getItem(index).split(":")[0].uppercase(Locale.US)
+        diaAfd.connect2 { dialog, item ->
+            val product = "AFD" + item.split(":")[0].uppercase(Locale.US)
             UtilityLog.d("wx", ":::$product:")
             if (!playListString.contains(product)) {
                 updateFav(product)
@@ -99,8 +99,8 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             }
         }
         diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labels)
-        diaMain.connect { dialog, index ->
-            val product = diaMain.getItem(index).split(":")[0].uppercase(Locale.US)
+        diaMain.connect2 { dialog, item ->
+            val product = item.split(":")[0].uppercase(Locale.US)
             UtilityLog.d("wx", ":::$product:")
             if (!playListString.contains(product)) {
                 updateFav(product)

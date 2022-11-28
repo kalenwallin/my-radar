@@ -131,6 +131,13 @@ class ObjectDialogue {
         alertDialog.setSingleChoiceItems(arrayAdapter, checkedItem, listener)
     }
 
+    fun connect2(fn: (DialogInterface, String) -> Unit) {
+        alertDialog.setSingleChoiceItems(arrayAdapter, checkedItem) { dialog, index ->
+            val s = arrayAdapter.getItem(index) ?: ""
+            fn(dialog, s)
+        }
+    }
+
     fun connectCancel(listener: DialogInterface.OnClickListener) {
         alertDialog.setNegativeButton("Cancel", listener)
     }
