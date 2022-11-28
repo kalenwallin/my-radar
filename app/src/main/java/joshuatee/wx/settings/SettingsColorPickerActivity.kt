@@ -55,10 +55,9 @@ class SettingsColorPickerActivity : BaseActivity(), OnColorChangedListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_color_picker, null, false)
         val arguments = intent.getStringArrayExtra(INFO)!!
+        title = arguments[1]
         prefVal = arguments[0]
         setupUI()
-        val currColorViaPref = Utility.readPrefInt(this, prefVal, color)
-        setTitle(arguments[1], "(" + Color.red(currColorViaPref) + "," + Color.green(currColorViaPref) + "," + Color.blue(currColorViaPref) + ")")
     }
 
     private fun setupUI() {
@@ -81,6 +80,8 @@ class SettingsColorPickerActivity : BaseActivity(), OnColorChangedListener {
             Utility.writePrefInt(this, prefVal, color)
             toolbar.subtitle = "(" + Color.red(color) + "," + Color.green(color) + "," + Color.blue(color) + ")"
         }
+        val currColorViaPref = Utility.readPrefInt(this, prefVal, color)
+        toolbar.subtitle = "(" + Color.red(currColorViaPref) + "," + Color.green(currColorViaPref) + "," + Color.blue(currColorViaPref) + ")"
     }
 
     override fun onColorChanged(color: Int) {
