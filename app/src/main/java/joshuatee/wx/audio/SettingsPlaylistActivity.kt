@@ -46,7 +46,6 @@ import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.PopupMessage
 import joshuatee.wx.ui.RecyclerViewGeneric
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.UtilityLog
 
 class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
@@ -61,18 +60,23 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private lateinit var fabPause: Fab
     private lateinit var diaMain: ObjectDialogue
     private lateinit var diaAfd: ObjectDialogue
+    private lateinit var recyclerView: RecyclerViewGeneric
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_playlist, R.menu.settings_playlist, true)
         setTitle("PlayList", "Tap item to play, view, delete or move.")
+        playListString = Utility.readPref(this, prefToken, "")
+        updateList()
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         objectToolbarBottom.connect(this)
         setupFab()
         setupDialogue()
-        playListString = Utility.readPref(this, prefToken, "")
-        updateList()
         setupRecyclerView()
         UtilityTts.initTts(this)
-        getContent()
     }
 
     private fun setupFab() {
@@ -88,24 +92,19 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun setupDialogue() {
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
-        diaAfd.connect2 { dialog, item ->
-            val product = "AFD" + item.split(":")[0].uppercase(Locale.US)
-            if (!playListString.contains(product)) {
-                updateFav(product)
-                dialog.dismiss()
-            } else {
-                showAlreadyThere(product, dialog)
-            }
-        }
+        diaAfd.connect2 { dialog, item -> addProductToPlayList(dialog, item, "AFD") }
+
         diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labels)
-        diaMain.connect2 { dialog, item ->
-            val product = item.split(":")[0].uppercase(Locale.US)
-            if (!playListString.contains(product)) {
-                updateFav(product)
-                dialog.dismiss()
-            } else {
-                showAlreadyThere(product, dialog)
-            }
+        diaMain.connect2 { dialog, item -> addProductToPlayList(dialog, item, "") }
+    }
+
+    private fun addProductToPlayList(dialog: DialogInterface, item: String, prefix: String) {
+        val product = prefix + item.split(":")[0].uppercase(Locale.US)
+        if (!playListString.contains(product)) {
+            updateFav(product)
+            dialog.dismiss()
+        } else {
+            showAlreadyThere(product, dialog)
         }
     }
 
@@ -119,12 +118,12 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun showAlreadyThere(product: String, dialog: DialogInterface) {
         dialog.dismiss()
-        val rootView: View = window.decorView.findViewById(android.R.id.content)
-        PopupMessage(rootView, "$product already in playlist", PopupMessage.short)
+//        val rootView: View = window.decorView.findViewById(android.R.id.content)
+        PopupMessage(recyclerView.get(), "$product already in playlist", PopupMessage.short)
     }
 
     private fun setupRecyclerView() {
-        val recyclerView = RecyclerViewGeneric(this, R.id.card_list)
+        recyclerView = RecyclerViewGeneric(this, R.id.card_list)
         adapter = PlayListAdapter(this, playListItems)
         recyclerView.adapter = adapter
         adapter.setListener(::itemSelected)

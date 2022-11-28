@@ -58,26 +58,42 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         homeScreenFavOrig = UIPreferences.homescreenFav
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
         updateList()
-        setupDialogues()
+        setupUI()
     }
 
-    private fun setupDialogues() {
+    private fun setupUI() {
         dialogueMain = ObjectDialogue(this, "Select text products:", UtilityHomeScreen.localChoicesText + UtilityWpcText.labels)
-        dialogueMain.connect { dialog, index ->
-            alertDialogClicked(dialogueMain, "TXT-", index, dialog)
-        }
+        dialogueMain.connect { dialog, index -> dialogClicked(dialogueMain, "TXT-", index, dialog) }
+
         dialogueImages = ObjectDialogue(this, "Select image products:", UtilityHomeScreen.localChoicesImg + GlobalArrays.nwsImageProducts)
-        dialogueImages.connect { dialog, index ->
-            alertDialogClicked(dialogueImages, "", index, dialog)
-        }
+        dialogueImages.connect { dialog, index -> dialogClicked(dialogueImages, "", index, dialog) }
+
         dialogueAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
-        dialogueAfd.connect { dialog, index ->
-            alertDialogClicked(dialogueAfd, "TXT-" + "AFD", index, dialog)
-        }
+        dialogueAfd.connect { dialog, index -> dialogClicked(dialogueAfd, "TXT-" + "AFD", index, dialog) }
+
         dialogueRadar = ObjectDialogue(this, "Select fixed location Nexrad products:", GlobalArrays.radars + GlobalArrays.tdwrRadars)
-        dialogueRadar.connect { dialog, index ->
-            alertDialogClicked(dialogueRadar, "NXRD-", index, dialog)
+        dialogueRadar.connect { dialog, index -> dialogClicked(dialogueRadar, "NXRD-", index, dialog) }
+    }
+
+    private fun dialogClicked(dialogue: ObjectDialogue, token: String, index: Int, dialog: DialogInterface) {
+        val s = dialogue.getItem(index)
+        var textProduct = token + s.split(":")[0].uppercase(Locale.US)
+        if (token == "") {
+            textProduct = if (textProduct != "RADAR") {
+                "IMG-" + textProduct.uppercase(Locale.US)
+            } else {
+                "OGL-" + textProduct.uppercase(Locale.US)
+            }
         }
+        val homeScreenList = UIPreferences.homescreenFav.split(":")
+        if (!homeScreenList.contains(textProduct)) {
+            UIPreferences.homescreenFav = "${UIPreferences.homescreenFav}:$textProduct"
+            saveHomescreenList()
+            updateList()
+        } else {
+            PopupMessage(recyclerView.getView(), "$textProduct is already in home screen.")
+        }
+        dialog.dismiss()
     }
 
     private fun updateList() {
@@ -212,29 +228,10 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     private fun prodClicked(position: Int) {
         val bottomSheetFragment = BottomSheetFragment(this, position, recyclerView.getItem(position), false)
-        bottomSheetFragment.functions = listOf(::deleteItem, ::moveUp, ::moveDown)
-        bottomSheetFragment.labelList = listOf("Delete Item", "Move Up", "Move Down")
-        bottomSheetFragment.show(supportFragmentManager, bottomSheetFragment.tag)
-    }
-
-    private fun alertDialogClicked(dialogue: ObjectDialogue, token: String, index: Int, dialog: DialogInterface) {
-        val s = dialogue.getItem(index)
-        var textProduct = token + s.split(":").dropLastWhile { it.isEmpty() }[0].uppercase(Locale.US)
-        if (token == "") {
-            textProduct = if (textProduct != "RADAR") {
-                "IMG-" + textProduct.uppercase(Locale.US)
-            } else {
-                "OGL-" + textProduct.uppercase(Locale.US)
-            }
+        with (bottomSheetFragment) {
+            functions = listOf(::deleteItem, ::moveUp, ::moveDown)
+            labelList = listOf("Delete Item", "Move Up", "Move Down")
+            show(supportFragmentManager, bottomSheetFragment.tag)
         }
-        val homeScreenList = UIPreferences.homescreenFav.split(":")
-        if (!homeScreenList.contains(textProduct)) {
-            UIPreferences.homescreenFav = "${UIPreferences.homescreenFav}:$textProduct"
-            saveHomescreenList()
-            updateList()
-        } else {
-            PopupMessage(recyclerView.getView(), "$textProduct is already in home screen.")
-        }
-        dialog.dismiss()
     }
 }
