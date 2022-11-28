@@ -38,6 +38,10 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         box = VBox.fromResource(this)
+        setupUI()
+    }
+
+    private fun setupUI() {
         NexradUtil.colorPaletteProducts.filter { it != 165 }.forEach { product ->
             val card = CardText(this,
                     NexradUtil.productCodeStringToName[product] + ": " + ColorPalette.radarColorPalette[product],
