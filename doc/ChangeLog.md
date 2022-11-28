@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55754 2022_11_27
+## 55754 2022_11_28
+* [REF] misc
 
 ## 55753 2022_11_27
 * [REF] converge ModelsSpcHrefActivity.kt / ModelsSpcSrefActivity.kt(delete)
