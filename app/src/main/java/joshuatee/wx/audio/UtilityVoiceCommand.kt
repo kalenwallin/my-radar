@@ -61,9 +61,7 @@ object UtilityVoiceCommand {
                     Route.wfoText(context, arrayOf(wfo, "AFD", "sound"))
                 }
             }
-            vrStringOriginal.contains("cloud") -> {
-                Route.vis(context)
-            }
+            vrStringOriginal.contains("cloud") -> { Route.vis(context) }
             vrStringOriginal.uppercase(Locale.US).contains("SPC") -> {
                 if (tokens.size > 1) {
                     when {
@@ -76,27 +74,13 @@ object UtilityVoiceCommand {
                     Route.spcSwo(context, "1", "sound")
                 }
             }
-            vrStringOriginal.contains("day one") -> {
-                Route.spcSwo(context, "1", "sound")
-            }
-            vrStringOriginal.contains("day 2") -> {
-                Route.spcSwo(context, "2", "sound")
-            }
-            vrStringOriginal.contains("day 3") -> {
-                Route.spcSwo(context, "3", "sound")
-            }
-            vrStringOriginal.contains("day 4") -> {
-                Route.spcSwo(context, "4-8", "sound")
-            }
-            vrStringOriginal.contains("add") -> {
-                Route.locationEdit(context, (Location.numLocations + 1).toString())
-            }
-            vrStringOriginal.contains("edit") -> {
-                Route.locationEdit(context, Location.currentLocationStr)
-            }
-            vrStringOriginal.contains("mosaic") -> {
-                Route.radarMosaic(context)
-            }
+            vrStringOriginal.contains("day one") -> { Route.spcSwo(context, "1", "sound") }
+            vrStringOriginal.contains("day 2") -> { Route.spcSwo(context, "2", "sound") }
+            vrStringOriginal.contains("day 3") -> { Route.spcSwo(context, "3", "sound") }
+            vrStringOriginal.contains("day 4") -> { Route.spcSwo(context, "4-8", "sound") }
+            vrStringOriginal.contains("add") -> { Route.locationEdit(context, (Location.numLocations + 1).toString()) }
+            vrStringOriginal.contains("edit") -> { Route.locationEdit(context, Location.currentLocationStr) }
+            vrStringOriginal.contains("mosaic") -> { Route.radarMosaic(context) }
             vrStringOriginal.contains("map") -> {
                 if (tokens.size > 1) {
                     when (tokens[1]) {
@@ -132,12 +116,8 @@ object UtilityVoiceCommand {
                 val forecast = Utility.readPref(context, "FCST", "")
                 UtilityTts.synthesizeTextAndPlay(context, forecast, "7day")
             }
-            vrStringOriginal.contains("playlist") -> {
-                UtilityTts.synthesizeTextAndPlayPlaylist(context, 1)
-            }
-            else -> {
-                gotHit = false
-            }
+            vrStringOriginal.contains("playlist") -> { UtilityTts.synthesizeTextAndPlayPlaylist(context, 1) }
+            else -> { gotHit = false }
         }
         return gotHit
     }
