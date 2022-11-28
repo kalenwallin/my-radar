@@ -115,8 +115,7 @@ class LocationFragment : Fragment() {
         var sevenDayAdded = false
         val cards = mutableListOf<Card>()
         val homeScreenTokens = UIPreferences.homescreenFav.split(":").dropLastWhile { it.isEmpty() }
-        val numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
-        initNexrad(numberOfRadars, homeScreenTokens)
+        initNexrad(homeScreenTokens)
         homeScreenTokens.forEach { token ->
             if (token == "TXT-CC" || token == "TXT-CC2") {
                 if (!currentConditionsAdded && cardCurrentConditions != null) {
@@ -156,7 +155,8 @@ class LocationFragment : Fragment() {
         setImageOnClick()
     }
 
-    private fun initNexrad(numberOfRadars: Int, homeScreenTokens: List<String>) {
+    private fun initNexrad(homeScreenTokens: List<String>) {
+        val numberOfRadars = homeScreenTokens.count { it == "OGL-RADAR" || it.contains("NXRD-") }
         nexradArguments = NexradArguments()
         nexradArguments.locXCurrent = Location.latLon.lat
         nexradArguments.locYCurrent = Location.latLon.lon
