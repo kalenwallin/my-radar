@@ -376,7 +376,6 @@ class LocationFragment : Fragment() {
 
     // main screen will not show GPS so if configured just show it off the screen
     // NOTE - this was backed out as it's not a good solution when user enables "center radar on location", removed private fun getLatLon() = LatLon(0.0, 0.0)
-
     private fun getLatLon() = LatLon(Location.x, Location.y)
 
     override fun onPause() {
@@ -396,7 +395,7 @@ class LocationFragment : Fragment() {
         }
     }
 
-    private fun radarTimestamps() =
+    private fun radarTimestamps(): List<String> =
             (0 until nexradState.wxglSurfaceViews.size).map { getRadarTimeStamp(nexradState.wxglRenders[it].wxglNexradLevel3.timestamp, it) }
 
     private fun setupLocationStatusDialogue() {
