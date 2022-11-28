@@ -1,6 +1,6 @@
 # TODOs
 
-rename radarForLocation in locfrag
+rename radarForLocation in locfrag -> radarForLocationIndex
 
 ## Refactor
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
