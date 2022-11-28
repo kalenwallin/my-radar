@@ -71,7 +71,7 @@ internal object UtilityHomeScreen {
         "RTMA_WIND: Real-Time Mesoscale Analysis Wind"
     )
 
-    fun launchOnHomescreen(context: Context, homeScreenImageCards: List<CardHSImage>) {
+    fun launch(context: Context, homeScreenImageCards: List<CardHSImage>) {
         homeScreenImageCards.indices.forEach { ii ->
             val cl = classes[homeScreenImageCards[ii].product]
             val id = classId[homeScreenImageCards[ii].product]

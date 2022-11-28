@@ -89,8 +89,8 @@ class LocationFragment : Fragment() {
     private var cardCurrentConditions: CardCurrentConditions? = null
     private lateinit var box: VBox
     private val sevenDayCards = mutableListOf<SevenDayCard>()
-    private val homeScreenTextCards = mutableListOf<CardHSText>()
-    private val homeScreenImageCards = mutableListOf<CardHSImage>()
+    private val textCards = mutableListOf<CardHSText>()
+    private val imageCards = mutableListOf<CardHSImage>()
     private val radarLocationChangedList = mutableListOf<Boolean>()
     // used to track the wxogl # for the wxogl that is tied to current location
     private var radarForLocation = -1
@@ -143,14 +143,14 @@ class LocationFragment : Fragment() {
                 box.addWidget(cards.last())
                 radarLocationChangedList.add(false)
             } else if (token.contains("TXT-")) {
-                val hsText = CardHSText(activityReference, token.replace("TXT-", ""))
-                box.addWidget(hsText)
-                homeScreenTextCards.add(hsText)
-                hsText.connect { hsText.toggleText() }
+                val card = CardHSText(activityReference, token.replace("TXT-", ""))
+                box.addWidget(card)
+                textCards.add(card)
+                card.connect { card.toggleText() }
             } else if (token.contains("IMG-")) {
-                val hsImage = CardHSImage(activityReference, token.replace("IMG-", ""))
-                box.addWidget(hsImage)
-                homeScreenImageCards.add(hsImage)
+                val card = CardHSImage(activityReference, token.replace("IMG-", ""))
+                box.addWidget(card)
+                imageCards.add(card)
             }
         }
         setImageOnClick()
@@ -231,7 +231,7 @@ class LocationFragment : Fragment() {
                 nexradState.wxglSurfaceViews[radarForLocation].scaleFactor = RadarPreferences.wxoglSize / 10.0f
                 nexradState.wxglRenders[radarForLocation].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
             }
-            homeScreenImageCards.forEach {
+            imageCards.forEach {
                 it.resetZoom()
             }
             setImageOnClick()
@@ -248,10 +248,10 @@ class LocationFragment : Fragment() {
         if (needForecastData) {
             getForecastData()
         }
-        homeScreenTextCards.forEach {
+        textCards.forEach {
             FutureText(MyApplication.appContext, it.product, it::setup)
         }
-        homeScreenImageCards.forEach {
+        imageCards.forEach {
             FutureBytes2(MyApplication.appContext,
                     { DownloadImage.byProduct(MyApplication.appContext, it.product) },
                     it::set)
@@ -289,7 +289,7 @@ class LocationFragment : Fragment() {
         sevenDayCards.forEach {
             it.refreshTextSize()
         }
-        homeScreenTextCards.forEach {
+        textCards.forEach {
             it.refreshTextSize()
         }
         hazardsCards.forEach {
@@ -379,7 +379,7 @@ class LocationFragment : Fragment() {
     }
 
     private fun setImageOnClick() {
-        UtilityHomeScreen.launchOnHomescreen(activityReference, homeScreenImageCards)
+        UtilityHomeScreen.launch(activityReference, imageCards)
     }
 
     private fun getAllRadars() {
