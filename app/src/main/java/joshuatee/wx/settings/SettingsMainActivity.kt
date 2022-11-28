@@ -43,6 +43,10 @@ class SettingsMainActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Settings", Utility.getVersion(this) + ", tap on text for additional help.")
+        setupUI()
+    }
+
+    private fun setupUI() {
         box = VBox.fromResource(this)
         UtilityTheme.setPrimaryColor(this)
         addCards()
