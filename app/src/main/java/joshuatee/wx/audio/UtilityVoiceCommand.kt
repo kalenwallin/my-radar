@@ -116,7 +116,7 @@ object UtilityVoiceCommand {
                 val forecast = Utility.readPref(context, "FCST", "")
                 UtilityTts.synthesizeTextAndPlay(context, forecast, "7day")
             }
-            vrStringOriginal.contains("playlist") -> { UtilityTts.synthesizeTextAndPlayPlaylist(context, 1) }
+            vrStringOriginal.contains("playlist") -> UtilityTts.synthesizeTextAndPlayPlaylist(context, 1)
             else -> { gotHit = false }
         }
         return gotHit
