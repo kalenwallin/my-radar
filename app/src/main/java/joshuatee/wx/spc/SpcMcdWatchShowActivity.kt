@@ -61,6 +61,17 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
         arguments = intent.getStringArrayExtra(NUMBER)!!
         number = arguments[0]
+        setupUI()
+        objectWatchProduct = when (arguments[1]) {
+            "MCD" -> ObjectWatchProduct(PolygonType.MCD, number)
+            "WATCH" -> ObjectWatchProduct(PolygonType.WATCH, number)
+            "MPD" -> ObjectWatchProduct(PolygonType.MPD, number)
+            else -> ObjectWatchProduct(PolygonType.MPD, number)
+        }
+        getContent()
+    }
+
+    private fun setupUI() {
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
         image = if (tabletInLandscape) {
@@ -72,13 +83,6 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
         cardText = CardText(this, toolbar, toolbarBottom)
         box.addWidget(image)
         box.addWidget(cardText)
-        objectWatchProduct = when (arguments[1]) {
-            "MCD" -> ObjectWatchProduct(PolygonType.MCD, number)
-            "WATCH" -> ObjectWatchProduct(PolygonType.WATCH, number)
-            "MPD" -> ObjectWatchProduct(PolygonType.MPD, number)
-            else -> ObjectWatchProduct(PolygonType.MPD, number)
-        }
-        getContent()
     }
 
     override fun onRestart() {
