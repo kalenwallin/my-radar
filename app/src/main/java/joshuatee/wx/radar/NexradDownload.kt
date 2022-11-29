@@ -27,7 +27,11 @@ import java.io.InputStream
 import java.util.Locale
 import joshuatee.wx.MyApplication
 import okhttp3.Request
-import joshuatee.wx.Extensions.*
+import joshuatee.wx.Extensions.getHtml
+import joshuatee.wx.Extensions.getHtmlWithNewLine
+import joshuatee.wx.Extensions.getInputStream
+import joshuatee.wx.Extensions.parseColumn
+import joshuatee.wx.Extensions.parseAcrossLines
 import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.To
@@ -140,7 +144,7 @@ class NexradDownload {
         // Level 2: Download a list of files and return the list as a list of Strings
         private fun getLevel2FilesForAnimation(context: Context, baseUrl: String, frameCount: Int): List<String> {
             val fileList = mutableListOf<String>()
-            val list = (baseUrl + "dir.list").getHtmlSep().replace("<br>", " ").split(" ").dropLastWhile { it.isEmpty() }
+            val list = (baseUrl + "dir.list").getHtmlWithNewLine().replace(GlobalVariables.newline, " ").split(" ").dropLastWhile { it.isEmpty() }
             if (list.isEmpty()) {
                 return listOf("")
             }
@@ -165,7 +169,7 @@ class NexradDownload {
         fun getLevel2Url(radarSite: String): String {
             val ridPrefix = getRidPrefix(radarSite, "N0Q").uppercase(Locale.US)
             val baseUrl = "$nwsRadarLevel2Pub$ridPrefix$radarSite/"
-            val list = (baseUrl + "dir.list").getHtmlSep().replace("<br>", " ").split(" ").dropLastWhile { it.isEmpty() }
+            val list = (baseUrl + "dir.list").getHtmlWithNewLine().replace(GlobalVariables.newline, " ").split(" ").dropLastWhile { it.isEmpty() }
             if (list.size < 4) {
                 return ""
             }
@@ -205,9 +209,9 @@ class NexradDownload {
         private fun iowaMesoL2Archive(radarSite: String, url: String): String {
             val ridPrefix = getRidPrefix(radarSite, "N0Q").uppercase(Locale.US)
             val baseUrl = "http://mesonet-nexrad.agron.iastate.edu/level2/raw/$ridPrefix$radarSite/"
-            val tmpStr = (baseUrl + "dir.list").getHtmlSep()
+            val tmpStr = (baseUrl + "dir.list").getHtmlWithNewLine()
             val regexp = ".*?($ridPrefix$url[0-9]).*?"
-            return baseUrl + tmpStr.parse(regexp)
+            return baseUrl + tmpStr.parseAcrossLines(regexp)
         }
 
         fun getRadarFileUrl(radarSite: String, product: String): String {
