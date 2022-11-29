@@ -74,16 +74,20 @@ class RtmaActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.rtma, iconsEvenlySpaced = true, bottomToolbar = false)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         arguments = intent.getStringArrayExtra(RID)!!
+        setupUI()
+        readPrefs()
+        sector = UtilityRtma.getNearest(Location.latLon)
+        oldSector = sector
+        FutureVoid(this, ::getRunTime, ::getContent)
+    }
+
+    private fun setupUI() {
         navDrawer = NavDrawer(this, UtilityRtma.labels, UtilityRtma.codes, ::getContent)
         touchImage = TouchImage(this, toolbar, R.id.iv, navDrawer, "")
         objectAnimate = ObjectAnimate(this, touchImage)
         objectToolbar.connectClick { navDrawer.open() }
         touchImage.setMaxZoom(8.0f)
         touchImage.connect(navDrawer) { getContent() }
-        readPrefs()
-        sector = UtilityRtma.getNearest(Location.latLon)
-        oldSector = sector
-        FutureVoid(this, ::getRunTime, ::getContent)
     }
 
     private fun getRunTime() {
