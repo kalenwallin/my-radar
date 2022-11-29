@@ -69,12 +69,16 @@ class USWarningsWithRadarActivity : BaseActivity() {
         val arguments = intent.getStringArrayExtra(URL)!!
         filter = arguments[0]
         region = arguments[1]
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         alertSummary = AlertSummary(this, box, scrollView)
         setupNavDrawer()
         objectToolbar.connectClick { navDrawer.open() }
-        getContent()
     }
 
     private fun setupNavDrawer() {
