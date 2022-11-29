@@ -207,7 +207,7 @@ object WpcFronts {
 //                              .replace(GlobalVariables.newline, GlobalVariables.sep)
 
             var html = urlBlob.getHtmlWithNewLine()
-                    .replace(GlobalVariables.newline, GlobalVariables.sep)
+                              .replace(GlobalVariables.newline, GlobalVariables.sep)
 
             val timestamp = html.parseFirst("SURFACE PROG VALID ([0-9]{12}Z)")
             Utility.writePref("WPC_FRONTS_TIMESTAMP", timestamp)
