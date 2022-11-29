@@ -6,6 +6,11 @@ remove usage of String.getHtmlSep()
 * CapAlert
 * DownloadText
 * UtilityString
+* NexradDownload
+* NotificationSpcFireWeather
+* NotificationSwo
+* CapAlert
+* UtilityCanada
 * more ...
 
 SpotterUtil naming?
