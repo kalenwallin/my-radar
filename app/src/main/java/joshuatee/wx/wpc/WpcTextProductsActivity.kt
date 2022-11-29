@@ -89,6 +89,11 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             product = arguments[0]
             initialProduct = product
         }
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
@@ -99,7 +104,6 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         UtilityWpcText.create()
         navDrawerCombo = NavDrawerCombo(this, UtilityWpcText.groups, UtilityWpcText.longCodes, UtilityWpcText.shortCodes, "")
         navDrawerCombo.connect(::changeProduct)
-        getContent()
     }
 
     private fun getContent() {
