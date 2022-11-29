@@ -62,6 +62,11 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         product = UtilityWpcRainfallForecast.productCode[dayIndex]
         imageUrl = UtilityWpcRainfallForecast.urls[dayIndex]
         setTitle("Day " + (dayIndex + 1).toString() + " Excessive Rainfall Discussion", product)
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         box = VBox.fromResource(this)
         objectToolbarBottom.hideRadar()
         objectToolbarBottom.connect(this)
@@ -74,7 +79,6 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
         box.addWidget(image)
         cardText = CardText(this, toolbar, toolbarBottom)
         box.addWidget(cardText)
-        getContent()
     }
 
     private fun getContent() {
