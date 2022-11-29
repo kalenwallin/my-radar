@@ -63,9 +63,11 @@ object UtilityString {
 
     fun getHtmlAndParse(url: String, match: String): String = url.getHtml().parse(match)
 
-    fun getHtmlAndParseLastMatch(url: String, match: String): String = url.getHtml().parseLastMatch(match)
+    fun getHtmlAndParseLastMatch(url: String, match: String): String =
+            url.getHtml().parseLastMatch(match)
 
-    fun getHtmlAndParseLastMatch(url: String, pattern: Pattern): String = url.getHtml().parseLastMatch(pattern)
+    fun getHtmlAndParseLastMatch(url: String, pattern: Pattern): String =
+            url.getHtml().parseLastMatch(pattern)
 
     fun parseLastMatch(s: String, pattern: Pattern): String = try {
         var content = ""
@@ -132,7 +134,8 @@ object UtilityString {
 
     fun getHtmlAndParseSep(url: String, match: String): String = url.getHtmlSep().parse(match)
 
-    internal fun getHtmlAndParseSep(url: String, pattern: Pattern): String = url.getHtmlSep().parse(pattern)
+    internal fun getHtmlAndParseSep(url: String, pattern: Pattern): String =
+            url.getHtmlSep().parse(pattern)
 
     fun parseMultiple(s: String, match: String, number: Int): List<String> = try {
         val result = MutableList(number) { "" }
@@ -191,7 +194,9 @@ object UtilityString {
     fun parseColumnAll(s: String, pattern: Pattern): List<String> = try {
         val result = mutableListOf<String>()
         val m = pattern.matcher(s)
-        while (m.find()) result.add(m.group())
+        while (m.find()) {
+            result.add(m.group())
+        }
         result
     } catch (e: Exception) {
         UtilityLog.handleException(e)
@@ -216,9 +221,11 @@ object UtilityString {
         var payload = payloadF ?: ""
         val delim = delimF ?: ""
         if (delim == "start-valid-time") {
-            payload = payload.replace( "<end-valid-time>.*?</end-valid-time>".toRegex() , "").replace( "<layout-key>.*?</layout-key>".toRegex() , "")
+            payload = payload.replace( "<end-valid-time>.*?</end-valid-time>".toRegex() , "")
+                             .replace( "<layout-key>.*?</layout-key>".toRegex() , "")
         }
-        payload = payload.replace( "<name>.*?</name>".toRegex() , "").replace( "</" + delim + ">".toRegex() , "")
+        payload = payload.replace( "<name>.*?</name>".toRegex() , "")
+                         .replace( "</" + delim + ">".toRegex() , "")
         return payload.split("<$delim>")
     }
 
