@@ -86,10 +86,12 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_afd, R.menu.lsrbywfo)
         val arguments = intent.getStringArrayExtra(URL)!!
         wfo = arguments[0]
-        if (wfo == "") {
-            wfo = "OUN"
-        }
         title = "LSR"
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
@@ -97,7 +99,6 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         locations = UtilityFavorites.setupMenu(this, wfo, FavoriteType.WFO)
         imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(scrollView))
         imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
-        getContent()
     }
 
     override fun onRestart() {
