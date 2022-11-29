@@ -68,7 +68,9 @@ object UtilityUS {
     private fun get7DayExt(rawData: List<String>): String {
         val forecast = UtilityString.parseXml(rawData[11], "text")
         val timeP12n13List = listOf("") + UtilityString.parseColumn(rawData[15], GlobalVariables.utilUSPeriodNamePattern)
-        return (1 until forecast.size).joinToString("") { timeP12n13List[it].replace("\"", "") + ": " + forecast[it] }
+        return (1 until forecast.size).joinToString("") {
+            timeP12n13List[it].replace("\"", "") + ": " + forecast[it]
+        }
     }
 
     // TODO FIXME it would be nice to get rid of this

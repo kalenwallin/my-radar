@@ -63,10 +63,12 @@ object UtilityShare {
         }
         val formattedDate = ObjectDateTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
         val intentBuilder = IntentBuilder(context)
-        intentBuilder.setSubject("$subject $formattedDate")
-        intentBuilder.addEmailTo("")
-        intentBuilder.setText(text)
-        intentBuilder.setStream(imgUri)
+        with (intentBuilder) {
+            setSubject("$subject $formattedDate")
+            addEmailTo("")
+            setText(text)
+            setStream(imgUri)
+        }
         val sharingIntent = intentBuilder.intent
         sharingIntent.data = imgUri
         sharingIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
