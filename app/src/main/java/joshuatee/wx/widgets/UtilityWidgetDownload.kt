@@ -66,9 +66,7 @@ internal object UtilityWidgetDownload {
                     val sevenDay = SevenDay(locNumInt)
                     val updateTime = ObjectDateTime.currentTimeMillis()
                     Utility.writePrefLong(context, "WIDGET_DOWNLOAD" + locNum + "_LAST_UPDATE", updateTime)
-                    if (locNum == widgetLocNum && widgetsEnabled) {
-                        UtilityWidget.widgetDownloadData(context, currentConditions, sevenDay, hazards)
-                    }
+                    UtilityWidget.widgetDownloadData(context, currentConditions, sevenDay, hazards)
                 }
             }
         }
