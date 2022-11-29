@@ -165,8 +165,8 @@ internal object UtilityWidgetDownload {
         if (Utility.readPref(context, "WFO_REMEMBER_LOCATION", "") == "true") {
             wfo = Utility.readPref(context, "WFO_LAST_USED", wfo).uppercase(Locale.US)
         }
-        var hwoText = DownloadText.byProduct(context, "HWO$wfo")
-        hwoText = hwoText.replaceFirst("<BR>[A-Z][A-Z]Z.*?[0-9]{4}<BR>".toRegex(), "")
+        val hwoText = DownloadText.byProduct(context, "HWO$wfo")
+            .replaceFirst("<BR>[A-Z][A-Z]Z.*?[0-9]{4}<BR>".toRegex(), "")
         Utility.writePref(context, "HWO_WIDGET", hwoText)
         Utility.commitPref(context)
     }

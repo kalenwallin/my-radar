@@ -32,7 +32,8 @@ object UtilityGoes {
         return "$size.jpg"
     }
 
-    fun getImageGoesFloater(url: String, product: String): String = url.replace("GEOCOLOR", product)
+    fun getImageGoesFloater(url: String, product: String): String =
+            url.replace("GEOCOLOR", product)
 
     fun getImage(product: String, sector: String): String {
         var sectorLocal = if (sector == "FD" || sector == "CONUS" || sector == "CONUS-G17") {
