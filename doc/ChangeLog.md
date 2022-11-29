@@ -3,7 +3,8 @@
 # Developer ChangeLog
 
 ## 55756 2022_11_29
-* [REF] replace String.getHtmlSep() with String.getHtmlWithNewLine() in UtilityCanada.kt
+* [REF] replace String.getHtmlSep() with String.getHtmlWithNewLine() in UtilityCanada.kt NotificationSwo.kt
+* [REF] rename SpotterUtil to UtilitySpotter to match other ports
 
 ## 55755 2022_11_29
 * [REF] misc

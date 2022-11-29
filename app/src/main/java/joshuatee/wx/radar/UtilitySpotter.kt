@@ -27,7 +27,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.util.To
 
-object SpotterUtil {
+object UtilitySpotter {
 
     internal val spotterList = mutableListOf<Spotter>()
     private val reportsList = mutableListOf<SpotterReports>()

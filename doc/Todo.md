@@ -8,10 +8,7 @@ remove usage of String.getHtmlSep()
 * UtilityString
 * NexradDownload
 * NotificationSpcFireWeather
-* NotificationSwo
 * CapAlert
-* UtilityCanada
-* more ...
 
 SpotterUtil naming?
 

@@ -24,7 +24,7 @@ package joshuatee.wx.activitiesmisc
 import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.objects.Route
-import joshuatee.wx.radar.SpotterUtil
+import joshuatee.wx.radar.UtilitySpotter
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.settings.UtilityLocation
@@ -42,7 +42,7 @@ class SpotterReportsActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)
         recyclerViewGeneric = RecyclerViewGeneric(this, R.id.card_list)
-        val adapterSpotterReports = AdapterSpotterReports(SpotterUtil.reports)
+        val adapterSpotterReports = AdapterSpotterReports(UtilitySpotter.reports)
         recyclerViewGeneric.adapter = adapterSpotterReports
         updateTitles()
         adapterSpotterReports.setOnItemClickListener(object : AdapterSpotterReports.MyClickListener {
@@ -51,17 +51,17 @@ class SpotterReportsActivity : BaseActivity() {
     }
 
     override fun onRestart() {
-        recyclerViewGeneric.adapter = AdapterSpotterReports(SpotterUtil.reports)
+        recyclerViewGeneric.adapter = AdapterSpotterReports(UtilitySpotter.reports)
         updateTitles()
         super.onRestart()
     }
 
     private fun updateTitles() {
-        setTitle(SpotterUtil.reports.size.toString() + " Spotter reports", ObjectDateTime.gmtTime("HH:mm") + " UTC")
+        setTitle(UtilitySpotter.reports.size.toString() + " Spotter reports", ObjectDateTime.gmtTime("HH:mm") + " UTC")
     }
 
     private fun itemSelected(position: Int) {
-        val radarSite = UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, SpotterUtil.reports[position].latLon)
-        Route.radarWithOneSpotter(this, radarSite, SpotterUtil.reports[position].uniq)
+        val radarSite = UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, UtilitySpotter.reports[position].latLon)
+        Route.radarWithOneSpotter(this, radarSite, UtilitySpotter.reports[position].uniq)
     }
 }
