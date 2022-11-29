@@ -22,7 +22,8 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-import joshuatee.wx.Extensions.getHtmlSep
+import joshuatee.wx.Extensions.getHtmlWithNewLine
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.util.To
 
@@ -53,11 +54,11 @@ object SpotterUtil {
             reportsList.clear()
             val lats = mutableListOf<String>()
             val lons = mutableListOf<String>()
-            var html = ("http://www.spotternetwork.org/feeds/csv.txt").getHtmlSep()
+            var html = ("http://www.spotternetwork.org/feeds/csv.txt").getHtmlWithNewLine()
             val reportData = html.replace(".*?#storm reports".toRegex(), "")
             process(reportData)
             html = html.replace("#storm reports.*?$".toRegex(), "")
-            val lines = html.split("<br>").dropLastWhile { it.isEmpty() }
+            val lines = html.split(GlobalVariables.newline).dropLastWhile { it.isEmpty() }
             lines.forEach { line ->
                 val items = line.split(";;").dropLastWhile { it.isEmpty() }
                 if (items.size > 15) {
@@ -85,10 +86,10 @@ object SpotterUtil {
 
     // need to return an array of x ( lat ) and an array of y ( lon ) where long is positive
     private fun process(text: String) {
-        val lines = text.split("<br>").dropLastWhile { it.isEmpty() }
+        val lines = text.split(GlobalVariables.newline).dropLastWhile { it.isEmpty() }
         lines.forEach { line ->
             val items = line.split(";;").dropLastWhile { it.isEmpty() }
-            if (items.size > 10 && !items[0].startsWith("#")) {
+            if (items.size in 11..14 && !items[0].startsWith("#")) {
                 reportsList.add(SpotterReports(items[9], items[10], items[5], items[6], items[8], items[0], items[3], items[2], items[7]))
             }
         }
