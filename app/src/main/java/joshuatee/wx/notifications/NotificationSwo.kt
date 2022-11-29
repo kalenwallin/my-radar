@@ -109,12 +109,12 @@ internal object NotificationSwo {
         val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
         (1..3).forEach { day ->
             val urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt"
-            val html = urlBlob.getHtmlSep()
-            val validTime = html.parse("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
-            val htmlBlob = html.parse("... CATEGORICAL ...(.*?&)&")
+            val html = urlBlob.getHtmlWithNewLine()
+            val validTime = html.parseAcrossLines("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
+            val htmlBlob = html.parseAcrossLines("... CATEGORICAL ...(.*?&)&")
             threatList.forEach { threat ->
                 var string = ""
-                val htmlList = htmlBlob.parseColumn(threat.substring(1) + "(.*?)[A-Z&]")
+                val htmlList = htmlBlob.parseColumnAcrossLines(threat.substring(1) + "(.*?)[A-Z&]")
                 htmlList.forEach {
                     string += UtilityNotification.storeWatchMcdLatLon(it)
                     string = string.replace(" 99.99 99.99 ", " ") // need for the way SPC ConvO seperates on 8 's
@@ -199,14 +199,14 @@ internal object NotificationSwo {
         val threatList = listOf("SPC30percent", "SPC15percent")
         var urlBlob = UtilityString.getHtmlAndParse("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/", "CLICK TO GET <a href=.(.*?txt).>WUUS48 PTSD48</a>")
         urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}$urlBlob"
-        var html = urlBlob.getHtmlSep()
-        val validTime = html.parse("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
-        html = html.replace("<br>", " ").replace("0.30", "SPC30percent").replace("0.15", "SPC15percent")
+        var html = urlBlob.getHtmlWithNewLine()
+        val validTime = html.parseAcrossLines("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
+        html = html.replace(GlobalVariables.newline, " ").replace("0.30", "SPC30percent").replace("0.15", "SPC15percent")
         (4..8).forEach { day ->
-            val htmlBlob = html.parse("SEVERE WEATHER OUTLOOK POINTS DAY $day(.*?&)&") // was (.*?)&&
+            val htmlBlob = html.parseAcrossLines("SEVERE WEATHER OUTLOOK POINTS DAY $day(.*?&)&") // was (.*?)&&
             threatList.forEach { threat ->
                 var string = ""
-                val htmlList = htmlBlob.parseColumn(threat.substring(1) + "(.*?)[A-Z&]")
+                val htmlList = htmlBlob.parseColumnAcrossLines(threat.substring(1) + "(.*?)[A-Z&]")
                 htmlList.forEach {
                     string += UtilityNotification.storeWatchMcdLatLon(it)
                     string = string.replace(" 99.99 99.99 ", " ") // need for the way SPC ConvO seperates on 8 's
