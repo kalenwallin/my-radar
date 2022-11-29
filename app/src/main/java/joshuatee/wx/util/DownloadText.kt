@@ -86,7 +86,8 @@ object DownloadText {
             prod.contains("SPCMCD") -> {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/md$no.html"
-                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
+//                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
+                text = textUrl.getHtmlSep().parse(RegExp.pre2Pattern)
                 text = text.replace("^<br><br>".toRegex(), "")
                 if (UIPreferences.nwsTextRemovelinebreaks) {
                     text = text.replace("<br><br>", "<BR><BR>")
@@ -97,7 +98,8 @@ object DownloadText {
             prod.contains("SPCWAT") -> {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww$no.html"
-                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
+//                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
+                text = textUrl.getHtmlSep().parse(RegExp.pre2Pattern)
                 text = text.replace("^<br>".toRegex(), "")
                 if (UIPreferences.nwsTextRemovelinebreaks) {
                     text = text.replace("<br><br>", "<BR><BR>")
@@ -107,7 +109,8 @@ object DownloadText {
             prod.contains("WPCMPD") -> {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd_multi.php?md=$no"
-                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
+//                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
+                text = textUrl.getHtmlSep().parse(RegExp.pre2Pattern)
                 text = text.replace("^<br>".toRegex(), "")
                 text = text.replace("^ <br>".toRegex(), "")
                 if (UIPreferences.nwsTextRemovelinebreaks) {
@@ -324,7 +327,8 @@ object DownloadText {
         val t1 = prod.substring(0, 3)
         val t2 = prod.substring(3)
         val url = "https://forecast.weather.gov/product.php?site=NWS&product=$t1&issuedby=$t2&version=$version"
-        var text = UtilityString.getHtmlAndParseSep(url, RegExp.prePattern)
+//        var text = UtilityString.getHtmlAndParseSep(url, RegExp.prePattern)
+        var text = url.getHtmlSep().parse(RegExp.prePattern)
         text = text.replace(
                 "Graphics available at <a href=\"${GlobalVariables.nwsWPCwebsitePrefix}/basicwx/basicwx_wbg.php\"><u>www.wpc.ncep.noaa.gov/basicwx/basicwx_wbg.php</u></a>",
                 ""

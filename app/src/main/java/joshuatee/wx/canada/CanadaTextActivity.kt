@@ -26,6 +26,8 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ScrollView
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
+import joshuatee.wx.Extensions.getHtmlSep
+import joshuatee.wx.Extensions.parse
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
@@ -77,7 +79,8 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         html = if (product != "https://weather.gc.ca/forecast/public_bulletins_e.html?Bulletin=fpcn48.cwao") {
             DownloadText.byProduct(this, product)
         } else {
-            UtilityString.getHtmlAndParseSep(product, "<pre>(.*?)</pre>")
+//            UtilityString.getHtmlAndParseSep(product, "<pre>(.*?)</pre>")
+            product.getHtmlSep().parse("<pre>(.*?)</pre>")
         }
     }
 

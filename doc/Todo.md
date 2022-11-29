@@ -5,7 +5,6 @@ rename radarForLocation in locfrag -> radarForLocationIndex
 remove usage of String.getHtmlSep()
 * CapAlert
 * UtilityString
-* NexradDownload
 * NotificationSpcFireWeather
 * CapAlert
 
