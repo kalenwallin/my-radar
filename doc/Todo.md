@@ -7,6 +7,7 @@ remove usage of String.getHtmlSep()
 * UtilityString
 * NotificationSpcFireWeather
 * CapAlert
+* DownloadText
 
 ## Refactor
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
