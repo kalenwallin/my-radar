@@ -47,6 +47,7 @@ import joshuatee.wx.settings.SettingsLocationGenericActivity
 import joshuatee.wx.settings.SettingsMainActivity
 import joshuatee.wx.settings.SettingsRadarActivity
 import joshuatee.wx.settings.UtilityLocation
+import joshuatee.wx.spc.LsrByWfoActivity
 import joshuatee.wx.spc.SpcCompmapActivity
 import joshuatee.wx.spc.SpcFireOutlookActivity
 import joshuatee.wx.spc.SpcFireOutlookSummaryActivity
@@ -145,6 +146,10 @@ class Route() {
 
         fun locationEdit(context: Context, locationNumber: String) {
             Route(context, SettingsLocationGenericActivity::class.java, SettingsLocationGenericActivity.LOC_NUM, arrayOf(locationNumber))
+        }
+
+        fun lsrByWfo(context: Context) {
+            Route(context, LsrByWfoActivity::class.java, LsrByWfoActivity.URL, arrayOf(Location.wfo, "LSR"))
         }
 
         fun mcd(context: Context, number: String, type: String) {
