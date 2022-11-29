@@ -68,16 +68,20 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.awcmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
+        setupUI()
+        sector = Utility.readPref(this, prefTokenSector, sector)
+        product = Utility.readPref(this, prefTokenProduct, product)
+        navDrawer.index = UtilityAwcRadarMosaic.sectors.indexOf(sector)
+        getContent(product)
+    }
+
+    private fun setupUI() {
         navDrawer = NavDrawer(this, UtilityAwcRadarMosaic.labels, UtilityAwcRadarMosaic.sectors) { getContent(product) }
         image = TouchImage(this, toolbar, R.id.iv, navDrawer, "")
         objectAnimate = ObjectAnimate(this, image)
         objectToolbar.connectClick { navDrawer.open() }
         image.setMaxZoom(8.0f)
         image.connect(navDrawer) { getContent(product) }
-        sector = Utility.readPref(this, prefTokenSector, sector)
-        product = Utility.readPref(this, prefTokenProduct, product)
-        navDrawer.index = UtilityAwcRadarMosaic.sectors.indexOf(sector)
-        getContent(product)
     }
 
     override fun onRestart() {
