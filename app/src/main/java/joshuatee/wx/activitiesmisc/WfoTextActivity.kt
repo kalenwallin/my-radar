@@ -110,8 +110,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         setupUI()
         setupProductSite()
         title = product
-        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(cardText.getView(), scrollView))
-        imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
+
         getContent()
     }
 
@@ -125,6 +124,8 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box.addWidget(cardText)
         star = objectToolbarBottom.getFavIcon()
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
+        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(cardText.getView(), scrollView))
+        imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
     }
 
     private fun setupProductSite() {
