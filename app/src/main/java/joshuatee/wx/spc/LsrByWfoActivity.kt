@@ -191,7 +191,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             toolbar.subtitle = "Showing: None"
         } else {
             var maxVersions = To.int(numberLSR)
-            toolbar.subtitle = "Showing: " + (maxVersions - 1).toString()
+            toolbar.subtitle = "Showing: " + To.string(maxVersions)
             if (maxVersions > 30) {
                 maxVersions = 30
             }

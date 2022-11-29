@@ -104,6 +104,13 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val arguments = intent.getStringArrayExtra(DAY)!!
         dayArgument = arguments[0]
         setTitle("() Storm Reports -", dayArgument + helpTitle)
+        setupUI()
+        initializeData()
+        setupNavDrawer()
+        getContent()
+    }
+
+    private fun setupUI() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         boxImage = VBox(this)
@@ -114,9 +121,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         boxImage.addWidget(image)
         objectToolbarBottom.connect(this)
         objectToolbarBottom.hide(R.id.action_playlist)
-        initializeData()
-        setupNavDrawer()
-        getContent()
     }
 
     private fun initializeData() {
