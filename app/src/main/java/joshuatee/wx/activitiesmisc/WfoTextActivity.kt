@@ -107,6 +107,15 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_afd, R.menu.afd)
         arguments = intent.getStringArrayExtra(URL)!!
         wfo = arguments[0]
+        setupUI()
+        setupProductSite()
+        title = product
+        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(cardText.getView(), scrollView))
+        imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
+        getContent()
+    }
+
+    private fun setupUI() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         objectToolbarBottom.connect(this)
@@ -116,11 +125,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         box.addWidget(cardText)
         star = objectToolbarBottom.getFavIcon()
         notificationToggle = toolbarBottom.menu.findItem(R.id.action_notif_text_prod)
-        setupProductSite()
-        title = product
-        imageMap = ObjectImageMap(this, R.id.map, objectToolbar, objectToolbarBottom, listOf<View>(cardText.getView(), scrollView))
-        imageMap.connect(::mapSwitch, UtilityImageMap::mapToWfo)
-        getContent()
     }
 
     private fun setupProductSite() {
