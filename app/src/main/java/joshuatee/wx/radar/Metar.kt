@@ -227,7 +227,7 @@ internal object Metar {
     //
     fun findClosestMetar(context: Context, location: LatLon): String {
         val localMetarSite = findClosestObsSite(context, location)
-        return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSite.name + ".TXT").getHtmlSep().replace("<br>", GlobalVariables.newline)
+        return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSite.name + ".TXT").getHtmlWithNewLine()
     }
 
     //

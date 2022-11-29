@@ -31,7 +31,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ContextMenu.ContextMenuInfo
 import android.widget.ScrollView
-import joshuatee.wx.Extensions.getHtmlSep
 import joshuatee.wx.Extensions.getHtmlWithNewLine
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
@@ -45,7 +44,6 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.radar.NexradUtil
-import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.CardStormReportItem
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.DatePicker

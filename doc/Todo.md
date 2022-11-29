@@ -8,6 +8,8 @@ remove usage of String.getHtmlSep()
 * UtilityString
 * more ...
 
+SpotterUtil naming?
+
 ## Refactor
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
