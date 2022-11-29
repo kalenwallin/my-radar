@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55757 2022_11_29
+* [REF] For DownloadText Watch, MCD, MPD do not use getHtmlSep. Requires downstream changes in SpcMcdWatchShowActivity.kt
 
 ## 55756 2022_11_29
 * [REF] replace String.getHtmlSep() with String.getHtmlWithNewLine() in UtilityCanada.kt NotificationSwo.kt NexradDownload.kt

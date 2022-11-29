@@ -33,6 +33,7 @@ object RegExp {
     val mpdPattern: Pattern = Pattern.compile(">MPD #(.*?)</a></strong>")
     val prePattern: Pattern = Pattern.compile("<pre.*?>(.*?)</pre>")
     val pre2Pattern: Pattern = Pattern.compile("<pre>(.*?)</pre>")
+    val pre2: String = "<pre>(.*?)</pre>"
 
     val space: Pattern = Pattern.compile(" ")
     val colon: Pattern = Pattern.compile(":")
