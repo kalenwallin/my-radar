@@ -57,12 +57,16 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         super.onCreate(savedInstanceState, R.layout.activity_usalertsdetail, R.menu.usalerts_detail)
         arguments = intent.getStringArrayExtra(URL)!!
         alertUrl = arguments[0]
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         box = VBox.fromResource(this)
         Card(this, R.id.cardView)
         objectToolbarBottom.hide(R.id.action_playlist)
         objectToolbarBottom.connect(this)
         alertDetail = AlertDetail(this, box)
-        getContent()
     }
 
     override fun onRestart() {
