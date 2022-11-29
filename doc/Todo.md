@@ -3,12 +3,8 @@
 rename radarForLocation in locfrag -> radarForLocationIndex
 
 remove usage of String.getHtmlSep()
-* SpcStormReportsActivity
 * CapAlert
-* SwoDayOne
-* WpcFronts
 * DownloadText
-* ObjectMetar
 * UtilityString
 * more ...
 
