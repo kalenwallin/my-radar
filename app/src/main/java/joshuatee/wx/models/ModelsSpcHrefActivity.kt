@@ -107,12 +107,12 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         om = ObjectModel(this, arguments[1], arguments[0])
-        objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
     }
 
     private fun setupUI() {
+        objectToolbarBottom.connect(this)
         with (objectToolbarBottom) {
             timeMenuItem = find(R.id.action_time)
             runMenuItem = find(R.id.action_run)

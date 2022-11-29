@@ -113,12 +113,12 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             }
         }
         om = ObjectModel(this, prefModelToken, numberOfPanes)
-        objectToolbarBottom.connect(this)
         setupUI()
         setupModel()
     }
 
     private fun setupUI() {
+        objectToolbarBottom.connect(this)
         if (om.modelType == ModelType.SPCHRRR) {
             overlayImg.addAll(listOf(*TextUtils.split(Utility.readPref(this, "SPCHRRR_OVERLAY", ""), ":")))
         }
