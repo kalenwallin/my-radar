@@ -86,14 +86,18 @@ class GoesActivity : VideoRecordActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.goes16, iconsEvenlySpaced = true, bottomToolbar = false)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         arguments = intent.getStringArrayExtra(RID)!!
+        setupUI()
+        readPrefs()
+        getContent(sector)
+    }
+
+    private fun setupUI() {
         navDrawer = NavDrawer(this, UtilityGoes.labels, UtilityGoes.codes) { getContent(sector) }
         touchImage = TouchImage(this, toolbar, R.id.iv, navDrawer, "")
         objectAnimate = ObjectAnimate(this, touchImage)
         objectToolbar.connectClick { navDrawer.open() }
         touchImage.setMaxZoom(8.0f)
         touchImage.connect(navDrawer) { getContent(sector) }
-        readPrefs()
-        getContent(sector)
     }
 
     private fun getContent(sector: String) {
