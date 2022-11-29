@@ -54,12 +54,13 @@ object UtilityShare {
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         } finally {
-            if (fos != null)
+            if (fos != null) {
                 try {
                     fos.close()
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
                 }
+            }
         }
         val formattedDate = ObjectDateTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
         val intentBuilder = IntentBuilder(context)
@@ -78,9 +79,11 @@ object UtilityShare {
     fun text(context: Context, subject: String, text: String) {
         val formattedDate = ObjectDateTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
         val sharingIntent = Intent(Intent.ACTION_SEND)
-        sharingIntent.type = "text/plain"
-        sharingIntent.putExtra(Intent.EXTRA_SUBJECT, "$subject $formattedDate")
-        sharingIntent.putExtra(Intent.EXTRA_TEXT, text)
+        with (sharingIntent) {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "$subject $formattedDate")
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
         context.startActivity(Intent.createChooser(sharingIntent, "Share via"))
     }
 
