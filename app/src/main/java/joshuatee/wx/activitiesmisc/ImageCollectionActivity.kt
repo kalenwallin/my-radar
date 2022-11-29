@@ -76,13 +76,18 @@ class ImageCollectionActivity : VideoRecordActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.imagecollection, iconsEvenlySpaced = true, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(TYPE)!!
-        imageCollection = ImagesCollection.map[arguments[0]]!!
+        val typeOfCollection = arguments[0]
+        setupUI(typeOfCollection)
+        getContent()
+    }
+
+    private fun setupUI(typeOfCollection: String) {
+        imageCollection = ImagesCollection.map[typeOfCollection]!!
         navDrawer = NavDrawer(this, imageCollection.labels, imageCollection.urls, ::getContent)
         touchImage = TouchImage(this, toolbar, R.id.iv, navDrawer, imageCollection.prefTokenIdx)
         touchImage.connect(navDrawer, ::getContent)
         navDrawer.index = Utility.readPrefInt(this, imageCollection.prefTokenIdx, 0)
         objectToolbar.connectClick { navDrawer.open() }
-        getContent()
     }
 
     override fun onRestart() {
