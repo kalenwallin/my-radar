@@ -49,16 +49,16 @@ class SpcCompmapActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.shared_multigraphics, false)
-        touchImage = TouchImage(this, R.id.iv)
-        setupNavDrawer()
-        objectToolbar.connectClick { navDrawer.open() }
+        setupUI()
         setupLayerString()
         getContent()
     }
 
-    private fun setupNavDrawer() {
+    private fun setupUI() {
+        touchImage = TouchImage(this, R.id.iv)
         navDrawer = NavDrawer(this, paramList)
         navDrawer.connect(::navDrawerSelected)
+        objectToolbar.connectClick { navDrawer.open() }
     }
 
     private fun navDrawerSelected(position: Int) {
