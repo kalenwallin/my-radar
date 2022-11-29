@@ -36,8 +36,6 @@ fun Array<String>.safeGet(index: Int) = Utility.safeGet(this, index)
 
 fun List<String>.safeGet(index: Int) = Utility.safeGet(this, index)
 
-fun String.parse(match: String) = UtilityString.parse(this, match)
-
 fun String.condenseSpace()= this.replace("\\s+".toRegex(), " ")
 
 fun String.removeHtml() = this.replace(Regex("\\<[^>]*>"),"")
@@ -51,6 +49,10 @@ fun String.insert(index: Int, string: String) = StringBuilder(this).insert(index
 
 fun String.parse(pattern: Pattern) = UtilityString.parse(this, pattern)
 
+fun String.parse(match: String) = UtilityString.parse(this, match)
+
+fun String.parseAcrossLines(match: String) = UtilityString.parseAcrossLines(this, match)
+
 fun String.parseFirst(pattern: String) = UtilityString.parse(this, pattern)
 
 fun String.parseFirst(pattern: Pattern) = UtilityString.parse(this, pattern)
@@ -58,6 +60,8 @@ fun String.parseFirst(pattern: Pattern) = UtilityString.parse(this, pattern)
 fun String.parseColumn(match: String) = UtilityString.parseColumn(this, match)
 
 fun String.parseColumn(pattern: Pattern) = UtilityString.parseColumn(this, pattern)
+
+fun String.parseColumnAcrossLines(match: String) = UtilityString.parseColumnAcrossLines(this, match)
 
 fun String.getImage() = UtilityNetworkIO.getBitmapFromUrl(this)
 

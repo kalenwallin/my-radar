@@ -23,9 +23,7 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.graphics.Color
-import joshuatee.wx.Extensions.getHtmlSep
-import joshuatee.wx.Extensions.parse
-import joshuatee.wx.Extensions.parseColumn
+import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.DownloadTimer
@@ -63,15 +61,17 @@ internal object SwoDayOne {
 		&&*/
             val threatList = listOf("HIGH", "MDT", "ENH", "SLGT", "MRGL")
             val day = 1
-            val html = ("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt").getHtmlSep()
-            val htmlChunk = html.parse("... CATEGORICAL ...(.*?&)&")
+//            val html = ("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt").getHtmlSep()
+            val html = ("${GlobalVariables.nwsSPCwebsitePrefix}/products/outlook/KWNSPTSDY" + day.toString() + ".txt").getHtmlWithNewLine()
+
+            val htmlChunk = html.parseAcrossLines("... CATEGORICAL ...(.*?&)&")
             threatList.indices.forEach { threatIndex ->
                 var data = ""
                 val threatLevelCode = threatList[threatIndex]
-                val htmlList = htmlChunk.parseColumn(threatLevelCode.substring(1) + "(.*?)[A-Z&]")
+                val htmlList = htmlChunk.parseColumnAcrossLines(threatLevelCode.substring(1) + "(.*?)[A-Z&]")
                 val warningList = mutableListOf<Double>()
                 htmlList.forEach { polygon ->
-                    val coordinates = polygon.parseColumn("([0-9]{8}).*?")
+                    val coordinates = polygon.parseColumnAcrossLines("([0-9]{8}).*?")
                     coordinates.forEach { coordinate ->
                         data += LatLon(coordinate).print()
                     }

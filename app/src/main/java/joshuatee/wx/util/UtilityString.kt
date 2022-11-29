@@ -191,6 +191,19 @@ object UtilityString {
         emptyList()
     }
 
+    fun parseColumnAcrossLines(s: String, match: String): List<String> = try {
+        val result = mutableListOf<String>()
+        val pattern = Pattern.compile(match, Pattern.DOTALL)
+        val m = pattern.matcher(s)
+        while (m.find()) {
+            result.add(m.group(1)!!)
+        }
+        result
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        emptyList()
+    }
+
     fun parseColumnAll(s: String, pattern: Pattern): List<String> = try {
         val result = mutableListOf<String>()
         val m = pattern.matcher(s)

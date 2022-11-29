@@ -4,6 +4,7 @@
 
 ## 55755 2022_11_29
 * [REF] misc
+* [REF] replace String.getHtmlSep() with String.getHtmlWithNewLine() in WpcFronts.kt
 
 ## 55754 2022_11_28
 * [REF] misc
