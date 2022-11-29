@@ -82,7 +82,7 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun update() {
-        cardText.setTextAndTranslate(Utility.fromHtml(html))
+        cardText.setTextAndTranslate(html)
         Utility.writePref(this, "CA_TEXT_LASTUSED", product)
     }
 

@@ -156,8 +156,8 @@ object DownloadText {
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }
             prod.startsWith("FXCN01") -> {
-                text = ("https://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/").getHtmlSep()
-                val dateList = UtilityString.parseColumn(text, "href=\"([0-9]{8})/\"")
+                text = ("https://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/").getHtmlWithNewLine()
+                val dateList = UtilityString.parseColumnAcrossLines(text, "href=\"([0-9]{8})/\"")
                 val dateString = dateList.last()
                 val daysAndRegion = prod.replace("FXCN01_", "").lowercase(Locale.US)
                 text = ("https://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/" + dateString + "/fx_" + daysAndRegion + "_" + dateString + "00.html")
@@ -167,22 +167,22 @@ object DownloadText {
             }
             prod.startsWith("VFD") -> {
                 val t2 = prod.substring(3)
-                text = (GlobalVariables.nwsAWCwebsitePrefix + "/fcstdisc/data?cwa=K$t2").getHtmlSep()
-                text = text.parse("<!-- raw data starts -->(.*?)<!-- raw data ends -->")
-                text = text.replace(Regex("<br>\\s+<br>\\s+"), GlobalVariables.newline).removeHtml()
+                text = (GlobalVariables.nwsAWCwebsitePrefix + "/fcstdisc/data?cwa=K$t2").getHtmlWithNewLine()
+                text = text.parseAcrossLines("<!-- raw data starts -->(.*?)<!-- raw data ends -->")
+                text = text.removeLineBreaks().removeHtml()
             }
-            prod.contains("FPCN48") -> text = "${GlobalVariables.nwsRadarPub}/data/raw/fp/fpcn48.cwao..txt".getHtmlSep()
+            prod.contains("FPCN48") -> text = "${GlobalVariables.nwsRadarPub}/data/raw/fp/fpcn48.cwao..txt".getHtmlWithNewLine()
             prod.contains("PMDTHR") -> {
                 val url = GlobalVariables.nwsCPCNcepWebsitePrefix + "/products/predictions/threats/threats.php"
-                text = url.getHtmlSep()
-                text = text.parse("<div id=\"discDiv\">(.*?)</div>")
-                text = text.replace("<br><br>", GlobalVariables.newline).removeHtml()
+                text = url.getHtmlWithNewLine()
+                text = text.parseAcrossLines("<div id=\"discDiv\">(.*?)</div>")
+                text = text.removeLineBreaks().removeHtml()
             }
             prod.contains("USHZD37") -> {
                 val url = "https://www.wpc.ncep.noaa.gov/threats/threats.php"
-                text = url.getHtmlSep()
-                text = text.parse("<div class=.haztext.>(.*?)</div>")
-                text = text.replace("<br><br>", GlobalVariables.newline)
+                text = url.getHtmlWithNewLine()
+                text = text.parseAcrossLines("<div class=.haztext.>(.*?)</div>")
+                text = text.removeHtml()
             }
             prod.contains("PMD30D") -> {
                 val textUrl = GlobalVariables.tgftpSitePrefix + "/data/raw/fx/fxus07.kwbc.pmd.30d.txt"
@@ -205,9 +205,8 @@ object DownloadText {
             prod.startsWith("FTM") -> {
                 val radarSite = prod.substring(3, 6)
                 val url = "https://forecast.weather.gov/product.php?site=NWS&product=FTM&issuedby=$radarSite"
-                text = url.getHtmlSep()
+                text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPreLsr(text)
-                text = text.replace("<br>", "\n")
             }
             prod.startsWith("RWR") -> {
                 val product = prod.substring(0, 3)
@@ -216,18 +215,15 @@ object DownloadText {
                 val state = locationName.split(",")[0]
                 val url = "https://forecast.weather.gov/product.php?site=$location&issuedby=$state&product=$product"
                 // https://forecast.weather.gov/product.php?site=ILX&issuedby=IL&product=RWR
-                text = url.getHtmlSep()
+                text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPreLsr(text)
-                text = text.replace("<br>", "\n")
             }
             prod.startsWith("NSH") || (prod.startsWith("RTP") && prod.length == 6) -> {
                 val product = prod.substring(0, 3)
                 val location = prod.substring(3).replace("%", "")
                 val url = "https://forecast.weather.gov/product.php?site=$location&issuedby=$location&product=$product"
-                // https://forecast.weather.gov/product.php?site=ILX&issuedby=IL&product=RWR
-                text = url.getHtmlSep()
+                text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPreLsr(text)
-                text = text.replace("<br>", "\n")
             }
             prod.startsWith("RTP") && prod.length == 5 -> {
                 val product = prod.substring(0, 3)
@@ -244,9 +240,8 @@ object DownloadText {
                 val location = prod.substring(3, 6).replace("%", "")
                 val wfo = prod.substring(6).replace("%", "")
                 // TODO each WFO has multiple locations for this product
-                text = "https://forecast.weather.gov/product.php?site=$wfo&product=CLI&issuedby=$location".getHtmlSep()
+                text = "https://forecast.weather.gov/product.php?site=$wfo&product=CLI&issuedby=$location".getHtmlWithNewLine()
                 text = UtilityString.extractPreLsr(text)
-                text = text.replace("<br>", "\n")
             }
             prod.contains("CTOF") -> text = "Celsius to Fahrenheit table" + GlobalVariables.newline + UtilityMath.celsiusToFahrenheitTable()
             else -> {
