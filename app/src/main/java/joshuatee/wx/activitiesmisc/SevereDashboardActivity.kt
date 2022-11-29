@@ -84,6 +84,11 @@ class SevereDashboardActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         box = VBox.fromResource(this)
         boxImages = VBox(this)
         boxWarnings = VBox(this)
@@ -92,7 +97,6 @@ class SevereDashboardActivity : BaseActivity() {
         if (UtilityUI.isLandScape(this)) {
             imagesPerRow = 3
         }
-        getContent()
     }
 
     override fun onRestart() {
