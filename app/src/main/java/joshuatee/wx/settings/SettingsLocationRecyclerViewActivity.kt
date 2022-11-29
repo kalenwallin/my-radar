@@ -48,12 +48,16 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_recyclerview, null, false)
         Fab(this, R.id.fab_add) { addLocation() }
         updateList()
+        setupUI()
+        updateTitle()
+        getContent()
+    }
+
+    private fun setupUI() {
         settingsLocationAdapterList = SettingsLocationAdapterList(locations)
         settingsLocationAdapterList.setListener(::itemSelected)
         recyclerView = RecyclerViewGeneric(this, R.id.card_list)
         recyclerView.adapter = settingsLocationAdapterList
-        updateTitle()
-        getContent()
     }
 
     private fun getContent() {
