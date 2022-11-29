@@ -70,18 +70,22 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(URL)!!
-        navDrawer = NavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
-        touchImage = TouchImage(this, toolbar, R.id.iv, navDrawer, "")
-        objectAnimate = ObjectAnimate(this, touchImage)
-        objectToolbar.connectClick { navDrawer.open() }
-        touchImage.setMaxZoom(8.0f)
-        touchImage.connect(navDrawer) { getContent() }
+        setupUI()
         if (arguments.isNotEmpty() && arguments[0] != "") {
             sector = Utility.readPref(this, prefTokenSector, sector)
             saveLocation = true
         }
         navDrawer.index = UtilityNwsRadarMosaic.sectors.indexOf(sector)
         getContent()
+    }
+
+    private fun setupUI() {
+        navDrawer = NavDrawer(this, UtilityNwsRadarMosaic.labels, UtilityNwsRadarMosaic.sectors) { getContent() }
+        touchImage = TouchImage(this, toolbar, R.id.iv, navDrawer, "")
+        objectAnimate = ObjectAnimate(this, touchImage)
+        objectToolbar.connectClick { navDrawer.open() }
+        touchImage.setMaxZoom(8.0f)
+        touchImage.connect(navDrawer) { getContent() }
     }
 
     override fun onRestart() {
