@@ -2,6 +2,16 @@
 
 rename radarForLocation in locfrag -> radarForLocationIndex
 
+remove usage of String.getHtmlSep()
+* SpcStormReportsActivity
+* CapAlert
+* SwoDayOne
+* WpcFronts
+* DownloadText
+* ObjectMetar
+* UtilityString
+* more ...
+
 ## Refactor
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar

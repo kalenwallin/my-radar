@@ -35,6 +35,7 @@ import okhttp3.Request
 object UtilityNetworkIO {
 
     // String.getHtml()
+    // output has newlines removed
     fun getStringFromUrl(url: String): String {
         Utility.logDownload("getStringFromUrl: $url")
         val out = StringBuilder(5000)
@@ -81,6 +82,7 @@ object UtilityNetworkIO {
     }
 
     // String.getHtmlSep()
+    // output has newlines removed and a different separator added
     fun getStringFromUrlWithSeparator(url: String): String {
         Utility.logDownload("getStringFromUrlWithSeparator: $url")
         val breakStr = "ABC123_456ZZ"
@@ -88,7 +90,8 @@ object UtilityNetworkIO {
         try {
             val request = Request.Builder().url(url).build()
             val response = MyApplication.httpClient.newCall(request).execute()
-            val bufferedReader = BufferedReader(InputStreamReader(BufferedInputStream(response.body!!.byteStream())))
+            val inputStream = BufferedInputStream(response.body!!.byteStream())
+            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
             var line: String? = bufferedReader.readLine()
             while (line != null) {
                 out.append(line)
