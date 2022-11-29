@@ -110,7 +110,6 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         setupUI()
         setupProductSite()
         title = product
-
         getContent()
     }
 
