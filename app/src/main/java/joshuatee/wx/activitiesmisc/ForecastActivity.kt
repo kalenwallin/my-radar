@@ -73,6 +73,11 @@ class ForecastActivity : BaseActivity() {
         val arguments = intent.getStringArrayExtra(URL)!!
         latLon = LatLon(arguments[0], arguments[1])
         setTitle("Forecast for", latLon.prettyPrint())
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         cardCurrentConditions = CardCurrentConditions(this, 2)
@@ -84,7 +89,6 @@ class ForecastActivity : BaseActivity() {
             addLayout(boxHazards)
             addLayout(boxForecast)
         }
-        getContent()
     }
 
     override fun onRestart() {
