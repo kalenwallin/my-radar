@@ -78,6 +78,11 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 calledFromHomeScreen = true
             }
         }
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         touchImage = TouchImage(this, R.id.img)
         touchImage.connectClick(this)
         touchImage.connect2(::showNextImg, ::showPrevImg)
@@ -85,7 +90,6 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
         navDrawerCombo = NavDrawerCombo(this, UtilityWpcImages.groups, UtilityWpcImages.longCodes, UtilityWpcImages.shortCodes, "WPG_IMG")
         navDrawerCombo.connect(::getContent)
         objectToolbar.connectClick { navDrawerCombo.open() }
-        getContent()
     }
 
     override fun onRestart() {
