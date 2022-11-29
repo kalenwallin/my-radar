@@ -70,6 +70,12 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         day = arguments[0]
         title = "Day $day Convective Outlook"
         downloadTimer = DownloadTimer("ACTIVITY_SPC_SWO_SUMMARY_$day")
+        setupUI()
+        setupShareMenu()
+        getContent()
+    }
+
+    private fun setupUI() {
         box = VBox.fromResource(this)
         if (UtilityUI.isLandScape(this) && UtilityUI.isTablet()) {
             imagesPerRow = 4
@@ -86,8 +92,6 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         cardText = CardText(this, toolbar, toolbarBottom)
         box.addWidget(cardText)
-        setupShareMenu()
-        getContent()
     }
 
     private fun setupShareMenu() {
