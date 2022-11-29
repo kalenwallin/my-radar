@@ -132,11 +132,6 @@ object UtilityString {
         ""
     }
 
-//    fun getHtmlAndParseSep(url: String, match: String): String = url.getHtmlSep().parse(match)
-//
-//    internal fun getHtmlAndParseSep(url: String, pattern: Pattern): String =
-//            url.getHtmlSep().parse(pattern)
-
     fun parseMultiple(s: String, match: String, number: Int): List<String> = try {
         val result = MutableList(number) { "" }
         val pattern = Pattern.compile(match)
