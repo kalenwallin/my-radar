@@ -231,9 +231,11 @@ object UtilityString {
 
     fun parseXmlValue(payloadF: String?): List<String> {
         var payload = payloadF ?: ""
-        payload = payload.replace("<name>.*?</name>".toRegex() , "").replace( "</value>" , "")
+        payload = payload.replace("<name>.*?</name>".toRegex() , "")
+                         .replace( "</value>" , "")
         return GlobalVariables.xmlValuePattern.split(payload).toList()
     }
 
-    fun parseXmlExt (regexpList: List<String>, html: String): List<String> = regexpList.map { parseAcrossLines(html, it) }
+    fun parseXmlExt (regexpList: List<String>, html: String): List<String> =
+            regexpList.map { parseAcrossLines(html, it) }
 }
