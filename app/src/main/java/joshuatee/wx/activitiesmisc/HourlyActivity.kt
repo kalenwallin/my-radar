@@ -73,6 +73,11 @@ class HourlyActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_hourly, R.menu.shared_multigraphics, false)
         locationNumber = To.int(intent.getStringExtra(LOC_NUM)!!) - 1
         setTitle("Hourly Forecast", Location.getName(locationNumber))
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         card = Card(this, R.color.black, R.id.graphCard)
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
@@ -83,7 +88,6 @@ class HourlyActivity : BaseActivity() {
         cardVerticalText = CardVerticalText(this, 5, toolbar)
         box.addWidget(cardVerticalText)
         cardVerticalText.connect { scrollView.scrollTo(0, 0) }
-        getContent()
     }
 
     override fun onRestart() {
