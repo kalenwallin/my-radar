@@ -32,6 +32,7 @@ import android.view.View
 import android.view.ContextMenu.ContextMenuInfo
 import android.widget.ScrollView
 import joshuatee.wx.Extensions.getHtmlSep
+import joshuatee.wx.Extensions.getHtmlWithNewLine
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
@@ -178,13 +179,13 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun download() {
         if (firstRun) {
-            text = textUrl.getHtmlSep()
+            text = textUrl.getHtmlWithNewLine()
         }
     }
 
     private fun displayData() {
         textForShare.setLength(0)
-        val linesOfData = text.split("<br>").dropLastWhile { it.isEmpty() }
+        val linesOfData = text.split(GlobalVariables.newline).dropLastWhile { it.isEmpty() }
         mapState.clear()
         boxText.removeChildrenAndLayout()
         image.resetZoom()
