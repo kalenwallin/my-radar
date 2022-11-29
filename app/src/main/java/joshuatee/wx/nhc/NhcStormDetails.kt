@@ -59,9 +59,9 @@ class NhcStormDetails(
         goesUrl = "https://cdn.star.nesdis.noaa.gov/FLOATER/data/" + id.uppercase(Locale.US) + "/GEOCOLOR/latest.jpg"
     }
 
-    fun forTopHeader() = "$movement, $pressure mb, $intensity mph"
+    fun forTopHeader(): String = "$movement, $pressure mb, $intensity mph"
 
-    fun summaryForNotification() = name + " " + classification + GlobalVariables.newline + center + GlobalVariables.newline +
+    fun summaryForNotification(): String = name + " " + classification + GlobalVariables.newline + center + GlobalVariables.newline +
                 movement + GlobalVariables.newline + pressure + " mb" + GlobalVariables.newline + intensity + " mph"
 }
 
