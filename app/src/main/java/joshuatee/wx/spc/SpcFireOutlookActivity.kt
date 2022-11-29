@@ -62,6 +62,11 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         product = UtilitySpcFireOutlook.textProducts[dayIndex]
         imageUrl = UtilitySpcFireOutlook.urls[dayIndex]
         setTitle("Fire Weather Outlook", "SPC $product")
+        setupUI()
+        getContent()
+    }
+
+    private fun setupUI() {
         box = VBox.fromResource(this)
         objectToolbarBottom.hideRadar()
         objectToolbarBottom.connect(this)
@@ -74,7 +79,6 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         cardText = CardText(this, toolbar, toolbarBottom)
         box.addWidget(image)
         box.addWidget(cardText)
-        getContent()
     }
 
     private fun getContent() {
