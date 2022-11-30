@@ -5,6 +5,7 @@
 ## 55758 2022_11_29
 * [REF] simply DownloadText.byProduct using version as used in LsrByWfoActivity.kt and WfoTextActivity.kt
 * [REF] remove apparent unnecessary code in CapAlert.kt using String.getHtmlSep()
+* [REF] UtilityNetworkIO.kt consolidate to shared function: getStringFromUrl/getStringFromUrlWithNewLine
 
 ## 55757 2022_11_29
 * [REF] For DownloadText Watch, MCD, MPD do not use getHtmlSep. Requires downstream changes in SpcMcdWatchShowActivity.kt
