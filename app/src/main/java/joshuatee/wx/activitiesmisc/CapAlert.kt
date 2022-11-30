@@ -83,7 +83,7 @@ class CapAlert {
 
     companion object {
 
-        // used by usAlerts
+        // used by USWarningsWithRadarActivity / AlertSummary
         fun initializeFromCap(eventText: String): CapAlert {
             val capAlert = CapAlert()
             capAlert.url = eventText.parse("<id>(.*?)</id>")

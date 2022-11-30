@@ -32,8 +32,8 @@ import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 
-// https://forecast-v3.weather.gov/documentation?redirect=legacy
-// http://www.nws.noaa.gov/os/notification/pns16-35forecastgov.htm
+// https://www.weather.gov/documentation/services-web-api
+// default format via accept header is GeoJSON: application/geo+json
 
 object UtilityDownloadNws {
 
@@ -42,7 +42,7 @@ object UtilityDownloadNws {
 
     fun getHazardData(url: String): String = url.getNwsHtml()
 
-    // used for CapAlert (XML) - CONUS wide alerts activity
+    // used for USWarningsWithRadarActivity / AlertSummary / CapAlert.initializeFromCap (XML) - CONUS wide alerts activity
     fun getCap(sector: String): String = if (sector == "us") {
         getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active?region_type=land")
     } else {
