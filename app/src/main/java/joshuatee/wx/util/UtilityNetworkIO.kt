@@ -64,54 +64,8 @@ object UtilityNetworkIO {
     // output has newlines removed
     fun getStringFromUrl(url: String): String = getStringFromUrlNew(url, false)
 
-    // DELETE BELOW
-//    fun getStringFromUrl(url: String): String {
-//        Utility.logDownload("getStringFromUrl: $url")
-//        val out = StringBuilder(5000)
-//        try {
-//            val request = Request.Builder().url(url).build()
-//            val response = MyApplication.httpClient.newCall(request).execute()
-//            val inputStream = BufferedInputStream(response.body!!.byteStream())
-//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-//            var line: String? = bufferedReader.readLine()
-//            while (line != null) {
-//                out.append(line)
-//                line = bufferedReader.readLine()
-//            }
-//            bufferedReader.close()
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        } catch (e: OutOfMemoryError) {
-//            UtilityLog.handleException(e)
-//        }
-//        return out.toString()
-//    }
-
     // String.getHtmlWithNewLine()
     fun getStringFromUrlWithNewLine(url: String): String = getStringFromUrlNew(url, true)
-
-    // DELETE below
-//    fun getStringFromUrlWithNewLine(url: String): String {
-//        Utility.logDownload("getStringFromUrlWithNewLine: $url")
-//        val out = StringBuilder(5000)
-//        try {
-//            val request = Request.Builder().url(url).build()
-//            val response = MyApplication.httpClient.newCall(request).execute()
-//            val inputStream = BufferedInputStream(response.body!!.byteStream())
-//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-//            var line: String? = bufferedReader.readLine()
-//            while (line != null) {
-//                out.append(line + GlobalVariables.newline)
-//                line = bufferedReader.readLine()
-//            }
-//            bufferedReader.close()
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        } catch (e: OutOfMemoryError) {
-//            UtilityLog.handleException(e)
-//        }
-//        return out.toString()
-//    }
 
     // String.getHtmlSep()
     // output has newlines removed and a different separator added
