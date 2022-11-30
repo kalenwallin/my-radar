@@ -179,7 +179,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun update(i: Int) {
-        textList[i].setText1(Utility.fromHtml(lsrList[i]))
+        textList[i].setText1(lsrList[i])
         textList[i].typefaceMono()
     }
 

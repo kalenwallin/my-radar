@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55758 2022_11_29
+* [REF] simply DownloadText.byProduct using version as used in LsrByWfoActivity.kt and WfoTextActivity.kt
 
 ## 55757 2022_11_29
 * [REF] For DownloadText Watch, MCD, MPD do not use getHtmlSep. Requires downstream changes in SpcMcdWatchShowActivity.kt

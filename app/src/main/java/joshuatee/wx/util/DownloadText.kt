@@ -29,7 +29,6 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityLocation
 
 object DownloadText {
@@ -329,17 +328,11 @@ object DownloadText {
         val t1 = prod.substring(0, 3)
         val t2 = prod.substring(3)
         val url = "https://forecast.weather.gov/product.php?site=NWS&product=$t1&issuedby=$t2&version=$version"
-//        var text = UtilityString.getHtmlAndParseSep(url, RegExp.prePattern)
-        var text = url.getHtmlSep().parse(RegExp.prePattern)
-        text = text.replace(
-                "Graphics available at <a href=\"${GlobalVariables.nwsWPCwebsitePrefix}/basicwx/basicwx_wbg.php\"><u>www.wpc.ncep.noaa.gov/basicwx/basicwx_wbg.php</u></a>",
-                ""
-        )
-        text = text.substring(text.indexOf('>') + 1)
-        text = text.substring(text.indexOf('>') + 1)
-        text = text.substring(text.indexOf('>') + 1)
-        text = text.substring(text.indexOf('>') + 1)
-        return text
+        return if (t1 != "LSR") {
+            url.getHtmlWithNewLine().parseAcrossLines(RegExp.pre).removeLineBreaks()
+        } else {
+            url.getHtmlWithNewLine().parseAcrossLines(RegExp.pre)
+        }
     }
 
     fun radarStatusMessage(context: Context, radarSite: String): String {
