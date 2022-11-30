@@ -119,11 +119,14 @@ class CapAlert {
         fun createFromUrl(url: String): CapAlert {
             val capAlert = CapAlert()
             capAlert.url = url
-            val html = if (url.contains("urn:oid")) {
-                UtilityDownloadNws.getStringFromUrlSep(url)
-            } else {
-                url.getHtmlSep()
-            }
+            val html = UtilityDownloadNws.getStringFromUrlSep(url)
+//            UtilityLog.d("wx", ":::" + url)
+//            val html = if (url.contains("urn:oid")) {
+//                UtilityDownloadNws.getStringFromUrlSep(url)
+//            } else {
+//                UtilityLog.d("wx", "::: SEP")
+//                url.getHtmlSep()
+//            }
             capAlert.points = getWarningsFromJson(html)
             capAlert.title = html.parse("\"headline\": \"(.*?)\"")
             capAlert.summary = html.parse("\"description\": \"(.*?)\"")
