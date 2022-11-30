@@ -34,7 +34,7 @@ import okhttp3.Request
 
 object UtilityNetworkIO {
 
-    fun getStringFromUrlNew(url: String, withNewLine: Boolean): String {
+    private fun getStringFromUrlNew(url: String, withNewLine: Boolean): String {
         Utility.logDownload("getStringFromUrlNew $withNewLine: $url")
         val out = StringBuilder(5000)
         try {
