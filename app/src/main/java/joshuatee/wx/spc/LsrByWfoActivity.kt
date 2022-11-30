@@ -115,7 +115,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_fav -> toggleFavorite()
             R.id.action_map -> imageMap.toggleMap()
-            R.id.action_share -> UtilityShare.text(this, "LSR$wfo", Utility.fromHtml(lsrList.toString()))
+            R.id.action_share -> UtilityShare.text(this, "LSR$wfo", lsrList.toString())
             else -> return super.onOptionsItemSelected(item)
         }
         return true
