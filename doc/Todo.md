@@ -4,7 +4,6 @@ rename radarForLocation in locfrag -> radarForLocationIndex
 UtilityNotification.storeWatchMcdLatLon - move
 
 remove usage of String.getHtmlSep()
-* CapAlert
 * NotificationSpcFireWeather
 * CapAlert
 
