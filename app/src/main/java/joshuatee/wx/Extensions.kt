@@ -45,6 +45,10 @@ fun String.removeLineBreaks() = this.replace("\n", "ABC123")
         .replace("ABC123", " ")
         .replace("  ", " ")
 
+fun String.removeLineBreaksCap() = this.replace("\\n\\n", "ABC123")
+        .replace("\\n", " ")
+        .replace("ABC123", "\n\n")
+
 fun String.insert(index: Int, string: String) = StringBuilder(this).insert(index, string).toString()
 
 fun String.parse(pattern: Pattern) = UtilityString.parse(this, pattern)

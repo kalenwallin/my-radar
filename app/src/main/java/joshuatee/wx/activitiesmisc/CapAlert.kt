@@ -132,9 +132,10 @@ class CapAlert {
             capAlert.summary = html.parse("\"description\": \"(.*?)\"")
             capAlert.instructions = html.parse("\"instruction\": \"(.*?)\"")
             capAlert.area = html.parse("\"areaDesc\": \"(.*?)\"")
-            capAlert.summary = capAlert.summary.replace("\\n\\n", "ABC123")
-            capAlert.summary = capAlert.summary.replace("\\n", " ")
-            capAlert.summary = capAlert.summary.replace("ABC123", "\n\n")
+            capAlert.summary = capAlert.summary.removeLineBreaksCap()
+//            capAlert.summary = capAlert.summary.replace("\\n\\n", "ABC123")
+//            capAlert.summary = capAlert.summary.replace("\\n", " ")
+//            capAlert.summary = capAlert.summary.replace("ABC123", "\n\n")
             capAlert.vtec = UtilityString.parse(html, RegExp.warningVtecPattern)
             capAlert.instructions = capAlert.instructions.replace("\\n", " ")
 
