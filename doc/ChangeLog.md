@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55759 2022_11_30
+
 ## 55758 2022_11_30
 * [REF] simply DownloadText.byProduct using version as used in LsrByWfoActivity.kt and WfoTextActivity.kt
 * [REF] remove apparent unnecessary code in CapAlert.kt using String.getHtmlSep()
