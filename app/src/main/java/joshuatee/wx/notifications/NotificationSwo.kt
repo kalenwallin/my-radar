@@ -27,7 +27,6 @@ import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.external.ExternalPoint
 import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.spc.SpcSwoActivity
-import joshuatee.wx.util.UtilityString
 import android.content.Context
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
@@ -197,7 +196,7 @@ internal object NotificationSwo {
     fun sendD48Location(context: Context): String {
         var notificationUrls = ""
         val threatList = listOf("SPC30percent", "SPC15percent")
-        var urlBlob = UtilityString.getHtmlAndParse("${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/", "CLICK TO GET <a href=.(.*?txt).>WUUS48 PTSD48</a>")
+        var urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/day4-8/".getHtml().parse("CLICK TO GET <a href=.(.*?txt).>WUUS48 PTSD48</a>")
         urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}$urlBlob"
         var html = urlBlob.getHtmlWithNewLine()
         val validTime = html.parseAcrossLines("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
