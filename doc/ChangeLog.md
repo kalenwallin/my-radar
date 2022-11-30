@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55758 2022_11_29
+## 55758 2022_11_30
 * [REF] simply DownloadText.byProduct using version as used in LsrByWfoActivity.kt and WfoTextActivity.kt
 * [REF] remove apparent unnecessary code in CapAlert.kt using String.getHtmlSep()
 * [REF] UtilityNetworkIO.kt consolidate to shared function: getStringFromUrl/getStringFromUrlWithNewLine

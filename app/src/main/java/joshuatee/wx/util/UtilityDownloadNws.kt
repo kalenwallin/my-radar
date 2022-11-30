@@ -80,9 +80,9 @@ object UtilityDownloadNws {
         val out = StringBuilder(5000)
         try {
             val request = Request.Builder()
-                    .url(url)
-                    .header("User-Agent", userAgent)
-                    .build()
+                                 .url(url)
+                                 .header("User-Agent", userAgent)
+                                 .build()
             val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
             val bufferedReader = BufferedReader(InputStreamReader(inputStream))
@@ -98,7 +98,8 @@ object UtilityDownloadNws {
         return out.toString()
     }
 
-    // ObjectPolygonWarning.kt
+    // PolygonWarning.kt
+    // FYI - this is probably not needed and could use getStringFromUrlBaseNoAcceptHeader1 instead
     fun getStringFromUrlBaseNoHeader1(url: String): String {
         Utility.logDownload("getStringFromUrlBaseNoHeader1: $url")
         val out = StringBuilder(5000)
