@@ -84,7 +84,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         alertDetail.updateContent(capAlert, alertUrl)
         setTitle(alertDetail.title, alertDetail.wfoTitle)
-        UtilityTts.conditionalPlay(arguments, 1, applicationContext, Utility.fromHtml(capAlert.text), "alert")
+        UtilityTts.conditionalPlay(arguments, 1, applicationContext, capAlert.text, "alert")
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {

@@ -37,7 +37,7 @@ class ObjectWidgetHwo(context: Context) {
         val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
         val wfo = Utility.readPref(context, "NWS$widgetLocationNumber", "")
         val hwo = Utility.readPref(context, "HWO_WIDGET", "")
-        remoteViews.setTextViewText(R.id.text1, Utility.fromHtml(hwo))
+        remoteViews.setTextViewText(R.id.text1, hwo)
         remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
         if (!UIPreferences.widgetPreventTap) {
             UtilityWidget.setupIntent(context, remoteViews, WfoTextActivity::class.java, R.id.text1, WfoTextActivity.URL, arrayOf(wfo, "HWO"), WidgetFile.HWO.action)

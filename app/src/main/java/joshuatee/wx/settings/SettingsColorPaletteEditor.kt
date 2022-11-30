@@ -172,23 +172,23 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun convertPalette(txt: String): String {
-        var txtLocal = Utility.fromHtml(txt)
-        txtLocal = txtLocal.replace("color", "Color")
-        txtLocal = txtLocal.replace("product", "#product")
-        txtLocal = txtLocal.replace("unit", "#unit")
-        txtLocal = txtLocal.replace("step", "#step")
-        txtLocal = txtLocal.replace(":", " ")
-        txtLocal = txtLocal.trim { it <= ' ' }.replace(" +".toRegex(), " ")
-        txtLocal = txtLocal.trim { it <= ' ' }.replace(" ".toRegex(), ",")
-        txtLocal = txtLocal.replace("\\s".toRegex(), "")
+        var txtLocal = txt
+                        .replace("color", "Color")
+                        .replace("product", "#product")
+                        .replace("unit", "#unit")
+                        .replace("step", "#step")
+                        .replace(":", " ")
+                        .trim { it <= ' ' }.replace(" +".toRegex(), " ")
+                        .trim { it <= ' ' }.replace(" ".toRegex(), ",")
+                        .replace("\\s".toRegex(), "")
         val lines = txtLocal.split(GlobalVariables.newline.toRegex()).dropLastWhile { it.isEmpty() }
         if (lines.size < 3) {
             txtLocal = txtLocal.replace("Color", GlobalVariables.newline + "Color")
         }
         txtLocal = txtLocal.replace("Step", GlobalVariables.newline + "#Step")
-        txtLocal = txtLocal.replace("Units", GlobalVariables.newline + "#Units")
-        txtLocal = txtLocal.replace("ND", GlobalVariables.newline + "#ND")
-        txtLocal = txtLocal.replace("RF", GlobalVariables.newline + "#RF")
+                           .replace("Units", GlobalVariables.newline + "#Units")
+                           .replace("ND", GlobalVariables.newline + "#ND")
+                           .replace("RF", GlobalVariables.newline + "#RF")
         return txtLocal
     }
 }

@@ -61,8 +61,6 @@ object UtilityString {
         return String(chars)
     }
 
-//    fun getHtmlAndParse(url: String, match: String): String = url.getHtml().parse(match)
-
     fun getHtmlAndParseLastMatch(url: String, match: String): String =
             url.getHtml().parseLastMatch(match)
 

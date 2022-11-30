@@ -37,7 +37,7 @@ class ObjectWidgetAfd(context: Context) {
         val widgetLocationNumber = Utility.readPref(context, "WIDGET_LOCATION", "1")
         val wfo = Utility.readPref(context, "NWS$widgetLocationNumber", "")
         val afd = Utility.readPref(context, "AFD_WIDGET", "")
-        remoteViews.setTextViewText(R.id.text1, Utility.fromHtml(afd))
+        remoteViews.setTextViewText(R.id.text1, afd)
         remoteViews.setTextViewTextSize(R.id.text1, TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
         val product = if (Utility.readPref(context, "WFO_TEXT_FAV", "").startsWith("VFD")) {
             "VFD"

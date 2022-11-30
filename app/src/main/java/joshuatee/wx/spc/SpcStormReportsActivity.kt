@@ -221,11 +221,14 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                     cardStormReportItem.connect { scrollView.smoothScrollTo(0, 0) }
                 }
             }
+            textForShare.append(stormReport.toString())
         }
         var mapOut = mapState.toString()
         mapOut = mapOut.replace("[{}]".toRegex(), "")
         cardText.text = mapOut
-        textForShare.insert(0, Utility.fromHtml("<br><b>" + mapOut + GlobalVariables.newline + "</b><br>"))
+//        textForShare.insert(0, Utility.fromHtml("<br><b>" + mapOut + GlobalVariables.newline + "</b><br>"))
+        textForShare.insert(0, GlobalVariables.newline + mapOut + GlobalVariables.newline)
+        UtilityLog.d("wx", ":::" + textForShare)
         if (firstRun) {
             stateArray = mapState.keys.sorted().toList()
             val stateArrayLabel = mutableListOf<String>()

@@ -6,6 +6,9 @@
 * [REF] simply DownloadText.byProduct using version as used in LsrByWfoActivity.kt and WfoTextActivity.kt
 * [REF] remove apparent unnecessary code in CapAlert.kt using String.getHtmlSep()
 * [REF] UtilityNetworkIO.kt consolidate to shared function: getStringFromUrl/getStringFromUrlWithNewLine
+* [ADD] Text widgets AFD/HWO/National Text now match formatting as seen within the main app
+* [REF] remove Utility.fromHtml in some places
+* [FIX] SPC Storm report share was not including full detail
 
 ## 55757 2022_11_29
 * [REF] For DownloadText Watch, MCD, MPD do not use getHtmlSep. Requires downstream changes in SpcMcdWatchShowActivity.kt
