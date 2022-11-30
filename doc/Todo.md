@@ -5,7 +5,6 @@ UtilityNotification.storeWatchMcdLatLon - move
 
 remove usage of String.getHtmlSep()
 * NotificationSpcFireWeather
-* CapAlert
 
 ## Refactor
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
