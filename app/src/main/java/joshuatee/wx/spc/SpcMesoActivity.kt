@@ -29,6 +29,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.ImageView
 import joshuatee.wx.Extensions.getHtml
+import joshuatee.wx.Extensions.removeHtml
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
@@ -371,7 +372,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     if (helpText.contains("Page Not Found")) {
                         helpText = "Help is not available for this parameter."
                     }
-                    ObjectDialogue(this, Utility.fromHtml(helpText))
+                    ObjectDialogue(this, helpText.removeHtml())
                 }
         )
     }
