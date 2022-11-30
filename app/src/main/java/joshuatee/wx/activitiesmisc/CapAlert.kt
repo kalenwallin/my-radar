@@ -188,17 +188,17 @@ class CapAlert {
             capAlert.extended += capAlert.motion + GlobalVariables.newline
             capAlert.extended += capAlert.vtec + GlobalVariables.newline
 
-            capAlert.summary = capAlert.summary.replace("<br>\\*".toRegex(), "<br><br>*")
+//            capAlert.summary = capAlert.summary.replace("<br>\\*".toRegex(), "<br><br>*")
             return capAlert
         }
 
         private fun getWarningsFromJson(html: String): List<String> {
             val data = html.replace("\n", "").replace(" ", "")
             val points = data.parseFirst(RegExp.warningLatLonPattern)
-                    .replace("[", "")
-                    .replace("]", "")
-                    .replace(",", " ")
-                    .replace("-", "")
+                             .replace("[", "")
+                             .replace("]", "")
+                             .replace(",", " ")
+                             .replace("-", "")
             return points.split(" ")
         }
     }

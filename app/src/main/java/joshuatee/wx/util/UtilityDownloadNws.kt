@@ -133,7 +133,7 @@ object UtilityDownloadNws {
             val request = Request.Builder()
                                  .url(url)
                                  .header("User-Agent", userAgent)
-                                 .addHeader("Accept", "application/vnd.noaa.dwml+xml;version=1")
+                                 .addHeader("Accept", "application/vnd.noaa.dwml+xml;version=1") // TODO FIXME, not valid defaulting to application/geo+json
                                  .build()
             val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body!!.byteStream())
