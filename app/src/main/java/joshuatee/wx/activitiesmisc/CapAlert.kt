@@ -108,9 +108,9 @@ class CapAlert {
             capAlert.text += GlobalVariables.newline + GlobalVariables.newline
             capAlert.text += capAlert.instructions
             capAlert.text += GlobalVariables.newline + GlobalVariables.newline
-            if (UIPreferences.nwsTextRemovelinebreaks) {
-                capAlert.instructions = capAlert.instructions.replace("<br><br>", "<BR><BR>").replace("<br>", " ")
-            }
+//            if (UIPreferences.nwsTextRemovelinebreaks) {
+//                capAlert.instructions = capAlert.instructions.replace("<br><br>", "<BR><BR>").replace("<br>", " ")
+//            }
             capAlert.points = capAlert.polygon.split(" ")
             return capAlert
         }
