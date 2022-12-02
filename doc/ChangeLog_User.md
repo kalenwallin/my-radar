@@ -6,6 +6,22 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55758 2022_12_01 (BETA)
+* [ADD] Text widgets AFD/HWO/National Text now match formatting as seen within the main app
+* [FIX] SPC Storm report share was not including full detail
+* [FIX] Settings -> Playlist: buttons were not aligned correctly
+* [FIX] Nexrad - crash if enabling a geometry such as county lines
+
+* [REF] DownloadText - remove QPFPFD, product is no longer offered and was removed from WpcText some time ago
+* [FIX] Local text product viewer navigation drawer background color was not consistent with rest of app
+* [ADD] RTMA_TEMP (Real-Time Mesoscale Analysis) as a Homescreen option in the generic images menu
+
+        more details on the product: [https://nws.weather.gov/products/viewItem.php?selrow=539](https://nws.weather.gov/products/viewItem.php?selrow=539)
+
+        graphics are from here: [https://mag.ncep.noaa.gov/observation-type-area.php](https://mag.ncep.noaa.gov/observation-type-area.php)
+* [ADD] RTMA accessible via Observations (main submenu)
+
+
 ## 55745 2022_11_17 (BETA)
 * [FIX] TVS was not working
 * [ADD] Hourly using old API no longer shows the date, just weekday/hour similar to Hourly with new API (uses ObjectDateTime.translateTimeForHourly)
