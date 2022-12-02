@@ -11,7 +11,6 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 * [FIX] SPC Storm report share was not including full detail
 * [FIX] Settings -> Playlist: buttons were not aligned correctly
 * [FIX] Nexrad - crash if enabling a geometry such as county lines
-
 * [REF] DownloadText - remove QPFPFD, product is no longer offered and was removed from WpcText some time ago
 * [FIX] Local text product viewer navigation drawer background color was not consistent with rest of app
 * [ADD] RTMA_TEMP (Real-Time Mesoscale Analysis) as a Homescreen option in the generic images menu
@@ -20,7 +19,6 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 
         graphics are from here: [https://mag.ncep.noaa.gov/observation-type-area.php](https://mag.ncep.noaa.gov/observation-type-area.php)
 * [ADD] RTMA accessible via Observations (main submenu)
-
 
 ## 55745 2022_11_17 (BETA)
 * [FIX] TVS was not working
