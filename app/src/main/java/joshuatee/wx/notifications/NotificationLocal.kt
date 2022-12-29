@@ -178,6 +178,7 @@ object NotificationLocal {
             val locLabel = " current conditions"
             val label = "(" + Location.getName(locationIndex) + ")" + locLabel
             val currentConditions = CurrentConditions(context, locationIndex)
+            currentConditions.timeCheck(context)
             val text = currentConditions.data + GlobalVariables.newline + currentConditions.status
             val notifier = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val resultIntent: Intent
