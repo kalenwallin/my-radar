@@ -173,6 +173,7 @@
         <item name="android:buttonBarNegativeButtonStyle">@style/Alert.Button.Negative</item>
         <item name="android:buttonBarNeutralButtonStyle">@style/Alert.Button.Neutral</item>
     </style>
+
     <style name="Alert.Button.Positive" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textColor">@color/black</item>
     </style>
@@ -184,13 +185,26 @@
     </style>
 
     <style name="PickerDialogThemeDark" parent="Theme.MaterialComponents.Dialog.Bridge">
-        <item name="colorPrimary">@color/black</item>
-        <item name="colorPrimaryDark">@color/black</item>
+        <item name="colorPrimary">@color/off_white</item>
+        <item name="colorPrimaryDark">@color/white</item>
         <item name="colorAccent">@color/white</item>
         <item name="android:windowBackground">@color/black</item>
         <item name="android:statusBarColor">@color/black</item>
         <item name="windowActionModeOverlay">true</item>
         <item name="colorControlActivated">@color/gray_normal</item>
+
+        <item name="android:buttonBarPositiveButtonStyle">@style/Alert.Button.Positive.Dark</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/Alert.Button.Negative.Dark</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/Alert.Button.Neutral.Dark</item>
+    </style>
+    <style name="Alert.Button.Positive.Dark" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textColor">@color/white</item>
+    </style>
+    <style name="Alert.Button.Negative.Dark" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textColor">@color/white</item>
+    </style>
+    <style name="Alert.Button.Neutral.Dark" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textColor">@color/white</item>
     </style>
 
     <style name="AppCompatAlertDialogStyle" parent="Theme.MaterialComponents.Dialog.Alert.Bridge">
@@ -320,6 +334,9 @@
         <item name="popupMenuBackground">?attr/colorPrimary</item>
         <!-- Navigation drawer background -->
         <item name="colorSurface">?attr/colorPrimaryDark</item>
+
+        <item name="android:datePickerDialogTheme">@style/PickerDialogThemeDark</item>
+        <item name="android:timePickerDialogTheme">@style/PickerDialogThemeDark</item>
     </style>
 
     <style name="MyCustomTheme_Holo_Darkest_NOAB" parent="Theme.Material3.Dark.NoActionBar">
@@ -341,6 +358,9 @@
         <item name="popupMenuBackground">?attr/colorPrimary</item>
         <!-- Navigation drawer background -->
         <item name="colorSurface">?attr/colorPrimaryDark</item>
+
+        <item name="android:datePickerDialogTheme">@style/PickerDialogThemeDark</item>
+        <item name="android:timePickerDialogTheme">@style/PickerDialogThemeDark</item>
     </style>
 
     <style name="MyCustomTheme_Green_NOAB" parent="Theme.Material3.Dark.NoActionBar">

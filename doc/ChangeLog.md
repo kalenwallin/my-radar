@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55759 2022_12_28
+## 55759 2022_01_04
 * [ADD] Weather conditions notifications will fall back to 2nd closest observation point if primary obs point is not updating in the past 2 hours (similar to main screen)
+* [FIX] date picker in SPC Storm reports had incorrect color when using dark themes
 
 ## 55758 2022_11_30
 * [REF] simply DownloadText.byProduct using version as used in LsrByWfoActivity.kt and WfoTextActivity.kt
