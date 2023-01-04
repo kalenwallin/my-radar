@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55758 2022_12_01 (BETA)
+## 55758 2023_01_04
 * [ADD] Text widgets AFD/HWO/National Text now match formatting as seen within the main app
 * [FIX] SPC Storm report share was not including full detail
 * [FIX] Settings -> Playlist: buttons were not aligned correctly
@@ -19,8 +19,6 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 
         graphics are from here: [https://mag.ncep.noaa.gov/observation-type-area.php](https://mag.ncep.noaa.gov/observation-type-area.php)
 * [ADD] RTMA accessible via Observations (main submenu)
-
-## 55745 2022_11_17 (BETA)
 * [FIX] TVS was not working
 * [ADD] Hourly using old API no longer shows the date, just weekday/hour similar to Hourly with new API (uses ObjectDateTime.translateTimeForHourly)
 * [FIX] ESRL RAP model was not working correctly
@@ -28,8 +26,6 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 * [ADD] NCEP HREF now goes out to 48 hours (was 36)
 * [ADD] color and spacing changes for navigation drawer in SPC Meso, SPC SREF, WPC Images, National Text
 * [ADD] Dawn/Dusk to sunrise card on main screen
-
-## 55730 2022_11_03 (BETA)
 * [ADD] SPC HREF now has image layers stored in the application bundle so response should be slightly better with less data downloaded.
 * [ADD] bring back SPC HREF "Reflectivity: stamps" including proper background
 * [ADD] remove option in Settings->UI, "GOES GLM for lightning (requires restart)". Lightning Maps is being phased out and is no longer an option.
