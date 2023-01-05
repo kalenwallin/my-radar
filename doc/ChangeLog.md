@@ -6,6 +6,7 @@
 * [ADD] Weather conditions notifications will fall back to 2nd closest observation point if primary obs point is not updating in the past 2 hours (similar to main screen)
 * [FIX] date picker in SPC Storm reports had incorrect color when using dark themes
 * [FIX] Settings -> HomeScreen , if one taps top back arrow after making changes it now restarts app properly similar to tapping bottom arrow
+* [FIX] Metar.findClosestObsSite - add try/catch around sortBy to avoid Exception java.lang.IllegalArgumentException: Comparison method violates its general contract!
 
 ## 55758 2022_11_30
 * [REF] simply DownloadText.byProduct using version as used in LsrByWfoActivity.kt and WfoTextActivity.kt

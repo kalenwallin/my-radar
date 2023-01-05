@@ -35,6 +35,7 @@ import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.util.To
+import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
 
 internal object Metar {
@@ -261,7 +262,11 @@ internal object Metar {
         localMetarSites.forEach {
             it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE).toInt()
         }
-        localMetarSites.sortBy { it.distance }
+        try {
+            localMetarSites.sortBy { it.distance }
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
         return localMetarSites[index]
     }
 
