@@ -226,6 +226,20 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         }
     }
 
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            android.R.id.home -> {
+                if (UIPreferences.homescreenFav != homeScreenFavOrig) {
+                    Utility.restart()
+                } else {
+                    super.onStop()
+                }
+            }
+            else -> return super.onOptionsItemSelected(item)
+        }
+        return true
+    }
+
     private fun prodClicked(position: Int) {
         val bottomSheetFragment = BottomSheetFragment(this, position, recyclerView.getItem(position), false)
         with (bottomSheetFragment) {
