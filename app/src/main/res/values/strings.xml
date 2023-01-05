@@ -221,11 +221,11 @@
     <string name="twitter_tornado">Twitter tornado</string>
     <string name="us_alerts">US Alerts</string>
     <string name="wpc_gefs">WPC GEFS</string>
-    <string name="tab_1">Tab 1</string>
+    <string name="tab_1">Tab 1 Label</string>
     <string name="local">LOCAL</string>
-    <string name="tab_2">Tab 2</string>
+    <string name="tab_2">Tab 2 Label</string>
     <string name="spc">SPC</string>
-    <string name="tab_3">Tab 3</string>
+    <string name="tab_3">Tab 3 Label</string>
     <string name="misc">MISC</string>
     <string name="significant_weather_discussion_paspc">Significant Weather Discussion, PASPC</string>
     <string name="fxcn01_d1_3_west">FXCN01 D1–3 West</string>

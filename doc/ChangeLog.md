@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55780 2022_01_05
+* [ADD] Add more verbiage to tab label edit area in settings -> UI
 
 ## 55759 2022_01_05
 * [ADD] Weather conditions notifications will fall back to 2nd closest observation point if primary obs point is not updating in the past 2 hours (similar to main screen)
