@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55780 2022_01_05
-* [ADD] Add more verbiage to tab label edit area in settings -> UI
+## 55780 2022_01_06
+* [ADD] Add more verbiage to tab label edit area in Settings -> UI
+* [ADD] Tap on label "Tab 1 Label" (and 2,3) in Settings -> UI now shows popup with brief description.
 
 ## 55759 2022_01_05
 * [ADD] Weather conditions notifications will fall back to 2nd closest observation point if primary obs point is not updating in the past 2 hours (similar to main screen)
