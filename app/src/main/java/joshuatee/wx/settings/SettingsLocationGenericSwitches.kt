@@ -73,7 +73,7 @@ class SettingsLocationGenericSwitches(context: Context, box: VBox, locationNumbe
                 R.string.alert_switch_text)
         alertSw.isChecked(alertNotificationCurrent == "true")
         alertCcSw = Switch(context,
-                "Conditions",
+                "Current Conditions",
                 "ALERT_CC" + locationNumber + "_NOTIFICATION",
                 R.string.alert_cc_switch_text)
         alertCcSw.isChecked(alertCcNotificationCurrent == "true")
@@ -83,12 +83,12 @@ class SettingsLocationGenericSwitches(context: Context, box: VBox, locationNumbe
                 R.string.alert_7day_1_switch_text)
         alert7Day1Sw.isChecked(alert7Day1NotificationCurrent == "true")
         alertSoundSw = Switch(context,
-                "Sound",
+                "Play sound for alert notification",
                 "ALERT_NOTIFICATION_SOUND$locationNumber",
                 R.string.alert_sound_switch_text)
         alertSoundSw.isChecked(alertNotificationSoundCurrent == "true")
         alertRadar1Sw = Switch(context,
-                "Radar",
+                "Radar image with alert",
                 "ALERT_NOTIFICATION_RADAR$locationNumber",
                 R.string.alert_radar1_switch_text)
         alertRadar1Sw.isChecked(alertNotificationRadarCurrent == "true")

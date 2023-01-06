@@ -5,6 +5,10 @@
 ## 55780 2022_01_06
 * [ADD] Add more verbiage to tab label edit area in Settings -> UI
 * [ADD] Tap on label "Tab 1 Label" (and 2,3) in Settings -> UI now shows popup with brief description.
+* [ADD] In the location editor change the label from "Conditions" to "Current Conditions" to add clarity on what this notifications for.
+        As an FYI, you can tap on the textual label for all notifications for a greater description.
+* [ADD] In the location editor change the label from "Radar" to "Radar image with alert" to add clarity on what this notifications for.
+* [ADD] In the location editor change the label from "Sound" to "Play sound for alert notification" to add clarity on what this notifications for.
 
 ## 55759 2022_01_05
 * [ADD] Weather conditions notifications will fall back to 2nd closest observation point if primary obs point is not updating in the past 2 hours (similar to main screen)
