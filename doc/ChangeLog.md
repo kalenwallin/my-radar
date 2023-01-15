@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55780 2022_01_06
+## 55780 2022_01_15
 * [ADD] Add more verbiage to tab label edit area in Settings -> UI
 * [ADD] Tap on label "Tab 1 Label" (and 2,3) in Settings -> UI now shows popup with brief description.
 * [ADD] In the location editor change the label from "Conditions" to "Current Conditions" to add clarity on what this notifications for.
