@@ -100,7 +100,7 @@ object UtilityRtma {
     fun getUrlForHomeScreen(product: String): String {
         val sector = getNearest(Location.latLon)
         val runTimes = getTimes()
-        val runTime = runTimes.first()
+        val runTime = runTimes.getOrNull(0) ?: ""
         val currentRun = runTime.split(" ").getOrNull(1) ?: ""
         return "https://mag.ncep.noaa.gov/data/rtma/$currentRun/rtma_${sector}_000_${product}.gif"
     }

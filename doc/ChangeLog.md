@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55781 2022_01_15
+* [FIX] crash in RTMA when network is down
 * [REF] update Android Studio
 
 ```
