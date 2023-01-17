@@ -3,7 +3,18 @@
 # Developer ChangeLog
 
 ## 55781 2022_01_15
-* [ADD]
+* [REF] update Android Studio
+
+```
+-distributionUrl=https\://services.gradle.org/distributions/gradle-7.4-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-all.zip
+
+     dependencies {
+-        classpath 'com.android.tools.build:gradle:7.3.1'
++        classpath 'com.android.tools.build:gradle:7.4.0'
+         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.20"
+     }
+```
 
 ## 55780 2022_01_15
 * [ADD] Add more verbiage to tab label edit area in Settings -> UI
