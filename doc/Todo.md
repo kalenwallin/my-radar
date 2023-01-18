@@ -1,5 +1,7 @@
 # TODOs
 
+NCEP STOFS
+
 have all HTML get functions use user-agent header
 
 rename radarForLocation in locfrag -> radarForLocationIndex
