@@ -366,10 +366,10 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                         numberRuns = 4
                     }
                     0 -> {
-                        model = "ESTOFS"
-                        params = UtilityModelNcepInterface.paramsEstofs
-                        labels = UtilityModelNcepInterface.labelsEstofs
-                        sectors = UtilityModelNcepInterface.sectorsEstofs
+                        model = "STOFS"
+                        params = UtilityModelNcepInterface.paramsStofs
+                        labels = UtilityModelNcepInterface.labelsStofs
+                        sectors = UtilityModelNcepInterface.sectorsStofs
                         startStep = 0
                         endStep = 181
                         stepAmount = 1

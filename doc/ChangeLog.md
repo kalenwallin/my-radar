@@ -2,9 +2,10 @@
 
 # Developer ChangeLog
 
-## 55781 2022_01_15
+## 55781 2022_01_18
 * [FIX] crash in RTMA when network is down
 * [REF] update Android Studio
+* [ADD] NCEP Models (MISC Tab, upper left) has replaced model "ESTOFS" with "STOFS" (v1.1.1) per https://mag.ncep.noaa.gov/version_updates.php
 
 ```
 -distributionUrl=https\://services.gradle.org/distributions/gradle-7.4-all.zip
