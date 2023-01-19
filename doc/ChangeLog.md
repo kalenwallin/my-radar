@@ -2,8 +2,8 @@
 
 # Developer ChangeLog
 
-## 55782 2022_01_18
-*
+## 55782 2022_01_19
+* [FIX] minor change in date picker accent color used in darker themes
 
 ## 55781 2022_01_18
 * [FIX] crash in RTMA when network is down
