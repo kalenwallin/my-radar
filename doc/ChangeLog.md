@@ -2,7 +2,10 @@
 
 # Developer ChangeLog
 
-## 55783 2022_02_10
+## 55784 2022_02_12
+*
+
+## 55783 2022_02_12
 * [FIX] NWS Has removed static graphic for space weather: Estimated Planetary K index
         and replaced with a web accessible version for this product at https://www.swpc.noaa.gov/products/planetary-k-index
         if you use this data you could access via a browser, etc
