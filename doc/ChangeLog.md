@@ -2,7 +2,18 @@
 
 # Developer ChangeLog
 
-## 55783 2022_01_21
+## 55783 2022_02_10
+* [FIX] NWS Has removed static graphic for space weather: Estimated Planetary K index
+        and replaced with a web accessible version for this product at https://www.swpc.noaa.gov/products/planetary-k-index
+        if you use this data you could access via a browser, etc
+* [ADD] tooling updates:
+-    implementation 'com.google.android.material:material:1.7.0'
++    implementation 'com.google.android.material:material:1.8.0'
+
+-        classpath 'com.android.tools.build:gradle:7.4.0'
+-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.20"
++        classpath 'com.android.tools.build:gradle:7.4.1'
++        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.0"
 
 ## 55782 2022_01_21
 * [FIX] minor change in date picker accent color used in darker themes
