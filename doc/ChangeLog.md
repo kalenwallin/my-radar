@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55784 2022_03_01
+## 55784 2022_03_15
+* [ADD] Widget with weather conditions will fall back to 2nd closest observation point if primary obs point is not updating in the past 2 hours (similar to main screen / notification)
 * [ADD] tooling updates:
 ```
 -        classpath 'com.android.tools.build:gradle:7.4.1'
