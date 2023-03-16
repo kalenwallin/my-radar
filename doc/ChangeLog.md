@@ -3,6 +3,13 @@
 # Developer ChangeLog
 
 ## 55785 2022_03_16
+* [ADD] dep updates
+```
+- implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1"
++    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.0"
+-    implementation 'androidx.recyclerview:recyclerview:1.2.1'
++    implementation 'androidx.recyclerview:recyclerview:1.3.0'
+```
 
 ## 55784 2022_03_16
 * [ADD] Widget with weather conditions will fall back to 2nd closest observation point if primary obs point is not updating in the past 2 hours (similar to main screen / notification)
