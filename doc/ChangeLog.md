@@ -3,6 +3,16 @@
 # Developer ChangeLog
 
 ## 55786 2022_03_17
+* [ADD] update NDK
+```
+     task buildNative(type: Exec, description: 'Compile JNI source via NDK') {
+-        def ndkDir = "../../../android-ndk-r25b"
++        def ndkDir = "../../../android-ndk-r25c"
+
+     task cleanNative(type: Exec, description: 'Clean JNI object files') {
+-        def ndkDir = "../../../android-ndk-r25b"
++        def ndkDir = "../../../android-ndk-r25c"
+```
 
 ## 55785 2022_03_17
 * [FIX] SPC Meso Violent Tornado Parameter (VTP) was not working as SPC changed the product ID
