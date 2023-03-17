@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55785 2022_03_16
+## 55785 2022_03_17
+* [FIX] SPC Meso Violent Tornado Parameter (VTP) was not working as SPC changed the product ID
 * [ADD] dep updates
 ```
 - implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1"
