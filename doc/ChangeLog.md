@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55786 2022_03_17
+## 55786 2022_03_21
 * [ADD] update NDK
 ```
      task buildNative(type: Exec, description: 'Compile JNI source via NDK') {
