@@ -6,20 +6,16 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55787 (BETA) 2023_03_25
+## 55787 2023_03_28
 * [FIX] NWS SPC has changed the URL/format type for SPC MCD and thus code updates were required
 * [FIX] SPC Meso Violent Tornado Parameter (VTP) was not working as SPC changed the product ID
 * [ADD] Widget with weather conditions will fall back to 2nd closest observation point if primary obs point is not updating in the past 2 hours (similar to main screen / notification)
 * [FIX] NWS Has removed static graphic for space weather: Estimated Planetary K index
   and replaced with a web accessible version for this product at https://www.swpc.noaa.gov/products/planetary-k-index
   if you use this data you could access via a browser, etc
-
-## 55782 (BETA) 2023_01_23
 * [FIX] SPC Storm reports: minor change in date picker accent color used in darker themes
 * [FIX] crash in RTMA when network is down
 * [ADD] NCEP Models (MISC Tab, upper left) has replaced model "ESTOFS" with "STOFS" (v1.1.1) per https://mag.ncep.noaa.gov/version_updates.php
-
-## 55780 (BETA) 2023_01_16
 * [ADD] Add more verbiage to tab label edit area in Settings -> UI
 * [ADD] Tap on label "Tab 1 Label" (and 2,3) in Settings -> UI now shows popup with brief description.
 * [ADD] In the location editor change the label from "Conditions" to "Current Conditions" to add clarity on what this notifications for.
