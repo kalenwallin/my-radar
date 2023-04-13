@@ -2,7 +2,15 @@
 
 # Developer ChangeLog
 
-## 55788 2022_03_24
+## 55788 2022_04_13
+* [ADD] dep updates
+```
+-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.0"
++    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1"
+
+-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.2'
++    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3'
+```
 
 ## 55787 2022_03_24
 * [FIX] NWS SPC has changed the URL/format type for SPC MCD and thus code updates were required
