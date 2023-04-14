@@ -2,7 +2,46 @@
 
 # Developer ChangeLog
 
-## 55788 2022_04_13
+## 55788 2022_04_14
+* Android Studio upgrade and upgrade to Gradle 8.0
+```
+     sourceSets {
+         main {
+-            jni.srcDirs = [] //disable automatic ndk-build
++            //disable automatic ndk-build
+             jniLibs.srcDir 'src/main/libs'
+         }
+     }
+     
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -20,7 +20,6 @@
+ -->
+ 
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="joshuatee.wx"
+     android:versionCode="55788"
+     
+     
+     dependencies {
+-        classpath 'com.android.tools.build:gradle:7.4.2'
++        classpath 'com.android.tools.build:gradle:8.0.0'
+
+
++++ b/gradle.properties
+@@ -19,4 +19,7 @@ org.gradle.jvmargs=-XX:MaxPermSize=2048m -Xms2048m -Xmx4096m -XX:ReservedCodeCac
+ #org.gradle.configureondemand=false
+ android.useAndroidX=true
+ android.enableJetifier=true
++android.defaults.buildfeatures.buildconfig=true
++android.nonTransitiveRClass=false
++android.nonFinalResIds=false
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.0-all.zip
+
+```
+
 * [ADD] dep updates
 ```
 -    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.0"
