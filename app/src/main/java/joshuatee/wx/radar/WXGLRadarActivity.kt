@@ -134,9 +134,11 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             nexradState.draw()
             nexradUI.setSubTitle()
             NexradRenderUI.updateLastRadarTime(this)
+            nexradColorLegend.updateAfterDownload()
+            nexradState.oldProd = nexradState.product
         })
-        nexradColorLegend.updateAfterDownload()
-        nexradState.oldProd = nexradState.product
+//        nexradColorLegend.updateAfterDownload()
+//        nexradState.oldProd = nexradState.product
         NexradLayerDownload.download(
                 this,
                 nexradState.render,
