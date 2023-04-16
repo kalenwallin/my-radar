@@ -251,7 +251,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_300mb -> changeProduct("300mb")
             R.id.action_500mb -> changeProduct("500mb")
             R.id.action_700mb -> changeProduct("700mb")
-            R.id.action_850mb2 -> changeProduct("850mb")
+            R.id.action_850mb2 -> changeProduct("850mb2")
             R.id.action_850mb -> changeProduct("850mb")
             R.id.action_925mb -> changeProduct("925mb")
             R.id.action_muli -> changeProduct("muli")

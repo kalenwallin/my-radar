@@ -3,7 +3,7 @@
 # Developer ChangeLog
 
 ## 55789 2022_04_14
-
+* [FIX] in SPC Mesoanalysis, 850mb version 2 when selected from bottom toolbar was bringing old 850mb product
 
 ## 55788 2022_04_14
 * Android Studio upgrade and upgrade to Gradle 8.0
