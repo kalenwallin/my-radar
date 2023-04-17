@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55789 2022_04_16
+## 55789 2022_04_17
 * [FIX] in SPC Mesoanalysis, 850mb version 2 when selected from bottom toolbar was bringing old 850mb product
 * [FIX] In single pane nexrad with toolbar showing, rainfall products are not updating text dynamically
 
