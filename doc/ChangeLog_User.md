@@ -6,6 +6,10 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55789 2022_04_19 (BETA)
+* [FIX] in SPC Mesoanalysis, 850mb version 2 when selected from bottom toolbar was bringing old 850mb product
+* [FIX] In single pane nexrad with toolbar showing, rainfall products are not updating text in color legend dynamically
+
 ## 55787 2023_03_28
 * [FIX] NWS SPC has changed the URL/format type for SPC MCD and thus code updates were required
 * [FIX] SPC Meso Violent Tornado Parameter (VTP) was not working as SPC changed the product ID
