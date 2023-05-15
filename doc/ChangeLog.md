@@ -2,11 +2,14 @@
 
 # Developer ChangeLog
 
-## 55790 2022_05_01
-
+## 55790 2022_05_15
+```
 -        classpath 'com.android.tools.build:gradle:8.0.0'
 +        classpath 'com.android.tools.build:gradle:8.0.1'
 
+-    implementation 'com.google.android.material:material:1.8.0'
++    implementation 'com.google.android.material:material:1.9.0'
+```
 ## 55789 2022_04_17
 * [FIX] in SPC Mesoanalysis, 850mb version 2 when selected from bottom toolbar was bringing old 850mb product
 * [FIX] In single pane nexrad with toolbar showing, rainfall products are not updating text dynamically

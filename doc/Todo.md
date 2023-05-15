@@ -30,6 +30,7 @@ HREF - reset zoom when change sector
 * [ADD] UtilityWidget.uriShareAndGenerate try some new suggested code for grant perms on fileprovider
 * [ADD] debug option with circular log for downloads
 * [REF] migrate all to Future* (BackgroundFetch)
+* [ADD] nexrad pan 1:1 and configurable
 
 ## Deprecations
 
