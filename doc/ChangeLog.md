@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55791 2022_05_15
+## 55791 2022_05_23
+* [FIX] Access to twitter content for state and tornado is no longer working and has been removed. Please access via your browser if needed.
 
 ## 55790 2022_05_15
 ```

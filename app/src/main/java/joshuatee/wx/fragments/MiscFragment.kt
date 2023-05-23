@@ -251,7 +251,7 @@ class MiscFragment : Fragment() {
             }
             val tiles = miscPref.split(":").dropLastWhile { it.isEmpty() }
             return tiles
-                    .filterNot { it.contains("model_cod") || it.contains("model_wrf") || it.contains("model_ncar_ensemble") }
+                    .filterNot { it.contains("model_cod") || it.contains("model_wrf") || it.contains("model_ncar_ensemble") || it.contains("twitter") }
                     .map { hm[it]!! }.toMutableList()
         }
 }
