@@ -6,10 +6,8 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55791 2023_05_23 (BETA)
+## 55791 2023_05_24
 * [FIX] Access to twitter content for state and tornado is no longer working and has been removed. Please access via your browser if needed.
-
-## 55789 2023_04_19 (BETA)
 * [FIX] in SPC Mesoanalysis, 850mb version 2 when selected from bottom toolbar was bringing old 850mb product
 * [FIX] In single pane nexrad with toolbar showing, rainfall products are not updating text in color legend dynamically
 
