@@ -6,6 +6,9 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55793 2022_05_25 (BETA)
+* [FIX] NHC - replace retired 5 day outlooks with new 7 day outlooks
+
 ## 55791 2023_05_24
 * [FIX] Access to twitter content for state and tornado is no longer working and has been removed. Please access via your browser if needed.
 * [FIX] in SPC Mesoanalysis, 850mb version 2 when selected from bottom toolbar was bringing old 850mb product
