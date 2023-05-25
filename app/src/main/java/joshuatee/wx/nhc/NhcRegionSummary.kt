@@ -39,12 +39,12 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                 titles = listOf(
                         "Atlantic Tropical Cyclones and Disturbances ",
                         "ATL: Two-Day Graphical Tropical Weather Outlook",
-                        "ATL: Five-Day Graphical Tropical Weather Outlook"
+                        "ATL: Seven-Day Graphical Tropical Weather Outlook"
                 )
                 urls = listOf(
                         "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_0d0.png",
                         "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_2d0.png",
-                        "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_5d0.png"
+                        "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_7d0.png"
                 )
                 replaceString = "NHC Atlantic Wallet"
                 baseUrl = "${GlobalVariables.nwsNhcWebsitePrefix}/nhc_at"
@@ -53,12 +53,12 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                 titles = listOf(
                         "EPAC Tropical Cyclones and Disturbances ",
                         "EPAC: Two-Day Graphical Tropical Weather Outlook",
-                        "EPAC: Five-Day Graphical Tropical Weather Outlook"
+                        "EPAC: Seven-Day Graphical Tropical Weather Outlook"
                 )
                 urls = listOf(
                         "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_0d0.png",
                         "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_2d0.png",
-                        "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_5d0.png"
+                        "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_7d0.png"
                 )
                 replaceString = "NHC Eastern Pacific Wallet"
                 baseUrl = "${GlobalVariables.nwsNhcWebsitePrefix}/nhc_ep"
