@@ -3,6 +3,18 @@
 # Developer ChangeLog
 
 ## 55792 2022_05_23
+* [FIX] Thanks to F-Droid maintainer Licaon_Kter for fixing this issue that was preventing build on F-Droid
+```
+# gradle.properties
+-org.gradle.jvmargs=-XX:MaxPermSize=2048m -Xms2048m -Xmx4096m -XX:ReservedCodeCacheSize=2048m
++org.gradle.jvmargs=-Xms2048m -Xmx4096m -XX:ReservedCodeCacheSize=2048m
+```
+* [ADD] AS update
+```
+# build.gradle
+-        classpath 'com.android.tools.build:gradle:8.0.1'
++        classpath 'com.android.tools.build:gradle:8.0.2'
+```
 
 ## 55791 2022_05_23
 * [FIX] Access to twitter content for state and tornado is no longer working and has been removed. Please access via your browser if needed.
