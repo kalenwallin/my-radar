@@ -2,10 +2,13 @@
 
 # Developer ChangeLog
 
+## 55794 2022_05_25
+
+
 ## 55793 2022_05_25
+* [FIX] NHC - replace retired 5 day outlooks with new 7 day outlooks
 
 ## 55792 2022_05_25
-* [FIX] NHC - replace retired 5 day outlooks with new 7 day outlooks
 * [FIX] Thanks to F-Droid maintainer Licaon_Kter for fixing this issue that was preventing build on F-Droid
 ```
 # gradle.properties
