@@ -2,7 +2,9 @@
 
 # Developer ChangeLog
 
-## 55792 2022_05_23
+## 55793 2022_05_25
+
+## 55792 2022_05_25
 * [FIX] Thanks to F-Droid maintainer Licaon_Kter for fixing this issue that was preventing build on F-Droid
 ```
 # gradle.properties
