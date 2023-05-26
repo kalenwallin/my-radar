@@ -9,7 +9,7 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 ## 55795 2022_05_25 (BETA)
 * [FIX] As communicated in the "upcoming changes" document in April 2022,
   Canadian local forecast support is being removed.
-  In support of this the ability to add new locations is being disabled.
+  In support of this the ability to add new Canadian locations is being disabled.
 * [FIX] Attempt to avoid text wrap in Nexrad radar
 
 ## 55793 2022_05_25 (BETA)

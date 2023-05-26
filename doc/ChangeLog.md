@@ -7,7 +7,7 @@
 ## 55795 2022_05_26
 * [FIX] As communicated in the "upcoming changes" document in April 2022,
         Canadian local forecast support is being removed.
-        In support of this the ability to add new locations is being disabled.
+        In support of this the ability to add new Canadian locations is being disabled.
 
 ## 55794 2022_05_26
 * [FIX] Attempt to avoid text wrap in Nexrad radar: set single line in NexradRenderTextObject.kt via textView.setSingleLine() in 2 spots
