@@ -2,8 +2,8 @@
 
 # Developer ChangeLog
 
-## 55794 2022_05_25
-
+## 55794 2022_05_26
+* [FIX] set single line in NexradRenderTextObject.kt via textView.setSingleLine() in 2 spots
 
 ## 55793 2022_05_25
 * [FIX] NHC - replace retired 5 day outlooks with new 7 day outlooks

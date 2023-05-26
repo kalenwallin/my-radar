@@ -226,6 +226,7 @@ class NexradRenderTextObject(
             textViews.add(textView)
             textView.setTextColor(color)
             textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
+            textView.setSingleLine()
             relativeLayout.addView(textView)
             textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
             if ((coordinates[1] * scale).toInt() < 0) {
@@ -263,6 +264,7 @@ class NexradRenderTextObject(
             textViews.add(textView)
             textView.setTextColor(color)
             textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
+            textView.setSingleLine()
             relativeLayout.addView(textView)
             textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSizeTv)
             if ((coordinates[1] * scale).toInt() < 0) {
