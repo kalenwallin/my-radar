@@ -32,7 +32,6 @@ import joshuatee.wx.activitiesmisc.ImageCollectionActivity
 import joshuatee.wx.activitiesmisc.NwsObsSitesActivity
 import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
 import joshuatee.wx.activitiesmisc.WebView
-import joshuatee.wx.activitiesmisc.WebViewTwitter
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.radar.AwcRadarMosaicActivity
@@ -131,18 +130,6 @@ class MiscFragment : Fragment() {
                     "",
                     arrayOf(),
                     "wpcimages", "National Images"
-            )
-            hm["twitter_state"] = TileObject(
-                    R.drawable.twstate,
-                    WebViewTwitter::class.java,
-                    "",
-                    arrayOf(),
-                    "twitter_state", "Twitter state"
-            )
-            hm["twitter_tornado"] = TileObject(
-                    R.drawable.twtornado, WebView::class.java, WebView.URL,
-                    arrayOf("https://mobile.twitter.com/hashtag/tornado", "#tornado"),
-                     "twitter_tornado", "Twitter tornado"
             )
             hm["opc"] = TileObject(
                     R.drawable.opc,

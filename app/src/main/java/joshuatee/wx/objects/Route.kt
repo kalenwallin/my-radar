@@ -399,10 +399,6 @@ class Route() {
             Route(context, WebView::class.java, WebView.URL, arrayOf(url, title, extended))
         }
 
-        fun webViewTwitterStates(context: Context) {
-            Route(context, WebViewTwitter::class.java)
-        }
-
         fun webViewTwitterTornado(context: Context) {
             webView(context, "https://mobile.twitter.com/hashtag/tornado", "#tornado")
         }

@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55796 2022_05_26
+* [REF] remove remaining remnants of twitter, webclass and icons
 
 ## 55795 2022_05_26
 * [FIX] As communicated in the "upcoming changes" document in April 2022,

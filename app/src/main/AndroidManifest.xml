@@ -208,10 +208,6 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
-      android:name=".activitiesmisc.WebViewTwitter"
-      android:parentActivityName="WX" >
-  </activity>
-  <activity
       android:name=".spc.SpcMcdWatchShowActivity"
       android:parentActivityName="WX" >
   </activity>
