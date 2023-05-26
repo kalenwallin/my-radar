@@ -467,14 +467,6 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
-      android:name=".settings.SettingsLocationCanadaActivity"
-      android:parentActivityName="WX" >
-  </activity>
-  <activity
-      android:name=".settings.SettingsLocationCanadaMapActivity"
-      android:parentActivityName="WX" >
-  </activity>
-  <activity
       android:name=".canada.CanadaHourlyActivity"
       android:parentActivityName="WX" >
   </activity>

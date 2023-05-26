@@ -1,5 +1,9 @@
 # TODOs
 
+## Canadian location artifact removal
+## Excessive rainfall D4/5 in June 2023
+## NCEP MAG changes in June 2023
+
 NCEP STOFS
 
 have all HTML get functions use user-agent header

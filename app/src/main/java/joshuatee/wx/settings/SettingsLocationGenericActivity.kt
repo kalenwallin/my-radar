@@ -275,20 +275,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         when (item.itemId) {
             R.id.action_delete -> delete()
             R.id.action_map -> showMap()
-            R.id.action_ca -> Route(this, SettingsLocationCanadaActivity::class.java)
-            R.id.action_ab -> openCanadaMap("ab")
-            R.id.action_bc -> openCanadaMap("bc")
-            R.id.action_mb -> openCanadaMap("mb")
-            R.id.action_nb -> openCanadaMap("nb")
-            R.id.action_nl -> openCanadaMap("nl")
-            R.id.action_ns -> openCanadaMap("ns")
-            R.id.action_nt -> openCanadaMap("nt")
-            R.id.action_nu -> openCanadaMap("nu")
-            R.id.action_on -> openCanadaMap("on")
-            R.id.action_pe -> openCanadaMap("pe")
-            R.id.action_qc -> openCanadaMap("qc")
-            R.id.action_sk -> openCanadaMap("sk")
-            R.id.action_yt -> openCanadaMap("yt")
             R.id.action_help -> ObjectDialogue(this, resources.getString(R.string.activity_settings_generic_help))
             else -> return super.onOptionsItemSelected(item)
         }
@@ -359,10 +345,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 }
             }
         }
-    }
-
-    private fun openCanadaMap(s: String) {
-        Route(this, SettingsLocationCanadaMapActivity::class.java, SettingsLocationCanadaMapActivity.URL, arrayOf(s))
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
