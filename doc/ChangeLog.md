@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55796 2022_05_26
+
 ## 55795 2022_05_26
 * [FIX] As communicated in the "upcoming changes" document in April 2022,
         Canadian local forecast support is being removed.
