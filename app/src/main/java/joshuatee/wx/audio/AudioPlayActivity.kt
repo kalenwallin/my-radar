@@ -23,6 +23,7 @@ package joshuatee.wx.audio
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
@@ -156,6 +157,9 @@ abstract class AudioPlayActivity : AppCompatActivity() {
 
     private val isStoragePermissionGranted: Boolean
         get() {
+            if (Build.VERSION.SDK_INT >= 33 ) {
+                return true
+            }
             return if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
                 true
             } else {
