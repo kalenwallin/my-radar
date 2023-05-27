@@ -273,8 +273,10 @@ object UtilityCanada {
             if (!resultListDay[i].contains(":")) {
                 continue
             }
-            val string = resultListDay[i].split(":")[0] + ": " + stringList[j]
-            sevenDayForecast += string + GlobalVariables.newline + GlobalVariables.newline
+            if (stringList.size > j) {
+                val string = resultListDay[i].split(":")[0] + ": " + stringList[j]
+                sevenDayForecast += string + GlobalVariables.newline + GlobalVariables.newline
+            }
             j += 1
         }
         return sevenDayForecast
