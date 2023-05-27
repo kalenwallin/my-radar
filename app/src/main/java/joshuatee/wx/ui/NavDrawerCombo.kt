@@ -73,7 +73,7 @@ class NavDrawerCombo(
 
     fun getLabel(grp: Int, ch: Int): String = labels[grp][ch]
 
-    fun getToken(grp: Int, ch: Int): String = tokens[grp][ch]
+    private fun getToken(grp: Int, ch: Int): String = tokens[grp][ch]
 
     fun getUrl(): String = getToken(imgGroupIdx, imgIdx)
 

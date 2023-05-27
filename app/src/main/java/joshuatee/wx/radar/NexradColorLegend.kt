@@ -25,7 +25,7 @@ import android.widget.RelativeLayout
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
 
-class NexradColorLegend(val activity: VideoRecordActivity, val nexradState: NexradStatePane) {
+class NexradColorLegend(val activity: VideoRecordActivity, private val nexradState: NexradStatePane) {
 
     private var legendShown = false
     private var legend: ViewColorLegend? = null

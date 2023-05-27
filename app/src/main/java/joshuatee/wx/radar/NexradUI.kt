@@ -51,7 +51,7 @@ import joshuatee.wx.util.UtilityFileManagement
 
 class NexradUI(
         val activity: VideoRecordActivity,
-        val nexradState: NexradStatePane,
+        private val nexradState: NexradStatePane,
         private val nexradSubmenu: NexradSubmenu,
         val nexradArguments: NexradArguments,
         val getContent: () -> Unit
@@ -207,7 +207,7 @@ class NexradUI(
     Radar Lon: -97.303]
      */
 
-    fun hideMap() {
+    private fun hideMap() {
         objectImageMap.hideMap()
     }
 
@@ -237,7 +237,7 @@ class NexradUI(
         }
     }
 
-    val runnable: Runnable = object : Runnable {
+    private val runnable: Runnable = object : Runnable {
         override fun run() {
             if (loopCount > 0) {
                 if (inOglAnim) {

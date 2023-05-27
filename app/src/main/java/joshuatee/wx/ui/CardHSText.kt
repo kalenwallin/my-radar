@@ -50,7 +50,7 @@ class CardHSText(context: Context, val product: String) : Widget {
         }
     }
 
-    fun setText(s: String) {
+    private fun setText(s: String) {
         if (s.contains("<br>") || s.contains("<BR>")) {
             text.text = Utility.fromHtml(s)
         } else {

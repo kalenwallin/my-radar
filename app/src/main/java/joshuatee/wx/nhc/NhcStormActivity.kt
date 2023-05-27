@@ -125,7 +125,7 @@ class NhcStormActivity : BaseActivity() {
         }
     }
 
-    fun showImages() {
+    private fun showImages() {
         boxImage.removeChildrenAndLayout()
         bitmaps.forEachIndexed { index, bitmap ->
             if (bitmap.width > 100) {
@@ -146,7 +146,7 @@ class NhcStormActivity : BaseActivity() {
         }
     }
 
-    fun showText(s: String) {
+    private fun showText(s: String) {
         boxText.removeChildrenAndLayout()
         cardText = CardText(this, toolbar, toolbarBottom)
         boxText.addWidget(cardText)

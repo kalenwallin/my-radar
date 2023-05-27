@@ -66,7 +66,7 @@ class GoesActivity : VideoRecordActivity() {
     private lateinit var arguments: Array<String>
     private val prefImagePosition = "GOES16_IMG"
     // NHC
-    var goesFloater = false
+    private var goesFloater = false
     private var goesFloaterUrl = ""
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

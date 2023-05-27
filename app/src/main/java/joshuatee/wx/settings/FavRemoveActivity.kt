@@ -50,7 +50,7 @@ class FavRemoveActivity : BaseActivity() {
     private lateinit var objectRecyclerView: ObjectRecyclerView
     private lateinit var type: FavoriteType
     private val initialValue = " : : "
-    var verboseTitle = ""
+    private var verboseTitle = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)

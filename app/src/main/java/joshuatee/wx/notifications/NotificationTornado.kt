@@ -53,7 +53,7 @@ internal object NotificationTornado {
         return notificationUrls
     }
 
-    fun checkAndSend(context: Context, html: String): String {
+    private fun checkAndSend(context: Context, html: String): String {
         var notificationUrls = ""
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         try {

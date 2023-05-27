@@ -41,17 +41,17 @@ class Drawer(
         val activity: Activity,
 ) {
 
-    val headerItems = mutableListOf<DrawerHeaderItem>()
+    private val headerItems = mutableListOf<DrawerHeaderItem>()
     private val gravityForDrawer = if (UIPreferences.navDrawerMainScreenOnRight) {
         GravityCompat.END
     } else {
         GravityCompat.START
     }
     private var tint: ColorStateList
-    val statusText: TextView
-    val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
+    private val statusText: TextView
+    private val drawerLayout: DrawerLayout = activity.findViewById(R.id.drawer_layout)
     private val navigationView: NavigationView = activity.findViewById(R.id.nav_view)
-    val headerLayout: View
+    private val headerLayout: View
 
     init {
         navigationView.itemIconTintList = null
@@ -78,7 +78,7 @@ class Drawer(
         addSecondaryItems()
     }
 
-    fun addItem(buttonId: Int, textId: Int, fn: () -> Unit) {
+    private fun addItem(buttonId: Int, textId: Int, fn: () -> Unit) {
         headerItems.add(DrawerHeaderItem(drawerLayout, headerLayout, buttonId, textId, tint, gravityForDrawer, fn))
     }
 
@@ -96,7 +96,7 @@ class Drawer(
         }
     }
 
-    fun closeDrawer() {
+    private fun closeDrawer() {
         if (UIPreferences.navDrawerMainScreenOnRight) {
             drawerLayout.closeDrawer(GravityCompat.END)
         } else {

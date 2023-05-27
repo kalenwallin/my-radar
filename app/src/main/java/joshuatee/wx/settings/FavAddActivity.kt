@@ -47,7 +47,7 @@ class FavAddActivity : BaseActivity() {
     private var data = listOf<String>()
     private var dataTokens = listOf<String>()
     private lateinit var type: FavoriteType
-    var verboseTitle = ""
+    private var verboseTitle = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar, null, false)

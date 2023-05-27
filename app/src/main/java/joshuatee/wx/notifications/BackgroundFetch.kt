@@ -42,7 +42,7 @@ class BackgroundFetch(val context: Context) {
     // This is the main code that handles notifications (formerly in AlertReceiver)
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-    val timer = DownloadTimer("NOTIFICATIONS_MAIN")
+    private val timer = DownloadTimer("NOTIFICATIONS_MAIN")
 
     private fun getNotifications() {
         var notificationUrls = ""
