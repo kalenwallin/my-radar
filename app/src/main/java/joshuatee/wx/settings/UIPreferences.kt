@@ -49,7 +49,7 @@ object UIPreferences {
     var actionBarHeight = 0
     var refreshLocMin = 0
     var translateText = false
-    var nwsTextRemovelinebreaks = false
+    private var nwsTextRemovelinebreaks = false
     var recordScreenShare = false
     var prefPreventAccidentalExit = false
     var fabInModels = false

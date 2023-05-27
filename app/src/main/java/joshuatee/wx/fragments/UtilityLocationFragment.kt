@@ -192,7 +192,7 @@ object UtilityLocationFragment {
         }
     }
 
-    val tempList = listOf(
+    private val tempList = listOf(
         nws7DayTemp1,
         nws7DayTemp2,
         nws7DayTemp3,

@@ -5,6 +5,7 @@
 ## 55796 2022_05_26
 * [REF] remove remaining remnants of twitter, webclass and icons
 * [FIX] for Android 13 (API 33), no need to request storage permission in AudioPlayActivity.kt
+* [REF] various lint mostly make private
 
 ## 55795 2022_05_26
 * [FIX] As communicated in the "upcoming changes" document in April 2022,

@@ -27,7 +27,7 @@ import joshuatee.wx.util.To
 
 object UtilityNwsRadarMosaic {
 
-    const val baseUrl = "https://radar.weather.gov/ridge/standard/"
+    private const val baseUrl = "https://radar.weather.gov/ridge/standard/"
 
     fun getNearest(latLon: LatLon): String = UtilityLocation.getNearest(latLon, cityToLatLon)
 
@@ -84,7 +84,7 @@ object UtilityNwsRadarMosaic {
         "UPPERMISSVLY",
     )
 
-    val cityToLatLon = mapOf(
+    private val cityToLatLon = mapOf(
         "ALASKA"       to LatLon(63.8683, -149.3669),
         "CARIB"        to LatLon(18.356, -69.592),
         "CENTGRLAKES"  to LatLon(42.4396, -84.7305),
