@@ -39,7 +39,6 @@ import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.DownloadText
 import joshuatee.wx.util.UtilityShare
-import joshuatee.wx.util.UtilityString
 import joshuatee.wx.wpc.UtilityWpcText
 
 class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {

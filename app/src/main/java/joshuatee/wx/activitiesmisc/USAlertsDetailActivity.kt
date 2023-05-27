@@ -32,7 +32,6 @@ import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.AlertDetail
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.VBox
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 
 class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {

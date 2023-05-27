@@ -51,7 +51,6 @@ import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.NavDrawer
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityMap

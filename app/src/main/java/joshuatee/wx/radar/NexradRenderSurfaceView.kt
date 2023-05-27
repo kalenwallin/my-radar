@@ -63,7 +63,6 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     private var mScaleFactor = 1.0f
     private var newX = 0.0
     private var newY = 0.0
-        private set
     private var centerX = 0.0f
     private var centerY = 0.0f
     private var xPos = 0.0f

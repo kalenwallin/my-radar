@@ -34,7 +34,6 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.VBox
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
 

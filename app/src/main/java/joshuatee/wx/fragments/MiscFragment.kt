@@ -31,7 +31,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.ImageCollectionActivity
 import joshuatee.wx.activitiesmisc.NwsObsSitesActivity
 import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
-import joshuatee.wx.activitiesmisc.WebView
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.radar.AwcRadarMosaicActivity
