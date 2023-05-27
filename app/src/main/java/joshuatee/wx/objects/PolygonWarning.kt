@@ -52,7 +52,7 @@ class PolygonWarning(val context: Context, val type: PolygonWarningType) {
 
     fun getData(): String = storage.value
 
-    fun getUrlToken(): String = longName[type] ?: ""
+    private fun getUrlToken(): String = longName[type] ?: ""
 
     private fun getUrl(): String = baseUrl + getUrlToken()
 
