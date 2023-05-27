@@ -128,6 +128,6 @@ class ObjectImageMap(
         get() = map.visibility
         set(value) { map.visibility = value }
 
-    val isHidden
-        get() = visibility == View.GONE
+//    val isHidden
+//        get() = visibility == View.GONE
 }

@@ -217,8 +217,8 @@ object UtilityCanada {
         return newName
     }
 
-    fun getProvidenceHtml(prov: String): String =
-            (GlobalVariables.canadaEcSitePrefix + "/forecast/canada/index_e.html?id=$prov").getHtmlWithNewLine()
+//    fun getProvidenceHtml(prov: String): String =
+//            (GlobalVariables.canadaEcSitePrefix + "/forecast/canada/index_e.html?id=$prov").getHtmlWithNewLine()
 
     fun getLocationHtml(location: LatLon): String {
         val prov = location.latString.split(":").dropLastWhile { it.isEmpty() }
