@@ -22,7 +22,6 @@
 package joshuatee.wx.nhc
 
 import android.graphics.Bitmap
-import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.common.GlobalVariables
 
 class NhcRegionSummary(region: NhcOceanEnum) {
