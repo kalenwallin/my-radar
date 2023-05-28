@@ -6,14 +6,12 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55795 2022_05_25 (BETA)
-* [FIX] As communicated in the "upcoming changes" document in April 2022,
-  Canadian local forecast support is being removed.
-  In support of this the ability to add new Canadian locations is being disabled.
-* [FIX] Attempt to avoid text wrap in Nexrad radar
-
-## 55793 2022_05_25 (BETA)
+## 55795 2022_05_28
+* [FIX] Attempt to avoid text label (ie cities, counties) wrapping at edges in Nexrad radar
 * [FIX] NHC - replace retired 5 day outlooks with new 7 day outlooks
+* [FIX] As communicated in the "upcoming changes" document in April 2022,
+    Canadian local forecast support is being removed.
+    In support of this the ability to add new Canadian locations is being disabled.
 
 ## 55791 2023_05_24
 * [FIX] Access to twitter content for state and tornado is no longer working and has been removed. Please access via your browser if needed.
