@@ -42,10 +42,8 @@
     <string name="label_CA_NB">New Brunswick</string>
     <string name="label_CA_QC_S">Quebec - South</string>
     <string name="label_CA_QC_N">Quebec - North</string>
-    <string name="label_CA_QC">Quebec</string>
     <string name="label_CA_ON_S">Ontario - South</string>
     <string name="label_CA_ON_N">Ontario - North</string>
-    <string name="label_CA_ON">Ontario</string>
     <string name="label_CA_MB_S">S MB</string>
     <string name="label_CA_MB_N">N MB</string>
     <string name="label_CA_SK_S">S SK</string>

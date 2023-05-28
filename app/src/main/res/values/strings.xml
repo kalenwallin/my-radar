@@ -149,7 +149,6 @@
     <string name="label_clear_all">Clear all</string>
     <string name="label_reset">Reset</string>
     <string name="label_delete_location">Delete location</string>
-    <string name="label_ca_via_map">Canada via map</string>
     <string name="label_show_location_on_map">Show Current Location on Map</string>
 
     <!-- telecine -->
@@ -217,8 +216,6 @@
     <string name="spc_storm_reports">SPC Storm Reports</string>
     <string name="spc_thunderstorm_outlooks">SPC Thunderstorm Outlooks</string>
     <string name="spotters">Spotters</string>
-    <string name="twitter_states">Twitter states</string>
-    <string name="twitter_tornado">Twitter tornado</string>
     <string name="us_alerts">US Alerts</string>
     <string name="wpc_gefs">WPC GEFS</string>
     <string name="tab_1">Tab 1 Label</string>

@@ -53,7 +53,7 @@
     <dimen name="fab_elevation_pressed">0dp</dimen>
     <dimen name="fab_elevation">0dp</dimen>
     <dimen name="fab_margin">18dp</dimen>
-    <dimen name="fab_margin_bottom_mini">26dp</dimen>
+<!--    <dimen name="fab_margin_bottom_mini">26dp</dimen>-->
     <dimen name="fab_margin_right_mini">26dp</dimen>
     <dimen name="fab_margin2">84dp</dimen>
     <dimen name="fab_margin3">10dp</dimen>
