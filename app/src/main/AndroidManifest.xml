@@ -20,8 +20,8 @@
 -->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="55797"
-    android:versionName="55797"
+    android:versionCode="55798"
+    android:versionName="55798"
     >
 
  <uses-permission android:name="android.permission.INTERNET" />
