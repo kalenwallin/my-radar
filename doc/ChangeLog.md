@@ -10,7 +10,7 @@
         more details here:
         [Service Change Notice 23-55](https://www.weather.gov/media/notification/pdf_2023_24/scn23-55_ero_days_4_5_t2o.pdf)
 
-        [NWS Product Description Document - PDD]([https://www.weather.gov/media/notification/PDDs/PDD_ERO_Days_4_5_T2O.pdf)
+        [NWS Product Description Document - PDD](https://www.weather.gov/media/notification/PDDs/PDD_ERO_Days_4_5_T2O.pdf)
 
 ## 55796 2022_05_28
 * [REF] remove remaining remnants of twitter, webclass and icons
