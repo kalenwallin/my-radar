@@ -59,8 +59,8 @@ class CanadaAlertsActivity : BaseActivity(), Toolbar.OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        scrollView.smoothScrollTo(0, 0)
-        FutureVoid(this, canadaWarnings::getData, ::showText)
+//        scrollView.smoothScrollTo(0, 0)
+//        FutureVoid(this, canadaWarnings::getData, ::showText)
     }
 
     private fun showText() {

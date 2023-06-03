@@ -57,7 +57,7 @@ class CanadaHourlyActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        text.typefaceMono()
-        FutureText2(this, { UtilityCanadaHourly.getString(locationNumber) }, text::setText1)
+//        text.typefaceMono()
+//        FutureText2(this, { UtilityCanadaHourly.getString(locationNumber) }, text::setText1)
     }
 }

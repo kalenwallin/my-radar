@@ -183,11 +183,11 @@ class Route() {
         }
 
         fun observations(context: Context) {
-            if (Location.isUS) {
-                Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("OBSERVATIONS"))
-            } else {
-                image(context, "http://weather.gc.ca/data/wxoimages/wocanmap0_e.jpg", "Observations")
-            }
+//            if (Location.isUS) {
+            Route(context, ImageCollectionActivity::class.java, ImageCollectionActivity.TYPE, arrayOf("OBSERVATIONS"))
+//            } else {
+//                image(context, "http://weather.gc.ca/data/wxoimages/wocanmap0_e.jpg", "Observations")
+//            }
         }
 
         fun obsSites(context: Context) {
