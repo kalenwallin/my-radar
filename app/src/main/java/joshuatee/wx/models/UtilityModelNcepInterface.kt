@@ -190,25 +190,25 @@ internal object UtilityModelNcepInterface {
     )
 
     val sectorsGfsWave = listOf(
-            "Africa",
+            "AFRICA",
             "ALASKA",
             "ARCTIC",
             "ATL-PAC",
             "ATLANTIC",
             "EAST-GOA",
             "EAST-PAC",
-            "Europe",
+            "EUROPE",
             "GOM",
-            "Guam",
+            "GUAM",
             "HAWAII",
-            "India",
+            "INDIA",
             "MID-ATL",
             "NE-COAST",
             "NORTH-CAL",
             "NORTH-PAC",
             "PAC-REGION",
-            "Polar",
-            "Puerto Rico",
+            "POLAR",
+            "PR",
             "SE-COAST",
             "SOUTH-CAL",
             "US-SAMOA",
@@ -873,6 +873,32 @@ internal object UtilityModelNcepInterface {
             "850mb Vorticity and Height",
             "850mb Winds",
             "925mb Winds"
+    )
+
+    val paramsGefsWave = listOf(
+            "peak_dir_per",
+            "sig_wv_ht",
+            "wsea_dir_per",
+            "wsea_wv_ht",
+            "swell1_wv_ht",
+            "swell1_dir_per",
+            "swell2_wv_ht",
+            "swell2_dir_per",
+            "swell3_wv_ht",
+            "swell3_dir_per"
+    )
+
+    val labelsGefsWave = listOf(
+            "Peak Wave Direction and Period (SEC)",
+            "Significant Wave Heights (M) and Wind (KTS)",
+            "Wind Sea Direction and Period (SEC)",
+            "Wind Sea Wave Height (M) and Wind (KTS)",
+            "Primary Swell Wave Height (M) and Wind (KTS)",
+            "Primary Swell Direction and Period (SEC)",
+            "Secondary Swell Wave Height (M) and Wind (KTS)",
+            "Secondary Swell Direction and Period (SEC)",
+            "Tertiary Swell Wave Height (M) and Wind (KTS)",
+            "Tertiary Swell Direction and Period (SEC)",
     )
 
     val paramsGfsWave = listOf(
