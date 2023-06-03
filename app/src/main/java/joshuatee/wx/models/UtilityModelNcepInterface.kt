@@ -189,21 +189,31 @@ internal object UtilityModelNcepInterface {
     )
 
     val sectorsGfsWave = listOf(
+            "Africa",
             "ALASKA",
             "ARCTIC",
             "ATL-PAC",
             "ATLANTIC",
+            "EAST-GOA",
             "EAST-PAC",
+            "Europe",
             "GOM",
+            "Guam",
             "HAWAII",
+            "India",
+            "MID-ATL",
             "NE-COAST",
             "NORTH-CAL",
             "NORTH-PAC",
             "PAC-REGION",
+            "Polar",
+            "Puerto Rico",
             "SE-COAST",
             "SOUTH-CAL",
+            "US-SAMOA",
             "WA-OR",
-            "WEST-ATL"
+            "WEST-ATL",
+            "WEST-GOA"
     )
 
     val sectorsStofs = listOf(
@@ -861,18 +871,22 @@ internal object UtilityModelNcepInterface {
             "swell1_wv_ht",
             "swell1_dir_per",
             "swell2_wv_ht",
-            "swell2_dir_per"
+            "swell2_dir_per",
+            "swell3_wv_ht",
+            "swell3_dir_per"
     )
 
     val labelsGfsWave = listOf(
-            "Peak Wave Direction and Period (sec)",
-            "Significant Wave Height and Wind",
-            "Wind Sea Direction and Period (sec)",
-            "Wind Sea Wave Height and Wind (sec)",
-            "Primary Swell Wave Height and Wind Image (sec)",
-            "Primary Swell Direction and Period (sec)",
-            "Secondary Swell Wave Height and Wind (sec)",
-            "Secondary Swell Direction and Period (sec)"
+            "Peak Wave Direction and Period (SEC)",
+            "Significant Wave Heights (M) and Wind (KTS)",
+            "Wind Sea Direction and Period (SEC)",
+            "Wind Sea Wave Height (M) and Wind (KTS)",
+            "Primary Swell Wave Height (M) and Wind (KTS)",
+            "Primary Swell Direction and Period (SEC)",
+            "Secondary Swell Wave Height (M) and Wind (KTS)",
+            "Secondary Swell Direction and Period (SEC)",
+            "Tertiary Swell Wave Height (M) and Wind (KTS)",
+            "Tertiary Swell Direction and Period (SEC)",
     )
 
     val paramsStofs = listOf(
