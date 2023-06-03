@@ -356,6 +356,16 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                         numberRuns = 1
                     }
                     17 -> {
+                        model = "GEFS-WAVE"
+                        params = UtilityModelNcepInterface.paramsGefsWave
+                        labels = UtilityModelNcepInterface.labelsGefsWave
+                        sectors = UtilityModelNcepInterface.sectorsGefsWave
+                        startStep = 0
+                        endStep = 127
+                        stepAmount = 6
+                        numberRuns = 4
+                    }
+                    18 -> {
                         model = "GFS-WAVE"
                         params = UtilityModelNcepInterface.paramsGfsWave
                         labels = UtilityModelNcepInterface.labelsGfsWave

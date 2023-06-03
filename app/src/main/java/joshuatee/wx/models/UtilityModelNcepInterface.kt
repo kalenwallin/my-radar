@@ -41,7 +41,8 @@ internal object UtilityModelNcepInterface {
             "POLAR",
             "RAP",
             "SREF",
-            "GFS-WAVE"
+            "GEFS-WAVE",
+            "GFS-WAVE",
     )
 
     val sectorsGfs = listOf(
@@ -187,6 +188,34 @@ internal object UtilityModelNcepInterface {
             "INDIA",
             "POLAR",
             "ARCTIC"
+    )
+
+    val sectorsGefsWave = listOf(
+            "AFRICA",
+            "ALASKA",
+            "ARCTIC",
+            "ATL-PAC",
+            "ATLANTIC",
+            "EAST-GOA",
+            "EAST-PAC",
+            "EUROPE",
+            "GOM",
+            "GUAM",
+            "HAWAII",
+            "INDIA",
+            "MID-ATL",
+            "NE-COAST",
+            "NORTH-CAL",
+            "NORTH-PAC",
+            "PAC-REGION",
+            "POLAR",
+            "PR",
+            "SE-COAST",
+            "SOUTH-CAL",
+            "US-SAMOA",
+            "WA-OR",
+            "WEST-ATL",
+            "WEST-GOA"
     )
 
     val sectorsGfsWave = listOf(
