@@ -229,6 +229,14 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
                             }
                         }
+                        "GFS-WAVE" -> {
+                            (0..71 step 3).forEach {
+                                om.times.add(To.stringPadLeftZeros(it, 3))
+                            }
+                            (72..180 step 6).forEach {
+                                om.times.add(To.stringPadLeftZeros(it, 3))
+                            }
+                        }
                         else -> (om.startStep..om.endStep step om.stepAmount).forEach {
                             om.times.add(String.format(Locale.US, om.format, it))
                         }
