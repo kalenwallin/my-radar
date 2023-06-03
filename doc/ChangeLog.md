@@ -6,7 +6,7 @@
 * [ADD] NCEP MAG models (MISC Upper Left) update "MAG 4.0.0 - May 2023" described here [https://mag.ncep.noaa.gov/version_updates.php](https://mag.ncep.noaa.gov/version_updates.php)
 * [FIX] NCEP MAG GFS-WAVE: corrections to some already existing labels
 
-still need GEFS-WAVE and more updates
+still need GEFS-WAVE
 
 ## 55797 2022_06_01
 * [ADD] Excessive Rainfall Outlook activity (MISC Tab) now shows a Day 4 and Day 5 image. No dedicated text 
