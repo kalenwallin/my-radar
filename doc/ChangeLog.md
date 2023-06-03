@@ -2,7 +2,9 @@
 
 # Developer ChangeLog
 
-## 55798 2022_06_02
+## 55799 2022_06_03
+
+## 55798 2022_06_03
 * [ADD] NCEP MAG models (MISC Upper Left) update "MAG 4.0.0 - May 2023" described here [https://mag.ncep.noaa.gov/version_updates.php](https://mag.ncep.noaa.gov/version_updates.php)
 * [FIX] NCEP MAG GFS-WAVE: corrections to some already existing labels
 
