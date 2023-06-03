@@ -361,8 +361,8 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                         labels = UtilityModelNcepInterface.labelsGefsWave
                         sectors = UtilityModelNcepInterface.sectorsGefsWave
                         startStep = 0
-                        endStep = 127
-                        stepAmount = 6
+                        endStep = 168
+                        stepAmount = 3
                         numberRuns = 4
                     }
                     18 -> {
