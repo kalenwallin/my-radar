@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55799 2022_06_03
+* [ADD] Continue to deprecate use of Canadian weather data as mentioned in upcoming changes.
 
 ## 55798 2022_06_03
 * [ADD] NCEP MAG models (MISC Upper Left) update "MAG 4.0.0 - May 2023" described here [https://mag.ncep.noaa.gov/version_updates.php](https://mag.ncep.noaa.gov/version_updates.php)
