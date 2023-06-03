@@ -74,6 +74,7 @@ internal object UtilityModelNcepInterface {
     val sectorsNamHires = listOf(
             "CONUS",
             "ALASKA",
+            "Hawaii",
             "US-NW",
             "US-SW",
             "US-NC",
@@ -235,8 +236,11 @@ internal object UtilityModelNcepInterface {
     )
 
     val sectorsNbm = listOf(
+            "ALASKA",
             "CONUS",
-            "NAMER"
+            "HAWAII",
+            "NAMER",
+            "PR",
     )
 
     val paramsGfs = listOf(
