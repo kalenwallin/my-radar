@@ -115,10 +115,12 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
             setMiddleLine(items[1].replace("^ ".toRegex(), "") + sep + conditionTokens[1] + sep + conditionTokens[3])
             setStatus(objCc.status + radarTime)
         } else {
-            val items = conditionTokens[0].split("/").dropLastWhile { it.isEmpty() }
-            setTopLine(conditionTokens[4] + "" + items[0] + conditionTokens[2])
-            setMiddleLine(items[1].replace("^ ".toRegex(), "") + sep + conditionTokens[1] + sep + conditionTokens[3])
-            setStatus(objCc.status.replace("^ ".toRegex(), "") + radarTime)
+            if (conditionTokens.isNotEmpty()) {
+                val items = conditionTokens[0].split("/").dropLastWhile { it.isEmpty() }
+                setTopLine(conditionTokens[4] + "" + items[0] + conditionTokens[2])
+                setMiddleLine(items[1].replace("^ ".toRegex(), "") + sep + conditionTokens[1] + sep + conditionTokens[3])
+                setStatus(objCc.status.replace("^ ".toRegex(), "") + radarTime)
+            }
         }
     }
 }

@@ -221,13 +221,14 @@ object UtilityCanada {
 //            (GlobalVariables.canadaEcSitePrefix + "/forecast/canada/index_e.html?id=$prov").getHtmlWithNewLine()
 
     fun getLocationHtml(location: LatLon): String {
-        val prov = location.latString.split(":").dropLastWhile { it.isEmpty() }
-        val id = location.lonString.split(":").dropLastWhile { it.isEmpty() }
-        return if (prov.size > 1 && id.isNotEmpty()) {
-            (GlobalVariables.canadaEcSitePrefix + "/rss/city/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_e.xml").getHtmlWithNewLine()
-        } else {
-            ""
-        }
+//        val prov = location.latString.split(":").dropLastWhile { it.isEmpty() }
+//        val id = location.lonString.split(":").dropLastWhile { it.isEmpty() }
+//        return if (prov.size > 1 && id.isNotEmpty()) {
+//            (GlobalVariables.canadaEcSitePrefix + "/rss/city/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_e.xml").getHtmlWithNewLine()
+//        } else {
+//            ""
+//        }
+        return ""
     }
 
     fun getLocationUrl(x: String, y: String): String {
@@ -243,85 +244,91 @@ object UtilityCanada {
     fun getStatus(html: String) = html.parse("<b>Observed at:</b>(.*?)<br/>")
 
     fun getRadarSite(x: String, y: String): String {
-        val url = (GlobalVariables.canadaEcSitePrefix + "/city/pages/"
-                + x.split(":").dropLastWhile { it.isEmpty() }[1].lowercase(Locale.US) + "-"
-                + y.split(":").dropLastWhile { it.isEmpty() }[0] + "_metric_e.html")
-        val html = url.getHtmlWithNewLine()
-        return html.parse("<a href=./radar/index_e.html.id=([a-z]{3})..*?>Weather Radar</a>").uppercase(Locale.US)
+//        val url = (GlobalVariables.canadaEcSitePrefix + "/city/pages/"
+//                + x.split(":").dropLastWhile { it.isEmpty() }[1].lowercase(Locale.US) + "-"
+//                + y.split(":").dropLastWhile { it.isEmpty() }[0] + "_metric_e.html")
+//        val html = url.getHtmlWithNewLine()
+//        return html.parse("<a href=./radar/index_e.html.id=([a-z]{3})..*?>Weather Radar</a>").uppercase(Locale.US)
+        return ""
     }
 
     fun getConditions(html: String): String {
-        val sum = html.parse("<b>Condition:</b> (.*?) <br/>.*?<b>Pressure.*?:</b> .*? kPa.*?<br/>")
-        val pressure = html.parse("<b>Condition:</b> .*? <br/>.*?<b>Pressure.*?:</b> (.*?) kPa.*?<br/>")
-        val vis = html.parse("<b>Visibility:</b> (.*?)<br/>").replace("<.*?>".toRegex(), "").replace("\\s+".toRegex(), "").replace(" miles", "mi")
-        val temp = html.parse("<b>Temperature:</b> (.*?)&deg;C <br/>.*?<b>Humidity:</b> .*? %<br/>.*?<b>Dewpoint:</b> .*?&deg;C <br/>")
-        val rh = html.parse("<b>Temperature:</b> .*?&deg;C <br/>.*?<b>Humidity:</b> (.*?) %<br/>.*?<b>Dewpoint:</b> .*?&deg;C <br/>")
-        val dew = html.parse("<b>Temperature:</b> .*?&deg;C <br/>.*?<b>Humidity:</b> .*? %<br/>.*?<b>Dewpoint:</b> (.*?)&deg;C <br/>")
-        val wind = Utility.fromHtml(html.parse("<b>Wind:</b> (.*?)<br/>")).replace(GlobalVariables.newline, "")
-        return temp + GlobalVariables.degreeSymbol + " / " + dew + GlobalVariables.degreeSymbol + " (" + rh + "%) - " + pressure + "kPa - " + wind + " - " + vis + " - " + sum + " "
+        return ""
+//        val sum = html.parse("<b>Condition:</b> (.*?) <br/>.*?<b>Pressure.*?:</b> .*? kPa.*?<br/>")
+//        val pressure = html.parse("<b>Condition:</b> .*? <br/>.*?<b>Pressure.*?:</b> (.*?) kPa.*?<br/>")
+//        val vis = html.parse("<b>Visibility:</b> (.*?)<br/>").replace("<.*?>".toRegex(), "").replace("\\s+".toRegex(), "").replace(" miles", "mi")
+//        val temp = html.parse("<b>Temperature:</b> (.*?)&deg;C <br/>.*?<b>Humidity:</b> .*? %<br/>.*?<b>Dewpoint:</b> .*?&deg;C <br/>")
+//        val rh = html.parse("<b>Temperature:</b> .*?&deg;C <br/>.*?<b>Humidity:</b> (.*?) %<br/>.*?<b>Dewpoint:</b> .*?&deg;C <br/>")
+//        val dew = html.parse("<b>Temperature:</b> .*?&deg;C <br/>.*?<b>Humidity:</b> .*? %<br/>.*?<b>Dewpoint:</b> (.*?)&deg;C <br/>")
+//        val wind = Utility.fromHtml(html.parse("<b>Wind:</b> (.*?)<br/>")).replace(GlobalVariables.newline, "")
+//        return temp + GlobalVariables.degreeSymbol + " / " + dew + GlobalVariables.degreeSymbol + " (" + rh + "%) - " + pressure + "kPa - " + wind + " - " + vis + " - " + sum + " "
+//
     }
 
     fun get7Day(html: String): String {
-        val stringList = html.parseColumnAcrossLines("<category term=\"Weather Forecasts\"/>. <summary type=\"html\">(.*?\\.) Forecast.*?</summary>")
-        var sevenDayForecast = ""
-        val resultListDay = html.parseColumnAcrossLines("<title>(.*?)</title>")
-        var j = 0
-        for (i in 2 until resultListDay.size) {
-            if (resultListDay[i].contains("Current Conditions")) {
-                continue
-            }
-            if (!resultListDay[i].contains(":")) {
-                continue
-            }
-            if (stringList.size > j) {
-                val string = resultListDay[i].split(":")[0] + ": " + stringList[j]
-                sevenDayForecast += string + GlobalVariables.newline + GlobalVariables.newline
-            }
-            j += 1
-        }
-        return sevenDayForecast
+        return ""
+//        val stringList = html.parseColumnAcrossLines("<category term=\"Weather Forecasts\"/>. <summary type=\"html\">(.*?\\.) Forecast.*?</summary>")
+//        var sevenDayForecast = ""
+//        val resultListDay = html.parseColumnAcrossLines("<title>(.*?)</title>")
+//        var j = 0
+//        for (i in 2 until resultListDay.size) {
+//            if (resultListDay[i].contains("Current Conditions")) {
+//                continue
+//            }
+//            if (!resultListDay[i].contains(":")) {
+//                continue
+//            }
+//            if (stringList.size > j) {
+//                val string = resultListDay[i].split(":")[0] + ": " + stringList[j]
+//                sevenDayForecast += string + GlobalVariables.newline + GlobalVariables.newline
+//            }
+//            j += 1
+//        }
+//        return sevenDayForecast
     }
 
     fun getHazards(html: String): List<String> {
-        var urls = html.parseColumn("<div id=\"statement\" class=\"floatLeft\">.*?<a href=\"(.*?)\">.*?</a>.*?</div>")
-        var titles = html.parseColumn("<div id=\"statement\" class=\"floatLeft\">.*?<a href=\".*?\">(.*?)</a>.*?</div>")
-        val statementUrl = urls.joinToString("")
-        val statement = titles.joinToString("<BR>")
-        var chunk = html.parse("<entry>(.*?)<category term=\"Warnings and Watches\"/>")
-        urls = chunk.parseColumn("<title>.*?</title>.*?<link type=\"text/html\" href=\"(.*?)\"/>")
-        titles = chunk.parseColumn("<title>(.*?)</title>.*?<link type=\"text/html\" href=\".*?\"/>")
-        val warningUrl = urls.joinToString(",")
-        val warning = titles.joinToString("<BR>")
-        chunk = html.parse("<div id=\"watch\" class=\"floatLeft\">(.*?)</div>")
-        urls = chunk.parseColumn("<a href=\"(.*?)\">.*?</a>")
-        titles = chunk.parseColumn("<a href=\".*?\">(.*?)</a>")
-        val watchUrl = urls.joinToString(",${GlobalVariables.canadaEcSitePrefix}")
-        val watch = titles.joinToString("<BR>")
-        val result = mutableListOf(warning + statement + watch, "$warningUrl,$statementUrl,$watchUrl")
-        if (!result[0].contains("No watches or warnings in effect")) {
-            result[1] = getHazardsFromUrl(warningUrl)
-        } else {
-            result[1] = result[0]
-        }
-        result[1] = result[1].replace("ATOM", "")
-        return result
+//        var urls = html.parseColumn("<div id=\"statement\" class=\"floatLeft\">.*?<a href=\"(.*?)\">.*?</a>.*?</div>")
+//        var titles = html.parseColumn("<div id=\"statement\" class=\"floatLeft\">.*?<a href=\".*?\">(.*?)</a>.*?</div>")
+//        val statementUrl = urls.joinToString("")
+//        val statement = titles.joinToString("<BR>")
+//        var chunk = html.parse("<entry>(.*?)<category term=\"Warnings and Watches\"/>")
+//        urls = chunk.parseColumn("<title>.*?</title>.*?<link type=\"text/html\" href=\"(.*?)\"/>")
+//        titles = chunk.parseColumn("<title>(.*?)</title>.*?<link type=\"text/html\" href=\".*?\"/>")
+//        val warningUrl = urls.joinToString(",")
+//        val warning = titles.joinToString("<BR>")
+//        chunk = html.parse("<div id=\"watch\" class=\"floatLeft\">(.*?)</div>")
+//        urls = chunk.parseColumn("<a href=\"(.*?)\">.*?</a>")
+//        titles = chunk.parseColumn("<a href=\".*?\">(.*?)</a>")
+//        val watchUrl = urls.joinToString(",${GlobalVariables.canadaEcSitePrefix}")
+//        val watch = titles.joinToString("<BR>")
+//        val result = mutableListOf(warning + statement + watch, "$warningUrl,$statementUrl,$watchUrl")
+//        if (!result[0].contains("No watches or warnings in effect")) {
+//            result[1] = getHazardsFromUrl(warningUrl)
+//        } else {
+//            result[1] = result[0]
+//        }
+//        result[1] = result[1].replace("ATOM", "")
+//        return result
+        return listOf("", "")
     }
 
     fun getHazardsFromUrl(url: String): String {
-        val urls = url.split(",").dropLastWhile { it.isEmpty() }
-        var notFound = true
-        var warningData = ""
-        urls.forEach {
-            if (it != "" && notFound) {
-                warningData += it.getHtml().parse("<main.*?container.>(.*?)</div>")
-                notFound = false
-            }
-        }
-        warningData = warningData.replace("<li><img src=./cacheable/images/img/feed-icon-14x14.png. alt=.ATOM feed.> <a href=./rss/battleboard/.*?.>ATOM</a></li>".toRegex(), "")
-        warningData = warningData.replace(" <div class=\"col-xs-12\">", "").replace("<section class=\"followus hidden-print\"><h2>Follow:</h2>", "")
-        warningData = warningData.replace("<a href=\"/rss/battleboard/.*?.xml\"><img src=\"/cacheable/images/img/feed-icon-14x14.png\" alt=\"ATOM feed\" class=\"mrgn-rght-sm\">ATOM</a>", "")
-        warningData = warningData.replace("<div class=\"row\">", "")
-        return warningData
+        return ""
+//        val urls = url.split(",").dropLastWhile { it.isEmpty() }
+//        var notFound = true
+//        var warningData = ""
+//        urls.forEach {
+//            if (it != "" && notFound) {
+//                warningData += it.getHtml().parse("<main.*?container.>(.*?)</div>")
+//                notFound = false
+//            }
+//        }
+//        warningData = warningData.replace("<li><img src=./cacheable/images/img/feed-icon-14x14.png. alt=.ATOM feed.> <a href=./rss/battleboard/.*?.>ATOM</a></li>".toRegex(), "")
+//        warningData = warningData.replace(" <div class=\"col-xs-12\">", "").replace("<section class=\"followus hidden-print\"><h2>Follow:</h2>", "")
+//        warningData = warningData.replace("<a href=\"/rss/battleboard/.*?.xml\"><img src=\"/cacheable/images/img/feed-icon-14x14.png\" alt=\"ATOM feed\" class=\"mrgn-rght-sm\">ATOM</a>", "")
+//        warningData = warningData.replace("<div class=\"row\">", "")
+//        return warningData
     }
 
     fun isLabelPresent(label: String): Boolean {
