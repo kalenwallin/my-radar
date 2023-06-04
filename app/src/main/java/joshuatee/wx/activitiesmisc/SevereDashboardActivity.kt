@@ -183,7 +183,7 @@ class SevereDashboardActivity : BaseActivity() {
             boxRows.last().addWidget(card)
             if (it < 2) {
                 if (it == 0) {
-                    card.connect { Route.usAlerts(this) }
+                    card.connect { Route.alerts(this) }
                 } else {
                     card.connect { Route.spcStormReports(this) }
                 }

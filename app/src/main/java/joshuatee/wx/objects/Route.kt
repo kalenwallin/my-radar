@@ -97,7 +97,13 @@ class Route() {
         // TODO FIXME alphabetize
 
         fun alerts(context: Context) {
-            usAlerts(context)
+//            usAlerts(context)
+            Route(
+                    context,
+                    USWarningsWithRadarActivity::class.java,
+                    USWarningsWithRadarActivity.URL,
+                    arrayOf(".*?Tornado Warning.*?|.*?Severe Thunderstorm Warning.*?|.*?Flash Flood Warning.*?", "us")
+            )
         }
 
         fun colorPicker(context: Context, pref: String, label: String) {
@@ -374,14 +380,14 @@ class Route() {
             Route(context, GoesActivity::class.java, GoesActivity.RID, arrayOf("CONUS", "09"))
         }
 
-        fun usAlerts(context: Context) {
-            Route(
-                    context,
-                    USWarningsWithRadarActivity::class.java,
-                    USWarningsWithRadarActivity.URL,
-                    arrayOf(".*?Tornado Warning.*?|.*?Severe Thunderstorm Warning.*?|.*?Flash Flood Warning.*?", "us")
-            )
-        }
+//        fun usAlerts(context: Context) {
+//            Route(
+//                    context,
+//                    USWarningsWithRadarActivity::class.java,
+//                    USWarningsWithRadarActivity.URL,
+//                    arrayOf(".*?Tornado Warning.*?|.*?Severe Thunderstorm Warning.*?|.*?Flash Flood Warning.*?", "us")
+//            )
+//        }
 
         fun web(context: Context, url: String) {
             Route(context, Intent.ACTION_VIEW, Uri.parse(url))
