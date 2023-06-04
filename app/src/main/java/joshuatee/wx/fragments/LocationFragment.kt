@@ -472,7 +472,7 @@ class LocationFragment : Fragment() {
             if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
                 sevenDayCollection?.update(sevenDay, Location.latLon, Location.isUS)
                 if (!Location.isUS) {
-                    CanadaLegal(activityReference, boxForecast!!, UtilityCanada.getLocationUrl(Location.x, Location.y))
+                    CanadaLegal(activityReference, boxForecast!!, "")
                 }
             }
         }

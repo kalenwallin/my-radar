@@ -46,7 +46,7 @@ class CanadaHourlyActivity : BaseActivity() {
         locationNumber = (intent.getStringExtra(LOC_NUM)!!.toIntOrNull() ?: 0) - 1
         text = CardText(this, toolbar)
         box.addWidget(text)
-        CanadaLegal(this, box, UtilityCanadaHourly.getUrl(Location.locationIndex))
+        // CanadaLegal(this, box, UtilityCanadaHourly.getUrl(Location.locationIndex))
         title = Location.getName(locationNumber) + " hourly forecast"
         getContent()
     }

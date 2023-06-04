@@ -43,57 +43,57 @@ class CanadaWarnings(private val activity: Activity, private val box: VBox, priv
     var province = "ca"
 
     fun getData() {
-        bitmap = if (province == "ca") {
-            (GlobalVariables.canadaEcSitePrefix + "/data/warningmap/canada_e.png").getImage()
-        } else {
-            (GlobalVariables.canadaEcSitePrefix + "/data/warningmap/" + province + "_e.png").getImage()
-        }
-        val html = if (province == "ca") {
-            (GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html").getHtml()
-        } else {
-            (GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html?prov=$province").getHtml()
-        }
-        listLocUrl = html.parseColumn("<tr><td><a href=\"(.*?)\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-        listLocName = html.parseColumn("<tr><td><a href=\".*?\">(.*?)</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-        listLocWarning = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-        listLocWatch = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<tr>")
-        listLocStatement = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<tr>")
+//        bitmap = if (province == "ca") {
+//            (GlobalVariables.canadaEcSitePrefix + "/data/warningmap/canada_e.png").getImage()
+//        } else {
+//            (GlobalVariables.canadaEcSitePrefix + "/data/warningmap/" + province + "_e.png").getImage()
+//        }
+//        val html = if (province == "ca") {
+//            (GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html").getHtml()
+//        } else {
+//            (GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html?prov=$province").getHtml()
+//        }
+//        listLocUrl = html.parseColumn("<tr><td><a href=\"(.*?)\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
+//        listLocName = html.parseColumn("<tr><td><a href=\".*?\">(.*?)</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
+//        listLocWarning = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
+//        listLocWatch = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<tr>")
+//        listLocStatement = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<tr>")
     }
 
     fun showData() {
-        box.removeChildrenAndLayout()
-        box.addWidget(Image(activity, toolbar, bitmap))
-        var locWarning: String
-        var locWatch: String
-        var locStatement: String
-        listLocUrl.indices.forEach { index ->
-            locWarning = listLocWarning[index]
-            locWatch = listLocWatch[index]
-            locStatement = listLocStatement[index]
-            if (locWarning.contains("href")) {
-                locWarning = locWarning.parse("class=.wb-inv.>(.*?)</span>")
-                locWarning = locWarning.replace("</.*?>".toRegex(), "")
-                locWarning = locWarning.replace("<.*?>".toRegex(), "")
-            }
-            if (locWatch.contains("href")) {
-                locWatch = locWatch.parse("class=.wb-inv.>(.*?)</span>")
-                locWatch = locWatch.replace("</.*?>".toRegex(), "")
-                locWatch = locWatch.replace("<*?>>".toRegex(), "")
-            }
-            if (locStatement.contains("href")) {
-                locStatement = locStatement.parse("class=.wb-inv.>(.*?)</span>")
-                locStatement = locStatement.replace("</.*?>".toRegex(), "")
-                locStatement = locStatement.replace("<.*?>".toRegex(), "")
-            }
-            val province = listLocUrl[index].parse("report_e.html.([a-z]{2}).*?")
-            val cardText = CardText(activity)
-            box.addWidget(cardText)
-            cardText.text = Utility.fromHtml(province.uppercase(Locale.US) + ": " + locWarning + " " + locWatch + " " + locStatement)
-            val url = GlobalVariables.canadaEcSitePrefix + listLocUrl[index]
-            val location = listLocName[index]
-            cardText.connect { getWarningDetail(url, location) }
-        }
-        CanadaLegal(activity, box, GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
+//        box.removeChildrenAndLayout()
+//        box.addWidget(Image(activity, toolbar, bitmap))
+//        var locWarning: String
+//        var locWatch: String
+//        var locStatement: String
+//        listLocUrl.indices.forEach { index ->
+//            locWarning = listLocWarning[index]
+//            locWatch = listLocWatch[index]
+//            locStatement = listLocStatement[index]
+//            if (locWarning.contains("href")) {
+//                locWarning = locWarning.parse("class=.wb-inv.>(.*?)</span>")
+//                locWarning = locWarning.replace("</.*?>".toRegex(), "")
+//                locWarning = locWarning.replace("<.*?>".toRegex(), "")
+//            }
+//            if (locWatch.contains("href")) {
+//                locWatch = locWatch.parse("class=.wb-inv.>(.*?)</span>")
+//                locWatch = locWatch.replace("</.*?>".toRegex(), "")
+//                locWatch = locWatch.replace("<*?>>".toRegex(), "")
+//            }
+//            if (locStatement.contains("href")) {
+//                locStatement = locStatement.parse("class=.wb-inv.>(.*?)</span>")
+//                locStatement = locStatement.replace("</.*?>".toRegex(), "")
+//                locStatement = locStatement.replace("<.*?>".toRegex(), "")
+//            }
+//            val province = listLocUrl[index].parse("report_e.html.([a-z]{2}).*?")
+//            val cardText = CardText(activity)
+//            box.addWidget(cardText)
+//            cardText.text = Utility.fromHtml(province.uppercase(Locale.US) + ": " + locWarning + " " + locWatch + " " + locStatement)
+//            val url = GlobalVariables.canadaEcSitePrefix + listLocUrl[index]
+//            val location = listLocName[index]
+//            cardText.connect { getWarningDetail(url, location) }
+//        }
+//        CanadaLegal(activity, box, GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html")
     }
 
     val title get() = provinceToLabel[province] + " (" + listLocUrl.size + ")"

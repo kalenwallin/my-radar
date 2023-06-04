@@ -57,7 +57,7 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         toolbarBottom.setOnMenuItemClickListener(this)
         cardText = CardText(this, toolbar, toolbarBottom)
         box.addWidget(cardText)
-        CanadaLegal(this, box, GlobalVariables.canadaEcSitePrefix)
+        //CanadaLegal(this, box, GlobalVariables.canadaEcSitePrefix)
         product = Utility.readPref(this, "CA_TEXT_LASTUSED", product)
         getContent()
     }

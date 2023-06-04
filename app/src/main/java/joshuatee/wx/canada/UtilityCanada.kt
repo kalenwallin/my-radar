@@ -220,15 +220,15 @@ object UtilityCanada {
         return ""
     }
 
-    fun getLocationUrl(x: String, y: String): String {
-        val prov = x.split(":").dropLastWhile { it.isEmpty() }
-        val id = y.split(":").dropLastWhile { it.isEmpty() }
-        return if (prov.count() < 2 || id.isEmpty()) {
-            ""
-        } else {
-            GlobalVariables.canadaEcSitePrefix + "/city/pages/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_metric_e.html"
-        }
-    }
+//    fun getLocationUrl(x: String, y: String): String {
+//        val prov = x.split(":").dropLastWhile { it.isEmpty() }
+//        val id = y.split(":").dropLastWhile { it.isEmpty() }
+//        return if (prov.count() < 2 || id.isEmpty()) {
+//            ""
+//        } else {
+//            GlobalVariables.canadaEcSitePrefix + "/city/pages/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_metric_e.html"
+//        }
+//    }
 
     fun getStatus(html: String) = html.parse("<b>Observed at:</b>(.*?)<br/>")
 

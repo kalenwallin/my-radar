@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55799 2022_06_03
+## 55799 2022_06_04
 * [ADD] Continue to deprecate use of Canadian weather data as mentioned in upcoming changes.
 
 ## 55798 2022_06_03

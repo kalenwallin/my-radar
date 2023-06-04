@@ -30,38 +30,11 @@ import joshuatee.wx.util.Utility
 internal object UtilityCanadaHourly {
 
     fun getString(locNumInt: Int): String {
-        val htmlUrl = GlobalVariables.canadaEcSitePrefix + "/forecast/hourly/" + (Location.getX(locNumInt).split(":"))[1].lowercase(Locale.US) + "-" + (Location.getY(locNumInt).split(":"))[0] + "_metric_e.html"
-        val html = htmlUrl.getHtml()
-        val header = "Time    Temp  Summary                  Precip   Wind"
-        return header + parse(html)
+        return ""
     }
 
-    fun getUrl(locNumInt: Int) =
-            GlobalVariables.canadaEcSitePrefix + "/forecast/hourly/" + (Location.getX(locNumInt).split(":"))[1].lowercase(
-                    Locale.US) + "-" + (Location.getY(locNumInt).split(":"))[0] + "_metric_e.html"
-
     private fun parse(htmlFullPage: String): String {
-        val html = htmlFullPage.parse("<tbody>(.*?)</tbody>")
-        val times = html.parseColumn("<td headers=.header1. class=.text-center.>([0-9]{2}:[0-9]{2})</td>")
-        val temperatures = html.parseColumn("<td headers=.header2. class=.text-center.>(.*?)</td>")
-        val currentConditions = html.parseColumn("</span><div class=.media-body.><p>(.*?)</p></div>")
-        val precipChances = html.parseColumn("<td headers=.header4. class=.text-center.>(.*?)</td>")
-        val winds = html.parseColumn("<abbr title=(.*?.>.*?<.abbr>..[0-9]{2})<br>").toMutableList()
-        //let feelsLikeTemps = html.parseColumn("<td headers=.header7. class=.text-center.>(.*?)</td>")
-        winds.indices.forEach {
-            val cleanString = removeSpecialCharsFromString(winds[it])
-            winds[it] = cleanString.parse(">(.*?)<") + " " + cleanString.parse(".*?([0-9]{1,3})")
-        }
-        var string = ""
-        val space = "   "
-        times.indices.forEach {
-            string += GlobalVariables.newline + times[it] + space +
-                    Utility.safeGet(temperatures, it).padEnd(3, ' ')  + space +
-                    Utility.safeGet(currentConditions, it).padEnd(22, ' ') + space +
-                    Utility.safeGet(precipChances, it).padEnd(6, ' ')  + space +
-                    Utility.safeGet(winds, it)
-        }
-        return string
+        return ""
     }
 
     private fun removeSpecialCharsFromString(text: String) = text.filter { it.isLetterOrDigit() || it.isWhitespace() || it == '>' || it == '<' }
