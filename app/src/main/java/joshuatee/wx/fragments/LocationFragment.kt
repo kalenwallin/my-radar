@@ -482,8 +482,8 @@ class LocationFragment : Fragment() {
         hazards = if (Location.isUS(Location.currentLocation)) {
             Hazards(Location.currentLocation)
         } else {
-            val html = UtilityCanada.getLocationHtml()
-            Hazards(html)
+            //val html = UtilityCanada.getLocationHtml()
+            Hazards("")
         }
     }
 
