@@ -25,17 +25,6 @@ import joshuatee.wx.common.GlobalVariables
 
 object UtilityCanada {
 
-    fun getIcons7Day1(html: String): String {
-        var iconList = ""
-        val days = html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
-        days.forEach { iconList += "!" }
-        return iconList
-    }
-
-    fun getIcons7DayAsList1(html: String): List<String> {
-        return html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
-    }
-
     fun getLocationHtml(): String {
         return ""
     }
@@ -43,10 +32,6 @@ object UtilityCanada {
     fun getStatus() = ""
 
     fun getConditions(): String {
-        return ""
-    }
-
-    fun get7Day(): String {
         return ""
     }
 

@@ -21,7 +21,6 @@
 
 package joshuatee.wx.util
 
-import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.settings.Location
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
@@ -72,10 +71,6 @@ class SevenDay {
         iconsAsString = getIcons7Day(html)
         sevenDayLong = get7DayExtended(html)
         sevenDayShort = get7DayShort(html)
-    }
-
-    private fun convertExt7DayToList() {
-        detailedForecasts = sevenDayLong.split(GlobalVariables.newline + GlobalVariables.newline).dropLastWhile { it.isEmpty() }.toMutableList()
     }
 
     private fun getIcons7Day(html: String): String = if (UIPreferences.useNwsApi) {
