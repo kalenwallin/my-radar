@@ -28,26 +28,4 @@
     <string name="label_NE">Northeast</string>
     <string name="label_SW">Southwest</string>
     <string name="label_NW">Northwest</string>
-    <string name="label_CA">Canada</string>
-    <string name="label_CA_BC">British Columbia</string>
-    <string name="label_CA_AB">Alberta</string>
-    <string name="label_CA_SK">Saskatchewan</string>
-    <string name="label_CA_MB">Manitoba</string>
-    <string name="label_CA_YT">Yukon</string>
-    <string name="label_CA_PE">Prince Edward Island</string>
-    <string name="label_CA_NU">Nunavut</string>
-    <string name="label_CA_NT">Northwest Territories</string>
-    <string name="label_CA_NS">Nova Scotia</string>
-    <string name="label_CA_NL">Newfoundland and Labrador</string>
-    <string name="label_CA_NB">New Brunswick</string>
-    <string name="label_CA_QC_S">Quebec - South</string>
-    <string name="label_CA_QC_N">Quebec - North</string>
-    <string name="label_CA_ON_S">Ontario - South</string>
-    <string name="label_CA_ON_N">Ontario - North</string>
-    <string name="label_CA_MB_S">S MB</string>
-    <string name="label_CA_MB_N">N MB</string>
-    <string name="label_CA_SK_S">S SK</string>
-    <string name="label_CA_SK_N">N SK</string>
-    <string name="label_CA_AB_S">S AB</string>
-    <string name="label_CA_AB_N">N AB</string>
 </resources>
