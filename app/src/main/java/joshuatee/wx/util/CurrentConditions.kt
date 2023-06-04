@@ -22,7 +22,6 @@
 package joshuatee.wx.util
 
 import android.content.Context
-import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.Location

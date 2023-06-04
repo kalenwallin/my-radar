@@ -23,7 +23,6 @@ package joshuatee.wx.util
 
 import joshuatee.wx.Extensions.parseColumn
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.Location

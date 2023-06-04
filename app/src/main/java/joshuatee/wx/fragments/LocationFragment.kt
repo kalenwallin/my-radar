@@ -34,7 +34,6 @@ import android.widget.ScrollView
 import androidx.fragment.app.Fragment
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
-import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.DownloadImage
 import joshuatee.wx.util.Hazards
