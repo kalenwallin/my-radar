@@ -50,8 +50,8 @@ class CurrentConditions {
         } else {
             isUS = false
 //            val html = UtilityCanada.getLocationHtml()
-            data = UtilityCanada.getConditions()
-            status = UtilityCanada.getStatus()
+//            data = UtilityCanada.getConditions()
+//            status = UtilityCanada.getStatus()
         }
     }
 

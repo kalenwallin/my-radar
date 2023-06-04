@@ -29,7 +29,7 @@ object UtilityCanada {
         return ""
     }
 
-    fun getStatus() = ""
+    fun getStatus1() = ""
 
     fun getConditions(): String {
         return ""
