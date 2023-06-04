@@ -23,22 +23,22 @@ package joshuatee.wx.canada
 
 object UtilityCitiesCanada {
 
-    private var initialized = false
-
+//    private var initialized = false
+//
     private const val numberOfCities = 838
-    val cities = Array(numberOfCities) { "" }
-    val lat = DoubleArray(numberOfCities)
-    val lon = DoubleArray(numberOfCities)
-    val code = Array(numberOfCities) { "" }
+    private val cities = Array(numberOfCities) { "" }
+    private val lat = DoubleArray(numberOfCities)
+    private val lon = DoubleArray(numberOfCities)
+    private val code = Array(numberOfCities) { "" }
+//
+//    fun initialize() {
+//        if (!initialized) {
+//            load()
+//            initialized = true
+//        }
+//    }
 
-    fun initialize() {
-        if (!initialized) {
-            load()
-            initialized = true
-        }
-    }
-
-    private fun load() {
+    private fun load1() {
         cities[0] = "Airdrie, AB"
         lat[0] = 51.2859257
         lon[0] = 114.0105993

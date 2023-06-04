@@ -125,7 +125,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private fun initializeDataStructures() {
         objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
         CitiesExtended.create(this)
-        UtilityCitiesCanada.initialize()
+//        UtilityCitiesCanada.initialize()
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
         Utility.writePref(this, "LOCATION_CANADA_CITY", "")
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
