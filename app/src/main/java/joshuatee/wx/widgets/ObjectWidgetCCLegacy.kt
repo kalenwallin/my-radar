@@ -34,7 +34,6 @@ import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.activitiesmisc.TextScreenActivity
 import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
 import joshuatee.wx.activitiesmisc.WfoTextActivity
-import joshuatee.wx.canada.CanadaAlertsActivity
 import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
@@ -116,7 +115,7 @@ class ObjectWidgetCCLegacy(context: Context, allWidgetIds: IntArray) {
                     actionAlert
             )
         } else {
-            UtilityWidget.setupIntent(context, remoteViews, CanadaAlertsActivity::class.java, R.id.b_alert, actionAlert)
+            // UtilityWidget.setupIntent(context, remoteViews, CanadaAlertsActivity::class.java, R.id.b_alert, actionAlert)
         }
         // Hourly
         if (Location.isUS(widgetLocationNumber)) {
