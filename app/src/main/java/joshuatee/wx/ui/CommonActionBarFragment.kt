@@ -114,7 +114,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
     }
 
     fun openDashboard() {
-        Route.severeDashMainScreen(this)
+        Route.severeDashboard(this)
     }
 
     fun openHourly() {

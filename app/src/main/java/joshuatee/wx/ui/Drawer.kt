@@ -119,7 +119,7 @@ class Drawer(
     }
 
     private fun addHeaderItems() {
-        addItem(R.id.severeDashboardButton, R.id.severeDashboardText) { Route.severeDash(activity) }
+        addItem(R.id.severeDashboardButton, R.id.severeDashboardText) { Route.severeDashboard(activity) }
         addItem(R.id.visibleSatelliteButton, R.id.visibleSatelliteText) { Route.vis(activity) }
         addItem(R.id.wfoButton, R.id.wfoText) { Route.wfoText(activity) }
         addItem(R.id.hourlyButton, R.id.hourlyText) { Route.hourly(activity) }

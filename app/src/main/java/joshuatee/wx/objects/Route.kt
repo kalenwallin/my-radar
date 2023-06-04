@@ -27,7 +27,6 @@ import android.net.Uri
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.audio.SettingsPlaylistActivity
-import joshuatee.wx.canada.CanadaAlertsActivity
 import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.models.ModelsGenericActivity
@@ -257,16 +256,8 @@ class Route() {
             Route(context, SettingsRadarActivity::class.java)
         }
 
-        fun severeDash(context: Context) {
+        fun severeDashboard(context: Context) {
             Route(context, SevereDashboardActivity::class.java)
-        }
-
-        fun severeDashMainScreen(context: Context) {
-            if (Location.isUS) {
-                severeDash(context)
-            } else {
-                Route(context, CanadaAlertsActivity::class.java)
-            }
         }
 
         fun sounding(context: Context) {

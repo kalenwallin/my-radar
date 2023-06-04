@@ -77,7 +77,7 @@ class NexradUI(
         objectImageMap.connect(::mapSwitch, UtilityImageMap::mapToRid)
         UtilityToolbar.transparentToolbars(activity.objectToolbar, activity.objectToolbarBottom)
         activity.objectToolbar.setTextColor(Color.WHITE)
-        activity.objectToolbar.connectClick { Route.severeDash(activity) }
+        activity.objectToolbar.connectClick { Route.severeDashboard(activity) }
         UtilityFileManagement.deleteCacheFiles(activity)
         delay = UtilityImg.animInterval(activity)
 
