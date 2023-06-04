@@ -463,10 +463,6 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
-      android:name=".canada.CanadaHourlyActivity"
-      android:parentActivityName="WX" >
-  </activity>
-  <activity
       android:name=".canada.CanadaAlertsActivity"
       android:label="@string/title_activity_canada_alerts"
       android:parentActivityName="WX" >

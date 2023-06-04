@@ -28,7 +28,6 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.radar.WXGLRadarActivity
-import joshuatee.wx.canada.CanadaHourlyActivity
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.Hazards
@@ -184,14 +183,15 @@ object NotificationLocal {
                 resultIntent = Intent(context, HourlyActivity::class.java)
                 resultIntent.putExtra(HourlyActivity.LOC_NUM, locNum)
             } else {
-                resultIntent = Intent(context, CanadaHourlyActivity::class.java)
-                resultIntent.putExtra(CanadaHourlyActivity.LOC_NUM, locNum)
+                resultIntent = Intent(context, HourlyActivity::class.java)
+//                resultIntent = Intent(context, CanadaHourlyActivity::class.java)
+//                resultIntent.putExtra(CanadaHourlyActivity.LOC_NUM, locNum)
             }
             val stackBuilder = TaskStackBuilder.create(context)
             if (Location.isUS(locationIndex))
                 stackBuilder.addParentStack(HourlyActivity::class.java)
             else
-                stackBuilder.addParentStack(CanadaHourlyActivity::class.java)
+                stackBuilder.addParentStack(HourlyActivity::class.java)
             stackBuilder.addNextIntent(resultIntent)
             val resultPendingIntent = stackBuilder.getPendingIntent(x, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             //
