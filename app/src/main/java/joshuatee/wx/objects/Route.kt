@@ -97,11 +97,7 @@ class Route() {
         // TODO FIXME alphabetize
 
         fun alerts(context: Context) {
-            if (Location.isUS) {
-                usAlerts(context)
-            } else {
-                Route(context, CanadaAlertsActivity::class.java)
-            }
+            usAlerts(context)
         }
 
         fun colorPicker(context: Context, pref: String, label: String) {
