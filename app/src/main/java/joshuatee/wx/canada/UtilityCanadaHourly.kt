@@ -21,21 +21,9 @@
 
 package joshuatee.wx.canada
 
-import java.util.Locale
-import joshuatee.wx.Extensions.*
-import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.settings.Location
-import joshuatee.wx.util.Utility
-
 internal object UtilityCanadaHourly {
 
-    fun getString(locNumInt: Int): String {
+    fun getString(): String {
         return ""
     }
-
-    private fun parse(htmlFullPage: String): String {
-        return ""
-    }
-
-    private fun removeSpecialCharsFromString(text: String) = text.filter { it.isLetterOrDigit() || it.isWhitespace() || it == '>' || it == '<' }
 }

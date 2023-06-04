@@ -24,10 +24,8 @@ package joshuatee.wx.canada
 import android.annotation.SuppressLint
 import android.os.Bundle
 import joshuatee.wx.R
-import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.CanadaLegal
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.VBox
 

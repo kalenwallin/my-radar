@@ -83,35 +83,35 @@ object NotificationLocal {
                 //
                 // Canada notification
                 //
-                val html = UtilityCanada.getLocationHtml(Location.getLatLon(locationIndex))
-                val hazArr = UtilityCanada.getHazards(html)
-                val hazSum = Utility.fromHtml(hazArr[0])
-                val hazUrls = hazArr[1]
-                val title = locationLabel + hazSum
-                if (hazSum != "" && !hazSum.contains("No watches or warnings in effect")) {
-                    alertPresent = true
-                    val objectPendingIntents = ObjectPendingIntents(
-                            context, TextScreenActivity::class.java, TextScreenActivity.URL,
-                            arrayOf(hazUrls, hazSum),
-                            arrayOf(hazUrls, hazSum, "sound")
-                    )
-                    val cancelString = Location.getY(locationIndex) + hazUrls.parse("(</h2> <p>.*?</strong> </p>)").replace(",".toRegex(), "").replace(" ".toRegex(), "")
-                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
-                        val sound = Location.locations[locationIndex].sound && !inBlackout || Location.locations[locationIndex].sound && NotificationPreferences.alertBlackoutTornado
-                        val objectNotification = ObjectNotification(
-                                context,
-                                sound,
-                                title,
-                                Utility.fromHtml(hazUrls),
-                                objectPendingIntents,
-                                GlobalVariables.ICON_ALERT,
-                                GlobalVariables.ICON_ACTION,
-                                context.resources.getString(R.string.read_aloud)
-                        )
-                        objectNotification.send(cancelString)
-                    }
-                    notificationUrls += cancelString + NotificationPreferences.notificationStrSep
-                }
+//                val html = UtilityCanada.getLocationHtml(Location.getLatLon(locationIndex))
+//                val hazArr = UtilityCanada.getHazards(html)
+//                val hazSum = Utility.fromHtml(hazArr[0])
+//                val hazUrls = hazArr[1]
+//                val title = locationLabel + hazSum
+//                if (hazSum != "" && !hazSum.contains("No watches or warnings in effect")) {
+//                    alertPresent = true
+//                    val objectPendingIntents = ObjectPendingIntents(
+//                            context, TextScreenActivity::class.java, TextScreenActivity.URL,
+//                            arrayOf(hazUrls, hazSum),
+//                            arrayOf(hazUrls, hazSum, "sound")
+//                    )
+//                    val cancelString = Location.getY(locationIndex) + hazUrls.parse("(</h2> <p>.*?</strong> </p>)").replace(",".toRegex(), "").replace(" ".toRegex(), "")
+//                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
+//                        val sound = Location.locations[locationIndex].sound && !inBlackout || Location.locations[locationIndex].sound && NotificationPreferences.alertBlackoutTornado
+//                        val objectNotification = ObjectNotification(
+//                                context,
+//                                sound,
+//                                title,
+//                                Utility.fromHtml(hazUrls),
+//                                objectPendingIntents,
+//                                GlobalVariables.ICON_ALERT,
+//                                GlobalVariables.ICON_ACTION,
+//                                context.resources.getString(R.string.read_aloud)
+//                        )
+//                        objectNotification.send(cancelString)
+//                    }
+//                    notificationUrls += cancelString + NotificationPreferences.notificationStrSep
+//                }
             }
             //
             // if an alert is present and user wants a notification with a mini radar image

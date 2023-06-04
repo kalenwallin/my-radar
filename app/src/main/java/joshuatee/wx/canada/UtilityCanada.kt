@@ -21,10 +21,8 @@
 
 package joshuatee.wx.canada
 
-import java.util.Locale
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.LatLon
 
 object UtilityCanada {
 
@@ -216,35 +214,21 @@ object UtilityCanada {
         return newName
     }
 
-    fun getLocationHtml(location: LatLon): String {
+    fun getLocationHtml(): String {
         return ""
     }
 
-//    fun getLocationUrl(x: String, y: String): String {
-//        val prov = x.split(":").dropLastWhile { it.isEmpty() }
-//        val id = y.split(":").dropLastWhile { it.isEmpty() }
-//        return if (prov.count() < 2 || id.isEmpty()) {
-//            ""
-//        } else {
-//            GlobalVariables.canadaEcSitePrefix + "/city/pages/" + prov[1].lowercase(Locale.US) + "-" + id[0] + "_metric_e.html"
-//        }
-//    }
+    fun getStatus() = ""
 
-    fun getStatus(html: String) = html.parse("<b>Observed at:</b>(.*?)<br/>")
-
-    fun getConditions(html: String): String {
+    fun getConditions(): String {
         return ""
     }
 
-    fun get7Day(html: String): String {
+    fun get7Day(): String {
         return ""
     }
 
-    fun getHazards(html: String): List<String> {
+    fun getHazards(): List<String> {
         return listOf("", "")
-    }
-
-    fun getHazardsFromUrl(url: String): String {
-        return ""
     }
 }

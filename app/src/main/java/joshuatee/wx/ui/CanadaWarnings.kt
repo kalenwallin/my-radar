@@ -21,44 +21,10 @@
 
 package joshuatee.wx.ui
 
-import android.app.Activity
-import androidx.appcompat.widget.Toolbar
-import java.util.Locale
-import joshuatee.wx.canada.UtilityCanada
-import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.Extensions.*
-import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.FutureText2
-import joshuatee.wx.objects.Route
-
-class CanadaWarnings(private val activity: Activity, private val box: VBox, private val toolbar: Toolbar) {
+class CanadaWarnings {
 
     private var listLocUrl = listOf<String>()
-    private var listLocName = listOf<String>()
-    private var listLocWarning = listOf<String>()
-    private var listLocWatch = listOf<String>()
-    private var listLocStatement = listOf<String>()
-    private var bitmap = UtilityImg.getBlankBitmap()
     var province = "ca"
-
-    fun getData() {
-//        bitmap = if (province == "ca") {
-//            (GlobalVariables.canadaEcSitePrefix + "/data/warningmap/canada_e.png").getImage()
-//        } else {
-//            (GlobalVariables.canadaEcSitePrefix + "/data/warningmap/" + province + "_e.png").getImage()
-//        }
-//        val html = if (province == "ca") {
-//            (GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html").getHtml()
-//        } else {
-//            (GlobalVariables.canadaEcSitePrefix + "/warnings/index_e.html?prov=$province").getHtml()
-//        }
-//        listLocUrl = html.parseColumn("<tr><td><a href=\"(.*?)\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-//        listLocName = html.parseColumn("<tr><td><a href=\".*?\">(.*?)</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-//        listLocWarning = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<tr>")
-//        listLocWatch = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<td>.*?</td>.*?<tr>")
-//        listLocStatement = html.parseColumn("<tr><td><a href=\".*?\">.*?</a></td>.*?<td>.*?</td>.*?<td>.*?</td>.*?<td>(.*?)</td>.*?<tr>")
-    }
 
     fun showData() {
 //        box.removeChildrenAndLayout()
@@ -97,10 +63,6 @@ class CanadaWarnings(private val activity: Activity, private val box: VBox, priv
     }
 
     val title get() = provinceToLabel[province] + " (" + listLocUrl.size + ")"
-
-    private fun getWarningDetail(url: String, location: String) {
-        FutureText2(activity, { UtilityCanada.getHazardsFromUrl(url) }) { data -> Route.text(activity, data, location) }
-    }
 
     companion object {
         private val provinceToLabel = mapOf(

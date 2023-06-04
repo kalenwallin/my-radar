@@ -49,7 +49,7 @@ class Hazards {
 
     // Canada
     constructor(html: String) {
-        val hazArr = UtilityCanada.getHazards(html)
+        val hazArr = UtilityCanada.getHazards()
         hazardsShort = hazArr[0]
         hazards = hazArr[1]
     }

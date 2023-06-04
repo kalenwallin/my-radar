@@ -27,16 +27,13 @@ import android.view.MenuItem
 import android.widget.ScrollView
 import androidx.appcompat.widget.Toolbar
 import joshuatee.wx.R
-import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.CanadaWarnings
-import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 
 class CanadaAlertsActivity : BaseActivity(), Toolbar.OnMenuItemClickListener {
 
-    private var firstTime = true
     private lateinit var canadaWarnings: CanadaWarnings
     private lateinit var scrollView: ScrollView
     private lateinit var box: VBox
@@ -47,7 +44,7 @@ class CanadaAlertsActivity : BaseActivity(), Toolbar.OnMenuItemClickListener {
         scrollView = findViewById(R.id.scrollView)
         box = VBox.fromResource(this)
         toolbarBottom.setOnMenuItemClickListener(this)
-        canadaWarnings = CanadaWarnings(this, box, toolbar)
+        canadaWarnings = CanadaWarnings()
         canadaWarnings.province = Utility.readPref(this, "CA_ALERTS_PROV", canadaWarnings.province)
         title = "Canada Alerts"
         getContent()
@@ -61,16 +58,6 @@ class CanadaAlertsActivity : BaseActivity(), Toolbar.OnMenuItemClickListener {
     private fun getContent() {
 //        scrollView.smoothScrollTo(0, 0)
 //        FutureVoid(this, canadaWarnings::getData, ::showText)
-    }
-
-    private fun showText() {
-        canadaWarnings.showData()
-        if (firstTime) {
-            UtilityToolbar.fullScreenMode(toolbar)
-            firstTime = false
-        }
-        Utility.writePref(this@CanadaAlertsActivity, "CA_ALERTS_PROV", canadaWarnings.province)
-        toolbar.subtitle = canadaWarnings.title
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
