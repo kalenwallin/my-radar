@@ -29,7 +29,6 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.canada.CanadaHourlyActivity
-import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.settings.Location
 import joshuatee.wx.util.CurrentConditions
 import joshuatee.wx.util.Hazards
@@ -45,7 +44,6 @@ import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.activitiesmisc.HourlyActivity
 import joshuatee.wx.activitiesmisc.ForecastActivity
-import joshuatee.wx.activitiesmisc.TextScreenActivity
 import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
@@ -68,7 +66,7 @@ object NotificationLocal {
         // if locations are enabled for a valid location
         //
         if (Location.locations.size > locationIndex && Location.locations[locationIndex].notification) {
-            val locationLabel = "(" + Location.getName(locationIndex) + ") "
+//            val locationLabel = "(" + Location.getName(locationIndex) + ") "
             var alertPresent = false
             if (Location.isUS(locationIndex)) {
                 //
@@ -215,7 +213,7 @@ object NotificationLocal {
             val bitmap = if (Location.isUS(locationIndex)) {
                 UtilityForecastIcon.getIcon(context, currentConditions.iconUrl)
             } else {
-                UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(currentConditions.data, currentConditions.status))
+                UtilityForecastIcon.getIcon(context, "ra")
             }
             val notification = UtilityNotification.createNotificationBigTextBigIcon(
                     context,

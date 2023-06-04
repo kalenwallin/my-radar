@@ -21,7 +21,6 @@
 
 package joshuatee.wx.canada
 
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 
 object UtilityCanada {
@@ -29,189 +28,12 @@ object UtilityCanada {
     fun getIcons7Day(html: String): String {
         var iconList = ""
         val days = html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
-        days.forEach { iconList += translateIconName(it) + "!" }
+        days.forEach { iconList += "!" }
         return iconList
     }
 
     fun getIcons7DayAsList(html: String): List<String> {
-        val days = html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
-        return days.map { translateIconName(it) }
-    }
-
-    private fun translateIconName(condition: String): String {
-        var newName: String
-        if (condition.contains("reezing rain or snow")
-            || condition.contains("chance of flurries and risk of freezing drizzle")
-            || condition.contains("chance of flurries before morning with risk of freezing drizzle")
-            || condition.contains("Periods of freezing drizzle or flurries")
-            || condition.contains("Flurries or freezing drizzle")
-        )
-            newName = "fzra_sn"
-        else if (condition.contains("eriods of freezing drizzle") || condition.contains("reezing Drizzle") || condition.contains("reezing drizzle") || condition.contains("reezing rain") || condition.contains("isk of freezing drizzle"))
-            newName = "fzra"
-        else if (condition.contains("Ice Crystals") || condition.contains("ice pellets"))
-            newName = "ip"
-        else if (condition.contains("hundershowers") || condition.contains("hunderstorm"))
-            newName = "scttsra"
-        else if (condition.contains("hance of rain showers or flurries")
-            || condition.contains("lurries or rain showers")
-            || condition.contains(" few rain showers or flurries")
-            || condition.contains("ain or snow")
-            || condition.contains("eriods of rain or snow")
-            || condition.contains("now or rain")
-            || condition.contains("ain changing to snow")
-            || condition.contains("ain showers or flurries")
-            || condition.contains("ain changing to periods of snow")
-            || condition.contains("now changing to periods of rain")
-            || condition.contains("Rain at times heavy changing to snow")
-            || condition.contains("Snow changing to periods of drizzle")
-            || condition.contains("Rain at times mixed with wet snow")
-        )
-            newName = "ra_sn"
-        else if (condition.contains("hance of showers") || condition.contains("howers"))
-            newName = "shra"
-        else if (condition.contains("hance of rain") || condition.contains("Rain beginning") || condition.contains("eriods of drizzle changing to rain at times") || condition.contains("Rain at times heavy"))
-            newName = "ra"
-        else if (condition.contains("hance of flurries")
-            || condition.contains("hance of snow")
-            || condition.contains("eriods of snow")
-            || condition.contains(" few flurries")
-            || condition.contains("eriods of light snow")
-            || condition.contains("Flurries")
-            || condition.contains("Snow")
-            || condition.contains("then snow")
-            || condition.contains("ight snow")
-        )
-            newName = "sn"
-        else if (condition.contains("A few showers") || condition.contains("eriods of rain") || condition.contains("drizzle"))
-            newName = "hi_shwrs"
-        else if (condition.contains("Increasing cloudiness") || condition.contains("Cloudy periods"))
-            newName = "bkn"
-        else if (condition.contains("Mainly sunny") || condition.contains("A few clouds"))
-            newName = "few"
-        else if (condition.contains("loudy") || condition.contains("Mainly cloudy") || condition.contains("Overcast"))
-            newName = "ovc"
-        else if (condition.contains("A mix of sun and cloud") || condition.contains("Partly cloudy") || condition.contains("Clearing"))
-            newName = "sct"
-        else if (condition.contains("Clear") || condition.contains("Sunny"))
-            newName = "skc"
-        else if (condition.contains("Blizzard") || condition.contains("Local blowing snow"))
-            newName = "blizzard"
-        else if (condition.contains("Rain"))
-            newName = "ra"
-        else if (condition.contains("Mist") || condition.contains("Fog") || condition.contains("Light Drizzle"))
-            newName = "fg"
-        else
-            newName = ""
-
-        if (condition.contains("night")) {
-            newName = if (newName.contains("hi_"))
-                newName.replace("hi_", "hi_n")
-            else
-                "n$newName"
-        }
-        if (condition.contains("percent")) {
-            val pop = condition.parse("([0-9]{2}) percent")
-            newName += ",$pop"
-        }
-        return newName
-    }
-
-    fun translateIconNameCurrentConditions(condition: String, day1: String): String {
-        var newName = ""
-        if (condition.contains("eriods of freezing drizzle")
-            || condition.contains("Freezing Drizzle")
-            || condition.contains("Freezing Rain")
-        )
-            newName = "fzra"
-        else if (condition.contains("hundershowers") || condition.contains("hunderstorm"))
-            newName = "scttsra"
-        else if (condition.contains("Haze"))
-            newName = "fg"
-        else if (condition.contains("hance of rain showers or flurries")
-            || condition.contains("lurries or rain showers")
-            || condition.contains(" few rain showers or flurries")
-            || condition.contains("ain or snow")
-            || condition.contains("ain and Snow")
-            || condition.contains("eriods of rain or snow")
-            || condition.contains("now or rain")
-        )
-            newName = "ra_sn"
-        else if (condition.contains("hance of showers") || condition.contains("Showers"))
-            newName = "shra"
-        else if (condition.contains("hance of rain"))
-            newName = "ra"
-        else if (condition.contains("A few showers") || condition.contains("eriods of rain")
-            || condition.contains("drizzle")
-        )
-            newName = "hi_shwrs"
-        else if (condition.contains("Blizzard")
-            || condition.contains("Blowing Snow")
-            || condition.contains("Drifting Snow")
-        )
-            newName = "blizzard"
-        else if (condition.contains("hance of flurries")
-            || condition.contains("hance of snow")
-            || condition.contains("eriods of snow")
-            || condition.contains(" few flurries")
-            || condition.contains("eriods of light snow")
-            || condition.contains("Flurries")
-            || condition.contains("Snow")
-            || condition.contains("ight snow")
-        )
-            newName = "sn"
-        else if (condition.contains("Increasing cloudiness") || condition.contains("Cloudy periods"))
-            newName = "bkn"
-        else if (condition.contains("Mainly sunny")
-            || condition.contains("A few clouds")
-            || condition.contains("Mainly Sunny")
-            || condition.contains("Mainly Clear")
-        )
-            newName = "few"
-        else if (condition.contains("Cloudy")
-            || condition.contains("Mainly cloudy")
-            || condition.contains("Overcast")
-        )
-            newName = "ovc"
-        else if (condition.contains("A mix of sun and cloud")
-            || condition.contains("Partly cloudy")
-            || condition.contains("Clearing")
-        )
-            newName = "sct"
-        else if (condition.contains("Clear") || condition.contains("Sunny"))
-            newName = "skc"
-        else if (condition.contains("Rain"))
-            newName = "ra"
-        else if (condition.contains("Mist")
-            || condition.contains("Fog")
-            || condition.contains("Light Drizzle")
-        )
-            newName = "fg"
-        else if (condition.contains("Ice Crystals") || condition.contains("Ice Pellets"))
-            newName = "ip"
-        val time = day1.parse(" ([0-9]{1,2}:[0-9]{2} [AP]M) ")
-        val times = time.split(":")
-        var daytime = true
-        if (times.isNotEmpty()) {
-            var hour = times[0].toIntOrNull() ?: 0
-            if (time.contains("AM"))
-                if (hour < 8) daytime = false
-            if (time.contains("PM")) {
-                if (hour == 12) hour = 0
-                if (hour > 6) daytime = false
-            }
-        }
-        if (!daytime) {
-            newName = if (newName.contains("hi_"))
-                newName.replace("hi_", "hi_n")
-            else
-                "n$newName"
-        }
-        if (condition.contains("percent")) {
-            val pop = condition.parse("([0-9]{2}) percent")
-            newName += ",$pop"
-        }
-        return newName
+        return html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
     }
 
     fun getLocationHtml(): String {

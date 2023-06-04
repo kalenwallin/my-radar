@@ -23,7 +23,6 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.view.Gravity
-import joshuatee.wx.canada.UtilityCanada
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.settings.Location
@@ -105,7 +104,7 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
         if (isUS) {
             photo.set(UtilityForecastIcon.getIcon(context, objCc.iconUrl))
         } else {
-            photo.set(UtilityForecastIcon.getIcon(context, UtilityCanada.translateIconNameCurrentConditions(objCc.data, objCc.status)))
+            photo.set(UtilityForecastIcon.getIcon(context, "ra"))
         }
         val sep = " - "
         val conditionTokens = objCc.data.split(sep).dropLastWhile { it.isEmpty() }
