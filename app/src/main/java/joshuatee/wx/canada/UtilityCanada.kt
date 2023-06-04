@@ -25,14 +25,14 @@ import joshuatee.wx.common.GlobalVariables
 
 object UtilityCanada {
 
-    fun getIcons7Day(html: String): String {
+    fun getIcons7Day1(html: String): String {
         var iconList = ""
         val days = html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
         days.forEach { iconList += "!" }
         return iconList
     }
 
-    fun getIcons7DayAsList(html: String): List<String> {
+    fun getIcons7DayAsList1(html: String): List<String> {
         return html.split((GlobalVariables.newline + GlobalVariables.newline)).dropLastWhile { it.isEmpty() }
     }
 

@@ -59,11 +59,11 @@ class SevenDay {
             sevenDayLong = get7DayExtended(html)
             sevenDayShort = get7DayShort(html)
         } else {
-            val html = UtilityCanada.getLocationHtml()
-            sevenDayLong = UtilityCanada.get7Day()
-            iconsAsString = UtilityCanada.getIcons7Day(sevenDayLong)
-            icons = UtilityCanada.getIcons7DayAsList(sevenDayLong).toMutableList()
-            convertExt7DayToList()
+//            val html = UtilityCanada.getLocationHtml()
+//            sevenDayLong = UtilityCanada.get7Day()
+//            iconsAsString = UtilityCanada.getIcons7Day(sevenDayLong)
+//            icons = UtilityCanada.getIcons7DayAsList(sevenDayLong).toMutableList()
+//            convertExt7DayToList()
         }
     }
 
