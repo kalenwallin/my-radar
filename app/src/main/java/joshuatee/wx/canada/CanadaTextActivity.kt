@@ -31,9 +31,7 @@ import joshuatee.wx.Extensions.parse
 import joshuatee.wx.Extensions.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
-import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.ui.CanadaLegal
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
@@ -98,17 +96,6 @@ class CanadaTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 return true
             }
             R.id.action_focn45 -> setProdAndDescription("focn45")
-            R.id.action_fxcn01_d13_west -> setProdAndDescription("fxcn01_d1-3_west")
-            R.id.action_fxcn01_d47_west -> setProdAndDescription("fxcn01_d4-7_west")
-            R.id.action_fxcn01_d13_east -> setProdAndDescription("fxcn01_d1-3_east")
-            R.id.action_fxcn01_d47_east -> setProdAndDescription("fxcn01_d4-7_east")
-            R.id.action_uv -> setProdAndDescription("fpcn48")
-            R.id.action_s_mb -> setProdAndDescription("awcn11")
-            R.id.action_n_mb -> setProdAndDescription("awcn12")
-            R.id.action_s_sk -> setProdAndDescription("awcn13")
-            R.id.action_n_sk -> setProdAndDescription("awcn14")
-            R.id.action_s_ab -> setProdAndDescription("awcn15")
-            R.id.action_n_ab -> setProdAndDescription("awcn16")
             else -> return super.onOptionsItemSelected(item)
         }
         getContent()
