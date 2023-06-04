@@ -25,11 +25,7 @@ import joshuatee.wx.common.GlobalVariables
 
 object UtilityCanada {
 
-    fun getLocationHtml1(): String {
-        return ""
-    }
-
-    fun getHazards(): List<String> {
+    fun getHazards1(): List<String> {
         return listOf("", "")
     }
 }
