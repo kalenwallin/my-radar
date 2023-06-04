@@ -34,7 +34,6 @@ import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.activitiesmisc.TextScreenActivity
 import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
 import joshuatee.wx.activitiesmisc.WfoTextActivity
-import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.radar.WXGLRadarActivity
@@ -127,7 +126,7 @@ class ObjectWidgetCCLegacy(context: Context, allWidgetIds: IntArray) {
         if (Location.isUS(widgetLocationNumber)) {
             UtilityWidget.setupIntent(context, remoteViews, WfoTextActivity::class.java, R.id.b_afd, WfoTextActivity.URL, arrayOf(wfo, ""), actionAfd)
         } else {
-            UtilityWidget.setupIntent(context, remoteViews, CanadaTextActivity::class.java, R.id.b_afd, actionAfd)
+            // UtilityWidget.setupIntent(context, remoteViews, CanadaTextActivity::class.java, R.id.b_afd, actionAfd)
         }
         UtilityWidget.setupIntent(context, remoteViews, SevereDashboardActivity::class.java, R.id.b_dash, actionDashboard)
         // cloud icon - vis

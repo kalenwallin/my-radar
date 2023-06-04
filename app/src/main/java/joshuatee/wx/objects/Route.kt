@@ -27,7 +27,6 @@ import android.net.Uri
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.*
 import joshuatee.wx.audio.SettingsPlaylistActivity
-import joshuatee.wx.canada.CanadaTextActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.models.ModelsSpcHrefActivity
 import joshuatee.wx.nhc.NhcActivity
@@ -348,7 +347,7 @@ class Route() {
             if (Location.isUS) {
                 Route(context, WfoTextActivity::class.java, WfoTextActivity.URL, arrayOf(Location.wfo, ""))
             } else {
-                Route(context, CanadaTextActivity::class.java)
+                // Route(context, CanadaTextActivity::class.java)
             }
         }
 

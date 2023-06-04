@@ -293,10 +293,6 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
-      android:name=".canada.CanadaTextActivity"
-      android:parentActivityName="WX" >
-  </activity>
-  <activity
       android:name=".wpc.WpcTextProductsActivity"
       android:label=""
       android:parentActivityName="WX" >
