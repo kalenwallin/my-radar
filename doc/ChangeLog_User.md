@@ -6,6 +6,11 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55801 2022_06_05 (BETA)
+* [ADD] NCEP MAG models (MISC Tab - upper left tile) update "MAG 4.0.0 - May 2023" described here [https://mag.ncep.noaa.gov/version_updates.php](https://mag.ncep.noaa.gov/version_updates.php)
+* [FIX] NCEP MAG GFS-WAVE: corrections to some already existing labels
+* [ADD] Continue to deprecate use of Canadian weather data as mentioned in upcoming changes.
+
 ## 55797 2022_06_02 (BETA)
 * [ADD] Excessive Rainfall Outlook activity (MISC Tab) now shows a Day 4 and Day 5 image. No dedicated text
   product exists similar to Day1-Day3 and so discussion is included in the PMDEPD "Extended Forecast Discussion"
