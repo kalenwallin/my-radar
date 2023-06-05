@@ -124,7 +124,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private fun initializeDataStructures() {
         objectToolbarBottom.find(R.id.action_delete).isVisible = Location.numLocations > 1
         CitiesExtended.create(this)
-//        UtilityCitiesCanada.initialize()
         Utility.writePref(this, "LOCATION_CANADA_PROV", "")
         Utility.writePref(this, "LOCATION_CANADA_CITY", "")
         Utility.writePref(this, "LOCATION_CANADA_ID", "")
@@ -149,20 +148,20 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     }
 
     // This is needed because CA locations requires navigating to a new activity FIXME TODO remove after 2023
-    override fun onRestart() {
-        val caProv = Utility.readPref(this, "LOCATION_CANADA_PROV", "")
-        val caCity = Utility.readPref(this, "LOCATION_CANADA_CITY", "")
-        val caId = Utility.readPref(this, "LOCATION_CANADA_ID", "")
-        if (caProv != "" || caCity != "" || caId != "") {
-            editTextLat.setText(resources.getString(R.string.settings_loc_generic_ca_x, caProv))
-            editTextLon.setText(caId)
-            val caLabel = "$caCity, $caProv"
-            editTextLabel.setText(caLabel)
-            settingsLocationGenericSwitches.notificationsCanada(true)
-            saveLocation()
-        }
-        super.onRestart()
-    }
+//    override fun onRestart() {
+//        val caProv = Utility.readPref(this, "LOCATION_CANADA_PROV", "")
+//        val caCity = Utility.readPref(this, "LOCATION_CANADA_CITY", "")
+//        val caId = Utility.readPref(this, "LOCATION_CANADA_ID", "")
+//        if (caProv != "" || caCity != "" || caId != "") {
+//            editTextLat.setText(resources.getString(R.string.settings_loc_generic_ca_x, caProv))
+//            editTextLon.setText(caId)
+//            val caLabel = "$caCity, $caProv"
+//            editTextLabel.setText(caLabel)
+//            settingsLocationGenericSwitches.notificationsCanada(true)
+//            saveLocation()
+//        }
+//        super.onRestart()
+//    }
 
     private fun saveLocation() {
         val lat = editTextLat.text.toString()
@@ -264,9 +263,10 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         if (lat.isNotEmpty() && lon.isNotEmpty()) {
             if (Location.us(lat)) {
                 Route.webView(this, UtilityMap.getUrl(lat, lon, "9"), Location.name)
-            } else {
-                Route.webView(this, UtilityMap.getUrlFromAddress(editTextLabel.text.toString()), Location.name)
             }
+            // else {
+            // Route.webView(this, UtilityMap.getUrlFromAddress(editTextLabel.text.toString()), Location.name)
+            // }
         }
     }
 
