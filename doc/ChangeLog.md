@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55802 2022_06_05
+## 55802 2022_06_08
+* [FIX] crash due to not handling empty list at joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime (UtilityModelSpcSrefInputOutput.kt:47)
 
 ## 55801 2022_06_05
 * [ADD] Continue to deprecate use of Canadian weather data as mentioned in upcoming changes.

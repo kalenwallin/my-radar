@@ -44,7 +44,9 @@ internal object UtilityModelSpcSrefInputOutput {
             }
             runData.listRunAddAll(runTimes)
             runData.imageCompleteStr = tmpTxt
-            runData.mostRecentRun = runData.listRun.first()
+            if (runData.listRun.isNotEmpty()) {
+                runData.mostRecentRun = runData.listRun.first()
+            }
             return runData
         }
 
