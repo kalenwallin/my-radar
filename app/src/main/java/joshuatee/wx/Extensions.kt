@@ -95,8 +95,6 @@ fun View.setPadding(padding: Int) {
 
 fun Int.isEven() = this and 1 == 0
 
-fun AnimationDrawable.startAnimation(img: TouchImageView2) = UtilityImgAnim.startAnimation(this, img)
-
 fun AnimationDrawable.startAnimation(img: TouchImage) = UtilityImgAnim.startAnimation(this, img)
 
 fun <T> MutableList<T>.swap(index1: Int, index2: Int){
