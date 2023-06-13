@@ -207,7 +207,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
     fun getRunTime() = when (modelType) {
             ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.runTime
             ModelType.ESRL -> UtilityModelEsrlInputOutput.getRunTime(model, displayData.param[0])
-            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.runTime
+            ModelType.NSSL -> UtilityModelNsslWrfInputOutput.runTime(this)
             ModelType.NCEP -> UtilityModelNcepInputOutput.getRunTime(model, displayData.param[0], sector)
             ModelType.SPCSREF -> UtilityModelSpcSrefInputOutput.runTime
             ModelType.SPCHREF -> UtilityModelSpcHrefInputOutput.runTime
