@@ -3,7 +3,7 @@
 # Developer ChangeLog
 
 ## 55803 2022_06_13
-*
+* [FIX] NSSL WRF model activity remove FV3 which is no longer a supported model at this upstream site
 
 ## 55802 2022_06_13
 * [FIX] crash due to not handling empty list at joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime (UtilityModelSpcSrefInputOutput.kt:47)

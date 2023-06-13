@@ -457,15 +457,6 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                         timeTruncate = 3
                     }
                     1 -> {
-                        model = "FV3"
-                        params = UtilityModelNsslWrfInterface.paramsNsslFv3
-                        labels = UtilityModelNsslWrfInterface.labelsNsslFv3
-                        sectors = UtilityModelNsslWrfInterface.sectorsLong
-                        startStep = 1
-                        endStep = 60
-                        timeTruncate = 3
-                    }
-                    2 -> {
                         model = "HRRRV3"
                         params = UtilityModelNsslWrfInterface.paramsNsslHrrrv3
                         labels = UtilityModelNsslWrfInterface.labelsNsslHrrrv3

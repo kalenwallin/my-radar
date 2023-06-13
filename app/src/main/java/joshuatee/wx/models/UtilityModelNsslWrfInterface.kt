@@ -25,7 +25,6 @@ internal object UtilityModelNsslWrfInterface {
 
     val models = listOf(
         "WRF",
-        "FV3",
         "HRRRV3"
     )
 
