@@ -381,6 +381,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         displayData.param[curImg] = param
         val index = UtilitySpcMeso.params.indexOf(param)
         displayData.paramLabel[curImg] = UtilitySpcMeso.labels[index]
+        saveImageState()
         getContent()
     }
 
@@ -393,10 +394,14 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         getContent()
     }
 
-    override fun onStop() {
+    private fun saveImageState() {
         displayData.image.forEachIndexed { index, touchImage ->
             touchImage.imgSavePosnZoom(prefModel + numPanes.toString() + index.toString())
         }
+    }
+
+    override fun onStop() {
+        saveImageState()
         super.onStop()
     }
 
