@@ -102,7 +102,8 @@ class NexradRenderTextObject(
                                 CitiesExtended.lat[index],
                                 CitiesExtended.lon[index],
                                 CitiesExtended.labels[index],
-                                RadarPreferences.colorCity
+                                RadarPreferences.colorCity,
+                                true
                         )
                     } else {
                         break
@@ -157,7 +158,8 @@ class NexradRenderTextObject(
                             CountyLabels.lat[it],
                             CountyLabels.lon[it],
                             CountyLabels.labels[it],
-                            RadarPreferences.colorCountyLabels
+                            RadarPreferences.colorCountyLabels,
+                            true
                     )
                 }
             } else {
@@ -197,7 +199,8 @@ class NexradRenderTextObject(
                             it.latLon.lat,
                             it.latLon.lon * -1.0,
                             it.lastName.replace("0FAV ", ""),
-                            RadarPreferences.colorSpotter
+                            RadarPreferences.colorSpotter,
+                            true
                     )
                 }
             } else {
@@ -208,7 +211,7 @@ class NexradRenderTextObject(
         }
     }
 
-    private fun checkAndDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, text: String, color: Int) {
+    private fun checkAndDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, text: String, color: Int, singleLine: Boolean) {
         val coordinates = Projection.computeMercatorNumbers(lat, lon, projectionNumbers)
         val renderX: Float
         val renderY: Float
@@ -226,7 +229,8 @@ class NexradRenderTextObject(
             textViews.add(textView)
             textView.setTextColor(color)
             textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
-            textView.setSingleLine()
+            if (singleLine)
+                textView.setSingleLine()
             relativeLayout.addView(textView)
             textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
             if ((coordinates[1] * scale).toInt() < 0) {
@@ -248,7 +252,7 @@ class NexradRenderTextObject(
         }
     }
 
-    private fun checkButDoNotDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, color: Int, textSizeTv: Float): Boolean {
+    private fun checkButDoNotDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, color: Int, textSizeTv: Float, singleLine: Boolean): Boolean {
         val coordinates = Projection.computeMercatorNumbers(lat, lon, projectionNumbers)
         if (RadarPreferences.wxoglCenterOnLocation) {
             coordinates[0] = coordinates[0] + state.gpsLatLonTransformed[0]
@@ -264,7 +268,8 @@ class NexradRenderTextObject(
             textViews.add(textView)
             textView.setTextColor(color)
             textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
-            textView.setSingleLine()
+            if (singleLine)
+                textView.setSingleLine()
             relativeLayout.addView(textView)
             textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSizeTv)
             if ((coordinates[1] * scale).toInt() < 0) {
@@ -330,7 +335,8 @@ class NexradRenderTextObject(
                     latLon.lat,
                     latLon.lon * -1.0,
                     RadarPreferences.colorSpotter,
-                    UIPreferences.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.textSize
+                    UIPreferences.textSizeSmall * oglrZoom * 1.5f * RadarPreferences.textSize,
+                        true
                     )
                 if (drawText) {
                     if (!report) {
@@ -410,7 +416,8 @@ class NexradRenderTextObject(
                             it.lat,
                             it.lon,
                             it.pressureInMb,
-                            color
+                            color,
+                            true
                     )
                 }
             } else {
@@ -452,7 +459,8 @@ class NexradRenderTextObject(
                                 lat,
                                 lon * -1.0,
                                 RadarPreferences.colorObs,
-                                textSize
+                                textSize,
+                                false
                         )
                         if (drawText) {
                             if (state.zoom > obsExtZoom) {
