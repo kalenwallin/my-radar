@@ -28,4 +28,6 @@
     <string name="label_NE">Northeast</string>
     <string name="label_SW">Southwest</string>
     <string name="label_NW">Northwest</string>
+    <string name="label_GL">Great Lakes</string>
+    <string name="label_GB">Intermountain West</string>
 </resources>

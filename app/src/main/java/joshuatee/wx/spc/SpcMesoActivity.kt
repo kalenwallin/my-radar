@@ -279,6 +279,8 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_SE -> changeSector("18")
             R.id.action_SW -> changeSector("12")
             R.id.action_NW -> changeSector("11")
+            R.id.action_GL -> changeSector("21")
+            R.id.action_GB -> changeSector("22")
             R.id.action_help -> getHelp()
             R.id.action_multipane -> Route.spcMesoDualPane(this)
             R.id.action_fav -> toggleFavorite()

@@ -99,7 +99,9 @@ object UtilitySpcMeso {
         "17" to "CE",
         "18" to "SE",
         "12" to "SW",
-        "11" to "NW"
+        "11" to "NW",
+        "21" to "GL",
+        "22" to "GB",
     )
 
     internal val imgSf = listOf(

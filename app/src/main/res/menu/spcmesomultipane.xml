@@ -256,6 +256,14 @@
                 android:id="@+id/action_NW"
                 android:title="@string/label_NW"
                 app:showAsAction="never" />
+            <item
+                android:id="@+id/action_GL"
+                android:title="@string/label_GL"
+                app:showAsAction="never" />
+            <item
+                android:id="@+id/action_GB"
+                android:title="@string/label_GB"
+                app:showAsAction="never" />
         </menu>
     </item>
     <item

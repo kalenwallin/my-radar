@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55804 2022_06_14
+* [ADD] SPC Mesoanalysis, add sectors Intermountain West and Great Lakes
 
 ## 55803 2022_06_14
 * [FIX] NSSL WRF model activity remove FV3 which is no longer a supported model at this upstream site
