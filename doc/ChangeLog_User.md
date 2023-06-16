@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55804 2022_06_14 (BETA)
+## 55804 2022_06_16 (BETA)
 * [ADD] SPC Mesoanalysis, add sectors Intermountain West and Great Lakes
 * [FIX] Textual labels in Nexrad that were recently forced to one line to avoid edge wrap should not apply to detailed observations
 * [FIX] crash in SPC SREF due to not handling empty list at joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime (UtilityModelSpcSrefInputOutput.kt:47)
