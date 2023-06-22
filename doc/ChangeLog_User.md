@@ -6,20 +6,16 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55804 2022_06_16 (BETA)
+## 55804 2022_06_22
 * [ADD] SPC Mesoanalysis, add sectors Intermountain West and Great Lakes
 * [FIX] Textual labels in Nexrad that were recently forced to one line to avoid edge wrap should not apply to detailed observations
 * [FIX] crash in SPC SREF due to not handling empty list at joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime (UtilityModelSpcSrefInputOutput.kt:47)
 * [FIX] NSSL WRF model activity was not working at all
 * [FIX] NSSL WRF model activity remove FV3 which is no longer a supported model at this upstream site
 * [FIX] SPC Meso, selected image was not being saved when using backarrow or keyboard in chromeOS
-
-## 55801 2022_06_05 (BETA)
 * [ADD] NCEP MAG models (MISC Tab - upper left tile) update "MAG 4.0.0 - May 2023" described here [https://mag.ncep.noaa.gov/version_updates.php](https://mag.ncep.noaa.gov/version_updates.php)
 * [FIX] NCEP MAG GFS-WAVE: corrections to some already existing labels
 * [ADD] Continue to deprecate use of Canadian weather data as mentioned in upcoming changes.
-
-## 55797 2022_06_02 (BETA)
 * [ADD] Excessive Rainfall Outlook activity (MISC Tab) now shows a Day 4 and Day 5 image. No dedicated text
   product exists similar to Day1-Day3 and so discussion is included in the PMDEPD "Extended Forecast Discussion"
   more details here:
