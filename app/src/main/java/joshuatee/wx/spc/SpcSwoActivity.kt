@@ -116,7 +116,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             playlistProd = "swod48"
             miProbabilistic.isVisible = false
             miCategorical.isVisible = false
-            objectToolbarBottom.hide(R.id.action_state_graphics)
+//            objectToolbarBottom.hide(R.id.action_state_graphics)
         } else {
             listOf(miDay4Img, miDay5Img, miDay6Img, miDay7Img, miDay8Img).forEach {
                 it.isVisible = false

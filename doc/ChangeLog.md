@@ -2,7 +2,9 @@
 
 # Developer ChangeLog
 
-## 55805 2022_06_14
+## 55805 2022_06_25
+* [ADD] Ability to view state level SPC Convective Outlooks for Days 4 - 8
+* [ADD] For all state level SPC Convective Outlooks show all products available. Reminder that you can tap on an image to view by itself or double tap to zoom in.
 
 ## 55804 2022_06_14
 * [ADD] SPC Mesoanalysis, add sectors Intermountain West and Great Lakes

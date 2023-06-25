@@ -27,8 +27,28 @@ import joshuatee.wx.common.GlobalVariables
 
 internal object UtilitySpcSwo {
 
-    fun getSwoStateUrl(state: String, day: String): String =
-            "${GlobalVariables.nwsSPCwebsitePrefix}/public/state/images/" + state + "_swody" + day + ".png"
+     // https://www.spc.noaa.gov/partners/outlooks/state/images/MS_swody1_TORN.png
+    fun getSwoStateUrl(state: String, day: String): List<String> = when (day) {
+        "1", "2" -> listOf(
+                // "${GlobalVariables.nwsSPCwebsitePrefix}/public/state/images/" + state + "_swody" + day + ".png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + ".png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + "_TORN.png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + "_HAIL.png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + "_WIND.png",
+        )
+        "3" -> listOf(
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + ".png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + "_PROB.png",
+        )
+        "4-8" -> listOf(
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + "4" + "_PROB.png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + "5" + "_PROB.png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + "6" + "_PROB.png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + "7" + "_PROB.png",
+                "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + "8" + "_PROB.png",
+        )
+        else -> listOf()
+     }
 
     fun getImages(day: String, getAllImages: Boolean): List<Bitmap> {
         val imgUrls = mutableListOf<String>()
