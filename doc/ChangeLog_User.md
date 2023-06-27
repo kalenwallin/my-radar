@@ -6,6 +6,10 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55805 2022_06_27 (BETA)
+* [ADD] Ability to view state level SPC Convective Outlooks for Days 4 - 8 (select "State graphics" from submenu in any Convective Outlook activity)
+* [ADD] For all state level SPC Convective Outlooks show all products available. Reminder that you can tap on an image to view by itself or double tap to zoom in.
+
 ## 55804 2022_06_22
 * [ADD] SPC Mesoanalysis, add sectors Intermountain West and Great Lakes
 * [FIX] Textual labels in Nexrad that were recently forced to one line to avoid edge wrap should not apply to detailed observations
