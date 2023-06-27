@@ -1,8 +1,7 @@
 # TODOs
 
 ## Canadian location artifact removal
-## Excessive rainfall D4/5 in June 2023
-## NCEP MAG changes in June 2023
+## wx href 0 hour
 
 NCEP STOFS
 
