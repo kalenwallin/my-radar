@@ -26,7 +26,6 @@ import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.BitmapDrawable
 import joshuatee.wx.Extensions.getImage
-import joshuatee.wx.ui.TouchImageView2
 import joshuatee.wx.ui.TouchImage
 
 object UtilityImgAnim {
@@ -58,13 +57,6 @@ object UtilityImgAnim {
             }
         }
         return animationDrawable
-    }
-
-    fun startAnimation(animationDrawable: AnimationDrawable, img: TouchImageView2): Boolean {
-        img.setImageDrawable(animationDrawable)
-        animationDrawable.isOneShot = false
-        animationDrawable.start()
-        return true
     }
 
     fun startAnimation(animationDrawable: AnimationDrawable, img: TouchImage): Boolean {

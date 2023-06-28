@@ -100,54 +100,6 @@ internal object UtilityModelNsslWrfInterface {
         "Lightning - 1-h max Threat3"
     )
 
-    val paramsNsslFv3 = listOf(
-        "mslp",
-        "10mwind",
-        "sfct",
-        "sfctd",
-        "250w",
-        "500w",
-        "850w",
-
-        "sbcape",
-        "srh01",
-        "srh03",
-        "stpfixed",
-
-        "qpf_001h",
-        "qpf_006h",
-        "qpf_total",
-
-        "cref_uh075",
-        "uh25_004hmax",
-        "dd_004hmax",
-        "ud_004hmax"
-    )
-
-    val labelsNsslFv3 = listOf(
-        "MSLP (mb)",
-        "10 m Wind (kt)",
-        "2-m Temperature",
-        "2-m Dew Point",
-        "250 mb",
-        "500 mb",
-        "850 mb",
-
-        "SBCAPE",
-        "0-1km SRH",
-        "0-3km SRH",
-        "STP",
-
-        "1-h QPF",
-        "6-h QPF",
-        "Total QPF",
-
-        "Reflectivity - Composite",
-        "Updraft Helicity - 4-h max (2-5km)",
-        "Vertical Velocity - 4-h min Downdraft",
-        "Vertical Velocity - 4-h max Updraft"
-    )
-
     val paramsNsslHrrrv3 = listOf(
         "mslp",
         "10mwind",

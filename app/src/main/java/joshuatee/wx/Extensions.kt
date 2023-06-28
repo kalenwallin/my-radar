@@ -25,7 +25,6 @@ import android.graphics.drawable.AnimationDrawable
 import android.view.View
 import java.util.regex.Pattern
 import joshuatee.wx.ui.TouchImage
-import joshuatee.wx.ui.TouchImageView2
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityDownloadNws
 import joshuatee.wx.util.UtilityImgAnim
