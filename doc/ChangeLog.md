@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55806 2022_06_25
+## 55806 2022_06_28
+* [ADD] Continue to deprecate use of Canadian weather data as mentioned in upcoming changes.
 
 ## 55805 2022_06_25
 * [ADD] Ability to view state level SPC Convective Outlooks for Days 4 - 8

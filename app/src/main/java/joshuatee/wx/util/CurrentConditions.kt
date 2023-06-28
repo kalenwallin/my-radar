@@ -29,7 +29,7 @@ import joshuatee.wx.objects.LatLon
 
 class CurrentConditions {
 
-    var isUS = true
+    private var isUS = true
     var topLine = ""
     var data = ""
         private set
