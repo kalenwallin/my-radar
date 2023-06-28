@@ -109,8 +109,6 @@ object Location {
         return "LAT" + lat + "LON" + lon
     }
 
-//    val locationIndex get() = currentLocation
-
     fun isUS(locationNumber: Int): Boolean = locations.getOrNull(locationNumber)?.isUS ?: true
 
     fun isUS(locationNumberString: String): Boolean = locations[locationNumberString.toInt() - 1].isUS

@@ -48,9 +48,6 @@ class CurrentConditions {
             process(context, Location.getLatLon(locationNumber))
         } else {
             isUS = false
-//            val html = UtilityCanada.getLocationHtml()
-//            data = UtilityCanada.getConditions()
-//            status = UtilityCanada.getStatus()
         }
     }
 

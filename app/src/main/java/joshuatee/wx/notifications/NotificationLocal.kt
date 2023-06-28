@@ -65,7 +65,6 @@ object NotificationLocal {
         // if locations are enabled for a valid location
         //
         if (Location.locations.size > locationIndex && Location.locations[locationIndex].notification) {
-//            val locationLabel = "(" + Location.getName(locationIndex) + ") "
             var alertPresent = false
             if (Location.isUS(locationIndex)) {
                 //
@@ -76,43 +75,10 @@ object NotificationLocal {
                 if (oldnotifUrls != notificationUrls) {
                     alertPresent = true
                 }
-            } else {
-                //
-                // Canada notification
-                //
-//                val html = UtilityCanada.getLocationHtml(Location.getLatLon(locationIndex))
-//                val hazArr = UtilityCanada.getHazards(html)
-//                val hazSum = Utility.fromHtml(hazArr[0])
-//                val hazUrls = hazArr[1]
-//                val title = locationLabel + hazSum
-//                if (hazSum != "" && !hazSum.contains("No watches or warnings in effect")) {
-//                    alertPresent = true
-//                    val objectPendingIntents = ObjectPendingIntents(
-//                            context, TextScreenActivity::class.java, TextScreenActivity.URL,
-//                            arrayOf(hazUrls, hazSum),
-//                            arrayOf(hazUrls, hazSum, "sound")
-//                    )
-//                    val cancelString = Location.getY(locationIndex) + hazUrls.parse("(</h2> <p>.*?</strong> </p>)").replace(",".toRegex(), "").replace(" ".toRegex(), "")
-//                    if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
-//                        val sound = Location.locations[locationIndex].sound && !inBlackout || Location.locations[locationIndex].sound && NotificationPreferences.alertBlackoutTornado
-//                        val objectNotification = ObjectNotification(
-//                                context,
-//                                sound,
-//                                title,
-//                                Utility.fromHtml(hazUrls),
-//                                objectPendingIntents,
-//                                GlobalVariables.ICON_ALERT,
-//                                GlobalVariables.ICON_ACTION,
-//                                context.resources.getString(R.string.read_aloud)
-//                        )
-//                        objectNotification.send(cancelString)
-//                    }
-//                    notificationUrls += cancelString + NotificationPreferences.notificationStrSep
-//                }
             }
             //
             // if an alert is present and user wants a notification with a mini radar image
-            // Canada is no longer support
+            // Canada is no longer supported
             //
             if (alertPresent && Location.locations[locationIndex].notificationRadar && Location.isUS(locationIndex)) {
                 val nwsLocation = UtilityLocation.getWfoSiteName(Location.locations[locationIndex].wfo)
@@ -184,8 +150,6 @@ object NotificationLocal {
                 resultIntent.putExtra(HourlyActivity.LOC_NUM, locNum)
             } else {
                 resultIntent = Intent(context, HourlyActivity::class.java)
-//                resultIntent = Intent(context, CanadaHourlyActivity::class.java)
-//                resultIntent.putExtra(CanadaHourlyActivity.LOC_NUM, locNum)
             }
             val stackBuilder = TaskStackBuilder.create(context)
             if (Location.isUS(locationIndex))

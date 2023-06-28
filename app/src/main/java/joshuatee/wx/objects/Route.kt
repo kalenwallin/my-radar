@@ -129,8 +129,6 @@ class Route() {
         fun hourly(context: Context) {
             if (Location.isUS) {
                 Route(context, HourlyActivity::class.java, HourlyActivity.LOC_NUM, Location.currentLocationStr)
-            } else {
-                //Route(context, CanadaHourlyActivity::class.java, CanadaHourlyActivity.LOC_NUM, Location.currentLocationStr)
             }
         }
 
@@ -346,8 +344,6 @@ class Route() {
         fun wfoText(context: Context) {
             if (Location.isUS) {
                 Route(context, WfoTextActivity::class.java, WfoTextActivity.URL, arrayOf(Location.wfo, ""))
-            } else {
-                // Route(context, CanadaTextActivity::class.java)
             }
         }
 

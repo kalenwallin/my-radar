@@ -46,13 +46,6 @@ class Hazards {
         }
     }
 
-    // Canada
-    constructor(html: String) {
-        //val hazArr = UtilityCanada.getHazards()
-        hazardsShort = ""
-        hazards = ""
-    }
-
     // adhoc forecast
     constructor(latLon: LatLon) {
         hazards = getHazardsHtml(latLon)
