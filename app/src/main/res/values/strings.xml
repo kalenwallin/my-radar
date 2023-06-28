@@ -123,7 +123,6 @@
     <string name="animate_icon">Animate</string>
     <string name="uswarn_start_time">Start:&#160;%1$s</string>
     <string name="uswarn_end_time">End:&#160;&#160;&#160;%1$s</string>
-    <string name="settings_loc_generic_ca_x">CANADA:%1$s</string>
     <string name="help_menu_item">Help</string>
     <string name="main_screen_ca_disclaimor">Support for Canada forecast data is now deprecated.</string>
     <string name="menu_regions">Regions</string>
