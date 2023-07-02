@@ -6,6 +6,10 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55807 2022_07_02 (BETA)
+* [ADD] "Test Message" was added to the list of choices in Settings -> Notifications -> WFO Notification filter. This Settings allows you to not
+         receive notifications if configured and to not show up on the main screen.
+
 ## 55805 2022_06_27 (BETA)
 * [ADD] Ability to view state level SPC Convective Outlooks for Days 4 - 8 (select "State graphics" from submenu in any Convective Outlook activity)
 * [ADD] For all state level SPC Convective Outlooks show all products available. Reminder that you can tap on an image to view by itself or double tap to zoom in.
