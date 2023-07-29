@@ -35,17 +35,22 @@ internal object UtilityModelNsslWrfInputOutput {
     fun runTime(om: ObjectModel): RunTimeData {
         val runData = RunTimeData()
         var modelCode = ""
-        if (om.model == "WRF") {
-            modelCode = "wrf_nssl"
-        } else if (om.model == "WRF_3KM") {
-            modelCode = "wrf_nssl_3km"
-        } else if (om.model == "HRRRV3") {
-            modelCode = "hrrrv3"
-        } else if (om.model == "FV3") {
-            modelCode = "fv3_nssl"
+        when (om.model) {
+            "WRF" -> {
+                modelCode = "wrf_nssl"
+            }
+            "WRF_3KM" -> {
+                modelCode = "wrf_nssl_3km"
+            }
+            "HRRRV3" -> {
+                modelCode = "hrrrv3"
+            }
+            "FV3" -> {
+                modelCode = "fv3_nssl"
+            }
         }
-        val htmlRunStatus = (baseUrl + "/?model=" + modelCode).getHtml()
-        val html = htmlRunStatus.parse("\\{model: \"" + modelCode + "\",(rd: .[0-9]{8}\",rt: .[0-9]{4}\",)")
+        val htmlRunStatus = ("$baseUrl/?model=$modelCode").getHtml()
+        val html = htmlRunStatus.parse("\\{model: \"$modelCode\",(rd: .[0-9]{8}\",rt: .[0-9]{4}\",)")
         val day = html.parse("rd:.(.*?),.*?").replace("\"", "")
         val time = html.parse("rt:.(.*?)00.,.*?").replace("\"", "")
         val mostRecentRun = day + time

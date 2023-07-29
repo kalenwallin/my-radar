@@ -3,6 +3,11 @@
 # Developer ChangeLog
 
 ## 55809 2022_07_29
+* Lint
+* tools update
+```
+
+```
 
 ## 55808 2022_07_29
 * [ADD] Android Studio and tools upgrade
