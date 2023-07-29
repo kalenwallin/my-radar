@@ -75,7 +75,7 @@ object UtilityUS {
 
     // TODO FIXME it would be nice to get rid of this
     // used in the legacy cc widget and 7 day notification
-    private fun get7Day(raw_data: List<String>): String {
+    private fun get7Day(rawData: List<String>): String {
         val dayHash = mapOf(
             "Sun" to "Sat",
             "Mon" to "Sun",
@@ -92,11 +92,11 @@ object UtilityUS {
         val timeP12n13List = ArrayList<String>(14)
         val timeP24n7List = ArrayList<String>(8)
         val weatherSummaryList = ArrayList<String>(14)
-        val maxTemp = UtilityString.parseXmlValue(raw_data[8]).toTypedArray()
-        val minTemp = UtilityString.parseXmlValue(raw_data[9]).toTypedArray()
+        val maxTemp = UtilityString.parseXmlValue(rawData[8]).toTypedArray()
+        val minTemp = UtilityString.parseXmlValue(rawData[9]).toTypedArray()
         var m: Matcher
         try {
-            m = GlobalVariables.utilUSWeatherSummaryPattern.matcher(raw_data[18])
+            m = GlobalVariables.utilUSWeatherSummaryPattern.matcher(rawData[18])
             weatherSummaryList.add("")
             while (m.find()) {
                 weatherSummaryList.add((m.group(1) ?: "").replace("\"",""))
@@ -105,7 +105,7 @@ object UtilityUS {
             UtilityLog.handleException(e)
         }
         try {
-            m = GlobalVariables.utilUSPeriodNamePattern.matcher(raw_data[15])
+            m = GlobalVariables.utilUSPeriodNamePattern.matcher(rawData[15])
             timeP12n13List.add("")
             while (m.find()) {
                 timeP12n13List.add((m.group(1) ?: "").replace("\"",""))
@@ -114,7 +114,7 @@ object UtilityUS {
             UtilityLog.handleException(e)
         }
         try {
-            m = GlobalVariables.utilUSPeriodNamePattern.matcher(raw_data[16])
+            m = GlobalVariables.utilUSPeriodNamePattern.matcher(rawData[16])
             timeP24n7List.add("")
             while (m.find()) {
                 timeP24n7List.add((m.group(1) ?: "").replace("\"",""))
