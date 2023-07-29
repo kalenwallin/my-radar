@@ -84,7 +84,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradSubmenu = NexradSubmenu(objectToolbarBottom, nexradState)
         nexradUI = NexradUI(this, nexradState, nexradSubmenu, nexradArguments, ::getContentParallel)
         nexradLongPressMenu = NexradLongPressMenu(this, nexradState, nexradArguments, nexradUI::longPressRadarSiteSwitch)
-        nexradAnimation = NexradAnimation(this, nexradState, nexradUI, nexradArguments)
+        nexradAnimation = NexradAnimation(this, nexradState, nexradUI) // removed nexradArguments as last arg
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferencesMultipane(this, nexradArguments)
         getContentParallel()

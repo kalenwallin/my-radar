@@ -95,7 +95,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradState.initGlView(nexradLongPressMenu.changeListener)
         nexradState.readPreferences(nexradArguments)
         nexradColorLegend = NexradColorLegend(this, nexradState)
-        nexradAnimation = NexradAnimation(this, nexradState, nexradUI, nexradArguments)
+        nexradAnimation = NexradAnimation(this, nexradState, nexradUI) // removed nexradArguments as last arg
         getContent()
     }
 
