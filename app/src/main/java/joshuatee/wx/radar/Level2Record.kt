@@ -231,12 +231,12 @@ private constructor(ucarRandomAccessFile: UCARRandomAccessFile, record: Int, mes
         private const val FILE_HEADER_SIZE = 24
 
         @Throws(IOException::class)
-        fun factory(din: UCARRandomAccessFile, record: Int, message_offset31: Long): Level2Record? {
-            val offset = (record * RADAR_DATA_SIZE).toLong() + FILE_HEADER_SIZE.toLong() + message_offset31
+        fun factory(din: UCARRandomAccessFile, record: Int, messageOffset31: Long): Level2Record? {
+            val offset = (record * RADAR_DATA_SIZE).toLong() + FILE_HEADER_SIZE.toLong() + messageOffset31
             return if (offset >= din.length()) {
                 null
             } else {
-                Level2Record(din, record, message_offset31)
+                Level2Record(din, record, messageOffset31)
             }
         }
     }
