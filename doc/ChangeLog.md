@@ -6,7 +6,17 @@
 * Lint
 * tools update
 ```
+-    implementation 'androidx.recyclerview:recyclerview:1.3.0'
++    implementation 'androidx.recyclerview:recyclerview:1.3.1'
 
+-    compileSdkVersion 33
+-    buildToolsVersion '33.0.0'
++//    compileSdkVersion 33
++//    buildToolsVersion '33.0.1'
++
++    defaultConfig {
++        compileSdk 33
++    }
 ```
 
 ## 55808 2022_07_29
