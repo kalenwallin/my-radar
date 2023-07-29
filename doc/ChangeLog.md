@@ -34,6 +34,11 @@
          def ndkDir = "../../../android-ndk-r25c"
          commandLine "$ndkDir/ndk-build",
                  '-C', file('src/main/jni').absolutePath,
+
+-    tasks.withType(JavaCompile) {
++    tasks.withType(JavaCompile).configureEach {
+         compileTask -> compileTask.dependsOn buildNative
+     }
 ```
 
 ## 55808 2022_07_29

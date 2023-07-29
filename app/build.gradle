@@ -59,7 +59,7 @@ android {
 
     clean.dependsOn 'cleanNative'
 
-    tasks.withType(JavaCompile) {
+    tasks.withType(JavaCompile).configureEach {
         compileTask -> compileTask.dependsOn buildNative
     }
 
