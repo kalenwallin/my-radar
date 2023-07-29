@@ -19,6 +19,23 @@
 +    }
 ```
 
+```
+-    task buildNative(type: Exec, description: 'Compile JNI source via NDK') {
++    tasks.register('buildNative', Exec) {
+         def ndkDir = "../../../android-ndk-r25c"
+         commandLine "$ndkDir/ndk-build",
+                 '-C', file('src/main/jni').absolutePath,
+@@ -50,7 +50,7 @@ android {
+                 'all'
+     }
+
+-    task cleanNative(type: Exec, description: 'Clean JNI object files') {
++    tasks.register('cleanNative', Exec) {
+         def ndkDir = "../../../android-ndk-r25c"
+         commandLine "$ndkDir/ndk-build",
+                 '-C', file('src/main/jni').absolutePath,
+```
+
 ## 55808 2022_07_29
 * [ADD] Android Studio and tools upgrade
 ```
