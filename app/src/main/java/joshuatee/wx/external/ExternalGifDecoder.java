@@ -87,11 +87,11 @@ public class ExternalGifDecoder {
 	private static class GifFrame {
 		GifFrame(Bitmap im, int del) {
 			image = im;
-			delay = del;
+//			delay = del;
 		}
 
 		final Bitmap image;
-		final int delay;
+//		final int delay;
 	}
 
 	/**
