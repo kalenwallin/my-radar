@@ -2,7 +2,12 @@
 
 # Developer ChangeLog
 
-## 55808 2022_07_02
+## 55808 2022_07_29
+* [ADD] Android Studio and tools upgrade
+```
+-        classpath 'com.android.tools.build:gradle:8.0.2'
++        classpath 'com.android.tools.build:gradle:8.1.0'
+```
 
 ## 55807 2022_07_02
 * [ADD] "Test Message" in SettingsNotificationsActivity.kt
