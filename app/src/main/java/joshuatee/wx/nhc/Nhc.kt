@@ -149,9 +149,9 @@ class Nhc(val context: Context, box: VBox) {
                             intensities[index],
                             statusList[index],
                             Utility.safeGet(publicAdvisories, index),
-                            Utility.safeGet(forecastAdvisories, index),
-                            Utility.safeGet(forecastDiscussions, index),
-                            Utility.safeGet(windSpeedProbabilities, index),
+//                            Utility.safeGet(forecastAdvisories, index),
+//                            Utility.safeGet(forecastDiscussions, index),
+//                            Utility.safeGet(windSpeedProbabilities, index),
                     )
                     nhcStormDetailsList.add(objectNhc)
                 }

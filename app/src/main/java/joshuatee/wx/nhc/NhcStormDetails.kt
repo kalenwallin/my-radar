@@ -40,10 +40,10 @@ class NhcStormDetails(
         var lon: String,
         var intensity: String,
         var status: String,
-        advisoryUrl: String,
-        var forecastAdvisoryUrl: String,
-        var forecastDiscussionUrl: String,
-        var windSpeedProbabilitiesUrl: String
+        advisoryUrl: String
+//        var forecastAdvisoryUrl: String,
+//        var forecastDiscussionUrl: String,
+//        var windSpeedProbabilitiesUrl: String
         ): Serializable {
 
     var center = "$lat $lon"
