@@ -460,12 +460,12 @@ public class ExternalGifDecoder {
 						skip(); // don't care
 					}
 					break;
-				case 0xfe:// comment extension
-					skip();
-					break;
-				case 0x01:// plain text extension
-					skip();
-					break;
+//				case 0xfe:// comment extension
+//					skip();
+//					break;
+//				case 0x01:// plain text extension
+//					skip();
+//					break;
 				default: // uninteresting extension
 					skip();
 				}

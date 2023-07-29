@@ -497,7 +497,7 @@ public class ImageMap extends AppCompatImageView {
 		if (mImage != null)
 		{
 			mImage.recycle();
-			mImage=null;
+			// mImage=null;
 		}
 		mImage = bm;
 		mOriginal = bm;

@@ -358,7 +358,7 @@ public class UncompressInputStream extends FilterInputStream
 	int got = read(tmp, 0, (int) num);
 
 	if (got > 0)
-	    return (long) got;
+	    return got; // removed cast (long)
 	else
 	    return 0L;
     }
