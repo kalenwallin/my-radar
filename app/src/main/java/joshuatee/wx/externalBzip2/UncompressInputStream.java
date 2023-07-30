@@ -190,7 +190,7 @@ public class UncompressInputStream extends FilterInputStream
 						      (1<<l_n_bits) - 1;
 
 		    if (debug)
-			System.err.println("Code-width expanded to " + l_n_bits);
+				System.err.println("Code-width expanded to " + l_n_bits);
 
 		    l_bitmask = (1<<l_n_bits)-1;
 		    l_bit_pos = resetbuf(l_bit_pos);
@@ -212,8 +212,7 @@ public class UncompressInputStream extends FilterInputStream
 		if (l_oldcode == -1)
 		{
 		    if (code >= 256)
-			throw new IOException("corrupt input: " + code +
-					      " > 255");
+				throw new IOException("corrupt input: " + code + " > 255");
 		    l_finchar = (byte) (l_oldcode = code);
 		    buf[off++] = l_finchar;
 		    len--;
@@ -253,8 +252,7 @@ public class UncompressInputStream extends FilterInputStream
 		if (code >= l_free_ent)
 		{
 		    if (code > l_free_ent)
-			throw new IOException("corrupt input: code=" + code +
-					      ", free_ent=" + l_free_ent);
+				throw new IOException("corrupt input: code=" + code + ", free_ent=" + l_free_ent);
 
 		    l_stack[--l_stackp] = l_finchar;
 		    code = l_oldcode;
