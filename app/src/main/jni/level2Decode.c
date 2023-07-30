@@ -251,11 +251,11 @@ struct Level2Record UtilityNexradLevel2Record(FILE* fp_src, int record, long mes
 		}
 		if (st.hasHighResREFData) {
 			st.reflectHR_gate_count = getDataBlockValue((short)dbpp4, 8, st.message_offset);
-			st.reflectHR_offset = (short)(dbpp4 + 28);
+			st.reflectHR_offset = (short) (dbpp4 + 28);
 		}
 		if (st.hasHighResVELData) {
 			st.velocityHR_gate_count = getDataBlockValue((short)dbpp5, 8, st.message_offset);
-			st.velocityHR_offset = (short)(dbpp5 + 28);
+			st.velocityHR_offset = (short) (dbpp5 + 28);
 		}
 	}
 	return st;
@@ -267,7 +267,7 @@ void readData(jbyte* bin_word, long offset, int cnt, short s) {
 	fseek(fp_src, offset, SEEK_SET);
 	// test for reduction in data size ref
 	//if (cnt==1832)
-	cnt=916; // similar to other radar programs only how 1/2 the bins for performance reasons
+	cnt = 916; // similar to other radar programs only how 1/2 the bins for performance reasons
 	fread(bin_word + bin_word_idx, sizeof(char), cnt, fp_src);
 	bin_word_idx = bin_word_idx + cnt;
 }
