@@ -4,7 +4,6 @@
 ## 2023-09-01  settings "Prevent accidental exit" will be removed
 ## on 2023-10-01 change min api to 25 (7.1)
 ## 2023-12-31  have the option Icons evenly spaced removed in Settings->UI.
-
 ## Canadian location artifact removal
 ## wx href 0 hour
 ## Beam height is truncated
