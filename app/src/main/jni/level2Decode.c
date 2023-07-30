@@ -92,7 +92,7 @@ jfloat readFloatAz() {
 		int i;    // assuming 32-bit 2's complement int
 	} u;
 	u.i = readInt();
-	return (jfloat)u.f;
+	return (jfloat) u.f;
 }
 
 short readShort() {
@@ -100,7 +100,7 @@ short readShort() {
 	char c2;
 	fread(&c1, sizeof(char), 1, fp_src);
 	fread(&c2, sizeof(char), 1, fp_src);
-	return (short)((c1 << 8) + (c2));
+	return (short) ((c1 << 8) + (c2));
 }
 
 short readUnsignedShort() {
