@@ -1,5 +1,6 @@
 # TODOs
 
+## on 2023-10-01 change min api to 25 (7.1)
 ## Canadian location artifact removal
 ## wx href 0 hour
 ## Beam height is truncated
