@@ -255,9 +255,9 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 	 *
 	 * @return true if file pointer is at end of file
 	 */
-	public boolean isAtEndOfFile() {
-		return endOfFile;
-	}
+//	public boolean isAtEndOfFile() {
+//		return endOfFile;
+//	}
 
 	/**
 	 * Set the position in the file for the next read or write.
@@ -316,9 +316,9 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 	 *
 	 * @return file location
 	 */
-	public String getLocation() {
-		return location;
-	}
+//	public String getLocation() {
+//		return location;
+//	}
 
 	/**
 	 * Get the length of the file. The data in the buffer (which may not
@@ -343,10 +343,10 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 	 *
 	 * @param endian RandomAccessFile.BIG_ENDIAN or RandomAccessFile.LITTLE_ENDIAN
 	 */
-	public void order(int endian) {
-		if (endian < 0) return;
-		this.bigEndian = (endian == BIG_ENDIAN);
-	}
+//	public void order(int endian) {
+//		if (endian < 0) return;
+//		this.bigEndian = (endian == BIG_ENDIAN);
+//	}
 
 	/**
 	 * Copy the contents of the buffer to the disk.
