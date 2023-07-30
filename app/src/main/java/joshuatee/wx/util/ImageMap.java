@@ -326,7 +326,7 @@ public class ImageMap extends AppCompatImageView {
 					mapRes = R.xml.map_states;
 					break;
 				default:
-					mapRes = R.xml.map_ca;
+					mapRes = R.xml.map_states;
 					break;
 			}
 			UtilityLog.INSTANCE.d("IMAGEMAP", map);
