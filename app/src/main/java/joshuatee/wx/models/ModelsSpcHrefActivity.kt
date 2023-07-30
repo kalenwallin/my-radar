@@ -96,7 +96,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             arguments = arrayOf("1", "SPCHREF", "SPC HREF")
         }
         title = arguments[2]
-        objectModelLayout = ObjectModelLayout(this, arguments[1], arguments[0])
+        objectModelLayout = ObjectModelLayout(arguments[1], arguments[0])
         if (To.int(arguments[0]) == 1) {
             super.onCreate(savedInstanceState, objectModelLayout.layoutSinglePane, objectModelLayout.menuResId, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {

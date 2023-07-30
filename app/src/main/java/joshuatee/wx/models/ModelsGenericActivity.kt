@@ -102,7 +102,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             titleString = arguments[2]
         }
         title = titleString
-        objectModelLayout = ObjectModelLayout(this, prefModelToken, numberOfPanes)
+        objectModelLayout = ObjectModelLayout(prefModelToken, numberOfPanes)
         if (To.int(numberOfPanes) == 1) {
             super.onCreate(savedInstanceState, objectModelLayout.layoutSinglePane, objectModelLayout.menuResId, iconsEvenlySpaced = false, bottomToolbar = true)
         } else {

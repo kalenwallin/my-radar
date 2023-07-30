@@ -21,11 +21,10 @@
 
 package joshuatee.wx.models
 
-import android.app.Activity
 import joshuatee.wx.R
 import joshuatee.wx.util.To
 
-class ObjectModelLayout(val activity: Activity, prefModel: String, numPanesStr: String) {
+class ObjectModelLayout(prefModel: String, numPanesStr: String) {
 
     private val numPanes: Int
     var layoutSinglePane = R.layout.activity_models_generic_nospinner
