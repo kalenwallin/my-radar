@@ -1,5 +1,6 @@
 # TODOs
 
+## store pref trim
 ## Android version will have the option Models: use FAB removed for single image views.
 ## 2023-09-01  settings "Prevent accidental exit" will be removed
 ## on 2023-10-01 change min api to 25 (7.1)
