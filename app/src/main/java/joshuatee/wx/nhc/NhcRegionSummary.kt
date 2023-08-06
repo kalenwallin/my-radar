@@ -71,7 +71,7 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                 urls = listOf(
                         "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_cpac_0d0.png",
                         "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_cpac_2d0.png",
-                        "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_cpac_5d0.png"
+                        "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_cpac_7d0.png"
                 )
                 replaceString = ""
                 baseUrl = ""

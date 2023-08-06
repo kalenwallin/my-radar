@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55811 2022_07_30
+## 55811 2022_08_06
+* [FIX] CPAC long range graphic is now 7 days instead of 5 (as accessed via main NHC activity)
 
 ## 55810 2022_07_29
 * Lint
