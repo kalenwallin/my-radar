@@ -66,7 +66,7 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                 titles = listOf(
                         "CPAC Tropical Cyclones and Disturbances ",
                         "CPAC: Two-Day Graphical Tropical Weather Outlook",
-                        "CPAC: Five-Day Graphical Tropical Weather Outlook"
+                        "CPAC: Seven-Day Graphical Tropical Weather Outlook"
                 )
                 urls = listOf(
                         "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_cpac_0d0.png",
