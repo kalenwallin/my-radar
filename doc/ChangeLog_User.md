@@ -6,6 +6,12 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55807 2022_08_15
+* [FIX] CPAC long range graphic is now 7 days instead of 5 (as accessed via main NHC activity)
+* [ADD] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
+        This will cause temporary breakage in certain parts of the program such as Wind bards and Observations in Nexrad and static aviation graphics.
+        App updates will be issued as soon as possible after NWS moves over to the new website.
+
 ## 55807 2022_07_12
 * [ADD] Ability to view state level SPC Convective Outlooks for Days 4 - 8 (select "State graphics" from submenu in any Convective Outlook activity)
 * [ADD] For all state level SPC Convective Outlooks show all products available. Reminder that you can tap on an image to view by itself or double tap to zoom in.
