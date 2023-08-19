@@ -160,7 +160,7 @@ class NhcStormActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_cloud -> Route.visNhc(this, stormData.goesUrl)
-            R.id.action_share -> UtilityShare.text(this, stormData.name, "", bitmaps)
+            R.id.action_share -> UtilityShare.text(this, stormData.name + " " + stormData.forTopHeader(), cardText.text, bitmaps)
             R.id.action_MIATCPEP2 -> Route.wpcText(this, "${office}TCP${stormData.binNumber}")
             R.id.action_MIATCMEP2 -> Route.wpcText(this, "${office}TCM${stormData.binNumber}")
             R.id.action_MIATCDEP2 -> Route.wpcText(this, "${office}TCD${stormData.binNumber}")

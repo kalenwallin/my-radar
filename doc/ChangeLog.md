@@ -2,7 +2,8 @@
 
 # Developer ChangeLog
 
-## 55814 2022_08_12
+## 55814 2022_08_19
+* [ADD] NHC Storm sharing now includes more content in the subject and text product included
 
 ## 55813 2022_08_12
 * lib update
