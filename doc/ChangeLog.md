@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55815 2022_08_19
+* [FIX] NHC Storm rainfall graphics were not working after NWS URL change
 
 ## 55814 2022_08_19
 * [ADD] NHC Storm sharing now includes more content in the subject and text product included

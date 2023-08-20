@@ -139,7 +139,8 @@ class NhcStormActivity : BaseActivity() {
                 image.connect {
                     var url = stormData.baseUrl
                     if (imageUrls[index] == "WPCQPF_sm2.gif" || imageUrls[index] == "WPCERO_sm2.gif") {
-                        url = url.dropLast(2)
+//                        url = url.dropLast(2)
+                        url = url.replace(ObjectDateTime.getYearString(), ObjectDateTime.getYearShortString())
                     }
                     val fullUrl = url + imageUrls[index]
                     Route.image(this, fullUrl, "")
