@@ -2,7 +2,9 @@
 
 # Developer ChangeLog
 
-## 55815 2022_08_19
+## 55816 2022_08_20
+
+## 55815 2022_08_20
 * [FIX] NHC Storm rainfall graphics were not working after NWS URL change
 
 ## 55814 2022_08_19
