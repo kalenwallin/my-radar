@@ -31,6 +31,7 @@ import joshuatee.wx.notifications.NotificationNhc
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.CardText
@@ -119,7 +120,8 @@ class NhcStormActivity : BaseActivity() {
         imageUrls.forEach {
             var url = stormData.baseUrl
             if (it == "WPCQPF_sm2.gif" || it == "WPCERO_sm2.gif") {
-                url = url.dropLast(2)
+                // url = url.dropLast(2)
+                url = url.replace(ObjectDateTime.getYearString(), ObjectDateTime.getYearShortString())
             }
             bitmaps.add((url + it).getImage())
         }

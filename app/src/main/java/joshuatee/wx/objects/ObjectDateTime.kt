@@ -130,6 +130,10 @@ class ObjectDateTime() {
         // hourly old / UtilityRadarUI
         fun getYear(): Int = ObjectDateTime().dateTime.year
 
+        fun getYearString(): String = ObjectDateTime().dateTime.year.toString()
+
+        fun getYearShortString(): String = ObjectDateTime().dateTime.year.toString().substring(2)
+
         private fun getHour(): Int = ObjectDateTime().dateTime.hour
 
         // UtilityModels
