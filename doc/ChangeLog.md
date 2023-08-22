@@ -2,7 +2,12 @@
 
 # Developer ChangeLog
 
-## 55816 2022_08_20
+## 55816 2022_08_22
+* [ADD] Android Studio update and tooling upgrade
+```
+-        classpath 'com.android.tools.build:gradle:8.1.0'
++        classpath 'com.android.tools.build:gradle:8.1.1'
+```
 
 ## 55815 2022_08_20
 * [FIX] NHC Storm rainfall graphics were not working after NWS URL change
