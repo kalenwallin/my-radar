@@ -6,6 +6,12 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55816 2022_08_30 (BETA)
+* [ADD] NHC notifications will now be sent (less often) when the advNum changes for publicAdvisory (as opposed to lastUpdate for the storm)
+  FYI - data comes from: https://www.nhc.noaa.gov/CurrentStorms.json
+* [FIX] NHC Storm rainfall graphics were not working after NWS URL change (not all NHC Storms will have these graphics and may show as blank images)
+* [ADD] NHC Storm sharing now includes more content in the subject and text product included
+
 ## 55813 2022_08_27
 * [FIX] CPAC long range graphic is now 7 days instead of 5 (as accessed via main NHC activity)
 * [ADD] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
