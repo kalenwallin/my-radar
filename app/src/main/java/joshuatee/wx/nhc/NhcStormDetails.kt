@@ -40,7 +40,8 @@ class NhcStormDetails(
         var lon: String,
         var intensity: String,
         var status: String,
-        advisoryUrl: String
+        advisoryUrl: String,
+        val advisoryIssuanceNumber: String,
 //        var forecastAdvisoryUrl: String,
 //        var forecastDiscussionUrl: String,
 //        var windSpeedProbabilitiesUrl: String
