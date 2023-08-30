@@ -2,8 +2,12 @@
 
 # Developer ChangeLog
 
-## 55816 2022_08_22
-* [ADD] 
+## 55817 2022_08_30
+*
+
+## 55816 2022_08_30
+* [ADD] NHC notifications will now be sent (less often) when the advNum changes for publicAdvisory (as opposed to lastUpdate for the storm)
+        https://www.nhc.noaa.gov/CurrentStorms.json
 * [ADD] Android Studio update and tooling upgrade
 ```
 -        classpath 'com.android.tools.build:gradle:8.1.0'
