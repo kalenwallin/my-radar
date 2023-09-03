@@ -33,23 +33,24 @@ unsigned short toShort(char* value){
 	return cs.value;
 }
 
-JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials
-(JNIEnv * env, jclass clazz,
- 	 jstring src,
-	 jlong seekStart,
-	 jint length,
-	 jobject inputBuffer,
-	 jobject outputBuffer,
-	 jobject radarBuffer,
-	 jobject colorBuffer,
-	 jfloat binSize,
-	 jbyte bgColorRed,
-	 jbyte bgColorGreen,
-	 jbyte bgColorBlue,
-	 jobject colorRedBuffer,
-	 jobject colorGreenBuffer,
-	 jobject colorBlueBuffer,
-	 jint productCode
+JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
+	JNIEnv * env,
+	jclass clazz,
+	jstring src,
+	jlong seekStart,
+	jint length,
+	jobject inputBuffer,
+	jobject outputBuffer,
+	jobject radarBuffer,
+	jobject colorBuffer,
+	jfloat binSize,
+	jbyte bgColorRed,
+	jbyte bgColorGreen,
+	jbyte bgColorBlue,
+	jobject colorRedBuffer,
+	jobject colorGreenBuffer,
+	jobject colorBlueBuffer,
+	jint productCode
  ) {
 	jbyte* color_r = (*env)-> GetDirectBufferAddress(env, colorRedBuffer);
 	jbyte* color_g = (*env)-> GetDirectBufferAddress(env, colorGreenBuffer);
