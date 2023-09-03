@@ -37,10 +37,10 @@ object Jni {
     }
 
     external fun level2GenRadials(
-        radar_float_buffer: ByteBuffer,
-        radar_color_buffer: ByteBuffer,
-        bin_word: ByteBuffer,
-        radial_start_ang: ByteBuffer,
+        radarFloatBuffer: ByteBuffer,
+        radarColorBuffer: ByteBuffer,
+        binWord: ByteBuffer,
+        radialStartAngle: ByteBuffer,
         radials: Int,
         numberOfRangeBins: Int,
         bsize: Float,

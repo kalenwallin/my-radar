@@ -24,10 +24,10 @@
 JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_level2GenRadials(
 		JNIEnv * env,
 		jclass clazz,
-		jobject rad_buff,
-		jobject color_buff,
-		jobject bin_buff,
-		jobject radial_start,
+		jobject radarFloatBuffer,
+		jobject radarColorBuffer,
+		jobject binWord,
+		jobject radialStartAngle,
 		jint number_of_radials,
 		jint numberOfRangeBins,
 		jfloat bin_size,
@@ -53,10 +53,10 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_level2GenRadials(
 	int bin = 0;
 	int color_for = 0;
 	double W_180_DIV_PI = 180.0 / M_PI;
-	jfloat* rBuff = (*env)->GetDirectBufferAddress(env, rad_buff);
-	jbyte* cBuff = (*env)->GetDirectBufferAddress(env, color_buff);
-	jbyte* bBuff = (*env)->GetDirectBufferAddress(env, bin_buff);
-	jfloat* radial_start_angle = (*env)->GetDirectBufferAddress(env, radial_start);
+	jfloat* rBuff = (*env)->GetDirectBufferAddress(env, radarFloatBuffer);
+	jbyte* cBuff = (*env)->GetDirectBufferAddress(env, radarColorBuffer);
+	jbyte* bBuff = (*env)->GetDirectBufferAddress(env, binWord);
+	jfloat* radial_start_angle = (*env)->GetDirectBufferAddress(env, radialStartAngle);
 	int r_i = 0;
 	int c_i = 0;
 	int b_i = 0;
