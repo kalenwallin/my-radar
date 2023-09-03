@@ -145,13 +145,13 @@ class HourlyActivity : BaseActivity() {
                     return if (isValueX) {
                         // show normal x values
                         if ((value.toInt() % 10) == 0) {
-                            super.formatLabel(value, isValueX)
+                            super.formatLabel(value, true)
                         } else {
                             ""
                         }
                     } else {
                         // show currency for y values
-                        super.formatLabel(value, isValueX)
+                        super.formatLabel(value, false)
                     }
                 }
             }
