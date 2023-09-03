@@ -46,7 +46,6 @@ class Solarized(
     val timeZone: TimeZone = TimeZone.getDefault()
 ) {
 
-    @Suppress("unused")
     val list: SunPhaseList?
         get() {
             val blueHourMorningStartDate = algorithm(
@@ -208,7 +207,6 @@ class Solarized(
     }
 
 
-    @Suppress("unused")
     /** [SunPhase.FirstLight] when first light come to viewer */
     val firstLight: SunPhase.FirstLight?
         get() {
@@ -223,7 +221,6 @@ class Solarized(
             return SunPhase.FirstLight(firstLightDate)
         }
 
-    @Suppress("unused")
     /** [SunPhase.Sunrise] when the upper rim of the Sun appears on the horizon in the morning */
     val sunrise: SunPhase.Sunrise?
         get() {
@@ -239,7 +236,6 @@ class Solarized(
         }
 
 
-    @Suppress("unused")
     /** [SunPhase.Day] no soft light, just usual day light */
     val day: SunPhase.Day?
         get() {
@@ -262,7 +258,6 @@ class Solarized(
             return SunPhase.Day(dayStartDate, dayEndDate)
         }
 
-    @Suppress("unused")
     /** [SunPhase.Sunset] when the Sun below the horizon */
     val sunset: SunPhase.Sunset?
         get() {
@@ -277,7 +272,6 @@ class Solarized(
             return SunPhase.Sunset(sunsetDate)
         }
 
-    @Suppress("unused")
     /** [SunPhase.LastLight] When last light visible to viewer */
     val lastLight: SunPhase.LastLight?
         get() {
