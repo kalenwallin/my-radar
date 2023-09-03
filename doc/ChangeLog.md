@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55819 2022_09_03
+* [REF] JNI C-native lint
 
 ## 55818 2022_09_03
 * [ADD] Beta label to Color Palettes in Settings->Radar
