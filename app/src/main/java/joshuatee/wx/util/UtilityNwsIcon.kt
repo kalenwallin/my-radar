@@ -104,7 +104,7 @@ object UtilityNwsIcon {
         "snow_fzra.png" to R.drawable.fzra_sn,
         "nsnow_fzra.png" to R.drawable.nfzra_sn,
         "ntsra_hi.png" to R.drawable.hi_ntsra,
-        "nhi_tsra.png" to R.drawable.nhi_tsra,
+        "nhi_tsra.png" to R.drawable.hi_ntsra,
         "tsra_hi.png" to R.drawable.hi_tsra,
         "rain_showers.png" to R.drawable.shra,
         "nrain_showers.png" to R.drawable.nshra,
