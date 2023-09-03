@@ -313,20 +313,14 @@ public class ImageMap extends AppCompatImageView {
 		try {
 			int mapRes;
 			switch (map) {
-				case "cwamap":
-					mapRes = R.xml.map_wfo;
-					break;
 				case "soundings":
 					mapRes = R.xml.map_soundings;
 					break;
 				case "ncar_nexrad_sites":
 					mapRes = R.xml.map_radarsite;
 					break;
-				case "cwamap3":
-					mapRes = R.xml.map_states;
-					break;
-				default:
-					mapRes = R.xml.map_states;
+				default: // "cwamap"
+					mapRes = R.xml.map_wfo;
 					break;
 			}
 			UtilityLog.INSTANCE.d("IMAGEMAP", map);
