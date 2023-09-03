@@ -2,20 +2,22 @@
 
 # Developer ChangeLog
 
+## 55819 2022_09_03
+
 ## 55818 2022_09_03
 * [ADD] Beta label to Color Palettes in Settings->Radar
+* [ADD] Settings->About: minor visual changes
+* [ADD] In Settings->Radar about "Beta" to label for "Color Palettes". The code has not changed but in general this feature
+  is not easy to use and it probably has more bugs then other parts of the program.
+* [ADD] Settings->About->Developer Settings and move settings from other areas that are easy for the developer only, will be
+  deprecated soon (soon upcoming changes doc linked from top of FAQ), or in general are not applicable to the
+  majority of users. As a reminder you can tap on the textual label for settings to open a pop-up with more information.
 
 ## 55817 2022_09_03
 * [ADD] SPC Thunderstorm Outlooks will now scale graphic size to match how many images are shown
 * [ADD] BitmapAttr object which wraps Bitmap and provides a String field to store url
 * [FIX] in the NHC Storm activity do not show images that don't exist. For example storms staying over the ocean do not
         have QPF and excessive rainfall graphics.
-* [ADD] Settings->About: minor visual changes
-* [ADD] In Settings->Radar about "Beta" to label for "Color Palettes". The code has not changed but in general this feature
-        is not easy to use and it probably has more bugs then other parts of the program.
-* [ADD] Settings->About->Developer Settings and move settings from other areas that are easy for the developer only, will be
-        deprecated soon (soon upcoming changes doc linked from top of FAQ), or in general are not applicable to the
-        majority of users. As a reminder you can tap on the textual label for settings to open a pop-up with more information.
 
 ## 55816 2022_08_30
 * [ADD] NHC notifications will now be sent (less often) when the advNum changes for publicAdvisory (as opposed to lastUpdate for the storm)
