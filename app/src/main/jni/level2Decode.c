@@ -279,13 +279,13 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(
 		jobject bin_word_g,
 		jobject radial_start_angle_g,
 		jint productCode,
-		jobject bb_days,
-		jobject bb_msecs
+		jobject byteBufferDays,
+		jobject byteBufferMSec
 ) {
 	jbyte* bin_word = (*env)->GetDirectBufferAddress(env, bin_word_g);
 	jfloat* radial_start_angle = (*env)->GetDirectBufferAddress(env, radial_start_angle_g);
-	jshort* days = (*env)->GetDirectBufferAddress(env, bb_days);
-	jint* msecs = (*env)->GetDirectBufferAddress(env, bb_msecs);
+	jshort* days = (*env)->GetDirectBufferAddress(env, byteBufferDays);
+	jint* msecs = (*env)->GetDirectBufferAddress(env, byteBufferMSec);
 	days[0] = 0;
 	msecs[0] = 0;
 	bin_word_idx = 0;

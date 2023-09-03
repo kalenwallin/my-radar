@@ -86,8 +86,8 @@ object Jni {
         a: ByteBuffer,
         b: ByteBuffer,
         productCode: Int,
-        bb_days: ByteBuffer,
-        bb_msec: ByteBuffer
+        byteBufferDays: ByteBuffer,
+        byteBufferMSec: ByteBuffer
     )
 
     external fun genIndex(a: ByteBuffer, len: Int, bsize: Int)
