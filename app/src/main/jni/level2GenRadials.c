@@ -31,7 +31,9 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_level2GenRadials(
 		jint number_of_radials,
 		jint numberOfRangeBins,
 		jfloat bin_size,
-		jboolean backGroundColor,
+		jbyte bgColorRed,
+		jbyte bgColorGreen,
+		jbyte bgColorBlue,
 		jobject colormapRed,
 		jobject colormapGreen,
 		jobject colormapBlue,
@@ -40,9 +42,9 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_level2GenRadials(
 	unsigned char* c_r = (*env)->GetDirectBufferAddress(env, colormapRed);
 	unsigned char* c_g = (*env)->GetDirectBufferAddress(env, colormapGreen);
 	unsigned char* c_b = (*env)->GetDirectBufferAddress(env, colormapBlue);
-	c_r[0] = backGroundColor;
-	c_g[0] = backGroundColor;
-	c_b[0] = backGroundColor;
+	c_r[0] = bgColorRed;
+	c_g[0] = bgColorGreen;
+	c_b[0] = bgColorBlue;
 	int total_bins = 0;
 	int g = 0;
 	float angle;
