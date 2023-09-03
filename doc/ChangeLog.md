@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55818 2022_09_03
+
 ## 55817 2022_09_03
 * [ADD] SPC Thunderstorm Outlooks will now scale graphic size to match how many images are shown
 * [ADD] BitmapAttr object which wraps Bitmap and provides a String field to store url
