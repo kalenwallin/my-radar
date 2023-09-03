@@ -25,8 +25,6 @@ import android.os.Bundle
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
-import joshuatee.wx.objects.PolygonType
-import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Switch
 import joshuatee.wx.ui.VBox
@@ -73,9 +71,6 @@ class SettingsDeveloperActivity : BaseActivity() {
             UtilityWXJobService.startService(this)
             Utility.writePref(this, "RESTART_NOTIF", "false")
         }
-        RadarGeometry.updateConfig()
-        PolygonType.refresh()
-        RadarPreferences.initGenericRadarWarnings(this)
         super.onPause()
     }
 }

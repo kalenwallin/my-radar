@@ -60,16 +60,14 @@ class SettingsAboutActivity : BaseActivity() {
         val faqButton = CardText(this, "View FAQ", textSize, { Route.web(this, faqUrl) }, padding)
         val releaseNotesButton = CardText(this, "View Release Notes", textSize, { Route.web(this, releaseNotesUrl) }, padding)
         val developerSettingsCard = CardText(this, "Developer Settings", textSize, SettingsDeveloperActivity::class.java, padding)
-
         cardText = CardText(this, Utility.showVersion(this))
         val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)")
         cardDeleteFiles.connect {
             PopupMessage(box.get(), "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
         }
-
+        box.addWidget(developerSettingsCard)
         box.addWidget(faqButton)
         box.addWidget(releaseNotesButton)
-        box.addWidget(developerSettingsCard)
         box.addWidget(cardText)
         box.addWidget(cardDeleteFiles)
     }
