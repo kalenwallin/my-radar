@@ -4,6 +4,7 @@
 
 ## 55820 2022_09_03
 * [REF] lint
+* [FIX] force Level2 to use Kotlin instead of native C as it is not working well
 
 ## 55819 2022_09_03
 * [REF] JNI C-native lint
