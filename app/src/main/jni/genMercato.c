@@ -24,8 +24,8 @@
 JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genMercato(
 	JNIEnv * env,
 	jclass clazz,
-	jobject in_buff,
-	jobject out_buff,
+	jobject inputBuffer,
+	jobject outputBuffer,
 	jfloat centerX,
 	jfloat centerY,
 	jfloat xImageCenterPixels,
@@ -33,8 +33,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genMercato(
 	jfloat oneDegreeScaleFactor,
 	jint count
 ) {
-	jfloat* iBuff = (*env)->GetDirectBufferAddress(env, in_buff);
-	jfloat* oBuff = (*env)->GetDirectBufferAddress(env, out_buff);
+	jfloat* iBuff = (*env)->GetDirectBufferAddress(env, inputBuffer);
+	jfloat* oBuff = (*env)->GetDirectBufferAddress(env, outputBuffer);
 	double W_180_DIV_PI = 180.0 / M_PI;
 	double W_PI_DIV_360 = M_PI / 360.0;
 	double W_PI_DIV_4 = M_PI / 4.0;

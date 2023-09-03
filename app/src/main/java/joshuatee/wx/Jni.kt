@@ -93,8 +93,8 @@ object Jni {
     external fun genIndex(indexBuffer: ByteBuffer, len: Int, breakSize: Int)
     external fun genIndexLine(indexBuffer: ByteBuffer, len: Int, breakSize: Int)
     external fun genMercato(
-        a: ByteBuffer,
-        b: ByteBuffer,
+        inputBuffer: ByteBuffer,
+        outputBuffer: ByteBuffer,
         centerX: Float,
         centerY: Float,
         xImageCenterPixels: Float,
