@@ -26,10 +26,10 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genTriangle(
 	jclass clazz,
 	jobject loc_buff,
 	jobject index_buff,
-	jfloat center_x,
-	jfloat center_y,
-	jfloat x_image_center_pixels,
-	jfloat y_image_center_pixels,
+	jfloat centerX,
+	jfloat centerY,
+	jfloat xImageCenterPixels,
+	jfloat yImageCenterPixels,
 	jfloat one_degree_scale_factor,
 	jdoubleArray x,
 	jdoubleArray y,
@@ -59,10 +59,10 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genTriangle(
 	for (int i_count = 0; i_count < count; i_count++) {
 		point_x = x_arr[i_count];
 		point_y = y_arr[i_count];
-		test1 = W_180_DIV_PI * log(tan(W_PI_DIV_4+point_x*W_PI_DIV_360));
-		test2 = W_180_DIV_PI * log(tan(W_PI_DIV_4+center_x*W_PI_DIV_360));
-		pix_y_d = -((test1 - test2) *  one_degree_scale_factor ) + y_image_center_pixels;
-		pix_x_d = -((point_y - center_y ) * one_degree_scale_factor ) + x_image_center_pixels;
+		test1 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + point_x * W_PI_DIV_360));
+		test2 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + centerX * W_PI_DIV_360));
+		pix_y_d = -1.0 * ((test1 - test2) *  one_degree_scale_factor) + yImageCenterPixels;
+		pix_x_d = -1.0 * ((point_y - centerY) * one_degree_scale_factor) + xImageCenterPixels;
 		lBuff[l_count] = pix_x_d;
 		lBuff[l_count + 1] = -pix_y_d;
 		lBuff[l_count + 2] = pix_x_d - len;
