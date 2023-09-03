@@ -36,22 +36,22 @@ object Jni {
         System.loadLibrary("radial")
     }
 
-    external fun level2GenRadials(
-        radarFloatBuffer: ByteBuffer,
-        radarColorBuffer: ByteBuffer,
-        binWord: ByteBuffer,
-        radialStartAngle: ByteBuffer,
-        radials: Int,
-        numberOfRangeBins: Int,
-        bsize: Float,
-        bgColorRed: Byte,
-        bgColorGreen: Byte,
-        bgColorBlue: Byte,
-        colormapRed: ByteBuffer,
-        colormapGreen: ByteBuffer,
-        colormapBlue: ByteBuffer,
-        productCode: Int
-    ): Int
+//    external fun level2GenRadials(
+//        radarFloatBuffer: ByteBuffer,
+//        radarColorBuffer: ByteBuffer,
+//        binWord: ByteBuffer,
+//        radialStartAngle: ByteBuffer,
+//        radials: Int,
+//        numberOfRangeBins: Int,
+//        bsize: Float,
+//        bgColorRed: Byte,
+//        bgColorGreen: Byte,
+//        bgColorBlue: Byte,
+//        colormapRed: ByteBuffer,
+//        colormapGreen: ByteBuffer,
+//        colormapBlue: ByteBuffer,
+//        productCode: Int
+//    ): Int
 
     external fun decode8BitAndGenRadials(
         src: String,
@@ -72,23 +72,23 @@ object Jni {
     ): Int
 
     // given a portion of a Level 2 radar file , decompress only what is needed for the lowest tilt of 153 ref or 154 vel
-    external fun level2Decompress(
-        src: String,
-        dst: String,
-        inputByteBuffer: ByteBuffer,
-        outputByteBuffer: ByteBuffer,
-        productCode: Int
-    )
+//    external fun level2Decompress(
+//        src: String,
+//        dst: String,
+//        inputByteBuffer: ByteBuffer,
+//        outputByteBuffer: ByteBuffer,
+//        productCode: Int
+//    )
 
     // given a decompressed Level 2 radar file decode the file and return radial / level data
-    external fun level2Decode(
-        src: String,
-        binWordByteBuffer: ByteBuffer,
-        radialStartAngleByteBuffer: ByteBuffer,
-        productCode: Int,
-        byteBufferDays: ByteBuffer,
-        byteBufferMSec: ByteBuffer
-    )
+//    external fun level2Decode(
+//        src: String,
+//        binWordByteBuffer: ByteBuffer,
+//        radialStartAngleByteBuffer: ByteBuffer,
+//        productCode: Int,
+//        byteBufferDays: ByteBuffer,
+//        byteBufferMSec: ByteBuffer
+//    )
 
     external fun genIndex(indexBuffer: ByteBuffer, len: Int, breakSize: Int)
     external fun genIndexLine(indexBuffer: ByteBuffer, len: Int, breakSize: Int)

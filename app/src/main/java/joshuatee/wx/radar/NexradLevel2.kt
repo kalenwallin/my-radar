@@ -57,17 +57,17 @@ class NexradLevel2 {
     fun decodeAndPlot(context: Context, fileName: String, prod: String, radarStatusStr: String, idxStr: String, performDecompression: Boolean) {
         val decompFileName = "$fileName.decomp$idxStr"
         val productCode: Short = if (prod == "L2VEL") 154 else 153
-        if (RadarPreferences.useJni) {
+        if (false) { // was RadarPreferences.useJni
             ibuff.position(0)
             obuff.position(0)
             try {
-                Jni.level2Decompress(
-                    UtilityIO.getFilePath(context, fileName),
-                    UtilityIO.getFilePath(context, decompFileName),
-                    ibuff,
-                    obuff,
-                    productCode.toInt()
-                )
+//                Jni.level2Decompress(
+//                    UtilityIO.getFilePath(context, fileName),
+//                    UtilityIO.getFilePath(context, decompFileName),
+//                    ibuff,
+//                    obuff,
+//                    productCode.toInt()
+//                )
             } catch (e: Exception) {
                 UtilityLog.handleException(e)
             }
@@ -94,15 +94,15 @@ class NexradLevel2 {
         msecs.order(ByteOrder.nativeOrder())
         msecs.position(0)
         try {
-            if (RadarPreferences.useJni) {
-                Jni.level2Decode(
-                    UtilityIO.getFilePath(context, decompFileName),
-                    binWord,
-                    radialStartAngle,
-                    productCode.toInt(),
-                    days,
-                    msecs
-                )
+            if (false) { // was RadarPreferences.useJni
+//                Jni.level2Decode(
+//                    UtilityIO.getFilePath(context, decompFileName),
+//                    binWord,
+//                    radialStartAngle,
+//                    productCode.toInt(),
+//                    days,
+//                    msecs
+//                )
             } else {
                 if (performDecompression) {
                     Level2.decode(
