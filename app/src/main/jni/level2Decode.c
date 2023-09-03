@@ -272,7 +272,16 @@ void readData(jbyte* bin_word, long offset, int cnt, short s) {
 	bin_word_idx = bin_word_idx + cnt;
 }
 
-JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(JNIEnv * env, jclass clazz, jstring src, jobject bin_word_g, jobject radial_start_angle_g, jint product_code, jobject bb_days, jobject bb_msecs) {
+JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(
+		JNIEnv * env,
+		jclass clazz,
+		jstring src,
+		jobject bin_word_g,
+		jobject radial_start_angle_g,
+		jint productCode,
+		jobject bb_days,
+		jobject bb_msecs
+) {
 	jbyte* bin_word = (*env)->GetDirectBufferAddress(env, bin_word_g);
 	jfloat* radial_start_angle = (*env)->GetDirectBufferAddress(env, radial_start_angle_g);
 	jshort* days = (*env)-> GetDirectBufferAddress(env, bb_days);
@@ -287,7 +296,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(JNIEnv * env, jclass c
     }
 	int ref_alloc_list = 720;
 	int vel_alloc_list = 0;
-	if (product_code == 154) {
+	if (productCode == 154) {
 		vel_alloc_list = 1440;
 	}
 	// skip the header
@@ -315,17 +324,17 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(JNIEnv * env, jclass c
 			continue;
 		}
 		if (level2_tmp.message_type == 31) {
-			if (level2_tmp.hasHighResREFData && product_code == 153 && level2_tmp.elevation_num == 1) {
+			if (level2_tmp.hasHighResREFData && productCode == 153 && level2_tmp.elevation_num == 1) {
 				highReflectivity[highReflectivity_cnt] = level2_tmp;
 				highReflectivity_cnt++;
 			}
-			if (level2_tmp.hasHighResVELData && product_code == 154 &&  level2_tmp.velocityHR_gate_count == 1192 && level2_tmp.elevation_num == 2){
+			if (level2_tmp.hasHighResVELData && productCode == 154 &&  level2_tmp.velocityHR_gate_count == 1192 && level2_tmp.elevation_num == 2){
 				highVelocity[highVelocity_cnt] = level2_tmp;
 				highVelocity_cnt++;
 			}
 		}
 	}
-	if (product_code == 153) {
+	if (productCode == 153) {
 		days[0] = highReflectivity[1].data_julian_date;
 		msecs[0] = highReflectivity[1].data_msecs;
 	} else {
@@ -334,7 +343,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(JNIEnv * env, jclass c
 	}
 	int number_of_radials = 720;
 	bool velocity_prod = false;
-	if (product_code == 154) {
+	if (productCode == 154) {
 		velocity_prod = true;
 	}
 	int r;

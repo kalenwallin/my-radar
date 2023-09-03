@@ -85,7 +85,7 @@ object Jni {
         src: String,
         a: ByteBuffer,
         b: ByteBuffer,
-        prod_code: Int,
+        productCode: Int,
         bb_days: ByteBuffer,
         bb_msec: ByteBuffer
     )
