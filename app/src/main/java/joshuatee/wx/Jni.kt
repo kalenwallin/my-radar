@@ -42,13 +42,13 @@ object Jni {
         bin_word: ByteBuffer,
         radial_start_ang: ByteBuffer,
         radials: Int,
-        range_bins: Int,
+        numberOfRangeBins: Int,
         bsize: Float,
-        bg_color: Int,
-        colormap_r: ByteBuffer,
-        colormap_g: ByteBuffer,
-        colormap_b: ByteBuffer,
-        product_code: Int
+        backGroundColor: Int,
+        colormapRed: ByteBuffer,
+        colormapGreen: ByteBuffer,
+        colormapBlue: ByteBuffer,
+        productCode: Int
     ): Int
 
     external fun decode8BitAndGenRadials(
@@ -60,13 +60,13 @@ object Jni {
         radarBuffer: ByteBuffer,
         colorBuffer: ByteBuffer,
         binSize: Float,
-        bg_color_red: Byte,
-        bg_color_green: Byte,
-        bg_color_blue: Byte,
-        c_r: ByteBuffer,
-        c_g: ByteBuffer,
-        c_b: ByteBuffer,
-        product_code: Int
+        bgColorRed: Byte,
+        bgColorGreen: Byte,
+        bgColorBlue: Byte,
+        colorRedBuffer: ByteBuffer,
+        colorGreenBuffer: ByteBuffer,
+        colorBlueBuffer: ByteBuffer,
+        productCode: Int
     ): Int
 
     // given a portion of a Level 2 radar file , decompress only what is needed for the lowest tilt of 153 ref or 154 vel

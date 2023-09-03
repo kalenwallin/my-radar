@@ -21,13 +21,28 @@
 
 #include "level2GenRadials.h"
 
-JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_level2GenRadials(JNIEnv * env, jclass clazz, jobject rad_buff, jobject color_buff, jobject bin_buff, jobject radial_start, jint number_of_radials, jint num_range_bins, jfloat bin_size, jboolean bg_color, jobject colormap_r, jobject colormap_g, jobject colormap_b, int product_code) {
-	unsigned char* c_r = (*env)->GetDirectBufferAddress(env, colormap_r);
-	unsigned char* c_g = (*env)->GetDirectBufferAddress(env, colormap_g);
-	unsigned char* c_b = (*env)->GetDirectBufferAddress(env, colormap_b);
-	c_r[0] = bg_color;
-	c_g[0] = bg_color;
-	c_b[0] = bg_color;
+JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_level2GenRadials(
+		JNIEnv * env,
+		jclass clazz,
+		jobject rad_buff,
+		jobject color_buff,
+		jobject bin_buff,
+		jobject radial_start,
+		jint number_of_radials,
+		jint numberOfRangeBins,
+		jfloat bin_size,
+		jboolean backGroundColor,
+		jobject colormapRed,
+		jobject colormapGreen,
+		jobject colormapBlue,
+		int productCode
+) {
+	unsigned char* c_r = (*env)->GetDirectBufferAddress(env, colormapRed);
+	unsigned char* c_g = (*env)->GetDirectBufferAddress(env, colormapGreen);
+	unsigned char* c_b = (*env)->GetDirectBufferAddress(env, colormapBlue);
+	c_r[0] = backGroundColor;
+	c_g[0] = backGroundColor;
+	c_b[0] = backGroundColor;
 	int total_bins = 0;
 	int g = 0;
 	float angle;
@@ -57,7 +72,7 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_level2GenRadials(JNIEnv * env, jcla
 		} else {
 	        angle_v = radial_start_angle[0];
 		}
-		for (bin = 0; bin < num_range_bins; bin++) {
+		for (bin = 0; bin < numberOfRangeBins; bin++) {
 			cur_level = (unsigned char)bBuff[b_i];
 			b_i++;
 			if (cur_level == level) {

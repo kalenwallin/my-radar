@@ -43,20 +43,20 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials
 	 jobject radarBuffer,
 	 jobject colorBuffer,
 	 jfloat binSize,
-	 jbyte bg_color_red,
-	 jbyte bg_color_green,
-	 jbyte bg_color_blue,
-	 jobject colormap_r,
-	 jobject colormap_g,
-	 jobject colormap_b,
+	 jbyte bgColorRed,
+	 jbyte bgColorGreen,
+	 jbyte bgColorBlue,
+	 jobject colorRedBuffer,
+	 jobject colorGreenBuffer,
+	 jobject colorBlueBuffer,
 	 jint productCode
  ) {
-	jbyte* color_r = (*env)-> GetDirectBufferAddress(env, colormap_r);
-	jbyte* color_g = (*env)-> GetDirectBufferAddress(env, colormap_g);
-	jbyte* color_b = (*env)-> GetDirectBufferAddress(env, colormap_b);
-	color_r[0] = bg_color_red;
-	color_g[0] = bg_color_green;
-	color_b[0] = bg_color_blue;
+	jbyte* color_r = (*env)-> GetDirectBufferAddress(env, colorRedBuffer);
+	jbyte* color_g = (*env)-> GetDirectBufferAddress(env, colorGreenBuffer);
+	jbyte* color_b = (*env)-> GetDirectBufferAddress(env, colorBlueBuffer);
+	color_r[0] = bgColorRed;
+	color_g[0] = bgColorGreen;
+	color_b[0] = bgColorBlue;
 	int total_bins = 0;
 	float angle;
 	float angle_v;
