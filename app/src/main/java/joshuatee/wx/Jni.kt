@@ -107,7 +107,7 @@ object Jni {
         locationBuffer: ByteBuffer,
         indexBuffer: ByteBuffer,
         centerX: Float,
-        center_y: Float,
+        centerY: Float,
         x_image_center_pixels: Float,
         y_image_center_pixels: Float,
         one_degree_scale_factor: Float,
