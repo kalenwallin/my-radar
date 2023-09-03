@@ -289,7 +289,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(
 	days[0] = 0;
 	msecs[0] = 0;
 	bin_word_idx = 0;
-	const char *src_path = (*env)->GetStringUTFChars( env, src , NULL ) ;
+	const char *src_path = (*env)->GetStringUTFChars(env, src, NULL);
 	fp_src = fopen(src_path, "r");
 	if (fp_src == NULL) {
     	return;
