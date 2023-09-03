@@ -91,7 +91,7 @@ object Jni {
     )
 
     external fun genIndex(indexBuffer: ByteBuffer, len: Int, breakSize: Int)
-    external fun genIndexLine(a: ByteBuffer, len: Int, bsize: Int)
+    external fun genIndexLine(indexBuffer: ByteBuffer, len: Int, breakSize: Int)
     external fun genMercato(
         a: ByteBuffer,
         b: ByteBuffer,
