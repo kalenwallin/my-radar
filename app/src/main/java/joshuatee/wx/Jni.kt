@@ -99,7 +99,7 @@ object Jni {
         centerY: Float,
         xImageCenterPixels: Float,
         yImageCenterPixels: Float,
-        one_degree_scale_factor: Float,
+        oneDegreeScaleFactor: Float,
         count: Int
     )
 
