@@ -35,7 +35,7 @@ unsigned short toShort(char* value){
 
 JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
 	JNIEnv * env,
-	jclass clazz,
+	jobject clazz, // was jclass
 	jstring src,
 	jlong seekStart,
 	jint length,

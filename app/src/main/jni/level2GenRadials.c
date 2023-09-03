@@ -23,7 +23,7 @@
 
 JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_level2GenRadials(
 		JNIEnv * env,
-		jclass clazz,
+		jobject clazz, // was jclass
 		jobject radarFloatBuffer,
 		jobject radarColorBuffer,
 		jobject binWord,
