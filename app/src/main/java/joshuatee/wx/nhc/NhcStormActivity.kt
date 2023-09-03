@@ -21,7 +21,6 @@
 
 package joshuatee.wx.nhc
 
-import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -41,7 +40,6 @@ import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityShare
 
 class NhcStormActivity : BaseActivity() {
