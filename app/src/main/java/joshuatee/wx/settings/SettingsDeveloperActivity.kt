@@ -49,7 +49,7 @@ class SettingsDeveloperActivity : BaseActivity() {
 
     private fun addSwitch2() {
         val configs2 = listOf(
-                Switch(this, "Alert only once", "ALERT_ONLYONCE", R.string.alert_onlyonce_label),
+            Switch(this, "Alert only once", "ALERT_ONLYONCE", R.string.alert_onlyonce_label),
         )
         configs2.forEach {
             box.addWidget(it)
