@@ -64,11 +64,11 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genTriangle(
 		pix_y_d = -1.0 * ((test1 - test2) *  oneDegreeScaleFactor) + yImageCenterPixels;
 		pix_x_d = -1.0 * ((point_y - centerY) * oneDegreeScaleFactor) + xImageCenterPixels;
 		lBuff[l_count] = pix_x_d;
-		lBuff[l_count + 1] = -pix_y_d;
+		lBuff[l_count + 1] = -1.0 * pix_y_d;
 		lBuff[l_count + 2] = pix_x_d - len;
-		lBuff[l_count + 3] = -pix_y_d + len;
+		lBuff[l_count + 3] = -1.0 * pix_y_d + len;
 		lBuff[l_count + 4] = pix_x_d + len;
-		lBuff[l_count + 5] = -pix_y_d + len;
+		lBuff[l_count + 5] = -1.0 * pix_y_d + len;
 		l_count += 6;
 		iBuff[ix_count] = ix_count;
 		iBuff[ix_count + 1] = ix_count + 1;
