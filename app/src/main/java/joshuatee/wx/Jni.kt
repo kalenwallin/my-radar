@@ -97,8 +97,8 @@ object Jni {
         b: ByteBuffer,
         centerX: Float,
         centerY: Float,
-        x_image_center_pixels: Float,
-        y_image_center_pixels: Float,
+        xImageCenterPixels: Float,
+        yImageCenterPixels: Float,
         one_degree_scale_factor: Float,
         count: Int
     )
