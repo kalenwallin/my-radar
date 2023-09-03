@@ -90,7 +90,7 @@ object Jni {
         byteBufferMSec: ByteBuffer
     )
 
-    external fun genIndex(a: ByteBuffer, len: Int, bsize: Int)
+    external fun genIndex(indexBuffer: ByteBuffer, len: Int, breakSize: Int)
     external fun genIndexLine(a: ByteBuffer, len: Int, bsize: Int)
     external fun genMercato(
         a: ByteBuffer,
@@ -169,5 +169,5 @@ object Jni {
         color: ByteArray
     )
 
-    external fun colorGen(a: ByteBuffer, len: Int, col: ByteArray)
+    external fun colorGen(colorByteBuffer: ByteBuffer, len: Int, colorByteArray: ByteArray)
 }
