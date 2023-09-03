@@ -24,8 +24,8 @@
 JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genTriangleUp(
 	JNIEnv * env,
 	jclass clazz,
-	jobject loc_buff,
-	jobject index_buff,
+	jobject locationBuffer,
+	jobject indexBuffer,
 	jfloat centerX,
 	jfloat centerY,
 	jfloat xImageCenterPixels,
@@ -38,8 +38,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genTriangleUp(
 	jobject color_buff,
 	jbooleanArray col
 ) {
-	jfloat* lBuff = (*env)->GetDirectBufferAddress(env, loc_buff);
-	jshort* iBuff = (*env)->GetDirectBufferAddress(env, index_buff);
+	jfloat* lBuff = (*env)->GetDirectBufferAddress(env, locationBuffer);
+	jshort* iBuff = (*env)->GetDirectBufferAddress(env, indexBuffer);
 	jbyte* cBuff = (*env)->GetDirectBufferAddress(env, color_buff);
 	jdouble* x_arr = (*env)->GetDoubleArrayElements(env, x, 0);
 	jdouble* y_arr = (*env)->GetDoubleArrayElements(env, y, 0);

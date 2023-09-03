@@ -138,8 +138,8 @@ object Jni {
     )
 
     external fun genTriangle(
-        a: ByteBuffer,
-        b: ByteBuffer,
+        locationBuffer: ByteBuffer,
+        indexBuffer: ByteBuffer,
         centerX: Float,
         centerY: Float,
         xImageCenterPixels: Float,
@@ -154,8 +154,8 @@ object Jni {
     )
 
     external fun genTriangleUp(
-        a: ByteBuffer,
-        b: ByteBuffer,
+        locationBuffer: ByteBuffer,
+        indexBuffer: ByteBuffer,
         centerX: Float,
         centerY: Float,
         xImageCenterPixels: Float,
