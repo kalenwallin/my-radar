@@ -27,7 +27,6 @@ import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.Route
-import joshuatee.wx.settings.SettingsDeveloperActivity
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.UtilityTheme
