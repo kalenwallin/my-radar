@@ -134,7 +134,6 @@ class SettingsRadarActivity : BaseActivity() {
                 Switch(this, "States use high resolution data", "RADAR_STATE_HIRES", R.string.state_hires_label),
                 Switch(this, "Storm tracks", "RADAR_SHOW_STI", R.string.show_sti_label),
                 Switch(this, "Tornado Vortex Signature", "RADAR_SHOW_TVS", R.string.show_tvs_label),
-                Switch(this, "Use JNI for radar (beta)", "RADAR_USE_JNI", R.string.radar_use_jni_label),
                 Switch(this, "Wind barbs", "WXOGL_OBS_WINDBARBS", R.string.obs_windbarbs_label),
                 Switch(this, "WPC Fronts and pressure highs and lows", "RADAR_SHOW_WPC_FRONTS", R.string.radar_show_wpc_fronts_label),
         )

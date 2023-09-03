@@ -55,6 +55,7 @@ class SettingsDeveloperActivity : BaseActivity() {
                 Switch(this, "Radar: immersive mode", "RADAR_IMMERSIVE_MODE", R.string.radar_immersive_mode_label),
                 Switch(this, "Media control notification", "MEDIA_CONTROL_NOTIF", R.string.media_control_notif_tv),
                 Switch(this, "Lock toolbars", "LOCK_TOOLBARS", R.string.lock_toolbars_label),
+                Switch(this, "Use JNI for radar (beta)", "RADAR_USE_JNI", R.string.radar_use_jni_label),
 
                 )
         configs2.forEach {
