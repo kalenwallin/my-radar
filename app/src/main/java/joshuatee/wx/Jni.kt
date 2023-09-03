@@ -126,15 +126,15 @@ object Jni {
         centerX: Float,
         centerY: Float,
         xImageCenterPixels: Float,
-        y_image_center_pixels: Float,
-        one_degree_scale_factor: Float,
+        yImageCenterPixels: Float,
+        oneDegreeScaleFactor: Float,
         x: DoubleArray,
         y: DoubleArray,
         count: Int,
         len: Float,
         triangleAmount: Int,
         c: ByteBuffer,
-        color_arr: IntArray
+        colorIntArray: IntArray
     )
 
     external fun genTriangle(

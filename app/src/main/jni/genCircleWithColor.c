@@ -41,22 +41,22 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
 	jfloat centerX,
 	jfloat centerY,
 	jfloat xImageCenterPixels,
-	jfloat y_image_center_pixels,
-	jfloat one_degree_scale_factor,
+	jfloat yImageCenterPixels,
+	jfloat oneDegreeScaleFactor,
 	jdoubleArray x,
 	jdoubleArray y,
 	jint count,
 	jfloat len,
 	int triangleAmount,
 	jobject color_buff,
-	jintArray color_arrInt
+	jintArray colorIntArray
 ) {
 	jfloat* lBuff = (*env)->GetDirectBufferAddress(env, loc_buff);
 	jshort* iBuff = (*env)->GetDirectBufferAddress(env, index_buff);
 	jbyte* cBuff = (*env)->GetDirectBufferAddress(env, color_buff);
 	jdouble* x_arr = (*env)->GetDoubleArrayElements(env, x, 0);
 	jdouble* y_arr = (*env)->GetDoubleArrayElements(env, y, 0);
-	jint* col_arrInt = (*env)->GetIntArrayElements(env, color_arrInt, 0);
+	jint* col_arrInt = (*env)->GetIntArrayElements(env, colorIntArray, 0);
 	jbyte col_arr[3];
 	double point_x;
 	double point_y;
@@ -81,8 +81,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
 		point_y = y_arr[i_count];
 		test1 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + point_x * W_PI_DIV_360));
 		test2 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + centerX * W_PI_DIV_360));
-		pix_y_d = -((test1 - test2) *  one_degree_scale_factor) + y_image_center_pixels;
-		pix_x_d = -((point_y - centerY) * one_degree_scale_factor) + xImageCenterPixels;
+		pix_y_d = -((test1 - test2) *  oneDegreeScaleFactor) + yImageCenterPixels;
+		pix_x_d = -((point_y - centerY) * oneDegreeScaleFactor) + xImageCenterPixels;
 		for(int i = 0; i < triangleAmount; i++) {
 			lBuff[l_count++] = pix_x_d;
 			lBuff[l_count++] = -pix_y_d;
