@@ -26,18 +26,18 @@
 // assemble the lowest tilt for base reflectivity or base velocity
 
 JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decompress(
-		JNIEnv * env,
-		jclass clazz,
-		jstring src,
-		jstring dst,
-		jobject i_buff,
-		jobject o_buff,
-		jint productCode
+	JNIEnv * env,
+	jclass clazz,
+	jstring src,
+	jstring dst,
+	jobject inputByteBuffer,
+	jobject outputByteBuffer,
+	jint productCode
 ) {
 	const char *src_path = (*env)->GetStringUTFChars(env, src, NULL);
 	const char *dst_path = (*env)->GetStringUTFChars(env, dst, NULL);
-	jbyte* iBuff = (*env)->GetDirectBufferAddress(env, i_buff);
-	jbyte* oBuff = (*env)->GetDirectBufferAddress(env, o_buff);
+	jbyte* iBuff = (*env)->GetDirectBufferAddress(env, inputByteBuffer);
+	jbyte* oBuff = (*env)->GetDirectBufferAddress(env, outputByteBuffer);
 	FILE *fp_src;
 	FILE *fp_dst;
 	fp_src = fopen(src_path, "r");

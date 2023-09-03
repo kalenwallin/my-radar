@@ -75,8 +75,8 @@ object Jni {
     external fun level2Decompress(
         src: String,
         dst: String,
-        a: ByteBuffer,
-        b: ByteBuffer,
+        inputByteBuffer: ByteBuffer,
+        outputByteBuffer: ByteBuffer,
         productCode: Int
     )
 
