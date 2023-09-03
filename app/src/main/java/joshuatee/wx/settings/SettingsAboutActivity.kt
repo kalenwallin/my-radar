@@ -57,12 +57,12 @@ class SettingsAboutActivity : BaseActivity() {
     private fun addCards() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        val faqButton = CardText(this, "View FAQ (current app issues listed at top)")
-        faqButton.setTextColor(UIPreferences.textHighlightColor)
+        val faqButton = CardText(this, "View FAQ", textSize, padding)
+//        faqButton.setTextColor(UIPreferences.textHighlightColor)
         faqButton.connect { Route.web(this, faqUrl) }
 
-        val releaseNotesButton = CardText(this, "View release notes")
-        releaseNotesButton.setTextColor(UIPreferences.textHighlightColor)
+        val releaseNotesButton = CardText(this, "View Release Notes", textSize, padding)
+//        releaseNotesButton.setTextColor(UIPreferences.textHighlightColor)
         releaseNotesButton.connect { Route.web(this, releaseNotesUrl) }
 
         val developerSettingsCard = CardText(this, "Developer Settings", textSize, SettingsDeveloperActivity::class.java, padding)

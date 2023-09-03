@@ -21,11 +21,7 @@
 
 package joshuatee.wx.settings
 
-import android.Manifest
-import android.content.pm.PackageManager
 import android.os.Bundle
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import joshuatee.wx.R
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityWXJobService
@@ -50,6 +46,7 @@ class SettingsDeveloperActivity : BaseActivity() {
     private fun addSwitch2() {
         val configs2 = listOf(
             Switch(this, "Alert only once", "ALERT_ONLYONCE", R.string.alert_onlyonce_label),
+            Switch(this, "Auto cancel notifs", "ALERT_AUTOCANCEL", R.string.alert_autocancel_label),
         )
         configs2.forEach {
             box.addWidget(it)
