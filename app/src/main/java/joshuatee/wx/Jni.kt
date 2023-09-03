@@ -95,8 +95,8 @@ object Jni {
     external fun genMercato(
         a: ByteBuffer,
         b: ByteBuffer,
-        center_x: Float,
-        center_y: Float,
+        centerX: Float,
+        centerY: Float,
         x_image_center_pixels: Float,
         y_image_center_pixels: Float,
         one_degree_scale_factor: Float,
