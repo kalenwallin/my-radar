@@ -104,9 +104,9 @@ object Jni {
     )
 
     external fun genCircle(
-        a: ByteBuffer,
-        b: ByteBuffer,
-        center_x: Float,
+        locationBuffer: ByteBuffer,
+        indexBuffer: ByteBuffer,
+        centerX: Float,
         center_y: Float,
         x_image_center_pixels: Float,
         y_image_center_pixels: Float,
