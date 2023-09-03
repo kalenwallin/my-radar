@@ -28,9 +28,9 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircle(
 		jobject indexBuffer,
 		jfloat centerX,
 		jfloat centerY,
-		jfloat x_image_center_pixels,
-		jfloat y_image_center_pixels,
-		jfloat one_degree_scale_factor,
+		jfloat xImageCenterPixels,
+		jfloat yImageCenterPixels,
+		jfloat oneDegreeScaleFactor,
 		jdoubleArray x,
 		jdoubleArray y,
 		jint count,
@@ -64,8 +64,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircle(
 		point_y = y_arr[i_count];
 		test1 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + point_x * W_PI_DIV_360));
 		test2 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + centerX * W_PI_DIV_360));
-		pix_y_d = -((test1 - test2) * one_degree_scale_factor ) + y_image_center_pixels;
-		pix_x_d = -((point_y - centerY ) * one_degree_scale_factor ) + x_image_center_pixels;
+		pix_y_d = -1.0 * ((test1 - test2) * oneDegreeScaleFactor) + yImageCenterPixels;
+		pix_x_d = -((point_y - centerY ) * oneDegreeScaleFactor) + xImageCenterPixels;
 		for(int i = 0; i < triangleAmount; i++) {
 			lBuff[l_count++] = pix_x_d;
 			lBuff[l_count++] = -pix_y_d;
