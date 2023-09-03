@@ -164,18 +164,16 @@ struct Level2Record UtilityNexradLevel2Record(FILE* fp_src, int record, long mes
 		fseek(fp_src, 46, SEEK_CUR);
 		fseek(fp_src, 14, SEEK_CUR);
 		fseek(fp_src, 6, SEEK_CUR);
-
 	} else if (st.message_type == 31) {
-
 		//skipBytes(4);
 		//sk = fseek(fp_src,4,SEEK_CUR);
 		int testt = readInt();
-		st.data_msecs = readInt();   // collection time for this radial, msecs since midnight
+		st.data_msecs = readInt();         // collection time for this radial, msecs since midnight
 		st.data_julian_date = readShort(); // prob "collection time"
-		short radial_num = readShort(); // radial number within the elevation
-		st.azimuth = readFloatAz(); // LOOK why unsigned ??
+		short radial_num = readShort();    // radial number within the elevation
+		st.azimuth = readFloatAz();        // LOOK why unsigned ??
 		fseek(fp_src, 6, SEEK_CUR);
-		st.elevation_num = readByte(); // RDA elevation number
+		st.elevation_num = readByte();     // RDA elevation number
 		fseek(fp_src, 21, SEEK_CUR);
 		int dbp4 = readInt();
 		int dbp5 = readInt();
@@ -189,73 +187,73 @@ struct Level2Record UtilityNexradLevel2Record(FILE* fp_src, int record, long mes
 		const char* vel_str = "VEL";
 		char sting_storage[3];
 		if (dbp4 > 0) {
-			char* tname = getDataBlockStringValue((short) dbp4, 1, 3, st.message_offset, sting_storage);
-			if ( strncmp(tname, ref_str, 3)==0) {
+			char* tname = getDataBlockStringValue((short)dbp4, 1, 3, st.message_offset, sting_storage);
+			if ( strncmp(tname, ref_str, 3) == 0) {
 				st.hasHighResREFData = true;
 				dbpp4 = dbp4;
-			} else if (strncmp(tname, vel_str, 3)==0) {
+			} else if (strncmp(tname, vel_str, 3) == 0) {
 				st.hasHighResVELData = true;
 				dbpp5 = dbp4;
 			}
 		}
 		if (dbp5 > 0) {
 			// VEL data seems to be here
-			char* tname = getDataBlockStringValue((short) dbp5, 1, 3, st.message_offset, sting_storage);
-			if (strncmp(tname, ref_str, 3)==0) {
+			char* tname = getDataBlockStringValue((short)dbp5, 1, 3, st.message_offset, sting_storage);
+			if (strncmp(tname, ref_str, 3) == 0) {
 				st.hasHighResREFData = true;
 				dbpp4 = dbp5;
-			} else if (strncmp(tname, vel_str, 3)==0) {
+			} else if (strncmp(tname, vel_str, 3) == 0) {
 				st.hasHighResVELData = true;
 				dbpp5 = dbp5;
 			}
 		}
 		if (dbp6 > 0) {
 			char* tname = getDataBlockStringValue((short)dbp6, 1, 3, st.message_offset, sting_storage);
-			if (strncmp(tname, ref_str, 3)==0) {
+			if (strncmp(tname, ref_str, 3) == 0) {
 				st.hasHighResREFData = true;
 				dbpp4 = dbp6;
-			} else if (strncmp(tname, vel_str, 3)==0) {
+			} else if (strncmp(tname, vel_str, 3) == 0) {
 				st.hasHighResVELData = true;
 				dbpp5 = dbp6;
 			}
 		}
 		if (dbp7 > 0) {
 			char* tname = getDataBlockStringValue((short)dbp7, 1, 3, st.message_offset,sting_storage);
-			if (strncmp(tname, ref_str, 3)==0) {
+			if (strncmp(tname, ref_str, 3) == 0) {
 				st.hasHighResREFData = true;
 				dbpp4 = dbp7;
-			} else if (strncmp(tname, vel_str, 3)==0) {
+			} else if (strncmp(tname, vel_str, 3) == 0) {
 				st.hasHighResVELData = true;
 				dbpp5 = dbp7;
 			}
 		}
 		if (dbp8 > 0) {
 			char* tname = getDataBlockStringValue((short)dbp8, 1, 3, st.message_offset, sting_storage);
-			if (strncmp(tname, ref_str, 3)==0) {
+			if (strncmp(tname, ref_str, 3) == 0) {
 				st.hasHighResREFData = true;
 				dbpp4 = dbp8;
-			} else if (strncmp(tname, vel_str, 3)==0) {
+			} else if (strncmp(tname, vel_str, 3) == 0) {
 				st.hasHighResVELData = true;
 				dbpp5 = dbp8;
 			}
 		}
 		if (dbp9 > 0) {
 			char* tname = getDataBlockStringValue((short)dbp9, 1, 3, st.message_offset, sting_storage);
-			if (strncmp(tname, ref_str, 3)==0) {
+			if (strncmp(tname, ref_str, 3) == 0) {
 				st.hasHighResREFData = true;
 				dbpp4 = dbp9;
-			} else if (strncmp(tname, vel_str, 3)==0) {
+			} else if (strncmp(tname, vel_str, 3) == 0) {
 				st.hasHighResVELData = true;
 				dbpp5 = dbp9;
 			}
 		}
 		if (st.hasHighResREFData) {
 			st.reflectHR_gate_count = getDataBlockValue((short)dbpp4, 8, st.message_offset);
-			st.reflectHR_offset = (short) (dbpp4 + 28);
+			st.reflectHR_offset = (short)(dbpp4 + 28);
 		}
 		if (st.hasHighResVELData) {
 			st.velocityHR_gate_count = getDataBlockValue((short)dbpp5, 8, st.message_offset);
-			st.velocityHR_offset = (short) (dbpp5 + 28);
+			st.velocityHR_offset = (short)(dbpp5 + 28);
 		}
 	}
 	return st;
