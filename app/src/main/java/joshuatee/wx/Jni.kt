@@ -83,8 +83,8 @@ object Jni {
     // given a decompressed Level 2 radar file decode the file and return radial / level data
     external fun level2Decode(
         src: String,
-        a: ByteBuffer,
-        b: ByteBuffer,
+        binWordByteBuffer: ByteBuffer,
+        radialStartAngleByteBuffer: ByteBuffer,
         productCode: Int,
         byteBufferDays: ByteBuffer,
         byteBufferMSec: ByteBuffer

@@ -273,17 +273,17 @@ void readData(jbyte* bin_word, long offset, int cnt, short s) {
 }
 
 JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(
-		JNIEnv * env,
-		jclass clazz,
-		jstring src,
-		jobject bin_word_g,
-		jobject radial_start_angle_g,
-		jint productCode,
-		jobject byteBufferDays,
-		jobject byteBufferMSec
+	JNIEnv * env,
+	jclass clazz,
+	jstring src,
+	jobject binWordByteBuffer,
+	jobject radialStartAngleByteBuffer,
+	jint productCode,
+	jobject byteBufferDays,
+	jobject byteBufferMSec
 ) {
-	jbyte* bin_word = (*env)->GetDirectBufferAddress(env, bin_word_g);
-	jfloat* radial_start_angle = (*env)->GetDirectBufferAddress(env, radial_start_angle_g);
+	jbyte* bin_word = (*env)->GetDirectBufferAddress(env, binWordByteBuffer);
+	jfloat* radial_start_angle = (*env)->GetDirectBufferAddress(env, radialStartAngleByteBuffer);
 	jshort* days = (*env)->GetDirectBufferAddress(env, byteBufferDays);
 	jint* msecs = (*env)->GetDirectBufferAddress(env, byteBufferMSec);
 	days[0] = 0;
