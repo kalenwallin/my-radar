@@ -77,7 +77,7 @@ object Jni {
         dst: String,
         a: ByteBuffer,
         b: ByteBuffer,
-        prod_code: Int
+        productCode: Int
     )
 
     // given a decompressed Level 2 radar file decode the file and return radial / level data
