@@ -61,7 +61,7 @@ class SettingsRadarActivity : BaseActivity() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         box.addWidget(CardText(this, "Colors", textSize, SettingsColorsActivity::class.java, padding))
-        box.addWidget(CardText(this, "Color Palettes", textSize, SettingsColorPaletteListingActivity::class.java, padding))
+        box.addWidget(CardText(this, "Color Palettes (Beta)", textSize, SettingsColorPaletteListingActivity::class.java, padding))
         box.addWidget(CardText(this, "Line / Marker sizes", textSize, SettingsRadarSizesActivity::class.java, padding))
         box.addWidget(CardText(this, "Screen Recorder", textSize, SettingsTelecineActivity::class.java, padding))
     }
