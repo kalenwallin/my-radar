@@ -284,8 +284,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_level2Decode(
 ) {
 	jbyte* bin_word = (*env)->GetDirectBufferAddress(env, bin_word_g);
 	jfloat* radial_start_angle = (*env)->GetDirectBufferAddress(env, radial_start_angle_g);
-	jshort* days = (*env)-> GetDirectBufferAddress(env, bb_days);
-	jint* msecs = (*env)-> GetDirectBufferAddress(env, bb_msecs);
+	jshort* days = (*env)->GetDirectBufferAddress(env, bb_days);
+	jint* msecs = (*env)->GetDirectBufferAddress(env, bb_msecs);
 	days[0] = 0;
 	msecs[0] = 0;
 	bin_word_idx = 0;
