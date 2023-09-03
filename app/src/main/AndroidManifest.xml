@@ -483,6 +483,11 @@
       android:parentActivityName="WX" >
   </activity>
   <activity
+      android:name=".settings.SettingsDeveloperActivity"
+      android:label="Developer/Advanced Settings"
+      android:parentActivityName="WX" >
+  </activity>
+  <activity
       android:name=".settings.SettingsRadarSizesActivity"
       android:label="Radar Line Size Settings"
       android:parentActivityName="WX" >

@@ -55,6 +55,8 @@ class SettingsAboutActivity : BaseActivity() {
     }
 
     private fun addCards() {
+        val textSize = UIPreferences.textSizeLarge
+        val padding = UIPreferences.paddingSettings
         val faqButton = CardText(this, "View FAQ (current app issues listed at top)")
         faqButton.setTextColor(UIPreferences.textHighlightColor)
         faqButton.connect { Route.web(this, faqUrl) }
@@ -62,6 +64,8 @@ class SettingsAboutActivity : BaseActivity() {
         val releaseNotesButton = CardText(this, "View release notes")
         releaseNotesButton.setTextColor(UIPreferences.textHighlightColor)
         releaseNotesButton.connect { Route.web(this, releaseNotesUrl) }
+
+        val developerSettingsCard = CardText(this, "Developer Settings", textSize, SettingsDeveloperActivity::class.java, padding)
 
         cardText = CardText(this, Utility.showVersion(this))
         val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)")
@@ -71,6 +75,7 @@ class SettingsAboutActivity : BaseActivity() {
 
         box.addWidget(faqButton)
         box.addWidget(releaseNotesButton)
+        box.addWidget(developerSettingsCard)
         box.addWidget(cardText)
         box.addWidget(cardDeleteFiles)
     }
