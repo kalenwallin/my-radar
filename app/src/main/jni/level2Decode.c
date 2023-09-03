@@ -34,7 +34,7 @@
 #include "level2Decode.h"
 
 // This modules is responsible for decoding a file of uncompressed level 2 data
-// and construcuting the necessary byte buffers with radial angles and level data for each radial
+// and constructing the necessary byte buffers with radial angles and level data for each radial
 //
 
 #define  CTM_HEADER_SIZE 12
@@ -70,7 +70,7 @@ struct Level2Record {
 	short reflectHR_gate_count;
 	short reflectHR_offset;
 	short velocityHR_offset;
-	int data_msecs;   // collection time for this radial, msecs since midnight
+	int data_msecs;         // collection time for this radial, msecs since midnight
 	short data_julian_date; // prob "collection time"
 };
 
@@ -117,7 +117,7 @@ char readByte() {
 	return myInt;
 }
 
-char* getDataBlockStringValue(short offset, int skip, int size, long m_o, char* b){
+char* getDataBlockStringValue(short offset, int skip, int size, long m_o, char* b) {
 	long off = offset + m_o + MESSAGE_HEADER_SIZE;
 	fseek(fp_src, off, SEEK_SET);
 	fseek(fp_src, skip, SEEK_CUR);
@@ -128,30 +128,26 @@ char* getDataBlockStringValue(short offset, int skip, int size, long m_o, char* 
 	return b;
 }
 
-short getDataBlockValue(short offset, int skip, long m_o){
+short getDataBlockValue(short offset, int skip, long m_o) {
 	long off = offset + m_o + MESSAGE_HEADER_SIZE;
 	fseek(fp_src, off, SEEK_SET);
 	fseek(fp_src, skip, SEEK_CUR);
 	return readShort();
 }
 
-struct Level2Record UtilityNexradLevel2Record(FILE* fp_src, int record, long message_offset31){
-
+struct Level2Record UtilityNexradLevel2Record(FILE* fp_src, int record, long message_offset31) {
 	struct Level2Record st;
 	st.message_offset = record * RADAR_DATA_SIZE + FILE_HEADER_SIZE + message_offset31;
-
 	fseek(fp_src, 0L, SEEK_END);
 	long sz = ftell(fp_src);
 	if (st.message_offset >= sz) {
-		st.eof=true;
+		st.eof = true;
 		return st;
 	} else {
-	    st.eof=false;
+	    st.eof = false;
 	}
-
 	fseek(fp_src, st.message_offset, SEEK_SET);
 	fseek(fp_src, CTM_HEADER_SIZE, SEEK_CUR);
-
 	// Message Header
 	// int size = din.readInt();
 	st.message_size = readShort(); // size in "halfwords" = 2 bytes
