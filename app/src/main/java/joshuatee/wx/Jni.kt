@@ -121,8 +121,8 @@ object Jni {
     )
 
     external fun genCircleWithColor(
-        a: ByteBuffer,
-        b: ByteBuffer,
+        locationBuffer: ByteBuffer,
+        indexBuffer: ByteBuffer,
         centerX: Float,
         centerY: Float,
         xImageCenterPixels: Float,
