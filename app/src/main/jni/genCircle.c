@@ -68,11 +68,11 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircle(
 		pix_x_d = -1.0 * ((point_y - centerY ) * oneDegreeScaleFactor) + xImageCenterPixels;
 		for(int i = 0; i < triangleAmount; i++) {
 			lBuff[l_count++] = pix_x_d;
-			lBuff[l_count++] = -pix_y_d;
+			lBuff[l_count++] = -1.0 * pix_y_d;
 			lBuff[l_count++] = pix_x_d + (len * cos(i *  twicePi / triangleAmount));
-			lBuff[l_count++] = -pix_y_d + (len * sin(i * twicePi / triangleAmount));
+			lBuff[l_count++] = -1.0 * pix_y_d + (len * sin(i * twicePi / triangleAmount));
 			lBuff[l_count++] = pix_x_d + (len * cos((i+1) *  twicePi / triangleAmount));
-			lBuff[l_count++] = -pix_y_d + (len * sin((i+1) * twicePi / triangleAmount));
+			lBuff[l_count++] = -1.0 * pix_y_d + (len * sin((i+1) * twicePi / triangleAmount));
 			iBuff[ix_count] = ix_count;
 			iBuff[ix_count + 1] = ix_count + 1;
 			iBuff[ix_count + 2] = ix_count + 2;
