@@ -76,6 +76,7 @@
             app:layout_anchorGravity="bottom|right"
             app:pressedTranslationZ="@dimen/fab_elevation_pressed"
             app:srcCompat="@drawable/ic_play_arrow_24dp"
+            android:contentDescription="Radar Icon"
             />
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fab2"
@@ -90,6 +91,7 @@
             app:layout_anchorGravity="bottom|right"
             app:pressedTranslationZ="@dimen/fab_elevation_pressed"
             app:srcCompat="@drawable/ic_play_arrow_24dp"
+            android:contentDescription="Open Navigation Drawer"
             />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
