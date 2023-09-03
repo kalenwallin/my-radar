@@ -41,6 +41,6 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genMercato(
 	for (int i_count = 0; i_count < count; i_count = i_count + 2){
 		oBuff[i_count + 1] = -1.0f *( -(((W_180_DIV_PI * log(tan(W_PI_DIV_4 + iBuff[i_count] * W_PI_DIV_360)))
 									   - (W_180_DIV_PI * log(tan(W_PI_DIV_4 + centerX * W_PI_DIV_360)))) * oneDegreeScaleFactor) + yImageCenterPixels);
-		oBuff[i_count] = -((iBuff[i_count+1] - centerY) * oneDegreeScaleFactor) + xImageCenterPixels;
+		oBuff[i_count] = -1.0 * ((iBuff[i_count + 1] - centerY) * oneDegreeScaleFactor) + xImageCenterPixels;
 	}
 }
