@@ -29,6 +29,7 @@ import androidx.core.app.ShareCompat.IntentBuilder
 import java.io.File
 import java.io.FileOutputStream
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.BitmapAttr
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.TouchImage
@@ -89,6 +90,10 @@ object UtilityShare {
 
     fun text(activity: Activity, subject: String, text: String, bitmaps: List<Bitmap>) {
         bitmap(activity, subject, UtilityImg.mergeImagesVertically(bitmaps), text)
+    }
+
+    fun textWithBitmapAttr(activity: Activity, subject: String, text: String, bitmapsAttr: List<BitmapAttr>) {
+        bitmap(activity, subject, UtilityImg.mergeImagesVerticallyBitmapAttr(bitmapsAttr), text)
     }
 
     fun bitmap(activity: Activity, subject: String, image: Image, text: String = "") {

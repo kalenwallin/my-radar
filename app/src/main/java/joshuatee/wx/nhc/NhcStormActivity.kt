@@ -28,6 +28,7 @@ import android.view.MenuItem
 import joshuatee.wx.Extensions.getImage
 import joshuatee.wx.R
 import joshuatee.wx.notifications.NotificationNhc
+import joshuatee.wx.objects.BitmapAttr
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
@@ -57,7 +58,7 @@ class NhcStormActivity : BaseActivity() {
 
     private lateinit var stormData: NhcStormDetails
     private var product = ""
-    private val bitmaps = mutableListOf<Bitmap>()
+    private var bitmapsAttr = mutableListOf<BitmapAttr>()
     private lateinit var cardText: CardText
     private lateinit var box: VBox
     private lateinit var boxText: VBox
@@ -117,35 +118,35 @@ class NhcStormActivity : BaseActivity() {
     }
 
     private fun downloadImages() {
-        bitmaps.clear()
+        bitmapsAttr.clear()
         imageUrls.forEach {
             var url = stormData.baseUrl
             if (it == "WPCQPF_sm2.gif" || it == "WPCERO_sm2.gif") {
                 // url = url.dropLast(2)
                 url = url.replace(ObjectDateTime.getYearString(), ObjectDateTime.getYearShortString())
             }
-            bitmaps.add((url + it).getImage())
+            bitmapsAttr.add(BitmapAttr((url + it).getImage()))
         }
     }
 
     private fun showImages() {
         boxImage.removeChildrenAndLayout()
-        bitmaps.forEachIndexed { index, bitmap ->
-            if (bitmap.width > 100) {
-                if (index % imagesPerRow == 0) {
-                    boxRows.add(HBox(this, boxImage.get()))
-                }
-                val image = Image(this, bitmap, imagesPerRow)
-                boxRows.last().addWidget(image)
-                image.connect {
-                    var url = stormData.baseUrl
-                    if (imageUrls[index] == "WPCQPF_sm2.gif" || imageUrls[index] == "WPCERO_sm2.gif") {
-//                        url = url.dropLast(2)
-                        url = url.replace(ObjectDateTime.getYearString(), ObjectDateTime.getYearShortString())
-                    }
-                    val fullUrl = url + imageUrls[index]
-                    Route.image(this, fullUrl, "")
-                }
+        bitmapsAttr.forEachIndexed { index, b ->
+            var url = stormData.baseUrl
+            if (imageUrls[index] == "WPCQPF_sm2.gif" || imageUrls[index] == "WPCERO_sm2.gif") {
+                url = url.replace(ObjectDateTime.getYearString(), ObjectDateTime.getYearShortString())
+            }
+            b.url = url + imageUrls[index]
+        }
+        bitmapsAttr = bitmapsAttr.filter { it.width > 100 }.toMutableList()
+        bitmapsAttr.forEachIndexed { index, bitmapAttr ->
+            if (index % imagesPerRow == 0) {
+                boxRows.add(HBox(this, boxImage.get()))
+            }
+            val image = Image(this, bitmapAttr, imagesPerRow)
+            boxRows.last().addWidget(image)
+            image.connect {
+                Route.image(this, bitmapAttr.url, "")
             }
         }
     }
@@ -164,7 +165,7 @@ class NhcStormActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_cloud -> Route.visNhc(this, stormData.goesUrl)
-            R.id.action_share -> UtilityShare.text(this, stormData.name + " " + stormData.forTopHeader(), cardText.text, bitmaps)
+            R.id.action_share -> UtilityShare.textWithBitmapAttr(this, stormData.name + " " + stormData.forTopHeader(), cardText.text, bitmapsAttr)
             R.id.action_MIATCPEP2 -> Route.wpcText(this, "${office}TCP${stormData.binNumber}")
             R.id.action_MIATCMEP2 -> Route.wpcText(this, "${office}TCM${stormData.binNumber}")
             R.id.action_MIATCDEP2 -> Route.wpcText(this, "${office}TCD${stormData.binNumber}")

@@ -26,6 +26,7 @@ import android.graphics.Bitmap
 import android.view.View
 import android.widget.TableLayout
 import androidx.appcompat.widget.Toolbar
+import joshuatee.wx.objects.BitmapAttr
 import joshuatee.wx.util.UtilityImg
 
 open class Image : Widget {
@@ -58,6 +59,15 @@ open class Image : Widget {
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
         UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
+        card.addWidget(img)
+    }
+
+    constructor(context: Context, bitmapAttr: BitmapAttr, numberAcross: Int = 1) {
+        this.context = context
+        card = Card(context)
+        img = TouchImageView2(context)
+        img.layoutParams = layoutParams
+        UtilityImg.resizeViewSetImgInCard(bitmapAttr.bitmap, img, numberAcross)
         card.addWidget(img)
     }
 

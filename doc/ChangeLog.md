@@ -2,8 +2,11 @@
 
 # Developer ChangeLog
 
-## 55817 2022_08_30
-*
+## 55817 2022_09_03
+* [ADD] SPC Thunderstorm Outlooks will now scale graphic size to match how many images are shown
+* [ADD] BitmapAttr object which wraps Bitmap and provides a String field to store url
+* [FIX] in the NHC Storm activity do not show images that don't exist. For example storms staying over the ocean do not
+        have QPF and excessive rainfall graphics.
 
 ## 55816 2022_08_30
 * [ADD] NHC notifications will now be sent (less often) when the advNum changes for publicAdvisory (as opposed to lastUpdate for the storm)
