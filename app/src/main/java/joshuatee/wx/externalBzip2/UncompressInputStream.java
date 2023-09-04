@@ -107,7 +107,9 @@ public class UncompressInputStream extends FilterInputStream {
 
     public synchronized int read(byte[] buf, int off, int len)
 	    throws IOException {
-		if (eof)  return -1;
+		if (eof)  {
+			return -1;
+		}
 		int start = off;
 
 		/* Using local copies of various variables speeds things up by as
@@ -148,147 +150,138 @@ public class UncompressInputStream extends FilterInputStream {
 
 		main_loop: do
 		{
-			if (end < EXTRA)  fill();
+			if (end < EXTRA) {
+				fill();
+			}
 
 			int bit_in = (got > 0) ? (end - end%l_n_bits)<<3 :
 						 (end<<3)-(l_n_bits-1);
 
 			while (l_bit_pos < bit_in) {
-			// handle 1-byte reads correctly
-			if (len == 0) {
-				n_bits     = l_n_bits;
-				maxcode    = l_maxcode;
-				maxmaxcode = l_maxmaxcode;
-				bitmask    = l_bitmask;
-				oldcode    = l_oldcode;
-				finchar    = l_finchar;
-				stackp     = l_stackp;
-				free_ent   = l_free_ent;
-				bit_pos    = l_bit_pos;
+				// handle 1-byte reads correctly
+				if (len == 0) {
+					n_bits     = l_n_bits;
+					maxcode    = l_maxcode;
+					maxmaxcode = l_maxmaxcode;
+					bitmask    = l_bitmask;
+					oldcode    = l_oldcode;
+					finchar    = l_finchar;
+					stackp     = l_stackp;
+					free_ent   = l_free_ent;
+					bit_pos    = l_bit_pos;
 
-				return off-start;
-			}
+					return off-start;
+				}
 
-			// check for code-width expansion
+				// check for code-width expansion
+				if (l_free_ent > l_maxcode) {
+					int n_bytes = l_n_bits << 3;
+					l_bit_pos = (l_bit_pos-1) +
+						n_bytes - (l_bit_pos-1+n_bytes) % n_bytes;
 
-			if (l_free_ent > l_maxcode) {
-				int n_bytes = l_n_bits << 3;
-				l_bit_pos = (l_bit_pos-1) +
-					n_bytes - (l_bit_pos-1+n_bytes) % n_bytes;
+					l_n_bits++;
+					l_maxcode = (l_n_bits==maxbits) ? l_maxmaxcode :
+									  (1<<l_n_bits) - 1;
 
-				l_n_bits++;
-				l_maxcode = (l_n_bits==maxbits) ? l_maxmaxcode :
-								  (1<<l_n_bits) - 1;
+					if (debug)
+						System.err.println("Code-width expanded to " + l_n_bits);
 
-				if (debug)
-					System.err.println("Code-width expanded to " + l_n_bits);
+					l_bitmask = (1<<l_n_bits)-1;
+					l_bit_pos = resetbuf(l_bit_pos);
+					continue main_loop;
+				}
 
-				l_bitmask = (1<<l_n_bits)-1;
-				l_bit_pos = resetbuf(l_bit_pos);
-				continue main_loop;
-			}
+				// read next code
+				int pos = l_bit_pos>>3;
+				int code = (((l_data[pos]&0xFF) | ((l_data[pos+1]&0xFF)<<8) |
+						((l_data[pos+2]&0xFF)<<16))
+						>> (l_bit_pos & 0x7)) & l_bitmask;
+				l_bit_pos += l_n_bits;
 
+				// handle first iteration
+				if (l_oldcode == -1) {
+					if (code >= 256)
+						throw new IOException("corrupt input: " + code + " > 255");
+					l_finchar = (byte) (l_oldcode = code);
+					buf[off++] = l_finchar;
+					len--;
+					continue;
+				}
 
-			// read next code
+				// handle CLEAR code
+				if (code == TBL_CLEAR && block_mode) {
+					System.arraycopy(zeros, 0, l_tab_prefix, 0, zeros.length);
+					l_free_ent = TBL_FIRST - 1;
 
-			int pos = l_bit_pos>>3;
-			int code = (((l_data[pos]&0xFF) | ((l_data[pos+1]&0xFF)<<8) |
-					((l_data[pos+2]&0xFF)<<16))
-					>> (l_bit_pos & 0x7)) & l_bitmask;
-			l_bit_pos += l_n_bits;
+					int n_bytes = l_n_bits << 3;
+					l_bit_pos = (l_bit_pos-1) +
+						n_bytes - (l_bit_pos-1+n_bytes) % n_bytes;
+					l_n_bits  = INIT_BITS;
+					l_maxcode = (1 << l_n_bits) - 1;
+					l_bitmask = l_maxcode;
 
+					if (debug) {
+						System.err.println("Code tables reset");
+					}
 
-			// handle first iteration
+					l_bit_pos = resetbuf(l_bit_pos);
+					continue main_loop;
+				}
 
-			if (l_oldcode == -1) {
-				if (code >= 256)
-					throw new IOException("corrupt input: " + code + " > 255");
-				l_finchar = (byte) (l_oldcode = code);
+				// setup
+				int incode = code;
+				l_stackp = l_stack.length;
+
+				// Handle KwK case
+				if (code >= l_free_ent) {
+					if (code > l_free_ent)
+						throw new IOException("corrupt input: code=" + code + ", free_ent=" + l_free_ent);
+
+					l_stack[--l_stackp] = l_finchar;
+					code = l_oldcode;
+				}
+
+				// Generate output characters in reverse order
+				while (code >= 256) {
+					l_stack[--l_stackp] = l_tab_suffix[code];
+					code = l_tab_prefix[code];
+				}
+				l_finchar  = l_tab_suffix[code];
 				buf[off++] = l_finchar;
 				len--;
-				continue;
+
+				// And put them out in forward order
+				s_size = l_stack.length - l_stackp;
+				int num = (s_size >= len) ? len : s_size ;
+				System.arraycopy(l_stack, l_stackp, buf, off, num);
+				off += num;
+				len -= num;
+				l_stackp += num;
+
+				// generate new entry in table
+				if (l_free_ent < l_maxmaxcode) {
+					l_tab_prefix[l_free_ent] = l_oldcode;
+					l_tab_suffix[l_free_ent] = l_finchar;
+					l_free_ent++;
+				}
+
+				// Remember previous code
+				l_oldcode = incode;
+
+				// if output buffer full, then return
+				if (len == 0) {
+					n_bits   = l_n_bits;
+					maxcode  = l_maxcode;
+					bitmask  = l_bitmask;
+					oldcode  = l_oldcode;
+					finchar  = l_finchar;
+					stackp   = l_stackp;
+					free_ent = l_free_ent;
+					bit_pos  = l_bit_pos;
+
+					return off-start;
+				}
 			}
-
-			// handle CLEAR code
-
-			if (code == TBL_CLEAR && block_mode) {
-				System.arraycopy(zeros, 0, l_tab_prefix, 0, zeros.length);
-				l_free_ent = TBL_FIRST - 1;
-
-				int n_bytes = l_n_bits << 3;
-				l_bit_pos = (l_bit_pos-1) +
-					n_bytes - (l_bit_pos-1+n_bytes) % n_bytes;
-				l_n_bits  = INIT_BITS;
-				l_maxcode = (1 << l_n_bits) - 1;
-				l_bitmask = l_maxcode;
-
-				if (debug)  System.err.println("Code tables reset");
-
-				l_bit_pos = resetbuf(l_bit_pos);
-				continue main_loop;
-			}
-
-
-			// setup
-
-			int incode = code;
-			l_stackp = l_stack.length;
-
-
-			// Handle KwK case
-
-			if (code >= l_free_ent) {
-				if (code > l_free_ent)
-					throw new IOException("corrupt input: code=" + code + ", free_ent=" + l_free_ent);
-
-				l_stack[--l_stackp] = l_finchar;
-				code = l_oldcode;
-			}
-
-			// Generate output characters in reverse order
-
-			while (code >= 256) {
-				l_stack[--l_stackp] = l_tab_suffix[code];
-				code = l_tab_prefix[code];
-			}
-			l_finchar  = l_tab_suffix[code];
-			buf[off++] = l_finchar;
-			len--;
-
-			// And put them out in forward order
-
-			s_size = l_stack.length - l_stackp;
-			int num = (s_size >= len) ? len : s_size ;
-			System.arraycopy(l_stack, l_stackp, buf, off, num);
-			off += num;
-			len -= num;
-			l_stackp += num;
-
-			// generate new entry in table
-			if (l_free_ent < l_maxmaxcode) {
-				l_tab_prefix[l_free_ent] = l_oldcode;
-				l_tab_suffix[l_free_ent] = l_finchar;
-				l_free_ent++;
-			}
-
-			// Remember previous code
-			l_oldcode = incode;
-
-			// if output buffer full, then return
-			if (len == 0) {
-				n_bits   = l_n_bits;
-				maxcode  = l_maxcode;
-				bitmask  = l_bitmask;
-				oldcode  = l_oldcode;
-				finchar  = l_finchar;
-				stackp   = l_stackp;
-				free_ent = l_free_ent;
-				bit_pos  = l_bit_pos;
-
-				return off-start;
-			}
-			}
-
 			l_bit_pos = resetbuf(l_bit_pos);
 		} while (got > 0);
 
