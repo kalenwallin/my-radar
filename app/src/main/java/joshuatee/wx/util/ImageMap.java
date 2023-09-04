@@ -159,6 +159,7 @@ import joshuatee.wx.R;
 
 // Best to leave in the current directory otherwise xml layout files need updating as well
 
+/** @noinspection SameReturnValue*/
 @SuppressLint("WrongCall")
 public class ImageMap extends AppCompatImageView {
 	// mFitImageToScreen

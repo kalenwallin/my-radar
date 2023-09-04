@@ -51,7 +51,6 @@ public class ExternalGifDecoder {
 	private int height; // full image height
 	private boolean gctFlag; // global color table used
 	private int gctSize; // size of global color table
-	private int loopCount = 1; // iterations; 0 = repeat forever
 	private int[] gct; // global color table
 	private int[] lct; // local color table
 	private int[] act; // active color table
@@ -591,7 +590,8 @@ public class ExternalGifDecoder {
 				// loop count sub-block
 				int b1 = ((int) block[1]) & 0xff;
 				int b2 = ((int) block[2]) & 0xff;
-				loopCount = (b2 << 8) | b1;
+				// iterations; 0 = repeat forever
+				// int loopCount = (b2 << 8) | b1;
 			}
 		} while ((blockSize > 0) && !err());
 	}
