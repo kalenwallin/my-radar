@@ -235,6 +235,7 @@ internal class RecordingSession(
 
     }
 
+    @Suppress("CatchMayIgnoreException")
     private fun stopRecording() {
         running = false
         showOverlay()

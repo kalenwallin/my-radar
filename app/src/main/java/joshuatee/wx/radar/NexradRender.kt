@@ -302,6 +302,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         }
     }
 
+    @Suppress("CatchMayIgnoreException")
     private fun drawElement(buffers: OglBuffers) {
         if (buffers.isInitialized) {
             (0 until buffers.chunkCount).forEach {
