@@ -547,6 +547,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
       nextSym = perm[zt][zvec - base[zt][zn]];
     }
 
+    //noinspection ConditionalBreakInInfiniteLoop
     while (true) {
 
       if (nextSym == EOB) {
