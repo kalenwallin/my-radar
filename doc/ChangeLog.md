@@ -7,6 +7,9 @@
 * [FIX] force Level2 to use Kotlin instead of native C as it is not working well
 * [FIX] per lint - git mv drawable/temp_* drawable-nodpi
 * [REF] move perm handling for notif tts in settings->Notifications into Switch.kt
+* [ADD] Radar Mosaics are no longer pulled from the AWC Website which is due to be upgraded on Sep 12, 2023.
+        It appears the mosaic graphics are no longer going to be provided so the default is to now use the graphics
+        used prior to using AWC.
 
 ## 55819 2022_09_03
 * [REF] JNI C-native lint
