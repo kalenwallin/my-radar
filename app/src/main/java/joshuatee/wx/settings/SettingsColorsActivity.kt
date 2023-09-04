@@ -40,6 +40,7 @@ class SettingsColorsActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
+        setTitle("Colors", "Tap on item to change color.")
         box = VBox.fromResource(this)
         box.setBackgroundColor(Color.BLACK)
         addCards()

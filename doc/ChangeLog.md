@@ -8,6 +8,7 @@
 * [ADD] Settings->Location: use Button with text for adding a new location
 * [ADD] Settings->Location->Add: use Button with text for saving a new location
 * [ADD] Spotters: use Button with text for navigating to spotter reports
+* [ADD] Settings->Colors: Add subtitle to screen to indicate how to change color
 
 
 ## 55820 2022_09_04
