@@ -19,6 +19,8 @@
 
 */
 
+@file:Suppress("PackageName")
+
 package joshuatee.wx.Extensions
 
 import android.graphics.drawable.AnimationDrawable
