@@ -137,6 +137,10 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
 		} else {
 			angle_v = angle_0;
 		}
+        double angleVCos = cos(angle_v / W_180_DIV_PI);
+        double angleVSin = sin(angle_v / W_180_DIV_PI);
+        double angleCos = cos(angle / W_180_DIV_PI);
+        double angleSin = sin(angle / W_180_DIV_PI);
 		for (bin = 0; bin < number_of_rle_halfwords; bin++) {
 			cur_level = (unsigned char)oBuff[o_idx++];
 			if (cur_level == level){
@@ -144,14 +148,14 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
 			} else {
 				bin_size_times_level_count = binSize * level_count;
 
-				rBuff[r_i++] = bin_start * cos(angle_v / W_180_DIV_PI);
-				rBuff[r_i++] = bin_start * sin(angle_v / W_180_DIV_PI);
+				rBuff[r_i++] = bin_start * angleVCos;
+				rBuff[r_i++] = bin_start * angleVSin;
 
-				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * cos(angle_v / W_180_DIV_PI);
-				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * sin(angle_v / W_180_DIV_PI);
+				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * angleVCos;
+				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * angleVSin;
 
-				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * cos(angle / (W_180_DIV_PI));
-				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * sin(angle / (W_180_DIV_PI));
+				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * angleCos;
+				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * angleSin;
 
 				rBuff[r_i++] = bin_start * cos(angle / (W_180_DIV_PI));
 				rBuff[r_i++] = bin_start * sin(angle / (W_180_DIV_PI));
