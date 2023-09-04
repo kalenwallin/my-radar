@@ -6,6 +6,30 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55821 2022_09_?? (BETA)
+* [ADD] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
+  This will cause temporary breakage in certain parts of the program such as Windbarbs and Observations in Nexrad and static aviation graphics.
+  App updates will be issued as soon as possible after NWS moves over to the new website.
+* [ADD] Radar Mosaics are no longer pulled from the AWC Website which is due to be upgraded on Sep 12, 2023.
+    It appears the mosaic graphics are no longer going to be provided so the default is to now use the graphics
+    used prior to using AWC.
+* [ADD] Observations activity: remove submenu and show "RTMA" button directly in toolbar
+* [ADD] Alerts detail: use floating action button to access radar instead of icon in toolbar
+* [ADD] Settings->Location: use Button with text for adding a new location
+* [ADD] Settings->Location->Add: use Button with text for saving a new location
+* [ADD] Spotters: use Button with text for navigating to spotter reports
+* [ADD] Settings->Colors: Add subtitle to screen to indicate how to change color
+* [ADD] MCD, MPD, Watch display activity: add radar button instead of icon in toolbar
+* [ADD] Settings->About: minor visual changes
+* [ADD] In Settings->Radar about "Beta" to label for "Color Palettes". The code has not changed but in general this feature
+  is not easy to use and it probably has more bugs then other parts of the program.
+* [ADD] Settings->About->Developer Settings and move settings from other areas that are easy for the developer only, will be
+  deprecated soon (soon upcoming changes doc linked from top of FAQ), or in general are not applicable to the
+  majority of users. As a reminder you can tap on the textual label for settings to open a pop-up with more information.
+* [ADD] SPC Thunderstorm Outlooks will now scale graphic size to match how many images are shown
+* [FIX] in the NHC Storm activity do not show images that don't exist. For example storms staying over the ocean do not
+  have QPF and excessive rainfall graphics.
+
 ## 55816 2022_08_30 (BETA)
 * [ADD] NHC notifications will now be sent (less often) when the advNum changes for publicAdvisory (as opposed to lastUpdate for the storm)
   FYI - data comes from: https://www.nhc.noaa.gov/CurrentStorms.json
