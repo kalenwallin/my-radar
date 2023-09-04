@@ -83,7 +83,6 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 
 	/**
 	 * Debugging, do not use.
-	 *
 	 * param b to debug file reading
 	 */
 
@@ -216,8 +215,7 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 
 	/**
 	 * Close the file, and release any associated system resources.
-	 *
-	 *if an I/O error occurrs.
+	 *if an I/O error occurs.
 	 */
 	public void close() throws IOException {
 		if (debugLeaks) {
@@ -350,7 +348,6 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 
 	/**
 	 * Copy the contents of the buffer to the disk.
-	 *
 	 *if an I/O error occurs.
 	 */
 	public void flush() throws IOException {
