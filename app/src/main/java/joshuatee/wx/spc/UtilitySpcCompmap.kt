@@ -27,7 +27,7 @@ import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
-import joshuatee.wx.Extensions.getInputStream
+import joshuatee.wx.getInputStream
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.external.ExternalGifDecoder
 import joshuatee.wx.util.UtilityImg

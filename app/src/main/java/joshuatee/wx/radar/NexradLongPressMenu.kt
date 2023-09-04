@@ -23,7 +23,7 @@ package joshuatee.wx.radar
 
 import android.app.Activity
 import android.content.Context
-import joshuatee.wx.Extensions.insert
+import joshuatee.wx.insert
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime

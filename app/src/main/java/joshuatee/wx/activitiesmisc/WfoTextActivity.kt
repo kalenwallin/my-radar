@@ -31,7 +31,7 @@ import android.view.View
 import android.widget.ScrollView
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import androidx.core.view.GravityCompat
-import joshuatee.wx.Extensions.safeGet
+import joshuatee.wx.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.NotificationTextProduct

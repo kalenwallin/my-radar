@@ -21,7 +21,7 @@
 
 package joshuatee.wx.objects
 
-import joshuatee.wx.Extensions.parse
+import joshuatee.wx.parse
 import joshuatee.wx.radar.RID
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog

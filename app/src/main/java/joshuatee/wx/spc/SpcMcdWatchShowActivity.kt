@@ -24,7 +24,7 @@ package joshuatee.wx.spc
 import android.os.Bundle
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
-import joshuatee.wx.Extensions.removeHtml
+import joshuatee.wx.removeHtml
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts

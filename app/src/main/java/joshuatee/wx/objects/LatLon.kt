@@ -27,7 +27,7 @@ import joshuatee.wx.util.UtilityString
 import kotlin.math.acos
 import kotlin.math.cos
 import kotlin.math.sin
-import joshuatee.wx.Extensions.*
+import joshuatee.wx.isEven
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
 import joshuatee.wx.radar.Projection

@@ -28,7 +28,7 @@ import android.view.Gravity
 import android.view.View
 import androidx.appcompat.widget.Toolbar
 import com.google.android.material.textview.MaterialTextView
-import joshuatee.wx.Extensions.setPadding
+import joshuatee.wx.setPadding
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.audio.UtilityTtsTranslations
 import joshuatee.wx.objects.Route

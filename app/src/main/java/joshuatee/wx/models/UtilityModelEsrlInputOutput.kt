@@ -25,8 +25,10 @@ import android.graphics.Bitmap
 import android.content.Context
 import java.util.Locale
 import joshuatee.wx.util.UtilityString
-import joshuatee.wx.Extensions.*
+import joshuatee.wx.getHtml
+import joshuatee.wx.getImage
 import joshuatee.wx.objects.ObjectDateTime
+import joshuatee.wx.parse
 import java.util.regex.Pattern
 
 internal object UtilityModelEsrlInputOutput {

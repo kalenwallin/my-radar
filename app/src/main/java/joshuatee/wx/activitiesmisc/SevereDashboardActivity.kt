@@ -25,7 +25,7 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import joshuatee.wx.Extensions.getImage
+import joshuatee.wx.getImage
 import joshuatee.wx.spc.UtilitySpc
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.CardBlackHeaderText

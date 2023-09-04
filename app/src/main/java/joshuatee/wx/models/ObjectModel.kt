@@ -29,7 +29,7 @@ import android.graphics.drawable.AnimationDrawable
 import android.util.SparseArray
 import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
-import joshuatee.wx.Extensions.safeGet
+import joshuatee.wx.safeGet
 import joshuatee.wx.objects.DisplayData
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.Fab

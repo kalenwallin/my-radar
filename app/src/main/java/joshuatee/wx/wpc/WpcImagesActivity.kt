@@ -28,7 +28,7 @@ import android.os.Build
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
-import joshuatee.wx.Extensions.getImage
+import joshuatee.wx.getImage
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.R
 import joshuatee.wx.objects.FutureBytes2

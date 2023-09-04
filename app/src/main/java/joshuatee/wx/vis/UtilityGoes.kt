@@ -21,8 +21,10 @@
 
 package joshuatee.wx.vis
 
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.getHtml
+import joshuatee.wx.parse
+import joshuatee.wx.parseColumn
 import joshuatee.wx.util.UtilityString
 
 object UtilityGoes {

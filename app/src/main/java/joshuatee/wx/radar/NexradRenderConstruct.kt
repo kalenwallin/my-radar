@@ -23,7 +23,7 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.graphics.Color
-import joshuatee.wx.Extensions.isEven
+import joshuatee.wx.isEven
 import joshuatee.wx.Jni
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarningType

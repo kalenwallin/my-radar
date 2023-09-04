@@ -37,7 +37,7 @@ import android.graphics.drawable.LayerDrawable
 import androidx.core.graphics.drawable.DrawableCompat
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
-import joshuatee.wx.Extensions.getImage
+import joshuatee.wx.getImage
 import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.BitmapAttr
 import joshuatee.wx.radar.CanvasCreate

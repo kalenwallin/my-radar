@@ -30,7 +30,7 @@ import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
-import joshuatee.wx.Extensions.*
+import joshuatee.wx.getHtml
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.ui.VBox
 

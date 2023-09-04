@@ -21,7 +21,7 @@
 
 package joshuatee.wx.util
 
-import joshuatee.wx.Extensions.parseColumn
+import joshuatee.wx.parseColumn
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.LatLon

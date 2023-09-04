@@ -24,8 +24,10 @@ package joshuatee.wx.models
 import android.content.Context
 import android.graphics.Bitmap
 import joshuatee.wx.util.UtilityImg
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.getHtml
+import joshuatee.wx.parse
+import joshuatee.wx.parseColumn
 
 internal object UtilityModelSpcSrefInputOutput {
 

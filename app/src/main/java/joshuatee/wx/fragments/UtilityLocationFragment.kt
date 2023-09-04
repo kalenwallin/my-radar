@@ -23,9 +23,11 @@ package joshuatee.wx.fragments
 
 import android.content.Context
 import joshuatee.wx.MyApplication
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.Route
+import joshuatee.wx.parse
+import joshuatee.wx.parseLastMatch
+import joshuatee.wx.parseMultiple
 import joshuatee.wx.radar.NexradRender
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation

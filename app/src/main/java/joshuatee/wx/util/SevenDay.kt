@@ -22,10 +22,10 @@
 package joshuatee.wx.util
 
 import joshuatee.wx.settings.Location
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.parseColumn
 
 class SevenDay {
 

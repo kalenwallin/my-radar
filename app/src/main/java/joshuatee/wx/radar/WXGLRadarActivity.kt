@@ -31,12 +31,12 @@ import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.Route
+import joshuatee.wx.safeGet
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility

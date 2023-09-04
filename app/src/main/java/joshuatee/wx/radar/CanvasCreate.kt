@@ -28,7 +28,7 @@ import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
-import joshuatee.wx.Extensions.getInputStream
+import joshuatee.wx.getInputStream
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityImg

@@ -22,7 +22,7 @@
 package joshuatee.wx.notifications
 
 import android.content.Context
-import joshuatee.wx.Extensions.safeGet
+import joshuatee.wx.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp

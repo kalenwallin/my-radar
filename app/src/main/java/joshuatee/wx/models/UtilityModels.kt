@@ -31,7 +31,7 @@ import androidx.appcompat.widget.Toolbar
 import java.sql.Date
 import java.util.Calendar
 import java.util.TimeZone
-import joshuatee.wx.Extensions.startAnimation
+import joshuatee.wx.startAnimation
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid

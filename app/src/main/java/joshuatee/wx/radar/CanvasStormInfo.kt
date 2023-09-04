@@ -34,9 +34,10 @@ import joshuatee.wx.external.ExternalGlobalCoordinates
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.OfficeTypeEnum
+import joshuatee.wx.parseColumn
+import joshuatee.wx.parseColumnAll
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import java.util.Locale

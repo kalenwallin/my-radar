@@ -27,11 +27,11 @@ import java.io.InputStream
 import java.util.Locale
 import joshuatee.wx.MyApplication
 import okhttp3.Request
-import joshuatee.wx.Extensions.getHtml
-import joshuatee.wx.Extensions.getHtmlWithNewLine
-import joshuatee.wx.Extensions.getInputStream
-import joshuatee.wx.Extensions.parseColumn
-import joshuatee.wx.Extensions.parseAcrossLines
+import joshuatee.wx.getHtml
+import joshuatee.wx.getHtmlWithNewLine
+import joshuatee.wx.getInputStream
+import joshuatee.wx.parseColumn
+import joshuatee.wx.parseAcrossLines
 import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.To

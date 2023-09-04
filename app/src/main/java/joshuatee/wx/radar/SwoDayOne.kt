@@ -22,11 +22,13 @@
 package joshuatee.wx.radar
 
 import android.graphics.Color
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.getHtmlWithNewLine
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.parseAcrossLines
+import joshuatee.wx.parseColumnAcrossLines
 import joshuatee.wx.util.To
 
 internal object SwoDayOne {

@@ -509,6 +509,7 @@ internal class RecordingSession(
         object : AsyncTask<Void, Void, Bitmap>() {
             override fun doInBackground(vararg none: Void): Bitmap? {
                 var bitmapLocal: Bitmap? = null
+                @Suppress("CatchMayIgnoreException")
                 try {
                     bitmapLocal = MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
                 } catch (e: Exception) {

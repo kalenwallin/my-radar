@@ -21,7 +21,7 @@
 
 package joshuatee.wx.radar
 
-import joshuatee.wx.Extensions.getHtmlWithNewLine
+import joshuatee.wx.getHtmlWithNewLine
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.util.To

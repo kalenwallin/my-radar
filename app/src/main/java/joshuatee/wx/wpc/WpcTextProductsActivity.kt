@@ -27,7 +27,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.ScrollView
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
-import joshuatee.wx.Extensions.safeGet
+import joshuatee.wx.safeGet
 import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity

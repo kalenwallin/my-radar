@@ -21,8 +21,8 @@
 
 package joshuatee.wx.radar
 
-import joshuatee.wx.Extensions.getHtml
-import joshuatee.wx.Extensions.getInputStream
+import joshuatee.wx.getHtml
+import joshuatee.wx.getInputStream
 import java.io.EOFException
 import java.io.IOException
 import joshuatee.wx.util.UtilityLog

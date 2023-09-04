@@ -22,11 +22,13 @@
 package joshuatee.wx.activitiesmisc
 
 import joshuatee.wx.util.UtilityDownloadNws
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.parse
+import joshuatee.wx.parseFirst
+import joshuatee.wx.removeLineBreaksCap
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.UtilityString
 

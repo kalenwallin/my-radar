@@ -27,8 +27,14 @@ import joshuatee.wx.activitiesmisc.UtilityUSHourly
 import joshuatee.wx.audio.UtilityPlayList
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.getHtml
+import joshuatee.wx.getHtmlWithNewLine
+import joshuatee.wx.getNwsHtml
+import joshuatee.wx.parse
+import joshuatee.wx.parseAcrossLines
+import joshuatee.wx.removeHtml
+import joshuatee.wx.removeLineBreaks
 import joshuatee.wx.settings.UtilityLocation
 
 object DownloadText {

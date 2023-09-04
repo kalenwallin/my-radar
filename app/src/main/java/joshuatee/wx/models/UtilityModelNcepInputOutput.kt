@@ -24,8 +24,11 @@ package joshuatee.wx.models
 import android.graphics.Bitmap
 import android.content.Context
 import java.util.Locale
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.getHtml
+import joshuatee.wx.getImage
+import joshuatee.wx.parse
+import joshuatee.wx.parseLastMatch
 import java.util.regex.Pattern
 
 internal object UtilityModelNcepInputOutput {

@@ -22,7 +22,7 @@
 package joshuatee.wx.util
 
 import android.content.Context
-import joshuatee.wx.Extensions.getHtmlWithNewLine
+import joshuatee.wx.getHtmlWithNewLine
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import java.util.regex.Matcher

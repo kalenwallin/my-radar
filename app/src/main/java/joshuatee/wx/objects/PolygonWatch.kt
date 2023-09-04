@@ -22,7 +22,7 @@
 package joshuatee.wx.objects
 
 import android.content.Context
-import joshuatee.wx.Extensions.getHtml
+import joshuatee.wx.getHtml
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.notifications.UtilityNotification

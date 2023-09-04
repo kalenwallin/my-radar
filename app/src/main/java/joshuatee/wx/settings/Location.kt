@@ -25,9 +25,10 @@ import android.content.Context
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.Utility
 import java.util.Locale
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalDictionaries
+import joshuatee.wx.getNwsHtml
 import joshuatee.wx.objects.OfficeTypeEnum
+import joshuatee.wx.parse
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityString
 

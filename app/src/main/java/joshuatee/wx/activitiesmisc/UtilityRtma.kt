@@ -21,7 +21,7 @@
 
 package joshuatee.wx.activitiesmisc
 
-import joshuatee.wx.Extensions.getHtml
+import joshuatee.wx.getHtml
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation

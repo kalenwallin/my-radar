@@ -22,9 +22,9 @@
 package joshuatee.wx.spc
 
 import android.content.Context
-import joshuatee.wx.Extensions.condenseSpace
-import joshuatee.wx.Extensions.getImage
-import joshuatee.wx.Extensions.parse
+import joshuatee.wx.condenseSpace
+import joshuatee.wx.getImage
+import joshuatee.wx.parse
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.PolygonType

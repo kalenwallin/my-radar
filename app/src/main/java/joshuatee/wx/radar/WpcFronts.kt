@@ -24,10 +24,11 @@ package joshuatee.wx.radar
 import joshuatee.wx.util.Utility
 import kotlin.math.*
 import joshuatee.wx.util.UtilityMath
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.getHtmlWithNewLine
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.parseFirst
 import joshuatee.wx.util.To
 
 // Data file - https://www.wpc.ncep.noaa.gov/basicwx/coded_srp.txt

@@ -22,7 +22,7 @@
 package joshuatee.wx.ui
 
 import android.content.Context
-import joshuatee.wx.Extensions.parseMultiple
+import joshuatee.wx.parseMultiple
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert

@@ -28,10 +28,14 @@ import joshuatee.wx.external.ExternalPoint
 import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.spc.SpcSwoActivity
 import android.content.Context
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.getHtml
+import joshuatee.wx.getHtmlWithNewLine
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.parse
+import joshuatee.wx.parseAcrossLines
+import joshuatee.wx.parseColumnAcrossLines
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility

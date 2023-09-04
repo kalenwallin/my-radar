@@ -22,7 +22,7 @@
 package joshuatee.wx.objects
 
 import android.graphics.Bitmap
-import joshuatee.wx.Extensions.getImage
+import joshuatee.wx.getImage
 import kotlinx.coroutines.*
 
 class FutureBytes(val url: String, val updateFunc: (Bitmap) -> Unit) {

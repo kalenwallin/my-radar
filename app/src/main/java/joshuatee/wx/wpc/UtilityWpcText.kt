@@ -22,7 +22,7 @@
 package joshuatee.wx.wpc
 
 import android.util.SparseArray
-import joshuatee.wx.Extensions.safeGet
+import joshuatee.wx.safeGet
 import joshuatee.wx.util.Group
 import joshuatee.wx.ui.MenuTitle
 

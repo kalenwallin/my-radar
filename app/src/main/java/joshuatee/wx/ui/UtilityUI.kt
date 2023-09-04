@@ -28,7 +28,7 @@ import android.util.TypedValue
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import joshuatee.wx.Extensions.swap
+import joshuatee.wx.swap
 import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility

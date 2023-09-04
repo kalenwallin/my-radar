@@ -28,9 +28,10 @@ import java.util.Locale
 import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.LatLon
 import okhttp3.Request
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.getNwsHtml
+import joshuatee.wx.parse
 
 // https://www.weather.gov/documentation/services-web-api
 // default format via accept header is GeoJSON: application/geo+json

@@ -26,7 +26,7 @@ import java.io.FileOutputStream
 import java.util.Locale
 import android.content.Context
 import android.graphics.Bitmap
-import joshuatee.wx.Extensions.getImage
+import joshuatee.wx.getImage
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.nhc.Nhc
 import joshuatee.wx.objects.PolygonType

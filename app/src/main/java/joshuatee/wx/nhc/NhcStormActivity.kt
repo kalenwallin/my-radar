@@ -24,7 +24,7 @@ package joshuatee.wx.nhc
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import joshuatee.wx.Extensions.getImage
+import joshuatee.wx.getImage
 import joshuatee.wx.R
 import joshuatee.wx.notifications.NotificationNhc
 import joshuatee.wx.objects.BitmapAttr

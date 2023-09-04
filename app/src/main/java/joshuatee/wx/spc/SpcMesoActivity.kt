@@ -28,9 +28,9 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.ImageView
-import joshuatee.wx.Extensions.getHtml
-import joshuatee.wx.Extensions.removeHtml
-import joshuatee.wx.Extensions.safeGet
+import joshuatee.wx.getHtml
+import joshuatee.wx.removeHtml
+import joshuatee.wx.safeGet
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables

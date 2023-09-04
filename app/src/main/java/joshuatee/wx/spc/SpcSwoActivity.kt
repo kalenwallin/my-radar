@@ -29,11 +29,12 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.util.UtilityShare
-import joshuatee.wx.Extensions.*
+import joshuatee.wx.getImage
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
+import joshuatee.wx.parse
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.HBox
 import joshuatee.wx.ui.Image

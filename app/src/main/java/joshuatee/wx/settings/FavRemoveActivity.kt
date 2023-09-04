@@ -22,7 +22,7 @@
 package joshuatee.wx.settings
 
 import android.os.Bundle
-import joshuatee.wx.Extensions.swap
+import joshuatee.wx.swap
 import joshuatee.wx.R
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.ui.BaseActivity

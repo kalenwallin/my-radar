@@ -21,7 +21,8 @@
 
 package joshuatee.wx.radar
 
-import joshuatee.wx.Extensions.*
+import joshuatee.wx.getHtml
+import joshuatee.wx.parseColumn
 
 object UtilityAwcRadarMosaic {
 

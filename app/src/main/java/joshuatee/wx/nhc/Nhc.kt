@@ -25,8 +25,10 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
 import joshuatee.wx.objects.Route
-import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.getHtml
+import joshuatee.wx.parseColumn
+import joshuatee.wx.parseFirst
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.HBox
 import joshuatee.wx.ui.Image
