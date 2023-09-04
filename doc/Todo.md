@@ -3,7 +3,6 @@
 ## VAD wind fixed width
 ## Extended Fab?
 ## rainfall - title is truncated, check other devices
-## Observations, have RTMA be a text button - no submenu
 ## store pref trim
 ## Android version will have the option Models: use FAB removed for single image views.
 ## 2023-09-01  settings "Prevent accidental exit" will be removed
