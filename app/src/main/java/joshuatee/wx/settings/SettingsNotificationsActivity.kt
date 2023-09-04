@@ -122,12 +122,12 @@ class SettingsNotificationsActivity : BaseActivity() {
     }
 
     override fun onStop() {
-        super.onStop()
         if (NotificationPreferences.notifTts != Utility.readPref(this, "NOTIF_TTS", "false").startsWith("t")) {
             showFileWritePermsDialogue()
         }
         MyApplication.initPreferences(this)
         restartNotifications()
+        super.onStop()
     }
 
     private fun restartNotifications() {
@@ -220,12 +220,15 @@ class SettingsNotificationsActivity : BaseActivity() {
     }
 
     private fun showFileWritePermsDialogue() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-        } else {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), fileWritePerm)
-            }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), fileWritePerm)
         }
+//        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+//        } else {
+//            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+//                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), fileWritePerm)
+//            }
+//        }
     }
 
     private val fileWritePerm = 5002
