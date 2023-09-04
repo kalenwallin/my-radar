@@ -103,7 +103,7 @@ class USWarningsWithRadarActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureText2(this, ::downloadText, ::updateText)
+        FutureText2(::downloadText, ::updateText)
         FutureBytes(this, "https://forecast.weather.gov/wwamap/png/US.png", alertSummary::updateImage)
     }
 

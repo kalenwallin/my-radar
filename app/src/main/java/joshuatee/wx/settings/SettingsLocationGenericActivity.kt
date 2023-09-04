@@ -168,7 +168,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val lon = editTextLon.text.toString()
         val label = editTextLabel.text.toString()
         FutureText2(
-                this,
                 { Location.save(this, locationNumber, lat, lon, label) })
                 { saveStatus ->
                     PopupMessage(relativeLayout, saveStatus, PopupMessage.short)

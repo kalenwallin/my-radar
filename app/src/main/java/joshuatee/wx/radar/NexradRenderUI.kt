@@ -48,7 +48,7 @@ internal object NexradRenderUI {
     fun getLastRadarTime(context: Context): String = Utility.readPref(context, lastRadarTimePref, "")
 
     fun showRadarStatus(activity: Activity, radarSite: String) {
-        FutureText2(activity,
+        FutureText2(
                 { DownloadText.radarStatusMessage(activity, radarSite) })
                 { s ->
                     var radarStatus = s
@@ -60,7 +60,7 @@ internal object NexradRenderUI {
     }
 
     fun showMetar(context: Context, latLon: LatLon) {
-        FutureText2(context,
+        FutureText2(
                 { Metar.findClosestMetar(context, latLon) })
                 { s -> ObjectDialogue(context, s) }
     }

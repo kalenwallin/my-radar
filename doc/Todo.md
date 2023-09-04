@@ -1,5 +1,6 @@
 # TODOs
 
+## VAD wind fixed width
 ## store pref trim
 ## Android version will have the option Models: use FAB removed for single image views.
 ## 2023-09-01  settings "Prevent accidental exit" will be removed

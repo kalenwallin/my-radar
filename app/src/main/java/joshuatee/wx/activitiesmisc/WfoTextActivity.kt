@@ -180,7 +180,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (wfo != oldWfo) {
             version = 1
         }
-        FutureText2(this, ::download, ::update)
+        FutureText2(::download, ::update)
     }
 
     private fun download(): String = when {
