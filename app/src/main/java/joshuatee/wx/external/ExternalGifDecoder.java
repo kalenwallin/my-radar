@@ -576,7 +576,7 @@ public class ExternalGifDecoder {
 		gctSize = 2 << (packed & 7); // 6-8 : gct size
 		bgIndex = read(); // background color index
 		// pixel aspect ratio
-		int pixelAspect = read(); // pixel aspect ratio
+		read(); // pixel aspect ratio
 	}
 
 	/**
