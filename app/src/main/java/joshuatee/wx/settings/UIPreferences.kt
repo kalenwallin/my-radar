@@ -81,7 +81,7 @@ object UIPreferences {
     var navDrawerMainScreenOnRight = true
     var useNwsApi = false
     var useNwsApiForHourly = true
-    var useAwcMosaic = true
+    var useAwcMosaic = false
     var tabHeaders = arrayOf("", "", "")
     var widgetPreventTap = false
     var fullscreenMode = false
@@ -124,7 +124,7 @@ object UIPreferences {
     fun initPreferences(context: Context) {
         useNwsApi = Utility.readPref(context,"USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
         useNwsApiForHourly = Utility.readPref(context,"USE_NWS_API_HOURLY", "true").startsWith("t")
-        useAwcMosaic = Utility.readPref(context,"USE_AWC_MOSAIC", "true").startsWith("t")
+        useAwcMosaic = Utility.readPref(context,"USE_AWC_MOSAIC", "false").startsWith("t")
         navDrawerMainScreen = Utility.readPref(context,"NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
         navDrawerMainScreenOnRight = Utility.readPref(context,"NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
         if (UtilityUI.isTablet()) {
