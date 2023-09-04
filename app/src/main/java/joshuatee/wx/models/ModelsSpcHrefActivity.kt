@@ -235,7 +235,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.setSubtitleRestoreZoom()
             }
             R.id.action_multipane -> om.routeFn(this)
-            R.id.action_animate -> UtilityModels.getAnimate(this, om, listOf(""))
+            R.id.action_animate -> UtilityModels.getAnimate(om, listOf(""))
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {

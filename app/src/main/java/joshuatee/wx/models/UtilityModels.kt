@@ -97,7 +97,7 @@ object UtilityModels {
         }
     }
 
-    fun getAnimate(context: Context, om: ObjectModel, overlayImg: List<String>) {
+    fun getAnimate(om: ObjectModel, overlayImg: List<String>) {
         FutureVoid(
             { (0 until om.numPanes).forEach {
                     om.displayData.animDrawable[it] = om.getAnimate(it, overlayImg)
