@@ -95,7 +95,6 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         when (item.itemId) {
             R.id.action_share -> UtilityShare.text(this, capAlert.title + " " + capAlert.area, capAlert.text)
-            R.id.action_radar -> Route.radarBySite(this, capAlert.getClosestRadar())
             else -> return super.onOptionsItemSelected(item)
         }
         return true
