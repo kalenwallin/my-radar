@@ -73,7 +73,6 @@ public class ExternalGifDecoder {
 	private int dispose = 0; // 0=no action; 1=leave in place; 2=restore to bg; 3=restore to prev
 	private int lastDispose = 0;
 	private boolean transparency = false; // use transparent color
-	private int delay = 0; // delay in milliseconds
 	private int transIndex; // transparent color index
 	// LZW decoder working arrays
 	private short[] prefix;
@@ -484,7 +483,7 @@ public class ExternalGifDecoder {
 			dispose = 1; // elect to keep old image if discretionary
 		}
 		transparency = (packed & 1) != 0;
-		delay = readShort() * 10; // delay in milliseconds
+		readShort(); // delay in milliseconds
 		transIndex = read(); // transparent color index
 		read(); // block terminator
 	}
@@ -617,7 +616,6 @@ public class ExternalGifDecoder {
 		lastBgColor = bgColor;
 		dispose = 0;
 		transparency = false;
-		delay = 0;
 		lct = null;
 	}
 
