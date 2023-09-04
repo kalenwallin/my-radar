@@ -157,8 +157,8 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
 				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * angleCos;
 				rBuff[r_i++] = (bin_start + bin_size_times_level_count) * angleSin;
 
-				rBuff[r_i++] = bin_start * cos(angle / (W_180_DIV_PI));
-				rBuff[r_i++] = bin_start * sin(angle / (W_180_DIV_PI));
+				rBuff[r_i++] = bin_start * angleCos;
+				rBuff[r_i++] = bin_start * angleSin;
 
 				for (color_for = 0; color_for < 4; color_for++) {
 					cBuff[c_i++] = (jbyte)color_r[level];
