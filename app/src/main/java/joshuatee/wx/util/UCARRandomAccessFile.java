@@ -248,7 +248,7 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 		file = null;  // help the gc
 	}
 
-	/**
+	/*
 	 * Return true if file pointer is at end of file.
 	 *
 	 * @return true if file pointer is at end of file
@@ -309,7 +309,7 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 		return filePosition;
 	}
 
-	/**
+	/*
 	 * Get the file location, or name.
 	 *
 	 * @return file location
@@ -334,7 +334,7 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
 		}
 	}
 
-	/**
+	/*
 	 * Change the current endian mode. Subsequent reads of short, int, float, double, long, char will
 	 * use this. Does not currently affect writes.
 	 * Default values is BIG_ENDIAN.
