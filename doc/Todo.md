@@ -1,6 +1,5 @@
 # TODOs
 
-## check if awc is no longer default for radar mosaic (upcoming change will deprecate)
 ## VAD wind fixed width
 ## Extended Fab?
 ## rainfall - title is truncated, check other devices
