@@ -320,7 +320,7 @@ class LocationFragment : Fragment() {
                 ::getGPSFromDouble,
                 ::getLatLon,
                 archived = false, forceReset = false)
-        FutureVoid(MyApplication.appContext, {
+        FutureVoid({
             if (Location.isUS && mActivity != null) {
                 NexradDraw.plotRadar(
                         nexradState.wxglRenders[idx],
@@ -437,9 +437,9 @@ class LocationFragment : Fragment() {
             boxHazards?.visibility = View.GONE
             locationChanged = false
         }
-        FutureVoid(MyApplication.appContext, ::getCc, ::updateCc)
-        FutureVoid(MyApplication.appContext, ::get7day, ::update7day)
-        FutureVoid(MyApplication.appContext, ::getHazards, ::updateHazards)
+        FutureVoid(::getCc, ::updateCc)
+        FutureVoid(::get7day, ::update7day)
+        FutureVoid(::getHazards, ::updateHazards)
     }
 
     private fun getCc() {

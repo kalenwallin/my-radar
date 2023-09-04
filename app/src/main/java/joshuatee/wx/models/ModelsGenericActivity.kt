@@ -175,7 +175,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                 }
             }
-            FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
+            FutureVoid(::runStatusDownload, ::runStatusUpdate)
         } else {
             val modelPosition = Utility.readPrefInt(this, om.prefModelIndex, 0)
             om.setParams(modelPosition)
@@ -255,7 +255,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 }
             }
             Utility.writePref(this, om.prefModel, om.model)
-            FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
+            FutureVoid(::runStatusDownload, ::runStatusUpdate)
         }
     }
 

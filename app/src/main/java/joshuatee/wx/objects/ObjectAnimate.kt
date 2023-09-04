@@ -88,7 +88,7 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
             getContent()
         } else {
             setIconToRun()
-            FutureVoid(context,
+            FutureVoid(
                     {
                         urls = getFn()
                         download()

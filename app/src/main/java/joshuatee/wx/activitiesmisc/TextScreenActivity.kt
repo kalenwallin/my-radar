@@ -84,7 +84,7 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureVoid(this, ::download, ::update)
+        FutureVoid(::download, ::update)
     }
 
     fun download() {

@@ -136,7 +136,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
             } else {
                 "SWODY$day"
             }
-            FutureVoid(this, ::downloadImages) {}
+            FutureVoid(::downloadImages) {}
             FutureText(this, textUrl, ::showText)
         }
     }
@@ -150,7 +150,7 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun downloadImages() {
         urls = UtilitySpcSwo.getUrls(day)
         urls.indices.forEach {
-            FutureVoid(this, { bitmaps[it] = urls[it].getImage() }, { showImage(it) })
+            FutureVoid({ bitmaps[it] = urls[it].getImage() }, { showImage(it) })
         }
     }
 

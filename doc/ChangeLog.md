@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55820 2022_09_03
+## 55820 2022_09_04
 * [REF] lint
 * [FIX] force Level2 to use Kotlin instead of native C as it is not working well
 * [FIX] per lint - git mv drawable/temp_* drawable-nodpi

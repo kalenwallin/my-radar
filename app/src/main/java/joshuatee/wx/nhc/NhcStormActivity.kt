@@ -110,7 +110,7 @@ class NhcStormActivity : BaseActivity() {
 
     private fun getContent() {
         if (downloadTimer.isRefreshNeeded(this)) {
-            FutureVoid(this, ::downloadImages, ::showImages)
+            FutureVoid(::downloadImages, ::showImages)
             FutureText(this, textProductUrl, ::showText)
         }
     }

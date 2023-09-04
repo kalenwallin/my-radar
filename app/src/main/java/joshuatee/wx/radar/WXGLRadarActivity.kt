@@ -123,7 +123,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     @Synchronized private fun getContent() {
         nexradUI.getContentPrep()
         initGeom()
-        FutureVoid(this, {
+        FutureVoid({
             NexradDraw.plotRadar(
                     nexradState.render,
                     nexradUI::getGPSFromDouble,

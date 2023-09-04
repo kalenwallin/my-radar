@@ -308,7 +308,7 @@ class WfoTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
         title = product
         wfoProd.clear()
-        FutureVoid(this, ::downloadState, ::updateState)
+        FutureVoid(::downloadState, ::updateState)
     }
 
     private fun downloadState() {

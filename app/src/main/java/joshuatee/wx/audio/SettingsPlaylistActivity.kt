@@ -129,7 +129,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureVoid(this,
+        FutureVoid(
                 { UtilityPlayList.downloadAll(this) })
                 { updateListNoInit(); adapter.notifyDataSetChanged() }
     }

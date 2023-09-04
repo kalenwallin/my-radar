@@ -102,7 +102,7 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
 
     private fun getContent() {
         if (downloadTimer.isRefreshNeeded(this)) {
-            FutureVoid(this, ::download, ::update)
+            FutureVoid(::download, ::update)
         }
     }
 

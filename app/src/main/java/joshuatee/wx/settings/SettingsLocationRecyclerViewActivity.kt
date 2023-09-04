@@ -62,7 +62,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
 
     private fun getContent() {
         currentConditionsList.clear()
-        FutureVoid(this, ::download, ::update)
+        FutureVoid(::download, ::update)
     }
 
     private fun download() {

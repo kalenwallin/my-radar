@@ -108,13 +108,13 @@ class SevereDashboardActivity : BaseActivity() {
         if (downloadTimer.isRefreshNeeded(this)) {
             bitmaps = MutableList(2) { UtilityImg.getBlankBitmap() }
             listOf(PolygonType.WATCH, PolygonType.MCD, PolygonType.MPD).forEach {
-                FutureVoid(this, { downloadWatch(it) }, ::showItems)
+                FutureVoid({ downloadWatch(it) }, ::showItems)
             }
-            FutureVoid(this, { bitmaps[0] = DownloadImage.byProduct(this, "USWARN") }, ::showItems)
-            FutureVoid(this, { bitmaps[1] = UtilitySpc.getStormReportsTodayUrl().getImage() }, ::showItems)
+            FutureVoid({ bitmaps[0] = DownloadImage.byProduct(this, "USWARN") }, ::showItems)
+            FutureVoid({ bitmaps[1] = UtilitySpc.getStormReportsTodayUrl().getImage() }, ::showItems)
             // TODO FIXME .values()
             warningsByType.forEach { (_, severeWarning) ->
-                FutureVoid(this, { severeWarning.download() }, ::updateWarnings)
+                FutureVoid({ severeWarning.download() }, ::updateWarnings)
             }
         }
     }

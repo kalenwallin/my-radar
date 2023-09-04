@@ -163,7 +163,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         scrollView.smoothScrollTo(0, 0)
         ridFavOld = UIPreferences.favorites[FavoriteType.WFO]!!
         box.removeChildren()
-        FutureVoid(this, ::downloadFirst, ::getLsrFromWfo)
+        FutureVoid(::downloadFirst, ::getLsrFromWfo)
     }
 
     private fun downloadFirst() {
@@ -200,7 +200,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 textList.add(CardText(this))
                 box.addWidget(textList.last())
                 val iFinal = i
-                FutureVoid(this, { download(iFinal, version) }, { update(iFinal) })
+                FutureVoid({ download(iFinal, version) }, { update(iFinal) })
                 i += 1
             }
         }

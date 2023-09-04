@@ -96,7 +96,7 @@ class HourlyActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureVoid(this, { htmlShare = UtilityUSHourly.get(locationNumber) }, ::update)
+        FutureVoid({ htmlShare = UtilityUSHourly.get(locationNumber) }, ::update)
     }
 
     private fun update() {

@@ -64,7 +64,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureVoid(this, { urls = UtilitySpc.thunderStormOutlookUrls() }, ::getImages)
+        FutureVoid({ urls = UtilitySpc.thunderStormOutlookUrls() }, ::getImages)
     }
 
     private fun getImages() {
@@ -72,7 +72,7 @@ class SpcThunderStormOutlookActivity : BaseActivity() {
         box.removeChildrenAndLayout()
         imageSummary = ImageSummary(this, box, bitmaps)
         urls.forEachIndexed { index, url ->
-            FutureVoid(this, { bitmaps[index] = url.getImage() }, { update(index) })
+            FutureVoid({ bitmaps[index] = url.getImage() }, { update(index) })
         }
     }
 

@@ -180,7 +180,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), defaultLabel)
             }
         }
-        FutureVoid(this, ::runStatusDownload, ::runStatusUpdate)
+        FutureVoid(::runStatusDownload, ::runStatusUpdate)
     }
 
     private fun runStatusDownload() {

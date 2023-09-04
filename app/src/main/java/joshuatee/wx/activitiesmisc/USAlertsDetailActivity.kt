@@ -74,7 +74,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureVoid(this, { capAlert = CapAlert.createFromUrl(alertUrl) }, ::update)
+        FutureVoid({ capAlert = CapAlert.createFromUrl(alertUrl) }, ::update)
     }
 
     private fun update() {

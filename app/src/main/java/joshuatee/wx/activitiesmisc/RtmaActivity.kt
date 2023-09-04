@@ -78,7 +78,7 @@ class RtmaActivity : VideoRecordActivity() {
         readPrefs()
         sector = UtilityRtma.getNearest(Location.latLon)
         oldSector = sector
-        FutureVoid(this, ::getRunTime, ::getContent)
+        FutureVoid(::getRunTime, ::getContent)
     }
 
     private fun setupUI() {
@@ -168,7 +168,7 @@ class RtmaActivity : VideoRecordActivity() {
     }
 
     override fun onRestart() {
-        FutureVoid(this, ::getRunTime, ::getContent)
+        FutureVoid(::getRunTime, ::getContent)
         super.onRestart()
     }
 

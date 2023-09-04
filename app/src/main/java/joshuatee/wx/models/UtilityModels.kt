@@ -52,7 +52,6 @@ object UtilityModels {
         }
         writePrefs(context, om)
         FutureVoid(
-            context,
             {
                 (0 until om.numPanes).forEach {
                     om.displayData.bitmaps[it] = om.getImage(it, overlayImg)
@@ -100,7 +99,6 @@ object UtilityModels {
 
     fun getAnimate(context: Context, om: ObjectModel, overlayImg: List<String>) {
         FutureVoid(
-            context,
             { (0 until om.numPanes).forEach {
                     om.displayData.animDrawable[it] = om.getAnimate(it, overlayImg)
                 }

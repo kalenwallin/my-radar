@@ -64,7 +64,7 @@ class NhcActivity : BaseActivity() {
     private fun getContent() {
         if (downloadTimer.isRefreshNeeded(this)) {
             scrollView.smoothScrollTo(0, 0)
-            FutureVoid(this, nhc::getText, nhc::showText)
+            FutureVoid(nhc::getText, nhc::showText)
             nhc.urls.forEachIndexed { index, url ->
                 FutureBytes(url) { s -> nhc.updateImageData(index, s) }
             }

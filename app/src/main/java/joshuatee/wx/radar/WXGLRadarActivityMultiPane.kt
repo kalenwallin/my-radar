@@ -154,7 +154,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     private fun getContent(z: Int) {
         nexradUI.getContentPrepMultiPane(z)
         initGeom(z)
-        FutureVoid(this, {
+        FutureVoid({
             NexradDraw.plotRadar(nexradState.wxglRenders[z], nexradUI::getGPSFromDouble, nexradState::getLatLon, false)
         }) {
             nexradState.showViews()

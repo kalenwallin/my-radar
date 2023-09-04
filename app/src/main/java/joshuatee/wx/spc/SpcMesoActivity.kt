@@ -195,7 +195,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
-        FutureVoid(this,
+        FutureVoid(
                 {
                     (0 until numPanes).forEach {
                         displayData.bitmaps[it] = UtilitySpcMesoInputOutput.getImage(this, displayData.param[it], sector, layers)

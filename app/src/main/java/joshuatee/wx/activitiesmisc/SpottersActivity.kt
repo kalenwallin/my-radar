@@ -96,7 +96,7 @@ class SpottersActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureVoid(this, { spotterList = UtilitySpotter.get(this).toMutableList() }, ::showText)
+        FutureVoid({ spotterList = UtilitySpotter.get(this).toMutableList() }, ::showText)
     }
 
     private fun showText() {
