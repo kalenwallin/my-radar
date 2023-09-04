@@ -65,10 +65,10 @@ class SettingsAboutActivity : BaseActivity() {
         cardDeleteFiles.connect {
             PopupMessage(box.get(), "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
         }
-        box.addWidget(developerSettingsCard)
         box.addWidget(faqButton)
         box.addWidget(releaseNotesButton)
         box.addWidget(cardText)
+        box.addWidget(developerSettingsCard)
         box.addWidget(cardDeleteFiles)
     }
 
