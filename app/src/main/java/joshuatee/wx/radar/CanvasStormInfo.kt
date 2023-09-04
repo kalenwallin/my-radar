@@ -19,6 +19,8 @@
 
 */
 
+@file:Suppress("SameParameterValue")
+
 package joshuatee.wx.radar
 
 import android.graphics.Bitmap
