@@ -87,7 +87,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genIndexLine(
 		if (chunk_index == (chunk_count - 1)) {
 			breakSize = remainder;
 		}
-		for (int j = 0; j < breakSize; j++){
+		for (int j = 0; j < breakSize; j++) {
 			iBuff[i++] = (short)(0 + incr);
 			iBuff[i++] = (short)(1 + incr);
 			incr += 2;
