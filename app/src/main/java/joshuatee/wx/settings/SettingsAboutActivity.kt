@@ -67,8 +67,8 @@ class SettingsAboutActivity : BaseActivity() {
         }
         box.addWidget(faqButton)
         box.addWidget(releaseNotesButton)
-        box.addWidget(cardText)
         box.addWidget(developerSettingsCard)
+        box.addWidget(cardText)
         box.addWidget(cardDeleteFiles)
     }
 

@@ -52,9 +52,9 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
 	jobject colorBlueBuffer,
 	jint productCode
  ) {
-	jbyte* color_r = (*env)-> GetDirectBufferAddress(env, colorRedBuffer);
-	jbyte* color_g = (*env)-> GetDirectBufferAddress(env, colorGreenBuffer);
-	jbyte* color_b = (*env)-> GetDirectBufferAddress(env, colorBlueBuffer);
+	jbyte* color_r = (*env)->GetDirectBufferAddress(env, colorRedBuffer);
+	jbyte* color_g = (*env)->GetDirectBufferAddress(env, colorGreenBuffer);
+	jbyte* color_b = (*env)->GetDirectBufferAddress(env, colorBlueBuffer);
 	color_r[0] = bgColorRed;
 	color_g[0] = bgColorGreen;
 	color_b[0] = bgColorBlue;
@@ -68,16 +68,15 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
 	int color_for = 0;
 	float bin_size_times_level_count;
 	double W_180_DIV_PI = 180.0 / M_PI;
-	jfloat* rBuff = (*env)-> GetDirectBufferAddress(env, radarBuffer);
-	jbyte* cBuff = (*env)-> GetDirectBufferAddress(env, colorBuffer);
+	jfloat* rBuff = (*env)->GetDirectBufferAddress(env, radarBuffer);
+	jbyte* cBuff = (*env)->GetDirectBufferAddress(env, colorBuffer);
 	int r_i = 0;
 	int c_i = 0;
 	int cur_level;
 	const char *src_path = (*env)->GetStringUTFChars(env, src, NULL);
-	jbyte* oBuff = (*env)-> GetDirectBufferAddress(env, outputBuffer);
-	jbyte* iBuff = (*env)-> GetDirectBufferAddress(env, inputBuffer);
-	FILE *fp_src;
-	fp_src = fopen(src_path, "r");
+	jbyte* oBuff = (*env)->GetDirectBufferAddress(env, outputBuffer);
+	jbyte* iBuff = (*env)->GetDirectBufferAddress(env, inputBuffer);
+	FILE* fp_src = fopen(src_path, "r");
 	if (fp_src == NULL) {
 		return -1;
 	}
