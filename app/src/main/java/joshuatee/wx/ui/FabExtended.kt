@@ -35,12 +35,12 @@ class FabExtended {
     private val fab: ExtendedFloatingActionButton
     private val context: Context
 
-    constructor(activity: Activity, resId: Int, text: String, fn: View.OnClickListener) {
-        fab = activity.findViewById(resId)
-        context = activity
-        setupFab(activity, text)
-        connect(fn)
-    }
+//    constructor(activity: Activity, resId: Int, text: String, fn: View.OnClickListener) {
+//        fab = activity.findViewById(resId)
+//        context = activity
+//        setupFab(activity, text)
+//        connect(fn)
+//    }
 
     constructor(activity: Activity, resId: Int, iconID: Int, text: String, fn: View.OnClickListener) {
         fab = activity.findViewById(resId)

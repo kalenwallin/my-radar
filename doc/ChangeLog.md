@@ -5,6 +5,7 @@
 ## 55821 2022_09_04
 * [ADD] Observations activity: remove submenu and show "RTMA" button directly in toolbar
 * [ADD] Alerts detail: use floating action button to access radar instead of icon in toolbar
+* [ADD] Settings->Location: use Button with text for adding a new location
 
 ## 55820 2022_09_04
 * [REF] lint
