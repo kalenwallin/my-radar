@@ -1430,8 +1430,8 @@ public class ImageMap extends AppCompatImageView {
 		/**
 		 * area() and computeCentroid() are adapted from the implementation
 		 * of polygon.java published from a princeton case study
-		 * The study is here: http://introcs.cs.princeton.edu/java/35purple/
-		 * The polygon.java source is here: http://introcs.cs.princeton.edu/java/35purple/Polygon.java.html
+		 * The study is here: <a href="http://introcs.cs.princeton.edu/java/35purple/">...</a>
+		 * The polygon.jav<a href="a">source is here: http://introcs.cs.princeton.edu/java/35purple</a>/Polygon.java.html
 		 */
 
 		// return area of polygon
@@ -1471,7 +1471,7 @@ public class ImageMap extends AppCompatImageView {
 		/**
 		 * This is a java port of the
 		 * W. Randolph Franklin algorithm explained here
-		 * http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+		 * <a href="http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html">...</a>
 		 */
 		@Override
 		public boolean isInArea(float testx, float testy)
