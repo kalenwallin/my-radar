@@ -37,7 +37,7 @@ internal object NexradDraw {
             index: Int,
             nexradState: NexradStateMainScreen,
             changeListener: NexradRenderSurfaceView.OnProgressChangeListener
-    ): Boolean {
+    ) {
         with (nexradState) {
             wxglSurfaceViews[index].setEGLContextClientVersion(2)
             wxglRenders[index].state.indexString = index.toString()
@@ -48,7 +48,6 @@ internal object NexradDraw {
             wxglRenders[index].state.zoom = RadarPreferences.wxoglSize / 10.0f
             wxglSurfaceViews[index].scaleFactor = RadarPreferences.wxoglSize / 10.0f
         }
-        return true
     }
 
     fun initGlView(

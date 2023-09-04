@@ -186,7 +186,8 @@ class LocationFragment : Fragment() {
         if (UIPreferences.isNexradOnMainScreen) {
             nexradState.wxglSurfaceViews.indices.forEach {
                 nexradState.wxglSurfaceViews[it].index = it
-                glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)
+                NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)
+                glviewInitialized = true
             }
         }
         return view
@@ -277,7 +278,8 @@ class LocationFragment : Fragment() {
         if (UIPreferences.isNexradOnMainScreen) {
             if (!glviewInitialized) {
                 nexradState.wxglSurfaceViews.indices.forEach {
-                    glviewInitialized = NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)
+                    NexradDraw.initGlviewMainScreen(it, nexradState, nexradLongPressMenu.changeListener)
+                    glviewInitialized = true
                 }
             }
         }
