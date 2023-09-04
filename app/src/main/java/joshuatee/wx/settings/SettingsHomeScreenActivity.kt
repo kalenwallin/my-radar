@@ -31,6 +31,7 @@ import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Fab
+import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectRecyclerView
 import joshuatee.wx.ui.PopupMessage
@@ -53,7 +54,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_homescreen, R.menu.settings_homescreen, true)
         setTitle("Manage Home Screen", "Tap item to delete or move.")
-        Fab(this, R.id.fab, GlobalVariables.ICON_ADD) { dialogueMain.show() }
+        FabExtended(this, R.id.fab, GlobalVariables.ICON_ADD, "Add Text Products") { dialogueMain.show() }
         objectToolbarBottom.connect(this)
         homeScreenFavOrig = UIPreferences.homescreenFav
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
