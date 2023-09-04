@@ -22,7 +22,6 @@
 package joshuatee.wx.settings
 
 import android.app.Activity
-import android.content.Context
 import android.view.View
 import android.widget.EditText
 import joshuatee.wx.R
