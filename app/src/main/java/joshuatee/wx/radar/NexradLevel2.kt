@@ -24,7 +24,6 @@ package joshuatee.wx.radar
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import android.content.Context
-import joshuatee.wx.Jni
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.RadarPreferences

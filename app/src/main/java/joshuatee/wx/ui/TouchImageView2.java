@@ -419,7 +419,6 @@ public class TouchImageView2 extends AppCompatImageView {
 
     /**
      * Set zoom to the specified scale. Image will be centered by default.
-     *
      * param scale
      */
     public void setZoom(float scale) {
@@ -431,7 +430,6 @@ public class TouchImageView2 extends AppCompatImageView {
      * (focusX, focusY). These floats range from 0 to 1 and denote the focus point
      * as a fraction from the left and top of the view. For example, the top left
      * corner of the image would be (0, 0). And the bottom right corner would be (1, 1).
-     *
      * param scale
      * param focusX
      * param focusY
@@ -445,7 +443,6 @@ public class TouchImageView2 extends AppCompatImageView {
      * (focusX, focusY). These floats range from 0 to 1 and denote the focus point
      * as a fraction from the left and top of the view. For example, the top left
      * corner of the image would be (0, 0). And the bottom right corner would be (1, 1).
-     *
      * param scale
      * param focusX
      * param focusY
@@ -484,7 +481,6 @@ public class TouchImageView2 extends AppCompatImageView {
     /**
      * Set zoom parameters equal to another TouchImageView. Including scale, position,
      * and ScaleType.
-     *
      * param img
      */
     public void setZoom(TouchImageView2 img) {
@@ -790,7 +786,6 @@ public class TouchImageView2 extends AppCompatImageView {
 
     /**
      * Set view dimensions based on layout params
-     *
      * param mode
      * param size
      * param drawableWidth
@@ -1177,7 +1172,6 @@ public class TouchImageView2 extends AppCompatImageView {
          * Interpolate between where the image should start and end in order to translate
          * the image so that the point that is touched is what ends up centered at the end
          * of the zoom.
-         *
          * param t
          */
         private void translateImageToCenterTouchPosition(float t) {
@@ -1189,7 +1183,6 @@ public class TouchImageView2 extends AppCompatImageView {
 
         /**
          * Use interpolator to get t
-         *
          * return
          */
         private float interpolate() {
@@ -1203,7 +1196,6 @@ public class TouchImageView2 extends AppCompatImageView {
         /**
          * Interpolate the current targeted zoom and get the delta
          * from the current zoom.
-         *
          * param t
          * return
          */

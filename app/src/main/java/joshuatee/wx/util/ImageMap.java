@@ -759,7 +759,6 @@ public class ImageMap extends AppCompatImageView {
 
 	/**
 	 * the onDraw routine when we are using a background image
-	 *
 	 * param canvas
 	 */
 	private void drawMap(Canvas canvas)
