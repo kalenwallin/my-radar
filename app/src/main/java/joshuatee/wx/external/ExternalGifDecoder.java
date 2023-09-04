@@ -84,7 +84,7 @@ public class ExternalGifDecoder {
 	private int frameCount;
 
 	private static class GifFrame {
-		GifFrame(Bitmap im, int del) {
+		GifFrame(Bitmap im) {
 			image = im;
 //			delay = del;
 		}
@@ -554,7 +554,7 @@ public class ExternalGifDecoder {
 		// create new image to receive frame data
 		image = Bitmap.createBitmap(width, height, Config.ARGB_4444);
 		setPixels(); // transfer pixel data to image
-		frames.addElement(new GifFrame(image, delay)); // add image to frame
+		frames.addElement(new GifFrame(image)); // add image to frame
 		// list
 		if (transparency) {
 			act[transIndex] = save;
