@@ -477,19 +477,12 @@ public class ImageMap extends AppCompatImageView {
 	 * @see android.widget.ImageView#setImageBitmap(android.graphics.Bitmap)
 	 */
 	@Override
-	public void setImageBitmap(Bitmap bm)
-	{
-		if (mImage==mOriginal)
-		{
-			mOriginal=null;
-		}
-		else
-		{
+	public void setImageBitmap(Bitmap bm) {
+		if (mImage != mOriginal) {
 			mOriginal.recycle();
-			mOriginal=null;
 		}
-		if (mImage != null)
-		{
+		mOriginal=null;
+		if (mImage != null) {
 			mImage.recycle();
 			// mImage=null;
 		}
