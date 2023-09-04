@@ -42,7 +42,7 @@ internal object SwoDayOne {
             Color.rgb(0, 100, 0))
 
     fun get(context: Context) {
-        if (timer.isRefreshNeeded(context)) {
+        if (timer.isRefreshNeeded()) {
             /*	... CATEGORICAL ...
 
 		SLGT   26488256 27058145 27138124 27337986

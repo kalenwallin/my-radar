@@ -65,7 +65,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        if (downloadTimer.isRefreshNeeded(this)) {
+        if (downloadTimer.isRefreshNeeded()) {
             UtilityWpcRainfallForecast.urls.forEachIndexed { index, url ->
                 FutureVoid({ bitmaps[index] = url.getImage() }) { update(index) }
             }

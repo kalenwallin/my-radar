@@ -49,7 +49,7 @@ object UtilitySpotter {
     // http://stackoverflow.com/questions/6720236/sorting-an-arraylist-of-objects-by-last-name-and-firstname-in-java
 
     fun get(context: Context): List<Spotter> {
-        if (timer.isRefreshNeeded(context)) {
+        if (timer.isRefreshNeeded()) {
             spotterList.clear()
             reportsList.clear()
             val lats = mutableListOf<String>()

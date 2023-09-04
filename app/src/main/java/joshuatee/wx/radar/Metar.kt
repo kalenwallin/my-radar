@@ -55,7 +55,7 @@ internal object Metar {
     private val pattern5: Pattern = Pattern.compile("SM (.*?) M?[0-9]{2}/")
 
     fun get(context: Context, rid: String, paneNumber: Int) {
-        if (timer.isRefreshNeeded(context) || rid != data[paneNumber].obsStateOld) {
+        if (timer.isRefreshNeeded() || rid != data[paneNumber].obsStateOld) {
             val obsAl = mutableListOf<String>()
             val obsAlExt = mutableListOf<String>()
             val obsAlWb = mutableListOf<String>()

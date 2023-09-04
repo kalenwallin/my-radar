@@ -57,7 +57,7 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
     }
 
     fun download(context: Context) {
-        if (timer.isRefreshNeeded(context)) {
+        if (timer.isRefreshNeeded()) {
             getImmediate(context)
         }
     }

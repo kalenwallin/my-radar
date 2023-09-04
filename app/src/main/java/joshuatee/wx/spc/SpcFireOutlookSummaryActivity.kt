@@ -65,7 +65,7 @@ class SpcFireOutlookSummaryActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        if (downloadTimer.isRefreshNeeded(this)) {
+        if (downloadTimer.isRefreshNeeded()) {
             UtilitySpcFireOutlook.urls.forEachIndexed { index, url ->
                 FutureVoid({ bitmaps[index] = url.getImage() }) { updateImage(index) }
             }

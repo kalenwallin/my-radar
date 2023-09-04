@@ -198,7 +198,7 @@ object WpcFronts {
     }
 
     fun get(context: Context) {
-        if (timer.isRefreshNeeded(context)) {
+        if (timer.isRefreshNeeded()) {
             pressureCenters.clear()
             fronts.clear()
             val urlBlob = GlobalVariables.nwsWPCwebsitePrefix + "/basicwx/coded_srp.txt"

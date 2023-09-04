@@ -282,7 +282,7 @@ class LocationFragment : Fragment() {
             }
         }
         if (UIPreferences.refreshLocMin != 0 || dataNotInitialized) {
-            if (downloadTimer.isRefreshNeeded(MyApplication.appContext) || currentConditions.latLon.toString() != Location.latLon.toString()) {
+            if (downloadTimer.isRefreshNeeded() || currentConditions.latLon.toString() != Location.latLon.toString()) {
                 getContent()
             }
             dataNotInitialized = false

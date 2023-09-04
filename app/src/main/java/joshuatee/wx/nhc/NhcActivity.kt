@@ -62,7 +62,7 @@ class NhcActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        if (downloadTimer.isRefreshNeeded(this)) {
+        if (downloadTimer.isRefreshNeeded()) {
             scrollView.smoothScrollTo(0, 0)
             FutureVoid(nhc::getText, nhc::showText)
             nhc.urls.forEachIndexed { index, url ->

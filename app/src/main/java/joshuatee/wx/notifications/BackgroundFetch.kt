@@ -128,7 +128,7 @@ class BackgroundFetch(val context: Context) {
 
     @Synchronized fun getContent() = GlobalScope.launch(uiDispatcher) {
         withContext(Dispatchers.IO) {
-            if (timer.isRefreshNeeded(context)) {
+            if (timer.isRefreshNeeded()) {
                 // https://developer.android.com/develop/ui/views/notifications/notification-permission
                 val notificationManagerCompat = NotificationManagerCompat.from(context)
                 val areNotificationsEnabled = notificationManagerCompat.areNotificationsEnabled()
