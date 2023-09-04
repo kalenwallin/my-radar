@@ -122,9 +122,6 @@ class SettingsNotificationsActivity : BaseActivity() {
     }
 
     override fun onStop() {
-        if (NotificationPreferences.notifTts != Utility.readPref(this, "NOTIF_TTS", "false").startsWith("t")) {
-            showFileWritePermsDialogue()
-        }
         MyApplication.initPreferences(this)
         restartNotifications()
         super.onStop()
@@ -147,19 +144,6 @@ class SettingsNotificationsActivity : BaseActivity() {
 //        startActivityForResult(intent, 1)
         startForResult.launch(intent)
     }
-
-//    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-//        if (requestCode == 1 && resultCode == Activity.RESULT_OK) {
-//            val uri = data!!.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
-//            if (uri != null) {
-//                NotificationPreferences.notifSoundUri = uri.toString()
-//                Utility.writePref(this, "NOTIF_SOUND_URI", NotificationPreferences.notifSoundUri)
-//            } else {
-//                NotificationPreferences.notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
-//                Utility.writePrefWithNull(this, "NOTIF_SOUND_URI", null)
-//            }
-//        }
-//    }
 
     // https://developer.android.com/training/basics/intents/result#register
     private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -217,27 +201,5 @@ class SettingsNotificationsActivity : BaseActivity() {
         alertDialog.setNegativeButton("Cancel") { _, _ -> }
         alertDialog.create()
         alertDialog.show()
-    }
-
-    private fun showFileWritePermsDialogue() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), fileWritePerm)
-        }
-//        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-//        } else {
-//            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-//                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), fileWritePerm)
-//            }
-//        }
-    }
-
-    private val fileWritePerm = 5002
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-//        when (requestCode) {
-//            fileWritePerm -> if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-//            }
-//        }
     }
 }

@@ -21,20 +21,26 @@
 
 package joshuatee.wx.ui
 
+import android.Manifest
+import android.app.Activity
 import android.app.NotificationManager
 import android.content.Context
+import android.content.pm.PackageManager
 import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.CompoundButton
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.radar.RadarGeometry
+import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 
-class Switch(context: Context, label: String, pref: String, strId: Int) : Widget {
+class Switch(context: Activity, label: String, pref: String, strId: Int) : Widget {
 
     private val card = Card(context)
     private val checkBox = CheckBox(context)
@@ -112,6 +118,13 @@ class Switch(context: Context, label: String, pref: String, strId: Int) : Widget
                 if (UIPreferences.mainScreenRadarFab != Utility.readPref(context, "UI_MAIN_SCREEN_RADAR_FAB", "false").startsWith("t")) {
                     Utility.commitPref(context)
                     Utility.restart()
+                }
+            }
+            if (pref == "NOTIF_TTS") {
+                if (NotificationPreferences.notifTts != Utility.readPref(context, "NOTIF_TTS", "false").startsWith("t")) {
+                    if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                        ActivityCompat.requestPermissions(context, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), 5002)
+                    }
                 }
             }
             when (pref) {

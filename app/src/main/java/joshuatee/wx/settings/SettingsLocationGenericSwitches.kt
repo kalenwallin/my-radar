@@ -21,6 +21,7 @@
 
 package joshuatee.wx.settings
 
+import android.app.Activity
 import android.content.Context
 import android.view.View
 import android.widget.EditText
@@ -30,7 +31,7 @@ import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 
-class SettingsLocationGenericSwitches(context: Context, box: VBox, locationNumber: String, editTextLabel: EditText) {
+class SettingsLocationGenericSwitches(context: Activity, box: VBox, locationNumber: String, editTextLabel: EditText) {
     
     private var alertRadar1Sw: Switch
     private var alertSoundSw: Switch
