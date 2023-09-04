@@ -83,7 +83,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
 		test2 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + centerX * W_PI_DIV_360));
 		pix_y_d = -1.0 * ((test1 - test2) *  oneDegreeScaleFactor) + yImageCenterPixels;
 		pix_x_d = -1.0 * ((point_y - centerY) * oneDegreeScaleFactor) + xImageCenterPixels;
-		for(int i = 0; i < triangleAmount; i++) {
+		for (int i = 0; i < triangleAmount; i++) {
 			lBuff[l_count++] = pix_x_d;
 			lBuff[l_count++] = -1.0 * pix_y_d;
 			lBuff[l_count++] = pix_x_d + (len * cos(i *  twicePi / triangleAmount));
