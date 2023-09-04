@@ -159,7 +159,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun getContent() {
         scrollView.smoothScrollTo(0, 0)
         FutureVoid(this, ::download, ::displayData)
-        FutureBytes2(this, ::downloadImage, ::updateImage)
+        FutureBytes2(::downloadImage, ::updateImage)
     }
 
     private fun downloadImage(): Bitmap {

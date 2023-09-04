@@ -89,7 +89,7 @@ internal object NexradRenderUI {
     }
 
     fun showImageForShare(activity: Activity, indexString: String, radarSite: String, product: String) {
-        FutureBytes2(activity, { CanvasCreate.layeredImageFromFile(activity,
+        FutureBytes2({ CanvasCreate.layeredImageFromFile(activity,
                 radarSite,
                 product,
                 indexString)

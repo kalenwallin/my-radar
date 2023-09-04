@@ -258,7 +258,7 @@ class LocationFragment : Fragment() {
             FutureText(MyApplication.appContext, it.product, it::setup)
         }
         imageCards.forEach {
-            FutureBytes2(MyApplication.appContext,
+            FutureBytes2(
                     { DownloadImage.byProduct(MyApplication.appContext, it.product) },
                     it::set)
         }

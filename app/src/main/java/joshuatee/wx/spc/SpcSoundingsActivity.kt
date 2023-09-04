@@ -100,7 +100,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
         } else {
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
-        FutureBytes2(this, { UtilitySpcSoundings.getImage(this, office) }, ::showImage)
+        FutureBytes2({ UtilitySpcSoundings.getImage(this, office) }, ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {
@@ -144,7 +144,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun setPlotAndGet(upperAir: String) {
         this.upperAir = upperAir
-        FutureBytes2(this, ::downloadSpcPlot, ::showSpcPlot)
+        FutureBytes2(::downloadSpcPlot, ::showSpcPlot)
     }
 
     private fun mapSwitch(location: String) {

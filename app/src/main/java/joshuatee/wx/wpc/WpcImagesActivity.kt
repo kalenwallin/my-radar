@@ -104,7 +104,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
             val subtitle = GlobalArrays.nwsImageProducts.findLast { it.startsWith("$homeScreenId:") }!!.split(":")[1]
             setTitle("Images", subtitle)
         }
-        FutureBytes2(this, ::download, ::update)
+        FutureBytes2(::download, ::update)
     }
 
     private fun download(): Bitmap {
