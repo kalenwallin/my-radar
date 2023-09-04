@@ -27,10 +27,12 @@ import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.AlertDetail
 import joshuatee.wx.ui.Card
+import joshuatee.wx.ui.Fab
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityShare
 
@@ -63,6 +65,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun setupUI() {
         box = VBox.fromResource(this)
         Card(this, R.id.cardView)
+        Fab(this, R.id.fab, GlobalVariables.ICON_RADAR) { Route.radarBySite(this, capAlert.getClosestRadar()) }
         objectToolbarBottom.hide(R.id.action_playlist)
         objectToolbarBottom.connect(this)
         alertDetail = AlertDetail(this, box)
