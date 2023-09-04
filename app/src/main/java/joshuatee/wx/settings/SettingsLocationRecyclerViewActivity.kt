@@ -28,7 +28,6 @@ import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.Fab
 import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.ui.PopupMessage
 import joshuatee.wx.ui.RecyclerViewGeneric

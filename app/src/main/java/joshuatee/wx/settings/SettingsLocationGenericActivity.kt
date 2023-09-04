@@ -44,13 +44,14 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
+import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.notifications.UtilityWXJobService
 import joshuatee.wx.objects.FutureText2
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.CitiesExtended
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Card
-import joshuatee.wx.ui.Fab
+import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.PopupMessage
 import joshuatee.wx.ui.VBox
@@ -104,7 +105,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         notifText = findViewById(R.id.notif_text_perm)
         requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
         objectToolbarBottom.connect(this)
-        Fab(this, R.id.fab) { saveLocation() }
+        FabExtended(this, R.id.fab, GlobalVariables.ICON_DONE, "Save Location") { saveLocation() }
         Card(this, R.id.cv1)
     }
 
