@@ -22,22 +22,22 @@
 #include "genCircle.h"
 
 JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircle(
-		JNIEnv * env,
-		jclass clazz,
-		jobject locationBuffer,
-		jobject indexBuffer,
-		jfloat centerX,
-		jfloat centerY,
-		jfloat xImageCenterPixels,
-		jfloat yImageCenterPixels,
-		jfloat oneDegreeScaleFactor,
-		jdoubleArray x,
-		jdoubleArray y,
-		jint count,
-		jfloat len,
-		int triangleAmount,
-		jobject color_buff,
-		jbooleanArray col
+	JNIEnv * env,
+	jclass clazz,
+	jobject locationBuffer,
+	jobject indexBuffer,
+	jfloat centerX,
+	jfloat centerY,
+	jfloat xImageCenterPixels,
+	jfloat yImageCenterPixels,
+	jfloat oneDegreeScaleFactor,
+	jdoubleArray x,
+	jdoubleArray y,
+	jint count,
+	jfloat len,
+	int triangleAmount,
+	jobject color_buff,
+	jbooleanArray col
 ) {
 	jfloat* lBuff = (*env)->GetDirectBufferAddress(env, locationBuffer);
 	jshort* iBuff = (*env)->GetDirectBufferAddress(env, indexBuffer);
