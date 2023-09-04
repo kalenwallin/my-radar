@@ -63,7 +63,7 @@ object NexradLayerDownload {
         //
         if (showWpcFronts) {
             if (PolygonType.WPC_FRONTS.pref) {
-                FutureVoid({ WpcFronts.get(context) }, {
+                FutureVoid({ WpcFronts.get() }, {
                     NexradDraw.plotWpcFronts(wxglSurfaceView, wxglRender)
                     NexradRenderTextObject.updateWpcFronts(wxglTextObjects)
                 })
@@ -73,7 +73,7 @@ object NexradLayerDownload {
         // SPC Convective Outlook
         //
         if (PolygonType.SWO.pref) {
-            FutureVoid({ SwoDayOne.get(context) }) {
+            FutureVoid({ SwoDayOne.get() }) {
                 wxglRender.construct.swoLines()
                 wxglSurfaceView.requestRender()
             }

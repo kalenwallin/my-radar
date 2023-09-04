@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.content.Context
 import joshuatee.wx.util.Utility
 import kotlin.math.*
 import joshuatee.wx.util.UtilityMath
@@ -197,7 +196,7 @@ object WpcFronts {
         }
     }
 
-    fun get(context: Context) {
+    fun get() {
         if (timer.isRefreshNeeded()) {
             pressureCenters.clear()
             fronts.clear()

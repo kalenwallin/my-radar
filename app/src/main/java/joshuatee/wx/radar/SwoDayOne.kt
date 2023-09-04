@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.content.Context
 import android.graphics.Color
 import joshuatee.wx.Extensions.*
 import joshuatee.wx.common.GlobalVariables
@@ -41,7 +40,7 @@ internal object SwoDayOne {
             Color.YELLOW,
             Color.rgb(0, 100, 0))
 
-    fun get(context: Context) {
+    fun get() {
         if (timer.isRefreshNeeded()) {
             /*	... CATEGORICAL ...
 

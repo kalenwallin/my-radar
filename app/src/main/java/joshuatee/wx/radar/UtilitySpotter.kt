@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.content.Context
 import joshuatee.wx.Extensions.getHtmlWithNewLine
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DownloadTimer
@@ -48,7 +47,7 @@ object UtilitySpotter {
     // thanks Landei
     // http://stackoverflow.com/questions/6720236/sorting-an-arraylist-of-objects-by-last-name-and-firstname-in-java
 
-    fun get(context: Context): List<Spotter> {
+    fun get(): List<Spotter> {
         if (timer.isRefreshNeeded()) {
             spotterList.clear()
             reportsList.clear()
