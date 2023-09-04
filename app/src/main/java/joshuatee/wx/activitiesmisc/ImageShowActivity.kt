@@ -93,7 +93,7 @@ class ImageShowActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureBytes(this, url, ::showImage)
+        FutureBytes(url, ::showImage)
     }
 
     private fun showImage(bitmap2: Bitmap) {

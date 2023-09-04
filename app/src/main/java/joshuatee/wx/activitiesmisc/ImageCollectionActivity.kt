@@ -97,7 +97,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
 
     private fun getContent() {
         setTitle(imageCollection.title, navDrawer.getLabel())
-        FutureBytes(this, navDrawer.url, ::showImage)
+        FutureBytes(navDrawer.url, ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {

@@ -83,7 +83,7 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
 
     private fun getContent() {
         FutureText(this, product, cardText::setText1)
-        FutureBytes(this, imageUrl, ::showImage)
+        FutureBytes(imageUrl, ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {

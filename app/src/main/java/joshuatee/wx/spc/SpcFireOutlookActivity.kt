@@ -82,7 +82,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
-        FutureBytes(this, imageUrl, ::showImage)
+        FutureBytes(imageUrl, ::showImage)
         FutureText(this, product, cardText::setText1)
     }
 

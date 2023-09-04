@@ -97,13 +97,13 @@ class RtmaActivity : VideoRecordActivity() {
 
     private fun getContent() {
         setTitle(sector, navDrawer.getLabel())
-        FutureBytes(this, UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(runTimeIndex) ?: ""), ::display)
+        FutureBytes(UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(runTimeIndex) ?: ""), ::display)
     }
 
     private fun getContentBySector(sector: String) {
         this.sector = sector
         setTitle(sector, navDrawer.getLabel())
-        FutureBytes(this, UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(0) ?: ""), ::display)
+        FutureBytes(UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(0) ?: ""), ::display)
     }
 
     private fun display(bitmap: Bitmap) {

@@ -94,7 +94,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
         product = productLocal
         toolbar.subtitle = navDrawer.getLabel()
         title = product
-        FutureBytes(this, UtilityAwcRadarMosaic.get(navDrawer.url, product), ::showImage)
+        FutureBytes(UtilityAwcRadarMosaic.get(navDrawer.url, product), ::showImage)
     }
 
     private fun showImage(bitmap: Bitmap) {

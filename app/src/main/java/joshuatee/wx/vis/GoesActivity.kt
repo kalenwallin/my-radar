@@ -105,9 +105,9 @@ class GoesActivity : VideoRecordActivity() {
         writePrefs()
         setTitle(UtilityGoes.sectorToName[sector] ?: "", navDrawer.getLabel())
         if (!goesFloater) {
-            FutureBytes(this, UtilityGoes.getImage(navDrawer.url, sector), ::display)
+            FutureBytes(UtilityGoes.getImage(navDrawer.url, sector), ::display)
         } else {
-            FutureBytes(this, UtilityGoes.getImageGoesFloater(goesFloaterUrl, navDrawer.url), ::display)
+            FutureBytes(UtilityGoes.getImageGoesFloater(goesFloaterUrl, navDrawer.url), ::display)
         }
     }
 
