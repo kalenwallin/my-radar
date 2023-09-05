@@ -39,7 +39,7 @@ class ImageSummary(context: Context, box: VBox, bitmaps: List<Bitmap>) {
         if (UtilityUI.isLandScape(context)) {
             imagesPerRow = 3
         }
-        if (images.size == 1) {
+        if (bitmaps.size == 1) {
             imagesPerRow = 1
         }
         box.removeChildrenAndLayout()

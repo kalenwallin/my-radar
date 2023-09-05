@@ -3,6 +3,10 @@
 # Developer ChangeLog
 
 ## 55824 2022_09_05
+* [FIX] SPC MCD and WPC MPD screen were not showing areas affected in subtitle
+* [ADD] SPC Thunderstorm outlook will now show the image full width when there is only one graphic
+        active later in the day
+* [ADD] Radar Color Palette selection screen, after user chooses one show yellow border around image
 
 ## 55823 2022_09_05
 * [ADD] Settings->Radar->Color Palettes add text label to floating buttons

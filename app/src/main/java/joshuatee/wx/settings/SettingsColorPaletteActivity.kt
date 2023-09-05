@@ -140,6 +140,9 @@ class SettingsColorPaletteActivity : BaseActivity() {
         rowListItem = allItemList
         tileAdapterColorPalette = TileAdapterColorPalette(rowListItem, UIPreferences.tilesPerRow)
         cardList.adapter = tileAdapterColorPalette
+        tileAdapterColorPalette.selectedListItem = globalPosition
+        tileAdapterColorPalette.setListener(::itemClicked)
+        tileAdapterColorPalette.notifyDataSetChanged()
         title = ColorPalette.radarColorPalette[typeAsInt]
         ColorPalette.loadColorMap(this, typeAsInt)
         super.onRestart()
