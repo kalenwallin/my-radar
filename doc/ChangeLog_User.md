@@ -26,7 +26,6 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 * [ADD] Settings->About->Developer Settings and move settings from other areas that are easy for the developer only, will be
   deprecated soon (soon upcoming changes doc linked from top of FAQ), or in general are not applicable to the
   majority of users. As a reminder you can tap on the textual label for settings to open a pop-up with more information.
-* [ADD] SPC Thunderstorm Outlooks will now scale graphic size to match how many images are shown
 * [FIX] in the NHC Storm activity do not show images that don't exist. For example storms staying over the ocean do not
   have QPF and excessive rainfall graphics.
 
