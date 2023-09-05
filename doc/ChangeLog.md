@@ -8,6 +8,7 @@
         active later in the day
 * [ADD] Radar Color Palette selection screen: after user chooses one show yellow border around image
 * [ADD] Radar Color Palette selection screen: submenu had one entry, remove and show entry in toolbar ("Help")
+* [FIX] Spc Fire weather and excessive rainfall were not working after recent change
 
 ## 55823 2022_09_05
 * [ADD] Settings->Radar->Color Palettes add text label to floating buttons

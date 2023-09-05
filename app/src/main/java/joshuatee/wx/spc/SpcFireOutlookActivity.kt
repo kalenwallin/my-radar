@@ -56,7 +56,7 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var box: VBox
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spcmcdshowdetail)
+        super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.spc_fire_weather_forecast)
         val arguments = intent.getStringArrayExtra(NUMBER)!!
         val dayIndex = To.int(arguments[0])
         product = UtilitySpcFireOutlook.textProducts[dayIndex]
@@ -68,7 +68,6 @@ class SpcFireOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun setupUI() {
         box = VBox.fromResource(this)
-        objectToolbarBottom.hideRadar()
         objectToolbarBottom.connect(this)
         image = if (tabletInLandscape) {
             box.makeHorizontal()
