@@ -13,7 +13,7 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 * [NOTE] versions of Android prior to Android 7.1 (API Level 24 and below) will no longer supported after 2023-10-01.
 * [ADD] Radar Mosaics are no longer pulled from the AWC Website which is due to be upgraded on Sep 12, 2023.
     It appears the mosaic graphics are no longer going to be provided so the default is to now use the graphics
-    used prior to using AWC.
+    used prior to using AWC. (this was added to upcoming changes on 2022-04-02)
 * [ADD] Observations activity: remove submenu and show "RTMA" button directly in toolbar
 * [ADD] Alerts detail: use floating action button to access radar instead of icon in toolbar
 * [ADD] Settings->Location: use Button with text for adding a new location
