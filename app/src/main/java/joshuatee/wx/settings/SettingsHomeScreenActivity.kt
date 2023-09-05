@@ -54,7 +54,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_homescreen, R.menu.settings_homescreen, true)
         setTitle("Manage Home Screen", "Tap item to delete or move.")
-        FabExtended(this, R.id.fab, GlobalVariables.ICON_ADD, "Add Text Products") { dialogueMain.show() }
+        FabExtended(this, R.id.fab_image, GlobalVariables.ICON_MAP, "Add Image") { dialogueImages.show() }
+        FabExtended(this, R.id.fab_text, GlobalVariables.ICON_ADD, "Add Text Products") { dialogueMain.show() }
         objectToolbarBottom.connect(this)
         homeScreenFavOrig = UIPreferences.homescreenFav
         recyclerView = ObjectRecyclerView(this, R.id.card_list, labels, ::prodClicked)
@@ -123,7 +124,6 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_img -> dialogueImages.show()
             R.id.action_afd -> dialogueAfd.show()
             R.id.action_radar -> dialogueRadar.show()
             R.id.action_help -> ObjectDialogue(this, resources.getString(R.string.homescreen_help_label))
