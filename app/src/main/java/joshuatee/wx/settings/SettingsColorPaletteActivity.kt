@@ -37,6 +37,7 @@ import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFileManagement
+import joshuatee.wx.util.UtilityLog
 
 class SettingsColorPaletteActivity : BaseActivity() {
 
@@ -157,6 +158,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
     }
 
     private fun editPalFab() {
+        UtilityLog.d("wxcolor", globalPosition.toString())
         val builtInHelpMsg = "Built-in color palettes can not be deleted."
         if (rowListItem[globalPosition].prefToken == "RADAR_COLOR_PALETTE_$type") {
             if (!rowListItem[globalPosition].builtin) {
@@ -181,6 +183,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
 
     private fun itemClicked(position: Int) {
         globalPosition = position
+        // rowListItem[position].bitmapWithText.
         if (rowListItem[position].builtin) {
             builtinStr = "true"
             fabDelete.visibility = View.GONE
