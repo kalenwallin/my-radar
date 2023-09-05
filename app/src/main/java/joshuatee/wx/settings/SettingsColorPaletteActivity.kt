@@ -34,7 +34,7 @@ import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.ui.Fab
+import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFileManagement
 
@@ -51,8 +51,8 @@ class SettingsColorPaletteActivity : BaseActivity() {
     private var type = ""
     private var typeAsInt = 0
     private var globalPosition = 0
-    private lateinit var fab1: Fab
-    private lateinit var fab2: Fab
+    private lateinit var fabAdd: FabExtended
+    private lateinit var fab2: FabExtended
     private var builtinStr = ""
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -61,7 +61,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar_with_twofab, null, false)
+        super.onCreate(savedInstanceState, R.layout.activity_recyclerview_toolbar_with_twofab_colorpal, null, false)
         type = intent.getStringArrayExtra(TYPE)!![0]
         typeAsInt = type.toIntOrNull() ?: 94
         setTitle(ColorPalette.radarColorPalette[typeAsInt]!!, NexradUtil.productCodeStringToName[typeAsInt]!!)
@@ -82,8 +82,8 @@ class SettingsColorPaletteActivity : BaseActivity() {
     }
 
     private fun setupFab() {
-        fab1 = Fab(this, R.id.fab1, R.drawable.ic_reorder_24dp) { addPalFab() }
-        fab2 = Fab(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE) { editPalFab() }
+        fabAdd = FabExtended(this, R.id.fab1, R.drawable.ic_reorder_24dp, "Edit") { addPalFab() }
+        fab2 = FabExtended(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE, "Delete") { editPalFab() }
     }
 
     private val allItemList: List<TileObjectColorPalette>
@@ -128,7 +128,8 @@ class SettingsColorPaletteActivity : BaseActivity() {
                 if (ColorPalette.radarColorPalette[typeAsInt] == it.colorMapLabel && it.builtin) {
                     builtinStr = "true"
                     fab2.visibility = View.GONE
-                    fab1.set(GlobalVariables.ICON_ADD2)
+                    fabAdd.set(GlobalVariables.ICON_ADD2)
+                    fabAdd.text = "Add"
                 }
             }
             return allItems
@@ -183,11 +184,13 @@ class SettingsColorPaletteActivity : BaseActivity() {
         if (rowListItem[position].builtin) {
             builtinStr = "true"
             fab2.visibility = View.GONE
-            fab1.set(GlobalVariables.ICON_ADD2)
+            fabAdd.set(GlobalVariables.ICON_ADD2)
+            fabAdd.text = "Add"
         } else {
             builtinStr = "false"
             fab2.visibility = View.VISIBLE
-            fab1.set(R.drawable.ic_reorder_24dp)
+            fabAdd.set(R.drawable.ic_reorder_24dp)
+            fabAdd.text = "Edit"
         }
         if (rowListItem[position].prefToken == "RADAR_COLOR_PALETTE_$type") {
             ColorPalette.radarColorPalette[typeAsInt] = rowListItem[position].colorMapLabel

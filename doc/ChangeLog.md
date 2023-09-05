@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55823 2022_09_05
+* [ADD] Settings->Radar->Color Palettes add text label to floating buttons
 
 ## 55822 2022_09_05
 * [ADD] Settings->Homescreen: add 2nd floating button

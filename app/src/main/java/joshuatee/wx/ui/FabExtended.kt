@@ -62,6 +62,12 @@ class FabExtended {
             }
         }
 
+    var text
+        get() = fab.text
+        set(newValue) {
+            fab.text = newValue
+        }
+
     fun set(resourceDrawable: Int) {
         val drawable = ContextCompat.getDrawable(context, resourceDrawable)
         fab.icon = drawable
