@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55823 2022_09_05 (BETA)
+## 55824 2022_09_05 (BETA)
 * [NOTE] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
   This will cause temporary breakage in certain parts of the program such as Windbarbs and Observations in Nexrad and static aviation graphics.
   App updates will be issued as soon as possible after NWS moves over to the new website.
@@ -29,6 +29,12 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
   majority of users. As a reminder you can tap on the textual label for settings to open a pop-up with more information.
 * [FIX] in the NHC Storm activity do not show images that don't exist. For example storms staying over the ocean do not
   have QPF and excessive rainfall graphics.
+* [FIX] SPC MCD and WPC MPD screen were not showing areas affected in subtitle
+* [ADD] SPC Thunderstorm outlook will now show the image full width when there is only one graphic
+  active later in the day
+* [ADD] Radar Color Palette selection screen: after user chooses one show yellow border around image
+* [ADD] Radar Color Palette selection screen: submenu had one entry, remove and show entry in toolbar ("Help")
+* [FIX] Spc Fire weather and excessive rainfall were not working after recent change 55823
 
 ## 55816 2022_08_30 (BETA)
 * [ADD] NHC notifications will now be sent (less often) when the advNum changes for publicAdvisory (as opposed to lastUpdate for the storm)
