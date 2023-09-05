@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55825 2022_09_05
+
 ## 55824 2022_09_05
 * [FIX] SPC MCD and WPC MPD screen were not showing areas affected in subtitle
 * [ADD] SPC Thunderstorm outlook will now show the image full width when there is only one graphic
