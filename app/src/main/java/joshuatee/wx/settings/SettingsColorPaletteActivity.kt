@@ -52,7 +52,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
     private var typeAsInt = 0
     private var globalPosition = 0
     private lateinit var fabAdd: FabExtended
-    private lateinit var fab2: FabExtended
+    private lateinit var fabDelete: FabExtended
     private var builtinStr = ""
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -83,7 +83,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
 
     private fun setupFab() {
         fabAdd = FabExtended(this, R.id.fab1, R.drawable.ic_reorder_24dp, "Edit") { addPalFab() }
-        fab2 = FabExtended(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE, "Delete") { editPalFab() }
+        fabDelete = FabExtended(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE, "Delete") { editPalFab() }
     }
 
     private val allItemList: List<TileObjectColorPalette>
@@ -127,7 +127,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
             allItems.forEach {
                 if (ColorPalette.radarColorPalette[typeAsInt] == it.colorMapLabel && it.builtin) {
                     builtinStr = "true"
-                    fab2.visibility = View.GONE
+                    fabDelete.visibility = View.GONE
                     fabAdd.set(GlobalVariables.ICON_ADD2)
                     fabAdd.text = "Add"
                 }
@@ -183,12 +183,12 @@ class SettingsColorPaletteActivity : BaseActivity() {
         globalPosition = position
         if (rowListItem[position].builtin) {
             builtinStr = "true"
-            fab2.visibility = View.GONE
+            fabDelete.visibility = View.GONE
             fabAdd.set(GlobalVariables.ICON_ADD2)
             fabAdd.text = "Add"
         } else {
             builtinStr = "false"
-            fab2.visibility = View.VISIBLE
+            fabDelete.visibility = View.VISIBLE
             fabAdd.set(R.drawable.ic_reorder_24dp)
             fabAdd.text = "Edit"
         }

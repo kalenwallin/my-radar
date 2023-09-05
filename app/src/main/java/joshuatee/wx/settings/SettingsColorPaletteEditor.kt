@@ -36,8 +36,8 @@ import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.radarcolorpalettes.UtilityColorPalette
 import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Card
+import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.ui.Fab
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFileManagement
@@ -77,7 +77,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         palTitle = findViewById(R.id.palTitle)
         palContent = findViewById(R.id.palContent)
         toolbarBottom.setOnMenuItemClickListener(this)
-        Fab(this, R.id.fab) { fabSavePalette(this) }
+        FabExtended(this, R.id.fab, GlobalVariables.ICON_DONE, "Save") { fabSavePalette(this) }
         Card(this, R.id.cv1)
         if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB) {
             listOf(palTitle, palContent).forEach {
