@@ -175,6 +175,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
                 ColorPalette.loadColorMap(this, typeAsInt)
                 rowListItem = allItemList
                 tileAdapterColorPalette = TileAdapterColorPalette(rowListItem, UIPreferences.tilesPerRow)
+                tileAdapterColorPalette.setListener(::itemClicked)
                 cardList.adapter = tileAdapterColorPalette
             } else {
                 ObjectDialogue(this, builtInHelpMsg)
