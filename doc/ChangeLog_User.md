@@ -6,7 +6,7 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
-## 55821 2022_09_?? (BETA)
+## 55823 2022_09_05 (BETA)
 * [NOTE] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
   This will cause temporary breakage in certain parts of the program such as Windbarbs and Observations in Nexrad and static aviation graphics.
   App updates will be issued as soon as possible after NWS moves over to the new website.
