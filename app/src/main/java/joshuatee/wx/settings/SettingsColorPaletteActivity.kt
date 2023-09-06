@@ -193,7 +193,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
         } else {
             builtinStr = "false"
             fabDelete.visibility = View.VISIBLE
-            fabAdd.set(R.drawable.ic_reorder_24dp)
+            fabAdd.set(GlobalVariables.ICON_REORDER)
             fabAdd.text = "Edit"
         }
         if (rowListItem[position].prefToken == "RADAR_COLOR_PALETTE_$type") {
