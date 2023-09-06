@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55825 2022_09_05
+## 55825 2022_09_06
 * [ADD] Settings Playlist: use Floating button with text
+* [ADD] VAD Wind Profile text now shows as fixed width
 
 ## 55824 2022_09_05
 * [FIX] SPC MCD and WPC MPD screen were not showing areas affected in subtitle

@@ -73,6 +73,9 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
         objectToolbarBottom.hide(R.id.action_playlist)
         objectToolbarBottom.connect(this)
         cardText = CardText(this, toolbar, toolbarBottom)
+        if (title.contains("VAD Wind Profile")) {
+            cardText.typefaceMono()
+        }
         box.addWidget(cardText)
     }
 
