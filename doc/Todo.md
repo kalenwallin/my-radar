@@ -1,7 +1,7 @@
 # TODOs
 
+## Extended Fab in playlist
 ## VAD wind fixed width
-## Color Pal - indicate in tile which is selected
 ## Color Pal - vel not well developed
 ## Color Pal - have to select before delete even though subtitle shows
 ## rainfall - title is truncated, check other devices
