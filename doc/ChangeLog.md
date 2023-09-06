@@ -5,6 +5,7 @@
 ## 55825 2022_09_06
 * [ADD] Settings Playlist: use Floating button with text
 * [ADD] VAD Wind Profile text now shows as fixed width
+* [ADD] option "Models: use FAB" is removed as mentioned in Upcoming changes (added 2022-08-17)
 
 ## 55824 2022_09_05
 * [FIX] SPC MCD and WPC MPD screen were not showing areas affected in subtitle

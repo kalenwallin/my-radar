@@ -52,7 +52,7 @@ object UIPreferences {
     private var nwsTextRemovelinebreaks = false
     var recordScreenShare = false
     var prefPreventAccidentalExit = false
-    var fabInModels = false
+    var fabInModels = true
     var backgroundColor = Color.WHITE
     var colorNotif = 0
     var colorBlack = 0
@@ -143,7 +143,7 @@ object UIPreferences {
         recordScreenShare = Utility.readPref(context, "RECORD_SCREEN_SHARE", "true").startsWith("t")
         prefPreventAccidentalExit = Utility.readPref(context, "PREF_PREVENT_ACCIDENTAL_EXIT", "true").startsWith("t")
         dualpaneRadarIcon = Utility.readPref(context, "DUALPANE_RADAR_ICON", "false").startsWith("t")
-        fabInModels = Utility.readPref(context, "FAB_IN_MODELS", "true").startsWith("t")
+//        fabInModels = Utility.readPref(context, "FAB_IN_MODELS", "true").startsWith("t")
         hideTopToolbar = Utility.readPref(context, "HIDE_TOP_TOOLBAR", "false").startsWith("t")
         colorNotif = ContextCompat.getColor(context, R.color.primary_dark_blue)
         colorBlack = ContextCompat.getColor(context, R.color.black)
