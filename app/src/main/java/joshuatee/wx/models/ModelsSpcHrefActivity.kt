@@ -128,10 +128,8 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             fab2 = Fab(this, R.id.fab2) { om.rightClick() }
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
-            if (UIPreferences.fabInModels) {
-                objectToolbarBottom.hide(R.id.action_back)
-                objectToolbarBottom.hide(R.id.action_forward)
-            }
+            objectToolbarBottom.hide(R.id.action_back)
+            objectToolbarBottom.hide(R.id.action_forward)
             fab1?.visibility = View.GONE
             fab2?.visibility = View.GONE
             miStatusParam2.isVisible = false

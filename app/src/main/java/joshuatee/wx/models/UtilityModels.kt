@@ -70,7 +70,7 @@ object UtilityModels {
                     (0 until om.numPanes).forEach {
                         om.displayData.image[it].imgRestorePosnZoom(om.modelProvider + om.numPanes.toString() + it.toString())
                     }
-                    if (UIPreferences.fabInModels && om.numPanes < 2) {
+                    if (om.numPanes < 2) {
                         om.fab1?.visibility = View.VISIBLE
                         om.fab2?.visibility = View.VISIBLE
                     }

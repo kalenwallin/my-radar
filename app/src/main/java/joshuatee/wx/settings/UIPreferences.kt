@@ -52,7 +52,6 @@ object UIPreferences {
     private var nwsTextRemovelinebreaks = false
     var recordScreenShare = false
     var prefPreventAccidentalExit = false
-    var fabInModels = true
     var backgroundColor = Color.WHITE
     var colorNotif = 0
     var colorBlack = 0
