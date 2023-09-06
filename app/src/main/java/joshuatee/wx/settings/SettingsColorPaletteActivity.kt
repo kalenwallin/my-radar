@@ -185,7 +185,6 @@ class SettingsColorPaletteActivity : BaseActivity() {
 
     private fun itemClicked(position: Int) {
         globalPosition = position
-        // rowListItem[position].bitmapWithText.
         if (rowListItem[position].builtin) {
             builtinStr = "true"
             fabDelete.visibility = View.GONE
