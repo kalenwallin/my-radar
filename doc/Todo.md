@@ -1,6 +1,5 @@
 # TODOs
 
-## Extended Fab in playlist
 ## VAD wind fixed width
 ## Color Pal - vel not well developed
 ## Color Pal - have to select before delete even though subtitle shows
