@@ -73,8 +73,8 @@ Show a floating action button on the main screen for access to radar.
 Hide the top toolbar on the main screen.
 </string>
 
-    <string name="wfo_remember">
-Remember the last WFO used for product viewer.
+    <string name="wfo_remember">Remember the last WFO (Weather Forecast Office) used for the WFO text product viewer. This viewer is accessed via the \"i\" with
+        circle around it in the toolbar or navigation drawer.
 </string>
 
     <string name="cc_widget_show_sevenday">
