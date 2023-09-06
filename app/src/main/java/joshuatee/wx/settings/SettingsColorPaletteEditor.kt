@@ -77,7 +77,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         palTitle = findViewById(R.id.palTitle)
         palContent = findViewById(R.id.palContent)
         toolbarBottom.setOnMenuItemClickListener(this)
-        FabExtended(this, R.id.fab, GlobalVariables.ICON_DONE, "Save") { fabSavePalette(this) }
+        FabExtended(this, R.id.fab, GlobalVariables.ICON_DONE, "Save") { savePalette(this) }
         Card(this, R.id.cv1)
         if (UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB) {
             listOf(palTitle, palContent).forEach {
@@ -89,7 +89,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         palContent.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
     }
 
-    private fun fabSavePalette(context: Context) {
+    private fun savePalette(context: Context) {
         val date = ObjectDateTime.getDateAsString("HH:mm")
         val errorCheck = checkMapForErrors()
         if (errorCheck == "") {
