@@ -13,6 +13,7 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
 * [NOTE] versions of Android prior to Android 7.1 (API Level 24 and below) will no longer supported after 2023-10-01.
 * [NOTE] setting "Prevent accidental exit" will be removed the settings where you need to hit the back button twice
           from the main screen (in Settings->UI) will be retired in the next release due to Google's long term strategy
+          (this was added to upcoming changes on 2022-09-01)
 * [ADD] Radar Mosaics are no longer pulled from the AWC Website which is due to be upgraded on Sep 12, 2023.
     It appears the mosaic graphics are no longer going to be provided so the default is to now use the graphics
     used prior to using AWC. (this was added to upcoming changes on 2022-04-02)
