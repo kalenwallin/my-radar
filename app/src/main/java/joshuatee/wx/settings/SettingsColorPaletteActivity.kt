@@ -82,7 +82,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
     }
 
     private fun setupFab() {
-        fabAdd = FabExtended(this, R.id.fab1, R.drawable.ic_reorder_24dp, "Edit") { addPalFab() }
+        fabAdd = FabExtended(this, R.id.fab1, GlobalVariables.ICON_REORDER, "Edit") { addPalFab() }
         fabDelete = FabExtended(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE, "Delete") { editPalFab() }
     }
 

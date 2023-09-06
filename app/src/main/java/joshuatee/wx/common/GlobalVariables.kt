@@ -83,6 +83,7 @@ object GlobalVariables {
     const val ICON_SKIP_FORWARD = R.drawable.ic_skip_next_24dp
     const val ICON_DONE = R.drawable.ic_done_24dp
     const val ICON_PLAYLIST = R.drawable.ic_playlist_play_24dp
+    const val ICON_REORDER = R.drawable.ic_reorder_24dp
 
     const val degreeSymbol = "\u00B0"
     const val prefSeparator = " : : :"
