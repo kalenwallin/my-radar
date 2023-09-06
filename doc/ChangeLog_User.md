@@ -6,6 +6,23 @@ FAQ can be accessed via Settings -> About
 
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
+## 55826 2022_09_06 (BETA)
+* [NOTE] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
+  This will cause temporary breakage in certain parts of the program such as Windbarbs and Observations in Nexrad and static aviation graphics.
+  App updates will be issued as soon as possible after NWS moves over to the new website.
+* [NOTE] versions of Android prior to Android 7.1 (API Level 24 and below) will no longer supported after 2023-10-01.
+* [FIX] crash in Alert detail (that does not have polygons present) caused by recent change
+* [ADD] as mentioned in "Upcoming Changes" deprecated option "Prevent accidental exit" as this interferes with Google's
+  long term strategy for the back button
+* [ADD] Settings Playlist: use Floating button with text
+* [ADD] VAD Wind Profile text now shows as fixed width
+* [ADD] option "Models: use FAB" is removed as mentioned in Upcoming changes (added 2022-08-17)
+* [ADD] Settings->User Interface. Improve option label and in some cases help text (accessed by tapping on label)
+* [ADD] Move the "Celsius to fahrenheit table" to Settings->About instead of the main Settings screen.
+* [ADD] Settings->Radar. Improve option labels and move 3 settings to Settings->About->Developer as they are not
+  relevant or recommended to most users:
+  "Multipurpose radar icons" "Counties use high resolution data" "States use high resolution data" "Black background"
+
 ## 55824 2022_09_05 (BETA)
 * [NOTE] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
   This will cause temporary breakage in certain parts of the program such as Windbarbs and Observations in Nexrad and static aviation graphics.
