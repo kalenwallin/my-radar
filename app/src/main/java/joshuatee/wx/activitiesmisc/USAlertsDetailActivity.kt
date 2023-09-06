@@ -23,6 +23,7 @@ package joshuatee.wx.activitiesmisc
 
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
@@ -53,6 +54,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private lateinit var alertDetail: AlertDetail
     private lateinit var box: VBox
     private lateinit var arguments: Array<String>
+    private lateinit var fab: Fab
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_usalertsdetail, R.menu.usalerts_detail)
@@ -65,7 +67,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private fun setupUI() {
         box = VBox.fromResource(this)
         Card(this, R.id.cardView)
-        Fab(this, R.id.fab, GlobalVariables.ICON_RADAR) { Route.radarBySite(this, capAlert.getClosestRadar()) }
+        fab = Fab(this, R.id.fab, GlobalVariables.ICON_RADAR) { Route.radarBySite(this, capAlert.getClosestRadar()) }
         objectToolbarBottom.hide(R.id.action_playlist)
         objectToolbarBottom.connect(this)
         alertDetail = AlertDetail(this, box)
@@ -82,7 +84,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     private fun update() {
         if (capAlert.getClosestRadar() == "") {
-            objectToolbarBottom.hideRadar()
+            fab.visibility = View.GONE
         }
         alertDetail.updateContent(capAlert, alertUrl)
         setTitle(alertDetail.title, alertDetail.wfoTitle)

@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55826 2022_09_06
+* [FIX] crash in Alert detail (that does not have polygons present) caused by recent change
 
 ## 55825 2022_09_06
 * [ADD] as mentioned in "Upcoming Changes" deprecated option "Prevent accidental exit" as this interferes with Google's
