@@ -41,13 +41,6 @@ class FabExtended(activity: Activity, resId: Int, iconID: Int, text: String, fn:
         connect(fn)
     }
 
-//    constructor(activity: Activity, resId: Int, text: String, fn: View.OnClickListener) {
-//        fab = activity.findViewById(resId)
-//        context = activity
-//        setupFab(activity, text)
-//        connect(fn)
-//    }
-
     fun connect(fn: View.OnClickListener) {
         fab.setOnClickListener(fn)
     }
@@ -83,16 +76,4 @@ class FabExtended(activity: Activity, resId: Int, iconID: Int, text: String, fn:
         fab.elevation = UIPreferences.fabElevation
         fab.translationZ = UIPreferences.fabElevationDepressed
     }
-
-//    private fun setupFab(context: Context, text: String) {
-//        if (UIPreferences.themeIsWhite) {
-//            fab.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
-//        } else {
-//            fab.backgroundTintList = ColorStateList.valueOf(UtilityTheme.getPrimaryColorFromSelectedTheme(context, 2))
-//        }
-//        fab.text = text
-//        fab.elevation = UIPreferences.fabElevation
-//        fab.translationZ = UIPreferences.fabElevationDepressed
-//    }
-
 }
