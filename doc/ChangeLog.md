@@ -8,6 +8,8 @@
 * [ADD] option "Models: use FAB" is removed as mentioned in Upcoming changes (added 2022-08-17)
 * [ADD] Settings->User Interface. Improve option label and in some cases help text (accessed by tapping on label)
 * [ADD] Move the "Celsius to fahrenheit table" to Settings->About instead of the main Settings screen.
+* [ADD] Settings->Radar. Improve option labels and move 3 settings to Settings->About->Developer as they are not
+        relevant or recommended to most users: "Multipurpose radar icons" "Counties use high resolution data" "States use high resolution data"
 
 ## 55824 2022_09_05
 * [FIX] SPC MCD and WPC MPD screen were not showing areas affected in subtitle
