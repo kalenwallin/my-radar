@@ -57,6 +57,7 @@ class SettingsDeveloperActivity : BaseActivity() {
             Switch(this, "Multipurpose radar icons", "WXOGL_ICONS_LEVEL2", R.string.radar_icons_level2_label),
             Switch(this, "Counties use high resolution data", "RADAR_COUNTY_HIRES", R.string.county_hires_label),
             Switch(this, "States use high resolution data", "RADAR_STATE_HIRES", R.string.state_hires_label),
+            Switch(this, "Black background", "NWS_RADAR_BG_BLACK", R.string.nws_black_bg_label),
         )
         configs2.forEach {
             box.addWidget(it)

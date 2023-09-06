@@ -80,7 +80,7 @@ class SettingsRadarActivity : BaseActivity() {
         val configs1 = listOf(
                 Switch(this, "SPC MCD/Watches", "RADAR_SHOW_WATCH", R.string.radar_show_watch_default_label),
                 Switch(this, "WPC MPDs", "RADAR_SHOW_MPD", R.string.radar_show_mpd_default_label),
-                Switch(this, "Location marker", "COD_LOCDOT_DEFAULT", R.string.cod_locdot_default_label),
+                Switch(this, "Location markers", "COD_LOCDOT_DEFAULT", R.string.cod_locdot_default_label),
         )
         configs1.forEach {
             box.addWidget(it)
@@ -110,7 +110,6 @@ class SettingsRadarActivity : BaseActivity() {
 
     private fun addSwitch2() {
         val configs2 = listOf(
-                Switch(this, "Black background", "NWS_RADAR_BG_BLACK", R.string.nws_black_bg_label),
                 Switch(this, "Canadian and Mexican borders", "RADAR_CAMX_BORDERS", R.string.camx_borders_label),
                 Switch(this, "Center radar on location", "RADAR_CENTER_ON_LOCATION", R.string.radar_center_on_location_default_label),
                 Switch(this, "Cities", "COD_CITIES_DEFAULT", R.string.cod_cities_default_label),
