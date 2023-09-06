@@ -74,6 +74,17 @@ class NhcStormActivity : BaseActivity() {
         "_wind_probs_50_F120_sm2.png",
         "_wind_probs_64_F120_sm2.png"
     )
+    private val imageTitles = listOf(
+            "_5day_cone_with_line_and_wind_sm2.png",
+            "Key Messages",
+            "WPCQPF_sm2.gif",
+            "WPCERO_sm2.gif",
+            "Earliest Reasonable Arrival Time of Tropical-Storm-Force Winds",
+            "Most Likely Arrival Time of Tropical-Storm-Force Winds",
+            "Tropical Storm Wind Speed Probability",
+            "50-knot Wind Speed Probability",
+            "Hurricane Wind Speed Probability"
+    )
     private var textProductUrl = ""
     private var office = "MIA"
     private var downloadTimer = DownloadTimer("NHC_ACTIVITY_STORM")
