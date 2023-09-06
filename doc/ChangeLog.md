@@ -5,6 +5,8 @@
 ## 55827 2022_09_06
 * [REF] lint
 * [ADD] In NHC Storm, add titles so that the image viewer (screen shown when tapping on an image) has something in subtitle and when sharing
+* [REF] In UtilityStorePreferences and ObjectLocation remove references to unused location data:
+           "COUNTY$locNum" and "ZONE$locNum"
 
 ## 55826 2022_09_06
 * [FIX] crash in Alert detail (that does not have polygons present) caused by recent change
