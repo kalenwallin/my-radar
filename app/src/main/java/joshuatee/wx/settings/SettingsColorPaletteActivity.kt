@@ -82,8 +82,8 @@ class SettingsColorPaletteActivity : BaseActivity() {
     }
 
     private fun setupFab() {
-        fabAdd = FabExtended(this, R.id.fab1, GlobalVariables.ICON_REORDER, "Edit") { addPalFab() }
-        fabDelete = FabExtended(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE, "Delete") { editPalFab() }
+        fabAdd = FabExtended(this, R.id.fab1, GlobalVariables.ICON_REORDER, "Edit") { addPalette() }
+        fabDelete = FabExtended(this, R.id.fab2, GlobalVariables.ICON_DELETE_WHITE, "Delete") { editPalette() }
     }
 
     private val allItemList: List<TileObjectColorPalette>
@@ -155,11 +155,11 @@ class SettingsColorPaletteActivity : BaseActivity() {
         return true
     }
 
-    private fun addPalFab() {
+    private fun addPalette() {
         Route(this, SettingsColorPaletteEditor::class.java, SettingsColorPaletteEditor.URL, arrayOf(type, ColorPalette.radarColorPalette[typeAsInt]!!, builtinStr))
     }
 
-    private fun editPalFab() {
+    private fun editPalette() {
         val builtInHelpMsg = "Built-in color palettes can not be deleted."
         if (rowListItem[globalPosition].prefToken == "RADAR_COLOR_PALETTE_$type") {
             if (!rowListItem[globalPosition].builtin) {
