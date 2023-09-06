@@ -133,10 +133,6 @@ Use JNI ( native C code ) for performance sensitive areas in radar.
         All future development is occurring in the Kotlin code base.
      </string>
 
-    <string name="prevent_accidental_exit_label">
-If enabled, on the main screen if you tap the back arrow at the bottom left you will be required to tap this twice to exit the program.
-</string>
-
     <string name="obs_label">
 Show nearby observations for the state the currently selected radar is in.
 </string>
@@ -553,10 +549,6 @@ Set the radius of any card widget. Larger numbers create a more rounded corner. 
 
     <string name="tiles_per_row_label">
 Set the number of images tiles in the 2nd and 3rd tab. Default is 3. Requires an app restart.</string>
-
-    <string name="fab_in_models_label">
-Show left and right arrow in model activities as larger floating action buttons instead of icons in the bottom toolbar.</string>
-
 
     <string name="androidNotificationWarning">Please make sure notifications are explicitly allowed if you enable any items below. If using Android 13 or higher, tap here to allow permissions.</string>
 </resources>
