@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55826 2022_09_06
+
 ## 55825 2022_09_06
 * [ADD] as mentioned in "Upcoming Changes" deprecated option "Prevent accidental exit" as this interferes with Google's
         long term strategy for the back button

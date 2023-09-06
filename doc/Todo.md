@@ -4,8 +4,6 @@
 ## Color Pal - have to select before delete even though subtitle shows
 ## rainfall - title is truncated, check other devices
 ## store pref trim
-## Android version will have the option Models: use FAB removed for single image views.
-## 2023-09-01  settings "Prevent accidental exit" will be removed
 ## on 2023-10-01 change min api to 25 (7.1)
 ## 2023-12-31  have the option Icons evenly spaced removed in Settings->UI.
 ## Canadian location artifact removal
@@ -17,7 +15,7 @@ have all HTML get functions use user-agent header
 rename radarForLocation in locfrag -> radarForLocationIndex
 UtilityNotification.storeWatchMcdLatLon - move
 remove usage of String.getHtmlSep()
-* NotificationSpcFireWeather
+NotificationSpcFireWeather
 
 ## Refactor
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
