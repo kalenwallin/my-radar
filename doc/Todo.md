@@ -3,8 +3,8 @@
 ## Color Pal - vel not well developed
 ## Color Pal - have to select before delete even though subtitle shows
 ## rainfall - title is truncated, check other devices
-## on 2023-10-01 change min api to 25 (7.1)
-## 2023-12-31  have the option Icons evenly spaced removed in Settings->UI.
+## after 2023-10-01 change min api to 25 (7.1)
+## after 2023-12-31  have the option Icons evenly spaced removed in Settings->UI.
 ## Canadian location artifact removal
 ## wx href 0 hour
 ## Beam height is truncated
