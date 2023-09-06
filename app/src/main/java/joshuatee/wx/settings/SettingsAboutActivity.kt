@@ -33,6 +33,7 @@ import joshuatee.wx.ui.PopupMessage
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFileManagement
+import joshuatee.wx.util.UtilityMath
 import joshuatee.wx.util.UtilityShare
 
 class SettingsAboutActivity : BaseActivity() {
@@ -67,6 +68,8 @@ class SettingsAboutActivity : BaseActivity() {
         }
         box.addWidget(faqButton)
         box.addWidget(releaseNotesButton)
+        box.addWidget(CardText(this, "Celsius to fahrenheit table", textSize,
+                { Route.text(this, UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table") }, padding))
         box.addWidget(developerSettingsCard)
         box.addWidget(cardText)
         box.addWidget(cardDeleteFiles)

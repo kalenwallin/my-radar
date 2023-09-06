@@ -7,6 +7,7 @@
 * [ADD] VAD Wind Profile text now shows as fixed width
 * [ADD] option "Models: use FAB" is removed as mentioned in Upcoming changes (added 2022-08-17)
 * [ADD] Settings->User Interface. Improve option label and in some cases help text (accessed by tapping on label)
+* [ADD] Move the "Celsius to fahrenheit table" to Settings->About instead of the main Settings screen.
 
 ## 55824 2022_09_05
 * [FIX] SPC MCD and WPC MPD screen were not showing areas affected in subtitle

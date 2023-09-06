@@ -57,8 +57,6 @@ class SettingsMainActivity : BaseActivity() {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
         box.addWidget(CardText(this, "About wX", textSize, SettingsAboutActivity::class.java, padding))
-        box.addWidget(CardText(this, "Celsius to fahrenheit table", textSize,
-                { Route.text(this, UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table") }, padding))
         box.addWidget(CardText(this, "Colors", textSize, SettingsColorsActivity::class.java, padding))
         box.addWidget(CardText(this, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding))
         box.addWidget(CardText(this, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding))
