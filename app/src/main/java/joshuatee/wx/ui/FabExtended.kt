@@ -30,10 +30,16 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 
-class FabExtended {
+class FabExtended(activity: Activity, resId: Int, iconID: Int, text: String, fn: View.OnClickListener) {
 
     private val fab: ExtendedFloatingActionButton
-    private val context: Context
+    private val context: Context = activity
+
+    init {
+        fab = activity.findViewById(resId)
+        setupFab(iconID, text)
+        connect(fn)
+    }
 
 //    constructor(activity: Activity, resId: Int, text: String, fn: View.OnClickListener) {
 //        fab = activity.findViewById(resId)
@@ -41,13 +47,6 @@ class FabExtended {
 //        setupFab(activity, text)
 //        connect(fn)
 //    }
-
-    constructor(activity: Activity, resId: Int, iconID: Int, text: String, fn: View.OnClickListener) {
-        fab = activity.findViewById(resId)
-        context = activity
-        setupFab(iconID, text)
-        connect(fn)
-    }
 
     fun connect(fn: View.OnClickListener) {
         fab.setOnClickListener(fn)
@@ -95,4 +94,5 @@ class FabExtended {
 //        fab.elevation = UIPreferences.fabElevation
 //        fab.translationZ = UIPreferences.fabElevationDepressed
 //    }
+
 }
