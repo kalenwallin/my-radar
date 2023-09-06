@@ -3,6 +3,7 @@
 # Developer ChangeLog
 
 ## 55825 2022_09_05
+* [ADD] Settings Playlist: use Floating button with text
 
 ## 55824 2022_09_05
 * [FIX] SPC MCD and WPC MPD screen were not showing areas affected in subtitle
