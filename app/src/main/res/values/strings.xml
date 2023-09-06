@@ -22,6 +22,8 @@
     <string name="radar_shortcut">Radar</string>
     <string name="radarIcon">Radar Icon</string>
     <string name="openNavigationDrawer">Open Navigation Drawer</string>
+    <string name="moveBackInTime">Move back in time</string>
+    <string name="moveForwardInTime">Move forward in time</string>
     <string name="rtma">RTMA</string>
     <string name="spcmesoanalysis_shortcut">SPC Mesoanalysis</string>
     <string name="ncepModels_shortcut">NCEP Models</string>
