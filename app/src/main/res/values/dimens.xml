@@ -19,8 +19,6 @@
 
 <!--<resources xmlns:tools="http://schemas.android.com/tools">-->
 <resources>
-<!--    <dimen name="nav_header_height">250dp</dimen>-->
-
     <!-- Standard dimens for the color wheel -->
     <dimen name="color_wheel_radius">124dp</dimen>
     <dimen name="color_wheel_thickness">8dp</dimen>
