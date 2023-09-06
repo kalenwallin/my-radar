@@ -300,7 +300,6 @@
     <string name="add_afd">Add afd</string>
     <string name="search">Search</string>
     <string name="locate">Locate</string>
-<!--    <string name="add_img">Add img</string>-->
     <string name="set_to_default">Set to default</string>
     <string name="map">Map</string>
     <string name="mute_notification">Mute notification</string>
@@ -356,7 +355,6 @@
     <string name="spc_convective_outlook_day_3">SPC Convective outlook day 3</string>
     <string name="spc_convective_outlook_day_4">SPC Convective outlook day 4</string>
     <string name="todo">TODO</string>
-<!--    <string name="radar">Radar</string>-->
     <string name="search_by_name">Search by name</string>
     <string name="use_awc_mosaic">Use AWC for Radar Mosaic</string>
 </resources>
