@@ -3,6 +3,8 @@
 # Developer ChangeLog
 
 ## 55827 2022_09_06
+* [REF] lint
+* [ADD] In NHC Storm, add titles so that imageviewer has something in subtitle
 
 ## 55826 2022_09_06
 * [FIX] crash in Alert detail (that does not have polygons present) caused by recent change

@@ -25,6 +25,7 @@ import android.graphics.Bitmap
 
 class BitmapAttr(val bitmap: Bitmap) {
     var url = ""
+    var title = ""
 
     val width: Int
         get() { return bitmap.width }

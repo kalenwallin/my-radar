@@ -75,15 +75,15 @@ class NhcStormActivity : BaseActivity() {
         "_wind_probs_64_F120_sm2.png"
     )
     private val imageTitles = listOf(
-            "_5day_cone_with_line_and_wind_sm2.png",
+            "Coastal Watches/Warnings and Forecast Cone for Storm Center",
             "Key Messages",
             "WPCQPF_sm2.gif",
             "WPCERO_sm2.gif",
             "Earliest Reasonable Arrival Time of Tropical-Storm-Force Winds",
             "Most Likely Arrival Time of Tropical-Storm-Force Winds",
-            "Tropical Storm Wind Speed Probability",
-            "50-knot Wind Speed Probability",
-            "Hurricane Wind Speed Probability"
+            "Tropical-Storm-Force Wind Speed Probabilities",
+            "50-knot (58 mph) Wind Speed Probabilities",
+            "Hurricane-Force Wind Speed Probabilities"
     )
     private var textProductUrl = ""
     private var office = "MIA"
@@ -146,6 +146,7 @@ class NhcStormActivity : BaseActivity() {
                 url = url.replace(ObjectDateTime.getYearString(), ObjectDateTime.getYearShortString())
             }
             b.url = url + imageUrls[index]
+            b.title = imageTitles[index]
         }
         bitmapsAttr = bitmapsAttr.filter { it.width > 100 }.toMutableList()
         bitmapsAttr.forEachIndexed { index, bitmapAttr ->
@@ -155,7 +156,7 @@ class NhcStormActivity : BaseActivity() {
             val image = Image(this, bitmapAttr, imagesPerRow)
             boxRows.last().addWidget(image)
             image.connect {
-                Route.image(this, bitmapAttr.url, "")
+                Route.image(this, bitmapAttr.url, bitmapAttr.title)
             }
         }
     }
