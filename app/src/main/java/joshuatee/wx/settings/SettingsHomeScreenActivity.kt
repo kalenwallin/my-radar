@@ -30,7 +30,6 @@ import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.ui.Fab
 import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectRecyclerView

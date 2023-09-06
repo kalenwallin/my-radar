@@ -62,7 +62,7 @@ class FabExtended {
             }
         }
 
-    var text
+    var text: CharSequence
         get() = fab.text
         set(newValue) {
             fab.text = newValue
@@ -85,14 +85,14 @@ class FabExtended {
         fab.translationZ = UIPreferences.fabElevationDepressed
     }
 
-    private fun setupFab(context: Context, text: String) {
-        if (UIPreferences.themeIsWhite) {
-            fab.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
-        } else {
-            fab.backgroundTintList = ColorStateList.valueOf(UtilityTheme.getPrimaryColorFromSelectedTheme(context, 2))
-        }
-        fab.text = text
-        fab.elevation = UIPreferences.fabElevation
-        fab.translationZ = UIPreferences.fabElevationDepressed
-    }
+//    private fun setupFab(context: Context, text: String) {
+//        if (UIPreferences.themeIsWhite) {
+//            fab.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
+//        } else {
+//            fab.backgroundTintList = ColorStateList.valueOf(UtilityTheme.getPrimaryColorFromSelectedTheme(context, 2))
+//        }
+//        fab.text = text
+//        fab.elevation = UIPreferences.fabElevation
+//        fab.translationZ = UIPreferences.fabElevationDepressed
+//    }
 }
