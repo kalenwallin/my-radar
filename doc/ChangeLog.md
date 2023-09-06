@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55827 2022_09_06
+
 ## 55826 2022_09_06
 * [FIX] crash in Alert detail (that does not have polygons present) caused by recent change
 * [FIX] more lint
