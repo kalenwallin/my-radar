@@ -51,8 +51,6 @@ object UtilityStorePreferences {
             editor.putString("LOC1_Y", "-97.451")
             editor.putString("LOC1_NWS", "OUN")
             editor.putString("LOC1_LABEL", "home")
-            editor.putString("ALERTS1", "true") // TODO FIXME does not do anything anymore?
-            editor.putString("CURRENT1", "true") // TODO FIXME does not do anything anymore?
             editor.putString("STATE", "Oklahoma")
             editor.putString("STATE_CODE", "OK")
             editor.putString("NWS1", "OUN")
