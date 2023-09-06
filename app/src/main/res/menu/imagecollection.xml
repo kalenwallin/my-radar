@@ -32,7 +32,7 @@
         app:showAsAction="always" />
     <item
         android:id="@+id/action_rtma"
-        android:title="RTMA"
+        android:title="@string/rtma"
         app:showAsAction="always" />
 </menu>
 

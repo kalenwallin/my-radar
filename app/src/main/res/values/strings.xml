@@ -20,6 +20,8 @@
 <resources>
     <string name="label_pin">Add shortcut to home screen</string>
     <string name="radar_shortcut">Radar</string>
+    <string name="radarIcon">Radar Icon</string>
+    <string name="rtma">RTMA</string>
     <string name="spcmesoanalysis_shortcut">SPC Mesoanalysis</string>
     <string name="ncepModels_shortcut">NCEP Models</string>
     <string name="spchref_shortcut">SPC HREF</string>
