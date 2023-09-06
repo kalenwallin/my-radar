@@ -3,6 +3,8 @@
 # Developer ChangeLog
 
 ## 55825 2022_09_06
+* [ADD] as mentioned in "Upcoming Changes" deprecated option "Prevent accidental exit" as this interferes with Google's
+        long term strategy for the back button
 * [ADD] Settings Playlist: use Floating button with text
 * [ADD] VAD Wind Profile text now shows as fixed width
 * [ADD] option "Models: use FAB" is removed as mentioned in Upcoming changes (added 2022-08-17)

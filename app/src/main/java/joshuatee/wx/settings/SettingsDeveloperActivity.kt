@@ -47,7 +47,7 @@ class SettingsDeveloperActivity : BaseActivity() {
             Switch(this, "Icons evenly spaced", "UI_ICONS_EVENLY_SPACED", R.string.icons_spacing_label),
             Switch(this, "NWS Text: remove line breaks", "NWS_TEXT_REMOVELINEBREAKS", R.string.nws_text_removelinebreak_label),
             Switch(this, "Main screen radar button (requires restart)", "UI_MAIN_SCREEN_RADAR_FAB", R.string.mainscreen_radar_button),
-            Switch(this, "Prevent accidental exit", "PREF_PREVENT_ACCIDENTAL_EXIT", R.string.prevent_accidental_exit_label),
+//            Switch(this, "Prevent accidental exit", "PREF_PREVENT_ACCIDENTAL_EXIT", R.string.prevent_accidental_exit_label),
             Switch(this, "Use AWC Radar Mosaic", "USE_AWC_MOSAIC", R.string.use_awc_mosaic),
             Switch(this, "Show VR button on main screen", "VR_BUTTON", R.string.vr_button_label),
             Switch(this, "Radar: immersive mode", "RADAR_IMMERSIVE_MODE", R.string.radar_immersive_mode_label),
