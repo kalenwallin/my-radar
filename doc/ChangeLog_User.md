@@ -7,9 +7,6 @@ FAQ can be accessed via Settings -> About
 Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md) impacting all or some users.
 
 ## 55826 2022_09_06 (BETA)
-* [NOTE] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
-  This will cause temporary breakage in certain parts of the program such as Windbarbs and Observations in Nexrad and static aviation graphics.
-  App updates will be issued as soon as possible after NWS moves over to the new website.
 * [NOTE] versions of Android prior to Android 7.1 (API Level 24 and below) will no longer supported after 2023-10-01.
 * [FIX] crash in Alert detail (that does not have polygons present) caused by recent change
 * [ADD] as mentioned in "Upcoming Changes" deprecated option "Prevent accidental exit" as this interferes with Google's
@@ -24,10 +21,9 @@ Please also review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob
   "Multipurpose radar icons" "Counties use high resolution data" "States use high resolution data" "Black background"
 
 ## 55824 2022_09_05 (BETA)
-* [NOTE] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
+* [POSTPONED, not happening 9/12 per SCN23-79] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on September 12, 2023
   This will cause temporary breakage in certain parts of the program such as Windbarbs and Observations in Nexrad and static aviation graphics.
   App updates will be issued as soon as possible after NWS moves over to the new website.
-* [NOTE] versions of Android prior to Android 7.1 (API Level 24 and below) will no longer supported after 2023-10-01.
 * [NOTE] setting "Prevent accidental exit" will be removed the settings where you need to hit the back button twice
           from the main screen (in Settings->UI) will be retired in the next release due to Google's long term strategy
           (this was added to upcoming changes on 2022-09-01)
