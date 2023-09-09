@@ -52,7 +52,9 @@ class SpcSwoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // 2: "sound" (optional)
     //
 
-    companion object { const val NUMBER = "" }
+    companion object {
+        const val NUMBER = ""
+    }
 
     private val bitmaps = MutableList(5) { UtilityImg.getBlankBitmap() }
     private var urls = listOf<String>()

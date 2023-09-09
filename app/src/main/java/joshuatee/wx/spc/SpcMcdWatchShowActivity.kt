@@ -50,7 +50,9 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // 2: type such as "MCD", "WATCH", "MPD"
     //
 
-    companion object { const val NUMBER = "" }
+    companion object {
+        const val NUMBER = ""
+    }
 
     private var number = ""
     private lateinit var arguments: Array<String>

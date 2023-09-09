@@ -57,7 +57,9 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // 2: product ( always LSR )
     //
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private var firstTime = true
     private var wfo = ""
@@ -108,7 +110,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (audioPlayMenu(item.itemId, lsrList.toString(), "LSR",  wfo)) {
+        if (audioPlayMenu(item.itemId, lsrList.toString(), "LSR", wfo)) {
             return true
         }
         when (item.itemId) {
@@ -147,6 +149,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
                     }
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -173,7 +176,7 @@ class LsrByWfoActivity : AudioPlayActivity(), OnMenuItemClickListener {
         )
     }
 
-    private fun download(i: Int , version: Int) {
+    private fun download(i: Int, version: Int) {
         lsrList[i] = DownloadText.byProduct("LSR$wfo", version)
     }
 

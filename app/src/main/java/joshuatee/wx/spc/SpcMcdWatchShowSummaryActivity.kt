@@ -52,7 +52,9 @@ class SpcMcdWatchShowSummaryActivity : BaseActivity() {
     // - "wat" or "mcd"
     //
 
-    companion object { const val NO = "" }
+    companion object {
+        const val NO = ""
+    }
 
     private var number = ""
     private var url = ""

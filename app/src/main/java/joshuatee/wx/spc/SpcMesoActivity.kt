@@ -64,7 +64,9 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
     // arg3 - pref model token and hash lookup
     //
 
-    companion object { var INFO = "" }
+    companion object {
+        var INFO = ""
+    }
 
     private var sector = "19"
     private var curImg = 0
@@ -201,15 +203,15 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                         displayData.bitmaps[it] = UtilitySpcMesoInputOutput.getImage(this, displayData.param[it], sector, layers)
                     }
                 }
-        )  {
+        ) {
             (0 until numPanes).forEach {
-                    if (numPanes > 1) {
-                        UtilityImg.resizeViewAndSetImage(this, displayData.bitmaps[it], displayData.image[it].get() as ImageView)
-                        displayData.image[it].imageLoaded = true
-                    } else {
-                        displayData.image[it].set(displayData.bitmaps[it])
-                    }
-                    displayData.image[it].setMaxZoom(4.0f)
+                if (numPanes > 1) {
+                    UtilityImg.resizeViewAndSetImage(this, displayData.bitmaps[it], displayData.image[it].get() as ImageView)
+                    displayData.image[it].imageLoaded = true
+                } else {
+                    displayData.image[it].set(displayData.bitmaps[it])
+                }
+                displayData.image[it].setMaxZoom(4.0f)
             }
             displayData.image.forEachIndexed { index, touchImage ->
                 touchImage.firstRun(prefModel + numPanes.toString() + index.toString())
@@ -222,10 +224,11 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun getAnimate(frames: Int) {
         displayData.objectAnimates.forEachIndexed { index, objectAnimate ->
-            objectAnimate.animateClicked({}) { UtilitySpcMesoInputOutput.getAnimation(
-                    displayData.param[index],
-                    sector,
-                    frames)
+            objectAnimate.animateClicked({}) {
+                UtilitySpcMesoInputOutput.getAnimation(
+                        displayData.param[index],
+                        sector,
+                        frames)
             }
         }
     }
@@ -326,6 +329,7 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     else -> showProductInFavList(it)
                 }
             }
+
             R.id.action_animate -> {
                 if (displayData.objectAnimates[0].isRunning()) {
                     displayData.objectAnimates.forEach {
@@ -335,21 +339,23 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
                 }
             }
+
             R.id.action_a6 -> getAnimate(6)
             R.id.action_a12 -> getAnimate(12)
             R.id.action_a18 -> getAnimate(18)
             R.id.action_pause -> displayData.objectAnimates[0].pause()
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
-                    checkOverlayPerms()
+                checkOverlayPerms()
+            } else {
+                if (numPanes == 1) {
+                    val title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[0]
+                    UtilityShare.bitmap(this, title, displayData.bitmaps[0])
                 } else {
-                    if (numPanes == 1) {
-                        val title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[0]
-                        UtilityShare.bitmap(this, title, displayData.bitmaps[0])
-                    } else {
-                        val title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[curImg]
-                        UtilityShare.bitmap(this, title, displayData.bitmaps[curImg])
-                    }
+                    val title = UtilitySpcMeso.sectorMap[sector] + " - " + displayData.paramLabel[curImg]
+                    UtilityShare.bitmap(this, title, displayData.bitmaps[curImg])
                 }
+            }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true

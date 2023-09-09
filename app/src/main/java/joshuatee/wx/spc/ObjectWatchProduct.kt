@@ -62,17 +62,20 @@ internal class ObjectWatchProduct(val type: PolygonType, productNumber: String) 
                 title = "Watch $productNumber"
                 prod = "SPCWAT$productNumber"
             }
+
             PolygonType.MCD -> {
                 imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/mcd$productNumber.png"
                 textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/md$productNumber.html"
                 title = "MCD $productNumber"
                 prod = "SPCMCD$productNumber"
             }
+
             PolygonType.MPD -> {
                 imgUrl = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/images/mcd$productNumber.gif"
                 title = "MPD $productNumber"
                 prod = "WPCMPD$productNumber"
             }
+
             else -> {}
         }
     }
@@ -123,7 +126,7 @@ internal class ObjectWatchProduct(val type: PolygonType, productNumber: String) 
     val textForSubtitle: String
         get() {
             var subTitle = text.parse("Areas affected...(.*?)\n")
-            if (subTitle == "" ) {
+            if (subTitle == "") {
                 subTitle = text.parse("Watch for (.*?)<BR>").condenseSpace()
             }
             return subTitle

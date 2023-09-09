@@ -48,7 +48,9 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
     // 1: day
     //
 
-    companion object { const val NO = "" }
+    companion object {
+        const val NO = ""
+    }
 
     private var day = ""
     private var state = ""
@@ -105,6 +107,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
             R.id.action_sector -> ObjectDialogue.generic(this, statesLower48, ::getContent) {
                 state = statesLower48[it].split(":")[0]
             }
+
             R.id.action_share -> UtilityShare.text(this, "$state SWO D$day", "", bitmaps) // UtilityShare.bitmap(this, "$state SWO D$day", touchImage)
             else -> return super.onOptionsItemSelected(item)
         }

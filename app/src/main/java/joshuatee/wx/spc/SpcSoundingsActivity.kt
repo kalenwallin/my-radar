@@ -51,7 +51,9 @@ import joshuatee.wx.util.UtilityShare
 
 class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private var imgUrl = ""
     private lateinit var touchImage: TouchImage
@@ -173,6 +175,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
                     }
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true

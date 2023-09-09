@@ -65,7 +65,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // 1: string "yesterday" or "today"
     //
 
-    companion object { const val DAY = "" }
+    companion object {
+        const val DAY = ""
+    }
 
     private var dayArgument = ""
     private var imgUrl = ""
@@ -197,7 +199,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         var stormCnt = -3
         stormReports.forEachIndexed { k, stormReport ->
             val isHeader = stormReport.title == "Tornado Reports" || stormReport.title == "Wind Reports" || stormReport.title == "Hail Reports"
-            if (filter == "All" || stormReport.state == filter || isHeader ) {
+            if (filter == "All" || stormReport.state == filter || isHeader) {
                 stormCnt += 1
                 if (stormReport.state != "") {
                     val freq3 = mapState[stormReport.state]
