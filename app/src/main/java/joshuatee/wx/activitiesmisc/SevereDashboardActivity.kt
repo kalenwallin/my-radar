@@ -66,14 +66,14 @@ class SevereDashboardActivity : BaseActivity() {
     private lateinit var boxWarnings: VBox
     private var downloadTimer = DownloadTimer("SEVERE_DASHBOARD_ACTIVITY")
     private val watchesByType = mapOf(
-        PolygonType.WATCH to SevereNotice(PolygonType.WATCH),
-        PolygonType.MCD to SevereNotice(PolygonType.MCD),
-        PolygonType.MPD to SevereNotice(PolygonType.MPD),
+            PolygonType.WATCH to SevereNotice(PolygonType.WATCH),
+            PolygonType.MCD to SevereNotice(PolygonType.MCD),
+            PolygonType.MPD to SevereNotice(PolygonType.MPD),
     )
     private val warningsByType = mapOf(
-        PolygonWarningType.TornadoWarning to SevereWarning(PolygonWarningType.TornadoWarning),
-        PolygonWarningType.ThunderstormWarning to SevereWarning(PolygonWarningType.ThunderstormWarning),
-        PolygonWarningType.FlashFloodWarning to SevereWarning(PolygonWarningType.FlashFloodWarning),
+            PolygonWarningType.TornadoWarning to SevereWarning(PolygonWarningType.TornadoWarning),
+            PolygonWarningType.ThunderstormWarning to SevereWarning(PolygonWarningType.ThunderstormWarning),
+            PolygonWarningType.FlashFloodWarning to SevereWarning(PolygonWarningType.FlashFloodWarning),
     )
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -124,7 +124,8 @@ class SevereDashboardActivity : BaseActivity() {
         watchesByType[type]!!.getBitmaps(PolygonWatch.byType[type]!!.storage.value)
     }
 
-    @Synchronized private fun updateWarnings() {
+    @Synchronized
+    private fun updateWarnings() {
         boxWarnings.removeChildrenAndLayout()
         listOf(PolygonWarningType.TornadoWarning, PolygonWarningType.ThunderstormWarning, PolygonWarningType.FlashFloodWarning).forEach {
             val severeWarning = warningsByType[it]!!
@@ -134,7 +135,7 @@ class SevereDashboardActivity : BaseActivity() {
                     if (w.isCurrent) {
                         val cardDashAlertItem = CardDashAlertItem(this, w)
                         boxWarnings.addWidget(cardDashAlertItem)
-                        cardDashAlertItem.connect { Route.hazard(this, w.url)  }
+                        cardDashAlertItem.connect { Route.hazard(this, w.url) }
                     }
                 }
             }
@@ -162,7 +163,8 @@ class SevereDashboardActivity : BaseActivity() {
         return subTitle
     }
 
-    @Synchronized private fun showItems() {
+    @Synchronized
+    private fun showItems() {
         boxImages.removeChildrenAndLayout()
         boxRows.clear()
         numbers = mutableListOf("USWARN", "STORM_REPORTS")
