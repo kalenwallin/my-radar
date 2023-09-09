@@ -60,6 +60,7 @@ class CapAlert {
     private var tornadoThreat = ""
     var motion = ""
     var extended = ""
+
     // used for XML
     private var polygon = ""
 
@@ -196,10 +197,10 @@ class CapAlert {
         private fun getWarningsFromJson(html: String): List<String> {
             val data = html.replace("\n", "").replace(" ", "")
             val points = data.parseFirst(RegExp.warningLatLonPattern)
-                             .replace("[", "")
-                             .replace("]", "")
-                             .replace(",", " ")
-                             .replace("-", "")
+                    .replace("[", "")
+                    .replace("]", "")
+                    .replace(",", " ")
+                    .replace("-", "")
             return points.split(" ")
         }
     }
