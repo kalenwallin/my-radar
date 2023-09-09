@@ -1607,7 +1607,7 @@ public class ImageMap extends AppCompatImageView {
             // bubble was tapped, notify listeners
             if (mCallbackList != null) {
                 for (OnImageMapClickedHandler h : mCallbackList) {
-                    h.onBubbleClicked(_a.getId());
+                    h.onBubbleClicked(); // lint: remove arg _a.getId()
                 }
             }
         }
@@ -1627,6 +1627,6 @@ public class ImageMap extends AppCompatImageView {
          * Info bubble associated with area 'id' has been tapped
          * param id
          */
-        void onBubbleClicked(int id);
+        void onBubbleClicked();  // lint: remove arg int id
     }
 }
