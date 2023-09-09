@@ -223,8 +223,8 @@
 ## 55802 2022_06_13
 
 * [FIX] crash due to not handling empty list at
-  joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime (UtilityModelSpcSrefInputOutput.kt:
-    47)
+  joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime line 47
+  UtilityModelSpcSrefInputOutput.kt
 * [FIX] NSSL WRF model activity was not working at all
 * [FIX] SPC Meso, selected image was not being saved when using backarrow or keyboard in chromeOS
 
