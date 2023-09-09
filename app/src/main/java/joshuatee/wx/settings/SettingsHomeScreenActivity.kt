@@ -130,6 +130,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                 UIPreferences.homescreenFav = UIPreferences.homeScreenFavDefault
                 updateList()
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -211,12 +212,12 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     }
 
     private fun findPositionRadarNexrad(key: String) = GlobalArrays.radars
-                .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
-                ?.let { "$it (NEXRAD)" } ?: ""
+            .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
+            ?.let { "$it (NEXRAD)" } ?: ""
 
     private fun findPositionRadarTdwr(key: String) = GlobalArrays.tdwrRadars
-                .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
-                ?.let { "$it (TDWR)" } ?: ""
+            .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
+            ?.let { "$it (TDWR)" } ?: ""
 
     override fun onStop() {
         if (UIPreferences.homescreenFav != homeScreenFavOrig) {
@@ -235,6 +236,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
                     super.onStop()
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -242,7 +244,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
     private fun prodClicked(position: Int) {
         val bottomSheetFragment = BottomSheetFragment(this, position, recyclerView.getItem(position), false)
-        with (bottomSheetFragment) {
+        with(bottomSheetFragment) {
             functions = listOf(::deleteItem, ::moveUp, ::moveDown)
             labelList = listOf("Delete Item", "Move Up", "Move Down")
             show(supportFragmentManager, bottomSheetFragment.tag)

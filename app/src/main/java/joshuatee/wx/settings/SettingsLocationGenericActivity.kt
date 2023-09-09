@@ -67,7 +67,9 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     // arg1 location number
     //
 
-    companion object { const val LOC_NUM = "" }
+    companion object {
+        const val LOC_NUM = ""
+    }
 
     // This controls whether or not the title should update based on
     // If this is a location edit (show)
@@ -170,15 +172,15 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
         val label = editTextLabel.text.toString()
         FutureText2(
                 { Location.save(this, locationNumber, lat, lon, label) })
-                { saveStatus ->
-                    PopupMessage(relativeLayout, saveStatus, PopupMessage.short)
-                    updateSubTitle()
-                    if (lat.startsWith("CANADA:")) {
-                        settingsLocationGenericSwitches.notificationsCanada(true)
-                    } else {
-                        settingsLocationGenericSwitches.notificationsCanada(false)
-                    }
-                }
+        { saveStatus ->
+            PopupMessage(relativeLayout, saveStatus, PopupMessage.short)
+            updateSubTitle()
+            if (lat.startsWith("CANADA:")) {
+                settingsLocationGenericSwitches.notificationsCanada(true)
+            } else {
+                settingsLocationGenericSwitches.notificationsCanada(false)
+            }
+        }
     }
 
     override fun onStop() {
@@ -241,9 +243,11 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             UIPreferences.themeIsWhite -> {
                 autoCompleteTextView.setDropDownBackgroundResource(R.drawable.dr_white)
             }
+
             Utility.isThemeAllBlack() -> {
                 autoCompleteTextView.setDropDownBackgroundResource(R.drawable.dr_black)
             }
+
             else -> {
                 autoCompleteTextView.setDropDownBackgroundResource(R.drawable.dr_dark_blue)
             }
@@ -286,6 +290,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
                 actionGps()
                 true
             }
+
             else -> super.onOptionsItemSelected(item)
         }
     }

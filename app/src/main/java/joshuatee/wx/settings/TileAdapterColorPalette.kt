@@ -54,7 +54,7 @@ internal class TileAdapterColorPalette(private val itemList: List<TileObjectColo
     override fun getItemCount() = this.itemList.size
 
     internal inner class RecyclerViewHoldersColorPalette(itemView: View) :
-        RecyclerView.ViewHolder(itemView), View.OnClickListener {
+            RecyclerView.ViewHolder(itemView), View.OnClickListener {
 
         val imageView: ImageView
 
@@ -65,18 +65,24 @@ internal class TileAdapterColorPalette(private val itemList: List<TileObjectColo
             itemView.setOnClickListener(this)
         }
 
-        override fun onClick(v: View) { myClickListener!!.onItemClick(layoutPosition) }
+        override fun onClick(v: View) {
+            myClickListener!!.onItemClick(layoutPosition)
+        }
     }
 
     fun setListener(fn: (Int) -> Unit) {
-        myClickListener = object : MyClickListener { override fun onItemClick(position: Int) {
-            selectedListItem = position
-            notifyItemRangeChanged(0, itemList.size)
-            fn(position)
-        } }
+        myClickListener = object : MyClickListener {
+            override fun onItemClick(position: Int) {
+                selectedListItem = position
+                notifyItemRangeChanged(0, itemList.size)
+                fn(position)
+            }
+        }
     }
 
-    interface MyClickListener { fun onItemClick(position: Int) }
+    interface MyClickListener {
+        fun onItemClick(position: Int)
+    }
 
     companion object {
         private var myClickListener: MyClickListener? = null

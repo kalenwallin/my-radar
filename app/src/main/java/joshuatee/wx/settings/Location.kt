@@ -74,7 +74,9 @@ object Location {
 
     var currentLocationStr: String
         get() = (currentLocation + 1).toString()
-        set(currentLocationStr) { currentLocation = To.int(currentLocationStr) - 1 }
+        set(currentLocationStr) {
+            currentLocation = To.int(currentLocationStr) - 1
+        }
 
     val state get() = locations.getOrNull(currentLocation)?.state ?: "MI"
 

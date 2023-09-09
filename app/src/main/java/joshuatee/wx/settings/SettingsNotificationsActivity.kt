@@ -68,9 +68,9 @@ class SettingsNotificationsActivity : BaseActivity() {
         box.addWidget(CardText(this, "Notification sound chooser", UIPreferences.textSizeNormal, { notifSoundPicker() }, UIPreferences.paddingSettings))
         box.addWidget(CardText(this, "WFO notification filter", UIPreferences.textSizeNormal, { showWFONotificationFilterDialogue() }, UIPreferences.paddingSettings))
         box.addWidget(CardText(this,
-            "Text product notifications: " + NotificationTextProduct.showAll(),
-            UIPreferences.textSizeNormal,
-            UIPreferences.paddingSettings
+                "Text product notifications: " + NotificationTextProduct.showAll(),
+                UIPreferences.textSizeNormal,
+                UIPreferences.paddingSettings
         ))
     }
 
@@ -145,8 +145,7 @@ class SettingsNotificationsActivity : BaseActivity() {
     }
 
     // https://developer.android.com/training/basics/intents/result#register
-    private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        result: ActivityResult ->
+    private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
         if (result.resultCode == Activity.RESULT_OK) {
             val data = result.data
             val uri = data!!.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)

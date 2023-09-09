@@ -71,7 +71,7 @@ class SettingsRadarActivity : BaseActivity() {
                 Switch(this, "Warnings (TST/TOR/FFW)", "COD_WARNINGS_DEFAULT", R.string.cod_warnings_default_label)
         )
         PolygonWarning.byType.values.forEach {
-            if (it.type != PolygonWarningType.FlashFloodWarning &&  it.type != PolygonWarningType.ThunderstormWarning && it.type != PolygonWarningType.TornadoWarning) {
+            if (it.type != PolygonWarningType.FlashFloodWarning && it.type != PolygonWarningType.ThunderstormWarning && it.type != PolygonWarningType.TornadoWarning) {
                 box.addWidget(
                         Switch(this, it.name, it.prefTokenEnabled, R.string.cod_warnings_default_label)
                 )

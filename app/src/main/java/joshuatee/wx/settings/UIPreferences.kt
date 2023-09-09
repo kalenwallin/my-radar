@@ -51,7 +51,8 @@ object UIPreferences {
     var translateText = false
     private var nwsTextRemovelinebreaks = false
     var recordScreenShare = false
-//    var prefPreventAccidentalExit = false
+
+    //    var prefPreventAccidentalExit = false
     var backgroundColor = Color.WHITE
     var colorNotif = 0
     var colorBlack = 0
@@ -121,15 +122,15 @@ object UIPreferences {
     const val homeScreenFavDefault = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
 
     fun initPreferences(context: Context) {
-        useNwsApi = Utility.readPref(context,"USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
-        useNwsApiForHourly = Utility.readPref(context,"USE_NWS_API_HOURLY", "true").startsWith("t")
-        useAwcMosaic = Utility.readPref(context,"USE_AWC_MOSAIC", "false").startsWith("t")
-        navDrawerMainScreen = Utility.readPref(context,"NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
-        navDrawerMainScreenOnRight = Utility.readPref(context,"NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
+        useNwsApi = Utility.readPref(context, "USE_NWS_API_SEVEN_DAY", "false").startsWith("t")
+        useNwsApiForHourly = Utility.readPref(context, "USE_NWS_API_HOURLY", "true").startsWith("t")
+        useAwcMosaic = Utility.readPref(context, "USE_AWC_MOSAIC", "false").startsWith("t")
+        navDrawerMainScreen = Utility.readPref(context, "NAV_DRAWER_MAIN_SCREEN", "false").startsWith("t")
+        navDrawerMainScreenOnRight = Utility.readPref(context, "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", "true").startsWith("t")
         if (UtilityUI.isTablet()) {
             normalTextSizeDefault = 18
         }
-        normalTextSize = Utility.readPrefInt(context,"TEXTVIEW_FONT_SIZE", normalTextSizeDefault) // 14 16 21
+        normalTextSize = Utility.readPrefInt(context, "TEXTVIEW_FONT_SIZE", normalTextSizeDefault) // 14 16 21
         textSizeSmall = UtilityUI.spToPx(normalTextSize - 2, context)
         textSizeNormal = UtilityUI.spToPx(normalTextSize, context)
         textSizeLarge = UtilityUI.spToPx(normalTextSize + 5, context)
@@ -167,9 +168,9 @@ object UIPreferences {
             backgroundColor = Color.WHITE
             themeIsWhite = false
         }
-        tabHeaders[0] = Utility.readPref(context,"TAB1_HEADER", "LOCAL")
-        tabHeaders[1] = Utility.readPref(context,"TAB2_HEADER", "SPC")
-        tabHeaders[2] = Utility.readPref(context,"TAB3_HEADER", "MISC")
+        tabHeaders[0] = Utility.readPref(context, "TAB1_HEADER", "LOCAL")
+        tabHeaders[1] = Utility.readPref(context, "TAB2_HEADER", "SPC")
+        tabHeaders[2] = Utility.readPref(context, "TAB3_HEADER", "MISC")
         widgetPreventTap = getInitialPreference("UI_WIDGET_PREVENT_TAP", "")
         fullscreenMode = getInitialPreference("FULLSCREEN_MODE", "false")
         lockToolbars = getInitialPreference("LOCK_TOOLBARS", "false")

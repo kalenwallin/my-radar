@@ -46,7 +46,9 @@ import joshuatee.wx.util.UtilityShare
 
 class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private lateinit var arguments: Array<String>
     private var formattedDate = ""
@@ -173,22 +175,22 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
 
     private fun convertPalette(txt: String): String {
         var txtLocal = txt
-                        .replace("color", "Color")
-                        .replace("product", "#product")
-                        .replace("unit", "#unit")
-                        .replace("step", "#step")
-                        .replace(":", " ")
-                        .trim { it <= ' ' }.replace(" +".toRegex(), " ")
-                        .trim { it <= ' ' }.replace(" ".toRegex(), ",")
-                        .replace("\\s".toRegex(), "")
+                .replace("color", "Color")
+                .replace("product", "#product")
+                .replace("unit", "#unit")
+                .replace("step", "#step")
+                .replace(":", " ")
+                .trim { it <= ' ' }.replace(" +".toRegex(), " ")
+                .trim { it <= ' ' }.replace(" ".toRegex(), ",")
+                .replace("\\s".toRegex(), "")
         val lines = txtLocal.split(GlobalVariables.newline.toRegex()).dropLastWhile { it.isEmpty() }
         if (lines.size < 3) {
             txtLocal = txtLocal.replace("Color", GlobalVariables.newline + "Color")
         }
         txtLocal = txtLocal.replace("Step", GlobalVariables.newline + "#Step")
-                           .replace("Units", GlobalVariables.newline + "#Units")
-                           .replace("ND", GlobalVariables.newline + "#ND")
-                           .replace("RF", GlobalVariables.newline + "#RF")
+                .replace("Units", GlobalVariables.newline + "#Units")
+                .replace("ND", GlobalVariables.newline + "#ND")
+                .replace("RF", GlobalVariables.newline + "#RF")
         return txtLocal
     }
 }

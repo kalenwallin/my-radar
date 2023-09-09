@@ -104,6 +104,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
                         TileObjectColorPalette(it, toolbar, prefToken, this, type, false)
                     }
                 }
+
                 99 -> {
                     listOf("CODENH", "AF", "EAK").forEach {
                         allItems.add(TileObjectColorPalette(it, toolbar, prefToken, this, type, true))
@@ -113,6 +114,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
                         TileObjectColorPalette(it, toolbar, prefToken, this, type, false)
                     }
                 }
+
                 else -> {
                     listOf("CODENH").forEach {
                         allItems.add(TileObjectColorPalette(it, toolbar, prefToken, this, type, true))

@@ -31,7 +31,7 @@ import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 
 class SettingsLocationGenericSwitches(context: Activity, box: VBox, locationNumber: String, editTextLabel: EditText) {
-    
+
     private var alertRadar1Sw: Switch
     private var alertSoundSw: Switch
     private var alert7Day1Sw: Switch
@@ -41,7 +41,7 @@ class SettingsLocationGenericSwitches(context: Activity, box: VBox, locationNumb
     private var alertSwoSw: Switch
     private var alertSpcfwSw: Switch
     private var alertWpcmpdSw: Switch
-    
+
     init {
         var alertNotificationCurrent = Utility.readPref(context, "ALERT" + locationNumber + "_NOTIFICATION", "false")
         var alertNotificationRadarCurrent = Utility.readPref(context, "ALERT_NOTIFICATION_RADAR$locationNumber", "false")
@@ -123,7 +123,7 @@ class SettingsLocationGenericSwitches(context: Activity, box: VBox, locationNumb
                 alertSwoSw,
                 alertSpcfwSw,
                 alertWpcmpdSw
-        ).forEach{
+        ).forEach {
             box.addWidget(it)
         }
     }
@@ -138,7 +138,7 @@ class SettingsLocationGenericSwitches(context: Activity, box: VBox, locationNumb
                 alertSwoSw,
                 alertSpcfwSw,
                 alertWpcmpdSw
-        ).forEach{
+        ).forEach {
             it.visibility = visibility
         }
     }
