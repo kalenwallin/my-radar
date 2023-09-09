@@ -56,7 +56,9 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // 1: text product (lower case)
     //
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private lateinit var arguments: Array<String>
     private var product = ""
@@ -149,6 +151,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 NotificationTextProduct.toggle(this, box.get(), product.uppercase(Locale.US))
                 updateSubmenuNotificationText()
             }
+
             R.id.action_share -> UtilityShare.text(this, product, textToShare)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -173,6 +176,7 @@ class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                     }
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true

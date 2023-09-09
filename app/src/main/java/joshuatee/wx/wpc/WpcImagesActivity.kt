@@ -43,7 +43,9 @@ import joshuatee.wx.util.UtilityShare
 
 class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private var timePeriod = 1
     private lateinit var navDrawerCombo: NavDrawerCombo
@@ -149,16 +151,19 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
                 timePeriod += 1
                 getContent()
             }
+
             R.id.action_back -> {
                 timePeriod -= 1
                 getContent()
             }
+
             R.id.action_share -> {
                 if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
                     checkOverlayPerms()
                 } else
                     UtilityShare.bitmap(this, navDrawerCombo.getLabel(), touchImage)
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true

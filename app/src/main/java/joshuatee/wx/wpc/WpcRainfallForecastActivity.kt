@@ -47,7 +47,9 @@ class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener
     // 1: day
     //
 
-    companion object { const val NUMBER = "" }
+    companion object {
+        const val NUMBER = ""
+    }
 
     private var product = ""
     private var imageUrl = ""
