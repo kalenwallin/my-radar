@@ -111,9 +111,6 @@ class ObjectImageMap(
             }
             fn(mapFn(id))
         }
-
-        // override fun onBubbleClicked() {} // remove arg id: Int
-
     }
 
     private fun setupImageMap(toolbar: ObjectToolbar, toolbarBottom: ObjectToolbar) {
