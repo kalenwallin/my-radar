@@ -412,7 +412,7 @@ public class ImageMap extends AppCompatImageView {
             if (shape.equalsIgnoreCase("rect")) {
                 String[] v = coords.split(",");
                 if (v.length == 4) {
-                    a = new RectArea(_id, name, Float.parseFloat(v[0]),
+                    a = new RectArea(_id, Float.parseFloat(v[0]),
                             Float.parseFloat(v[1]),
                             Float.parseFloat(v[2]),
                             Float.parseFloat(v[3]));
@@ -421,14 +421,14 @@ public class ImageMap extends AppCompatImageView {
             if (shape.equalsIgnoreCase("circle")) {
                 String[] v = coords.split(",");
                 if (v.length == 3) {
-                    a = new CircleArea(_id, name, Float.parseFloat(v[0]),
+                    a = new CircleArea(_id, Float.parseFloat(v[0]),
                             Float.parseFloat(v[1]),
                             Float.parseFloat(v[2])
                     );
                 }
             }
             if (shape.equalsIgnoreCase("poly")) {
-                a = new PolyArea(_id, name, coords);
+                a = new PolyArea(_id, coords);
             }
             if (a != null) {
                 addArea(a);
@@ -1310,7 +1310,7 @@ public class ImageMap extends AppCompatImageView {
         final float _bottom;
 
 
-        RectArea(int id, String name, float left, float top, float right, float bottom) {
+        RectArea(int id, float left, float top, float right, float bottom) { // remove 2nd arg String name
             super(id); // remove 2nd arg name
             _left = left;
             _top = top;
@@ -1357,7 +1357,7 @@ public class ImageMap extends AppCompatImageView {
         int left = -1;
         int right = -1;
 
-        PolyArea(int id, String name, String coords) {
+        PolyArea(int id, String coords) { // remove 2nd arg String name
             super(id); // remove 2nd arg name
 
             // split the list of coordinates into points of the
@@ -1453,7 +1453,7 @@ public class ImageMap extends AppCompatImageView {
         final float _y;
         final float _radius;
 
-        CircleArea(int id, String name, float x, float y, float radius) {
+        CircleArea(int id, float x, float y, float radius) { // remove 2nd arg String name
             super(id); // remove 2nd arg name
             _x = x;
             _y = y;
