@@ -24,6 +24,7 @@ package joshuatee.wx.nhc
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import androidx.core.content.IntentCompat
 import joshuatee.wx.getImage
 import joshuatee.wx.R
 import joshuatee.wx.notifications.NotificationNhc
@@ -52,7 +53,9 @@ class NhcStormActivity : BaseActivity() {
     //  1: object ObjectNhcStormDetails
     //
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private lateinit var stormData: NhcStormDetails
     private var product = ""
@@ -64,15 +67,15 @@ class NhcStormActivity : BaseActivity() {
     private var imagesPerRow = 2
     private val boxRows = mutableListOf<HBox>()
     private val imageUrls = listOf(
-        "_5day_cone_with_line_and_wind_sm2.png",
-        "_key_messages.png",
-        "WPCQPF_sm2.gif",
-        "WPCERO_sm2.gif",
-        "_earliest_reasonable_toa_34_sm2.png",
-        "_most_likely_toa_34_sm2.png",
-        "_wind_probs_34_F120_sm2.png",
-        "_wind_probs_50_F120_sm2.png",
-        "_wind_probs_64_F120_sm2.png"
+            "_5day_cone_with_line_and_wind_sm2.png",
+            "_key_messages.png",
+            "WPCQPF_sm2.gif",
+            "WPCERO_sm2.gif",
+            "_earliest_reasonable_toa_34_sm2.png",
+            "_most_likely_toa_34_sm2.png",
+            "_wind_probs_34_F120_sm2.png",
+            "_wind_probs_50_F120_sm2.png",
+            "_wind_probs_64_F120_sm2.png"
     )
     private val imageTitles = listOf(
             "Coastal Watches/Warnings and Forecast Cone for Storm Center",
@@ -97,6 +100,7 @@ class NhcStormActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc_storm, false)
         stormData = intent.getSerializableExtra(URL) as NhcStormDetails
+//        stormData = IntentCompat.getParcelableExtra(intent, URL, NhcStormDetails::class.java)!!
         setTitle(stormData.name + " " + stormData.classification, stormData.forTopHeader())
         box = VBox.fromResource(this)
         boxImage = VBox(this)
