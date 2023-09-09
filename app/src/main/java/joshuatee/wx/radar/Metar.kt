@@ -47,6 +47,7 @@ internal object Metar {
     // 4 is for the main screen
     // 5 is for canvas
     val data = List(6) { MetarData() }
+
     // A data structure (map) consisting of a Lat/Lon string array for each Obs site
     private val obsLatLon = mutableMapOf<String, Array<String>>()
     val timer = DownloadTimer("METAR")
@@ -127,6 +128,8 @@ internal object Metar {
                     } else {
                         ovcInt
                     }
+
+                    @Suppress("KotlinConstantConditions")
                     val aviationColor = if (visInt > 5 && lowestCig > 3000) {
                         Color.GREEN
                     } else if (visInt in 3..5 || lowestCig in 1000..3000) {
@@ -177,11 +180,11 @@ internal object Metar {
                         if (latLon[0] != "0.0") {
                             obsAl.add(latLon[0] + ":" + latLon[1] + ":" + temperature + "/" + dewPoint)
                             obsAlExt.add(
-                                latLon[0] + ":" + latLon[1] + ":" + temperature + "/" + dewPoint + " (" + obsSite + ")"
-                                        + GlobalVariables.newline + pressureBlob + " - " + visBlobDisplay
-                                        + GlobalVariables.newline + windBlob
-                                        + GlobalVariables.newline + conditionsBlob
-                                        + GlobalVariables.newline + timeBlob
+                                    latLon[0] + ":" + latLon[1] + ":" + temperature + "/" + dewPoint + " (" + obsSite + ")"
+                                            + GlobalVariables.newline + pressureBlob + " - " + visBlobDisplay
+                                            + GlobalVariables.newline + windBlob
+                                            + GlobalVariables.newline + conditionsBlob
+                                            + GlobalVariables.newline + timeBlob
                             )
                             if (validWind) {
                                 obsAlWb.add(latLon[0] + ":" + latLon[1] + ":" + windDir + ":" + windInKt)
@@ -215,7 +218,8 @@ internal object Metar {
         }
     }
 
-    @Synchronized private fun initObsMap(context: Context) {
+    @Synchronized
+    private fun initObsMap(context: Context) {
         if (obsLatLon.isEmpty()) {
             val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
@@ -245,13 +249,14 @@ internal object Metar {
     // K1BM 47.2833333333 -110.366666667
     // K1BW 41.5166666667 -104.0
     //
-    @Synchronized private fun readData(context: Context) {
+    @Synchronized
+    private fun readData(context: Context) {
         if (metarSites.isEmpty()) {
             val metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
             val metarDataAsList = metarDataRaw.split("\n").dropLastWhile { it.isEmpty() }
             metarDataAsList.forEach {
                 val tokens = it.split(" ")
-                metarSites.add(RID(tokens[0], LatLon(tokens[1], tokens[2]),0))
+                metarSites.add(RID(tokens[0], LatLon(tokens[1], tokens[2]), 0))
             }
         }
     }
