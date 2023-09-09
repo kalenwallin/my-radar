@@ -29,7 +29,8 @@ android {
 
     defaultConfig {
         applicationId "joshuatee.wx"
-        minSdkVersion 23
+        // 2023-09-09 changed from 23 to 25
+        minSdkVersion 25
         targetSdkVersion 33
         // Stops the Gradle plugin’s automatic rasterization of vectors (2016_02_25 add 23.2 )
         vectorDrawables.useSupportLibrary = true

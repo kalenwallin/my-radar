@@ -5,6 +5,8 @@
 ## 55830 2022_09_09
 
 * [REF] lint and format
+* [ADD] in build.gradle change to "minSdkVersion 25" from "minSdkVersion 23" as mentioned in
+  upcoming changes
 
 ## 55829 2022_09_09
 
