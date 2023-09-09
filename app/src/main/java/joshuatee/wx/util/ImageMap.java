@@ -1253,7 +1253,7 @@ public class ImageMap extends AppCompatImageView {
         final int _id;
         String _name;
         HashMap<String, String> _values;
-        Bitmap _decoration = null;
+        final Bitmap _decoration = null;
 
         Area(int id, String name) {
             _id = id;
