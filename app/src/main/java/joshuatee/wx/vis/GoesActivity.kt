@@ -55,7 +55,9 @@ class GoesActivity : VideoRecordActivity() {
     //  arg2 (optional): product (ie "09", "23" is lightning) or for NHC ""
     //
 
-    companion object { const val RID = "" }
+    companion object {
+        const val RID = ""
+    }
 
     private lateinit var objectAnimate: ObjectAnimate
     private lateinit var touchImage: TouchImage
@@ -65,6 +67,7 @@ class GoesActivity : VideoRecordActivity() {
     private var savePrefs = true
     private lateinit var arguments: Array<String>
     private val prefImagePosition = "GOES16_IMG"
+
     // NHC
     private var goesFloater = false
     private var goesFloaterUrl = ""
@@ -171,6 +174,7 @@ class GoesActivity : VideoRecordActivity() {
                     getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
                 }
             }
+
             R.id.action_a12 -> getAnimate(12)
             R.id.action_a24 -> getAnimate(24)
             R.id.action_a36 -> getAnimate(36)
@@ -221,6 +225,7 @@ class GoesActivity : VideoRecordActivity() {
                     UtilityShare.bitmap(this, navDrawer.getLabel(), touchImage)
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true

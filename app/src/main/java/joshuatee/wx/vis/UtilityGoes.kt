@@ -60,7 +60,7 @@ object UtilityGoes {
         var url = GlobalVariables.goes16Url + "/" + satellite + "/ABI/" + sectorLocal + "/" + product + "/" + getImageFileName(sector)
         if (product == "GLM") {
             url = url.replace("ABI", "GLM")
-                     .replace("$sectorLocal/GLM", "$sectorLocal/EXTENT3")
+                    .replace("$sectorLocal/GLM", "$sectorLocal/EXTENT3")
         }
         return url
     }
@@ -82,8 +82,8 @@ object UtilityGoes {
             else -> GlobalVariables.goes16AnimUrl + "/GOES/sector_band.php?sat=$satellite&sector=$sector&band=$productLocal&length=$frameCountString"
         }
         val html = url.getHtml()
-                        .replace("\n", "")
-                        .replace("\r", "")
+                .replace("\n", "")
+                .replace("\r", "")
         val imageHtml = html.parse("animationImages = \\[(.*?)\\];")
         return imageHtml.parseColumn("'(https.*?jpg)'")
     }
