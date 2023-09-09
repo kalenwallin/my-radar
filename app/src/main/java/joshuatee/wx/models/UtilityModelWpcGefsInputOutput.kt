@@ -54,7 +54,7 @@ internal object UtilityModelWpcGefsInputOutput {
             return runData
         }
 
-    fun getImage(@Suppress("UNUSED_PARAMETER") context: Context, om: ObjectModel, time: String): Bitmap {
+    fun getImage(@Suppress("UNUSED_PARAMETER") ignoredContext: Context, om: ObjectModel, time: String): Bitmap {
         val sectorAdd = if (om.sector == "AK") {
             "_ak"
         } else {
