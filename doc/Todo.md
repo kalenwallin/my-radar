@@ -2,6 +2,8 @@
 
 ## Animate buttons in goes not working as intended. stop once animating should show latest image, play after pause should start from where it was
 
+## radar mosaic animate shows last frame incorrectly
+
 ## Color Pal - vel not well developed
 
 ## Color Pal - have to select before delete even though subtitle shows
@@ -57,7 +59,8 @@ HREF - reset zoom when change sector
 > package="joshuatee.wx" found in source AndroidManifest.xml:
 > /Users/josh/StudioProjects/wX/app/src/main/AndroidManifest.xml.
 > Setting the namespace via a source AndroidManifest.xml's package attribute is deprecated.
-> Please instead set the namespace (or testNamespace) in the module's build.gradle file, as described
+> Please instead set the namespace (or testNamespace) in the module's build.gradle file, as
+> described
 > here: https://developer.android.com/studio/build/configure-app-module#set-namespace
 > This migration can be done automatically using the AGP Upgrade Assistant, please refer
 > to https://developer.android.com/studio/build/agp-upgrade-assistant for more information.
