@@ -160,26 +160,26 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
      * by this object. This saves in memory allocation costs
      */
     private void setStream(InputStream zStream) {
-        last=0;
-        origPtr=0;
-        blockSize100k=0;
-        blockRandomised=false;
-        bsBuff=0;
-        bsLive=0;
+        last = 0;
+        origPtr = 0;
+        blockSize100k = 0;
+        blockRandomised = false;
+        bsBuff = 0;
+        bsLive = 0;
         mCrc = new CRC();
-        nInUse=0;
-        bsStream=null;
+        nInUse = 0;
+        bsStream = null;
         streamEnd = false;
         currentChar = -1;
         currentState = START_BLOCK_STATE;
-        storedBlockCRC= storedCombinedCRC=0;
-        computedBlockCRC= computedCombinedCRC=0;
-        i2= count= chPrev= ch2=0;
-        i= tPos=0;
+        storedBlockCRC = storedCombinedCRC = 0;
+        computedBlockCRC = computedCombinedCRC = 0;
+        i2 = count = chPrev = ch2 = 0;
+        i = tPos = 0;
         rNToGo = 0;
         rTPos = 0;
-        j2=0;
-        z=0;
+        j2 = 0;
+        z = 0;
 
         bsSetStream(zStream);
         initialize();
@@ -191,8 +191,9 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
 
     /**
      * Reads the stream.
+     *
      * @throws BZip2ReadException if there is a problem.  InputStream does
-     *         not throw an IOException, so we throw a RuntimeException.
+     *                            not throw an IOException, so we throw a RuntimeException.
      */
     public int read() {
         if (streamEnd) {
@@ -334,22 +335,23 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
         return (char) bsR(8);
     }
 
-    private int bsGetint() {
-        int u = 0;
-        u = (u << 8) | bsR(8);
+    private int bsGetInt() {
+        int u = (0) | bsR(8);
         u = (u << 8) | bsR(8);
         u = (u << 8) | bsR(8);
         u = (u << 8) | bsR(8);
         return u;
     }
 
-    /** @noinspection SameParameterValue*/
+    /**
+     * @noinspection SameParameterValue
+     */
     private int bsGetIntVS(int numBits) {
         return bsR(numBits);
     }
 
     private int bsGetInt32() {
-        return bsGetint();
+        return bsGetInt();
     }
 
     private void hbCreateDecodeTables(int[] limit, int[] base,
