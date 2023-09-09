@@ -162,14 +162,12 @@ public class TouchImageView2 extends AppCompatImageView {
 
         final TypedArray attributes = context.getTheme().obtainStyledAttributes(attrs, R.styleable.TouchImageView, defStyleAttr, 0);
         try {
-            if (attributes != null && !isInEditMode()) {
+            if (!isInEditMode()) {
                 setZoomEnabled(attributes.getBoolean(R.styleable.TouchImageView_zoom_enabled, true));
             }
         } finally {
             // release the TypedArray so that it can be reused.
-            if (attributes != null) {
-                attributes.recycle();
-            }
+            attributes.recycle();
         }
     }
 
@@ -393,7 +391,7 @@ public class TouchImageView2 extends AppCompatImageView {
                 Drawable drawable = getDrawable();
                 int drawableWidth = drawable.getIntrinsicWidth();
                 int drawableHeight = drawable.getIntrinsicHeight();
-                if (drawable != null && drawableWidth > 0 && drawableHeight > 0) {
+                if (drawableWidth > 0 && drawableHeight > 0) {
                     float widthRatio = (float) viewWidth / drawableWidth;
                     float heightRatio = (float) viewHeight / drawableHeight;
                     if (mScaleType == ScaleType.CENTER) {
@@ -899,9 +897,6 @@ public class TouchImageView2 extends AppCompatImageView {
 
         @Override
         public boolean onSingleTapConfirmed(MotionEvent e) {
-            if (doubleTapListener != null) {
-                return doubleTapListener.onSingleTapConfirmed(e);
-            }
             return performClick();
         }
 
@@ -928,9 +923,6 @@ public class TouchImageView2 extends AppCompatImageView {
         public boolean onDoubleTap(MotionEvent e) {
             boolean consumed = false;
             if (isZoomEnabled()) {
-                if (doubleTapListener != null) {
-                    consumed = doubleTapListener.onDoubleTap(e);
-                }
                 if (state == State.NONE) {
                     float targetZoom = (normalizedScale == minScale) ? maxScale : minScale;
                     DoubleTapZoom doubleTap = new DoubleTapZoom(targetZoom, e.getX(), e.getY(), false);
@@ -943,9 +935,6 @@ public class TouchImageView2 extends AppCompatImageView {
 
         @Override
         public boolean onDoubleTapEvent(MotionEvent e) {
-            if (doubleTapListener != null) {
-                return doubleTapListener.onDoubleTapEvent(e);
-            }
             return false;
         }
     }
