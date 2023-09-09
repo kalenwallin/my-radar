@@ -11,6 +11,17 @@
 * [ADD] migrate to use non-transitive R classes by going to Refactor > Migrate to Non-Transitive R
   Classes.
 
+```
+-        val attrs = intArrayOf(R.attr.colorPrimary, R.attr.colorPrimaryDark, R.attr.colorAccent)
++        val attrs = intArrayOf(androidx.appcompat.R.attr.colorPrimary, androidx.appcompat.R.attr.colorPrimaryDark, androidx.appcompat.R.attr.colorAccent)
+	modified:   app/src/main/java/joshuatee/wx/settings/SettingsLocationGenericActivity.kt
+	modified:   app/src/main/java/joshuatee/wx/ui/UtilityTheme.kt
+	modified:   gradle.properties
+	
+-android.nonTransitiveRClass=false
++android.nonTransitiveRClass=true
+```
+
 ## 55829 2022_09_09
 
 * [REF] lint and format
