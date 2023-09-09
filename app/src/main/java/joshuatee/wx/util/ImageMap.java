@@ -3,6 +3,7 @@ package joshuatee.wx.util;
 /*
  * Copyright (C) 2011 Scott Lund
  * Modified in 2013 by Oleksii Chyrkov
+ * Modified in 2023 by Joshua Tee, removed parts not used by wX like bubble, etc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -209,11 +210,6 @@ public class ImageMap extends AppCompatImageView {
     private boolean mZoomEstablished = false;
     private int mLastDistanceChange = 0;
     private boolean mZoomPending = false;
-
-    /* Paint objects for drawing info bubbles */
-//    private Paint textPaint;
-//    private Paint bubblePaint;
-//    private Paint bubbleShadowPaint;
 
     /*
      * Bitmap handling
@@ -504,13 +500,6 @@ public class ImageMap extends AppCompatImageView {
      * setup the paint objects for drawing bubbles
      */
     private void initDrawingTools() {
-//        textPaint = new Paint();
-//        textPaint.setColor(0xFF000000);
-//        textPaint.setTextSize(30);
-//        textPaint.setTypeface(Typeface.SERIF);
-//        textPaint.setTextAlign(Paint.Align.CENTER);
-//        textPaint.setAntiAlias(true);
-
         Paint textOutlinePaint = new Paint();
         textOutlinePaint.setColor(0xFF000000);
         textOutlinePaint.setTextSize(18);
@@ -518,12 +507,6 @@ public class ImageMap extends AppCompatImageView {
         textOutlinePaint.setTextAlign(Paint.Align.CENTER);
         textOutlinePaint.setStyle(Paint.Style.STROKE);
         textOutlinePaint.setStrokeWidth(2);
-
-//        bubblePaint = new Paint();
-//        bubblePaint.setColor(0xFFFFFFFF);
-//        bubbleShadowPaint = new Paint();
-//        bubbleShadowPaint.setColor(0xFF000000);
-
     }
 
     /*
@@ -746,23 +729,6 @@ public class ImageMap extends AppCompatImageView {
         canvas.restore();
     }
 
-//    private void drawBubbles(Canvas canvas) {
-//        for (int i = 0; i < mBubbleMap.size(); i++) {
-//            int key = mBubbleMap.keyAt(i);
-//            Bubble b = mBubbleMap.get(key);
-//            if (b != null) {
-//                b.onDraw(canvas);
-//            }
-//        }
-//    }
-
-    private void drawLocations(Canvas canvas) {
-        for (Area a : mAreaList) {
-
-            a.onDraw(canvas);
-        }
-    }
-
     /**
      * Paint the view
      * image first, location decorations next, bubbles on top
@@ -770,8 +736,6 @@ public class ImageMap extends AppCompatImageView {
     @Override
     protected void onDraw(Canvas canvas) {
         drawMap(canvas);
-        drawLocations(canvas);
-//        drawBubbles(canvas);
     }
 
     /*
@@ -1111,24 +1075,6 @@ public class ImageMap extends AppCompatImageView {
         testx = (int) (((float) testx / mResizeFactorX));
         testy = (int) (((float) testy / mResizeFactorY));
 
-        // check if bubble tapped first
-        // in case a bubble covers an area we want it to
-        // have precedent
-//        for (int i = 0; i < mBubbleMap.size(); i++) {
-//            int key = mBubbleMap.keyAt(i);
-//            Bubble b = mBubbleMap.get(key);
-//            //it can still be null if there are no bubbles at all
-//            if (b != null) {
-//                if (b.isInArea((float) x - mScrollLeft, (float) y - mScrollTop)) {
-//                    b.onTapped();
-//                    bubble = true;
-//                    missed = false;
-//                    // only fire tapped for one bubble
-//                    break;
-//                }
-//            }
-//        }
-
         if (!bubble) {
             // then check for area taps
             for (Area a : mAreaList) {
@@ -1246,26 +1192,18 @@ public class ImageMap extends AppCompatImageView {
      * Area is abstract Base for tappable map areas
      * descendants provide hit test and focal point
      */
-    abstract class Area {
+    abstract static class Area {
         final int _id;
         // --Commented out by Inspection (9/9/23, 9:04 AM):String _name;
         HashMap<String, String> _values;
-        final Bitmap _decoration = null;
 
         Area(int id) { // remove 2nd arg , String name
             _id = id;
-//            if (name != null) {
-//                _name = name;
-//            }
         }
 
         int getId() {
             return _id;
         }
-
-//        public String getName() {
-//            return _name;
-//        }
 
         // all xml values for the area are passed to the object
         // the default impl just puts them into a hashmap for
@@ -1277,33 +1215,13 @@ public class ImageMap extends AppCompatImageView {
             _values.put(key, value);
         }
 
-        // a method for setting a simple decorator for the area
-//		public void setBitmap(Bitmap b) {
-//			_decoration = b;
-//		}
-
-        // an onDraw is set up to provide an extensible way to
-        // decorate an area. When drawing remember to take the
-        // scaling and translation into account
-        void onDraw(Canvas canvas) {
-            if (_decoration != null) {
-                float x = (getOriginX() * mResizeFactorX) + mScrollLeft - 17;
-                float y = (getOriginY() * mResizeFactorY) + mScrollTop - 17;
-                canvas.drawBitmap(_decoration, x, y, null);
-            }
-        }
-
         abstract boolean isInArea(float x, float y);
-
-        abstract float getOriginX();
-
-        abstract float getOriginY();
     }
 
     /**
      * Rectangle Area
      */
-    class RectArea extends Area {
+    static class RectArea extends Area {
         final float _left;
         final float _top;
         final float _right;
@@ -1327,20 +1245,12 @@ public class ImageMap extends AppCompatImageView {
             }
             return ret;
         }
-
-        public float getOriginX() {
-            return _left;
-        }
-
-        public float getOriginY() {
-            return _top;
-        }
     }
 
     /**
      * Polygon area
      */
-    class PolyArea extends Area {
+    static class PolyArea extends Area {
         final ArrayList<Integer> xpoints = new ArrayList<>();
         final ArrayList<Integer> ypoints = new ArrayList<>();
 
@@ -1416,17 +1326,6 @@ public class ImageMap extends AppCompatImageView {
             _y = Math.abs((int) cy);
         }
 
-
-        @Override
-        public float getOriginX() {
-            return _x;
-        }
-
-        @Override
-        public float getOriginY() {
-            return _y;
-        }
-
         /**
          * This is a java port of the
          * W. Randolph Franklin algorithm explained here
@@ -1448,7 +1347,7 @@ public class ImageMap extends AppCompatImageView {
     /**
      * Circle Area
      */
-    class CircleArea extends Area {
+    static class CircleArea extends Area {
         final float _x;
         final float _y;
         final float _radius;
@@ -1475,140 +1374,7 @@ public class ImageMap extends AppCompatImageView {
 
             return ret;
         }
-
-        public float getOriginX() {
-            return _x;
-        }
-
-        public float getOriginY() {
-            return _y;
-        }
     }
-
-    /*
-      information bubble class
-     */
-//    class Bubble {
-//        final Area _a;
-//        String _text;
-//        float _x;
-//        float _y;
-//        int _h;
-//        int _w;
-//        int _baseline;
-//        float _top;
-//        float _left;
-//
-//        Bubble(String text, int areaId) {
-//            _a = mIdToArea.get(areaId);
-//            if (_a != null) {
-//                float x = _a.getOriginX();
-//                float y = _a.getOriginY();
-//                init(text, x, y);
-//            }
-//        }
-//
-//        void init(String text, float x, float y) {
-//            _text = text;
-//            _x = x * mResizeFactorX;
-//            _y = y * mResizeFactorY;
-//            Rect bounds = new Rect();
-//            textPaint.setTextScaleX(1.0f);
-//            textPaint.getTextBounds(text, 0, _text.length(), bounds);
-//            _h = bounds.bottom - bounds.top + 20;
-//            _w = bounds.right - bounds.left + 20;
-//
-//            if (_w > mViewWidth) {
-//                // too long for the display width...need to scale down
-//                float newscale = ((float) mViewWidth / (float) _w);
-//                textPaint.setTextScaleX(newscale);
-//                textPaint.getTextBounds(text, 0, _text.length(), bounds);
-//                _h = bounds.bottom - bounds.top + 20;
-//                _w = bounds.right - bounds.left + 20;
-//            }
-//
-//            _baseline = _h - bounds.bottom;
-//            _left = _x - (_w / 2);
-//            _top = _y - _h - 30;
-//
-//            // try to keep the bubble on screen
-//            if (_left < 0) {
-//                _left = 0;
-//            }
-//            if ((_left + _w) > mExpandWidth) {
-//                _left = mExpandWidth - _w;
-//            }
-//            if (_top < 0) {
-//                _top = _y + 20;
-//            }
-//        }
-//
-//        boolean isInArea(float x, float y) {
-//            boolean ret = false;
-//
-//            if ((x > _left) && (x < (_left + _w))) {
-//                if ((y > _top) && (y < (_top + _h))) {
-//                    ret = true;
-//                }
-//            }
-//
-//            return ret;
-//        }
-//
-//        void onDraw(Canvas canvas) {
-//            if (_a != null) {
-//                // Draw a shadow of the bubble
-//                float l = _left + mScrollLeft + 4;
-//                float t = _top + mScrollTop + 4;
-//                canvas.drawRoundRect(new RectF(l, t, l + _w, t + _h), 20.0f, 20.0f, bubbleShadowPaint);
-//                Path path = new Path();
-//                float ox = _x + mScrollLeft + 1;
-//                float oy = _y + mScrollTop + 1;
-//                int yoffset = -35;
-//                if (_top > _y) {
-//                    yoffset = 35;
-//                }
-//                // draw shadow of pointer to origin
-//                path.moveTo(ox, oy);
-//                path.lineTo(ox - 5, oy + yoffset);
-//                path.lineTo(ox + 5 + 4, oy + yoffset);
-//                path.lineTo(ox, oy);
-//                path.close();
-//                canvas.drawPath(path, bubbleShadowPaint);
-//
-//                // draw the bubble
-//                l = _left + mScrollLeft;
-//                t = _top + mScrollTop;
-//                canvas.drawRoundRect(new RectF(l, t, l + _w, t + _h), 20.0f, 20.0f, bubblePaint);
-//                path = new Path();
-//                ox = _x + mScrollLeft;
-//                oy = _y + mScrollTop;
-//                yoffset = -35;
-//                if (_top > _y) {
-//                    yoffset = 35;
-//                }
-//                // draw pointer to origin
-//                path.moveTo(ox, oy);
-//                path.lineTo(ox - 5, oy + yoffset);
-//                path.lineTo(ox + 5, oy + yoffset);
-//                path.lineTo(ox, oy);
-//                path.close();
-//                canvas.drawPath(path, bubblePaint);
-//
-//                // draw the message
-//                canvas.drawText(_text, l + (_w / 2), t + _baseline - 10, textPaint);
-//            }
-//        }
-//
-//        void onTapped() {
-//            // bubble was tapped, notify listeners
-//            if (mCallbackList != null) {
-//                for (OnImageMapClickedHandler h : mCallbackList) {
-//                    h.onBubbleClicked(); // lint: remove arg _a.getId()
-//                }
-//            }
-//        }
-//    }
 
     /**
      * Map tapped callback interface
