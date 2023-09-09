@@ -59,7 +59,9 @@ class TelecineService : Service() {
             }
         }
 
-        override fun onEnd() { stopSelf() }
+        override fun onEnd() {
+            stopSelf()
+        }
     }
 
     override fun onCreate() {
@@ -93,12 +95,14 @@ class TelecineService : Service() {
         super.onDestroy()
     }
 
-    override fun onBind(intent: Intent): IBinder? { throw AssertionError("Not supported.") }
+    override fun onBind(intent: Intent): IBinder? {
+        throw AssertionError("Not supported.")
+    }
 
     private fun send() {
         val label = "ScreenRecorderService"
         val requestIDLong = ObjectDateTime.currentTimeMillis()
-        val requestID= ObjectDateTime.currentTimeMillis().toInt()
+        val requestID = ObjectDateTime.currentTimeMillis().toInt()
         UtilityNotification.initChannels(this)
         val notification = NotificationCompat.Builder(this, UtilityNotification.notiChannelStrNoSound)
                 .setSmallIcon(GlobalVariables.ICON_RADAR)
