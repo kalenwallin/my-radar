@@ -148,8 +148,8 @@ class SpottersActivity : BaseActivity() {
 
     private fun markFavorites() {
         spotterList.filter { UIPreferences.spotterFav.contains(it.unique + ":") && !it.lastName.contains("0FAV ") }.forEach {
-                    it.lastName = "0FAV " + it.lastName
-                }
+            it.lastName = "0FAV " + it.lastName
+        }
         sortSpotters()
     }
 
@@ -164,7 +164,7 @@ class SpottersActivity : BaseActivity() {
 
     private fun itemClicked(position: Int) {
         val bottomSheetFragment = BottomSheetFragment(this, position, adapter.getItem(position).toString(), false)
-        with (bottomSheetFragment) {
+        with(bottomSheetFragment) {
             functions = listOf(::showItemOnRadar, ::showItemOnMap, ::toggleFavorite)
             labelList = listOf("Show on radar", "Show on map", "Toggle favorite")
             show(supportFragmentManager, bottomSheetFragment.tag)
@@ -182,5 +182,7 @@ class SpottersActivity : BaseActivity() {
         Route.radarWithOneSpotter(this, radarSite, spotterList[position].unique)
     }
 
-    private fun toggleFavorite(position: Int) { checkFavorite(position) }
+    private fun toggleFavorite(position: Int) {
+        checkFavorite(position)
+    }
 }

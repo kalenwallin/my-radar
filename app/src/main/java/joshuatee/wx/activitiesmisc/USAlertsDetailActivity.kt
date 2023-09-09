@@ -47,7 +47,9 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // 2: "sound" (optional)
     //
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private var alertUrl = ""
     private var capAlert = CapAlert()

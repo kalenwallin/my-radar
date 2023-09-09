@@ -47,7 +47,9 @@ class USWarningsWithRadarActivity : BaseActivity() {
     // 2: region ( "us" )
     //
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private var usDownloaded = false
     private var usData = ""

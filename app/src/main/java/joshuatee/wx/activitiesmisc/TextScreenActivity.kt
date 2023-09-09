@@ -42,7 +42,9 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
     // arg2 if "sound" will play TTS on first load
     //
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private lateinit var arguments: Array<String>
     private var url = ""
