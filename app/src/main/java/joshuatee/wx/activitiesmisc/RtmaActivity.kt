@@ -47,7 +47,9 @@ class RtmaActivity : VideoRecordActivity() {
     //  arg1: product (ex. "10m_wnd")
     //
 
-    companion object { const val RID = "" }
+    companion object {
+        const val RID = ""
+    }
 
     private lateinit var objectAnimate: ObjectAnimate
     private lateinit var touchImage: TouchImage
@@ -97,13 +99,15 @@ class RtmaActivity : VideoRecordActivity() {
 
     private fun getContent() {
         setTitle(sector, navDrawer.getLabel())
-        FutureBytes(UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(runTimeIndex) ?: ""), ::display)
+        FutureBytes(UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(runTimeIndex)
+                ?: ""), ::display)
     }
 
     private fun getContentBySector(sector: String) {
         this.sector = sector
         setTitle(sector, navDrawer.getLabel())
-        FutureBytes(UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(0) ?: ""), ::display)
+        FutureBytes(UtilityRtma.getUrl(navDrawer.url, sector, runTimes.getOrNull(0)
+                ?: ""), ::display)
     }
 
     private fun display(bitmap: Bitmap) {
@@ -162,6 +166,7 @@ class RtmaActivity : VideoRecordActivity() {
                     UtilityShare.bitmap(this, navDrawer.getLabel(), touchImage)
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
