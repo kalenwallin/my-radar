@@ -48,6 +48,7 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                 replaceString = "NHC Atlantic Wallet"
                 baseUrl = "${GlobalVariables.nwsNhcWebsitePrefix}/nhc_at"
             }
+
             NhcOceanEnum.EPAC -> {
                 titles = listOf(
                         "EPAC Tropical Cyclones and Disturbances ",
@@ -62,6 +63,7 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                 replaceString = "NHC Eastern Pacific Wallet"
                 baseUrl = "${GlobalVariables.nwsNhcWebsitePrefix}/nhc_ep"
             }
+
             NhcOceanEnum.CPAC -> {
                 titles = listOf(
                         "CPAC Tropical Cyclones and Disturbances ",
