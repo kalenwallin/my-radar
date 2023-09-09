@@ -113,7 +113,7 @@ class ObjectImageMap(
                 fn(mapFn(id))
             }
 
-            override fun onBubbleClicked() {} // remove arg id: Int
+            // override fun onBubbleClicked() {} // remove arg id: Int
         })
     }
 

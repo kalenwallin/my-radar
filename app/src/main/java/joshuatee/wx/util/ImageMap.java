@@ -363,7 +363,7 @@ public class ImageMap extends AppCompatImageView {
                             }
 
                             if ((shape != null) && (coords != null)) {
-                                a = addShape(shape, name, coords, id);
+                                a = addShape(shape, coords, id); // removed 2nd arg name
                                 if (a != null) {
                                     // add all of the area tag attributes
                                     // so that they are available to the
@@ -400,7 +400,7 @@ public class ImageMap extends AppCompatImageView {
      * param id
      * return
      */
-    private Area addShape(String shape, String name, String coords, String id) {
+    private Area addShape(String shape, String coords, String id) { // removed 2nd arg String name
         Area a = null;
         String rid = id.replace("@+id/", "");
         int _id;
@@ -1624,6 +1624,6 @@ public class ImageMap extends AppCompatImageView {
          * Info bubble associated with area 'id' has been tapped
          * param id
          */
-        void onBubbleClicked();  // lint: remove arg int id
+        // void onBubbleClicked();  // lint: remove arg int id
     }
 }
