@@ -131,7 +131,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private fun getContent() {
         FutureVoid(
                 { UtilityPlayList.downloadAll(this) })
-                { updateListNoInit(); adapter.notifyDataSetChanged() }
+        { updateListNoInit(); adapter.notifyDataSetChanged() }
     }
 
     private fun updateList() {
@@ -164,9 +164,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun getLongString(code: String): String =
             "$code;" + Utility.readPref(
-            this,
-            "PLAYLIST_" + code + "_TIME",
-            "unknown"
+                    this,
+                    "PLAYLIST_" + code + "_TIME",
+                    "unknown"
             ) + "  (size: " + Utility.readPref(this, "PLAYLIST_$code", "").length + ")"
 
     private val isStoragePermissionGranted: Boolean
