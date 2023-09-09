@@ -10,6 +10,7 @@ TouchImageView is available under the MIT license. See the LICENSE file for more
 package joshuatee.wx.ui;
 
 //import android.annotation.TargetApi;
+
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
@@ -29,8 +30,11 @@ import android.view.ScaleGestureDetector;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.OverScroller;
+
 import joshuatee.wx.R;
+
 import androidx.appcompat.widget.AppCompatImageView;
+
 import joshuatee.wx.MyApplication;
 import joshuatee.wx.objects.ObjectDateTime;
 import joshuatee.wx.util.UtilityLog;
@@ -337,6 +341,7 @@ public class TouchImageView2 extends AppCompatImageView {
      * Get the max zoom multiplier.
      *
      * @return max zoom multiplier.
+     * @noinspection unused
      */
     public float getMaxZoom() {
         return maxScale;
@@ -1187,7 +1192,7 @@ public class TouchImageView2 extends AppCompatImageView {
          */
         private float interpolate() {
 //            long currTime =  UtilityTime.INSTANCE.currentTimeMillis();
-            long currTime =  ObjectDateTime.Companion.currentTimeMillis();
+            long currTime = ObjectDateTime.Companion.currentTimeMillis();
             float elapsed = (currTime - startTime) / ZOOM_TIME;
             elapsed = Math.min(1f, elapsed);
             return interpolator.getInterpolation(elapsed);
