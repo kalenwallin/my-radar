@@ -451,6 +451,7 @@ public class ExternalGifDecoder {
                             readBlock();
                             String app = "";
                             for (int i = 0; i < 11; i++) {
+                                //noinspection StringConcatenationInLoop
                                 app += (char) block[i];
                             }
                             if (app.equals("NETSCAPE2.0")) {
