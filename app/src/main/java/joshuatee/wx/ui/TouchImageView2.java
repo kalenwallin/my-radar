@@ -1330,7 +1330,7 @@ public class TouchImageView2 extends AppCompatImageView {
         }
     }
 
-    private class CompatScroller {
+    private static class CompatScroller {
         //Scroller scroller;
         final OverScroller overScroller;
 
@@ -1368,7 +1368,7 @@ public class TouchImageView2 extends AppCompatImageView {
         postOnAnimation(runnable);
     }
 
-    private class ZoomVariables {
+    private static class ZoomVariables {
         final float scale;
         final float focusX;
         final float focusY;
