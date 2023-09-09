@@ -496,6 +496,7 @@ public class ExternalGifDecoder {
     private void readHeader() {
         String id = "";
         for (int i = 0; i < 6; i++) {
+            //noinspection StringConcatenationInLoop
             id += (char) read();
         }
         if (!id.startsWith("GIF")) {
