@@ -77,38 +77,18 @@ class NexradLevel2 {
         msecs.order(ByteOrder.nativeOrder())
         msecs.position(0)
         try {
-            if (false) { // was RadarPreferences.useJni
-//                Jni.level2Decode(
-//                    UtilityIO.getFilePath(context, decompFileName),
-//                    binWord,
-//                    radialStartAngle,
-//                    productCode.toInt(),
-//                    days,
-//                    msecs
-//                )
-            } else {
-                if (performDecompression) {
-                    Level2.decode(
-                            context,
-                            decompFileName,
-                            binWord,
-                            radialStartAngle,
-                            productCode.toInt(),
-                            days,
-                            msecs
-                    )
-                    if (!decompFileName.contains("l2")) {
-                        NexradLevel2Util.writeDecodedFile(
-                                context,
-                                decompFileName + "bb",
-                                binWord,
-                                radialStartAngle,
-                                days,
-                                msecs
-                        )
-                    }
-                } else {
-                    NexradLevel2Util.readDecodedFile(
+            if (performDecompression) {
+                Level2.decode(
+                        context,
+                        decompFileName,
+                        binWord,
+                        radialStartAngle,
+                        productCode.toInt(),
+                        days,
+                        msecs
+                )
+                if (!decompFileName.contains("l2")) {
+                    NexradLevel2Util.writeDecodedFile(
                             context,
                             decompFileName + "bb",
                             binWord,
@@ -117,6 +97,15 @@ class NexradLevel2 {
                             msecs
                     )
                 }
+            } else {
+                NexradLevel2Util.readDecodedFile(
+                        context,
+                        decompFileName + "bb",
+                        binWord,
+                        radialStartAngle,
+                        days,
+                        msecs
+                )
             }
             msecs.position(0)
             days.position(0)
