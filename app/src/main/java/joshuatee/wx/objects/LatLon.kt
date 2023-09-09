@@ -86,28 +86,36 @@ class LatLon() {
     }
 
     var lat: Double
-        get() { return latNum }
+        get() {
+            return latNum
+        }
         set(newValue) {
             latNum = newValue
             xStr = latNum.toString()
         }
 
     var lon: Double
-        get() { return lonNum }
+        get() {
+            return lonNum
+        }
         set(newValue) {
             lonNum = newValue
             yStr = lonNum.toString()
         }
 
     var latString: String
-        get() { return xStr }
+        get() {
+            return xStr
+        }
         set(newValue) {
             xStr = newValue
             latNum = To.double(newValue)
         }
 
     var lonString: String
-        get() { return yStr }
+        get() {
+            return yStr
+        }
         set(newValue) {
             yStr = newValue
             lonNum = To.double(newValue)

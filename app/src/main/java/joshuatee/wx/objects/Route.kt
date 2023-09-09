@@ -377,7 +377,7 @@ class Route() {
         }
 
         fun wpcGefs(context: Context) {
-            model(context,"1", "WPCGEFS", "WPC")
+            model(context, "1", "WPCGEFS", "WPC")
         }
 
         fun wpcImages(context: Context) {

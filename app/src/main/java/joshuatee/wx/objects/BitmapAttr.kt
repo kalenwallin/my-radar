@@ -28,8 +28,12 @@ class BitmapAttr(val bitmap: Bitmap) {
     var title = ""
 
     val width: Int
-        get() { return bitmap.width }
+        get() {
+            return bitmap.width
+        }
 
     val height: Int
-        get() { return bitmap.height }
+        get() {
+            return bitmap.height
+        }
 }
