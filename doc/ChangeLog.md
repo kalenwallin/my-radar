@@ -10,8 +10,6 @@
 * [ADD] in gradle.properties change "android.nonFinalResIds=false" to "android.nonFinalResIds=true"
 * [ADD] migrate to use non-transitive R classes by going to Refactor > Migrate to Non-Transitive R
   Classes.
-* [ADD] migrate from "android.enableJetifier=true" to "android.enableJetifier=false" in
-  gradle.properties
 
 ## 55829 2022_09_09
 

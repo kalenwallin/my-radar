@@ -15,6 +15,8 @@
 * UtilityNotification.storeWatchMcdLatLon - move
 * remove usage of String.getHtmlSep()
 * NotificationSpcFireWeather
+* [ADD] migrate from "android.enableJetifier=true" to "android.enableJetifier=false" in
+  gradle.properties (com.jjoe64:graphview:4.2.2 requires jetifier and legacy support libraries)
 
 ## Refactor
 
