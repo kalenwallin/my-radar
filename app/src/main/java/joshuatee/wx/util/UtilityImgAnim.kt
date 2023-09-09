@@ -59,10 +59,9 @@ object UtilityImgAnim {
         return animationDrawable
     }
 
-    fun startAnimation(animationDrawable: AnimationDrawable, img: TouchImage): Boolean {
+    fun startAnimation(animationDrawable: AnimationDrawable, img: TouchImage) {
         img.setImageDrawable(animationDrawable)
         animationDrawable.isOneShot = false
         animationDrawable.start()
-        return true
     }
 }
