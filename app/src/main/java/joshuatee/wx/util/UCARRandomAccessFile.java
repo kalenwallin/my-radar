@@ -1257,17 +1257,4 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
             }
         }
     }
-
-    /**
-     * Create a string representation of this object.
-     *
-     * @return a string representation of the state of the object.
-     */
-//    public String toString() {
-//        return "fp=" + filePosition + ", bs=" + bufferStart + ", de="
-//                + dataEnd + ", ds=" + dataSize + ", bl=" + buffer.length
-//                + ", readonly=" + readonly + ", bm=" + bufferModified;
-//    }
-
-
 }
