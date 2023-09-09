@@ -30,11 +30,11 @@ import joshuatee.wx.radar.NexradRenderTextObject
 import joshuatee.wx.util.Utility
 
 class ObjectImageMap(
-    val activity: Activity,
-    resId: Int,
-    val toolbar: ObjectToolbar,
-    val toolbarBottom: ObjectToolbar,
-    private val views: List<View>
+        val activity: Activity,
+        resId: Int,
+        val toolbar: ObjectToolbar,
+        val toolbarBottom: ObjectToolbar,
+        private val views: List<View>
 ) {
 
     private val map: ImageMap = activity.findViewById(resId)
@@ -113,7 +113,7 @@ class ObjectImageMap(
                 fn(mapFn(id))
             }
 
-            override fun onBubbleClicked(id: Int) {}
+            override fun onBubbleClicked() {} // remove arg id: Int
         })
     }
 
@@ -126,7 +126,9 @@ class ObjectImageMap(
 
     var visibility
         get() = map.visibility
-        set(value) { map.visibility = value }
+        set(value) {
+            map.visibility = value
+        }
 
 //    val isHidden
 //        get() = visibility == View.GONE
