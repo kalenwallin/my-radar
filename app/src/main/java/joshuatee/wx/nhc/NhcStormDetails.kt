@@ -45,7 +45,7 @@ class NhcStormDetails(
 //        var forecastAdvisoryUrl: String,
 //        var forecastDiscussionUrl: String,
 //        var windSpeedProbabilitiesUrl: String
-        ): Serializable {
+) : Serializable {
 
     var center = "$lat $lon"
     var dateTime = lastUpdate
@@ -63,7 +63,7 @@ class NhcStormDetails(
     fun forTopHeader(): String = "$movement, $pressure mb, $intensity mph"
 
     fun summaryForNotification(): String = name + " " + classification + GlobalVariables.newline + center + GlobalVariables.newline +
-                movement + GlobalVariables.newline + pressure + " mb" + GlobalVariables.newline + intensity + " mph"
+            movement + GlobalVariables.newline + pressure + " mb" + GlobalVariables.newline + intensity + " mph"
 }
 
 /*
