@@ -1012,6 +1012,7 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
      */
 
     public final String readLine() throws IOException {
+        //noinspection StringBufferMayBeStringBuilder
         StringBuffer input = new StringBuffer();
         int c = -1;
         boolean eol = false;
