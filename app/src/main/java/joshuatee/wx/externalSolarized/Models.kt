@@ -21,7 +21,6 @@
 //0. You just DO WHAT THE FUCK YOU WANT TO.
 
 //package dev.zotov.phototime.solarized
-@file:Suppress("unused")
 
 package joshuatee.wx.externalSolarized
 

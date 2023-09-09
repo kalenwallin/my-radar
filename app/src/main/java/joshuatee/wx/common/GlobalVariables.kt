@@ -19,8 +19,6 @@
 
  */
 
-@file:Suppress("MayBeConstant")
-
 package joshuatee.wx.common
 
 import joshuatee.wx.R
