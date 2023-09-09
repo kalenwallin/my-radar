@@ -1252,7 +1252,7 @@ public class ImageMap extends AppCompatImageView {
         HashMap<String, String> _values;
         final Bitmap _decoration = null;
 
-        Area(int id, String name) {
+        Area(int id) { // remove 2nd arg , String name
             _id = id;
 //            if (name != null) {
 //                _name = name;
@@ -1311,7 +1311,7 @@ public class ImageMap extends AppCompatImageView {
 
 
         RectArea(int id, String name, float left, float top, float right, float bottom) {
-            super(id, name);
+            super(id); // remove 2nd arg name
             _left = left;
             _top = top;
             _right = right;
@@ -1358,7 +1358,7 @@ public class ImageMap extends AppCompatImageView {
         int right = -1;
 
         PolyArea(int id, String name, String coords) {
-            super(id, name);
+            super(id); // remove 2nd arg name
 
             // split the list of coordinates into points of the
             // polygon and compute a bounding box
@@ -1454,7 +1454,7 @@ public class ImageMap extends AppCompatImageView {
         final float _radius;
 
         CircleArea(int id, String name, float x, float y, float radius) {
-            super(id, name);
+            super(id); // remove 2nd arg name
             _x = x;
             _y = y;
             _radius = radius;
