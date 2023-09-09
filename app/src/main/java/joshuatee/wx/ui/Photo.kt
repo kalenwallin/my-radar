@@ -34,7 +34,7 @@ class Photo(context: Context) : Widget {
     private val imageView = ImageView(context)
 
     fun set(bitmap: Bitmap) {
-        with (imageView) {
+        with(imageView) {
             setImageBitmap(bitmap)
             setPadding(UIPreferences.paddingSmall)
             val layoutParams = this.layoutParams

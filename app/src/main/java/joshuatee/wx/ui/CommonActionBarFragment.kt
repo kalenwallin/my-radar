@@ -82,6 +82,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
                     Toast.makeText(this, "Error initializing speech to text engine.", Toast.LENGTH_LONG).show()
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -123,8 +124,8 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
 
     fun openActivity(context: Context, activityName: String) {
         Route(context,
-            UtilityHomeScreen.classes[activityName]!!,
-            UtilityHomeScreen.classId[activityName]!!,
-            UtilityHomeScreen.classArgs[activityName]!!)
+                UtilityHomeScreen.classes[activityName]!!,
+                UtilityHomeScreen.classId[activityName]!!,
+                UtilityHomeScreen.classArgs[activityName]!!)
     }
 }

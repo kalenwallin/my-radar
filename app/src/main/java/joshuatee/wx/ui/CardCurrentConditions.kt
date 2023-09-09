@@ -54,7 +54,7 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
             text1.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
             text3.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 2)
             text2.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
-            with (hbox) {
+            with(hbox) {
                 makeVertical()
                 addWidget(text1)
                 addWidget(text3)
@@ -85,7 +85,7 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
 
     fun connect(objectDialogue: ObjectDialogue?, dialogueItems: MutableList<String>, radarTimestamps: () -> List<String>) {
         photo.connect {
-            with (dialogueItems) {
+            with(dialogueItems) {
                 clear()
                 add("Edit Location...")
                 add("Force Data Refresh...")

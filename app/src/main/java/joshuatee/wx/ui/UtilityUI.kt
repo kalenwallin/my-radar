@@ -41,7 +41,7 @@ object UtilityUI {
     fun immersiveMode(activity: Activity) {
         if (UIPreferences.radarImmersiveMode) {
             WindowCompat.setDecorFitsSystemWindows(activity.window, false)
-            WindowInsetsControllerCompat(activity.window,  activity.window.decorView).let { controller ->
+            WindowInsetsControllerCompat(activity.window, activity.window.decorView).let { controller ->
                 controller.hide(WindowInsetsCompat.Type.systemBars())
                 controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             }
@@ -101,7 +101,7 @@ object UtilityUI {
     }
 
     fun spToPx(sp: Int, context: Context): Float =
-        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp.toFloat(), context.resources.displayMetrics)
+            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp.toFloat(), context.resources.displayMetrics)
 
     fun isTablet(): Boolean {
         val displayMetrics = MyApplication.dm
@@ -112,5 +112,5 @@ object UtilityUI {
     }
 
     fun isLandScape(context: Context): Boolean =
-        context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+            context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 }

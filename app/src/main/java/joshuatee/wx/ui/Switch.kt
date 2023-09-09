@@ -47,7 +47,7 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
 
     init {
         val text = Text(context)
-        with (text) {
+        with(text) {
             wrap()
             setPadding(UIPreferences.paddingSettings)
             text.text = label
@@ -76,7 +76,7 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
                 "SHOW_RADAR_WHEN_PAN",
         )
         checkBox.isChecked = Utility.readPref(context, pref, java.lang.Boolean.toString(truePrefs.contains(pref))) == "true"
-             || ( pref.startsWith(UtilityNavDrawer.getPrefVar("")) && Utility.readPref(context, pref, "") != "false")
+                || (pref.startsWith(UtilityNavDrawer.getPrefVar("")) && Utility.readPref(context, pref, "") != "false")
         checkBox.setOnCheckedChangeListener { compoundButton, _ ->
             if (compoundButton.isChecked) {
                 //
@@ -149,7 +149,9 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
 
     var visibility
         get() = card.visibility
-        set(value) { card.visibility = value }
+        set(value) {
+            card.visibility = value
+        }
 
     override fun getView() = card.getView()
 

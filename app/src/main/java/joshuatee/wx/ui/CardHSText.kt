@@ -60,7 +60,7 @@ class CardHSText(context: Context, val product: String) : Widget {
 
     fun setup(longTextDownload: String) {
         var longText = longTextDownload
-        if (product=="NFDOFFN31" || product=="NFDOFFN32") {
+        if (product == "NFDOFFN31" || product == "NFDOFFN32") {
             longText = Utility.fromHtml(longTextDownload)
         }
         setTextLong(longText)
