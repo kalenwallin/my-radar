@@ -518,10 +518,8 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
 
         {
             int zt, zn, zvec, zj;
-            if (groupPos == 0) {
-                groupNo++;
-                groupPos = Companion.G_SIZE;
-            }
+            groupNo++;
+            groupPos = Companion.G_SIZE;
             groupPos--;
             zt = selector[groupNo];
             zn = minLens[zt];
