@@ -1194,7 +1194,7 @@ public class ImageMap extends AppCompatImageView {
     /*
      * A class to track touches
      */
-    class TouchPoint {
+    static class TouchPoint {
         final int _id;
         float _x;
         float _y;
