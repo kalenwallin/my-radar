@@ -83,10 +83,10 @@ internal object UtilityModelSpcHrrrInputOutput {
     }
 
     private fun getSectorCode(sectorName: String): String =
-        UtilityModelSpcHrrrInterface.sectors.indices
-            .firstOrNull { sectorName == UtilityModelSpcHrrrInterface.sectors[it] }
-            ?.let { UtilityModelSpcHrrrInterface.sectorCodes[it] }
-            ?: "S19"
+            UtilityModelSpcHrrrInterface.sectors.indices
+                    .firstOrNull { sectorName == UtilityModelSpcHrrrInterface.sectors[it] }
+                    ?.let { UtilityModelSpcHrrrInterface.sectorCodes[it] }
+                    ?: "S19"
 
     private fun getValidTime(run: String, validTimeForecast: String): String {
         val timeFormatString = "yyyyMMddHH"

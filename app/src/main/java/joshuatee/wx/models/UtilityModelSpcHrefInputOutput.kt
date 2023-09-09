@@ -45,7 +45,7 @@ internal object UtilityModelSpcHrefInputOutput {
             val day = html.parse("rd:.(.*?),.*?").replace("\"", "")
             val time = html.parse("rt:.(.*?)00.,.*?").replace("\"", "")
             val mostRecentRun = day + time
-            runData.listRunAddAll(ObjectDateTime.generateModelRuns(mostRecentRun, 12,"yyyyMMddHH","yyyyMMddHH", 4))
+            runData.listRunAddAll(ObjectDateTime.generateModelRuns(mostRecentRun, 12, "yyyyMMddHH", "yyyyMMddHH", 4))
             runData.mostRecentRun = mostRecentRun
             return runData
         }

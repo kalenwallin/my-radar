@@ -51,33 +51,33 @@ object UtilityModels {
         }
         writePrefs(context, om)
         FutureVoid(
-            {
-                (0 until om.numPanes).forEach {
-                    om.displayData.bitmaps[it] = om.getImage(it, overlayImg)
-                }
-            },
-            {
-                (0 until om.numPanes).forEach {
-                    if (om.numPanes > 1) {
-                        UtilityImg.resizeViewAndSetImage(context, om.displayData.bitmaps[it], om.displayData.image[it].get())
-                    } else {
-                        om.displayData.image[it].set(om.displayData.bitmaps[it])
-                    }
-                }
-                om.animRan = false
-                if (!om.firstRun) {
+                {
                     (0 until om.numPanes).forEach {
-                        om.displayData.image[it].imgRestorePosnZoom(om.modelProvider + om.numPanes.toString() + it.toString())
+                        om.displayData.bitmaps[it] = om.getImage(it, overlayImg)
                     }
-                    if (om.numPanes < 2) {
-                        om.fab1?.visibility = View.VISIBLE
-                        om.fab2?.visibility = View.VISIBLE
+                },
+                {
+                    (0 until om.numPanes).forEach {
+                        if (om.numPanes > 1) {
+                            UtilityImg.resizeViewAndSetImage(context, om.displayData.bitmaps[it], om.displayData.image[it].get())
+                        } else {
+                            om.displayData.image[it].set(om.displayData.bitmaps[it])
+                        }
                     }
-                    om.firstRun = true
+                    om.animRan = false
+                    if (!om.firstRun) {
+                        (0 until om.numPanes).forEach {
+                            om.displayData.image[it].imgRestorePosnZoom(om.modelProvider + om.numPanes.toString() + it.toString())
+                        }
+                        if (om.numPanes < 2) {
+                            om.fab1?.visibility = View.VISIBLE
+                            om.fab2?.visibility = View.VISIBLE
+                        }
+                        om.firstRun = true
+                    }
+                    updateToolbarLabels(om)
+                    om.imageLoaded = true
                 }
-                updateToolbarLabels(om)
-                om.imageLoaded = true
-            }
         )
     }
 
@@ -98,16 +98,17 @@ object UtilityModels {
 
     fun getAnimate(om: ObjectModel, overlayImg: List<String>) {
         FutureVoid(
-            { (0 until om.numPanes).forEach {
-                    om.displayData.animDrawable[it] = om.getAnimate(it, overlayImg)
+                {
+                    (0 until om.numPanes).forEach {
+                        om.displayData.animDrawable[it] = om.getAnimate(it, overlayImg)
+                    }
+                },
+                {
+                    (0 until om.numPanes).forEach {
+                        om.displayData.animDrawable[it].startAnimation(om.displayData.image[it])
+                    }
+                    om.animRan = true
                 }
-            },
-            {
-                (0 until om.numPanes).forEach {
-                    om.displayData.animDrawable[it].startAnimation(om.displayData.image[it])
-                }
-                om.animRan = true
-            }
         )
     }
 

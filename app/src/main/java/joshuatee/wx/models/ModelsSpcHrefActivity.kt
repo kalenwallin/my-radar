@@ -57,11 +57,14 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     // arg3 - title string
     //
 
-    companion object { const val INFO = "" }
+    companion object {
+        const val INFO = ""
+    }
 
     // SREF ONLY
     private var favList = listOf<String>()
     private lateinit var star: MenuItem
+
     // END SREF ONLY
     private var fab1: Fab? = null
     private var fab2: Fab? = null
@@ -113,7 +116,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupUI() {
         objectToolbarBottom.connect(this)
-        with (objectToolbarBottom) {
+        with(objectToolbarBottom) {
             timeMenuItem = find(R.id.action_time)
             runMenuItem = find(R.id.action_run)
             miStatusParam1 = find(R.id.action_status_param1)
@@ -143,7 +146,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         om.createDataFn()
         om.setUiElements(toolbar, fab1, fab2, miStatusParam1, miStatusParam2, ::getContent)
-        navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes,"")
+        navDrawerCombo = NavDrawerCombo(this, om.groups, om.longCodes, om.shortCodes, "")
         navDrawerCombo.connect(::navDrawerSelected)
     }
 
@@ -172,7 +175,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             defaultParam = "SREF_H5__"
             defaultLabel = "[MN]:500MB Height~Wind~Temp~Isotach"
         }
-        with (om.displayData) {
+        with(om.displayData) {
             (0 until om.numPanes).forEach {
                 param[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParam + it.toString(), defaultParam)
                 paramLabel[it] = Utility.readPref(this@ModelsSpcHrefActivity, om.prefParamLabel + it.toString(), defaultLabel)
@@ -189,11 +192,11 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (om.modelType == ModelType.SPCSREF) {
             (0 until om.times.size).forEach {
                 om.times[it] = om.times[it] + " " +
-                UtilityModels.convertTimeRunToTimeString(
-                        om.rtd.mostRecentRun.replace("z", ""),
-                        om.times[it].replace("f", ""),
-                        false
-                )
+                        UtilityModels.convertTimeRunToTimeString(
+                                om.rtd.mostRecentRun.replace("z", ""),
+                                om.times[it].replace("f", ""),
+                                false
+                        )
             }
             miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr.replace("</a>&nbsp in through <b>", " ")
             om.run = om.rtd.listRun.safeGet(0)
@@ -228,19 +231,22 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.curImg = 0
                 om.setSubtitleRestoreZoom()
             }
+
             R.id.action_img2 -> {
                 om.curImg = 1
                 om.setSubtitleRestoreZoom()
             }
+
             R.id.action_multipane -> om.routeFn(this)
             R.id.action_animate -> UtilityModels.getAnimate(om, listOf(""))
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
-                    checkOverlayPerms()
-                } else {
-                    UtilityModels.legacyShare(this, om)
-                }
+                checkOverlayPerms()
+            } else {
+                UtilityModels.legacyShare(this, om)
+            }
+
             R.id.action_fav -> toggleFavorite()
             else -> return super.onOptionsItemSelected(item)
         }
@@ -286,6 +292,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     }
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true

@@ -41,12 +41,15 @@ internal object UtilityModelNsslWrfInputOutput {
             "WRF" -> {
                 modelCode = "wrf_nssl"
             }
+
             "WRF_3KM" -> {
                 modelCode = "wrf_nssl_3km"
             }
+
             "HRRRV3" -> {
                 modelCode = "hrrrv3"
             }
+
             "FV3" -> {
                 modelCode = "fv3_nssl"
             }
@@ -56,7 +59,7 @@ internal object UtilityModelNsslWrfInputOutput {
         val day = html.parse("rd:.(.*?),.*?").replace("\"", "")
         val time = html.parse("rt:.(.*?)00.,.*?").replace("\"", "")
         val mostRecentRun = day + time
-        runData.listRunAddAll(ObjectDateTime.generateModelRuns(mostRecentRun, 24, "yyyyMMddHH","yyyyMMddHH", 4))
+        runData.listRunAddAll(ObjectDateTime.generateModelRuns(mostRecentRun, 24, "yyyyMMddHH", "yyyyMMddHH", 4))
         runData.mostRecentRun = mostRecentRun
         return runData
     }

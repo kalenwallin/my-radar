@@ -38,27 +38,33 @@ class ObjectModelLayout(prefModel: String, numPanesStr: String) {
             "WPCGEFS" -> {
 
             }
+
             "NSSL" -> {
 
             }
+
             "ESRL" -> {
 
             }
+
             "NCEP" -> {
 
             }
+
             "SPCSREF" -> {
                 layoutSinglePane = R.layout.activity_models_spcsref
                 layoutMultiPane = R.layout.activity_models_spcsrefmultipane
                 menuResId = R.menu.models_spcsref
                 topMenuResId = R.menu.models_spcsref_top
             }
+
             "SPCHREF" -> {
                 layoutSinglePane = R.layout.activity_models_spchref
                 layoutMultiPane = R.layout.activity_models_spchrefmultipane
                 menuResId = R.menu.models_spchref
                 topMenuResId = R.menu.models_spchref_top
             }
+
             "SPCHRRR" -> {
                 topMenuResId = R.menu.models_spchrrr_top
                 menuResId = R.menu.models_spchrrr

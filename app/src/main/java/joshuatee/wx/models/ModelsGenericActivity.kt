@@ -57,7 +57,9 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
     // arg3 - title string
     //
 
-    companion object { const val INFO = "" }
+    companion object {
+        const val INFO = ""
+    }
 
     private var fab1: Fab? = null
     private var fab2: Fab? = null
@@ -122,7 +124,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (om.modelType == ModelType.SPCHRRR) {
             overlayImg.addAll(listOf(*TextUtils.split(Utility.readPref(this, "SPCHRRR_OVERLAY", ""), ":")))
         }
-        with (objectToolbarBottom) {
+        with(objectToolbarBottom) {
             timeMenuItem = find(R.id.action_time)
             runMenuItem = find(R.id.action_run)
             miStatusParam1 = find(R.id.action_status_param1)
@@ -161,7 +163,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupModel() {
         if (om.modelType == ModelType.SPCHRRR) {
-            with (om.displayData) {
+            with(om.displayData) {
                 (0 until om.numPanes).forEach {
                     param[it] = om.params[0]
                     param[it] = Utility.readPref(this@ModelsGenericActivity, om.prefParam + it.toString(), param[it])
@@ -177,7 +179,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         } else {
             val modelPosition = Utility.readPrefInt(this, om.prefModelIndex, 0)
             om.setParams(modelPosition)
-            with (om.displayData) {
+            with(om.displayData) {
                 (0 until om.numPanes).forEach {
                     param[it] = om.params[0]
                     param[it] = Utility.readPref(this@ModelsGenericActivity, om.prefParam + it.toString(), param[0])
@@ -211,6 +213,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 om.times.add(To.stringPadLeftZeros(it, 3) + "00")
                             }
                         }
+
                         "GEFS-SPAG", "GEFS-MEAN-SPRD" -> {
                             (0..181 step 6).forEach {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
@@ -219,6 +222,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
                             }
                         }
+
                         "GFS" -> {
                             (0..241 step 3).forEach {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
@@ -227,6 +231,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
                             }
                         }
+
                         "GEFS-WAVE" -> {
                             (0..239 step 3).forEach {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
@@ -235,6 +240,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
                             }
                         }
+
                         "GFS-WAVE" -> {
                             (0..71 step 3).forEach {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
@@ -243,11 +249,13 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 om.times.add(To.stringPadLeftZeros(it, 3))
                             }
                         }
+
                         else -> (om.startStep..om.endStep step om.stepAmount).forEach {
                             om.times.add(String.format(Locale.US, om.format, it))
                         }
                     }
                 }
+
                 else -> (om.startStep..om.endStep step om.stepAmount).forEach {
                     om.times.add(String.format(Locale.US, om.format, it))
                 }
@@ -271,7 +279,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             miStatus.isVisible = true
             miStatus.title = om.rtd.mostRecentRun + " - " + om.rtd.imageCompleteStr
             (om.startStep until om.endStep).forEach {
-                om.times.add(To.stringPadLeftZeros(it,2))
+                om.times.add(To.stringPadLeftZeros(it, 2))
             }
             UtilityModels.updateTime(UtilityString.getLastXChars(om.run, 2), om.rtd.mostRecentRun, om.times, "", false)
             om.setTimeIdx(Utility.readPrefInt(this, om.prefRunPosn, 1))
@@ -336,16 +344,19 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.curImg = 0
                 om.setSubtitleRestoreZoom()
             }
+
             R.id.action_img2 -> {
                 om.curImg = 1
                 om.setSubtitleRestoreZoom()
             }
+
             R.id.action_multipane -> Route.model(this, "2", prefModelToken, titleString)
             R.id.action_share -> if (UIPreferences.recordScreenShare && Build.VERSION.SDK_INT < 33) {
-                    checkOverlayPerms()
-                } else {
-                    UtilityModels.legacyShare(this, om)
-                }
+                checkOverlayPerms()
+            } else {
+                UtilityModels.legacyShare(this, om)
+            }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -360,12 +371,14 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.sector = om.sectors[it]
                 om.sectorInt = it
             }
+
             R.id.action_model -> ObjectDialogue.generic(this, om.models, {}) {
                 om.model = om.models[it]
                 Utility.writePref(this, om.prefModel, om.model)
                 Utility.writePrefInt(this, om.prefModelIndex, it)
                 setupModel()
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -413,18 +426,21 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 om.ncepRuns.add("00Z")
                 om.ncepRuns.add("12Z")
             }
+
             4 -> {
                 om.ncepRuns.add("00Z")
                 om.ncepRuns.add("06Z")
                 om.ncepRuns.add("12Z")
                 om.ncepRuns.add("18Z")
             }
+
             5 -> {
                 om.ncepRuns.add("03Z")
                 om.ncepRuns.add("09Z")
                 om.ncepRuns.add("15Z")
                 om.ncepRuns.add("21Z")
             }
+
             24 -> (0..23).forEach {
                 om.ncepRuns.add(To.stringPadLeftZeros(it, 2) + "Z")
             }
