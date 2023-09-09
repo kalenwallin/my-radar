@@ -117,11 +117,11 @@ class MiscFragment : Fragment() {
                     "goes", "GOES"
             )
             hm["lightning"] = TileObject(
-                R.drawable.lightning,
-                GoesActivity::class.java,
-                GoesActivity.RID,
-                arrayOf("CONUS", "23"),
-                "lightning", "lightning"
+                    R.drawable.lightning,
+                    GoesActivity::class.java,
+                    GoesActivity.RID,
+                    arrayOf("CONUS", "23"),
+                    "lightning", "lightning"
             )
             hm["wpcimages"] = TileObject(
                     R.drawable.fmap,
