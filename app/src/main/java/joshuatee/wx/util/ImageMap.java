@@ -1485,8 +1485,8 @@ public class ImageMap extends AppCompatImageView {
         }
     }
 
-    /**
-     * information bubble class
+    /*
+      information bubble class
      */
 //    class Bubble {
 //        final Area _a;
@@ -1620,9 +1620,9 @@ public class ImageMap extends AppCompatImageView {
          */
         void onImageMapClicked(int id, ImageMap imageMap);
 
-        /**
-         * Info bubble associated with area 'id' has been tapped
-         * param id
+        /*
+          Info bubble associated with area 'id' has been tapped
+          param id
          */
         // void onBubbleClicked();  // lint: remove arg int id
     }
