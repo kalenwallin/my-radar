@@ -35,7 +35,6 @@ object UtilityWXJobService {
 
     fun startService(context: Context) {
         val alertNotificationIntervalCurrent = Utility.readPrefInt(context, "ALERT_NOTIFICATION_INTERVAL", -1)
-        //if (alertNotificationIntervalCurrent < 121) {
         if (alertNotificationIntervalCurrent < 121) {
             start(context)
         } else {
@@ -43,7 +42,6 @@ object UtilityWXJobService {
             scheduler.cancelAll()
             UtilityLog.d("wx", "job cancel all")
         }
-        //}
     }
 
     fun start(context: Context) {
