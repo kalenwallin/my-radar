@@ -34,7 +34,8 @@ open class Image : Widget {
     protected val card: Card
     private val context: Context
     var img: TouchImageView2
-        internal set
+
+    //        internal set
     internal val layoutParams = TableLayout.LayoutParams(TableLayout.LayoutParams.WRAP_CONTENT, TableLayout.LayoutParams.WRAP_CONTENT)
     var bitmap = UtilityImg.getBlankBitmap()
 
@@ -106,7 +107,9 @@ open class Image : Widget {
 
     var visibility
         get() = card.visibility
-        set(newValue) { card.visibility = newValue }
+        set(newValue) {
+            card.visibility = newValue
+        }
 
     fun connect(fn: View.OnClickListener) {
         img.setOnClickListener(fn)

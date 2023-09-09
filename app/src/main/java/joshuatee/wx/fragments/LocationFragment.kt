@@ -91,6 +91,7 @@ class LocationFragment : Fragment() {
     private val textCards = mutableListOf<CardHSText>()
     private val imageCards = mutableListOf<CardHSImage>()
     private val radarLocationChangedList = mutableListOf<Boolean>()
+
     // used to track the wxogl # for the wxogl that is tied to current location
     private var radarForLocation = -1
     private var needForecastData = false
@@ -123,16 +124,19 @@ class LocationFragment : Fragment() {
                         currentConditionsAdded = true
                     }
                 }
+
                 token == "TXT-HAZ" -> {
                     boxHazards = VBox(activityReference)
                     box.addWidget(boxHazards!!.get())
                 }
+
                 token == "TXT-7DAY" || token == "TXT-7DAY2" -> {
                     if (!sevenDayAdded) {
                         box.addLayout(boxForecast!!)
                         sevenDayAdded = true
                     }
                 }
+
                 token == "OGL-RADAR" || token.contains("NXRD-") -> {
                     if (token == "OGL-RADAR") {
                         radarForLocation = radarLocationChangedList.size
@@ -145,12 +149,14 @@ class LocationFragment : Fragment() {
                     box.addWidget(cards.last())
                     radarLocationChangedList.add(false)
                 }
+
                 token.contains("TXT-") -> {
                     val card = CardHSText(activityReference, token.replace("TXT-", ""))
                     box.addWidget(card)
                     textCards.add(card)
                     card.connect { card.toggleText() }
                 }
+
                 token.contains("IMG-") -> {
                     val card = CardHSImage(activityReference, token.replace("IMG-", ""))
                     box.addWidget(card)
@@ -208,7 +214,7 @@ class LocationFragment : Fragment() {
         } else {
             20
         }
-        with (locationLabel) {
+        with(locationLabel) {
             setPaddingAmount(locationLabelPadding)
             setTextColor(UIPreferences.textHighlightColor)
             connect { locationDialogue.show() }
@@ -373,7 +379,9 @@ class LocationFragment : Fragment() {
         return nexradState.wxglRenders[j].state.rid + ": " + timestamp + " (" + UtilityLocation.getRadarSiteName(nexradState.wxglRenders[j].state.rid) + ")"
     }
 
-    private fun getGPSFromDouble() {}
+    @Suppress("EmptyMethod")
+    private fun getGPSFromDouble() {
+    }
 
     // main screen will not show GPS so if configured just show it off the screen
     // NOTE - this was backed out as it's not a good solution when user enables "center radar on location", removed private fun getLatLon() = LatLon(0.0, 0.0)
