@@ -24,7 +24,6 @@ package joshuatee.wx.nhc
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import androidx.core.content.IntentCompat
 import joshuatee.wx.getImage
 import joshuatee.wx.R
 import joshuatee.wx.notifications.NotificationNhc
