@@ -2,7 +2,11 @@
 
 # Developer ChangeLog
 
-## 55827 2022_09_06
+## 55828 2022_09_09
+
+* [REF]
+
+## 55827 2022_09_09
 
 * [REF] lint
 * [ADD] In NHC Storm, add titles so that the image viewer (screen shown when tapping on an image)
@@ -220,7 +224,7 @@
 
 * [FIX] crash due to not handling empty list at
   joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime (UtilityModelSpcSrefInputOutput.kt:
-  47)
+    47)
 * [FIX] NSSL WRF model activity was not working at all
 * [FIX] SPC Meso, selected image was not being saved when using backarrow or keyboard in chromeOS
 
@@ -1601,8 +1605,8 @@ https://issuetracker.google.com/issues/238425626?pli=1
 * [ADD] Nexrad Level2: in response to 24+ hr maint on 2022-04-19 to nomands, change URL to backup
     - [https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr_aaa.pdf](https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr_aaa.pdf)
     -
-    A [reminder](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/FAQ.md#why-is-level-2-radar-not-the-default)
-    on Level 2 support within wX
+  A [reminder](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/FAQ.md#why-is-level-2-radar-not-the-default)
+  on Level 2 support within wX
 
 ## 55597 2022_03_24
 
