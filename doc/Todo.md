@@ -1,29 +1,20 @@
 # TODOs
 
-## Animate buttons in goes not working as intended. stop once animating should show latest image, play after pause should start from where it was
-
-## radar mosaic animate shows last frame incorrectly
-
-## Color Pal - vel not well developed
-
-## Color Pal - have to select before delete even though subtitle shows
-
-## rainfall - title is truncated, check other devices
-
-## after 2023-10-01 change min api to 25 (7.1)
-
-## after 2023-12-31  have the option Icons evenly spaced removed in Settings->UI.
-
-## wx href 0 hour
-
-## Beam height is truncated
-
-NCEP STOFS
-have all HTML get functions use user-agent header
-rename radarForLocation in locfrag -> radarForLocationIndex
-UtilityNotification.storeWatchMcdLatLon - move
-remove usage of String.getHtmlSep()
-NotificationSpcFireWeather
+* Animate buttons in goes not working as intended. stop once animating should show latest image,
+  play after pause should start from where it was
+* Color Pal - vel not well developed
+* Color Pal - have to select before delete even though subtitle shows
+* rainfall - title is truncated, check other devices
+* after 2023-10-01 change min api to 25 (7.1)
+* after 2023-12-31 have the option Icons evenly spaced removed in Settings->UI.
+* wx href 0 hour
+* Beam height is truncated
+* NCEP STOFS
+* have all HTML get functions use user-agent header
+* rename radarForLocation in locfrag -> radarForLocationIndex
+* UtilityNotification.storeWatchMcdLatLon - move
+* remove usage of String.getHtmlSep()
+* NotificationSpcFireWeather
 
 ## Refactor
 
