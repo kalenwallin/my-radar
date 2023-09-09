@@ -104,17 +104,16 @@ class ObjectImageMap(
     }
 
     fun connect(fn: (String) -> Unit, mapFn: (Int) -> String) {
-        addOnImageMapClickedHandler(object : ImageMap.OnImageMapClickedHandler {
-            override fun onImageMapClicked(id: Int, im2: ImageMap) {
-                im2.visibility = View.GONE
-                if (isRadarWithTransparent) {
-                    UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
-                }
-                fn(mapFn(id))
+        addOnImageMapClickedHandler { id, im2 ->
+            im2.visibility = View.GONE
+            if (isRadarWithTransparent) {
+                UtilityToolbar.transparentToolbars(toolbar, toolbarBottom)
             }
+            fn(mapFn(id))
+        }
 
-            // override fun onBubbleClicked() {} // remove arg id: Int
-        })
+        // override fun onBubbleClicked() {} // remove arg id: Int
+
     }
 
     private fun setupImageMap(toolbar: ObjectToolbar, toolbarBottom: ObjectToolbar) {
