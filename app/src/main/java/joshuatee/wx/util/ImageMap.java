@@ -1299,16 +1299,6 @@ public class ImageMap extends AppCompatImageView {
          * The polygon.jav<a href="a">source is here: http://introcs.cs.princeton.edu/java/35purple</a>/Polygon.java.html
          */
 
-        // return area of polygon
-        double area() {
-            double sum = 0.0;
-            for (int i = 0; i < _points; i++) {
-                sum = sum + (xpoints.get(i) * ypoints.get(i + 1)) - (ypoints.get(i) * xpoints.get(i + 1));
-            }
-            sum = 0.5 * sum;
-            return Math.abs(sum);
-        }
-
         // compute the centroid of the polygon
         void computeCentroid() {
             double cx = 0.0, cy = 0.0;
