@@ -138,9 +138,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -214,9 +211,9 @@ public class ImageMap extends AppCompatImageView {
     private boolean mZoomPending = false;
 
     /* Paint objects for drawing info bubbles */
-    private Paint textPaint;
-    private Paint bubblePaint;
-    private Paint bubbleShadowPaint;
+//    private Paint textPaint;
+//    private Paint bubblePaint;
+//    private Paint bubbleShadowPaint;
 
     /*
      * Bitmap handling
@@ -507,12 +504,12 @@ public class ImageMap extends AppCompatImageView {
      * setup the paint objects for drawing bubbles
      */
     private void initDrawingTools() {
-        textPaint = new Paint();
-        textPaint.setColor(0xFF000000);
-        textPaint.setTextSize(30);
-        textPaint.setTypeface(Typeface.SERIF);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setAntiAlias(true);
+//        textPaint = new Paint();
+//        textPaint.setColor(0xFF000000);
+//        textPaint.setTextSize(30);
+//        textPaint.setTypeface(Typeface.SERIF);
+//        textPaint.setTextAlign(Paint.Align.CENTER);
+//        textPaint.setAntiAlias(true);
 
         Paint textOutlinePaint = new Paint();
         textOutlinePaint.setColor(0xFF000000);
@@ -522,10 +519,10 @@ public class ImageMap extends AppCompatImageView {
         textOutlinePaint.setStyle(Paint.Style.STROKE);
         textOutlinePaint.setStrokeWidth(2);
 
-        bubblePaint = new Paint();
-        bubblePaint.setColor(0xFFFFFFFF);
-        bubbleShadowPaint = new Paint();
-        bubbleShadowPaint.setColor(0xFF000000);
+//        bubblePaint = new Paint();
+//        bubblePaint.setColor(0xFFFFFFFF);
+//        bubbleShadowPaint = new Paint();
+//        bubbleShadowPaint.setColor(0xFF000000);
 
     }
 
