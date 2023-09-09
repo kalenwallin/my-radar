@@ -567,7 +567,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
                     if (nextSym == Companion.RUNA) {
                         // s = s + (0 + 1) * N;
                         s = s + N;
-                    } else if (nextSym == Companion.RUNB) {
+                    } else { // Companion.RUNB
                         s = s + (1 + 1) * N;
                     }
                     N = N * 2;
