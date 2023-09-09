@@ -5,6 +5,8 @@
 ## 55829 2022_09_09
 
 * [REF] lint and format
+* [FIX] In Settings->Color, button text color is now dark instead of set to the default color for
+  that particular item. If the preference is a light color it was hard to see.
 
 ## 55828 2022_09_09
 
