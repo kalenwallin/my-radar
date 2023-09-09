@@ -100,7 +100,7 @@ class NhcStormActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.nhc_storm, false)
         stormData = intent.getSerializableExtra(URL) as NhcStormDetails
-//        stormData = IntentCompat.getParcelableExtra(intent, URL, NhcStormDetails::class.java)!!
+//        stormData = IntentCompat.getParcelableExtra(intent, URL, NhcStormDetails::class.java) as NhcStormDetails
         setTitle(stormData.name + " " + stormData.classification, stormData.forTopHeader())
         box = VBox.fromResource(this)
         boxImage = VBox(this)
