@@ -54,9 +54,9 @@ import java.io.InputStream;
  * heavily on the <var>unlzw.c</var> code in <var>gzip-1.2.4</var> (written
  * by Peter Jannesen) and the original compress code.
  *
- * @version 0.3-3 06/05/2001
  * @author Ronald Tschal�r
  * @author Unidata Program Center
+ * @version 0.3-3 06/05/2001
  * @noinspection SameReturnValue
  */
 public class UncompressInputStream extends FilterInputStream {
@@ -416,7 +416,7 @@ public class UncompressInputStream extends FilterInputStream {
             System.exit(1);
         }
 
-        // suggested replacement requires API26
+        // suggested replacement requires API26 FIXME TODO
         //noinspection IOStreamConstructor
         InputStream in = new UncompressInputStream(new FileInputStream(args[0]));
 
