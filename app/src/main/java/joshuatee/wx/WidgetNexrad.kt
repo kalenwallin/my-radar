@@ -53,6 +53,6 @@ class WidgetNexrad : AppWidgetProvider() {
     private fun getContent(context: Context) {
         FutureVoid(
                 { UtilityWidgetDownload.download(context, type) })
-                { UtilityWidget.update(context, type) }
+        { UtilityWidget.update(context, type) }
     }
 }
