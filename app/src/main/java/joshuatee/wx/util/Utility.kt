@@ -25,7 +25,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
-import android.os.Build
 import android.text.Html
 import androidx.preference.PreferenceManager
 import joshuatee.wx.parse
