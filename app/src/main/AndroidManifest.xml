@@ -103,9 +103,6 @@
             android:parentActivityName="WX"></activity>
 
         <service
-            android:name=".notifications.AlertService"
-            android:enabled="true"></service>
-        <service
             android:name=".audio.StopAudioService"
             android:enabled="true"></service>
         <service
