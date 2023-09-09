@@ -1254,10 +1254,6 @@ public class ImageMap extends AppCompatImageView {
         final ArrayList<Integer> xpoints = new ArrayList<>();
         final ArrayList<Integer> ypoints = new ArrayList<>();
 
-        // centroid point for this poly
-        float _x;
-        float _y;
-
         // number of points (don't rely on array size)
         final int _points;
 
@@ -1320,10 +1316,6 @@ public class ImageMap extends AppCompatImageView {
                 cx = cx + (xpoints.get(i) + xpoints.get(i + 1)) * (ypoints.get(i) * xpoints.get(i + 1) - xpoints.get(i) * ypoints.get(i + 1));
                 cy = cy + (ypoints.get(i) + ypoints.get(i + 1)) * (ypoints.get(i) * xpoints.get(i + 1) - xpoints.get(i) * ypoints.get(i + 1));
             }
-            cx /= (6 * area());
-            cy /= (6 * area());
-            _x = Math.abs((int) cx);
-            _y = Math.abs((int) cy);
         }
 
         /**
