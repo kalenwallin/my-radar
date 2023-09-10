@@ -99,7 +99,7 @@ internal object UtilityWidgetDownload {
         //
         PolygonWarning.byType.values.forEach {
             if (it.isEnabled) {
-                 it.download()
+                it.download()
             }
         }
         //
@@ -167,7 +167,7 @@ internal object UtilityWidgetDownload {
             wfo = Utility.readPref(context, "WFO_LAST_USED", wfo).uppercase(Locale.US)
         }
         val hwoText = DownloadText.byProduct(context, "HWO$wfo")
-            .replaceFirst("<BR>[A-Z][A-Z]Z.*?[0-9]{4}<BR>".toRegex(), "")
+                .replaceFirst("<BR>[A-Z][A-Z]Z.*?[0-9]{4}<BR>".toRegex(), "")
         Utility.writePref(context, "HWO_WIDGET", hwoText)
         Utility.commitPref(context)
     }
