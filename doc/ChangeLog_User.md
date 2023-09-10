@@ -110,8 +110,8 @@ impacting all or some users.
 * [FIX] Textual labels in Nexrad that were recently forced to one line to avoid edge wrap should not
   apply to detailed observations
 * [FIX] crash in SPC SREF due to not handling empty list at
-  joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime (UtilityModelSpcSrefInputOutput.kt:
-  47)
+  joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime (line 47 in
+  UtilityModelSpcSrefInputOutput.kt
 * [FIX] NSSL WRF model activity was not working at all
 * [FIX] NSSL WRF model activity remove FV3 which is no longer a supported model at this upstream
   site
@@ -466,8 +466,8 @@ outline [here](https://developer.android.com/guide/navigation/predictive-back-ge
   change URL to backup
     - [https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr_aaa.pdf](https://www.weather.gov/media/notification/pdf2/scn22-35_nomads_outage_apr_aaa.pdf)
     -
-    A [reminder](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/FAQ.md#why-is-level-2-radar-not-the-default)
-    on Level 2 support within wX
+  A [reminder](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/FAQ.md#why-is-level-2-radar-not-the-default)
+  on Level 2 support within wX
 * [ADD] SPC Meso - new "layer" county boundaries. Turn on from submenu -> Layers (NOTE: the state
   line boundary provided for the Radar Mosaic does not quite match up with the county layer. This
   can be observed from the SPC Website as well)
