@@ -8,6 +8,9 @@
 * [REF] widget_spcswo_layout.xml - remove unnecessary parent layout
 * [REF] widget_layout_small.xml - remove unnecessary parent layout (used by newer 7day forecast
   widget)
+* [REF] remove unnecessary parent layout: activity_uswxoglmultipane_quad.xml
+  activity_uswxoglmultipane_quad_white.xml activity_uswxoglmultipane.xml
+  activity_uswxoglmultipane_white.xml
 * [ADD] move setting from UI into settings Developer as they are discouraged to change and will
   likely be deprecated in the future
   "Radar with transparent toolbars"
