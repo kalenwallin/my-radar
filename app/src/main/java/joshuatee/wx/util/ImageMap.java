@@ -285,6 +285,8 @@ public class ImageMap extends AppCompatImageView {
     /**
      * get the map name from the attributes and load areas from xml
      * param attrs
+     *
+     * @noinspection resource
      */
     private void loadAttributes(AttributeSet attrs) {
         TypedArray a = getContext().obtainStyledAttributes(attrs, R.styleable.ImageMap);

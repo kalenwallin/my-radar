@@ -128,6 +128,9 @@ public class TouchImageView2 extends AppCompatImageView {
         configureImageView(context, attrs, defStyle);
     }
 
+    /**
+     * @noinspection resource
+     */
     private void configureImageView(Context context, AttributeSet attrs, int defStyleAttr) {
         this.context = context;
 
