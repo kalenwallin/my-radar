@@ -35,6 +35,7 @@ HREF - reset zoom when change sector
 * [FIX] USAlerts state count is not accurate
 * [FIX] chromeOS: text size for observations in nexrad
 * [FIX] storm reports - having location follow gps breaks the location marker
+* [FIX] if nexrad transparent toolbars are turned off, multipane does not use the entire area
 
 ## Features
 
