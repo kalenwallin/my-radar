@@ -31,7 +31,7 @@ import java.io.DataInputStream
 object NexradLevel3TextProduct {
 
     fun download(product: String, radarSite: String): String =
-        NexradDownload.getRadarFileUrl(radarSite, product).getHtml()
+            NexradDownload.getRadarFileUrl(radarSite, product).getHtml()
 
 //    fun readFile(context: Context, fileName: String): String {
 //        val ucarRandomAccessFile = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName))

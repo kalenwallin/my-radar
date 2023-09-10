@@ -81,7 +81,7 @@ internal object NexradLevel3StormInfo {
                             start,
                             degree2 + degreeShift,
                             nm2 * 1852.0 * z.toDouble() * 0.25
-                        )
+                    )
                     )
                     latLons.add(LatLon(Projection.computeMercatorNumbers(ecArr[z], projectionNumbers)))
                 }
