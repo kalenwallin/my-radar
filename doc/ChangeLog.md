@@ -15,6 +15,12 @@
   likely be deprecated in the future
   "Radar with transparent toolbars"
   "Radar with transparent status bar"
+* [REF] per lint widget_7day_layout.xml
+
+```
+-        android:layout_height="match_parent"
++        android:layout_height="0dp"
+```
 
 ## 55830 2022_09_10
 
