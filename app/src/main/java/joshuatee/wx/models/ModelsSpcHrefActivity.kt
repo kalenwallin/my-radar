@@ -126,15 +126,13 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             star = objectToolbarBottom.getFavIcon()
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
         }
+        fab1 = Fab(this, R.id.fab1) { om.leftClick() }
+        fab2 = Fab(this, R.id.fab2) { om.rightClick() }
         if (om.numPanes < 2) {
-            fab1 = Fab(this, R.id.fab1) { om.leftClick() }
-            fab2 = Fab(this, R.id.fab2) { om.rightClick() }
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
-            objectToolbarBottom.hide(R.id.action_back)
-            objectToolbarBottom.hide(R.id.action_forward)
-            fab1?.visibility = View.GONE
-            fab2?.visibility = View.GONE
+//            fab1?.visibility = View.GONE
+//            fab2?.visibility = View.GONE
             miStatusParam2.isVisible = false
         } else {
             objectToolbarBottom.hide(R.id.action_multipane)

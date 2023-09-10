@@ -4,6 +4,8 @@
 
 ## 55832 2022_09_10
 
+* [ADD] SPC HREF multipane - use floating buttons (similar to single pane) for back/forward
+
 ## 55831 2022_09_10
 
 * [REF] lint and format (including menu and layout)
