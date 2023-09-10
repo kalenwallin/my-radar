@@ -44,6 +44,7 @@ abstract class VideoRecordActivity : AppCompatActivity() {
 
     companion object {
         private const val CREATE_SCREEN_CAPTURE = 4242
+
         /** code to post/handler request for permission  */
         private const val REQUEST_CODE_PERM = 999
     }
