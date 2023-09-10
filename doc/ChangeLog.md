@@ -4,7 +4,7 @@
 
 ## 55830 2022_09_10
 
-* [REF] lint and format
+* [REF] lint and format (including menu and layout)
 * [ADD] in build.gradle change to "minSdkVersion 25" from "minSdkVersion 23" as mentioned in
   upcoming changes
 * [ADD] in gradle.properties change "android.nonFinalResIds=false" to "android.nonFinalResIds=true"
