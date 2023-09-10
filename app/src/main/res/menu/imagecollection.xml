@@ -24,16 +24,16 @@
         android:id="@+id/action_animate"
         android:icon="@drawable/ic_play_arrow_24dp"
         android:title="@string/animate_icon"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_share"
         android:icon="@drawable/ic_share_24dp"
         android:title="@string/label_share"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_rtma"
         android:title="@string/rtma"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 </menu>
 
 
