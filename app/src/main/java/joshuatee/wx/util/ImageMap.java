@@ -328,13 +328,8 @@ public class ImageMap extends AppCompatImageView {
 
             int eventType = xpp.getEventType();
             while (eventType != XmlPullParser.END_DOCUMENT) {
-                if (eventType == XmlPullParser.START_DOCUMENT) {
-                    // Start document
-                    // This is a useful branch for a debug log if
-                    // parsing is not working
-                } else if (eventType == XmlPullParser.START_TAG) {
+                if (eventType == XmlPullParser.START_TAG) {
                     String tag = xpp.getName();
-
                     if (tag.equalsIgnoreCase("map")) {
                         String mapname = xpp.getAttributeValue(null, "name");
                         if (mapname != null) {
