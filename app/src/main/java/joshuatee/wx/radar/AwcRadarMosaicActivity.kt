@@ -45,7 +45,9 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
     //       "location" for current location
     //
 
-    companion object { const val URL = "" }
+    companion object {
+        const val URL = ""
+    }
 
     private lateinit var objectAnimate: ObjectAnimate
     private lateinit var image: TouchImage
@@ -137,6 +139,7 @@ class AwcRadarMosaicActivity : VideoRecordActivity() {
                     UtilityShare.bitmap(this, "NWS mosaic", image)
                 }
             }
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
