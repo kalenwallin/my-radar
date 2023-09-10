@@ -5,6 +5,7 @@
 ## 55831 2022_09_10
 
 * [REF] lint and format (including menu and layout)
+* [REF] widget_spcswo_layout.xml - remove uncessary parent layout
 
 ## 55830 2022_09_10
 
