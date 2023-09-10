@@ -154,6 +154,5 @@
         android:layout_gravity="bottom|start"
         android:layout_margin="2dip"
         android:gravity="start"
-        android:textColor="@color/white"
-        />
+        android:textColor="@color/white" />
 </LinearLayout>

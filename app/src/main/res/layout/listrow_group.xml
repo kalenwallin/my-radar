@@ -13,6 +13,6 @@
     android:textSize="@dimen/normal_text" />
 
 
-<!--
-android:background="@color/primary_dark_blue"
--->
+    <!--
+    android:background="@color/primary_dark_blue"
+    -->
