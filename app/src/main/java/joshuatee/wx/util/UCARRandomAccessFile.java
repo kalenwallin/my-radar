@@ -63,6 +63,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * DataInput
  * DataOutput
  * java.io.RandomAccessFile
+ * @noinspection ManualMinMaxCalculation
  */
 
 public class UCARRandomAccessFile implements DataInput, DataOutput {

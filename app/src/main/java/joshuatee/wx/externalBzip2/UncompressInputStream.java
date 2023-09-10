@@ -57,7 +57,7 @@ import java.io.InputStream;
  * @author Ronald Tschal�r
  * @author Unidata Program Center
  * @version 0.3-3 06/05/2001
- * @noinspection SameReturnValue
+ * @noinspection SameReturnValue, ManualMinMaxCalculation
  */
 public class UncompressInputStream extends FilterInputStream {
     /**
