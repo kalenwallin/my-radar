@@ -8,6 +8,10 @@
 * [REF] widget_spcswo_layout.xml - remove unnecessary parent layout
 * [REF] widget_layout_small.xml - remove unnecessary parent layout (used by newer 7day forecast
   widget)
+* [ADD] move setting from UI into settings Developer as they are discouraged to change and will
+  likely be deprecated in the future
+  "Radar with transparent toolbars"
+  "Radar with transparent status bar"
 
 ## 55830 2022_09_10
 

@@ -36,6 +36,7 @@ class SettingsDeveloperActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
+        setTitle("Developer/Advanced Settings", "Settings might/will be deprecated in the future.")
         box = VBox.fromResource(this)
         addSwitch2()
     }
@@ -58,6 +59,8 @@ class SettingsDeveloperActivity : BaseActivity() {
                 Switch(this, "Counties use high resolution data", "RADAR_COUNTY_HIRES", R.string.county_hires_label),
                 Switch(this, "States use high resolution data", "RADAR_STATE_HIRES", R.string.state_hires_label),
                 Switch(this, "Black background", "NWS_RADAR_BG_BLACK", R.string.nws_black_bg_label),
+                Switch(this, "Radar with transparent toolbars", "RADAR_TOOLBAR_TRANSPARENT", R.string.radar_toolbar_transparent_label),
+                Switch(this, "Radar with transparent status bar", "RADAR_STATUSBAR_TRANSPARENT", R.string.radar_statusbar_transparent_label),
         )
         configs2.forEach {
             box.addWidget(it)

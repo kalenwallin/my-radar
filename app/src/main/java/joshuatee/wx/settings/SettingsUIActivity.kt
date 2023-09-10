@@ -114,8 +114,6 @@ class SettingsUIActivity : BaseActivity() {
                 Switch(this, "Millibars in current conditions", "UNITS_M", R.string.units_m_label),
                 Switch(this, "Navigation Drawer on main screen", "NAV_DRAWER_MAIN_SCREEN", R.string.nav_drawer_main_screen_label),
                 Switch(this, "Navigation Drawer is on right side", "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT", R.string.nav_drawer_main_screen_on_right_label),
-                Switch(this, "Radar with transparent status bar", "RADAR_STATUSBAR_TRANSPARENT", R.string.radar_statusbar_transparent_label),
-                Switch(this, "Radar with transparent toolbars", "RADAR_TOOLBAR_TRANSPARENT", R.string.radar_toolbar_transparent_label),
                 Switch(this, "Record screen for sharing", "RECORD_SCREEN_SHARE", R.string.record_screen_share_label),
                 Switch(this, "Simple mode (restarts app)", "SIMPLE_MODE", R.string.simple_mode_label),
                 Switch(this, "Translate abbreviations", "TRANSLATE_TEXT", R.string.translate_text_label),

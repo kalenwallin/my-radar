@@ -36,6 +36,8 @@ HREF - reset zoom when change sector
 * [FIX] chromeOS: text size for observations in nexrad
 * [FIX] storm reports - having location follow gps breaks the location marker
 * [FIX] if nexrad transparent toolbars are turned off, multipane does not use the entire area
+* [FIX] if nexrad transparent toolbars are turned off, map of radar sites does not display properly
+* [ADD] move settings
 
 ## Features
 
