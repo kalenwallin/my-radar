@@ -14,6 +14,7 @@
 -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginLeft="@dimen/widget_margin_left"
@@ -21,7 +22,8 @@
     android:layout_marginRight="@dimen/widget_margin_right"
     android:layout_marginBottom="@dimen/widget_margin_bottom"
     android:background="#F8F8F8"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    tools:ignore="Overdraw">
 
     <ImageView
         android:id="@+id/city_weather"
