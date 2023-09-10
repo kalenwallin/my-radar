@@ -41,7 +41,9 @@ import joshuatee.wx.util.UtilityLog
 
 internal object NotificationMcd {
 
-    fun locationNeedsMcd() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationMcd ?: false }
+    fun locationNeedsMcd() = (0 until Location.numLocations).any {
+        Location.locations.getOrNull(it)?.notificationMcd ?: false
+    }
 
     fun send(context: Context): String {
         var notificationUrls = ""

@@ -126,7 +126,8 @@ class BackgroundFetch(val context: Context) {
         Utility.writePref(context, "NOTIF_STR", notificationString)
     }
 
-    @Synchronized fun getContent() = GlobalScope.launch(uiDispatcher) {
+    @Synchronized
+    fun getContent() = GlobalScope.launch(uiDispatcher) {
         withContext(Dispatchers.IO) {
             if (timer.isRefreshNeeded()) {
                 // https://developer.android.com/develop/ui/views/notifications/notification-permission

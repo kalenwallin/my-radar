@@ -42,7 +42,9 @@ import joshuatee.wx.util.Utility
 
 internal object NotificationSwo {
 
-    fun locationNeedsSwo() = (0 until Location.numLocations).any { Location.locations.getOrNull(it)?.notificationSwo ?: false }
+    fun locationNeedsSwo() = (0 until Location.numLocations).any {
+        Location.locations.getOrNull(it)?.notificationSwo ?: false
+    }
 
     fun send(context: Context, inBlackout: Boolean): String {
         var notificationUrls = ""
@@ -133,7 +135,7 @@ internal object NotificationSwo {
                     //
                     if (latLons.isNotEmpty()) {
                         val polygonFrame = ExternalPolygon.Builder()
-                        latLons.forEach {latLon -> polygonFrame.addVertex(ExternalPoint(latLon)) }
+                        latLons.forEach { latLon -> polygonFrame.addVertex(ExternalPoint(latLon)) }
                         val polygonShape = polygonFrame.build()
                         (1..Location.numLocations).forEach { n ->
                             val locNum = n.toString()
