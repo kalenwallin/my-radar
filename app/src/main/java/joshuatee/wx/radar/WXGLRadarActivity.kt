@@ -120,7 +120,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         super.onRestart()
     }
 
-    @Synchronized private fun getContent() {
+    @Synchronized
+    private fun getContent() {
         nexradUI.getContentPrep()
         initGeom()
         FutureVoid({
@@ -183,13 +184,16 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_help -> NexradRenderUI.showHelp(this)
             R.id.action_share -> startScreenRecord()
-            R.id.action_settings -> { nexradUI.settingsVisited = true; Route.settingsRadar(this) }
-            R.id.action_radar_markers -> Route.image(this,"raw:radar_legend", "Radar Markers")
+            R.id.action_settings -> {
+                nexradUI.settingsVisited = true; Route.settingsRadar(this)
+            }
+
+            R.id.action_radar_markers -> Route.image(this, "raw:radar_legend", "Radar Markers")
             R.id.action_radar_2 -> showMultipaneRadar(2)
             R.id.action_radar_4 -> showMultipaneRadar(4)
             R.id.action_radar_site_status_l3 -> Route.webView(this, "http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended")
             R.id.action_radar_site_status_l2 -> Route.webView(this, "http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended")
-            R.id.action_n0q, R.id.action_n0q_menu  -> nexradState.getReflectivity(::getContent)
+            R.id.action_n0q, R.id.action_n0q_menu -> nexradState.getReflectivity(::getContent)
             R.id.action_n0u, R.id.action_n0u_menu -> nexradState.getVelocity(::getContent)
             R.id.action_n0b -> changeProduct("N" + nexradState.tilt + "B")
             R.id.action_n0g -> changeProduct("N" + nexradState.tilt + "G")
@@ -291,7 +295,8 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                                 if (nexradState.radarSitesForFavorites[it] == " ") {
                                     nexradState.radarSite = joshuatee.wx.settings.Location.rid
                                 } else {
-                                    nexradState.radarSite = nexradState.radarSitesForFavorites[it].split(" ").getOrNull(0) ?: ""
+                                    nexradState.radarSite = nexradState.radarSitesForFavorites[it].split(" ").getOrNull(0)
+                                            ?: ""
                                 }
                                 nexradUI.mapSwitch(nexradState.radarSite)
                             }
@@ -300,6 +305,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     UtilityUI.immersiveMode(this)
                 }
             }
+
             android.R.id.home -> {
                 if (Utility.readPref(this, "LAUNCH_TO_RADAR", "false") == "false") {
                     NavUtils.navigateUpFromSameTask(this)
@@ -307,6 +313,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                     navigateUp()
                 }
             }
+
             else -> super.onOptionsItemSelected(item)
         }
         return super.onOptionsItemSelected(item)
@@ -324,7 +331,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun getContentVwp() {
         FutureText2(
                 { NexradLevel3TextProduct.getVwp(nexradState.radarSite) })
-                { data -> Route.text(this, data, nexradState.radarSite + " VAD Wind Profile") }
+        { data -> Route.text(this, data, nexradState.radarSite + " VAD Wind Profile") }
     }
 
     private fun showMultipaneRadar(numberOfPanes: Int) {
@@ -357,15 +364,17 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showRadarShortCuts())
             KeyEvent.KEYCODE_REFRESH -> getContent()
             KeyEvent.KEYCODE_DPAD_UP -> if (event.isCtrlPressed) {
-                    nexradState.surface.zoomOutByKey()
-                } else {
-                    nexradState.surface.onScrollByKeyboard(0.0f, -20.0f)
-                }
+                nexradState.surface.zoomOutByKey()
+            } else {
+                nexradState.surface.onScrollByKeyboard(0.0f, -20.0f)
+            }
+
             KeyEvent.KEYCODE_DPAD_DOWN -> if (event.isCtrlPressed) {
-                    nexradState.surface.zoomInByKey()
-                } else {
-                    nexradState.surface.onScrollByKeyboard(0.0f, 20.0f)
-                }
+                nexradState.surface.zoomInByKey()
+            } else {
+                nexradState.surface.onScrollByKeyboard(0.0f, 20.0f)
+            }
+
             KeyEvent.KEYCODE_DPAD_LEFT -> nexradState.surface.onScrollByKeyboard(-20.0f, 0.0f)
             KeyEvent.KEYCODE_DPAD_RIGHT -> nexradState.surface.onScrollByKeyboard(20.0f, 0.0f)
             else -> return super.onKeyUp(keyCode, event)

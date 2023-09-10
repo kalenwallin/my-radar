@@ -50,7 +50,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
     // 4: coming from single pane
     //
 
-    companion object { const val RID = "" }
+    companion object {
+        const val RID = ""
+    }
 
     private var landScape = false
     private var nexradArguments = NexradArgumentsMultipane()
@@ -204,7 +206,10 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         when (item.itemId) {
             R.id.action_help -> NexradRenderUI.showHelp(this)
             R.id.action_share -> startScreenRecord()
-            R.id.action_settings -> { nexradUI.settingsVisited = true; Route.settingsRadar(this) }
+            R.id.action_settings -> {
+                nexradUI.settingsVisited = true; Route.settingsRadar(this)
+            }
+
             R.id.action_radar_markers -> Route.image(this, "raw:radar_legend", "Radar Markers")
             R.id.action_radar_site_status_l3 -> Route.webView(this, "http://radar3pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l3), "extended")
             R.id.action_radar_site_status_l2 -> Route.webView(this, "http://radar2pub.ncep.noaa.gov", resources.getString(R.string.action_radar_site_status_l2), "extended")
@@ -308,7 +313,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         super.onResume()
     }
 
-    @Synchronized private fun getContentParallel() {
+    @Synchronized
+    private fun getContentParallel() {
         nexradState.wxglRenders.indices.forEach {
             getContent(it)
         }
@@ -340,19 +346,21 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showRadarShortCuts())
             KeyEvent.KEYCODE_REFRESH -> getContentIntelligent()
             KeyEvent.KEYCODE_DPAD_UP -> if (event.isCtrlPressed) {
-                    //wxglSurfaceViews.forEach{ it.zoomOutByKey(numberOfPanes.toFloat()) }
-                } else {
-                    nexradState.wxglSurfaceViews.forEach {
-                        it.onScrollByKeyboard(0.0f, -20.0f)
-                    }
+                //wxglSurfaceViews.forEach{ it.zoomOutByKey(numberOfPanes.toFloat()) }
+            } else {
+                nexradState.wxglSurfaceViews.forEach {
+                    it.onScrollByKeyboard(0.0f, -20.0f)
                 }
+            }
+
             KeyEvent.KEYCODE_DPAD_DOWN -> if (event.isCtrlPressed) {
-                    //wxglSurfaceViews.forEach{ it.zoomInByKey(numberOfPanes.toFloat()) }
-                } else {
-                    nexradState.wxglSurfaceViews.forEach {
-                        it.onScrollByKeyboard(0.0f, 20.0f)
-                    }
+                //wxglSurfaceViews.forEach{ it.zoomInByKey(numberOfPanes.toFloat()) }
+            } else {
+                nexradState.wxglSurfaceViews.forEach {
+                    it.onScrollByKeyboard(0.0f, 20.0f)
                 }
+            }
+
             KeyEvent.KEYCODE_DPAD_LEFT -> nexradState.wxglSurfaceViews.forEach { it.onScrollByKeyboard(-20.0f, 0.0f) }
             KeyEvent.KEYCODE_DPAD_RIGHT -> nexradState.wxglSurfaceViews.forEach { it.onScrollByKeyboard(20.0f, 0.0f) }
             else -> return super.onKeyUp(keyCode, event)
