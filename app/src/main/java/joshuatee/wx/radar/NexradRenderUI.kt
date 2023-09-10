@@ -50,19 +50,19 @@ internal object NexradRenderUI {
     fun showRadarStatus(activity: Activity, radarSite: String) {
         FutureText2(
                 { DownloadText.radarStatusMessage(activity, radarSite) })
-                { s ->
-                    var radarStatus = s
-                    if (radarStatus == "") {
-                        radarStatus = "The current radar status for $radarSite is not available."
-                    }
-                    ObjectDialogue(activity, radarStatus)
-                }
+        { s ->
+            var radarStatus = s
+            if (radarStatus == "") {
+                radarStatus = "The current radar status for $radarSite is not available."
+            }
+            ObjectDialogue(activity, radarStatus)
+        }
     }
 
     fun showMetar(context: Context, latLon: LatLon) {
         FutureText2(
                 { Metar.findClosestMetar(context, latLon) })
-                { s -> ObjectDialogue(context, s) }
+        { s -> ObjectDialogue(context, s) }
     }
 
     fun showNearestMeteogram(context: Context, latLon: LatLon) {
@@ -89,14 +89,17 @@ internal object NexradRenderUI {
     }
 
     fun showImageForShare(activity: Activity, indexString: String, radarSite: String, product: String) {
-        FutureBytes2({ CanvasCreate.layeredImageFromFile(activity,
-                radarSite,
-                product,
-                indexString)
-        }) { bitmapForShare -> UtilityShare.bitmap(activity,
-                radarSite + " (" + UtilityLocation.getRadarSiteName(radarSite) + ") " + product,
-                bitmapForShare
-        )}
+        FutureBytes2({
+            CanvasCreate.layeredImageFromFile(activity,
+                    radarSite,
+                    product,
+                    indexString)
+        }) { bitmapForShare ->
+            UtilityShare.bitmap(activity,
+                    radarSite + " (" + UtilityLocation.getRadarSiteName(radarSite) + ") " + product,
+                    bitmapForShare
+            )
+        }
     }
 
     fun showHelp(activity: Activity) {

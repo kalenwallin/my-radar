@@ -74,8 +74,8 @@ class NexradStatePane(
                             (UtilityUI.navigationBarHeight(activity) / 2.0).toInt()
                 if (UIPreferences.radarToolbarTransparent && !UIPreferences.radarImmersiveMode) {
                     params.height = MyApplication.dm.heightPixels / 2 // - UtilityUI.statusBarHeight(activity) / 2
-                            // (UtilityUI.navigationBarHeight(activity) / 2.0).toInt()
-                            // (UIPreferences.actionBarHeight / 2) -
+                    // (UtilityUI.navigationBarHeight(activity) / 2.0).toInt()
+                    // (UIPreferences.actionBarHeight / 2) -
                 }
                 params.width = MyApplication.dm.widthPixels / 2
             } else if (numberOfPanes == 2) {
@@ -418,7 +418,7 @@ class NexradStatePane(
     }
 
     fun adjustForTdwrMultiPane(z: Int) {
-        with (wxglRenders[z]) {
+        with(wxglRenders[z]) {
             if ((state.product.matches(Regex("N[0-3]Q")) || state.product == "L2REF") && isRidTdwr(state.rid)) {
                 state.product = "TZL"
             }
