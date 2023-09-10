@@ -131,8 +131,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (om.numPanes < 2) {
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
-//            fab1?.visibility = View.GONE
-//            fab2?.visibility = View.GONE
             miStatusParam2.isVisible = false
         } else {
             objectToolbarBottom.hide(R.id.action_multipane)
@@ -223,8 +221,6 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
             return true
         }
         when (item.itemId) {
-            R.id.action_back -> om.leftClick()
-            R.id.action_forward -> om.rightClick()
             R.id.action_img1 -> {
                 om.curImg = 0
                 om.setSubtitleRestoreZoom()
