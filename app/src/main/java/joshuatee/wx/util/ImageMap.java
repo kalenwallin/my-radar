@@ -298,6 +298,7 @@ public class ImageMap extends AppCompatImageView {
         if (mapName != null) {
             loadMap(mapName);
         }
+        a.recycle();  // 2023-09-10 add for lint
     }
 
     /**
