@@ -169,29 +169,29 @@ class OpacityBar : View {
     private fun init(attrs: AttributeSet?, defStyle: Int) {
         val a = context.obtainStyledAttributes(
                 attrs,
-                R.styleable.ColorBars, defStyle, 0
+                R.styleable.OpacityBar, defStyle, 0
         )
         val b = context.resources
 
         mBarThickness = a.getDimensionPixelSize(
-                R.styleable.ColorBars_bar_thickness,
+                R.styleable.OpacityBar_obar_thickness,
                 b.getDimensionPixelSize(R.dimen.bar_thickness)
         )
         mBarLength = a.getDimensionPixelSize(
-                R.styleable.ColorBars_bar_length,
+                R.styleable.OpacityBar_obar_length,
                 b.getDimensionPixelSize(R.dimen.bar_length)
         )
         mPreferredBarLength = mBarLength
         mBarPointerRadius = a.getDimensionPixelSize(
-                R.styleable.ColorBars_bar_pointer_radius,
+                R.styleable.OpacityBar_obar_pointer_radius,
                 b.getDimensionPixelSize(R.dimen.bar_pointer_radius)
         )
         mBarPointerHaloRadius = a.getDimensionPixelSize(
-                R.styleable.ColorBars_bar_pointer_halo_radius,
+                R.styleable.OpacityBar_obar_pointer_halo_radius,
                 b.getDimensionPixelSize(R.dimen.bar_pointer_halo_radius)
         )
         mOrientation = a.getBoolean(
-                R.styleable.ColorBars_bar_orientation_horizontal, ORIENTATION_DEFAULT
+                R.styleable.OpacityBar_obar_orientation_horizontal, ORIENTATION_DEFAULT
         )
 
         a.recycle()
