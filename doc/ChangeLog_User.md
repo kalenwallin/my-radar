@@ -115,7 +115,7 @@ impacting all or some users.
 * [FIX] NSSL WRF model activity was not working at all
 * [FIX] NSSL WRF model activity remove FV3 which is no longer a supported model at this upstream
   site
-* [FIX] SPC Meso, selected image was not being saved when using backarrow or keyboard in chromeOS
+* [FIX] SPC Meso, selected image was not being saved when using back arrow or keyboard in chromeOS
 * [ADD] NCEP MAG models (MISC Tab - upper left tile) update "MAG 4.0.0 - May 2023" described
   here [https://mag.ncep.noaa.gov/version_updates.php](https://mag.ncep.noaa.gov/version_updates.php)
 * [FIX] NCEP MAG GFS-WAVE: corrections to some already existing labels
