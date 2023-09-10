@@ -83,40 +83,40 @@
         <activity
             android:name="joshuatee.wx.WX"
             android:launchMode="singleTop"
-            android:theme="@style/MyCustomTheme_whiter_NOAB"></activity>
+            android:theme="@style/MyCustomTheme_whiter_NOAB" />
         <activity
             android:name=".settings.SettingsMainActivity"
             android:label="@string/title_activity_settings_main"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsUIActivity"
             android:label="@string/title_activity_settings_ui"
             android:windowSoftInputMode="stateHidden"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.TextScreenActivity"
             android:label="@string/title_activity_text_screen"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.RtmaActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
 
         <service
             android:name=".audio.StopAudioService"
-            android:enabled="true"></service>
+            android:enabled="true" />
         <service
             android:name=".audio.PlayAudioService"
-            android:enabled="true"></service>
+            android:enabled="true" />
         <service
             android:name=".audio.AudioServiceToggleState"
-            android:enabled="true"></service>
+            android:enabled="true" />
         <service
             android:name=".audio.AudioServiceBack"
-            android:enabled="true"></service>
+            android:enabled="true" />
         <service
             android:name=".audio.AudioServiceForward"
-            android:enabled="true"></service>
+            android:enabled="true" />
 
         <receiver
             android:name=".notifications.AlertReceiver"
@@ -131,144 +131,144 @@
 
         <activity
             android:name=".activitiesmisc.USAlertsDetailActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsLocationGenericActivity"
             android:label="@string/title_activity_settings_location_generic"
             android:windowSoftInputMode="stateHidden"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.HourlyActivity"
             android:label="@string/title_activity_hourly"
             android:hardwareAccelerated="false"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.SpottersActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.SpotterReportsActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".wpc.WpcImagesActivity"
             android:label="@string/title_activity_hourly"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.ImageCollectionActivity"
             android:label="@string/title_activity_hourly"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.NwsObsSitesActivity"
             android:label="NWS Observation Sites"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".radar.AwcRadarMosaicActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".radar.RadarMosaicNwsActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".vis.GoesActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsNotificationsActivity"
             android:label="@string/title_activity_settings_notifications"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.WebView"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcMcdWatchShowActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcSwoStateGraphicsActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcMcdWatchShowSummaryActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcStormReportsActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.LsrByWfoActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcThunderStormOutlookActivity"
             android:label="@string/title_activity_spctstorm_outlook"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".models.ModelsSpcHrefActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcMesoActivity"
             android:label="@string/title_activity_spc_meso"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".models.ModelsGenericActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcSwoSummaryActivity"
             android:label="@string/title_activity_spcswosummary"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.USWarningsWithRadarActivity"
             android:label="@string/title_activity_uswarnings_with_radar_v3"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcCompmapActivity"
             android:label="@string/title_activity_spccompmap"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcFireOutlookSummaryActivity"
             android:label="@string/title_activity_spcfire_outlook"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcFireOutlookActivity"
             android:label="@string/title_activity_spcfire_outlook"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".wpc.WpcRainfallForecastActivity"
             android:label="@string/title_activity_hpcrainfall_forecast"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".wpc.WpcRainfallForecastSummaryActivity"
             android:label="@string/title_activity_hpcrainfall_forecast"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcSoundingsActivity"
             android:label="@string/title_activity_spcsoundings"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.WfoTextActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".wpc.WpcTextProductsActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.SevereDashboardActivity"
             android:label="@string/title_activity_severe_dashboard"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.ForecastActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsLocationRecyclerViewActivity"
             android:label="@string/title_activity_settings_location_list_view"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".audio.SettingsPlaylistActivity"
             android:label="@string/title_activity_settings_playlist"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.ImageShowActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
 
         <receiver
             android:name="joshuatee.wx.Widget"
@@ -428,78 +428,78 @@
         <activity
             android:name=".settings.SettingsWidgetsActivity"
             android:label="@string/title_activity_settings_widgets"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsNavDrawerActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".nhc.NhcActivity"
             android:label="@string/title_activity_nhc"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".nhc.NhcStormActivity"
             android:label="@string/title_activity_nhc"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsColorPickerActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsColorsActivity"
             android:label="@string/title_activity_settings_colors"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsRadarActivity"
             android:label="Radar Settings"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsDeveloperActivity"
             android:label="Developer/Advanced Settings"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsRadarSizesActivity"
             android:label="Radar Line Size Settings"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsAboutActivity"
             android:label="About wX"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsColorPaletteListingActivity"
             android:label="Nexrad Color Palettes"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".radar.WXGLRadarActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".radar.WXGLRadarActivityMultiPane"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcSwoActivity"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.FavAddActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.FavRemoveActivity"
             android:label="@string/title_activity_sndadd_fav"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsColorPaletteActivity"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsColorPaletteEditor"
             android:label=""
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsHomeScreenActivity"
             android:label="Manage Home Screen"
-            android:parentActivityName="WX"></activity>
+            android:parentActivityName="WX" />
         <activity
             android:name=".audio.VoiceCommandActivity"
-            android:theme="@style/Theme.Transparent"></activity>
+            android:theme="@style/Theme.Transparent" />
 
         <provider
             android:name=".util.FileProvider"
