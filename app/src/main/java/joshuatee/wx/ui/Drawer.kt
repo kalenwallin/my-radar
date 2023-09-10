@@ -21,6 +21,7 @@
 
 package joshuatee.wx.ui
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -105,6 +106,7 @@ class Drawer(
     }
 
     // TODO FIXME this does not work well if user modified tab headers
+    @SuppressLint("SetTextI18n")
     fun setStatusText(spcText: String, miscText: String): Float {
         val headerSize: Float
         if (UIPreferences.checkspc || UIPreferences.checktor || UIPreferences.checkwpc && (spcText != "SPC" || miscText != "MISC")) {
