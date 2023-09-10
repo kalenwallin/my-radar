@@ -2,10 +2,13 @@
 
 # Developer ChangeLog
 
+## 55833 2022_09_10
+
 ## 55832 2022_09_10
 
 * [ADD] All model activities (ie SPC SREF/HREF/HRRR, ESRL, NCEP, etc) - use floating buttons (
   similar to single pane) for back/forward
+* [REF] lint and format (including menu and layout)
 
 ## 55831 2022_09_10
 
