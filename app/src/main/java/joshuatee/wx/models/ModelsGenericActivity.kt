@@ -29,7 +29,6 @@ import android.view.KeyEvent
 import android.view.Menu
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
-import android.view.View
 import androidx.core.view.GravityCompat
 import java.util.Locale
 import joshuatee.wx.R
@@ -130,15 +129,11 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             miStatusParam1 = find(R.id.action_status_param1)
             miStatusParam2 = find(R.id.action_status_param2)
         }
+        fab1 = Fab(this, R.id.fab1) { om.leftClick() }
+        fab2 = Fab(this, R.id.fab2) { om.rightClick() }
         if (om.numPanes < 2) {
-            fab1 = Fab(this, R.id.fab1) { om.leftClick() }
-            fab2 = Fab(this, R.id.fab2) { om.rightClick() }
             objectToolbarBottom.hide(R.id.action_img1)
             objectToolbarBottom.hide(R.id.action_img2)
-            objectToolbarBottom.hide(R.id.action_back)
-            objectToolbarBottom.hide(R.id.action_forward)
-            fab1?.visibility = View.GONE
-            fab2?.visibility = View.GONE
             miStatusParam2.isVisible = false
         } else {
             objectToolbarBottom.hide(R.id.action_multipane)
@@ -335,8 +330,6 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
                 UtilityModels.getContent(this, om, overlayImg)
             }
             // SPCHRRR END
-            R.id.action_back -> om.leftClick()
-            R.id.action_forward -> om.rightClick()
             R.id.action_time -> ObjectDialogue.generic(this, om.times, ::getContent) { om.setTimeIdx(it) }
             R.id.action_run -> ObjectDialogue.generic(this, om.rtd.listRun, ::getContent) { om.run = om.rtd.listRun[it] }
             R.id.action_animate -> UtilityModels.getAnimate(om, listOf(""))

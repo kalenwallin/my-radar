@@ -28,7 +28,6 @@ import android.view.KeyEvent
 import android.view.Menu
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import android.view.MenuItem
-import android.view.View
 import joshuatee.wx.R
 import joshuatee.wx.safeGet
 import joshuatee.wx.common.GlobalVariables
