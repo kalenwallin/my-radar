@@ -38,7 +38,7 @@ internal object NexradDraw {
             nexradState: NexradStateMainScreen,
             changeListener: NexradRenderSurfaceView.OnProgressChangeListener
     ) {
-        with (nexradState) {
+        with(nexradState) {
             wxglSurfaceViews[index].setEGLContextClientVersion(2)
             wxglRenders[index].state.indexString = index.toString()
             wxglSurfaceViews[index].setRenderer(nexradState.wxglRenders[index])
@@ -57,7 +57,7 @@ internal object NexradDraw {
             changeListener: NexradRenderSurfaceView.OnProgressChangeListener,
             archived: Boolean = false
     ) {
-        with (nexradState.wxglSurfaceViews[index]) {
+        with(nexradState.wxglSurfaceViews[index]) {
             setEGLContextClientVersion(2)
             setRenderer(nexradState.wxglRenders[index])
             setRenderVar(nexradState.wxglRenders[index], nexradState.wxglRenders, nexradState.wxglSurfaceViews, activity)

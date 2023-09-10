@@ -49,12 +49,12 @@ class NexradColorLegend(val activity: VideoRecordActivity, private val nexradSta
             legend = ViewColorLegend(activity, nexradState.product)
             nexradState.relativeLayouts[0].addView(legend, layoutParams)
             RadarPreferences.showLegend = true
-            Utility.writePref(activity,"RADAR_SHOW_LEGEND", "true")
+            Utility.writePref(activity, "RADAR_SHOW_LEGEND", "true")
         } else {
             nexradState.relativeLayouts[0].removeView(legend)
             legendShown = false
             RadarPreferences.showLegend = false
-            Utility.writePref(activity,"RADAR_SHOW_LEGEND", "false")
+            Utility.writePref(activity, "RADAR_SHOW_LEGEND", "false")
         }
     }
 
