@@ -353,13 +353,13 @@ public class ImageMap extends AppCompatImageView {
                             // as a name for this area, try to find any of these
                             // attributes
                             // name attribute is custom to this impl (not standard in html area tag)
-                            String name = xpp.getAttributeValue(null, "name");
-                            if (name == null) {
-                                name = xpp.getAttributeValue(null, "title");
-                            }
-                            if (name == null) {
-                                name = xpp.getAttributeValue(null, "alt");
-                            }
+//                            String name = xpp.getAttributeValue(null, "name");
+//                            if (name == null) {
+//                                name = xpp.getAttributeValue(null, "title");
+//                            }
+//                            if (name == null) {
+//                                name = xpp.getAttributeValue(null, "alt");
+//                            }
 
                             if ((shape != null) && (coords != null)) {
                                 a = addShape(shape, coords, id); // removed 2nd arg name
