@@ -51,7 +51,7 @@ HREF - reset zoom when change sector
 > Task :app:processReleaseMainManifest
 > package="joshuatee.wx" found in source AndroidManifest.xml:
 > /Users/josh/StudioProjects/wX/app/src/main/AndroidManifest.xml.
-> Setting the namespace via a source AndroidManifest.xml's package attribute is deprecated.
+> Setting the namespace via a source AndroidManifest.xml package attribute is deprecated.
 > Please instead set the namespace (or testNamespace) in the module's build.gradle file, as
 > described
 > here: https://developer.android.com/studio/build/configure-app-module#set-namespace
