@@ -305,7 +305,7 @@ public class UCARRandomAccessFile implements DataInput, DataOutput {
      * have been written the disk yet) is taken into account.
      *
      * @return the length of the file in bytes.
-     * if an I/O error occurrs.
+     * if an I/O error occurs.
      */
     public long length() throws IOException {
         long fileLength = file.length();
