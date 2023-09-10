@@ -323,9 +323,7 @@ public class ImageMap extends AppCompatImageView {
                     mapRes = R.xml.map_wfo;
                     break;
             }
-            UtilityLog.INSTANCE.d("IMAGEMAP", map);
             XmlResourceParser xpp = getResources().getXml(mapRes);
-
             int eventType = xpp.getEventType();
             while (eventType != XmlPullParser.END_DOCUMENT) {
                 if (eventType == XmlPullParser.START_TAG) {
