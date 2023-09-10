@@ -14,7 +14,7 @@ internal object OpenGLShaderUniform {
      * This shader is for rendering a colored primitive.
      *
      */
-    const val vs_SolidColorUnfiform =
+    const val vs_SolidColorUniform =
             "uniform    mat4        uMVPMatrix;" +
                     "attribute  vec4        vPosition;" +
                     "attribute  vec4        a_Color;" + // was attribute
@@ -25,7 +25,7 @@ internal object OpenGLShaderUniform {
                     "  v_Color = a_Color;" +
                     "}"
 
-    const val fs_SolidColorUnfiform =
+    const val fs_SolidColorUniform =
             "precision mediump float;" +
                     "uniform vec4 v_Color;" +
                     "void main() {" +
