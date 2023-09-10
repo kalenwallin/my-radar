@@ -55,6 +55,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
     private var rawMetar = ""
     private var metarSkyCondition = ""
     private var metarWeatherCondition = ""
+
     // TODO FIXME change to String
     val obsClosest: RID
 

@@ -37,7 +37,7 @@ import joshuatee.wx.ui.TouchImage
 object UtilityShare {
 
     fun prepTextForShare(text: String): String =
-        text.replace(GlobalVariables.newline, GlobalVariables.newline + GlobalVariables.newline)
+            text.replace(GlobalVariables.newline, GlobalVariables.newline + GlobalVariables.newline)
 
     fun textAsAttachment(context: Context, subject: String, text: String, filename: String) {
         val dir = File(context.filesDir.toString() + "/shared")
@@ -65,7 +65,7 @@ object UtilityShare {
         }
         val formattedDate = ObjectDateTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
         val intentBuilder = IntentBuilder(context)
-        with (intentBuilder) {
+        with(intentBuilder) {
             setSubject("$subject $formattedDate")
             addEmailTo("")
             setText(text)
@@ -80,7 +80,7 @@ object UtilityShare {
     fun text(context: Context, subject: String, text: String) {
         val formattedDate = ObjectDateTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
         val sharingIntent = Intent(Intent.ACTION_SEND)
-        with (sharingIntent) {
+        with(sharingIntent) {
             type = "text/plain"
             putExtra(Intent.EXTRA_SUBJECT, "$subject $formattedDate")
             putExtra(Intent.EXTRA_TEXT, text)
@@ -120,7 +120,7 @@ object UtilityShare {
         }
         val formattedDate = ObjectDateTime.getDateAsString("yyyy-MM-dd HH:mm:ss")
         val intentBuilder = IntentBuilder(context)
-        with (intentBuilder) {
+        with(intentBuilder) {
             setSubject("$subject $formattedDate")
             addEmailTo("")
             setText(text)

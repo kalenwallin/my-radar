@@ -69,11 +69,13 @@ object DownloadImage {
                 val index = Utility.readPrefInt(context, "GOES16_IMG_FAV_IDX", 0)
                 bitmap = UtilityGoes.getImage(UtilityGoes.codes[index], Utility.readPref(context, "GOES16_SECTOR", "cgl")).getImage()
             }
+
             "VIS_1KM", "VIS_MAIN" -> needsBitmap = false
             "RAD_2KM" -> {
                 needsBitmap = false
                 bitmap = radarMosaic(context)
             }
+
             "IR_2KM", "WV_2KM", "VIS_2KM" -> needsBitmap = false
             "RTMA_DEW" -> url = UtilityRtma.getUrlForHomeScreen("2m_dwpt")
             "RTMA_TEMP" -> url = UtilityRtma.getUrlForHomeScreen("2m_temp")
@@ -82,6 +84,7 @@ object DownloadImage {
                 needsBitmap = false
                 bitmap = UtilityGoes.getImage("02", "CONUS").getImage()
             }
+
             "USWARN" -> url = "https://forecast.weather.gov/wwamap/png/US.png"
             "AKWARN" -> url = "https://forecast.weather.gov/wwamap/png/ak.png"
             "HIWARN" -> url = "https://forecast.weather.gov/wwamap/png/hi.png"
@@ -122,30 +125,37 @@ object DownloadImage {
                 val images = UtilitySpc.thunderStormOutlookImages
                 bitmap = UtilityImg.mergeImagesVertically(images)
             }
+
             "SWOD1" -> {
                 needsBitmap = false
                 bitmap = UtilitySpcSwo.getImages("1", false)[0]
             }
+
             "WEATHERSTORY" -> {
                 needsBitmap = false
                 bitmap = ("https://www.weather.gov/images/" + Location.wfo.lowercase(Locale.US) + "/wxstory/Tab2FileL.png").getImage()
             }
+
             "WFOWARNINGS" -> {
                 needsBitmap = false
                 bitmap = ("https://www.weather.gov/wwamap/png/" + Location.wfo.lowercase(Locale.US) + ".png").getImage()
             }
+
             "SWOD2" -> {
                 needsBitmap = false
                 bitmap = UtilitySpcSwo.getImages("2", false)[0]
             }
+
             "SWOD3" -> {
                 needsBitmap = false
                 bitmap = UtilitySpcSwo.getImages("3", false)[0]
             }
+
             "SWOD4" -> {
                 needsBitmap = false
                 bitmap = UtilitySpcSwo.getImages("4", false)[0]
             }
+
             "SPCMESO1" -> {
                 var param = "500mb"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":").dropLastWhile { it.isEmpty() }
@@ -160,6 +170,7 @@ object DownloadImage {
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
+
             "SPCMESO2" -> {
                 var param = "pmsl"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
@@ -174,6 +185,7 @@ object DownloadImage {
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
+
             "SPCMESO3" -> {
                 var param = "ttd"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
@@ -188,6 +200,7 @@ object DownloadImage {
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
+
             "SPCMESO4" -> {
                 var param = "rgnlrad"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
@@ -202,6 +215,7 @@ object DownloadImage {
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
+
             "SPCMESO5" -> {
                 var param = "lllr"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
@@ -216,6 +230,7 @@ object DownloadImage {
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
+
             "SPCMESO6" -> {
                 var param = "laps"
                 val items = UIPreferences.favorites[FavoriteType.SPCMESO]!!.split(":")
@@ -230,18 +245,22 @@ object DownloadImage {
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
+
             "CONUSWV" -> {
                 needsBitmap = false
                 bitmap = UtilityGoes.getImage("09", "CONUS").getImage()
             }
+
             "LTG" -> {
                 needsBitmap = false
                 bitmap = UtilityGoes.getImage("GLM", "CONUS").getImage()
             }
+
             "SND" -> {
                 needsBitmap = false
                 bitmap = UtilitySpcSoundings.getImage(context, UtilityLocation.getNearestSoundingSite(Location.latLon))
             }
+
             "STRPT" -> url = UtilitySpc.getStormReportsTodayUrl()
             else -> needsBitmap = false
         }

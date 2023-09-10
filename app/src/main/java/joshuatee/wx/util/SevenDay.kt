@@ -33,10 +33,12 @@ class SevenDay {
     // separated by "!"
     var iconsAsString = ""
         private set
+
     // used in NotificationLocal.kt, UtilityWidget.kt, and LocationFragment.kt (which writes pref "FCST" used in UtilityVoiceCommand.kt)
     // used in ObjectWidgetCC.kt, ObjectWidgetCCLegacy.kt, and WeatherDataProvider.kt via pref "7DAY_EXT_WIDGET"
     var sevenDayLong = ""
         private set
+
     // used in ObjectWidgetCCLegacy.kt via pref "7DAY_WIDGET"
     // used in NotificationLocal.kt
     var sevenDayShort = ""
