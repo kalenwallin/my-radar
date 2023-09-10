@@ -21,6 +21,7 @@
 
 package joshuatee.wx.settings
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.view.View
 import android.widget.EditText
@@ -30,6 +31,7 @@ import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 
+@SuppressLint("SetTextI18n")
 class SettingsLocationGenericSwitches(context: Activity, box: VBox, locationNumber: String, editTextLabel: EditText) {
 
     private var alertRadar1Sw: Switch
