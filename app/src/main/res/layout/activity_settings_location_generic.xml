@@ -49,8 +49,7 @@
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="@dimen/padding_ll"
-                    >
+                    android:padding="@dimen/padding_ll">
 
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cv1"
@@ -98,12 +97,12 @@
                         android:layout_height="match_parent"
                         android:text="@string/notifications"
                         android:textSize="@dimen/large_text" />
+
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/notif_text_perm"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="@string/androidNotificationWarning"
-                        />
+                        android:text="@string/androidNotificationWarning" />
                 </LinearLayout>
             </ScrollView>
         </LinearLayout>
