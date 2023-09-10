@@ -32,6 +32,7 @@ import joshuatee.wx.swap
 import joshuatee.wx.MyApplication
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -79,8 +80,10 @@ object UtilityUI {
     fun statusBarHeight(context: Context): Int {
         val resourceId = context.resources.getIdentifier("status_bar_height", "dimen", "android")
         return if (resourceId > 0) {
+            UtilityLog.d("wxsize", context.resources.getDimensionPixelSize(resourceId).toString())
             context.resources.getDimensionPixelSize(resourceId)
         } else {
+            UtilityLog.d("wxsize", "error in getting status bar height")
             0
         }
     }
