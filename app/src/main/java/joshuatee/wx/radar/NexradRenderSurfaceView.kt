@@ -79,7 +79,7 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     private var widthDivider = 0
     private var heightDivider = 2
     val cities = mutableListOf<TextView>()
-    val countyLabels= mutableListOf<TextView>()
+    val countyLabels = mutableListOf<TextView>()
     val observations = mutableListOf<TextView>()
     val pressureCenterLabels = mutableListOf<TextView>()
     val spotterLabels = mutableListOf<TextView>()
@@ -122,10 +122,11 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
                         wxgl.state.displayHold = true
                     }
                 }
-                if (!locationFragment && wxglRenders.size == 1 && fullScreen ||(wxglRenders.size > 1 && !locationFragment)) {
+                if (!locationFragment && wxglRenders.size == 1 && fullScreen || (wxglRenders.size > 1 && !locationFragment)) {
                     UtilityUI.immersiveMode(activity!!)
                 }
             }
+
             MotionEvent.ACTION_MOVE -> {}
             MotionEvent.ACTION_UP -> {
                 listener?.onProgressChanged(50000, index, idxInt)
@@ -441,10 +442,10 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
             }
         } else {
             width =
-                if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)
-                    MyApplication.dm.widthPixels / widthDivider
-                else
-                    MyApplication.dm.widthPixels / widthDivider
+                    if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)
+                        MyApplication.dm.widthPixels / widthDivider
+                    else
+                        MyApplication.dm.widthPixels / widthDivider
             if ((UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)) {
                 height = MyApplication.dm.heightPixels / heightDivider
                 if (wxglRenders.size == 2) {

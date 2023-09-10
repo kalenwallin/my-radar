@@ -116,7 +116,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     // download/decode radar file
     // 2nd to final arg is whether or not to perform decompression
     // final arg is only used for level2 archive radar files from SPC Storm reports (deprecated)
-    @Synchronized fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
+    @Synchronized
+    fun constructPolygons(fileName: String, performDecomp: Boolean, urlStr: String = "") {
         totalBins = 0
         NexradRenderRadar.downloadRadarFile(context, data, state, fileName, urlStr)
         NexradRenderRadar.decodeRadarHeader(context, data, state, wxglNexradLevel2, wxglNexradLevel3, performDecomp)
@@ -187,7 +188,9 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                     GLES20.glVertexAttribPointer(colorHandle, 3, GLES20.GL_UNSIGNED_BYTE, true, 0, data.radarBuffers.colorBuffer.slice())
                     triangleIndexBuffer.position(0)
                     GLES20.glDrawElements(GLES20.GL_TRIANGLES, radarChunkCnt, GLES20.GL_UNSIGNED_SHORT, triangleIndexBuffer.slice().asShortBuffer())
-                } catch (e: Exception) { UtilityLog.handleException(e) }
+                } catch (e: Exception) {
+                    UtilityLog.handleException(e)
+                }
             }
         }
         //
@@ -318,7 +321,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                     GLES20.glVertexAttribPointer(positionHandle, 2, GLES20.GL_FLOAT, false, 0, buffers.floatBuffer.slice().asFloatBuffer())
                     GLES20.glVertexAttribPointer(colorHandle, 3, GLES20.GL_UNSIGNED_BYTE, true, 0, buffers.colorBuffer.slice())
                     GLES20.glDrawElements(GLES20.GL_LINES, lineCnt, GLES20.GL_UNSIGNED_SHORT, lineIndexBuffer.slice().asShortBuffer())
-                } catch (e: Exception) { }
+                } catch (e: Exception) {
+                }
             }
         }
     }

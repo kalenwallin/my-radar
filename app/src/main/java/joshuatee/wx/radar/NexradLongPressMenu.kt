@@ -64,7 +64,7 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
     val changeListener = object : NexradRenderSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             if (progress != 50000) {
-                with (nexradState) {
+                with(nexradState) {
                     if (numberOfPanes > 1) {
                         curRadar = idxInt
                     }
@@ -72,15 +72,15 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
                         curRadar = idx
                     }
                     setupContextMenu(
-                        activity,
-                        radarLongPressItems,
-                        nexradArguments.locXCurrent,
-                        nexradArguments.locYCurrent,
-                        surface.latLon,
-                        render.wxglNexradLevel3,
-                        render.state.rid,
-                        render.state.closestRadarSites,
-                        longPressDialogue
+                            activity,
+                            radarLongPressItems,
+                            nexradArguments.locXCurrent,
+                            nexradArguments.locYCurrent,
+                            surface.latLon,
+                            render.wxglNexradLevel3,
+                            render.state.rid,
+                            render.state.closestRadarSites,
+                            longPressDialogue
                     )
                 }
             } else {
@@ -141,7 +141,7 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
             }
             // end Thanks to Ely
             val obsSite = Metar.findClosestObsSite(context, latLon)
-            with (longPressList) {
+            with(longPressList) {
                 add("Observation: ${obsSite.name} ${obsSite.distance} mi")
                 add("Forecast: $latLonTitle")
                 add("Meteogram: ${obsSite.name}")
@@ -151,8 +151,8 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
         }
 
         private fun getWpcFrontTimeStamp(context: Context): String {
-            var timeStamp = Utility.readPref(context,"WPC_FRONTS_TIMESTAMP", "")
-                                    .replace(ObjectDateTime.getYear().toString(), "")
+            var timeStamp = Utility.readPref(context, "WPC_FRONTS_TIMESTAMP", "")
+                    .replace(ObjectDateTime.getYear().toString(), "")
             if (timeStamp.length > 6) {
                 timeStamp = timeStamp.insert(4, " ")
             }

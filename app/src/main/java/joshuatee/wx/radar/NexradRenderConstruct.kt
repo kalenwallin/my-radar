@@ -56,7 +56,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             buffers.setToPositionZero()
             buffers.breakSize = 30000
             if (RadarPreferences.useJni) {
-                NexradRenderUtilities.colorGen(buffers.colorBuffer,  buffers.breakSize * 2, buffers.colorArray)
+                NexradRenderUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             } else {
                 NexradRenderUtilities.colorGen(buffers.colorBuffer, buffers.breakSize * 2, buffers.colorArray)
             }
@@ -78,7 +78,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         buffers.setToPositionZero()
     }
 
-    @Synchronized fun warningLines(polygonWarningType: PolygonWarningType) {
+    @Synchronized
+    fun warningLines(polygonWarningType: PolygonWarningType) {
         if (data.warningBuffers[polygonWarningType]!!.warningType!!.isEnabled) {
             lines(data.warningBuffers[polygonWarningType]!!)
         }
@@ -144,7 +145,9 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
             } else {
                 NexradRenderUtilities.colorGen(buffers.colorBuffer, 4 * list.size, buffers.colorArray)
             }
-        } catch (e: java.lang.Exception) { UtilityLog.handleException(e) }
+        } catch (e: java.lang.Exception) {
+            UtilityLog.handleException(e)
+        }
         buffers.breakSize = 15000
         buffers.chunkCount = 1
         val totalBinsSti = list.size / 4
@@ -184,7 +187,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         buffers.isInitialized = true
     }
 
-    @Synchronized fun swoLines() {
+    @Synchronized
+    fun swoLines() {
         data.swoBuffers.isInitialized = false
         val hashSwo = SwoDayOne.polygonBy.toMap()
         var coordinates: DoubleArray
@@ -220,7 +224,8 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         data.swoBuffers.isInitialized = true
     }
 
-    @Synchronized fun wpcFronts() {
+    @Synchronized
+    fun wpcFronts() {
         data.wpcFrontBuffersList.clear()
         data.wpcFrontPaints.clear()
         var coordinates: DoubleArray
@@ -245,7 +250,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
                 FrontTypeEnum.TROF -> data.wpcFrontPaints.add(Color.rgb(254, 216, 177))
             }
             for (j in 0 until front.coordinates.size step 2) {
-                if ( j < front.coordinates.size - 1) {
+                if (j < front.coordinates.size - 1) {
                     coordinates = Projection.computeMercatorNumbers(front.coordinates[j].lat, front.coordinates[j].lon, state.projectionNumbers)
                     data.wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
                     data.wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())

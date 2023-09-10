@@ -58,11 +58,11 @@ object NexradRenderRadar {
     }
 
     fun decodeRadarHeader(context: Context,
-            data: NexradRenderData,
-            state: NexradRenderState,
-            wxglNexradLevel2: NexradLevel2,
-            wxglNexradLevel3: NexradLevel3,
-            performDecomp: Boolean
+                          data: NexradRenderData,
+                          state: NexradRenderState,
+                          wxglNexradLevel2: NexradLevel2,
+                          wxglNexradLevel3: NexradLevel3,
+                          performDecomp: Boolean
     ) {
         //
         // extract information from the header
@@ -97,7 +97,8 @@ object NexradRenderRadar {
         data.radarBuffers.setToPositionZero()
     }
 
-    fun createRadials(context: Context,
+    fun createRadials(
+            context: Context,
             data: NexradRenderData,
             state: NexradRenderState,
             wxglNexradLevel2: NexradLevel2,
