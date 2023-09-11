@@ -93,7 +93,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:textSize="23dp" />
+                android:textSize="23dp"
+                tools:ignore="SpUsage" />
 
             <TextView
                 android:id="@+id/bigdewpt"
