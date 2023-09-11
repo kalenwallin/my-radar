@@ -685,7 +685,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
                     }
                     nextSym = perm[zt][zvec - base[zt][zn]];
                 }
-                continue;
+//                continue; 2023-09-10 lint
             }
         }
     }
