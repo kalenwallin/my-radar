@@ -224,6 +224,7 @@ public class ExternalGifDecoder {
             status = STATUS_OPEN_ERROR;
         }
         try {
+            assert is != null;
             is.close();
         } catch (Exception e) {
             // UtilityLog.INSTANCE.handleException(e);
