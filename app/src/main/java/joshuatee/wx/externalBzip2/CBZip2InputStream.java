@@ -620,7 +620,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
                 if (last >= limitLast) {
                     blockOverrun();
                 }
-                continue;
+//                continue; 2023-09-10 lint
             } else {
                 char tmp;
                 last++;
