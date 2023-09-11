@@ -85,6 +85,9 @@ public class UncompressInputStream extends FilterInputStream {
 
     private int[] tab_prefix;
     private byte[] tab_suffix;
+    /**
+     * @noinspection MismatchedReadAndWriteOfArray
+     */
     private final int[] zeros = new int[256];
     private byte[] stack;
 
