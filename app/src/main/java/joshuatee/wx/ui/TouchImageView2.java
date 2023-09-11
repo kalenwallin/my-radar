@@ -797,14 +797,14 @@ public class TouchImageView2 extends AppCompatImageView {
      * param drawableWidth
      * return
      */
-    private int setViewSize(int mode, int size, int drawableWidth) {
+    private int setViewSize(int mode, int size, int drawSize) {
         int viewSize;
         switch (mode) {
             case MeasureSpec.AT_MOST:
-                viewSize = Math.min(drawableWidth, size);
+                viewSize = Math.min(drawSize, size);
                 break;
             case MeasureSpec.UNSPECIFIED:
-                viewSize = drawableWidth;
+                viewSize = drawSize;
                 break;
             default:
                 viewSize = size;
