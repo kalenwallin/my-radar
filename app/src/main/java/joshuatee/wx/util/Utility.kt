@@ -126,6 +126,7 @@ object Utility {
     fun readPrefWithNull(context: Context, key: String, value: String?): String? =
             PreferenceManager.getDefaultSharedPreferences(context).getString(key, value)
 
+    @SuppressLint("ApplySharedPref")
     fun removePref(context: Context, key: String) {
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
         preferences.edit().remove(key).commit()
