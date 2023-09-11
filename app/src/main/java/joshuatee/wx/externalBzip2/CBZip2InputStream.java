@@ -707,7 +707,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
             tt[cftab[ch]] = i;
             cftab[ch]++;
         }
-        cftab = null;
+//        cftab = null; 2023-09-10 lint
 
         tPos = tt[origPtr];
 
