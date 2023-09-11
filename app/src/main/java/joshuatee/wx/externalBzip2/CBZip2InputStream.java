@@ -498,7 +498,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
         recvDecodingTables();
         EOB = nInUse + 1;
         groupNo = -1;
-        groupPos = 0;
+//        groupPos = 0; 2023-09-10 lint
 
     /*
       Setting up the unzftab entries here is not strictly
