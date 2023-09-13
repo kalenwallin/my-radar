@@ -8,6 +8,20 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55832 2022_09_13 (BETA)
+
+* [ADD] All model activities (ie SPC SREF/HREF/HRRR, ESRL, NCEP, etc) - use floating buttons (
+  similar to single pane) for back/forward
+* [ADD] move setting from UI into settings Developer as they are discouraged to change and will
+  likely be deprecated in the future
+  "Radar with transparent toolbars"
+  "Radar with transparent status bar"
+* [ADD] Android prior to Android 7.1 is no longer supported
+* [FIX] In Settings->Color, button text color is now dark instead of set to the default color for
+  that particular item. If the preference is a light color it was hard to see.
+* [ADD] In NHC Storm, add titles so that the image viewer (screen shown when tapping on an image)
+  has something in subtitle and when sharing
+
 ## 55826 2022_09_09
 
 * [NOTE] versions of Android prior to Android 7.1 (API Level 24 and below) will no longer supported
