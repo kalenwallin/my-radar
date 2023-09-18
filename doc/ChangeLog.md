@@ -4,6 +4,15 @@
 
 ## 55833 2022_09_10
 
+build.gradle:
+
+```
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+```
+
 ## 55832 2022_09_10
 
 * [ADD] All model activities (ie SPC SREF/HREF/HRRR, ESRL, NCEP, etc) - use floating buttons (
