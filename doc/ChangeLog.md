@@ -4,6 +4,13 @@
 
 ## 55834 2022_09_18
 
+build.gradle:
+
+```
+-    implementation "com.squareup.okhttp3:okhttp:4.10.0"
++    implementation "com.squareup.okhttp3:okhttp:4.11.0"
+```
+
 ## 55833 2022_09_18
 
 build.gradle:
