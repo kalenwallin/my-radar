@@ -8,6 +8,10 @@
   viewer (MISC Tab, 2nd Row, Left)
 
 ```
+    "offn11: Navtex Marine fcst for Kodiak, AK (SE)",
+    "offn12: Navtex Marine fcst for Kodiak, AK (N Gulf)",
+    "offn13: Navtex Marine fcst for Kodiak, AK (West)",
+
     "fxcn01_d1-3_west: Days 1 to 3 Significant Weather Discussion - West",
     "fxcn01_d4-7_west: Days 4 to 7 Significant Weather Discussion - West",
     "fxcn01_d1-3_east: Days 1 to 3 Significant Weather Discussion - East",

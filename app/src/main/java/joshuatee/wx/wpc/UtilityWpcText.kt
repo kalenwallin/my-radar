@@ -50,7 +50,7 @@ internal object UtilityWpcText {
             MenuTitle("General Forecast Discussions", 9),
             MenuTitle("Precipitation Discussions", 2),
             MenuTitle("Hazards", 7),
-            MenuTitle("Ocean Weather", 36),
+            MenuTitle("Ocean Weather", 33),
             MenuTitle("Misc North American Weather", 5),
             MenuTitle("Misc Intl Weather", 4),
             MenuTitle("SPC", 8),
@@ -115,9 +115,7 @@ internal object UtilityWpcText {
             "offafg: Offshore Waters fsct - US Artic Waters",
             "offhfo: Offshore Waters fsct - Hawaii",
             "offn10: Navtex Marine fcst for Hawaii",
-            "offn11: Navtex Marine fcst for Kodiak, AK (SE)",
-            "offn12: Navtex Marine fcst for Kodiak, AK (N Gulf)",
-            "offn13: Navtex Marine fcst for Kodiak, AK (West)",
+
             "offn14: Navtex Marine fcst for Kodiak, AK (NW)",
             "offn15: Navtex Marine fcst for Kodiak, AK (Arctic)",
 
