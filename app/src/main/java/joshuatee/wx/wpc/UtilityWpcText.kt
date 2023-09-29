@@ -57,7 +57,7 @@ internal object UtilityWpcText {
             MenuTitle("NHC", 7),
             MenuTitle("Great Lakes", 7),
             MenuTitle("Space Weather", 6),
-            MenuTitle("Canada", 11)
+            MenuTitle("Canada", 7)
     )
 
     val labels = listOf(
@@ -165,10 +165,6 @@ internal object UtilityWpcText {
             "swpcwwa: Advisory Outlook",
 
             "focn45: Significant Weather Discussion, PASPC",
-            "fxcn01_d1-3_west: Days 1 to 3 Significant Weather Discussion - West",
-            "fxcn01_d4-7_west: Days 4 to 7 Significant Weather Discussion - West",
-            "fxcn01_d1-3_east: Days 1 to 3 Significant Weather Discussion - East",
-            "fxcn01_d4-7_east: Days 4 to 7 Significant Weather Discussion - East",
             "awcn11: Weather Summary S. Manitoba",
             "awcn12: Weather Summary N. Manitoba",
             "awcn13: Weather Summary S. Saskatchewan",

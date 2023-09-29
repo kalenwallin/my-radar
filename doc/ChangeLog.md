@@ -2,7 +2,17 @@
 
 # Developer ChangeLog
 
-## 55835 2022_09_22
+## 55835 2022_09_29
+
+* Remove the following text products as they are no longer available in the national text product
+  viewer (MISC Tab, 2nd Row, Left)
+
+```
+    "fxcn01_d1-3_west: Days 1 to 3 Significant Weather Discussion - West",
+    "fxcn01_d4-7_west: Days 4 to 7 Significant Weather Discussion - West",
+    "fxcn01_d1-3_east: Days 1 to 3 Significant Weather Discussion - East",
+    "fxcn01_d4-7_east: Days 4 to 7 Significant Weather Discussion - East",
+```
 
 ## 55834 2022_09_22
 
