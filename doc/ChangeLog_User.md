@@ -8,6 +8,30 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55835 2022_09_29 (BETA)
+
+* Add the following in the national image viewer (MISC Tab, 3nd Row, Right)
+
+```
+   "WPC Day 4 Excessive Rainfall Outlook" (Under QPF)
+   "WPC Day 5 Excessive Rainfall Outlook" (Under QPF)
+   "Space Weather Overview" (Under Space Weather)
+```
+
+* Remove the following text products as they are no longer available in the national text product
+  viewer (MISC Tab, 2nd Row, Left)
+
+```
+    "offn11: Navtex Marine fcst for Kodiak, AK (SE)",
+    "offn12: Navtex Marine fcst for Kodiak, AK (N Gulf)",
+    "offn13: Navtex Marine fcst for Kodiak, AK (West)",
+
+    "fxcn01_d1-3_west: Days 1 to 3 Significant Weather Discussion - West",
+    "fxcn01_d4-7_west: Days 4 to 7 Significant Weather Discussion - West",
+    "fxcn01_d1-3_east: Days 1 to 3 Significant Weather Discussion - East",
+    "fxcn01_d4-7_east: Days 4 to 7 Significant Weather Discussion - East",
+```
+
 ## 55832 2022_09_13 (BETA)
 
 * [ADD] All model activities (ie SPC SREF/HREF/HRRR, ESRL, NCEP, etc) - use floating buttons (
