@@ -327,9 +327,9 @@ internal object UtilityWpcImages {
             "${GlobalVariables.nwsAWCwebsitePrefix}/data/products/progs/F144_wpc_prog.gif",
             "${GlobalVariables.nwsAWCwebsitePrefix}/data/products/progs/F168_wpc_prog.gif",
 
-            "https://services.swpc.noaa.gov/images/animations/ovation/north/latest.jpg",
-            "https://services.swpc.noaa.gov/images/animations/ovation/south/latest.jpg",
-            "https://services.swpc.noaa.gov/images/swx-overview-large.gif"
+            "${GlobalVariables.nwsSwpcWebSitePrefix}/images/animations/ovation/north/latest.jpg",
+            "${GlobalVariables.nwsSwpcWebSitePrefix}/images/animations/ovation/south/latest.jpg",
+            "${GlobalVariables.nwsSwpcWebSitePrefix}/images/swx-overview-large.gif"
     )
 
     val groups = SparseArray<Group>()
