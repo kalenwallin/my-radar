@@ -33,7 +33,7 @@ class NhcStormDetails(
         movementSpeed: String,
         var pressure: String,
         var binNumber: String,
-        var id: String,
+        var stormId: String,
         lastUpdate: String,
         var classification: String,
         var lat: String,
@@ -55,9 +55,9 @@ class NhcStormDetails(
     var advisoryNumber = advisoryUrl.split("/").last().replace(".shtml", "")
 
     init {
-        val modBinNumber = id.substring(0, 4).uppercase()
-        baseUrl = "https://www.nhc.noaa.gov/storm_graphics/" + modBinNumber.replace("AL", "AT") + "/" + id.uppercase(Locale.US)
-        goesUrl = "https://cdn.star.nesdis.noaa.gov/FLOATER/data/" + id.uppercase(Locale.US) + "/GEOCOLOR/latest.jpg"
+        val modBinNumber = stormId.substring(0, 4).uppercase()
+        baseUrl = "https://www.nhc.noaa.gov/storm_graphics/" + modBinNumber.replace("AL", "AT") + "/" + stormId.uppercase(Locale.US)
+        goesUrl = "https://cdn.star.nesdis.noaa.gov/FLOATER/data/" + stormId.uppercase(Locale.US) + "/GEOCOLOR/latest.jpg"
     }
 
     fun forTopHeader(): String = "$movement, $pressure mb, $intensity mph"

@@ -183,7 +183,7 @@ class NhcStormActivity : BaseActivity() {
             R.id.action_MIATCMEP2 -> Route.wpcText(this, "${office}TCM${stormData.binNumber}")
             R.id.action_MIATCDEP2 -> Route.wpcText(this, "${office}TCD${stormData.binNumber}")
             R.id.action_MIAPWSEP2 -> Route.wpcText(this, "${office}PWS${stormData.binNumber}")
-            R.id.action_mute_notification -> NotificationNhc.muteNotification(this, stormData.id)
+            R.id.action_mute_notification -> NotificationNhc.muteNotification(this, stormData.stormId)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
