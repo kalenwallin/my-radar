@@ -7,8 +7,9 @@
 * Add the following in the national image viewer (MISC Tab, 3nd Row, Right)
 
 ```
-     "WPC Day 4 Excessive Rainfall Outlook",
-     "WPC Day 5 Excessive Rainfall Outlook",
+     "WPC Day 4 Excessive Rainfall Outlook" (Under QPF)
+     "WPC Day 5 Excessive Rainfall Outlook" (Under QPF)
+     "Space Weather Overview" (Under Space Weather)
 ```
 
 * Remove the following text products as they are no longer available in the national text product

@@ -36,7 +36,7 @@ internal object UtilityWpcImages {
             MenuTitle("National Digital Forecast Database", 15),
             MenuTitle("CPC Outlooks", 24),
             MenuTitle("Aviation", 16),
-            MenuTitle("Space Weather", 2)
+            MenuTitle("Space Weather", 3)
     )
 
     val labels = listOf(
@@ -181,6 +181,7 @@ internal object UtilityWpcImages {
 
             "Aurora Forecast - North",
             "Aurora Forecast - South",
+            "Space Weather Overview"
     )
 
     val urls = listOf(
@@ -328,6 +329,7 @@ internal object UtilityWpcImages {
 
             "https://services.swpc.noaa.gov/images/animations/ovation/north/latest.jpg",
             "https://services.swpc.noaa.gov/images/animations/ovation/south/latest.jpg",
+            "https://services.swpc.noaa.gov/images/swx-overview-large.gif"
     )
 
     val groups = SparseArray<Group>()
