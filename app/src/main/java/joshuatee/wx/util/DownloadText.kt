@@ -178,17 +178,6 @@ object DownloadText {
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }
 
-            prod.startsWith("FXCN01") -> {
-                text = ("https://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/").getHtmlWithNewLine()
-                val dateList = UtilityString.parseColumnAcrossLines(text, "href=\"([0-9]{8})/\"")
-                val dateString = dateList.last()
-                val daysAndRegion = prod.replace("FXCN01_", "").lowercase(Locale.US)
-                text = ("https://collaboration.cmc.ec.gc.ca/cmc/cmop/FXCN/" + dateString + "/fx_" + daysAndRegion + "_" + dateString + "00.html")
-                        .getHtml()
-                        .replace(GlobalVariables.newline + GlobalVariables.newline, GlobalVariables.newline)
-                text = Utility.fromHtml(text)
-            }
-
             prod.startsWith("VFD") -> {
                 val t2 = prod.substring(3)
                 text = (GlobalVariables.nwsAWCwebsitePrefix + "/fcstdisc/data?cwa=K$t2").getHtmlWithNewLine()
