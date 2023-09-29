@@ -31,7 +31,7 @@ internal object UtilityWpcImages {
     private val titles = listOf(
             MenuTitle("Surface Analysis", 9),
             MenuTitle("Forecast Maps", 22),
-            MenuTitle("QPF", 27),
+            MenuTitle("QPF", 29),
             MenuTitle("Snow / Ice", 17),
             MenuTitle("National Digital Forecast Database", 15),
             MenuTitle("CPC Outlooks", 24),
@@ -85,8 +85,8 @@ internal object UtilityWpcImages {
             "WPC Day 1 Excessive Rainfall Outlook",
             "WPC Day 2 Excessive Rainfall Outlook",
             "WPC Day 3 Excessive Rainfall Outlook",
-//            "WPC Day 4 Excessive Rainfall Outlook",
-//            "WPC Day 5 Excessive Rainfall Outlook",
+            "WPC Day 4 Excessive Rainfall Outlook",
+            "WPC Day 5 Excessive Rainfall Outlook",
             "QPF Day 1 00-06 hr",
             "QPF Day 1 06-12 hr",
             "QPF Day 1 12-18 hr",
@@ -230,8 +230,8 @@ internal object UtilityWpcImages {
             "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/94ewbg.gif",
             "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/98ewbg.gif",
             "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/99ewbg.gif",
-//            GlobalVariables.nwsWPCwebsitePrefix + "/qpf/ero_d45/images/d4wbg.gif",
-//            GlobalVariables.nwsWPCwebsitePrefix + "/qpf/ero_d45/images/d5wbg.gif",
+            GlobalVariables.nwsWPCwebsitePrefix + "/qpf/ero_d45/images/d4wbg.gif",
+            GlobalVariables.nwsWPCwebsitePrefix + "/qpf/ero_d45/images/d5wbg.gif",
             "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/fill_91ewbg.gif",
             "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/fill_92ewbg.gif",
             "${GlobalVariables.nwsWPCwebsitePrefix}/qpf/fill_93ewbg.gif",
@@ -331,8 +331,8 @@ internal object UtilityWpcImages {
     )
 
     val groups = SparseArray<Group>()
-    var shortCodes = Array(8) { Array(28) { "" } }
-    var longCodes = Array(8) { Array(28) { "" } }
+    var shortCodes = Array(8) { Array(38) { "" } }
+    var longCodes = Array(8) { Array(38) { "" } }
 
     internal fun create() {
         var k = 0
