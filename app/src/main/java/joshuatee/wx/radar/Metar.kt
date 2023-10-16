@@ -69,17 +69,14 @@ internal object Metar {
             val obsAlAviationColor = mutableListOf<Int>()
             data[paneNumber].obsStateOld = rid
             val obsList = getNearbyObsSites(context, rid)
-            // https://www.aviationweather.gov/metar/data?ids=KDTW%2CKARB&format=raw&date=&hours=0
-            // FIXME TODO new format? https://beta.aviationweather.gov/cgi-bin/data/metar.php?ids=KORD,KSEA,KATL
-            // FIXME TODO new format has each obs on single line, no HTML tags
 
-            // OLD - current
-            val html = "${GlobalVariables.nwsAWCwebsitePrefix}/adds/metars/index?submit=1&station_ids=$obsList&chk_metars=on".getHtml()
-            val metarsTmp = html.parseColumn("<FONT FACE=\"Monospace,Courier\">(.*?)</FONT><BR>")
+            // OLD
+//            val html = "${GlobalVariables.nwsAWCwebsitePrefix}/adds/metars/index?submit=1&station_ids=$obsList&chk_metars=on".getHtml()
+//            val metarsTmp = html.parseColumn("<FONT FACE=\"Monospace,Courier\">(.*?)</FONT><BR>")
 
-            // NEW
-//            val html = "https://beta.aviationweather.gov/cgi-bin/data/metar.php?ids=$obsList".getHtmlWithNewLine()
-//            val metarsTmp = html.split(GlobalVariables.newline)
+            // NEW - current
+            val html = "https://www.aviationweather.gov/cgi-bin/data/metar.php?ids=$obsList".getHtmlWithNewLine()
+            val metarsTmp = html.split(GlobalVariables.newline)
 
             val metars = condense(metarsTmp)
             initObsMap(context)

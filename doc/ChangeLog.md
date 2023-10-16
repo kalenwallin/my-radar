@@ -2,7 +2,10 @@
 
 # Developer ChangeLog
 
-## 55836 2022_09_29
+## 55836 2022_10_16
+
+* [FIX] Nexrad windbarbs and observations in response to NWS planned AWC website
+  upgrade: https://aviationweather.gov/
 
 ## 55835 2022_09_29
 

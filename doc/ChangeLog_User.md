@@ -8,6 +8,11 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55835 2022_10_16 (BETA)
+
+* [FIX] Nexrad windbarbs and observations in response to NWS planned AWC website
+    upgrade: https://aviationweather.gov/
+
 ## 55835 2022_09_29 (BETA)
 
 * Add the following in the national image viewer (MISC Tab, 3nd Row, Right)
