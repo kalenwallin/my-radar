@@ -8,13 +8,10 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55835 2022_10_16 (BETA)
+## 55836 2022_10_17
 
 * [FIX] Nexrad windbarbs and observations in response to NWS planned AWC website
     upgrade: https://aviationweather.gov/
-
-## 55835 2022_09_29 (BETA)
-
 * Add the following in the national image viewer (MISC Tab, 3nd Row, Right)
 
 ```
@@ -36,9 +33,6 @@ impacting all or some users.
     "fxcn01_d1-3_east: Days 1 to 3 Significant Weather Discussion - East",
     "fxcn01_d4-7_east: Days 4 to 7 Significant Weather Discussion - East",
 ```
-
-## 55832 2022_09_13 (BETA)
-
 * [ADD] All model activities (ie SPC SREF/HREF/HRRR, ESRL, NCEP, etc) - use floating buttons (
   similar to single pane) for back/forward
 * [ADD] move setting from UI into settings Developer as they are discouraged to change and will
