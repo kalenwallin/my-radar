@@ -2,7 +2,35 @@
 
 # Developer ChangeLog
 
-## 55837 2022_10_16
+## 55837 2022_10_20
+
+# Target API 34 and upgrade support libs
+
+```
+-        compileSdk 33
++        compileSdk 34
+
+-        targetSdkVersion 33
++        targetSdkVersion 34
+
+-    implementation 'com.google.android.material:material:1.9.0'
++    implementation 'com.google.android.material:material:1.10.0'
+-    implementation 'androidx.core:core-ktx:1.10.0'
++    implementation 'androidx.core:core-ktx:1.12.0'
+-    implementation 'androidx.recyclerview:recyclerview:1.3.1'
++    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+```
+
+This required a few changes in NexradRenderSurfaceView.kt and UtilityWidgetDownload.kt
+
+```
+-    override fun onFling(event1: MotionEvent, event2: MotionEvent, velocityX: Float, velocityY: Float): Boolean = true
++    // API34 changed first arg to Optional
++    override fun onFling(event1: MotionEvent?, event2: MotionEvent, velocityX: Float, velocityY: Float): Boolean = true
+
+-    override fun onScroll(e1: MotionEvent, e2: MotionEvent, distanceX: Float, distanceY: Float): Boolean {
++    override fun onScroll(e1: MotionEvent?, e2: MotionEvent, distanceX: Float, distanceY: Float): Boolean {
+```
 
 ## 55836 2022_10_16
 

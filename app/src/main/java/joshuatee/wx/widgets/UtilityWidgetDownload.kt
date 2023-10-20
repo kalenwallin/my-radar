@@ -153,10 +153,14 @@ internal object UtilityWidgetDownload {
     private fun saveImage(context: Context, bitmap: Bitmap, fileName: String) {
         UtilityLog.d("WXRADAR", "widget save attempt to $fileName")
         val fileOutputStream = getFileOutputStream(context, fileName)
-        bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream)
+        if (fileOutputStream != null) {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream)
+        }
         fileOutputStream?.close()
         val fos2 = getFileOutputStream(context, GlobalVariables.WIDGET_FILE_BAK + fileName)
-        bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos2)
+        if (fos2 != null) {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos2)
+        }
         fos2?.close()
     }
 
