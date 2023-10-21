@@ -2,9 +2,12 @@
 
 # Developer ChangeLog
 
-## 55838 2022_10_20
+## 55838 2022_10_21
 
-*
+* [FIX] VideoRecordActivity.kt use isStoragePermissionGranted from AudioPlayActivity
+* [FIX] in support of API34 grants perms in manifest <uses-permission android:name="
+  android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+* [FIX] in support of API34 in TelecineService.kt use ServiceCompat.startForeground
 
 ## 55837 2022_10_20
 
