@@ -32,7 +32,6 @@ import joshuatee.wx.models.ModelsSpcHrefActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.nhc.NhcStormActivity
 import joshuatee.wx.nhc.NhcStormDetails
-import joshuatee.wx.radar.AwcRadarMosaicActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.radar.WXGLRadarActivityMultiPane
@@ -233,11 +232,11 @@ class Route() {
         }
 
         fun radarMosaic(context: Context) {
-            if (UIPreferences.useAwcMosaic) {
-                Route(context, AwcRadarMosaicActivity::class.java, AwcRadarMosaicActivity.URL, arrayOf(""))
-            } else {
-                Route(context, RadarMosaicNwsActivity::class.java, RadarMosaicNwsActivity.URL, arrayOf(""))
-            }
+//            if (UIPreferences.useAwcMosaic) {
+//                Route(context, AwcRadarMosaicActivity::class.java, AwcRadarMosaicActivity.URL, arrayOf(""))
+//            } else {
+            Route(context, RadarMosaicNwsActivity::class.java, RadarMosaicNwsActivity.URL, arrayOf(""))
+//            }
         }
 
         fun rtma(context: Context) {

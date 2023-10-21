@@ -164,10 +164,6 @@
             android:label="NWS Observation Sites"
             android:parentActivityName="WX" />
         <activity
-            android:name=".radar.AwcRadarMosaicActivity"
-            android:label=""
-            android:parentActivityName="WX" />
-        <activity
             android:name=".radar.RadarMosaicNwsActivity"
             android:label=""
             android:parentActivityName="WX" />

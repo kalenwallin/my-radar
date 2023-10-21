@@ -30,7 +30,6 @@ import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.Route
-import joshuatee.wx.radar.AwcRadarMosaicActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity
 import joshuatee.wx.radar.WXGLRadarActivityMultiPane
 import joshuatee.wx.spc.SpcSwoActivity
@@ -187,15 +186,15 @@ internal object UtilityHomeScreen {
         classArgs["RTMA_WIND"] = arrayOf("10m_wnd")
         classId["RTMA_WIND"] = RtmaActivity.RID
 
-        if (UIPreferences.useAwcMosaic) {
-            classes["RAD_2KM"] = AwcRadarMosaicActivity::class.java
-            classArgs["RAD_2KM"] = arrayOf("")
-            classId["RAD_2KM"] = AwcRadarMosaicActivity.URL
-        } else {
-            classes["RAD_2KM"] = RadarMosaicNwsActivity::class.java
-            classArgs["RAD_2KM"] = arrayOf("")
-            classId["RAD_2KM"] = RadarMosaicNwsActivity.URL
-        }
+//        if (UIPreferences.useAwcMosaic) {
+//            classes["RAD_2KM"] = AwcRadarMosaicActivity::class.java
+//            classArgs["RAD_2KM"] = arrayOf("")
+//            classId["RAD_2KM"] = AwcRadarMosaicActivity.URL
+//        } else {
+        classes["RAD_2KM"] = RadarMosaicNwsActivity::class.java
+        classArgs["RAD_2KM"] = arrayOf("")
+        classId["RAD_2KM"] = RadarMosaicNwsActivity.URL
+//        }
 
         listOf(
                 "FMAP",

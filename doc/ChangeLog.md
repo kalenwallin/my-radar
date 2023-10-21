@@ -5,6 +5,8 @@
 ## 55839 2022_10_21
 
 * [FIX] misc lint
+* [ADD] remove option "Use AWC Radar Mosaic" and all supporting files since NWS has changed AWC
+  website and removed radar mosaics
 
 ## 55838 2022_10_21
 
