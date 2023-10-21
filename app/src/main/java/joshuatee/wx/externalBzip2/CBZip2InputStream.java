@@ -557,7 +557,6 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
                 break;
             }
 
-            //noinspection IfStatementWithIdenticalBranches
             if (nextSym == Companion.RUNA || nextSym == Companion.RUNB) {
                 char ch;
                 int s = -1;
