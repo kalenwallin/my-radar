@@ -186,15 +186,9 @@ internal object UtilityHomeScreen {
         classArgs["RTMA_WIND"] = arrayOf("10m_wnd")
         classId["RTMA_WIND"] = RtmaActivity.RID
 
-//        if (UIPreferences.useAwcMosaic) {
-//            classes["RAD_2KM"] = AwcRadarMosaicActivity::class.java
-//            classArgs["RAD_2KM"] = arrayOf("")
-//            classId["RAD_2KM"] = AwcRadarMosaicActivity.URL
-//        } else {
         classes["RAD_2KM"] = RadarMosaicNwsActivity::class.java
         classArgs["RAD_2KM"] = arrayOf("")
         classId["RAD_2KM"] = RadarMosaicNwsActivity.URL
-//        }
 
         listOf(
                 "FMAP",

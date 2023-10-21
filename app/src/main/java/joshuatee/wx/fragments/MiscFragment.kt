@@ -91,15 +91,6 @@ class MiscFragment : Fragment() {
                     arrayOf(),
                     "nhc", "NHC"
             )
-//            if (UIPreferences.useAwcMosaic) {
-//                hm["nwsmosaic"] = TileObject(
-//                        R.drawable.nws_sector,
-//                        AwcRadarMosaicActivity::class.java,
-//                        AwcRadarMosaicActivity.URL,
-//                        arrayOf(""),
-//                        "nwsmosaic", "NWS Radar Mosaics"
-//                )
-//            } else {
             hm["nwsmosaic"] = TileObject(
                     R.drawable.nws_sector,
                     RadarMosaicNwsActivity::class.java,
@@ -107,7 +98,6 @@ class MiscFragment : Fragment() {
                     arrayOf("sector"),
                     "nwsmosaic", "NWS Radar Mosaics"
             )
-//            }
             hm["goes"] = TileObject(
                     R.drawable.goes,
                     GoesActivity::class.java,

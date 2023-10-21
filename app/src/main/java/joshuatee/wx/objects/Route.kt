@@ -232,11 +232,7 @@ class Route() {
         }
 
         fun radarMosaic(context: Context) {
-//            if (UIPreferences.useAwcMosaic) {
-//                Route(context, AwcRadarMosaicActivity::class.java, AwcRadarMosaicActivity.URL, arrayOf(""))
-//            } else {
             Route(context, RadarMosaicNwsActivity::class.java, RadarMosaicNwsActivity.URL, arrayOf(""))
-//            }
         }
 
         fun rtma(context: Context) {
