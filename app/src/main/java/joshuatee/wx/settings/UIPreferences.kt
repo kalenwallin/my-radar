@@ -81,7 +81,6 @@ object UIPreferences {
     var navDrawerMainScreenOnRight = true
     var useNwsApi = false
     var useNwsApiForHourly = true
-    var useAwcMosaic = false
     var tabHeaders = arrayOf("", "", "")
     var widgetPreventTap = false
     var fullscreenMode = false
