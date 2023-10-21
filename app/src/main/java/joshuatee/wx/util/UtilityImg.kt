@@ -231,7 +231,7 @@ object UtilityImg {
             return getBlankBitmap()
         }
         combinedImage = Bitmap.createBitmap(width, height, Config.ARGB_8888)
-        val comboImage = Canvas(combinedImage!!)
+        val comboImage = Canvas(combinedImage)
         var workingHeight = 0.0f
         images.forEach {
             comboImage.drawBitmap(it, 0.0f, workingHeight, null)
@@ -254,7 +254,7 @@ object UtilityImg {
             return getBlankBitmap()
         }
         combinedImage = Bitmap.createBitmap(width, height, Config.ARGB_8888)
-        val comboImage = Canvas(combinedImage!!)
+        val comboImage = Canvas(combinedImage)
         var workingHeight = 0.0f
         images.forEach {
             comboImage.drawBitmap(it.bitmap, 0.0f, workingHeight, null)

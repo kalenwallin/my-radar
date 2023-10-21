@@ -384,14 +384,14 @@ internal class RecordingSession(
                         val rowPadding = rowStride - pixelStride * recordingInfo.width
                         // create bitmap
                         bitmap = Bitmap.createBitmap(recordingInfo.width + rowPadding / pixelStride, recordingInfo.height, Bitmap.Config.ARGB_8888)
-                        bitmap!!.copyPixelsFromBuffer(buffer)
+                        bitmap.copyPixelsFromBuffer(buffer)
                         //Trimming the bitmap to the w/h of the screen. For some reason, image reader adds more pixels to width.
                         croppedBitmap = Bitmap.createBitmap(bitmap, 0, 0, recordingInfo.width, recordingInfo.height)
                         bitmap.recycle()
                         bitmap = null
                         // write bitmap to a file
                         fos = FileOutputStream(outputFile!!)
-                        croppedBitmap!!.compress(Bitmap.CompressFormat.JPEG, 100, fos)
+                        croppedBitmap.compress(Bitmap.CompressFormat.JPEG, 100, fos)
                         //UtilityLog.d("wx", outputFile.toString())
                         val uri = FileProvider.getUriForFile(context, "${GlobalVariables.packageNameAsString}.fileprovider", File(outputFile!!))
                         showScreenshotNotification(uri, null)
