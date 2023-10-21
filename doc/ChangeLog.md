@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55839 2022_10_21
+
+*
+
 ## 55838 2022_10_21
 
 * [FIX] VideoRecordActivity.kt use isStoragePermissionGranted from AudioPlayActivity
