@@ -29,14 +29,12 @@ import joshuatee.wx.util.UtilityMath
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.getHtml
 import joshuatee.wx.getHtmlWithNewLine
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.parse
-import joshuatee.wx.parseColumn
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
 import java.util.regex.Pattern
