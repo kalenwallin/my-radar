@@ -4,7 +4,8 @@
 
 ## 55840 2022_10_22
 
-*
+* [FIX] disallow screen recorder on 12L as it's no longer working and will not be supported (see
+  FAQ)
 
 ## 55839 2022_10_22
 
