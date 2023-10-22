@@ -136,17 +136,18 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 //            }
             super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
         } else {
-            layoutType = if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent) {
-                if (Utility.isThemeAllWhite())
-                    R.layout.activity_uswxoglmultipane_quad_immersive_white
-                else
-                    R.layout.activity_uswxoglmultipane_quad_immersive
-            } else {
-                if (Utility.isThemeAllWhite())
-                    R.layout.activity_uswxoglmultipane_quad_white
-                else
-                    R.layout.activity_uswxoglmultipane_quad
-            }
+//            layoutType = if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent) {
+//                if (Utility.isThemeAllWhite())
+//                    R.layout.activity_uswxoglmultipane_quad_immersive_white
+//                else
+//                    R.layout.activity_uswxoglmultipane_quad_immersive
+//            } else {
+            layoutType = if (Utility.isThemeAllWhite())
+                R.layout.activity_uswxoglmultipane_quad_white
+            else
+                R.layout.activity_uswxoglmultipane_quad_immersive
+            //R.layout.activity_uswxoglmultipane_quad
+//            }
             super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
         }
         objectToolbarBottom.connect(this)
