@@ -4,7 +4,7 @@
 
 ## 55841 2022_10_22
 
-*[FIX] crash in model animation seen occasionally in crash reports
+* [FIX] crash in model animation seen occasionally in crash reports
 
 ## 55840 2022_10_22
 
