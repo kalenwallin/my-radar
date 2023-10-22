@@ -44,7 +44,7 @@ class NexradStatePane(
     var tilt = "0"
     var latD = 0.0
     var lonD = 0.0
-    private val landScape = UtilityUI.isLandScape(activity)
+//    private val landScape = UtilityUI.isLandScape(activity)
 
     // single pane only
     var radarSitesForFavorites = listOf<String>()
