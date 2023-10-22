@@ -252,9 +252,6 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             if (Location.us(lat)) {
                 Route.webView(this, UtilityMap.getUrl(lat, lon, "9"), Location.name)
             }
-            // else {
-            // Route.webView(this, UtilityMap.getUrlFromAddress(editTextLabel.text.toString()), Location.name)
-            // }
         }
     }
 
