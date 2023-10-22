@@ -6,6 +6,8 @@
 
 * [FIX] disallow screen recorder on 12L as it's no longer working and will not be supported (see
   FAQ)
+* [FIX] Simplify and hopefully fix some issues (with all white theme) with nexrad multipane as seen
+  across various devices
 
 ## 55839 2022_10_22
 

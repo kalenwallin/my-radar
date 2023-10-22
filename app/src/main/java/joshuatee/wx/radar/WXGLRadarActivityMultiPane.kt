@@ -143,7 +143,8 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
 //                    R.layout.activity_uswxoglmultipane_quad_immersive
 //            } else {
             layoutType = if (Utility.isThemeAllWhite())
-                R.layout.activity_uswxoglmultipane_quad_white
+                R.layout.activity_uswxoglmultipane_quad_immersive_white
+            // R.layout.activity_uswxoglmultipane_quad_white
             else
                 R.layout.activity_uswxoglmultipane_quad_immersive
             //R.layout.activity_uswxoglmultipane_quad
