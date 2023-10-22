@@ -264,8 +264,12 @@ object UtilityModels {
         AnimationDrawable()
     } else {
         val bitmaps = (om.timeIndex until om.times.size).map {
-            getImage(context, om, om.times[it].split(" ").getOrNull(0)
-                    ?: "")
+            if (it < om.times.size) {
+                getImage(context, om, om.times[it].split(" ").getOrNull(0)
+                        ?: "")
+            } else {
+                UtilityImg.getBlankBitmap()
+            }
         }
         UtilityImgAnim.getAnimationDrawableFromBitmapList(context, bitmaps)
     }
