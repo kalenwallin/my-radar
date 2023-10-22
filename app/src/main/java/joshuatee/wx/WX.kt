@@ -197,7 +197,6 @@ class WX : CommonActionBarFragment() {
     override fun onRestart() {
         super.onRestart()
         voiceRecognitionIcon.isVisible = UIPreferences.vrButton
-//        backButtonCounter = 0
         refreshDynamicContent()
     }
 
