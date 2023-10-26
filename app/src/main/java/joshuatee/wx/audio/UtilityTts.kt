@@ -265,9 +265,6 @@ object UtilityTts {
             val fileName = File(wxDir, FILENAME + it.toString()).absolutePath
             ttobjGlobal!!.synthesizeToFile(chunks[it], myHashRender, fileName)
         }
-//        if (UIPreferences.mediaControlNotif) {
-//            UtilityNotification.createMediaControlNotification(context, prod)
-//        }
     }
 
     internal fun playMediaPlayer(status: Int) {
