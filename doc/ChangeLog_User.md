@@ -8,12 +8,8 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55842 2022_10_TBD (BETA)
+## 55844 2022_10_TBD (BETA)
 
-* [ADD] [Target Android 14 API34](https://developer.android.com/google/play/requirements/target-sdk)
-  As the URL explains Google requires application developers to target newer versions each year so
-  that they can enforce newer security policies (and other things - see URL). You should see no
-  differences within the app, please let me know if otherwise.
 * [FIX] Window sizing for dual/quad pane has been problematic across various devices, Android OS
   versions, and setting combinations. This release attempts to simplify and fix this issue. If you
   still experience dual/quad pane window sizing issues please email me with screenshot, device type,

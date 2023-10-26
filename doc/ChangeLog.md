@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55845 2022_10_26
+
 ## 55844 2022_10_26
 
 * [ADD] target API33 until after May 1, 2024 - at that time screen recorder will be removed along
@@ -2777,3 +2779,10 @@ KLOT 41.6 -88.1
                     [FIX] at joshuatee.wx.models.UtilityModels.setSubtitleRestoreIMGXYZOOM(UtilityModels.kt:294)
                             java.lang.IndexOutOfBoundsException: Index: 0, Size: 0
                             ```
+
+
+
+* [ADD] [Target Android 14 API34](https://developer.android.com/google/play/requirements/target-sdk)
+  As the URL explains Google requires application developers to target newer versions each year so
+  that they can enforce newer security policies (and other things - see URL). You should see no
+  differences within the app, please let me know if otherwise.
