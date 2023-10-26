@@ -87,9 +87,9 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
                 }
 
                 if (pref == "MEDIA_CONTROL_NOTIF") {
-                    if (Utility.readPref(context, "MEDIA_CONTROL_NOTIF", "").startsWith("f")) {
-                        UtilityNotification.createMediaControlNotification(context.applicationContext, "")
-                    }
+//                    if (Utility.readPref(context, "MEDIA_CONTROL_NOTIF", "").startsWith("f")) {
+//                        UtilityNotification.createMediaControlNotification(context.applicationContext, "")
+//                    }
                 }
                 Utility.writePref(context, pref, "true")
             } else {

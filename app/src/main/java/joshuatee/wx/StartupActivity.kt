@@ -38,9 +38,9 @@ class StartupActivity : Activity() {
 
     private fun initBackgroundJobs() {
         UtilityWXJobService.startService(this)
-        if (UIPreferences.mediaControlNotif) {
-            UtilityNotification.createMediaControlNotification(applicationContext, "")
-        }
+//        if (UIPreferences.mediaControlNotif) {
+//            UtilityNotification.createMediaControlNotification(applicationContext, "")
+//        }
     }
 
     private fun startInitialActivity() {

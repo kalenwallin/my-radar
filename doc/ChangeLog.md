@@ -4,6 +4,8 @@
 
 ## 55843 2022_10_26
 
+* [REF] remove the deprecated media controller
+
 ## 55842 2022_10_26
 
 * [ADD] per URL add to Manifest

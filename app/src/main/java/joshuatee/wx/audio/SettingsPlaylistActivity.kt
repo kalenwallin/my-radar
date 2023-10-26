@@ -199,9 +199,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
             GlobalVariables.ICON_PAUSE
         }
         fabPause.set(icon)
-        if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
-            UtilityNotification.createMediaControlNotification(applicationContext, "")
-        }
+//        if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
+//            UtilityNotification.createMediaControlNotification(applicationContext, "")
+//        }
     }
 
     private fun playAll() {
@@ -209,9 +209,9 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         if (isStoragePermissionGranted) {
             UtilityTts.synthesizeTextAndPlayPlaylist(this, 1)
         }
-        if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
-            UtilityNotification.createMediaControlNotification(applicationContext, "")
-        }
+//        if (UtilityTts.mediaPlayer != null && UtilityTts.mediaPlayer!!.isPlaying && UIPreferences.mediaControlNotif) {
+//            UtilityNotification.createMediaControlNotification(applicationContext, "")
+//        }
     }
 
     private fun itemSelected(position: Int) {
