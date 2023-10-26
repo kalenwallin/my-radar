@@ -44,13 +44,14 @@ class StartupActivity : Activity() {
     }
 
     private fun startInitialActivity() {
-        if (Utility.readPref(this, "LAUNCH_TO_RADAR", "false") == "false") {
-            Route(this, WX::class.java)
-        } else {
-            val wfo = Location.wfo
-            val state = UtilityLocation.getWfoSiteName(wfo).split(",")[0]
-            val radarSite = Location.getRid(this, Location.currentLocationStr)
-            Route.radar(this, arrayOf(radarSite, state))
-        }
+        Route(this, WX::class.java)
+//        if (Utility.readPref(this, "LAUNCH_TO_RADAR", "false") == "false") {
+//            Route(this, WX::class.java)
+//        } else {
+//            val wfo = Location.wfo
+//            val state = UtilityLocation.getWfoSiteName(wfo).split(",")[0]
+//            val radarSite = Location.getRid(this, Location.currentLocationStr)
+//            Route.radar(this, arrayOf(radarSite, state))
+//        }
     }
 }
