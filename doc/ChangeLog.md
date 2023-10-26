@@ -4,6 +4,9 @@
 
 ## 55842 2022_10_22
 
+* [ADD] per URL add to Manifest
+  android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION https://developer.android.com/about/versions/14/changes/fgs-types-required#use-cases
+
 ## 55841 2022_10_22
 
 * [FIX] crash in model animation seen occasionally in crash reports
