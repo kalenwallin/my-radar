@@ -56,14 +56,15 @@ class TelecineService : Service() {
                     .setColor(ContextCompat.getColor(context, R.color.primary_normal))
                     .setAutoCancel(true)
                     .build()
-//            startForeground(NOTIFICATION_ID, notification)
+            startForeground(NOTIFICATION_ID, notification)
+            // API34 below, this will all be removed anyway so it won't be needed
             // https://developer.android.com/reference/androidx/core/app/ServiceCompat#startForeground(android.app.Service,int,android.app.Notification,int)
             // https://developer.android.com/guide/components/foreground-services
-            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) { // API29
-                ServiceCompat.startForeground(this@TelecineService, NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
-            } else {
-                startForeground(NOTIFICATION_ID, notification)
-            }
+//            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) { // API29
+//                ServiceCompat.startForeground(this@TelecineService, NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+//            } else {
+//                startForeground(NOTIFICATION_ID, notification)
+//            }
         }
 
         override fun onStop() {
@@ -123,12 +124,13 @@ class TelecineService : Service() {
                 .setContentTitle("wX")
                 .setContentText(label)
                 .build()
-//        startForeground(requestID, notification)
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) { // API29
-            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
-        }
+        startForeground(requestID, notification)
+        // API34 below, this will all be removed anyway so it won't be needed
+//        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) { // API29
+//            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+//        } else {
+//            startForeground(NOTIFICATION_ID, notification)
+//        }
         notificationManager!!.notify(requestID, notification)
     }
 

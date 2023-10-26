@@ -4,6 +4,13 @@
 
 ## 55844 2022_10_26
 
+* [ADD] target API33 until after May 1, 2024 - at that time screen recorder will be removed along
+  with drawing tools
+* [ADD] as communicated in "Upcoming changes": after support for Android 7.1 is removed
+  the option **Settings->Radar->Launch app directly to radar** will be removed since Android 8.0 and
+  higher supports *static pinned launchers* i.e. if you long press on the app icon in the android
+  home screen you can launch the radar directly and also setup another icon to do so.
+
 ## 55843 2022_10_26
 
 * [REF] remove the deprecated media controller
