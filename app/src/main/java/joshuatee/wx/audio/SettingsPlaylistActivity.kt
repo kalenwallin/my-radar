@@ -31,7 +31,6 @@ import androidx.core.app.ActivityCompat
 import java.util.Locale
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.notifications.UtilityNotification
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.BottomSheetFragment
 import joshuatee.wx.util.Utility

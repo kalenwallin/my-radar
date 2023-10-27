@@ -19,10 +19,8 @@ import joshuatee.wx.R
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.notifications.UtilityNotification
 import android.app.NotificationManager
-import android.content.pm.ServiceInfo
 import android.media.projection.MediaProjectionManager
 import android.os.Build
-import androidx.core.app.ServiceCompat
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
