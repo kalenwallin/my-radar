@@ -8,12 +8,14 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55844 2022_10_TBD (BETA)
+## 55844 2022_10_27 (BETA)
 
 * [FIX] Window sizing for dual/quad pane has been problematic across various devices, Android OS
   versions, and setting combinations. This release attempts to simplify and fix this issue. If you
   still experience dual/quad pane window sizing issues please email me with screenshot, device type,
   Android OS version, etc. thanks
+* [REF] Deprecated Media notifcation controller has been removed. It is unlikely most users were
+  even aware of this feature related to text to speech.
 
 ## 55836 2022_10_17
 
