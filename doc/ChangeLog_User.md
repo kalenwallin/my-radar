@@ -14,8 +14,14 @@ impacting all or some users.
   versions, and setting combinations. This release attempts to simplify and fix this issue. If you
   still experience dual/quad pane window sizing issues please email me with screenshot, device type,
   Android OS version, etc. thanks
-* [REF] Deprecated Media notifcation controller has been removed. It is unlikely most users were
+* [REF] Deprecated Media notification controller has been removed. It is unlikely most users were
   even aware of this feature related to text to speech.
+* [REF] Also communicated in "Upcoming changes", after support for Android 7.1 was removed, the
+  option
+  Settings->Radar->Launch app directly to radar has been removed since Android 8.0 and higher
+  supports static pinned launchers
+  i.e. if you long press on the app icon in the android home screen you can launch the radar
+  directly and also setup another icon to do so.
 
 ## 55836 2022_10_17
 
