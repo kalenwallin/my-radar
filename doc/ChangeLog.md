@@ -2,7 +2,9 @@
 
 # Developer ChangeLog
 
-## 55850 2022_10_28
+## 55851 2022_11_02
+
+## 55850 2022_11_02
 
 * [ADD] version bump for internal testing
 * [FIX] NWS changed some of the URLs for the SST images accessed in the NHC activity
