@@ -5,6 +5,7 @@
 ## 55850 2022_10_28
 
 * [ADD] version bump for internal testing
+* [FIX] NWS changed some of the URLs for the SST images accessed in the NHC activity
 
 ## 55845 2022_10_27
 
