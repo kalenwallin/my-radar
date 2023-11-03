@@ -8,6 +8,10 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55850 2022_11_03 (BETA)
+
+* [FIX] NWS changed some of the URLs for the SST images accessed in the NHC activity
+
 ## 55844 2022_10_27 (BETA)
 
 * [FIX] Window sizing for dual/quad pane has been problematic across various devices, Android OS
