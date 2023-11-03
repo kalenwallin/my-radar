@@ -4,6 +4,9 @@
 
 ## 55851 2022_11_02
 
+* [FIX] remove 3 obsolete Canadian text products in the National Text Viewer (MISC Tab, 2nd row,
+  left)
+
 ## 55850 2022_11_02
 
 * [ADD] version bump for internal testing

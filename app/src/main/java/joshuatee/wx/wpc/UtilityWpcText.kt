@@ -57,7 +57,7 @@ internal object UtilityWpcText {
             MenuTitle("NHC", 7),
             MenuTitle("Great Lakes", 7),
             MenuTitle("Space Weather", 6),
-            MenuTitle("Canada", 7)
+            MenuTitle("Canada", 4)
     )
 
     val labels = listOf(
@@ -163,12 +163,9 @@ internal object UtilityWpcText {
             "swpcwwa: Advisory Outlook",
 
             "focn45: Significant Weather Discussion, PASPC",
-            "awcn11: Weather Summary S. Manitoba",
-            "awcn12: Weather Summary N. Manitoba",
-            "awcn13: Weather Summary S. Saskatchewan",
-            "awcn14: Weather Summary N. Saskatchewan",
-            "awcn15: Weather Summary S. Alberta",
-            "awcn16: Weather Summary N. Alberta"
+            "awcn11: Weather Summary Manitoba",
+            "awcn13: Weather Summary Saskatchewan",
+            "awcn15: Weather Summary Alberta"
     )
 
     val groups = SparseArray<Group>()
