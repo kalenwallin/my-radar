@@ -29,6 +29,7 @@ import android.graphics.Path
 import android.graphics.Paint.Style
 import joshuatee.wx.settings.Location
 import joshuatee.wx.common.RegExp
+import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.objects.PolygonWatch
@@ -39,6 +40,7 @@ import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
+import joshuatee.wx.util.UtilityCanvasProjection
 import joshuatee.wx.util.UtilityCities
 import joshuatee.wx.util.UtilityLog
 import java.nio.ByteBuffer
@@ -172,20 +174,22 @@ internal object CanvasDraw {
     ) {
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        with(paint) {
-            style = Style.STROKE
-            strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
-            color = RadarGeometry.dataByType[geographyType]!!.colorInt
-        }
-        if (projectionType.needsCanvasShift) {
-            canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
-        }
+        paint.style = Style.STROKE
+//        paint.strokeWidth = lineWidth.toFloat()
+        paint.strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
+//        paint.color = geographyType.color
+        paint.color = RadarGeometry.dataByType[geographyType]!!.colorInt
+        if (projectionType.needsCanvasShift) canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         val path = Path()
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
         genericByteBuffer.position(0)
         try {
             val tmpBuffer = ByteBuffer.allocateDirect(genericByteBuffer.capacity())
-            Projection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
+            if (projectionType.isMercator) {
+                UtilityCanvasProjection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
+            } else {
+                UtilityCanvasProjection.compute4326NumbersFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
+            }
             tmpBuffer.position(0)
             while (tmpBuffer.position() < tmpBuffer.capacity()) {
                 path.moveTo(tmpBuffer.float, tmpBuffer.float)
@@ -196,4 +200,38 @@ internal object CanvasDraw {
             UtilityLog.handleException(e)
         }
     }
+
+//    fun geometry(
+//            projectionType: ProjectionType,
+//            bitmap: Bitmap,
+//            radarSite: String,
+//            geographyType: RadarGeometryTypeEnum,
+//            genericByteBuffer: ByteBuffer
+//    ) {
+//        val canvas = Canvas(bitmap)
+//        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+//        with(paint) {
+//            style = Style.STROKE
+//            strokeWidth = (RadarGeometry.dataByType[geographyType]!!.lineSize / 2.0).toFloat()
+//            color = RadarGeometry.dataByType[geographyType]!!.colorInt
+//        }
+//        if (projectionType.needsCanvasShift) {
+//            canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
+//        }
+//        val path = Path()
+//        val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
+//        genericByteBuffer.position(0)
+//        try {
+//            val tmpBuffer = ByteBuffer.allocateDirect(genericByteBuffer.capacity())
+//            Projection.computeMercatorFloatToBuffer(genericByteBuffer, tmpBuffer, projectionNumbers)
+//            tmpBuffer.position(0)
+//            while (tmpBuffer.position() < tmpBuffer.capacity()) {
+//                path.moveTo(tmpBuffer.float, tmpBuffer.float)
+//                path.lineTo(tmpBuffer.float, tmpBuffer.float)
+//            }
+//            canvas.drawPath(path, paint)
+//        } catch (e: OutOfMemoryError) {
+//            UtilityLog.handleException(e)
+//        }
+//    }
 }
