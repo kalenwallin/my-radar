@@ -29,7 +29,6 @@ import android.graphics.Path
 import android.graphics.Paint.Style
 import joshuatee.wx.settings.Location
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.objects.PolygonWatch

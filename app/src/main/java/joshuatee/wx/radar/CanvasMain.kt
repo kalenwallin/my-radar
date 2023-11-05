@@ -25,7 +25,6 @@ import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
 import joshuatee.wx.R
-import joshuatee.wx.objects.GeographyType
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
@@ -269,20 +268,24 @@ object CanvasMain {
         val countArr = listOf(countLakes, countHw, countCounty, countState, caCnt, mxCnt, countHwExt)
         try {
             for (type in listOf(
-                    GeographyType.HIGHWAYS,
-                    GeographyType.COUNTY_LINES,
-                    GeographyType.STATE_LINES,
-                    GeographyType.LAKES
+                    RadarGeometryTypeEnum.HwLines,
+                    RadarGeometryTypeEnum.CountyLines,
+                    RadarGeometryTypeEnum.StateLines,
+                    RadarGeometryTypeEnum.LakeLines,
+//                    GeographyType.HIGHWAYS,
+//                    GeographyType.COUNTY_LINES,
+//                    GeographyType.STATE_LINES,
+//                    GeographyType.LAKES
             )) {
                 when (type) {
-                    GeographyType.STATE_LINES -> {
+                    RadarGeometryTypeEnum.StateLines -> {
                         stateRelativeBuffer = ByteBuffer.allocateDirect(4 * countState)
                         stateRelativeBuffer.order(ByteOrder.nativeOrder())
                         stateRelativeBuffer.position(0)
                         listOf(3).forEach { loadBuffer(context.resources, fileIds[it], stateRelativeBuffer, countArr[it]) }
                     }
 
-                    GeographyType.HIGHWAYS -> {
+                    RadarGeometryTypeEnum.HwLines -> {
                         hwRelativeBuffer = ByteBuffer.allocateDirect(4 * countHw)
                         hwRelativeBuffer.order(ByteOrder.nativeOrder())
                         hwRelativeBuffer.position(0)
@@ -291,13 +294,13 @@ object CanvasMain {
                         }
                     }
 
-                    GeographyType.HIGHWAYS_EXTENDED -> {
-                        for (s in intArrayOf(6)) {
-                            loadBuffer(context.resources, fileIds[s], hwExtRelativeBuffer, countArr[s])
-                        }
-                    }
+//                    GeographyType.HIGHWAYS_EXTENDED -> {
+//                        for (s in intArrayOf(6)) {
+//                            loadBuffer(context.resources, fileIds[s], hwExtRelativeBuffer, countArr[s])
+//                        }
+//                    }
 
-                    GeographyType.LAKES -> {
+                    RadarGeometryTypeEnum.LakeLines -> {
                         lakesRelativeBuffer = ByteBuffer.allocateDirect(4 * countLakes)
                         lakesRelativeBuffer.order(ByteOrder.nativeOrder())
                         lakesRelativeBuffer.position(0)
@@ -305,7 +308,7 @@ object CanvasMain {
                         loadBuffer(context.resources, fileIds[s], lakesRelativeBuffer, countArr[s])
                     }
 
-                    GeographyType.COUNTY_LINES -> {
+                    RadarGeometryTypeEnum.CountyLines -> {
                         countyRelativeBuffer = ByteBuffer.allocateDirect(4 * countCounty)
                         countyRelativeBuffer.order(ByteOrder.nativeOrder())
                         countyRelativeBuffer.position(0)

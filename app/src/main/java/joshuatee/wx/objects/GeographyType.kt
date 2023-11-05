@@ -21,7 +21,7 @@
 
 package joshuatee.wx.objects
 
-enum class GeographyType constructor(
+enum class GeographyType1 constructor(
         //var relativeBuffer: ByteBuffer, var count: Int, var color: Int, var pref: Boolean, var lineWidth: Int
 ) {
 
