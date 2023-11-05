@@ -8,6 +8,11 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55851 2022_11_05 (BETA)
+
+* [FIX] remove 3 obsolete Canadian text products in the National Text Viewer (MISC Tab, 2nd row,
+  left)
+
 ## 55850 2022_11_03 (BETA)
 
 * [FIX] NWS changed some of the URLs for the SST images accessed in the NHC activity
