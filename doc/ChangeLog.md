@@ -4,6 +4,8 @@
 
 ## 55852 2022_11_03
 
+* [ADD] Nexrad radar widget - load geometry data locally in an attempt to make widget more reliable
+
 ## 55851 2022_11_03
 
 * [FIX] remove 3 obsolete Canadian text products in the National Text Viewer (MISC Tab, 2nd row,
