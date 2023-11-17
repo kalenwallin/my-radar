@@ -2,12 +2,18 @@
 
 # Developer ChangeLog
 
-## 55853 2022_11_08
+## 55853 2022_11_17
 
-* [ADD] Android Studio update
+* [ADD] Android Studio update twice
+
 ```
 -        classpath 'com.android.tools.build:gradle:8.1.2'
 +        classpath 'com.android.tools.build:gradle:8.1.3'
+```
+
+```
+-        classpath 'com.android.tools.build:gradle:8.1.3'
++        classpath 'com.android.tools.build:gradle:8.1.4'
 ```
 
 ## 55852 2022_11_05
