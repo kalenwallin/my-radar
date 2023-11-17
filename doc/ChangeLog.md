@@ -4,7 +4,7 @@
 
 ## 55853 2022_11_17
 
-* [ADD] Android Studio update twice
+* [ADD] Android Studio update twice and tool update
 
 ```
 -        classpath 'com.android.tools.build:gradle:8.1.2'
@@ -14,6 +14,9 @@
 ```
 -        classpath 'com.android.tools.build:gradle:8.1.3'
 +        classpath 'com.android.tools.build:gradle:8.1.4'
+
+-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3'
++    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
 ```
 
 ## 55852 2022_11_05
