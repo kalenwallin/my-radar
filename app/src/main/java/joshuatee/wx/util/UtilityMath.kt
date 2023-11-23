@@ -87,6 +87,9 @@ object UtilityMath {
         value
     }
 
+    fun knotsToMph(value: String): String =
+            (To.double(value) * 1.151).roundToInt().toString()
+
     internal fun fahrenheitToCelsius(value: Double): String =
             ((value - 32.0) * 5.0 / 9.0).roundToInt().toString()
 

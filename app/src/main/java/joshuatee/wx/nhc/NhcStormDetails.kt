@@ -63,7 +63,7 @@ class NhcStormDetails(
     fun forTopHeader(): String = "$movement, $pressure mb, $intensity mph"
 
     fun summaryForNotification(): String = name + " " + classification + GlobalVariables.newline + center + GlobalVariables.newline +
-            movement + GlobalVariables.newline + pressure + " mb" + GlobalVariables.newline + intensity + " mph"
+            movement + GlobalVariables.newline + pressure + " mb" + GlobalVariables.newline + UtilityMath.knotsToMph(intensity) + " mph"
 }
 
 /*
