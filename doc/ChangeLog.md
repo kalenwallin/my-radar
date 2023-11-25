@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55853 2022_11_23
+## 55853 2022_11_25
 
 * [FIX] NHC storm detail - force to mph for wind intensity
 * [ADD] Android Studio update twice and tool update
