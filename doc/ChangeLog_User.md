@@ -8,6 +8,10 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55853 2022_11_26 (BETA)
+
+* [ADD] NHC storm detail - force to mph for wind intensity and add "mph" label
+
 ## 55852 2022_11_06 (BETA)
 
 * [ADD] Nexrad radar widget - load geometry data locally in an attempt to make widget more reliable
