@@ -66,7 +66,6 @@ internal object UtilityWpcText {
 
             "pmdhi: Hawaii Extended Forecast Discussion",
             "pmdak: Alaska Extended Forecast Discussion",
-//        "pmdsa: South American Synoptic Discussion",
             "pmdca: Tropical Discussion",
             "pmdmrd: Prognostic disc for 6-10 and 8-14 Day Outlooks",
             "pmd30d: Prognostic disc for Monthly Outlook",

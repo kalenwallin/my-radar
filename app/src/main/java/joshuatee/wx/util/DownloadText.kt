@@ -96,27 +96,13 @@ object DownloadText {
             prod.contains("SPCMCD") -> {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/md$no.html"
-//                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
                 text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.pre2)
-//                text = text.replace("^<br><br>".toRegex(), "")
-//                if (UIPreferences.nwsTextRemovelinebreaks) {
-//                    text = text.replace("<br><br>", "<BR><BR>")
-//                    text = text.replace("<br>", " ")
-//                }
-//                text = text.replace("<br>".toRegex(), "<BR>")
             }
 
             prod.contains("SPCWAT") -> {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww$no.html"
                 text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.pre2)
-//                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
-//                text = textUrl.getHtmlSep().parse(RegExp.pre2Pattern)
-//                text = text.replace("^<br>".toRegex(), "")
-//                if (UIPreferences.nwsTextRemovelinebreaks) {
-//                    text = text.replace("<br><br>", "<BR><BR>")
-//                    text = text.replace("<br>", " ")
-//                }
             }
 
             prod.contains("WPCMPD") -> {
