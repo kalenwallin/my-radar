@@ -2,7 +2,11 @@
 
 # Developer ChangeLog
 
-## 55854 2022_11_25
+## 55854 2022_11_28
+
+* [FIX] WPC US Hazards Outlook Days 3-7: product discontinued via SCN23-101: Termination of the
+  Weather Prediction Center Day 3-7
+  Hazards Outlook Discussion Effective November 15, 2023
 
 ## 55853 2022_11_25
 

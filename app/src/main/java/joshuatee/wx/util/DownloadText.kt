@@ -194,10 +194,8 @@ object DownloadText {
             }
 
             prod.contains("USHZD37") -> {
-                val url = "https://www.wpc.ncep.noaa.gov/threats/threats.php"
-                text = url.getHtmlWithNewLine()
-                text = text.parseAcrossLines("<div class=.haztext.>(.*?)</div>")
-                text = text.removeHtml()
+                text =
+                        "product discontinued via SCN23-101: Termination of the Weather Prediction Center Day 3-7 Hazards Outlook Discussion Effective November 15, 2023"
             }
 
             prod.contains("PMD30D") -> {

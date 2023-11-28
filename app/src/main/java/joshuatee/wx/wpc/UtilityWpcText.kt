@@ -76,13 +76,13 @@ internal object UtilityWpcText {
             "qpferd: Excessive Rainfall Discussion",
             "qpfhsd: Heavy Snow and Icing Discussion",
 
-            "ushzd37: CPC US Hazards Outlook Days 3-7",
-            "pmdthr: CPC US Hazards Outlook Days 8-14",
             "sccns1: Storm Summary 1",
             "sccns2: Storm Summary 2",
             "sccns3: Storm Summary 3",
             "sccns4: Storm Summary 4",
             "sccns5: Storm Summary 5",
+            "pmdthr: CPC US Hazards Outlook Days 8-14",
+            "ushzd37: CPC US Hazards Outlook Days 3-7",
 
             "miahsfat2: High Seas Forecasts - Atlantic",
             "miahsfep2: High Seas Forecasts - NE Pacific",
