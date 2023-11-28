@@ -55,8 +55,6 @@ class ImageCollectionActivity : VideoRecordActivity() {
     private lateinit var touchImage: TouchImage
     private lateinit var navDrawer: NavDrawer
     private lateinit var imageCollection: ImagesCollection
-
-    // TODO FIXME use ObjectAnimate if possible
     private var animDrawable = AnimationDrawable()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
