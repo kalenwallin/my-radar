@@ -109,14 +109,6 @@ object DownloadText {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd_multi.php?md=$no"
                 text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.pre2)
-//                text = UtilityString.getHtmlAndParseSep(textUrl, RegExp.pre2Pattern)
-//                text = textUrl.getHtmlSep().parse(RegExp.pre2Pattern)
-//                text = text.replace("^<br>".toRegex(), "")
-//                text = text.replace("^ <br>".toRegex(), "")
-//                if (UIPreferences.nwsTextRemovelinebreaks) {
-//                    text = text.replace("<br><br>", "<BR><BR>")
-//                    text = text.replace("<br>", " ")
-//                }
             }
 
             prod.startsWith("GLF") && !prod.contains("%") -> text = byProduct(context, "$prod%")
