@@ -2,7 +2,20 @@
 
 # Developer ChangeLog
 
-## 55855 2022_11_28
+## 55855 2022_12_04
+
+* [FIX] KLIX (LA, New Orleans) nexrad radar is being physically moved.
+  This update prevents it from being used as an active radar in long press radar
+  selection or if adding a new location.
+* [REF] tooling update:
+
+```
+-        classpath 'com.android.tools.build:gradle:8.1.4'
++        classpath 'com.android.tools.build:gradle:8.2.0'
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.0-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.2-all.zip
+```
 
 ## 55854 2022_11_28
 

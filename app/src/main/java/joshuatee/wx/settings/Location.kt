@@ -165,7 +165,7 @@ object Location {
             if (wfo == "") {
                 wfo = UtilityLocation.getNearestOffice(OfficeTypeEnum.WFO, LatLon(xStr, yStr)).lowercase(Locale.US)
             }
-            if (radarSite == "") {
+            if (radarSite == "" || radarSite == "LIX") {
                 radarSite = UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, LatLon(xStr, yStr))
             }
             // CT shows mosaic not nexrad so the old way is needed
