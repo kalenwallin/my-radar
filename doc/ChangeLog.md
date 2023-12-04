@@ -4,6 +4,21 @@
 
 ## 55856 2022_12_04
 
+* [REF] gradle 9.0 will require this being removed
+
+```
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -20,7 +20,6 @@ org.gradle.jvmargs=-Xms2048m -Xmx4096m -XX:ReservedCodeCacheSize=2048m
+ android.useAndroidX=true
+ # com.jjoe64:graphview:4.2.2 requires jetifier and legacy support libraries
+ android.enableJetifier=true
+-android.defaults.buildfeatures.buildconfig=true
+ android.nonTransitiveRClass=true
+ android.nonFinalResIds=true
+ #In Android Studio, just go to Fi
+```
+
 ## 55855 2022_12_04
 
 * [FIX] KLIX (LA, New Orleans) nexrad radar is being physically moved.
