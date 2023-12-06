@@ -8,6 +8,15 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55855 2022_12_06 (BETA)
+
+* [FIX] KLIX (LA, New Orleans) nexrad radar is being physically moved.
+  This update prevents it from being used as an active radar in long press radar
+  selection or if adding a new location.
+* [FIX] WPC US Hazards Outlook Days 3-7: product discontinued via SCN23-101: Termination of the
+  Weather Prediction Center Day 3-7
+  Hazards Outlook Discussion Effective November 15, 2023
+
 ## 55853 2022_11_26 (BETA)
 
 * [ADD] NHC storm detail - force to mph for wind intensity and add "mph" label
