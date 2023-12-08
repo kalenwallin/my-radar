@@ -8,7 +8,7 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55855 2022_12_06 (BETA)
+## 55855 2022_12_08
 
 * [FIX] KLIX (LA, New Orleans) nexrad radar is being physically moved.
   This update prevents it from being used as an active radar in long press radar
@@ -16,26 +16,11 @@ impacting all or some users.
 * [FIX] WPC US Hazards Outlook Days 3-7: product discontinued via SCN23-101: Termination of the
   Weather Prediction Center Day 3-7
   Hazards Outlook Discussion Effective November 15, 2023
-
-## 55853 2022_11_26 (BETA)
-
 * [ADD] NHC storm detail - force to mph for wind intensity and add "mph" label
-
-## 55852 2022_11_06 (BETA)
-
 * [ADD] Nexrad radar widget - load geometry data locally in an attempt to make widget more reliable
-
-## 55851 2022_11_05 (BETA)
-
 * [FIX] remove 3 obsolete Canadian text products in the National Text Viewer (MISC Tab, 2nd row,
   left)
-
-## 55850 2022_11_03 (BETA)
-
 * [FIX] NWS changed some of the URLs for the SST images accessed in the NHC activity
-
-## 55844 2022_10_27 (BETA)
-
 * [FIX] Window sizing for dual/quad pane has been problematic across various devices, Android OS
   versions, and setting combinations. This release attempts to simplify and fix this issue. If you
   still experience dual/quad pane window sizing issues please email me with screenshot, device type,
