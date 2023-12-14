@@ -51,8 +51,9 @@ android {
         }
     }
 
+    def ndkVersion = "android-ndk-r26b"
     tasks.register('buildNative', Exec) {
-        def ndkDir = "../../../android-ndk-r25c"
+        def ndkDir = "../../../" + ndkVersion
         commandLine "$ndkDir/ndk-build",
                 '-C', file('src/main/jni').absolutePath,
                 '-j', Runtime.runtime.availableProcessors(),
@@ -60,7 +61,7 @@ android {
     }
 
     tasks.register('cleanNative', Exec) {
-        def ndkDir = "../../../android-ndk-r25c"
+        def ndkDir = "../../../" + ndkVersion
         commandLine "$ndkDir/ndk-build",
                 '-C', file('src/main/jni').absolutePath,
                 'clean'

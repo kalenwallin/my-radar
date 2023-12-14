@@ -21,15 +21,15 @@
 
 #include "genCircleWithColor.h"
 
-jbyte red(color) {
+jbyte red(int color) {
      return ((color >> 16) & 0xFF);
 }
 
-jbyte green(color) {
+jbyte green(int color) {
      return ((color >> 8) & 0xFF);
 }
 
-jbyte blue(color) {
+jbyte blue(int color) {
       return (color & 0xFF);
 }
 

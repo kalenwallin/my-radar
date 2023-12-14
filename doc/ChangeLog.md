@@ -4,6 +4,11 @@
 
 ## 55856 2022_12_04
 
+* [ADD] NDK update android-ndk-r25c -> android-ndk-r26b
+    - add variable in `build.gradle` for NDK path
+    - `app/src/main/jni/genCircleWithColor.c` required type definition in func for C99 compliance (
+      should have been there from start)
+
 * [ADD]  okhttp minor update
 
 ```
