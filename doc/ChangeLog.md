@@ -4,6 +4,13 @@
 
 ## 55856 2022_12_04
 
+* [ADD]  okhttp minor update
+
+```
+-    implementation "com.squareup.okhttp3:okhttp:4.11.0"
++    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+```
+
 * [REF] gradle 9.0 will require this being removed
 
 ```

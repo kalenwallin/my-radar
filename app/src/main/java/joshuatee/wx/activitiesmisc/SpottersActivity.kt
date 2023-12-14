@@ -41,6 +41,7 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.ui.RecyclerViewGeneric
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMap
 import java.util.Locale
 
@@ -88,6 +89,7 @@ class SpottersActivity : BaseActivity() {
         setTitle(titleString, "Tap on name for actions.")
         FabExtended(this, R.id.fab, R.drawable.ic_info_outline_24dp_white, "Spotter Reports") { goToSpotterReports() }
         recyclerView = RecyclerViewGeneric(this, R.id.card_list)
+        UtilityLog.d("spotter", UIPreferences.spotterFav)
         getContent()
     }
 
