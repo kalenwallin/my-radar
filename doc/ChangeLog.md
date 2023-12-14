@@ -2,7 +2,9 @@
 
 # Developer ChangeLog
 
-## 55856 2022_12_04
+## 55857 2022_12_14
+
+## 55856 2022_12_14
 
 * [ADD] NDK update android-ndk-r25c -> android-ndk-r26b
     - add variable in `build.gradle` for NDK path
