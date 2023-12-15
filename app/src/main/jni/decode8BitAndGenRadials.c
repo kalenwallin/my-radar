@@ -1,6 +1,6 @@
 /*
 
-    Copyright 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020  joshua.tee@gmail.com
+    Copyright 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023  joshua.tee@gmail.com
 
     This file is part of wX.
 
@@ -98,7 +98,7 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
         //}
     }
     BZ2_bzBuffToBuffDecompress((char*)oBuff, (unsigned int*)&ret_size, (char*)iBuff, length, 1, 0); // 1 for small, 0 verbosity
-    int o_idx=20;
+    int o_idx = 20;
     char array[2];
     array[0] = oBuff[o_idx++];
     array[1] = oBuff[o_idx++];
@@ -125,7 +125,7 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
         tn_next = toShort(array);
         angle_next = (float)(450 - (tn_next / 10.0));
         angle = (float)(450 - (tn / 10.0));
-        if (r==0)
+        if (r == 0)
             angle_0 = angle;
 
         level = 0;
