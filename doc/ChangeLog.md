@@ -4,6 +4,8 @@
 
 ## 55857 2022_12_14
 
+* [REF] C source code cleanup
+
 ## 55856 2022_12_14
 
 * [ADD] NDK update android-ndk-r25c -> android-ndk-r26b
