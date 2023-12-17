@@ -66,6 +66,19 @@ object UIPreferences {
     var tilesPerRowDefault = 3
     var themeStr = ""
     var themeInt = 0
+    val themes = listOf(
+            "blue",
+            "mixedBlue",
+            "darkBlue",
+            "black",
+            "allBlack",
+            "green",
+            "gray",
+            "white",
+            "whiteNew",
+            "allWhite",
+            "orange"
+    )
     var textHighlightColor = 0
     var textSmallThemeColor = 0
     var themeIsWhite = true

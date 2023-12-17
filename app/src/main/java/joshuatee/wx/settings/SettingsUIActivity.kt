@@ -43,19 +43,6 @@ import joshuatee.wx.util.UtilityLog
 
 class SettingsUIActivity : BaseActivity() {
 
-    private val colorArr = listOf(
-            "blue",
-            "mixedBlue",
-            "darkBlue",
-            "black",
-            "allBlack",
-            "green",
-            "gray",
-            "white",
-            "whiteNew",
-            "allWhite",
-            "orange"
-    )
     private var tilesPerRowStart = 0
     private var navDrawerMainScreen = false
     private var navDrawerMainScreenOnRight = true
@@ -86,7 +73,7 @@ class SettingsUIActivity : BaseActivity() {
                         "THEME_BLUE",
                         "white",
                         R.string.spinner_theme_label,
-                        colorArr
+                        UIPreferences.themes
                 )
         )
     }
