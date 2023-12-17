@@ -29,11 +29,11 @@ import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
-import joshuatee.wx.radar.SpotterReports
+import joshuatee.wx.radar.SpotterReport
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.Text
 
-internal class AdapterSpotterReports(private val dataSet: List<SpotterReports>) : RecyclerView.Adapter<AdapterSpotterReports.DataObjectHolder>() {
+internal class AdapterSpotterReports(private val dataSet: List<SpotterReport>) : RecyclerView.Adapter<AdapterSpotterReports.DataObjectHolder>() {
 
     internal class DataObjectHolder(itemView: View) : RecyclerView.ViewHolder(itemView), View.OnClickListener {
 

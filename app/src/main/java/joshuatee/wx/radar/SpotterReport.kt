@@ -23,7 +23,7 @@ package joshuatee.wx.radar
 
 import joshuatee.wx.objects.LatLon
 
-class SpotterReports internal constructor(
+class SpotterReport internal constructor(
         val firstName: String,
         lastName: String,
         lat: String,

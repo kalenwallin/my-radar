@@ -29,7 +29,7 @@ import joshuatee.wx.util.To
 object UtilitySpotter {
 
     internal val spotterList = mutableListOf<Spotter>()
-    private val reportsList = mutableListOf<SpotterReports>()
+    private val reportsList = mutableListOf<SpotterReport>()
     val timer = DownloadTimer("SPOTTER")
     internal var x = DoubleArray(1)
         private set
@@ -89,11 +89,11 @@ object UtilitySpotter {
         lines.forEach { line ->
             val items = line.split(";;").dropLastWhile { it.isEmpty() }
             if (items.size in 11..14 && !items[0].startsWith("#")) {
-                reportsList.add(SpotterReports(items[9], items[10], items[5], items[6], items[8], items[0], items[3], items[2], items[7]))
+                reportsList.add(SpotterReport(items[9], items[10], items[5], items[6], items[8], items[0], items[3], items[2], items[7]))
             }
         }
     }
 
-    val reports: List<SpotterReports>
+    val reports: List<SpotterReport>
         get() = reportsList
 }
