@@ -64,9 +64,9 @@ import joshuatee.wx.ui.CardHazards
 import joshuatee.wx.ui.CardHazardsCA
 import joshuatee.wx.ui.CardHSImage
 import joshuatee.wx.ui.CardHSText
+import joshuatee.wx.ui.CardSevenDay
 import joshuatee.wx.ui.CardText
 import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.ui.SevenDayCard
 import joshuatee.wx.ui.SevenDayCollection
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
@@ -87,7 +87,7 @@ class LocationFragment : Fragment() {
     private var glviewInitialized = false
     private var cardCurrentConditions: CardCurrentConditions? = null
     private lateinit var box: VBox
-    private val sevenDayCards = mutableListOf<SevenDayCard>()
+    private val sevenDayCards = mutableListOf<CardSevenDay>()
     private val textCards = mutableListOf<CardHSText>()
     private val imageCards = mutableListOf<CardHSImage>()
     private val radarLocationChangedList = mutableListOf<Boolean>()

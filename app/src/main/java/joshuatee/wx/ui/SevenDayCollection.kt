@@ -32,9 +32,9 @@ class SevenDayCollection(val context: Context, private val boxForecast: VBox, va
 //        boxForecast.removeChildrenAndLayout()
         boxForecast.removeChildren()
         sevenDay.icons.forEachIndexed { index, iconUrl ->
-            val sevenDayCard = SevenDayCard(context, iconUrl, true, sevenDay.forecastList[index])
-            sevenDayCard.connect { scrollView.smoothScrollTo(0, 0) }
-            boxForecast.addWidget(sevenDayCard)
+            val cardSevenDay = CardSevenDay(context, iconUrl, true, sevenDay.forecastList[index])
+            cardSevenDay.connect { scrollView.smoothScrollTo(0, 0) }
+            boxForecast.addWidget(cardSevenDay)
         }
         if (showSunriseCard) {
             boxForecast.addWidget(SunRiseCard(context, latLon, scrollView))

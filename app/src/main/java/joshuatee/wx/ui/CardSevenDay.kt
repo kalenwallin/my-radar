@@ -29,7 +29,7 @@ import joshuatee.wx.fragments.UtilityLocationFragment
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.util.UtilityForecastIcon
 
-class SevenDayCard(context: Context, iconUrl: String, isUS: Boolean, forecast: String) : Widget {
+class CardSevenDay(context: Context, iconUrl: String, isUS: Boolean, forecast: String) : Widget {
 
     private val card = Card(context)
     private val photo = Photo(context)
