@@ -5,6 +5,11 @@
 ## 55857 2022_12_14
 
 * [REF] C source code cleanup
+* [ADD] hardcode value in styles.xml as possibly required by future Material update, example
+
+```
+<item name="popupMenuBackground">@color/off_white</item>
+```
 
 ## 55856 2022_12_14
 

@@ -41,6 +41,7 @@
         <!-- Navigation drawer background -->
         <item name="colorSurface">@color/primary_dark_blue</item>
     </style>
+
     <style name="MyButtonStyle" parent="Widget.MaterialComponents.Button">
         <item name="android:textColor">@color/white</item>
         <item name="iconTint">@color/white</item>
@@ -56,7 +57,9 @@
         <item name="iconTint">@color/white</item>
     </style>
 
+    <!-- white -->
     <style name="MyCustomTheme_white_NOAB" parent="Theme.MaterialComponents.NoActionBar.Bridge">
+        <item name="popupMenuBackground">@color/off_white</item>
         <item name="colorPrimary">@color/primary_blue</item>
         <item name="android:buttonTint">@color/primary_blue</item>
         <item name="android:progressBackgroundTint">@color/light_blue</item>
@@ -75,7 +78,9 @@
         <item name="android:timePickerDialogTheme">@style/PickerDialogTheme</item>
     </style>
 
+    <!-- whiteNew -->
     <style name="MyCustomTheme_whiter_NOAB" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="popupMenuBackground">@color/off_white</item>
         <item name="colorPrimary">@color/primary_blue</item>
         <item name="android:buttonTint">@color/primary_blue</item>
         <item name="tabSelectedTextColor">@color/white</item>
@@ -100,9 +105,11 @@
         <item name="colorSurface">@color/white</item>
 
     </style>
+
     <style name="MySnackBarStyle" parent="Widget.MaterialComponents.Snackbar">
         <item name="android:background">@color/black</item>
     </style>
+
     <style name="AppCompatAlertDialogStyle2" parent="ThemeOverlay.Material3.MaterialAlertDialog.Centered">
         <item name="colorAccent">@color/yellow</item>
         <item name="colorOnSecondary">@color/yellow</item>
@@ -113,9 +120,11 @@
         <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
         <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyle</item>
     </style>
+
     <style name="NegativeButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textColor">@color/yellow</item>
     </style>
+
     <style name="PositiveButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textColor">@color/yellow</item>
     </style>
@@ -135,7 +144,7 @@
         <item name="colorControlActivated">@color/bg_blue</item>
         <item name="colorSwitchThumbNormal">@color/blue_accent</item>
         <item name="android:editTextColor">@color/black</item>
-<!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyleWhite</item>-->
+        <!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyleWhite</item>-->
         <item name="android:datePickerDialogTheme">@style/PickerDialogTheme</item>
         <item name="android:timePickerDialogTheme">@style/PickerDialogTheme</item>
         <item name="tabSelectedTextColor">@color/black</item>
@@ -148,6 +157,7 @@
         <!-- Navigation drawer background -->
         <item name="colorSurface">?attr/colorPrimaryDark</item>
     </style>
+
     <style name="AppCompatAlertDialogStyleLight" parent="ThemeOverlay.Material3.MaterialAlertDialog.Centered">
         <item name="colorAccent">@color/yellow</item>
         <item name="colorOnSecondary">@color/yellow</item>
@@ -158,9 +168,11 @@
         <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyleLight</item>
         <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyleLight</item>
     </style>
+
     <style name="NegativeButtonStyleLight" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textColor">@color/primary_blue</item>
     </style>
+
     <style name="PositiveButtonStyleLight" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textColor">@color/primary_blue</item>
     </style>
@@ -177,9 +189,11 @@
     <style name="Alert.Button.Positive" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textColor">@color/black</item>
     </style>
+
     <style name="Alert.Button.Negative" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textColor">@color/black</item>
     </style>
+
     <style name="Alert.Button.Neutral" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textColor">@color/black</item>
     </style>
@@ -197,12 +211,15 @@
         <item name="android:buttonBarNegativeButtonStyle">@style/Alert.Button.Negative.Dark</item>
         <item name="android:buttonBarNeutralButtonStyle">@style/Alert.Button.Neutral.Dark</item>
     </style>
+
     <style name="Alert.Button.Positive.Dark" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textColor">@color/white</item>
     </style>
+
     <style name="Alert.Button.Negative.Dark" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textColor">@color/white</item>
     </style>
+
     <style name="Alert.Button.Neutral.Dark" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textColor">@color/white</item>
     </style>
@@ -232,14 +249,14 @@
         <item name="android:background">@color/black</item>
     </style>
 
-<!--    <style name="AppCompatAlertDialogStyleWhite" parent="Theme.MaterialComponents.Dialog.Alert.Bridge">-->
-<!--        <item name="colorAccent">@color/black</item>-->
-<!--        <item name="colorOnSecondary">@color/black</item>-->
-<!--        <item name="android:textColor">@color/black</item>-->
-<!--        <item name="android:textColorPrimary">@color/black</item>-->
-<!--        <item name="android:textColorSecondary">@color/black</item>-->
-<!--        <item name="android:background">@color/white</item>-->
-<!--    </style>-->
+    <!--    <style name="AppCompatAlertDialogStyleWhite" parent="Theme.MaterialComponents.Dialog.Alert.Bridge">-->
+    <!--        <item name="colorAccent">@color/black</item>-->
+    <!--        <item name="colorOnSecondary">@color/black</item>-->
+    <!--        <item name="android:textColor">@color/black</item>-->
+    <!--        <item name="android:textColorPrimary">@color/black</item>-->
+    <!--        <item name="android:textColorSecondary">@color/black</item>-->
+    <!--        <item name="android:background">@color/white</item>-->
+    <!--    </style>-->
 
     <style name="MyCustomTheme_mixedBlue_NOAB" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/bg_blue</item>
@@ -252,7 +269,7 @@
         <item name="android:textColor">@color/white</item>
         <item name="windowActionModeOverlay">true</item>
         <item name="colorControlActivated">@color/primary_dark_blue</item>
-<!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle</item>-->
+        <!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle</item>-->
 
         <item name="snackbarStyle">@style/MySnackBarStyle</item>
         <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle2</item>
@@ -273,7 +290,7 @@
         <item name="android:colorBackgroundCacheHint">@color/my_custom_color</item>
         <item name="android:textColor">@color/white</item>
         <item name="windowActionModeOverlay">true</item>
-<!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle</item>-->
+        <!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle</item>-->
 
         <item name="snackbarStyle">@style/MySnackBarStyle</item>
         <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle2</item>
@@ -294,7 +311,7 @@
         <item name="android:colorBackgroundCacheHint">@color/my_custom_color</item>
         <item name="android:textColor">@color/white</item>
         <item name="windowActionModeOverlay">true</item>
-<!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle2</item>-->
+        <!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle2</item>-->
         <item name="android:datePickerDialogTheme">@style/PickerDialogTheme</item>
         <item name="android:timePickerDialogTheme">@style/PickerDialogTheme</item>
 
@@ -328,7 +345,7 @@
         <item name="alertDialogTheme">@style/AppCompatAlertDialogStyleBlack</item>
 
         <item name="snackbarStyle">@style/MySnackBarStyle</item>
-<!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle2</item>-->
+        <!--        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle2</item>-->
         <item name="materialAlertDialogTheme">@style/AppCompatAlertDialogStyle2</item>
         <item name="materialButtonStyle">@style/MyButtonStyleDark</item>
         <item name="popupMenuBackground">?attr/colorPrimary</item>
