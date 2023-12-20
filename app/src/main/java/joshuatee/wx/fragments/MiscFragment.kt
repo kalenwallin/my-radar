@@ -30,7 +30,7 @@ import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.ImageCollectionActivity
 import joshuatee.wx.activitiesmisc.NwsObsSitesActivity
-import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
+import joshuatee.wx.activitiesmisc.USAlertsActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity
@@ -72,8 +72,8 @@ class MiscFragment : Fragment() {
 
             hm["uswarn"] = TileObject(
                     R.drawable.uswarn,
-                    USWarningsWithRadarActivity::class.java,
-                    USWarningsWithRadarActivity.URL,
+                    USAlertsActivity::class.java,
+                    USAlertsActivity.URL,
                     arrayOf(".*?Tornado Warning.*?|.*?Severe Thunderstorm Warning.*?|.*?Flash Flood Warning.*?", "us"),
                     "uswarn", "US Warnings"
             )

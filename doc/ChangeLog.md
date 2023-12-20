@@ -7,6 +7,7 @@
 * [REF] C source code cleanup
 * [ADD] hardcode value in styles.xml as possibly required by future Material update, example
 * [ADD] UtilityCapAlert
+* [REF] rename activitiesmisc/USWarningsWithRadarActivity.kt -> activitiesmisc/USAlertsActivity.kt
 
 ```
 <item name="popupMenuBackground">@color/off_white</item>

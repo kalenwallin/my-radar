@@ -214,7 +214,7 @@
             android:label="@string/title_activity_spcswosummary"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.USWarningsWithRadarActivity"
+            android:name=".activitiesmisc.USAlertsActivity"
             android:label="@string/title_activity_uswarnings_with_radar_v3"
             android:parentActivityName="WX" />
         <activity

@@ -95,8 +95,8 @@ class Route() {
         fun alerts(context: Context) {
             Route(
                     context,
-                    USWarningsWithRadarActivity::class.java,
-                    USWarningsWithRadarActivity.URL,
+                    USAlertsActivity::class.java,
+                    USAlertsActivity.URL,
                     arrayOf(".*?Tornado Warning.*?|.*?Severe Thunderstorm Warning.*?|.*?Flash Flood Warning.*?", "us")
             )
         }

@@ -25,7 +25,7 @@ import android.content.Context
 import android.content.Intent
 import joshuatee.wx.MyApplication
 import joshuatee.wx.activitiesmisc.RtmaActivity
-import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
+import joshuatee.wx.activitiesmisc.USAlertsActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.objects.LatLon
@@ -227,9 +227,9 @@ internal object UtilityHomeScreen {
                 "AKWARN",
                 "HIWARN"
         ).forEach {
-            classes[it] = USWarningsWithRadarActivity::class.java
+            classes[it] = USAlertsActivity::class.java
             classArgs[it] = arrayOf(".*?Tornado Warning.*?|.*?Severe Thunderstorm Warning.*?|.*?Flash Flood Warning.*?", "us")
-            classId[it] = USWarningsWithRadarActivity.URL
+            classId[it] = USAlertsActivity.URL
         }
         listOf(
                 "NHC2ATL",

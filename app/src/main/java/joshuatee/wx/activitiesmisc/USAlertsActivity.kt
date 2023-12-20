@@ -37,7 +37,7 @@ import joshuatee.wx.ui.NavDrawer
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityDownloadNws
 
-class USWarningsWithRadarActivity : BaseActivity() {
+class USAlertsActivity : BaseActivity() {
 
     //
     // US weather alert interface

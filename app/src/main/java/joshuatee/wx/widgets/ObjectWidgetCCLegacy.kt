@@ -32,7 +32,7 @@ import joshuatee.wx.Widget
 import joshuatee.wx.activitiesmisc.HourlyActivity
 import joshuatee.wx.activitiesmisc.SevereDashboardActivity
 import joshuatee.wx.activitiesmisc.TextScreenActivity
-import joshuatee.wx.activitiesmisc.USWarningsWithRadarActivity
+import joshuatee.wx.activitiesmisc.USAlertsActivity
 import joshuatee.wx.activitiesmisc.WfoTextActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
@@ -107,9 +107,9 @@ class ObjectWidgetCCLegacy(context: Context, allWidgetIds: IntArray) {
             UtilityWidget.setupIntent(
                     context,
                     remoteViews,
-                    USWarningsWithRadarActivity::class.java,
+                    USAlertsActivity::class.java,
                     R.id.b_alert,
-                    USWarningsWithRadarActivity.URL,
+                    USAlertsActivity.URL,
                     arrayOf(".*?Tornado Warning.*?|.*?Severe Thunderstorm Warning.*?|.*?Flash Flood Warning.*?", "us"),
                     actionAlert
             )
