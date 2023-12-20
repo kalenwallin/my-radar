@@ -45,7 +45,7 @@ class SettingsDeveloperActivity : BaseActivity() {
         val configs = listOf(
                 Switch(this, "Alert only once", "ALERT_ONLYONCE", R.string.alert_onlyonce_label),
                 Switch(this, "Auto cancel notifs", "ALERT_AUTOCANCEL", R.string.alert_autocancel_label),
-                Switch(this, "Icons evenly spaced", "UI_ICONS_EVENLY_SPACED", R.string.icons_spacing_label),
+//                Switch(this, "Icons evenly spaced", "UI_ICONS_EVENLY_SPACED", R.string.icons_spacing_label),
                 Switch(this, "NWS Text: remove line breaks", "NWS_TEXT_REMOVELINEBREAKS", R.string.nws_text_removelinebreak_label),
                 Switch(this, "Main screen radar button (requires restart)", "UI_MAIN_SCREEN_RADAR_FAB", R.string.mainscreen_radar_button),
                 Switch(this, "Show VR button on main screen", "VR_BUTTON", R.string.vr_button_label),

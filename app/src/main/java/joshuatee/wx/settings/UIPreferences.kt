@@ -109,7 +109,7 @@ object UIPreferences {
     var fabElevationDepressed = 0.0f
     var elevationPref = 0.0f
     var elevationPrefDefault = 5
-    var iconsEvenSpaced = false
+    const val iconsEvenSpaced = false
     var simpleMode = false
     var checkspc = false
     var checkwpc = false
@@ -195,7 +195,7 @@ object UIPreferences {
         cardElevation = elevationPref
         fabElevation = elevationPref
         fabElevationDepressed = elevationPref * 2
-        iconsEvenSpaced = getInitialPreference("UI_ICONS_EVENLY_SPACED", "false")
+//        iconsEvenSpaced = getInitialPreference("UI_ICONS_EVENLY_SPACED", "false")
         simpleMode = getInitialPreference("SIMPLE_MODE", "false")
         checkspc = getInitialPreference("CHECKSPC", "false")
         checkwpc = getInitialPreference("CHECKWPC", "false")

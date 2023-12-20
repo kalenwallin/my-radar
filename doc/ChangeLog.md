@@ -4,6 +4,12 @@
 
 ## 55858 2022_12_20
 
+* [ADD] as mentioned in "Upcoming Changes" since Aug 2022:
+  The option **Icons evenly spaced** will be removed in **Settings->UI**.
+  This was meant to be a bridge from Android 4.4 to Android 5.0 back in Fall 2014.
+  It goes against modern Android design and has caused issues in the past for users who have
+  unknowingly enabled it.
+
 ## 55857 2022_12_20
 
 * [REF] C source code cleanup
