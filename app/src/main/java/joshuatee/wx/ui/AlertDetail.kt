@@ -56,45 +56,6 @@ class AlertDetail(val context: Context, box: VBox) {
             textViews[0].text = capAlert.text
             textViews[0].setSize(TextSize.LARGE)
         } else {
-//            if (!url.contains("urn:oid")) {
-//                if (capAlert.title.contains("until")) {
-//                    val items = capAlert.title.parseMultiple("(.*?) issued (.*?) until (.*?) by (.*?)$", 4)
-//                    title = items[0]
-//                    startTime = items[1]
-//                    endTime = items[2]
-//                    wfo = items[3]
-//                } else {
-//                    val items = capAlert.title.parseMultiple("(.*?) issued (.*?) by (.*?)$", 3)
-//                    title = items[0]
-//                    startTime = items[1]
-//                    wfo = items[2]
-//                }
-//            } else {
-//                when {
-//                    capAlert.title.contains("expiring") -> {
-//                        val items = capAlert.title.parseMultiple("(.*?) issued (.*?) expiring (.*?) by (.*?)$", 4)
-//                        title = items[0]
-//                        startTime = items[1]
-//                        endTime = items[2]
-//                        wfo = items[3]
-//                    }
-//
-//                    capAlert.title.contains("until") -> {
-//                        val items = capAlert.title.parseMultiple("(.*?) issued (.*?) until (.*?) by (.*?)$", 4)
-//                        title = items[0]
-//                        startTime = items[1]
-//                        endTime = items[2]
-//                        wfo = items[3]
-//                    }
-//
-//                    else -> {
-//                        val items = capAlert.title.parseMultiple("(.*?) issued (.*?) by (.*?)$", 3)
-//                        title = items[0]
-//                        startTime = items[1]
-//                        wfo = items[2]
-//                    }
-//                }
-//            }
             val items = UtilityCapAlert.times(capAlert)
             startTime = items[0]
             endTime = items[1]

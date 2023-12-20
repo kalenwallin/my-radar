@@ -66,17 +66,6 @@ class CardAlertDetail(val context: Context) : Widget {
         val startTime = items[0]
         val endTime = items[1]
         val title = items[2]
-//        if (capAlert.title.contains("until")) {
-//            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) until (.*?) by (.*?)$", 4)
-//            title = items[0]
-//            startTime = items[1]
-//            endTime = items[2]
-//        } else {
-//            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) by (.*?)$", 3)
-//            title = items[0]
-//            startTime = items[1]
-//            endTime = ""
-//        }
         textViewTop.text = "$office ($location)"
         if (office == "") {
             textViewTop.visibility = View.GONE
