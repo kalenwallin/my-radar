@@ -2,10 +2,11 @@
 
 # Developer ChangeLog
 
-## 55857 2022_12_14
+## 55857 2022_12_20
 
 * [REF] C source code cleanup
 * [ADD] hardcode value in styles.xml as possibly required by future Material update, example
+* [ADD] UtilityCapAlert
 
 ```
 <item name="popupMenuBackground">@color/off_white</item>
