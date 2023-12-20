@@ -26,10 +26,10 @@ import joshuatee.wx.parseMultiple
 object UtilityCapAlert {
 
     fun times(capAlert: CapAlert): List<String> {
-        var title = ""
-        var startTime = ""
+        val title: String
+        val startTime: String
         var endTime = ""
-        var wfo = ""
+        val wfo: String
         if (!capAlert.url.contains("urn:oid")) {
             if (capAlert.title.contains("until")) {
                 val items = capAlert.title.parseMultiple("(.*?) issued (.*?) until (.*?) by (.*?)$", 4)

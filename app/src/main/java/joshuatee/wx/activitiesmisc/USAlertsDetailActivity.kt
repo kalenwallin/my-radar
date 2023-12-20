@@ -88,7 +88,7 @@ class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         if (capAlert.getClosestRadar() == "") {
             fab.visibility = View.GONE
         }
-        alertDetail.updateContent(capAlert, alertUrl)
+        alertDetail.updateContent(capAlert)
         setTitle(alertDetail.title, alertDetail.wfoTitle)
         UtilityTts.conditionalPlay(arguments, 1, applicationContext, capAlert.text, "alert")
     }
