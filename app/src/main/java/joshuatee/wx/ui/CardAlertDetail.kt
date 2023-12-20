@@ -27,6 +27,7 @@ import android.view.View
 import joshuatee.wx.parseMultiple
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert
+import joshuatee.wx.activitiesmisc.UtilityCapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
@@ -62,20 +63,21 @@ class CardAlertDetail(val context: Context) : Widget {
     }
 
     fun setTextFields(office: String, location: String, capAlert: CapAlert) {
-        val title: String
-        val startTime: String
-        val endTime: String
-        if (capAlert.title.contains("until")) {
-            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) until (.*?) by (.*?)$", 4)
-            title = items[0]
-            startTime = items[1]
-            endTime = items[2]
-        } else {
-            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) by (.*?)$", 3)
-            title = items[0]
-            startTime = items[1]
-            endTime = ""
-        }
+        val items = UtilityCapAlert.timesForCard(capAlert)
+        val title = items[0]
+        val startTime = items[1]
+        val endTime = items[2]
+//        if (capAlert.title.contains("until")) {
+//            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) until (.*?) by (.*?)$", 4)
+//            title = items[0]
+//            startTime = items[1]
+//            endTime = items[2]
+//        } else {
+//            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) by (.*?)$", 3)
+//            title = items[0]
+//            startTime = items[1]
+//            endTime = ""
+//        }
         textViewTop.text = "$office ($location)"
         if (office == "") {
             textViewTop.visibility = View.GONE

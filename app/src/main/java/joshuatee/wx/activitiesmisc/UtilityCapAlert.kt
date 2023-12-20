@@ -71,4 +71,22 @@ object UtilityCapAlert {
         }
         return listOf(startTime, endTime, title, wfo)
     }
+
+    fun timesForCard(capAlert: CapAlert): List<String> {
+        val title: String
+        val startTime: String
+        val endTime: String
+        if (capAlert.title.contains("until")) {
+            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) until (.*?) by (.*?)$", 4)
+            title = items[0]
+            startTime = items[1]
+            endTime = items[2]
+        } else {
+            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) by (.*?)$", 3)
+            title = items[0]
+            startTime = items[1]
+            endTime = ""
+        }
+        return listOf(title, startTime, endTime)
+    }
 }
