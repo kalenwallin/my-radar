@@ -24,7 +24,6 @@ package joshuatee.wx.ui
 import android.content.Context
 import android.view.Gravity
 import android.view.View
-import joshuatee.wx.parseMultiple
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.activitiesmisc.UtilityCapAlert
@@ -64,9 +63,9 @@ class CardAlertDetail(val context: Context) : Widget {
 
     fun setTextFields(office: String, location: String, capAlert: CapAlert) {
         val items = UtilityCapAlert.timesForCard(capAlert)
-        val title = items[0]
-        val startTime = items[1]
-        val endTime = items[2]
+        val startTime = items[0]
+        val endTime = items[1]
+        val title = items[2]
 //        if (capAlert.title.contains("until")) {
 //            val items = capAlert.title.parseMultiple("(.*?) issued (.*?) until (.*?) by (.*?)$", 4)
 //            title = items[0]

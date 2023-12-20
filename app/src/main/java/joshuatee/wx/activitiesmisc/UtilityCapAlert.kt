@@ -87,6 +87,6 @@ object UtilityCapAlert {
             startTime = items[1]
             endTime = ""
         }
-        return listOf(title, startTime, endTime)
+        return listOf(startTime, endTime, title)
     }
 }
