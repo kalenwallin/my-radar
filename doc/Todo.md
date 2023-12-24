@@ -1,6 +1,5 @@
 # TODOs
 
-* [REF] C code is in tabs and has improper style
 * Animate buttons in goes not working as intended. stop once animating should show latest image,
   play after pause should start from where it was
 * Color Pal - vel not well developed
@@ -16,9 +15,12 @@
 
 ## Refactor
 
+```
 ./app/src/main/java/joshuatee/wx/spc/SpcStormReportsActivity.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
+```
+
 CurrentConditions - metarSiteCache
 HREF - reset zoom when change sector
 
