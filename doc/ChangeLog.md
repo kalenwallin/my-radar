@@ -10,6 +10,8 @@
   It goes against modern Android design and has caused issues in the past for users who have
   unknowingly enabled it.
 * [REF] lint
+* [ADD] SPC SWO Summary - similar to Severe Dashboard, move "pin to homescreen" icon to submenu so
+  it's clear what this is doing
 
 ## 55857 2022_12_20
 
