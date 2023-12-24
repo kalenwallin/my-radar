@@ -92,7 +92,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         diaAfd = ObjectDialogue(this, "Select fixed location AFD products:", GlobalArrays.wfos)
         diaAfd.connect2 { dialog, item -> addProductToPlayList(dialog, item, "AFD") }
 
-        diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labels)
+        diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labelsWithCodes)
         diaMain.connect2 { dialog, item -> addProductToPlayList(dialog, item, "") }
     }
 

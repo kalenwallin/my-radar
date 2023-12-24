@@ -77,7 +77,7 @@ class FavAddActivity : BaseActivity() {
             }
 
             FavoriteType.NWS_TEXT -> {
-                data = UtilityWpcText.labels
+                data = UtilityWpcText.labelsWithCodes
                 verboseTitle = "text product"
             }
 

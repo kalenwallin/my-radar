@@ -38,7 +38,7 @@ internal object UtilityWpcText {
     }
 
     fun getLabel(token: String): String {
-        val list = labels.filter { it.startsWith(token) }
+        val list = labelsWithCodes.filter { it.startsWith(token) }
         return if (list.isNotEmpty()) {
             list[0].split(":").safeGet(1)
         } else {
@@ -60,7 +60,7 @@ internal object UtilityWpcText {
             MenuTitle("Canada", 4)
     )
 
-    val labels = listOf(
+    val labelsWithCodes = listOf(
             "pmdspd: Short Range Forecast Discussion",
             "pmdepd: Extended Forecast Discussion",
 
@@ -180,9 +180,9 @@ internal object UtilityWpcText {
                     titles,
                     index
             ) until titles[index].count + MenuTitle.getStart(titles, index))) {
-                group.children.add(labels[j])
-                shortCodes[index][m] = labels[k].split(":")[0]
-                longCodes[index][m] = labels[k]
+                group.children.add(labelsWithCodes[j])
+                shortCodes[index][m] = labelsWithCodes[k].split(":")[0]
+                longCodes[index][m] = labelsWithCodes[k]
                 k += 1
                 m += 1
             }
