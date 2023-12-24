@@ -34,12 +34,6 @@ HREF - reset zoom when change sector
 * [FIX] USAlerts state count is not accurate
 * [FIX] chromeOS: text size for observations in nexrad
 * [FIX] storm reports - having location follow gps breaks the location marker
-* [FIX] if nexrad transparent toolbars are turned off (feature deprecated, will not fix), multipane
-  does not use the entire area
-* [FIX] if nexrad transparent toolbars are turned off (feature deprecated, will not fix), map of
-  radar sites does not display properly
-* [FIX] if nexrad transparent toolbars are turned off (feature deprecated, will not fix) and theme
-  is all white, toolbar text and some icons do not show
 * [ADD] move settings
 
 ## Features
