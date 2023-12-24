@@ -4,6 +4,8 @@
 
 ## 55860 2022_12_24
 
+* [ADD] have all HTML get functions use user-agent header
+
 ## 55859 2022_12_24
 
 * [FIX] Orange theme still had blue FAB

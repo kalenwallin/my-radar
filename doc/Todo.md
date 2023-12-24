@@ -6,7 +6,6 @@
 * Color Pal - have to select before delete even though subtitle shows
 * wx href 0 hour
 * Beam height is truncated
-* have all HTML get functions use user-agent header
 * UtilityNotification.storeWatchMcdLatLon - move
 * remove usage of String.getHtmlSep() (used only in NotificationSpcFireWeather)
 * NotificationSpcFireWeather
