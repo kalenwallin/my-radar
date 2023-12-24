@@ -27,7 +27,7 @@
          Use the new NWS API for Hourly forecast. If having issues with hourly forecasts you can turn this off to use the older method.
 </string>
 
-      <string name="nav_drawer_main_screen_toggle">
+    <string name="nav_drawer_main_screen_toggle">
          Toggle items on or off from showing in the main screen navigation drawer if that UI mode is selected.
 </string>
 
@@ -79,10 +79,6 @@ Hide the top toolbar on the main screen.
 
     <string name="cc_widget_show_sevenday">
 Show 7 day forecast in 4x1 CC widget if widget is expanded.
-</string>
-
-    <string name="media_control_notif_tv">
-Show the media control notification in status bar.
 </string>
 
     <string name="vr_button_label">
@@ -306,22 +302,22 @@ Thickness of lines for warnings. Smaller number is thinner.
 Thickness of lines for SPC Watch/MCD. Smaller number is thinner.
 </string>
 
- <string name="state_linesize_np">
+    <string name="state_linesize_np">
 Thickness of lines for state lines. Smaller number is thinner.
 </string>
- <string name="county_linesize_np">
+    <string name="county_linesize_np">
 Thickness of lines for county outlines. Smaller number is thinner.
 </string>
- <string name="hw_linesize_np">
+    <string name="hw_linesize_np">
 Thickness of lines for main highways. Smaller number is thinner.
 </string>
- <string name="hwext_linesize_np">
+    <string name="hwext_linesize_np">
 Thickness of lines for secondary highways/roads. Smaller number is thinner.
 </string>
- <string name="lakes_linesize_np">
+    <string name="lakes_linesize_np">
 Thickness of lines for rivers and lakes. Smaller number is thinner.
 </string>
- <string name="gpscircle_linesize_np">
+    <string name="gpscircle_linesize_np">
 Thickness of lines for the GPS location circle. Smaller number is thinner.
 </string>
     <string name="sti_linesize_np">
@@ -416,9 +412,6 @@ to download warning data.
     </string>
     <string name="spinner_theme_label">
  The default theme is white. For those who do not like this you can select an alternate.
-    </string>
-    <string name="icons_spacing_label">
- Determines if icons are evenly spaced in the bottom toolbar.
     </string>
     <string name="fullscreen_mode_label">
  Use fullscreen when viewing content as much as possible.
@@ -519,9 +512,6 @@ Nexrad Radar will use the last location / product / zoom level / position viewed
 
     <string name="wxogl_refresh_interval_label">
 Controls the number of minutes before an auto  refresh is triggered if that option is enabled.</string>
-
-    <string name="launch_to_radar_label">
-Launch the application directly into the radar interface.</string>
 
     <string name="elevation_np_label">
 Control how much elevation is present in the UI. Default is 3.</string>
