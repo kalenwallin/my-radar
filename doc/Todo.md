@@ -5,7 +5,6 @@
   play after pause should start from where it was
 * Color Pal - vel not well developed
 * Color Pal - have to select before delete even though subtitle shows
-* rainfall - title is truncated, check other devices
 * wx href 0 hour
 * Beam height is truncated
 * have all HTML get functions use user-agent header
