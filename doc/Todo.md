@@ -6,8 +6,6 @@
 * Color Pal - vel not well developed
 * Color Pal - have to select before delete even though subtitle shows
 * rainfall - title is truncated, check other devices
-* after 2023-10-01 change min api to 25 (7.1)
-* after 2023-12-31 have the option Icons evenly spaced removed in Settings->UI.
 * wx href 0 hour
 * Beam height is truncated
 * have all HTML get functions use user-agent header
