@@ -6,6 +6,9 @@
 
 * [FIX] Orange theme still had blue FAB
 * [ADD] Main screen: make location label and hazards bold
+* [FIX] Nexrad radar city textual labels and observation labels were not working well on ChromeOS,
+  change the way size is
+  computed.
 
 ## 55858 2022_12_24
 

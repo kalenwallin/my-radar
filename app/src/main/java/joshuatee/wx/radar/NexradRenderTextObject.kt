@@ -93,7 +93,7 @@ class NexradRenderTextObject(
 //                oglrZoom = state.zoom * 0.8f
 //            }
 //            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.textSize
-            textSize = UIPreferences.textSizeSmall * RadarPreferences.textSize
+            textSize = UIPreferences.textSizeSmall * RadarPreferences.textSize * 0.80f
             val cityMinZoom = 0.50
             if (state.zoom > cityMinZoom) {
                 val cityExtLength = CitiesExtended.labels.size
@@ -431,15 +431,16 @@ class NexradRenderTextObject(
             projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
             var lat = 0.0
             var lon = 0.0
-            val fontScaleFactorObs = 0.65f
+//            val fontScaleFactorObs = 0.65f
             hideObservations()
             wxglSurfaceView.observations.clear()
             scale = getScale()
             oglrZoom = 1.0f
-            if (state.zoom < 1.0f) {
-                oglrZoom = state.zoom * 0.8f
-            }
-            textSize = UIPreferences.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.textSize
+//            if (state.zoom < 1.0f) {
+//                oglrZoom = state.zoom * 0.8f
+//            }
+//            textSize = UIPreferences.textSizeSmall * oglrZoom * fontScaleFactorObs * RadarPreferences.textSize
+            textSize = UIPreferences.textSizeSmall * oglrZoom * RadarPreferences.textSize * 0.75f
             val obsArr = Metar.data[paneNumber].obsArr.toList()
             val obsArrExt = Metar.data[paneNumber].obsArrExt.toList()
             if (state.zoom > 0.5) {
