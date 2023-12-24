@@ -4,6 +4,8 @@
 
 ## 55859 2022_12_24
 
+* [FIX] Orange theme still had blue FAB
+
 ## 55858 2022_12_24
 
 * [ADD] as mentioned in "Upcoming Changes" since Aug 2022:

@@ -1,6 +1,5 @@
 # TODOs
 
-* [FIX] Orange theme still had blue FAB
 * [REF] C code is in tabs and has improper style
 * Animate buttons in goes not working as intended. stop once animating should show latest image,
   play after pause should start from where it was
