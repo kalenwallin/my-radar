@@ -42,7 +42,8 @@ object UtilityTts {
 
     private var ttsInit = false
     private var ttobjGlobal: TextToSpeech? = null
-    private const val TEXT_OLD = ""
+
+    //    private const val TEXT_OLD = ""
     var mediaPlayer: MediaPlayer? = null
     private const val FILENAME = "/${GlobalVariables.packageNameAsString}_tts.wav"
     private var mpInit = false
@@ -182,41 +183,41 @@ object UtilityTts {
 //        }
 //    }
 
-    private fun synthesizeTextAndPlayPrevious(context: Context) {
-        playlistArr = UIPreferences.playlistStr.split(":")
-        playlistNumber -= 1
-        if (playlistNumber == -1) {
-            playlistNumber = playlistArr.lastIndex
-        }
-        val prodg = playlistArr[playlistNumber]
-        playlistTotal = playlistArr.size
-        currentFile = 0
-        ttsIsPaused = false
-        if (!ttsInit) {
-            initTts(context)
-        }
-        // clear the queue of any pending objects
-        ttobjGlobal!!.stop()
-        if (!mpInit) {
-            initMediaPlayer(context)
-        }
-        if (mediaPlayer!!.isPlaying) {
-            mediaPlayer!!.stop()
-        }
-        synthesizeText(context, Utility.readPref(context, "PLAYLIST_" + playlistArr[playlistNumber], ""), prodg)
-        ttobjGlobal!!.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onDone(utteranceId: String) {
-                if (currentFile == 0 && utteranceId.contains(prodg)) {
-                    playMediaPlayerFile(context, 0)
-                    currentFile += 1
-                }
-            }
-
-            override fun onError(utteranceId: String) {}
-
-            override fun onStart(utteranceId: String) {}
-        })
-    }
+//    private fun synthesizeTextAndPlayPrevious(context: Context) {
+//        playlistArr = UIPreferences.playlistStr.split(":")
+//        playlistNumber -= 1
+//        if (playlistNumber == -1) {
+//            playlistNumber = playlistArr.lastIndex
+//        }
+//        val prodg = playlistArr[playlistNumber]
+//        playlistTotal = playlistArr.size
+//        currentFile = 0
+//        ttsIsPaused = false
+//        if (!ttsInit) {
+//            initTts(context)
+//        }
+//        // clear the queue of any pending objects
+//        ttobjGlobal!!.stop()
+//        if (!mpInit) {
+//            initMediaPlayer(context)
+//        }
+//        if (mediaPlayer!!.isPlaying) {
+//            mediaPlayer!!.stop()
+//        }
+//        synthesizeText(context, Utility.readPref(context, "PLAYLIST_" + playlistArr[playlistNumber], ""), prodg)
+//        ttobjGlobal!!.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+//            override fun onDone(utteranceId: String) {
+//                if (currentFile == 0 && utteranceId.contains(prodg)) {
+//                    playMediaPlayerFile(context, 0)
+//                    currentFile += 1
+//                }
+//            }
+//
+//            override fun onError(utteranceId: String) {}
+//
+//            override fun onStart(utteranceId: String) {}
+//        })
+//    }
 
     fun synthesizeTextAndPlay(context: Context, txt: String, prod: String) {
         playlistTotal = 1
