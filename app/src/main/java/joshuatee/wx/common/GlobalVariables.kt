@@ -31,6 +31,7 @@ object GlobalVariables {
     const val packageNameAsString = "joshuatee.wx"
     const val packageNameFileNameAsString = "joshuatee_wx"
     const val emailAsString = "joshua.tee@gmail.com"
+    const val httpUserAgent = "Android $packageNameAsString $emailAsString"
 
     const val nwsRadarPub = "https://tgftp.nws.noaa.gov/"
     const val nwsSPCwebsitePrefix = "https://www.spc.noaa.gov"
