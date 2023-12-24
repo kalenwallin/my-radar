@@ -10,7 +10,6 @@
 * after 2023-12-31 have the option Icons evenly spaced removed in Settings->UI.
 * wx href 0 hour
 * Beam height is truncated
-* NCEP STOFS
 * have all HTML get functions use user-agent header
 * UtilityNotification.storeWatchMcdLatLon - move
 * remove usage of String.getHtmlSep() (used only in NotificationSpcFireWeather)
