@@ -27,7 +27,7 @@ package joshuatee.wx.objects
 // WX_RENDER_48 is used by the Nexrad Canvas based radar for TDWR radar
 //
 
-enum class ProjectionType constructor(
+enum class ProjectionType(
         val isMercator: Boolean,
         internal val needsBlackPaint: Boolean,
         internal val needsCanvasShift: Boolean,
