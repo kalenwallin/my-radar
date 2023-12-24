@@ -26,8 +26,8 @@ import android.graphics.Bitmap
 import android.view.View
 import android.widget.ImageView
 import joshuatee.wx.setPadding
-import joshuatee.wx.fragments.UtilityLocationFragment
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.util.UtilityLocationFragment
 
 class Photo(context: Context) : Widget {
 

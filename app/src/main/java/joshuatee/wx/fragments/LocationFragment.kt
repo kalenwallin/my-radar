@@ -70,6 +70,7 @@ import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.SevenDayCollection
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
+import joshuatee.wx.util.UtilityLocationFragment
 
 class LocationFragment : Fragment() {
 

@@ -25,9 +25,9 @@ import android.content.Context
 import android.view.View
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.fragments.UtilityLocationFragment
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.util.UtilityForecastIcon
+import joshuatee.wx.util.UtilityLocationFragment
 
 class CardSevenDay(context: Context, iconUrl: String, isUS: Boolean, forecast: String) : Widget {
 

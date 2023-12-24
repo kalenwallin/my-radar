@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.fragments
+package joshuatee.wx.util
 
 import android.content.Context
 import joshuatee.wx.MyApplication
@@ -31,8 +31,6 @@ import joshuatee.wx.parseMultiple
 import joshuatee.wx.radar.NexradRender
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityMath
 import java.util.Locale
 import java.util.regex.Pattern
 
