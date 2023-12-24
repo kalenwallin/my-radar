@@ -9,6 +9,8 @@
 * [FIX] Nexrad radar city textual labels and observation labels were not working well on ChromeOS,
   change the way size is
   computed.
+* [ADD] AppCompatAlertDialogStyle2 in app/src/main/res/values-v28/styles.xml to have less rounder
+  corners in dialogue
 
 ## 55858 2022_12_24
 
