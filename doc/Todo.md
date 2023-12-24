@@ -32,7 +32,6 @@ HREF - reset zoom when change sector
 * [FIX] nexrad with cities, zoom in on location and then long press to current radar - text objects
   don't refresh
 * [FIX] USAlerts state count is not accurate
-* [FIX] chromeOS: text size for observations in nexrad
 * [FIX] storm reports - having location follow gps breaks the location marker
 * [ADD] move settings
 
