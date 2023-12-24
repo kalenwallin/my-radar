@@ -272,6 +272,9 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
                 }
             }
             adjustToolbarsLock()
+            textObjects.forEach {
+                it.addLabels()
+            }
         }
     }
 
@@ -376,6 +379,9 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
         }
         scaleFactorGlobal = mScaleFactor
         adjustToolbars()
+        textObjects.forEach {
+            it.addLabels()
+        }
     }
 
     override fun onDoubleTapEvent(event: MotionEvent): Boolean = true
@@ -412,6 +418,9 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
         }
         scaleFactorGlobal = mScaleFactor
         adjustToolbars()
+        textObjects.forEach {
+            it.addLabels()
+        }
     }
 
     private fun adjustToolbars() {

@@ -12,6 +12,8 @@
 * [ADD] AppCompatAlertDialogStyle2 in app/src/main/res/values-v28/styles.xml to have less rounder
   corners in dialogue
 * [FIX] Rainfall Outlook Summary - swap title and subtitle as title was too long
+* [FIX] (needs test on real device) on ChromeOS using keyboard shortcuts in Nexrad, textual labels
+  were not updating
 
 ## 55858 2022_12_24
 
