@@ -13,7 +13,6 @@
 * Beam height is truncated
 * NCEP STOFS
 * have all HTML get functions use user-agent header
-* rename radarForLocation in locfrag -> radarForLocationIndex
 * UtilityNotification.storeWatchMcdLatLon - move
 * remove usage of String.getHtmlSep()
 * NotificationSpcFireWeather

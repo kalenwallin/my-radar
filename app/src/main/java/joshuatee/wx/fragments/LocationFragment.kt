@@ -94,7 +94,7 @@ class LocationFragment : Fragment() {
     private val radarLocationChangedList = mutableListOf<Boolean>()
 
     // used to track the wxogl # for the wxogl that is tied to current location
-    private var radarForLocation = -1
+    private var radarForLocationIndex = -1
     private var needForecastData = false
     private var boxForecast: VBox? = null
     private var sevenDayCollection: SevenDayCollection? = null
@@ -140,7 +140,7 @@ class LocationFragment : Fragment() {
 
                 token == "OGL-RADAR" || token.contains("NXRD-") -> {
                     if (token == "OGL-RADAR") {
-                        radarForLocation = radarLocationChangedList.size
+                        radarForLocationIndex = radarLocationChangedList.size
                     }
                     cards.add(Card(activityReference))
                     cards.last().addWidget(nexradState.relativeLayouts[radarLocationChangedList.size])
@@ -240,10 +240,10 @@ class LocationFragment : Fragment() {
         // If user did not choose the last option "Add Location..."
         if (position != Location.numLocations) {
             Location.setCurrentLocationStr(activityReference, (position + 1).toString())
-            if (UIPreferences.isNexradOnMainScreen && radarForLocation != -1) {
-                radarLocationChangedList[radarForLocation] = false
-                nexradState.wxglSurfaceViews[radarForLocation].scaleFactor = RadarPreferences.wxoglSize / 10.0f
-                nexradState.wxglRenders[radarForLocation].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
+            if (UIPreferences.isNexradOnMainScreen && radarForLocationIndex != -1) {
+                radarLocationChangedList[radarForLocationIndex] = false
+                nexradState.wxglSurfaceViews[radarForLocationIndex].scaleFactor = RadarPreferences.wxoglSize / 10.0f
+                nexradState.wxglRenders[radarForLocationIndex].setViewInitial(RadarPreferences.wxoglSize / 10.0f, 0.0f, 0.0f)
             }
             imageCards.forEach {
                 it.resetZoom()
@@ -315,8 +315,8 @@ class LocationFragment : Fragment() {
     private fun getRadar(idx: Int) {
         // if radarForLocation is not equal to -1 it means the user has a radar for the current location (default)
         //if (radarForLocation != -1)
-        if (radarForLocation != -1 && !radarLocationChangedList[radarForLocation]) {
-            nexradState.wxglRenders[radarForLocation].state.rid = Location.rid
+        if (radarForLocationIndex != -1 && !radarLocationChangedList[radarForLocationIndex]) {
+            nexradState.wxglRenders[radarForLocationIndex].state.rid = Location.rid
         }
         nexradState.adjustForTdwr(idx)
         NexradDraw.initGeom(
@@ -339,8 +339,8 @@ class LocationFragment : Fragment() {
             }
         }) {
             nexradState.wxglSurfaceViews[idx].requestRender()
-            if (idx == radarForLocation) {
-                radarTime = getRadarTimeStampForHomescreen(nexradState.wxglRenders[radarForLocation].state.rid)
+            if (idx == radarForLocationIndex) {
+                radarTime = getRadarTimeStampForHomescreen(nexradState.wxglRenders[radarForLocationIndex].state.rid)
                 cardCurrentConditions?.setStatus(currentConditionsTime + radarTime)
             }
             if (RadarPreferences.wxoglCenterOnLocation) {
@@ -363,8 +363,8 @@ class LocationFragment : Fragment() {
         } else {
             ""
         }
-        return if (radarForLocation != -1) {
-            " " + nexradState.wxglRenders[radarForLocation].state.rid + ": " + timestamp
+        return if (radarForLocationIndex != -1) {
+            " " + nexradState.wxglRenders[radarForLocationIndex].state.rid + ": " + timestamp
         } else {
             ""
         }
@@ -433,7 +433,7 @@ class LocationFragment : Fragment() {
         val oldRadarSite = nexradState.radarSite
         nexradState.adjustPaneTo(nexradState.curRadar, newRadarSite)
         // if user changes any non-location based nexrad this change will be permanent via homescreen string change
-        if (nexradState.curRadar != radarForLocation) {
+        if (nexradState.curRadar != radarForLocationIndex) {
             UIPreferences.homescreenFav = UIPreferences.homescreenFav.replace("NXRD-$oldRadarSite", "NXRD-" + nexradState.radarSite)
             Utility.writePref(activityReference, "HOMESCREEN_FAV", UIPreferences.homescreenFav)
         }
