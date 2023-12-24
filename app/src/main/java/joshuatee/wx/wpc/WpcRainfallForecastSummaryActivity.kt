@@ -53,7 +53,7 @@ class WpcRainfallForecastSummaryActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.shared_multigraphics, false)
-        setTitle("Excessive Rainfall Outlooks", "WPC")
+        setTitle("WPC", "Excessive Rainfall Outlooks")
         box = VBox.fromResource(this)
         imageSummary = ImageSummary(this, box, bitmaps)
         getContent()
