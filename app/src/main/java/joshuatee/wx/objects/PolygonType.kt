@@ -24,7 +24,7 @@ package joshuatee.wx.objects
 import android.graphics.Color
 import joshuatee.wx.settings.RadarPreferences
 
-enum class PolygonType constructor(var color: Int, private val typeAsString: String, var pref: Boolean, var size: Float) {
+enum class PolygonType(var color: Int, private val typeAsString: String, var pref: Boolean, var size: Float) {
 
     MCD(RadarPreferences.colorMcd, "MCD", RadarPreferences.watMcd, RadarPreferences.watchMcdLineSize),
     MPD(RadarPreferences.colorMpd, "MPD", RadarPreferences.mpd, RadarPreferences.watchMcdLineSize),

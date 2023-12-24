@@ -29,7 +29,7 @@ import kotlin.math.*
 
 object UtilityCanvasProjection {
 
-    fun compute4326Numbers(x: Double, y: Double, pn: ProjectionNumbers) =
+    private fun compute4326Numbers(x: Double, y: Double, pn: ProjectionNumbers) =
             doubleArrayOf(
                     (-((y - pn.yDbl) * pn.scale) + pn.xCenter),
                     (-((x - pn.xDbl) * pn.scale) + pn.yCenter)
