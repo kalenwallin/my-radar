@@ -38,6 +38,7 @@ class CardHazards(context: Context, boxHazards: VBox?, hazards: Hazards) {
                 hazardCards.add(CardText(context))
                 hazardCards.last().setupHazard()
                 hazardCards.last().text = title.uppercase(Locale.US)
+                hazardCards.last().typefaceBold()
                 hazardCards.last().connect { Route.hazard(context, hazards.urls[z]) }
                 boxHazards?.addWidget(hazardCards.last())
             } else {

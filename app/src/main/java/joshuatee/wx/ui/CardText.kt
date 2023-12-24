@@ -166,6 +166,10 @@ class CardText(context: Context) : Widget {
         tv.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
     }
 
+    fun typefaceBold() {
+        tv.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+    }
+
     override fun getView() = card.getView()
 
     var visibility

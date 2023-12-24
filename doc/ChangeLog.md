@@ -5,6 +5,7 @@
 ## 55859 2022_12_24
 
 * [FIX] Orange theme still had blue FAB
+* [ADD] Main screen: make location label and hazards bold
 
 ## 55858 2022_12_24
 

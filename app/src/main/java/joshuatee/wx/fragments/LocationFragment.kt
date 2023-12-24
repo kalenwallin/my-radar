@@ -218,6 +218,7 @@ class LocationFragment : Fragment() {
         with(locationLabel) {
             setPaddingAmount(locationLabelPadding)
             setTextColor(UIPreferences.textHighlightColor)
+            typefaceBold()
             connect { locationDialogue.show() }
         }
     }
