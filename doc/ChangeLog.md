@@ -12,6 +12,8 @@
 * [REF] lint
 * [ADD] SPC SWO Summary - similar to Severe Dashboard, move "pin to homescreen" icon to submenu so
   it's clear what this is doing
+* [FIX] Nexrad radar city textual labels were not working well on ChromeOS, change the way size is
+  computed.
 
 ## 55857 2022_12_20
 

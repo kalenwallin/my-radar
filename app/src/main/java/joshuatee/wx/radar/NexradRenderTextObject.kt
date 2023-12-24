@@ -36,6 +36,7 @@ import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
+import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
 class NexradRenderTextObject(
@@ -87,11 +88,12 @@ class NexradRenderTextObject(
             hideCities()
             wxglSurfaceView.cities.clear()
             scale = getScale()
-            oglrZoom = 1.0f
-            if (state.zoom < 1.00f) {
-                oglrZoom = state.zoom * 0.8f
-            }
-            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.textSize
+//            oglrZoom = 1.0f
+//            if (state.zoom < 1.00f) {
+//                oglrZoom = state.zoom * 0.8f
+//            }
+//            textSize = UIPreferences.textSizeSmall * oglrZoom * 0.75f * RadarPreferences.textSize
+            textSize = UIPreferences.textSizeSmall * RadarPreferences.textSize
             val cityMinZoom = 0.50
             if (state.zoom > cityMinZoom) {
                 val cityExtLength = CitiesExtended.labels.size
