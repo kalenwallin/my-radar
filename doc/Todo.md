@@ -1,6 +1,5 @@
 # TODOs
 
-* [REF] UtilityUS - use LatLon instead of string, string
 * [REF] Metar - use metarSites and loadMetarData
 * [ADD] ObjectModelGet
 * Animate buttons in goes not working as intended. stop once animating should show latest image,
