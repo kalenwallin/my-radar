@@ -158,6 +158,14 @@ object UtilityDownloadNws {
         return hourlyUrl.getNwsHtml()
     }
 
+    fun getHourlyOldData(latLon: LatLon): String {
+        return UtilityIO.getHtml(
+                (("https://forecast.weather.gov/MapClick.php?lat=" +
+                        latLon.latForNws) + "&lon=" +
+                        latLon.lonForNws) + "&FcstType=digitalDWML"
+        )
+    }
+
     fun get7DayData(latLon: LatLon): String = if (UIPreferences.useNwsApi) {
         val pointsData = getLocationPointData(latLon)
         val forecastUrl = pointsData.parse("\"forecast\": \"(.*?)\"")

@@ -6,7 +6,7 @@
 
 * [ADD] have all HTML get functions use user-agent header
 
-## 55859 2022_12_24
+## 55859 2022_12_28
 
 * [FIX] Orange theme still had blue FAB
 * [ADD] Main screen: make location label and hazards bold
@@ -18,6 +18,9 @@
 * [FIX] Rainfall Outlook Summary - swap title and subtitle as title was too long
 * [FIX] (needs test on real device) on ChromeOS using keyboard shortcuts in Nexrad, textual labels
   were not updating
+* [REF] UtilityUS - use LatLon as arg, add latForNws/lonForNws (.4 prec) to LatLon
+* [REF] add UtilityDownloadNws.getHourlyOldData and use in UtilityHourlyOldApi.kt
+* [REF] add UtilityIO.getHtml for compat
 
 ## 55858 2022_12_24
 
