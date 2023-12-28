@@ -160,9 +160,9 @@ object UtilityDownloadNws {
 
     fun getHourlyOldData(latLon: LatLon): String {
         return UtilityIO.getHtml(
-                (("https://forecast.weather.gov/MapClick.php?lat=" +
-                        latLon.latForNws) + "&lon=" +
-                        latLon.lonForNws) + "&FcstType=digitalDWML"
+                "https://forecast.weather.gov/MapClick.php?lat=" +
+                        latLon.latForNws + "&lon=" +
+                        latLon.lonForNws + "&FcstType=digitalDWML"
         )
     }
 
