@@ -31,6 +31,7 @@ import joshuatee.wx.isEven
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
 import joshuatee.wx.radar.Projection
+import java.math.RoundingMode
 
 class LatLon() {
 
@@ -119,6 +120,16 @@ class LatLon() {
         set(newValue) {
             yStr = newValue
             lonNum = To.double(newValue)
+        }
+
+    val latForNws: String
+        get() {
+            return latNum.toBigDecimal().setScale(4, RoundingMode.UP).toDouble().toString()
+        }
+
+    val lonForNws: String
+        get() {
+            return lonNum.toBigDecimal().setScale(4, RoundingMode.UP).toDouble().toString()
         }
 
     fun asList(): List<Double> = listOf(lat, lon)

@@ -163,7 +163,7 @@ object UtilityDownloadNws {
         val forecastUrl = pointsData.parse("\"forecast\": \"(.*?)\"")
         forecastUrl.getNwsHtml()
     } else {
-        UtilityUS.getLocationHtml(latLon.latString, latLon.lonString)
+        UtilityUS.getLocationHtml(latLon)
     }
 
     private fun getLocationPointData(latLon: LatLon): String =
