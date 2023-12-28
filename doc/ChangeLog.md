@@ -21,6 +21,7 @@
 * [REF] UtilityUS - use LatLon as arg, add latForNws/lonForNws (.4 prec) to LatLon
 * [REF] add UtilityDownloadNws.getHourlyOldData and use in UtilityHourlyOldApi.kt
 * [REF] add UtilityIO.getHtml for compat
+* [REF] rename Metar.readData to Metar.loadMetarData for compat
 
 ## 55858 2022_12_24
 

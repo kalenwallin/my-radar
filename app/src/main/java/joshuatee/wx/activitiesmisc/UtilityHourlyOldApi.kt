@@ -33,9 +33,6 @@ object UtilityHourlyOldApi {
     fun getHourlyString(locNumber: Int): String {
         val latLon = Location.getLatLon(locNumber)
         val html = UtilityDownloadNws.getHourlyOldData(latLon)
-//        val html = ("https://forecast.weather.gov/MapClick.php?lat=" +
-//                latLon.latString + "&lon=" +
-//                latLon.lonString + "&FcstType=digitalDWML").getHtml()
         val header = To.stringPadLeft("Time", 12) + " " +
                 To.stringPadLeft("Temp", 8) +
                 To.stringPadLeft("Dew", 8) +

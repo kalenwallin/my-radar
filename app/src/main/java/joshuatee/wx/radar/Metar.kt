@@ -245,7 +245,7 @@ internal object Metar {
     // K1BW 41.5166666667 -104.0
     //
     @Synchronized
-    private fun readData(context: Context) {
+    private fun loadMetarData(context: Context) {
         if (metarSites.isEmpty()) {
             val metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
             val metarDataAsList = metarDataRaw.split("\n").dropLastWhile { it.isEmpty() }
@@ -260,7 +260,7 @@ internal object Metar {
     // Exception java.lang.IllegalArgumentException: Comparison method violates its general contract!
     // possibly reverting to older code below
     fun findClosestObsSite(context: Context, location: LatLon, index: Int = 0): RID {
-        readData(context)
+        loadMetarData(context)
         val localMetarSites = metarSites.toMutableList()
         localMetarSites.forEach {
             it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE).toInt()
@@ -300,7 +300,7 @@ internal object Metar {
     private fun getNearbyObsSites(context: Context, radarSite: String): String {
         val radarLocation = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
         val obsListSb = StringBuilder(100)
-        readData(context)
+        loadMetarData(context)
         val obsSiteRange = 200.0
         var currentDistance: Double
         metarSites.forEach {
