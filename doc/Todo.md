@@ -1,6 +1,6 @@
 # TODOs
 
-* [REF] Metar - use metarSites and loadMetarData
+* [REF] Metar - should be `private var obsLatlon = mutableMapOf<String, LatLon>()`
 * [ADD] ObjectModelGet
 * Animate buttons in goes not working as intended. stop once animating should show latest image,
   play after pause should start from where it was
