@@ -70,6 +70,9 @@ object UtilityIO {
 
     fun getFilePath(context: Context, fileName: String): String = context.getFileStreamPath(fileName).absolutePath
 
+    fun rawFileToStringArrayFromResource(resources: Resources, fileRaw: Int): List<String> =
+            readTextFileFromRaw(resources, fileRaw).split("\n").dropLastWhile { it.isEmpty() }
+
     fun readTextFileFromRaw(resources: Resources, fileRaw: Int): String = readTextFile(resources.openRawResource(fileRaw))
 
     private fun readTextFile(inputStream: InputStream): String {

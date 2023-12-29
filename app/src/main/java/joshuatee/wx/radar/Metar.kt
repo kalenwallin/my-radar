@@ -214,8 +214,9 @@ internal object Metar {
     @Synchronized
     private fun initObsMap(context: Context) {
         if (obsLatLon.isEmpty()) {
-            val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
-            val lines = text.split("\n").dropLastWhile { it.isEmpty() }
+//            val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
+//            val lines = text.split("\n").dropLastWhile { it.isEmpty() }
+            val lines = UtilityIO.rawFileToStringArrayFromResource(context.resources, R.raw.us_metar3)
             lines.forEach { line ->
                 val tokens = line.split(" ")
                 obsLatLon[tokens[0]] = LatLon(tokens[1], tokens[2])
