@@ -205,7 +205,6 @@ class NexradRenderTextObject(
     }
 
     private fun checkAndDrawText(textViews: MutableList<TextView>, lat: Double, lon: Double, text: String, color: Int) {
-        val coordinates = Projection.computeMercatorNumbers(lat, lon, projectionNumbers)
         val renderX: Float
         val renderY: Float
         if (RadarPreferences.wxoglCenterOnLocation) {
@@ -215,6 +214,7 @@ class NexradRenderTextObject(
             renderX = state.x / state.zoom
             renderY = state.y / state.zoom
         }
+        val coordinates = Projection.computeMercatorNumbers(lat, lon, projectionNumbers)
         coordinates[0] = coordinates[0] + renderX
         coordinates[1] = coordinates[1] - renderY
         if (abs(coordinates[0] * scale) < glviewWidth && abs(coordinates[1] * scale) < glviewHeight) {
