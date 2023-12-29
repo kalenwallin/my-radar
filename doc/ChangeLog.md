@@ -4,6 +4,17 @@
 
 ## 55861 2022_12_29
 
+* [REF] remove unused resources
+
+```
+	deleted:    app/src/main/res/drawable/ic_skip_next_24dp.xml
+	deleted:    app/src/main/res/drawable/ic_skip_previous_24dp.xml
+	deleted:    app/src/main/res/layout/activity_uswxoglmultipane_immersive.xml
+	deleted:    app/src/main/res/layout/activity_uswxoglmultipane_immersive_white.xml
+	deleted:    app/src/main/res/layout/activity_uswxoglmultipane_quad.xml
+	deleted:    app/src/main/res/layout/activity_uswxoglmultipane_quad_white.xml
+```
+
 ## 55860 2022_12_29
 
 * [ADD] have all HTML get functions use user-agent header
