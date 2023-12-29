@@ -47,7 +47,7 @@ internal object Metar {
     val data = List(6) { MetarData() }
 
     // A data structure (map) consisting of a Lat/Lon string array for each Obs site
-    private val obsLatLon = mutableMapOf<String, Array<String>>()
+    private val obsLatLon = mutableMapOf<String, LatLon>()
     val timer = DownloadTimer("METAR")
     private val metarSites = mutableListOf<RID>()
     private val pattern1: Pattern = Pattern.compile(".*? (M?../M?..) .*?")
@@ -171,26 +171,24 @@ internal object Metar {
                         temperature = UtilityMath.celsiusToFahrenheit(temperature.replace("M", "-"))
                         dewPoint = UtilityMath.celsiusToFahrenheit(dewPoint.replace("M", "-"))
                         val obsSite = tmpArr2[0]
-                        val latLon = obsLatLon[obsSite] ?: arrayOf("0.0", "0.0")
-                        if (latLon[0] != "0.0") {
-                            obsAl.add(latLon[0] + ":" + latLon[1] + ":" + temperature + "/" + dewPoint)
+                        val latLon = obsLatLon[obsSite] ?: LatLon("0.0", "0.0")
+                        if (latLon.latString != "0.0") {
+                            obsAl.add("$latLon:$temperature/$dewPoint")
                             obsAlExt.add(
-                                    latLon[0] + ":" + latLon[1] + ":" + temperature + "/" + dewPoint + " (" + obsSite + ")"
+                                    latLon.toString() + ":" + temperature + "/" + dewPoint + " (" + obsSite + ")"
                                             + GlobalVariables.newline + pressureBlob + " - " + visBlobDisplay
                                             + GlobalVariables.newline + windBlob
                                             + GlobalVariables.newline + conditionsBlob
                                             + GlobalVariables.newline + timeBlob
                             )
                             if (validWind) {
-                                obsAlWb.add(latLon[0] + ":" + latLon[1] + ":" + windDir + ":" + windInKt)
-                                val x = To.double(latLon[0])
-                                val y = To.double(latLon[1]) * -1.0
-                                obsAlX.add(x)
-                                obsAlY.add(y)
+                                obsAlWb.add("$latLon:$windDir:$windInKt")
+                                obsAlX.add(latLon.lat)
+                                obsAlY.add(latLon.lon * -1.0)
                                 obsAlAviationColor.add(aviationColor)
                             }
                             if (validWindGust) {
-                                obsAlWbGust.add(latLon[0] + ":" + latLon[1] + ":" + windDir + ":" + windGustInKt)
+                                obsAlWbGust.add("$latLon:$windDir:$windGustInKt")
                             }
                         }
                     }
@@ -220,7 +218,7 @@ internal object Metar {
             val lines = text.split("\n").dropLastWhile { it.isEmpty() }
             lines.forEach { line ->
                 val tokens = line.split(" ")
-                obsLatLon[tokens[0]] = arrayOf(tokens[1], tokens[2])
+                obsLatLon[tokens[0]] = LatLon(tokens[1], tokens[2])
             }
         }
     }

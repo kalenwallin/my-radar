@@ -2,9 +2,10 @@
 
 # Developer ChangeLog
 
-## 55860 2022_12_24
+## 55860 2022_12_29
 
 * [ADD] have all HTML get functions use user-agent header
+* [REF] Metar - should be `private var obsLatlon = mutableMapOf<String, LatLon>()`
 
 ## 55861 2022_12_28
 
