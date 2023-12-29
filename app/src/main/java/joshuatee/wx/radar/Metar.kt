@@ -257,16 +257,19 @@ internal object Metar {
     // possibly reverting to older code below
     fun findClosestObservation(context: Context, location: LatLon, index: Int = 0): RID {
         loadMetarData(context)
-        val localMetarSites = metarSites.toMutableList()
-        localMetarSites.forEach {
-            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE).toInt()
+        val obsSites = metarSites.toMutableList()
+//        obsSites.forEach {
+//            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE).toInt()
+//        }
+        for (it in obsSites.indices) {
+            obsSites[it].distance = LatLon.distance(location, obsSites[it].location, DistanceUnit.MILE).toInt()
         }
         try {
-            localMetarSites.sortBy { it.distance }
+            obsSites.sortBy { it.distance }
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
-        return localMetarSites[index]
+        return obsSites[index]
     }
 
     // OLD
