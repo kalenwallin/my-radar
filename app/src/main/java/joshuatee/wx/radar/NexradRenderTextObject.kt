@@ -23,12 +23,10 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.graphics.Color
-import android.util.TypedValue
 import android.view.View
 import android.widget.RelativeLayout
 import android.widget.TextView
 import joshuatee.wx.MyApplication
-import joshuatee.wx.R
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.PolygonType
@@ -249,14 +247,14 @@ class NexradRenderTextObject(
         var drawText = false
         if (abs(coordinates[0] * scale) < glviewWidth && abs(coordinates[1] * scale) < glviewHeight) {
             drawText = true
-            val textView = TextView(context)
-            textViews.add(textView)
-            textView.setTextColor(color)
-            textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
-            if (singleLine)
-                textView.setSingleLine()
-            relativeLayout.addView(textView)
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSizeTv)
+            val textView = TextViewMetal(context, "", color, textSizeTv, singleLine, drawText = false)
+            textViews.add(textView.getView())
+//            textView.setTextColor(color)
+//            textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
+//            if (singleLine)
+//                textView.setSingleLine()
+            relativeLayout.addView(textView.getView())
+//            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSizeTv)
             if ((coordinates[1] * scale).toInt() < 0) {
                 if ((coordinates[0] * scale).toInt() < 0)
                     textView.setPadding(0, 0, (-(coordinates[0] * scale)).toInt(), (-(coordinates[1] * scale)).toInt())
@@ -268,10 +266,10 @@ class NexradRenderTextObject(
                 else
                     textView.setPadding((coordinates[0] * scale).toInt(), (coordinates[1] * scale).toInt(), 0, 0)
             }
-            val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
-            layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL)
-            layoutParams.addRule(RelativeLayout.CENTER_VERTICAL)
-            textView.layoutParams = layoutParams
+//            val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
+//            layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL)
+//            layoutParams.addRule(RelativeLayout.CENTER_VERTICAL)
+//            textView.layoutParams = layoutParams
         }
         return drawText
     }
