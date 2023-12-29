@@ -34,6 +34,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.ui.TextViewMetal
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
 import kotlin.math.*
@@ -46,7 +47,6 @@ class NexradRenderTextObject(
         private val numberOfPanes: Int,
         private val paneNumber: Int
 ) {
-    private var layoutParams: RelativeLayout.LayoutParams
     private var citiesInitialized = false
     private var countyLabelsInitialized = false
     private var observationsInitialized = false
@@ -76,9 +76,6 @@ class NexradRenderTextObject(
             MyApplication.dm.heightPixels
         }
         projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
-        layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
-        layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL)
-        layoutParams.addRule(RelativeLayout.CENTER_VERTICAL)
     }
 
     private fun addCities() {
@@ -223,13 +220,9 @@ class NexradRenderTextObject(
         coordinates[0] = coordinates[0] + renderX
         coordinates[1] = coordinates[1] - renderY
         if (abs(coordinates[0] * scale) < glviewWidth && abs(coordinates[1] * scale) < glviewHeight) {
-            val textView = TextView(context)
-            textViews.add(textView)
-            textView.setTextColor(color)
-            textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
-            textView.setSingleLine()
-            relativeLayout.addView(textView)
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+            val textView = TextViewMetal(context, text, color, textSize)
+            textViews.add(textView.getView())
+            relativeLayout.addView(textView.getView())
             if ((coordinates[1] * scale).toInt() < 0) {
                 if ((coordinates[0] * scale).toInt() < 0)
                     textView.setPadding(0, 0, (-(coordinates[0] * scale)).toInt(), (-(coordinates[1] * scale)).toInt())
@@ -241,11 +234,6 @@ class NexradRenderTextObject(
                 else
                     textView.setPadding((coordinates[0] * scale).toInt(), (coordinates[1] * scale).toInt(), 0, 0)
             }
-            layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
-            layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL)
-            layoutParams.addRule(RelativeLayout.CENTER_VERTICAL)
-            textView.layoutParams = layoutParams
-            textView.text = text
         }
     }
 
@@ -280,7 +268,7 @@ class NexradRenderTextObject(
                 else
                     textView.setPadding((coordinates[0] * scale).toInt(), (coordinates[1] * scale).toInt(), 0, 0)
             }
-            layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
+            val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
             layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL)
             layoutParams.addRule(RelativeLayout.CENTER_VERTICAL)
             textView.layoutParams = layoutParams
