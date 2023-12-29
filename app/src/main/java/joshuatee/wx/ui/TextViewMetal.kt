@@ -27,21 +27,25 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import joshuatee.wx.R
 
-class TextViewMetal(context: Context, text: String, color: Int, textSize: Float) : Widget {
+class TextViewMetal(context: Context, text: String, color: Int, textSize: Float, singleLine: Boolean = true, drawText: Boolean = true) : Widget {
 
     private val textView = TextView(context)
 
     init {
         textView.setTextColor(color)
         textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
-        textView.setSingleLine()
+        if (singleLine) {
+            textView.setSingleLine()
+        }
         textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
 
         val layoutParams = RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT)
         layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL)
         layoutParams.addRule(RelativeLayout.CENTER_VERTICAL)
         textView.layoutParams = layoutParams
-        textView.text = text
+        if (drawText) {
+            textView.text = text
+        }
     }
 
     fun setPadding(left: Int, top: Int, right: Int, bottom: Int) {
