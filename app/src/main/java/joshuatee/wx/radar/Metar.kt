@@ -246,8 +246,9 @@ internal object Metar {
     @Synchronized
     private fun loadMetarData(context: Context) {
         if (metarSites.isEmpty()) {
-            val metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
-            val metarDataAsList = metarDataRaw.split("\n").dropLastWhile { it.isEmpty() }
+//            val metarDataRaw = UtilityIO.readTextFileFromRaw(context.resources, R.raw.us_metar3)
+//            val metarDataAsList = metarDataRaw.split("\n").dropLastWhile { it.isEmpty() }
+            val metarDataAsList = UtilityIO.rawFileToStringArrayFromResource(context.resources, R.raw.us_metar3)
             metarDataAsList.forEach {
                 val tokens = it.split(" ")
                 metarSites.add(RID(tokens[0], LatLon(tokens[1], tokens[2]), 0))
