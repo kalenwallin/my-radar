@@ -36,7 +36,6 @@ import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
 class NexradRenderTextObject(

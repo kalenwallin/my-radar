@@ -16,6 +16,7 @@ class URL(val url: String) {
 
     private val userAgent = "Android ${GlobalVariables.packageNameAsString} ${GlobalVariables.emailAsString}"
 
+    @Suppress("unused")
     fun getText(): String {
         Utility.logDownload("getHtml $url")
         val out = StringBuilder(5000)
@@ -29,6 +30,7 @@ class URL(val url: String) {
         return out.toString()
     }
 
+    @Suppress("unused")
     fun getTextXmlAcceptHeader(): String {
         Utility.logDownload("getStringFromUrlBaseNoHeader: $url")
         val breakStr = "ABC123_456ZZ"
