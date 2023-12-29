@@ -247,7 +247,7 @@ internal object Metar {
             val metarDataAsList = UtilityIO.rawFileToStringArrayFromResource(context.resources, R.raw.us_metar3)
             metarDataAsList.forEach {
                 val tokens = it.split(" ")
-                metarSites.add(RID(tokens[0], LatLon(tokens[1], tokens[2]), 0))
+                metarSites.add(RID(tokens[0], LatLon(tokens[1], tokens[2]), 0.0))
             }
         }
     }
@@ -262,7 +262,7 @@ internal object Metar {
 //            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE).toInt()
 //        }
         for (it in obsSites.indices) {
-            obsSites[it].distance = LatLon.distance(location, obsSites[it].location, DistanceUnit.MILE).toInt()
+            obsSites[it].distance = LatLon.distance(location, obsSites[it].location, DistanceUnit.MILE)
         }
         try {
             obsSites.sortBy { it.distance }

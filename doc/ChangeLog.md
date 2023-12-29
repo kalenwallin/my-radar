@@ -6,6 +6,7 @@
 
 * [ADD] have all HTML get functions use user-agent header
 * [REF] Metar - should be `private var obsLatlon = mutableMapOf<String, LatLon>()`
+* [REF] RID.distance change from Int to Double
 
 ## 55861 2022_12_28
 

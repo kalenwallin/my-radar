@@ -124,7 +124,7 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
                 longPressList.add("WPC Fronts: ${getWpcFrontTimeStamp(context)}")
             }
             longPressList += closestRadarSites.map {
-                "${it.name} ${UtilityLocation.getRadarSiteName(it.name)} ${it.distance} mi"
+                "${it.name} ${UtilityLocation.getRadarSiteName(it.name)} ${it.distance.roundToInt()} mi"
             }
             if ((RadarPreferences.warnings || PolygonWarning.areAnyEnabled()) && PolygonWarning.isCountNonZero()) {
                 longPressList.add("Show Warning")
@@ -142,7 +142,7 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
             // end Thanks to Ely
             val obsSite = Metar.findClosestObservation(context, latLon)
             with(longPressList) {
-                add("Observation: ${obsSite.name} ${obsSite.distance} mi")
+                add("Observation: ${obsSite.name} ${obsSite.distance.roundToInt()} mi")
                 add("Forecast: $latLonTitle")
                 add("Meteogram: ${obsSite.name}")
                 add("Radar status message: ${closestRadarSites.first().name}")
