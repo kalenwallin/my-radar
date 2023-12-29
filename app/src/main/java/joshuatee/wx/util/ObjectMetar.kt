@@ -60,7 +60,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
     val obsClosest: RID
 
     init {
-        obsClosest = Metar.findClosestObsSite(context, location, index)
+        obsClosest = Metar.findClosestObservation(context, location, index)
         val urlMetar = "${GlobalVariables.nwsRadarPub}/data/observations/metar/decoded/" + obsClosest.name + ".TXT"
 //        val metarData = urlMetar.getHtmlSep().replace("<br>", GlobalVariables.newline)
         val metarData = urlMetar.getHtmlWithNewLine()

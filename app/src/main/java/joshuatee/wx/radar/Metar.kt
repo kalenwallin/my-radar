@@ -226,7 +226,7 @@ internal object Metar {
     // Long press in nexrad radar uses this to find closest observation and return obs data
     //
     fun findClosestMetar(context: Context, location: LatLon): String {
-        val localMetarSite = findClosestObsSite(context, location)
+        val localMetarSite = findClosestObservation(context, location)
         return (GlobalVariables.nwsRadarPub + "data/observations/metar/decoded/" + localMetarSite.name + ".TXT").getHtmlWithNewLine()
     }
 
@@ -255,7 +255,7 @@ internal object Metar {
     // causing crash reports in the current condition notification for
     // Exception java.lang.IllegalArgumentException: Comparison method violates its general contract!
     // possibly reverting to older code below
-    fun findClosestObsSite(context: Context, location: LatLon, index: Int = 0): RID {
+    fun findClosestObservation(context: Context, location: LatLon, index: Int = 0): RID {
         loadMetarData(context)
         val localMetarSites = metarSites.toMutableList()
         localMetarSites.forEach {

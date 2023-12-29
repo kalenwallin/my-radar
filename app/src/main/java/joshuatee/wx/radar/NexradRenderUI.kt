@@ -68,7 +68,7 @@ internal object NexradRenderUI {
     fun showNearestMeteogram(context: Context, latLon: LatLon) {
         // http://www.nws.noaa.gov/mdl/gfslamp/meteoform.php
         // http://www.nws.noaa.gov/mdl/gfslamp/meteo.php?BackHour=0&TempBox=Y&DewBox=Y&SkyBox=Y&WindSpdBox=Y&WindDirBox=Y&WindGustBox=Y&CigBox=Y&VisBox=Y&ObvBox=Y&PtypeBox=N&PopoBox=Y&LightningBox=Y&ConvBox=Y&sta=KTEW
-        val obsSite = Metar.findClosestObsSite(context, latLon).name
+        val obsSite = Metar.findClosestObservation(context, latLon).name
         Route.image(context, getMeteogramUrl(obsSite), "$obsSite Meteogram")
     }
 

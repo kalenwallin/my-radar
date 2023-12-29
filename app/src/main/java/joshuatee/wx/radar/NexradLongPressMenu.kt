@@ -140,7 +140,7 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
                 longPressList.add("Show MPD")
             }
             // end Thanks to Ely
-            val obsSite = Metar.findClosestObsSite(context, latLon)
+            val obsSite = Metar.findClosestObservation(context, latLon)
             with(longPressList) {
                 add("Observation: ${obsSite.name} ${obsSite.distance} mi")
                 add("Forecast: $latLonTitle")
