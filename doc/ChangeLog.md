@@ -7,6 +7,7 @@
 * [REF] move UtilityNotification.storeWatchMcdLatLon to LatLon.storeWatchMcdLatLon (to match other
   versions)
 * [REF] lint esp for new graphview code
+* [REF] sync up UtilitySpcStormReports.kt and StormReport.kt with other versions
 
 ## 55862 2022_12_30
 

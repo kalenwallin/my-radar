@@ -22,7 +22,6 @@
 package joshuatee.wx.spc
 
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.LatLon
 
 class StormReport(
         val lat: String,
