@@ -299,15 +299,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
     }
 
-//    private fun updateDateString1() {
-//        monthStr = To.stringPadLeftZeros(month + 1, 2)
-//        dayStr = To.stringPadLeftZeros(day, 2)
-//        yearStr = year.toString()
-//        yearStr = yearStr.substring(2, 4)
-//        date = yearStr + monthStr + dayStr
-//        iowaMesoStr = "20$yearStr$monthStr$dayStr"
-//    }
-
     override fun onMenuItemClick(item: MenuItem): Boolean {
         if (navDrawer.onOptionsItemSelected(item)) {
             return true
