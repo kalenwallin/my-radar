@@ -80,7 +80,7 @@ public class Viewport {
      * <p>
      * Double.NaN to disable this value
      */
-    private RectD mMinimalViewport = new RectD(Double.NaN, Double.NaN, Double.NaN, Double.NaN);
+    private final RectD mMinimalViewport = new RectD(Double.NaN, Double.NaN, Double.NaN, Double.NaN);
 
     /**
      * the reference number to generate the labels
@@ -117,7 +117,7 @@ public class Viewport {
          */
         void onXAxisBoundsChanged(double minX, double maxX, OnXAxisBoundsChangedListener.Reason reason);
 
-        public enum Reason {
+        enum Reason {
             SCROLL, SCALE
         }
     }
@@ -146,7 +146,7 @@ public class Viewport {
             double center = mCurrentViewport.left + viewportWidth / 2;
 
             float scaleSpanX;
-            if (android.os.Build.VERSION.SDK_INT >= 11 && scalableY) {
+            if (scalableY) {
                 scaleSpanX = detector.getCurrentSpanX() / detector.getPreviousSpanX();
             } else {
                 scaleSpanX = detector.getScaleFactor();
@@ -189,7 +189,7 @@ public class Viewport {
 
 
             // --- vertical scaling ---
-            if (scalableY && android.os.Build.VERSION.SDK_INT >= 11 && detector.getCurrentSpanY() != 0f && detector.getPreviousSpanY() != 0f) {
+            if (scalableY && detector.getCurrentSpanY() != 0f && detector.getPreviousSpanY() != 0f) {
                 boolean hasSecondScale = mGraphView.mSecondScale != null;
 
                 double viewportHeight = mCurrentViewport.height() * -1;
@@ -490,7 +490,7 @@ public class Viewport {
     /**
      * paint to draw background
      */
-    private Paint mPaint;
+    private final Paint mPaint;
 
     /**
      * reference to the graphview
@@ -564,22 +564,22 @@ public class Viewport {
     /**
      * not used
      */
-    private EdgeEffectCompat mEdgeEffectTop;
+    private final EdgeEffectCompat mEdgeEffectTop;
 
     /**
      * not used
      */
-    private EdgeEffectCompat mEdgeEffectBottom;
+    private final EdgeEffectCompat mEdgeEffectBottom;
 
     /**
      * glow effect when scrolling left
      */
-    private EdgeEffectCompat mEdgeEffectLeft;
+    private final EdgeEffectCompat mEdgeEffectLeft;
 
     /**
      * glow effect when scrolling right
      */
-    private EdgeEffectCompat mEdgeEffectRight;
+    private final EdgeEffectCompat mEdgeEffectRight;
 
     /**
      * state of the x axis
@@ -1302,9 +1302,6 @@ public class Viewport {
             this.scrollableY = true;
             setScalable(true);
 
-            if (android.os.Build.VERSION.SDK_INT < 11) {
-                Log.w("GraphView", "Vertical scaling requires minimum Android 3.0 (API Level 11)");
-            }
         }
         this.scalableY = scalableY;
     }

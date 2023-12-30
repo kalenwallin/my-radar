@@ -30,10 +30,10 @@ public class UniqueLegendRenderer extends LegendRenderer {
     @Override
     protected List<Series> getAllSeries() {
         List<Series> originalSeries = super.getAllSeries();
-        List<Series> distinctSeries = new ArrayList<Series>();
-        Set<Pair<Integer, String>> uniqueSeriesKeys = new HashSet<Pair<Integer, String>>();
+        List<Series> distinctSeries = new ArrayList<>();
+        Set<Pair<Integer, String>> uniqueSeriesKeys = new HashSet<>();
         for (Series series : originalSeries)
-            if (uniqueSeriesKeys.add(new Pair<Integer, String>(series.getColor(), series.getTitle())))
+            if (uniqueSeriesKeys.add(new Pair<>(series.getColor(), series.getTitle())))
                 distinctSeries.add(series);
         return distinctSeries;
     }

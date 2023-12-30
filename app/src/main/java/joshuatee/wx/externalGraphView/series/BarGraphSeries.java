@@ -50,7 +50,7 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
     /**
      * paint to do drawing on canvas
      */
-    private Paint mPaint;
+    private final Paint mPaint;
 
     /**
      * custom paint that can be used.
@@ -102,7 +102,7 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
      * stores the coordinates of the bars to
      * trigger tap on series events.
      */
-    private Map<RectD, E> mDataPoints = new HashMap<RectD, E>();
+    private final Map<RectD, E> mDataPoints = new HashMap<>();
 
     /**
      * flag for animated rendering
@@ -140,8 +140,8 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
     /**
      * creates bar series with data
      *
-     * @param data  data points
-     *              important: array has to be sorted from lowest x-value to the highest
+     * @param data data points
+     *             important: array has to be sorted from lowest x-value to the highest
      */
     public BarGraphSeries(E[] data) {
         super(data);
@@ -152,8 +152,8 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
     /**
      * draws the bars on the canvas
      *
-     * @param graphView corresponding graphview
-     * @param canvas canvas
+     * @param graphView     corresponding graphview
+     * @param canvas        canvas
      * @param isSecondScale whether we are plotting the second scale or not
      */
     @Override
@@ -187,7 +187,7 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
         int currentSeriesOrder = 0;
         int numValues = 0;
         boolean isCurrentSeries;
-        SortedSet<Double> xVals = new TreeSet<Double>();
+        SortedSet<Double> xVals = new TreeSet<>();
         for (Series inspectedSeries : graphView.getSeries()) {
             if (inspectedSeries instanceof BarGraphSeries) {
                 isCurrentSeries = (inspectedSeries == this);
@@ -379,8 +379,8 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
      * set a hook to make the color of the bars depending
      * on the actually value/data.
      *
-     * @param mValueDependentColor  hook
-     *                              null to disable
+     * @param mValueDependentColor hook
+     *                             null to disable
      */
     public void setValueDependentColor(ValueDependentColor<E> mValueDependentColor) {
         this.mValueDependentColor = mValueDependentColor;
@@ -394,9 +394,9 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
     }
 
     /**
-     * @param mSpacing  spacing between the bars in percentage.
-     *                  0 => no spacing
-     *                  100 => the space between the bars is as big as the bars itself
+     * @param mSpacing spacing between the bars in percentage.
+     *                 0 => no spacing
+     *                 100 => the space between the bars is as big as the bars itself
      */
     public void setSpacing(int mSpacing) {
         this.mSpacing = mSpacing;
@@ -410,9 +410,9 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
     }
 
     /**
-     * @param mDataWidth    width of a data point (sampling period)
-     *                      0 => no prior knowledge of sampling period, interval between bars will be calculated automatically
-     *                          >0 => value is the total distance from one bar to another
+     * @param mDataWidth width of a data point (sampling period)
+     *                   0 => no prior knowledge of sampling period, interval between bars will be calculated automatically
+     *                   >0 => value is the total distance from one bar to another
      */
     public void setDataWidth(double mDataWidth) {
         this.mDataWidth = mDataWidth;
@@ -426,8 +426,8 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
     }
 
     /**
-     * @param mDrawValuesOnTop  flag whether the values should drawn
-     *                          above the bars as text
+     * @param mDrawValuesOnTop flag whether the values should drawn
+     *                         above the bars as text
      */
     public void setDrawValuesOnTop(boolean mDrawValuesOnTop) {
         this.mDrawValuesOnTop = mDrawValuesOnTop;

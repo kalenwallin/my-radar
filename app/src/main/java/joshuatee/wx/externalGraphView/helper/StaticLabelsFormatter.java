@@ -30,11 +30,9 @@ import joshuatee.wx.externalGraphView.Viewport;
  * Use this label formatter to show static labels.
  * Static labels are not bound to the data. It is typical used
  * for show text like "low", "middle", "high".
- *
  * You can set the static labels for vertical or horizontal
  * individually and you can define a label formatter that
  * is to be used if you don't define static labels.
- *
  * For example if you only use static labels for horizontal labels,
  * graphview will use the dynamicLabelFormatter for the vertical labels.
  */
@@ -82,9 +80,9 @@ public class StaticLabelsFormatter implements LabelFormatter {
      * creates the formatter without any static labels.
      * define your static labels via {@link #setHorizontalLabels(String[])} and {@link #setVerticalLabels(String[])}
      *
-     * @param graphView reference to the graphview
-     * @param dynamicLabelFormatter     the label formatter that will format the labels
-     *                                  for that there are no static labels defined.
+     * @param graphView             reference to the graphview
+     * @param dynamicLabelFormatter the label formatter that will format the labels
+     *                              for that there are no static labels defined.
      */
     public StaticLabelsFormatter(GraphView graphView, LabelFormatter dynamicLabelFormatter) {
         mGraphView = graphView;
@@ -94,11 +92,11 @@ public class StaticLabelsFormatter implements LabelFormatter {
     /**
      * creates the formatter with static labels defined.
      *
-     * @param graphView reference to the graphview
-     * @param horizontalLabels  the horizontal labels, ordered form the left to the right
-     *                          if it is null, the labels will be generated via the #dynamicLabelFormatter
-     * @param verticalLabels    the vertical labels, ordered from bottom to the top
-     *                          if it is null, the labels will be generated via the #dynamicLabelFormatter
+     * @param graphView        reference to the graphview
+     * @param horizontalLabels the horizontal labels, ordered form the left to the right
+     *                         if it is null, the labels will be generated via the #dynamicLabelFormatter
+     * @param verticalLabels   the vertical labels, ordered from bottom to the top
+     *                         if it is null, the labels will be generated via the #dynamicLabelFormatter
      */
     public StaticLabelsFormatter(GraphView graphView, String[] horizontalLabels, String[] verticalLabels) {
         mGraphView = graphView;
@@ -108,13 +106,13 @@ public class StaticLabelsFormatter implements LabelFormatter {
     /**
      * creates the formatter with static labels defined.
      *
-     * @param graphView reference to the graphview
-     * @param horizontalLabels  the horizontal labels, ordered form the left to the right
-     *                          if it is null, the labels will be generated via the #dynamicLabelFormatter
-     * @param verticalLabels    the vertical labels, ordered from bottom to the top
-     *                          if it is null, the labels will be generated via the #dynamicLabelFormatter
-     * @param dynamicLabelFormatter     the label formatter that will format the labels
-     *                                  for that there are no static labels defined.
+     * @param graphView             reference to the graphview
+     * @param horizontalLabels      the horizontal labels, ordered form the left to the right
+     *                              if it is null, the labels will be generated via the #dynamicLabelFormatter
+     * @param verticalLabels        the vertical labels, ordered from bottom to the top
+     *                              if it is null, the labels will be generated via the #dynamicLabelFormatter
+     * @param dynamicLabelFormatter the label formatter that will format the labels
+     *                              for that there are no static labels defined.
      */
     public StaticLabelsFormatter(GraphView graphView, String[] horizontalLabels, String[] verticalLabels, LabelFormatter dynamicLabelFormatter) {
         mGraphView = graphView;
@@ -122,12 +120,12 @@ public class StaticLabelsFormatter implements LabelFormatter {
     }
 
     /**
-     * @param horizontalLabels  the horizontal labels, ordered form the left to the right
-     *                          if it is null, the labels will be generated via the #dynamicLabelFormatter
-     * @param verticalLabels    the vertical labels, ordered from bottom to the top
-     *                          if it is null, the labels will be generated via the #dynamicLabelFormatter
-     * @param dynamicLabelFormatter     the label formatter that will format the labels
-     *                                  for that there are no static labels defined.
+     * @param horizontalLabels      the horizontal labels, ordered form the left to the right
+     *                              if it is null, the labels will be generated via the #dynamicLabelFormatter
+     * @param verticalLabels        the vertical labels, ordered from bottom to the top
+     *                              if it is null, the labels will be generated via the #dynamicLabelFormatter
+     * @param dynamicLabelFormatter the label formatter that will format the labels
+     *                              for that there are no static labels defined.
      */
     protected void init(String[] horizontalLabels, String[] verticalLabels, LabelFormatter dynamicLabelFormatter) {
         mDynamicLabelFormatter = dynamicLabelFormatter;
@@ -142,12 +140,11 @@ public class StaticLabelsFormatter implements LabelFormatter {
     /**
      * Set a label formatter that will be used for the labels
      * that don't have static labels.
-     *
      * For example if you only use static labels for horizontal labels,
      * graphview will use the dynamicLabelFormatter for the vertical labels.
      *
-     * @param dynamicLabelFormatter     the label formatter that will format the labels
-     *                                  for that there are no static labels defined.
+     * @param dynamicLabelFormatter the label formatter that will format the labels
+     *                              for that there are no static labels defined.
      */
     public void setDynamicLabelFormatter(LabelFormatter dynamicLabelFormatter) {
         this.mDynamicLabelFormatter = dynamicLabelFormatter;
@@ -155,8 +152,8 @@ public class StaticLabelsFormatter implements LabelFormatter {
     }
 
     /**
-     * @param horizontalLabels  the horizontal labels, ordered form the left to the right
-     *                          if it is null, the labels will be generated via the #dynamicLabelFormatter
+     * @param horizontalLabels the horizontal labels, ordered form the left to the right
+     *                         if it is null, the labels will be generated via the #dynamicLabelFormatter
      */
     public void setHorizontalLabels(String[] horizontalLabels) {
         this.mHorizontalLabels = horizontalLabels;
@@ -164,8 +161,8 @@ public class StaticLabelsFormatter implements LabelFormatter {
     }
 
     /**
-     * @param verticalLabels    the vertical labels, ordered from bottom to the top
-     *                          if it is null, the labels will be generated via the #dynamicLabelFormatter
+     * @param verticalLabels the vertical labels, ordered from bottom to the top
+     *                       if it is null, the labels will be generated via the #dynamicLabelFormatter
      */
     public void setVerticalLabels(String[] verticalLabels) {
         this.mVerticalLabels = verticalLabels;
@@ -173,10 +170,9 @@ public class StaticLabelsFormatter implements LabelFormatter {
     }
 
     /**
-     *
-     * @param value raw input number
-     * @param isValueX  true if it is a value for the x axis
-     *                  false if it is a value for the y axis
+     * @param value    raw input number
+     * @param isValueX true if it is a value for the x axis
+     *                 false if it is a value for the y axis
      * @return
      */
     @Override

@@ -172,6 +172,7 @@ public class GraphView extends View {
 
     /**
      * Initialize the GraphView view
+     *
      * @param context
      */
     public GraphView(Context context) {
@@ -218,7 +219,7 @@ public class GraphView extends View {
         mGridLabelRenderer = new GridLabelRenderer(this);
         mLegendRenderer = new LegendRenderer(this);
 
-        mSeries = new ArrayList<Series>();
+        mSeries = new ArrayList<>();
         mPaintTitle = new Paint();
 
         mTapDetector = new TapDetector();
@@ -244,6 +245,7 @@ public class GraphView extends View {
     /**
      * Add a new series to the graph. This will
      * automatically redraw the graph.
+     *
      * @param s the series to be added
      */
     public void addSeries(Series s) {
@@ -278,10 +280,10 @@ public class GraphView extends View {
      *                       to use "true" because this will
      *                       improve performance and prevent
      *                       a flickering.
-     * @param keepViewport true if you don't want that
-     *                     the viewport will be recalculated.
-     *                     It is recommended to use "true" for
-     *                     performance.
+     * @param keepViewport   true if you don't want that
+     *                       the viewport will be recalculated.
+     *                       It is recommended to use "true" for
+     *                       performance.
      */
     public void onDataChanged(boolean keepLabelsSize, boolean keepViewport) {
         // adjustSteps grid system
@@ -300,7 +302,7 @@ public class GraphView extends View {
      */
     protected void drawGraphElements(Canvas canvas) {
         // must be in hardware accelerated mode
-        if (android.os.Build.VERSION.SDK_INT >= 11 && !canvas.isHardwareAccelerated()) {
+        if (!canvas.isHardwareAccelerated()) {
             // just warn about it, because it is ok when making a snapshot
             Log.w("GraphView", "GraphView should be used in hardware accelerated mode." +
                     "You can use android:hardwareAccelerated=\"true\" on your activity. Read this for more info:" +
@@ -364,8 +366,8 @@ public class GraphView extends View {
      * Calculates the height of the title.
      *
      * @return the actual size of the title.
-     *          if there is no title, 0 will be
-     *          returned.
+     * if there is no title, 0 will be
+     * returned.
      */
     protected int getTitleHeight() {
         if (mTitle != null && mTitle.length() > 0) {
@@ -401,8 +403,8 @@ public class GraphView extends View {
 
     /**
      * @return the space on the left side of the
-     *          view from the left border to the
-     *          beginning of the graph viewport.
+     * view from the left border to the
+     * beginning of the graph viewport.
      */
     public int getGraphContentLeft() {
         int border = getGridLabelRenderer().getStyles().padding;
@@ -411,8 +413,8 @@ public class GraphView extends View {
 
     /**
      * @return the space on the top of the
-     *          view from the top border to the
-     *          beginning of the graph viewport.
+     * view from the top border to the
+     * beginning of the graph viewport.
      */
     public int getGraphContentTop() {
         int border = getGridLabelRenderer().getStyles().padding + getTitleHeight();
@@ -496,7 +498,7 @@ public class GraphView extends View {
 
     /**
      * @return the title that will be shown
-     *          above the graph.
+     * above the graph.
      */
     public String getTitle() {
         return mTitle;

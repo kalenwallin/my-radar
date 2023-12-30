@@ -58,7 +58,7 @@ public class SecondScale {
      * For the current version this is always
      * true.
      */
-    private boolean mYAxisBoundsManual = true;
+    private final boolean mYAxisBoundsManual = true;
 
     /**
      *
@@ -103,7 +103,7 @@ public class SecondScale {
      */
     SecondScale(GraphView graph) {
         mGraph = graph;
-        mSeries = new ArrayList<Series>();
+        mSeries = new ArrayList<>();
         mLabelFormatter = new DefaultLabelFormatter();
         mLabelFormatter.setViewport(mGraph.getViewport());
     }

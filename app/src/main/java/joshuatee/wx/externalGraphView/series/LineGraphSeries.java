@@ -148,7 +148,7 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
     /**
      * flag whether the line should be drawn as a path
      * or with single drawLine commands (more performance)
-     * By default we use drawLine because it has much more peformance.
+     * By default we use drawLine because it has much more performance.
      * For some styling reasons it can make sense to draw as path.
      */
     private boolean mDrawAsPath = false;
@@ -649,7 +649,7 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
     /**
      * flag whether the line should be drawn as a path
      * or with single drawLine commands (more performance)
-     * By default we use drawLine because it has much more peformance.
+     * By default we use drawLine because it has much more performance.
      * For some styling reasons it can make sense to draw as path.
      */
     public boolean isDrawAsPath() {
@@ -659,7 +659,7 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
     /**
      * flag whether the line should be drawn as a path
      * or with single drawLine commands (more performance)
-     * By default we use drawLine because it has much more peformance.
+     * By default we use drawLine because it has much more performance.
      * For some styling reasons it can make sense to draw as path.
      *
      * @param mDrawAsPath true to draw as path
