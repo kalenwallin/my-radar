@@ -23,6 +23,7 @@ package joshuatee.wx.util
 
 import joshuatee.wx.R
 
+@Suppress("SpellCheckingInspection")
 object UtilityNwsIcon {
 
     val iconMap = mapOf(

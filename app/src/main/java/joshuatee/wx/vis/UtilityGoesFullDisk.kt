@@ -27,6 +27,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImgAnim
 
+@Suppress("SpellCheckingInspection")
 internal object UtilityGoesFullDisk {
 
     val labels = listOf(

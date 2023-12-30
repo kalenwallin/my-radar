@@ -25,6 +25,7 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.To
 
+@Suppress("SpellCheckingInspection")
 object UtilityNwsRadarMosaic {
 
     private const val baseUrl = "https://radar.weather.gov/ridge/standard/"

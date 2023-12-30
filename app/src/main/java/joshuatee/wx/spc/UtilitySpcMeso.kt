@@ -28,6 +28,7 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.MenuTitle
 import joshuatee.wx.util.Group
 
+@Suppress("SpellCheckingInspection")
 object UtilitySpcMeso {
 
     private val titles = listOf(
