@@ -36,6 +36,6 @@ class StormReport(
 ) {
 
     // var latLon: LatLon = LatLon(lat, lon)
-    override fun toString(): String =
-            listOf(damageHeader, lat, lon, time, magnitude, address, city, state, damageReport).joinToString(",") + GlobalVariables.newline
+    // override fun toString(): String =
+    //        listOf(damageHeader, lat, lon, time, magnitude, address, city, state, damageReport).joinToString(",") + GlobalVariables.newline
 }
