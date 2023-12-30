@@ -103,11 +103,13 @@ class CardText(context: Context) : Widget {
         connect { fn() }
     }
 
-    // used in settings main
-    constructor(context: Context, text: String, textSize: Float, clazz: Class<*>, padding: Int) : this(
+    // used in settings main, radar, ui, about
+    constructor(context: Context, text: String, clazz: Class<*>) : this(
             context,
             text
     ) {
+        val textSize = UIPreferences.textSizeLarge
+        val padding = UIPreferences.paddingSettings
         this.padding = padding
         tv.setPadding(padding)
         tv.text = text

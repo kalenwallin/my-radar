@@ -53,18 +53,16 @@ class SettingsMainActivity : BaseActivity() {
     }
 
     private fun addCards() {
-        val textSize = UIPreferences.textSizeLarge
-        val padding = UIPreferences.paddingSettings
-        box.addWidget(CardText(this, "About wX", textSize, SettingsAboutActivity::class.java, padding))
-        box.addWidget(CardText(this, "Colors", textSize, SettingsColorsActivity::class.java, padding))
-        box.addWidget(CardText(this, "Home Screen", textSize, SettingsHomeScreenActivity::class.java, padding))
-        box.addWidget(CardText(this, "Locations", textSize, SettingsLocationRecyclerViewActivity::class.java, padding))
-        notifCard = CardText(this, "Notifications", textSize, SettingsNotificationsActivity::class.java, padding)
+        box.addWidget(CardText(this, "About wX", SettingsAboutActivity::class.java))
+        box.addWidget(CardText(this, "Colors", SettingsColorsActivity::class.java))
+        box.addWidget(CardText(this, "Home Screen", SettingsHomeScreenActivity::class.java))
+        box.addWidget(CardText(this, "Locations", SettingsLocationRecyclerViewActivity::class.java))
+        notifCard = CardText(this, "Notifications", SettingsNotificationsActivity::class.java)
         box.addWidget(notifCard)
-        box.addWidget(CardText(this, "PlayList", textSize, { Route.playlist(this) }, padding))
-        box.addWidget(CardText(this, "Radar", textSize, SettingsRadarActivity::class.java, padding))
-        box.addWidget(CardText(this, "User Interface", textSize, SettingsUIActivity::class.java, padding))
-        box.addWidget(CardText(this, "Widgets", textSize, SettingsWidgetsActivity::class.java, padding))
+        box.addWidget(CardText(this, "PlayList", UIPreferences.textSizeLarge, { Route.playlist(this) }, UIPreferences.paddingSettings))
+        box.addWidget(CardText(this, "Radar", SettingsRadarActivity::class.java))
+        box.addWidget(CardText(this, "User Interface", SettingsUIActivity::class.java))
+        box.addWidget(CardText(this, "Widgets", SettingsWidgetsActivity::class.java))
     }
 
     private fun updateNotificationStatus() {

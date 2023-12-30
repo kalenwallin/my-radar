@@ -79,13 +79,11 @@ class SettingsUIActivity : BaseActivity() {
     }
 
     private fun addCards() {
-        val textSize = UIPreferences.textSizeLarge
-        val padding = UIPreferences.paddingSettings
         var navDrawerStatus = " (disabled)"
         if (UIPreferences.navDrawerMainScreen) {
             navDrawerStatus = ""
         }
-        box.addWidget(CardText(this, "Navigation Drawer Configuration$navDrawerStatus", textSize, SettingsNavDrawerActivity::class.java, padding))
+        box.addWidget(CardText(this, "Navigation Drawer Configuration$navDrawerStatus", SettingsNavDrawerActivity::class.java))
         Card(this, R.id.cv_tab_labels)
     }
 

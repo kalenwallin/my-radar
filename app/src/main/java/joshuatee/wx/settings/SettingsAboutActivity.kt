@@ -60,7 +60,7 @@ class SettingsAboutActivity : BaseActivity() {
         val padding = UIPreferences.paddingSettings
         val faqButton = CardText(this, "View FAQ", textSize, { Route.web(this, faqUrl) }, padding)
         val releaseNotesButton = CardText(this, "View Release Notes", textSize, { Route.web(this, releaseNotesUrl) }, padding)
-        val developerSettingsCard = CardText(this, "Developer Settings", textSize, SettingsDeveloperActivity::class.java, padding)
+        val developerSettingsCard = CardText(this, "Developer Settings", SettingsDeveloperActivity::class.java)
         cardText = CardText(this, Utility.showVersion(this))
         val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)")
         cardDeleteFiles.connect {
