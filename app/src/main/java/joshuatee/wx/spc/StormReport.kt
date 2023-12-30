@@ -21,8 +21,6 @@
 
 package joshuatee.wx.spc
 
-import joshuatee.wx.common.GlobalVariables
-
 class StormReport(
         val lat: String,
         val lon: String,
