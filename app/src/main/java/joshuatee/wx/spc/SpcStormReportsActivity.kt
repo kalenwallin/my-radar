@@ -205,10 +205,10 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                     val freq3 = mapState[stormReport.state]
                     mapState[stormReport.state] = if (freq3 == null) 1 else freq3 + 1
                 }
-                val cardStormReportItem = CardStormReportItem(this)
-                cardStormReportItem.setId(k)
+                val cardStormReportItem = CardStormReportItem(this, stormReport, k)
+//                cardStormReportItem.setId(k)
                 boxText.addWidget(cardStormReportItem)
-                cardStormReportItem.setTextFields(stormReport)
+//                cardStormReportItem.setTextFields(stormReport)
                 if (!isHeader) {
                     cardStormReportItem.registerForContextMenu(this)
                 }

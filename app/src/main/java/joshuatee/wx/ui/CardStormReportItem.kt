@@ -31,7 +31,7 @@ import joshuatee.wx.objects.TextSize
 import joshuatee.wx.spc.StormReport
 import java.util.Locale
 
-class CardStormReportItem(context: Context) : Widget {
+class CardStormReportItem(context: Context, stormReport: StormReport, k: Int) : Widget {
 
     private val card = Card(context)
     private val textTop = Text(context, UIPreferences.textHighlightColor)
@@ -42,6 +42,9 @@ class CardStormReportItem(context: Context) : Widget {
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.addWidgets(listOf(textTop, textTitle, textBottom))
         card.addLayout(vbox)
+
+        setId(k)
+        setTextFields(stormReport)
     }
 
     fun registerForContextMenu(activity: Activity) {
@@ -51,7 +54,7 @@ class CardStormReportItem(context: Context) : Widget {
     override fun getView() = card.getView()
 
     // This is needed for long press on the card for archived L2 radar (unreliable feature which should be removed)
-    fun setId(id: Int) {
+    private fun setId(id: Int) {
         card.setId(id)
     }
 
@@ -59,7 +62,7 @@ class CardStormReportItem(context: Context) : Widget {
         card.connect(fn)
     }
 
-    fun setTextFields(stormReport: StormReport) {
+    private fun setTextFields(stormReport: StormReport) {
         textTop.text = stormReport.state + ", " + stormReport.city + " " + stormReport.time
         textTitle.text = stormReport.address
         textBottom.text = stormReport.magnitude + " - " + stormReport.damageReport
