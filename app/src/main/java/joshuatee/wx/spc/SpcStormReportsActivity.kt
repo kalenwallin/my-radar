@@ -181,11 +181,10 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             displayData()
         }
         stormReports = UtilitySpcStormReports.process(linesOfData)
-        var stormCnt = -3
+        var stormCount = 0
         stormReports.forEachIndexed { k, stormReport ->
             val isHeader = stormReport.damageHeader == "Tornado Reports" || stormReport.damageHeader == "Wind Reports" || stormReport.damageHeader == "Hail Reports"
             if (filter == "All" || stormReport.state == filter || isHeader) {
-                stormCnt += 1
                 if (stormReport.state != "") {
                     if (mapState.contains(stormReport.state)) {
                         mapState[stormReport.state] = mapState[stormReport.state]!! + 1
@@ -197,6 +196,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 boxText.addWidget(cardStormReportItem)
                 if (!isHeader) {
                     cardStormReportItem.registerForContextMenu(this)
+                    stormCount += 1
                 }
                 cardStormReportItem.connect {
                     Route.webView(this, UtilityMap.getUrl(stormReport.lat, stormReport.lon, "10"), "${stormReport.lat},${stormReport.lon}")
@@ -222,8 +222,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             firstRun = false
         }
-        setTitle("($stormCnt) Storm Reports - $filter", dayArgument + helpTitle)
-        if (stormCnt > 0) {
+        setTitle("($stormCount) Storm Reports - $filter", dayArgument + helpTitle)
+        if (stormCount > 0) {
             cardText.visibility = View.VISIBLE
         } else {
             cardText.visibility = View.GONE
