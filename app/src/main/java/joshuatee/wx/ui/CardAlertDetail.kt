@@ -31,7 +31,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 
-class CardAlertDetail(val context: Context) : Widget {
+class CardAlertDetail(val context: Context, office: String, location: String, capAlert: CapAlert) : Widget {
 
     private val card = Card(context)
     private val textViewTop = Text(context, UIPreferences.textHighlightColor)
@@ -53,6 +53,7 @@ class CardAlertDetail(val context: Context) : Widget {
             vbox.addLayout(this)
         }
         card.addLayout(vbox)
+        setTextFields(office, location, capAlert)
     }
 
     override fun getView() = card.getView()
@@ -61,7 +62,7 @@ class CardAlertDetail(val context: Context) : Widget {
         card.connect(fn)
     }
 
-    fun setTextFields(office: String, location: String, capAlert: CapAlert) {
+    private fun setTextFields(office: String, location: String, capAlert: CapAlert) {
         val items = UtilityCapAlert.timesForCard(capAlert)
         val startTime = items[0]
         val endTime = items[1]

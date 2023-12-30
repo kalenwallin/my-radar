@@ -102,17 +102,9 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
                     nwsOffice = ""
                     nwsLoc = ""
                 }
-//                val tmp2StateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
-//                val unique2States = tmp2StateList.toSet()
-//                unique2States.forEach { state ->
-//                    val prev1 = mapStateForFilter.getOrDefault(state, 0)
-//                    mapStateForFilter[state] = prev1 + 1
-//                }
-
                 updateStateMap(zones, mapStateForFilter)
-
-                val cardAlertDetail = CardAlertDetail(context)
-                cardAlertDetail.setTextFields(nwsOffice, nwsLoc, capAlert)
+                val cardAlertDetail = CardAlertDetail(context, nwsOffice, nwsLoc, capAlert)
+//                cardAlertDetail.setTextFields(nwsOffice, nwsLoc, capAlert)
                 cardAlertDetail.connect { Route.hazard(context, capAlert.url) }
                 textBox.addWidget(cardAlertDetail)
                 i += 1
