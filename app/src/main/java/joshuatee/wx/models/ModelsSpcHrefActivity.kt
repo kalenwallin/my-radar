@@ -271,6 +271,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
         when (item.itemId) {
             R.id.action_region -> ObjectDialogue.generic(this, om.sectorsLong, ::getContent) {
                 om.sector = om.sectorsLong[it]
+                om.displayData.image.forEach { touchImage -> touchImage.resetZoom() }
             }
             // SREF only
             R.id.action_param -> ObjectDialogue.generic(this, favList, ::getContent) {

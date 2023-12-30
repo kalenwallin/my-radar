@@ -6,6 +6,7 @@
 
 * [ADD] ObjectModelGet
 * [FIX] SPC SREF - time menu was not showing up in bottom toolbar
+* [FIX] SPC HREF - when change sector, reset zoom level on image(s)
 * [REF] remove unused resources
 
 ```
