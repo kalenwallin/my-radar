@@ -36,6 +36,7 @@ class Spotter internal constructor(
 
     var firstName = ""
     var lastName = ""
+    var lastNameSort = ""
     var reportAt = ""
     private var email = ""
     private var phone = ""
@@ -45,6 +46,7 @@ class Spotter internal constructor(
     init {
         this.firstName = firstName
         this.lastName = lastName.replace("^ ".toRegex(), "")
+        this.lastNameSort = this.lastName
         this.reportAt = reportAt
         this.email = email
         this.phone = phone

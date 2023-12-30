@@ -26,7 +26,6 @@ CurrentConditions - metarSiteCache
   don't refresh
 * [FIX] USAlerts state count is not accurate
 * [FIX] storm reports - having location follow gps breaks the location marker
-* [ADD] move settings
 
 ## Features
 
