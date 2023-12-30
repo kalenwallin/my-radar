@@ -4,6 +4,7 @@
 
 ## 55861 2022_12_30
 
+* [REF] in gradle.properties, comment out `android.enableJetifier=true`, the default is `false`
 * [ADD] Hourly graph: remove the following external dependency and integrate the APL2.0 licensed
   code directly into the project
   for ongoing stability. The repo maintainer states they are looking for someone else to take it
