@@ -2,7 +2,25 @@
 
 # Developer ChangeLog
 
-## 55861 2022_12_29
+## 55861 2022_12_30
+
+* [ADD] Hourly graph: remove the following external dependency and integrate the APL2.0 licensed
+  code directly into the project
+  for ongoing stability. The repo maintainer states they are looking for someone else to take it
+  over and not many changes
+  done in past few years to keep current, this should enable TODO to be completed:
+  `migrate from "android.enableJetifier=true" to "android.enableJetifier=false" in`
+
+```
+build.gradle:
++    // graphview source code was merged locally into project on 2023-12-30
++//    implementation 'com.jjoe64:graphview:4.2.2'
+
+// add the following files/dir
+	app/src/main/java/joshuatee/wx/externalGraphView/
+	app/src/main/res/values/attr_graphview.xml
+	doc/COPYING.GraphView
+```
 
 * [ADD] ObjectModelGet
 * [FIX] SPC SREF - time menu was not showing up in bottom toolbar

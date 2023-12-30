@@ -67,6 +67,10 @@ FingerDraw
 Chris Lizon
 https://github.com/ChrisLizon/FingerDraw
 
+GraphView
+jjoe64 Jonas Gehring (and 31 other contributors as of 2023-12-30)
+https://github.com/jjoe64/GraphView
+
 eraseBG used in and NWS images: Paul - http://stackoverflow.com/questions/20056050/transparent-gif-in-android-imageview
 
 Lars Vogel for ExpandableListView code used in SPC Meso:

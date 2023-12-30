@@ -33,10 +33,10 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.CardVerticalText
 import joshuatee.wx.util.UtilityShare
-import com.jjoe64.graphview.series.DataPoint
-import com.jjoe64.graphview.series.LineGraphSeries
-import com.jjoe64.graphview.DefaultLabelFormatter
-import com.jjoe64.graphview.GraphView
+import joshuatee.wx.externalGraphView.series.DataPoint
+import joshuatee.wx.externalGraphView.series.LineGraphSeries
+import joshuatee.wx.externalGraphView.DefaultLabelFormatter
+import joshuatee.wx.externalGraphView.GraphView
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
