@@ -80,12 +80,12 @@ class USAlertsActivity : BaseActivity() {
         box = VBox.fromResource(this)
         alertSummary = AlertSummary(this, box, scrollView)
         setupNavDrawer()
-        objectToolbar.connectClick { navDrawer.open() }
     }
 
     private fun setupNavDrawer() {
         navDrawer = NavDrawer(this, alertSummary.filterArray)
         navDrawer.connect(::navDrawerSelected)
+        objectToolbar.connectClick { navDrawer.open() }
     }
 
     private fun navDrawerSelected(position: Int) {
