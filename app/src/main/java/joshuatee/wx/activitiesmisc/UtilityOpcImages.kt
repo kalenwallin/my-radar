@@ -23,6 +23,7 @@ package joshuatee.wx.activitiesmisc
 
 import joshuatee.wx.common.GlobalVariables
 
+@Suppress("SpellCheckingInspection")
 internal object UtilityOpcImages {
 
     val labels = listOf(

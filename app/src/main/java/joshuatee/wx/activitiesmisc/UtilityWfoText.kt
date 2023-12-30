@@ -21,6 +21,7 @@
 
 package joshuatee.wx.activitiesmisc
 
+@Suppress("SpellCheckingInspection")
 object UtilityWfoText {
 
     val labels = listOf(
