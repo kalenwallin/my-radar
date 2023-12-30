@@ -74,9 +74,10 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var iowaMesoStr = ""
     private val mapState = mutableMapOf<String, Int>()
     private var date = ""
-    private var monthStr = ""
-    private var dayStr = ""
-    private var yearStr = ""
+
+    //    private var monthStr = ""
+//    private var dayStr = ""
+//    private var yearStr = ""
     private var year = 0
     private var month = 0
     private var day = 0
@@ -241,10 +242,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         month = datePicker.month
         day = datePicker.day
 
-        monthStr = To.stringPadLeftZeros(month + 1, 2)
-        dayStr = To.stringPadLeftZeros(day, 2)
-        yearStr = year.toString()
-        yearStr = yearStr.substring(2, 4)
+        val monthStr = To.stringPadLeftZeros(month + 1, 2)
+        val dayStr = To.stringPadLeftZeros(day, 2)
+        val yearStr = year.toString().substring(2, 4)
         date = yearStr + monthStr + dayStr
         iowaMesoStr = "20$yearStr$monthStr$dayStr"
 
@@ -295,10 +295,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             radarSite = NexradUtil.getTdwrFromRid(radarSite)
         }
         if (To.int(stormReports[id].time) < 1000) {
-            monthStr = To.stringPadLeftZeros(month + 1, 2)
-            dayStr = To.stringPadLeftZeros(day + 1, 2)
-            yearStr = year.toString()
-            yearStr = yearStr.substring(2, 4)
+            val monthStr = To.stringPadLeftZeros(month + 1, 2)
+            val dayStr = To.stringPadLeftZeros(day + 1, 2)
+            val yearStr = year.toString().substring(2, 4)
             date = yearStr + monthStr + dayStr
             iowaMesoStr = "20$yearStr$monthStr$dayStr"
         }
