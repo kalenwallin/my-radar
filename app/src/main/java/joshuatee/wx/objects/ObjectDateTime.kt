@@ -62,6 +62,12 @@ class ObjectDateTime() {
     // milliseconds since epoch
     fun toEpochMilli(): Long = dateTime.toInstant(ZoneOffset.ofTotalSeconds(0)).toEpochMilli()
 
+    fun getYear() = dateTime.year
+
+    fun getMonth(): Int = dateTime.monthValue
+
+    fun getDayOfMonth(): Int = dateTime.dayOfMonth
+
     val now: LocalDateTime get() = LocalDateTime.now()
 
     fun get(): LocalDateTime = dateTime

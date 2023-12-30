@@ -21,7 +21,6 @@
 
 package joshuatee.wx.spc
 
-import java.util.Calendar
 import android.os.Bundle
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -39,6 +38,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.Route
@@ -80,9 +80,10 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var year = 0
     private var month = 0
     private var day = 0
-    private var previousYear = 0
-    private var previousMonth = 0
-    private var previousDay = 0
+
+    //    private var previousYear = 0
+//    private var previousMonth = 0
+//    private var previousDay = 0
     private var stateArray = listOf<String>()
     private var firstRun = true
     private var filter = "All"
@@ -123,17 +124,14 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun initializeData() {
-        val cal = Calendar.getInstance()
-        year = cal.get(Calendar.YEAR)
-        month = cal.get(Calendar.MONTH)
-        day = cal.get(Calendar.DAY_OF_MONTH)
+        val cal = ObjectDateTime()
+        year = cal.getYear()
+        month = cal.getMonth()
+        day = cal.getDayOfMonth()
         if (dayArgument == "yesterday") {
-            day -= 1
+            cal.addHours(-24)
+            day = cal.getDayOfMonth()
         }
-        previousYear = year
-        previousMonth = month
-        previousDay = day
-        updateIowaMesoData()
         imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
         textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
         stateArray = listOf("")
@@ -242,18 +240,20 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         year = datePicker.year
         month = datePicker.month
         day = datePicker.day
-        if (previousMonth != month || previousYear != year || previousDay != day) {
-            updateIowaMesoData()
-            dayArgument = date + "_rpts"
-            imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
-            textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
-            firstRun = true
-            filter = "All"
-            getContent()
-            previousYear = year
-            previousMonth = month
-            previousDay = day
-        }
+
+        monthStr = To.stringPadLeftZeros(month + 1, 2)
+        dayStr = To.stringPadLeftZeros(day, 2)
+        yearStr = year.toString()
+        yearStr = yearStr.substring(2, 4)
+        date = yearStr + monthStr + dayStr
+        iowaMesoStr = "20$yearStr$monthStr$dayStr"
+
+        dayArgument = date + "_rpts"
+        imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
+        textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
+        firstRun = true
+        filter = "All"
+        getContent()
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
@@ -312,14 +312,14 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         }
     }
 
-    private fun updateIowaMesoData() {
-        monthStr = To.stringPadLeftZeros(month + 1, 2)
-        dayStr = To.stringPadLeftZeros(day, 2)
-        yearStr = year.toString()
-        yearStr = yearStr.substring(2, 4)
-        date = yearStr + monthStr + dayStr
-        iowaMesoStr = "20$yearStr$monthStr$dayStr"
-    }
+//    private fun updateDateString1() {
+//        monthStr = To.stringPadLeftZeros(month + 1, 2)
+//        dayStr = To.stringPadLeftZeros(day, 2)
+//        yearStr = year.toString()
+//        yearStr = yearStr.substring(2, 4)
+//        date = yearStr + monthStr + dayStr
+//        iowaMesoStr = "20$yearStr$monthStr$dayStr"
+//    }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
         if (navDrawer.onOptionsItemSelected(item)) {
