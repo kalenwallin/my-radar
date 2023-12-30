@@ -82,24 +82,11 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
         val mapState = mutableMapOf<String, Int>()
         val mapStateForFilter = mutableMapOf<String, Int>()
         var i = 0
-//        try {
         val alerts = UtilityString.parseColumn(data, "<entry>(.*?)</entry>")
         capAlerts = alerts.map { CapAlert.initializeFromCap(it) }
         capAlerts.forEach { capAlert ->
             val zones = capAlert.zones.split(" ")
-
             updateStateMap(zones, mapState)
-//                val tmpStateList = zones.filter { it.length > 1 }.map { it.substring(0, 2) }
-//                val uniqueStates = tmpStateList.toSet()
-//                //
-//                // Build a map to track which states have been seen and how many times
-//                //
-//                uniqueStates.forEach {
-//                    val prev = mapState.getOrDefault(it, 0)
-//                    mapState[it] = prev + 1
-//                }
-
-
             //
             // build a map to track which events have been seen and how many times
             //
@@ -115,12 +102,15 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
                     nwsOffice = ""
                     nwsLoc = ""
                 }
-                val tmp2StateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
-                val unique2States = tmp2StateList.toSet()
-                unique2States.forEach { state ->
-                    val prev1 = mapStateForFilter.getOrDefault(state, 0)
-                    mapStateForFilter[state] = prev1 + 1
-                }
+//                val tmp2StateList = zones.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
+//                val unique2States = tmp2StateList.toSet()
+//                unique2States.forEach { state ->
+//                    val prev1 = mapStateForFilter.getOrDefault(state, 0)
+//                    mapStateForFilter[state] = prev1 + 1
+//                }
+
+                updateStateMap(zones, mapStateForFilter)
+
                 val cardAlertDetail = CardAlertDetail(context)
                 cardAlertDetail.setTextFields(nwsOffice, nwsLoc, capAlert)
                 cardAlertDetail.connect { Route.hazard(context, capAlert.url) }
@@ -128,9 +118,6 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
                 i += 1
             }
         }
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
         UtilityLog.d("WX MAP1", mapStateForFilter.toString())
         UtilityLog.d("WX MAP2", mapState.toString())
         val mapOut = mapStateForFilter.toString().replace("[{}]".toRegex(), "")
