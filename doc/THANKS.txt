@@ -13,8 +13,6 @@ National Weather Service
 
 Environment Canada
  - everything for Canada
- 
-LightningMaps.org CC BY-SA 4.0 / Lightning data by Blitzortung.org and its participants
 
 Included Binary Credits
 --------------------
