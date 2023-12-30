@@ -5,7 +5,6 @@
 * Color Pal - vel not well developed
 * Color Pal - have to select before delete even though subtitle shows
 * Beam height is truncated
-* UtilityNotification.storeWatchMcdLatLon - move
 * remove usage of String.getHtmlSep() (used only in NotificationSpcFireWeather)
 * NotificationSpcFireWeather
 
