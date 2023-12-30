@@ -24,6 +24,7 @@ package joshuatee.wx.models
 import android.util.SparseArray
 import joshuatee.wx.util.Group
 
+@Suppress("SpellCheckingInspection")
 internal object UtilityModelWpcGefsInterface {
 
     /*    private val titles = listOf(

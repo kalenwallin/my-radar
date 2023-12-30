@@ -25,6 +25,7 @@ import android.util.SparseArray
 import joshuatee.wx.ui.MenuTitle
 import joshuatee.wx.util.Group
 
+@Suppress("SpellCheckingInspection")
 object UtilityModelSpcSrefInterface {
 
     val models = listOf("SREF")

@@ -21,6 +21,7 @@
 
 package joshuatee.wx.models
 
+@Suppress("SpellCheckingInspection")
 internal object UtilityModelNsslWrfInterface {
 
     val models = listOf(
