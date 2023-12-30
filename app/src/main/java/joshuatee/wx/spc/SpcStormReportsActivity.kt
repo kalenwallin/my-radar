@@ -220,8 +220,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             }
             textForShare.append(stormReport.toString())
         }
-        var mapOut = mapState.toString()
-        mapOut = mapOut.replace("[{}]".toRegex(), "")
+        val mapOut = mapState.toString().replace("[{}]".toRegex(), "")
+        //mapOut = mapOut.replace("[{}]".toRegex(), "")
         cardText.text = mapOut
 //        textForShare.insert(0, Utility.fromHtml("<br><b>" + mapOut + GlobalVariables.newline + "</b><br>"))
         textForShare.insert(0, GlobalVariables.newline + mapOut + GlobalVariables.newline)
