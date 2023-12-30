@@ -104,14 +104,11 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
                 }
                 updateStateMap(zones, mapStateForFilter)
                 val cardAlertDetail = CardAlertDetail(context, nwsOffice, nwsLoc, capAlert)
-//                cardAlertDetail.setTextFields(nwsOffice, nwsLoc, capAlert)
                 cardAlertDetail.connect { Route.hazard(context, capAlert.url) }
                 textBox.addWidget(cardAlertDetail)
                 i += 1
             }
         }
-        UtilityLog.d("WX MAP1", mapStateForFilter.toString())
-        UtilityLog.d("WX MAP2", mapState.toString())
         val mapOut = mapStateForFilter.toString().replace("[{}]".toRegex(), "")
         val filter = filterOriginal.replace("[|*?.]".toRegex(), " ")
         if (mapOut.isNotEmpty()) {
