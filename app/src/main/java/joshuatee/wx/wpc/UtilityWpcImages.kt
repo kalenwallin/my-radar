@@ -26,6 +26,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.Group
 import joshuatee.wx.ui.MenuTitle
 
+@Suppress("SpellCheckingInspection")
 internal object UtilityWpcImages {
 
     private val titles = listOf(

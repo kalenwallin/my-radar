@@ -26,6 +26,7 @@ import joshuatee.wx.safeGet
 import joshuatee.wx.util.Group
 import joshuatee.wx.ui.MenuTitle
 
+@Suppress("SpellCheckingInspection")
 internal object UtilityWpcText {
 
     fun needsFixedWidthFont(product: String): Boolean {
