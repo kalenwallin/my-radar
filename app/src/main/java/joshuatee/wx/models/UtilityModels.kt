@@ -53,7 +53,7 @@ object UtilityModels {
         FutureVoid(
                 {
                     (0 until om.numPanes).forEach {
-                        om.displayData.bitmaps[it] = om.getImage(it, overlayImg)
+                        om.displayData.bitmaps[it] = ObjectModelGet.getImage(om, it, overlayImg)
                     }
                 },
                 {
@@ -100,7 +100,7 @@ object UtilityModels {
         FutureVoid(
                 {
                     (0 until om.numPanes).forEach {
-                        om.displayData.animDrawable[it] = om.getAnimate(it, overlayImg)
+                        om.displayData.animDrawable[it] = ObjectModelGet.getAnimate(om, it, overlayImg)
                     }
                 },
                 {

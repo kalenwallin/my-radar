@@ -264,7 +264,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
         if (om.modelType == ModelType.NCEP) {
             om.rtd = UtilityModelNcepInputOutput.getRunTime(om.model, om.displayData.param[0], om.sectors[0])
         } else {
-            om.rtd = om.getRunTime()
+            om.rtd = ObjectModelGet.getRunTime(om)
         }
     }
 

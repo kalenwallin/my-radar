@@ -1,6 +1,5 @@
 # TODOs
 
-* [ADD] ObjectModelGet
 * Animate buttons in goes not working as intended. stop once animating should show latest image,
   play after pause should start from where it was
 * Color Pal - vel not well developed

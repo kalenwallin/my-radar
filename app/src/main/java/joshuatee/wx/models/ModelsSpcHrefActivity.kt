@@ -180,7 +180,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     }
 
     private fun runStatusDownload() {
-        om.rtd = om.getRunTime()
+        om.rtd = ObjectModelGet.getRunTime(om)
     }
 
     private fun runStatusUpdate() {

@@ -4,6 +4,7 @@
 
 ## 55861 2022_12_29
 
+* [ADD] ObjectModelGet
 * [REF] remove unused resources
 
 ```
