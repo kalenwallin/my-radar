@@ -21,7 +21,6 @@
 ```
 
 CurrentConditions - metarSiteCache
-HREF - reset zoom when change sector
 
 ## Bugs
 
