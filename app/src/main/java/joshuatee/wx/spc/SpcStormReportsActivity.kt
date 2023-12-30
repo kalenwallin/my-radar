@@ -187,8 +187,11 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             if (filter == "All" || stormReport.state == filter || isHeader) {
                 stormCnt += 1
                 if (stormReport.state != "") {
-                    val freq3 = mapState[stormReport.state]
-                    mapState[stormReport.state] = if (freq3 == null) 1 else freq3 + 1
+                    if (mapState.contains(stormReport.state)) {
+                        mapState[stormReport.state] = mapState[stormReport.state]!! + 1
+                    } else {
+                        mapState[stormReport.state] = 1
+                    }
                 }
                 val cardStormReportItem = CardStormReportItem(this, stormReport, k)
                 boxText.addWidget(cardStormReportItem)
