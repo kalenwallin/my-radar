@@ -10,6 +10,8 @@
 * [FIX] SPC HREF - remove first time "00" in series which is not valid for this model
 * [FIX] NCEP MAG Models - when change sector, reset zoom level on image(s)
 * [REF] remove unused resources
+* [ADD] change keyboard shortcuts (ie for ChromeOS) to more closely match desktop ports, SPC Meso (
+  cltr-Z), Nat Text (cltr-T), Settings (cltr-P)
 
 ```
 	deleted:    app/src/main/res/drawable/ic_skip_next_24dp.xml

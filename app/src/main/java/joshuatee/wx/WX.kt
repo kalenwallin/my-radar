@@ -204,12 +204,12 @@ class WX : CommonActionBarFragment() {
         when (keyCode) {
             KeyEvent.KEYCODE_R -> if (event.isCtrlPressed) openNexradRadar(this)
             KeyEvent.KEYCODE_A -> if (event.isCtrlPressed) openAfd()
-            KeyEvent.KEYCODE_S -> if (event.isCtrlPressed) openSettings()
+            KeyEvent.KEYCODE_S, KeyEvent.KEYCODE_P -> if (event.isCtrlPressed) openSettings()
             KeyEvent.KEYCODE_C -> if (event.isCtrlPressed) openVis()
             KeyEvent.KEYCODE_D -> if (event.isCtrlPressed) openDashboard()
             KeyEvent.KEYCODE_2 -> if (event.isCtrlPressed) openActivity(this, "RADAR_DUAL_PANE")
             KeyEvent.KEYCODE_4 -> if (event.isCtrlPressed) openActivity(this, "RADAR_QUAD_PANE")
-            KeyEvent.KEYCODE_E -> if (event.isCtrlPressed) openActivity(this, "SPCMESO1")
+            KeyEvent.KEYCODE_E, KeyEvent.KEYCODE_Z -> if (event.isCtrlPressed) openActivity(this, "SPCMESO1")
             KeyEvent.KEYCODE_N -> if (event.isCtrlPressed) openActivity(this, "MODEL_NCEP")
             KeyEvent.KEYCODE_M -> if (event.isCtrlPressed) findViewById<Toolbar>(R.id.toolbar_bottom).showOverflowMenu()
             KeyEvent.KEYCODE_H -> if (event.isCtrlPressed) openHourly()
@@ -220,7 +220,7 @@ class WX : CommonActionBarFragment() {
             }
 
             KeyEvent.KEYCODE_I -> if (event.isCtrlPressed) openActivity(this, "WPCIMG")
-            KeyEvent.KEYCODE_Z -> if (event.isCtrlPressed) openActivity(this, "WPCTEXT")
+            KeyEvent.KEYCODE_T -> if (event.isCtrlPressed) openActivity(this, "WPCTEXT")
             KeyEvent.KEYCODE_SLASH -> if (event.isAltPressed) ObjectDialogue(this, Utility.showMainScreenShortCuts())
             KeyEvent.KEYCODE_J -> if (event.isCtrlPressed) {
                 tabIndex += -1
