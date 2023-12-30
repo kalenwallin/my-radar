@@ -62,11 +62,11 @@ class CardStormReportItem(context: Context) : Widget {
     fun setTextFields(stormReport: StormReport) {
         textTop.text = stormReport.state + ", " + stormReport.city + " " + stormReport.time
         textTitle.text = stormReport.address
-        textBottom.text = stormReport.magnitude + " - " + stormReport.description
+        textBottom.text = stormReport.magnitude + " - " + stormReport.damageReport
     }
 
     fun setTextHeader(stormReport: StormReport) {
-        textTop.text = stormReport.title.uppercase(Locale.US)
+        textTop.text = stormReport.damageHeader.uppercase(Locale.US)
         textTop.setSize(TextSize.LARGE)
         textTop.setPadding(20)
         textTitle.visibility = View.GONE

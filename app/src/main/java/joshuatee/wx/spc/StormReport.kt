@@ -22,9 +22,9 @@
 package joshuatee.wx.spc
 
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.objects.LatLon
 
 class StormReport(
-        val title: String = "",
         val lat: String = "",
         val lon: String = "",
         val time: String = "",
@@ -32,8 +32,11 @@ class StormReport(
         val address: String = "",
         val city: String = "",
         val state: String = "",
-        val description: String = ""
+        val damageReport: String = "",
+        val damageHeader: String = "",
 ) {
+
+    var latLon: LatLon = LatLon(lat, lon)
     override fun toString(): String =
-            listOf(title, lat, lon, time, magnitude, address, city, state, description).joinToString(",") + GlobalVariables.newline
+            listOf(damageHeader, lat, lon, time, magnitude, address, city, state, damageReport).joinToString(",") + GlobalVariables.newline
 }
