@@ -129,9 +129,9 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
     // Update a map to track which states have been seen and how many times
     //
     private fun updateStateMap(zoneList: List<String>, stateMap: MutableMap<String, Int>) {
-        val tmp2StateList = zoneList.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
-        val unique2States = tmp2StateList.toSet()
-        unique2States.forEach { state ->
+        val stateList = zoneList.asSequence().filter { it.length > 1 }.map { it.substring(0, 2) }
+        val uniqueStateList = stateList.toSet()
+        uniqueStateList.forEach { state ->
             val previousCount = stateMap.getOrDefault(state, 0)
             stateMap[state] = previousCount + 1
         }
