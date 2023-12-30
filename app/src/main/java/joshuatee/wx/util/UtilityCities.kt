@@ -21,6 +21,7 @@
 
 package joshuatee.wx.util
 
+@Suppress("SpellCheckingInspection")
 object UtilityCities {
 
     internal val list = listOf(
