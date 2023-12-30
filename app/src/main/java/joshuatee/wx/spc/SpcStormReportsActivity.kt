@@ -51,7 +51,6 @@ import joshuatee.wx.ui.Image
 import joshuatee.wx.ui.NavDrawer
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityMap
 import joshuatee.wx.util.UtilityShare
@@ -128,9 +127,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         year = cal.get(Calendar.YEAR)
         month = cal.get(Calendar.MONTH)
         day = cal.get(Calendar.DAY_OF_MONTH)
-        UtilityLog.d("wx :::", year.toString())
-        UtilityLog.d("wx :::", month.toString())
-        UtilityLog.d("wx :::", day.toString())
         if (dayArgument == "yesterday") {
             day -= 1
         }
