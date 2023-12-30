@@ -74,17 +74,9 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var iowaMesoStr = ""
     private val mapState = mutableMapOf<String, Int>()
     private var date = ""
-
-    //    private var monthStr = ""
-//    private var dayStr = ""
-//    private var yearStr = ""
     private var year = 0
     private var month = 0
     private var day = 0
-
-    //    private var previousYear = 0
-//    private var previousMonth = 0
-//    private var previousDay = 0
     private var stateArray = listOf<String>()
     private var firstRun = true
     private var filter = "All"
