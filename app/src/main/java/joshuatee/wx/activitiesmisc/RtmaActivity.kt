@@ -78,8 +78,6 @@ class RtmaActivity : VideoRecordActivity() {
         arguments = intent.getStringArrayExtra(RID)!!
         setupUI()
         readPrefs()
-        sector = UtilityRtma.getNearest(Location.latLon)
-        oldSector = sector
         FutureVoid(::getRunTime, ::getContent)
     }
 
@@ -133,6 +131,8 @@ class RtmaActivity : VideoRecordActivity() {
         if (arguments.isNotEmpty()) {
             navDrawer.index = UtilityRtma.codes.indexOf(arguments[0])
         }
+        sector = UtilityRtma.getNearest(Location.latLon)
+        oldSector = sector
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
