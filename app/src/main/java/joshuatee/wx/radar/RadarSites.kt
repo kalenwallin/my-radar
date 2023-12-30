@@ -21,6 +21,7 @@
 
 package joshuatee.wx.radar
 
+@Suppress("SpellCheckingInspection")
 object RadarSites {
 
     // grep NWS_LOC UtilityPref.dart |sed "s/Utility.writePref(.NWS_LOCATION_/\"/" | sed 's/",/" to/' | sed "s/);/,/"

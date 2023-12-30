@@ -24,6 +24,7 @@ package joshuatee.wx.audio
 import android.annotation.SuppressLint
 import java.util.Locale
 
+@Suppress("SpellCheckingInspection")
 object UtilityTtsTranslations {
 
     @SuppressLint

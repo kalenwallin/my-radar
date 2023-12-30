@@ -39,6 +39,7 @@ import joshuatee.wx.spc.UtilitySpcSoundings
 import joshuatee.wx.spc.UtilitySpcSwo
 import joshuatee.wx.vis.UtilityGoes
 
+@Suppress("SpellCheckingInspection")
 object DownloadImage {
 
     fun radarMosaic(context: Context): Bitmap = try {

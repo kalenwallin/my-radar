@@ -37,6 +37,7 @@ import joshuatee.wx.removeHtml
 import joshuatee.wx.removeLineBreaks
 import joshuatee.wx.settings.UtilityLocation
 
+@Suppress("SpellCheckingInspection")
 object DownloadText {
 
     private const val useNwsApi = false
