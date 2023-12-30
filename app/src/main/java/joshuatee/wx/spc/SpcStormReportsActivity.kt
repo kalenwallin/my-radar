@@ -210,10 +210,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 if (!isHeader) {
                     cardStormReportItem.registerForContextMenu(this)
                 }
-                val xStr = stormReport.lat
-                val yStr = stormReport.lon
                 cardStormReportItem.connect {
-                    Route.webView(this, UtilityMap.getUrl(xStr, yStr, "10"), "$xStr,$yStr")
+                    Route.webView(this, UtilityMap.getUrl(stormReport.lat, stormReport.lon, "10"), "${stormReport.lat},${stormReport.lon}")
                 }
                 if (!(stormReport.damageReport.contains("(") && stormReport.damageReport.contains(")"))) {
                     cardStormReportItem.setTextHeader(stormReport)
