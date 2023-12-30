@@ -68,11 +68,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         toolbarBottom = findViewById(R.id.toolbar_bottom)
         objectToolbar = ObjectToolbar(toolbar)
         objectToolbarBottom = ObjectToolbar(toolbarBottom)
-        if (UIPreferences.iconsEvenSpaced) {
-            UtilityToolbar.setupEvenlyDistributedToolbar(this, toolbarBottom, menuResId)
-        } else {
-            toolbarBottom.inflateMenu(menuResId)
-        }
+        toolbarBottom.inflateMenu(menuResId)
         toolbar.setOnClickListener { toolbarBottom.showOverflowMenu() }
         toolbarBottom.setOnClickListener { toolbarBottom.showOverflowMenu() }
         UtilityToolbar.setElevation(toolbar)

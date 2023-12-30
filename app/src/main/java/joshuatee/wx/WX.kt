@@ -45,7 +45,6 @@ import joshuatee.wx.ui.Fab
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectToolbar
 import joshuatee.wx.ui.UtilityTheme
-import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.util.Utility
 
 class WX : CommonActionBarFragment() {
@@ -95,11 +94,7 @@ class WX : CommonActionBarFragment() {
         // used in CommonActionBarFragment
         view = findViewById(android.R.id.content)
         toolbarBottom.elevation = UIPreferences.elevationPref
-        if (UIPreferences.iconsEvenSpaced) {
-            UtilityToolbar.setupEvenlyDistributedToolbar(this, toolbarBottom, R.menu.cab)
-        } else {
-            toolbarBottom.inflateMenu(R.menu.cab)
-        }
+        toolbarBottom.inflateMenu(R.menu.cab)
         objectToolbarBottom.connect(this)
         objectToolbarBottom.connectClick { toolbarBottom.showOverflowMenu() }
     }

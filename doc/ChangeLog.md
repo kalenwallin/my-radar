@@ -8,6 +8,7 @@
   versions)
 * [REF] lint esp for new graphview code
 * [REF] sync up UtilitySpcStormReports.kt and StormReport.kt with other versions
+* [REF] remove remnants of deprecated option: UIPreferences.iconsEvenSpaced
 
 ## 55862 2022_12_30
 

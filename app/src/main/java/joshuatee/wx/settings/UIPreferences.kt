@@ -109,7 +109,6 @@ object UIPreferences {
     var fabElevationDepressed = 0.0f
     var elevationPref = 0.0f
     var elevationPrefDefault = 5
-    const val iconsEvenSpaced = false
     var simpleMode = false
     var checkspc = false
     var checkwpc = false

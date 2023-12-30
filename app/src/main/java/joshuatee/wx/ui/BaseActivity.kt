@@ -43,11 +43,7 @@ abstract class BaseActivity : AppCompatActivity() {
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         if (bottomToolbar) {
             toolbarBottom = findViewById(R.id.toolbar_bottom)
-            if (UIPreferences.iconsEvenSpaced) {
-                UtilityToolbar.setupEvenlyDistributedToolbar(this, toolbarBottom, menuResId!!)
-            } else {
-                toolbarBottom.inflateMenu(menuResId!!)
-            }
+            toolbarBottom.inflateMenu(menuResId!!)
             toolbar.setOnClickListener { toolbarBottom.showOverflowMenu() }
             toolbarBottom.setOnClickListener { toolbarBottom.showOverflowMenu() }
         } else {

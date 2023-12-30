@@ -72,11 +72,7 @@ abstract class VideoRecordActivity : AppCompatActivity() {
         objectToolbarBottom = ObjectToolbar(toolbarBottom)
         // for model activities need to force false regardless of user setting
         if (menuResId != null && bottomToolbar) {
-            if (UIPreferences.iconsEvenSpaced && iconsEvenlySpaced) {
-                UtilityToolbar.setupEvenlyDistributedToolbar(this, toolbarBottom, menuResId)
-            } else {
-                toolbarBottom.inflateMenu(menuResId)
-            }
+            toolbarBottom.inflateMenu(menuResId)
             toolbar.setOnClickListener { toolbarBottom.showOverflowMenu() }
             toolbarBottom.setOnClickListener { toolbarBottom.showOverflowMenu() }
         }
