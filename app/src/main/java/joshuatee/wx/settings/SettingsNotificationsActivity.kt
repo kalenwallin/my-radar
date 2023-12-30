@@ -65,8 +65,8 @@ class SettingsNotificationsActivity : BaseActivity() {
     }
 
     private fun addCards() {
-        box.addWidget(CardText(this, "Notification sound chooser", UIPreferences.textSizeNormal, { notifSoundPicker() }, UIPreferences.paddingSettings))
-        box.addWidget(CardText(this, "WFO notification filter", UIPreferences.textSizeNormal, { showWFONotificationFilterDialogue() }, UIPreferences.paddingSettings))
+        box.addWidget(CardText(this, "Notification sound chooser") { notifSoundPicker() })
+        box.addWidget(CardText(this, "WFO notification filter") { showWFONotificationFilterDialogue() })
         box.addWidget(CardText(this,
                 "Text product notifications: " + NotificationTextProduct.showAll(),
                 UIPreferences.textSizeNormal,

@@ -56,10 +56,8 @@ class SettingsAboutActivity : BaseActivity() {
     }
 
     private fun addCards() {
-        val textSize = UIPreferences.textSizeLarge
-        val padding = UIPreferences.paddingSettings
-        val faqButton = CardText(this, "View FAQ", textSize, { Route.web(this, faqUrl) }, padding)
-        val releaseNotesButton = CardText(this, "View Release Notes", textSize, { Route.web(this, releaseNotesUrl) }, padding)
+        val faqButton = CardText(this, "View FAQ") { Route.web(this, faqUrl) }
+        val releaseNotesButton = CardText(this, "View Release Notes") { Route.web(this, releaseNotesUrl) }
         val developerSettingsCard = CardText(this, "Developer Settings", SettingsDeveloperActivity::class.java)
         cardText = CardText(this, Utility.showVersion(this))
         val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)")
@@ -68,8 +66,8 @@ class SettingsAboutActivity : BaseActivity() {
         }
         box.addWidget(faqButton)
         box.addWidget(releaseNotesButton)
-        box.addWidget(CardText(this, "Celsius to fahrenheit table", textSize,
-                { Route.text(this, UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table") }, padding))
+        box.addWidget(CardText(this, "Celsius to fahrenheit table"
+        ) { Route.text(this, UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table") })
         box.addWidget(developerSettingsCard)
         box.addWidget(cardText)
         box.addWidget(cardDeleteFiles)

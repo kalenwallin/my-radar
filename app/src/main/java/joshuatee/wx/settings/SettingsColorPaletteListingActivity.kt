@@ -43,12 +43,11 @@ class SettingsColorPaletteListingActivity : BaseActivity() {
 
     private fun setupUI() {
         NexradUtil.colorPaletteProducts.filter { it != 165 }.forEach { product ->
-            val card = CardText(this,
+            val card = CardText(
+                    this,
                     NexradUtil.productCodeStringToName[product] + ": " + ColorPalette.radarColorPalette[product],
                     UIPreferences.textSizeNormal,
-                    { Route(this, SettingsColorPaletteActivity::class.java, SettingsColorPaletteActivity.TYPE, arrayOf(product.toString())) },
-                    UIPreferences.paddingSettings
-            )
+            ) { Route(this, SettingsColorPaletteActivity::class.java, SettingsColorPaletteActivity.TYPE, arrayOf(product.toString())) }
             box.addWidget(card)
             cardColorPalettes.add(card)
         }

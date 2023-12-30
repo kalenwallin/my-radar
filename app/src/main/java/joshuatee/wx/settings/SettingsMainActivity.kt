@@ -59,7 +59,7 @@ class SettingsMainActivity : BaseActivity() {
         box.addWidget(CardText(this, "Locations", SettingsLocationRecyclerViewActivity::class.java))
         notifCard = CardText(this, "Notifications", SettingsNotificationsActivity::class.java)
         box.addWidget(notifCard)
-        box.addWidget(CardText(this, "PlayList", UIPreferences.textSizeLarge, { Route.playlist(this) }, UIPreferences.paddingSettings))
+        box.addWidget(CardText(this, "PlayList") { Route.playlist(this) })
         box.addWidget(CardText(this, "Radar", SettingsRadarActivity::class.java))
         box.addWidget(CardText(this, "User Interface", SettingsUIActivity::class.java))
         box.addWidget(CardText(this, "Widgets", SettingsWidgetsActivity::class.java))

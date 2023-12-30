@@ -90,11 +90,25 @@ class CardText(context: Context) : Widget {
         tv.isFocusable = false
     }
 
-    constructor(context: Context, text: String, textSize: Float, fn: () -> Unit, padding: Int) : this(
+    constructor(context: Context, text: String, fn: () -> Unit) : this(
             context,
-            text,
-            textSize
+            text
     ) {
+        val textSize = UIPreferences.textSizeLarge
+        val padding = UIPreferences.paddingSettings
+        this.padding = padding
+        tv.setPadding(padding)
+        tv.text = text
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        tv.isFocusable = false
+        connect { fn() }
+    }
+
+    constructor(context: Context, text: String, textSize: Float, fn: () -> Unit) : this(
+            context,
+            text
+    ) {
+        val padding = UIPreferences.paddingSettings
         this.padding = padding
         tv.setPadding(padding)
         tv.text = text
