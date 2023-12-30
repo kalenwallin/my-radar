@@ -28,7 +28,6 @@ import java.util.Locale
 import joshuatee.wx.activitiesmisc.CapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
-import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityString
 
