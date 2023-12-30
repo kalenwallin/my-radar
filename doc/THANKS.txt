@@ -85,12 +85,12 @@ Compression.java Mark Taylor (Starlink)
 http://stackoverflow.com/questions/4414673/android-color-between-two-colors-based-on-percentage Stuck Mark Renouf
 
 Ely M:
- - finding bugs and prodiving code for fixes (as specified in ChangeLog)
- - adding radarlong press options to show Watch/MPD/MCD test
+ - finding bugs and providing code for fixes (as specified in ChangeLog)
+ - adding radar "long press" options to show Watch/MPD/MCD test
 
-//GIF* class files
-//GifDecoder.java - not sure who original authors but tutorital and hosted by Johannes Borchardt
-//GifAnimationDrawable.java -  Femi Omojola <femi@hipmob.com>
+// GIF* class files
+// GifDecoder.java - not sure who original authors but tutorital and hosted by Johannes Borchardt
+// GifAnimationDrawable.java -  Femi Omojola <femi@hipmob.com>
 
 Non-code Credits
 --------------------
