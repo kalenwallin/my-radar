@@ -131,7 +131,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 }
             }
 //            }
-            super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
+            super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, bottomToolbar = true)
         } else {
 //            layoutType = if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent) {
 //                if (Utility.isThemeAllWhite())
@@ -146,7 +146,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
                 R.layout.activity_uswxoglmultipane_quad_immersive
             //R.layout.activity_uswxoglmultipane_quad
 //            }
-            super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, iconsEvenlySpaced = true, bottomToolbar = true)
+            super.onCreate(savedInstanceState, layoutType, R.menu.uswxoglradarmultipane, bottomToolbar = true)
         }
         objectToolbarBottom.connect(this)
         return heightDivider

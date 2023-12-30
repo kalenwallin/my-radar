@@ -73,7 +73,7 @@ class RtmaActivity : VideoRecordActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.rtma, iconsEvenlySpaced = true, bottomToolbar = false)
+        super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.rtma, bottomToolbar = false)
         UtilityShortcut.hidePinIfNeeded(toolbarBottom)
         arguments = intent.getStringArrayExtra(RID)!!
         setupUI()

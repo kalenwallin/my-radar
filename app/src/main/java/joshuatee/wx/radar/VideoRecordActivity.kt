@@ -56,7 +56,7 @@ abstract class VideoRecordActivity : AppCompatActivity() {
     lateinit var objectToolbar: ObjectToolbar
     lateinit var objectToolbarBottom: ObjectToolbar
 
-    protected fun onCreate(savedInstanceState: Bundle?, layoutResId: Int, menuResId: Int?, iconsEvenlySpaced: Boolean, bottomToolbar: Boolean) {
+    protected fun onCreate(savedInstanceState: Bundle?, layoutResId: Int, menuResId: Int?, bottomToolbar: Boolean) {
         setTheme(UIPreferences.themeInt)
         super.onCreate(savedInstanceState)
         setContentView(layoutResId)

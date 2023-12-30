@@ -72,7 +72,7 @@ class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_wpcimages, R.menu.wpcimages, iconsEvenlySpaced = true, bottomToolbar = false)
+        super.onCreate(savedInstanceState, R.layout.activity_wpcimages, R.menu.wpcimages, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(URL)!!
         arguments.let {
             if (arguments.size > 1 && arguments[0] == "HS") {

@@ -75,7 +75,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.imagecollection, iconsEvenlySpaced = true, bottomToolbar = false)
+        super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.imagecollection, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(TYPE)!!
         val typeOfCollection = arguments[0]
         setupUI(typeOfCollection)

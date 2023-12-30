@@ -101,9 +101,9 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
     private fun setupLayout(savedInstanceState: Bundle?) {
         if (Utility.isThemeAllWhite()) {
-            super.onCreate(savedInstanceState, R.layout.activity_uswxogl_white, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
+            super.onCreate(savedInstanceState, R.layout.activity_uswxogl_white, R.menu.uswxoglradar, bottomToolbar = true)
         } else {
-            super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, iconsEvenlySpaced = true, bottomToolbar = true)
+            super.onCreate(savedInstanceState, R.layout.activity_uswxogl, R.menu.uswxoglradar, bottomToolbar = true)
         }
         objectToolbarBottom.connect(this)
     }

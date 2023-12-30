@@ -100,9 +100,9 @@ class SpcMesoActivity : VideoRecordActivity(), OnMenuItemClickListener {
         }
         numPanes = To.int(arguments[1])
         if (numPanes == 1) {
-            super.onCreate(savedInstanceState, R.layout.activity_spcmeso, R.menu.spcmesomultipane, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, R.layout.activity_spcmeso, R.menu.spcmesomultipane, bottomToolbar = true)
         } else {
-            super.onCreate(savedInstanceState, R.layout.activity_spcmeso_multipane, R.menu.spcmesomultipane, iconsEvenlySpaced = false, bottomToolbar = true)
+            super.onCreate(savedInstanceState, R.layout.activity_spcmeso_multipane, R.menu.spcmesomultipane, bottomToolbar = true)
             val box = VBox.fromResource(this)
             if (UtilityUI.isLandScape(this)) {
                 box.makeHorizontal()

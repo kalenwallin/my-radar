@@ -70,7 +70,7 @@ class SpcSwoStateGraphicsActivity : VideoRecordActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_spcswostate, R.menu.spcswostate_top, iconsEvenlySpaced = true, bottomToolbar = false)
+        super.onCreate(savedInstanceState, R.layout.activity_spcswostate, R.menu.spcswostate_top, bottomToolbar = false)
         day = intent.getStringArrayExtra(NO)!![0]
         state = UtilityLocation.getWfoSiteName(Location.wfo).split(",")[0]
         box = VBox.fromResource(this)

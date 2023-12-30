@@ -70,7 +70,7 @@ class RadarMosaicNwsActivity : VideoRecordActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, iconsEvenlySpaced = true, bottomToolbar = false)
+        super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.radarnwsmosaic, bottomToolbar = false)
         val arguments = intent.getStringArrayExtra(URL)!!
         setupUI()
         if (arguments.isNotEmpty() && arguments[0] != "") {
