@@ -92,7 +92,6 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
             val prev = mapEvent.getOrDefault(capAlert.event, 0)
             mapEvent[capAlert.event] = prev + 1
             if (capAlert.event.matches(filterOriginal.toRegex())) {
-
                 updateStateMap(zones, mapStateForFilter)
                 val cardAlertDetail = CardAlertDetail(context, capAlert)
                 cardAlertDetail.connect { Route.hazard(context, capAlert.url) }
