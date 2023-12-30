@@ -89,8 +89,7 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
             //
             // build a map to track which events have been seen and how many times
             //
-            val prev = mapEvent.getOrDefault(capAlert.event, 0)
-            mapEvent[capAlert.event] = prev + 1
+            updateEventMap(capAlert.event, mapEvent)
             if (capAlert.event.matches(filterOriginal.toRegex())) {
                 updateStateMap(zones, mapStateForFilter)
                 val cardAlertDetail = CardAlertDetail(context, capAlert)
@@ -129,6 +128,11 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
             val previousCount = stateMap.getOrDefault(state, 0)
             stateMap[state] = previousCount + 1
         }
+    }
+
+    private fun updateEventMap(event: String, map: MutableMap<String, Int>) {
+        val prev = map.getOrDefault(event, 0)
+        map[event] = prev + 1
     }
 
     fun getTitle(title: String) = "(" + capAlerts.size + ") " + title.uppercase(Locale.US) + " Alerts"
