@@ -6,6 +6,7 @@
 
 * [REF] move UtilityNotification.storeWatchMcdLatLon to LatLon.storeWatchMcdLatLon (to match other
   versions)
+* [REF] lint esp for new graphview code
 
 ## 55862 2022_12_30
 

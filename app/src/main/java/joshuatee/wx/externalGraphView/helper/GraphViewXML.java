@@ -111,14 +111,18 @@ public class GraphViewXML extends GraphView {
         if (type == null || type.isEmpty()) {
             type = "line";
         }
-        if (type.equals("line")) {
-            series = new LineGraphSeries<>(data);
-        } else if (type.equals("bar")) {
-            series = new BarGraphSeries<>(data);
-        } else if (type.equals("points")) {
-            series = new PointsGraphSeries<>(data);
-        } else {
-            throw new IllegalArgumentException("unknown graph type: " + type + ". Possible is line|bar|points");
+        switch (type) {
+            case "line":
+                series = new LineGraphSeries<>(data);
+                break;
+            case "bar":
+                series = new BarGraphSeries<>(data);
+                break;
+            case "points":
+                series = new PointsGraphSeries<>(data);
+                break;
+            default:
+                throw new IllegalArgumentException("unknown graph type: " + type + ". Possible is line|bar|points");
         }
         if (color != Color.TRANSPARENT) {
             series.setColor(color);
