@@ -73,7 +73,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     private var textUrl = ""
     private var iowaMesoStr = ""
     private val mapState = mutableMapOf<String, Int>()
-    private var date = ""
     private var year = 0
     private var month = 0
     private var day = 0
@@ -125,8 +124,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             cal.addHours(-24)
             day = cal.getDayOfMonth()
         }
-        imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
-        textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
+
         stateArray = listOf("")
     }
 
@@ -146,6 +144,8 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun getContent() {
+        imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
+        textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
         scrollView.smoothScrollTo(0, 0)
         FutureVoid(::download, ::displayData)
         FutureBytes2(::downloadImage, ::updateImage)
@@ -233,16 +233,12 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         year = datePicker.year
         month = datePicker.month
         day = datePicker.day
-
         val monthStr = To.stringPadLeftZeros(month + 1, 2)
         val dayStr = To.stringPadLeftZeros(day, 2)
         val yearStr = year.toString().substring(2, 4)
-        date = yearStr + monthStr + dayStr
+        val date = yearStr + monthStr + dayStr
         iowaMesoStr = "20$yearStr$monthStr$dayStr"
-
         dayArgument = date + "_rpts"
-        imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.gif"
-        textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/climo/reports/$dayArgument.csv"
         firstRun = true
         filter = "All"
         getContent()
@@ -290,7 +286,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             val monthStr = To.stringPadLeftZeros(month + 1, 2)
             val dayStr = To.stringPadLeftZeros(day + 1, 2)
             val yearStr = year.toString().substring(2, 4)
-            date = yearStr + monthStr + dayStr
             iowaMesoStr = "20$yearStr$monthStr$dayStr"
         }
         val patternL2 = radarSite + "_" + iowaMesoStr + "_" + time
