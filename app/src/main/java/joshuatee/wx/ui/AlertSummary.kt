@@ -108,6 +108,9 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
                 i += 1
             }
         }
+        //
+        // Update the navigation drawer entries and the textual filter label
+        //
         val mapOut = mapStateForFilter.toString().replace("[{}]".toRegex(), "")
         val filter = filterOriginal.replace("[|*?.]".toRegex(), " ")
         if (mapOut.isNotEmpty()) {
