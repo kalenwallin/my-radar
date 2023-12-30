@@ -30,8 +30,9 @@ import joshuatee.wx.activitiesmisc.UtilityCapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
+import joshuatee.wx.settings.UtilityLocation
 
-class CardAlertDetail(val context: Context, office: String, location: String, capAlert: CapAlert) : Widget {
+class CardAlertDetail(val context: Context, capAlert: CapAlert) : Widget {
 
     private val card = Card(context)
     private val textViewTop = Text(context, UIPreferences.textHighlightColor)
@@ -53,6 +54,17 @@ class CardAlertDetail(val context: Context, office: String, location: String, ca
             vbox.addLayout(this)
         }
         card.addLayout(vbox)
+
+        val office: String
+        val location: String
+        if (capAlert.vtec.length > 15 && capAlert.event != "Special Weather Statement") {
+            office = capAlert.vtec.substring(8, 11)
+            location = UtilityLocation.getWfoSiteName(office)
+        } else {
+            office = ""
+            location = ""
+        }
+
         setTextFields(office, location, capAlert)
     }
 

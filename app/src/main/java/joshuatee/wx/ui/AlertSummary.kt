@@ -92,17 +92,9 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
             val prev = mapEvent.getOrDefault(capAlert.event, 0)
             mapEvent[capAlert.event] = prev + 1
             if (capAlert.event.matches(filterOriginal.toRegex())) {
-                val nwsOffice: String
-                val nwsLoc: String
-                if (capAlert.vtec.length > 15 && capAlert.event != "Special Weather Statement") {
-                    nwsOffice = capAlert.vtec.substring(8, 11)
-                    nwsLoc = UtilityLocation.getWfoSiteName(nwsOffice)
-                } else {
-                    nwsOffice = ""
-                    nwsLoc = ""
-                }
+
                 updateStateMap(zones, mapStateForFilter)
-                val cardAlertDetail = CardAlertDetail(context, nwsOffice, nwsLoc, capAlert)
+                val cardAlertDetail = CardAlertDetail(context, capAlert)
                 cardAlertDetail.connect { Route.hazard(context, capAlert.url) }
                 textBox.addWidget(cardAlertDetail)
                 i += 1
