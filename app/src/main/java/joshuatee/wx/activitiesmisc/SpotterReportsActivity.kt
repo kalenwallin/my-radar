@@ -47,9 +47,10 @@ class SpotterReportsActivity : BaseActivity() {
         updateTitles()
         adapterSpotterReports.setOnItemClickListener(object : AdapterSpotterReports.MyClickListener {
             override fun onItemClick(position: Int) {
-                itemSelected(position)
+                itemClicked(position)
             }
         })
+//        adapterSpotterReports.setListener(::itemClicked)
     }
 
     override fun onRestart() {
@@ -62,7 +63,7 @@ class SpotterReportsActivity : BaseActivity() {
         setTitle(UtilitySpotter.reports.size.toString() + " Spotter reports", ObjectDateTime.gmtTime("HH:mm") + " UTC")
     }
 
-    private fun itemSelected(position: Int) {
+    private fun itemClicked(position: Int) {
         val radarSite = UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, UtilitySpotter.reports[position].latLon)
         Route.radarWithOneSpotter(this, radarSite, UtilitySpotter.reports[position].uniq)
     }
