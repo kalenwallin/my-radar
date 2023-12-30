@@ -363,6 +363,7 @@ class ModelsGenericActivity : VideoRecordActivity(), OnMenuItemClickListener {
             R.id.action_region -> ObjectDialogue.generic(this, om.sectors, ::getContent) {
                 om.sector = om.sectors[it]
                 om.sectorInt = it
+                om.displayData.image.forEach { touchImage -> touchImage.resetZoom() }
             }
 
             R.id.action_model -> ObjectDialogue.generic(this, om.models, {}) {
