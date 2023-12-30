@@ -63,7 +63,7 @@ class WX : CommonActionBarFragment() {
         super.onCreate(savedInstanceState)
         setupUI()
         setupToolbars()
-        setupVr()
+        setupVoiceRecognition()
         setupFab()
         setupTabs()
         setupNavDrawer()
@@ -104,7 +104,7 @@ class WX : CommonActionBarFragment() {
         objectToolbarBottom.connectClick { toolbarBottom.showOverflowMenu() }
     }
 
-    private fun setupVr() {
+    private fun setupVoiceRecognition() {
         //
         // optional voice recognition icon
         //
