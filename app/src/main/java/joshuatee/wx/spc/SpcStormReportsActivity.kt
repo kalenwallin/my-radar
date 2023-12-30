@@ -124,8 +124,6 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
             cal.addHours(-24)
             day = cal.getDayOfMonth()
         }
-
-        stateArray = listOf("")
     }
 
     private fun setupNavDrawer() {
