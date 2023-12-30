@@ -7,6 +7,7 @@
 * [ADD] ObjectModelGet
 * [FIX] SPC SREF - time menu was not showing up in bottom toolbar
 * [FIX] SPC HREF - when change sector, reset zoom level on image(s)
+* [FIX] SPC HREF - remove first time "00" in series which is not valid for this model
 * [FIX] NCEP MAG Models - when change sector, reset zoom level on image(s)
 * [REF] remove unused resources
 

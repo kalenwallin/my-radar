@@ -163,6 +163,7 @@ class ModelsSpcHrefActivity : VideoRecordActivity(), OnMenuItemClickListener {
     private fun setupModel() {
         var defaultParam = "500w_mean,500h_mean"
         var defaultLabel = "500 mb Height/Wind"
+        om.times.clear()
         if (om.modelType == ModelType.SPCSREF) {
             (om.startStep..om.endStep step om.stepAmount).forEach {
                 om.times.add("f" + To.stringPadLeftZeros(it, 3))
