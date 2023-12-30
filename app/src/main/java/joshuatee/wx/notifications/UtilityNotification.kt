@@ -29,13 +29,10 @@ import android.graphics.Bitmap
 import android.net.Uri
 import androidx.core.app.NotificationCompat
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityString
 import android.app.NotificationChannel
 import android.graphics.Color
 import android.os.Build
 import android.media.AudioAttributes
-import joshuatee.wx.parseColumn
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.UIPreferences
 
@@ -194,29 +191,5 @@ object UtilityNotification {
             ).bigText(noSummary).build()!!
         }
         return notification
-    }
-
-    internal fun storeWatchMcdLatLon(html: String): String {
-        val coordinates = html.parseColumn("([0-9]{8}).*?")
-        var string = ""
-        coordinates.forEach { temp ->
-            var xStrTmp = temp.substring(0, 4)
-            var yStrTmp = temp.substring(4, 8)
-            if (yStrTmp.matches("^0".toRegex())) {
-                yStrTmp = yStrTmp.replace("^0".toRegex(), "")
-                yStrTmp += "0"
-            }
-            xStrTmp = UtilityString.addPeriodBeforeLastTwoChars(xStrTmp)
-            yStrTmp = UtilityString.addPeriodBeforeLastTwoChars(yStrTmp)
-            var tmpDbl = To.double(yStrTmp)
-            if (tmpDbl < 40.00) {
-                tmpDbl += 100.0
-                yStrTmp = tmpDbl.toString()
-            }
-            string = "$string$xStrTmp $yStrTmp "
-        }
-        string += ":"
-        string = string.replace(" :", ":")
-        return string
     }
 }

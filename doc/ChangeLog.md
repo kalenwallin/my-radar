@@ -4,6 +4,9 @@
 
 ## 55863 2022_12_30
 
+* [REF] move UtilityNotification.storeWatchMcdLatLon to LatLon.storeWatchMcdLatLon (to match other
+  versions)
+
 ## 55862 2022_12_30
 
 * [REF] in gradle.properties, comment out `android.enableJetifier=true`, the default is `false`

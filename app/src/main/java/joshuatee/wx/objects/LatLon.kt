@@ -28,6 +28,7 @@ import kotlin.math.acos
 import kotlin.math.cos
 import kotlin.math.sin
 import joshuatee.wx.isEven
+import joshuatee.wx.parseColumn
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
 import joshuatee.wx.radar.Projection
@@ -203,6 +204,30 @@ class LatLon() {
                 warningList += startCoordinates
             }
             return warningList
+        }
+
+        internal fun storeWatchMcdLatLon(html: String): String {
+            val coordinates = html.parseColumn("([0-9]{8}).*?")
+            var string = ""
+            coordinates.forEach { temp ->
+                var xStrTmp = temp.substring(0, 4)
+                var yStrTmp = temp.substring(4, 8)
+                if (yStrTmp.matches("^0".toRegex())) {
+                    yStrTmp = yStrTmp.replace("^0".toRegex(), "")
+                    yStrTmp += "0"
+                }
+                xStrTmp = UtilityString.addPeriodBeforeLastTwoChars(xStrTmp)
+                yStrTmp = UtilityString.addPeriodBeforeLastTwoChars(yStrTmp)
+                var tmpDbl = To.double(yStrTmp)
+                if (tmpDbl < 40.00) {
+                    tmpDbl += 100.0
+                    yStrTmp = tmpDbl.toString()
+                }
+                string = "$string$xStrTmp $yStrTmp "
+            }
+            string += ":"
+            string = string.replace(" :", ":")
+            return string
         }
     }
 }
