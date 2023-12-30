@@ -5,6 +5,7 @@
 ## 55861 2022_12_29
 
 * [ADD] ObjectModelGet
+* [FIX] SPC SREF - time menu was not showing up in bottom toolbar
 * [REF] remove unused resources
 
 ```
