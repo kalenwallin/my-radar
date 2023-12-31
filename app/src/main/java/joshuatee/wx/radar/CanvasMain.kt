@@ -92,83 +92,20 @@ object CanvasMain {
         }
     }
 
-//    fun addCanvasItems(
-//            context: Context,
-//            bitmapCanvas: Bitmap,
-//            projectionType: ProjectionType,
-//            radarSite: String,
-//            citySize: Int
-//    ) {
-//        val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
-//        listOf(
-//                RadarGeometryTypeEnum.CountyLines,
-//                RadarGeometryTypeEnum.StateLines,
-//                RadarGeometryTypeEnum.HwLines,
-//                RadarGeometryTypeEnum.LakeLines
-//        ).forEach {
-//            CanvasDraw.geometry(
-//                    projectionType,
-//                    bitmapCanvas,
-//                    radarSite,
-//                    it, RadarGeometry.dataByType[it]!!.lineData
-//            )
-//        }
-//        if (PolygonType.LOCDOT.pref) {
-//            CanvasDraw.locationDotForCurrentLocation(projectionType, bitmapCanvas, projectionNumbers)
-//        }
-//        if (PolygonType.WIND_BARB.pref) {
-//            CanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, true, 5)
-//            CanvasWindbarbs.draw(context, projectionType, bitmapCanvas, radarSite, false, 5)
-//        }
-//        if (PolygonType.STI.pref) {
-//            try {
-//                CanvasStormInfo.draw(projectionType, bitmapCanvas, radarSite)
-//            } catch (e: Exception) {
-//                UtilityLog.handleException(e)
-//            }
-//        }
-//        if (PolygonType.MCD.pref) {
-//            listOf(PolygonType.MCD, PolygonType.WATCH, PolygonType.WATCH_TORNADO).forEach {
-//                CanvasDraw.mcd(projectionType, bitmapCanvas, projectionNumbers, it)
-//            }
-//        }
-//        if (PolygonType.MPD.pref) {
-//            CanvasDraw.mcd(projectionType, bitmapCanvas, projectionNumbers, PolygonType.MPD)
-//        }
-//        if (PolygonType.TST.pref) {
-//            CanvasDraw.warnings(projectionType, bitmapCanvas, projectionNumbers)
-//        }
-//        if (RadarPreferences.cities) {
-//            CanvasDraw.cities(projectionType, bitmapCanvas, projectionNumbers, citySize)
-//        }
-//    }
-
     fun addCanvasItems(
             context: Context,
             bitmapCanvas: Bitmap,
             projectionType: ProjectionType,
             radarSite: String,
-//            hwLineWidth: Int,
             citySize: Int,
             isInteractive: Boolean
     ) {
         // FIXME use this instead of radarSite and projectionType
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
-//        val highwayProvider = projectionType.isCanvas
-//        val stateLinesProvider = projectionType.isCanvas
         val countyProvider = projectionType === ProjectionType.WX_RENDER_48 || projectionType === ProjectionType.WX_RENDER
         val cityProvider = true
         val windBarbProvider = projectionType.isMercator
         val stormMotionProvider = projectionType.isMercator
-        // if a widget or notification load the GEOM data in real-time
-//        val geometryData = if (isInteractive) {
-//            GeometryData(
-//                    GeographyType.HIGHWAYS.relativeBuffer, GeographyType.COUNTY_LINES.relativeBuffer,
-//                    GeographyType.STATE_LINES.relativeBuffer, GeographyType.LAKES.relativeBuffer
-//            )
-//        } else {
-//            getLocalGeometryData(context)
-//        }
         val geometryData = getLocalGeometryData(context)
         if (PolygonType.TST.pref) {
             CanvasDraw.warnings(projectionType, bitmapCanvas, projectionNumbers)
