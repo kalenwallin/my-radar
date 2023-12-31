@@ -101,7 +101,6 @@ class SpcMcdWatchShowActivity : AudioPlayActivity(), OnMenuItemClickListener {
     }
 
     private fun updateText() {
-//        cardText.text = Utility.fromHtml(objectWatchProduct.text)
         cardText.text = objectWatchProduct.text
                 .replace("\n\n", "ABC_123")
                 .replace("\n", "")
