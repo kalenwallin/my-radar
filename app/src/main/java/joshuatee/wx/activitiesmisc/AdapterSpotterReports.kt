@@ -54,7 +54,7 @@ internal class AdapterSpotterReports(private val dataSet: List<SpotterReport>) :
     }
 
     fun setListener(fn: (Int) -> Unit) {
-        AdapterSpotterReports.myClickListener = object : AdapterSpotterReports.MyClickListener {
+        myClickListener = object : MyClickListener {
             override fun onItemClick(position: Int) {
                 fn(position)
             }

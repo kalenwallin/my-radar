@@ -36,7 +36,7 @@ class Spotter internal constructor(
 
     var firstName = ""
     var lastName = ""
-    var lastNameSort = ""
+    private var lastNameSort = ""
     var reportAt = ""
     private var email = ""
     private var phone = ""
