@@ -138,8 +138,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             nexradColorLegend.updateAfterDownload()
             nexradState.oldProd = nexradState.product
         })
-//        nexradColorLegend.updateAfterDownload()
-//        nexradState.oldProd = nexradState.product
         NexradLayerDownload.download(
                 this,
                 nexradState.render,
@@ -274,7 +272,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         super.onPause()
     }
 
-    // https://developer.android.com/reference/android/app/Activity
     override fun onResume() {
         nexradUI.checkForAutoRefresh()
         nexradState.onResume()
