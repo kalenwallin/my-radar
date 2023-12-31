@@ -64,7 +64,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         if (!RadarPreferences.useJni) {
             NexradRenderUtilities.genMercator(RadarGeometry.dataByType[buffers.geotype]!!.lineData, buffers.floatBuffer, state.projectionNumbers, buffers.count)
         } else {
-            Jni.genMercato(
+            Jni.genMercator(
                     RadarGeometry.dataByType[buffers.geotype]!!.lineData,
                     buffers.floatBuffer,
                     state.projectionNumbers.xFloat,
