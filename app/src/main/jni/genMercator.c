@@ -19,9 +19,9 @@
 
 */
 
-#include "genMercato.h"
+#include "genMercator.h"
 
-JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genMercato(
+JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genMercator(
     JNIEnv * env,
     jclass clazz,
     jobject inputBuffer,
