@@ -206,7 +206,7 @@ public class LegendRenderer {
         float lLeft;
         float lTop;
         if (mStyles.fixedPosition != null) {
-            // use fied position
+            // use fixed position
             lLeft = mGraphView.getGraphContentLeft() + mStyles.margin + mStyles.fixedPosition.x;
             lTop = mGraphView.getGraphContentTop() + mStyles.margin + mStyles.fixedPosition.y;
         } else {
