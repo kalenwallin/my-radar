@@ -26,6 +26,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.util.To
 
+@Suppress("SpellCheckingInspection")
 object UtilitySpotter {
 
     internal val spotterList = mutableListOf<Spotter>()
