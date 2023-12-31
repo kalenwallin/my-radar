@@ -39,7 +39,9 @@ import androidx.appcompat.widget.AppCompatImageView;
 import joshuatee.wx.MyApplication;
 import joshuatee.wx.objects.ObjectDateTime;
 import joshuatee.wx.util.UtilityLog;
+import kotlin.Suppress;
 
+@Suppress(names = "SpellCheckingInspection")
 public class TouchImageView2 extends AppCompatImageView {
 
     //private static final String DEBUG = "DEBUG";
