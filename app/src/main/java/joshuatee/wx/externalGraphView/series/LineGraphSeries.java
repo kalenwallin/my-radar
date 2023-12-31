@@ -674,7 +674,7 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      * @param scrollToEnd   true => graphview will scroll to the end (maxX)
      * @param maxDataPoints if max data count is reached, the oldest data
      *                      value will be lost to avoid memory leaks
-     * @param silent        set true to avoid rerender the graph
+     * @param silent        set true to avoid re-render the graph
      */
     public void appendData(E dataPoint, boolean scrollToEnd, int maxDataPoints, boolean silent) {
         if (!isAnimationActive()) {
