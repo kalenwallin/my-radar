@@ -52,9 +52,9 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
     jobject colorBlueBuffer,
     jint productCode
  ) {
-    jbyte* color_r = (*env)->GetDirectBufferAddress(env, colorRedBuffer);
-    jbyte* color_g = (*env)->GetDirectBufferAddress(env, colorGreenBuffer);
-    jbyte* color_b = (*env)->GetDirectBufferAddress(env, colorBlueBuffer);
+    jbyte * color_r = (*env)->GetDirectBufferAddress(env, colorRedBuffer);
+    jbyte * color_g = (*env)->GetDirectBufferAddress(env, colorGreenBuffer);
+    jbyte * color_b = (*env)->GetDirectBufferAddress(env, colorBlueBuffer);
     color_r[0] = bgColorRed;
     color_g[0] = bgColorGreen;
     color_b[0] = bgColorBlue;
@@ -68,15 +68,15 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
     int color_for = 0;
     float bin_size_times_level_count;
     double W_180_DIV_PI = 180.0 / M_PI;
-    jfloat* rBuff = (*env)->GetDirectBufferAddress(env, radarBuffer);
-    jbyte* cBuff = (*env)->GetDirectBufferAddress(env, colorBuffer);
+    jfloat * rBuff = (*env)->GetDirectBufferAddress(env, radarBuffer);
+    jbyte * cBuff = (*env)->GetDirectBufferAddress(env, colorBuffer);
     int r_i = 0;
     int c_i = 0;
     int cur_level;
-    const char *src_path = (*env)->GetStringUTFChars(env, src, NULL);
-    jbyte* oBuff = (*env)->GetDirectBufferAddress(env, outputBuffer);
-    jbyte* iBuff = (*env)->GetDirectBufferAddress(env, inputBuffer);
-    FILE* fp_src = fopen(src_path, "r");
+    const char * src_path = (*env)->GetStringUTFChars(env, src, NULL);
+    jbyte * oBuff = (*env)->GetDirectBufferAddress(env, outputBuffer);
+    jbyte * iBuff = (*env)->GetDirectBufferAddress(env, inputBuffer);
+    FILE * fp_src = fopen(src_path, "r");
     if (fp_src == NULL) {
         return -1;
     }
@@ -97,7 +97,7 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
         //      perror("error reading file");
         //}
     }
-    BZ2_bzBuffToBuffDecompress((char*)oBuff, (unsigned int*)&ret_size, (char*)iBuff, length, 1, 0); // 1 for small, 0 verbosity
+    BZ2_bzBuffToBuffDecompress((char *)oBuff, (unsigned int *)&ret_size, (char *)iBuff, length, 1, 0);  // 1 for small, 0 verbosity
     int o_idx = 20;
     char array[2];
     array[0] = oBuff[o_idx++];
@@ -106,7 +106,7 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials (
     if (productCode == 2153 || productCode == 2154) {
         number_of_radials = 720;
     }
-    o_idx += 8; // skip 4 short or unsigned short
+    o_idx += 8;  // skip 4 short or unsigned short
     unsigned short number_of_rle_halfwords = 0;
     unsigned short tn = 0;
     unsigned short tn_next = 0;

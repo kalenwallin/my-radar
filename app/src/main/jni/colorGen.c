@@ -28,8 +28,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_colorGen(
     jint len,
     jbyteArray colorByteArray
 ) {
-    jbyte* cBuff = (*env)->GetDirectBufferAddress(env, colorByteBuffer);
-    jbyte* col_arr = (*env)->GetByteArrayElements(env, colorByteArray, 0);
+    jbyte * cBuff = (*env)->GetDirectBufferAddress(env, colorByteBuffer);
+    jbyte * col_arr = (*env)->GetByteArrayElements(env, colorByteArray, 0);
     int count = 0;
     for (int index = 0; index < len; index++) {
         cBuff[count] = col_arr[0];
