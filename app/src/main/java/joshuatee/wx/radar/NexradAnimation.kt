@@ -33,7 +33,6 @@ class NexradAnimation(
         val activity: VideoRecordActivity,
         private val nexradState: NexradStatePane,
         private val nexradUI: NexradUI
-        //val nexradArguments: NexradArguments
 ) {
 
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
