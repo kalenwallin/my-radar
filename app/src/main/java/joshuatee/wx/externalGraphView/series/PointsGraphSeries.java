@@ -42,7 +42,7 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
      * interface to implement a custom
      * drawing for the data points.
      */
-    public static interface CustomShape {
+    public interface CustomShape {
         /**
          * called when drawing a single data point.
          * use the x and y coordinates to draw your

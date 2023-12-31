@@ -121,10 +121,6 @@ public class SecondScale {
         mGraph.onDataChanged(false, false);
     }
 
-    //public void setYAxisBoundsManual(boolean mYAxisBoundsManual) {
-    //    this.mYAxisBoundsManual = mYAxisBoundsManual;
-    //}
-
     /**
      * set the min y bounds
      *
