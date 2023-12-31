@@ -73,7 +73,6 @@ object NotificationNhc {
     private fun sendNotification(context: Context, soundPref: Boolean, stormData: NhcStormDetails): String {
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
         val objectPendingIntents = ObjectPendingIntents(context, NhcStormActivity::class.java, NhcStormActivity.URL, stormData)
-        //val cancelString = stormData.id + stormData.dateTime
         val cancelString = stormData.stormId + stormData.advisoryIssuanceNumber
         if (!(NotificationPreferences.alertOnlyOnce && UtilityNotificationUtils.checkToken(context, cancelString))) {
             val sound = soundPref && !inBlackout
