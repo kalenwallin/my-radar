@@ -33,8 +33,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genMercator(
     jfloat oneDegreeScaleFactor,
     jint count
 ) {
-    jfloat* iBuff = (*env)->GetDirectBufferAddress(env, inputBuffer);
-    jfloat* oBuff = (*env)->GetDirectBufferAddress(env, outputBuffer);
+    jfloat * iBuff = (*env)->GetDirectBufferAddress(env, inputBuffer);
+    jfloat * oBuff = (*env)->GetDirectBufferAddress(env, outputBuffer);
     double W_180_DIV_PI = 180.0 / M_PI;
     double W_PI_DIV_360 = M_PI / 360.0;
     double W_PI_DIV_4 = M_PI / 4.0;
