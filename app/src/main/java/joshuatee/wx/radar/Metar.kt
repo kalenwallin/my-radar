@@ -68,14 +68,8 @@ internal object Metar {
             data[paneNumber].obsStateOld = rid
             val obsList = getNearbyObsSites(context, rid)
 
-            // OLD
-//            val html = "${GlobalVariables.nwsAWCwebsitePrefix}/adds/metars/index?submit=1&station_ids=$obsList&chk_metars=on".getHtml()
-//            val metarsTmp = html.parseColumn("<FONT FACE=\"Monospace,Courier\">(.*?)</FONT><BR>")
-
-            // NEW - current
             val html = "https://www.aviationweather.gov/cgi-bin/data/metar.php?ids=$obsList".getHtmlWithNewLine()
             val metarsTmp = html.split(GlobalVariables.newline)
-
             val metars = condense(metarsTmp)
             initObsMap(context)
             metars.forEach { z ->
@@ -136,7 +130,7 @@ internal object Metar {
                     } else {
                         Color.GREEN
                     }
-                    //  green, blue, red, and purple
+                    // green, blue, red, and purple
                     // VFR 	> 5 mi 	and > 3000 ft AGL
                     // Marginal VFR 	Between 3 and 5 mi 	and/or Between 1,000 and 3,000 ft AGL
                     // IFR 	1 mi or more but less than 3 mi 	and/or 500 ft or more but less than 1,000 ft
@@ -271,24 +265,6 @@ internal object Metar {
         }
         return obsSites[index]
     }
-
-    // OLD
-//    fun findClosestObsSite(context: Context, location: LatLon, index: Int = 0): RID {
-//        readData(context)
-//        var shortestDistance = 1000.00
-//        var currentDistance: Double
-//        var bestRid = -1
-//        metarSites.indices.forEach {
-//            currentDistance = LatLon.distance(location, metarSites[it].location, DistanceUnit.MILE)
-//            metarSites[it].distance = currentDistance
-//            if (currentDistance < shortestDistance) {
-//                shortestDistance = currentDistance
-//                bestRid = it
-//            }
-//        }
-//        // In the unlikely event no closest site is found just return the first one
-//        return if (bestRid == -1) metarSites[0] else metarSites[bestRid]
-//    }
 
     //
     // Returns a comma separated list of the closest obs to a particular radar site
