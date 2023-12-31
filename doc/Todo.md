@@ -19,6 +19,8 @@ CurrentConditions - metarSiteCache
 
 ## Bugs
 
+* [FIX] dual pane white bar
+* [FIX] usalerts on chromeOS, cards should take width
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender:
   data.wpcFrontBuffersList.forEach {
 * [FIX] nexrad with cities, zoom in on location and then long press to current radar - text objects
