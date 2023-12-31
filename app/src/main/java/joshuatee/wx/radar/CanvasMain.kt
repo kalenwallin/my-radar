@@ -182,7 +182,6 @@ object CanvasMain {
         val countState = 200000 // v3 205748
         var hwRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
         val countHw = 862208 // on disk size 3448832 yields  862208
-        val hwExtRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
         val countHwExt = 770048 // on disk 3080192 yields 770048
         val hwExtFileResId = R.raw.hwv4ext // 2016_04_06
         var lakesRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
