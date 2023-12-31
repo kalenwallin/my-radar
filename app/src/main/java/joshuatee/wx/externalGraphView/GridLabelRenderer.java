@@ -381,7 +381,7 @@ public class GridLabelRenderer {
         int size;
         int size2;
 
-        TypedArray array = null;
+        TypedArray array;
         try {
             array = mGraphView.getContext().obtainStyledAttributes(typedValue.data, new int[]{
                     android.R.attr.textColorPrimary

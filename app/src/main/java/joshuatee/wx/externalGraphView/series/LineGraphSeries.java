@@ -221,8 +221,8 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
         Iterator<E> values = getValues(minX, maxX);
 
         // draw background
-        double lastEndY = 0;
-        double lastEndX = 0;
+        double lastEndY;
+        double lastEndX;
 
         // draw data
         mPaint.setStrokeWidth(mStyles.thickness);
