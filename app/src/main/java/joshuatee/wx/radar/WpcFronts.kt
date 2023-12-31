@@ -202,10 +202,6 @@ object WpcFronts {
             pressureCenters.clear()
             fronts.clear()
             val urlBlob = GlobalVariables.nwsWPCwebsitePrefix + "/basicwx/coded_srp.txt"
-//            var html = urlBlob.getHtmlSep()
-//                              .replace("<br>", GlobalVariables.newline)
-//                              .replace(GlobalVariables.newline, GlobalVariables.sep)
-
             var html = urlBlob.getHtmlWithNewLine()
                     .replace(GlobalVariables.newline, GlobalVariables.sep)
 
