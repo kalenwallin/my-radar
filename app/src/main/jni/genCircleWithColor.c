@@ -51,12 +51,12 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
     jobject color_buff,
     jintArray colorIntArray
 ) {
-    jfloat* lBuff = (*env)->GetDirectBufferAddress(env, locationBuffer);
-    jshort* iBuff = (*env)->GetDirectBufferAddress(env, indexBuffer);
-    jbyte* cBuff = (*env)->GetDirectBufferAddress(env, color_buff);
-    jdouble* x_arr = (*env)->GetDoubleArrayElements(env, x, 0);
-    jdouble* y_arr = (*env)->GetDoubleArrayElements(env, y, 0);
-    jint* col_arrInt = (*env)->GetIntArrayElements(env, colorIntArray, 0);
+    jfloat * lBuff = (*env)->GetDirectBufferAddress(env, locationBuffer);
+    jshort * iBuff = (*env)->GetDirectBufferAddress(env, indexBuffer);
+    jbyte * cBuff = (*env)->GetDirectBufferAddress(env, color_buff);
+    jdouble * x_arr = (*env)->GetDoubleArrayElements(env, x, 0);
+    jdouble * y_arr = (*env)->GetDoubleArrayElements(env, y, 0);
+    jint * col_arrInt = (*env)->GetIntArrayElements(env, colorIntArray, 0);
     jbyte col_arr[3];
     double point_x;
     double point_y;

@@ -28,7 +28,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genIndex(
     jint len,
     jint breakSize
 ) {
-    jshort* iBuff = (*env)->GetDirectBufferAddress(env, indexBuffer);
+    jshort * iBuff = (*env)->GetDirectBufferAddress(env, indexBuffer);
     int i = 0;
     int incr = 0;
     int remainder = 0;
@@ -67,7 +67,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genIndexLine(
     jint len,
     jint breakSize
 ) {
-    jshort* iBuff = (*env)->GetDirectBufferAddress(env, indexBuffer);
+    jshort * iBuff = (*env)->GetDirectBufferAddress(env, indexBuffer);
     int i = 0;
     int incr = 0;
     int remainder = 0;
