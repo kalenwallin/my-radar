@@ -31,7 +31,7 @@ import java.util.concurrent.RejectedExecutionException
 class WXJobService : JobService() {
 
     override fun onStartJob(params: JobParameters): Boolean {
-        // Note: this is preformed on the main thread.
+        // Note: this is performed on the main thread.
         try {
             BackgroundFetch(this).getContent()
             UtilityLog.d("wx", "job service ran BackgroundFetch")

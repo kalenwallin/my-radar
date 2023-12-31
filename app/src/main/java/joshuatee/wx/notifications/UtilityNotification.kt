@@ -53,7 +53,6 @@ object UtilityNotification {
         channel.setSound(
                 Uri.parse(NotificationPreferences.notifSoundUri), AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-//                .setUsage(AudioAttributes.USAGE_NOTIFICATION_COMMUNICATION_INSTANT)
                 .build()
         )
         notificationManager.createNotificationChannel(channel)
