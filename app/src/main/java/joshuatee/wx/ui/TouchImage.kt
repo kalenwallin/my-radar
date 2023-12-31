@@ -85,10 +85,6 @@ class TouchImage {
     val currentZoom
         get() = img.currentZoom
 
-//    var maxZoom
-//        get() = img.maxZoom
-//        set(value) { img.maxZoom = value }
-
     val scrollPosition: PointF?
         get() = img.scrollPosition
 
