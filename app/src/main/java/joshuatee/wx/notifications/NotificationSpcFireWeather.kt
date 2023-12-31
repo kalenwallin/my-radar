@@ -37,6 +37,7 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.util.To
 
+@Suppress("SpellCheckingInspection")
 internal object NotificationSpcFireWeather {
 
     fun locationNeedsSpcFireWeather() = (0 until Location.numLocations).any {
