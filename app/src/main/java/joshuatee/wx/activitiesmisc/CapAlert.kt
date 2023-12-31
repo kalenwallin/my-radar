@@ -110,9 +110,6 @@ class CapAlert {
             capAlert.text += GlobalVariables.newline + GlobalVariables.newline
             capAlert.text += capAlert.instructions
             capAlert.text += GlobalVariables.newline + GlobalVariables.newline
-//            if (UIPreferences.nwsTextRemovelinebreaks) {
-//                capAlert.instructions = capAlert.instructions.replace("<br><br>", "<BR><BR>").replace("<br>", " ")
-//            }
             capAlert.points = capAlert.polygon.split(" ")
             return capAlert
         }
@@ -122,22 +119,12 @@ class CapAlert {
             val capAlert = CapAlert()
             capAlert.url = url
             val html = UtilityDownloadNws.getStringFromUrlSep(url)
-//            UtilityLog.d("wx", ":::" + url)
-//            val html = if (url.contains("urn:oid")) {
-//                UtilityDownloadNws.getStringFromUrlSep(url)
-//            } else {
-//                UtilityLog.d("wx", "::: SEP")
-//                url.getHtmlSep()
-//            }
             capAlert.points = getWarningsFromJson(html)
             capAlert.title = html.parse("\"headline\": \"(.*?)\"")
             capAlert.summary = html.parse("\"description\": \"(.*?)\"")
             capAlert.instructions = html.parse("\"instruction\": \"(.*?)\"")
             capAlert.area = html.parse("\"areaDesc\": \"(.*?)\"")
             capAlert.summary = capAlert.summary.removeLineBreaksCap()
-//            capAlert.summary = capAlert.summary.replace("\\n\\n", "ABC123")
-//            capAlert.summary = capAlert.summary.replace("\\n", " ")
-//            capAlert.summary = capAlert.summary.replace("ABC123", "\n\n")
             capAlert.vtec = UtilityString.parse(html, RegExp.warningVtecPattern)
             capAlert.instructions = capAlert.instructions.replace("\\n", " ")
 
@@ -190,7 +177,6 @@ class CapAlert {
             capAlert.extended += capAlert.motion + GlobalVariables.newline
             capAlert.extended += capAlert.vtec + GlobalVariables.newline
 
-//            capAlert.summary = capAlert.summary.replace("<br>\\*".toRegex(), "<br><br>*")
             return capAlert
         }
 
