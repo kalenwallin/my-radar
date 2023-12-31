@@ -35,6 +35,7 @@ object Jni {
     // Native code accessed via JNI was originally developed in 2014. At the time it was necessary for best performance.
     // years later gains in hardware and software make the gains negligible in most cases.
     // It is supported best effort and must be enabled in developer settings
+    // This is used for Level3 only.
     //
 
     init {
