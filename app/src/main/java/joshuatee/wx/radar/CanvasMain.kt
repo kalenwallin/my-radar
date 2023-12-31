@@ -206,11 +206,7 @@ object CanvasMain {
                     RadarGeometryTypeEnum.HwLines,
                     RadarGeometryTypeEnum.CountyLines,
                     RadarGeometryTypeEnum.StateLines,
-                    RadarGeometryTypeEnum.LakeLines,
-//                    GeographyType.HIGHWAYS,
-//                    GeographyType.COUNTY_LINES,
-//                    GeographyType.STATE_LINES,
-//                    GeographyType.LAKES
+                    RadarGeometryTypeEnum.LakeLines
             )) {
                 when (type) {
                     RadarGeometryTypeEnum.StateLines -> {
@@ -228,12 +224,6 @@ object CanvasMain {
                             loadBuffer(context.resources, fileIds[s], hwRelativeBuffer, countArr[s])
                         }
                     }
-
-//                    GeographyType.HIGHWAYS_EXTENDED -> {
-//                        for (s in intArrayOf(6)) {
-//                            loadBuffer(context.resources, fileIds[s], hwExtRelativeBuffer, countArr[s])
-//                        }
-//                    }
 
                     RadarGeometryTypeEnum.LakeLines -> {
                         lakesRelativeBuffer = ByteBuffer.allocateDirect(4 * countLakes)
