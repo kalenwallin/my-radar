@@ -40,7 +40,7 @@ class RecyclerViewGeneric(activity: Activity, resourceId: Int) {
         recyclerView.scrollToPosition(position)
     }
 
-    var adapter
+    var adapter: RecyclerView.Adapter<*>?
         get() = recyclerView.adapter
         set(value) {
             recyclerView.adapter = value
