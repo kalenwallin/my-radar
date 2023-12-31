@@ -35,8 +35,9 @@ internal object CitiesExtended {
     fun create(context: Context) {
         if (labels.isEmpty()) {
             var tokens: Array<String>
-            val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.cityall)
-            val lines = text.split("\n").dropLastWhile { it.isEmpty() }
+//            val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.cityall)
+//            val lines = text.split("\n").dropLastWhile { it.isEmpty() }
+            val lines = UtilityIO.rawFileToStringArrayFromResource(context.resources, R.raw.cityall)
             labels = Array(lines.size) { "" }
             lat = DoubleArray(lines.size)
             lon = DoubleArray(lines.size)
