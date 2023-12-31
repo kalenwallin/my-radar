@@ -78,7 +78,7 @@ object CanvasCreate {
             } else {
                 CanvasLevel2.decodeAndPlot(context, bitmapCanvas, product)
             }
-            CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, false)
+            CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
             bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
             layers.add(colorDrawable)
             layers.add(BitmapDrawable(context.resources, bitmapCanvas))
@@ -110,7 +110,7 @@ object CanvasCreate {
         } else {
             CanvasLevel2.decodeAndPlot(context, bitmapCanvas, product)
         }
-        CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize, false)
+        CanvasMain.addCanvasItems(context, bitmapCanvas, scaleType, radarSite, citySize)
         bitmapCanvas = UtilityImg.drawText(context, bitmapCanvas)
         layers.add(colorDrawable)
         layers.add(BitmapDrawable(context.resources, bitmapCanvas))

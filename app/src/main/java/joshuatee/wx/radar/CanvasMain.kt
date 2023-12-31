@@ -98,7 +98,6 @@ object CanvasMain {
             projectionType: ProjectionType,
             radarSite: String,
             citySize: Int,
-            isInteractive: Boolean
     ) {
         // FIXME use this instead of radarSite and projectionType
         val projectionNumbers = ProjectionNumbers(radarSite, projectionType)
