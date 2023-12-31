@@ -51,8 +51,6 @@ object UIPreferences {
     var translateText = false
     private var nwsTextRemovelinebreaks = false
     var recordScreenShare = false
-
-    //    var prefPreventAccidentalExit = false
     var backgroundColor = Color.WHITE
     var colorNotif = 0
     var colorBlack = 0
@@ -150,7 +148,6 @@ object UIPreferences {
         translateText = Utility.readPref(context, "TRANSLATE_TEXT", "false").startsWith("t")
         nwsTextRemovelinebreaks = Utility.readPref(context, "NWS_TEXT_REMOVELINEBREAKS", "true").startsWith("t")
         recordScreenShare = Utility.readPref(context, "RECORD_SCREEN_SHARE", "true").startsWith("t")
-//        prefPreventAccidentalExit = Utility.readPref(context, "PREF_PREVENT_ACCIDENTAL_EXIT", "true").startsWith("t")
         dualpaneRadarIcon = Utility.readPref(context, "DUALPANE_RADAR_ICON", "false").startsWith("t")
         hideTopToolbar = Utility.readPref(context, "HIDE_TOP_TOOLBAR", "false").startsWith("t")
         colorNotif = ContextCompat.getColor(context, R.color.primary_dark_blue)
@@ -194,7 +191,6 @@ object UIPreferences {
         cardElevation = elevationPref
         fabElevation = elevationPref
         fabElevationDepressed = elevationPref * 2
-//        iconsEvenSpaced = getInitialPreference("UI_ICONS_EVENLY_SPACED", "false")
         simpleMode = getInitialPreference("SIMPLE_MODE", "false")
         checkspc = getInitialPreference("CHECKSPC", "false")
         checkwpc = getInitialPreference("CHECKWPC", "false")
