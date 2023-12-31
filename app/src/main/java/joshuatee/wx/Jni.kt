@@ -36,23 +36,6 @@ object Jni {
         System.loadLibrary("radial")
     }
 
-//    external fun level2GenRadials(
-//        radarFloatBuffer: ByteBuffer,
-//        radarColorBuffer: ByteBuffer,
-//        binWord: ByteBuffer,
-//        radialStartAngle: ByteBuffer,
-//        radials: Int,
-//        numberOfRangeBins: Int,
-//        bsize: Float,
-//        bgColorRed: Byte,
-//        bgColorGreen: Byte,
-//        bgColorBlue: Byte,
-//        colormapRed: ByteBuffer,
-//        colormapGreen: ByteBuffer,
-//        colormapBlue: ByteBuffer,
-//        productCode: Int
-//    ): Int
-
     external fun decode8BitAndGenRadials(
             src: String,
             seekStart: Long,
