@@ -77,7 +77,6 @@ class NexradStatePane(
                     params.height = MyApplication.dm.heightPixels / 2
                 }
                 params.width = MyApplication.dm.widthPixels / 2
-            } else if (numberOfPanes == 2) {
             }
         }
         wxglSurfaceViews.indices.forEach {
