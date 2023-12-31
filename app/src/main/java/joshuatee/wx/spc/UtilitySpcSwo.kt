@@ -32,7 +32,6 @@ internal object UtilitySpcSwo {
     // https://www.spc.noaa.gov/partners/outlooks/state/images/MS_swody1_TORN.png
     fun getSwoStateUrl(state: String, day: String): List<String> = when (day) {
         "1", "2" -> listOf(
-                // "${GlobalVariables.nwsSPCwebsitePrefix}/public/state/images/" + state + "_swody" + day + ".png",
                 "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + ".png",
                 "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + "_TORN.png",
                 "${GlobalVariables.nwsSPCwebsitePrefix}/partners/outlooks/state/images/" + state + "_swody" + day + "_HAIL.png",
