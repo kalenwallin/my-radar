@@ -39,7 +39,7 @@ public class DefaultLabelFormatter implements LabelFormatter {
     /**
      * number formatter for x and y values
      */
-    protected NumberFormat[] mNumberFormatter = new NumberFormat[2];
+    protected final NumberFormat[] mNumberFormatter = new NumberFormat[2];
 
     /**
      * reference to the viewport of the

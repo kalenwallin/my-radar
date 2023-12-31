@@ -502,7 +502,7 @@ public class Viewport {
      * left = minX, right = maxX
      * bottom = minY, top = maxY
      */
-    protected RectD mCurrentViewport = new RectD();
+    protected final RectD mCurrentViewport = new RectD();
 
     /**
      * maximum allowed viewport size (horizontal)
@@ -523,7 +523,7 @@ public class Viewport {
      * left = minX, right = maxX
      * bottom = minY, top = maxY
      */
-    protected RectD mCompleteRange = new RectD();
+    protected final RectD mCompleteRange = new RectD();
 
     /**
      * flag whether scaling is currently active
@@ -549,17 +549,17 @@ public class Viewport {
     /**
      * gesture detector to detect scrolling
      */
-    protected GestureDetector mGestureDetector;
+    protected final GestureDetector mGestureDetector;
 
     /**
      * detect scaling
      */
-    protected ScaleGestureDetector mScaleGestureDetector;
+    protected final ScaleGestureDetector mScaleGestureDetector;
 
     /**
      * not used - for fling
      */
-    protected OverScroller mScroller;
+    protected final OverScroller mScroller;
 
     /**
      * not used

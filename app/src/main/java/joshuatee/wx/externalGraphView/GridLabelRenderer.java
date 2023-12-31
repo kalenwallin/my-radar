@@ -203,7 +203,7 @@ public class GridLabelRenderer {
      * wraps the styles regarding the
      * grid and labels
      */
-    protected Styles mStyles;
+    protected final Styles mStyles;
 
     /**
      * reference to graphview

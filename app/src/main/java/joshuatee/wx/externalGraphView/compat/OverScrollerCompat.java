@@ -21,8 +21,6 @@
 
 package joshuatee.wx.externalGraphView.compat;
 
-import android.annotation.TargetApi;
-import android.os.Build;
 import android.widget.OverScroller;
 
 /**

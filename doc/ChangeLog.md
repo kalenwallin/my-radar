@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55863 2022_12_30
+## 55863 2022_12_31
 
 * [REF] move UtilityNotification.storeWatchMcdLatLon to LatLon.storeWatchMcdLatLon (to match other
   versions)

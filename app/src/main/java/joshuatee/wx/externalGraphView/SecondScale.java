@@ -50,7 +50,7 @@ public class SecondScale {
      * array of series for the second
      * scale
      */
-    protected List<Series> mSeries;
+    protected final List<Series> mSeries;
 
     /**
      * flag whether the y axis bounds
@@ -63,9 +63,9 @@ public class SecondScale {
     /**
      *
      */
-    protected RectD mCompleteRange = new RectD();
+    protected final RectD mCompleteRange = new RectD();
 
-    protected RectD mCurrentViewport = new RectD();
+    protected final RectD mCurrentViewport = new RectD();
 
     /**
      * label formatter for the y labels
