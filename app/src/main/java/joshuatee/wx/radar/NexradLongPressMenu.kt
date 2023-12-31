@@ -106,10 +106,6 @@ class NexradLongPressMenu(val activity: Activity, val nexradState: NexradState, 
         ) {
             longPressList.clear()
             val dist = LatLon.distance(LatLon(locX, locY), latLon, DistanceUnit.MILE)
-//            val ridX = To.double(UtilityLocation.getRadarSiteX(radarSite))
-//            val ridY = -1.0 * To.double(UtilityLocation.getRadarSiteY(radarSite))
-//            val distRid = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.MILE)
-//            val distRidKm = LatLon.distance(LatLon(ridX, ridY), latLon, DistanceUnit.KM)
             val radarSiteLatLon = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
             val distRid = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.MILE)
             val distRidKm = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.KM)
