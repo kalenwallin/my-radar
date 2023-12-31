@@ -60,7 +60,6 @@ object NotificationLocal {
         var notificationUrls = ""
         val oldNotifStr = Utility.readPref(context, "NOTIF_STR", "")
         val inBlackout = UtilityNotificationUtils.checkBlackOut()
-        //val tornadoWarningString = "Tornado Warning"
         //
         // if locations are enabled for a valid location
         //
