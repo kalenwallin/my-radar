@@ -140,7 +140,6 @@ class SettingsNotificationsActivity : BaseActivity() {
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Select Tone")
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, uri)
-//        startActivityForResult(intent, 1)
         startForResult.launch(intent)
     }
 
