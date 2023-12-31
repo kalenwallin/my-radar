@@ -116,7 +116,6 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun showAlreadyThere(product: String, dialog: DialogInterface) {
         dialog.dismiss()
-//        val rootView: View = window.decorView.findViewById(android.R.id.content)
         PopupMessage(recyclerView.get(), "$product already in playlist", PopupMessage.short)
     }
 
