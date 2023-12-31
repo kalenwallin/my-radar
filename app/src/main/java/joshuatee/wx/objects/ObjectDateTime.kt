@@ -39,6 +39,7 @@ class ObjectDateTime() {
 
     constructor(hours: Int, minutes: Int) : this() {
         this.dateTime = LocalDate.now().atTime(hours, minutes)
+//        this.dateTime = LocalDate.now(ZoneId.of("UTC")).atTime(hours, minutes)
     }
 
     override fun toString(): String = dateTime.toString()
@@ -110,6 +111,8 @@ class ObjectDateTime() {
 
         // is t1 greater then t2 by m minutes
         fun timeDifference(t1: LocalDateTime, t2: LocalDateTime, m: Int): Boolean = Duration.between(t1, t2).toMinutes() > m * -1
+
+        fun offsetFromUtcInSeconds() = ZonedDateTime.now().offset.totalSeconds
 
         //
         // Misc
