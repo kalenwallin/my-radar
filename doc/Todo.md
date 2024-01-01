@@ -1,5 +1,6 @@
 # TODOs
 
+* check for and then remove in storepref LOC1_NWS and NWS1_STATE (and STATE*)
 * Remove redundant RadarPrefs such as county
 * Animate buttons in goes not working as intended. stop once animating should show latest image,
   play after pause should start from where it was
