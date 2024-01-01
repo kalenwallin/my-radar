@@ -26,7 +26,7 @@ import android.graphics.drawable.AnimationDrawable
 
 object ObjectModelGet {
 
-    fun getImage(objectModel: ObjectModel, index: Int, overlayImg: List<String>): Bitmap {
+    fun image(objectModel: ObjectModel, index: Int, overlayImg: List<String>): Bitmap {
         objectModel.currentParam = objectModel.displayData.param[index]
         return when (objectModel.modelType) {
             ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.getImage(objectModel.activity, objectModel, objectModel.time)
@@ -39,7 +39,7 @@ object ObjectModelGet {
         }
     }
 
-    fun getAnimate(objectModel: ObjectModel, index: Int, overlayImg: List<String>): AnimationDrawable {
+    fun animate(objectModel: ObjectModel, index: Int, overlayImg: List<String>): AnimationDrawable {
         objectModel.currentParam = objectModel.displayData.param[index]
         return when (objectModel.modelType) {
             ModelType.WPCGEFS -> UtilityModels.getAnimation(objectModel.activity, objectModel, UtilityModelWpcGefsInputOutput::getImage)
@@ -52,7 +52,7 @@ object ObjectModelGet {
         }
     }
 
-    fun getRunTime(objectModel: ObjectModel) = when (objectModel.modelType) {
+    fun runTime(objectModel: ObjectModel) = when (objectModel.modelType) {
         ModelType.WPCGEFS -> UtilityModelWpcGefsInputOutput.runTime
         ModelType.ESRL -> UtilityModelEsrlInputOutput.getRunTime(objectModel.model, objectModel.displayData.param[0])
         ModelType.NSSL -> UtilityModelNsslWrfInputOutput.runTime(objectModel)
