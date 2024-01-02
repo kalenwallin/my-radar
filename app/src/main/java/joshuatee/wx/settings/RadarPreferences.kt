@@ -48,7 +48,6 @@ object RadarPreferences {
     var swo = false
     var cities = false
     var locDot = false
-    var lakes = false
     var countyLabels = false
     var countyHires = false
     var stateHires = false
@@ -131,7 +130,6 @@ object RadarPreferences {
         swo = getInitialPreference("RADAR_SHOW_SWO", "false")
         cities = getInitialPreference("COD_CITIES_DEFAULT", "")
         locDot = getInitialPreference("COD_LOCDOT_DEFAULT", "true")
-        lakes = getInitialPreference("COD_LAKES_DEFAULT", "false")
         watMcd = getInitialPreference("RADAR_SHOW_WATCH", "false")
         mpd = getInitialPreference("RADAR_SHOW_MPD", "false")
         sti = getInitialPreference("RADAR_SHOW_STI", "false")
