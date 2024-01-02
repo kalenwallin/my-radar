@@ -203,7 +203,6 @@ object Location {
                 val locLabelCurrent = Utility.readPref(context, "LOC" + jStr + "_LABEL", "")
                 val nwsCurrent = Utility.readPref(context, "NWS$jStr", "")
                 val ridCurrent = Utility.readPref(context, "RID$jStr", "")
-                val nwsStateCurrent = Utility.readPref(context, "NWS" + jStr + "_STATE", "")
                 val alertNotificationCurrent = Utility.readPref(context, "ALERT" + jStr + "_NOTIFICATION", "false")
                 val alertNotificationRadarCurrent = Utility.readPref(context, "ALERT_NOTIFICATION_RADAR$jStr", "false")
                 val alertCcNotificationCurrent = Utility.readPref(context, "ALERT_CC" + jStr + "_NOTIFICATION", "false")
@@ -228,7 +227,6 @@ object Location {
                 Utility.writePref(context, "LOC" + iStr + "_LABEL", locLabelCurrent)
                 Utility.writePref(context, "NWS$iStr", nwsCurrent)
                 Utility.writePref(context, "RID$iStr", ridCurrent)
-                Utility.writePref(context, "NWS" + iStr + "_STATE", nwsStateCurrent)
                 setNumLocations(context, locNumIntCurrent - 1)
                 i += 1
             }

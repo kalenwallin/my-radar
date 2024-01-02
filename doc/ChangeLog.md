@@ -2,13 +2,20 @@
 
 # Developer ChangeLog
 
-## 55865 2022_12_31
+## 55865 2024_01_01
 
-## 55864 2022_12_31
+* [REF] remove the following from UtilityStorePreferences.kt
+
+```
+-            editor.putString("LOC1_NWS", "OUN")
+-            editor.putString("NWS1_STATE", "OK")
+```
+
+## 55864 2023_12_31
 
 * [REF] cleanup
 
-## 55863 2022_12_31
+## 55863 2023_12_31
 
 * [REF] move UtilityNotification.storeWatchMcdLatLon to LatLon.storeWatchMcdLatLon (to match other
   versions)
@@ -16,7 +23,7 @@
 * [REF] sync up UtilitySpcStormReports.kt and StormReport.kt with other versions
 * [REF] remove remnants of deprecated option: UIPreferences.iconsEvenSpaced
 
-## 55862 2022_12_30
+## 55862 2023_12_30
 
 * [REF] in gradle.properties, comment out `android.enableJetifier=true`, the default is `false`
 * [ADD] Hourly graph: remove the following external dependency and integrate the APL2.0 licensed

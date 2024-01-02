@@ -49,13 +49,11 @@ object UtilityStorePreferences {
             editor.putInt("LOC_NUM_INT", 1)
             editor.putString("LOC1_X", "35.231")
             editor.putString("LOC1_Y", "-97.451")
-            editor.putString("LOC1_NWS", "OUN")
             editor.putString("LOC1_LABEL", "home")
             editor.putString("STATE", "Oklahoma")
             editor.putString("STATE_CODE", "OK")
             editor.putString("NWS1", "OUN")
             editor.putString("RID1", "TLX")
-            editor.putString("NWS1_STATE", "OK")
             editor.putString("THEME_BLUE", "whiteNew")
             editor.putString("NWS_RADAR_BG_BLACK", "true")
             // NCEP default to GFS
