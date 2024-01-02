@@ -169,7 +169,7 @@ object RadarPreferences {
         uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
         useJni = getInitialPreference("RADAR_USE_JNI", "false")
         drawToolColor = getInitialPreference("DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
-        blackBg = getInitialPreference("NWS_RADAR_BG_BLACK", "")
+        blackBg = getInitialPreference("NWS_RADAR_BG_BLACK", "true")
 
         if (UtilityUI.isTablet()) {
             wxoglSizeDefault = 8

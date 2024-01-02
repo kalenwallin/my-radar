@@ -52,8 +52,8 @@ object UtilityStorePreferences {
             editor.putString("LOC1_LABEL", "home")
             editor.putString("NWS1", "OUN")
             editor.putString("RID1", "TLX")
-            editor.putString("THEME_BLUE", "whiteNew")
-            editor.putString("NWS_RADAR_BG_BLACK", "true")
+//            editor.putString("THEME_BLUE", "whiteNew")
+//            editor.putString("NWS_RADAR_BG_BLACK", "true")
             // NCEP default to GFS
             editor.putInt("MODEL_NCEP1_INDEX", 4)
             editor.putInt("MODEL_NCEP2_INDEX", 4)
