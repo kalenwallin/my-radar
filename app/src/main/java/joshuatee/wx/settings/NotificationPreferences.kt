@@ -78,7 +78,7 @@ object NotificationPreferences {
         alertNhcAtlNotification = getInitialPreference("ALERT_NHC_ATL_NOTIFICATION", "false")
         alertAutocancel = getInitialPreference("ALERT_AUTOCANCEL", "false")
         alertBlackout = getInitialPreference("ALERT_BLACKOUT", "false")
-        alertOnlyOnce = getInitialPreference("ALERT_ONLYONCE", "false")
+        alertOnlyOnce = getInitialPreference("ALERT_ONLYONCE", "true")
         notifSoundUri = getInitialPreferenceString("NOTIF_SOUND_URI", "")
         if (notifSoundUri == "") {
             notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()

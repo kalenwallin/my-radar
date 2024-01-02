@@ -75,7 +75,8 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
                 "LIGHTNING_USE_GOES",
                 "SHOW_RADAR_WHEN_PAN",
                 "ALERT_BLACKOUT_TORNADO",
-                "LOCK_TOOLBARS"
+                "LOCK_TOOLBARS",
+                "ALERT_ONLYONCE"
         )
         checkBox.isChecked = Utility.readPref(context, pref, java.lang.Boolean.toString(truePrefs.contains(pref))) == "true"
                 || (pref.startsWith(UtilityNavDrawer.getPrefVar("")) && Utility.readPref(context, pref, "") != "false")
