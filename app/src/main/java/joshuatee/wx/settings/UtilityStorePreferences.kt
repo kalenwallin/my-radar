@@ -50,8 +50,6 @@ object UtilityStorePreferences {
             editor.putString("LOC1_X", "35.231")
             editor.putString("LOC1_Y", "-97.451")
             editor.putString("LOC1_LABEL", "home")
-            editor.putString("STATE", "Oklahoma")
-            editor.putString("STATE_CODE", "OK")
             editor.putString("NWS1", "OUN")
             editor.putString("RID1", "TLX")
             editor.putString("THEME_BLUE", "whiteNew")

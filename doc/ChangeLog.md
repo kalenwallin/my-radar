@@ -9,6 +9,8 @@
 ```
 -            editor.putString("LOC1_NWS", "OUN")
 -            editor.putString("NWS1_STATE", "OK")
+-            editor.putString("STATE", "Oklahoma")
+-            editor.putString("STATE_CODE", "OK")
 ```
 
 ## 55864 2023_12_31
