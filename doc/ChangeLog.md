@@ -13,6 +13,8 @@
 -            editor.putString("STATE_CODE", "OK")
 -            editor.putString("THEME_BLUE", "whiteNew")
 -            editor.putString("NWS_RADAR_BG_BLACK", "true")
+-            editor.putInt("ALERT_BLACKOUT_AM", 7)
+-            editor.putInt("ALERT_BLACKOUT_PM", 22)
 ```
 
 ## 55864 2023_12_31
