@@ -87,15 +87,15 @@ public class DefaultLabelFormatter implements LabelFormatter {
         int i = isValueX ? 1 : 0;
         if (mNumberFormatter[i] == null) {
             mNumberFormatter[i] = NumberFormat.getNumberInstance();
-            double highestvalue = isValueX ? mViewport.getMaxX(false) : mViewport.getMaxY(false);
-            double lowestvalue = isValueX ? mViewport.getMinX(false) : mViewport.getMinY(false);
-            if (highestvalue - lowestvalue < 0.1) {
+            double highestValue = isValueX ? mViewport.getMaxX(false) : mViewport.getMaxY(false);
+            double lowestValue = isValueX ? mViewport.getMinX(false) : mViewport.getMinY(false);
+            if (highestValue - lowestValue < 0.1) {
                 mNumberFormatter[i].setMaximumFractionDigits(6);
-            } else if (highestvalue - lowestvalue < 1) {
+            } else if (highestValue - lowestValue < 1) {
                 mNumberFormatter[i].setMaximumFractionDigits(4);
-            } else if (highestvalue - lowestvalue < 20) {
+            } else if (highestValue - lowestValue < 20) {
                 mNumberFormatter[i].setMaximumFractionDigits(3);
-            } else if (highestvalue - lowestvalue < 100) {
+            } else if (highestValue - lowestValue < 100) {
                 mNumberFormatter[i].setMaximumFractionDigits(1);
             } else {
                 mNumberFormatter[i].setMaximumFractionDigits(0);
