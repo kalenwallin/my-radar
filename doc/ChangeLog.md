@@ -20,6 +20,7 @@
 -            editor.putString("LOCK_TOOLBARS", "true")
 -            editor.putString("RADAR_SHOW_COUNTY", "true")
 -            editor.putString("ALERT_ONLYONCE", "true")
+-            editor.putString("ALERT_AUTOCANCEL", "true")
 
 
 ```

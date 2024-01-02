@@ -76,7 +76,7 @@ object NotificationPreferences {
         alertBlackoutTornado = getInitialPreference("ALERT_BLACKOUT_TORNADO", "true")
         alertNhcEpacNotification = getInitialPreference("ALERT_NHC_EPAC_NOTIFICATION", "false")
         alertNhcAtlNotification = getInitialPreference("ALERT_NHC_ATL_NOTIFICATION", "false")
-        alertAutocancel = getInitialPreference("ALERT_AUTOCANCEL", "false")
+        alertAutocancel = getInitialPreference("ALERT_AUTOCANCEL", "true")
         alertBlackout = getInitialPreference("ALERT_BLACKOUT", "false")
         alertOnlyOnce = getInitialPreference("ALERT_ONLYONCE", "true")
         notifSoundUri = getInitialPreferenceString("NOTIF_SOUND_URI", "")
