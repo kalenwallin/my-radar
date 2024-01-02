@@ -11,6 +11,8 @@
 -            editor.putString("NWS1_STATE", "OK")
 -            editor.putString("STATE", "Oklahoma")
 -            editor.putString("STATE_CODE", "OK")
+-            editor.putString("THEME_BLUE", "whiteNew")
+-            editor.putString("NWS_RADAR_BG_BLACK", "true")
 ```
 
 ## 55864 2023_12_31
