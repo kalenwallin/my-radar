@@ -43,7 +43,6 @@ object UtilityStorePreferences {
             editor.putString("ALERT_NOTIFICATION_SOUND1", "false")
             editor.putInt("ALERT_NOTIFICATION_INTERVAL", 12)
             editor.putString("ALERT_BLACKOUT", "false")
-            editor.putString("ALERT_BLACKOUT_TORNADO", "true")
             editor.putInt("LOC_NUM_INT", 1)
             editor.putString("LOC1_X", "35.231")
             editor.putString("LOC1_Y", "-97.451")

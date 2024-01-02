@@ -15,6 +15,8 @@
 -            editor.putString("NWS_RADAR_BG_BLACK", "true")
 -            editor.putInt("ALERT_BLACKOUT_AM", 7)
 -            editor.putInt("ALERT_BLACKOUT_PM", 22)
+-            editor.putString("ALERT_BLACKOUT_TORNADO", "true")
+
 ```
 
 ## 55864 2023_12_31

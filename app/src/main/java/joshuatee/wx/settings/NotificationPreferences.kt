@@ -73,7 +73,7 @@ object NotificationPreferences {
         alertSpcSwoNotification = getInitialPreference("ALERT_SPCSWO_NOTIFICATION", "false")
         alertSpcSwoSlightNotification = getInitialPreference("ALERT_SPCSWO_SLIGHT_NOTIFICATION", "false")
         alertWpcMpdNotification = getInitialPreference("ALERT_WPCMPD_NOTIFICATION", "false")
-        alertBlackoutTornado = getInitialPreference("ALERT_BLACKOUT_TORNADO", "false")
+        alertBlackoutTornado = getInitialPreference("ALERT_BLACKOUT_TORNADO", "true")
         alertNhcEpacNotification = getInitialPreference("ALERT_NHC_EPAC_NOTIFICATION", "false")
         alertNhcAtlNotification = getInitialPreference("ALERT_NHC_ATL_NOTIFICATION", "false")
         alertAutocancel = getInitialPreference("ALERT_AUTOCANCEL", "false")
