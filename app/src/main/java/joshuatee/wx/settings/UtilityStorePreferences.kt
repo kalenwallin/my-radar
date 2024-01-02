@@ -34,7 +34,6 @@ object UtilityStorePreferences {
             // Define the default location
             editor.putString("ALERT_ONLYONCE", "true")
             editor.putString("ALERT_AUTOCANCEL", "true")
-            editor.putString("RADAR_SHOW_COUNTY", "true")
             editor.putString("ALERT1_NOTIFICATION", "false")
             editor.putString("ALERT_CC1_NOTIFICATION", "false")
             editor.putString("ALERT_7DAY_1_NOTIFICATION", "false")

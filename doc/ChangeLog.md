@@ -18,6 +18,7 @@
 -            editor.putString("ALERT_BLACKOUT_TORNADO", "true")
 -            editor.putString("ALERT_BLACKOUT", "false")
 -            editor.putString("LOCK_TOOLBARS", "true")
+-            editor.putString("RADAR_SHOW_COUNTY", "true")
 
 ```
 

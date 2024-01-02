@@ -59,6 +59,7 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
         checkBox.gravity = Gravity.CENTER_VERTICAL
         val truePrefs = listOf(
                 "COD_HW_DEFAULT",
+                "RADAR_SHOW_COUNTY",
                 "DUALPANE_SHARE_POSN",
                 "UNITS_F",
                 "UNITS_M",
