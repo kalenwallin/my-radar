@@ -56,7 +56,7 @@ object GlobalDictionaries {
             "HI" to "DS.p59hi",
             "DVL" to "DS.134il",
             "EET" to "DS.135et",
-            "DSPFIXME" to "DS.138dp",
+            "DSP FIXME" to "DS.138dp",
             "TZ0" to "DS.180z0",
             "TZ1" to "DS.180z1",
             "TZ2" to "DS.180z2",

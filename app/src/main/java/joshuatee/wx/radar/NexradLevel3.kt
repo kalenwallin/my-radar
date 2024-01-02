@@ -35,6 +35,7 @@ import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import java.util.Locale
 
+@Suppress("SpellCheckingInspection")
 class NexradLevel3 internal constructor() {
 
     // https://www.roc.noaa.gov/WSR88D/BuildInfo/Files.aspx

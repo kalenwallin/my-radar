@@ -13,6 +13,8 @@
  * TECHNICAL SUPPORT TO USERS.
  */
 
+@file:Suppress("SpellCheckingInspection")
+
 package joshuatee.wx.radar
 
 import android.content.Context
@@ -28,7 +30,6 @@ import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.externalBzip2.CBZip2InputStream
 
-@Suppress("SpellCheckingInspection")
 internal object NexradLevel2Util {
 
     /**

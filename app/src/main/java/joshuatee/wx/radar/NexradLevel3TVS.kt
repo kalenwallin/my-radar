@@ -19,6 +19,8 @@
 
 */
 
+@file:Suppress("SpellCheckingInspection")
+
 package joshuatee.wx.radar
 
 import joshuatee.wx.external.ExternalGeodeticCalculator
