@@ -178,7 +178,7 @@ object UIPreferences {
         tabHeaders[2] = Utility.readPref(context, "TAB3_HEADER", "MISC")
         widgetPreventTap = getInitialPreference("UI_WIDGET_PREVENT_TAP", "")
         fullscreenMode = getInitialPreference("FULLSCREEN_MODE", "false")
-        lockToolbars = getInitialPreference("LOCK_TOOLBARS", "false")
+        lockToolbars = getInitialPreference("LOCK_TOOLBARS", "true")
         unitsM = getInitialPreference("UNITS_M", "true")
         unitsF = getInitialPreference("UNITS_F", "true")
         widgetTextColor = getInitialPreference("WIDGET_TEXT_COLOR", Color.WHITE)
