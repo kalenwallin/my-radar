@@ -19,6 +19,7 @@
 
 */
 
+
 package joshuatee.wx.radar
 
 import java.io.BufferedInputStream
@@ -39,6 +40,7 @@ import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMath
 
+@Suppress("SpellCheckingInspection")
 internal object CanvasRadial4Bit {
 
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {

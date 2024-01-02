@@ -32,6 +32,7 @@ import joshuatee.wx.removeLineBreaksCap
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.UtilityString
 
+@Suppress("SpellCheckingInspection")
 class CapAlert {
 
     var text = ""
