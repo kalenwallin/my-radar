@@ -16,6 +16,7 @@
 -            editor.putInt("ALERT_BLACKOUT_AM", 7)
 -            editor.putInt("ALERT_BLACKOUT_PM", 22)
 -            editor.putString("ALERT_BLACKOUT_TORNADO", "true")
+-            editor.putString("ALERT_BLACKOUT", "false")
 
 ```
 
