@@ -4,6 +4,33 @@
 
 ## 55867 2024_01_03
 
+* [REF] Android Studio migration plus optional build.gradle migrations as follows
+
+```
+-        classpath 'com.android.tools.build:gradle:8.2.0'
++        classpath 'com.android.tools.build:gradle:8.2.1'
+
+-    aaptOptions {
+-        additionalParameters "--no-version-vectors"
+-    }
+
+-    lintOptions {
+-        disable 'Typos'
+-        checkReleaseBuilds false
+-        abortOnError false
+-    }
+
++    androidResources {
++        additionalParameters '--no-version-vectors'
++    }
++    lint {
++        abortOnError false
++        checkReleaseBuilds false
++        disable 'Typos'
++    }
+
+```
+
 ## 55866 2024_01_03
 
 * [FIX] In GOES, move share icon to submenu as when animating pause icon was not showing on some

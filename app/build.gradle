@@ -74,9 +74,6 @@ android {
     }
 
     // Flag to tell aapt to keep the attribute ids around - (2016_02_25 add 23.2 )
-    aaptOptions {
-        additionalParameters "--no-version-vectors"
-    }
 
     buildTypes {
         release {
@@ -87,11 +84,6 @@ android {
         }
     }
 
-    lintOptions {
-        disable 'Typos'
-        checkReleaseBuilds false
-        abortOnError false
-    }
 
     // Enables Jetpack Compose for this module
     /*buildFeatures {
@@ -107,6 +99,14 @@ android {
 
     kotlinOptions {
         jvmTarget = "1.8"
+    }
+    androidResources {
+        additionalParameters '--no-version-vectors'
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        disable 'Typos'
     }
 }
 
