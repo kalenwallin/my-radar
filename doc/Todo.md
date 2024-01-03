@@ -1,12 +1,11 @@
 # TODOs
 
-* Animate buttons in goes not working as intended. stop once animating should show latest image,
+* [FIX] with "white" theme dialog confirm text is not showing correct color
   play after pause should start from where it was
-* Color Pal - vel not well developed
-* Color Pal - have to select before delete even though subtitle shows
-* Beam height is truncated
-* remove usage of String.getHtmlSep() (used only in NotificationSpcFireWeather)
-* NotificationSpcFireWeather
+* [ADD] Color Pal - vel not well developed
+* [FIX] Color Pal - have to select before delete even though subtitle shows
+* [FIX] Beam height is truncated
+* [REF] remove usage of String.getHtmlSep() (used only in NotificationSpcFireWeather)
 
 ## Refactor
 
