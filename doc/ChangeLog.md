@@ -6,6 +6,8 @@
 
 * [FIX] In GOES, move share icon to submenu as when animating pause icon was not showing on some
   devices
+* [FIX] In GOES, Animate button was not working as intended. if tap Stop once animating, it should
+  show latest image
 
 ## 55865 2024_01_02
 

@@ -32,6 +32,7 @@ import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.objects.ShortcutType
+import joshuatee.wx.radar.UtilityNwsRadarMosaic
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.NavDrawer
@@ -167,13 +168,25 @@ class GoesActivity : VideoRecordActivity() {
         }
         when (item.itemId) {
             R.id.action_pin -> UtilityShortcut.create(this, ShortcutType.GOES16)
-            R.id.action_animate -> {
-                if (objectAnimate.isRunning()) {
-                    objectAnimate.stop()
-                } else {
-                    getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
-                }
-            }
+            R.id.action_animate -> getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
+//                if (!goesFloater) {
+//                    objectAnimate.animateClicked({ getContent(sector) }) {
+//                        UtilityGoes.getAnimation(navDrawer.url, sector, To.int(RadarPreferences.uiAnimIconFrames))
+//                    }
+//                } else {
+//                    objectAnimate.animateClicked({ getContent(sector) }) {
+//                        UtilityGoes.getAnimationGoesFloater(navDrawer.url, sector, To.int(RadarPreferences.uiAnimIconFrames))
+//                    }
+//                }
+//            }
+
+            //                {
+//                if (objectAnimate.isRunning()) {
+//                    objectAnimate.stop()
+//                } else {
+//                    getAnimate(To.int(RadarPreferences.uiAnimIconFrames))
+//                }
+//            }
 
             R.id.action_a12 -> getAnimate(12)
             R.id.action_a24 -> getAnimate(24)
@@ -243,9 +256,9 @@ class GoesActivity : VideoRecordActivity() {
 
     private fun getAnimate(frameCount: Int) {
         if (!goesFloater) {
-            objectAnimate.animateClicked({}) { UtilityGoes.getAnimation(navDrawer.url, sector, frameCount) }
+            objectAnimate.animateClicked({ getContent(sector) }) { UtilityGoes.getAnimation(navDrawer.url, sector, frameCount) }
         } else {
-            objectAnimate.animateClicked({}) { UtilityGoes.getAnimationGoesFloater(navDrawer.url, sector, frameCount) }
+            objectAnimate.animateClicked({ getContent(sector) }) { UtilityGoes.getAnimationGoesFloater(navDrawer.url, sector, frameCount) }
         }
     }
 }
