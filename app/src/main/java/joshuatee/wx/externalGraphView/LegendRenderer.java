@@ -156,8 +156,7 @@ public class LegendRenderer {
     }
 
     protected List<Series> getAllSeries() {
-        List<Series> allSeries = new ArrayList<>();
-        allSeries.addAll(mGraphView.getSeries());
+        List<Series> allSeries = new ArrayList<>(mGraphView.getSeries());
         if (mGraphView.mSecondScale != null) {
             allSeries.addAll(mGraphView.getSecondScale().getSeries());
         }
