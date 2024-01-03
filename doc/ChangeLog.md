@@ -2,7 +2,10 @@
 
 # Developer ChangeLog
 
-## 55866 2024_01_02
+## 55866 2024_01_03
+
+* [FIX] In GOES, move share icon to submenu as when animating pause icon was not showing on some
+  devices
 
 ## 55865 2024_01_02
 
