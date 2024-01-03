@@ -187,7 +187,7 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
         int currentSeriesOrder = 0;
         int numValues = 0;
         boolean isCurrentSeries;
-        SortedSet<Double> xVals = new TreeSet<>();
+        SortedSet<Double> xValues = new TreeSet<>();
         for (Series inspectedSeries : graphView.getSeries()) {
             if (inspectedSeries instanceof BarGraphSeries) {
                 isCurrentSeries = (inspectedSeries == this);
@@ -203,12 +203,12 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
                 // TODO: Move this somewhere more general and cache it, so we don't recalculate it for each series
                 Iterator<E> curValues = inspectedSeries.getValues(minX, maxX);
                 if (curValues.hasNext()) {
-                    xVals.add(curValues.next().getX());
+                    xValues.add(curValues.next().getX());
                     if (isCurrentSeries) {
                         numValues++;
                     }
                     while (curValues.hasNext()) {
-                        xVals.add(curValues.next().getX());
+                        xValues.add(curValues.next().getX());
                         if (isCurrentSeries) {
                             numValues++;
                         }
@@ -227,7 +227,7 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
         } else {
             Double lastVal = null;
 
-            for (Double curVal : xVals) {
+            for (Double curVal : xValues) {
                 if (lastVal != null) {
                     double curGap = Math.abs(curVal - lastVal);
                     if (minGap == 0 || (curGap > 0 && curGap < minGap)) {
