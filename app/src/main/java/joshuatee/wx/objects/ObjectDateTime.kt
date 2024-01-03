@@ -29,6 +29,7 @@ import joshuatee.wx.util.UtilityTimeSunMoon
 import java.time.*
 import java.time.format.DateTimeFormatter
 
+@Suppress("SpellCheckingInspection")
 class ObjectDateTime() {
 
     var dateTime: LocalDateTime = LocalDateTime.now()

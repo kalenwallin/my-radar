@@ -8,6 +8,7 @@
   devices
 * [FIX] In GOES, Animate button was not working as intended. if tap Stop once animating, it should
   show latest image
+* [REF] continue lint and spellcheck activities
 
 ## 55865 2024_01_02
 

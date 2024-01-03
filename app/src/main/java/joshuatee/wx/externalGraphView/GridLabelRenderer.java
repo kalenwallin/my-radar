@@ -40,7 +40,7 @@ import java.util.Map;
 public class GridLabelRenderer {
 
     /**
-     * Hoziontal label alignment
+     * Horizontal label alignment
      */
     public enum VerticalLabelsVAlign {
         /**
@@ -170,7 +170,7 @@ public class GridLabelRenderer {
      */
     public enum GridStyle {
         /**
-         * show vertical and horizonal lines
+         * show vertical and horizontal lines
          * this is the default
          */
         BOTH,
@@ -487,7 +487,7 @@ public class GridLabelRenderer {
      * to display numbers that can be divided by 1, 2, or 5.
      * By default this is enabled.
      *
-     * @param humanRoundingBoth false to deactivate on both axises
+     * @param humanRoundingBoth false to deactivate on both axes
      */
     public void setHumanRounding(boolean humanRoundingBoth) {
         this.mHumanRoundingX = humanRoundingBoth;
@@ -601,7 +601,7 @@ public class GridLabelRenderer {
 
         if (mStepsVerticalSecondScale != null && mStepsVerticalSecondScale.size() > 1) {
             // else choose other nice steps that previous
-            // steps are included (divide to have more, or multiplicate to have less)
+            // steps are included (divide to have more, or multiply to have less)
 
             double d1 = 0, d2 = 0;
             int i = 0;
@@ -740,7 +740,7 @@ public class GridLabelRenderer {
             exactSteps = humanRound(exactSteps, changeBounds);
         } else if (mStepsVertical != null && mStepsVertical.size() > 1) {
             // else choose other nice steps that previous
-            // steps are included (divide to have more, or multiplicate to have less)
+            // steps are included (divide to have more, or multiply to have less)
 
             double d1 = 0, d2 = 0;
             int i = 0;
@@ -879,7 +879,7 @@ public class GridLabelRenderer {
             exactSteps = humanRound(exactSteps, false);
         } else if (mStepsHorizontal != null && mStepsHorizontal.size() > 1) {
             // else choose other nice steps that previous
-            // steps are included (divide to have more, or multiplicate to have less)
+            // steps are included (divide to have more, or multiply to have less)
 
             double d1 = 0, d2 = 0;
             int i = 0;
