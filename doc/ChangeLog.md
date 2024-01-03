@@ -5,6 +5,7 @@
 ## 55867 2024_01_03
 
 * [REF] Android Studio migration plus optional build.gradle migrations as follows
+  https://kotlinlang.org/docs/whatsnew1920.html#ide-support
 
 ```
 -        classpath 'com.android.tools.build:gradle:8.2.0'
