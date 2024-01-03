@@ -115,7 +115,7 @@ Use a dataset 9 times larger then the default state dataset: cb_2015_us_state_50
     <string name="settings_color_palette_help">
 On first start, the built-in color palettes are shown with a yellow label. The currently active color palette is shown in the title area and can be changed by
         tapping any icon. To create a new color palette, select the palette you want to use as a base and then touch the action button in the lower left. From there
-        you are in the editor and a name has been chosen for you at top that you can modify. After you have made chanegs tap the check mark icon to save. Once you leave
+        you are in the editor and a name has been chosen for you at top that you can modify. After you have made changes tap the check mark icon to save. Once you leave
         the editor a new icon will be generated based on your color palette. The label is in white to show this is a custom palette. If you chose the custom palette
         by tapping on it a trash icon will appear in the lower right allowing you to delete it and the plus icon will change to a different icon indicating you can edit
         instead of clone with the current selected palette.
@@ -154,7 +154,7 @@ Nexrad radar single pane activity will have the status bar and navigation bar hi
 
     <string name="record_screen_share_label">
 Use screen recording technology for sharing in activities involving just images and offering animations. After touching the record button in
-          the upper right of the screen touch the same area to stop the recording. Media can be accessed via the notifications or via a filemanager
+          the upper right of the screen touch the same area to stop the recording. Media can be accessed via the notifications or via a file-manager
           in the DCIM or Movies folder.
       </string>
 
@@ -388,7 +388,7 @@ Ignore blackout (of sound) if it is a local Tornado warning.</string>
  End of blackout (if configured sound will now resume if there is an alert). </string>
 
     <string name="tv_notif_sound_repeat_label">
- If enabled any notification that has sound configured will play the sound continusouly until the notification is acknowledged.
+ If enabled any notification that has sound configured will play the sound continuously until the notification is acknowledged.
      </string>
 
     <string name="tv_notif_tts_label">
