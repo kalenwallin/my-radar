@@ -122,7 +122,7 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
     /**
      * creates the series with data
      *
-     * @param data datapoints
+     * @param data data-points
      */
     public PointsGraphSeries(E[] data) {
         super(data);
@@ -130,7 +130,7 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
     }
 
     /**
-     * inits the internal objects
+     * initializes the internal objects
      * set the defaults
      */
     protected void init() {

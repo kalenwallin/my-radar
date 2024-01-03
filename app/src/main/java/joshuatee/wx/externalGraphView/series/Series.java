@@ -68,7 +68,7 @@ public interface Series<E extends DataPointInterface> {
      *
      * @param from  the minimal x-value
      * @param until the maximal x-value
-     * @return all datapoints between the from and until x-value
+     * @return all data-points between the from and until x-value
      * including the from and until data points.
      */
     Iterator<E> getValues(double from, double until);

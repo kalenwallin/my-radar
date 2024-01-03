@@ -207,7 +207,7 @@ public class SecondScale {
 
     /**
      * caches the complete range (minX, maxX, minY, maxY)
-     * by iterating all series and all datapoints and
+     * by iterating all series and all data-points and
      * stores it into #mCompleteRange
      * <p>
      * for the x-range it will respect the series on the
