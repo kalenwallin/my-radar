@@ -2,6 +2,8 @@
 
 # Developer ChangeLog
 
+## 55867 2024_01_03
+
 ## 55866 2024_01_03
 
 * [FIX] In GOES, move share icon to submenu as when animating pause icon was not showing on some
