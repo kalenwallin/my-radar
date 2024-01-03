@@ -89,7 +89,7 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
     protected OnDataPointTapListener mOnDataPointTapListener;
 
     /**
-     * stores the graphviews where this series is used.
+     * stores the graphViews where this series is used.
      * Can be more than one.
      */
     private final List<WeakReference<GraphView>> mGraphViews;
@@ -436,7 +436,7 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
      * @param scrollToEnd   true => graphview will scroll to the end (maxX)
      * @param maxDataPoints if max data count is reached, the oldest data
      *                      value will be lost to avoid memory leaks
-     * @param silent        set true to avoid rerender the graph
+     * @param silent        set true to avoid re-render the graph
      */
     public void appendData(E dataPoint, boolean scrollToEnd, int maxDataPoints, boolean silent) {
         checkValueOrder(dataPoint);
@@ -471,7 +471,7 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
         }
 
         if (!silent) {
-            // recalc the labels when it was the first data
+            // re-calc the labels when it was the first data
             boolean keepLabels = mData.size() != 1;
 
             // update linked graph views
