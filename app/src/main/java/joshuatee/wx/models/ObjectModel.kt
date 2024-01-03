@@ -515,12 +515,12 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
         }
     }
 
-    private fun timeIdxIncr() {
+    private fun timeIndexIncrement() {
         timeIndex += 1
         time = times.safeGet(timeIndex)
     }
 
-    private fun timeIdxDecr() {
+    private fun timeIndexDecrement() {
         timeIndex -= 1
         time = times.safeGet(timeIndex)
     }
@@ -529,7 +529,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
         if (timeIndex == 0) {
             setTimeIdx(times.size - 1)
         } else {
-            timeIdxDecr()
+            timeIndexDecrement()
         }
         getContent()
     }
@@ -538,7 +538,7 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
         if (timeIndex == times.size - 1) {
             setTimeIdx(0)
         } else {
-            timeIdxIncr()
+            timeIndexIncrement()
         }
         getContent()
     }
