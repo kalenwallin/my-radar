@@ -278,7 +278,7 @@ public class Viewport {
         }
 
         /**
-         * called when sacling ends
+         * called when scaling ends
          * This will re-adjustSteps the viewport.
          *
          * @param detector detector
@@ -735,7 +735,7 @@ public class Viewport {
 
     /**
      * caches the complete range (minX, maxX, minY, maxY)
-     * by iterating all series and all datapoints and
+     * by iterating all series and all data-points and
      * stores it into #mCompleteRange
      * <p>
      * for the x-range it will respect the series on the
@@ -1291,7 +1291,7 @@ public class Viewport {
     }
 
     /**
-     * activate or deactivate the vertical zooming/scaling functionallity.
+     * activate or deactivate the vertical zooming/scaling functionality.
      * This will automatically activate the vertical scrolling and the
      * horizontal scaling/scrolling feature.
      *
