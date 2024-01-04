@@ -40,7 +40,7 @@
 55249 2019_07_02    [FIX] Remove text scaling in CC due to issues of text truncation and not scaling back to size
                     [FIX] NHC storm - move title to subtitle as text is usuall to long
 55248 2019_07_01    [FIX] USAlertsDetail was not using ObjectTextView and thus not respecting text size in UI -> settings (thanks Jim)
-55247 2019_06_30    [FIX] ObjectMetar init had unecessary call to NWS API
+55247 2019_06_30    [FIX] ObjectMetar init had necessary call to NWS API
                     [FIX] lint cleanup
 55246 2019_06_29    [FIX] severe dashboard was not downloading vtec warnings if warnings not configured elsewhere
 55245 2019_06_29    [FIX] severe dashboard linear layout was causing crash
@@ -331,7 +331,7 @@
                  wpc/afd/hwo widgets - respect text size setting
 55136 2019_04_15 [ELY] left out one thing from MCD/MPD/Watch in 135
                  ObjectWidgetCC - if first element is "" don't update
-                 add initial support to set text size (TODO: fix XML references, take effectimmediatley)
+                 add initial support to set text size (TODO: fix XML references, take effect immediately)
                  settings playlist - fix bug when move item and then view and go back ( onrestart )
 55135 2019_04_15 seekbar - add background progress tint for white themes
                  change elevation default to 5 from 3
@@ -379,7 +379,7 @@
                 [BUG] test changing dark blue theme colors to impact checkbox border (buttonTint)
 55115 2019_02_13 GOES17 and disable Image tab
 55114 2019_02_11 code cleanup
-                 tag release to fdroid
+                 tag release to F-Droid
 55113 2019_02_10 update to studio 3.3.1 including gradle update and kotlin plugin update
                 [BUG] settings->colors didn't have black bg
 		sunrise/sunset card - text to black and tap scrolls to top
@@ -403,8 +403,8 @@
                  add ObjectCardStormReportItem
 55105 2019_01_27 update NDR to r19 and kotlin plugin to 1.3.20
                  add one more condition to UtilityMetarConditions
-                 add option to not show icons on mainscreen 7day
-                 [BUG] switch warning download to JSON after NWS feed stopped working overshutdown
+                 add option to not show icons on main screen 7day
+                 [BUG] switch warning download to JSON after NWS feed stopped working over shutdown
                  NWS Obs site - add last used
 55104 2019_01_19 TEXT: fixed qpfpfd
 55103 2019_01_16 [BUG] add exception handling in TouchImageView to catch large images such as GOES16 wide atlantic
@@ -528,9 +528,9 @@
                 java.lang.ArrayIndexOutOfBoundsException:
                 lint cleanup
 55036 2018_11_04 introduce helper methods in myapp to reduce boilerplate and reduce lint warnings related to initial preference processing
-                 remove app/build from git tracking with .gitignore (as rerequested for f-droid submission)
+                 remove app/build from git tracking with .gitignore (as requested for f-droid submission)
                  in res/raw move files that have .bin to have no extension (mainly geographic binary files for radar)
-55035 2018_11_02 revert changes to vel color legenc
+55035 2018_11_02 revert changes to vel color legend
 55034 2018_10_29 (bugfix - thanks Ely ) revert lint suggestion Oct 13 activity_settings_color_palette_editor.xml
                  update kotlin to 1.3.0
                  lint checks for new 1.3.0
@@ -546,7 +546,7 @@
 55031 2018_10_14 lint cleanup
                  (bugfix) at joshuatee.wx.activitiesmisc.TextScreenActivity.onCreate (TextScreenActivity.kt:64) java.lang.IllegalStateException:
 55030 2018_10_13 (bugfix) legend for radar vel was not adaptive of halfwords 47/48
-                 (bugfix) in API26 or higher notifications were ignoring sound settings, add additional communcation channel for no sound
+                 (bugfix) in API26 or higher notifications were ignoring sound settings, add additional communication channel for no sound
 55029 2018_10_13 refactor instances of package name and email address making it easier for others to create their own version
 55028 2018_10_12 tooling update
                  (bugfix) meteogram was not working in long press in radar
@@ -564,10 +564,10 @@
 55023 2018_10_07 (bugfix) nexradTvs - handle OOO show in bugreports
                  (bugfix) wrap this in try : at joshuatee.wx.radar.WXGLRender.drawElement (WXGLRender.kt:397), java.lang.IllegalArgumentException
                  lint cleanup in some larger radar files
-                 (bugfix) remove sort as it does't appear to be necessary and us causing crashes
+                 (bugfix) remove sort as it doesn't appear to be necessary and us causing crashes
                     at joshuatee.wx.radar.UtilitySpotter.getSpotterData (UtilitySpotter.kt:74) by: java.lang.IllegalArgumentException:
 55022 2018_10_04 PS release (bugfix) locfrag/myapp - setup global static appcontext and use in getText and getImage in locfrag
-55021 2018_10_03 (bugfix) locations - settings, if canada is choosen via city search, US specific nots are still shown
+55021 2018_10_03 (bugfix) locations - settings, if canada is chosen via city search, US specific notifications are still shown
                  lint cleanup in Location
 55020 2018_10_02 update from android-ndk-r17b to android-ndk-r18
 55019 2018_10_02 (bugfix) change in metar API caused duplicate wind barbs and scrambled text to show up in radar
@@ -622,9 +622,9 @@
 51162 2018_07_23 more work on pinnalble framework
                  (bugfix) long press in WPC/MCD save location was crashing
                  start to remove need for MyApp.location ( use Location interface)
-51161 2018_07_22 more work on pinnalble framework
+51161 2018_07_22 more work on pinnable framework
 51160 2018_07_22 prelim support for pinnable shortcut in severeDash
-51159 2018_07_21 shortcuts - add backbutton suport to take to main screen
+51159 2018_07_21 shortcuts - add back button suport to take to main screen
 51158 2018_07_21 add NHC shortcut, add support for pinned shortcuts
 51157 2018_07_21 switch WPC to HTTP via var in MyApp
                  (bugfix) at joshuatee.wx.radar.USNWSMosaicActivity.onCreate (USNWSMosaicActivity.kt:86)
@@ -658,10 +658,10 @@
 51148 2018_07_12 add utilityUI navigationBarHeight, tweak quad/dual pane radar height sizing
                  (bugfix) at joshuatee.wx.radar.WXGLNexradLevel3.<init> (WXGLNexradLevel3.kt:63)
                  java.lang.OutOfMemoryError:
-51147 2018_07_12 (bugfix) county labels not showing by default and GPS perms diaglog not showing
+51147 2018_07_12 (bugfix) county labels not showing by default and GPS perms dialog not showing
 51146 2018_07_08 code cleanup modify - c: Context
 51145 2018_07_07 cleanup formatting in touchimageview
-                 (bugfix) redo initital zoom for goes16, wpcImg, OPC, goesFullDisk for API28 touchimageview issues
+                 (bugfix) redo initial zoom for goes16, wpcImg, OPC, goesFullDisk for API28 touchimageview issues
 51144 2018_07_07 change snackbar action text color to yellow
                  (bugfix) at joshuatee.wx.radar.Level2.decode (Level2.kt:66)
                  Caused by: java.lang.OutOfMemoryError:
@@ -762,7 +762,7 @@ Caused by: java.lang.AssertionError:
                   Caused by: java.lang.OutOfMemoryError:
                   (bugfix) at joshuatee.wx.radar.UtilityWXOGLPerf.colorGen (UtilityWXOGLPerf.kt:606)
                   java.nio.BufferOverflowException:
-51109 2018_06_18 (bugfix) SPC HREF - some parms changed from 3hr to 4hr
+51109 2018_06_18 (bugfix) SPC HREF - some parameters changed from 3hr to 4hr
                  put androidplot code back in but don't activate
 51108 2018_06_17 (bugfix) heat index was not working (ObjectMetar)
 51107 2018_06_17 (bugfix) imagemaps were not working
@@ -867,18 +867,18 @@ Caused by: java.lang.AssertionError:
 51069 2018_02_18 Current conditions - use closest Obs and decode Metar for Icon
 51068 2018_02_14 (bugfix) fix crash in locfrag when metar is lacking data ( Reno, NV )
                  support degree/pressure unit conversions in current conditions
-51067 2018_02_13 initital framekwork for current conditions via metar
+51067 2018_02_13 initial framework for current conditions via metar
                  change refreshLocMin from 30min to 10min
 51065 2018_02_11 (bugfix) GOES 16 use 600x600 instead of 1200x1200 which appears to have been removed
 51063 2018_02_04 (bugfix) in native C code check for NULL after fopen/fseek/fread, code style enhancements in C
 51062 2018_02_03 (bugfix) GOES-16 sectors/size adjustments for atlantic
-                 spotter activitiy - remove deprecated method to get searchview
+                 spotter activity - remove deprecated method to get searchview
 51061 2018_02_02 (bugfix) joshuatee.wx.notifications.UtilityNotificationSPC.locationNeedsSWO (UtilityNotificationSPC.kt:93)  java.lang.IndexOutOfBoundsException:
                  (bugfix) joshuatee.wx.settings.Location$Companion.getY (Location.kt:188) java.lang.IndexOutOfBoundsException:
 51060 2018_01_30 lint cleanup
                  spc meso add eehi - Enhanced EHI
 51059 2018_01_28 lint cleanup: telecine
-                 update goes.png ( used by wator vapor )
+                 update goes.png ( used by water vapor )
                  in vis widget change to goes16 from widget_mosaics_1km_vis
 51058 2018_01_27 lint cleanup: wpc, vis, objects, nhc, fragment, activitiesMisc, audio, canada, models, notifications, settings, util
 51057 2018_01_27 MyApp change init() to initBuffers() and move loaded Bool to top of method to prevent potential deadlocks
@@ -892,7 +892,7 @@ Caused by: java.lang.AssertionError:
                  update to ext.supportLibraryVersion = "27.0.2" from 27.0.1
                  lint cleanup
                  (bugfix) joshuatee.wx.settings.UtilityLocation.getLatLonAsDouble , use safe calls in Location
-51055 2018_01_17 (bugfix) fix locfrag crash after deleteing locations
+51055 2018_01_17 (bugfix) fix locfrag crash after deleting locations
                  (bugfix, not sure it worked ) add sound to notification channel
                  enhance locfrag by removing confusing code
 51054 2018_01_13 goes-16: double tap zooms in further ( similar to obs )
@@ -998,7 +998,7 @@ Caused by: java.lang.AssertionError:
 50250 2017_11_11 remove the need for turl[1] (state) in WXGLRadar
                  (bugfix) in nexrad widget radar remove need for state which appeared in one error report
 50249 2017_11_11 (bugfix) locfrag change activity to activityReference in one spot
-                 add more abbrevations in Hourly
+                 add more abbreviations in Hourly
 50248 2017_11_07 add code to centralize in UtilityWXJobService and move to BackgroundFetch
                  add last background fetch time to about
                  add option to use JobService if API @ 24
@@ -1010,7 +1010,7 @@ Caused by: java.lang.AssertionError:
 50243 2017_10_28 (bugfix) radar colors were not taking effect till restart
 50242 2017_10_28 cleanup - move location stuff from Utility to Location
 50241 2017_10_26 begin conversion from float to double - phase 4
-                 enhancements in windbarb and storminfo
+                 enhancements in wind-barb and storminfo
 50240 2017_10_26 begin conversion from float to double - phase 3
 50239 2017_10_26 begin conversion from float to double - phase 2
 50238 2017_10_25 begin conversion from float to double for numerous radar related things
@@ -1122,7 +1122,7 @@ Caused by: java.lang.AssertionError:
 50173 2017_07_16 (bugfix) favoriteRemove was crashing ( array index issue )
                  add conditions to hourly
 50172 2017_07_15 (bugfix) UtilityNWS.dualBitmapWithNumbers ( add array size check )
-50171 2017_07_15 add framework for adloc location forecast query in radar via long press
+50171 2017_07_15 add framework for adhoc location forecast query in radar via long press
 50170 2017_07_11 migrate to mac - part 2
 50169 2017_07_11 migrate to mac
 50168 2017_07_09 more FP
@@ -1167,12 +1167,12 @@ Caused by: java.lang.AssertionError:
                  (bugfix) media player theme was not working
 50144 2017_06_29 cleanup
 50143 2017_06_29 cleanup
-50142 2017_06_29 cleanup ( innclude myapp and widgets )
+50142 2017_06_29 cleanup (include myapp and widgets)
 50141 2017_06_28 cleanup
 50140 2017_06_28 cleanup
 50139 2017_06_28 cleanup
 50138 2017_06_28 cleanup
-                 spc sref transparent background ( all spinners in UI object )
+                 spc sref transparent background (all spinners in UI object)
 50137 2017_06_28 cleanup
 50136 2017_06_27 cleanup
 50135 2017_06_27 cleanup
@@ -1191,13 +1191,13 @@ Caused by: java.lang.AssertionError:
                  (bugfix) anim in models not working , did not init in DisplayData
 50126 2017_06_25 move SPCHHHR,SSEO,WPC GEFS to new framework and remove interface files from having arrays with null
 50125 2017_06_24 move NCEP,NCAR ENS to new framework and remove interface files from having arrays with null
-50124 2017_06_24 SPC SREF architectual enhancements
+50124 2017_06_24 SPC SREF architectural enhancements
 50123 2017_06_24 add performClick to TouchImageView2 to get rid of warning
 50122 2017_06_24 cleanup
                  SPC SWO , for bottom cards tap to take to top
 50121 2017_06_24 (bugfix) lakes in radar was crashing - GeographyType did not refresh relative buffer
                  (bugfix) use Utility.x/y in onResume in locfrag in response to crash reports
-                 (bugfix) add additional nullchecks in locfrag
+                 (bugfix) add additional null checks in locfrag
                  (bugfix) UtilityImgAnim.getURLArray if not all frames are there return something ( ie in vis )
                  (bugfix) UtilityWXOGLPerfL2.level2Decompress catch OOO in decode
                  add in build settings -             shrinkResources false
@@ -1238,8 +1238,8 @@ Caused by: java.lang.AssertionError:
 50090 2017_06_03 convert to following in places: toDoubleOrNull() ?: 0.0
 50089 2017_06_01 wxogl - animate, wrap file management in try-catch
 50088 2017_06_01 SWO widget swap days 2/3
-50087 2017_06_01 (bugfix) crash in radar if longpress closest metar when more then 1000mi from obs site
-50086 2017_06_01 (bugfix) crash in radar if longpress closest obs when more then 1000mi from obs site
+50087 2017_06_01 (bugfix) crash in radar if long-press closest metar when more then 1000mi from obs site
+50086 2017_06_01 (bugfix) crash in radar if long-press closest obs when more then 1000mi from obs site
 50085 2017_06_01 cleanup
 50084 2017_06_01 cleanup
 50081 2017_05_31 WXGLRadarActivity - move WXGLRender out of "companion object"
@@ -1268,7 +1268,7 @@ Caused by: java.lang.AssertionError:
 50066 2017_05_28 widget refactor cont
 50065 2017_05_28 (bugfix) new widgets are not updating
                  use widget enum as much as possible
-50064 2017_05_27 add SPCSWO D1 and SPC Meso wdigets
+50064 2017_05_27 add SPCSWO D1 and SPC Meso widgets
 50063 2017_05_27 remove debug status option
                  use enum for widget filenames
 50062 2017_05_27 (bugfix) wxogl single pane long press
@@ -1303,7 +1303,7 @@ Caused by: java.lang.AssertionError:
 50042 2017_05_23 Kotlin migration - (bugfix) uswarn long press was causing crash
                                     lint cleanup
 50041 2017_05_23 Kotlin migration - lint cleanup, add Kotlin cheat sheet in DOC
-50040 2017_05_23 Kotlin migration - (bugfix) was crashing in  SettingsNotificationsActivity/VideoRecordActivity until last arg changed to optoinal onActivityResult(requestCode: Int, resultCode: Int, data: Intent?)
+50040 2017_05_23 Kotlin migration - (bugfix) was crashing in  SettingsNotificationsActivity/VideoRecordActivity until last arg changed to optional onActivityResult(requestCode: Int, resultCode: Int, data: Intent?)
                                     WXGLDownload.getRadarFile change is to optional and check for null
                                     ModelsNSSLWRFActivity - use elvis operator to prevent crash
                                     ModelsSPCSREFActivity,UtilityModelsSPCSREFInputOutput - several enhancements to prevent crashing when net down
@@ -1328,7 +1328,7 @@ Caused by: java.lang.AssertionError:
 50023 2017_05_21 Kotlin migration - ObjectAlertSummary,ObjectCardVerticalText,ObjectCardImage
 50022 2017_05_21 Kotlin migration - jni bridge, 7day scroll widget, utilImg, ObjectForecastPackage
 50021 2017_05_21 Kotlin migration - utilString
-50020 2017_05_21 Kotlin migration - myapp prepwork, add null,"" contentResolverLocal
+50020 2017_05_21 Kotlin migration - myapp prep work, add null,"" contentResolverLocal
 50019 2017_05_21 Kotlin migration - MyIndexFormat,UtilityAlertDialog,UtilityIO,UtilityImgAnim
 50018 2017_05_21 Kotlin migration - UtilityNexradRadial8Bit,UtilityNexradRadial4Bit,UtilityMetar,ViewColorLegend
 50017 2017_05_21 Kotlin migration - UtilityWXOGLPerfL2,UtilityWXOGLPerfL3FourBit,UtilityNexradL2,UtilityWXOGLPerf
@@ -1356,7 +1356,7 @@ Caused by: java.lang.AssertionError:
 40217 2017_05_18 optimize SPCMesoRemoveFavActivity, FavRemoveActivity
                  (bugreport) add try block around integer parse in UtilitySPCConvectiveOutlook
                  (bugreport) add array check in UtilityWidget.updateSevenDay
-                 (bufix) Utility.US add check for empty string
+                 (bugfix) Utility.US add check for empty string
 40216 2017_05_18 more work in settings playlist/homescreen
 40215 2017_05_18 redo SettingsPlayList/SettingsHomeScreen to use ENUM
                  settings homescreen - prevent duplicate entries from being added
@@ -1401,10 +1401,10 @@ Caused by: java.lang.AssertionError:
 40193 2017_05_13 (bugfix) Location object in checkCurrentLocationValidity
 40192 2017_05_13 (VERY HIGH IMPACT) Use location object to store working location data
 40191 2017_05_13 refactor in UtilityDownloadNWS
-                 remove commentes in MyApp
+                 remove comments in MyApp
                  no longer save raw/dst time in locations
 40190 2017_05_13 (bugfix) generic geographic don't set breaksize and count if not in init ( crashing on legacy highway site switch )
-                 comment out at bottoom //buffers.computeBreakSize(); ( now that setcount and setchunkcount do the calc )
+                 comment out at bottom //buffers.computeBreakSize(); (now that setcount and setchunkcount do the calc)
 40189 2017_05_13 code cleanup
 40188 2017_05_13 AS/gradle update
                  ObjectOGLBuffers - make all properties private
@@ -1445,7 +1445,7 @@ Caused by: java.lang.AssertionError:
                  add count, breakSize, chunkCount to ObjectOglBuffers and use for stateLines
 40161 2017_05_07 enhancements to ObjectOglBuffers incl color buffers
                  remove unused code in WXGLRender main thread
-                 improvementes in WXGLRender scale code
+                 improvements in WXGLRender scale code
 40158 2017_05_05 use ObjectOglBuffers in UtilityWXOGLPerf
 40157 2017_05_05 cleanup wxglrender
 40156 2017_05_05 almost complete work on ObjectColorPalette ( need to finish files other then wxogl render )
@@ -1455,7 +1455,7 @@ Caused by: java.lang.AssertionError:
 40153 2017_05_05 convert Hashtable to HashMap
                  implement Class ObjectOglBuffers ( Spotters )
 40152 2017_05_05 deal with 56 and 165
-40151 2017_05_05 continued work with ObjectColorPalette ( convert rest of normal colormaps )
+40151 2017_05_05 continued work with ObjectColorPalette (convert rest of normal colormaps)
 40150 2017_05_05  (bugfix) wxoglrender - cast productCode from short to int in hashmap for colormap
 40149 2017_05_05 continued work with ObjectColorPalette ( store in HashMap in MyApp)
 40148 2017_05_05 code cleanup
@@ -1465,10 +1465,10 @@ Caused by: java.lang.AssertionError:
                  misc code cleanup
                  TileObject make properties private
                  add new object in notifications: ObjectPendingIntents
-40146 2017_05_04 (bugfix) legacy mastger widget CC and status were not showing as white text
+40146 2017_05_04 (bugfix) legacy master widget CC and status were not showing as white text
                  utilWidget,CAB remove commented code and cleanup
 40145 2017_05_04 build.grade update build-tools to 25.0.3
-                 use new hlper method in UtilWidget
+                 use new helper method in UtilWidget
 40144 2017_05_03 make countyLabelsAl,obsAl,spottersLabelAl,spottersTv ( change from one element array to singleton ) private in WXGLSurfaceView
                  settings radar move show county labels up one slot
                  WXGLTextObject - make rid1,OGLR private
@@ -1543,20 +1543,20 @@ Caused by: java.lang.AssertionError:
                  add VIS_CONUS and 3 new SPCMESO fav to homescreen
 40104 2017_04_24 implement and start using loc getting in utility - ie getWFO
 40103 2017_04_24 utilCanvas* remove intermediate vars
-40102 2017_04_24 in mumerous classes, make final and convert to getter/setters
-40101 2017_04_24 in mumerous classes, make final and convert to getter/setters
+40102 2017_04_24 in numerous classes, make final and convert to getter/setters
+40101 2017_04_24 in numerous classes, make final and convert to getter/setters
                  remove MercatoNumbers and migrate to ProjectionNumbers
 #
 # Playstore Release April 24th, 2017 - 40100
 #
 40100 2017_04_23 version bump for big release
-40078 2017_04_23 (bugfix) SPC HRRR thermo sholud be cape in parms
+40078 2017_04_23 (bugfix) SPC HRRR thermo sholud be cape in params
                  (bugfix) NCEP Models run complete str was not working
 40077 2017_04_22 (bugfix) NCAR ENS from 36 to 48
 40076 2017_04_22 (bugfix) NWS changed weather story URL
                  (bugfix) SPC HRRR subtitle was only updating on initial load
                  SPC HRRR add Obs,Topo layers
-40075 2017_04_22 SPC HRRR - add 2 parms
+40075 2017_04_22 SPC HRRR - add 2 params
 40074 2017_04_22 NWS Goes - for anim use txt file if possible
 40073 2017_04_21 NWS Goes - no long support animations with mesoanalysis, to buggy
 40072 2017_04_21 NWS Goes - increase performance for overlays
@@ -1570,13 +1570,13 @@ Caused by: java.lang.AssertionError:
                  wxglpolygon don't swap numbers but instead add first to y list
                  severeWarning - use MyApp vtec pattern
 40067 2017_04_16 XML cleanup
-40066 2017_04_15 equalize pane height in dual pane radar with immersize or transparent toolbars
+40066 2017_04_15 equalize pane height in dual pane radar with immersive or transparent toolbars
 40065 2017_04_15 Locations - remove county/zone definitions
                  settings location, change text color to black, if alert of location make it blue
 40064 2017_04_14 (bugfix) move tor in front of tst/ffw for long press in polygon - nexrad
 40063 2017_04_14 move Vtec and LatLon regexp to MyApp and compile at app start
                  utilWidgetDownload if 7day or CC equals "" don't write to pref
-40062 2017_04_13 (bugfix) 7day scoll widget would at times now show all data utilityWidget(count)
+40062 2017_04_13 (bugfix) 7day scroll widget would at times now show all data utilityWidget(count)
                  WXGLPolygon - don't show EXP or CAN VTEC
 40061 2017_04_13 code cleanup
                  change keyboard shortcuts in main wX to not use D and V as they seem not available
@@ -1623,7 +1623,7 @@ Caused by: java.lang.AssertionError:
                  make NWS Forecast Icon text and bottom color configurable
 40034 2017_04_02 add JobScheduler framework
 40033 2017_04_02 radar - make hail indicators be right side up triangles
-40032 2017_04_02 AppCompatTextView ( relace TextView ) test in ObjectCC and 7day, HSText, Text
+40032 2017_04_02 AppCompatTextView (replace TextView) test in ObjectCC and 7day, HSText, Text
                  test widget with collection https://github.com/Miserlou/Android-SDK-Samples/tree/master/WeatherListWidget
 40031 2017_04_02 (bugfix) utilSPCSWO - change regexp to get time
                  spcSWOSummary - redo to use new code
@@ -1641,17 +1641,17 @@ Caused by: java.lang.AssertionError:
 40024 2017_03_31 cleanup ( MyApp )
 40023 2017_03_31 put back aspect ration after reported problem in radar on LG G6
                  code cleanup in WXGLRender
-40022 2017_03_31 backout aspect ratio change
+40022 2017_03_31 back out aspect ratio change
 40021 2017_03_31 another build to test release process
 40020 2017_03_31 another build to test release process
-40019 2017_03_31 more march ncep changes, change to zipfile creation script to remove apk
+40019 2017_03_31 more march ncep changes, change to zip file creation script to remove apk
 40018 2017_03_30 add <meta-data android:name="android.max_aspect" android:value="2.1" /> per https://android-developers.googleblog.com/2017/03/update-your-app-to-take-advantage-of.html
 40017 2017_03_30 additional 7day temp extraction as NWS has changed verbiage used
 40016 2017_03_29 google rep v46
                  code cleanup
                  (bugfix) RecordingSession - fail silently on line 333
 40015 2017_03_28 update support lib 25.3.0 to 25.3.1 ( and update sdk components )
-40014 2017_03_27 (bugfux) user reported crash when zooming on wind barb colors
+40014 2017_03_27 (bugfix) user reported crash when zooming on wind barb colors
                   update ndk to 14b from 14
 40012 2017_03_26 (bugfix) prevent crash in WPC Img QPF swipe left
                  code cleanup in UtilNWS
@@ -1670,7 +1670,7 @@ Caused by: java.lang.AssertionError:
                  settings->Location add true or false if an alert is present
 40002 2017_03_09 add back windChill, heatIndex from new NWS API
 40001 2017_03_08 AS 2.2 -> 2.3, ndk 13b -> 14, gradle to 3.3
-40000 2017_03_08 in new CC wdiget remove padding from 7day that shows at bottom
+40000 2017_03_08 in new CC widget remove padding from 7day that shows at bottom
                  settings->UI change default icon size to 24
 //
 // 39150 was updated to 39950 and pushed to google play as NWS moved back their API change
@@ -1763,7 +1763,7 @@ Caused by: java.lang.AssertionError:
 39109 2017_02_11 Integrate some new code for new NWS API
 39108 2017_02_11 Integrate some new code for new NWS API
 39107 2017_02_10 SPC Meso single pane - add swipe left/right
-                 (bugfix playstore) if media notif enable but no entries in playlist right arrow causes crash
+                 (bugfix play store) if media notif enable but no entries in playlist right arrow causes crash
 39106 2017_02_10 (bugfix) WPC GEFS title label not updating
                  cleanup after object nav drawer implementation
 39105 2017_02_10 obj navdrwcombo - spc meso, spc sref, wpc img
@@ -1787,7 +1787,7 @@ Caused by: java.lang.AssertionError:
                  convert ot getter/setter ( esp new obj in settings )
 39089 2017_02_06 more vars global to local ( radar )
 39088 2017_02_06 locfrag disable the ability to long press on status in CC ( same as tap on CC icon )
-                 more gett/setter in new UI objects
+                 more getter/setter in new UI objects
 39087 2017_02_06 more vars global to local ( locfrag ) ( Lint: Class Structure -> Field can be local )
                  cleanup in new objects
 39086 2017_02_06 cc/7day getter/setter
@@ -1805,10 +1805,10 @@ Caused by: java.lang.AssertionError:
                  AudioPlayAct - rename toolbar_bottom to toolbarBottom
 39076 2017_02_05 extends AudioPlayActivity - move boilerplate top code to parent class
 39075 2017_02_05 extends AudioPlayActivity - move boilerplate top code to parent class
-39074 2017_02_04 more converstion to new UI objects
-39073 2017_02_04 more converstion to new UI objects
-39072 2017_02_04 more converstion to new UI objects
-39071 2017_02_04 more converstion to new UI objects
+39074 2017_02_04 more conversion to new UI objects
+39073 2017_02_04 more conversion to new UI objects
+39072 2017_02_04 more conversion to new UI objects
+39071 2017_02_04 more conversion to new UI objects
 39070 2017_02_04 add ObjectCardVerticalText ( us hourly )
 39069 2017_02_04 rewrite parts of SPC SWO with new objects
                  attempt to prevent keyboard from opening in settings->UI @ launch
@@ -1828,7 +1828,7 @@ Caused by: java.lang.AssertionError:
 39057 2017_02_02 settings - start to migrate to objects
 39056 2017_02_02 implement stride in numerous activities ( myapp ), code cleanup
                  add K28J, KX60 to us_metar3.txt
-                 (bugfix) CA Radar - fix display error when modiyfing favorites
+                 (bugfix) CA Radar - fix display error when modifying favorites
 39055 2017_02_01 implement stride in numerous activities ( myapp ), code cleanup
 39054 2017_02_01 implement stride in numerous activities ( radar ), code cleanup
 39053 2017_02_01 implement stride in numerous activities ( NCEP ), code cleanup
@@ -1846,7 +1846,7 @@ Caused by: java.lang.AssertionError:
 39049 2017_01_30 revert settings playlist to not use lambda, stop using jack
 39048 2017_01_30 Version bump to move past lamba experiment ( strange behavior in settings->radar )
                  android support lib 25.1.1
-39045 2017_01_30 add UtilityModels.moveBack ( Forward ) and implement in all modelss
+39045 2017_01_30 add UtilityModels.moveBack ( Forward ) and implement in all models
                  in PlayListSettings move to Lambda 100%
 39044 2017_01_29 upgrade compiler to jack and add Java 1.8 compat for Lambda ( test in SettingsPlayList )
                  update okhttp from 3.5.0 to 3.6.0 (https://github.com/square/okhttp/blob/master/CHANGELOG.md)
@@ -1857,7 +1857,7 @@ Caused by: java.lang.AssertionError:
                  add UtilityUI.textViewSetup() ( overloaded ) to reduce boilerplate code
                  remove getcontent overrides that have nothing
                  disable the option to use Iowa Level 2 data in non-archive mode
-                 hide VR button by default, add settings->UI to reenable
+                 hide VR button by default, add settings->UI to re-enable
 39041 2017_01_26 Structural code changes - activitiesmisc
                  add new directory "objects", new class "Tuple" and "LatLonStr" ( ca so far )
 39040 2017_01_26 Structural code changes - activitiesmisc
@@ -1865,7 +1865,7 @@ Caused by: java.lang.AssertionError:
                  add joshuatee.wx.ui.OnSwipeTouchListener and move in activity code over to it in numerous activities
 39039 2017_01_24 code reduction in settings
 #
-# Play Store relelease
+# Play Store release
 #
 39038 2017_01_23 implement java coding style ( JCS ) ( shift-F6)
 39037 2017_01_20 WXOGL SPC D1 fine tune marginal/enh colors
@@ -1928,7 +1928,7 @@ Caused by: java.lang.AssertionError:
 //                  utilImgAnim add pause code
 // 39005 2016_12_27 utilGOESFullDisk use UtilityImgAnim.GetAnimationDrawableFromURLList
 //                  (bugfix) Canada Radar activity was not showing mosaic and vis at appropriate times
-//                   utilCAImg use UtilityImgAnim.GetAnimationDrawableFromURLList [Mosiac,Vis]
+//                   utilCAImg use UtilityImgAnim.GetAnimationDrawableFromURLList [Mosaic,Vis]
 // 39004 2016_12_27 use in more model code UtilityImgAnim.GetAnimationDrawableFromURLList
 //                  add utility file for GLCFS
 // 39003 2016_12_27 rewrite GetNWSGOESAnim,GetNWSGOESAnimV2,GetGOESFullDisk, UtilityNHC.GetAnim to use List instead of Array in most places
@@ -1990,7 +1990,7 @@ Caused by: java.lang.AssertionError:
 //                  code and lint cleanup
 // 38962 2016_12_12 add additional nexrad widget offset options N,S,E,W
 // 38961 2016_12_12 storm info - add 15,30,45 min marker
-// 38960 2016_12_12 add warn map ddefault display in uswarn
+// 38960 2016_12_12 add warn map default display in uswarn
 //                  spc tstorm - convert away from older regexp design patter
 // 38959 2016_12_11 modify utilCA code for potential conversion to Swift
 //
@@ -2003,7 +2003,7 @@ Caused by: java.lang.AssertionError:
 //                  code and lint cleanup
 // 38955 2016_12_10 fix wpc mpd subtitle when spaces are trimmed
 //                  code and lint cleanup
-// 38954 2016_12_10 cutover to Utility.fromHTML
+// 38954 2016_12_10 cut-over to Utility.fromHTML
 //                  WPC MPD - implement newline spacing option
 // 38953 2016_12_10 have fire d3-d8 respect spacing setting
 //                  add helper in Utility for fromHTML deprecation, test in WPCText
