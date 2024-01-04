@@ -46,7 +46,7 @@
 
     <dimen name="normal_text">16sp</dimen>
     <dimen name="large_text">21sp</dimen>
-    <dimen name="listitem_text">14sp</dimen>
+    <dimen name="list_item_text">14sp</dimen>
 
     <dimen name="fab_elevation_pressed">0dp</dimen>
     <dimen name="fab_elevation">0dp</dimen>
