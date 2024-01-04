@@ -6574,7 +6574,7 @@ google play release Apr 9 2016
 // 3.1947 code cleanup and in model interface and time str to time spinner
 // 3.1946 bug fix in last day of 7day just added
 // 3.1945 curr cond change to pull in last weather summary of 7day
-// 3.1944 changes to webview and twitter to enhance readbility ( needs more testing )
+// 3.1944 changes to webview and twitter to enhance readability ( needs more testing )
 // 3.1943 remove selectable text in severe dashboard causing double tap to be needed, added map overlays in cod mosaics ( station id, counties, roads, latlon )
 // 3.1942 most notifications now have color led support ( local alert - blue, ustor - red, mpd - green, mcd/wat yellow )
 // 3.1941 in loc settings title now shows specific locs being deleted, severe dashboard removed long press and onclick now goes to uswarn
@@ -6600,7 +6600,7 @@ google play release Apr 9 2016
 // 3.1925 add logic on location delete so that switching locations is only done when that location is currently the active one
 // 3.1924 in uswarn and textscreen2 translated %apos; to ' in area field
 // 3.1923 set init capacity for few array lists in currentconditionsv2
-//        updated toast msg in settings location to accomodate multiple deletes at one time
+//        updated toast msg in settings location to accommodate multiple deletes at one time
 // 3.1922 cleanup in currentconditionsv2 including conversion fro large static arrays to array lists
 // 3.1921 minor format changes in hourly, added white-gray theme
 // 3.1920 add newline to Utility and code cleanup. In settings location truncate X,Y to 6 char ( add apache derby str util )
@@ -6622,7 +6622,7 @@ google play release Apr 9 2016
 //         don't show warn/cities when cod nexrad nvw chosen
 //         standardize actionbar icons between cod mosaic and cod mosaic 1km/2km
 // 3.1910 nexrad attr use state from RID loc as source data now shows --
-//        severe dasgboard: make images full size and add reciever from donotif
+//        severe dasgboard: make images full size and add receiver from donotif
 //        nexrad rid getpref, make default have comma so that array split doesn't crash on bad data
 //        added Des Moines in city data
 //        changed order of last two debug ttftt outputs in settings location act
@@ -6633,7 +6633,7 @@ google play release Apr 9 2016
 // 3.1907 fixed bug in dashboard and mpd sum
 // 3.1906 bugfix in uswarn to ( as example ) not show flash flood watch when flood watch selected
 //        timestamp for severe dashboard
-// 3.1905 added white-blue and white-yellow themese. modified theme check to contains white instead of equals white
+// 3.1905 added white-blue and white-yellow themes. modified theme check to contains white instead of equals white
 // 3.1904 vtec bug fix and enhancements in dashboard
 // 3.1903 bug in cod nexrad related to non-warn 2k
 // 3.1902 WPCMPDShowSum removes array and moved to array list
@@ -6660,7 +6660,7 @@ google play release Apr 9 2016
 //        renamed UtilityPref4 to UtilityCanvas and moved codwarings there
 // 3.180 mercator formula was not used in all locations - fixed
 // 3.179 error checking on parse of LAT/LON from warn data
-// 3.178 previous updates maninly focused around figuring out the correct projection for COD nexrad and implementing cities and polygons
+// 3.178 previous updates mainly focused around figuring out the correct projection for COD nexrad and implementing cities and polygons
 // 3.169 modify pix per degree in cod warn
 // 3.168 NWSLayeredImg and NWSAnimation now respects cod warning option
 //       actionbar now respects cod warning option and applies to radar mosaic
@@ -6669,7 +6669,7 @@ google play release Apr 9 2016
 // 3.166 fixed cod mosaic 1km/2km bugs related to 1st start and also inteference from warnings in AB
 //       cod warn default config
 // 3.165 updated all lat/lon for rid via nws rid website
-// 3.164 implement mecator for warnings on cod, scale factor not consistent between RIDs still
+// 3.164 implement mercator for warnings on cod, scale factor not consistent between RIDs still
 // 3.163 ustor warn code in notif now downloads tst/ffw data and stores in pref. main config for tor/tst/ffw controls this.
 //       in wx update of tab has  been separated from SPC check as data is in pref and does not have to be fetched
 // 3.161 white bg for cod radar as an option
@@ -6691,14 +6691,14 @@ google play release Apr 9 2016
 //       Utility.GetXYFromLOC and GetRid ( and in UtilityLocation ), changed first arg from context to SharedPreferences
 // 3.150 tweak to formatting for severe dashboard - remove visible dividers
 //       new method in UtilityImg to resize and set image into IV or TIV
-//       severe dashboar now shows NWS office location after VTEC
+//       severe dashboard now shows NWS office location after VTEC
 // 3.149 added imagemap of US states to Observations to allow easy viewing w/o needing to add a location
 //       cod mosaic 1km and 2km now display last used sector instead of map
 // 3.148 fixed TVS indicator in nexrad; init support for Severe Dashboard
 // 3.147 added LSR/PNS to local NWS text product, scroll to top in uswarn on map show, uswarn radar mosaic use webscreenAB
 // 3.146 code cleanup
 // 3.145 code cleanup
-// 3.144 comment/code cleanup, locatioin settings now shows loc_num in setTitle
+// 3.144 comment/code cleanup, location settings now shows loc_num in setTitle
 //       mcd/wat sum - use array list instead of static array
 // 3.143 begin to add comments and code cleanup
 //       Observations now takes state as extra instead of looking at pref
@@ -6708,7 +6708,7 @@ google play release Apr 9 2016
 // 3.140 in nws text prod if not prod avail show concise msg, code cleanup
 //       moved spc tstorm outlook to array list in one instance
 // 3.139 added version to about dialogue
-//       added commonly used parms for SPC Meso to action bar menu
+//       added commonly used params for SPC Meso to action bar menu
 //       modified getpref for ustor/warn/ffw to default to true if null to preserve legacy default settings
 // 3.138 for NWS text and national text Prod on product change will smooth scroll to top
 //       on misc tab for Forecast maps moved all but current to white background as opposed to terrain
@@ -6739,11 +6739,11 @@ google play release Apr 9 2016
 // 3.123 added new notif icons for tornado us warn adn wpc mpd
 //       changed notif icon for mcd so that mcd and spc watch do not share the same icon
 // 3.122 major code cleanup
-// 3.121 nws mosaic bug fix, new icon for lightnging, code cleanup and pref var cleanup
+// 3.121 nws mosaic bug fix, new icon for lightning, code cleanup and pref var cleanup
 //       fixed bug in locationwarn ( if only one loc and loc changes it won't work )
-// 3.119 spc and wpc summaries now use TouchImageView2, add nav menu to COD Mosaic and major interal rework of that activity
+// 3.119 spc and wpc summaries now use TouchImageView2, add nav menu to COD Mosaic and major internal rework of that activity
 // 3.118 fixed nexrad attr after website change
-// 3.117 bug fix in mpd and accomodate new wunderground ( sunrise )
+// 3.117 bug fix in mpd and accommodate new wunderground ( sunrise )
 // 3.116 init support for wpc mpd summ,show and notif
 // 3.115 COD nexrad won't reload if not mosaic and warnings toggled
 // 3.114 added show warnings to COD nexrad ( only works for mosaics )
@@ -6780,7 +6780,7 @@ google play release Apr 9 2016
 // 2.981 fixed bug in storm reports where invalid data would cause app crash
 // 2.980 update uswarn tile icon needed after move to nav drawer
 //       in tabs changed MCD to M and removed : after MISC
-//       storm reports can go to earier reports after moving to non-filtered
+//       storm reports can go to earlier reports after moving to non-filtered
 //       minor adjustments to text in settings ( loc and spc m/w check )
 // 2.979 experimental simple mode added
 // 2.978 moved uswarn to nav drawer
@@ -6813,7 +6813,7 @@ google play release Apr 9 2016
 // 2.951 nexrad: moved animations to submenu, added tilt options, added 3 more products
 // 2.950 update COD nam4km time interval, ad parent in manifest for spccomp, add nav drawwer icon for spccomp, spcmeso, and modelviewer
 //       textscreen now getcontent on restart
-// 2.949 updated COD nam4km with changed sectors and new parms
+// 2.949 updated COD nam4km with changed sectors and new params
 // 2.948 added spc compmap
 // 2.947 more asynctask to pool mode, settitle in StateSettings
 // 2.946 more asynctask to pool mode, correct actionbar text with white theme 
@@ -6847,7 +6847,7 @@ google play release Apr 9 2016
 // 2.930 rid now stays the same on nexrad rotation 
 // 2.929 uswarn will autodetect if HI or AK and use NWS radar
 // 2.928 in models moved to last used pref so that on rotate it will keep image in place, image on launch scales properly now
-// 2.927 fixed bug that causes crash and prevents app from starting when loc is choosen and then deleted along with one other ( or more )
+// 2.927 fixed bug that causes crash and prevents app from starting when loc is chosen and then deleted along with one other ( or more )
 // 2.926 localwarn move setcontentview to the iv, uswarn move states to settitle, on change move focus to top of scrollview
 //       remove v2 uswarn, refresh on restart for uswarn
 // 2.925 maintain zoom in mosaic and nexrad, fix bug for uswarn shown in tab text, add refresh on restart to mosaic
@@ -6864,17 +6864,17 @@ google play release Apr 9 2016
 //       framework code for showing image on launch, undecided on delaying app startup just to show it
 // 2.918 cleaned up ArrayList defs by adding <String> and fixed some other warnings
 // 2.917 modified storm reports to not recursively call itself but instead do getcontent on date change
-// 2.915 code cleanup in alertservice and add config for refresh_loc and seperate from refresh_main which is used for MCD/W// 2.914 code cleanup
+// 2.915 code cleanup in alertservice and add config for refresh_loc and separate from refresh_main which is used for MCD/W// 2.914 code cleanup
 // 2.913 added startup activity and move pref init and service start there to prevent rerun on device rotation etc
 // 2.912 radar mosaic - move state layer to top by making radar baselayer, change datepicker in storm reports to avoid deprecated code
 // 2.911 remove commented code in Notification files
-// 2.910 moved notification builder to seperate method for BigText and BigPicture
+// 2.910 moved notification builder to separate method for BigText and BigPicture
 // 2.909 added code so that the last used location would be used on screen rotate or app start
 // 2.908 added additional logic to prevent multiple back buttons being required on storm reports
 //       storm reports: setmin/max date from 2011_06_27 to current_day
 // 2.907 added launchMode=singleTop to main activity to prevent launcher icon from starting new instance of app
 // 2.903 changed default loc to Norman, OK
-// 2.902 remove joshuatee in class when possble, spc tstorm and mcd sum moved to chode chunks to getstringfromurl utility
+// 2.902 remove joshuatee in class when possible, spc tstorm and mcd sum moved to chode chunks to getstringfromurl utility
 // 2.901 rev bump, more thanks, remove joshuatee in class name when possible
 // 2.00.372 fix wv anim bug
 // 2.00.371 cod mosaic map scaling fix
@@ -6898,17 +6898,17 @@ google play release Apr 9 2016
 // 2.00.321 cleanup and gmt offset support in models
 // 2.00.320 init support for refresh of loc frag
 // 2.00.319 moved other ivs to touchimageview, added more progress spinners, changed more anim to continual loop
-// 2.00.315 fixes to prevent constart refresh of forecast/radar
+// 2.00.315 fixes to prevent constat refresh of forecast/radar
 // 2.00.313 progress spinners in location frag and models
 // 2.00.312 progress spinners in imagery animations ( not model )
 // 2.00.311 notif enhancements - fix errors in stack, move to millsec for pendintent id, add parent in manifest, fixed array bug in suunrise location frag
 // 2.00.310 init support for sounding/hodo in COD weather models
-// 2.00.309 cleanup and removal of unncessary files
+// 2.00.309 cleanup and removal of unnecessary files
 // 2.00.306 removed default 2nd and 3rd loc, ability to delete loc above 1
 // 2.00.305 display VTEC in tor notif, remove XY on front page under loc selector
 // 2.00.304 update meso and model images, cleanup in misc and images
 // 2.00.286 more cleanup similar to 85
-// 2.00.285 cleanup uneeded class files
+// 2.00.285 cleanup unneeded class files
 //  disabled refresh in SPC automatically, must trigger to color D1-4
 //          can change via loc config, in manifest remove parent activity and comment out nexrad and 7day
 // 2.00.284 move everything to CommonActionBarFragment, remove config related to old main and loc1-3 on notif as 
@@ -6930,11 +6930,11 @@ google play release Apr 9 2016
 // 2.00.251 cleanup
 // 2.00.250 move to one activity for radar/ir/vis/wv images . modify front act move warn/spc to top . move spcmeso models to front
 // 2.00.239 more cleanup especially in notifications
-// 2.00.238 code cleanup in receently added files
+// 2.00.238 code cleanup in recently added files
 // 2.00.237 edit location on twitter state
 // 2.00.236 fix radar6 nws - use high res
 // 2.00.234 cleanup - spc meso, state from front, auto pull mcd/w on spc. nwsradar add radar mosaic
-// 2.00.232 fixs in mcd/wa and front tstorm warn
+// 2.00.232 fixes in mcd/wa and front tstorm warn
 // 2.00.216 add large heap to manifest
 // 2.00.215 added iowa mesonet n0u/n0q to nws radar interface
 // 2.00.203 nws radar interface work
@@ -6952,7 +6952,7 @@ google play release Apr 9 2016
 // 2.00.066 move cc notif to link to hourly, add default zipcodes
 // 2.00.060 init sunrise support all loc
 // 2.00.056 afd and sunrise fix
-// 2.00.052 textscreen now uses thread, remove uneeded files xmltest and textscreenalerts
+// 2.00.052 textscreen now uses thread, remove unneeded files xmltest and textscreenalerts
 // 2.00.050 locale cleanup and cleanup in location save
 // 2.00.045 cleanup in location generic and added new sounding with hodograph
 // 2.00.044 uswarn now uses zone data to add location
