@@ -61,10 +61,10 @@
     <!-- TODO move to values-23/ as overlay_height overload when M is released. -->
     <dimen name="overlay_height_m">24dp</dimen>
 
-    <!-- For google weatherlist widget demo -->
+    <!-- For google weather list widget demo -->
     <dimen name="widget_margin_top">8dp</dimen>
     <dimen name="widget_margin_bottom">8dp</dimen>
     <dimen name="widget_margin_left">8dp</dimen>
     <dimen name="widget_margin_right">8dp</dimen>
-    <!-- end google weatherlist widget demo -->
+    <!-- end google weather list widget demo -->
 </resources>
