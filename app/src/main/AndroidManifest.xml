@@ -482,7 +482,7 @@
             android:parentActivityName="WX" />
         <activity
             android:name=".settings.FavRemoveActivity"
-            android:label="@string/title_activity_sndadd_fav"
+            android:label="@string/title_activity_snd_add_fav"
             android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsColorPaletteActivity"
