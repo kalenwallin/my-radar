@@ -3774,7 +3774,7 @@ google play release Apr 9 2016
 //                   NZ 7day - add support for sunrise/sunset - locations need to be re-saved to pickup lat/lon
 // 3.7548 2016_02_28 AU 7day - add support for sunrise/sunset - locations need to be re-saved to pickup lat/lon
 // 3.7547 2016_02_28 CA 7day - add support for sunrise/sunset - locations need to be re-saved to pickup lat/lon
-// 3.7546 2016_02_28 bugfix - models tt - nam12/32 rundetection was not fully working
+// 3.7546 2016_02_28 bugfix - models tt - nam12/32 run detection was not fully working
 // 3.7545 2016_02_28 to comply with copyright requirements of the BOM(AU) add bottom card with credits and open to website if tapped
 //                   also add forecast issuance for 7day
 //                   minor cleanup in locfrag
@@ -3812,7 +3812,7 @@ google play release Apr 9 2016
 // 3.7526 2016_02_23 COD sounding - correct maps and add text product
 // 3.7525 2016_02_23 CA/COD sounding - add png images for mx/ak/conus and init support via imagemap
 // 3.7524 2016_02_23 CA sounding - add hodo
-// 3.7523 2016_02_22 SPC Meso - added 3 new parms in composite related to hail
+// 3.7523 2016_02_22 SPC Meso - added 3 new params in composite related to hail
 // 3.7522 2016_02_22 bugfix - spccompmap if nothing selected ( on restart ) - reported via crash bug/comment
 //                   new orange theme ( beta )
 //                   new NWS Observation site interface
@@ -3877,14 +3877,14 @@ google play release Apr 9 2016
 //                   (bugfix) UtilityNWS.GetIconForNonUS, if url is "" return blank img
 // 3.7479 2016_02_04 major cleanup ( loc frag , color picker )
 // 3.7478 2016_02_04 major cleanup ( spc storm reports, nhc )
-//                   SPCMeso - add Classic,Beta submenu and new parms
-//                   SPCMeso - add 1 new comp and 3 new winter parms
+//                   SPCMeso - add Classic,Beta submenu and new params
+//                   SPCMeso - add 1 new comp and 3 new winter params
 // 3.7477 2016_02_03 major cleanup
 //                   in SPC storm reports make share be a submenu so can share text and image separately per user request
 // 3.7476 2016_02_03 major cleanup
 // 3.7475 2016_02_03 major cleanup
 // 3.7474 2016_02_03 major cleanup
-// 3.7473 2016_02_03 major cleanup ( ostly wxogl related )
+// 3.7473 2016_02_03 major cleanup ( mostly wxogl related )
 // 3.7472 2016_02_03 major cleanup
 // 3.7471 2016_02_03 mark methods as private as shown via inspect
 // 3.7470 2016_02_02 add final to many vars as shown via inspect
@@ -3925,7 +3925,7 @@ google play release Apr 9 2016
 // 3.7442 2016_01_28 further work on tropical tidbits
 // 3.7441 2016_01_28 init framework tropical tidbits model interface
 // 3.7440 2016_01_27 convert remaining nodpi  gif to png to prevent lint warnings
-// 3.7439 2016_01_27 convert some of the nost used image maps ( cwa,rid,snd,obs ) from gif to png to prevent lint warnings
+// 3.7439 2016_01_27 convert some of the most used image maps ( cwa,rid,snd,obs ) from gif to png to prevent lint warnings
 // 3.7438 2016_01_27 minor cleanup
 // 3.7437 2016_01_26 minor cleanup
 // 3.7436 2016_01_26 minor cleanup
@@ -3960,7 +3960,7 @@ google play release Apr 9 2016
 // 3.7417 2016_01_13 minor cleanup
 // 3.7416 2016_01_13 rename casnd and cleanup in homescreen and aumodel, settings playlist, usalerts
 //                   remove old settings location based on listview
-// 3.7415 2016_01_13 CA,AU - remove back arrors in toolbar for settings location, add subtitle with instructions
+// 3.7415 2016_01_13 CA,AU - remove back arrows in toolbar for settings location, add subtitle with instructions
 //                   CA,AU - remove old listview based settings location
 //                   CA UV text product needed a regexp change because EC changed html
 //                   CA TEXT - last used is now restored next time activity is started
@@ -4047,7 +4047,7 @@ google play release Apr 9 2016
 // 3.7369 2016_01_05 CA radar - fix map
 //                   CA hourly - move to card
 //                   CA 7day show blank icon if not found
-//                   CA hazards move to new framekwork ( prev wasn't showing anything )
+//                   CA hazards move to new framework ( prev wasn't showing anything )
 // 3.7368 2016_01_05 CA 7day - continued work
 //                   CA radar - init support for map
 // 3.7367 2016_01_04 CA 7day - continued work , icon detection via string parsing
@@ -4126,7 +4126,7 @@ google play release Apr 9 2016
 // 3.7313 2015_12_17 bugfix: spc meso/sref force bg to dark blue in listrow_group and LL In listrow_details
 // 3.7312 2015_12_17 bugfix: change listrow_details layout to dark blue bg for sref/meso
 // 3.7311 2015_12_17 bugfix: spc meso and sref - drawerbackground change from primarydark to dark blue
-//                   bugfix: depreate radar6 in uswarn as it changes radar provider
+//                   bugfix: deprecate radar6 in uswarn as it changes radar provider
 // 3.7310 2015_12_16 bugfix: loc settings generic - ca/au were not flagged as never in menu
 // 3.7309 2015_12_16 settings -> ui, allow one to change tab headings
 //                   settings loc generic, move save off toolbar to fab in center and move gps icon to top, move map to menu
@@ -4202,7 +4202,7 @@ google play release Apr 9 2016
 // 3.7263 2015_12_01 convert all remaining addfav activities to recyclerview with cards
 //                   bugfix - nwstextremove didn't have hardcoded theme fix for white theme
 // 3.7262 2015_12_01 recyclerview card - set layout_margin top/bottom
-// 3.7261 2015_12_01 conver SPC SND Add fav from listview to recyclerview
+// 3.7261 2015_12_01 convert SPC SND Add fav from listview to recyclerview
 // 3.7259 2015_12_01 try2 to 23.1.1 ( did a clean )
 // 3.7258 2015_12_01 revert support components from 23.1.1 to 23.1.0 -crashed on start LG G2 5.0
 // 3.7257 2015_12_01 add recylcerview to build.gradle for future use
@@ -4284,8 +4284,8 @@ google play release Apr 9 2016
 // 3.7216 2015_11_22 change CC2 text formatting ( windchill/heat index to top line )
 //                   change default nws icon size from 28 to 24
 // 3.7215 2015_11_21 take leading space off conditions in CC2
-// 3.7214 2015_11_20 add reciever in settings playlist for download all to update list
-// 3.7213 2015_11_20 settings -> paylist, add plus and i at top to allow one to add playlist entries in bulk and w/o download
+// 3.7214 2015_11_20 add receiver in settings playlist for download all to update list
+// 3.7213 2015_11_20 settings -> playlist, add plus and i at top to allow one to add playlist entries in bulk and w/o download
 //                   myapp list of wfo sites - remove ANC ( anchorage ) which is not a valid WFO but probably an obs site
 // 3.7212 2015_11_20 update various SDK/build components
 //                   revert sunrise/sunset back to one line
@@ -4304,7 +4304,7 @@ google play release Apr 9 2016
 // 3.7206 2015_11_17 ( HIGH IMPACT ) added ExternalDuplicateRemover and UtilityVTEC and modified severedash and utilspc to handle
 //                   dup entries from new tor/tst/ffw nws source
 // 3.7205 2015_11_17 ustor notif bugfix, trim tor/tst/ffw data before being stored in alert reciever ( required change in severe dash )
-// 3.7204 2015_11_16 alert rcv, correct ustor cnt after changein 203
+// 3.7204 2015_11_16 alert rcv, correct ustor cnt after change in 203
 //                   utilcanvaswarn move few regexp to myapp
 //                   cleanup in many activities modified past few days
 // 3.7203 2015_11_16 (VERY HIGH IMPACT) in alertreciever and myapp ( match_str ) , severe dashboard
@@ -4314,7 +4314,7 @@ google play release Apr 9 2016
 // 3.7201 2015_11_16 bugfix - current conditions was only showing wind sustain in mph under certain conditions
 // 3.7200 2015_11_16 (HIGH impact )
 //                   add compiled regexp in myapp for conditions/7day
-//                   nunerous changes to MPD/MCD/WAT with regars to formatting and using utildownload
+//                   numerous changes to MPD/MCD/WAT with regars to formatting and using utildownload
 // 3.7199 2015_11_16 (HIGH impact +20 files modified )
 //                   settings loc generic - bugfix - if no lat/lon and tap on map , app crashes
 //                   numerous changes to standardize padding, text size
@@ -4382,12 +4382,12 @@ google play release Apr 9 2016
 // 3.7161 2015_11_08 7DAY2 CC2 - if NULL return blank bitmap ( Reno, SF )
 // 3.7160 2015_11_08 7DAY2 icons - single img with dual nums
 // 3.7159 2015_11_08 7DAY2 icons - work on dual images with percents
-// 3.7158 2015_11_08 7DAY2 icons - add support for nws dual iamge icons that don't include text
+// 3.7158 2015_11_08 7DAY2 icons - add support for nws dual image icons that don't include text
 //                   7DAY2 icons - added missing additional icons which manifested as 7 day stopping after x days
 // 3.7157 2015_11_08 7DAY2 icons - add nws icons with percents ( rain, snow, etc )
 //                   7DAY2 icons - init work on dualimage decode
 // 3.7156 2015_11_07 7DAY2 - additional work in decoding wind direction
-// 3.7155 2015_11_07 7DAY2-decode wind directioin and show abbrev in title for each time period
+// 3.7155 2015_11_07 7DAY2-decode wind direction and show abbrev in title for each time period
 // 3.7154 2015_11_06 code cleanup
 // 3.7153 2015_11_06 user pointed out undocumented feature if refresh interval is set to 0 will not work
 //                   add in locfrag data_not_initialized and then updated help string
@@ -4411,12 +4411,12 @@ google play release Apr 9 2016
 // 3.7138 2015_11_04 cc2 - use medium instead of large icon, scale to 250 instead of 200
 // 3.7137 2015_11_04 fix current conditions string issue, no "-" between visibility and summary
 // 3.7136 2015_11_04 fix current conditions weather summary bug, add beta CC2 card with icon
-// 3.7135 2015_11_04 ImageShowAct - fix bug causing crash  ( mostly from WPC Text ) turl[2] assumd arg was there
+// 3.7135 2015_11_04 ImageShowAct - fix bug causing crash  ( mostly from WPC Text ) turl[2] assumed arg was there
 //                   NHC/Hourly/USwarn - formatting changes
 // 3.7134 2015_11_03 WPC - add remaining 4 storm summaries
 //                   AFD - add near shore marine
-// 3.7133 2015_11_03 houly - plot, adjust colors to match theme and change domain labels to time stamp abbrev
-// 3.7132 2015_11_03 houry - disable hw accel at activity level ( OOM for large plots on rotate )
+// 3.7133 2015_11_03 hourly - plot, adjust colors to match theme and change domain labels to time stamp abbrev
+// 3.7132 2015_11_03 hourly - disable hw accel at activity level ( OOM for large plots on rotate )
 // 3.7131 2015_11_02 hourly - adjust height of plots as a % of width
 // 3.7130 2015_11_02 hourly - handle bad data better in plots, don't show plots till done
 //                   utilhourly - remove HI -10:00 in time stamp
@@ -4454,12 +4454,12 @@ google play release Apr 9 2016
 // 3.7108 2015_10_29 locfrag, settings widget, HM cleanup
 // 3.7107 2015_10_29 locfrag, more work on nexrad timestamp
 // 3.7106 2015_10_29 locfrag getradar update status only when idx == loc specific radar
-// 3.7105 2015_10_29 locfrag - long press status change radar prod and reset zoom/center now imapct all nexrad radars on homescreen
+// 3.7105 2015_10_29 locfrag - long press status change radar prod and reset zoom/center now impact all nexrad radars on homescreen
 //                   OGLR - only save timestamp data if boolean is true ( used to prevent parallarl radar grabs from clobbering the pref )
 //                   by default is true but all non-location specific nexrad set this to false
 // 3.7104 2015_10_29 in wxogl long press if rid is current rid, reload and recenter
 // 3.7103 2015_10_28 disable glconfig for vm
-// 3.7102 2015_10_28 locfrag, if NXRD is changed via longpress update HM fav
+// 3.7102 2015_10_28 locfrag, if NXRD is changed via long-press update HM fav
 // 3.7101 2015_10_28 wxogl, use filenames with index on end to promote paralleslism in locfrag ( high impact )
 // 3.7100 2015_10_27 bugfix for work in 099 ( locfrag crash when switch locations when location specific nxrd not present but other nxrd present )
 // 3.7099 2015_10_27 locfrag,hm - work on supporting multiple wxogl ( high impact - locfrag, HM, myapp )
@@ -4478,12 +4478,12 @@ google play release Apr 9 2016
 // 3.7095 2015_10_26 cleanup in Widget*
 //                   HM - add remaining IMG for FMAP and QPF
 // 3.7094 2015_10_26 utildownload - goes img now uses util method instead of url
-//                   widger radar mosaic can now display cod warnings if configured in settings->widgets
+//                   widget radar mosaic can now display cod warnings if configured in settings->widgets
 //                   1km vis widget now respects goes/cod pref
 //                   removed to backup locfrag files
 //                   added UtilityWidgetDownload which is now used by UtilityWidget and the respect widget class files
 // 3.7093 2015_10_26 quick attempt to add warnings ( via settings->widgets ) to cod radar mosaics ( not tested )
-// 3.7092 2015_10_24 add check in UtilityImg.DrawableToBitmap for size of bitmap in response to playstore reported crash
+// 3.7092 2015_10_24 add check in UtilityImg.DrawableToBitmap for size of bitmap in response to play store reported crash
 //                   in utilitywidet add remoteViews.setImageViewUri(R.id.iv, Uri.parse("")); before each call with valid data ( workaround for bug )
 // 3.7091 2015_10_23 HM vis click, support cod or goes depending on setting
 //                   locfrag ( created backup ) move wxogl to arraylist for possible multiple wxogl in HM
@@ -4581,7 +4581,7 @@ google play release Apr 9 2016
 // 3.7031 2015_10_09 change color accent for gray/black themes
 // 3.7030 2015_10_08 make accent color for blue and green a distinct lighter color and modify v21 style to use new color
 // 3.7029 2015_10_08 add elev to activities missed so far ( spccomp, us alerts as examples )
-// 3.7028 2015_10_08 upadte SREF/WFO/SPCMESO/RID/SND to use FAB and have elev
+// 3.7028 2015_10_08 update SREF/WFO/SPCMESO/RID/SND to use FAB and have elev
 // 3.7027 2015_10_08 Playlist autodownload - remove bottom toolbar with delete icon to top
 //                   move FAB margins to dimens and reduce from 28 to 18
 //                   add elevation to NHC
@@ -4592,8 +4592,8 @@ google play release Apr 9 2016
 // 3.7023 2015_10_08 add elevation setting to activities that don't use toolbar hide code, elev max change from 20 to 30
 // 3.7022 2015_10_08 add elevation in pref ( fab/cards/toolbars ) - need to check all activities
 // 3.7021 2015_10_07 in styles ( v21 and norm ) change colorAccent away from white to match primary
-//                   settings playlist, use floating actiom button to replace play button in bottom toolbar
-//                   with more room, moreve up/down out of submenu to bottom toolbar as icons
+//                   settings playlist, use floating action button to replace play button in bottom toolbar
+//                   with more room, move up/down out of submenu to bottom toolbar as icons
 //                   settings location listview - move to FAB
 // 3.7020 2015_10_07 revert elevation change
 // 3.7019 2015_10_07 NHC and US Alerts - move remaining text content to cards
@@ -4611,7 +4611,7 @@ google play release Apr 9 2016
 // 3.7013 2015_09_29 NHC bugfix related to card change
 // 3.7012 2015_09_29 cleanup ( SREF, MESO, others )
 // 3.7011 2015_09_29 cards, change elevation to 0
-// 3.7010 2015_09_29 revert toolbar elevation change, cleanup in NCEP, move frmo roundered corner to square for cards
+// 3.7010 2015_09_29 revert toolbar elevation change, cleanup in NCEP, move from rounded corner to square for cards
 // 3.7009 2015_09_29 change elevation from 0 to 10 in dimens for top toolbar, refine cards, and UtilityTheme
 // 3.7008 2015_09_29 cards in NHC and USWARN, additional TTS abbrev
 // 3.7007 2015_09_29 bump up version code and apply crash fix to spcsnd
@@ -4640,11 +4640,11 @@ google play release Apr 9 2016
 // 3.5964 2015_09_23 new external code GifDecoder
 //                   revamp SPCCompmap with GifDecoder, use more useful labels, show 12hr precip and MSLP by default
 // 3.5963 2015_09_22 cleanup in HRRR
-//                   switch build enviroment from F21 to Xubuntu ( bring over $HOME ), added doco in DOC
+//                   switch build environment from F21 to Xubuntu ( bring over $HOME ), added doco in DOC
 // 3.5962 2015_09_22 clear all -> Clear all in strings.xml
 //                   GOES, hide mesoanalysis submenu if not at WFO level or one higher
 //                   cleanup in model COD/NCEP
-// 3.5961 2015_09_22 COD/NCEP restore last used run position and optimize intial getcontent
+// 3.5961 2015_09_22 COD/NCEP restore last used run position and optimize initial getcontent
 //                   COD/NCEP/HRRR for arrow nav changes comment out getcontent as it creates a 2nd request after spinner change
 // 3.5960 2015_09_22 COD 1KM/REG, GOES, save zoom,x,y ( resets on sector change )
 // 3.5959 2015_09_21 WXOGL - add new product hydrometeor classification
@@ -4660,7 +4660,7 @@ google play release Apr 9 2016
 // 3.5949 2015_09_18 spcmeso/sref save/restore zoom and x,y posn
 //                   cleanup in spcmeso add/modify fav and utilityfav
 // 3.5948 2015_09_18 spcmesov2 bugfix, write to pref on spinner change ( in addition to drawer change )
-// 3.5947 2015_09_18 spcmeso fav bugfix for star unselect ( andd in specmesoremovefav )
+// 3.5947 2015_09_18 spcmeso fav bugfix for star unselect ( and in specmesoremovefav )
 // 3.5946 2015_09_18 swap old spcmeso to if debug enabled
 // 3.5945 2015_09_18 continued work on SPCMeso with fav
 // 3.5944 2015_09_17 integrate SPCMeso v2 for future favorites dropdown
@@ -4668,11 +4668,11 @@ google play release Apr 9 2016
 //                   cleanup
 // 3.5942 2015_09_16 substantial cleanup
 //                   change lightning activity default time period to 0.25
-//                   settings main, move restart alert diaglog to Utility
-// 3.5941 2015_09_16 COD/NCEP save and restore last run time on exit/entrace of activity ( like SREFv2 )( not working yet )
+//                   settings main, move restart alert dialog to Utility
+// 3.5941 2015_09_16 COD/NCEP save and restore last run time on exit/entrance of activity ( like SREFv2 )( not working yet )
 //                   remove legacy sref code and assets
 //                   cleanup
-// 3.5940 2015_09_16 ridremovefav, commnet settitle to fall back to xml
+// 3.5940 2015_09_16 ridremovefav, comment settitle to fall back to xml
 //                   add back recent warnings to uswarn
 // 3.5939 2015_09_16 in utilfav, remove toast, add ... , change remove to modify, change title in xml values
 // 3.5938 2015_09_15 sport SREFv2 remove fav changes to RID/WFO/SND
@@ -4693,7 +4693,7 @@ google play release Apr 9 2016
 // 3.5928 2015_09_13 add addition about verbiage and swap title and subtitle in SPC SREF
 // 3.5927 2015_09_12 add myapp regexps for ncep/sref
 // 3.5926 2015_09_12 SPC frag swap locations tstorm and sref
-//                   in Misc frag move WPC Text down one row, obsolete Cod historical warniangs, add NCEP to middle top row ( currently both on SPC/MISC tab )
+//                   in Misc frag move WPC Text down one row, obsolete Cod historical warnings, add NCEP to middle top row ( currently both on SPC/MISC tab )
 //                   add size in playlist settings
 // 3.5925 2015_09_11 cleanup in GOES menu mesoanaly include remove pfalls and gusts, cap all
 // 3.5924 2015_09_11 added additional images on fragmentGOES
@@ -4708,7 +4708,7 @@ google play release Apr 9 2016
 // 3.5916 2015_09_09 move UtilityFTP into DOC and comment out commons-net ( apache ftp ) in gradle build
 //                   add additional share options in SPCMCDSumm
 //                   set checktor and checkspc to false as a default so no data is pulled via notif for new user ( google play )
-//                   cleanup uneeded setindeterminatevisibility
+//                   cleanup unneeded setindeterminatevisibility
 //                   remove iowa mosaic from beta area
 // 3.5915 2015_09_08 split work in UtilityCanvas
 //                   comment out in utilcanvasstatelines and utilhelper ( and other canvas )
