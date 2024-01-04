@@ -4780,7 +4780,7 @@ google play release Apr 9 2016
 // 3.5696 2015_08_30 actionbarheight to myapp
 // 3.5695 2015_08_30 utilfav move some vars to class scope
 //                   actionbarheight to myapp ( partial )
-// 3.5694 2015_08_30 msic conversion from Boolean to boolean ( and double )
+// 3.5694 2015_08_30 misc conversion from Boolean to boolean ( and double )
 // 3.5693 2015_08_30 utilfav remove last arg first method, cleanup in afd,wxogl,uswarn,usalerts
 //                   move spinner_layout to myapp
 // 3.5692 2015_08_29 move main playlist var to myapp
@@ -4793,9 +4793,9 @@ google play release Apr 9 2016
 // 3.5687 2015_08_29 move loc frag pref to MyApp and others
 //                   moved many notif prefs in AlertReciever to myapp
 //                   moved rid/wfo/snd_fav to myapp ( didn't move  add/remove activities yet )
-//                   bugfix - lioghtning act in switch statement ( missing some breaks )
+//                   bugfix - lightning act in switch statement ( missing some breaks )
 // 3.5686 2015_08_28 settings location, finish activity if delete location
-// 3.5685 2015_08_28 move FGF from 91 to 95 in scale factor for goes mercato
+// 3.5685 2015_08_28 move FGF from 91 to 95 in scale factor for goes mercator
 //                   move more wxogl related prefs to myapp
 // 3.5684 2015_08_27 code cleanup widget and crit radar, delete aug2015 bck files
 // 3.5683 2015_08_27 code cleanup UtilNotif-end ( save widget and crit radar )
@@ -4809,7 +4809,7 @@ google play release Apr 9 2016
 // 3.5677 2015_08_21 attempt to fix TDWR geo issue
 //                   massive addition of location prefs into MyApp
 // 3.5676 2015_08_20 cleanup and disable long press misc tab for NWS mosaic
-// 3.5675 2015_08_20 cleanup, remove warnings/cities pref in COD Nexrada and rely on global
+// 3.5675 2015_08_20 cleanup, remove warnings/cities pref in COD Nexrad and rely on global
 //                    move fullscreen_mode and lock_toolbars pref to MyApp
 // 3.5674 2015_08_20 move myapp pref init to method and call from startup after init cfg
 // 3.5673 2015_08_19 cleanup
@@ -4875,11 +4875,11 @@ google play release Apr 9 2016
 // 3.5633 2015_07_30 adjust hail icon size and STI line width slightly
 // 3.5632 2015_07_30 hail icons now change size as zoomed, also increased default size
 // 3.5631 2015_07_29 init hail index for wxogl
-// 3.5630 2015_07_29 for to upadte menu for hourly in support of 29
+// 3.5630 2015_07_29 for to update menu for hourly in support of 29
 // 3.5629 2015_07_29 add TVS and HI debug support for building product
 //                   hourly debug for TVS/HI and added share support in Hourly
 // 3.5628 2015_07_29 storm tracks - correct typo in activity settings radar
-//                   change arror to be more closed
+//                   change arrow to be more closed
 //                   don't show arrow if storm track is new
 // 3.5627 2015_07_28 add arrow to end of storm track
 // 3.5626 2015_07_28 integrate storm tracks in WXOGL
@@ -4904,7 +4904,7 @@ google play release Apr 9 2016
 //                   cleanup in WXOGL, USIowa, and COD models, COD vis, and COD KM vis, CAB, USNWSGoes, SPCSREF, SPCSWO, SPCSnd, SPCMeso
 //                   cleanup in FAV: SND, WFO, RID
 // 3.5617 2015_07_21 uswarn - remove bottom toolbar and icons which aren't adding much value
-//                   cleanup ( includ USUtilty )
+//                   cleanup ( include USUtilty )
 // 3.5616 2015_07_21 cleanup
 // 3.5615 2015_07_21 locfrag, add menu item to reset zoom and center
 //                   cleanup
@@ -4915,7 +4915,7 @@ google play release Apr 9 2016
 //                   WXOGL add stoprepeating in onStop() ( just in case )
 // 3.5612 2015_07_20 attempt #2 fix WXOGL issue in 5611
 // 3.5611 2015_07_20 fix issue in WXOGL in which toolbars are hidden and radar does not refresh on restart
-//                   add reciever in locfrag so that if no location is added spinner data updates upon completion
+//                   add receiver in locfrag so that if no location is added spinner data updates upon completion
 //
 // 3.5610 2015_07_20 add loc_label in hourly
 //                   spc state graphics, add support for d2/d3
@@ -4947,7 +4947,7 @@ google play release Apr 9 2016
 // 3.5594 2015_07_13 WXGLSurfaceView support toolbar locking and hiding
 //                   rename layout used in WXOGLV2
 // 3.5593 2015_07_13 rename layout used in WXOGL, correct bugs related to new WXOGLV2 and locfrag init size support
-// 3.5592 2015_07_13 locfrag - honpor wxogl init size, add v2 of wxogl
+// 3.5592 2015_07_13 locfrag - honor wxogl init size, add v2 of wxogl
 // 3.5591 2015_07_11 locfrag radar time stamp and attempt to fix bug when radar site changes after x,y changed
 // 3.5590 2015_07_10 wxgxsurfaceview force height = widget
 // 3.5589 2015_07_10 LocationFrag - don't init wxglsurface view if not showing radar on front
@@ -4961,7 +4961,7 @@ google play release Apr 9 2016
 //                   minor add to stringsHelp
 //                   minor cleanup
 // 3.5582 2015_07_08 fix SPCCompmap bug discovered while moving to okhttp
-//                   revert lihgtning activity to main bitmap download ( now okhttp ) instead of one-off retry
+//                   revert lightning activity to main bitmap download ( now okhttp ) instead of one-off retry
 // 3.5581 2015_07_08 add subclassed Activity class "MyActivity" to support singletons specifically okhttp
 //                   move utility and utilitydownload to use new singleton
 //                   move getinputstreamfromurl to new okhttp framekwork
@@ -4983,8 +4983,8 @@ google play release Apr 9 2016
 //                   in UtilityImg add methods to crop and scale bitmap ( currently not used )
 // 3.5573 2015_06_25 in canvas drawstatelines change stroke size from 2 to 1
 // 3.5572 2015_06_25 remove twitter WU image, refine twstate, twtornado, and goes nodip images
-//                   cleanup uneeded code in MISC tab after prior few days changes
-// 3.5571 2015_06_25 add seperate v21 layout for toast_shape as attr was crashing pre-LP
+//                   cleanup unneeded code in MISC tab after prior few days changes
+// 3.5571 2015_06_25 add separate v21 layout for toast_shape as attr was crashing pre-LP
 // 3.5570 2015_06_25 in WPCimages store img to pref and restore when activity is started ( similar to AFD and others )
 //                   toast now has 90 deg edges, moved to bottom center, white text and bgcolog matches toolbar color based off theme
 //                   USWX/COD/IOWA converted to makeToast from makeText
