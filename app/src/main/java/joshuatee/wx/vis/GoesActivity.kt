@@ -32,7 +32,6 @@ import joshuatee.wx.objects.FutureBytes
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.ObjectAnimate
 import joshuatee.wx.objects.ShortcutType
-import joshuatee.wx.radar.UtilityNwsRadarMosaic
 import joshuatee.wx.radar.VideoRecordActivity
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.NavDrawer
