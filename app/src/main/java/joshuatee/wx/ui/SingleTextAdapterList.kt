@@ -12,7 +12,7 @@ class SingleTextAdapterList(private val dataSet: MutableList<String>) : Recycler
 
     class DataObjectHolder(itemView: View) : RecyclerView.ViewHolder(itemView), View.OnClickListener {
 
-        val label = Text(itemView, R.id.singletext, TextSize.MEDIUM)
+        val label = Text(itemView, R.id.single_text, TextSize.MEDIUM)
 
         init {
             Card(itemView, R.id.cv1)
