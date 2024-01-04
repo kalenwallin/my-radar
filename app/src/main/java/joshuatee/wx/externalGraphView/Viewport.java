@@ -25,6 +25,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 
+import androidx.annotation.NonNull;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.EdgeEffectCompat;
 
@@ -133,7 +134,7 @@ public class Viewport {
          * @return always true
          */
         @Override
-        public boolean onScale(ScaleGestureDetector detector) {
+        public boolean onScale(@NonNull ScaleGestureDetector detector) {
             // --- horizontal scaling ---
             double viewportWidth = mCurrentViewport.width();
 
@@ -263,7 +264,7 @@ public class Viewport {
          * @return true if it is scalable
          */
         @Override
-        public boolean onScaleBegin(ScaleGestureDetector detector) {
+        public boolean onScaleBegin(@NonNull ScaleGestureDetector detector) {
             // cursor mode
             if (mGraphView.isCursorMode()) {
                 return false;
@@ -284,7 +285,7 @@ public class Viewport {
          * @param detector detector
          */
         @Override
-        public void onScaleEnd(ScaleGestureDetector detector) {
+        public void onScaleEnd(@NonNull ScaleGestureDetector detector) {
             mScalingActive = false;
 
             // notify
@@ -302,7 +303,7 @@ public class Viewport {
     private final GestureDetector.SimpleOnGestureListener mGestureListener
             = new GestureDetector.SimpleOnGestureListener() {
         @Override
-        public boolean onDown(MotionEvent e) {
+        public boolean onDown(@NonNull MotionEvent e) {
             // cursor mode
             if (mGraphView.isCursorMode()) {
                 return true;
@@ -319,7 +320,7 @@ public class Viewport {
         }
 
         @Override
-        public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
+        public boolean onScroll(@NonNull MotionEvent e1, @NonNull MotionEvent e2, float distanceX, float distanceY) {
             // cursor mode
             if (mGraphView.isCursorMode()) {
                 return true;
@@ -455,7 +456,7 @@ public class Viewport {
         }
 
         @Override
-        public boolean onFling(MotionEvent e1, MotionEvent e2,
+        public boolean onFling(@NonNull MotionEvent e1, @NonNull MotionEvent e2,
                                float velocityX, float velocityY) {
             //fling((int) -velocityX, (int) -velocityY);
             return true;
