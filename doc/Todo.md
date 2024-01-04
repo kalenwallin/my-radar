@@ -6,6 +6,7 @@
 * [FIX] Color Pal - have to select before delete even though subtitle shows
 * [FIX] Beam height is truncated
 * [REF] remove usage of String.getHtmlSep() (used only in NotificationSpcFireWeather)
+* [ADD] https://developer.android.com/studio/write/lint#config
 
 ## Refactor
 
