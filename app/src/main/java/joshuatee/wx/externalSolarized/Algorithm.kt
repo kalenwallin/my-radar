@@ -157,10 +157,10 @@ internal fun Double.normalise(maximum: Double): Double {
 
 /** Define what position on sky relative to the earth sun should reach */
 internal sealed class Twilight {
-    object Official : Twilight()
-    object Civil : Twilight()
-    object Nautical : Twilight()
-    object Astronomical : Twilight()
+    data object Official : Twilight()
+    data object Civil : Twilight()
+    data object Nautical : Twilight()
+    data object Astronomical : Twilight()
     data class Custom(val value: Double) : Twilight()
 
     /**
