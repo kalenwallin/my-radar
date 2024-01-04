@@ -984,7 +984,7 @@ public class Viewport {
      *
      * @see EdgeEffectCompat
      */
-    private void drawEdgeEffectsUnclipped(Canvas canvas) {
+    private void drawEdgeEffectsUnClipped(Canvas canvas) {
         // The methods below rotate and translate the canvas as needed before drawing the glow,
         // since EdgeEffectCompat always draws a top-glow at 0,0.
 
@@ -1098,7 +1098,7 @@ public class Viewport {
      * @param c canvas
      */
     public void draw(Canvas c) {
-        drawEdgeEffectsUnclipped(c);
+        drawEdgeEffectsUnClipped(c);
     }
 
     /**
