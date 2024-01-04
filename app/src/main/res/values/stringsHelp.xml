@@ -57,7 +57,7 @@
           Minimum time in seconds between GPS updates if GPS and auto-refresh enabled.
 </string>
 
-    <string name="textview_fontsize_np_label">
+    <string name="textview_font_size_np_label">
          Size of the normal size text. Default is 16. Large and small font are relative to this as well. A full manual app restart might be required for this (for now). Work in progress.
 </string>
 
@@ -65,7 +65,7 @@
 Prevent tapping on a widget from opening the app. Please note that after changing this setting you must then delete and re-add any widget that you want this to take effect for.
 </string>
 
-    <string name="mainscreen_radar_button">
+    <string name="main_screen_radar_button">
 Show a floating action button on the main screen for access to radar.
 </string>
 
@@ -77,7 +77,7 @@ Hide the top toolbar on the main screen.
         circle around it in the toolbar or navigation drawer.
 </string>
 
-    <string name="cc_widget_show_sevenday">
+    <string name="cc_widget_show_seven_day">
 Show 7 day forecast in 4x1 CC widget if widget is expanded.
 </string>
 
@@ -212,11 +212,11 @@ If set to true the lightning icon on the bottom toolbar of the main screen will 
 Location dot will use the GPS of your device and will also keep the screen on and refresh data according to the refresh interval setting which is 3 minutes by default.
 </string>
 
-    <string name="dualpaneshareposn_label">
+    <string name="dual_pane_share_position_label">
 If in a multi-pane radar mode each pane will share the same zoom lat/lon provided they are using the same radar site.
 </string>
 
-    <string name="nws_text_removelinebreak_label">
+    <string name="nws_text_remove_linebreak_label">
 Remove line breaks used to keep NWS text products at fixed width.
         This will make headers harder to read but the body of the text will more easily adapt to the size of your screen.
     </string>
@@ -228,7 +228,7 @@ Remove line breaks used to keep NWS text products at fixed width.
         such as warnings and watches.
 </string>
 
-    <string name="help_radar_drawingtools">
+    <string name="help_radar_drawing_tools">
 
         When "Share / Drawing Tools" is selected from the sub-menu, a recording toolbar appears in the top right of the screen.
         You will need to approve and enable various Android permissions to allow this to happen.
@@ -507,7 +507,7 @@ Allows one to change the size of the Hail markers. Default value is 8.</string>
     <string name="tvs_size_np">
 Allows one to change the size of the TVS markers. Default value is 8.</string>
 
-    <string name="rememberloc_label">
+    <string name="remember_loc_label">
 Nexrad Radar will use the last location / product / zoom level / position viewed instead of the radar site for the current location in the main tab.</string>
 
     <string name="wxogl_refresh_interval_label">

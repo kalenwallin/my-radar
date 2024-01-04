@@ -106,7 +106,7 @@ internal object NexradRenderUI {
         ObjectDialogue(activity,
                 activity.resources.getString(R.string.help_radar)
                         + GlobalVariables.newline + GlobalVariables.newline
-                        + activity.resources.getString(R.string.help_radar_drawingtools)
+                        + activity.resources.getString(R.string.help_radar_drawing_tools)
                         + GlobalVariables.newline + GlobalVariables.newline
                         + activity.resources.getString(R.string.help_radar_recording)
                         + GlobalVariables.newline + GlobalVariables.newline

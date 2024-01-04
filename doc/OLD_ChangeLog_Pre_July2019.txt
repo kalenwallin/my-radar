@@ -18,7 +18,7 @@
 // TODO color pal , allow cloning of a user created pal
 // TODO bug , SPC Meso swipe left/right takes on extra to get started
 // TODO https://android-developers.googleblog.com/2019/03/introducing-new-google-play-app-and.html
-// TODO put more diagnostics in settings -> about including more download stats and also rolling buffer for stacktraces
+// TODO put more diagnostics in settings -> about including more download stats and also rolling buffer for stack traces
 // TODO 2 icons per row: SPC Thunder, SPC Fire, NHC
 // TODO add ability to add generic URLs to homescreen
 // TODO severe dashboard better formatting for vtec
@@ -38,7 +38,7 @@
 55250 2019_07_02    [FIX] at joshuatee.wx.audio.UtilityTts.playMediaPlayerFile(UtilityTts.kt:320)  java.lang.IllegalStateException
                     [FIX] NCEP HRW* change from 0..49 to 1..48
 55249 2019_07_02    [FIX] Remove text scaling in CC due to issues of text truncation and not scaling back to size
-                    [FIX] NHC storm - move title to subtitle as text is usuall to long
+                    [FIX] NHC storm - move title to subtitle as text is usually to long
 55248 2019_07_01    [FIX] USAlertsDetail was not using ObjectTextView and thus not respecting text size in UI -> settings (thanks Jim)
 55247 2019_06_30    [FIX] ObjectMetar init had necessary call to NWS API
                     [FIX] lint cleanup
@@ -61,9 +61,9 @@
                     [FIX] at joshuatee.wx.models.UtilityModels.setSubtitleRestoreIMGXYZOOM(UtilityModels.kt:294)
                             java.lang.IndexOutOfBoundsException: Index: 0, Size: 0
 55237 2019_06_19    [ADD] NCEP Models - refresh params/labels from NCEP website, ordering likely changes
-                    [FIX] NCEP Models - order model list from main pulldown
+                    [FIX] NCEP Models - order model list from main pull down
                     [FIX] lint cleanup in recording session
-55236 2019_06_17    [FIX] add more verbiage about blackout options (impacts sound, alert still shows) after unfavorable playstore review
+55236 2019_06_17    [FIX] add more verbiage about blackout options (impacts sound, alert still shows) after unfavorable play store review
                     [FIX] NSSL WRF_3KM was not working
                     [FIX] disable HRRR experimental in ESRL - not providing a good experience
                     [IMP] NCEP GFS, add sector CONUS, add param sim_radar_cref, remove dom_precip_type
@@ -146,7 +146,7 @@
                     [REF] variable renaming cont.
 55214 2019_06_02    [IMP] add content description tags in fragment tiles to assist accessibility
                     [FIX] "pin" a shortcut to desktop for WFO/AFD activity was causing crash and not working
-                    [REF] architectual simplification in WpcMpdShowSummaryActivity/SpcMcdWatchShowSummaryActivity
+                    [REF] architectural simplification in WpcMpdShowSummaryActivity/SpcMcdWatchShowSummaryActivity
 55211 2019_06_01    [FIX] at joshuatee.wx.activitiesmisc.TextScreenActivity.onCreate (TextScreenActivity.kt:74)
                     Caused by: kotlin.UninitializedPropertyAccessException:
 55210 2019_06_01    [FIX] in UtilityNotification change channel notification importance to NotificationManager.IMPORTANCE_HIGH (Android Q)
@@ -154,7 +154,7 @@
 55209 2019_05_30    [IMP] add watch/mpd/mcd check in radar based off same code in severe dashboard
                     [FIX] settings -> radar when invoked from nexrad radar did not reflect changes immediately
 55208 2019_05_30    [REF] var rename
-                    [IMP] add helper methods in UtilutyDownload{Mpd,Watch,Mcd} for future simplification of Background Fetch and more direct use in nexrad and SD
+                    [IMP] add helper methods in UtilityDownload{Mpd,Watch,Mcd} for future simplification of Background Fetch and more direct use in nexrad and SD
 55207 2019_05_29    [IMP] formatting enhance in settings -> about
                     [IMP] Us warn impact graphics - reverse sort and improve formatting
 55206 2019_05_29    [FIX] Issue: java.lang.IllegalStateException: img[it].scrollPosition must not be null
@@ -208,7 +208,7 @@
                     [REF] change how ObjectForecastPackageHazards is used
 55185 2019_05_17    [REF] camelCase and better naming
 55184 2019_05_17    [REF] camelCase and better naming
-55183 2019_05_16    [IMP] address or remove various minor FIXM/TOD
+55183 2019_05_16    [IMP] address or remove various minor FIXME/TOD
                     [REM] legacy GOES transformations code
 55182 2019_05_16    [IMP] in location edit, if user taps GPS button save location automatically
                     [IMP] in severe dashboard show stats in subtitle like flutter port
@@ -306,12 +306,12 @@
                  in location save, determine wfo/rid from NWS API, fall back to closest
 55147 2019_04_20 add better framework for radar polygon warnings and test for SMR (special marine warning), SPS
                  add SPC Thunderstorm outlook as homescreen option and method in utilImg to combine list of images vertically
-                 change longpress mcd/watch/mpd to use dedicted viewer (SPCMCDShowActivity)
+                 change long-press mcd/watch/mpd to use dedicated viewer (SPCMCDShowActivity)
 55146 2019_04_20 more kotlin binding enhancement
                  lint cleanup
                  [BUG] fix dynamic tab headers, broke after removing images tab
                  Hourly - if tap in text, scroll back to top
-55145 2019_04_19 refector long press watch/mpd/mcd code
+55145 2019_04_19 refactor long press watch/mpd/mcd code
 55144 2019_04_19 storm reports - black background/white text for headers
 55143 2019_04_19 more kotlin binding enhancement
 55142 2019_04_19 [BUGFIX] LSRbyWFOActivity is using afd layout so it was crashing after binding conversion
@@ -517,7 +517,7 @@
 55041 2018_11_12 (bugfix) NSL WRF website was changed completely, add other models
 55040 2018_11_12 (bugfix) NSL WRF website was changed completely, fix WRF as a starter
 55039 2018_11_07 (bugfix) UtilityLocation.getXYFromAddressOSM was not optimal
-55038 2018_11_06 remove uneeded RadarType.kt
+55038 2018_11_06 remove unneeded RadarType.kt
                  add new SPC MESO parm: "Bulk Shear - Sfc-3km", "shr3"
                  (bugfix) "Bulk Shear - Sfc-1km" was incorrectly srh1 and not shr1
                  SPC MESO add parm: "925mb Moisture Transport", "925-850mb Moisture Transport", "100mb Mean Mixing Ratio"
@@ -598,7 +598,7 @@
                  new version of androidX
                  test FAB on main screen for radar ( with toggle in settings->UI)
                  (BACKED OUT) manifest - add android:extractNativeLibs="false"
-55006 2018_08_24 dsable option RADAR_HW_ENH
+55006 2018_08_24 disable option RADAR_HW_ENH
                  convert settings telecine to checkbox and remove old switch file
 55005 2018_08_23 gradle plugin update and sdk updates, wxglradar change asynctask to not serialize in a few spots
 55004 2018_07_30 settings location generic - switch to ObjectSettingsCheckbox
@@ -619,7 +619,7 @@
                 kotlin.KotlinNullPointerException:  ( switch context!! to activityReference )
                 remove as much baseContext as possible
                 (bugfix) on API 28 nws radar and spc sounding where not working after sector change, comment out firstrun code
-51162 2018_07_23 more work on pinnalble framework
+51162 2018_07_23 more work on pinnable framework
                  (bugfix) long press in WPC/MCD save location was crashing
                  start to remove need for MyApp.location ( use Location interface)
 51161 2018_07_22 more work on pinnable framework
@@ -830,11 +830,11 @@ Caused by: java.lang.AssertionError:
     at joshuatee.wx.canada.UtilityCanada.getLocationURL (UtilityCanada.kt:256)
     at joshuatee.wx.radar.UtilityNexradRadial8Bit.decocodeAndPlotNexradDigital (UtilityNexradRadial8Bit.kt:79)
 51087 2018_05_14 update NCEP HIRES-NAM
-51086 2018_05_13 remove timestamp in GOES16, MISC tab wv add subtitle on initital launch
+51086 2018_05_13 remove timestamp in GOES16, MISC tab wv add subtitle on initial launch
                  UtilityNotification - change ordering of booleans on line 117 to minimize crash report
 51085 2018_05_12 remove experimental lightning maps
                  (bugfix) radar star icon was not working for favorite management
-51083 2018_05_06 (bugfix) WXJobService open seperate editor to prevent unitialized access
+51083 2018_05_06 (bugfix) WXJobService open separate editor to prevent uninitialized access
 51083 2018_05_03 (bugfix) SPCMCDSummary add "?" to make it     override fun onCreateContextMenu(menu: ContextMenu, v: View, menuInfo: ContextMenuInfo?) {
                   GOES 16 was not saving lat/lon/zoom
 51082 2018_04_19 in UtilityNotification change         val locNumInt = (locNum.toIntOrNull() ?: 0) - 1
@@ -1352,7 +1352,7 @@ Caused by: java.lang.AssertionError:
 //
 //
 //
-40218 2017_05_19 static array to List migration: SNDAddFav , FavRemoveActivity, settingsPlaytlist, settingsHomescreen
+40218 2017_05_19 static array to List migration: SNDAddFav , FavRemoveActivity, settingsPlayList, settingsHomescreen
 40217 2017_05_18 optimize SPCMesoRemoveFavActivity, FavRemoveActivity
                  (bugreport) add try block around integer parse in UtilitySPCConvectiveOutlook
                  (bugreport) add array check in UtilityWidget.updateSevenDay
@@ -1535,7 +1535,7 @@ Caused by: java.lang.AssertionError:
                  enhance homescreen labels for SPCMESO to mention default, move to bottom
                  have AFD/HWO widgets respect setting to remember last WFO used
 40110 2017_04_25 add setting to remember last WFO used
-40109 2017_04_25 change default parms for homescreen SPCMESO4-6 ( rgnlrad , lllr, laps )
+40109 2017_04_25 change default params for homescreen SPCMESO4-6 ( rgnlrad , lllr, laps )
 40108 2017_04_25 merge methods to find closest RADAR/WFO sites
 40107 2017_04_25 utilityLocation - switch to computed values for RID/WFO
 40106 2017_04_25 (bugfix) settings->home, after delete list was not updated
