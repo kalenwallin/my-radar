@@ -85,7 +85,6 @@
         <item name="android:buttonTint">@color/primary_blue</item>
         <item name="tabSelectedTextColor">@color/white</item>
         <item name="snackbarStyle">@style/MySnackBarStyle</item>
-
         <item name="android:progressBackgroundTint">@color/light_blue</item>
         <item name="colorPrimaryDark">@color/white</item>
         <item name="colorAccent">@color/white</item>
@@ -103,7 +102,6 @@
         <item name="android:timePickerDialogTheme">@style/PickerDialogTheme</item>
         <!-- Navigation drawer background -->
         <item name="colorSurface">@color/white</item>
-
     </style>
 
     <style name="MySnackBarStyle" parent="Widget.MaterialComponents.Snackbar">
