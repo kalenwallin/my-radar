@@ -4964,7 +4964,7 @@ google play release Apr 9 2016
 //                   revert lightning activity to main bitmap download ( now okhttp ) instead of one-off retry
 // 3.5581 2015_07_08 add subclassed Activity class "MyActivity" to support singletons specifically okhttp
 //                   move utility and utilitydownload to use new singleton
-//                   move getinputstreamfromurl to new okhttp framekwork
+//                   move getinputstreamfromurl to new okhttp framework
 // 3.5580 2015_07_07 integrate OKHTTP via gradle and update Utility and UtilityDownload to use it in bitmap and 2 text dwnld
 // 3.5579 2015_07_07 numerous improvements in WPCImages ( added forecast database conus prod along with arrow keys to move through time periods )
 //                   added bottom toolbar to make layout more consistent with other activities
@@ -5011,12 +5011,12 @@ google play release Apr 9 2016
 //                   bugfix in WXOGL new zoom setting
 //                   WXOGL blank out subtitle in preexec of getcontent
 //                   cleanup in WXOGL
-// 3.5560 2015_06_18 removed undeeded layout and menu XML files
+// 3.5560 2015_06_18 removed unneeded layout and menu XML files
 //                   add subtitles in various MCD/MPD files
 //                   add prelim support for #stwx but don't enable
 //                   set wxogl default size to 15
 // 3.5559 2015_06_18 fix WXOGL zoom bug
-// 3.5558 2015_06_17 SPC Meso - add few missing parms and use subtitle
+// 3.5558 2015_06_17 SPC Meso - add few missing params and use subtitle
 //                   SPC MCD Show and Lightning - use subtitle
 // 3.5557 2015_06_17 cleanup in wxogl and downstream files
 // 3.5556 2015_06_17 WXOGL add setting for original size on start
@@ -5053,7 +5053,7 @@ google play release Apr 9 2016
 //                   in playlist store and show time of last download for each saved text product
 //                   revert changes in lightning made to debug a user reported problem
 //                   image show activity - update when content is local to storage ( for storm reports )
-//                   Storm reports - IOWA Meso now saves local and goes to seperate activity instead of using imageview at top
+//                   Storm reports - IOWA Meso now saves local and goes to separate activity instead of using imageview at top
 //                   WXOGL, if in archive mode hide bottom toolbar
 //                   WXOGL, archive mode now supports long press to move RID ( not yet tested )
 // 3.5543 2015_06_10 enhance formatting in CA alerts
@@ -5075,7 +5075,7 @@ google play release Apr 9 2016
 //                   in location generic settings move map from submenu to bottom toolbar
 //                   in location generic settings if AU or CA don't show all or any notif switches
 //                   in lightning add bitmap size toast if debug is turned on
-//                   add all voice regognition tokens in help xml file
+//                   add all voice recognition tokens in help xml file
 //                   additional TTS after IWX AFD new tokens
 // 3.5536 2015_06_05 UtilityUS - change first token in summary away from Thi to a day ( needs testing )
 //
@@ -5122,9 +5122,9 @@ google play release Apr 9 2016
 //                   in wxogl add extra pref checks so that going into settings from wxogl will have changes
 //                   take effect on restart
 // 3.5508 2015_05_26 remove setting for watch color in color settings
-//                   in ogl and canvas now use tstorm/tor colors and show each watch color depeninding on type
+//                   in ogl and canvas now use tstorm/tor colors and show each watch color depending on type
 // 3.5507 2015_05_26 add GOM to TTS
-//                   seperate radar settings from main settings
+//                   separate radar settings from main settings
 //                   add radar settings to wxogl menu
 //                   add evenly spaced icons ( false ) and alert once and cancel on open alert ( both true ) to pref2 - no impact existing users
 //                   add line width config for warn and wat-mcd in wxogl
@@ -5155,10 +5155,10 @@ google play release Apr 9 2016
 // 3.5427 2015_05_14 if spc url increase init backoff by 2
 // 3.5426 2015_05_14 http caching fix
 //                   implement retry logic in 3 downloads, add expon backoff
-// 3.5425 2015_05_14 disable chaching in http requests
+// 3.5425 2015_05_14 disable caching in http requests
 // 3.5424 2015_05_14 increate 2 ftp timeouts
 // 3.5423 2015_05_13 rework getbitmap to close more streams ( not sure if this matters )
-// 3.5422 2015_05_13 remove disconnects in 3 data gathet methods
+// 3.5422 2015_05_13 remove disconnects in 3 data gather methods
 // 3.5421 2015_05_13 set max conn in startup
 // 3.5420 2015_05_13 set keep alive to false
 // 3.5419 2015_05_13 disable keepalive in bitmap download in utility
@@ -5172,18 +5172,18 @@ google play release Apr 9 2016
 //                   remove ability to add locations in NZ due to unwillingness to meet legal restrictions of metservice
 // 3.5413 2015_05_11 add HRRR exper
 //                   move sunrise/sunset to UtilityDownload and out of location frag
-//                   change from commericial website to local java code for sunrise/sunset calc
+//                   change from commercial website to local java code for sunrise/sunset calc
 //                   cleanup in UtilityNotif*
 // 3.5412 2015_05_11 bugfix for WPC QPF and forecast graphic URL change
 // 3.5411 2015_05_07 COD Meso - add run times and animation
 // 3.5410 2015_05_07 COD Meso - add in beta ( no anims , only current img )
 // 3.5409 2015_05_07 implement autocancel setting for notifs
-// 3.5408 2015_05_06 disable loggin in new UtilNotifUtils
+// 3.5408 2015_05_06 disable logging in new UtilNotifUtils
 //                   regexp change in UtilityLocation.GetXYFromNWSZone needed after NWS format change ( US alerts long press save by zone )
 // 3.5407 2015_05_06 in simple mode hide top toolbar ( tabs )
 //                   in notifs add a backup notif_str ( old ) to also check in case network causes a bad run
 //                   in location list and generic location run notifs after location deleted
-//                   in AFD if prod not avail show msg instea of nothing
+//                   in AFD if prod not avail show msg instead of nothing
 // 3.5406 2015_05_05 continued work on alert notify once
 // 3.5405 2015_05_04 init support for alert once notifs in SPC SWO and FW ( alex )
 // 3.5404 2015_05_04 attempted bugfix D48 notif
@@ -5196,8 +5196,8 @@ google play release Apr 9 2016
 //
 // released
 //
-// 3.5401 2015_04_30 SPC SWO notife refinements ( add D4-8 )
-// 3.5400 2015_04_30 SPC SWO notife refinements
+// 3.5401 2015_04_30 SPC SWO notif refinements ( add D4-8 )
+// 3.5400 2015_04_30 SPC SWO notif refinements
 // 3.5399 2015_04_29 loc SPC SWO refinements ( lines that extend off land - use bounding box )
 // 3.5398 2015_04_29 loc SPC SWO refinements
 //                   location generic - set label on search term
@@ -5222,7 +5222,7 @@ google play release Apr 9 2016
 //                   HRRR fixes and move to icon in MISC tab ( replace SPC compmap )
 //                   new provider for lightning maps
 // 3.5383 2015_04_20 move share location to app private space ( use custom FileProvider ) vs using ext sdcard ( caused issues for at least one user )
-// 3.5381 2015_04_17 HRRR bugfix, need to "prime" before img dwnld ( images are generated on the fly to known file path )
+// 3.5381 2015_04_17 HRRR bugfix, need to "prime" before img download ( images are generated on the fly to known file path )
 // 3.5380 2015_04_17 in SPC conv otlk support ENH risk ( alert recv and utility )
 // 3.5379 2015_04_16 COD Model GFS out to 384 from 240
 //                   HRRR inject a few older models with simple math
@@ -5244,7 +5244,7 @@ google play release Apr 9 2016
 // 3.5366 2015_04_04 add anim gif support in radar AU/CA/NZ, SPC Meso, Models
 // 3.5365 2015_04_04 anim gif refinement
 // 3.5364 2015_04_03 continued migration to UtilityImageMap ( everything but COD 1km )
-// 3.5363 2015_04_03 consolidate imagemap code for RID to seperate Utility and point COD/IOWA/WX/WXOGL to it
+// 3.5363 2015_04_03 consolidate imagemap code for RID to separate Utility and point COD/IOWA/WX/WXOGL to it
 // 3.5362 2015_04_03 animated gif sharing test - added to all save wxogl ( noticed GOES didn't have share enabled, fixed )
 //
 // release
@@ -5282,7 +5282,7 @@ google play release Apr 9 2016
 // 3.5340 2015_03_24 add support for SPCWAT to utility download
 // 3.5339 2015_03_24 bugfix: SPCMCDsumm - watch add playlist keeps extra w
 //                   bugfix: GOES - if select current location via map does not switch to vis
-// 3.5338 2015_03_24 bugfix: in GOES on start with conus wv selecting locatiokn via map shows nothing
+// 3.5338 2015_03_24 bugfix: in GOES on start with conus wv selecting location via map shows nothing
 //                   add doco on radar/mosaic activities
 // 3.5337 2015_03_23 convert USCOD/IOWA/WX to 2 toolbars and toolbar hide
 // 3.5336 2015_03_23 more anim zoom/pan: COD/IOWA/WX
@@ -5292,7 +5292,7 @@ google play release Apr 9 2016
 //                   for cloud icon make COD the default again
 //                   in NWS GOES hide meso unless debug on
 //                   add help for main screen ( forecast/conditions )
-//                   fix bug in uswarn which casued incorrect WFO/location to be shown in some cases 
+//                   fix bug in uswarn which caused incorrect WFO/location to be shown in some cases
 //                   in NAM/RAP labels add / Lifted Index to 2m dpt
 //                   in COD KM,COD,GOES,NWSMosiac,WXOGL make anim zoom/pan
 //
@@ -5317,7 +5317,7 @@ google play release Apr 9 2016
 //                   add sounding to CAB menu
 // 3.5323 2015_03_17 CA trans
 //                   full screen add: hourly, obs, snd, nws mosaic
-//                   enhance FXCN01 dwnld when not all 3 are there
+//                   enhance FXCN01 download when not all 3 are there
 // 3.5322 2015_03_17 CA trans
 // 3.5321 2015_03_17 bugfix related to fullscreen: AFD, wxogl - need to hide after spinner first fired
 //                   cleanup
@@ -5325,7 +5325,7 @@ google play release Apr 9 2016
 //                   add UtilityToolbar overloads
 // 3.5320 2015_03_16 textscreen tap fullscreen test ( and numerous other activities )
 //                   add option for fullscreen mode
-//                   cleanuo
+//                   cleanup
 // 3.5319 2015_03_16 new class file: UtilityTTSTranslations
 //                   cleanup through COD* ( also delete CODSoundingRidSelectActivity )
 //                   add share in CA/NZ/AU radar ( icon was there but method was not )
@@ -5337,7 +5337,7 @@ google play release Apr 9 2016
 //                   COD km - if 2k make ir/wv vis on zoomout
 // 3.5316 2015_03_15 CA trans, text screen two title removal in xml
 // 3.5315 2015_03_14 CA trans
-// 3.5314 2015_03_13 CA trans, rmeove title in xml for codmosaic
+// 3.5314 2015_03_13 CA trans, remove title in xml for codmosaic
 // 3.5313 2015_03_13 CA trans
 // 3.5312 2015_03_12 backout MB removal in trans
 // 3.5311 2015_03_12 CA trans
@@ -5381,7 +5381,7 @@ google play release Apr 9 2016
 //                   cleanup in style XML
 // 3.5292 2015_03_08 toolbar bottom: NZ AU CA radar
 // 3.5291 2015_03_08 CA trans and additional CA text playlist
-//                   location settings generic - after delete change label to new convetion
+//                   location settings generic - after delete change label to new convention
 // 3.5290 2015_03_08 toast crash in settings state and CA text
 // 3.5289 2015_03_08 CA trans
 // 3.5288 2015_03_08 CA text playlist support added
@@ -5430,9 +5430,9 @@ google play release Apr 9 2016
 // 3.5259 2015_03_03 white/black theme ( enhance XML ) and move settheme to top
 //                   in loc frag only show sounding for US
 //                   BUGFIX: in NHC share was showing HTML tags
-//                   BUGFIX: in NHC tap iamge was causing crash
+//                   BUGFIX: in NHC tap image was causing crash
 // 3.5258 2015_03_02 toolbar conversion: textscreen image_show   SPCFire, SPCMCD*, SPC tstorm, SPC ConvO, WPC text, US Alerts, hourly, severe dash
-// 3.5257 2015_03_02 toolbar conversion: settigns main, settings color
+// 3.5257 2015_03_02 toolbar conversion: settings main, settings color
 // 3.5256 2015_03_02 fix for spinner bg color in AB in AFD
 // 3.5255 2015_03_02 attempted fix for spinner bg color in AB in AFD
 // 3.5254 2015_03_02 bugfix in WFO add ( add space )
@@ -5449,10 +5449,10 @@ google play release Apr 9 2016
 // 3.5251 2015_03_02  models v3 - update AB to toolbar
 //                   update layout, add toolbar code, move theme stuff to top
 //                   NWS trans
-// 3.5250 2015_03_01  settigns widget toolbar as AB
+// 3.5250 2015_03_01  settings widget toolbar as AB
 //                    BUG report Pat ( plreardon ) for non-function drawer icon in SPC compmap, found in SPC storm reports as well
-// 3.5249 2015_03_01  settigns widget toolbar as AB
-// 3.5248 2015_03_01 test toolbar playlist settings ( didn't work ) and settigns widget ( didn't work yet )
+// 3.5249 2015_03_01  settings widget toolbar as AB
+// 3.5248 2015_03_01 test toolbar playlist settings ( didn't work ) and settings widget ( didn't work yet )
 // 3.5247 2015_03_01 nhc menu change ( more icons ) , model v3 code cleanup
 // 3.5246 2015_03_01 model v3 init2
 // 3.5245 2015_03_01 model v3 init
@@ -5510,7 +5510,7 @@ google play release Apr 9 2016
 // 3.5208 2015_02_19 remove CAB from settings main, remove one forced icon from COD mosaic
 // 3.5207 2015_02_19 in menu force 4 icons to always be in AB
 //                   settings widget, disable global switch and move to ActionBarActivity
-// 3.5206 2015_02_18 bugfixs
+// 3.5206 2015_02_18 bugfixes
 // 3.5204 2015_02_18 attempt to fix bug causing crash on switch to settings notif act
 //                   remove v21 layout which had padding no longer needed for AB hide
 // 3.5203 2015_02_18 revert menu change in notif
