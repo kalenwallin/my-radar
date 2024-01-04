@@ -59,8 +59,6 @@ build/intermediates
 
 ----------------------------
 git reset --hard HEAD
-git reset --hard tagname
+git reset --hard tag_name
 
-
-
-git archive --format zip --output /full/path/to/zipfile.zip master
+git archive --format zip --output /full/path/to/zip_file.zip master
