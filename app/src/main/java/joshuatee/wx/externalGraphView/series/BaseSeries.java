@@ -28,6 +28,7 @@ import joshuatee.wx.externalGraphView.GraphView;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -110,9 +111,7 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
      */
     public BaseSeries(E[] data) {
         mGraphViews = new ArrayList<>();
-        for (E d : data) {
-            mData.add(d);
-        }
+        mData.addAll(Arrays.asList(data));
         checkValueOrder(null);
     }
 
