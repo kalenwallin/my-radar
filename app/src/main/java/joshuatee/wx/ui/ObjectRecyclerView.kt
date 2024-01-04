@@ -21,6 +21,7 @@
 
 package joshuatee.wx.ui
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -48,6 +49,7 @@ class ObjectRecyclerView(activity: Activity, resourceId: Int, list: MutableList<
         recyclerView.adapter = adapter
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun notifyDataSetChanged() {
         adapter.notifyDataSetChanged()
     }
