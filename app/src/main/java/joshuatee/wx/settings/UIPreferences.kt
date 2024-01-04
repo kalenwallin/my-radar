@@ -202,7 +202,7 @@ object UIPreferences {
         nwsIconSize = MyApplication.preferences.getInt("NWS_ICON_SIZE_PREF", nwsIconSizeDefault)
         homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", homeScreenFavDefault)
         isNexradOnMainScreen = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
-        FavoriteType.values().forEach {
+        FavoriteType.entries.forEach {
             favorites[it] = getInitialPreferenceString(UtilityFavorites.getPrefToken(it), GlobalVariables.prefSeparator)
         }
         spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")

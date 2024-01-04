@@ -61,7 +61,7 @@ class Nhc(val context: Context, box: VBox) {
         if (UtilityUI.isLandScape(context)) {
             imagesPerRow = 3
         }
-        NhcOceanEnum.values().forEach {
+        NhcOceanEnum.entries.forEach {
             regionMap[it] = NhcRegionSummary(it)
         }
         listOf(
