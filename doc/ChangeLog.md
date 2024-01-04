@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55867 2024_01_03
+## 55867 2024_01_04
 
 * [REF] Android Studio migration plus optional build.gradle migrations as follows
   https://kotlinlang.org/docs/whatsnew1920.html#ide-support
@@ -674,7 +674,7 @@ build.gradle:
   joshuatee.wx.models.UtilityModelSpcSrefInputOutput.getRunTime line 47
   UtilityModelSpcSrefInputOutput.kt
 * [FIX] NSSL WRF model activity was not working at all
-* [FIX] SPC Meso, selected image was not being saved when using backarrow or keyboard in chromeOS
+* [FIX] SPC Meso, selected image was not being saved when using back arrow or keyboard in chromeOS
 
 ## 55801 2022_06_05
 
@@ -707,7 +707,7 @@ build.gradle:
 
 ## 55796 2022_05_28
 
-* [REF] remove remaining remnants of twitter, webclass and icons
+* [REF] remove remaining remnants of twitter, web class and icons
 * [FIX] for Android 13 (API 33), no need to request storage permission in AudioPlayActivity.kt
 * [REF] various lint mostly make private
 * [REF] remove remaining remnants of canada support
@@ -1017,7 +1017,7 @@ build.gradle:
 
 ## 55744 2022_11_13
 
-* [REF] move colorpicker stuff to externalColorChooser/
+* [REF] move color picker stuff to externalColorChooser/
 * [FIX] run time translation fix for SREF/ESRL/NSSL
 
 ## 55743 2022_11_13
@@ -1912,7 +1912,7 @@ https://issuetracker.google.com/issues/238425626?pli=1
 
 ## 55618 2022_07_17
 
-* [ADD] Nexrad radar long press - shorten verbiage (con't)
+* [ADD] Nexrad radar long press - shorten verbiage (continued)
 * [REF] UtilityRadarUI/WXGLSurfaceView change from MutableList to List in some areas
 * [FIX] new NWS Radar Mosaic - remove menu with products that aren't available
 * [FIX] NHC now shows complete summary information and text products for Central Pacific "CP"
@@ -2138,7 +2138,7 @@ https://issuetracker.google.com/issues/238425626?pli=1
 
 ## 55588 2022_02_21
 
-* [ADD] disable new super-res products as NWS has not fully reployed
+* [ADD] disable new super-res products as NWS has not fully deployed
 * [FIX] remove the following weather obs point in `stations_us4.txt` and `us_metar3.txt` as user
   reported it has not updated since Jan 26
 
