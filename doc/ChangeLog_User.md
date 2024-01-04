@@ -566,7 +566,7 @@ KLOT 41.6 -88.1
   arrow does when pressed
 * [ADD] In Settings -> about, add navdrawer token string to assist in troubleshooting
 * [FIX] remove observation point KSTF (Starkville, MS) as it's impacting users.
-* [FIX] remove decomissioned text products
+* [FIX] remove decommissioned text products
     - "mimpac: Marine Weather disc for N PAC Ocean"
     - "mimatn: Marine disc for N Atlantic Ocean"
 * [ADD] SPC Meso in "Multi-Parameter Fields" add "Bulk Shear - Sfc-3km / Sfc-3km MLCAPE"
@@ -596,6 +596,7 @@ KLOT 41.6 -88.1
 * [REF] LsrByWfoActivity refactor to use Future* and parallel download threads
 * [FIX] add to UtilityMetarConditions "Patches Of Fog"
 * [REF] Numerous changes to make the source code base easier to support in the long run and changes
-  required by google to keep the app active on the playstore (ie target a new version of Android,
+  required by google to keep the app active on the Google Play Store (ie target a new version of
+  Android,
   etc)
 

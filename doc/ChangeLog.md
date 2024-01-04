@@ -2164,7 +2164,7 @@ KLOT 41.6 -88.1
 * [ADD] In Settings -> about, add navdrawer token string to assist in troubleshooting
 * [ADD] com.android.tools.build:gradle:7.0.4 -> com.android.tools.build:gradle:7.1.0
 * [FIX] remove observation point KSTF (Starkville, MS) as it's impacting users.
-* [FIX] remove decomissioned text products
+* [FIX] remove decommissioned text products
     - "mimpac: Marine Weather disc for N PAC Ocean"
     - "mimatn: Marine disc for N Atlantic Ocean"
 
@@ -2241,7 +2241,7 @@ KLOT 41.6 -88.1
 
 ## 55569 2021_10_21
 
-* release to fdroid (tag)
+* release to F-Droid (tag)
 
 ## 55568 2021_10_21
 
