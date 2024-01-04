@@ -36,6 +36,12 @@
 ```
 
 * [REF] remove older options in build.gradle
+* [FIX] for theme "white", change the following in `src/main/res/values/styles.xml`
+
+```
+-        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle</item>
++        <item name="alertDialogTheme">@style/AppCompatAlertDialogStyle2</item>
+```
 
 ```
 -        vectorDrawables.useSupportLibrary = true
