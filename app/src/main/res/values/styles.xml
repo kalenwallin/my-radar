@@ -222,15 +222,6 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
-    <style name="AppCompatAlertDialogStyle" parent="Theme.MaterialComponents.Dialog.Alert.Bridge">
-        <item name="colorAccent">@color/yellow</item>
-        <item name="colorOnSecondary">@color/yellow</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
-        <item name="android:background">@color/primary_blue</item>
-    </style>
-
     <style name="AppCompatAlertDialogStyleBlack" parent="Theme.MaterialComponents.Light.Dialog.Alert.Bridge">
         <item name="colorAccent">@color/white</item>
         <item name="android:textColor">@color/white</item>
