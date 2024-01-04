@@ -41,7 +41,7 @@ android {
         minSdkVersion 25
         targetSdkVersion 33
         // Stops the Gradle plugin’s automatic rasterization of vectors (2016_02_25 add 23.2 )
-        vectorDrawables.useSupportLibrary = true
+        // vectorDrawables.useSupportLibrary = true
     }
 
     sourceSets {
@@ -100,9 +100,9 @@ android {
     kotlinOptions {
         jvmTarget = "1.8"
     }
-    androidResources {
-        additionalParameters '--no-version-vectors'
-    }
+//    androidResources {
+//        additionalParameters '--no-version-vectors'
+//    }
     lint {
         abortOnError false
         checkReleaseBuilds false

@@ -35,6 +35,20 @@
 
 ```
 
+* [REF] remove older options in build.gradle
+
+```
+-        vectorDrawables.useSupportLibrary = true
++        // vectorDrawables.useSupportLibrary = true
+
+-    androidResources {
+-        additionalParameters '--no-version-vectors'
+-    }
++//    androidResources {
++//        additionalParameters '--no-version-vectors'
++//    }
+```
+
 ## 55866 2024_01_03
 
 * [FIX] In GOES, move share icon to submenu as when animating pause icon was not showing on some
