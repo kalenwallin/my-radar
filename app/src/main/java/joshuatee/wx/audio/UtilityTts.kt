@@ -83,8 +83,10 @@ object UtilityTts {
         }
     }
 
-    private fun splitInChunks(s: String, chunkSize: Int): List<String> =
-            (0..s.length step chunkSize).map { s.substring(it, min(s.length, it + chunkSize)) }
+    private fun splitInChunks(s: String): List<String> {
+        val chunkSize = 250
+        return (0..s.length step chunkSize).map { s.substring(it, min(s.length, it + chunkSize)) }
+    }
 
     private fun initMediaPlayer(context: Context) {
         mediaPlayer = MediaPlayer()
@@ -173,7 +175,7 @@ object UtilityTts {
         if (!wxDir.exists() && !wxDir.mkdirs()) {
             return
         }
-        val chunks = splitInChunks(Utility.fromHtml(txt), 250)
+        val chunks = splitInChunks(Utility.fromHtml(txt))
         fileCount = chunks.size
         (0 until fileCount).forEach {
             myHashRender.clear()
