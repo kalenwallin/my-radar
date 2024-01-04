@@ -21,6 +21,7 @@
 
 package joshuatee.wx.settings
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.recyclerview.widget.GridLayoutManager
 import android.view.Menu
@@ -137,6 +138,7 @@ class SettingsColorPaletteActivity : BaseActivity() {
             return allItems
         }
 
+    @SuppressLint("NotifyDataSetChanged")
     override fun onRestart() {
         rowListItem = allItemList
         tileAdapterColorPalette = TileAdapterColorPalette(rowListItem, UIPreferences.tilesPerRow)

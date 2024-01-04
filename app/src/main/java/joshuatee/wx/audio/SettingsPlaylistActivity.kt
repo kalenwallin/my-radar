@@ -22,6 +22,7 @@
 package joshuatee.wx.audio
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -126,6 +127,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         adapter.setListener(::itemSelected)
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private fun getContent() {
         FutureVoid(
                 { UtilityPlayList.downloadAll(this) })
@@ -222,11 +224,13 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
         UIPreferences.playlistStr = playListString
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private fun moveDownItem(position: Int) {
         UIPreferences.playlistStr = UtilityUI.moveDown(this, prefToken, playListItems, position)
         adapter.notifyDataSetChanged()
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private fun moveUpItem(position: Int) {
         UIPreferences.playlistStr = UtilityUI.moveUp(this, prefToken, playListItems, position)
         adapter.notifyDataSetChanged()
