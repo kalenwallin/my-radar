@@ -1,5 +1,6 @@
 package joshuatee.wx.ui
 
+import android.annotation.SuppressLint
 import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
@@ -39,6 +40,7 @@ class SingleTextAdapterList(private val dataSet: MutableList<String>) : Recycler
         holder.label.text = dataSet[position]
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun deleteItem(index: Int) {
         dataSet.removeAt(index)
         notifyDataSetChanged()

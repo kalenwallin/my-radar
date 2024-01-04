@@ -21,6 +21,7 @@
 
 package joshuatee.wx.activitiesmisc
 
+import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
 import androidx.appcompat.widget.SearchView
@@ -135,6 +136,7 @@ class SpottersActivity : BaseActivity() {
         return filteredModelList
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private fun checkFavorite(position: Int) {
         if (UIPreferences.spotterFav.contains(spotterList[position].unique + ":")) {
             UIPreferences.spotterFav = UIPreferences.spotterFav.replace(spotterList[position].unique + ":", "")
