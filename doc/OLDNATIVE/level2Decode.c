@@ -255,7 +255,7 @@ struct Level2Record UtilityNexradLevel2Record(FILE* fp_src, int record, long mes
 	return st;
 }
 
-void readData(jbyte* bin_word, long offset, int cnt, short s) {
+void readData(jbyte * bin_word, long offset, int cnt, short s) {
 	offset += MESSAGE_HEADER_SIZE; // offset is from "start of digital radar data message header"
 	offset += s;
 	fseek(fp_src, offset, SEEK_SET);
