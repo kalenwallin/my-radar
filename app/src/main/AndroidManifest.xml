@@ -211,7 +211,7 @@
             android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcSwoSummaryActivity"
-            android:label="@string/title_activity_spcswosummary"
+            android:label="@string/title_activity_spc_swo_summary"
             android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.USAlertsActivity"
@@ -231,15 +231,15 @@
             android:parentActivityName="WX" />
         <activity
             android:name=".wpc.WpcRainfallForecastActivity"
-            android:label="@string/title_activity_hpcrainfall_forecast"
+            android:label="@string/title_activity_wpc_rainfall_forecast"
             android:parentActivityName="WX" />
         <activity
             android:name=".wpc.WpcRainfallForecastSummaryActivity"
-            android:label="@string/title_activity_hpcrainfall_forecast"
+            android:label="@string/title_activity_wpc_rainfall_forecast"
             android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcSoundingsActivity"
-            android:label="@string/title_activity_spcsoundings"
+            android:label="@string/title_activity_spc_soundings"
             android:parentActivityName="WX" />
         <activity
             android:name=".activitiesmisc.WfoTextActivity"

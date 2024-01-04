@@ -37,7 +37,7 @@ class CanadaLegal(context: Context, box: VBox, url: String) {
             refreshTextSize(TextSize.SMALL)
             center()
             connect { Route(context, Intent.ACTION_VIEW, Uri.parse(url)) }
-            text = context.resources.getText(R.string.main_screen_ca_disclaimor).toString()
+            text = context.resources.getText(R.string.main_screen_ca_disclaimer).toString()
             box.addWidget(this)
         }
     }
