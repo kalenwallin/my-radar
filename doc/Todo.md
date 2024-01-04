@@ -1,5 +1,6 @@
 # TODOs
 
+* [REF] activitiesmisc to misc
 * [FIX] with "white" theme dialog confirm text is not showing correct color
   play after pause should start from where it was
 * [ADD] Color Pal - vel not well developed
