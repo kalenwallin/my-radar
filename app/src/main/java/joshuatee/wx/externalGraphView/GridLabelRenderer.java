@@ -62,7 +62,7 @@ public class GridLabelRenderer {
      * wrapper for the styles regarding
      * to the grid and the labels
      */
-    public final class Styles {
+    public static final class Styles {
         /**
          * the general text size of the axis titles.
          * can be overwritten with #verticalAxisTitleTextSize

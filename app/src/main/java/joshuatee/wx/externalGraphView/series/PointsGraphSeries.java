@@ -83,7 +83,7 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
     /**
      * wrapped styles for this series
      */
-    private final class Styles {
+    private static final class Styles {
         /**
          * this is used for the size of the shape that
          * will be drawn.

@@ -47,7 +47,7 @@ public class LegendRenderer {
      * wrapped styles regarding to the
      * legend
      */
-    private final class Styles {
+    private static final class Styles {
         float textSize;
         int spacing;
         int padding;

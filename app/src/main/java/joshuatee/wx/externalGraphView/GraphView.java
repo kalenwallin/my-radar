@@ -76,7 +76,7 @@ public class GraphView extends View {
      *
      * @author jjoe64
      */
-    private class TapDetector {
+    private static class TapDetector {
         /**
          * save the time of the last down event
          */

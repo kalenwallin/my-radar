@@ -46,7 +46,7 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
     /**
      * wrapped styles regarding the line
      */
-    private final class Styles {
+    private static final class Styles {
         /**
          * the thickness of the line.
          * This option will be ignored if you are
