@@ -29,6 +29,7 @@ import joshuatee.wx.externalGraphView.GraphView;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -404,9 +405,7 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
      */
     public void resetData(E[] data) {
         mData.clear();
-        for (E d : data) {
-            mData.add(d);
-        }
+        Collections.addAll(mData, data);
         checkValueOrder(null);
 
         mHighestYCache = mLowestYCache = Double.NaN;
