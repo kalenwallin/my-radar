@@ -38,7 +38,7 @@ object UtilitySpcMesoInputOutput {
 
     fun getLayers(context: Context, objectToolbar: ObjectToolbar? = null, getFunction: () -> Unit = {}): Map<SpcMesoLayerType, SpcMesoLayer> {
         val layers = mutableMapOf<SpcMesoLayerType, SpcMesoLayer>()
-        SpcMesoLayerType.values().forEach {
+        SpcMesoLayerType.entries.forEach {
             layers[it] = SpcMesoLayer(context, it, objectToolbar, getFunction)
         }
         return layers
