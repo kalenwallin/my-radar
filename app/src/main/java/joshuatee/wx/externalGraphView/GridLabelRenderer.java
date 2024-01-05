@@ -811,7 +811,7 @@ public class GridLabelRenderer {
         if (mStepsVertical != null) {
             mStepsVertical.clear();
         } else {
-            mStepsVertical = new LinkedHashMap<>((int) numVerticalLabels);
+            mStepsVertical = new LinkedHashMap<>(numVerticalLabels);
         }
 
         int height = mGraphView.getGraphContentHeight();
@@ -950,7 +950,7 @@ public class GridLabelRenderer {
         if (mStepsHorizontal != null) {
             mStepsHorizontal.clear();
         } else {
-            mStepsHorizontal = new LinkedHashMap<>((int) numHorizontalLabels);
+            mStepsHorizontal = new LinkedHashMap<>(numHorizontalLabels);
         }
 
         int width = mGraphView.getGraphContentWidth();
