@@ -352,7 +352,7 @@
 55126 2019_04_11 [BUG] fav management issue
                  [BUG] modify UtilityDownloadRadar to use UtilityDownloadNWS.getNWSStringFromUrlNoAcceptHeader()
                  new icon for uswarn
-55125 2019_04_11 in uswarn remove longpress open radar mosaic which is obsolete
+55125 2019_04_11 in uswarn remove long-press open radar mosaic which is obsolete
                  in national text products remove canada which is no longer working
                  GOES16 - add title
                  and utilityRadar and Utility to move off pref data for name/lat/lon
@@ -396,7 +396,7 @@
                  add product types to AWC Radar
 55108 2019_02_02 add AWC radar option and add RAD_2KM to homescreen options
 55107 2019_01_30 make better use of ObjectTextView
-                 for 7day card, use text autosize so top line shrinks
+                 for 7day card, use text auto-size so top line shrinks
                  [BUG] if search in spotters activity there is no way save app restart or refresh to get back to full spotter list
 55106 2019_01_28 enhance us warning cards in misc uswarn
                  add ObjectTextView
@@ -447,7 +447,7 @@
 55078 2018_12_19 enhance UtilityRadarUI and add more verbiage in longpress
 55077 2018_12_19 enhance UtilityRadarUI
 55076 2018_12_18 add UtilityRadarUI and move status message there
-                 add 3 more entries to long press on location fragment radar to match dedicted radar screens
+                 add 3 more entries to long press on location fragment radar to match dedicated radar screens
 55075 2018_12_17 in GOESFullDisk and OPC use enhanced NavDrawer Class
 55074 2018_12_15 code cleanup
                  [BUG] upstream goes16 html change broke most products
@@ -2176,7 +2176,7 @@ Caused by: java.lang.AssertionError:
 //                  break City out of UtilityCities.java ( also use city object from utilitycities
 // 38658 2016_09_23 (bugfix) java genTriangle didn't set position 0 on color buff
 // 38657 2016_09_23 (bugfix) wxglrender mpd has wrong vars ( sti )
-// 38656 2016_09_23 (MAJOR IMPACT) full backout to using color buffers as this does fix chrome arc issue and presumably s6
+// 38656 2016_09_23 (MAJOR IMPACT) full back-out to using color buffers as this does fix chrome arc issue and presumably s6
 // 38655 2016_09_23 (bugfix? - backed out for now) WXGLRender, add GLES20.glUseProgram(0); before any switch in shader
 //                  http://stackoverflow.com/questions/31274019/shaders-and-uniforms-not-behaving-as-expected-on-the-galaxy-s6
 //                  with code from 38300 bring back colorgen and using color buffer for counties to see if problem fixed in chrome arc
@@ -2501,9 +2501,9 @@ Caused by: java.lang.AssertionError:
 //                  (HIGH IMPACT) - for level3 combine decode8bit and genradials into one method - remove saving decomp files
 // 38357 2016_08_14 switch to L3 method for anim - save radial/binword to file
 //                  L2 - delete decomp files after they are ingested into bytebuffer file
-// 38356 2016_08_14 minor optimizations in GenRadials,GenMercato related to PI constants
+// 38356 2016_08_14 minor optimizations in GenRadials,GenMercator related to PI constants
 //                  minor change WXGLNexrad bin_size_54
-// 38355 2016_08_14 minor optimizations in GenRadials,GenMercato
+// 38355 2016_08_14 minor optimizations in GenRadials,GenMercator
 // 38354 2016_08_13 (bugfix) need to re-init index buffer but also move it to last step in construct poly , critical to zero out the index buffer everytime
 // 38353 2016_08_13 Radar L3 - re-enable write to decomp
 //                  WXGLNexradLevel3 don't init everytime
@@ -4582,13 +4582,13 @@ google play release Apr 9 2016
 // 3.7030 2015_10_08 make accent color for blue and green a distinct lighter color and modify v21 style to use new color
 // 3.7029 2015_10_08 add elev to activities missed so far ( spccomp, us alerts as examples )
 // 3.7028 2015_10_08 update SREF/WFO/SPCMESO/RID/SND to use FAB and have elev
-// 3.7027 2015_10_08 Playlist autodownload - remove bottom toolbar with delete icon to top
+// 3.7027 2015_10_08 Playlist auto-download - remove bottom toolbar with delete icon to top
 //                   move FAB margins to dimens and reduce from 28 to 18
 //                   add elevation to NHC
 // 3.7026 2015_10_08 bugfix related to elevation in settings
-// 3.7025 2015_10_08 bugfix in autodownload FAB conversion ( forgot to comment add item in menu xml )
+// 3.7025 2015_10_08 bugfix in auto-download FAB conversion ( forgot to comment add item in menu xml )
 // 3.7024 2015_10_08 handle dp to px conversion for elevation
-//                   add FAB to settings -> playlist -> autodownload
+//                   add FAB to settings -> playlist -> auto-download
 // 3.7023 2015_10_08 add elevation setting to activities that don't use toolbar hide code, elev max change from 20 to 30
 // 3.7022 2015_10_08 add elevation in pref ( fab/cards/toolbars ) - need to check all activities
 // 3.7021 2015_10_07 in styles ( v21 and norm ) change colorAccent away from white to match primary
@@ -4602,7 +4602,7 @@ google play release Apr 9 2016
 // 3.7017 2015_10_05 bugfix - NHC Notif would crash when notif is selected
 //                   add commented out entries for OGL under emulation
 // 3.7016 2015_10_02 bugfix in SPC storms reports related to header entries ( removed "Reports" from conditional )
-// 3.7015 2015_09_29 storm reports formattings changes, cleanup
+// 3.7015 2015_09_29 storm reports formatting changes, cleanup
 // 3.7014 2015_09_29 cleanup AFD
 //                   NHC - fix bug related to EPAC Monthly summary
 //                   NHC - optimizations
@@ -4791,7 +4791,7 @@ google play release Apr 9 2016
 // 3.5689 2015_08_29 usalerts detail accidentally left translate on
 // 3.5688 2015_08_29 additional notif related prefs and cod_mosaic_image_type
 // 3.5687 2015_08_29 move loc frag pref to MyApp and others
-//                   moved many notif prefs in AlertReciever to myapp
+//                   moved many notif prefs in AlertReceiver to myapp
 //                   moved rid/wfo/snd_fav to myapp ( didn't move  add/remove activities yet )
 //                   bugfix - lightning act in switch statement ( missing some breaks )
 // 3.5686 2015_08_28 settings location, finish activity if delete location
@@ -4932,14 +4932,14 @@ google play release Apr 9 2016
 // 3.5604 2015_07_16 in datastore init county data regardless ( FIXME )
 // 3.5603 2015_07_16 large update in support of counties
 // 3.5602 2015_07_16 added option ( default ) to use higher res state lines
-// 3.5601 2015_07_15 update hourly and UtilityHelper in preparaation for potential work on state borders and add counties
+// 3.5601 2015_07_15 update hourly and UtilityHelper in preparation for potential work on state borders and add counties
 // 3.5600 2015_07_15 in wxoglv2 and locfrag do not compute geom if rid has not changed
 // 3.5599 2015_07_14 significant changes in locfrag, wxogl, oglrender ( old copies saved JUL14 ) to enable
 //                   geography showing before radar
 // 3.5598 2015_07_14 attempted fix for archive mode
 //                   locfrag - move wxogl init pref to method and also call on resume
 //                   locfrag,wxoglv2 - move locdot draw to last thing to be drawn ( found cities to overlap and hide )
-//                   wxoglv2 - test onfling ( later disabed )
+//                   wxoglv2 - test onfling ( later disabled )
 // 3.5597 2015_07_14 remove WXOGLV2 from settings radar spinner
 // 3.5596 2015_07_14 remove radar entry for v2 and move v2 to WXOGL, rename old WXOGL to old
 //                   in storm reports point to v2 TODO: most likely level2 will not work correctly with new v2, need to fix
@@ -5029,7 +5029,7 @@ google play release Apr 9 2016
 //                   remove SettingsNZLocation class file
 //                   WXOGL - disable resetZoom for rad/vis/ir/wv
 // 3.5553 2015_06_16 in TTS don't speak LAT...LON till end for MCD/MPD
-//                   cleanup in lower alpha through COD save alert reciever
+//                   cleanup in lower alpha through COD save alert receiver
 // 3.5552 2015_06_15 WPCMCD share bitmap now along with text
 //                   iv cleanup in COD Mos, KM, AU Rad, CA rad, Models: HRRR, NCEP, COD
 //                   iv cleanup in WXOGL, IOWA nexrad, NWS mosaics, GOES, COD nexrad, USWX
@@ -5875,14 +5875,14 @@ google play release Apr 9 2016
 //        in manifest added parent activity for many of the new activities
 // 3.3421 move conversion of var from object to prim ( ie int ) and replaceAll to replace
 // 3.3420 in utilstring and utilus utilftp nexrad attr uswarn and ogl replace some replaceall with replace since no regexp used
-//        more optim in startup
+//        more optimization in startup
 // 3.3419 nexrad attr , moved patter compiles outside loop and replace replaceAll with replace
-//        major cleanup and minor optim
+//        major cleanup and minor optimization
 //        changed arg for all Pref methods used at startup
 // 3.3418 pl move to prim in US goes and goes mercator and loc frag
-// 3.3417 optim in CAB with regards to theme string and in all act that use CAB
-//        minor optin AFD related to map icon setup based on theme
-//        optim in Utility.GetStringFromURL and GetStringFromURLSep and CAB
+// 3.3417 optimization in CAB with regards to theme string and in all act that use CAB
+//        minor optimization AFD related to map icon setup based on theme
+//        optimization in Utility.GetStringFromURL and GetStringFromURLSep and CAB
 // 3.3416 disabled anim sleep code in 415, needs more work later
 //        start to cleanup use of pref var in act that extend CAB
 // 3.3415 for WXOGL added a sleep if anim was going to fast in accordance with anim cfg speed
@@ -5908,7 +5908,7 @@ google play release Apr 9 2016
 // 3.3407 revert chan ge in 506 as perf decreases substantially (surprisingly )
 // 3.3406 OGL L2 - use static vars for bin_word for performance ( todo: radial_start_angle )
 // 3.3405 add datastore init check to activities that rely on 
-//        in loc frag setzoom for anything containing WX not just equal
+//        in loc frag set zoom for anything containing WX not just equal
 // 3.3404 move datastore init to WX from startup
 // 3.3403 moved NexradProdString data from UtilityNexrad to new DataStore
 //        8bit canvas - moved to direct BB
@@ -5928,20 +5928,20 @@ google play release Apr 9 2016
 // 3.3394 major comment cleanup
 //        COD mosaics - don't show warnings even if enabled by default
 //        add stringbuilder in text act 2
-// 3.3393 optim in canvas 8bit nexrad
+// 3.3393 optimization in canvas 8bit nexrad
 //        test new sounding provider UOO ( Oklahoma Weather Lab )
-// 3.3392 optim in L2 and OGL ( and numerous others related to duplicate pref vars )
-// 3.3391 optim in Utility and UtilityUS
-// 3.3390 optim in Utility, UtilityNotif, AlertReciever
-// 3.3389 optim in storm report, nexrad attr, hourly, text prod -  goes extend act instead of CAB
-// 3.3388 optim in WX and WXOGL radar, fix bug introduced by CAB cleanup related to pref init
+// 3.3392 optimization in L2 and OGL ( and numerous others related to duplicate pref vars )
+// 3.3391 optimization in Utility and UtilityUS
+// 3.3390 optimization in Utility, UtilityNotif, AlertReceiver
+// 3.3389 optimization in storm report, nexrad attr, hourly, text prod -  goes extend act instead of CAB
+// 3.3388 optimization in WX and WXOGL radar, fix bug introduced by CAB cleanup related to pref init
 // 3.3387 optimizations in Utility and CAB, loc frag, UtilityString,  UtilityUS,  UtilityMath, and AFD
 // 3.3386 troubleshoot notif cc and create key to sign
 // 3.3385 NHC add summary menu entry
 //        cleanup in xml both menu and layout
 // 3.3384 NWS mosaic add more states to smissvyl
 //        SPC SWODY summary - change layout
-//        NHC add scroll to top for subcontent
+//        NHC add scroll to top for sub-content
 //        rename cod radar file
 // 3.3383 add System.setProperty("http.keepAlive", "false"); in http related code
 // 3.3382 legacy state lines - add AZ to EPZ, for WXOGL, restart even if L2
@@ -5949,7 +5949,7 @@ google play release Apr 9 2016
 // 3.3381 cleanup in OGL and L2
 // 3.3380 for L2 add info for "about scan"
 //        disabled L2 from WX radar option ( not WXOGL ) - performance in canvas is not good and will not be worked on as focus is on WXOGL ( OpenGL - GLES 2.0 )
-//        added option to delete old radar files for emergency use until cachedir us used
+//        added option to delete old radar files for emergency use until cache dir us used
 // 3.3379 minor cleanup
 // 3.3378 WXOGL improvements to double tap centering accuracy ( split ab )
 // 3.3377 WXOGL improvements to double tap centering accuracy
@@ -5967,7 +5967,7 @@ google play release Apr 9 2016
 // 3.3373 OGL - cleanup
 //        Updated BUGS, TODO, README
 //        OGL - fix bug when using TDWR product and switching to non TDWR site causes crash
-// 3.3372 bugfix related to new long press mercato
+// 3.3372 bugfix related to new long press mercator
 // 3.3371 OGL long press now supports touch off-center
 //        cleanup
 // 3.3370 major cleanup
@@ -6158,7 +6158,7 @@ google play release Apr 9 2016
 // 3.3243 WX nexrad , add prefix for HI/AK/PR, add lookup for prod
 //        optimize mem alloc in render for WX nexrad
 //        minor code cleanup in WX nexrad
-//        moved WX nexrad from mercato to no projection to improve speed
+//        moved WX nexrad from mercator to no projection to improve speed
 //        WX nexrad tweaked scale factor
 // 3.3242 more work on nexrad decoder
 // 3.3241 more work on nexrad decoder
@@ -6264,7 +6264,7 @@ google play release Apr 9 2016
 // 3.3185 added few more AK cities and Lexington, KY
 //        adjusted most AK RID x/y
 //        fix bug ok GOES for AK/HI, removed GOES canvas files as no longer needed
-//        NWS mosaic now uses standard white/black fornt instead of green
+//        NWS mosaic now uses standard white/black font instead of green
 //        cleanup in canvas
 // 3.3184 added 10+ cities in HI/AK
 //        cleanup and bugfix in GOES
@@ -6279,7 +6279,7 @@ google play release Apr 9 2016
 //        in beta move iowa mosaic from webview to ImageShowActivity
 //        add polygon width to projection num class
 //        iowa nexrad - use different font size for city depending on radar type
-// 3.3178 in Iowa nexrad viewer fix bug related to handling of turl[2], add projection for iowa128, move mercato_calc to canvasprojection
+// 3.3178 in Iowa nexrad viewer fix bug related to handling of turl[2], add projection for iowa128, move mercator_calc to canvasprojection
 // 3.3177 in Iowa cleaned up use of product names ( removed translations ) and added net and n0s, need to work on scaling for canvas operations
 // 3.3176 SPC storm reports, fix for times in 0000-0959 GMT range
 //         NKX RID San Diego x,y adjustment
@@ -6287,13 +6287,13 @@ google play release Apr 9 2016
 // 3.3175 split up Iowa and MWS Mosaic from common util file, rename Iowa nexrad viewer, cleanup in Iowa util
 //        in Iowa nexrad JUA also has a different overlay ( like IWA ), added fix
 // 3.3174 added LGX site ( WA ) to NCAR image map both in xml and with a label in the GIF itself
-// 3.3173 menu,layout cleanup and iowa lgx iwa statye overlay fix
-// 3.3172 loc frag - standardize touchimageview vars and resetzoom on loc change
+// 3.3173 menu,layout cleanup and iowa lgx iwa state overlay fix
+// 3.3172 loc frag - standardize touchimageview vars and reset zoom on loc change
 //        additional work on storm reports / radar legacy integration
 //        init support for US UtilityLocation.GetNearestRid based off AU code to be used in Storm Reports and later uswarn
 // 3.3171 additional work on storm reports / radar legacy integration
 // 3.3170 framework for old radar scans in storm reports
-// 3.3169 major cleanup loc frag settings main camvas util nws img
+// 3.3169 major cleanup loc frag settings main canvas util nws img
 // 3.3168 init support in Iowa nexrad for init_zoom an changed max_zoom, new class for common projection methods/objects
 // 3.3167 bugs in new highway overlay for Iowa nexrad
 // 3.3166 nws mosaic supports black/white bg config, iowa nexrad - added highway option from menu
@@ -6315,7 +6315,7 @@ google play release Apr 9 2016
 // 3.3155 test support anim  in revamp iowa meso
 // 3.3154 test support for warnings/cities in un-projected nws mosaic and revamp iowa meso
 // 3.3153 more GOES site fixes related to lat,lon or XY
-// 3.3152 in both canvas files changed from stroke to fill for addcity
+// 3.3152 in both canvas files changed from stroke to fill for add city
 //        cleanup in both canvas files
 //        add more options to goes canvas methods
 // 3.3151 further refinement for GOES mcd/wat/mpd overlay
@@ -6340,7 +6340,7 @@ google play release Apr 9 2016
 //        in SPC Meso added effective shear to menu as shortcut
 //        GOES numerous scale factor fix
 //        GOES add sub-menu with mosaics
-// 3.3140 in UtilGOESCanvas seperate method and object to determine mercator #s, center lat/lon - scale factor shared by cities and polygon warnings
+// 3.3140 in UtilGOESCanvas separate method and object to determine mercator #s, center lat/lon - scale factor shared by cities and polygon warnings
 //        scale and lat/lon tweaks for numerous sites
 // 3.3139 in GOES added full list of NWS offices to nav and enabled in code
 //        cleanup in UtilityCanvas - remove old city listing
@@ -6401,7 +6401,7 @@ google play release Apr 9 2016
 // 3.3117 init support for plymouth radar
 // 3.3116 NCAR scale factor mod in canvas warning
 // 3.3115 added anim for NCAR mosaic, added city support for NCAR
-// 3.3114 NCAR specific image map added, added CODwarnings for NCAR, added NCAR regional mosaic
+// 3.3114 NCAR specific image map added, added COD warnings for NCAR, added NCAR regional mosaic
 // 3.3113 init support NCAR radar in beta area, modify pref to support 3rd option, modif AB , utilwidget and locfrag
 // 3.3112 added CanadaTextActivity
 // 3.3111 added FOCN45 for CA for i button, possibly dedicated text viewer like AFD in future
@@ -6444,12 +6444,12 @@ google play release Apr 9 2016
 // 3.3079 expanded nhcimg and replaced nws anim in misc
 // 3.3078 work in NHCImg
 // 3.3077 init support for NHCImagesActivity
-// 3.3076 code cleanup in UtilityLocation and AlertReciever and CA/AU/NZ, implement UtilityString.ParseAndCount and use in Utility.CheckSPC
+// 3.3076 code cleanup in UtilityLocation and AlertReceiver and CA/AU/NZ, implement UtilityString.ParseAndCount and use in Utility.CheckSPC
 // 3.3075 code cleanup, NHC work, removed old touchimageview
 // 3.3074 code cleanup
 // 3.3073 code cleanup
 // 3.3072 init work on NHC activity to replace Nexrad Attr which is no longer offered by upstream provider, code cleanup
-// 3.3071 moved SPCCheck to Utility and commonized between widget and main prog
+// 3.3071 moved SPCCheck to Utility and made common between widget and main prog
 //        moved to GetHTMLandParse in SPC/WPC show act ( and summ )
 // 3.3070 moved NWS/COD img methods to separate files
 // 3.3069 fix spc tstorm outlook, code cleanup, remove ca radar in beta
@@ -6462,7 +6462,7 @@ google play release Apr 9 2016
 // 3.3060 added AustraliaForecastActivity called from i-button in AB, added UtilityString class
 //        in settings location AU/CA settitle after prov/state is selected
 //        map icon in settings location now works for AU/CA
-//        code cleanup in CODnexrad and COD 1km/2km
+//        code cleanup in COD nexrad and COD 1km/2km
 // 3.3059 init au best rid support
 // 3.3058 AU switch position of station and time for curr cond, code cleanup in AU. AU bugfix - ACT uses NSW curr cond page
 //        status spinner in CA loc settings like new AU
@@ -6530,15 +6530,15 @@ google play release Apr 9 2016
 // 3.1990 for widgets changed update interval to 0 to disable since updates are triggered by notif runs
 //        changed status text in loc frag to style small which gives a gray color
 //        added more submenus to nexrad viewer as the menu was getting too long
-// 3.1989 moved widget data download code to UtilityWidget from UtilityNotitification
+// 3.1989 moved widget data download code to UtilityWidget from UtilityNotification
 //        added manual code to fetch data when widget is added
 // 3.1988 ( from 3.1975 to 3.1988 also ) added HWO and AFD Text Prod widgets
 //        fine tuned new widgets
 //	      Changed cloud icon widget, Widget on enable on disable to mod configs
 //        Add config for afd and separate vis and rad
-//        Have widgets use utility funcs
+//        Have widgets use utility functions
 //        Remove tile mosaic or zoom-out
-// 3.1975 removed onRecieve override in all widgets that don't need it ( all but the main one )
+// 3.1975 removed onReceive override in all widgets that don't need it ( all but the main one )
 // 3.1974 added WIDGETS doc, change click action for mosaic widgets to bring up 1km viewer
 //        in main widget, clicking on hazards now goes to textview with hazards raw instead of webviewer of url
 // 3.1973 implement smaller minResize for all widgets
@@ -6554,7 +6554,7 @@ google play release Apr 9 2016
 // 3.1964 widget: check to see if global notifs disabled. 7day sum, move widget shorten code to global utility to improve readability
 //        added workaround for recent NWS 7day xml change which removed hazard titles ( get hazard url and store in pref , use in widget )
 //        applied the same workaround in loc frag
-// 3.1963 added abrev for Change and Thunderstorms in widget 7day text. moved iowa mesonet back to webviewAB due to memory issues
+// 3.1963 added abbreviations for Change and Thunderstorms in widget 7day text. moved iowa mesonet back to webviewAB due to memory issues
 //        added timestamp to widget
 // 3.1962 added simulated tab to top of widget
 // 3.1961 added buttons to top of widget
@@ -6577,7 +6577,7 @@ google play release Apr 9 2016
 // 3.1944 changes to webview and twitter to enhance readability ( needs more testing )
 // 3.1943 remove selectable text in severe dashboard causing double tap to be needed, added map overlays in cod mosaics ( station id, counties, roads, latlon )
 // 3.1942 most notifications now have color led support ( local alert - blue, ustor - red, mpd - green, mcd/wat yellow )
-// 3.1941 in loc settings title now shows specific locs being deleted, severe dashboard removed long press and onclick now goes to uswarn
+// 3.1941 in loc settings title now shows specific locations being deleted, severe dashboard removed long press and onclick now goes to uswarn
 // 3.1940 added prio notif, cc and 7day are min, local alerts are max, ustor are high, everything else is default
 // 3.1939 increased init array list size by one in utility curr cond, cleanup in same method and severe dashboard
 //        init support for zoom out in cod mosaic 1km
@@ -6622,7 +6622,7 @@ google play release Apr 9 2016
 //         don't show warn/cities when cod nexrad nvw chosen
 //         standardize actionbar icons between cod mosaic and cod mosaic 1km/2km
 // 3.1910 nexrad attr use state from RID loc as source data now shows --
-//        severe dasgboard: make images full size and add receiver from donotif
+//        severe dashboard: make images full size and add receiver from donotif
 //        nexrad rid getpref, make default have comma so that array split doesn't crash on bad data
 //        added Des Moines in city data
 //        changed order of last two debug ttftt outputs in settings location act
@@ -6666,7 +6666,7 @@ google play release Apr 9 2016
 //       actionbar now respects cod warning option and applies to radar mosaic
 //       radar notif and radar6 now respect warnings option
 // 3.167 cod warnings to loc frag
-// 3.166 fixed cod mosaic 1km/2km bugs related to 1st start and also inteference from warnings in AB
+// 3.166 fixed cod mosaic 1km/2km bugs related to 1st start and also interference from warnings in AB
 //       cod warn default config
 // 3.165 updated all lat/lon for rid via nws rid website
 // 3.164 implement mercator for warnings on cod, scale factor not consistent between RIDs still
@@ -6730,7 +6730,7 @@ google play release Apr 9 2016
 //       enhanced support for PR and GU
 //       for SPC Rainfall include discussion for day1
 //       rename mpd
-//       cleanup in action bar, remove uneeded pref
+//       cleanup in action bar, remove unneeded pref
 //       add clear_all to COD meso
 // 3.126 moved spc compmap to beta area after implementation of COD Mosaic meso and moved SPC D1/2 fire outlook to Tile #12 on SPC Tab
 // 3.125 init support for COD Mesoanalysis in 1/2km
@@ -6841,7 +6841,7 @@ google play release Apr 9 2016
 //       //new GetForecast().execute(); TO
 // 		new GetForecast().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
 // 2.932 hardcoded nav drawer text color in SPC Meso so it works with white theme, minor cleanup as in 2.931, cod mosaic now maintains product on screen rotation
-//       add textsize 17 to style and begin to remove for activity XMLs ( backed out - not worth it )
+//       add text-size 17 to style and begin to remove for activity XMLs ( backed out - not worth it )
 //       uswarn was not setup to handle both themes - fixed
 // 2.931 saved most recently used sector/param for use in rotation and on start, minor cleanup ( THEM_BLUE check from null to "" )
 // 2.930 rid now stays the same on nexrad rotation 
