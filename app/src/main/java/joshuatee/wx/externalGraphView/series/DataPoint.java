@@ -21,6 +21,8 @@
 
 package joshuatee.wx.externalGraphView.series;
 
+import androidx.annotation.NonNull;
+
 import java.io.Serializable;
 import java.util.Date;
 
@@ -56,6 +58,7 @@ public class DataPoint implements DataPointInterface, Serializable {
         return y;
     }
 
+    @NonNull
     @Override
     public String toString() {
         return "[" + x + "/" + y + "]";
