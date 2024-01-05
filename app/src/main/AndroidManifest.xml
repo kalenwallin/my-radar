@@ -105,22 +105,6 @@
             android:label=""
             android:parentActivityName="WX" />
 
-        <!--        <service-->
-        <!--            android:name=".audio.StopAudioService"-->
-        <!--            android:enabled="true" />-->
-        <!--        <service-->
-        <!--            android:name=".audio.PlayAudioService"-->
-        <!--            android:enabled="true" />-->
-        <!--        <service-->
-        <!--            android:name=".audio.AudioServiceToggleState"-->
-        <!--            android:enabled="true" />-->
-        <!--        <service-->
-        <!--            android:name=".audio.AudioServiceBack"-->
-        <!--            android:enabled="true" />-->
-        <!--        <service-->
-        <!--            android:name=".audio.AudioServiceForward"-->
-        <!--            android:enabled="true" />-->
-
         <receiver
             android:name=".notifications.AlertReceiver"
             android:permission="android.permission.INTERNET" />
