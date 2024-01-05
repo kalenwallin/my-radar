@@ -423,9 +423,9 @@ public class GraphView extends View {
      */
     public int getGraphContentHeight() {
         int border = getGridLabelRenderer().getStyles().padding;
-        int graphheight = getHeight() - (2 * border) - getGridLabelRenderer().getLabelHorizontalHeight() - getTitleHeight();
-        graphheight -= getGridLabelRenderer().getHorizontalAxisTitleHeight();
-        return graphheight;
+        int graphHeight = getHeight() - (2 * border) - getGridLabelRenderer().getLabelHorizontalHeight() - getTitleHeight();
+        graphHeight -= getGridLabelRenderer().getHorizontalAxisTitleHeight();
+        return graphHeight;
     }
 
     /**
@@ -433,12 +433,12 @@ public class GraphView extends View {
      */
     public int getGraphContentWidth() {
         int border = getGridLabelRenderer().getStyles().padding;
-        int graphwidth = getWidth() - (2 * border) - getGridLabelRenderer().getLabelVerticalWidth();
+        int graphWidth = getWidth() - (2 * border) - getGridLabelRenderer().getLabelVerticalWidth();
         if (mSecondScale != null) {
-            graphwidth -= getGridLabelRenderer().getLabelVerticalSecondScaleWidth();
-            graphwidth -= mSecondScale.getVerticalAxisTitleTextSize();
+            graphWidth -= getGridLabelRenderer().getLabelVerticalSecondScaleWidth();
+            graphWidth -= mSecondScale.getVerticalAxisTitleTextSize();
         }
-        return graphwidth;
+        return graphWidth;
     }
 
     /**
