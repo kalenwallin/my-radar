@@ -1,7 +1,6 @@
 # TODOs
 
-* [FIX] with "white" theme dialog confirm text is not showing correct color
-  play after pause should start from where it was
+* [FIX]  play after pause should start from where it was
 * [ADD] Color Pal - vel not well developed
 * [FIX] Color Pal - have to select before delete even though subtitle shows
 * [FIX] Beam height is truncated
