@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.activitiesmisc
+package joshuatee.wx.misc
 
 internal class Hourly(
         val time: String = "",

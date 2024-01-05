@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.activitiesmisc
+package joshuatee.wx.misc
 
 import joshuatee.wx.util.UtilityDownloadNws
 import joshuatee.wx.common.GlobalVariables

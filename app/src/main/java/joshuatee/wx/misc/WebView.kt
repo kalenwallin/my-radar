@@ -19,7 +19,7 @@
 
  */
 
-package joshuatee.wx.activitiesmisc
+package joshuatee.wx.misc
 
 import android.annotation.SuppressLint
 import android.content.Intent

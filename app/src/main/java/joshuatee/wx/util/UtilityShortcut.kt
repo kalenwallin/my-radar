@@ -31,8 +31,8 @@ import android.net.Uri
 import androidx.appcompat.widget.Toolbar
 import android.view.Menu
 import joshuatee.wx.R
-import joshuatee.wx.activitiesmisc.WfoTextActivity
-import joshuatee.wx.activitiesmisc.SevereDashboardActivity
+import joshuatee.wx.misc.WfoTextActivity
+import joshuatee.wx.misc.SevereDashboardActivity
 import joshuatee.wx.objects.ObjectIntentShortcut
 import joshuatee.wx.objects.ShortcutType
 import joshuatee.wx.radar.RadarMosaicNwsActivity

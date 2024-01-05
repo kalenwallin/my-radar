@@ -21,8 +21,8 @@
 
 package joshuatee.wx.ui
 
-import joshuatee.wx.activitiesmisc.UtilityOpcImages
-import joshuatee.wx.activitiesmisc.UtilityObservations
+import joshuatee.wx.misc.UtilityOpcImages
+import joshuatee.wx.misc.UtilityObservations
 import joshuatee.wx.vis.UtilityGoesFullDisk
 
 class ImagesCollection(val title: String, val urls: List<String>, val labels: List<String>, val prefTokenIdx: String, val prefImagePosition: String) {

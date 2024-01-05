@@ -26,7 +26,7 @@ import android.content.Context
 import android.text.TextUtils
 import android.view.View
 import joshuatee.wx.R
-import joshuatee.wx.activitiesmisc.TextScreenActivity
+import joshuatee.wx.misc.TextScreenActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.ui.PopupMessage

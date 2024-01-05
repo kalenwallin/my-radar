@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.activitiesmisc
+package joshuatee.wx.misc
 
 import android.graphics.Bitmap
 import android.os.Bundle

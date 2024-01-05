@@ -25,8 +25,8 @@ import android.content.Context
 import android.view.Gravity
 import android.view.View
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.activitiesmisc.CapAlert
-import joshuatee.wx.activitiesmisc.UtilityCapAlert
+import joshuatee.wx.misc.CapAlert
+import joshuatee.wx.misc.UtilityCapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize

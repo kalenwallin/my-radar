@@ -26,7 +26,7 @@ import android.util.TypedValue
 import android.widget.RemoteViews
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.activitiesmisc.WfoTextActivity
+import joshuatee.wx.misc.WfoTextActivity
 import joshuatee.wx.util.Utility
 
 class ObjectWidgetHwo(context: Context) {

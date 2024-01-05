@@ -24,8 +24,8 @@ package joshuatee.wx.ui
 import android.content.Context
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.activitiesmisc.CapAlert
-import joshuatee.wx.activitiesmisc.UtilityCapAlert
+import joshuatee.wx.misc.CapAlert
+import joshuatee.wx.misc.UtilityCapAlert
 import joshuatee.wx.objects.TextSize
 
 class AlertDetail(val context: Context, box: VBox) {

@@ -24,8 +24,8 @@ package joshuatee.wx.settings
 import android.content.Context
 import android.content.Intent
 import joshuatee.wx.MyApplication
-import joshuatee.wx.activitiesmisc.RtmaActivity
-import joshuatee.wx.activitiesmisc.USAlertsActivity
+import joshuatee.wx.misc.RtmaActivity
+import joshuatee.wx.misc.USAlertsActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.objects.LatLon

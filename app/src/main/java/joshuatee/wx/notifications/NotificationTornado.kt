@@ -23,8 +23,8 @@ package joshuatee.wx.notifications
 
 import android.content.Context
 import joshuatee.wx.R
-import joshuatee.wx.activitiesmisc.CapAlert
-import joshuatee.wx.activitiesmisc.USAlertsDetailActivity
+import joshuatee.wx.misc.CapAlert
+import joshuatee.wx.misc.USAlertsDetailActivity
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime

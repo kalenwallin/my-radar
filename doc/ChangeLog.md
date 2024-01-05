@@ -8,6 +8,7 @@
 
 ## 55867 2024_01_04
 
+* [REF] rename dir activitiesmisc to misc
 * [REF] Android Studio migration plus optional build.gradle migrations as follows
   https://kotlinlang.org/docs/whatsnew1920.html#ide-support
 

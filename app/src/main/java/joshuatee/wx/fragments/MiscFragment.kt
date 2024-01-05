@@ -28,9 +28,9 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.activitiesmisc.ImageCollectionActivity
-import joshuatee.wx.activitiesmisc.NwsObsSitesActivity
-import joshuatee.wx.activitiesmisc.USAlertsActivity
+import joshuatee.wx.misc.ImageCollectionActivity
+import joshuatee.wx.misc.NwsObsSitesActivity
+import joshuatee.wx.misc.USAlertsActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
 import joshuatee.wx.radar.RadarMosaicNwsActivity

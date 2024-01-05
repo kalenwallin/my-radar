@@ -27,7 +27,7 @@ import android.graphics.Bitmap
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.activitiesmisc.UtilityRtma
+import joshuatee.wx.misc.UtilityRtma
 import joshuatee.wx.getImage
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.settings.UIPreferences

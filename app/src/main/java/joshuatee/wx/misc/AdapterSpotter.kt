@@ -19,7 +19,7 @@
 
 */
 
-package joshuatee.wx.activitiesmisc
+package joshuatee.wx.misc
 
 import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater

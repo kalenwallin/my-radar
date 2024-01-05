@@ -97,11 +97,11 @@
             android:windowSoftInputMode="stateHidden"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.TextScreenActivity"
+            android:name=".misc.TextScreenActivity"
             android:label="@string/title_activity_text_screen"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.RtmaActivity"
+            android:name=".misc.RtmaActivity"
             android:label=""
             android:parentActivityName="WX" />
 
@@ -133,7 +133,7 @@
         </receiver>
 
         <activity
-            android:name=".activitiesmisc.USAlertsDetailActivity"
+            android:name=".misc.USAlertsDetailActivity"
             android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsLocationGenericActivity"
@@ -141,26 +141,26 @@
             android:windowSoftInputMode="stateHidden"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.HourlyActivity"
+            android:name=".misc.HourlyActivity"
             android:label="@string/title_activity_hourly"
             android:hardwareAccelerated="false"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.SpottersActivity"
+            android:name=".misc.SpottersActivity"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.SpotterReportsActivity"
+            android:name=".misc.SpotterReportsActivity"
             android:parentActivityName="WX" />
         <activity
             android:name=".wpc.WpcImagesActivity"
             android:label="@string/title_activity_hourly"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.ImageCollectionActivity"
+            android:name=".misc.ImageCollectionActivity"
             android:label="@string/title_activity_hourly"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.NwsObsSitesActivity"
+            android:name=".misc.NwsObsSitesActivity"
             android:label="NWS Observation Sites"
             android:parentActivityName="WX" />
         <activity
@@ -176,7 +176,7 @@
             android:label="@string/title_activity_settings_notifications"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.WebView"
+            android:name=".misc.WebView"
             android:parentActivityName="WX" />
         <activity
             android:name=".spc.SpcMcdWatchShowActivity"
@@ -214,7 +214,7 @@
             android:label="@string/title_activity_spc_swo_summary"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.USAlertsActivity"
+            android:name=".misc.USAlertsActivity"
             android:label="@string/title_activity_uswarnings_with_radar_v3"
             android:parentActivityName="WX" />
         <activity
@@ -242,7 +242,7 @@
             android:label="@string/title_activity_spc_soundings"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.WfoTextActivity"
+            android:name=".misc.WfoTextActivity"
             android:label=""
             android:parentActivityName="WX" />
         <activity
@@ -250,11 +250,11 @@
             android:label=""
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.SevereDashboardActivity"
+            android:name=".misc.SevereDashboardActivity"
             android:label="@string/title_activity_severe_dashboard"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.ForecastActivity"
+            android:name=".misc.ForecastActivity"
             android:label=""
             android:parentActivityName="WX" />
         <activity
@@ -266,7 +266,7 @@
             android:label="@string/title_activity_settings_playlist"
             android:parentActivityName="WX" />
         <activity
-            android:name=".activitiesmisc.ImageShowActivity"
+            android:name=".misc.ImageShowActivity"
             android:parentActivityName="WX" />
 
         <receiver

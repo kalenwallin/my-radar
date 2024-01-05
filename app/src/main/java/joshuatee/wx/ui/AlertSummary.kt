@@ -25,7 +25,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.widget.ScrollView
 import java.util.Locale
-import joshuatee.wx.activitiesmisc.CapAlert
+import joshuatee.wx.misc.CapAlert
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.Route
 import joshuatee.wx.util.UtilityImg

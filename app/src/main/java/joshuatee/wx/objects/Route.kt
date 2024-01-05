@@ -25,7 +25,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import joshuatee.wx.settings.UIPreferences
-import joshuatee.wx.activitiesmisc.*
+import joshuatee.wx.misc.*
 import joshuatee.wx.audio.SettingsPlaylistActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.models.ModelsSpcHrefActivity

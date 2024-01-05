@@ -19,86 +19,95 @@
 
 */
 
-package joshuatee.wx.activitiesmisc
+package joshuatee.wx.misc
 
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.View
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.Route
-import joshuatee.wx.ui.AlertDetail
-import joshuatee.wx.ui.Card
-import joshuatee.wx.ui.Fab
-import joshuatee.wx.ui.VBox
+import joshuatee.wx.ui.CardText
+import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
+import joshuatee.wx.getHtml
+import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.ui.VBox
 
-class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
+class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     //
-    // Displayed detailed information on severe weather alert
-    //
-    // Arguments:
-    // 1: url
-    // 2: "sound" (optional)
+    // arg0  URL or text chunk depending on if start with "http"
+    // arg1  Title
+    // arg2 if "sound" will play TTS on first load
     //
 
     companion object {
         const val URL = ""
     }
 
-    private var alertUrl = ""
-    private var capAlert = CapAlert()
-    private lateinit var alertDetail: AlertDetail
-    private lateinit var box: VBox
     private lateinit var arguments: Array<String>
-    private lateinit var fab: Fab
+    private var url = ""
+    private var html = ""
+    private lateinit var cardText: CardText
+    private lateinit var box: VBox
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_usalertsdetail, R.menu.usalerts_detail)
+        super.onCreate(savedInstanceState, R.layout.activity_linear_layout_bottom_toolbar, R.menu.shared_tts)
         arguments = intent.getStringArrayExtra(URL)!!
-        alertUrl = arguments[0]
+        url = arguments[0]
+        title = arguments[1]
         setupUI()
-        getContent()
+        if (!url.startsWith("http")) {
+            if (url.contains("<")) {
+                cardText.text = Utility.fromHtml(url)
+            } else {
+                cardText.text = url
+            }
+            html = url
+        } else {
+            getContent()
+        }
     }
 
     private fun setupUI() {
         box = VBox.fromResource(this)
-        Card(this, R.id.cardView)
-        fab = Fab(this, R.id.fab, GlobalVariables.ICON_RADAR) { Route.radarBySite(this, capAlert.getClosestRadar()) }
         objectToolbarBottom.hide(R.id.action_playlist)
         objectToolbarBottom.connect(this)
-        alertDetail = AlertDetail(this, box)
+        cardText = CardText(this, toolbar, toolbarBottom)
+        if (title.contains("VAD Wind Profile")) {
+            cardText.typefaceMono()
+        }
+        box.addWidget(cardText)
     }
 
     override fun onRestart() {
-        getContent()
+        if (url.startsWith("http")) {
+            getContent()
+        }
         super.onRestart()
     }
 
     private fun getContent() {
-        FutureVoid({ capAlert = CapAlert.createFromUrl(alertUrl) }, ::update)
+        FutureVoid(::download, ::update)
     }
 
-    private fun update() {
-        if (capAlert.getClosestRadar() == "") {
-            fab.visibility = View.GONE
-        }
-        alertDetail.updateContent(capAlert)
-        setTitle(alertDetail.title, alertDetail.wfoTitle)
-        UtilityTts.conditionalPlay(arguments, 1, applicationContext, capAlert.text, "alert")
+    fun download() {
+        html = url.getHtml()
+    }
+
+    fun update() {
+        cardText.setTextAndTranslate(Utility.fromHtml(html))
+        UtilityTts.conditionalPlay(arguments, 2, applicationContext, html, "textscreen")
     }
 
     override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (audioPlayMenu(item.itemId, capAlert.text, "alert", "alert")) {
+        val textToShare = UtilityShare.prepTextForShare(html)
+        if (audioPlayMenu(item.itemId, html, "txt", "txt")) {
             return true
         }
         when (item.itemId) {
-            R.id.action_share -> UtilityShare.text(this, capAlert.title + " " + capAlert.area, capAlert.text)
+            R.id.action_share -> UtilityShare.text(this, arguments[1], textToShare)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
