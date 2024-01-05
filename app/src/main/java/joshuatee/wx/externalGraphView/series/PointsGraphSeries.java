@@ -202,10 +202,8 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
             double orgY = y;
 
             // overdraw
-            boolean overdraw = false;
-            if (x > graphWidth) { // end right
-                overdraw = true;
-            }
+            boolean overdraw = x > graphWidth;
+            // end right
             if (y < 0) { // end bottom
                 overdraw = true;
             }
