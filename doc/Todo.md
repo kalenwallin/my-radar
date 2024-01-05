@@ -1,6 +1,5 @@
 # TODOs
 
-* [FIX]  play after pause should start from where it was
 * [ADD] Color Pal - vel not well developed
 * [FIX] Color Pal - have to select before delete even though subtitle shows
 * [FIX] Beam height is truncated
