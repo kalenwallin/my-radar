@@ -508,12 +508,6 @@
 
         <receiver android:name="joshuatee.wx.telecine.RecordingSession$DeleteRecordingBroadcastReceiver" />
 
-        <!-- FingerDraw -->
-        <activity
-            android:name="joshuatee.wx.fingerdraw.FingerDrawActivity"
-            android:theme="@style/Theme.Telecine.Transparent"
-            android:parentActivityName="WX" />
-
         <!-- The widget provider android:icon="@drawable/widgetsevenday" -->
         <receiver
             android:name="WeatherWidgetProvider"

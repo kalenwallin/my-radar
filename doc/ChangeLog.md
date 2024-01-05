@@ -9,6 +9,13 @@
 ## 55867 2024_01_04
 
 * [REF] rename dir activitiesmisc to misc
+* [REF] remove the following which were not being used
+
+```
+	deleted:    app/src/main/java/joshuatee/wx/fingerdraw/FingerDrawActivity.kt
+	deleted:    app/src/main/res/layout/fingerdraw_layout.xml
+```
+
 * [REF] Android Studio migration plus optional build.gradle migrations as follows
   https://kotlinlang.org/docs/whatsnew1920.html#ide-support
 
