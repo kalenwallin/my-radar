@@ -37,7 +37,7 @@ import joshuatee.wx.ui.Fab
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityShare
 
-class USAlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
+class AlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     //
     // Displayed detailed information on severe weather alert

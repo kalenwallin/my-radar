@@ -122,7 +122,7 @@ class Route() {
         }
 
         fun hazard(context: Context, url: String) {
-            Route(context, USAlertsDetailActivity::class.java, USAlertsDetailActivity.URL, arrayOf(url))
+            Route(context, AlertsDetailActivity::class.java, AlertsDetailActivity.URL, arrayOf(url))
         }
 
         fun hourly(context: Context) {

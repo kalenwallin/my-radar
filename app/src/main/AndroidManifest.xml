@@ -117,7 +117,7 @@
         </receiver>
 
         <activity
-            android:name=".misc.USAlertsDetailActivity"
+            android:name=".misc.AlertsDetailActivity"
             android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsLocationGenericActivity"

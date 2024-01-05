@@ -2,11 +2,14 @@
 
 # Developer ChangeLog
 
-## 55868 2024_01_04
+## 55868 2024_01_05
 
 * [REF] lint
+* [REF] rename
 
-## 55867 2024_01_04
+```
+renamed:    app/src/main/java/joshuatee/wx/misc/USAlertsDetailActivity.kt -> app/src/main/java/joshuatee/wx/misc/AlertsDetailActivity.kt
+```
 
 * [REF] rename dir activitiesmisc to misc
 * [REF] remove the following which were not being used
@@ -15,6 +18,8 @@
 	deleted:    app/src/main/java/joshuatee/wx/fingerdraw/FingerDrawActivity.kt
 	deleted:    app/src/main/res/layout/fingerdraw_layout.xml
 ```
+
+## 55867 2024_01_04
 
 * [REF] Android Studio migration plus optional build.gradle migrations as follows
   https://kotlinlang.org/docs/whatsnew1920.html#ide-support

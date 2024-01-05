@@ -42,7 +42,7 @@ import androidx.core.app.NotificationManagerCompat
 import joshuatee.wx.misc.CapAlert
 import joshuatee.wx.misc.HourlyActivity
 import joshuatee.wx.misc.ForecastActivity
-import joshuatee.wx.misc.USAlertsDetailActivity
+import joshuatee.wx.misc.AlertsDetailActivity
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.objects.ObjectDateTime
@@ -238,8 +238,8 @@ object NotificationLocal {
                     val text = hazardTitle + " " + capAlert.area + " " + capAlert.summary
                     val objectPendingIntents = ObjectPendingIntents(
                             context,
-                            USAlertsDetailActivity::class.java,
-                            USAlertsDetailActivity.URL,
+                            AlertsDetailActivity::class.java,
+                            AlertsDetailActivity.URL,
                             arrayOf(url, ""),
                             arrayOf(url, "sound"))
                     val tornadoWarningPresent = hazardTitle.contains(tornadoWarningString)
