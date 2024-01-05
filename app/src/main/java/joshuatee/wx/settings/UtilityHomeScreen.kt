@@ -39,8 +39,8 @@ import joshuatee.wx.spc.SpcSoundingsActivity
 import joshuatee.wx.spc.SpcThunderStormOutlookActivity
 import joshuatee.wx.ui.CardHSImage
 import joshuatee.wx.vis.GoesActivity
-import joshuatee.wx.wpc.WpcImagesActivity
-import joshuatee.wx.wpc.WpcTextProductsActivity
+import joshuatee.wx.wpc.NationalImagesActivity
+import joshuatee.wx.wpc.NationalTextActivity
 import java.util.Locale
 
 internal object UtilityHomeScreen {
@@ -126,12 +126,12 @@ internal object UtilityHomeScreen {
         classId["RADAR_QUAD_PANE"] = WXGLRadarActivityMultiPane.RID
         classArgs["RADAR_QUAD_PANE"] = arrayOf("", "", "4")
 
-        classes["WPCIMG"] = WpcImagesActivity::class.java
-        classId["WPCIMG"] = WpcImagesActivity.URL
+        classes["WPCIMG"] = NationalImagesActivity::class.java
+        classId["WPCIMG"] = NationalImagesActivity.URL
         classArgs["WPCIMG"] = arrayOf()
 
-        classes["WPCTEXT"] = WpcTextProductsActivity::class.java
-        classId["WPCTEXT"] = WpcTextProductsActivity.URL
+        classes["WPCTEXT"] = NationalTextActivity::class.java
+        classId["WPCTEXT"] = NationalTextActivity.URL
         classArgs["WPCTEXT"] = arrayOf("pmdspd", "Short Range Forecast Discussion")
 
         classes["NHC"] = NhcActivity::class.java
@@ -218,9 +218,9 @@ internal object UtilityHomeScreen {
                 "QPF1-5",
                 "QPF1-7"
         ).forEach {
-            classes[it] = WpcImagesActivity::class.java
+            classes[it] = NationalImagesActivity::class.java
             classArgs[it] = arrayOf("HS", it)
-            classId[it] = WpcImagesActivity.URL
+            classId[it] = NationalImagesActivity.URL
         }
         listOf(
                 "USWARN",

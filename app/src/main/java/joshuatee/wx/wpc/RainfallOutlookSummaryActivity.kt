@@ -35,7 +35,7 @@ import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
 
-class WpcRainfallForecastSummaryActivity : BaseActivity() {
+class RainfallOutlookSummaryActivity : BaseActivity() {
 
     //
     // WPC Excessive Rainfall Outlooks

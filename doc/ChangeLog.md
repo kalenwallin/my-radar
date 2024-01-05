@@ -4,6 +4,15 @@
 
 ## 55869 2024_01_05
 
+* [REF] WPC renames
+
+```
+	renamed:    WpcImagesActivity.kt -> NationalImagesActivity.kt
+	renamed:    WpcTextProductsActivity.kt -> NationalTextActivity.kt
+	renamed:    WpcRainfallForecastActivity.kt -> RainfallOutlookActivity.kt
+	renamed:    WpcRainfallForecastSummaryActivity.kt -> RainfallOutlookSummaryActivity.kt
+```
+
 ## 55868 2024_01_05
 
 * [REF] lint

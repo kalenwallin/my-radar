@@ -39,9 +39,9 @@ import joshuatee.wx.vis.GoesActivity
 import joshuatee.wx.radar.WXGLRadarActivity
 import joshuatee.wx.radar.WXGLRadarActivityMultiPane
 import joshuatee.wx.util.Utility
-import joshuatee.wx.wpc.WpcImagesActivity
-import joshuatee.wx.wpc.WpcRainfallForecastSummaryActivity
-import joshuatee.wx.wpc.WpcTextProductsActivity
+import joshuatee.wx.wpc.NationalImagesActivity
+import joshuatee.wx.wpc.RainfallOutlookSummaryActivity
+import joshuatee.wx.wpc.NationalTextActivity
 
 class MiscFragment : Fragment() {
 
@@ -79,8 +79,8 @@ class MiscFragment : Fragment() {
             )
             hm["wpctext"] = TileObject(
                     R.drawable.srfd,
-                    WpcTextProductsActivity::class.java,
-                    WpcTextProductsActivity.URL,
+                    NationalTextActivity::class.java,
+                    NationalTextActivity.URL,
                     arrayOf("pmdspd", "Short Range Forecast Discussion"),
                     "wpctext", "National text products"
             )
@@ -114,7 +114,7 @@ class MiscFragment : Fragment() {
             )
             hm["wpcimages"] = TileObject(
                     R.drawable.fmap,
-                    WpcImagesActivity::class.java,
+                    NationalImagesActivity::class.java,
                     "",
                     arrayOf(),
                     "wpcimages", "National Images"
@@ -188,7 +188,7 @@ class MiscFragment : Fragment() {
             )
             hm["wpc_rainfall"] = TileObject(
                     R.drawable.wpc_rainfall,
-                    WpcRainfallForecastSummaryActivity::class.java,
+                    RainfallOutlookSummaryActivity::class.java,
                     "",
                     arrayOf(),
                     "wpc_rainfall", "WPC RAINFALL"

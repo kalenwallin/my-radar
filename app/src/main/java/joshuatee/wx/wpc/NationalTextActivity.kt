@@ -46,7 +46,7 @@ import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.UtilityShare
 
-class WpcTextProductsActivity : AudioPlayActivity(), OnMenuItemClickListener {
+class NationalTextActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     //
     // Display WPC ( and other ) text products

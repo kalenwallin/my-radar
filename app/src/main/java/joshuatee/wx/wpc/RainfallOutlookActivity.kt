@@ -37,7 +37,7 @@ import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityShare
 
-class WpcRainfallForecastActivity : AudioPlayActivity(), OnMenuItemClickListener {
+class RainfallOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
 
     //
     // show a rainfall outlook for a specific day

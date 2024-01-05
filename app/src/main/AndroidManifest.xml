@@ -136,7 +136,7 @@
             android:name=".misc.SpotterReportsActivity"
             android:parentActivityName="WX" />
         <activity
-            android:name=".wpc.WpcImagesActivity"
+            android:name=".wpc.NationalImagesActivity"
             android:label="@string/title_activity_hourly"
             android:parentActivityName="WX" />
         <activity
@@ -214,11 +214,11 @@
             android:label="@string/title_activity_spcfire_outlook"
             android:parentActivityName="WX" />
         <activity
-            android:name=".wpc.WpcRainfallForecastActivity"
+            android:name=".wpc.RainfallOutlookActivity"
             android:label="@string/title_activity_wpc_rainfall_forecast"
             android:parentActivityName="WX" />
         <activity
-            android:name=".wpc.WpcRainfallForecastSummaryActivity"
+            android:name=".wpc.RainfallOutlookSummaryActivity"
             android:label="@string/title_activity_wpc_rainfall_forecast"
             android:parentActivityName="WX" />
         <activity
@@ -230,7 +230,7 @@
             android:label=""
             android:parentActivityName="WX" />
         <activity
-            android:name=".wpc.WpcTextProductsActivity"
+            android:name=".wpc.NationalTextActivity"
             android:label=""
             android:parentActivityName="WX" />
         <activity

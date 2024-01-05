@@ -41,7 +41,7 @@ import joshuatee.wx.util.DownloadImage
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityShare
 
-class WpcImagesActivity : VideoRecordActivity(), View.OnClickListener {
+class NationalImagesActivity : VideoRecordActivity(), View.OnClickListener {
 
     companion object {
         const val URL = ""

@@ -55,10 +55,10 @@ import joshuatee.wx.spc.SpcThunderStormOutlookActivity
 import joshuatee.wx.spc.SpcSwoActivity
 import joshuatee.wx.spc.SpcSwoSummaryActivity
 import joshuatee.wx.vis.GoesActivity
-import joshuatee.wx.wpc.WpcImagesActivity
-import joshuatee.wx.wpc.WpcRainfallForecastActivity
-import joshuatee.wx.wpc.WpcRainfallForecastSummaryActivity
-import joshuatee.wx.wpc.WpcTextProductsActivity
+import joshuatee.wx.wpc.NationalImagesActivity
+import joshuatee.wx.wpc.RainfallOutlookActivity
+import joshuatee.wx.wpc.RainfallOutlookSummaryActivity
+import joshuatee.wx.wpc.NationalTextActivity
 
 //
 // Used to start another activity
@@ -372,23 +372,23 @@ class Route() {
         }
 
         fun wpcImages(context: Context) {
-            Route(context, WpcImagesActivity::class.java, "", arrayOf())
+            Route(context, NationalImagesActivity::class.java, "", arrayOf())
         }
 
         fun wpcRainfallSummary(context: Context) {
-            Route(context, WpcRainfallForecastSummaryActivity::class.java)
+            Route(context, RainfallOutlookSummaryActivity::class.java)
         }
 
         fun wpcRainfallByDay(context: Context, dayIndex: String) {
-            Route(context, WpcRainfallForecastActivity::class.java, WpcRainfallForecastActivity.NUMBER, arrayOf(dayIndex))
+            Route(context, RainfallOutlookActivity::class.java, RainfallOutlookActivity.NUMBER, arrayOf(dayIndex))
         }
 
         fun wpcText(context: Context) {
-            Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"))
+            Route(context, NationalTextActivity::class.java, NationalTextActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion"))
         }
 
         fun wpcText(context: Context, product: String) {
-            Route(context, WpcTextProductsActivity::class.java, WpcTextProductsActivity.URL, arrayOf(product))
+            Route(context, NationalTextActivity::class.java, NationalTextActivity.URL, arrayOf(product))
         }
     }
 }
