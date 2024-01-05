@@ -48,7 +48,7 @@ class CardAlertDetail(val context: Context, capAlert: CapAlert) : Widget {
         vbox.addWidgets(listOf(textViewTop, textViewTitle, textViewStart, textViewEnd, textViewBottom))
         val hbox = HBox(context)
         with(hbox) {
-            wrap()
+            //wrap() remove for ChromeOS optimization
             addWidget(radarButton)
             addWidget(detailsButton)
             vbox.addLayout(this)

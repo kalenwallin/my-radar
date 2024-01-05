@@ -53,6 +53,7 @@ class AlertSummary(private val context: Context, mainBox: VBox, private val scro
             mainBox.makeHorizontal()
         }
         textBox.addWidget(cardText)
+        textBox.matchParentWidth()  // ChromeOS optimization
         mainBox.addWidget(image)
         mainBox.addLayout(textBox)
     }

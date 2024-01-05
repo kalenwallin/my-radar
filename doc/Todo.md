@@ -1,23 +1,21 @@
 # TODOs
 
-* [ADD] Color Pal - vel not well developed
-* [FIX] Color Pal - have to select before delete even though subtitle shows
-* [FIX] Beam height is truncated
+## Refactor
+
 * [REF] remove usage of String.getHtmlSep() (used only in NotificationSpcFireWeather)
 * [ADD] https://developer.android.com/studio/write/lint#config
-
-## Refactor
+* [REF] remove usage of legacy java.util.Calendar
 
 ```
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
 ```
 
-CurrentConditions - metarSiteCache
-
 ## Bugs
 
-* [FIX] usalerts on chromeOS, cards should take width
+* [ADD] Color Pal - vel not well developed
+* [FIX] Color Pal - have to select before delete even though subtitle shows
+* [FIX] Beam height is truncated
 * [FIX] nexrad crash with ConcurrentModificationException in NexradRender:
   data.wpcFrontBuffersList.forEach {
 * [FIX] nexrad with cities, zoom in on location and then long press to current radar - text objects
@@ -33,7 +31,6 @@ CurrentConditions - metarSiteCache
   fileprovider
 * [ADD] debug option with circular log for downloads
 * [REF] migrate all to Future* (BackgroundFetch)
-* [ADD] nexrad pan 1:1 and configurable
 
 ## Deprecations
 
