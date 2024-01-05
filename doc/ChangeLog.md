@@ -4,6 +4,7 @@
 
 ## 55869 2024_01_05
 
+* [FIX] WPC Rainfall Outlook Day 1 - 5, Title was truncated, move parts of Title to Sub-title
 * [REF] WPC renames
 
 ```

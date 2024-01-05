@@ -63,7 +63,7 @@ class RainfallOutlookActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val dayIndex = To.int(arguments[0])
         product = UtilityWpcRainfallForecast.productCode[dayIndex]
         imageUrl = UtilityWpcRainfallForecast.urls[dayIndex]
-        setTitle("Day " + (dayIndex + 1).toString() + " Excessive Rainfall Discussion", product)
+        setTitle("WPC Day " + (dayIndex + 1).toString(), "Excessive Rainfall Discussion: $product")
         setupUI()
         getContent()
     }
