@@ -415,8 +415,7 @@ public class GraphView extends View {
      * beginning of the graph viewport.
      */
     public int getGraphContentTop() {
-        int border = getGridLabelRenderer().getStyles().padding + getTitleHeight();
-        return border;
+        return getGridLabelRenderer().getStyles().padding + getTitleHeight();
     }
 
     /**
