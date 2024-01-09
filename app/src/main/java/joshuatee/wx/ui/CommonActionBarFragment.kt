@@ -122,6 +122,22 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
         Route.hourly(this)
     }
 
+    fun openNationalImages() {
+        Route.wpcImages(this)
+    }
+
+    fun openNationalText() {
+        Route.wfoText(this)
+    }
+
+    fun openSpcSwoSummary() {
+        Route.spcSwoSummary(this)
+    }
+
+    fun openRainfallOutlookSummary() {
+        Route.wpcRainfallSummary(this)
+    }
+
     fun openActivity(context: Context, activityName: String) {
         Route(context,
                 UtilityHomeScreen.classes[activityName]!!,

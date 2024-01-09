@@ -2,11 +2,16 @@
 
 # Developer ChangeLog
 
-## 55869 2024_01_05
+## 55869 2024_01_09
 
 * [FIX] WPC Rainfall Outlook Day 1 - 5, Title was truncated, move parts of Title to Sub-title
 * [FIX] usalerts on chromeOS, cards should take remaining horizontal space on screen
+* [ADD] Previously, the graph in the hourly activity was set to a fixed size height.
+  On laptops (ie ChromeOS) this led to the graph being very narrow. The graph is now set to
+  slightly less then the width and the height is a fixed fraction of that width.
 * [REF] lint
+* [ADD] ChromeOS keyboard shortcut for main screen "Ctrl - s" (SPC SWO Summary)
+* [ADD] ChromeOS keyboard shortcut for main screen "Ctrl - g" (Rainfall Outlook Summary)
 * [REF] WPC renames
 
 ```

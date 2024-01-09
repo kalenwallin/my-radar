@@ -41,6 +41,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
+import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.ui.VBox
 import joshuatee.wx.util.To
 
@@ -90,6 +91,9 @@ class HourlyActivity : BaseActivity() {
         cardVerticalText = CardVerticalText(this, 5, toolbar)
         box.addWidget(cardVerticalText)
         cardVerticalText.connect { scrollView.scrollTo(0, 0) }
+        val padding = 100
+        graph.layoutParams.width = UtilityUI.screenWidthAbs() - padding
+        graph.layoutParams.height = ((UtilityUI.screenWidthAbs() - padding) * 0.4).toInt()
     }
 
     override fun onRestart() {

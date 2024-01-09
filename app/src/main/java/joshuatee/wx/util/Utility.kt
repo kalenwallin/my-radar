@@ -211,6 +211,7 @@ object Utility {
                     "Ctrl-p: Settings" + GlobalVariables.newline +
                     "Ctrl-2: Dual Pane Radar" + GlobalVariables.newline +
                     "Ctrl-4: Quad Pane Radar" + GlobalVariables.newline +
+                    "Ctrl-s: SPC Convective Outlook Summary" + GlobalVariables.newline +
                     "Ctrl-z: SPC Mesoanalysis" + GlobalVariables.newline +
                     "Ctrl-n: NCEP Models" + GlobalVariables.newline +
                     "Ctrl-h: Hourly" + GlobalVariables.newline +

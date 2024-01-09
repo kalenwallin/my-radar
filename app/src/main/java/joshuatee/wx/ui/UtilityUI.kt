@@ -114,6 +114,16 @@ object UtilityUI {
         return screenDiagonal >= 7.0
     }
 
+//    fun screenHeightAbs(): Int {
+//        val displayMetrics = MyApplication.dm
+//        return displayMetrics.heightPixels
+//    }
+
+    fun screenWidthAbs(): Int {
+        val displayMetrics = MyApplication.dm
+        return displayMetrics.widthPixels
+    }
+
     fun isLandScape(context: Context): Boolean =
             context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 }
