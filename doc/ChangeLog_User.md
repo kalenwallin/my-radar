@@ -10,6 +10,35 @@ impacting all or some users.
 
 ## 55855 2024_01_15 (BETA)
 
+* [FIX] WPC Rainfall Outlook Day 1 - 5, Title was truncated, move parts of Title to Sub-title
+* [ADD] Previously, the graph in the hourly activity was set to a fixed size height.
+  On laptops (ie ChromeOS) this led to the graph being very narrow. The graph is now set to
+  slightly less then the width and the height is a fixed fraction of that width.
+* [ADD] ChromeOS keyboard shortcut for main screen "Ctrl - s" (SPC SWO Summary)
+* [ADD] ChromeOS keyboard shortcut for main screen "Ctrl - g" (Rainfall Outlook Summary)
+* [FIX] In GOES, move share icon to submenu as when animating pause icon was not showing on some
+  devices
+* [FIX] In GOES, Animate button was not working as intended. if tap Stop once animating, it should
+  show latest image
+* [FIX] SPC SREF - time menu was not showing up in bottom toolbar
+* [FIX] SPC HREF - when change sector, reset zoom level on image(s)
+* [FIX] SPC HREF - remove first time "00" in series which is not valid for this model
+* [FIX] NCEP MAG Models - when change sector, reset zoom level on image(s)
+* [ADD] change keyboard shortcuts (ie for ChromeOS) to more closely match desktop ports, SPC Meso (
+  cltr-Z), Nat Text (cltr-T), Settings (cltr-P)
+* [FIX] Orange theme still had blue FAB
+* [ADD] Main screen: make location label and hazards bold
+* [FIX] Nexrad radar city textual labels and observation labels were not working well on ChromeOS,
+  change the way size is computed.
+* [FIX] Rainfall Outlook Summary - swap title and subtitle as title was too long
+* [ADD] as mentioned in "Upcoming Changes" since Aug 2022:
+  The option **Icons evenly spaced** will be removed in **Settings->UI**.
+  This was meant to be a bridge from Android 4.4 to Android 5.0 back in Fall 2014.
+  It goes against modern Android design and has caused issues in the past for users who have
+  unknowingly enabled it.
+* [ADD] SPC SWO Summary - similar to Severe Dashboard, move "pin to homescreen" icon to submenu so
+  it's clear what this is doing
+
 ## 55855 2023_12_08
 
 * [FIX] KLIX (LA, New Orleans) nexrad radar is being physically moved.
