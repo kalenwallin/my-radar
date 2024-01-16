@@ -8,7 +8,9 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55855 2022_12_08
+## 55855 2024_01_15 (BETA)
+
+## 55855 2023_12_08
 
 * [FIX] KLIX (LA, New Orleans) nexrad radar is being physically moved.
   This update prevents it from being used as an active radar in long press radar
@@ -34,7 +36,7 @@ impacting all or some users.
   i.e. if you long press on the app icon in the android home screen you can launch the radar
   directly and also setup another icon to do so.
 
-## 55836 2022_10_17
+## 55836 2023_10_17
 
 * [FIX] Nexrad windbarbs and observations in response to NWS planned AWC website
   upgrade: https://aviationweather.gov/
@@ -72,7 +74,7 @@ impacting all or some users.
 * [ADD] In NHC Storm, add titles so that the image viewer (screen shown when tapping on an image)
   has something in subtitle and when sharing
 
-## 55826 2022_09_09
+## 55826 2023_09_09
 
 * [NOTE] versions of Android prior to Android 7.1 (API Level 24 and below) will no longer supported
   after 2023-10-01.
@@ -136,7 +138,7 @@ impacting all or some users.
   have these graphics and may show as blank images)
 * [ADD] NHC Storm sharing now includes more content in the subject and text product included
 
-## 55813 2022_08_27
+## 55813 2023_08_27
 
 * [FIX] CPAC long range graphic is now 7 days instead of 5 (as accessed via main NHC activity)
 * [ADD] NWS has issued change notification: SCN23-79: Upgrade of Aviation Weather Center Website on
@@ -145,7 +147,7 @@ impacting all or some users.
   Observations in Nexrad and static aviation graphics.
   App updates will be issued as soon as possible after NWS moves over to the new website.
 
-## 55807 2022_07_12
+## 55807 2023_07_12
 
 * [ADD] Ability to view state level SPC Convective Outlooks for Days 4 - 8 (select "State graphics"
   from submenu in any Convective Outlook activity)
@@ -155,20 +157,20 @@ impacting all or some users.
   Notification filter. This Settings allows you to not
   receive notifications if configured and to not show up on the main screen.
 
-## 55807 2022_07_02 (BETA)
+## 55807 2023_07_02 (BETA)
 
 * [ADD] "Test Message" was added to the list of choices in Settings -> Notifications -> WFO
   Notification filter. This Settings allows you to not
   receive notifications if configured and to not show up on the main screen.
 
-## 55805 2022_06_27 (BETA)
+## 55805 2023_06_27 (BETA)
 
 * [ADD] Ability to view state level SPC Convective Outlooks for Days 4 - 8 (select "State graphics"
   from submenu in any Convective Outlook activity)
 * [ADD] For all state level SPC Convective Outlooks show all products available. Reminder that you
   can tap on an image to view by itself or double tap to zoom in.
 
-## 55804 2022_06_22
+## 55804 2023_06_22
 
 * [ADD] SPC Mesoanalysis, add sectors Intermountain West and Great Lakes
 * [FIX] Textual labels in Nexrad that were recently forced to one line to avoid edge wrap should not
@@ -195,7 +197,7 @@ impacting all or some users.
 
 * [FIX] for Android 13 (API 33), no need to request storage permission
 
-## 55795 2022_05_28
+## 55795 2023_05_28
 
 * [FIX] Attempt to avoid text label (ie cities, counties) wrapping at edges in Nexrad radar
 * [FIX] NHC - replace retired 5 day outlooks with new 7 day outlooks
