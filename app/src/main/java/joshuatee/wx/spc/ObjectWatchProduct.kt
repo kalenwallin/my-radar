@@ -102,8 +102,8 @@ internal class ObjectWatchProduct(val type: PolygonType, productNumber: String) 
             center.lon += it.lon
         }
         val totalPoints = latLons.size
-        center.lat = center.lat / totalPoints
-        center.lon = center.lon / totalPoints
+        center.lat /= totalPoints
+        center.lon /= totalPoints
         return center
     }
 

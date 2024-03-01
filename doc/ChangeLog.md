@@ -4,7 +4,24 @@
 
 ## 55870 2024_01_24
 
+* [REF] minor lint
 * [ADD] tool upgrade
+  2024_03_01:
+
+```
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0'
+
+-        classpath 'com.android.tools.build:gradle:8.2.2'
++        classpath 'com.android.tools.build:gradle:8.3.0'
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.2-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.4-all.zip
+```
+
+2024_01_24:
 
 ```
 -        classpath 'com.android.tools.build:gradle:8.2.1'
