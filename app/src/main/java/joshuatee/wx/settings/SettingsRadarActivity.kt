@@ -48,7 +48,7 @@ class SettingsRadarActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
-        setTitle("Radar", GlobalVariables.preferencesHelpTitle)
+        setTitle("Radar", GlobalVariables.PREFERENCES_HELP_TITLE)
         box = VBox.fromResource(this)
         addCards()
         addSwitch1()
