@@ -97,19 +97,19 @@ object DownloadText {
             prod.contains("SPCMCD") -> {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/md$no.html"
-                text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.pre2)
+                text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.PRE2)
             }
 
             prod.contains("SPCWAT") -> {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww$no.html"
-                text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.pre2)
+                text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.PRE2)
             }
 
             prod.contains("WPCMPD") -> {
                 val no = prod.substring(6)
                 val textUrl = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd_multi.php?md=$no"
-                text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.pre2)
+                text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.PRE2)
             }
 
             prod.startsWith("GLF") && !prod.contains("%") -> text = byProduct(context, "$prod%")
@@ -334,9 +334,9 @@ object DownloadText {
         val t2 = prod.substring(3)
         val url = "https://forecast.weather.gov/product.php?site=NWS&product=$t1&issuedby=$t2&version=$version"
         return if (t1 != "LSR") {
-            url.getHtmlWithNewLine().parseAcrossLines(RegExp.pre).removeLineBreaks()
+            url.getHtmlWithNewLine().parseAcrossLines(RegExp.PRE).removeLineBreaks()
         } else {
-            url.getHtmlWithNewLine().parseAcrossLines(RegExp.pre)
+            url.getHtmlWithNewLine().parseAcrossLines(RegExp.PRE)
         }
     }
 
