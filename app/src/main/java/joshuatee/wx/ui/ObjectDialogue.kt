@@ -69,7 +69,7 @@ class ObjectDialogue {
         arrayAdapter = object : ArrayAdapter<String>(context, android.R.layout.simple_spinner_item, list) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent)
-                val textView = view.findViewById(android.R.id.text1) as TextView
+                val textView: TextView = view.findViewById(android.R.id.text1)
                 setupTextView(textView)
                 return view
             }
@@ -87,7 +87,7 @@ class ObjectDialogue {
         arrayAdapter = object : ArrayAdapter<String>(context, android.R.layout.simple_spinner_item, list) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent)
-                val textView = view.findViewById(android.R.id.text1) as TextView
+                val textView: TextView = view.findViewById(android.R.id.text1)
                 setupTextView(textView)
                 return view
             }
