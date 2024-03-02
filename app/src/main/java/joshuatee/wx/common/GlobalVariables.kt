@@ -33,7 +33,7 @@ object GlobalVariables {
     const val EMAIL = "joshua.tee@gmail.com"
     const val HTTP_USER_AGENT = "Android $PACKAGE_NAME $EMAIL"
 
-    const val nwsRadarPub = "https://tgftp.nws.noaa.gov/"
+    const val NWS_RADAR_PUB = "https://tgftp.nws.noaa.gov/"
     const val nwsSPCwebsitePrefix = "https://www.spc.noaa.gov"
     const val nwsWPCwebsitePrefix = "https://www.wpc.ncep.noaa.gov"
     const val nwsAWCwebsitePrefix = "https://www.aviationweather.gov"
