@@ -48,7 +48,7 @@ object GlobalVariables {
     const val NWS_API_URL = "https://api.weather.gov"
     const val nwsSwpcWebSitePrefix = "https://services.swpc.noaa.gov"
     const val tgftpSitePrefix = "https://tgftp.nws.noaa.gov"
-    const val sep = "ABC123"
+    const val SEP = "ABC123"
     const val PRE2_PATTERN = "<pre>(.*?)</pre>"
 
     val ICON_ALERT_2 = R.drawable.ic_report_24dp
