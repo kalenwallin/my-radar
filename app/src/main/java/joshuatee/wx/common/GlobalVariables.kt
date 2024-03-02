@@ -46,7 +46,7 @@ object GlobalVariables {
     const val GOES16_ANIM_URL = "https://www.star.nesdis.noaa.gov"
     const val NWS_API_URL = "https://api.weather.gov"
     const val NWS_SWPC_WEBSITE_PREFIX = "https://services.swpc.noaa.gov"
-    const val TGFTP_WEBSITE_PREFIX = "https://tgftp.nws.noaa.gov/"
+    const val TGFTP_WEBSITE_PREFIX = "https://tgftp.nws.noaa.gov"
     const val SEP = "ABC123"
     const val PRE2_PATTERN = "<pre>(.*?)</pre>"
 
