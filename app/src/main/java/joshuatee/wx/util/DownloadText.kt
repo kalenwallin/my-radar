@@ -228,10 +228,10 @@ object DownloadText {
             prod.startsWith("RTP") && prod.length == 5 -> {
                 val product = prod.substring(0, 3)
                 val location = prod.substring(3, 5).replace("%", "")
-                val url = GlobalVariables.nwsApiUrl + "/products/types/$product/locations/$location"
+                val url = GlobalVariables.NWS_API_URL + "/products/types/$product/locations/$location"
                 val html = url.getNwsHtml()
                 val urlProd = html.parse("\"id\": \"(.*?)\"")
-                val prodHtml = (GlobalVariables.nwsApiUrl + "/products/$urlProd").getNwsHtml()
+                val prodHtml = (GlobalVariables.NWS_API_URL + "/products/$urlProd").getNwsHtml()
                 text = UtilityString.parseAcrossLines(prodHtml, "\"productText\": \"(.*?)\\}")
                 text = text.replace("\\n\\n", "\n")
                 text = text.replace("\\n", "\n")
@@ -253,10 +253,10 @@ object DownloadText {
                 val t1 = prod.substring(0, 3)
                 val t2 = prod.substring(3).replace("%", "")
                 if (USE_NWS_API) {
-                    val url = GlobalVariables.nwsApiUrl + "/products/types/$t1/locations/$t2"
+                    val url = GlobalVariables.NWS_API_URL + "/products/types/$t1/locations/$t2"
                     val html = url.getNwsHtml()
                     val urlProd = html.parse("\"id\": \"(.*?)\"")
-                    val prodHtml = (GlobalVariables.nwsApiUrl + "/products/$urlProd").getNwsHtml()
+                    val prodHtml = (GlobalVariables.NWS_API_URL + "/products/$urlProd").getNwsHtml()
                     text = UtilityString.parseAcrossLines(prodHtml, "\"productText\": \"(.*?)\\}")
                     if (!prod.startsWith("RTP")) {
                         text = text.replace("\\n\\n", "<BR>")

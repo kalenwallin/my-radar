@@ -142,6 +142,6 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
         }
         val conditionModified = condition.split(";")[0]
         val shortCondition = UtilityMetarConditions.iconFromCondition[conditionModified] ?: ""
-        return GlobalVariables.nwsApiUrl + "/icons/land/$timeOfDay/$shortCondition?size=medium"
+        return GlobalVariables.NWS_API_URL + "/icons/land/$timeOfDay/$shortCondition?size=medium"
     }
 }

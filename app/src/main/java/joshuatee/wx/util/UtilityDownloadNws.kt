@@ -45,9 +45,9 @@ object UtilityDownloadNws {
 
     // used for USWarningsWithRadarActivity / AlertSummary / CapAlert.initializeFromCap (XML) - CONUS wide alerts activity
     fun getCap(sector: String): String = if (sector == "us") {
-        getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active?region_type=land")
+        getStringFromUrlXml(GlobalVariables.NWS_API_URL + "/alerts/active?region_type=land")
     } else {
-        getStringFromUrlXml(GlobalVariables.nwsApiUrl + "/alerts/active/area/" + sector.uppercase(Locale.US))
+        getStringFromUrlXml(GlobalVariables.NWS_API_URL + "/alerts/active/area/" + sector.uppercase(Locale.US))
     }
 
     // used for CapAlert (XML)
@@ -175,5 +175,5 @@ object UtilityDownloadNws {
     }
 
     private fun getLocationPointData(latLon: LatLon): String =
-            (GlobalVariables.nwsApiUrl + "/points/" + latLon.latString + "," + latLon.lonString).getNwsHtml()
+            (GlobalVariables.NWS_API_URL + "/points/" + latLon.latString + "," + latLon.lonString).getNwsHtml()
 }

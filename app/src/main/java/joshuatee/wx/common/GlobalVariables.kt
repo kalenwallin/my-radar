@@ -45,11 +45,11 @@ object GlobalVariables {
     const val nwsMagNcepWebsitePrefix = "https://mag.ncep.noaa.gov"
     const val goes16Url = "https://cdn.star.nesdis.noaa.gov"
     const val goes16AnimUrl = "https://www.star.nesdis.noaa.gov"
-    const val nwsApiUrl = "https://api.weather.gov"
+    const val NWS_API_URL = "https://api.weather.gov"
     const val nwsSwpcWebSitePrefix = "https://services.swpc.noaa.gov"
     const val tgftpSitePrefix = "https://tgftp.nws.noaa.gov"
     const val sep = "ABC123"
-    const val pre2Pattern = "<pre>(.*?)</pre>"
+    const val PRE2_PATTERN = "<pre>(.*?)</pre>"
 
     val ICON_ALERT_2 = R.drawable.ic_report_24dp
     val ICON_MAP = R.drawable.ic_public_24dp_white
