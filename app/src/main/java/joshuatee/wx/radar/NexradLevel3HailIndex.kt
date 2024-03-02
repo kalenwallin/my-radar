@@ -32,7 +32,7 @@ import java.util.regex.Pattern
 
 internal object NexradLevel3HailIndex {
 
-    private const val markerSize = 0.015
+    private const val MARKER_SIZE = 0.015
     private val pattern1: Pattern = Pattern.compile("AZ/RAN(.*?)V")
     private val pattern2: Pattern = Pattern.compile("POSH/POH(.*?)V")
     private val pattern3: Pattern = Pattern.compile("MAX HAIL SIZE(.*?)V")
@@ -73,15 +73,15 @@ internal object NexradLevel3HailIndex {
                     stormList.add(ec.latitude)
                     stormList.add(ec.longitude * -1.0)
                     if (hailSizeDbl > 0.99) {
-                        stormList.add(ec.latitude + markerSize)
+                        stormList.add(ec.latitude + MARKER_SIZE)
                         stormList.add(ec.longitude * -1.0)
                     }
                     if (hailSizeDbl > 1.99) {
-                        stormList.add(ec.latitude + markerSize * 2.0)
+                        stormList.add(ec.latitude + MARKER_SIZE * 2.0)
                         stormList.add(ec.longitude * -1.0)
                     }
                     if (hailSizeDbl > 2.99) {
-                        stormList.add(ec.latitude + markerSize * 3.0)
+                        stormList.add(ec.latitude + MARKER_SIZE * 3.0)
                         stormList.add(ec.longitude * -1.0)
                     }
                 }
