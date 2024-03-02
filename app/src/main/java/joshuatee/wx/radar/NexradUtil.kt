@@ -152,7 +152,7 @@ object NexradUtil {
         else -> 460
     }
 
-    const val radarLocationUpdateDistanceInMeters = 30.0f
+    const val RADAR_LOCATION_UPDATE_DISTANCE_IN_METERS = 30.0f
     private const val BIN_SIZE_54 = 2.0f
     private const val BIN_SIZE_13 = 0.50f
     private const val BIN_SIZE_08 = 0.295011f
