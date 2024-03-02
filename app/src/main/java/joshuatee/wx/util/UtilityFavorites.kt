@@ -32,7 +32,7 @@ import joshuatee.wx.wpc.UtilityWpcText
 
 object UtilityFavorites {
 
-    const val initialValue = " : : :"
+    const val INITIAL_VALUE = " : : :"
 
     private fun checkAndCorrect(context: Context, type: FavoriteType) {
         if (UIPreferences.favorites[type]!!.contains("::")) {
@@ -79,7 +79,7 @@ object UtilityFavorites {
     }
 
     fun toggle(context: Context, value: String, star: MenuItem, type: FavoriteType) {
-        var favoriteString = Utility.readPref(context, getPrefToken(type), initialValue)
+        var favoriteString = Utility.readPref(context, getPrefToken(type), INITIAL_VALUE)
         if (favoriteString.contains(value)) {
             favoriteString = favoriteString.replace("$value:", "")
             star.setIcon(GlobalVariables.STAR_OUTLINE_ICON)
