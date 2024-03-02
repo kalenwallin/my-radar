@@ -325,7 +325,7 @@ internal class RecordingSession(
                     NexradRenderState.ridGlobal, NexradRenderSurfaceView.scaleFactorGlobal,
                     NexradRenderState.positionXGlobal,
                     NexradRenderState.positionYGlobal,
-                    NexradRenderState.ortIntGlobal.toFloat(),
+                    NexradRenderState.ORT_INT_GLOBAL.toFloat(),
                     NexradRenderState.oneDegreeScaleFactorGlobal
             )
             windowManager.addView(distanceToolObject, params)
