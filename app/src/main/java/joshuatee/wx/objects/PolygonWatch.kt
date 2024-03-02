@@ -160,7 +160,7 @@ class PolygonWatch(val context: Context, val type: PolygonType) {
         PolygonType.MCD -> GlobalVariables.nwsSPCwebsitePrefix + "/products/md/"
         PolygonType.WATCH -> GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/"
         PolygonType.WATCH_TORNADO -> GlobalVariables.nwsSPCwebsitePrefix + "/products/watch/"
-        PolygonType.MPD -> GlobalVariables.nwsWPCwebsitePrefix + "/metwatch/metwatch_mpd.php"
+        PolygonType.MPD -> GlobalVariables.NWS_WPC_WEBSITE_PREFIX + "/metwatch/metwatch_mpd.php"
         else -> ""
     }
 

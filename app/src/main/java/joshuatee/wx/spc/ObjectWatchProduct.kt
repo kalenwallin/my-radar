@@ -70,7 +70,7 @@ internal class ObjectWatchProduct(val type: PolygonType, productNumber: String) 
             }
 
             PolygonType.MPD -> {
-                imgUrl = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/images/mcd$productNumber.gif"
+                imgUrl = "${GlobalVariables.NWS_WPC_WEBSITE_PREFIX}/metwatch/images/mcd$productNumber.gif"
                 title = "MPD $productNumber"
                 prod = "WPCMPD$productNumber"
             }

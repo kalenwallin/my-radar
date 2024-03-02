@@ -89,7 +89,7 @@ object DownloadText {
 
             prod.contains("MIAT") || prod == "HFOTWOCP" -> text = "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine().removeLineBreaks()
             prod.startsWith("SCCNS") -> {
-                val url = "${GlobalVariables.nwsWPCwebsitePrefix}/discussions/nfd" + prod.lowercase(Locale.US).replace("ns", "") + ".html"
+                val url = "${GlobalVariables.NWS_WPC_WEBSITE_PREFIX}/discussions/nfd" + prod.lowercase(Locale.US).replace("ns", "") + ".html"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeHtml()
             }
@@ -108,7 +108,7 @@ object DownloadText {
 
             prod.contains("WPCMPD") -> {
                 val no = prod.substring(6)
-                val textUrl = "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/metwatch_mpd_multi.php?md=$no"
+                val textUrl = "${GlobalVariables.NWS_WPC_WEBSITE_PREFIX}/metwatch/metwatch_mpd_multi.php?md=$no"
                 text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.PRE2)
             }
 

@@ -69,7 +69,7 @@ internal class SevereNotice(val type: PolygonType) {
             val url = when (type) {
                 PolygonType.MCD -> "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/mcd" + numbers[count] + ".png"
                 PolygonType.WATCH -> "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww" + numbers[count] + "_radar.gif"
-                PolygonType.MPD -> "${GlobalVariables.nwsWPCwebsitePrefix}/metwatch/images/mcd" + numbers[count] + ".gif"
+                PolygonType.MPD -> "${GlobalVariables.NWS_WPC_WEBSITE_PREFIX}/metwatch/images/mcd" + numbers[count] + ".gif"
                 else -> ""
             }
             bitmaps.add(url.getImage())
