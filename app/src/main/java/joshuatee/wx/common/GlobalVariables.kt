@@ -33,7 +33,7 @@ object GlobalVariables {
     const val EMAIL = "joshua.tee@gmail.com"
     const val HTTP_USER_AGENT = "Android $PACKAGE_NAME $EMAIL"
 
-    const val NWS_RADAR_PUB = "https://tgftp.nws.noaa.gov/"
+    //    const val NWS_RADAR_PUB = "https://tgftp.nws.noaa.gov/"
     const val NWS_SPC_WEBSITE_PREFIX = "https://www.spc.noaa.gov"
     const val NWS_WPC_WEBSITE_PREFIX = "https://www.wpc.ncep.noaa.gov"
     const val NWS_AWC_WEBSITE_PREFIX = "https://www.aviationweather.gov"
@@ -47,7 +47,7 @@ object GlobalVariables {
     const val GOES16_ANIM_URL = "https://www.star.nesdis.noaa.gov"
     const val NWS_API_URL = "https://api.weather.gov"
     const val NWS_SWPC_WEBSITE_PREFIX = "https://services.swpc.noaa.gov"
-    const val TGFTP_WEBSITE_PREFIX = "https://tgftp.nws.noaa.gov"
+    const val TGFTP_WEBSITE_PREFIX = "https://tgftp.nws.noaa.gov/"
     const val SEP = "ABC123"
     const val PRE2_PATTERN = "<pre>(.*?)</pre>"
 

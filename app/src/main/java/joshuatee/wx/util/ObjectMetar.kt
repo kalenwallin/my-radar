@@ -59,7 +59,7 @@ internal class ObjectMetar(context: Context, location: LatLon, index: Int = 0) {
 
     init {
         obsClosest = Metar.findClosestObservation(context, location, index)
-        val urlMetar = "${GlobalVariables.NWS_RADAR_PUB}/data/observations/metar/decoded/" + obsClosest.name + ".TXT"
+        val urlMetar = "${GlobalVariables.TGFTP_WEBSITE_PREFIX}data/observations/metar/decoded/" + obsClosest.name + ".TXT"
         val metarData = urlMetar.getHtmlWithNewLine()
         temperature = metarData.parse("Temperature: (.*?) F")
         dewPoint = metarData.parse("Dew Point: (.*?) F")

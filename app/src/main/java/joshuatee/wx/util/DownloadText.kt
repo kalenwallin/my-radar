@@ -113,8 +113,8 @@ object DownloadText {
             }
 
             prod.startsWith("GLF") && !prod.contains("%") -> text = byProduct(context, "$prod%")
-            prod.contains("FOCN45") -> text = "${GlobalVariables.NWS_RADAR_PUB}/data/raw/fo/focn45.cwwg..txt".getHtmlWithNewLine().removeLineBreaks()
-            prod.startsWith("AWCN") -> text = ("${GlobalVariables.NWS_RADAR_PUB}/data/raw/aw/" + prod.lowercase(Locale.US) + ".cwwg..txt").getHtmlWithNewLine().removeLineBreaks()
+            prod.contains("FOCN45") -> text = "${GlobalVariables.TGFTP_WEBSITE_PREFIX}/data/raw/fo/focn45.cwwg..txt".getHtmlWithNewLine().removeLineBreaks()
+            prod.startsWith("AWCN") -> text = ("${GlobalVariables.TGFTP_WEBSITE_PREFIX}/data/raw/aw/" + prod.lowercase(Locale.US) + ".cwwg..txt").getHtmlWithNewLine().removeLineBreaks()
             prod.contains("NFD") -> {
                 text = (GlobalVariables.NWS_OPC_WEBSITE_PREFIX + "/mobile/mobile_product.php?id=" + prod.uppercase(Locale.US)).getHtml()
                 text = Utility.fromHtml(text)
@@ -164,7 +164,7 @@ object DownloadText {
                 text = text.removeLineBreaks().removeHtml()
             }
 
-            prod.contains("FPCN48") -> text = "${GlobalVariables.NWS_RADAR_PUB}/data/raw/fp/fpcn48.cwao..txt".getHtmlWithNewLine()
+            prod.contains("FPCN48") -> text = "${GlobalVariables.TGFTP_WEBSITE_PREFIX}/data/raw/fp/fpcn48.cwao..txt".getHtmlWithNewLine()
             prod.contains("PMDTHR") -> {
                 val url = GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX + "/products/predictions/threats/threats.php"
                 text = url.getHtmlWithNewLine()
