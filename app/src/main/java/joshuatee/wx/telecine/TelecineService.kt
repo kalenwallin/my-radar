@@ -34,7 +34,7 @@ class TelecineService : Service() {
 
     private val listener = object : RecordingSession.Listener {
         override fun onStart() {
-            if (UIPreferences.telecineSwitchShowTouches) {
+            if (UIPreferences.TELECINE_SWITCH_SHOW_TOUCHES) {
                 Settings.System.putInt(MyApplication.contentResolverLocal, SHOW_TOUCHES, 1)
             }
             if (!UIPreferences.telecineSwitchRecordingNotification) {
@@ -66,7 +66,7 @@ class TelecineService : Service() {
         }
 
         override fun onStop() {
-            if (UIPreferences.telecineSwitchShowTouches) {
+            if (UIPreferences.TELECINE_SWITCH_SHOW_TOUCHES) {
                 Settings.System.putInt(MyApplication.contentResolverLocal, SHOW_TOUCHES, 0)
             }
         }
