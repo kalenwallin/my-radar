@@ -166,7 +166,7 @@ object DownloadText {
 
             prod.contains("FPCN48") -> text = "${GlobalVariables.NWS_RADAR_PUB}/data/raw/fp/fpcn48.cwao..txt".getHtmlWithNewLine()
             prod.contains("PMDTHR") -> {
-                val url = GlobalVariables.nwsCPCNcepWebsitePrefix + "/products/predictions/threats/threats.php"
+                val url = GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX + "/products/predictions/threats/threats.php"
                 text = url.getHtmlWithNewLine()
                 text = text.parseAcrossLines("<div id=\"discDiv\">(.*?)</div>")
                 text = text.removeLineBreaks().removeHtml()
