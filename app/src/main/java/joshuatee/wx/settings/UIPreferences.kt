@@ -126,7 +126,7 @@ object UIPreferences {
     var textSizeNormal = 0.0f
     var textSizeLarge = 0.0f
 
-    const val animationIntervalDefault = 8
+    const val ANIMATION_INTERVAL_DEFAULT = 8
     const val homeScreenFavDefault = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
 
     fun initPreferences(context: Context) {
