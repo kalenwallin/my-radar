@@ -2,9 +2,9 @@
 
 # Developer ChangeLog
 
-## 55871 2024_03_01
+## 55871 2024_03_02
 
-*
+* [REF] lint - constant renames to upper (part1)
 
 ## 55870 2024_03_01
 
