@@ -28,10 +28,10 @@ object GlobalVariables {
 
     val newline: String = System.lineSeparator()
 
-    const val packageNameAsString = "joshuatee.wx"
-    const val packageNameFileNameAsString = "joshuatee_wx"
+    const val PACKAGE_NAME = "joshuatee.wx"
+    const val PACKAGE_NAME_FILE = "joshuatee_wx"
     const val EMAIL = "joshua.tee@gmail.com"
-    const val HTTP_USER_AGENT = "Android $packageNameAsString $EMAIL"
+    const val HTTP_USER_AGENT = "Android $PACKAGE_NAME $EMAIL"
 
     const val nwsRadarPub = "https://tgftp.nws.noaa.gov/"
     const val nwsSPCwebsitePrefix = "https://www.spc.noaa.gov"

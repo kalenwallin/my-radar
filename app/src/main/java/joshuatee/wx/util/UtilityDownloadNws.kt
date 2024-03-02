@@ -38,7 +38,7 @@ import joshuatee.wx.parse
 
 object UtilityDownloadNws {
 
-    private const val USER_AGENT = "Android ${GlobalVariables.packageNameAsString} ${GlobalVariables.EMAIL}"
+    private const val USER_AGENT = "Android ${GlobalVariables.PACKAGE_NAME} ${GlobalVariables.EMAIL}"
     private const val ACCEPT_HEADER = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9"
 
     fun getHazardData(url: String): String = url.getNwsHtml()

@@ -147,9 +147,9 @@ class WeatherWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
-        const val CLICK_ACTION = "${GlobalVariables.packageNameAsString}.weatherlistwidget.CLICK"
-        const val REFRESH_ACTION = "${GlobalVariables.packageNameAsString}.weatherlistwidget.REFRESH"
-        const val EXTRA_DAY_ID = "${GlobalVariables.packageNameAsString}.weatherlistwidget.day"
+        const val CLICK_ACTION = "${GlobalVariables.PACKAGE_NAME}.weatherlistwidget.CLICK"
+        const val REFRESH_ACTION = "${GlobalVariables.PACKAGE_NAME}.weatherlistwidget.REFRESH"
+        const val EXTRA_DAY_ID = "${GlobalVariables.PACKAGE_NAME}.weatherlistwidget.day"
         var workerThread: HandlerThread? = null
         var workerQueue: Handler? = null
         var weatherDataProviderObserver: WeatherDataProviderObserver? = null
