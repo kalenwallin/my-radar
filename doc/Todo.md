@@ -2,7 +2,6 @@
 
 ## Refactor
 
-* [REF] remove redundant NWS_RADAR_PUB
 * [REF] use HTTP const in globalvar
 * [REF] remove usage of String.getHtmlSep() (used only in NotificationSpcFireWeather)
 * [ADD] https://developer.android.com/studio/write/lint#config
