@@ -39,8 +39,8 @@ object UtilityFavorites {
             val newFav = UIPreferences.favorites[type]!!.replace(":{2,}".toRegex(), ":")
             savePref(context, newFav, type)
         }
-        if (!UIPreferences.favorites[type]!!.contains(GlobalVariables.prefSeparator)) {
-            val newFav = GlobalVariables.prefSeparator + UIPreferences.favorites[type]!!.trimStart()
+        if (!UIPreferences.favorites[type]!!.contains(GlobalVariables.PREFERENCE_SEPARATOR)) {
+            val newFav = GlobalVariables.PREFERENCE_SEPARATOR + UIPreferences.favorites[type]!!.trimStart()
             savePref(context, newFav, type)
         }
     }
