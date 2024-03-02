@@ -28,7 +28,7 @@ import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
 import joshuatee.wx.settings.UIPreferences
 
-class PopupMessage(view: View, message: String, duration: Int = indefinite) {
+class PopupMessage(view: View, message: String, duration: Int = INDEFINITE) {
 
     init {
         val snack = Snackbar.make(view, message, duration)
@@ -43,7 +43,7 @@ class PopupMessage(view: View, message: String, duration: Int = indefinite) {
     }
 
     companion object {
-        const val indefinite = Snackbar.LENGTH_INDEFINITE
-        const val short = Snackbar.LENGTH_SHORT
+        const val INDEFINITE = Snackbar.LENGTH_INDEFINITE
+        const val SHORT = Snackbar.LENGTH_SHORT
     }
 }
