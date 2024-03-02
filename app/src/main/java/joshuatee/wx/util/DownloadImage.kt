@@ -158,7 +158,7 @@ object DownloadImage {
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.DEFAULT_SECTOR),
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
@@ -173,7 +173,7 @@ object DownloadImage {
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.DEFAULT_SECTOR),
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
@@ -188,7 +188,7 @@ object DownloadImage {
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.DEFAULT_SECTOR),
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
@@ -203,7 +203,7 @@ object DownloadImage {
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.DEFAULT_SECTOR),
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
@@ -218,7 +218,7 @@ object DownloadImage {
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.DEFAULT_SECTOR),
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
@@ -233,7 +233,7 @@ object DownloadImage {
                 bitmap = UtilitySpcMesoInputOutput.getImage(
                         context,
                         param,
-                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.defaultSector),
+                        Utility.readPref(context, "SPCMESO" + 1 + "_SECTOR_LAST_USED", UtilitySpcMeso.DEFAULT_SECTOR),
                         UtilitySpcMesoInputOutput.getLayers(context)
                 )
             }
