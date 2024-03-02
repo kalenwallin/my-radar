@@ -80,8 +80,8 @@ class Nhc(val context: Context, box: VBox) {
 
     companion object {
 
-        const val widgetImageUrlTop = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_0d0.png"
-        const val widgetImageUrlBottom = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_0d0.png"
+        const val WIDGET_IMAGE_URL_TOP = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_atl_0d0.png"
+        const val WIDGET_IMAGE_URL_BOTTOM = "${GlobalVariables.nwsNhcWebsitePrefix}/xgtwo/two_pac_0d0.png"
 
         fun getTextData(context: Context): List<NhcStormDetails> {
             val nhcStormDetailsList = mutableListOf<NhcStormDetails>()
