@@ -40,7 +40,7 @@ import joshuatee.wx.settings.UtilityLocation
 @Suppress("SpellCheckingInspection")
 object DownloadText {
 
-    private const val useNwsApi = false
+    private const val USE_NWS_API = false
 
     fun byProduct(context: Context, prodF: String): String {
         var text: String
@@ -252,7 +252,7 @@ object DownloadText {
                 // resorting to alternatives
                 val t1 = prod.substring(0, 3)
                 val t2 = prod.substring(3).replace("%", "")
-                if (useNwsApi) {
+                if (USE_NWS_API) {
                     val url = GlobalVariables.nwsApiUrl + "/products/types/$t1/locations/$t2"
                     val html = url.getNwsHtml()
                     val urlProd = html.parse("\"id\": \"(.*?)\"")
