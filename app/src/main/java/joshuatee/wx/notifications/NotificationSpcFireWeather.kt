@@ -74,10 +74,10 @@ internal object NotificationSpcFireWeather {
         var notificationUrls = ""
         val threatList = listOf("EXTR", "CRIT", "ELEV", "SDRT", "IDRT")
         (1..2).forEach { day ->
-            val urlLocal = "${GlobalVariables.nwsSPCwebsitePrefix}/products/fire_wx/fwdy" + day.toString() + ".html"
+            val urlLocal = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/fire_wx/fwdy" + day.toString() + ".html"
 //            var urlBlob = UtilityString.getHtmlAndParse(urlLocal, "CLICK FOR <a href=.(.*?txt).>DAY [12] FIREWX AREAL OUTLINE PRODUCT .KWNSPFWFD[12].</a>")
             var urlBlob = urlLocal.getHtml().parse("CLICK FOR <a href=.(.*?txt).>DAY [12] FIREWX AREAL OUTLINE PRODUCT .KWNSPFWFD[12].</a>")
-            urlBlob = "${GlobalVariables.nwsSPCwebsitePrefix}$urlBlob"
+            urlBlob = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}$urlBlob"
             var html = urlBlob.getHtmlSep()
             val validTime = html.parse("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
             html = html.replace("<br>", " ")

@@ -37,7 +37,7 @@ internal object UtilityModelSpcSrefInputOutput {
     val runTime: RunTimeData
         get() {
             val runData = RunTimeData()
-            val html = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/sref/".getHtml()
+            val html = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/exper/sref/".getHtml()
             val tmpTxt = html.parse(PATTERN_1)
             val runTimes = html.parseColumn(PATTERN_2)
             val latestRunAl = tmpTxt.split("</a>").dropLastWhile { it.isEmpty() }
@@ -54,7 +54,7 @@ internal object UtilityModelSpcSrefInputOutput {
 
     fun getImage(context: Context, om: ObjectModel, time: String): Bitmap {
         val run = om.run.replace("z", "")
-        val url = "${GlobalVariables.nwsSPCwebsitePrefix}/exper/sref/gifs/$run/${om.currentParam}$time.gif"
+        val url = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/exper/sref/gifs/$run/${om.currentParam}$time.gif"
         return UtilityImg.getBitmapAddWhiteBackground(context, url)
     }
 }

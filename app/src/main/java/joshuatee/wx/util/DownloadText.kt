@@ -96,13 +96,13 @@ object DownloadText {
 
             prod.contains("SPCMCD") -> {
                 val no = prod.substring(6)
-                val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/md$no.html"
+                val textUrl = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/md/md$no.html"
                 text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.PRE2)
             }
 
             prod.contains("SPCWAT") -> {
                 val no = prod.substring(6)
-                val textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww$no.html"
+                val textUrl = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/watch/ww$no.html"
                 text = textUrl.getHtmlWithNewLine().parseAcrossLines(RegExp.PRE2)
             }
 
@@ -140,19 +140,19 @@ object DownloadText {
             }
 
             prod.contains("FWDDY1") -> {
-                val url = "${GlobalVariables.nwsSPCwebsitePrefix}/products/fire_wx/fwdy1.html"
+                val url = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/fire_wx/fwdy1.html"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }
 
             prod.contains("FWDDY2") -> {
-                val url = "${GlobalVariables.nwsSPCwebsitePrefix}/products/fire_wx/fwdy2.html"
+                val url = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/fire_wx/fwdy2.html"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }
 
             prod.contains("FWDDY38") -> {
-                val url = "${GlobalVariables.nwsSPCwebsitePrefix}/products/exper/fire_wx/"
+                val url = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/exper/fire_wx/"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeLineBreaks().removeHtml()
             }

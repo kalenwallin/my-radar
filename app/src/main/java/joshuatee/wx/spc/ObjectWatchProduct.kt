@@ -56,15 +56,15 @@ internal class ObjectWatchProduct(val type: PolygonType, productNumber: String) 
         when (type) {
             PolygonType.WATCH_TORNADO, PolygonType.WATCH -> {
                 this.productNumber = productNumber.replace("w".toRegex(), "")
-                imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww" + productNumber + "_radar.gif"
-                textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/watch/ww$productNumber.html"
+                imgUrl = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/watch/ww" + productNumber + "_radar.gif"
+                textUrl = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/watch/ww$productNumber.html"
                 title = "Watch $productNumber"
                 prod = "SPCWAT$productNumber"
             }
 
             PolygonType.MCD -> {
-                imgUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/mcd$productNumber.png"
-                textUrl = "${GlobalVariables.nwsSPCwebsitePrefix}/products/md/md$productNumber.html"
+                imgUrl = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/md/mcd$productNumber.png"
+                textUrl = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}/products/md/md$productNumber.html"
                 title = "MCD $productNumber"
                 prod = "SPCMCD$productNumber"
             }
