@@ -67,7 +67,7 @@ object RadarPreferences {
     var hiSize = 0
     var tvsSize = 0
     var warnLineSize = 5.0f
-    const val warnLineSizeDefault = 5
+    const val WARNING_LINE_SIZE_DEFAULT = 5
     var watchMcdLineSize = 4.0f
     var watchMcdLineSizeDefault = 4
     var iconsLevel2 = false
@@ -154,7 +154,7 @@ object RadarPreferences {
         locdotSize = getInitialPreference("RADAR_LOCDOT_SIZE", locationDotSizeDefault)
         hiSize = getInitialPreference("RADAR_HI_SIZE", 8)
         tvsSize = getInitialPreference("RADAR_TVS_SIZE", 8)
-        warnLineSize = getInitialPreference("RADAR_WARN_LINESIZE", warnLineSizeDefault).toFloat()
+        warnLineSize = getInitialPreference("RADAR_WARN_LINESIZE", WARNING_LINE_SIZE_DEFAULT).toFloat()
         watchMcdLineSize = getInitialPreference("RADAR_WATMCD_LINESIZE", watchMcdLineSizeDefault).toFloat()
         gpsCircleLineSize = getInitialPreference("RADAR_GPSCIRCLE_LINESIZE", 5)
         stiLineSize = getInitialPreference("RADAR_STI_LINESIZE", 3)
