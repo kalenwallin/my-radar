@@ -41,7 +41,7 @@ object GlobalVariables {
     const val nwsCPCNcepWebsitePrefix = "https://www.cpc.ncep.noaa.gov"
     const val nwsGoesWebsitePrefix = "https://www.goes.noaa.gov"
     const val NWS_OPC_WEBSITE_PREFIX = "https://ocean.weather.gov"
-    const val nwsNhcWebsitePrefix = "https://www.nhc.noaa.gov"
+    const val NWS_NHC_WEBSITE_PREFIX = "https://www.nhc.noaa.gov"
     const val nwsMagNcepWebsitePrefix = "https://mag.ncep.noaa.gov"
     const val GOES16_URL = "https://cdn.star.nesdis.noaa.gov"
     const val GOES16_ANIM_URL = "https://www.star.nesdis.noaa.gov"

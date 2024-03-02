@@ -76,18 +76,18 @@ object DownloadText {
             prod == "SWPCHIGH" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/weekly.txt").getHtmlWithNewLine().removeLineBreaks()
             prod == "SWPCDISC" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/discussion.txt").getHtmlWithNewLine().removeLineBreaks()
             prod == "SWPC3DAYGEO" -> text = (GlobalVariables.nwsSwpcWebSitePrefix + "/text/3-day-geomag-forecast.txt").getHtmlWithNewLine()
-            prod.startsWith("MIATWS") -> text = "${GlobalVariables.nwsNhcWebsitePrefix}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine()
+            prod.startsWith("MIATWS") -> text = "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine()
             prod.contains("MIATCP") || prod.contains("MIATCM")
                     || prod.contains("MIATCD") || prod.contains("MIAPWS")
                     || prod.contains("MIAHS") || prod.startsWith("MIAWPC")
                     || prod.startsWith("HFOTCP") || prod.startsWith("HFOTCD")
                     || prod.startsWith("HFOTCM") || prod.startsWith("HFOPWS") -> {
-                val url = "${GlobalVariables.nwsNhcWebsitePrefix}/text/$prod.shtml"
+                val url = "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/text/$prod.shtml"
                 text = url.getHtmlWithNewLine()
                 text = UtilityString.extractPre(text).removeHtml()
             }
 
-            prod.contains("MIAT") || prod == "HFOTWOCP" -> text = "${GlobalVariables.nwsNhcWebsitePrefix}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine().removeLineBreaks()
+            prod.contains("MIAT") || prod == "HFOTWOCP" -> text = "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/ftp/pub/forecasts/discussion/$prod".getHtmlWithNewLine().removeLineBreaks()
             prod.startsWith("SCCNS") -> {
                 val url = "${GlobalVariables.nwsWPCwebsitePrefix}/discussions/nfd" + prod.lowercase(Locale.US).replace("ns", "") + ".html"
                 text = url.getHtmlWithNewLine()
