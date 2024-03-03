@@ -69,27 +69,27 @@ object UtilityNetworkIO {
 
     // String.getHtmlSep()
     // output has newlines removed and a different separator added
-    fun getStringFromUrlWithSeparator(url: String): String {
-        Utility.logDownload("getStringFromUrlWithSeparator: $url")
-        val breakStr = "ABC123_456ZZ"
-        val out = StringBuilder(5000)
-        try {
-            val request = Request.Builder().url(url).header("User-Agent", GlobalVariables.HTTP_USER_AGENT).build()
-            val response = MyApplication.httpClient.newCall(request).execute()
-            val inputStream = BufferedInputStream(response.body!!.byteStream())
-            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-            var line: String? = bufferedReader.readLine()
-            while (line != null) {
-                out.append(line)
-                out.append(breakStr)
-                line = bufferedReader.readLine()
-            }
-            bufferedReader.close()
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return out.toString().replace(breakStr, "<br>")
-    }
+//    fun getStringFromUrlWithSeparator(url: String): String {
+//        Utility.logDownload("getStringFromUrlWithSeparator: $url")
+//        val breakStr = "ABC123_456ZZ"
+//        val out = StringBuilder(5000)
+//        try {
+//            val request = Request.Builder().url(url).header("User-Agent", GlobalVariables.HTTP_USER_AGENT).build()
+//            val response = MyApplication.httpClient.newCall(request).execute()
+//            val inputStream = BufferedInputStream(response.body!!.byteStream())
+//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
+//            var line: String? = bufferedReader.readLine()
+//            while (line != null) {
+//                out.append(line)
+//                out.append(breakStr)
+//                line = bufferedReader.readLine()
+//            }
+//            bufferedReader.close()
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return out.toString().replace(breakStr, "<br>")
+//    }
 
     // String.getImage()
     fun getBitmapFromUrl(url: String): Bitmap = try {

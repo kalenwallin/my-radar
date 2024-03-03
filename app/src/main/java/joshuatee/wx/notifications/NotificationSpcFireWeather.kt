@@ -28,7 +28,6 @@ import joshuatee.wx.external.ExternalPolygon
 import joshuatee.wx.spc.SpcFireOutlookSummaryActivity
 import android.content.Context
 import joshuatee.wx.getHtml
-import joshuatee.wx.getHtmlSep
 import joshuatee.wx.parse
 import joshuatee.wx.parseColumn
 import joshuatee.wx.common.GlobalVariables
@@ -78,9 +77,9 @@ internal object NotificationSpcFireWeather {
 //            var urlBlob = UtilityString.getHtmlAndParse(urlLocal, "CLICK FOR <a href=.(.*?txt).>DAY [12] FIREWX AREAL OUTLINE PRODUCT .KWNSPFWFD[12].</a>")
             var urlBlob = urlLocal.getHtml().parse("CLICK FOR <a href=.(.*?txt).>DAY [12] FIREWX AREAL OUTLINE PRODUCT .KWNSPFWFD[12].</a>")
             urlBlob = "${GlobalVariables.NWS_SPC_WEBSITE_PREFIX}$urlBlob"
-            var html = urlBlob.getHtmlSep()
+            var html = urlBlob.getHtml()
             val validTime = html.parse("VALID TIME ([0-9]{6}Z - [0-9]{6}Z)")
-            html = html.replace("<br>", " ")
+            html = html.replace(GlobalVariables.newline, " ")
             val htmlBlob = html.parse("FIRE WEATHER OUTLOOK POINTS DAY $day(.*?&)&") // was (.*?)&&
             threatList.forEach { threat ->
                 var string = ""
