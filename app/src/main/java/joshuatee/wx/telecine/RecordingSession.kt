@@ -435,7 +435,7 @@ internal class RecordingSession(
         val share = context.getText(R.string.notification_captured_share)
         val builder: NotificationCompat.Builder?
         val actionShare = NotificationCompat.Action.Builder(R.drawable.ic_share_24dp, share, pendingShareIntent).build()
-        builder = NotificationCompat.Builder(context, UtilityNotification.notiChannelStrNoSound)
+        builder = NotificationCompat.Builder(context, UtilityNotification.NOTIFICATION_CHANNEL_STRING_NO_SOUND)
                 .setContentTitle(title)
                 .setContentText(subtitle)
                 .setWhen(ObjectDateTime.currentTimeMillis())
@@ -492,7 +492,7 @@ internal class RecordingSession(
         val subtitle = context.getText(R.string.notification_screenshot_captured_subtitle)
         val share = context.getText(R.string.notification_captured_share)
         val actionShare = NotificationCompat.Action.Builder(R.drawable.ic_share_24dp, share, pendingShareIntent).build()
-        val builder = NotificationCompat.Builder(context, UtilityNotification.notiChannelStrNoSound)
+        val builder = NotificationCompat.Builder(context, UtilityNotification.NOTIFICATION_CHANNEL_STRING_NO_SOUND)
                 .setContentTitle(title)
                 .setContentText(subtitle)
                 .setWhen(ObjectDateTime.currentTimeMillis())
