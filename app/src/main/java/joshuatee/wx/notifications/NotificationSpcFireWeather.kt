@@ -67,7 +67,7 @@ internal object NotificationSpcFireWeather {
             )
             objectNotification.send(cancelString)
         }
-        return cancelString + NotificationPreferences.notificationStrSep
+        return cancelString + NotificationPreferences.NOTIFICATION_STRING_SEPARATOR
     }
 
     fun sendD12Location(context: Context): String {
