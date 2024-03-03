@@ -185,7 +185,7 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
 
         lastEndY = 0;
         lastEndX = 0;
-        float firstX = 0;
+//        float firstX = 0;
         int i = 0;
         while (values.hasNext()) {
             E value = values.next();

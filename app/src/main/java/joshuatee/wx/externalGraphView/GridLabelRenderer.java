@@ -647,8 +647,6 @@ public class GridLabelRenderer {
                     exactSteps = oldSteps;
                 }
             }
-        } else {
-            // first time
         }
 
         // find the first data point that is relevant to display
@@ -786,8 +784,6 @@ public class GridLabelRenderer {
                     exactSteps = oldSteps;
                 }
             }
-        } else {
-            // first time
         }
 
         // find the first data point that is relevant to display
@@ -925,10 +921,7 @@ public class GridLabelRenderer {
                     exactSteps = oldSteps;
                 }
             }
-        } else {
-            // first time
         }
-
 
         // starting from 1st datapoint
         // goal is to start with the minX or 1 step before
