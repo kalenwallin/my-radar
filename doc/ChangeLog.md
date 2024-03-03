@@ -9,7 +9,7 @@
 ## 55871 2024_03_02
 
 * [REF] lint - constant renames to upper (part1)
-* [REF] deprecate String..getHtmlSep() (UtilityNetworkIO.getStringFromUrlWithSeparator) used in
+* [REF] deprecate String.getHtmlSep() (UtilityNetworkIO.getStringFromUrlWithSeparator) used in
   NotificationSpcFireWeather.kt
 
 ## 55870 2024_03_01
