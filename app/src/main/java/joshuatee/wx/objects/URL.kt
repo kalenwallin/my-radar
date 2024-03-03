@@ -14,8 +14,6 @@ import okhttp3.Request
 
 class URL(val url: String) {
 
-//    private val userAgent = "Android ${GlobalVariables.PACKAGE_NAME} ${GlobalVariables.EMAIL}"
-
     @Suppress("unused")
     fun getText(): String {
         Utility.logDownload("getHtml $url")
