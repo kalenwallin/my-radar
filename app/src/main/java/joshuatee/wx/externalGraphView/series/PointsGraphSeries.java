@@ -198,8 +198,8 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
             double ratX = valX / diffX;
             double x = graphWidth * ratX;
 
-            double orgX = x;
-            double orgY = y;
+//            double orgX = x;
+//            double orgY = y;
 
             // overdraw
             boolean overdraw = x > graphWidth;

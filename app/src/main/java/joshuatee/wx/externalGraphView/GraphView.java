@@ -473,7 +473,7 @@ public class GraphView extends View {
     @Override
     public void computeScroll() {
         super.computeScroll();
-        mViewport.computeScroll();
+//        mViewport.computeScroll();
     }
 
     /**
