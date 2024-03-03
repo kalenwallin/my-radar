@@ -1148,7 +1148,7 @@ public class GridLabelRenderer {
      * @param canvas canvas
      */
     protected void drawHorizontalAxisTitle(Canvas canvas) {
-        if (mHorizontalAxisTitle != null && mHorizontalAxisTitle.length() > 0) {
+        if (mHorizontalAxisTitle != null && !mHorizontalAxisTitle.isEmpty()) {
             mPaintAxisTitle.setColor(getHorizontalAxisTitleColor());
             mPaintAxisTitle.setTextSize(getHorizontalAxisTitleTextSize());
             float x = canvas.getWidth() / 2;
@@ -1164,7 +1164,7 @@ public class GridLabelRenderer {
      * @param canvas canvas
      */
     protected void drawVerticalAxisTitle(Canvas canvas) {
-        if (mVerticalAxisTitle != null && mVerticalAxisTitle.length() > 0) {
+        if (mVerticalAxisTitle != null && !mVerticalAxisTitle.isEmpty()) {
             mPaintAxisTitle.setColor(getVerticalAxisTitleColor());
             mPaintAxisTitle.setTextSize(getVerticalAxisTitleTextSize());
             float x = getVerticalAxisTitleWidth();
@@ -1181,7 +1181,7 @@ public class GridLabelRenderer {
      * or 0 if there is no title
      */
     public int getHorizontalAxisTitleHeight() {
-        if (mHorizontalAxisTitle != null && mHorizontalAxisTitle.length() > 0) {
+        if (mHorizontalAxisTitle != null && !mHorizontalAxisTitle.isEmpty()) {
             return (int) getHorizontalAxisTitleTextSize();
         } else {
             return 0;
@@ -1193,7 +1193,7 @@ public class GridLabelRenderer {
      * or 0 if there is no title
      */
     public int getVerticalAxisTitleWidth() {
-        if (mVerticalAxisTitle != null && mVerticalAxisTitle.length() > 0) {
+        if (mVerticalAxisTitle != null && !mVerticalAxisTitle.isEmpty()) {
             return (int) getVerticalAxisTitleTextSize();
         } else {
             return 0;
