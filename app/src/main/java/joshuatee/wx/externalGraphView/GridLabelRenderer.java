@@ -1349,11 +1349,8 @@ public class GridLabelRenderer {
             }
 
             //if draw the label above or below the line, we mustn't draw the first for last label, for beautiful design.
-            boolean isDrawLabel = true;
-            if ((mStyles.verticalLabelsVAlign == VerticalLabelsVAlign.ABOVE && currentLine == 1)
-                    || (mStyles.verticalLabelsVAlign == VerticalLabelsVAlign.BELOW && currentLine == numberOfLine)) {
-                isDrawLabel = false;
-            }
+            boolean isDrawLabel = (mStyles.verticalLabelsVAlign != VerticalLabelsVAlign.ABOVE || currentLine != 1)
+                    && (mStyles.verticalLabelsVAlign != VerticalLabelsVAlign.BELOW || currentLine != numberOfLine);
 
             // draw label
             if (isVerticalLabelsVisible() && isDrawLabel) {
