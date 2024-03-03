@@ -14,7 +14,7 @@ import okhttp3.Request
 
 class URL(val url: String) {
 
-    private val userAgent = "Android ${GlobalVariables.PACKAGE_NAME} ${GlobalVariables.EMAIL}"
+//    private val userAgent = "Android ${GlobalVariables.PACKAGE_NAME} ${GlobalVariables.EMAIL}"
 
     @Suppress("unused")
     fun getText(): String {
@@ -38,7 +38,7 @@ class URL(val url: String) {
         try {
             val request = Request.Builder()
                     .url(url)
-                    .header("User-Agent", userAgent)
+                    .header("User-Agent", GlobalVariables.HTTP_USER_AGENT)
                     //.addHeader("Accept", "application/vnd.noaa.dwml+xml;version=1")
                     .addHeader("Accept", "application/atom+xml")
                     .build()
