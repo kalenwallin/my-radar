@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
-## 55872 2024_03_02
+## 55872 2024_03_05
 
-*
+* NDK update
+
+```
+-    def ndkVersion = "android-ndk-r26b"
++    def ndkVersion = "android-ndk-r26c"
+```
 
 ## 55871 2024_03_02
 

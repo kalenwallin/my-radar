@@ -51,7 +51,7 @@ android {
         }
     }
 
-    def ndkVersion = "android-ndk-r26b"
+    def ndkVersion = "android-ndk-r26c"
     tasks.register('buildNative', Exec) {
         def ndkDir = "../../../" + ndkVersion
         commandLine "$ndkDir/ndk-build",
