@@ -13,6 +13,8 @@
 +    implementation "com.squareup.okhttp3:okhttp:5.0.0-alpha.12"
 ```
 
+* (thanks to "ski warz" for noticing and providing fix) "Aviation only AFD" was not working
+
 ## 55872 2024_03_05
 
 * NDK update

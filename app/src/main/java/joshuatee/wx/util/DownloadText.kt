@@ -159,8 +159,9 @@ object DownloadText {
 
             prod.startsWith("VFD") -> {
                 val t2 = prod.substring(3)
-                text = (GlobalVariables.NWS_AWC_WEBSITE_PREFIX + "/fcstdisc/data?cwa=K$t2").getHtmlWithNewLine()
-                text = text.parseAcrossLines("<!-- raw data starts -->(.*?)<!-- raw data ends -->")
+//                text = (GlobalVariables.NWS_AWC_WEBSITE_PREFIX + "/fcstdisc/data?cwa=K$t2").getHtmlWithNewLine()
+//                text = text.parseAcrossLines("<!-- raw data starts -->(.*?)<!-- raw data ends -->")
+                text = (GlobalVariables.NWS_AWC_WEBSITE_PREFIX + "/api/data/fcstdisc?cwa=K$t2" + "&type=afd").getHtmlWithNewLine()
                 text = text.removeLineBreaks().removeHtml()
             }
 
