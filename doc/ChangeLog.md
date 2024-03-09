@@ -2,10 +2,15 @@
 
 # Developer ChangeLog
 
+## 55874 2024_03_09
+
+*
+
 ## 55873 2024_03_09
 
-* (thanks to "ski warz" for the suggestion) despite alpha tag update okhttp, "safe to run in
-  production" and works better with ipv6:
+* [FIX] (thanks to "ski warz" for the suggestion) despite alpha tag update okhttp, "safe to run in
+  production" and works better with ipv6 hopefully fix GOES slowness
+  with [https://www.star.nesdis.noaa.gov/goes/index.php](https://www.star.nesdis.noaa.gov/goes/index.php):
   [https://square.github.io/okhttp/changelogs/changelog/](https://square.github.io/okhttp/changelogs/changelog/)
 
 ```
@@ -13,7 +18,7 @@
 +    implementation "com.squareup.okhttp3:okhttp:5.0.0-alpha.12"
 ```
 
-* (thanks to "ski warz" for noticing and providing fix) "Aviation only AFD" was not working
+* [FIX] (thanks to "ski warz" for noticing and providing fix) "Aviation only AFD" was not working
 
 ## 55872 2024_03_05
 
