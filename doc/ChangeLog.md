@@ -2,9 +2,16 @@
 
 # Developer ChangeLog
 
-## 55873 2024_03_05
+## 55873 2024_03_09
 
-*
+* (thanks to "ski warz" for the suggestion) despite alpha tag update okhttp, "safe to run in
+  production" and works better with ipv6:
+  [https://square.github.io/okhttp/changelogs/changelog/](https://square.github.io/okhttp/changelogs/changelog/)
+
+```
+-    implementation "com.squareup.okhttp3:okhttp:4.12.0"
++    implementation "com.squareup.okhttp3:okhttp:5.0.0-alpha.12"
+```
 
 ## 55872 2024_03_05
 
