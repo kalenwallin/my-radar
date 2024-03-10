@@ -54,7 +54,7 @@ public class RectD {
         bottom = lBottom;
     }
 
-    public RectF toRectF() {
-        return new RectF((float) left, (float) top, (float) right, (float) bottom);
-    }
+//    public RectF toRectF() {
+//        return new RectF((float) left, (float) top, (float) right, (float) bottom);
+//    }
 }

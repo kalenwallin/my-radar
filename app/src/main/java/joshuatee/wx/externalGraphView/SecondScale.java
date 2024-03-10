@@ -115,30 +115,30 @@ public class SecondScale {
      *
      * @param s the series
      */
-    public void addSeries(Series s) {
-        s.onGraphViewAttached(mGraph);
-        mSeries.add(s);
-        mGraph.onDataChanged(false, false);
-    }
+//    public void addSeries(Series s) {
+//        s.onGraphViewAttached(mGraph);
+//        mSeries.add(s);
+//        mGraph.onDataChanged(false, false);
+//    }
 
     /**
      * set the min y bounds
      *
      * @param d min y value
      */
-    public void setMinY(double d) {
-        mReferenceY = d;
-        mCurrentViewport.bottom = d;
-    }
+//    public void setMinY(double d) {
+//        mReferenceY = d;
+//        mCurrentViewport.bottom = d;
+//    }
 
     /**
      * set the max y bounds
      *
      * @param d max y value
      */
-    public void setMaxY(double d) {
-        mCurrentViewport.top = d;
-    }
+//    public void setMaxY(double d) {
+//        mCurrentViewport.top = d;
+//    }
 
     /**
      * @return the series of the second scale
@@ -181,18 +181,18 @@ public class SecondScale {
      *
      * @param formatter label formatter for the y labels
      */
-    public void setLabelFormatter(LabelFormatter formatter) {
-        mLabelFormatter = formatter;
-        mLabelFormatter.setViewport(mGraph.getViewport());
-    }
+//    public void setLabelFormatter(LabelFormatter formatter) {
+//        mLabelFormatter = formatter;
+//        mLabelFormatter.setViewport(mGraph.getViewport());
+//    }
 
     /**
      * Removes all series of the graph.
      */
-    public void removeAllSeries() {
-        mSeries.clear();
-        mGraph.onDataChanged(false, false);
-    }
+//    public void removeAllSeries() {
+//        mSeries.clear();
+//        mGraph.onDataChanged(false, false);
+//    }
 
     /**
      * Remove a specific series of the
@@ -200,10 +200,10 @@ public class SecondScale {
      *
      * @param series
      */
-    public void removeSeries(Series series) {
-        mSeries.remove(series);
-        mGraph.onDataChanged(false, false);
-    }
+//    public void removeSeries(Series series) {
+//        mSeries.remove(series);
+//        mGraph.onDataChanged(false, false);
+//    }
 
     /**
      * caches the complete range (minX, maxX, minY, maxY)
@@ -263,14 +263,14 @@ public class SecondScale {
     /**
      * @param mVerticalAxisTitle the title of the vertical axis
      */
-    public void setVerticalAxisTitle(String mVerticalAxisTitle) {
-        if (mPaintAxisTitle == null) {
-            mPaintAxisTitle = new Paint();
-            mPaintAxisTitle.setTextSize(getVerticalAxisTitleTextSize());
-            mPaintAxisTitle.setTextAlign(Paint.Align.CENTER);
-        }
-        this.mVerticalAxisTitle = mVerticalAxisTitle;
-    }
+//    public void setVerticalAxisTitle(String mVerticalAxisTitle) {
+//        if (mPaintAxisTitle == null) {
+//            mPaintAxisTitle = new Paint();
+//            mPaintAxisTitle.setTextSize(getVerticalAxisTitleTextSize());
+//            mPaintAxisTitle.setTextAlign(Paint.Align.CENTER);
+//        }
+//        this.mVerticalAxisTitle = mVerticalAxisTitle;
+//    }
 
     /**
      * @return font size of the vertical axis title
@@ -299,9 +299,9 @@ public class SecondScale {
     /**
      * @param verticalAxisTitleColor font color of the vertical axis title
      */
-    public void setVerticalAxisTitleColor(int verticalAxisTitleColor) {
-        mVerticalAxisTitleColor = verticalAxisTitleColor;
-    }
+//    public void setVerticalAxisTitleColor(int verticalAxisTitleColor) {
+//        mVerticalAxisTitleColor = verticalAxisTitleColor;
+//    }
 
     /**
      * draws the vertical axis title if

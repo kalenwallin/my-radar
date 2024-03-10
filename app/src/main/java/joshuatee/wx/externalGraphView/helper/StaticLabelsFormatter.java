@@ -84,10 +84,10 @@ public class StaticLabelsFormatter implements LabelFormatter {
      * @param dynamicLabelFormatter the label formatter that will format the labels
      *                              for that there are no static labels defined.
      */
-    public StaticLabelsFormatter(GraphView graphView, LabelFormatter dynamicLabelFormatter) {
-        mGraphView = graphView;
-        init(null, null, dynamicLabelFormatter);
-    }
+//    public StaticLabelsFormatter(GraphView graphView, LabelFormatter dynamicLabelFormatter) {
+//        mGraphView = graphView;
+//        init(null, null, dynamicLabelFormatter);
+//    }
 
     /**
      * creates the formatter with static labels defined.
@@ -98,10 +98,10 @@ public class StaticLabelsFormatter implements LabelFormatter {
      * @param verticalLabels   the vertical labels, ordered from bottom to the top
      *                         if it is null, the labels will be generated via the #dynamicLabelFormatter
      */
-    public StaticLabelsFormatter(GraphView graphView, String[] horizontalLabels, String[] verticalLabels) {
-        mGraphView = graphView;
-        init(horizontalLabels, verticalLabels, null);
-    }
+//    public StaticLabelsFormatter(GraphView graphView, String[] horizontalLabels, String[] verticalLabels) {
+//        mGraphView = graphView;
+//        init(horizontalLabels, verticalLabels, null);
+//    }
 
     /**
      * creates the formatter with static labels defined.
@@ -114,10 +114,10 @@ public class StaticLabelsFormatter implements LabelFormatter {
      * @param dynamicLabelFormatter the label formatter that will format the labels
      *                              for that there are no static labels defined.
      */
-    public StaticLabelsFormatter(GraphView graphView, String[] horizontalLabels, String[] verticalLabels, LabelFormatter dynamicLabelFormatter) {
-        mGraphView = graphView;
-        init(horizontalLabels, verticalLabels, dynamicLabelFormatter);
-    }
+//    public StaticLabelsFormatter(GraphView graphView, String[] horizontalLabels, String[] verticalLabels, LabelFormatter dynamicLabelFormatter) {
+//        mGraphView = graphView;
+//        init(horizontalLabels, verticalLabels, dynamicLabelFormatter);
+//    }
 
     /**
      * @param horizontalLabels      the horizontal labels, ordered form the left to the right
@@ -146,28 +146,28 @@ public class StaticLabelsFormatter implements LabelFormatter {
      * @param dynamicLabelFormatter the label formatter that will format the labels
      *                              for that there are no static labels defined.
      */
-    public void setDynamicLabelFormatter(LabelFormatter dynamicLabelFormatter) {
-        this.mDynamicLabelFormatter = dynamicLabelFormatter;
-        adjust();
-    }
+//    public void setDynamicLabelFormatter(LabelFormatter dynamicLabelFormatter) {
+//        this.mDynamicLabelFormatter = dynamicLabelFormatter;
+//        adjust();
+//    }
 
     /**
      * @param horizontalLabels the horizontal labels, ordered form the left to the right
      *                         if it is null, the labels will be generated via the #dynamicLabelFormatter
      */
-    public void setHorizontalLabels(String[] horizontalLabels) {
-        this.mHorizontalLabels = horizontalLabels;
-        adjust();
-    }
+//    public void setHorizontalLabels(String[] horizontalLabels) {
+//        this.mHorizontalLabels = horizontalLabels;
+//        adjust();
+//    }
 
     /**
      * @param verticalLabels the vertical labels, ordered from bottom to the top
      *                       if it is null, the labels will be generated via the #dynamicLabelFormatter
      */
-    public void setVerticalLabels(String[] verticalLabels) {
-        this.mVerticalLabels = verticalLabels;
-        adjust();
-    }
+//    public void setVerticalLabels(String[] verticalLabels) {
+//        this.mVerticalLabels = verticalLabels;
+//        adjust();
+//    }
 
     /**
      * @param value    raw input number
