@@ -61,10 +61,10 @@ public class DefaultLabelFormatter implements LabelFormatter {
      * @param xFormat the number format for the x labels
      * @param yFormat the number format for the y labels
      */
-    public DefaultLabelFormatter(NumberFormat xFormat, NumberFormat yFormat) {
-        mNumberFormatter[0] = yFormat;
-        mNumberFormatter[1] = xFormat;
-    }
+//    public DefaultLabelFormatter(NumberFormat xFormat, NumberFormat yFormat) {
+//        mNumberFormatter[0] = yFormat;
+//        mNumberFormatter[1] = xFormat;
+//    }
 
     /**
      * @param viewport the viewport of the graph

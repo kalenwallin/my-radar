@@ -489,9 +489,9 @@ public class GraphView extends View {
      *
      * @param mLegendRenderer the new legend renderer
      */
-    public void setLegendRenderer(LegendRenderer mLegendRenderer) {
-        this.mLegendRenderer = mLegendRenderer;
-    }
+//    public void setLegendRenderer(LegendRenderer mLegendRenderer) {
+//        this.mLegendRenderer = mLegendRenderer;
+//    }
 
     /**
      * @return the title that will be shown
@@ -516,9 +516,9 @@ public class GraphView extends View {
     /**
      * @return the title font size
      */
-    public float getTitleTextSize() {
-        return mStyles.titleTextSize;
-    }
+//    public float getTitleTextSize() {
+//        return mStyles.titleTextSize;
+//    }
 
     /**
      * Set the title's font size
@@ -526,16 +526,16 @@ public class GraphView extends View {
      * @param titleTextSize font size
      * @see #setTitle(String)
      */
-    public void setTitleTextSize(float titleTextSize) {
-        mStyles.titleTextSize = titleTextSize;
-    }
+//    public void setTitleTextSize(float titleTextSize) {
+//        mStyles.titleTextSize = titleTextSize;
+//    }
 
     /**
      * @return font color of the title
      */
-    public int getTitleColor() {
-        return mStyles.titleColor;
-    }
+//    public int getTitleColor() {
+//        return mStyles.titleColor;
+//    }
 
     /**
      * Set the title's font color
@@ -543,9 +543,9 @@ public class GraphView extends View {
      * @param titleColor font color of the title
      * @see #setTitle(String)
      */
-    public void setTitleColor(int titleColor) {
-        mStyles.titleColor = titleColor;
-    }
+//    public void setTitleColor(int titleColor) {
+//        mStyles.titleColor = titleColor;
+//    }
 
     /**
      * creates the second scale logic and returns it
@@ -564,12 +564,12 @@ public class GraphView extends View {
     /**
      * clears the second scale
      */
-    public void clearSecondScale() {
-        if (mSecondScale != null) {
-            mSecondScale.removeAllSeries();
-            mSecondScale = null;
-        }
-    }
+//    public void clearSecondScale() {
+//        if (mSecondScale != null) {
+//            mSecondScale.removeAllSeries();
+//            mSecondScale = null;
+//        }
+//    }
 
     /**
      * Removes all series of the graph.
@@ -589,10 +589,10 @@ public class GraphView extends View {
      *
      * @param series
      */
-    public void removeSeries(Series<?> series) {
-        mSeries.remove(series);
-        onDataChanged(false, false);
-    }
+//    public void removeSeries(Series<?> series) {
+//        mSeries.remove(series);
+//        onDataChanged(false, false);
+//    }
 
     /**
      * takes a snapshot and return it as bitmap
@@ -614,44 +614,43 @@ public class GraphView extends View {
      * @param imageName
      * @param title
      */
-    public void takeSnapshotAndShare(Context context, String imageName, String title) {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        Bitmap inImage = takeSnapshot();
-        inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+//    public void takeSnapshotAndShare(Context context, String imageName, String title) {
+//        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+//        Bitmap inImage = takeSnapshot();
+//        inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+//
+//        String path = MediaStore.Images.Media.insertImage(context.getContentResolver(), inImage, imageName, null);
+//        if (path == null) {
+//            // most likely a security problem
+//            throw new SecurityException("Could not get path from MediaStore. Please check permissions.");
+//        }
+//
+//        Intent i = new Intent(Intent.ACTION_SEND);
+//        i.setType("image/*");
+//        i.putExtra(Intent.EXTRA_STREAM, Uri.parse(path));
+//        try {
+//            context.startActivity(Intent.createChooser(i, title));
+//        } catch (android.content.ActivityNotFoundException ex) {
+//            ex.printStackTrace();
+//        }
+//    }
 
-        String path = MediaStore.Images.Media.insertImage(context.getContentResolver(), inImage, imageName, null);
-        if (path == null) {
-            // most likely a security problem
-            throw new SecurityException("Could not get path from MediaStore. Please check permissions.");
-        }
-
-        Intent i = new Intent(Intent.ACTION_SEND);
-        i.setType("image/*");
-        i.putExtra(Intent.EXTRA_STREAM, Uri.parse(path));
-        try {
-            context.startActivity(Intent.createChooser(i, title));
-        } catch (android.content.ActivityNotFoundException ex) {
-            ex.printStackTrace();
-        }
-    }
-
-    public void setCursorMode(boolean b) {
-        mIsCursorMode = b;
-        if (mIsCursorMode) {
-            if (mCursorMode == null) {
-                mCursorMode = new CursorMode(this);
-            }
-        } else {
-            mCursorMode = null;
-            invalidate();
-        }
-        for (Series series : mSeries) {
-            if (series instanceof BaseSeries) {
-                ((BaseSeries) series).clearCursorModeCache();
-            }
-        }
-    }
-
+//    public void setCursorMode(boolean b) {
+//        mIsCursorMode = b;
+//        if (mIsCursorMode) {
+//            if (mCursorMode == null) {
+//                mCursorMode = new CursorMode(this);
+//            }
+//        } else {
+//            mCursorMode = null;
+//            invalidate();
+//        }
+//        for (Series series : mSeries) {
+//            if (series instanceof BaseSeries) {
+//                ((BaseSeries) series).clearCursorModeCache();
+//            }
+//        }
+//    }
     public CursorMode getCursorMode() {
         return mCursorMode;
     }
