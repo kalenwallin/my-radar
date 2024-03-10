@@ -1583,30 +1583,30 @@ public class GridLabelRenderer {
     /**
      * @return the title of the horizontal axis
      */
-    public String getHorizontalAxisTitle() {
-        return mHorizontalAxisTitle;
-    }
+//    public String getHorizontalAxisTitle() {
+//        return mHorizontalAxisTitle;
+//    }
 
     /**
      * @param mHorizontalAxisTitle the title of the horizontal axis
      */
-    public void setHorizontalAxisTitle(String mHorizontalAxisTitle) {
-        this.mHorizontalAxisTitle = mHorizontalAxisTitle;
-    }
+//    public void setHorizontalAxisTitle(String mHorizontalAxisTitle) {
+//        this.mHorizontalAxisTitle = mHorizontalAxisTitle;
+//    }
 
     /**
      * @return the title of the vertical axis
      */
-    public String getVerticalAxisTitle() {
-        return mVerticalAxisTitle;
-    }
+//    public String getVerticalAxisTitle() {
+//        return mVerticalAxisTitle;
+//    }
 
     /**
      * @param mVerticalAxisTitle the title of the vertical axis
      */
-    public void setVerticalAxisTitle(String mVerticalAxisTitle) {
-        this.mVerticalAxisTitle = mVerticalAxisTitle;
-    }
+//    public void setVerticalAxisTitle(String mVerticalAxisTitle) {
+//        this.mVerticalAxisTitle = mVerticalAxisTitle;
+//    }
 
     /**
      * @return font size of the vertical axis title
@@ -1618,9 +1618,9 @@ public class GridLabelRenderer {
     /**
      * @param verticalAxisTitleTextSize font size of the vertical axis title
      */
-    public void setVerticalAxisTitleTextSize(float verticalAxisTitleTextSize) {
-        mStyles.verticalAxisTitleTextSize = verticalAxisTitleTextSize;
-    }
+//    public void setVerticalAxisTitleTextSize(float verticalAxisTitleTextSize) {
+//        mStyles.verticalAxisTitleTextSize = verticalAxisTitleTextSize;
+//    }
 
     /**
      * @return font color of the vertical axis title
@@ -1632,9 +1632,9 @@ public class GridLabelRenderer {
     /**
      * @param verticalAxisTitleColor font color of the vertical axis title
      */
-    public void setVerticalAxisTitleColor(int verticalAxisTitleColor) {
-        mStyles.verticalAxisTitleColor = verticalAxisTitleColor;
-    }
+//    public void setVerticalAxisTitleColor(int verticalAxisTitleColor) {
+//        mStyles.verticalAxisTitleColor = verticalAxisTitleColor;
+//    }
 
     /**
      * @return font size of the horizontal axis title
@@ -1646,9 +1646,9 @@ public class GridLabelRenderer {
     /**
      * @param horizontalAxisTitleTextSize font size of the horizontal axis title
      */
-    public void setHorizontalAxisTitleTextSize(float horizontalAxisTitleTextSize) {
-        mStyles.horizontalAxisTitleTextSize = horizontalAxisTitleTextSize;
-    }
+//    public void setHorizontalAxisTitleTextSize(float horizontalAxisTitleTextSize) {
+//        mStyles.horizontalAxisTitleTextSize = horizontalAxisTitleTextSize;
+//    }
 
     /**
      * @return font color of the horizontal axis title
@@ -1660,9 +1660,9 @@ public class GridLabelRenderer {
     /**
      * @param horizontalAxisTitleColor font color of the horizontal axis title
      */
-    public void setHorizontalAxisTitleColor(int horizontalAxisTitleColor) {
-        mStyles.horizontalAxisTitleColor = horizontalAxisTitleColor;
-    }
+//    public void setHorizontalAxisTitleColor(int horizontalAxisTitleColor) {
+//        mStyles.horizontalAxisTitleColor = horizontalAxisTitleColor;
+//    }
 
     /**
      * @return the alignment of the labels on the right side
@@ -1674,9 +1674,9 @@ public class GridLabelRenderer {
     /**
      * @param verticalLabelsSecondScaleAlign the alignment of the labels on the right side
      */
-    public void setVerticalLabelsSecondScaleAlign(Paint.Align verticalLabelsSecondScaleAlign) {
-        mStyles.verticalLabelsSecondScaleAlign = verticalLabelsSecondScaleAlign;
-    }
+//    public void setVerticalLabelsSecondScaleAlign(Paint.Align verticalLabelsSecondScaleAlign) {
+//        mStyles.verticalLabelsSecondScaleAlign = verticalLabelsSecondScaleAlign;
+//    }
 
     /**
      * @return the color of the labels on the right side
@@ -1688,9 +1688,9 @@ public class GridLabelRenderer {
     /**
      * @param verticalLabelsSecondScaleColor the color of the labels on the right side
      */
-    public void setVerticalLabelsSecondScaleColor(int verticalLabelsSecondScaleColor) {
-        mStyles.verticalLabelsSecondScaleColor = verticalLabelsSecondScaleColor;
-    }
+//    public void setVerticalLabelsSecondScaleColor(int verticalLabelsSecondScaleColor) {
+//        mStyles.verticalLabelsSecondScaleColor = verticalLabelsSecondScaleColor;
+//    }
 
     /**
      * @return the width of the vertical labels
@@ -1712,9 +1712,9 @@ public class GridLabelRenderer {
      * @param horizontalTitleVisible flag whether the horizontal labels are
      *                               visible
      */
-    public void setHorizontalLabelsVisible(boolean horizontalTitleVisible) {
-        mStyles.horizontalLabelsVisible = horizontalTitleVisible;
-    }
+//    public void setHorizontalLabelsVisible(boolean horizontalTitleVisible) {
+//        mStyles.horizontalLabelsVisible = horizontalTitleVisible;
+//    }
 
     /**
      * @return flag whether the vertical labels are
@@ -1728,17 +1728,17 @@ public class GridLabelRenderer {
      * @param verticalTitleVisible flag whether the vertical labels are
      *                             visible
      */
-    public void setVerticalLabelsVisible(boolean verticalTitleVisible) {
-        mStyles.verticalLabelsVisible = verticalTitleVisible;
-    }
+//    public void setVerticalLabelsVisible(boolean verticalTitleVisible) {
+//        mStyles.verticalLabelsVisible = verticalTitleVisible;
+//    }
 
     /**
      * @return count of the vertical labels, that
      * will be shown at one time.
      */
-    public int getNumVerticalLabels() {
-        return mNumVerticalLabels;
-    }
+//    public int getNumVerticalLabels() {
+//        return mNumVerticalLabels;
+//    }
 
     /**
      * @param mNumVerticalLabels count of the vertical labels, that
@@ -1767,34 +1767,34 @@ public class GridLabelRenderer {
     /**
      * @return the grid style
      */
-    public GridStyle getGridStyle() {
-        return mStyles.gridStyle;
-    }
+//    public GridStyle getGridStyle() {
+//        return mStyles.gridStyle;
+//    }
 
     /**
      * Define which grid lines shall be drawn
      *
      * @param gridStyle the grid style
      */
-    public void setGridStyle(GridStyle gridStyle) {
-        mStyles.gridStyle = gridStyle;
-    }
+//    public void setGridStyle(GridStyle gridStyle) {
+//        mStyles.gridStyle = gridStyle;
+//    }
 
     /**
      * @return the space between the labels text and the graph content
      */
-    public int getLabelsSpace() {
-        return mStyles.labelsSpace;
-    }
+//    public int getLabelsSpace() {
+//        return mStyles.labelsSpace;
+//    }
 
     /**
      * the space between the labels text and the graph content
      *
      * @param labelsSpace the space between the labels text and the graph content
      */
-    public void setLabelsSpace(int labelsSpace) {
-        mStyles.labelsSpace = labelsSpace;
-    }
+//    public void setLabelsSpace(int labelsSpace) {
+//        mStyles.labelsSpace = labelsSpace;
+//    }
 
 
     /**
@@ -1802,16 +1802,16 @@ public class GridLabelRenderer {
      *
      * @param align
      */
-    public void setVerticalLabelsVAlign(VerticalLabelsVAlign align) {
-        mStyles.verticalLabelsVAlign = align;
-    }
+//    public void setVerticalLabelsVAlign(VerticalLabelsVAlign align) {
+//        mStyles.verticalLabelsVAlign = align;
+//    }
 
     /**
      * Get horizontal label align
      *
      * @return align
      */
-    public VerticalLabelsVAlign getVerticalLabelsVAlign() {
-        return mStyles.verticalLabelsVAlign;
-    }
+//    public VerticalLabelsVAlign getVerticalLabelsVAlign() {
+//        return mStyles.verticalLabelsVAlign;
+//    }
 }
