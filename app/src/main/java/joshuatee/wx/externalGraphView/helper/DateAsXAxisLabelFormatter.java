@@ -69,10 +69,10 @@ public class DateAsXAxisLabelFormatter extends DefaultLabelFormatter {
      * @param context    the application context
      * @param dateFormat custom date format
      */
-    public DateAsXAxisLabelFormatter(Context context, DateFormat dateFormat) {
-        mDateFormat = dateFormat;
-        mCalendar = Calendar.getInstance();
-    }
+//    public DateAsXAxisLabelFormatter(Context context, DateFormat dateFormat) {
+//        mDateFormat = dateFormat;
+//        mCalendar = Calendar.getInstance();
+//    }
 
     /**
      * formats the x-values as date string.

@@ -43,11 +43,6 @@ public class DataPoint implements DataPointInterface, Serializable {
         this.y = y;
     }
 
-    public DataPoint(Date x, double y) {
-        this.x = x.getTime();
-        this.y = y;
-    }
-
     @Override
     public double getX() {
         return x;
