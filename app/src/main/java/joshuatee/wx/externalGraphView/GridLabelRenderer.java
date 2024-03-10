@@ -330,9 +330,9 @@ public class GridLabelRenderer {
      *
      * @param newWidth set fixed width. set null to calculate it automatically
      */
-    public void setSecondScaleLabelVerticalWidth(Integer newWidth) {
-        mLabelVerticalSecondScaleWidth = newWidth;
-    }
+//    public void setSecondScaleLabelVerticalWidth(Integer newWidth) {
+//        mLabelVerticalSecondScaleWidth = newWidth;
+//    }
 
     /**
      * activate or deactivate human rounding of the
@@ -476,10 +476,10 @@ public class GridLabelRenderer {
      * @param humanRoundingX false to deactivate
      * @param humanRoundingY false to deactivate
      */
-    public void setHumanRounding(boolean humanRoundingX, boolean humanRoundingY) {
-        this.mHumanRoundingX = humanRoundingX;
-        this.mHumanRoundingY = humanRoundingY;
-    }
+//    public void setHumanRounding(boolean humanRoundingX, boolean humanRoundingY) {
+//        this.mHumanRoundingX = humanRoundingX;
+//        this.mHumanRoundingY = humanRoundingY;
+//    }
 
     /**
      * activate or deactivate human rounding of the
@@ -489,10 +489,10 @@ public class GridLabelRenderer {
      *
      * @param humanRoundingBoth false to deactivate on both axes
      */
-    public void setHumanRounding(boolean humanRoundingBoth) {
-        this.mHumanRoundingX = humanRoundingBoth;
-        this.mHumanRoundingY = humanRoundingBoth;
-    }
+//    public void setHumanRounding(boolean humanRoundingBoth) {
+//        this.mHumanRoundingX = humanRoundingBoth;
+//        this.mHumanRoundingY = humanRoundingBoth;
+//    }
 
     /**
      * @return the general text size for the axis titles
@@ -1455,10 +1455,10 @@ public class GridLabelRenderer {
      * @param width the width of the space for the vertical labels.
      *              Use null to let GraphView automatically calculate the width.
      */
-    public void setLabelVerticalWidth(Integer width) {
-        mLabelVerticalWidth = width;
-        mLabelVerticalWidthFixed = mLabelVerticalWidth != null;
-    }
+//    public void setLabelVerticalWidth(Integer width) {
+//        mLabelVerticalWidth = width;
+//        mLabelVerticalWidthFixed = mLabelVerticalWidth != null;
+//    }
 
     /**
      * @return the horizontal label height
@@ -1476,10 +1476,10 @@ public class GridLabelRenderer {
      * @param height the height of the space for the horizontal labels.
      *               Use null to let GraphView automatically calculate the height.
      */
-    public void setLabelHorizontalHeight(Integer height) {
-        mLabelHorizontalHeight = height;
-        mLabelHorizontalHeightFixed = mLabelHorizontalHeight != null;
-    }
+//    public void setLabelHorizontalHeight(Integer height) {
+//        mLabelHorizontalHeight = height;
+//        mLabelHorizontalHeightFixed = mLabelHorizontalHeight != null;
+//    }
 
     /**
      * @return the grid line color
@@ -1515,16 +1515,16 @@ public class GridLabelRenderer {
     /**
      * @param verticalLabelsAlign the alignment of the vertical labels
      */
-    public void setVerticalLabelsAlign(Paint.Align verticalLabelsAlign) {
-        mStyles.verticalLabelsAlign = verticalLabelsAlign;
-    }
+//    public void setVerticalLabelsAlign(Paint.Align verticalLabelsAlign) {
+//        mStyles.verticalLabelsAlign = verticalLabelsAlign;
+//    }
 
     /**
      * @param verticalLabelsColor the color of the vertical labels
      */
-    public void setVerticalLabelsColor(int verticalLabelsColor) {
-        mStyles.verticalLabelsColor = verticalLabelsColor;
-    }
+//    public void setVerticalLabelsColor(int verticalLabelsColor) {
+//        mStyles.verticalLabelsColor = verticalLabelsColor;
+//    }
 
     /**
      * @param horizontalLabelsColor the color of the horizontal labels
