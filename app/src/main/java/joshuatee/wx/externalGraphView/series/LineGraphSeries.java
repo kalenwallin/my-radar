@@ -156,9 +156,9 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
     /**
      * creates a series without data
      */
-    public LineGraphSeries() {
-        init();
-    }
+//    public LineGraphSeries() {
+//        init();
+//    }
 
     /**
      * creates a series with data
@@ -635,16 +635,16 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      *
      * @param customPaint the custom paint to be used for rendering the line
      */
-    public void setCustomPaint(Paint customPaint) {
-        this.mCustomPaint = customPaint;
-    }
+//    public void setCustomPaint(Paint customPaint) {
+//        this.mCustomPaint = customPaint;
+//    }
 
     /**
      * @param animated activate the animated rendering
      */
-    public void setAnimated(boolean animated) {
-        this.mAnimated = animated;
-    }
+//    public void setAnimated(boolean animated) {
+//        this.mAnimated = animated;
+//    }
 
     /**
      * flag whether the line should be drawn as a path
@@ -652,9 +652,9 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      * By default we use drawLine because it has much more performance.
      * For some styling reasons it can make sense to draw as path.
      */
-    public boolean isDrawAsPath() {
-        return mDrawAsPath;
-    }
+//    public boolean isDrawAsPath() {
+//        return mDrawAsPath;
+//    }
 
     /**
      * flag whether the line should be drawn as a path
@@ -664,9 +664,9 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      *
      * @param mDrawAsPath true to draw as path
      */
-    public void setDrawAsPath(boolean mDrawAsPath) {
-        this.mDrawAsPath = mDrawAsPath;
-    }
+//    public void setDrawAsPath(boolean mDrawAsPath) {
+//        this.mDrawAsPath = mDrawAsPath;
+//    }
 
     /**
      * @param dataPoint     values the values must be in the correct order!
