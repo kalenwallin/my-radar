@@ -33,6 +33,7 @@ import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
+import android.widget.EdgeEffect;
 import android.widget.OverScroller;
 
 import joshuatee.wx.externalGraphView.series.DataPointInterface;
@@ -565,22 +566,22 @@ public class Viewport {
     /**
      * not used
      */
-    private final EdgeEffectCompat mEdgeEffectTop;
+    private final EdgeEffect mEdgeEffectTop;
 
     /**
      * not used
      */
-    private final EdgeEffectCompat mEdgeEffectBottom;
+    private final EdgeEffect mEdgeEffectBottom;
 
     /**
      * glow effect when scrolling left
      */
-    private final EdgeEffectCompat mEdgeEffectLeft;
+    private final EdgeEffect mEdgeEffectLeft;
 
     /**
      * glow effect when scrolling right
      */
-    private final EdgeEffectCompat mEdgeEffectRight;
+    private final EdgeEffect mEdgeEffectRight;
 
     /**
      * state of the x axis
@@ -642,10 +643,10 @@ public class Viewport {
      */
     Viewport(GraphView graphView) {
         mScroller = new OverScroller(graphView.getContext());
-        mEdgeEffectTop = new EdgeEffectCompat(graphView.getContext());
-        mEdgeEffectBottom = new EdgeEffectCompat(graphView.getContext());
-        mEdgeEffectLeft = new EdgeEffectCompat(graphView.getContext());
-        mEdgeEffectRight = new EdgeEffectCompat(graphView.getContext());
+        mEdgeEffectTop = new EdgeEffect(graphView.getContext());
+        mEdgeEffectBottom = new EdgeEffect(graphView.getContext());
+        mEdgeEffectLeft = new EdgeEffect(graphView.getContext());
+        mEdgeEffectRight = new EdgeEffect(graphView.getContext());
         mGestureDetector = new GestureDetector(graphView.getContext(), mGestureListener);
         mScaleGestureDetector = new ScaleGestureDetector(graphView.getContext(), mScaleGestureListener);
 
@@ -1003,7 +1004,7 @@ public class Viewport {
         if (!mEdgeEffectBottom.isFinished()) {
             final int restoreCount = canvas.save();
             canvas.translate(mGraphView.getGraphContentLeft(), mGraphView.getGraphContentTop() + mGraphView.getGraphContentHeight());
-            canvas.rotate(180, mGraphView.getGraphContentWidth() / 2, 0);
+            canvas.rotate(180, (float) mGraphView.getGraphContentWidth() / 2, 0);
             mEdgeEffectBottom.setSize(mGraphView.getGraphContentWidth(), mGraphView.getGraphContentHeight());
             if (mEdgeEffectBottom.draw(canvas)) {
                 needsInvalidate = true;
