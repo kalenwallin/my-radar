@@ -122,7 +122,7 @@ public class BarGraphSeries<E extends DataPointInterface> extends BaseSeries<E> 
     /**
      * animation interpolator
      */
-    private AccelerateInterpolator mAnimationInterpolator;
+    private final AccelerateInterpolator mAnimationInterpolator;
 
     /**
      * frame number of animation to avoid lagging
