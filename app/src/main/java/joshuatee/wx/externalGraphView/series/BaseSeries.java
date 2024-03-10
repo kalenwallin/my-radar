@@ -324,10 +324,8 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
         for (Map.Entry<PointF, E> entry : mDataPoints.entrySet()) {
             float x1 = entry.getKey().x;
             float y1 = entry.getKey().y;
-            float x2 = x;
-            float y2 = y;
 
-            float distance = (float) Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+            float distance = (float) Math.sqrt((x1 - x) * (x1 - x) + (y1 - y) * (y1 - y));
             if (shortest == null || distance < shortestDistance) {
                 shortestDistance = distance;
                 shortest = entry.getValue();
