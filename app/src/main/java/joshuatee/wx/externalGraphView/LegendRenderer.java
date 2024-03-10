@@ -275,18 +275,18 @@ public class LegendRenderer {
     /**
      * @return the spacing between the text lines
      */
-    public int getSpacing() {
-        return mStyles.spacing;
-    }
+//    public int getSpacing() {
+//        return mStyles.spacing;
+//    }
 
     /**
      * set the spacing between the text lines
      *
      * @param spacing the spacing between the text lines
      */
-    public void setSpacing(int spacing) {
-        mStyles.spacing = spacing;
-    }
+//    public void setSpacing(int spacing) {
+//        mStyles.spacing = spacing;
+//    }
 
     /**
      * padding is the space between the edge of the box
@@ -333,9 +333,9 @@ public class LegendRenderer {
      * it is recommended to use semi-transparent
      * color.
      */
-    public int getBackgroundColor() {
-        return mStyles.backgroundColor;
-    }
+//    public int getBackgroundColor() {
+//        return mStyles.backgroundColor;
+//    }
 
     /**
      * @param backgroundColor background color of the box
@@ -350,31 +350,31 @@ public class LegendRenderer {
      * @return margin from the edge of the box
      * to the corner of the graphview
      */
-    public int getMargin() {
-        return mStyles.margin;
-    }
+//    public int getMargin() {
+//        return mStyles.margin;
+//    }
 
     /**
      * @param margin margin from the edge of the box
      *               to the corner of the graphview
      */
-    public void setMargin(int margin) {
-        mStyles.margin = margin;
-    }
+//    public void setMargin(int margin) {
+//        mStyles.margin = margin;
+//    }
 
     /**
      * @return the vertical alignment of the box
      */
-    public LegendAlign getAlign() {
-        return mStyles.align;
-    }
+//    public LegendAlign getAlign() {
+//        return mStyles.align;
+//    }
 
     /**
      * @param align the vertical alignment of the box
      */
-    public void setAlign(LegendAlign align) {
-        mStyles.align = align;
-    }
+//    public void setAlign(LegendAlign align) {
+//        mStyles.align = align;
+//    }
 
     /**
      * @return font color

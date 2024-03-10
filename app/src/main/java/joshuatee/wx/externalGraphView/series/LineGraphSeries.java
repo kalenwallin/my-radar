@@ -534,9 +534,9 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      *
      * @return the thickness of the line
      */
-    public int getThickness() {
-        return mStyles.thickness;
-    }
+//    public int getThickness() {
+//        return mStyles.thickness;
+//    }
 
     /**
      * the thickness of the line.
@@ -545,9 +545,9 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      *
      * @param thickness thickness of the line
      */
-    public void setThickness(int thickness) {
-        mStyles.thickness = thickness;
-    }
+//    public void setThickness(int thickness) {
+//        mStyles.thickness = thickness;
+//    }
 
     /**
      * flag whether the area under the line to the bottom
@@ -557,9 +557,9 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      * @return whether the background will be drawn
      * @see #getBackgroundColor()
      */
-    public boolean isDrawBackground() {
-        return mStyles.drawBackground;
-    }
+//    public boolean isDrawBackground() {
+//        return mStyles.drawBackground;
+//    }
 
     /**
      * flag whether the area under the line to the bottom
@@ -569,9 +569,9 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      * @param drawBackground whether the background will be drawn
      * @see #setBackgroundColor(int)
      */
-    public void setDrawBackground(boolean drawBackground) {
-        mStyles.drawBackground = drawBackground;
-    }
+//    public void setDrawBackground(boolean drawBackground) {
+//        mStyles.drawBackground = drawBackground;
+//    }
 
     /**
      * flag whether the data points are highlighted as
@@ -580,9 +580,9 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      * @return flag whether the data points are highlighted
      * @see #setDataPointsRadius(float)
      */
-    public boolean isDrawDataPoints() {
-        return mStyles.drawDataPoints;
-    }
+//    public boolean isDrawDataPoints() {
+//        return mStyles.drawDataPoints;
+//    }
 
     /**
      * flag whether the data points are highlighted as
@@ -591,34 +591,34 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      * @param drawDataPoints flag whether the data points are highlighted
      * @see #setDataPointsRadius(float)
      */
-    public void setDrawDataPoints(boolean drawDataPoints) {
-        mStyles.drawDataPoints = drawDataPoints;
-    }
+//    public void setDrawDataPoints(boolean drawDataPoints) {
+//        mStyles.drawDataPoints = drawDataPoints;
+//    }
 
     /**
      * @return the radius for the data points.
      * @see #setDrawDataPoints(boolean)
      */
-    public float getDataPointsRadius() {
-        return mStyles.dataPointsRadius;
-    }
+//    public float getDataPointsRadius() {
+//        return mStyles.dataPointsRadius;
+//    }
 
     /**
      * @param dataPointsRadius the radius for the data points.
      * @see #setDrawDataPoints(boolean)
      */
-    public void setDataPointsRadius(float dataPointsRadius) {
-        mStyles.dataPointsRadius = dataPointsRadius;
-    }
+//    public void setDataPointsRadius(float dataPointsRadius) {
+//        mStyles.dataPointsRadius = dataPointsRadius;
+//    }
 
     /**
      * @return the background color for the filling under
      * the line.
      * @see #setDrawBackground(boolean)
      */
-    public int getBackgroundColor() {
-        return mStyles.backgroundColor;
-    }
+//    public int getBackgroundColor() {
+//        return mStyles.backgroundColor;
+//    }
 
     /**
      * @param backgroundColor the background color for the filling under
