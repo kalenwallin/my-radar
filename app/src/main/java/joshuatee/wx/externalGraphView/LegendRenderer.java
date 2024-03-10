@@ -334,15 +334,4 @@ public class LegendRenderer {
     public void setTextColor(int textColor) {
         mStyles.textColor = textColor;
     }
-
-    /**
-     * Use fixed coordinates to position the legend.
-     * This will override the align setting.
-     *
-     * @param x x coordinates in pixel
-     * @param y y coordinates in pixel
-     */
-    public void setFixedPosition(int x, int y) {
-        mStyles.fixedPosition = new Point(x, y);
-    }
 }

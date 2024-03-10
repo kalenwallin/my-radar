@@ -395,28 +395,6 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
     }
 
     /**
-     * clears the data of this series and sets new.
-     * will redraw the graph
-     *
-     * @param data the values must be in the correct order!
-     *             x-value has to be ASC. First the lowest x value and at least the highest x value.
-     */
-    public void resetData(E[] data) {
-        mData.clear();
-        Collections.addAll(mData, data);
-        checkValueOrder(null);
-
-        mHighestYCache = mLowestYCache = Double.NaN;
-
-        // update graphview
-        for (WeakReference<GraphView> gv : mGraphViews) {
-            if (gv != null && gv.get() != null) {
-                gv.get().onDataChanged(true, false);
-            }
-        }
-    }
-
-    /**
      * stores the reference of the used graph
      *
      * @param graphView graphview
@@ -485,17 +463,6 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
     }
 
     /**
-     * @param dataPoint     values the values must be in the correct order!
-     *                      x-value has to be ASC. First the lowest x value and at least the highest x value.
-     * @param scrollToEnd   true => graphview will scroll to the end (maxX)
-     * @param maxDataPoints if max data count is reached, the oldest data
-     *                      value will be lost to avoid memory leaks
-     */
-    public void appendData(E dataPoint, boolean scrollToEnd, int maxDataPoints) {
-        appendData(dataPoint, scrollToEnd, maxDataPoints, false);
-    }
-
-    /**
      * @return whether there are data points
      */
     @Override
@@ -532,19 +499,4 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
     }
 
     public abstract void drawSelection(GraphView mGraphView, Canvas canvas, boolean b, DataPointInterface value);
-
-    public void clearCursorModeCache() {
-        mIsCursorModeCache = null;
-    }
-
-    @Override
-    public void clearReference(GraphView graphView) {
-        // find and remove
-        for (WeakReference<GraphView> view : mGraphViews) {
-            if (view != null && view.get() != null && view.get() == graphView) {
-                mGraphViews.remove(view);
-                break;
-            }
-        }
-    }
 }

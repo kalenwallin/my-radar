@@ -1019,6 +1019,7 @@ public class Viewport {
 
     /**
      * @return background of the viewport area
+     * @noinspection unused
      */
     public int getBackgroundColor() {
         return mBackgroundColor;
@@ -1030,23 +1031,6 @@ public class Viewport {
      */
     public void setBackgroundColor(int mBackgroundColor) {
         this.mBackgroundColor = mBackgroundColor;
-    }
-
-    /**
-     * active the scaling/zooming feature
-     * notice: sets the x axis bounds to manual
-     *
-     * @param mIsScalable whether the viewport is scalable
-     */
-    public void setScalable(boolean mIsScalable) {
-        this.mIsScalable = mIsScalable;
-        if (mIsScalable) {
-            mIsScrollable = true;
-
-            // set viewport to manual
-            setXAxisBoundsManual(true);
-        }
-
     }
 
     /**
@@ -1094,13 +1078,6 @@ public class Viewport {
         } else {
             Log.w("GraphView", "scrollToEnd works only with manual x axis bounds");
         }
-    }
-
-    /**
-     * @return the listener when there is one registered.
-     */
-    public OnXAxisBoundsChangedListener getOnXAxisBoundsChangedListener() {
-        return mOnXAxisBoundsChangedListener;
     }
 
     /**

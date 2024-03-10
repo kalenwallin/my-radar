@@ -487,13 +487,6 @@ public class GridLabelRenderer {
     }
 
     /**
-     * @return the angle of the horizontal labels
-     */
-    public float getHorizontalLabelsAngle() {
-        return mStyles.horizontalLabelsAngle;
-    }
-
-    /**
      * clears the internal cache and forces
      * to redraw the grid and labels.
      * Normally you should always call {@link GraphView#onDataChanged(boolean, boolean)}
@@ -1550,6 +1543,7 @@ public class GridLabelRenderer {
     /**
      * @return count of the horizontal labels, that
      * will be shown at one time.
+     * @noinspection unused
      */
     public int getNumHorizontalLabels() {
         return mNumHorizontalLabels;
