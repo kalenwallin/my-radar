@@ -690,9 +690,9 @@ public class Viewport {
      *
      * @param s state
      */
-    public void setXAxisBoundsStatus(AxisBoundsStatus s) {
-        mXAxisBoundsStatus = s;
-    }
+//    public void setXAxisBoundsStatus(AxisBoundsStatus s) {
+//        mXAxisBoundsStatus = s;
+//    }
 
     /**
      * change the state of the y axis.
@@ -702,37 +702,37 @@ public class Viewport {
      *
      * @param s state
      */
-    public void setYAxisBoundsStatus(AxisBoundsStatus s) {
-        mYAxisBoundsStatus = s;
-    }
+//    public void setYAxisBoundsStatus(AxisBoundsStatus s) {
+//        mYAxisBoundsStatus = s;
+//    }
 
     /**
      * @return whether the viewport is scrollable
      */
-    public boolean isScrollable() {
-        return mIsScrollable;
-    }
+//    public boolean isScrollable() {
+//        return mIsScrollable;
+//    }
 
     /**
      * @param mIsScrollable whether is viewport is scrollable
      */
-    public void setScrollable(boolean mIsScrollable) {
-        this.mIsScrollable = mIsScrollable;
-    }
+//    public void setScrollable(boolean mIsScrollable) {
+//        this.mIsScrollable = mIsScrollable;
+//    }
 
     /**
      * @return the x axis state
      */
-    public AxisBoundsStatus getXAxisBoundsStatus() {
-        return mXAxisBoundsStatus;
-    }
+//    public AxisBoundsStatus getXAxisBoundsStatus() {
+//        return mXAxisBoundsStatus;
+//    }
 
     /**
      * @return the y axis state
      */
-    public AxisBoundsStatus getYAxisBoundsStatus() {
-        return mYAxisBoundsStatus;
-    }
+//    public AxisBoundsStatus getYAxisBoundsStatus() {
+//        return mYAxisBoundsStatus;
+//    }
 
     /**
      * caches the complete range (minX, maxX, minY, maxY)
@@ -952,26 +952,26 @@ public class Viewport {
      * @param velocityX
      * @param velocityY
      */
-    private void fling(int velocityX, int velocityY) {
-        velocityY = 0;
-        releaseEdgeEffects();
-        // Flings use math in pixels (as opposed to math based on the viewport).
-        int maxX = (int) ((mCurrentViewport.width() / mCompleteRange.width()) * (float) mGraphView.getGraphContentWidth()) - mGraphView.getGraphContentWidth();
-        int maxY = (int) ((mCurrentViewport.height() / mCompleteRange.height()) * (float) mGraphView.getGraphContentHeight()) - mGraphView.getGraphContentHeight();
-        int startX = (int) ((mCurrentViewport.left - mCompleteRange.left) / mCompleteRange.width()) * maxX;
-        int startY = (int) ((mCurrentViewport.top - mCompleteRange.top) / mCompleteRange.height()) * maxY;
-        mScroller.forceFinished(true);
-        mScroller.fling(
-                startX,
-                startY,
-                velocityX,
-                velocityY,
-                0, maxX,
-                0, maxY,
-                mGraphView.getGraphContentWidth() / 2,
-                mGraphView.getGraphContentHeight() / 2);
-        ViewCompat.postInvalidateOnAnimation(mGraphView);
-    }
+//    private void fling(int velocityX, int velocityY) {
+//        velocityY = 0;
+//        releaseEdgeEffects();
+//        // Flings use math in pixels (as opposed to math based on the viewport).
+//        int maxX = (int) ((mCurrentViewport.width() / mCompleteRange.width()) * (float) mGraphView.getGraphContentWidth()) - mGraphView.getGraphContentWidth();
+//        int maxY = (int) ((mCurrentViewport.height() / mCompleteRange.height()) * (float) mGraphView.getGraphContentHeight()) - mGraphView.getGraphContentHeight();
+//        int startX = (int) ((mCurrentViewport.left - mCompleteRange.left) / mCompleteRange.width()) * maxX;
+//        int startY = (int) ((mCurrentViewport.top - mCompleteRange.top) / mCompleteRange.height()) * maxY;
+//        mScroller.forceFinished(true);
+//        mScroller.fling(
+//                startX,
+//                startY,
+//                velocityX,
+//                velocityY,
+//                0, maxX,
+//                0, maxY,
+//                mGraphView.getGraphContentWidth() / 2,
+//                mGraphView.getGraphContentHeight() / 2);
+//        ViewCompat.postInvalidateOnAnimation(mGraphView);
+//    }
 
     /**
      * not used currently
@@ -1119,9 +1119,9 @@ public class Viewport {
     /**
      * @return whether the viewport is scalable
      */
-    public boolean isScalable() {
-        return mIsScalable;
-    }
+//    public boolean isScalable() {
+//        return mIsScalable;
+//    }
 
     /**
      * active the scaling/zooming feature
@@ -1173,12 +1173,12 @@ public class Viewport {
      * @see #setMaxY(double)
      * @see #setMinY(double)
      */
-    public void setYAxisBoundsManual(boolean mYAxisBoundsManual) {
-        this.mYAxisBoundsManual = mYAxisBoundsManual;
-        if (mYAxisBoundsManual) {
-            mYAxisBoundsStatus = AxisBoundsStatus.FIX;
-        }
-    }
+//    public void setYAxisBoundsManual(boolean mYAxisBoundsManual) {
+//        this.mYAxisBoundsManual = mYAxisBoundsManual;
+//        if (mYAxisBoundsManual) {
+//            mYAxisBoundsStatus = AxisBoundsStatus.FIX;
+//        }
+//    }
 
     /**
      * forces the viewport to scroll to the end
@@ -1213,9 +1213,9 @@ public class Viewport {
      *
      * @param l the listener to use
      */
-    public void setOnXAxisBoundsChangedListener(OnXAxisBoundsChangedListener l) {
-        mOnXAxisBoundsChangedListener = l;
-    }
+//    public void setOnXAxisBoundsChangedListener(OnXAxisBoundsChangedListener l) {
+//        mOnXAxisBoundsChangedListener = l;
+//    }
 
     /**
      * optional draw a border between the labels
@@ -1223,9 +1223,9 @@ public class Viewport {
      *
      * @param drawBorder true to draw the border
      */
-    public void setDrawBorder(boolean drawBorder) {
-        this.mDrawBorder = drawBorder;
-    }
+//    public void setDrawBorder(boolean drawBorder) {
+//        this.mDrawBorder = drawBorder;
+//    }
 
     /**
      * the border color used. will be ignored when
@@ -1247,9 +1247,9 @@ public class Viewport {
      *
      * @param borderColor null to reset
      */
-    public void setBorderColor(Integer borderColor) {
-        this.mBorderColor = borderColor;
-    }
+//    public void setBorderColor(Integer borderColor) {
+//        this.mBorderColor = borderColor;
+//    }
 
     /**
      * custom paint to use for the border. border color
@@ -1258,18 +1258,18 @@ public class Viewport {
      * @param borderPaint
      * @see #setDrawBorder(boolean)
      */
-    public void setBorderPaint(Paint borderPaint) {
-        this.mBorderPaint = borderPaint;
-    }
+//    public void setBorderPaint(Paint borderPaint) {
+//        this.mBorderPaint = borderPaint;
+//    }
 
     /**
      * activate/deactivate the vertical scrolling
      *
      * @param scrollableY true to activate
      */
-    public void setScrollableY(boolean scrollableY) {
-        this.scrollableY = scrollableY;
-    }
+//    public void setScrollableY(boolean scrollableY) {
+//        this.scrollableY = scrollableY;
+//    }
 
     /**
      * the reference number to generate the labels
@@ -1298,32 +1298,32 @@ public class Viewport {
      *
      * @param scalableY true to activate
      */
-    public void setScalableY(boolean scalableY) {
-        if (scalableY) {
-            this.scrollableY = true;
-            setScalable(true);
-
-        }
-        this.scalableY = scalableY;
-    }
+//    public void setScalableY(boolean scalableY) {
+//        if (scalableY) {
+//            this.scrollableY = true;
+//            setScalable(true);
+//
+//        }
+//        this.scalableY = scalableY;
+//    }
 
     /**
      * maximum allowed viewport size (horizontal)
      * 0 means use the bounds of the actual data that is
      * available
      */
-    public double getMaxXAxisSize() {
-        return mMaxXAxisSize;
-    }
+//    public double getMaxXAxisSize() {
+//        return mMaxXAxisSize;
+//    }
 
     /**
      * maximum allowed viewport size (vertical)
      * 0 means use the bounds of the actual data that is
      * available
      */
-    public double getMaxYAxisSize() {
-        return mMaxYAxisSize;
-    }
+//    public double getMaxYAxisSize() {
+//        return mMaxYAxisSize;
+//    }
 
     /**
      * Set the max viewport size (horizontal)
@@ -1333,9 +1333,9 @@ public class Viewport {
      *
      * @param mMaxXAxisViewportSize maximum size of viewport
      */
-    public void setMaxXAxisSize(double mMaxXAxisViewportSize) {
-        this.mMaxXAxisSize = mMaxXAxisViewportSize;
-    }
+//    public void setMaxXAxisSize(double mMaxXAxisViewportSize) {
+//        this.mMaxXAxisSize = mMaxXAxisViewportSize;
+//    }
 
     /**
      * Set the max viewport size (vertical)
@@ -1345,9 +1345,9 @@ public class Viewport {
      *
      * @param mMaxYAxisViewportSize maximum size of viewport
      */
-    public void setMaxYAxisSize(double mMaxYAxisViewportSize) {
-        this.mMaxYAxisSize = mMaxYAxisViewportSize;
-    }
+//    public void setMaxYAxisSize(double mMaxYAxisViewportSize) {
+//        this.mMaxYAxisSize = mMaxYAxisViewportSize;
+//    }
 
     /**
      * minimal viewport used for scaling and scrolling.
@@ -1361,7 +1361,7 @@ public class Viewport {
      * @param minY
      * @param maxY
      */
-    public void setMinimalViewport(double minX, double maxX, double minY, double maxY) {
-        mMinimalViewport.set(minX, maxY, maxX, minY);
-    }
+//    public void setMinimalViewport(double minX, double maxX, double minY, double maxY) {
+//        mMinimalViewport.set(minX, maxY, maxX, minY);
+//    }
 }
