@@ -1529,32 +1529,32 @@ public class GridLabelRenderer {
     /**
      * @param horizontalLabelsColor the color of the horizontal labels
      */
-    public void setHorizontalLabelsColor(int horizontalLabelsColor) {
-        mStyles.horizontalLabelsColor = horizontalLabelsColor;
-    }
+//    public void setHorizontalLabelsColor(int horizontalLabelsColor) {
+//        mStyles.horizontalLabelsColor = horizontalLabelsColor;
+//    }
 
     /**
      * @param horizontalLabelsAngle the angle of the horizontal labels in degrees
      */
-    public void setHorizontalLabelsAngle(int horizontalLabelsAngle) {
-        mStyles.horizontalLabelsAngle = horizontalLabelsAngle;
-    }
+//    public void setHorizontalLabelsAngle(int horizontalLabelsAngle) {
+//        mStyles.horizontalLabelsAngle = horizontalLabelsAngle;
+//    }
 
     /**
      * @param gridColor the color of the grid lines
      */
-    public void setGridColor(int gridColor) {
-        mStyles.gridColor = gridColor;
-        reloadStyles();
-    }
+//    public void setGridColor(int gridColor) {
+//        mStyles.gridColor = gridColor;
+//        reloadStyles();
+//    }
 
     /**
      * @param highlightZeroLines flag whether the zero-lines (vertical+
      *                           horizontal) shall be highlighted
      */
-    public void setHighlightZeroLines(boolean highlightZeroLines) {
-        mStyles.highlightZeroLines = highlightZeroLines;
-    }
+//    public void setHighlightZeroLines(boolean highlightZeroLines) {
+//        mStyles.highlightZeroLines = highlightZeroLines;
+//    }
 
     /**
      * @param padding the padding around the graph and labels
