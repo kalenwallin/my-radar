@@ -115,9 +115,9 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
     /**
      * creates the series without data
      */
-    public PointsGraphSeries() {
-        init();
-    }
+//    public PointsGraphSeries() {
+//        init();
+//    }
 
     /**
      * creates the series with data
@@ -309,10 +309,9 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
      *
      * @param shape handler to use a custom drawing
      */
-    public void setCustomShape(CustomShape shape) {
-        mCustomShape = shape;
-    }
-
+//    public void setCustomShape(CustomShape shape) {
+//        mCustomShape = shape;
+//    }
     @Override
     public void drawSelection(GraphView mGraphView, Canvas canvas, boolean b, DataPointInterface value) {
         // TODO
