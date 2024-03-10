@@ -71,9 +71,9 @@ public class SecondScale {
      * label formatter for the y labels
      * on the right side
      */
-    protected LabelFormatter mLabelFormatter;
+    protected final LabelFormatter mLabelFormatter;
 
-    protected double mReferenceY = Double.NaN;
+    protected final double mReferenceY = Double.NaN;
 
     /**
      * the paint to draw axis titles

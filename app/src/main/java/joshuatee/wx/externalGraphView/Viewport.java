@@ -511,14 +511,14 @@ public class Viewport {
      * 0 means use the bounds of the actual data that is
      * available
      */
-    protected double mMaxXAxisSize = 0;
+    protected final double mMaxXAxisSize = 0;
 
     /**
      * maximum allowed viewport size (vertical)
      * 0 means use the bounds of the actual data that is
      * available
      */
-    protected double mMaxYAxisSize = 0;
+    protected final double mMaxYAxisSize = 0;
 
     /**
      * this holds the whole range of the data

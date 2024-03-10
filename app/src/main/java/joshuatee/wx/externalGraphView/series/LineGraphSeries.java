@@ -151,7 +151,7 @@ public class LineGraphSeries<E extends DataPointInterface> extends BaseSeries<E>
      * By default we use drawLine because it has much more performance.
      * For some styling reasons it can make sense to draw as path.
      */
-    private boolean mDrawAsPath = false;
+    private final boolean mDrawAsPath = false;
 
     /**
      * creates a series with data

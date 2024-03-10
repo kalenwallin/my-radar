@@ -162,7 +162,7 @@ public class GridLabelRenderer {
         /**
          * vertical labels vertical align (above, below, mid of the grid line)
          */
-        VerticalLabelsVAlign verticalLabelsVAlign = VerticalLabelsVAlign.MID;
+        final VerticalLabelsVAlign verticalLabelsVAlign = VerticalLabelsVAlign.MID;
     }
 
     /**
@@ -330,7 +330,7 @@ public class GridLabelRenderer {
      * horizontal axis. GraphView tries to fit the labels
      * to display numbers that can be divided by 1, 2, or 5.
      */
-    private boolean mHumanRoundingY;
+    private final boolean mHumanRoundingY;
 
     /**
      * activate or deactivate human rounding of the
@@ -339,7 +339,7 @@ public class GridLabelRenderer {
      * By default this is enabled. It makes sense to deactivate it
      * when using Dates on the x axis.
      */
-    private boolean mHumanRoundingX;
+    private final boolean mHumanRoundingX;
 
     /**
      * create the default grid label renderer.
