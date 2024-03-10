@@ -468,7 +468,7 @@ public class GraphView extends View {
     }
 
     /**
-     *
+     * @noinspection EmptyMethod
      */
     @Override
     public void computeScroll() {

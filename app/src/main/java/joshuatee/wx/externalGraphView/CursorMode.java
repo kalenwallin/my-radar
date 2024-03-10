@@ -200,6 +200,9 @@ public class CursorMode {
         }
     }
 
+    /**
+     * @noinspection SameReturnValue
+     */
     public boolean onUp(MotionEvent event) {
         mCursorVisible = false;
         findCurrentDataPoint();
