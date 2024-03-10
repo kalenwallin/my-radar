@@ -169,8 +169,8 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
         Iterator<E> values = getValues(minX, maxX);
 
         // draw background
-        double lastEndY = 0;
-        double lastEndX = 0;
+//        double lastEndY = 0;
+//        double lastEndX = 0;
 
         // draw data
         mPaint.setColor(getColor());
@@ -183,8 +183,8 @@ public class PointsGraphSeries<E extends DataPointInterface> extends BaseSeries<
         float graphLeft = graphView.getGraphContentLeft();
         float graphTop = graphView.getGraphContentTop();
 
-        lastEndY = 0;
-        lastEndX = 0;
+//        lastEndY = 0;
+//        lastEndX = 0;
 //        float firstX = 0;
 //        int i = 0;
         while (values.hasNext()) {
