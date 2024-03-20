@@ -8,7 +8,7 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55873 2024_03_11 (BETA)
+## 55873 2024_03_20
 
 * [FIX] update okhttp library to newest alpha version to fix ipv6 issue seen with GOES NESDIS site (
   thanks to "ski warz" for the suggestion)
