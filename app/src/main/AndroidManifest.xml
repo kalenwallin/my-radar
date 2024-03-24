@@ -509,7 +509,7 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
-        <!-- The content provider serving the (fake) weather data -->
+        <!-- The content provider serving the weather data -->
         <provider
             android:name="WeatherDataProvider"
             android:exported="true"
