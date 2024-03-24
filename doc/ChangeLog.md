@@ -2,8 +2,14 @@
 
 # Developer ChangeLog
 
-## 55874 2024_03_20
+## 55874 2024_03_24
 
+* [ADD] per upcoming changes: wX Android screen recording (**but not** associated drawing tools)
+  will not be available
+  after May 1, 2024 Please use native screen recording and screen shot capabilities instead.
+  This existing functionality does not fall within Google's accepted "Foreground Service Type" once
+  the app
+  targets API34 (Android 14) which is required by sometime later in 2024.
 * [ADD] Prelim KHDC data (commented out) for Service Change Notice 24-11 Hammond, LA WSR-88D (KHDC)
   to Begin NEXRAD Level III
   Product Dissemination on or around March 31, 2024

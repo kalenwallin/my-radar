@@ -45,21 +45,21 @@
             android:background="@color/gray_dark"
             android:contentDescription="@string/clear" />
 
-        <ImageButton
-            android:id="@+id/record_overlay_screenshot"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@color/gray_dark"
-            android:contentDescription="@string/clear" />
+        <!--        <ImageButton-->
+        <!--            android:id="@+id/record_overlay_screenshot"-->
+        <!--            android:layout_width="0dp"-->
+        <!--            android:layout_height="match_parent"-->
+        <!--            android:layout_weight="1"-->
+        <!--            android:background="@color/gray_dark"-->
+        <!--            android:contentDescription="@string/clear" />-->
 
-        <ImageButton
-            android:id="@+id/record_overlay_start"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@color/gray_dark"
-            android:contentDescription="@string/record" />
+        <!--        <ImageButton-->
+        <!--            android:id="@+id/record_overlay_start"-->
+        <!--            android:layout_width="0dp"-->
+        <!--            android:layout_height="match_parent"-->
+        <!--            android:layout_weight="1"-->
+        <!--            android:background="@color/gray_dark"-->
+        <!--            android:contentDescription="@string/record" />-->
     </LinearLayout>
 
     <TextView
