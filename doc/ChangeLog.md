@@ -5,6 +5,7 @@
 ## 55875 2024_03_24
 
 * [REF] cleanup from 55874
+* [ADD] enable compose
 * [REF] fix build
   warning `warning: [options] source value 8 is obsolete and will be removed in a future release`
 
