@@ -494,20 +494,6 @@
                 android:resource="@xml/filepaths" />
         </provider>
 
-        <!-- Telecine -->
-        <activity
-            android:name=".telecine.SettingsTelecineActivity"
-            android:label="Screen Recorder Settings"
-            android:parentActivityName="WX"
-            android:taskAffinity=""
-            android:exported="true" />
-
-        <!--        <service-->
-        <!--            android:name="joshuatee.wx.telecine.TelecineService"-->
-        <!--            android:foregroundServiceType="mediaProjection" />-->
-
-        <!--        <receiver android:name="joshuatee.wx.telecine.RecordingSession$DeleteRecordingBroadcastReceiver" />-->
-
         <!-- The widget provider android:icon="@drawable/widgetsevenday" -->
         <receiver
             android:name="WeatherWidgetProvider"
