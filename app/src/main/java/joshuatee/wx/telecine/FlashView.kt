@@ -28,24 +28,4 @@ internal class FlashView1 private constructor(context: Context, private val list
         /** Called when flash animation has completed.  */
         fun onFlashComplete()
     }
-
-    companion object {
-
-//        fun create(context: Context, listener: Listener) = FlashView(context, listener)
-//
-//        fun createLayoutParams(): WindowManager.LayoutParams {
-//            val layoutFlag: Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-//                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-//            } else {
-//                WindowManager.LayoutParams.TYPE_SYSTEM_ERROR
-//            }
-//            return WindowManager.LayoutParams(
-//                    MATCH_PARENT, MATCH_PARENT, layoutFlag, FLAG_NOT_FOCUSABLE
-//                    or FLAG_NOT_TOUCH_MODAL
-//                    or FLAG_LAYOUT_NO_LIMITS
-//                    or FLAG_LAYOUT_INSET_DECOR
-//                    or FLAG_LAYOUT_IN_SCREEN, TRANSLUCENT
-//            )
-//        }
-    }
 }
