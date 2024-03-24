@@ -13,6 +13,20 @@
 * [ADD] Target the latest version of Android (API 34, this is periodically required to be compliant
   with
   Google Play Store)
+* [ADD] update libs
+
+```
+-    implementation 'com.google.android.material:material:1.9.0'
+-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2"
++    implementation 'com.google.android.material:material:1.11.0'
++    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0"
+
+-    implementation 'androidx.core:core-ktx:1.10.0'
+-    implementation 'androidx.media:media:1.6.0'
++    implementation 'androidx.core:core-ktx:1.12.0'
++    implementation 'androidx.media:media:1.7.0'
+```
+
 * [ADD] Prelim KHDC data (commented out) for Service Change Notice 24-11 Hammond, LA WSR-88D (KHDC)
   to Begin NEXRAD Level III
   Product Dissemination on or around March 31, 2024
