@@ -33,11 +33,6 @@ internal class OverlayView private constructor(
 
     private val distanceToolView: View
     private val drawToolView: View
-
-    //    private val buttonsView: View
-//    private val startView: View
-//    private val stopView: View
-//    private val recordingView: TextView
     private var animationWidth = 0
 
     internal interface Listener {
@@ -73,20 +68,11 @@ internal class OverlayView private constructor(
         View.inflate(context, R.layout.telecine_overlay_jellybean_view, this)
         distanceToolView = findViewById(R.id.record_overlay_distance_tool)
         drawToolView = findViewById(R.id.record_overlay_drawtool)
-//        buttonsView = findViewById(R.id.record_overlay_buttons)
         val cancelView: View = findViewById(R.id.record_overlay_cancel)
-//        startView = findViewById(R.id.record_overlay_start)
-//        stopView = findViewById(R.id.record_overlay_stop)
-//        val screenshotView: View = findViewById(R.id.record_overlay_screenshot)
-//        recordingView = findViewById(R.id.record_overlay_recording)
         animationWidth = R.dimen.overlay_jellybean_width
         distanceToolView.setOnClickListener(this)
         drawToolView.setOnClickListener(this)
-//        screenshotView.setOnClickListener(this)
         cancelView.setOnClickListener(this)
-//        startView.setOnClickListener(this)
-//        screenshotView.visibility = View.GONE
-//        startView.visibility = View.GONE
         distanceToolView.visibility = View.VISIBLE
         drawToolView.background = UtilityImg.bitmapToLayerDrawable(
                 context,
