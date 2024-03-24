@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import android.os.Build
 import android.view.MenuItem
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
