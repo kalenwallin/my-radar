@@ -15,7 +15,7 @@ android {
 //    }
 
     defaultConfig {
-        compileSdk 33
+        compileSdk 34
     }
 
     // need $HOME/.gradle/gradle.properties to look like this
@@ -39,7 +39,7 @@ android {
         applicationId "joshuatee.wx"
         // 2023-09-09 changed from 23 to 25
         minSdkVersion 25
-        targetSdkVersion 33
+        targetSdkVersion 34
         // Stops the Gradle plugin’s automatic rasterization of vectors (2016_02_25 add 23.2 )
         // vectorDrawables.useSupportLibrary = true
     }

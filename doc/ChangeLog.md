@@ -10,6 +10,9 @@
   This existing functionality does not fall within Google's accepted "Foreground Service Type" once
   the app
   targets API34 (Android 14) which is required by sometime later in 2024.
+* [ADD] Target the latest version of Android (API 34, this is periodically required to be compliant
+  with
+  Google Play Store)
 * [ADD] Prelim KHDC data (commented out) for Service Change Notice 24-11 Hammond, LA WSR-88D (KHDC)
   to Begin NEXRAD Level III
   Product Dissemination on or around March 31, 2024
