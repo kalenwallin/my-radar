@@ -8,6 +8,7 @@ joshua.tee@gmail.com
 
 package joshuatee.wx.telecine
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.os.Build
@@ -26,6 +27,7 @@ import android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
 import android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
 import android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
 
+@SuppressLint("ViewConstructor")
 internal class OverlayView private constructor(
         context: Context,
         private val listener: Listener,
