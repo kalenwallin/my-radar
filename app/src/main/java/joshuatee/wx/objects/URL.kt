@@ -8,7 +8,6 @@ package joshuatee.wx.objects
 
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.MyApplication
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import okhttp3.Request
 

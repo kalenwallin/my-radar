@@ -35,7 +35,6 @@ import joshuatee.wx.parseAcrossLines
 import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.util.To
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFileManagement
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
