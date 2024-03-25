@@ -70,7 +70,7 @@ class Drawer(
             headerLayout.setBackgroundColor(colorForWhite)
             tint = ColorStateList.valueOf(colorForWhite)
         }
-        if (Utility.isThemeLight()) {
+        if (UtilityUI.isThemeLight()) {
             navigationView.backgroundTintList = ColorStateList.valueOf(Color.WHITE)
         } else {
             navigationView.backgroundTintList = ColorStateList.valueOf(Color.BLACK)

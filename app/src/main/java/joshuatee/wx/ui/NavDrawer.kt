@@ -45,7 +45,7 @@ class NavDrawer(val activity: Activity, private var labels: List<String>) {
     var index = 0
 
     init {
-        if (Utility.isThemeAllWhite()) {
+        if (UtilityUI.isThemeAllWhite()) {
             listView.setBackgroundColor(Color.WHITE)
             listView.adapter = object : ArrayAdapter<String>(activity, R.layout.drawer_list_item, labels) {
                 override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
@@ -68,7 +68,7 @@ class NavDrawer(val activity: Activity, private var labels: List<String>) {
 
     fun updateLists(items: List<String>, tokens: List<String>) {
         listView.adapter = ArrayAdapter(activity, R.layout.drawer_list_item, items)
-        if (Utility.isThemeAllWhite()) {
+        if (UtilityUI.isThemeAllWhite()) {
             listView.setBackgroundColor(Color.WHITE)
             listView.adapter = object : ArrayAdapter<String>(activity, R.layout.drawer_list_item, items) {
                 override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
@@ -86,7 +86,7 @@ class NavDrawer(val activity: Activity, private var labels: List<String>) {
 
     fun updateLists(items: List<String>) {
         listView.adapter = ArrayAdapter(activity, R.layout.drawer_list_item, items)
-        if (Utility.isThemeAllWhite()) {
+        if (UtilityUI.isThemeAllWhite()) {
             listView.setBackgroundColor(Color.WHITE)
             listView.adapter = object : ArrayAdapter<String>(activity, R.layout.drawer_list_item, items) {
                 override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {

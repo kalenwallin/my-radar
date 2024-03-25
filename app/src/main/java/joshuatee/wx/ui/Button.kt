@@ -39,10 +39,10 @@ class Button(context: Context, title: String, icon: Int) : Widget {
             setIconResource(icon)
             setBackgroundColor(Color.TRANSPARENT)
             button.setPadding(15)
-            if (Utility.isThemeAllWhite()) {
+            if (UtilityUI.isThemeAllWhite()) {
                 iconTintMode = PorterDuff.Mode.DARKEN
             }
-            if (Utility.isThemeAllBlack()) {
+            if (UtilityUI.isThemeAllBlack()) {
                 iconTintMode = PorterDuff.Mode.LIGHTEN
             }
         }

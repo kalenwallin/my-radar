@@ -72,7 +72,7 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         toolbar.setOnClickListener { toolbarBottom.showOverflowMenu() }
         toolbarBottom.setOnClickListener { toolbarBottom.showOverflowMenu() }
         UtilityToolbar.setElevation(toolbar)
-        pausePressedIcon = if (Utility.isThemeAllWhite()) {
+        pausePressedIcon = if (UtilityUI.isThemeAllWhite()) {
             GlobalVariables.ICON_PAUSE_PRESSED_BLUE
         } else {
             GlobalVariables.ICON_PAUSE_PRESSED

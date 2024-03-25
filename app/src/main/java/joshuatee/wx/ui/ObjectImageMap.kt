@@ -52,7 +52,7 @@ class ObjectImageMap(
         if (map.visibility == View.GONE) {
             setupMap()
             if (isRadarWithTransparent) {
-                if (Utility.isThemeAllWhite()) {
+                if (UtilityUI.isThemeAllWhite()) {
                     toolbar.setBackgroundColor(Color.BLACK)
                     toolbarBottom.setBackgroundColor(Color.BLACK)
                 }

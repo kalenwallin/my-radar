@@ -161,7 +161,7 @@ object UIPreferences {
         }
         tilesPerRow = Utility.readPrefInt(context, "UI_TILES_PER_ROW", tilesPerRowDefault)
         themeStr = Utility.readPref(context, "THEME_BLUE", "whiteNew")
-        themeInt = Utility.theme(themeStr)
+        themeInt = UtilityUI.theme(themeStr)
         if (themeInt == R.style.MyCustomTheme_white_NOAB || themeInt == R.style.MyCustomTheme_whiter_NOAB || themeInt == R.style.MyCustomTheme_whitest_NOAB) {
             textSmallThemeColor = Color.GRAY
             textHighlightColor = Color.rgb(14, 71, 161)
