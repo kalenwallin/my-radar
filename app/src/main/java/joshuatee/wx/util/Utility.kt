@@ -171,6 +171,10 @@ object Utility {
     fun isThemeAllWhite(): Boolean =
             UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB
 
+    fun isThemeLight(): Boolean =
+            UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB
+                    || UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB
+
     // TODO FIXME remove
     fun getHazards(url: String): String = url.parse("<!-- AddThis Button END --> {3}<hr /><br />(.*?)</div>")
 

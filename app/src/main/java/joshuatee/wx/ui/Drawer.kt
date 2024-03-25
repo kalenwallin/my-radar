@@ -37,6 +37,7 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
+import joshuatee.wx.util.Utility
 
 class Drawer(
         val activity: Activity,
@@ -68,6 +69,11 @@ class Drawer(
             val colorForWhite = ContextCompat.getColor(activity, R.color.primary_blue)
             headerLayout.setBackgroundColor(colorForWhite)
             tint = ColorStateList.valueOf(colorForWhite)
+        }
+        if (Utility.isThemeLight()) {
+            navigationView.backgroundTintList = ColorStateList.valueOf(Color.WHITE)
+        } else {
+            navigationView.backgroundTintList = ColorStateList.valueOf(Color.BLACK)
         }
         //
         // Status text for Warning/watch count if configured
