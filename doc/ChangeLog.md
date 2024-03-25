@@ -5,6 +5,8 @@
 ## 55876 2024_03_25
 
 * [REF] remove compose until needed (app size grows by 8MB)
+* [REF] move some methods to new files
+* [REF] lint
 
 ## 55875 2024_03_25
 
