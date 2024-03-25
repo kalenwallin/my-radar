@@ -36,7 +36,6 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.ObjectToolbar
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 
 abstract class AudioPlayActivity : AppCompatActivity() {

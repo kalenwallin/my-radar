@@ -27,7 +27,6 @@ import android.view.View
 import joshuatee.wx.util.ImageMap
 import joshuatee.wx.MyApplication
 import joshuatee.wx.radar.NexradRenderTextObject
-import joshuatee.wx.util.Utility
 
 class ObjectImageMap(
         val activity: Activity,

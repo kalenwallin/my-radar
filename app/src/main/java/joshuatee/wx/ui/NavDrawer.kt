@@ -34,7 +34,6 @@ import android.widget.TextView
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.drawerlayout.widget.DrawerLayout
 import joshuatee.wx.R
-import joshuatee.wx.util.Utility
 
 class NavDrawer(val activity: Activity, private var labels: List<String>) {
 

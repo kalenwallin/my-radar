@@ -37,7 +37,6 @@ import joshuatee.wx.R
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityNavDrawer
-import joshuatee.wx.util.Utility
 
 class Drawer(
         val activity: Activity,

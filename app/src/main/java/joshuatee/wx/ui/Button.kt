@@ -27,7 +27,6 @@ import android.graphics.PorterDuff
 import android.view.View
 import com.google.android.material.button.MaterialButton
 import joshuatee.wx.setPadding
-import joshuatee.wx.util.Utility
 
 class Button(context: Context, title: String, icon: Int) : Widget {
 

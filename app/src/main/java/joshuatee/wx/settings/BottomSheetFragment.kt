@@ -35,7 +35,6 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import joshuatee.wx.ui.Text
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.Utility
 
 class BottomSheetFragment(
         private val actContext: Context,
