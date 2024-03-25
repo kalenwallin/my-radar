@@ -4,7 +4,7 @@
 
 ## 55876 2024_03_25
 
-*
+* [REF] remove compose until needed (app size grows by 8MB)
 
 ## 55875 2024_03_25
 
