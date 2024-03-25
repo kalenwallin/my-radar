@@ -130,9 +130,6 @@ object Utility {
     // FIXME deprecate these
     fun readPref(key: String, value: String): String = MyApplication.preferences.getString(key, value)!!
 
-    // TODO FIXME remove
-    fun getHazards(url: String): String = url.parse("<!-- AddThis Button END --> {3}<hr /><br />(.*?)</div>")
-
     fun fromHtml(source: String): String =
             Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY).toString()
 
