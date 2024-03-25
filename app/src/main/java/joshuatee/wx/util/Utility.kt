@@ -52,10 +52,6 @@ object Utility {
         return diagnostics
     }
 
-    fun logDownload(s: String) {
-        UtilityLog.d("WXDOWNLOAD", s)
-    }
-
     fun getVersion(context: Context): String = try {
         context.packageManager.getPackageInfo(context.packageName, 0).versionName
     } catch (e: Exception) {

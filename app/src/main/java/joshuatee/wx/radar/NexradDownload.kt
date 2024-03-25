@@ -190,7 +190,7 @@ class NexradDownload {
             // experimentation has shown that L2REF and L2VEL lowest tiles are at the start of the
             // file so "Range" HTTP header is used to download just what is needed based on prod
             // requested
-            Utility.logDownload("getInputStreamFromUrlL2: $url")
+            UtilityLog.download("getInputStreamFromUrlL2: $url")
             if (url == "") {
                 return null
             }
