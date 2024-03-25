@@ -27,7 +27,6 @@ import android.content.Context
 import android.content.res.Configuration
 import android.text.Html
 import androidx.preference.PreferenceManager
-import joshuatee.wx.parse
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
