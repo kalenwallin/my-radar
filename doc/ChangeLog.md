@@ -2,10 +2,15 @@
 
 # Developer ChangeLog
 
+## 55876 2024_03_25
+
+*
+
 ## 55875 2024_03_25
 
 * [REF] cleanup from 55874
-* [FIX] migration to API34 required NavigationView background to be hardcoded in Drawer.kt
+* [FIX] migration to API34 (or a newer material lib, etc) required NavigationView background to be
+  hardcoded in Drawer.kt
 * [ADD] enable compose
 * [REF] fix build
   warning `warning: [options] source value 8 is obsolete and will be removed in a future release`
