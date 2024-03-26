@@ -2,9 +2,10 @@
 
 # Developer ChangeLog
 
-## 55877 2024_03_25
+## 55877 2024_03_26
 
-*
+* [ADD] add support for Nexrad "KHDC" for Service Change Notice 24-11 Hammond, LA WSR-88D (KHDC)
+  to Begin NEXRAD Level III Product Dissemination on or around March 31, 2024.
 
 ## 55876 2024_03_25
 
