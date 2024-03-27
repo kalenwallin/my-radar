@@ -2,9 +2,12 @@
 
 # Developer ChangeLog
 
-## 55878 2024_03_26
+## 55878 2024_03_27
 
-*
+* In support of **SCN24-02: New Forecast Product “Offshore Waters Forecast for SW N Atlantic Ocean”
+  Will Start on March 26, 2024**
+  add `offnt5` and rename title for `offnt3`. These products are accessed via "National Text"
+  activity.
 
 ## 55877 2024_03_26
 
