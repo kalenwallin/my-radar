@@ -4,10 +4,12 @@
 
 ## 55878 2024_03_27
 
-* In support of **SCN24-02: New Forecast Product “Offshore Waters Forecast for SW N Atlantic Ocean”
+* [ADD] In support of **SCN24-02: New Forecast Product “Offshore Waters Forecast for SW N Atlantic
+  Ocean”
   Will Start on March 26, 2024**
   add `offnt5` and rename title for `offnt3`. These products are accessed via "National Text"
   activity.
+* [FIX] lint in UtilityTheme.setPrimaryColor by using different methods
 
 ## 55877 2024_03_26
 
