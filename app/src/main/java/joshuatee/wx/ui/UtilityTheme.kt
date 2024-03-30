@@ -40,6 +40,7 @@ object UtilityTheme {
         return primaryColor
     }
 
+    // This supports changing color theme dynamically, without an app restart is required
     fun setPrimaryColor(context: Context) {
         val attrs = intArrayOf(androidx.appcompat.R.attr.colorPrimary, androidx.appcompat.R.attr.colorPrimaryDark, androidx.appcompat.R.attr.colorAccent)
         val ta = context.theme.obtainStyledAttributes(attrs)
