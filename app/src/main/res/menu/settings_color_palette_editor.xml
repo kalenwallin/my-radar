@@ -34,5 +34,3 @@
         android:title="@string/label_reset"
         app:showAsAction="never" />
 </menu>
-
-
