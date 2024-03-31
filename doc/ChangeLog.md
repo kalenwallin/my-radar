@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55878 2024_03_27
+## 55878 2024_03_31
 
 * [ADD] In support of **SCN24-02: New Forecast Product “Offshore Waters Forecast for SW N Atlantic
   Ocean”
@@ -10,6 +10,7 @@
   add `offnt5` and rename title for `offnt3`. These products are accessed via "National Text"
   activity.
 * [FIX] lint in UtilityTheme.setPrimaryColor by using different methods
+* [REF] native code formatting
 
 ## 55877 2024_03_26
 
