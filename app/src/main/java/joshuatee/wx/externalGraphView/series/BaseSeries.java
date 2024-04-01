@@ -175,7 +175,7 @@ public abstract class BaseSeries<E extends DataPointInterface> implements Series
         if (from <= getLowestValueX() && until >= getHighestValueX()) {
             return mData.iterator();
         } else {
-            return new Iterator<E>() {
+            return new Iterator<>() {
                 final Iterator<E> org = mData.iterator();
                 E nextValue = null;
                 E nextNextValue = null;
