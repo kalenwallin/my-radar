@@ -170,17 +170,18 @@ object UtilityTts {
         }
         val txt = UtilityTtsTranslations.translateAbbreviation(txtF)
         val myHashRender = HashMap<String, String>()
-        val musicDir = context.getExternalFilesDir(Environment.DIRECTORY_MUSIC)
-        val wxDir = File(musicDir, GlobalVariables.PACKAGE_NAME)
-        if (!wxDir.exists() && !wxDir.mkdirs()) {
-            return
-        }
+//        val musicDir = context.getExternalFilesDir(Environment.DIRECTORY_MUSIC)
+//        val wxDir = File(musicDir, GlobalVariables.PACKAGE_NAME)
+//        if (!wxDir.exists() && !wxDir.mkdirs()) {
+//            return
+//        }
         val chunks = splitInChunks(Utility.fromHtml(txt))
         fileCount = chunks.size
         (0 until fileCount).forEach {
             myHashRender.clear()
             myHashRender[TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID] = it.toString() + prod
-            val fileName = File(wxDir, FILENAME + it.toString()).absolutePath
+//            val fileName = File(wxDir, FILENAME + it.toString()).absolutePath
+            val fileName = File(context.filesDir, FILENAME + it.toString()).absolutePath
             ttobjGlobal!!.synthesizeToFile(chunks[it], myHashRender, fileName)
         }
     }
@@ -201,13 +202,14 @@ object UtilityTts {
     }
 
     private fun playMediaPlayerFile(context: Context, fileNum: Int) {
-        val musicDir = context.getExternalFilesDir(Environment.DIRECTORY_MUSIC)
-        val wxDir = File(musicDir, GlobalVariables.PACKAGE_NAME)
-        if (!wxDir.exists() && !wxDir.mkdirs()) {
-            return
-        }
+//        val musicDir = context.getExternalFilesDir(Environment.DIRECTORY_MUSIC)
+//        val wxDir = File(musicDir, GlobalVariables.PACKAGE_NAME)
+//        if (!wxDir.exists() && !wxDir.mkdirs()) {
+//            return
+//        }
         mediaPlayer?.reset()
-        val fileName = File(wxDir, FILENAME + fileNum.toString()).absolutePath
+//        val fileName = File(wxDir, FILENAME + fileNum.toString()).absolutePath
+        val fileName = File(context.filesDir, FILENAME + fileNum.toString()).absolutePath
         val uri = Uri.parse("file://$fileName")
         try {
             mediaPlayer?.setDataSource(context, uri)
