@@ -4,7 +4,7 @@
 
 ## 55879 2024_04_03
 
-*
+* [ADD] move to non-deprecated method "synthesizeToFile" in UtilityTts.kt
 
 ## 55878 2024_04_03
 
