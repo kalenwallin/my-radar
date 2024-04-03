@@ -15,7 +15,7 @@
   activity.
 * [FIX] lint in UtilityTheme.setPrimaryColor by using different methods
 * [REF] native code formatting
-* [ADD] move Text to speech data files into private storage to remove the need for this:
+* [ADD] move Text To Speech (TTS) data files into private storage to remove the need for this:
   android.permission.WRITE_EXTERNAL_STORAGE
 
 ## 55877 2024_03_26
