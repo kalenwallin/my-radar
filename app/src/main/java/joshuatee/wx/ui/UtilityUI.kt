@@ -24,18 +24,21 @@ package joshuatee.wx.ui
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
 import android.util.TypedValue
+import android.view.WindowInsets
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import joshuatee.wx.R
-import joshuatee.wx.swap
 import joshuatee.wx.MyApplication
+import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.swap
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import kotlin.math.pow
 import kotlin.math.sqrt
+
 
 object UtilityUI {
 
@@ -85,6 +88,23 @@ object UtilityUI {
         } else {
             UtilityLog.d("wxsize", "error in getting status bar height")
             0
+        }
+    }
+
+    fun statusBarHeight2(activity: Activity): Int {
+        if (Build.VERSION.SDK_INT >= 30) {
+            val windowInsets: WindowInsets = activity.window.decorView.rootWindowInsets
+            val statusBarHeight = windowInsets.getInsets(WindowInsets.Type.statusBars()).top
+            return statusBarHeight
+        } else {
+            val resourceId = activity.resources.getIdentifier("status_bar_height", "dimen", "android")
+            return if (resourceId > 0) {
+                UtilityLog.d("wxsize", activity.resources.getDimensionPixelSize(resourceId).toString())
+                activity.resources.getDimensionPixelSize(resourceId)
+            } else {
+                UtilityLog.d("wxsize", "error in getting status bar height")
+                0
+            }
         }
     }
 
