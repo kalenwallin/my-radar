@@ -30,7 +30,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 
 class NexradStatePane(
         val activity: VideoRecordActivity,
@@ -73,7 +72,7 @@ class NexradStatePane(
                             2 - UtilityUI.statusBarHeight(activity) / 2 -
                             (UtilityUI.navigationBarHeight(activity) / 2.0).toInt()
                 if (UIPreferences.radarToolbarTransparent && !UIPreferences.radarImmersiveMode) {
-                    UtilityLog.d("wxsize", MyApplication.dm.heightPixels.toString())
+                    // UtilityLog.d("wxsize", MyApplication.dm.heightPixels.toString())
                     params.height = MyApplication.dm.heightPixels / 2
                 }
                 params.width = MyApplication.dm.widthPixels / 2
