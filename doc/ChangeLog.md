@@ -2,9 +2,17 @@
 
 # Developer ChangeLog
 
-## 55879 2024_04_03
+## 55879 2024_04_04
 
 * [ADD] move to non-deprecated method "synthesizeToFile" in UtilityTts.kt
+* [ADD] make changes in the following files to avoid computing pane sizes in quad pane nexrad (use
+  layout from dual pane)
+
+```
+	modified:   app/src/main/java/joshuatee/wx/radar/NexradStatePane.kt
+	modified:   app/src/main/res/layout/activity_uswxoglmultipane_quad_immersive.xml
+	modified:   app/src/main/res/layout/activity_uswxoglmultipane_quad_immersive_white.xml
+```
 
 ## 55878 2024_04_03
 
