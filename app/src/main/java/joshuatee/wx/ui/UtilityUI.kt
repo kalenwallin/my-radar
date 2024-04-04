@@ -83,7 +83,7 @@ object UtilityUI {
     fun statusBarHeight(context: Context): Int {
         val resourceId = context.resources.getIdentifier("status_bar_height", "dimen", "android")
         return if (resourceId > 0) {
-            UtilityLog.d("wxsize", context.resources.getDimensionPixelSize(resourceId).toString())
+            UtilityLog.d("wxsize2", context.resources.getDimensionPixelSize(resourceId).toString())
             context.resources.getDimensionPixelSize(resourceId)
         } else {
             UtilityLog.d("wxsize", "error in getting status bar height")
@@ -91,18 +91,19 @@ object UtilityUI {
         }
     }
 
-    fun statusBarHeight2(activity: Activity): Int {
+    fun statusBarHeightNew(activity: Activity): Int {
         if (Build.VERSION.SDK_INT >= 30) {
             val windowInsets: WindowInsets = activity.window.decorView.rootWindowInsets
             val statusBarHeight = windowInsets.getInsets(WindowInsets.Type.statusBars()).top
+            UtilityLog.d("wxsize2", statusBarHeight.toString())
             return statusBarHeight
         } else {
             val resourceId = activity.resources.getIdentifier("status_bar_height", "dimen", "android")
             return if (resourceId > 0) {
-                UtilityLog.d("wxsize", activity.resources.getDimensionPixelSize(resourceId).toString())
+                UtilityLog.d("wxsize1", activity.resources.getDimensionPixelSize(resourceId).toString())
                 activity.resources.getDimensionPixelSize(resourceId)
             } else {
-                UtilityLog.d("wxsize", "error in getting status bar height")
+                UtilityLog.d("wxsize0", "error in getting status bar height")
                 0
             }
         }
