@@ -60,8 +60,9 @@ class NexradStatePane(
             relativeLayouts.add(activity.findViewById(relativeLayoutResIdList[it]))
             relativeLayouts.last().addView(wxglSurfaceViews[it])
             //
-            // setup special sizing for multipane
+            // setup special sizing for quad
             //
+
             if (numberOfPanes == 4) {
                 val params = relativeLayouts[it].layoutParams
                 if (UIPreferences.radarImmersiveMode || UIPreferences.radarToolbarTransparent)
