@@ -80,6 +80,8 @@ object UtilityUI {
         return value
     }
 
+
+    // distance tool, quad pane, image map,
     fun statusBarHeight(context: Context): Int {
         val resourceId = context.resources.getIdentifier("status_bar_height", "dimen", "android")
         return if (resourceId > 0) {
@@ -91,6 +93,8 @@ object UtilityUI {
         }
     }
 
+    // quad pane: Caused by: java.lang.NullPointerException: getRootWindowInsets(...) must not be null
+    // view is not attached
     fun statusBarHeightNew(activity: Activity): Int {
         if (Build.VERSION.SDK_INT >= 30) {
             val windowInsets: WindowInsets = activity.window.decorView.rootWindowInsets
