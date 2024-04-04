@@ -8,14 +8,15 @@ joshua.tee@gmail.com
 
 package joshuatee.wx.telecine
 
+import android.app.Activity
 import android.content.Context
 
 class TelecineService {
 
     private var recordingSession: RecordingSession? = null
 
-    fun start(context: Context) {
-        recordingSession = RecordingSession(context)
+    fun start(activity: Activity) {
+        recordingSession = RecordingSession(activity)
         recordingSession!!.showOverlay()
     }
 }
