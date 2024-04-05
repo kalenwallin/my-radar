@@ -10,10 +10,8 @@ This class is used for the drawing tool accessible from the screen recording too
 package joshuatee.wx.fingerdraw
 
 import android.app.Activity
-import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import android.widget.Button
@@ -60,10 +58,10 @@ class DrawView : View {
     private val drawListener = DrawListener()
 
     /** this constructor allows us to use this in an xml layout  */
-    constructor(activity: Activity, attribs: AttributeSet) : super(activity, attribs) {
-        this.activity = activity
-        setup()
-    }
+//    constructor(activity: Activity, attribs: AttributeSet) : super(activity, attribs) {
+//        this.activity = activity
+//        setup()
+//    }
 
     /** default constructor  */
     constructor(activity: Activity) : super(activity) {

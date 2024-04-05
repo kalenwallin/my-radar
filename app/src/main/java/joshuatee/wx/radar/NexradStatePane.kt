@@ -23,12 +23,9 @@ package joshuatee.wx.radar
 
 import android.content.Context
 import android.view.View
-import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 
 class NexradStatePane(

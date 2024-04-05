@@ -9,7 +9,6 @@ joshua.tee@gmail.com
 package joshuatee.wx.telecine
 
 import android.app.Activity
-import android.content.Context
 
 class TelecineService {
 

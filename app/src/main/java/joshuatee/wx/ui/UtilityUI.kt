@@ -114,19 +114,19 @@ object UtilityUI {
     }
 
     // only used to size multipane radar
-    fun navigationBarHeight(context: Context): Int {
-        val resourceId = context.resources.getIdentifier("navigation_bar_height", "dimen", "android")
-        // assume no nav bar in Android 13
-//        if (Build.VERSION.SDK_INT > 32) {
-//            return 0
+//    fun navigationBarHeight(context: Context): Int {
+//        val resourceId = context.resources.getIdentifier("navigation_bar_height", "dimen", "android")
+//        // assume no nav bar in Android 13
+////        if (Build.VERSION.SDK_INT > 32) {
+////            return 0
+////        }
+//        return if (resourceId > 0) {
+//            // context.resources.getDimensionPixelSize(resourceId)
+//            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, context.resources.getDimensionPixelSize(resourceId).toFloat(), MyApplication.dm).toInt()
+//        } else {
+//            0
 //        }
-        return if (resourceId > 0) {
-            // context.resources.getDimensionPixelSize(resourceId)
-            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, context.resources.getDimensionPixelSize(resourceId).toFloat(), MyApplication.dm).toInt()
-        } else {
-            0
-        }
-    }
+//    }
 
     fun spToPx(sp: Int, context: Context): Float =
             TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp.toFloat(), context.resources.displayMetrics)
