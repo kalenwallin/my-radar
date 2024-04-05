@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55879 2024_04_04
+## 55879 2024_04_05
 
 * [ADD] move to non-deprecated method "synthesizeToFile" in UtilityTts.kt
 * [ADD] make changes in the following files to avoid computing pane sizes in quad pane nexrad (use
