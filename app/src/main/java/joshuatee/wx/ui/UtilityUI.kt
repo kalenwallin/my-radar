@@ -96,14 +96,14 @@ object UtilityUI {
     // quad pane: Caused by: java.lang.NullPointerException: getRootWindowInsets(...) must not be null
     // view is not attached
     fun statusBarHeightNew(activity: Activity): Int {
-        if (Build.VERSION.SDK_INT >= 30) {
+        return if (Build.VERSION.SDK_INT >= 30) {
             val windowInsets: WindowInsets = activity.window.decorView.rootWindowInsets
             val statusBarHeight = windowInsets.getInsets(WindowInsets.Type.statusBars()).top
             UtilityLog.d("wxsize2", statusBarHeight.toString())
-            return statusBarHeight
+            statusBarHeight
         } else {
             val resourceId = activity.resources.getIdentifier("status_bar_height", "dimen", "android")
-            return if (resourceId > 0) {
+            if (resourceId > 0) {
                 UtilityLog.d("wxsize1", activity.resources.getDimensionPixelSize(resourceId).toString())
                 activity.resources.getDimensionPixelSize(resourceId)
             } else {
