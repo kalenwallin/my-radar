@@ -2,9 +2,10 @@
 
 # Developer ChangeLog
 
-## 55880 2024_04_05
+## 55880 2024_04_06
 
-*
+* [REF] lint
+* [ADD] migrate to new UtilityUI.statusBarHeight
 
 ## 55879 2024_04_05
 
