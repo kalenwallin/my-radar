@@ -33,7 +33,7 @@
 extern "C" {
 #endif
 
-JNIEXPORT JNICALL jint Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
+JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
     JNIEnv *,
     jobject,
     jstring,
