@@ -44,15 +44,9 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genTriangle(
     jdouble * x_arr = (*env)->GetDoubleArrayElements(env, x, 0);
     jdouble * y_arr = (*env)->GetDoubleArrayElements(env, y, 0);
     jbyte * col_arr = (*env)->GetByteArrayElements(env, col, 0);
-//    double point_x;
-//    double point_y;
-//    float pix_y_d;
-//    float pix_x_d;
     int l_count = 0;
     int c_count = 0;
     int ix_count = 0;
-//    float test1;
-//    float test2;
     double W_180_DIV_PI = 180.0 / M_PI;
     double W_PI_DIV_360 = M_PI / 360.0 ;
     double W_PI_DIV_4 = M_PI / 4.0;
