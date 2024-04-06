@@ -58,16 +58,9 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
     jdouble * y_arr = (*env)->GetDoubleArrayElements(env, y, 0);
     jint * col_arrInt = (*env)->GetIntArrayElements(env, colorIntArray, 0);
     jbyte col_arr[3];
-//    double point_x;
-//    double point_y;
-//    float pix_y_d;
-//    float pix_x_d;
-//    int i_count = 0;
     int l_count = 0;
     int c_count = 0;
     int ix_count = 0;
-//    float test1;
-//    float test2;
     float twicePi = 2.0f * M_PI;
     double W_180_DIV_PI = 180.0 / M_PI;
     double W_PI_DIV_360 = M_PI / 360.0 ;
