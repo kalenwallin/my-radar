@@ -81,7 +81,7 @@ object UtilityUI {
     }
 
 
-    // distance tool, quad pane, image map,
+    // distance tool, image map,
     fun statusBarHeight(context: Context): Int {
         val resourceId = context.resources.getIdentifier("status_bar_height", "dimen", "android")
         return if (resourceId > 0) {
