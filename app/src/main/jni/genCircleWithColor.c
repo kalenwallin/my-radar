@@ -91,8 +91,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
             lBuff[l_count++] = pix_x_d + (len * cos((i + 1) *  twicePi / triangleAmount));
             lBuff[l_count++] = -1.0 * pix_y_d + (len * sin((i + 1) * twicePi / triangleAmount));
             iBuff[ix_count] = ix_count;
-            iBuff[ix_count+1] = ix_count + 1;
-            iBuff[ix_count+2] = ix_count + 2;
+            iBuff[ix_count + 1] = ix_count + 1;
+            iBuff[ix_count + 2] = ix_count + 2;
             ix_count += 3;
             cBuff[c_count] = col_arr[0];
             cBuff[c_count + 1] = col_arr[1];
