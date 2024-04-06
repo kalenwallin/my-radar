@@ -51,12 +51,10 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genTriangle(
     double W_PI_DIV_360 = M_PI / 360.0 ;
     double W_PI_DIV_4 = M_PI / 4.0;
     for (int i_count = 0; i_count < count; i_count++) {
-        double point_x = x_arr[i_count];
-        double point_y = y_arr[i_count];
-        float test1 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + point_x * W_PI_DIV_360));
+        float test1 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + x_arr[i_count] * W_PI_DIV_360));
         float test2 = W_180_DIV_PI * log(tan(W_PI_DIV_4 + centerX * W_PI_DIV_360));
         float pix_y_d = -1.0 * ((test1 - test2) *  oneDegreeScaleFactor) + yImageCenterPixels;
-        float pix_x_d = -1.0 * ((point_y - centerY) * oneDegreeScaleFactor) + xImageCenterPixels;
+        float pix_x_d = -1.0 * ((y_arr[i_count] - centerY) * oneDegreeScaleFactor) + xImageCenterPixels;
         lBuff[l_count] = pix_x_d;
         lBuff[l_count + 1] = -1.0 * pix_y_d;
         lBuff[l_count + 2] = pix_x_d - len;
