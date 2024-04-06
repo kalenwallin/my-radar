@@ -22,15 +22,15 @@
 #include "genCircleWithColor.h"
 
 jbyte red(int color) {
-    return ((color >> 16) & 0xFF);
+    return (color >> 16) & 0xFF;
 }
 
 jbyte green(int color) {
-    return ((color >> 8) & 0xFF);
+    return (color >> 8) & 0xFF;
 }
 
 jbyte blue(int color) {
-    return (color & 0xFF);
+    return color & 0xFF;
 }
 
 JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
