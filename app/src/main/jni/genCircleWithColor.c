@@ -62,7 +62,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
     double point_y;
     float pix_y_d;
     float pix_x_d;
-    int i_count = 0;
+//    int i_count = 0;
     int l_count = 0;
     int c_count = 0;
     int ix_count = 0;
@@ -73,7 +73,7 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genCircleWithColor(
     double W_PI_DIV_360 = M_PI / 360.0 ;
     double W_PI_DIV_4 = M_PI / 4.0;
     len *= 0.50;
-    for (i_count = 0; i_count < count; i_count++) {
+    for (int i_count = 0; i_count < count; i_count++) {
         col_arr[0] = red(col_arrInt[i_count]);
         col_arr[1] = green(col_arrInt[i_count]);
         col_arr[2] = blue(col_arrInt[i_count]);
