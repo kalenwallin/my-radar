@@ -22,6 +22,7 @@
 package joshuatee.wx.settings
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Bundle
@@ -88,6 +89,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
     private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>
     private lateinit var settingsLocationGenericSwitches: SettingsLocationGenericSwitches
 
+    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_location_generic, R.menu.settings_location_generic_bottom, true)
         locationNumber = intent.getStringArrayExtra(LOC_NUM)!![0]

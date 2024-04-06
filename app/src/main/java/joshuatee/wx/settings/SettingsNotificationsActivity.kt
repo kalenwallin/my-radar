@@ -22,6 +22,7 @@
 package joshuatee.wx.settings
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.media.RingtoneManager
@@ -55,6 +56,7 @@ class SettingsNotificationsActivity : BaseActivity() {
     private lateinit var box: VBox
     private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>
 
+    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         setTitle("Notifications", GlobalVariables.PREFERENCES_HELP_TITLE)

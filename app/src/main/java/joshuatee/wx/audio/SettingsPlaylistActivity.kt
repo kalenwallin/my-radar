@@ -61,6 +61,7 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
     private lateinit var diaAfd: ObjectDialogue
     private lateinit var recyclerView: RecyclerViewGeneric
 
+    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_recyclerview_playlist, R.menu.settings_playlist, true)
         setTitle("PlayList", "Tap item to play, view, delete or move.")

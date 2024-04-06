@@ -21,6 +21,7 @@
 
 package joshuatee.wx.settings
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
@@ -58,6 +59,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
     private lateinit var palTitle: EditText
     private lateinit var palContent: EditText
 
+    @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_settings_color_palette_editor, R.menu.settings_color_palette_editor, true)
         arguments = intent.getStringArrayExtra(URL)!!
