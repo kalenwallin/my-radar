@@ -13,7 +13,6 @@
 	modified:   app/src/main/java/joshuatee/wx/externalColorChooser/ValueBar.kt
 	modified:   app/src/main/res/values/attrs.xml
 ```
-
 * [ADD] migrate to new UtilityUI.statusBarHeight
 
 ## 55879 2024_04_05
