@@ -20,6 +20,7 @@ internal class TileAdapter(
 ) : RecyclerView.Adapter<RecyclerViewHolders>(), ItemTouchHelperAdapter {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerViewHolders {
+//        val layoutView = LayoutInflater.from(parent.context).inflate(R.layout.cardview_tiles, parent, false)
         val layoutView = LayoutInflater.from(parent.context).inflate(R.layout.cardview_tiles, null)
         return RecyclerViewHolders(layoutView, itemList)
     }
