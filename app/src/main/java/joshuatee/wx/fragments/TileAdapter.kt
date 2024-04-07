@@ -29,7 +29,8 @@ internal class TileAdapter(
         val bitmap = UtilityImg.loadBitmap(context, itemList[position].photo, false)
         val layoutParams = holder.imageView.layoutParams
         layoutParams.width = MyApplication.dm.widthPixels / tilesPerRow
-        layoutParams.height = layoutParams.width * bitmap.height / bitmap.width
+//        layoutParams.height = layoutParams.width * bitmap.height / bitmap.width
+        layoutParams.height = MyApplication.dm.widthPixels / tilesPerRow
         with(holder) {
             imageView.layoutParams = layoutParams
             imageView.setImageBitmap(bitmap)
