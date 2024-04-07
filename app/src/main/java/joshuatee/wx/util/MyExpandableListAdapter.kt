@@ -24,7 +24,8 @@ class MyExpandableListAdapter(act: Activity, private val groups: SparseArray<Gro
         var convertView = view
         val children = getChild(groupPosition, childPosition) as String
         if (convertView == null) {
-            convertView = inflater.inflate(R.layout.listrow_details, null)
+//            convertView = inflater.inflate(R.layout.listrow_details, null)
+            convertView = inflater.inflate(R.layout.listrow_details, parent, false)
         }
         val text: TextView = convertView!!.findViewById(R.id.textView1)
         val linearLayout: LinearLayout = convertView.findViewById(R.id.linearLayout)
