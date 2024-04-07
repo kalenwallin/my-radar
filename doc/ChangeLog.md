@@ -4,6 +4,7 @@
 
 ## 55880 2024_04_06
 
+* [REF] In nexrad layout remove unnecessary layouts
 * [REF] lint, including the following
 
 ```
