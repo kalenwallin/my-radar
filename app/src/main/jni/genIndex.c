@@ -42,8 +42,8 @@ JNIEXPORT void JNICALL Java_joshuatee_wx_Jni_genIndex(
         remainder = total_bins - breakSize * chunk_count;
         chunk_count++;
     }
-    int chunk_index = 0;
-    for (chunk_index = 0; chunk_index < chunk_count; chunk_index++) {
+//    int chunk_index = 0;
+    for (int chunk_index = 0; chunk_index < chunk_count; chunk_index++) {
         incr = 0;
         if (chunk_index == (chunk_count - 1)) {
             breakSize = remainder;
