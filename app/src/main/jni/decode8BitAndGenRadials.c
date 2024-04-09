@@ -65,7 +65,6 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
     int level_count = 0;
     float bin_start;
     int color_for = 0;
-    float bin_size_times_level_count;
     double W_180_DIV_PI = 180.0 / M_PI;
     jfloat * rBuff = (*env)->GetDirectBufferAddress(env, radarBuffer);
     jbyte * cBuff = (*env)->GetDirectBufferAddress(env, colorBuffer);
@@ -138,7 +137,7 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
             if (cur_level == level) {
                 level_count += 1;
             } else {
-                bin_size_times_level_count = binSize * level_count;
+                float bin_size_times_level_count = binSize * level_count;
 
                 rBuff[r_i++] = bin_start * angleVCos;
                 rBuff[r_i++] = bin_start * angleVSin;
