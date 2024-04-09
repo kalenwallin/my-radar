@@ -64,7 +64,6 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
     int level = 0;
     int level_count = 0;
     float bin_start;
-    int bin = 0;
     int color_for = 0;
     float bin_size_times_level_count;
     double W_180_DIV_PI = 180.0 / M_PI;
@@ -134,7 +133,7 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
         double angleVSin = sin(angle_v / W_180_DIV_PI);
         double angleCos = cos(angle / W_180_DIV_PI);
         double angleSin = sin(angle / W_180_DIV_PI);
-        for (bin = 0; bin < number_of_rle_halfwords; bin++) {
+        for (int bin = 0; bin < number_of_rle_halfwords; bin++) {
             cur_level = (unsigned char) oBuff[o_idx++];
             if (cur_level == level) {
                 level_count += 1;
