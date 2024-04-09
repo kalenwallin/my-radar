@@ -90,12 +90,6 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
     size_t fread_return = fread(iBuff, sizeof(char), length, fp_src);
     if (fread_return != length) {
         return -1;
-        //} else {
-        //   if (feof(fp_src))
-        //      printf("error reading file: unexpected end of file\n");
-        //   else if (ferror(fp_src)) {
-        //      perror("error reading file");
-        //}
     }
     BZ2_bzBuffToBuffDecompress((char *) oBuff, (unsigned int *) &ret_size, (char *) iBuff, length, 1, 0);  // 1 for small, 0 verbosity
     int o_idx = 20;
