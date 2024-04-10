@@ -32,7 +32,6 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.ObjectToolbar
 import joshuatee.wx.ui.UtilityToolbar
 import joshuatee.wx.ui.UtilityUI
-import joshuatee.wx.util.UtilityLog
 
 abstract class AudioPlayActivity : AppCompatActivity() {
 
@@ -102,12 +101,8 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         ttsTxt = txt
         when (item) {
             R.id.action_read_aloud -> {
-                if (isStoragePermissionGranted) {
-                    UtilityTts.synthesizeTextAndPlay(this, txt, prod)
-                    pause.setIcon(GlobalVariables.ICON_PAUSE)
-                } else {
-                    UtilityLog.d("wx", "perm to write to storage was not granted")
-                }
+                UtilityTts.synthesizeTextAndPlay(this, txt, prod)
+                pause.setIcon(GlobalVariables.ICON_PAUSE)
             }
 
             R.id.action_stop -> {
@@ -140,11 +135,6 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         UtilityTts.shutdownTts()
         super.onDestroy()
     }
-
-    private val isStoragePermissionGranted: Boolean
-        get() {
-            return true
-        }
 
 //    private val isStoragePermissionGranted: Boolean
 //        get() {
