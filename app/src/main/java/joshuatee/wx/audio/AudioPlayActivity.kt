@@ -135,29 +135,4 @@ abstract class AudioPlayActivity : AppCompatActivity() {
         UtilityTts.shutdownTts()
         super.onDestroy()
     }
-
-//    private val isStoragePermissionGranted: Boolean
-//        get() {
-//            if (Build.VERSION.SDK_INT >= 33) {
-//                return true
-//            }
-//            return if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-//                true
-//            } else {
-//                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), 1)
-//                false
-//            }
-//        }
-
-//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
-//        when (requestCode) {
-//            1 -> {
-//                // If request is cancelled, the result arrays are empty.
-//                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-//                    UtilityTts.synthesizeTextAndPlay(applicationContext, ttsTxt, ttsProd)
-//                    pause.setIcon(GlobalVariables.ICON_PAUSE)
-//                }
-//            }
-//        }
-//    }
 }
