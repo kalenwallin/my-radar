@@ -329,7 +329,7 @@ public class Viewport {
             if (!mIsScrollable || mScalingActive) return false;
 
             // Scrolling uses math based on the viewport (as opposed to math using pixels).
-            /**
+            /*
              * Pixel offset is the offset in screen pixels, while viewport offset is the
              * offset within the current viewport. For additional information on surface sizes
              * and pixel offsets, see the docs for {@link computeScrollSurfaceSize()}. For
