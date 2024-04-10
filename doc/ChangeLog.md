@@ -2,9 +2,15 @@
 
 # Developer ChangeLog
 
-## 55881 2024_04_08
+## 55881 2024_04_10
 
 * [REF] lint
+* [ADD] tool update
+
+```
+-        classpath 'com.android.tools.build:gradle:8.3.1'
++        classpath 'com.android.tools.build:gradle:8.3.2'
+```
 
 ## 55880 2024_04_07
 
