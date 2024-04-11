@@ -2,9 +2,15 @@
 
 # Developer ChangeLog
 
-## 55882 2024_04_10
+## 55882 2024_04_11
 
-*
+* [ADD] per user request add the following to notification filters
+
+```
+"Coastal Flood Warning",
+"Coastal Flood Watch",
+"Coastal Flood Advisory"
+```
 
 ## 55881 2024_04_10
 
