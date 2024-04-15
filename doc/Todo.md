@@ -2,6 +2,8 @@
 
 ## Refactor
 
+* [REF] rename to UtilityHourly
+* [ADD] option to not show graph in hourly
 * [ADD] https://developer.android.com/studio/write/lint#config
 * [REF] remove usage of legacy java.util.Calendar
 
