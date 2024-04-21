@@ -2,14 +2,28 @@
 
 # Developer ChangeLog
 
-## 55882 2024_04_11
+## 55882 2024_04_21
 
+* [ADD] add dev option to show hourly graph
 * [ADD] per user request add the following to notification filters
 
 ```
 "Coastal Flood Warning",
 "Coastal Flood Watch",
 "Coastal Flood Advisory"
+```
+
+* [ADD] okhttp update
+
+```
+-    implementation "com.squareup.okhttp3:okhttp:5.0.0-alpha.12"
++    implementation "com.squareup.okhttp3:okhttp:5.0.0-alpha.14"
+```
+
+* [REF] rename
+
+```
+	renamed:    app/src/main/java/joshuatee/wx/misc/UtilityUSHourly.kt -> app/src/main/java/joshuatee/wx/misc/UtilityHourly.kt
 ```
 
 ## 55881 2024_04_10

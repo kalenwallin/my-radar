@@ -23,7 +23,7 @@ package joshuatee.wx.util
 
 import java.util.Locale
 import android.content.Context
-import joshuatee.wx.misc.UtilityUSHourly
+import joshuatee.wx.misc.UtilityHourly
 import joshuatee.wx.audio.UtilityPlayList
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.settings.Location
@@ -51,7 +51,7 @@ object DownloadText {
             prod == "HWOLOC" -> text = byProduct(context, "hwo" + Location.wfo.lowercase(Locale.US))
             prod == "VFDLOC" -> text = byProduct(context, "vfd" + Location.wfo.lowercase(Locale.US))
             prod == "SUNMOON" -> text = "Sun/Moon data: Content is no longer available from upstream provider."
-            prod == "HOURLY" -> text = UtilityUSHourly.get(Location.currentLocation)[0]
+            prod == "HOURLY" -> text = UtilityHourly.get(Location.currentLocation)[0]
             prod == "QPF94E" -> {
                 val textUrl = "https://www.wpc.ncep.noaa.gov/qpf/ero.php?opt=curr&day=" + "1"
                 val html = textUrl.getHtmlWithNewLine()
