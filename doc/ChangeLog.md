@@ -2,9 +2,15 @@
 
 # Developer ChangeLog
 
-## 55883 2024_04_21
+## 55883 2024_04_24
 
-* [ADD]
+* [ADD] add dev option to scroll to top of main screen on restart/resume
+* [ADD] dep update
+
+```
+-    implementation 'androidx.core:core-ktx:1.12.0'
++    implementation 'androidx.core:core-ktx:1.13.0'
+```
 
 ## 55882 2024_04_21
 
