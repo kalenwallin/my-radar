@@ -2,13 +2,11 @@
 
 # Developer ChangeLog
 
-## 55884 2024_04_24
 
-* [FIX] National Text now shows play/pause button similar to other text viewing activities
-
-## 55885 2024_04_27
+## 55885 2024_04_28
 
 * [FIX] check for null in NexradRenderTextObject.addSpotter
+* [FIX] National Text now shows play/pause button similar to other text viewing activities
 
 ## 55884 2024_04_27
 
