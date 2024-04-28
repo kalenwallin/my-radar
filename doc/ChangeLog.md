@@ -4,7 +4,7 @@
 
 ## 55884 2024_04_24
 
-* [ADD]
+* [FIX] National Text now shows play/pause button similar to other text viewing activities
 
 ## 55885 2024_04_27
 
