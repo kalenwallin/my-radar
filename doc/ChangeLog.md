@@ -8,7 +8,7 @@
 
 ## 55885 2024_04_27
 
-* [ADD]
+* [FIX] check for null in NexradRenderTextObject.addSpotter
 
 ## 55884 2024_04_27
 
