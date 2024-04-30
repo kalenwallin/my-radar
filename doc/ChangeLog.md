@@ -2,9 +2,15 @@
 
 # Developer ChangeLog
 
-## 55886 2024_04_28
+## 55886 2024_04_30
 
-* [ADD]
+* [FIX] NexradRenderConstruct.lines: check greater then zero (was commented out as analyzer suggests
+  it's always true)
+
+```
+Exception java.lang.ArithmeticException: divide by zero
+  at joshuatee.wx.radar.NexradRenderConstruct.lines (NexradRenderConstruct.kt:106)
+```
 
 ## 55885 2024_04_28
 
