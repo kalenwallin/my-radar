@@ -99,6 +99,7 @@ class NexradRenderConstruct(val context: Context, val state: NexradRenderState, 
         buffers.chunkCount = 1
         val totalBinsGeneric = points.size / 4
         var remainder = 0
+        @Suppress("KotlinConstantConditions")
         if (totalBinsGeneric < buffers.breakSize) {
             buffers.breakSize = totalBinsGeneric
             remainder = buffers.breakSize
