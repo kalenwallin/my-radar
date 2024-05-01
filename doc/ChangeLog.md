@@ -8,6 +8,7 @@
   joshuatee.wx.ui.SingleTextAdapterList.deleteItem (SingleTextAdapterList.kt:45)
   at joshuatee.wx.ui.ObjectRecyclerView.deleteItem (ObjectRecyclerView.kt:60)
   at joshuatee.wx.settings.FavRemoveActivity.deleteItem (FavRemoveActivity.kt:128)
+* [FIX] VR "forecast" was not playing audio at start
 * [ADD] updates and lint
 
 ```

@@ -67,6 +67,7 @@ class TextScreenActivity : AudioPlayActivity(), OnMenuItemClickListener {
                 cardText.text = url
             }
             html = url
+            UtilityTts.conditionalPlay(arguments, 2, applicationContext, html, "textscreen")
         } else {
             getContent()
         }
