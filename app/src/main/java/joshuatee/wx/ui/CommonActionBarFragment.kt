@@ -37,7 +37,6 @@ import joshuatee.wx.R
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.audio.UtilityVoiceCommand
 import joshuatee.wx.objects.Route
-import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.UtilityHomeScreen
 
 open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListener {
@@ -92,9 +91,9 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
         if (result.resultCode == Activity.RESULT_OK) {
             val data = result.data
             val thingsYouSaid = data!!.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-            PopupMessage(view, thingsYouSaid!![0])
-            val string = thingsYouSaid[0]
-            UtilityVoiceCommand.processCommand(this, string, Location.rid, Location.wfo, Location.state)
+            val spokenCommand = thingsYouSaid!![0]
+            PopupMessage(view, spokenCommand, PopupMessage.SHORT)
+            UtilityVoiceCommand.processCommand(this, spokenCommand)
         }
     }
 

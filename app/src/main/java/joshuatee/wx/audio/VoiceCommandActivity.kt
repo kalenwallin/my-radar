@@ -27,7 +27,6 @@ import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.view.View
 import android.widget.Toast
-import joshuatee.wx.settings.Location
 import joshuatee.wx.ui.PopupMessage
 
 class VoiceCommandActivity : Activity() {
@@ -55,9 +54,9 @@ class VoiceCommandActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == requestOk && resultCode == RESULT_OK) {
             val thingsYouSaid = data!!.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-            PopupMessage(mainView, thingsYouSaid!![0], PopupMessage.SHORT)
-            val address = thingsYouSaid[0]
-            val gotHit = UtilityVoiceCommand.processCommand(this, address, Location.rid, Location.wfo, Location.state)
+            val spokenCommand = thingsYouSaid!![0]
+            PopupMessage(mainView, spokenCommand, PopupMessage.SHORT)
+            val gotHit = UtilityVoiceCommand.processCommand(this, spokenCommand)
             if (!gotHit) {
                 finish()
             }
