@@ -395,5 +395,9 @@ class Route() {
         fun wpcText(context: Context, product: String) {
             Route(context, NationalTextActivity::class.java, NationalTextActivity.URL, arrayOf(product))
         }
+
+        fun wpcTextWithSound(context: Context, product: String, label: String) {
+            Route(context, NationalTextActivity::class.java, NationalTextActivity.URL, arrayOf(product, label, "sound"))
+        }
     }
 }

@@ -56,7 +56,7 @@ object UtilityVoiceCommand {
                     wfo = tokens[1].uppercase(Locale.US)
                 }
                 if (wfo == "WPC") {
-                    Route(context, NationalTextActivity::class.java, NationalTextActivity.URL, arrayOf("pmdspd", "Short Range Forecast Discussion", "sound"))
+                    Route.wpcTextWithSound(context, "pmdspd", "Short Range Forecast Discussion")
                 } else {
                     Route.wfoText(context, arrayOf(wfo, "AFD", "sound"))
                 }
