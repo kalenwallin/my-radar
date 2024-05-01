@@ -22,7 +22,6 @@
 package joshuatee.wx.models
 
 import joshuatee.wx.R
-import joshuatee.wx.util.To
 
 class ObjectModelLayout(prefModel: String, numPanesStr: String) {
 

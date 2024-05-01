@@ -4,6 +4,8 @@
 
 ## 55887 2024_04_30
 
+* [FIX] crash java.lang.IndexOutOfBoundsException at
+  joshuatee.wx.ui.SingleTextAdapterList.deleteItem (SingleTextAdapterList.kt:45)
 * [ADD] updates and lint
 
 ```
