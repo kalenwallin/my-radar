@@ -23,9 +23,8 @@ package joshuatee.wx.models
 
 import joshuatee.wx.R
 
-class ObjectModelLayout(prefModel: String, numPanesStr: String) {
+class ObjectModelLayout(prefModel: String) {
 
-    // private val numPanes: Int = To.int(numPanesStr)
     var layoutSinglePane = R.layout.activity_models_generic_nospinner
     var layoutMultiPane = R.layout.activity_models_generic_multipane_nospinner
     var menuResId = R.menu.models_generic

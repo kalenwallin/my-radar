@@ -6,6 +6,8 @@
 
 * [FIX] crash java.lang.IndexOutOfBoundsException at
   joshuatee.wx.ui.SingleTextAdapterList.deleteItem (SingleTextAdapterList.kt:45)
+  at joshuatee.wx.ui.ObjectRecyclerView.deleteItem (ObjectRecyclerView.kt:60)
+  at joshuatee.wx.settings.FavRemoveActivity.deleteItem (FavRemoveActivity.kt:128)
 * [ADD] updates and lint
 
 ```
