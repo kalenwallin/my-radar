@@ -11,6 +11,8 @@
 +    implementation 'androidx.core:core-ktx:1.13.1'
 ```
 
+* [REF] remove unused VoiceCommandActivity.kt
+
 ## 55887 2024_05_01
 
 * [FIX] crash java.lang.IndexOutOfBoundsException at

@@ -476,9 +476,6 @@
             android:name=".settings.SettingsHomeScreenActivity"
             android:label="Manage Home Screen"
             android:parentActivityName="WX" />
-        <activity
-            android:name=".audio.VoiceCommandActivity"
-            android:theme="@style/Theme.Transparent" />
 
         <provider
             android:name=".util.FileProvider"
