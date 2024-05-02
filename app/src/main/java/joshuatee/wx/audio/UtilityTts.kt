@@ -66,9 +66,9 @@ object UtilityTts {
                 if (status != TextToSpeech.ERROR) {
                     ttobjGlobal?.language = Locale.US
                 }
+                ttsInit = true
+                ttobjGlobal!!.setSpeechRate(Utility.readPrefInt(context, "TTS_SPEED_PREF", 10) / 10.0f)
             }
-            ttsInit = true
-            ttobjGlobal!!.setSpeechRate(Utility.readPrefInt(context, "TTS_SPEED_PREF", 10) / 10.0f)
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }

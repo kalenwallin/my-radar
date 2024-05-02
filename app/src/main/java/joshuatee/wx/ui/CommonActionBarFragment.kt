@@ -73,6 +73,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
                     UtilityTts.mediaPlayer!!.stop()
                     UtilityTts.ttsIsPaused = true
                 }
+                UtilityTts.initTts(this)
                 val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, "en-US")
                 try {

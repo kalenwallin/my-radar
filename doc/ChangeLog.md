@@ -12,6 +12,8 @@
 ```
 
 * [REF] remove unused VoiceCommandActivity.kt
+* [FIX] add UtilityTts.initTts(this) in CommonActionBarFragment.kt when VR is invoked
+* [FIX] UtilityTts.initTts, move 2 statements into callback
 
 ## 55887 2024_05_01
 
