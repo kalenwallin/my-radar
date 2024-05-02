@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
-## 55888 2024_05_01
+## 55888 2024_05_02
 
-* [ADD]
+* [ADD] tool update
+
+```
+-    implementation 'androidx.core:core-ktx:1.13.0'
++    implementation 'androidx.core:core-ktx:1.13.1'
+```
 
 ## 55887 2024_05_01
 
