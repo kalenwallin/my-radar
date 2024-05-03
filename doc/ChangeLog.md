@@ -10,6 +10,7 @@
 -    implementation 'com.google.android.material:material:1.11.0'
 +    implementation 'com.google.android.material:material:1.12.0'
 ```
+* [REF] lint
 
 ## 55888 2024_05_02
 
