@@ -2,7 +2,14 @@
 
 # Developer ChangeLog
 
-## 55889 2024_05_02
+## 55889 2024_05_03
+
+* [ADD] lib update
+
+```
+-    implementation 'com.google.android.material:material:1.11.0'
++    implementation 'com.google.android.material:material:1.12.0'
+```
 
 ## 55888 2024_05_02
 
