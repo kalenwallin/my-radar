@@ -4,7 +4,20 @@
 
 ## 55890 2024_05_03
 
-* [ADD]
+* [FIX] 2 crashes only seen in Pre-launch report: UtilityTts.kt and UtilityUI.kt
+
+```
+-        return if (Build.VERSION.SDK_INT >= 30) {
++        return if (Build.VERSION.SDK_INT >= 30 && activity.window.decorView.rootWindowInsets != null) {
+
+         ttobjGlobal.let {
+-            ttobjGlobal!!.stop()
+-            ttobjGlobal!!.shutdown()
++            ttobjGlobal?.stop()
++            ttobjGlobal?.shutdown()
+         }
+
+```
 
 ## 55889 2024_05_03
 

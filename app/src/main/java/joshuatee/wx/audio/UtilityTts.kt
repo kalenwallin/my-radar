@@ -76,8 +76,8 @@ object UtilityTts {
 
     fun shutdownTts() {
         ttobjGlobal.let {
-            ttobjGlobal!!.stop()
-            ttobjGlobal!!.shutdown()
+            ttobjGlobal?.stop()
+            ttobjGlobal?.shutdown()
         }
     }
 
