@@ -8,7 +8,11 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55877 2024_05_03 (BETA)
+## 55890 2024_05_05 (BETA)
+
+* [FIX] 2 crashes only seen in Pre-launch report: UtilityTts.kt and UtilityUI.kt
+
+## 55888 2024_05_03 (BETA)
 
 * [FIX] National Text now shows play/pause button similar to other text viewing activities
 * [ADD] per user request add the following to notification filters
