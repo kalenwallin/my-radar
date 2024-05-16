@@ -2,9 +2,11 @@
 
 # Developer ChangeLog
 
-## 55891 2024_05_03
+## 55891 2024_05_16
 
-* [ADD]
+* [ADD] per **SCN24-50: Migration of JSON and DWML Data Services to NWS’s API Application at
+  api.weather.gov and Removal from forecast.weather.gov, Effective June 27, 2024**
+  remove options to not use "new NWS API" and force everyone to use "new NWS API"
 
 ## 55890 2024_05_03
 
