@@ -37,7 +37,6 @@ import java.io.IOException
 import java.util.Locale
 import kotlin.math.min
 
-
 object UtilityTts {
 
     private var ttsInit = false
@@ -67,7 +66,7 @@ object UtilityTts {
                     ttobjGlobal?.language = Locale.US
                 }
                 ttsInit = true
-                ttobjGlobal!!.setSpeechRate(Utility.readPrefInt(context, "TTS_SPEED_PREF", 10) / 10.0f)
+                ttobjGlobal?.setSpeechRate(Utility.readPrefInt(context, "TTS_SPEED_PREF", 10) / 10.0f)
             }
         } catch (e: Exception) {
             UtilityLog.handleException(e)
@@ -88,7 +87,7 @@ object UtilityTts {
 
     private fun initMediaPlayer(context: Context) {
         mediaPlayer = MediaPlayer()
-        mediaPlayer!!.setOnCompletionListener {
+        mediaPlayer?.setOnCompletionListener {
             if (currentFile < fileCount) {
                 playMediaPlayerFile(context, currentFile)
                 currentFile += 1
