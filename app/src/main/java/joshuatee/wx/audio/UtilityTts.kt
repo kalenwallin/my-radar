@@ -191,14 +191,14 @@ object UtilityTts {
 
     internal fun playMediaPlayer(status: Int) {
         if (status == 0) {
-            mediaPlayer!!.start()
+            mediaPlayer?.start()
         }
         if (status == 1) {
             ttsIsPaused = if (!ttsIsPaused) {
-                mediaPlayer!!.pause()
+                mediaPlayer?.pause()
                 true
             } else {
-                mediaPlayer!!.start()
+                mediaPlayer?.start()
                 false
             }
         }
