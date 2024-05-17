@@ -116,12 +116,12 @@ object UtilityTts {
             initTts(context)
         }
         // clear the queue of any pending objects
-        ttobjGlobal!!.stop()
+        ttobjGlobal?.stop()
         if (!mpInit) {
             initMediaPlayer(context)
         }
         synthesizeText(context, Utility.readPref(context, "PLAYLIST_" + playlistArr[index], ""), prodg)
-        ttobjGlobal!!.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+        ttobjGlobal?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onDone(utteranceId: String) {
                 if (currentFile == 0 && utteranceId.contains(prodg)) {
                     playMediaPlayerFile(context, 0)
