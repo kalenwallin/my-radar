@@ -2,9 +2,10 @@
 
 # Developer ChangeLog
 
-## 55892 2024_05_16
+## 55892 2024_05_17
 
-* [ADD]
+* [FIX] pre-launch crash report: Exception java.lang.NullPointerException:
+  at joshuatee.wx.audio.UtilityTts.synthesizeTextAndPlay (UtilityTts.kt:152)
 
 ## 55891 2024_05_16
 
