@@ -205,13 +205,7 @@ object UtilityTts {
     }
 
     private fun playMediaPlayerFile(context: Context, fileNum: Int) {
-//        val musicDir = context.getExternalFilesDir(Environment.DIRECTORY_MUSIC)
-//        val wxDir = File(musicDir, GlobalVariables.PACKAGE_NAME)
-//        if (!wxDir.exists() && !wxDir.mkdirs()) {
-//            return
-//        }
         mediaPlayer?.reset()
-//        val fileName = File(wxDir, FILENAME + fileNum.toString()).absolutePath
         val fileName = File(context.filesDir, FILENAME + fileNum.toString()).absolutePath
         val uri = Uri.parse("file://$fileName")
         try {
