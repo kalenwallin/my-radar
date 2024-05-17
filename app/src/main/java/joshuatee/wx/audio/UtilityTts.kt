@@ -175,7 +175,7 @@ object UtilityTts {
 
     private fun synthesizeText(context: Context, txtF: String, prod: String) {
         if (mediaPlayer != null && mediaPlayer!!.isPlaying) {
-            mediaPlayer!!.stop()
+            mediaPlayer?.stop()
         }
         val txt = UtilityTtsTranslations.translateAbbreviation(txtF)
         val chunks = splitInChunks(Utility.fromHtml(txt))
