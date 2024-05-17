@@ -189,11 +189,7 @@ object UtilityTts {
         }
     }
 
-    internal fun playMediaPlayer() { // was arg status: Int
-//        if (status == 0) {
-//            mediaPlayer?.start()
-//        }
-//        if (status == 1) {
+    internal fun playMediaPlayer() {
         ttsIsPaused = if (!ttsIsPaused) {
             mediaPlayer?.pause()
             true
@@ -201,7 +197,6 @@ object UtilityTts {
             mediaPlayer?.start()
             false
         }
-//        }
     }
 
     private fun playMediaPlayerFile(context: Context, fileNum: Int) {
