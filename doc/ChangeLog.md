@@ -2,9 +2,19 @@
 
 # Developer ChangeLog
 
-## 55893 2024_05_17
+## 55893 2024_05_22
 
-* [ADD]
+* [ADD] updates
+
+```
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+
+-        classpath 'com.android.tools.build:gradle:8.4.0'
++        classpath 'com.android.tools.build:gradle:8.4.1'
+```
 
 ## 55892 2024_05_17
 
