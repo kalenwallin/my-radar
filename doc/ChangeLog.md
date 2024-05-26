@@ -2,9 +2,28 @@
 
 # Developer ChangeLog
 
-## 55894 2024_05_22
+## 55894 2024_05_26
 
-* [ADD]
+* [REF] in response to **SCN24-19: The National Centers for Environmental Prediction (NCEP) Climate
+  Prediction Center (CPC) will Change the Depiction and Output Formats of Several Ultraviolet
+  Index (UVI) Product Graphics on or about May 25, 2024**
+
+```
+--- a/app/src/main/java/joshuatee/wx/wpc/UtilityWpcImages.kt
++++ b/app/src/main/java/joshuatee/wx/wpc/UtilityWpcImages.kt
+@@ -303,10 +303,10 @@ internal object UtilityWpcImages {
+             "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/expert_assessment/month_drought.png",
+             "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/expert_assessment/sdohomeweb.png",
+             "https://droughtmonitor.unl.edu/data/png/current/current_usdm.png",
+-            "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/stratosphere/uv_index/gif_files/uvi_usa_f1_wmo.gif",
+-            "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/stratosphere/uv_index/gif_files/uvi_usa_f2_wmo.gif",
+-            "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/stratosphere/uv_index/gif_files/uvi_usa_f3_wmo.gif",
+-            "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/stratosphere/uv_index/gif_files/uvi_usa_f4_wmo.gif",
++            "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/stratosphere/uv_index/gif_files/uvi_usa_f1_who.png",
++            "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/stratosphere/uv_index/gif_files/uvi_usa_f2_who.png",
++            "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/stratosphere/uv_index/gif_files/uvi_usa_f3_who.png",
++            "${GlobalVariables.NWS_CPC_NCEP_WEBSITE_PREFIX}/products/stratosphere/uv_index/gif_files/uvi_usa_f4_who.png",
+```
 
 ## 55893 2024_05_22
 
