@@ -59,7 +59,6 @@ internal class PlayListAdapter(val context: Context, private val dataSet: Mutabl
 
     fun deleteItem(index: Int) {
         dataSet.removeAt(index)
-        // notifyDataSetChanged()
         notifyItemRemoved(index)
     }
 
