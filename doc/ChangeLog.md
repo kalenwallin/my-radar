@@ -5,6 +5,7 @@
 ## 55894 2024_05_29
 
 * [ADD] 2nd retry for forecast download with new API
+* [ADD] add 1 sec sleep in 2nd retry for hourly download with new API
 * [REF] in response to **SCN24-19: The National Centers for Environmental Prediction (NCEP) Climate
   Prediction Center (CPC) will Change the Depiction and Output Formats of Several Ultraviolet
   Index (UVI) Product Graphics on or about May 25, 2024**
