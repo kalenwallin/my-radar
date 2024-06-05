@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55895 2024_05_30
+## 55895 2024_06_05
 
+* [ADD] increase mind size for 2nd retry for hourly download with new API
 * [ADD] library update
 
 ```
