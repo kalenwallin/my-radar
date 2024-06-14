@@ -10,10 +10,15 @@
 
 ```
 -        classpath 'com.android.tools.build:gradle:8.4.1'
-+        classpath 'com.android.tools.build:gradle:8.4.2'
++        classpath 'com.android.tools.build:gradle:8.5.0'
 
 -    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.1"
 +    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.2"
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.6-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.7-all.zip
+
+
 
 ```
 
