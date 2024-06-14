@@ -104,8 +104,8 @@ class SettingsUIActivity : BaseActivity() {
                 Switch(this, "Record screen for sharing", "RECORD_SCREEN_SHARE", R.string.record_screen_share_label),
                 Switch(this, "Simple mode (restarts app)", "SIMPLE_MODE", R.string.simple_mode_label),
                 Switch(this, "Translate abbreviations", "TRANSLATE_TEXT", R.string.translate_text_label),
-//                Switch(this, "Use new NWS API for 7 day", "USE_NWS_API_SEVEN_DAY", R.string.use_nws_api),
-//                Switch(this, "Use new NWS API for Hourly", "USE_NWS_API_HOURLY", R.string.use_nws_api_hourly),
+                Switch(this, "Use new NWS API for 7 day", "USE_NWS_API_SEVEN_DAY", R.string.use_nws_api),
+                Switch(this, "Use new NWS API for Hourly", "USE_NWS_API_HOURLY", R.string.use_nws_api_hourly),
                 Switch(this, "WFO screen remembers location", "WFO_REMEMBER_LOCATION", R.string.wfo_remember),
                 Switch(this, "Widgets prevent opening app on tap", "UI_WIDGET_PREVENT_TAP", R.string.widget_prevent_tap),
         )

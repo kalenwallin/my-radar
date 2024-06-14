@@ -2,13 +2,19 @@
 
 # Developer ChangeLog
 
-## 55896 2024_06_13
+## 55896 2024_06_14
 
+* [ADD] back ability to use NWS API or old for forecast/hourly since NWS has changed due date from
+  end of June to TBD. But, API is now the default for forecast
 * [ADD] tooling update
 
 ```
 -        classpath 'com.android.tools.build:gradle:8.4.1'
 +        classpath 'com.android.tools.build:gradle:8.4.2'
+
+-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.1"
++    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.2"
+
 ```
 
 ## 55895 2024_06_05
