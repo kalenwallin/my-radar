@@ -8,6 +8,18 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55896 2024_06_16 (BETA)
+
+* [ADD] using the new NWS API for forecast data is now the default since NWS is deprecating the
+  older format
+* [ADD] 2nd retry for forecast download with new API
+* [ADD] add 1 sec sleep in 2nd retry for hourly download with new API
+* [REF] URL Fix in response to **SCN24-19: The National Centers for Environmental Prediction (NCEP)
+  Climate
+  Prediction Center (CPC) will Change the Depiction and Output Formats of Several Ultraviolet
+  Index (UVI) Product Graphics on or about May 25, 2024**
+* [FIX] one crash report
+
 ## 55890 2024_05_05 (BETA)
 
 * [FIX] 2 crashes only seen in Pre-launch report: UtilityTts.kt and UtilityUI.kt
