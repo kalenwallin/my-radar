@@ -8,7 +8,7 @@
 
 ## 55897 2024_06_20
 
-* [FIX] icons for NWS API were broken due to NWS issue, add workaround
+* [FIX] icons for NWS API were broken due to NWS issue, add workaround https://github.com/weather-gov/api/discussions/733
 
 ## 55896 2024_06_14
 
