@@ -4,7 +4,9 @@
 
 ## 55898 2024_06_30
 
-* [FIX] URL for **Weeks 2-3 Global Tropics Hazards Outlook (GTH)** had changed, this is accessed under **National Images -> CPC**
+* [FIX] URL for **Weeks 2-3 Global Tropics Hazards Outlook (GTH)** had changed, this is accessed
+  under **National Images -> CPC**
+* [FIX] The following text product was not working: High Seas Forecasts - SE Pacific
 
 ## 55897 2024_06_20
 
