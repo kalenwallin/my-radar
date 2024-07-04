@@ -2,11 +2,16 @@
 
 # Developer ChangeLog
 
-## 55898 2024_06_30
+## 55898 2024_07_04
 
 * [FIX] URL for **Weeks 2-3 Global Tropics Hazards Outlook (GTH)** had changed, this is accessed
   under **National Images -> CPC**
 * [FIX] The following text product was not working: High Seas Forecasts - SE Pacific
+* [ADD] lib update
+```
+-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.2"
++    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3"
+```
 
 ## 55897 2024_06_20
 
