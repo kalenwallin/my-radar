@@ -11,6 +11,17 @@
 +        classpath 'com.android.tools.build:gradle:8.5.1'
 ```
 
+* [FIX] in response to crash report **Exception java.lang.ArrayIndexOutOfBoundsException: length=0;
+  index=0 at joshuatee.wx.radar.NexradRenderUtilities.genTriangleUp (NexradRenderUtilities.kt:139)**
+
+```
+// likely a rare timing issue but should not crash on this just not show data since there is none
+// make 2 changes around this line like
+buffers.yList[index]
+// change to
+(buffers.yList.getOrNull(index) ?: 0.0)
+```
+
 ## 55898 2024_07_11
 
 * [FIX] URL for **Weeks 2-3 Global Tropics Hazards Outlook (GTH)** had changed, this is accessed
