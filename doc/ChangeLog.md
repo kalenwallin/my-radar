@@ -2,7 +2,14 @@
 
 # Developer ChangeLog
 
-## 55899 2024_07_11
+## 55899 2024_07_12
+
+* [ADD] tool update
+
+```
+-        classpath 'com.android.tools.build:gradle:8.5.0'
++        classpath 'com.android.tools.build:gradle:8.5.1'
+```
 
 ## 55898 2024_07_11
 
