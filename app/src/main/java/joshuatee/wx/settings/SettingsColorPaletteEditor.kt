@@ -61,7 +61,12 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_settings_color_palette_editor, R.menu.settings_color_palette_editor, true)
+        super.onCreate(
+            savedInstanceState,
+            R.layout.activity_settings_color_palette_editor,
+            R.menu.settings_color_palette_editor,
+            true
+        )
         arguments = intent.getStringArrayExtra(URL)!!
         type = arguments[0]
         typeAsInt = type.toIntOrNull() ?: 94
@@ -74,7 +79,13 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
             arguments[1] + "_" + formattedDate
         }
         palTitle.setText(name)
-        palContent.setText(UtilityColorPalette.getColorMapStringFromDisk(this, typeAsInt, arguments[1]))
+        palContent.setText(
+            UtilityColorPalette.getColorMapStringFromDisk(
+                this,
+                typeAsInt,
+                arguments[1]
+            )
+        )
     }
 
     private fun setupUI() {
@@ -100,10 +111,19 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
             var textToSave = palContent.text.toString()
             textToSave = textToSave.replace(",,".toRegex(), ",")
             palContent.setText(textToSave)
-            Utility.writePref(context, "RADAR_COLOR_PAL_" + type + "_" + palTitle.text.toString(), textToSave)
+            Utility.writePref(
+                context,
+                "RADAR_COLOR_PAL_" + type + "_" + palTitle.text.toString(),
+                textToSave
+            )
             if (!ColorPalette.radarColorPaletteList[typeAsInt]!!.contains(palTitle.text.toString())) {
-                ColorPalette.radarColorPaletteList[typeAsInt] = ColorPalette.radarColorPaletteList[typeAsInt]!! + ":" + palTitle.text.toString()
-                Utility.writePref(context, "RADAR_COLOR_PALETTE_" + type + "_LIST", ColorPalette.radarColorPaletteList[typeAsInt]!!)
+                ColorPalette.radarColorPaletteList[typeAsInt] =
+                    ColorPalette.radarColorPaletteList[typeAsInt]!! + ":" + palTitle.text.toString()
+                Utility.writePref(
+                    context,
+                    "RADAR_COLOR_PALETTE_" + type + "_LIST",
+                    ColorPalette.radarColorPaletteList[typeAsInt]!!
+                )
             }
             toolbar.subtitle = "Last saved: $date"
         } else {
@@ -137,7 +157,8 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
                         }
                         priorValue = To.double(list[1])
                         if (To.double(list[2]) > 255.0 || To.double(list[2]) < 0.0) {
-                            errors = errors + "Red value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
+                            errors =
+                                errors + "Red value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
                         }
                         if (To.double(list[3]) > 255.0 || To.double(list[3]) < 0.0) {
                             errors += "Green value must be between 0 and 255: " + GlobalVariables.newline + line + GlobalVariables.newline
@@ -160,11 +181,25 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         return errors
     }
 
+    @SuppressLint("SetTextI18n")
     override fun onMenuItemClick(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_reset -> palContent.setText(UtilityColorPalette.getColorMapStringFromDisk(this, typeAsInt, arguments[1]))
+            R.id.action_reset -> palContent.setText(
+                UtilityColorPalette.getColorMapStringFromDisk(
+                    this,
+                    typeAsInt,
+                    arguments[1]
+                )
+            )
+
             R.id.action_clear -> palContent.setText("")
-            R.id.action_share -> UtilityShare.textAsAttachment(this, palTitle.text.toString(), palContent.text.toString(), "wX_colormap_" + palTitle.text.toString() + ".txt")
+            R.id.action_share -> UtilityShare.textAsAttachment(
+                this,
+                palTitle.text.toString(),
+                palContent.text.toString(),
+                "wX_colormap_" + palTitle.text.toString() + ".txt"
+            )
+
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -177,22 +212,22 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
 
     private fun convertPalette(txt: String): String {
         var txtLocal = txt
-                .replace("color", "Color")
-                .replace("product", "#product")
-                .replace("unit", "#unit")
-                .replace("step", "#step")
-                .replace(":", " ")
-                .trim { it <= ' ' }.replace(" +".toRegex(), " ")
-                .trim { it <= ' ' }.replace(" ".toRegex(), ",")
-                .replace("\\s".toRegex(), "")
+            .replace("color", "Color")
+            .replace("product", "#product")
+            .replace("unit", "#unit")
+            .replace("step", "#step")
+            .replace(":", " ")
+            .trim { it <= ' ' }.replace(" +".toRegex(), " ")
+            .trim { it <= ' ' }.replace(" ".toRegex(), ",")
+            .replace("\\s".toRegex(), "")
         val lines = txtLocal.split(GlobalVariables.newline.toRegex()).dropLastWhile { it.isEmpty() }
         if (lines.size < 3) {
             txtLocal = txtLocal.replace("Color", GlobalVariables.newline + "Color")
         }
         txtLocal = txtLocal.replace("Step", GlobalVariables.newline + "#Step")
-                .replace("Units", GlobalVariables.newline + "#Units")
-                .replace("ND", GlobalVariables.newline + "#ND")
-                .replace("RF", GlobalVariables.newline + "#RF")
+            .replace("Units", GlobalVariables.newline + "#Units")
+            .replace("ND", GlobalVariables.newline + "#ND")
+            .replace("RF", GlobalVariables.newline + "#RF")
         return txtLocal
     }
 }
