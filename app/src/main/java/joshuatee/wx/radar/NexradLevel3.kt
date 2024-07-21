@@ -156,7 +156,7 @@ class NexradLevel3 internal constructor() {
             // it is necessary to further dissect the header. Previously we skipped 74 bytes
             // hw 24-30
             dis.skipBytes(10)
-            val elevationNumber = dis.readUnsignedShort() // elevationNumber
+            dis.readUnsignedShort() // elevationNumber
             val elevationAngle = dis.readShort()
             degree = elevationAngle.toInt() / 10.0f
             // hw 31-32 as a int
@@ -228,13 +228,13 @@ class NexradLevel3 internal constructor() {
             init4Bit(productCode)
             operationalMode = dis.readUnsignedShort().toShort()
             volumeCoveragePattern = dis.readUnsignedShort().toShort()
-            val sequenceNumber = dis.readUnsignedShort().toShort()   // sequenceNumber
-            val volumeScanNumber = dis.readUnsignedShort().toShort() // volumeScanNumber
+            dis.readUnsignedShort().toShort()   // sequenceNumber
+            dis.readUnsignedShort().toShort()   // volumeScanNumber
             val volumeScanDate = dis.readUnsignedShort().toShort()
             val volumeScanTime = dis.readInt()
             writeTime(context, volumeScanDate, volumeScanTime, radarStatus, site)
-            val productGenerationDate = dis.readUnsignedShort().toShort() // productGenerationDate
-            val productGenerationTime = dis.readInt()                     // productGenerationTime
+            dis.readUnsignedShort().toShort() // productGenerationDate
+            dis.readInt()                     // productGenerationTime
             //final short        product_generation_date = (short) dis.readUnsignedShort();
             //final int        product_generation_time    = dis.readInt() ;
             //dis.skipBytes(6)
