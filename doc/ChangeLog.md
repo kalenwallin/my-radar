@@ -4,7 +4,9 @@
 
 ## 55900 2024_07_12
 
-* [FIX]
+* [FIX] add @Synchronized to Metar.get
+* [FIX] Exception java.lang.IndexOutOfBoundsException: Index 7 out of bounds for length 7
+  at joshuatee.wx.notifications.NotificationMpd.sendLocation (NotificationMpd.kt:81) (do this in Mcd as well)
 
 ## 55899 2024_07_12
 
