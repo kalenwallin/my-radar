@@ -6,6 +6,12 @@
 
 * [FIX] move temp_*.png from res/drawable to res/drawable-nodpi (ideally there would be multiple
   sized images for mdpi,ldpi,hdpi,xhdpi)
+* [REF] lib update
+
+```
+-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3"
++    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4"
+```
 
 ## 55900 2024_07_21
 
