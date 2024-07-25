@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55901 2024_07_21
+## 55901 2024_07_25
 
 * [FIX] move temp_*.png from res/drawable to res/drawable-nodpi (ideally there would be multiple
   sized images for mdpi,ldpi,hdpi,xhdpi)
