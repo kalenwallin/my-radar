@@ -15,8 +15,7 @@ impacting all or some users.
 * [FIX] URL for **Weeks 2-3 Global Tropics Hazards Outlook (GTH)** had changed, this is accessed
   under **National Images -> CPC**
 * [FIX] The following text product was not working: High Seas Forecasts - SE Pacific
-* [FIX] JobScheduler (for background processing) - cancel any existing before starting new (needs
-  testing)
+* [FIX] JobScheduler (for background processing) - cancel any existing before starting new
 * [ADD] lib update - androidx.lifecycle:lifecycle-viewmodel-ktx
 * [FIX] in response to crash report **Exception java.lang.ArrayIndexOutOfBoundsException: length=0;
   index=0 at joshuatee.wx.radar.NexradRenderUtilities.genTriangleUp (NexradRenderUtilities.kt:139)
