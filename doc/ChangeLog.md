@@ -4,6 +4,8 @@
 
 ## 55901 2024_07_25
 
+* [FIX] per SCN24-66: Termination of the Day 3-7 Hemispheric Charts: Effective July 24, 2024, remove
+  5 images in National Images -> Forecast Maps
 * [FIX] move temp_*.png from res/drawable to res/drawable-nodpi (ideally there would be multiple
   sized images for mdpi,ldpi,hdpi,xhdpi)
 * [REF] lib update
