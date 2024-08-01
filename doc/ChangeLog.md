@@ -2,9 +2,15 @@
 
 # Developer ChangeLog
 
-## 55902 2024_07_26
+## 55902 2024_07_31
 
-* [FIX]
+* [ADD] NCEP MAG [v5.1](https://mag.ncep.noaa.gov/version_updates.php):
+    - Added the following new domains to NAEFS and GEFS-MEAN-SPRD:
+        - Continental United States (CONUS)
+        - Alaska
+    - Added the following new products to RTMA:
+        - Ceiling (ceiling -- not included for Guam)
+        - Visibility (vis)
 
 ## 55901 2024_07_26
 
