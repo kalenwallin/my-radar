@@ -4,7 +4,12 @@
 
 ## 55903 2024_07_31
 
-* [FIX]
+* [ADD] tool update
+
+```
+-        classpath 'com.android.tools.build:gradle:8.5.1'
++        classpath 'com.android.tools.build:gradle:8.5.2'
+```
 
 ## 55902 2024_07_31
 
