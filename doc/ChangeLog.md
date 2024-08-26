@@ -2,10 +2,15 @@
 
 # Developer ChangeLog
 
-## 55904 2024_08_23
+## 55904 2024_08_26
 
 * [ADD] revert unsafe OkHttpClient as NWS seems to have fixed, leave code in place in case needed
   again
+* [ADD] lib update
+```
+-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
++    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.0'
+```
 
 ## 55903 2024_08_23
 
