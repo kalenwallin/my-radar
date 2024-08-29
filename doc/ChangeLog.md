@@ -2,9 +2,17 @@
 
 # Developer ChangeLog
 
-## 55905 2024_08_26
+## 55905 2024_08_29
 
-* [ADD]
+* [ADD] lib/tool updates
+
+```
+-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.0'
++    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.1'
+
+-        classpath 'com.android.tools.build:gradle:8.5.2'
++        classpath 'com.android.tools.build:gradle:8.6.0'
+```
 
 ## 55904 2024_08_26
 
