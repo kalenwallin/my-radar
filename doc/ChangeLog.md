@@ -2,16 +2,21 @@
 
 # Developer ChangeLog
 
-## 55905 2024_08_29
+## 55905 2024_09_05
 
 * [ADD] lib/tool updates
 
 ```
 -    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.0'
-+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.1'
++    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.2'
 
 -        classpath 'com.android.tools.build:gradle:8.5.2'
 +        classpath 'com.android.tools.build:gradle:8.6.0'
+
+
+-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4"
++    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.5"
+
 ```
 
 ## 55904 2024_08_26
