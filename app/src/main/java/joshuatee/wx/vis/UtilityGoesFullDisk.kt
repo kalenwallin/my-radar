@@ -88,7 +88,27 @@ internal object UtilityGoesFullDisk {
         "Himawari Visible",
         "Himawari AVN Infrared",
         "Himawari Funktop Infrared",
-        "Himawari RBTop Infrared, Ch. 4"
+        "Himawari RBTop Infrared, Ch. 4",
+
+        "Himawari, West Central Pacific IR",
+        "Himawari, West Central Pacific Visible",
+        "Himawari, West Central Pacific Water Vapor",
+        "Himawari, West Central Pacific Enhanced IR",
+
+        "Himawari, Northwest Pacific Wide View IR",
+        "Himawari, Northwest Pacific Wide View IR2",
+        "Himawari, Northwest Pacific Wide View Visible",
+        "Himawari, Northwest Pacific Wide View Water Vapor",
+
+        "Himawari, West Pacific IR",
+        "Himawari, West Pacific IR2",
+        "Himawari, West Pacific Visible",
+        "Himawari, West Pacific Water Vapor",
+
+        "Himawari, Central Pacific IR",
+        "Himawari, Central Pacific IR2",
+        "Himawari, Central Pacific Visible",
+        "Himawari, Central Pacific Water Vapor",
     )
 
     val urls = listOf(
@@ -135,11 +155,31 @@ internal object UtilityGoesFullDisk {
         "https://www.ospo.noaa.gov/dimg/jma/fd/vis/10.gif",
         "https://www.ospo.noaa.gov/dimg/jma/fd/avn/10.gif",
         "https://www.ospo.noaa.gov/dimg/jma/fd/ft/10.gif",
-        "https://www.ospo.noaa.gov/dimg/jma/fd/rbtop/10.gif"
+        "https://www.ospo.noaa.gov/dimg/jma/fd/rbtop/10.gif",
+
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMIR.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMVS.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMWV.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMCOL.JPG",
+
+        "https://www.ssd.noaa.gov/jma/nwpac/rb.gif",
+        "https://www.ssd.noaa.gov/jma/nwpac/ir2.gif",
+        "https://www.ssd.noaa.gov/jma/nwpac/vis.gif",
+        "https://www.ssd.noaa.gov/jma/nwpac/wv.gif",
+
+        "https://www.ssd.noaa.gov/jma/wpac/rb.gif",
+        "https://www.ssd.noaa.gov/jma/wpac/ir2.gif",
+        "https://www.ssd.noaa.gov/jma/wpac/vis.gif",
+        "https://www.ssd.noaa.gov/jma/wpac/wv.gif",
+
+        "https://www.ssd.noaa.gov/jma/wcpac/rb.gif",
+        "https://www.ssd.noaa.gov/jma/wcpac/ir2.gif",
+        "https://www.ssd.noaa.gov/jma/wcpac/vis.gif",
+        "https://www.ssd.noaa.gov/jma/wcpac/wv.gif",
     )
 
     fun getAnimation(context: Context, urlOriginal: String): AnimationDrawable {
-        if (urlOriginal.contains("jma")) {
+        if (urlOriginal.contains("jma") && urlOriginal.endsWith("10.gif")) {
             val url = urlOriginal.replace("10.gif", "")
             val count = 10
             val urls = (1 until count + 1).map { "$url$it.gif" }
@@ -150,7 +190,7 @@ internal object UtilityGoesFullDisk {
             )
         } else {
             val product = urlOriginal.split("/").last().split(".").first()
-            val urlBase = urlOriginal.replace("$product.jpg", "")
+            val urlBase = urlOriginal.replace("$product.jpg", "").replace("$product.gif", "")
             val urlFile = urlBase + "txtfiles/" + product + "_names.txt"
             val html = UtilityIO.getHtml(urlFile)
             val lines = html.split(GlobalVariables.newline)
