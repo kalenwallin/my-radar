@@ -164,7 +164,6 @@ internal object UtilityGoesFullDisk {
                 urls,
                 UtilityImg.animInterval(context)
             )
-//            return AnimationDrawable()
         }
     }
 }
