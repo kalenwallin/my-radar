@@ -34,6 +34,15 @@ internal object UtilityGoesFullDisk {
     // https://www.ospo.noaa.gov/products/imagery/meteosatio.html
     // https://www.ospo.noaa.gov/products/imagery/fulldisk.html
 
+    // Animation starters
+    // https://www.ssd.noaa.gov/eumet/eatl/txtfiles/bd_names.txt
+    // https://www.ssd.noaa.gov/eumet/neatl/txtfiles/
+    // https://www.ssd.noaa.gov/eumet/indiano/txtfiles/
+    //
+    // for Himawari
+    // Latest - https://www.ospo.noaa.gov/dimg/jma/fd/rb/10.gif
+    // Oldest - https://www.ospo.noaa.gov/dimg/jma/fd/rb/10.gif
+
     val labels = listOf(
         "Eastern Atlantic Infrared",
         "Eastern Atlantic Infrared 2",
