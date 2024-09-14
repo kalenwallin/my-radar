@@ -134,6 +134,14 @@ internal object UtilityGoesFullDisk {
         "Himawari, NorthWest Pacific RGB",
         "Himawari, NorthWest Pacific Funktop",
         "Himawari, NorthWest Pacific Rainbow",
+
+        "Himawari, Palau",
+        "Himawari, Yap",
+        "Himawari, Marianas",
+        "Himawari, Chuuk",
+        "Himawari, Pohnpei/Kosrae",
+        "Himawari, Marshall Islands",
+        "Himawari, Philippines",
     )
 
     val urls = listOf(
@@ -226,6 +234,14 @@ internal object UtilityGoesFullDisk {
         "https://www.ssd.noaa.gov/jma/nwpac/rgb.jpg",
         "https://www.ssd.noaa.gov/jma/nwpac/ft.gif",
         "https://www.ssd.noaa.gov/jma/nwpac/rb.gif",
+
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMB.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMC.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMD.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAME.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMF.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMG.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/sohemi/PHILVIS.JPG",
     )
 
     fun getAnimation(context: Context, urlOriginal: String): AnimationDrawable {
