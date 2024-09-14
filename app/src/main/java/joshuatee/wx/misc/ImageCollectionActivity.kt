@@ -77,7 +77,12 @@ class ImageCollectionActivity : VideoRecordActivity() {
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_image_show_navdrawer, R.menu.imagecollection, bottomToolbar = false)
+        super.onCreate(
+            savedInstanceState,
+            R.layout.activity_image_show_navdrawer,
+            R.menu.imagecollection,
+            bottomToolbar = false
+        )
         val arguments = intent.getStringArrayExtra(TYPE)!!
         val typeOfCollection = arguments[0]
         setupUI(typeOfCollection)
@@ -99,7 +104,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
     }
 
     private fun getContent() {
-        setTitle(imageCollection.title, navDrawer.getLabel())
+        setTitle(imageCollection.title.replace("GOESFD", "GOES Full Disk"), navDrawer.getLabel())
         FutureBytes(navDrawer.url, ::showImage)
     }
 
@@ -151,7 +156,7 @@ class ImageCollectionActivity : VideoRecordActivity() {
 
     private fun getAnimate() {
         FutureVoid(
-                { animDrawable = UtilityGoesFullDisk.getAnimation(this, navDrawer.url) })
+            { animDrawable = UtilityGoesFullDisk.getAnimation(this, navDrawer.url) })
         { UtilityImgAnim.startAnimation(animDrawable, touchImage) }
     }
 }
