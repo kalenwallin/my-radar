@@ -90,22 +90,22 @@ internal object UtilityGoesFullDisk {
         "Himawari Funktop Infrared",
         "Himawari RBTop Infrared, Ch. 4",
 
-        "Himawari, West Central Pacific IR",
+        "Himawari, West Central Pacific Infrared",
         "Himawari, West Central Pacific Visible",
         "Himawari, West Central Pacific Water Vapor",
         "Himawari, West Central Pacific Enhanced IR",
 
-        "Himawari, Northwest Pacific Wide View IR",
+        "Himawari, Northwest Pacific Wide View Infrared",
         "Himawari, Northwest Pacific Wide View IR2",
         "Himawari, Northwest Pacific Wide View Visible",
         "Himawari, Northwest Pacific Wide View Water Vapor",
 
-        "Himawari, West Pacific IR",
+        "Himawari, West Pacific Infrared",
         "Himawari, West Pacific IR2",
         "Himawari, West Pacific Visible",
         "Himawari, West Pacific Water Vapor",
 
-        "Himawari, Central Pacific IR",
+        "Himawari, Central Pacific Infrared",
         "Himawari, Central Pacific IR2",
         "Himawari, Central Pacific Visible",
         "Himawari, Central Pacific Water Vapor",
