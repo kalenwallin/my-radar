@@ -109,6 +109,14 @@ internal object UtilityGoesFullDisk {
         "Himawari, Central Pacific IR2",
         "Himawari, Central Pacific Visible",
         "Himawari, Central Pacific Water Vapor",
+
+        "Himawari, Tropical West Pacific IR channel 4",
+        "Himawari, Tropical West Pacific AVN",
+        "Himawari, Tropical West Pacific Dvorak",
+        "Himawari, Tropical West Pacific JSL",
+        "Himawari, Tropical West Pacific RGB",
+        "Himawari, Tropical West Pacific Funktop",
+        "Himawari, Tropical West Pacific Rainbow",
     )
 
     val urls = listOf(
@@ -176,6 +184,14 @@ internal object UtilityGoesFullDisk {
         "https://www.ssd.noaa.gov/jma/wcpac/ir2.gif",
         "https://www.ssd.noaa.gov/jma/wcpac/vis.gif",
         "https://www.ssd.noaa.gov/jma/wcpac/wv.gif",
+
+        "https://www.ssd.noaa.gov/jma/twpac/ir4.gif",
+        "https://www.ssd.noaa.gov/jma/twpac/avn.gif",
+        "https://www.ssd.noaa.gov/jma/twpac/bd.gif",
+        "https://www.ssd.noaa.gov/jma/twpac/jsl.gif",
+        "https://www.ssd.noaa.gov/jma/twpac/rgb.jpg",
+        "https://www.ssd.noaa.gov/jma/twpac/ft.gif",
+        "https://www.ssd.noaa.gov/jma/twpac/rb.gif",
     )
 
     fun getAnimation(context: Context, urlOriginal: String): AnimationDrawable {
