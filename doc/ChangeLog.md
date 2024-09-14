@@ -4,7 +4,7 @@
 
 ## 55907 2024_09_14
 
-* [ADD]
+* [ADD] more GOES "Full Disk" development
 
 ## 55906 2024_09_14
 
