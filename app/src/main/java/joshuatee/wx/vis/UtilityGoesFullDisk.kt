@@ -116,6 +116,9 @@ internal object UtilityGoesFullDisk {
         "Himawari, Central Pacific Funktop",
         "Himawari, Central Pacific Rainbow",
 
+//        "Himawari, Tropical West Pacific IR2",
+//        "Himawari, Tropical West Pacific Visible",
+//        "Himawari, Tropical West Pacific Water Vapor",
         "Himawari, Tropical West Pacific IR channel 4",
         "Himawari, Tropical West Pacific AVN",
         "Himawari, Tropical West Pacific Dvorak",
@@ -197,6 +200,9 @@ internal object UtilityGoesFullDisk {
         "https://www.ssd.noaa.gov/jma/wcpac/ft.gif",
         "https://www.ssd.noaa.gov/jma/wcpac/rb.gif",
 
+//        "https://www.ssd.noaa.gov/jma/twpac/ir2.gif",
+//        "https://www.ssd.noaa.gov/jma/twpac/vis.gif",
+//        "https://www.ssd.noaa.gov/jma/twpac/wv.gif",
         "https://www.ssd.noaa.gov/jma/twpac/ir4.gif",
         "https://www.ssd.noaa.gov/jma/twpac/avn.gif",
         "https://www.ssd.noaa.gov/jma/twpac/bd.gif",
