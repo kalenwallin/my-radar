@@ -30,40 +30,69 @@ import joshuatee.wx.util.UtilityImgAnim
 @Suppress("SpellCheckingInspection")
 internal object UtilityGoesFullDisk {
 
+    // https://www.ospo.noaa.gov/products/imagery/meteosatio.html
+    // https://www.ospo.noaa.gov/products/imagery/fulldisk.html
+
     val labels = listOf(
-            "Meteosat Infrared",
-            "Meteosat Visible",
-            "Meteosat India Ocean Infrared",
-            "Meteosat India Ocean Visible",
-            "Himawari-8 Infrared",
-            "Himawari-8 IR, Ch. 4",
-            "Himawari-8 Water Vapor",
-            "Himawari-8 Water Vapor (Blue)",
-            "Himawari-8 Visible",
-            "Himawari-8 AVN Infrared",
-            "Himawari-8 Funktop Infrared",
-            "Himawari-8 RBTop Infrared, Ch. 4"
+        "Meteosat Infrared",
+        "Meteosat Visible",
+
+        "India Ocean Infrared",
+        "India Ocean Infrared 2",
+        "India Ocean Visible",
+        "India Ocean Water Vapor",
+        "India Ocean IR channel 4",
+        "India Ocean AVN",
+        "India Ocean Dvorak",
+        "India Ocean JSL",
+        "India Ocean RGB",
+        "India Ocean Funktop",
+        "India Ocean Rainbow",
+
+        "Himawari Infrared",
+        "Himawari IR, Ch. 4",
+        "Himawari Water Vapor",
+        "Himawari Water Vapor (Blue)",
+        "Himawari Visible",
+        "Himawari AVN Infrared",
+        "Himawari Funktop Infrared",
+        "Himawari RBTop Infrared, Ch. 4"
     )
 
     val urls = listOf(
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/FULLDISK/GMIR.JPG",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/FULLDISK/GMVS.JPG",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/FULLDISK/GIIR.JPG",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/FULLDISK/GIVS.JPG",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/dimg/jma/fd/rb/10.gif",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/dimg/jma/fd/ir4/10.gif",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/dimg/jma/fd/wv/10.gif",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/dimg/jma/fd/wvblue/10.gif",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/dimg/jma/fd/vis/10.gif",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/dimg/jma/fd/avn/10.gif",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/dimg/jma/fd/ft/10.gif",
-            "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/dimg/jma/fd/rbtop/10.gif"
+        "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/FULLDISK/GMIR.JPG",
+        "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/FULLDISK/GMVS.JPG",
+
+        "https://www.ssd.noaa.gov/eumet/indiano/rb.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/ir2.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/vis.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/wv.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/ir4.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/avn.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/bd.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/jsl.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/rgb.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/ft.jpg",
+        "https://www.ssd.noaa.gov/eumet/indiano/rb.jpg",
+
+        "https://www.ospo.noaa.gov/dimg/jma/fd/rb/10.gif",
+        "https://www.ospo.noaa.gov/dimg/jma/fd/ir4/10.gif",
+        "https://www.ospo.noaa.gov/dimg/jma/fd/wv/10.gif",
+        "https://www.ospo.noaa.gov/dimg/jma/fd/wvblue/10.gif",
+        "https://www.ospo.noaa.gov/dimg/jma/fd/vis/10.gif",
+        "https://www.ospo.noaa.gov/dimg/jma/fd/avn/10.gif",
+        "https://www.ospo.noaa.gov/dimg/jma/fd/ft/10.gif",
+        "https://www.ospo.noaa.gov/dimg/jma/fd/rbtop/10.gif"
     )
 
     fun getAnimation(context: Context, urlOriginal: String): AnimationDrawable {
         val url = urlOriginal.replace("10.gif", "")
         val count = 10
         val urls = (1 until count + 1).map { "$url$it.gif" }
-        return UtilityImgAnim.getAnimationDrawableFromUrlList(context, urls, UtilityImg.animInterval(context))
+        return UtilityImgAnim.getAnimationDrawableFromUrlList(
+            context,
+            urls,
+            UtilityImg.animInterval(context)
+        )
     }
 }
