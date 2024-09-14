@@ -30,12 +30,34 @@ import joshuatee.wx.util.UtilityImgAnim
 @Suppress("SpellCheckingInspection")
 internal object UtilityGoesFullDisk {
 
+    // https://www.ospo.noaa.gov/products/imagery/meteosat.html
     // https://www.ospo.noaa.gov/products/imagery/meteosatio.html
     // https://www.ospo.noaa.gov/products/imagery/fulldisk.html
 
     val labels = listOf(
-        "Meteosat Infrared",
-        "Meteosat Visible",
+        "Eastern Atlantic Infrared",
+        "Eastern Atlantic Infrared 2",
+        "Eastern Atlantic Visible",
+        "Eastern Atlantic Water Vapor",
+        "Eastern Atlantic IR channel 4",
+        "Eastern Atlantic AVN",
+        "Eastern Atlantic Dvorak",
+        "Eastern Atlantic JSL",
+        "Eastern Atlantic RGB",
+        "Eastern Atlantic Funktop",
+        "Eastern Atlantic Rainbow",
+
+        "Northeast Atlantic Infrared",
+        "Northeast Atlantic Infrared 2",
+        "Northeast Atlantic Visible",
+        "Northeast Atlantic Water Vapor",
+        "Northeast Atlantic IR channel 4",
+        "Northeast Atlantic AVN",
+        "Northeast Atlantic Dvorak",
+        "Northeast Atlantic JSL",
+        "Northeast Atlantic RGB",
+        "Northeast Atlantic Funktop",
+        "Northeast Atlantic Rainbow",
 
         "India Ocean Infrared",
         "India Ocean Infrared 2",
@@ -60,8 +82,29 @@ internal object UtilityGoesFullDisk {
     )
 
     val urls = listOf(
-        "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/FULLDISK/GMIR.JPG",
-        "${GlobalVariables.NWS_GOES_WEBSITE_PREFIX}/FULLDISK/GMVS.JPG",
+        "https://www.ssd.noaa.gov/eumet/eatl/rb.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/ir2.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/vis.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/wv.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/ir4.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/avn.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/bd.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/jsl.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/rgb.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/ft.jpg",
+        "https://www.ssd.noaa.gov/eumet/eatl/rb.jpg",
+
+        "https://www.ssd.noaa.gov/eumet/neatl/rb.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/ir2.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/vis.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/wv.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/ir4.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/avn.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/bd.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/jsl.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/rgb.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/ft.jpg",
+        "https://www.ssd.noaa.gov/eumet/neatl/rb.jpg",
 
         "https://www.ssd.noaa.gov/eumet/indiano/rb.jpg",
         "https://www.ssd.noaa.gov/eumet/indiano/ir2.jpg",
