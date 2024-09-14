@@ -5,7 +5,8 @@
 ## 55906 2024_09_14
 
 * [FIX] GOES "Full Disk" (Misc Tab) images location and product names have changed. They have been
-  moved here:
+  moved here (there are many more Himawari images that have been added which are not yet
+  incorporated):
     - [https://www.ospo.noaa.gov/products/imagery/meteosat.html](https://www.ospo.noaa.gov/products/imagery/meteosat.html)
     - [https://www.ospo.noaa.gov/products/imagery/meteosatio.html](https://www.ospo.noaa.gov/products/imagery/meteosatio.html)
     - [https://www.ospo.noaa.gov/products/imagery/fulldisk.html](https://www.ospo.noaa.gov/products/imagery/fulldisk.html)
