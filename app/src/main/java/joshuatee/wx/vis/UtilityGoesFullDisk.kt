@@ -254,7 +254,7 @@ internal object UtilityGoesFullDisk {
                 urls,
                 UtilityImg.animInterval(context)
             )
-        } else {
+        } else if (!urlOriginal.contains("GUAM")) {
             val product = urlOriginal.split("/").last().split(".").first()
             val urlBase = urlOriginal.replace("$product.jpg", "").replace("$product.gif", "")
             val urlFile = urlBase + "txtfiles/" + product + "_names.txt"
@@ -270,6 +270,8 @@ internal object UtilityGoesFullDisk {
                 urls,
                 UtilityImg.animInterval(context)
             )
+        } else { // TODO FIXME Guam https://www.ospo.noaa.gov/Products_imagery/guam/guamloops/palau.cfg
+            return AnimationDrawable()
         }
     }
 }
