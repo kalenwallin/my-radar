@@ -24,6 +24,7 @@ package joshuatee.wx.vis
 import android.content.Context
 import android.graphics.drawable.AnimationDrawable
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImgAnim
 
@@ -138,13 +139,32 @@ internal object UtilityGoesFullDisk {
     )
 
     fun getAnimation(context: Context, urlOriginal: String): AnimationDrawable {
-        val url = urlOriginal.replace("10.gif", "")
-        val count = 10
-        val urls = (1 until count + 1).map { "$url$it.gif" }
-        return UtilityImgAnim.getAnimationDrawableFromUrlList(
-            context,
-            urls,
-            UtilityImg.animInterval(context)
-        )
+        if (urlOriginal.contains("jma")) {
+            val url = urlOriginal.replace("10.gif", "")
+            val count = 10
+            val urls = (1 until count + 1).map { "$url$it.gif" }
+            return UtilityImgAnim.getAnimationDrawableFromUrlList(
+                context,
+                urls,
+                UtilityImg.animInterval(context)
+            )
+        } else {
+            val product = urlOriginal.split("/").last().split(".").first()
+            val urlBase = urlOriginal.replace("$product.jpg", "")
+            val urlFile = urlBase + "txtfiles/" + product + "_names.txt"
+            val html = UtilityIO.getHtml(urlFile)
+            val lines = html.split(GlobalVariables.newline)
+            val urls = mutableListOf<String>()
+            lines.forEach {
+                val tokens = it.split(" ")
+                urls.add(urlBase + tokens.first())
+            }
+            return UtilityImgAnim.getAnimationDrawableFromUrlList(
+                context,
+                urls,
+                UtilityImg.animInterval(context)
+            )
+//            return AnimationDrawable()
+        }
     }
 }
