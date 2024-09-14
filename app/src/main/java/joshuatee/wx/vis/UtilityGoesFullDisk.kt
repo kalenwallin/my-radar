@@ -142,6 +142,17 @@ internal object UtilityGoesFullDisk {
         "Himawari, Pohnpei/Kosrae",
         "Himawari, Marshall Islands",
         "Himawari, Philippines",
+
+        // TODO FIXME https://www.ospo.noaa.gov/products/imagery/sohemi.html
+
+        "Himawari, Fiji",
+        "Himawari, Tuvalu/Wallis and Futuna",
+        "Himawari, Solomon Islands",
+        "Himawari, Vanuatu and New Caledonia",
+        "Himawari, Samoa",
+        "Himawari, Tonga and Niue",
+        "Himawari, New Guinea",
+        "Himawari, New Zealand",
     )
 
     val urls = listOf(
@@ -242,6 +253,17 @@ internal object UtilityGoesFullDisk {
         "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMF.JPG",
         "https://www.ospo.noaa.gov/Products/imagery/guam/GUAMG.JPG",
         "https://www.ospo.noaa.gov/Products/imagery/sohemi/PHILVIS.JPG",
+
+        // TODO FIXME https://www.ospo.noaa.gov/products/imagery/sohemi.html
+
+        "https://www.ospo.noaa.gov/Products/imagery/sohemi/SHGMSB.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/sohemi/SHGMSC.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/sohemi/SHGMSD.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/sohemi/SHGMSF.JPG",
+        "https://www.ospo.noaa.gov/img/samoa_.PNG",
+        "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/tsp/Sandwich/900x540.jpg",
+        "https://www.ospo.noaa.gov/Products/imagery/sohemi/SHGMSG.JPG",
+        "https://www.ospo.noaa.gov/Products/imagery/sohemi/NEWZVIS.JPG",
     )
 
     fun getAnimation(context: Context, urlOriginal: String): AnimationDrawable {
@@ -254,7 +276,7 @@ internal object UtilityGoesFullDisk {
                 urls,
                 UtilityImg.animInterval(context)
             )
-        } else if (!urlOriginal.contains("GUAM")) {
+        } else if (!urlOriginal.contains("GUAM") && !urlOriginal.contains("https://www.ospo.noaa.gov/Products/imagery/sohemi")) {
             val product = urlOriginal.split("/").last().split(".").first()
             val urlBase = urlOriginal.replace("$product.jpg", "").replace("$product.gif", "")
             val urlFile = urlBase + "txtfiles/" + product + "_names.txt"
