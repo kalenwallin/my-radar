@@ -5,6 +5,21 @@
 ## 55907 2024_09_14
 
 * [ADD] more GOES "Full Disk" development
+* [ADD] NDK update
+
+```
+-    def ndkVersion = "android-ndk-r26d"
++    def ndkVersion = "android-ndk-r27b"
+```
+
+* [ADD] dep updates
+
+```
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+```
 
 ## 55906 2024_09_14
 
