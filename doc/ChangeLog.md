@@ -7,6 +7,7 @@
 * [ADD] API 35 Support 16 KB page sizes
     - https://developer.android.com/guide/practices/page-sizes
     - changes in `app/src/main/jni/Application.mk` and `app/build.gradle`
+* [ADD] prelim work in WX (main screen) and Hourly to work around edge-to-edge
 
 ## 55908 2024_09_18
 
