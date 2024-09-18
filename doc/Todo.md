@@ -1,5 +1,18 @@
 # TODOs
 
+## Bugs
+
+* [FIX] API 35 page size 16kb has app expanding into status bar area and bottom gesture area
+* [ADD] Color Pal - vel not well developed
+* [FIX] Color Pal - have to select before delete even though subtitle shows
+* [FIX] Beam height is truncated
+* [FIX] nexrad crash with ConcurrentModificationException in NexradRender:
+  data.wpcFrontBuffersList.forEach {
+* [FIX] nexrad with cities, zoom in on location and then long press to current radar - text objects
+  don't refresh
+* [FIX] USAlerts state count is not accurate
+* [FIX] storm reports - having location follow gps breaks the location marker
+
 ## Features
 
 * [ADD] vr button when using nav drawer
@@ -20,20 +33,6 @@
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
 ```
-
-## Bugs
-
-* [FIX] API 35 page size 16kb has app expanding into status bar area and bottom gesture area
-* [ADD] Color Pal - vel not well developed
-* [FIX] Color Pal - have to select before delete even though subtitle shows
-* [FIX] Beam height is truncated
-* [FIX] nexrad crash with ConcurrentModificationException in NexradRender:
-  data.wpcFrontBuffersList.forEach {
-* [FIX] nexrad with cities, zoom in on location and then long press to current radar - text objects
-  don't refresh
-* [FIX] USAlerts state count is not accurate
-* [FIX] storm reports - having location follow gps breaks the location marker
-
 ## Deprecations
 
 > Task :app:processReleaseMainManifest
