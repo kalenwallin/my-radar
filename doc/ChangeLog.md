@@ -4,6 +4,8 @@
 
 ## 55908 2024_09_18
 
+* [ADD] per upcoming changes, change minSdkVersion from 25 to 27
+* [ADD] change targetSdkVersion/compileSdk from 34 to 35
 * [ADD] tool update
 
 ```
