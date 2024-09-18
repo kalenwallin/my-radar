@@ -17,6 +17,15 @@ impacting all or some users.
     - [https://www.ospo.noaa.gov/products/imagery/meteosat.html](https://www.ospo.noaa.gov/products/imagery/meteosat.html)
     - [https://www.ospo.noaa.gov/products/imagery/meteosatio.html](https://www.ospo.noaa.gov/products/imagery/meteosatio.html)
     - [https://www.ospo.noaa.gov/products/imagery/fulldisk.html](https://www.ospo.noaa.gov/products/imagery/fulldisk.html)
+* [ADD] NCEP MAG [v5.1](https://mag.ncep.noaa.gov/version_updates.php):
+    - Added the following new domains to NAEFS and GEFS-MEAN-SPRD:
+        - Continental United States (CONUS)
+        - Alaska
+    - Added the following new products to RTMA:
+        - Ceiling (ceiling -- not included for Guam)
+        - Visibility (vis)
+* [FIX] per SCN24-66: Termination of the Day 3-7 Hemispheric Charts: Effective July 24, 2024, remove
+  5 images in National Images -> Forecast Maps
 
 ## 55899 2024_07_25
 
