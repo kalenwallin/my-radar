@@ -4,7 +4,9 @@
 
 ## 55909 2024_09_18
 
-* [ADD]
+* [ADD] API 35 Support 16 KB page sizes
+    - https://developer.android.com/guide/practices/page-sizes
+    - changes in `app/src/main/jni/Application.mk` and `app/build.gradle`
 
 ## 55908 2024_09_18
 

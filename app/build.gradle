@@ -57,9 +57,23 @@ android {
         def ndkDir = "../../../" + ndkVersion
         commandLine "$ndkDir/ndk-build",
                 '-C', file('src/main/jni').absolutePath,
+                '-Wl,-z,max-page-size=16384',
                 '-j', Runtime.runtime.availableProcessors(),
                 'all'
     }
+
+//    defaultConfig {
+//        ...
+//        // This block is different from the one you use to link Gradle
+//        // to your CMake or ndk-build script.
+//        externalNativeBuild {
+//            // For ndk-build, instead use the ndkBuild block.
+//            cmake {
+//                // Passes optional arguments to CMake.
+//                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+//            }
+//        }
+//    }
 
     tasks.register('cleanNative', Exec) {
         def ndkDir = "../../../" + ndkVersion
@@ -72,6 +86,14 @@ android {
 
     tasks.withType(JavaCompile).configureEach {
         compileTask -> compileTask.dependsOn buildNative
+    }
+
+    // required to support API 35+ 16KB page sizes
+    // see https://developer.android.com/guide/practices/page-sizes#build
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
     }
 
     // Flag to tell aapt to keep the attribute ids around - (2016_02_25 add 23.2 )
