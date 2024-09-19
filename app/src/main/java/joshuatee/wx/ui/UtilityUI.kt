@@ -39,16 +39,6 @@ import kotlin.math.sqrt
 
 object UtilityUI {
 
-//    fun immersiveMode(activity: Activity) {
-//        if (UIPreferences.radarImmersiveMode) {
-//            WindowCompat.setDecorFitsSystemWindows(activity.window, false)
-//            WindowInsetsControllerCompat(activity.window, activity.window.decorView).let { controller ->
-//                controller.hide(WindowInsetsCompat.Type.systemBars())
-//                controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-//            }
-//        }
-//    }
-
     fun moveUp(
         context: Context,
         prefToken: String,
@@ -87,19 +77,6 @@ object UtilityUI {
         return value
     }
 
-
-    // distance tool, image map,
-//    fun statusBarHeight(context: Context): Int {
-//        val resourceId = context.resources.getIdentifier("status_bar_height", "dimen", "android")
-//        return if (resourceId > 0) {
-//            UtilityLog.d("wxsize2", context.resources.getDimensionPixelSize(resourceId).toString())
-//            context.resources.getDimensionPixelSize(resourceId)
-//        } else {
-//            UtilityLog.d("wxsize", "error in getting status bar height")
-//            0
-//        }
-//    }
-
     // distance tool, image map
     fun statusBarHeight(activity: Activity): Int {
         return if (Build.VERSION.SDK_INT >= 30 && activity.window.decorView.rootWindowInsets != null) {
@@ -123,21 +100,6 @@ object UtilityUI {
         }
     }
 
-    // only used to size multipane radar
-//    fun navigationBarHeight(context: Context): Int {
-//        val resourceId = context.resources.getIdentifier("navigation_bar_height", "dimen", "android")
-//        // assume no nav bar in Android 13
-////        if (Build.VERSION.SDK_INT > 32) {
-////            return 0
-////        }
-//        return if (resourceId > 0) {
-//            // context.resources.getDimensionPixelSize(resourceId)
-//            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, context.resources.getDimensionPixelSize(resourceId).toFloat(), MyApplication.dm).toInt()
-//        } else {
-//            0
-//        }
-//    }
-
     fun spToPx(sp: Int, context: Context): Float =
         TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_SP,
@@ -152,11 +114,6 @@ object UtilityUI {
         val screenDiagonal = sqrt(width.toDouble().pow(2.0) + height.toDouble().pow(2.0))
         return screenDiagonal >= 7.0
     }
-
-//    fun screenHeightAbs(): Int {
-//        val displayMetrics = MyApplication.dm
-//        return displayMetrics.heightPixels
-//    }
 
     fun screenWidthAbs(): Int {
         val displayMetrics = MyApplication.dm

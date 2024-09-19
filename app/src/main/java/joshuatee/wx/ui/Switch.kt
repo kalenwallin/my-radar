@@ -66,7 +66,6 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
             "FAB_IN_MODELS",
             "NWS_TEXT_REMOVELINEBREAKS",
             "RECORD_SCREEN_SHARE",
-            "PREF_PREVENT_ACCIDENTAL_EXIT",
             "COD_LOCDOT_DEFAULT",
             "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
             "USE_NWS_API_SEVEN_DAY",
