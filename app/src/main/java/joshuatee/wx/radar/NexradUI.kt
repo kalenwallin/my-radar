@@ -30,7 +30,6 @@ import android.location.LocationManager
 import android.os.*
 import android.view.WindowManager
 import androidx.core.content.ContextCompat
-import androidx.core.view.WindowCompat
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
@@ -38,11 +37,9 @@ import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.ui.ObjectImageMap
 import joshuatee.wx.ui.UtilityToolbar
-import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.UtilityImg
@@ -90,21 +87,6 @@ class NexradUI(
         activity.objectToolbar.connectClick { Route.severeDashboard(activity) }
         UtilityFileManagement.deleteCacheFiles(activity)
         delay = UtilityImg.animInterval(activity)
-
-//        if (nexradState.numberOfPanes == 1) {
-//            if (UIPreferences.radarStatusBarTransparent) {
-////            This constant was deprecated in API level 30.
-////            Use Window#setStatusBarColor(int) with a half-translucent color instead.
-////            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-////            window.statusBarColor = Color.TRANSPARENT
-//                if (Build.VERSION.SDK_INT >= 30) {
-//                    activity.window.statusBarColor = Color.TRANSPARENT
-//                    WindowCompat.setDecorFitsSystemWindows(activity.window, false)
-//                } else {
-//                    activity.window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-//                }
-//            }
-//        }
     }
 
     fun getContentPrep() {
@@ -130,7 +112,6 @@ class NexradUI(
         val objectDialogue = ObjectDialogue(activity, GlobalArrays.tdwrRadars)
         objectDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
-//            UtilityUI.immersiveMode(activity)
         }
         objectDialogue.connect { dialog, itemIndex ->
             val s = GlobalArrays.tdwrRadars[itemIndex]

@@ -27,9 +27,6 @@ import android.content.res.Configuration
 import android.os.Build
 import android.util.TypedValue
 import android.view.WindowInsets
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 import joshuatee.wx.settings.UIPreferences

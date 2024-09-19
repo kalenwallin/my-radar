@@ -26,20 +26,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.KeyEvent
 import android.view.MenuItem
 import android.view.View
-import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
-import joshuatee.wx.MyApplication.Companion.dm
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.fragments.LocationFragment
 import joshuatee.wx.fragments.ViewPagerAdapter
@@ -133,29 +127,8 @@ class WX : CommonActionBarFragment() {
         //
         // radar floating action button unless disabled
         //
-        val fab = Fab(this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
-//        if (true || UIPreferences.navDrawerMainScreen) {
+        Fab(this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
         objectToolbarBottom.hideRadar()
-//        ViewCompat.setOnApplyWindowInsetsListener(fab.get()) { v, windowInsets ->
-//            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-//            v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-//                leftMargin = insets.left
-//                bottomMargin = insets.bottom + TypedValue.applyDimension(
-//                    TypedValue.COMPLEX_UNIT_DIP,
-//                    72f,
-//                    MyApplication.dm
-//                ).toInt()
-//                rightMargin = insets.right + TypedValue.applyDimension(
-//                    TypedValue.COMPLEX_UNIT_DIP,
-//                    16f,
-//                    MyApplication.dm
-//                ).toInt()
-//            }
-//            WindowInsetsCompat.CONSUMED
-//        }
-//        } else {
-//            fab.visibility = View.GONE
-//        }
     }
 
     private fun setupTabs() {

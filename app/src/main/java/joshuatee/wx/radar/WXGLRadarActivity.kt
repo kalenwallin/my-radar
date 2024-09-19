@@ -183,13 +183,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
         nexradUI.settingsVisited = false
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-//        UtilityUI.immersiveMode(this)
-    }
-
     override fun onMenuItemClick(item: MenuItem): Boolean {
-//        UtilityUI.immersiveMode(this)
         if (nexradUI.inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
             if (item.itemId == R.id.action_n0q || item.itemId == R.id.action_n0u) {
                 nexradUI.stopAnimation()
@@ -339,7 +333,6 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                             }
                         }
                     }
-//                    UtilityUI.immersiveMode(this)
                 }
             }
 

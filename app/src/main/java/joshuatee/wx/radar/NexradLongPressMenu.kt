@@ -35,7 +35,6 @@ import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
-import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMath
 import kotlin.math.roundToInt
@@ -53,7 +52,6 @@ class NexradLongPressMenu(
     init {
         longPressDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
-//            UtilityUI.immersiveMode(activity)
         }
         longPressDialogue.connect { dialog, itemIndex ->
             doLongPressAction(

@@ -36,7 +36,6 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.To
 import kotlin.math.*
 
@@ -132,9 +131,6 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
                         wxgl.state.displayHold = true
                     }
                 }
-//                if (!locationFragment && wxglRenders.size == 1 && fullScreen || (wxglRenders.size > 1 && !locationFragment)) {
-//                    UtilityUI.immersiveMode(activity!!)
-//                }
             }
 
             MotionEvent.ACTION_MOVE -> {}
@@ -498,15 +494,10 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
             }
         } else {
             width = MyApplication.dm.widthPixels / widthDivider
-//            if ((UIPreferences.radarImmersiveMode || true)) {
             height = MyApplication.dm.heightPixels / heightDivider
             if (wxglRenders.size == 2) {
                 height = MyApplication.dm.heightPixels / heightDivider
             }
-//            }
-//            else {
-//                height = MyApplication.dm.heightPixels / heightDivider - UIPreferences.actionBarHeight
-//            }
             this.setMeasuredDimension(width, height)
         }
     }

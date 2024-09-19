@@ -200,13 +200,7 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         nexradUI.settingsVisited = false
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-//        UtilityUI.immersiveMode(this)
-    }
-
     override fun onMenuItemClick(item: MenuItem): Boolean {
-//        UtilityUI.immersiveMode(this)
         if (nexradUI.inOglAnim && (item.itemId != R.id.action_fav) && (item.itemId != R.id.action_share) && (item.itemId != R.id.action_tools)) {
             nexradUI.stopAnimationAndGetContent()
             if (item.itemId == R.id.action_a) {
