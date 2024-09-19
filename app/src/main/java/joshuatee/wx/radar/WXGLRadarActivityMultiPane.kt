@@ -112,9 +112,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
         if (numberOfPanes == 2) {
             if (landScape) {
                 layoutType = if (UtilityUI.isThemeAllWhite())
-                    R.layout.activity_uswxoglmultipane_immersive_landscape_white
+                    R.layout.activity_uswxoglmultipane_landscape_white
                 else
-                    R.layout.activity_uswxoglmultipane_immersive_landscape
+                    R.layout.activity_uswxoglmultipane_landscape
                 heightDivider = 1
             } else {
                 layoutType = if (UtilityUI.isThemeAllWhite())
