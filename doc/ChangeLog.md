@@ -2,7 +2,11 @@
 
 # Developer ChangeLog
 
+## 55910 2024_09_18
+
 ## 55909 2024_09_18
+
+* [ADD] (WIP) edge-to-edge workarounds
 
 * [ADD] API 35 Support 16 KB page sizes
     - https://developer.android.com/guide/practices/page-sizes
