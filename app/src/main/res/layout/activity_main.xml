@@ -63,7 +63,7 @@
         android:layout_above="@id/ll"
         android:layout_gravity="bottom|end"
         android:layout_marginRight="16dp"
-        android:layout_marginBottom="72dp"
+        android:layout_marginBottom="92dp"
         app:elevation="@dimen/fab_elevation"
         app:layout_anchor="@id/rl"
         app:layout_anchorGravity="bottom|right"
