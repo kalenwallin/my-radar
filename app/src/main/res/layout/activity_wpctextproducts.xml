@@ -42,12 +42,12 @@
 
             <ScrollView
                 android:id="@+id/scrollView"
+                android:background="?attr/popupMenuBackground"
                 android:layout_width="fill_parent"
                 android:layout_height="fill_parent"
                 android:scrollbars="none">
 
                 <LinearLayout
-                    android:background="?attr/popupMenuBackground"
                     android:id="@+id/linearLayout"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
