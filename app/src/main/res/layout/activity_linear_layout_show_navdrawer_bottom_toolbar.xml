@@ -25,7 +25,8 @@
     android:layout_height="match_parent">
 
     <RelativeLayout
-        android:background="?attr/popupMenuBackground"
+        android:background="?attr/colorPrimary"
+        android:fitsSystemWindows="true"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -41,6 +42,7 @@
 
             <ScrollView
                 android:id="@+id/scrollView"
+                android:background="?attr/popupMenuBackground"
                 android:layout_width="fill_parent"
                 android:layout_height="fill_parent"
                 android:scrollbars="none">
