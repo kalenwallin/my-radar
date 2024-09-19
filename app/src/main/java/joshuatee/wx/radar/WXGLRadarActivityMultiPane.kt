@@ -131,9 +131,9 @@ class WXGLRadarActivityMultiPane : VideoRecordActivity(), OnMenuItemClickListene
             )
         } else {
             layoutType = if (UtilityUI.isThemeAllWhite())
-                R.layout.activity_uswxoglmultipane_quad_immersive_white
+                R.layout.activity_uswxoglmultipane_quad_white
             else
-                R.layout.activity_uswxoglmultipane_quad_immersive
+                R.layout.activity_uswxoglmultipane_quad
             super.onCreate(
                 savedInstanceState,
                 layoutType,
