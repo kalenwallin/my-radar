@@ -21,7 +21,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fitsSystemWindows="true"
-    android:background="?attr/popupMenuBackground"
+    android:background="?attr/colorPrimary"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
     android:orientation="vertical">
@@ -43,12 +43,12 @@
     </androidx.appcompat.widget.Toolbar>
 
     <ScrollView
+        android:background="?attr/popupMenuBackground"
         android:layout_width="fill_parent"
         android:layout_height="fill_parent"
         android:scrollbars="none">
 
         <LinearLayout
-            android:background="?attr/popupMenuBackground"
             android:id="@+id/linearLayout"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
