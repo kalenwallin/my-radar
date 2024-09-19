@@ -68,8 +68,6 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
             "RECORD_SCREEN_SHARE",
             "PREF_PREVENT_ACCIDENTAL_EXIT",
             "COD_LOCDOT_DEFAULT",
-            "UI_MAIN_SCREEN_RADAR_FAB",
-            "RADAR_TOOLBAR_TRANSPARENT",
             "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
             "USE_NWS_API_SEVEN_DAY",
             "USE_NWS_API_HOURLY",
@@ -129,12 +127,6 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
                     Utility.restart()
                 }
             }
-//            if (pref == "UI_MAIN_SCREEN_RADAR_FAB") {
-//                if (UIPreferences.mainScreenRadarFab != Utility.readPref(context, "UI_MAIN_SCREEN_RADAR_FAB", "false").startsWith("t")) {
-//                    Utility.commitPref(context)
-//                    Utility.restart()
-//                }
-//            }
             if (pref == "NOTIF_TTS") {
                 if (NotificationPreferences.notifTts != Utility.readPref(
                         context,

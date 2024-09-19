@@ -49,7 +49,6 @@ class ObjectDialogue {
             val objectDialogue = ObjectDialogue(context, list)
             objectDialogue.connectCancel { dialog, _ ->
                 dialog.dismiss()
-//                UtilityUI.immersiveMode(context)
             }
             objectDialogue.connect { dialog, which ->
                 fn(which)
