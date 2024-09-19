@@ -2,7 +2,6 @@
 
 ## Bugs
 
-* [FIX] API 35 emulator has app expanding into status bar area and bottom gesture area
 * [ADD] Color Pal - vel not well developed
 * [FIX] Color Pal - have to select before delete even though subtitle shows
 * [FIX] Beam height is truncated
@@ -15,6 +14,9 @@
 
 ## Features
 
+* [ADD] edge-to-edge
+    - https://developer.android.com/about/versions/15/behavior-changes-15#ux
+    - https://developer.android.com/develop/ui/compose/layouts/insets
 * [ADD] vr button when using nav drawer
 * [ADD] more granular downloads for widgets "WIDGETS_ENABLED"
 * [FIX] separate the cc/7day notif timer from the widget download timer
@@ -33,6 +35,7 @@
 ./app/src/main/java/joshuatee/wx/models/UtilityModels.kt:import java.util.Calendar
 ./app/src/main/java/joshuatee/wx/notifications/AlertService.kt:import java.util.Calendar
 ```
+
 ## Deprecations
 
 > Task :app:processReleaseMainManifest
