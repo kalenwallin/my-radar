@@ -4,6 +4,14 @@
 
 ## 55911 2024_09_19
 
+* [ADD] (WIP) edge-to-edge workarounds
+* [ADD] lib update
+
+```
+-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.5"
++    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.6"
+```
+
 ## 55910 2024_09_19
 
 * [ADD] (WIP) edge-to-edge workarounds
