@@ -57,10 +57,6 @@ object UIPreferences {
     var colorOffwhiteToolbar = 0
     var dualpaneRadarIcon = false
     var homescreenTextLength = 0
-
-    //    var radarToolbarTransparent = true
-//    var radarStatusBarTransparent = false
-//    var radarImmersiveMode = false
     var tilesPerRow = 3
     var tilesPerRowDefault = 3
     var themeStr = ""
@@ -82,8 +78,6 @@ object UIPreferences {
     var textSmallThemeColor = 0
     var themeIsWhite = true
     var hideTopToolbar = false
-
-    //    var mainScreenRadarFab = true
     var locfragDontShowIcons = false
     var nwsIconSizeDefault = 20
     var nwsIconSize = 0
@@ -149,8 +143,6 @@ object UIPreferences {
         textSizeLarge = UtilityUI.spToPx(normalTextSize + 5, context)
         locfragDontShowIcons =
             Utility.readPref(context, "UI_LOCFRAG_NO_ICONS", "false").startsWith("t")
-//        mainScreenRadarFab =
-//            Utility.readPref(context, "UI_MAIN_SCREEN_RADAR_FAB", "true").startsWith("t")
         homescreenTextLength = Utility.readPrefInt(context, "HOMESCREEN_TEXT_LENGTH_PREF", 500)
         refreshLocMin = Utility.readPrefInt(context, "REFRESH_LOC_MIN", 10)
         translateText = Utility.readPref(context, "TRANSLATE_TEXT", "false").startsWith("t")
@@ -163,10 +155,6 @@ object UIPreferences {
         colorNotif = ContextCompat.getColor(context, R.color.primary_dark_blue)
         colorBlack = ContextCompat.getColor(context, R.color.black)
         colorOffwhiteToolbar = ContextCompat.getColor(context, R.color.offwhite_toolbar)
-//        radarToolbarTransparent = Utility.readPref(context, "RADAR_TOOLBAR_TRANSPARENT", "true").startsWith("t")
-//        radarStatusBarTransparent = Utility.readPref(context, "RADAR_STATUSBAR_TRANSPARENT", "false").startsWith("t")
-//        radarImmersiveMode =
-//            Utility.readPref(context, "RADAR_IMMERSIVE_MODE", "false").startsWith("t")
         if (UtilityUI.isTablet()) {
             tilesPerRowDefault = 5
         }

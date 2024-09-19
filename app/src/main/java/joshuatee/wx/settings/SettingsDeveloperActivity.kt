@@ -53,9 +53,7 @@ class SettingsDeveloperActivity : BaseActivity() {
                 "NWS_TEXT_REMOVELINEBREAKS",
                 R.string.nws_text_remove_linebreak_label
             ),
-//                Switch(this, "Main screen radar button (requires restart)", "UI_MAIN_SCREEN_RADAR_FAB", R.string.main_screen_radar_button),
             Switch(this, "Show VR button on main screen", "VR_BUTTON", R.string.vr_button_label),
-//                Switch(this, "Radar: immersive mode", "RADAR_IMMERSIVE_MODE", R.string.radar_immersive_mode_label),
             Switch(this, "Lock toolbars", "LOCK_TOOLBARS", R.string.lock_toolbars_label),
             Switch(this, "Use JNI for radar (beta)", "RADAR_USE_JNI", R.string.radar_use_jni_label),
             Switch(
@@ -77,18 +75,6 @@ class SettingsDeveloperActivity : BaseActivity() {
                 R.string.state_hires_label
             ),
             Switch(this, "Black background", "NWS_RADAR_BG_BLACK", R.string.nws_black_bg_label),
-//            Switch(
-//                this,
-//                "Radar with transparent toolbars",
-//                "RADAR_TOOLBAR_TRANSPARENT",
-//                R.string.radar_toolbar_transparent_label
-//            ),
-//            Switch(
-//                this,
-//                "Radar with transparent status bar",
-//                "RADAR_STATUSBAR_TRANSPARENT",
-//                R.string.radar_statusbar_transparent_label
-//            ),
             Switch(
                 this,
                 "Show graph in hourly activity",
