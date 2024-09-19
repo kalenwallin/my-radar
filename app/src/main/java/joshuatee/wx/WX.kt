@@ -67,9 +67,6 @@ class WX : CommonActionBarFragment() {
         setTheme(UIPreferences.themeInt)
         super.onCreate(savedInstanceState)
         setupUI()
-
-
-
         setupToolbars()
         setupVoiceRecognition()
         setupFab()
@@ -137,28 +134,28 @@ class WX : CommonActionBarFragment() {
         // radar floating action button unless disabled
         //
         val fab = Fab(this, R.id.fab, GlobalVariables.ICON_RADAR_WHITE) { openNexradRadar(this) }
-        if (UIPreferences.mainScreenRadarFab || UIPreferences.navDrawerMainScreen) {
-            objectToolbarBottom.hideRadar()
-            ViewCompat.setOnApplyWindowInsetsListener(fab.get()) { v, windowInsets ->
-                val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-                v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                    leftMargin = insets.left
-                    bottomMargin = insets.bottom + TypedValue.applyDimension(
-                        TypedValue.COMPLEX_UNIT_DIP,
-                        72f,
-                        MyApplication.dm
-                    ).toInt()
-                    rightMargin = insets.right + TypedValue.applyDimension(
-                        TypedValue.COMPLEX_UNIT_DIP,
-                        16f,
-                        MyApplication.dm
-                    ).toInt()
-                }
-                WindowInsetsCompat.CONSUMED
-            }
-        } else {
-            fab.visibility = View.GONE
-        }
+//        if (true || UIPreferences.navDrawerMainScreen) {
+        objectToolbarBottom.hideRadar()
+//        ViewCompat.setOnApplyWindowInsetsListener(fab.get()) { v, windowInsets ->
+//            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+//            v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+//                leftMargin = insets.left
+//                bottomMargin = insets.bottom + TypedValue.applyDimension(
+//                    TypedValue.COMPLEX_UNIT_DIP,
+//                    72f,
+//                    MyApplication.dm
+//                ).toInt()
+//                rightMargin = insets.right + TypedValue.applyDimension(
+//                    TypedValue.COMPLEX_UNIT_DIP,
+//                    16f,
+//                    MyApplication.dm
+//                ).toInt()
+//            }
+//            WindowInsetsCompat.CONSUMED
+//        }
+//        } else {
+//            fab.visibility = View.GONE
+//        }
     }
 
     private fun setupTabs() {

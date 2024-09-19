@@ -5,6 +5,35 @@
 ## 55911 2024_09_19
 
 * [ADD] (WIP) edge-to-edge workarounds
+* [ADD] deprecate these options as mentioned
+  in [upcoming changes document](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
+
+- (added 2023-09-10) wX Android setting "Radar with transparent toolbars" will be retired after
+  2024-09-10
+- (added 2023-09-10) wX Android setting "Radar with transparent status bar" will be retired after
+  2024-09-10
+- (added 2023-09-10) wX Android setting "Radar: immersive mode" will be retired after 2024-09-10
+- (added 2023-09-10) wX Android setting "Main screen radar button (requires restart)" will be
+  retired after 2024-09-10
+
+```
+files impacted - need to be cleaned up later
+
+	modified:   app/src/main/java/joshuatee/wx/WX.kt
+	modified:   app/src/main/java/joshuatee/wx/radar/NexradLongPressMenu.kt
+	modified:   app/src/main/java/joshuatee/wx/radar/NexradRenderSurfaceView.kt
+	modified:   app/src/main/java/joshuatee/wx/radar/NexradSubmenu.kt
+	modified:   app/src/main/java/joshuatee/wx/radar/NexradUI.kt
+	modified:   app/src/main/java/joshuatee/wx/radar/WXGLRadarActivity.kt
+	modified:   app/src/main/java/joshuatee/wx/radar/WXGLRadarActivityMultiPane.kt
+	modified:   app/src/main/java/joshuatee/wx/settings/SettingsDeveloperActivity.kt
+	modified:   app/src/main/java/joshuatee/wx/settings/UIPreferences.kt
+	modified:   app/src/main/java/joshuatee/wx/ui/ObjectDialogue.kt
+	modified:   app/src/main/java/joshuatee/wx/ui/Switch.kt
+	modified:   app/src/main/java/joshuatee/wx/ui/UtilityToolbar.kt
+	modified:   app/src/main/java/joshuatee/wx/ui/UtilityUI.kt
+```
+
 * [ADD] lib update
 
 ```

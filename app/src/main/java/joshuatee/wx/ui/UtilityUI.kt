@@ -42,17 +42,22 @@ import kotlin.math.sqrt
 
 object UtilityUI {
 
-    fun immersiveMode(activity: Activity) {
-        if (UIPreferences.radarImmersiveMode) {
-            WindowCompat.setDecorFitsSystemWindows(activity.window, false)
-            WindowInsetsControllerCompat(activity.window, activity.window.decorView).let { controller ->
-                controller.hide(WindowInsetsCompat.Type.systemBars())
-                controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            }
-        }
-    }
+//    fun immersiveMode(activity: Activity) {
+//        if (UIPreferences.radarImmersiveMode) {
+//            WindowCompat.setDecorFitsSystemWindows(activity.window, false)
+//            WindowInsetsControllerCompat(activity.window, activity.window.decorView).let { controller ->
+//                controller.hide(WindowInsetsCompat.Type.systemBars())
+//                controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+//            }
+//        }
+//    }
 
-    fun moveUp(context: Context, prefToken: String, itemList: MutableList<String>, pos: Int): String {
+    fun moveUp(
+        context: Context,
+        prefToken: String,
+        itemList: MutableList<String>,
+        pos: Int
+    ): String {
         if (pos != 0) {
             itemList.swap(pos, pos - 1)
         } else {
@@ -66,7 +71,12 @@ object UtilityUI {
         return value
     }
 
-    fun moveDown(context: Context, prefToken: String, itemList: MutableList<String>, pos: Int): String {
+    fun moveDown(
+        context: Context,
+        prefToken: String,
+        itemList: MutableList<String>,
+        pos: Int
+    ): String {
         if (pos != itemList.lastIndex) {
             itemList.swap(pos, pos + 1)
         } else {
@@ -101,9 +111,13 @@ object UtilityUI {
             UtilityLog.d("wxsize2", statusBarHeight.toString())
             statusBarHeight
         } else {
-            val resourceId = activity.resources.getIdentifier("status_bar_height", "dimen", "android")
+            val resourceId =
+                activity.resources.getIdentifier("status_bar_height", "dimen", "android")
             if (resourceId > 0) {
-                UtilityLog.d("wxsize1", activity.resources.getDimensionPixelSize(resourceId).toString())
+                UtilityLog.d(
+                    "wxsize1",
+                    activity.resources.getDimensionPixelSize(resourceId).toString()
+                )
                 activity.resources.getDimensionPixelSize(resourceId)
             } else {
                 UtilityLog.d("wxsize0", "error in getting status bar height")
@@ -128,7 +142,11 @@ object UtilityUI {
 //    }
 
     fun spToPx(sp: Int, context: Context): Float =
-            TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp.toFloat(), context.resources.displayMetrics)
+        TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP,
+            sp.toFloat(),
+            context.resources.displayMetrics
+        )
 
     fun isTablet(): Boolean {
         val displayMetrics = MyApplication.dm
@@ -149,7 +167,7 @@ object UtilityUI {
     }
 
     fun isLandScape(context: Context): Boolean =
-            context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     fun theme(themeStr: String): Int = when {
         themeStr.startsWith("blue") -> R.style.MyCustomTheme_NOAB
@@ -182,12 +200,12 @@ object UtilityUI {
     }
 
     fun isThemeAllBlack(): Boolean =
-            UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Dark_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Darkest_NOAB
+        UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Dark_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_Holo_Darkest_NOAB
 
     fun isThemeAllWhite(): Boolean =
-            UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB
+        UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB
 
     fun isThemeLight(): Boolean =
-            UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB
-                    || UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB
+        UIPreferences.themeInt == R.style.MyCustomTheme_whitest_NOAB || UIPreferences.themeInt == R.style.MyCustomTheme_whiter_NOAB
+                || UIPreferences.themeInt == R.style.MyCustomTheme_white_NOAB
 }
