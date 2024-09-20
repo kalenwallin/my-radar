@@ -2,9 +2,10 @@
 
 # Developer ChangeLog
 
-## 55912 2024_09_19
+## 55912 2024_09_20
 
 * [REF] cleanup from prior releases
+* [REF] lint - remove obsolete SDK checks
 
 ## 55911 2024_09_19
 
