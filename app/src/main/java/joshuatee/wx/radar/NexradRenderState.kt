@@ -27,7 +27,11 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.UtilityUI
 import joshuatee.wx.util.ProjectionNumbers
 
-class NexradRenderState(val paneNumber: Int, val data: NexradRenderData, val scaleLength: (Float) -> Float) {
+class NexradRenderState(
+    val paneNumber: Int,
+    val data: NexradRenderData,
+    val scaleLength: (Float) -> Float
+) {
 
     companion object {
         // all static used by RecordingSession.kt for draw tool
@@ -51,7 +55,13 @@ class NexradRenderState(val paneNumber: Int, val data: NexradRenderData, val sca
     var zoom: Float = 1.0f
         set(scale) {
             field = scale
-            listOf(data.locationDotBuffers, data.hiBuffers, data.spotterBuffers, data.tvsBuffers, data.wbCircleBuffers).forEach {
+            listOf(
+                data.locationDotBuffers,
+                data.hiBuffers,
+                data.spotterBuffers,
+                data.tvsBuffers,
+                data.wbCircleBuffers
+            ).forEach {
                 if (it.isInitialized) {
                     it.lenInit = it.type.size
                     it.lenInit = scaleLength(it.lenInit)
@@ -60,7 +70,11 @@ class NexradRenderState(val paneNumber: Int, val data: NexradRenderData, val sca
             }
             if (data.locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
                 data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
-                NexradRenderUtilities.genCircleLocdot(data.locCircleBuffers, projectionNumbers, gpsLatLon)
+                NexradRenderUtilities.genCircleLocdot(
+                    data.locCircleBuffers,
+                    projectionNumbers,
+                    gpsLatLon
+                )
             }
         }
     var rid = ""
@@ -80,7 +94,7 @@ class NexradRenderState(val paneNumber: Int, val data: NexradRenderData, val sca
     }
     var product = "N0Q"
     var projectionNumbers = ProjectionNumbers()
-    var gpsLatLon = LatLon(0.0, 0.0)
+    var gpsLatLon = LatLon.empty()
     var gpsLatLonTransformed = floatArrayOf(0.0f, 0.0f)
 
     // used in the filename for various radar files, possibly states at "1" and not "0"

@@ -11,6 +11,8 @@
 	renamed:    mipmap-anydpi-v26/ic_launcher_new.xml -> mipmap-anydpi/ic_launcher_new.xml
 ```
 
+* [ADD] convenience LatLon.empty()
+
 ## 55911 2024_09_19
 
 * [ADD] (WIP) edge-to-edge workarounds
