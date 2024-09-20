@@ -5,7 +5,11 @@
 ## 55912 2024_09_20
 
 * [REF] cleanup from prior releases
-* [REF] lint - remove obsolete SDK checks
+* [REF] lint - remove obsolete SDK checks, including
+
+```
+	renamed:    mipmap-anydpi-v26/ic_launcher_new.xml -> mipmap-anydpi/ic_launcher_new.xml
+```
 
 ## 55911 2024_09_19
 
