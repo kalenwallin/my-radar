@@ -41,7 +41,10 @@ class SettingsAboutActivity : BaseActivity() {
 
     private lateinit var cardText: CardText
     private val faqUrl = "https://gitlab.com/joshua.tee/wxl23/-/tree/master/doc/FAQ.md"
-    private val releaseNotesUrl = "https://gitlab.com/joshua.tee/wx/-/tree/master/doc/ChangeLog_User.md"
+    private val releaseNotesUrl =
+        "https://gitlab.com/joshua.tee/wx/-/tree/master/doc/ChangeLog_User.md"
+    private val urlPrivacyPolicy =
+        "https://gitlab.com/joshua.tee/wx/-/raw/master/doc/PRIVACY_POLICY_FOR_WX.txt"
     private lateinit var box: VBox
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -51,7 +54,12 @@ class SettingsAboutActivity : BaseActivity() {
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_linear_layout, R.menu.generic_about, false)
+        super.onCreate(
+            savedInstanceState,
+            R.layout.activity_linear_layout,
+            R.menu.generic_about,
+            false
+        )
         box = VBox.fromResource(this)
         setTitle("About wX", "version " + Utility.getVersion(this))
         addCards()
@@ -59,17 +67,32 @@ class SettingsAboutActivity : BaseActivity() {
 
     private fun addCards() {
         val faqButton = CardText(this, "View FAQ") { Route.web(this, faqUrl) }
-        val releaseNotesButton = CardText(this, "View Release Notes") { Route.web(this, releaseNotesUrl) }
-        val developerSettingsCard = CardText(this, "Developer Settings", SettingsDeveloperActivity::class.java)
+        val releaseNotesButton =
+            CardText(this, "View Release Notes") { Route.web(this, releaseNotesUrl) }
+        val privacyPolicyButton =
+            CardText(this, "Privacy Policy") { Route.web(this, urlPrivacyPolicy) }
+        val developerSettingsCard =
+            CardText(this, "Developer Settings", SettingsDeveloperActivity::class.java)
         cardText = CardText(this, Utility.showVersion(this))
         val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)")
         cardDeleteFiles.connect {
-            PopupMessage(box.get(), "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this))
+            PopupMessage(
+                box.get(),
+                "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this)
+            )
         }
         box.addWidget(faqButton)
         box.addWidget(releaseNotesButton)
-        box.addWidget(CardText(this, "Celsius to fahrenheit table"
-        ) { Route.text(this, UtilityMath.celsiusToFahrenheitTable(), "Celsius to Fahrenheit table") })
+        box.addWidget(privacyPolicyButton)
+        box.addWidget(CardText(
+            this, "Celsius to fahrenheit table"
+        ) {
+            Route.text(
+                this,
+                UtilityMath.celsiusToFahrenheitTable(),
+                "Celsius to Fahrenheit table"
+            )
+        })
         box.addWidget(developerSettingsCard)
         box.addWidget(cardText)
         box.addWidget(cardDeleteFiles)
