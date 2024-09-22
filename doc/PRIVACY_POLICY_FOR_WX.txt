@@ -1,7 +1,7 @@
 Title: Privacy Policy
 For: Android “wX” app and iOS “wXL23” app
 Comments/questions: please email app creator joshua.tee@gmail.com
-Android ID: joshuatee.wx
+ID: joshuatee.wx
 
 ----------------------
 These apps do not collect any data from the user or the user’s device.
