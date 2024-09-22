@@ -6,6 +6,7 @@
 
 * [ADD] link to Privacy Policy in Settings About which appears to be now required by Google
 
+
 ## 55912 2024_09_20
 
 * [REF] cleanup from prior releases
