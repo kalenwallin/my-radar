@@ -2,9 +2,16 @@
 
 # Developer ChangeLog
 
-## 55914 2024_09_25
+## 55914 2024_09_28
 
 * [ADD] NHC Storm: add additional graphics "Peak Storm Surge Forecast" and "Cumulative Wind History"
+* [ADD] monochrome icon for themed icon support
+
+```
+<monochrome android:drawable="@mipmap/ic_launcher_foreground"/>
+in
+app/src/main/res/mipmap-anydpi/ic_launcher_new.xml
+```
 
 ## 55913 2024_09_22
 
