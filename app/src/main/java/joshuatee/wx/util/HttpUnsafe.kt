@@ -18,6 +18,7 @@ package joshuatee.wx.util
 // since radar data is not sensitive data this temporary workaround is fine
 //
 
+@Suppress("unused")
 object HttpUnsafe {
 
 //    fun getUnsafeOkHttpClient(): OkHttpClient {
