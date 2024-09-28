@@ -13,6 +13,16 @@ in
 app/src/main/res/mipmap-anydpi/ic_launcher_new.xml
 ```
 
+* [REF] remove unused images due to API min upgrade
+
+```
+	deleted:    mipmap-hdpi/ic_launcher_new.png
+	deleted:    mipmap-mdpi/ic_launcher_new.png
+	deleted:    mipmap-xhdpi/ic_launcher_new.png
+	deleted:    mipmap-xxhdpi/ic_launcher_new.png
+	deleted:    mipmap-xxxhdpi/ic_launcher_new.png
+```
+
 ## 55913 2024_09_22
 
 * [ADD] link to Privacy Policy in Settings About which appears to be now required by Google
