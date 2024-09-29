@@ -70,17 +70,8 @@ object UtilityHourly {
                 ).ljust(18)
             )
         }
-//        return lines
         return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData, lines)
     }
-
-    /*
-                s += time.fixedLengthString(7)
-            s += temperature.fixedLengthString(3)
-            s += windSpeed.fixedLengthString(7)
-            s += windDirection.fixedLengthString(4)
-            s += shortenConditions(shortForecast).fixedLengthString(18)
-     */
 
     private fun shortenConditions(s: String) =
         s.replace("Showers And Thunderstorms", "Sh/Tst")
