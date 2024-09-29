@@ -104,6 +104,10 @@ object UtilityHourly {
         return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
     }
 
+    /*
+        let header = "Time".ljust(10) + " " + "Temp".ljust(7) + "Dew".ljust(5) + "Precip%".ljust(7) + "Cloud%".ljust(6)
+     */
+
     private fun shortenConditions(s: String) =
         s.replace("Showers And Thunderstorms", "Sh/Tst")
             .replace("Chance", "Chc")
