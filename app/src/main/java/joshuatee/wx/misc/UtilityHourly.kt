@@ -23,6 +23,7 @@ package joshuatee.wx.misc
 
 import joshuatee.wx.parseColumn
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.fixedLengthString
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.Location
@@ -33,6 +34,7 @@ import joshuatee.wx.util.UtilityDownloadNws
 object UtilityHourly {
 
     internal fun getStringForActivity(html: String): Hourly {
+//    internal fun getStringForActivity(html: String): List<String> {
         val startTimes = html.parseColumn("\"startTime\": \"(.*?)\",")
         val temperatures = html.parseColumn("\"temperature\": (.*?),")
         val windSpeeds = html.parseColumn("\"windSpeed\": \"(.*?)\"")
@@ -44,6 +46,11 @@ object UtilityHourly {
         var windDirData = "WindDir" + GlobalVariables.newline
         var conditionData = "Condition" + GlobalVariables.newline
         var lines = mutableListOf<String>()
+        val header =
+            "Time".fixedLengthString(8) + "T".fixedLengthString(3) + "Wind".fixedLengthString(7) + "Dir".fixedLengthString(
+                5
+            )
+        lines.add(header)
         startTimes.indices.forEach {
             val time = ObjectDateTime.translateTimeForHourly(startTimes[it])
             val temperature = Utility.safeGet(temperatures, it).replace("\"", "")
@@ -56,16 +63,27 @@ object UtilityHourly {
             windDirData += windDirection + GlobalVariables.newline
             conditionData += shortenConditions(shortForecast) + GlobalVariables.newline
             lines.add(
-                time + " " + temperature + " " + windSpeed + " " + windDirection + " " + shortenConditions(
+                time.fixedLengthString(7) + " " + temperature.fixedLengthString(2) + " " + windSpeed.fixedLengthString(
+                    6
+                ) + " " + windDirection.fixedLengthString(3) + " " + shortenConditions(
                     shortForecast
-                )
+                ).fixedLengthString(18)
             )
         }
 //        return lines
         return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
     }
 
+    /*
+                s += time.fixedLengthString(7)
+            s += temperature.fixedLengthString(3)
+            s += windSpeed.fixedLengthString(7)
+            s += windDirection.fixedLengthString(4)
+            s += shortenConditions(shortForecast).fixedLengthString(18)
+     */
+
     internal fun getStringForActivityFromOldApi(html: String): Hourly {
+//    internal fun getStringForActivityFromOldApi(html: String): List<String> {
         var timeData = "Time" + GlobalVariables.newline
         var tempData = "Temp" + GlobalVariables.newline
         var windSpeedData = "Dew" + GlobalVariables.newline
@@ -98,6 +116,7 @@ object UtilityHourly {
             .replace("Rn And Sn", "Rn/Sn")
             .replace("Freezing", "Frz")
             .replace("T-storms", "Tst")
+            .replace("Isolated", "Iso")
 
     fun get(locationNumber: Int): List<String> = if (UIPreferences.useNwsApiForHourly) {
         getString(locationNumber)

@@ -5,6 +5,7 @@
 ## 55915 2024_09_28
 
 * [ADD] code changes to support changing how hourly is displayed to work better with larger fonts
+* [ADD] In Hourly, abbreviate "Isolated" as "Iso"
 
 ## 55914 2024_09_28
 

@@ -26,6 +26,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
+import joshuatee.wx.objects.TextSize
 
 class CardVerticalText2(val context: Context) : Widget {
 
@@ -44,9 +45,11 @@ class CardVerticalText2(val context: Context) : Widget {
     }
 
     fun set(list: List<String>) {
+        box.removeChildren()
         list.forEach {
             val text = Text(context, it)
             text.setMonoSpaced()
+            text.setSize(TextSize.SMALL)
             box.addWidget(text)
         }
     }
