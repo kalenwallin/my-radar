@@ -45,7 +45,7 @@ object UtilityHourly {
         var windSpeedData = "WindSpd" + GlobalVariables.newline
         var windDirData = "WindDir" + GlobalVariables.newline
         var conditionData = "Condition" + GlobalVariables.newline
-        var lines = mutableListOf<String>()
+        val lines = mutableListOf<String>()
         val header =
             "Time".ljust(8) + "T".ljust(3) + "Wind".ljust(7) + "Dir".ljust(
                 5
