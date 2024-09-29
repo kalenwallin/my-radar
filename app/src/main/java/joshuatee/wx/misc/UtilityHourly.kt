@@ -34,7 +34,6 @@ import joshuatee.wx.util.UtilityDownloadNws
 object UtilityHourly {
 
     internal fun getStringForActivity(html: String): Hourly {
-//    internal fun getStringForActivity(html: String): List<String> {
         val startTimes = html.parseColumn("\"startTime\": \"(.*?)\",")
         val temperatures = html.parseColumn("\"temperature\": (.*?),")
         val windSpeeds = html.parseColumn("\"windSpeed\": \"(.*?)\"")
