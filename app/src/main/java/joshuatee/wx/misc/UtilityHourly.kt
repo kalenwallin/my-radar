@@ -23,7 +23,7 @@ package joshuatee.wx.misc
 
 import joshuatee.wx.parseColumn
 import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.fixedLengthString
+import joshuatee.wx.ljust
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.Location
@@ -47,7 +47,7 @@ object UtilityHourly {
         var conditionData = "Condition" + GlobalVariables.newline
         var lines = mutableListOf<String>()
         val header =
-            "Time".fixedLengthString(8) + "T".fixedLengthString(3) + "Wind".fixedLengthString(7) + "Dir".fixedLengthString(
+            "Time".ljust(8) + "T".ljust(3) + "Wind".ljust(7) + "Dir".ljust(
                 5
             )
         lines.add(header)
@@ -63,11 +63,11 @@ object UtilityHourly {
             windDirData += windDirection + GlobalVariables.newline
             conditionData += shortenConditions(shortForecast) + GlobalVariables.newline
             lines.add(
-                time.fixedLengthString(7) + " " + temperature.fixedLengthString(2) + " " + windSpeed.fixedLengthString(
+                time.ljust(7) + " " + temperature.ljust(2) + " " + windSpeed.ljust(
                     6
-                ) + " " + windDirection.fixedLengthString(3) + " " + shortenConditions(
+                ) + " " + windDirection.ljust(3) + " " + shortenConditions(
                     shortForecast
-                ).fixedLengthString(18)
+                ).ljust(18)
             )
         }
 //        return lines

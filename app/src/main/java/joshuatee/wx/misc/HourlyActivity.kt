@@ -131,7 +131,7 @@ class HourlyActivity : BaseActivity() {
                 hourly.conditions
             )
         )
-//        cardVerticalText.set(hourly)
+//        cardVerticalText.set(hourly.data)
         plotData()
         if (UIPreferences.hourlyShowGraph) {
             graphCard.visibility = View.VISIBLE

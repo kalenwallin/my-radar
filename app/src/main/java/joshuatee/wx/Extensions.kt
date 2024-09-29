@@ -67,7 +67,7 @@ fun String.parseColumn(pattern: Pattern) = UtilityString.parseColumn(this, patte
 
 fun String.parseColumnAcrossLines(match: String) = UtilityString.parseColumnAcrossLines(this, match)
 
-fun String.fixedLengthString(amount: Int) = To.stringPadLeft(this, amount)
+fun String.ljust(amount: Int) = To.stringPadLeft(this, amount)
 
 fun String.getImage() = UtilityNetworkIO.getBitmapFromUrl(this)
 
