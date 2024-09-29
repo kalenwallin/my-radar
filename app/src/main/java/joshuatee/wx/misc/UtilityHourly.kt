@@ -71,7 +71,7 @@ object UtilityHourly {
             )
         }
 //        return lines
-        return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
+        return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData, lines)
     }
 
     /*
@@ -80,32 +80,6 @@ object UtilityHourly {
             s += windSpeed.fixedLengthString(7)
             s += windDirection.fixedLengthString(4)
             s += shortenConditions(shortForecast).fixedLengthString(18)
-     */
-
-    internal fun getStringForActivityFromOldApi(html: String): Hourly {
-//    internal fun getStringForActivityFromOldApi(html: String): List<String> {
-        var timeData = "Time" + GlobalVariables.newline
-        var tempData = "Temp" + GlobalVariables.newline
-        var windSpeedData = "Dew" + GlobalVariables.newline
-        var windDirData = "Precip%" + GlobalVariables.newline
-        var conditionData = "Cloud%" + GlobalVariables.newline
-        var lines = mutableListOf<String>()
-        html.split(GlobalVariables.newline).drop(2).forEach {
-            val items = it.split("\\s+".toRegex())
-            if (items.size > 5) {
-                timeData += items[0] + " " + " " + items[1] + GlobalVariables.newline
-                tempData += items[2] + GlobalVariables.newline
-                windSpeedData += items[3] + GlobalVariables.newline
-                windDirData += items[4] + GlobalVariables.newline
-                conditionData += items[5] + GlobalVariables.newline
-            }
-        }
-//        return lines
-        return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
-    }
-
-    /*
-        let header = "Time".ljust(10) + " " + "Temp".ljust(7) + "Dew".ljust(5) + "Precip%".ljust(7) + "Cloud%".ljust(6)
      */
 
     private fun shortenConditions(s: String) =

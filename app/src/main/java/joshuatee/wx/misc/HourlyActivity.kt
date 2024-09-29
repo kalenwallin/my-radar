@@ -120,7 +120,7 @@ class HourlyActivity : BaseActivity() {
         hourly = if (UIPreferences.useNwsApiForHourly) {
             UtilityHourly.getStringForActivity(htmlShare[1])
         } else {
-            UtilityHourly.getStringForActivityFromOldApi(htmlShare[1])
+            UtilityHourlyOldApi.getStringForActivity(htmlShare[1])
         }
         cardVerticalText.set(
             listOf(
