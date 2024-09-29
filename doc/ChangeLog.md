@@ -4,7 +4,7 @@
 
 ## 55915 2024_09_28
 
-* [ADD]
+* [ADD] code changes to support changing how hourly is displayed to work better with larger fonts
 
 ## 55914 2024_09_28
 

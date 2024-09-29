@@ -43,6 +43,7 @@ object UtilityHourly {
         var windSpeedData = "WindSpd" + GlobalVariables.newline
         var windDirData = "WindDir" + GlobalVariables.newline
         var conditionData = "Condition" + GlobalVariables.newline
+        var lines = mutableListOf<String>()
         startTimes.indices.forEach {
             val time = ObjectDateTime.translateTimeForHourly(startTimes[it])
             val temperature = Utility.safeGet(temperatures, it).replace("\"", "")
@@ -54,7 +55,13 @@ object UtilityHourly {
             windSpeedData += windSpeed + GlobalVariables.newline
             windDirData += windDirection + GlobalVariables.newline
             conditionData += shortenConditions(shortForecast) + GlobalVariables.newline
+            lines.add(
+                time + " " + temperature + " " + windSpeed + " " + windDirection + " " + shortenConditions(
+                    shortForecast
+                )
+            )
         }
+//        return lines
         return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
     }
 
@@ -64,6 +71,7 @@ object UtilityHourly {
         var windSpeedData = "Dew" + GlobalVariables.newline
         var windDirData = "Precip%" + GlobalVariables.newline
         var conditionData = "Cloud%" + GlobalVariables.newline
+        var lines = mutableListOf<String>()
         html.split(GlobalVariables.newline).drop(2).forEach {
             val items = it.split("\\s+".toRegex())
             if (items.size > 5) {
@@ -74,21 +82,22 @@ object UtilityHourly {
                 conditionData += items[5] + GlobalVariables.newline
             }
         }
+//        return lines
         return Hourly(timeData, tempData, windSpeedData, windDirData, conditionData)
     }
 
     private fun shortenConditions(s: String) =
-            s.replace("Showers And Thunderstorms", "Sh/Tst")
-                    .replace("Chance", "Chc")
-                    .replace("Slight", "Slt")
-                    .replace("Light", "Lgt")
-                    .replace("Scattered", "Sct")
-                    .replace("Rain", "Rn")
-                    .replace("Showers", "Shwr")
-                    .replace("Snow", "Sn")
-                    .replace("Rn And Sn", "Rn/Sn")
-                    .replace("Freezing", "Frz")
-                    .replace("T-storms", "Tst")
+        s.replace("Showers And Thunderstorms", "Sh/Tst")
+            .replace("Chance", "Chc")
+            .replace("Slight", "Slt")
+            .replace("Light", "Lgt")
+            .replace("Scattered", "Sct")
+            .replace("Rain", "Rn")
+            .replace("Showers", "Shwr")
+            .replace("Snow", "Sn")
+            .replace("Rn And Sn", "Rn/Sn")
+            .replace("Freezing", "Frz")
+            .replace("T-storms", "Tst")
 
     fun get(locationNumber: Int): List<String> = if (UIPreferences.useNwsApiForHourly) {
         getString(locationNumber)
@@ -119,12 +128,21 @@ object UtilityHourly {
         val shortForecast = html.parseColumn("\"shortForecast\": \"(.*?)\"")
         var content = ""
         startTime.indices.forEach {
-            val time = ObjectDateTime.translateTimeForHourly(startTime[it]) //.replace(Regex("-0[0-9]:00"), ""))
+            val time =
+                ObjectDateTime.translateTimeForHourly(startTime[it]) //.replace(Regex("-0[0-9]:00"), ""))
             content += To.stringPadLeft(time, 8)
-            if (temperature.size > it) content += To.stringPadLeft(temperature[it].replace("\"", ""), 5)
+            if (temperature.size > it) content += To.stringPadLeft(
+                temperature[it].replace(
+                    "\"",
+                    ""
+                ), 5
+            )
             if (windSpeed.size > it) content += To.stringPadLeft(windSpeed[it], 9)
             if (windDirection.size > it) content += To.stringPadLeft(windDirection[it], 7)
-            if (shortForecast.size > it) content += To.stringPadLeft(shortenConditions(shortForecast[it]), 12)
+            if (shortForecast.size > it) content += To.stringPadLeft(
+                shortenConditions(shortForecast[it]),
+                12
+            )
             content += GlobalVariables.newline
         }
         return content
