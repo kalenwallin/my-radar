@@ -4,7 +4,7 @@
 
 ## 55916 2024_10_06
 
-* [ADD]
+* [ADD] NHC storm summary in NHC activity - show more headlines
 
 ## 55915 2024_10_06
 
