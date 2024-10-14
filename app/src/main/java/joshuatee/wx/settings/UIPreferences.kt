@@ -78,6 +78,7 @@ object UIPreferences {
     var textSmallThemeColor = 0
     var themeIsWhite = true
     var hideTopToolbar = false
+    var mainScreenRadarFab = true
     var locfragDontShowIcons = false
     var nwsIconSizeDefault = 20
     var nwsIconSize = 0
@@ -143,6 +144,8 @@ object UIPreferences {
         textSizeLarge = UtilityUI.spToPx(normalTextSize + 5, context)
         locfragDontShowIcons =
             Utility.readPref(context, "UI_LOCFRAG_NO_ICONS", "false").startsWith("t")
+        mainScreenRadarFab =
+            Utility.readPref(context, "UI_MAIN_SCREEN_RADAR_FAB", "true").startsWith("t")
         homescreenTextLength = Utility.readPrefInt(context, "HOMESCREEN_TEXT_LENGTH_PREF", 500)
         refreshLocMin = Utility.readPrefInt(context, "REFRESH_LOC_MIN", 10)
         translateText = Utility.readPref(context, "TRANSLATE_TEXT", "false").startsWith("t")

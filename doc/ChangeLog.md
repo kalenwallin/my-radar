@@ -4,7 +4,7 @@
 
 ## 55917 2024_10_12
 
-* [ADD]
+* [ADD] reinstate wX Android setting "Main screen radar button (requires restart)"
 
 ## 55916 2024_10_12
 

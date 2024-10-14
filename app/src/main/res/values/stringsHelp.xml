@@ -364,6 +364,10 @@ Notifications will not be persistent and will only display once for the life of 
     <string name="alert_autocancel_label">
 If a notification is clicked on it will cancel the notification.</string>
 
+    <string name="main_screen_radar_button">
+Show a floating action button on the main screen for access to radar.
+</string>
+
     <string name="alert_blackout_label">
 Disable sound ( if used ) between certain hours as specified.</string>
     <string name="alert_blackout_tornado_label">

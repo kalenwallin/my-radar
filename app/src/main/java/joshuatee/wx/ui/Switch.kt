@@ -67,6 +67,7 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
             "NWS_TEXT_REMOVELINEBREAKS",
             "RECORD_SCREEN_SHARE",
             "COD_LOCDOT_DEFAULT",
+            "UI_MAIN_SCREEN_RADAR_FAB",
             "NAV_DRAWER_MAIN_SCREEN_ON_RIGHT",
             "USE_NWS_API_SEVEN_DAY",
             "USE_NWS_API_HOURLY",
@@ -119,6 +120,17 @@ class Switch(context: Activity, label: String, pref: String, strId: Int) : Widge
                 if (UIPreferences.hideTopToolbar != Utility.readPref(
                         context,
                         "HIDE_TOP_TOOLBAR",
+                        "false"
+                    ).startsWith("t")
+                ) {
+                    Utility.commitPref(context)
+                    Utility.restart()
+                }
+            }
+            if (pref == "UI_MAIN_SCREEN_RADAR_FAB") {
+                if (UIPreferences.mainScreenRadarFab != Utility.readPref(
+                        context,
+                        "UI_MAIN_SCREEN_RADAR_FAB",
                         "false"
                     ).startsWith("t")
                 ) {
