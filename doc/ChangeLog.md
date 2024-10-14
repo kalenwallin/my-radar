@@ -2,7 +2,11 @@
 
 # Developer ChangeLog
 
-## 55917 2024_10_12
+## 55918 2024_10_14
+
+* [ADD]
+
+## 55917 2024_10_14
 
 * [ADD] reinstate wX Android setting "Main screen radar button (requires restart)"
 * [REF] tool update
