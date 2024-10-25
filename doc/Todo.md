@@ -15,7 +15,9 @@
 ## Features
 
 * [ADD] text for Soundings
-* [ADD] new framework to manage Sounding name/lat/lon
+* [ADD] new framework to manage Sounding name/lat/lon (Sites/Site)
+* [ADD] long press in Nexrad to open closest Sounding, add optional arg to existing activity to take site name
+* [ADD] migrate Nexrad/Wfo sites to  Sites/Site framework
 * [ADD] edge-to-edge
     - https://developer.android.com/about/versions/15/behavior-changes-15#ux
     - https://developer.android.com/develop/ui/compose/layouts/insets
