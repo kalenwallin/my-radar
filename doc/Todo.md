@@ -14,6 +14,7 @@
 
 ## Features
 
+* [ADD] add bearing in nhc card like wxl23
 * [ADD] text for Soundings
 * [ADD] new framework to manage Sounding name/lat/lon (Sites/Site)
 * [ADD] long press in Nexrad to open closest Sounding, add optional arg to existing activity to take site name
