@@ -96,7 +96,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 //        office = UtilityLocation.getNearestSoundingSite(Location.latLon)
 
         office = if (arguments.size > 1 && arguments[1] != "") {
-            arguments[2]
+            arguments[1]
         } else {
             SoundingSites.sites.getNearest(Location.latLon)
         }
