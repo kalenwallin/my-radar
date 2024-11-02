@@ -28,7 +28,6 @@ import joshuatee.wx.misc.RtmaActivity
 import joshuatee.wx.misc.USAlertsActivity
 import joshuatee.wx.models.ModelsGenericActivity
 import joshuatee.wx.nhc.NhcActivity
-import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.RadarMosaicNwsActivity
 import joshuatee.wx.radar.WXGLRadarActivityMultiPane
