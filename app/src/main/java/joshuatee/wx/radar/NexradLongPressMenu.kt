@@ -125,7 +125,12 @@ class NexradLongPressMenu(
                 longPressList.add("WPC Fronts: ${getWpcFrontTimeStamp(context)}")
             }
             longPressList += closestRadarSites.map {
-                "${it.name} ${UtilityLocation.getRadarSiteName(it.name)} ${it.distance.roundToInt()} mi"
+                "${it.name} ${UtilityLocation.getRadarSiteName(it.name)} ${it.distance.roundToInt()} mi ${
+                    LatLon.calculateDirection(
+                        latLon,
+                        it.location
+                    )
+                }"
             }
             if ((RadarPreferences.warnings || PolygonWarning.areAnyEnabled()) && PolygonWarning.isCountNonZero()) {
                 longPressList.add("Show Warning")

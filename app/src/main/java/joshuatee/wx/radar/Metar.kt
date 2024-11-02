@@ -152,18 +152,18 @@ internal object Metar {
                         validWind = true
                         windDir = windBlob.substring(0, 3)
                         windInKt = windBlob.substring(3, 5)
-                        val windDirD = To.double(windDir)
+                        val windDirInt = To.int(windDir)
                         windBlob =
-                            windDir + " (" + UtilityMath.convertWindDir(windDirD) + ") " + windInKt + " kt"
+                            windDir + " (" + UtilityMath.bearingToDirection(windDirInt) + ") " + windInKt + " kt"
                     } else if (windBlob.contains("KT") && windBlob.length == 10) {
                         validWind = true
                         validWindGust = true
                         windDir = windBlob.substring(0, 3)
                         windInKt = windBlob.substring(3, 5)
                         windGustInKt = windBlob.substring(6, 8)
-                        val windDirD = To.double(windDir)
+                        val windDirInt = To.int(windDir)
                         windBlob =
-                            windDir + " (" + UtilityMath.convertWindDir(windDirD) + ") " + windInKt + " G " + windGustInKt + " kt"
+                            windDir + " (" + UtilityMath.bearingToDirection(windDirInt) + ") " + windInKt + " G " + windGustInKt + " kt"
                     }
                     if (tdArr.size > 1) {
                         var temperature = tdArr[0]
