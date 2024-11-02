@@ -154,7 +154,11 @@ class LatLon() {
 
         // 1.1515 is the number of statute miles in a nautical mile
         // 1.609344 is the number of kilometres in a mile
-        fun distance(location1: LatLon, location2: LatLon, unit: DistanceUnit): Double {
+        fun distance(
+            location1: LatLon,
+            location2: LatLon,
+            unit: DistanceUnit = DistanceUnit.MILE
+        ): Double {
             val theta = location1.lon - location2.lon
             var dist =
                 sin(UtilityMath.deg2rad(location1.lat)) * sin(UtilityMath.deg2rad(location2.lat)) + cos(
@@ -171,7 +175,7 @@ class LatLon() {
             }
         }
 
-        fun calculateBearing(start: LatLon, end: LatLon): Int {
+        private fun calculateBearing(start: LatLon, end: LatLon): Int {
             val deltaLon = end.lonInRadians() - start.lonInRadians()
             val x = cos(end.latInRadians()) * sin(deltaLon)
             val y =

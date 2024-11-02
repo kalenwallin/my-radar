@@ -35,6 +35,8 @@ import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.util.SoundingSites
+import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMath
 import kotlin.math.roundToInt
@@ -162,6 +164,14 @@ class NexradLongPressMenu(
                 add("Meteogram: ${obsSite.name}")
                 add("Radar status message: ${closestRadarSites.first().name}")
             }
+            val nearestSoundingCode = SoundingSites.sites.getNearest(latLon)
+            val nearestSoundingLatLon = SoundingSites.sites.byCode[nearestSoundingCode]!!.latLon
+            val directionToSounding = LatLon.calculateDirection(latLon, nearestSoundingLatLon)
+            longPressList.add(
+                "Sounding: $nearestSoundingCode " + To.string(
+                    SoundingSites.sites.getNearestInMiles(latLon)
+                ) + " mi $directionToSounding"
+            )
             longPressDialogue.show()
         }
 
