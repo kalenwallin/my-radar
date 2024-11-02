@@ -191,8 +191,11 @@ object UtilityLocation {
             }
 
             OfficeTypeEnum.SOUNDING -> {
-                x = getSoundingSiteX(site.uppercase(Locale.US))
-                y = addChar + getSoundingSiteY(site.uppercase(Locale.US))
+//                x = getSoundingSiteX(site.uppercase(Locale.US))
+//                y = addChar + getSoundingSiteY(site.uppercase(Locale.US))
+                val latLon = SoundingSites.sites.byCode[site.uppercase(Locale.US)]!!
+                x = latLon.lat
+                y = latLon.lon
             }
         }
         return LatLon(x, y)
@@ -210,17 +213,17 @@ object UtilityLocation {
 
     fun getWfoSiteName(wfo: String): String = WfoSites.name[wfo] ?: ""
 
-    private fun getSoundingSiteX(site: String): String = SoundingSites.lat[site] ?: ""
-
-    private fun getSoundingSiteY(site: String): String = SoundingSites.lon[site] ?: ""
-
-    fun getSoundingSiteName(wfo: String): String {
-        var site = WfoSites.name[wfo] ?: ""
-        if (site == "") {
-            site = SoundingSites.name[wfo] ?: ""
-        }
-        return site
-    }
+//    private fun getSoundingSiteX(site: String): String = SoundingSites.lat[site] ?: ""
+//
+//    private fun getSoundingSiteY(site: String): String = SoundingSites.lon[site] ?: ""
+//
+//    fun getSoundingSiteName(wfo: String): String {
+//        var site = WfoSites.name[wfo] ?: ""
+//        if (site == "") {
+//            site = SoundingSites.name[wfo] ?: ""
+//        }
+//        return site
+//    }
 
     fun getNearest(latLon: LatLon, sectorToLatLon: Map<String, LatLon>): String {
         val sites = mutableListOf<RID>()

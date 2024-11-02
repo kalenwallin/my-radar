@@ -5,7 +5,7 @@
 ## 55918 2024_11_02
 
 * [ADD] additional Soundings sites (especially AK/HI), remove some that were obsolete
-* [ADD] Sites/Site frame to be used by Sounding sites and wfo/radar in the future
+* [ADD] Sites/Site framework to be used by Sounding sites and wfo/radar in the future
 * [ADD] Nearest Sounding option to Nexrad "Long press" (press and hold) menu - added to bottom (
   includes direction)
 * [ADD] Nexrad "Long press" now shows direction in addition to distance for closest radars and

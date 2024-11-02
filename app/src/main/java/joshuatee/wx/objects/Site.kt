@@ -31,6 +31,7 @@ class Site(
 
     var distance = 0
     val latLon: LatLon
+    val codeAndName: String = "${codeName}: $fullName"
 
     init {
         if (lonReversed) {
