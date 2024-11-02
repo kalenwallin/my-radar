@@ -22,9 +22,9 @@
 package joshuatee.wx.objects
 
 class Sites(
-    val nameDict: Map<String, String>,
-    val latDict: Map<String, String>,
-    val lonDict: Map<String, String>,
+    private val nameDict: Map<String, String>,
+    private val latDict: Map<String, String>,
+    private val lonDict: Map<String, String>,
     lonReversed: Boolean = false
 ) {
 
@@ -36,7 +36,7 @@ class Sites(
     init {
         checkValidityMaps()
 
-        nameDict.forEach { key, value ->
+        nameDict.forEach { (key, value) ->
             sites.add(Site(key, value, latDict[key]!!, lonDict[key]!!, lonReversed))
             byCode[key] = sites.last()
         }
