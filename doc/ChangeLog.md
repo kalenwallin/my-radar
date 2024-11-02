@@ -11,6 +11,7 @@
 * [ADD] Nexrad "Long press" now shows direction in addition to distance for closest radars and
   observation point
 * [ADD] Nexrad "Long press" more concise verbiage: miles to mi (in 2 spots)
+* [ADD] Nexrad "Long press" miles to location/radar site enhanced to show direction to
 * [ADD] NHC Storm card - show bearing after direction
 * [ADD] tool/lib updates
 
