@@ -50,6 +50,7 @@ import joshuatee.wx.util.UtilityFavorites
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImageMap
 import joshuatee.wx.util.UtilityShare
+import joshuatee.wx.vis.GoesActivity.Companion.RID
 
 class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
 
@@ -65,6 +66,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
     private lateinit var star: MenuItem
     private var locations = listOf<String>()
     private var upperAir = ""
+    private lateinit var arguments: Array<String>
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.spcsoundings_top, menu)
@@ -84,6 +86,7 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
             R.menu.spcsoundings,
             true
         )
+        arguments = intent.getStringArrayExtra(URL)!!
         setupUI()
         getContent()
     }
@@ -93,7 +96,12 @@ class SpcSoundingsActivity : BaseActivity(), OnMenuItemClickListener {
         star = objectToolbarBottom.getFavIcon()
         touchImage = TouchImage(this, toolbar, toolbarBottom, R.id.iv)
 //        office = UtilityLocation.getNearestSoundingSite(Location.latLon)
-        office = SoundingSites.sites.getNearest(Location.latLon)
+
+        office = if (arguments.size > 1 && arguments[1] != "") {
+            arguments[2]
+        } else {
+            SoundingSites.sites.getNearest(Location.latLon)
+        }
         imageMap = ObjectImageMap(
             this,
             R.id.map,
