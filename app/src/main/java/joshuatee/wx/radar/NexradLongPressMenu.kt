@@ -115,8 +115,8 @@ class NexradLongPressMenu(
             val distRidKm = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.KM)
             val latLonTitle = latLon.prettyPrint()
             longPressDialogue.setTitle(latLonTitle)
-            longPressList.add("${dist.toString().take(6)} miles from location")
-            longPressList.add("${distRid.toString().take(6)} miles from $radarSite")
+            longPressList.add("${dist.toString().take(6)} mi from location")
+            longPressList.add("${distRid.toString().take(6)} mi from $radarSite")
             val heightAgl =
                 UtilityMath.getRadarBeamHeight(wxglNexradLevel3.degree.toDouble(), distRidKm)
             val heightMsl = wxglNexradLevel3.radarHeight + heightAgl
@@ -147,8 +147,11 @@ class NexradLongPressMenu(
             }
             // end Thanks to Ely
             val obsSite = Metar.findClosestObservation(context, latLon)
+            val obsDirection = LatLon.calculateDirection(latLon, obsSite.location)
             with(longPressList) {
-                add("Observation: ${obsSite.name} ${obsSite.distance.roundToInt()} mi")
+                add(
+                    "Observation: ${obsSite.name} ${obsSite.distance.roundToInt()} mi $obsDirection"
+                )
                 add("Forecast: $latLonTitle")
                 add("Meteogram: ${obsSite.name}")
                 add("Radar status message: ${closestRadarSites.first().name}")
