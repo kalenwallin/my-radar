@@ -50,9 +50,9 @@ class Sites(
     }
 
     private fun checkValidityMaps() {
-        val k1 = setOf(nameDict.keys)
-        val k2 = setOf(latDict.keys)
-        val k3 = setOf(lonDict.keys)
+        val k1 = nameDict.keys
+        val k2 = latDict.keys
+        val k3 = lonDict.keys
         if (k1 != k2) {
             println("mismatch between names and lat " + (k2 - k1).toString() + " " + (k1 - k2).toString())
         }
