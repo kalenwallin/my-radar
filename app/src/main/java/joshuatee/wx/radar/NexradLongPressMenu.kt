@@ -110,13 +110,19 @@ class NexradLongPressMenu(
         ) {
             longPressList.clear()
             val dist = LatLon.distance(LatLon(locX, locY), latLon, DistanceUnit.MILE)
+            val direction = LatLon.calculateDirection(latLon, LatLon(locX, locY))
             val radarSiteLatLon = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
             val distRid = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.MILE)
             val distRidKm = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.KM)
+            val directionFromRadarSite = LatLon.calculateDirection(latLon, radarSiteLatLon)
             val latLonTitle = latLon.prettyPrint()
             longPressDialogue.setTitle(latLonTitle)
-            longPressList.add("${dist.toString().take(6)} mi from location")
-            longPressList.add("${distRid.toString().take(6)} mi from $radarSite")
+            longPressList.add("${dist.toString().take(6)} mi $direction to location")
+            longPressList.add(
+                "${
+                    distRid.toString().take(6)
+                } mi $directionFromRadarSite to $radarSite"
+            )
             val heightAgl =
                 UtilityMath.getRadarBeamHeight(wxglNexradLevel3.degree.toDouble(), distRidKm)
             val heightMsl = wxglNexradLevel3.radarHeight + heightAgl
