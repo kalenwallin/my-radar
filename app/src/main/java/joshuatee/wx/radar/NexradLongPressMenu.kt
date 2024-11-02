@@ -191,6 +191,8 @@ class NexradLongPressMenu(
             radarSite: String,
             function: (String) -> Unit
         ) {
+            val nearestSoundingCode = SoundingSites.sites.getNearest(latLon)
+
             when {
                 s.contains("miles from") -> {}
                 s.contains("Show Warning") -> NexradRenderUI.showNearestWarning(activity, latLon)
@@ -220,6 +222,7 @@ class NexradLongPressMenu(
                     radarSite
                 )
 
+                s.startsWith("Sounding") -> Route.sounding(activity, nearestSoundingCode)
                 s.startsWith("Beam") -> {}
                 else -> function(s)
             }
