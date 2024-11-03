@@ -29,7 +29,6 @@ import androidx.core.content.ContextCompat
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.radar.RID
-import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
