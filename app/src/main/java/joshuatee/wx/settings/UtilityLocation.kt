@@ -28,6 +28,7 @@ import android.location.LocationManager
 import androidx.core.content.ContextCompat
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.Site
 import joshuatee.wx.radar.RID
 import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.util.To
@@ -93,7 +94,7 @@ object UtilityLocation {
         return gps
     }
 
-    fun getNearestRadarSiteCode(location: LatLon): String {
+    fun getNearestRadarSiteCodeOld(location: LatLon): String {
         val officeArray = GlobalArrays.radars
 //        val prefToken = OfficeTypeEnum.RADAR
 //        if (officeType == OfficeTypeEnum.WFO) {
@@ -118,13 +119,18 @@ object UtilityLocation {
         return sites[0].name
     }
 
-    fun getNearestRadarSites(location: LatLon, count: Int, includeTdwr: Boolean = true): List<RID> {
-        val radarSites = mutableListOf<RID>()
+    fun getNearestRadarSites(
+        location: LatLon,
+        count: Int,
+        includeTdwr: Boolean = true
+    ): List<Site> {
+        val radarSites = mutableListOf<Site>()
         GlobalArrays.radars.forEach {
             val labels = it.split(":")
             radarSites.add(
-                RID(
+                Site.fromLatLon(
                     labels[0],
+                    "",
                     getSiteLocation(labels[0]),
                     LatLon.distance(
                         location,
@@ -137,8 +143,9 @@ object UtilityLocation {
             GlobalArrays.tdwrRadars.forEach {
                 val labels = it.split(":")
                 radarSites.add(
-                    RID(
+                    Site.fromLatLon(
                         labels[0],
+                        "",
                         getSiteLocation(labels[0]),
                         LatLon.distance(
                             location,
@@ -150,6 +157,13 @@ object UtilityLocation {
         }
         radarSites.sortBy { it.distance }
         return radarSites.subList(0, count)
+    }
+
+    fun getNearestRadarSiteCode(
+        location: LatLon,
+        includeTdwr: Boolean = false
+    ): String {
+        return getNearestRadarSites(location, 5, includeTdwr)[0].codeName
     }
 
 //    fun getNearestSoundingSite(location: LatLon): String {

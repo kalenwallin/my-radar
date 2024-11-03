@@ -31,6 +31,7 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.Route
+import joshuatee.wx.objects.Site
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
@@ -59,7 +60,7 @@ class NexradLongPressMenu(
                 activity,
                 radarLongPressItems[itemIndex],
                 nexradState.surface.latLon,
-                nexradState.render.state.closestRadarSites.first().name,
+                nexradState.render.state.closestRadarSites.first().codeName,
                 longPressFunction
             )
             dialog.dismiss()
@@ -106,7 +107,7 @@ class NexradLongPressMenu(
             latLon: LatLon,
             wxglNexradLevel3: NexradLevel3,
             radarSite: String,
-            closestRadarSites: List<RID>,
+            closestRadarSites: List<Site>,
             longPressDialogue: ObjectDialogue
         ) {
             longPressList.clear()
@@ -132,10 +133,10 @@ class NexradLongPressMenu(
                 longPressList.add("WPC Fronts: ${getWpcFrontTimeStamp(context)}")
             }
             longPressList += closestRadarSites.map {
-                "${it.name} ${UtilityLocation.getRadarSiteName(it.name)} ${it.distance.roundToInt()} mi ${
+                "${it.codeName} ${UtilityLocation.getRadarSiteName(it.codeName)} ${it.distance} mi ${
                     LatLon.calculateDirection(
                         latLon,
-                        it.location
+                        it.latLon
                     )
                 }"
             }
@@ -161,7 +162,7 @@ class NexradLongPressMenu(
                 )
                 add("Forecast: $latLonTitle")
                 add("Meteogram: ${obsSite.name}")
-                add("Radar status message: ${closestRadarSites.first().name}")
+                add("Radar status message: ${closestRadarSites.first().codeName}")
             }
             val nearestSoundingCode = SoundingSites.sites.getNearest(latLon)
             val nearestSoundingLatLon = SoundingSites.sites.byCode[nearestSoundingCode]!!.latLon
