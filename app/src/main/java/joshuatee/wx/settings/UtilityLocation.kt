@@ -26,9 +26,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
 import androidx.core.content.ContextCompat
-import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.objects.Site
 import joshuatee.wx.radar.RID
 import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.util.To
@@ -94,30 +92,30 @@ object UtilityLocation {
         return gps
     }
 
-    fun getNearestRadarSiteCodeOld(location: LatLon): String {
-        val officeArray = GlobalArrays.radars
-//        val prefToken = OfficeTypeEnum.RADAR
-//        if (officeType == OfficeTypeEnum.WFO) {
-//            officeArray = GlobalArrays.wfos
-//            prefToken = OfficeTypeEnum.WFO
+//    fun getNearestRadarSiteCodeOld(location: LatLon): String {
+//        val officeArray = GlobalArrays.radars
+////        val prefToken = OfficeTypeEnum.RADAR
+////        if (officeType == OfficeTypeEnum.WFO) {
+////            officeArray = GlobalArrays.wfos
+////            prefToken = OfficeTypeEnum.WFO
+////        }
+//        val sites = mutableListOf<RID>()
+//        officeArray.forEach {
+//            val labelArr = it.split(":")
+//            sites.add(
+//                RID(
+//                    labelArr[0],
+//                    getSiteLocation(labelArr[0]),
+//                    LatLon.distance(
+//                        location,
+//                        getSiteLocation(labelArr[0]),
+//                    )
+//                )
+//            )
 //        }
-        val sites = mutableListOf<RID>()
-        officeArray.forEach {
-            val labelArr = it.split(":")
-            sites.add(
-                RID(
-                    labelArr[0],
-                    getSiteLocation(labelArr[0]),
-                    LatLon.distance(
-                        location,
-                        getSiteLocation(labelArr[0]),
-                    )
-                )
-            )
-        }
-        sites.sortBy { it.distance }
-        return sites[0].name
-    }
+//        sites.sortBy { it.distance }
+//        return sites[0].name
+//    }
 
 //    fun getNearestSoundingSite(location: LatLon): String {
 //        val sites = GlobalArrays.soundingSites.map {
