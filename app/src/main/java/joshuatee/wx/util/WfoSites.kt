@@ -37,7 +37,7 @@ object WfoSites {
         return site?.fullName ?: ""
     }
 
-    val names = mapOf(
+    private val names = mapOf(
         "AFC" to "AK, Anchorage",
         "AFG" to "AK, Fairbanks",
         "AJK" to "AK, Juneau",
@@ -162,7 +162,7 @@ object WfoSites {
         "RIW" to "WY, Riverton"
     )
 
-    val lat = mapOf(
+    private val lat = mapOf(
         "ABQ" to "35.1027",
         "ABR" to "45.45583",
         "AFC" to "61.2060",
@@ -287,7 +287,7 @@ object WfoSites {
         "VEF" to "36.1273"
     )
 
-    val lon = mapOf(
+    private val lon = mapOf(
         "ABQ" to "-106.6276",
         "ABR" to "-98.41306",
         "AFC" to "-149.7855",
