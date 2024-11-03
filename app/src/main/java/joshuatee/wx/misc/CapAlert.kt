@@ -28,8 +28,8 @@ import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.parse
 import joshuatee.wx.parseFirst
+import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.removeLineBreaksCap
-import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.util.UtilityString
 
 @Suppress("SpellCheckingInspection")
@@ -74,7 +74,7 @@ class CapAlert {
         val lonTmp = points[0]
         val list2 = lonTmp.split(",")
         val lon = list2[1]
-        UtilityLocation.getNearestRadarSiteCode(LatLon(lat, lon))
+        RadarSites.getNearestRadarSiteCode(LatLon(lat, lon))
     } else {
         ""
     }

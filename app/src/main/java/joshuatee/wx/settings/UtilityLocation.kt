@@ -119,53 +119,6 @@ object UtilityLocation {
         return sites[0].name
     }
 
-    fun getNearestRadarSites(
-        location: LatLon,
-        count: Int,
-        includeTdwr: Boolean = true
-    ): List<Site> {
-        val radarSites = mutableListOf<Site>()
-        GlobalArrays.radars.forEach {
-            val labels = it.split(":")
-            radarSites.add(
-                Site.fromLatLon(
-                    labels[0],
-                    "",
-                    getSiteLocation(labels[0]),
-                    LatLon.distance(
-                        location,
-                        getSiteLocation(labels[0]),
-                    )
-                )
-            )
-        }
-        if (includeTdwr) {
-            GlobalArrays.tdwrRadars.forEach {
-                val labels = it.split(":")
-                radarSites.add(
-                    Site.fromLatLon(
-                        labels[0],
-                        "",
-                        getSiteLocation(labels[0]),
-                        LatLon.distance(
-                            location,
-                            getSiteLocation(labels[0]),
-                        )
-                    )
-                )
-            }
-        }
-        radarSites.sortBy { it.distance }
-        return radarSites.subList(0, count)
-    }
-
-    fun getNearestRadarSiteCode(
-        location: LatLon,
-        includeTdwr: Boolean = false
-    ): String {
-        return getNearestRadarSites(location, 5, includeTdwr)[0].codeName
-    }
-
 //    fun getNearestSoundingSite(location: LatLon): String {
 //        val sites = GlobalArrays.soundingSites.map {
 //            RID(it, getSiteLocation(it, OfficeTypeEnum.SOUNDING), LatLon.distance(location, getSiteLocation(it, OfficeTypeEnum.SOUNDING), DistanceUnit.KM))

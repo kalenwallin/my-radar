@@ -22,7 +22,7 @@
 package joshuatee.wx.objects
 
 import joshuatee.wx.common.RegExp
-import joshuatee.wx.settings.UtilityLocation
+import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityString
 
@@ -100,7 +100,7 @@ class ObjectWarning() {
             val lat = points[1]
             val lon = "-" + points[0]
             val latLon = LatLon(lat, lon)
-            UtilityLocation.getNearestRadarSiteCode(latLon)
+            RadarSites.getNearestRadarSiteCode(latLon)
         } else {
             ""
         }
