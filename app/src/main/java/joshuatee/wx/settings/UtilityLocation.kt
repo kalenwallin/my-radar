@@ -131,7 +131,6 @@ object UtilityLocation {
                     LatLon.distance(
                         location,
                         getSiteLocation(labels[0]),
-                        DistanceUnit.MILE
                     )
                 )
             )
@@ -146,7 +145,6 @@ object UtilityLocation {
                         LatLon.distance(
                             location,
                             getSiteLocation(labels[0]),
-                            DistanceUnit.MILE
                         )
                     )
                 )
