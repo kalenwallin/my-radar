@@ -27,10 +27,10 @@ import joshuatee.wx.util.Utility
 import java.util.Locale
 import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.getNwsHtml
-import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.parse
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityString
+import joshuatee.wx.util.WfoSites
 
 object Location {
 
@@ -178,12 +178,13 @@ object Location {
             wfo = wfoAndRadar[0]
             radarSite = wfoAndRadar[1]
             if (wfo == "") {
-                wfo = UtilityLocation.getNearestOffice(OfficeTypeEnum.WFO, LatLon(xStr, yStr))
-                    .lowercase(Locale.US)
+//                wfo = UtilityLocation.getNearestOffice(OfficeTypeEnum.WFO, LatLon(xStr, yStr))
+//                    .lowercase(Locale.US)
+                wfo = WfoSites.sites.getNearest(LatLon(xStr, yStr))
             }
             if (radarSite == "" || radarSite == "LIX") {
                 radarSite =
-                    UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, LatLon(xStr, yStr))
+                    UtilityLocation.getNearestOffice(LatLon(xStr, yStr))
             }
             // CT shows mosaic not nexrad so the old way is needed
             if (radarSite == "") {

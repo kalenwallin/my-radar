@@ -40,7 +40,6 @@ import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.Route
 import joshuatee.wx.settings.UtilityLocation
@@ -271,7 +270,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         val index = v.id
         val x = stormReports[index].lat
         val y = stormReports[index].lon
-        val radarSite = UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, LatLon(x, y))
+        val radarSite = UtilityLocation.getNearestOffice(LatLon(x, y))
         menu.add(0, v.id, 0, "Show L2REF from $radarSite")
         menu.add(0, v.id, 0, "Show L2VEL from $radarSite")
     }
@@ -289,7 +288,7 @@ class SpcStormReportsActivity : AudioPlayActivity(), OnMenuItemClickListener {
         var x = stormReports[id].lat
         var y = stormReports[id].lon
         var time = stormReports[id].time
-        var radarSite = UtilityLocation.getNearestOffice(OfficeTypeEnum.RADAR, LatLon(x, y))
+        var radarSite = UtilityLocation.getNearestOffice(LatLon(x, y))
         time = time.take(3)
         if (prod == "TR0" || prod == "TV0") {
             radarSite = NexradUtil.getTdwrFromRid(radarSite)

@@ -27,7 +27,6 @@ import joshuatee.wx.insert
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonWatch
@@ -113,7 +112,7 @@ class NexradLongPressMenu(
             longPressList.clear()
             val dist = LatLon.distance(LatLon(locX, locY), latLon, DistanceUnit.MILE)
             val direction = LatLon.calculateDirection(latLon, LatLon(locX, locY))
-            val radarSiteLatLon = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
+            val radarSiteLatLon = UtilityLocation.getSiteLocation(radarSite)
             val distRid = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.MILE)
             val distRidKm = LatLon.distance(radarSiteLatLon, latLon, DistanceUnit.KM)
             val directionFromRadarSite = LatLon.calculateDirection(latLon, radarSiteLatLon)

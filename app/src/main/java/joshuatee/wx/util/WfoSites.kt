@@ -412,5 +412,5 @@ object WfoSites {
         "VEF" to "-115.1712"
     )
 
-    val sites: Sites = Sites(names, lat, lon, true)
+    val sites: Sites = Sites(names, lat, lon, false)
 }

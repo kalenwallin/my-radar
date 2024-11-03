@@ -23,7 +23,6 @@ package joshuatee.wx.radar
 
 import joshuatee.wx.external.ExternalGeodeticCalculator
 import joshuatee.wx.external.ExternalGlobalCoordinates
-import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.parseColumn
 import joshuatee.wx.parseColumnAll
 import joshuatee.wx.settings.UtilityLocation
@@ -40,22 +39,22 @@ internal object NexradLevel3HailIndex {
     private val pattern5: Pattern = Pattern.compile("\\d+")
 
     fun decode(radarSite: String): List<Double> {
-        val location = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
+        val location = UtilityLocation.getSiteLocation(radarSite)
         val data = NexradLevel3TextProduct.download("HI", radarSite)
         val posn = data.parseColumn(pattern1)
         val posnStr = posn.joinToString("")
-                .replace("/", " ")
+            .replace("/", " ")
 
         val hailPercent = data.parseColumn(pattern2)
         val hailPercentStr = hailPercent.joinToString("")
-                .replace("/", " ")
-                .replace("UNKNOWN", " 0 0 ")
+            .replace("/", " ")
+            .replace("UNKNOWN", " 0 0 ")
 
         val hailSize = data.parseColumn(pattern3)
         val hailSizeStr = hailSize.joinToString("")
-                .replace("/", " ")
-                .replace("UNKNOWN", " 0.00 ")
-                .replace("<0.50", " 0.49 ")
+            .replace("/", " ")
+            .replace("UNKNOWN", " 0.00 ")
+            .replace("<0.50", " 0.49 ")
 
         val posnNumbers = posnStr.parseColumnAll(pattern5)
         val hailPercentNumbers = hailPercentStr.parseColumnAll(pattern5)
@@ -65,11 +64,18 @@ internal object NexradLevel3HailIndex {
             var k = 0 // k is used to track hail size which is /2 of other 2 arrays
             for (s in posnNumbers.indices step 2) {
                 val hailSizeDbl = To.double(hailSizeNumbers[k])
-                if (hailSizeDbl > 0.49 && (To.int(hailPercentNumbers[s]) > 60 || To.double(hailPercentNumbers[s + 1]) > 60.0)) {
+                if (hailSizeDbl > 0.49 && (To.int(hailPercentNumbers[s]) > 60 || To.double(
+                        hailPercentNumbers[s + 1]
+                    ) > 60.0)
+                ) {
                     val degree = To.double(posnNumbers[s])
                     val nm = To.double(posnNumbers[s + 1])
                     val start = ExternalGlobalCoordinates(location)
-                    val ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(start, degree, nm * 1852.0)
+                    val ec = ExternalGeodeticCalculator.calculateEndingGlobalCoordinates(
+                        start,
+                        degree,
+                        nm * 1852.0
+                    )
                     stormList.add(ec.latitude)
                     stormList.add(ec.longitude * -1.0)
                     if (hailSizeDbl > 0.99) {

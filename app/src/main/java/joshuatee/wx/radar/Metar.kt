@@ -33,7 +33,6 @@ import joshuatee.wx.getHtmlWithNewLine
 import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.objects.OfficeTypeEnum
 import joshuatee.wx.parse
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
@@ -282,7 +281,7 @@ internal object Metar {
     //
     @Suppress("SpellCheckingInspection")
     private fun getNearbyObsSites(context: Context, radarSite: String): String {
-        val radarLocation = UtilityLocation.getSiteLocation(radarSite, OfficeTypeEnum.RADAR)
+        val radarLocation = UtilityLocation.getSiteLocation(radarSite)
         val obsListSb = StringBuilder(100)
         loadMetarData(context)
         val obsSiteRange = 200.0
