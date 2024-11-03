@@ -201,7 +201,7 @@ class SpottersActivity : BaseActivity() {
     }
 
     private fun showItemOnRadar(position: Int) {
-        val radarSite = UtilityLocation.getNearestOffice(spotterList[position].latLon)
+        val radarSite = UtilityLocation.getNearestRadarSiteCode(spotterList[position].latLon)
         Route.radarWithOneSpotter(this, radarSite, spotterList[position].unique)
     }
 

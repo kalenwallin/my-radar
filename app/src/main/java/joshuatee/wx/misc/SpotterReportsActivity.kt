@@ -69,7 +69,8 @@ class SpotterReportsActivity : BaseActivity() {
     }
 
     private fun itemClicked(position: Int) {
-        val radarSite = UtilityLocation.getNearestOffice(UtilitySpotter.reports[position].latLon)
+        val radarSite =
+            UtilityLocation.getNearestRadarSiteCode(UtilitySpotter.reports[position].latLon)
         Route.radarWithOneSpotter(this, radarSite, UtilitySpotter.reports[position].uniq)
     }
 }

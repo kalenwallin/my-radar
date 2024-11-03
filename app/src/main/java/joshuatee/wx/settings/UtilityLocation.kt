@@ -94,7 +94,7 @@ object UtilityLocation {
         return gps
     }
 
-    fun getNearestOffice(location: LatLon): String {
+    fun getNearestRadarSiteCode(location: LatLon): String {
         val officeArray = GlobalArrays.radars
 //        val prefToken = OfficeTypeEnum.RADAR
 //        if (officeType == OfficeTypeEnum.WFO) {

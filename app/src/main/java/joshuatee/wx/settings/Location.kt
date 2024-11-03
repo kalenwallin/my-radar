@@ -184,7 +184,7 @@ object Location {
             }
             if (radarSite == "" || radarSite == "LIX") {
                 radarSite =
-                    UtilityLocation.getNearestOffice(LatLon(xStr, yStr))
+                    UtilityLocation.getNearestRadarSiteCode(LatLon(xStr, yStr))
             }
             // CT shows mosaic not nexrad so the old way is needed
             if (radarSite == "") {
