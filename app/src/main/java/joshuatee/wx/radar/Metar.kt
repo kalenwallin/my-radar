@@ -263,7 +263,7 @@ internal object Metar {
 //        }
         for (it in obsSites.indices) {
             obsSites[it].distance =
-                LatLon.distance(location, obsSites[it].location, DistanceUnit.MILE)
+                LatLon.distance(location, obsSites[it].location)
         }
         try {
             obsSites.sortBy { it.distance }
@@ -287,7 +287,7 @@ internal object Metar {
         val obsSiteRange = 200.0
         var currentDistance: Double
         metarSites.forEach {
-            currentDistance = LatLon.distance(radarLocation, it.location, DistanceUnit.MILE)
+            currentDistance = LatLon.distance(radarLocation, it.location)
             if (currentDistance < obsSiteRange) {
                 obsListSb.append(it.name)
                 obsListSb.append(",")

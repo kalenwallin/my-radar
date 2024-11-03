@@ -111,7 +111,6 @@ object UtilityLocation {
                     LatLon.distance(
                         location,
                         getSiteLocation(labelArr[0]),
-                        DistanceUnit.KM
                     )
                 )
             )
@@ -224,7 +223,7 @@ object UtilityLocation {
     fun getNearest(latLon: LatLon, sectorToLatLon: Map<String, LatLon>): String {
         val sites = mutableListOf<RID>()
         sectorToLatLon.forEach { (k, v) ->
-            sites.add(RID(k, v, LatLon.distance(latLon, v, DistanceUnit.MILE)))
+            sites.add(RID(k, v, LatLon.distance(latLon, v)))
         }
         sites.sortBy { it.distance }
         return sites[0].name
