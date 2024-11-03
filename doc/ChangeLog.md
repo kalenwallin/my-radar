@@ -5,6 +5,7 @@
 ## 55919 2024_11_03
 
 * [ADD] remove unnecessary entries in WfoSites.kt and add sites
+* [REF] remove ObjectLocation.state
 
 ## 55918 2024_11_02
 
