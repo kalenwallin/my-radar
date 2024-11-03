@@ -28,6 +28,15 @@ object WfoSites {
 
     // grep NWS_LOC UtilityPref.dart |sed "s/Utility.writePref(.NWS_LOCATION_/\"/" | sed 's/",/" to/' | sed "s/);/,/"
 
+    fun getState(office: String): String {
+        return getFullName(office).split(",")[0]
+    }
+
+    fun getFullName(office: String): String {
+        val site = sites.byCode[office]
+        return site?.fullName ?: ""
+    }
+
     val names = mapOf(
         "AFC" to "AK, Anchorage",
         "AFG" to "AK, Fairbanks",
