@@ -2,9 +2,9 @@
 
 # Developer ChangeLog
 
-## 55919 2024_11_02
+## 55919 2024_11_03
 
-* [ADD]
+* [ADD] remove unnecessary entries in WfoSites.kt and add sites
 
 ## 55918 2024_11_02
 

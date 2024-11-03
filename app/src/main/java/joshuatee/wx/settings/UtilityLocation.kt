@@ -211,7 +211,7 @@ object UtilityLocation {
 
     private fun getWfoSiteY(site: String): String = WfoSites.lon[site] ?: ""
 
-    fun getWfoSiteName(wfo: String): String = WfoSites.name[wfo] ?: ""
+    fun getWfoSiteName(wfo: String): String = WfoSites.names[wfo] ?: ""
 
 //    private fun getSoundingSiteX(site: String): String = SoundingSites.lat[site] ?: ""
 //
