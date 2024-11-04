@@ -42,7 +42,6 @@ object RadarSites {
             radarSites.add(
                 Site.fromLatLon(
                     labels[0],
-                    "",
                     UtilityLocation.getSiteLocation(labels[0]),
                     LatLon.distance(
                         location,
@@ -57,7 +56,6 @@ object RadarSites {
                 radarSites.add(
                     Site.fromLatLon(
                         labels[0],
-                        "",
                         UtilityLocation.getSiteLocation(labels[0]),
                         LatLon.distance(
                             location,
