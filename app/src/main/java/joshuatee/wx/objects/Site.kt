@@ -41,7 +41,7 @@ class Site(
     }
 
     companion object {
-        fun fromLatLon(codeName: String, latLon: LatLon, distance: Double): Site {
+        fun fromLatLon(codeName: String, latLon: LatLon, distance: Double = 0.0): Site {
             val site = Site(codeName, "", latLon.latString, latLon.lonString, false)
             site.distance = distance.toInt()
             return site

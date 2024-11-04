@@ -27,14 +27,14 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.externalSolarized.Solarized
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.radar.RID
+import joshuatee.wx.objects.Site
 import java.time.format.DateTimeFormatter
 
 object UtilityTimeSunMoon {
 
     // used in ObjectMetar
-    fun getSunriseSunsetFromObs(obs: RID): List<ObjectDateTime> {
-        val solarized = Solarized(obs.location.lat, obs.location.lon, ObjectDateTime().now)
+    fun getSunriseSunsetFromObs(obs: Site): List<ObjectDateTime> {
+        val solarized = Solarized(obs.latLon.lat, obs.latLon.lon, ObjectDateTime().now)
         val sunrise = ObjectDateTime(solarized.sunrise?.date ?: ObjectDateTime().now)
         val sunset = ObjectDateTime(solarized.sunset?.date ?: ObjectDateTime().now)
         return listOf(sunrise, sunset)
@@ -72,5 +72,5 @@ object UtilityTimeSunMoon {
 
     // used by SunRiseCard
     fun getForHomeScreen(context: Context, latLon: LatLon): String =
-            getSunriseSunset(context, latLon) + GlobalVariables.newline + ObjectDateTime.gmtTime()
+        getSunriseSunset(context, latLon) + GlobalVariables.newline + ObjectDateTime.gmtTime()
 }

@@ -155,13 +155,13 @@ class NexradLongPressMenu(
             }
             // end Thanks to Ely
             val obsSite = Metar.findClosestObservation(context, latLon)
-            val obsDirection = LatLon.calculateDirection(latLon, obsSite.location)
+            val obsDirection = LatLon.calculateDirection(latLon, obsSite.latLon)
             with(longPressList) {
                 add(
-                    "Observation: ${obsSite.name} ${obsSite.distance.roundToInt()} mi $obsDirection"
+                    "Observation: ${obsSite.codeName} ${obsSite.distance} mi $obsDirection"
                 )
                 add("Forecast: $latLonTitle")
-                add("Meteogram: ${obsSite.name}")
+                add("Meteogram: ${obsSite.codeName}")
                 add("Radar status message: ${closestRadarSites.first().codeName}")
             }
             val nearestSoundingCode = SoundingSites.sites.getNearest(latLon)

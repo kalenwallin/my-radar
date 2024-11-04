@@ -27,7 +27,7 @@ import android.location.Location
 import android.location.LocationManager
 import androidx.core.content.ContextCompat
 import joshuatee.wx.objects.LatLon
-import joshuatee.wx.radar.RID
+import joshuatee.wx.objects.Site
 import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
@@ -185,12 +185,12 @@ object UtilityLocation {
 //    }
 
     fun getNearest(latLon: LatLon, sectorToLatLon: Map<String, LatLon>): String {
-        val sites = mutableListOf<RID>()
+        val sites = mutableListOf<Site>()
         sectorToLatLon.forEach { (k, v) ->
-            sites.add(RID(k, v, LatLon.distance(latLon, v)))
+            sites.add(Site.fromLatLon(k, v, LatLon.distance(latLon, v)))
         }
         sites.sortBy { it.distance }
-        return sites[0].name
+        return sites[0].codeName
     }
 
     fun hasAlerts(locNum: Int): Boolean =

@@ -2,10 +2,11 @@
 
 # Developer ChangeLog
 
-## 55919 2024_11_03
+## 55919 2024_11_04
 
 * [ADD] remove unnecessary entries in WfoSites.kt and add sites
 * [REF] remove ObjectLocation.state
+* [REF] remove RID, migrate to Site
 
 ## 55918 2024_11_02
 
