@@ -39,6 +39,8 @@ import joshuatee.wx.util.SoundingSites
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityMath
+import joshuatee.wx.util.WfoSites
+import joshuatee.wx.vis.UtilityGoes
 import kotlin.math.roundToInt
 
 class NexradLongPressMenu(
@@ -172,6 +174,15 @@ class NexradLongPressMenu(
                     SoundingSites.sites.getNearestInMiles(latLon)
                 ) + " mi $directionToSounding"
             )
+
+            val nearestVisCode = UtilityGoes.getNearest(latLon)
+            longPressList.add("Vis Sat: $nearestVisCode")
+
+            val nearestWfo = WfoSites.sites.getNearest(latLon)
+            val nearestWfoLatLon = WfoSites.sites.byCode[nearestWfo]!!.latLon
+            val bearingToWfo = LatLon.calculateDirection(latLon, nearestWfoLatLon)
+            longPressList.add("AFD: $nearestWfo ${WfoSites.sites.getNearestInMiles(latLon)} mi $bearingToWfo")
+
             longPressDialogue.show()
         }
 
@@ -192,6 +203,8 @@ class NexradLongPressMenu(
             function: (String) -> Unit
         ) {
             val nearestSoundingCode = SoundingSites.sites.getNearest(latLon)
+            val nearestWfo = WfoSites.sites.getNearest(latLon)
+            val nearestVisCode = UtilityGoes.getNearest(latLon)
 
             when {
                 s.contains("miles from") -> {}
@@ -223,6 +236,8 @@ class NexradLongPressMenu(
                 )
 
                 s.startsWith("Sounding") -> Route.sounding(activity, nearestSoundingCode)
+                s.startsWith("Vis Sat:") -> Route.visBySector(activity, nearestVisCode)
+                s.startsWith("AFD:") -> Route.wfoTextBySector(activity, nearestWfo)
                 s.startsWith("Beam") -> {}
                 else -> function(s)
             }

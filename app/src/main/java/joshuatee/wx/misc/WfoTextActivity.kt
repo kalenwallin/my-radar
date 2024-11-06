@@ -38,7 +38,6 @@ import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.notifications.NotificationTextProduct
 import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.settings.Location
-import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
