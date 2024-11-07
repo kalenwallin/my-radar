@@ -21,7 +21,6 @@
 
 package joshuatee.wx.radar
 
-import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.Site
 import joshuatee.wx.objects.Sites
@@ -64,7 +63,7 @@ object RadarSites {
         includeTdwr: Boolean = true
     ): List<Site> {
         val radarSites = mutableListOf<Site>()
-        GlobalArrays.radars.forEach {
+        nexradRadars().forEach {
             val labels = it.split(":")
             radarSites.add(
                 Site.fromLatLon(
@@ -178,7 +177,7 @@ object RadarSites {
         "POE" to "LA, Fort Polk",
         "HDC" to "LA, Hammond",
         "LCH" to "LA, Lake Charles",
-        "LIX" to "LA, New Orleans (deprecated)",
+//        "LIX" to "LA, New Orleans (deprecated)",
         "SHV" to "LA, Shreveport",
         "AMA" to "TX, Amarillo",
         "EWX" to "TX, Austin/San Antonio",
@@ -417,7 +416,7 @@ object RadarSites {
         "MHX" to "34.776",
         "OHX" to "36.247",
 //            "LIX" to "30.337",
-        "LIX" to "0.0",
+//        "LIX" to "0.0",
         "OKX" to "40.865",
         "AEC" to "64.512",
         "AKQ" to "36.984",
@@ -637,7 +636,7 @@ object RadarSites {
         "MHX" to "76.876",
         "OHX" to "86.563",
 //            "LIX" to "89.825",
-        "LIX" to "0.0",
+//        "LIX" to "0.0",
         "OKX" to "72.864",
         "AEC" to "165.293",
         "AKQ" to "77.008",

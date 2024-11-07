@@ -110,7 +110,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         dialogueRadar = ObjectDialogue(
             this,
             "Select fixed location Nexrad products:",
-            GlobalArrays.radars + RadarSites.tdwrRadars()
+            RadarSites.nexradRadars() + RadarSites.tdwrRadars()
         )
         dialogueRadar.connect { dialog, index ->
             dialogClicked(
@@ -268,7 +268,7 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
         return ""
     }
 
-    private fun findPositionRadarNexrad(key: String) = GlobalArrays.radars
+    private fun findPositionRadarNexrad(key: String) = RadarSites.nexradRadars()
         .firstOrNull { it.startsWith(key.replace("NXRD-", "")) }
         ?.let { "$it (NEXRAD)" } ?: ""
 
