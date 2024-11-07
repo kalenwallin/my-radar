@@ -31,6 +31,12 @@ object RadarSites {
 
     // grep NWS_LOC UtilityPref.dart |sed "s/Utility.writePref(.NWS_LOCATION_/\"/" | sed 's/",/" to/' | sed "s/);/,/"
 
+    fun getRadarSiteName(radarSite: String): String = RadarSites.name[radarSite] ?: ""
+
+    fun getRadarSiteX(radarSite: String): String = RadarSites.lat[radarSite] ?: ""
+
+    fun getRadarSiteY(radarSite: String): String = RadarSites.lon[radarSite] ?: ""
+
     fun getNearestRadarSites(
         location: LatLon,
         count: Int,

@@ -94,16 +94,10 @@ object UtilityLocation {
 
     fun getSiteLocation(site: String): LatLon {
         val addChar = "-"
-        val x = getRadarSiteX(site.uppercase(Locale.US))
-        val y = addChar + getRadarSiteY(site.uppercase(Locale.US))
+        val x = RadarSites.getRadarSiteX(site.uppercase(Locale.US))
+        val y = addChar + RadarSites.getRadarSiteY(site.uppercase(Locale.US))
         return LatLon(x, y)
     }
-
-    fun getRadarSiteName(radarSite: String): String = RadarSites.name[radarSite] ?: ""
-
-    fun getRadarSiteX(radarSite: String): String = RadarSites.lat[radarSite] ?: ""
-
-    fun getRadarSiteY(radarSite: String): String = RadarSites.lon[radarSite] ?: ""
 
     fun getNearest(latLon: LatLon, sectorToLatLon: Map<String, LatLon>): String {
         val sites = mutableListOf<Site>()
