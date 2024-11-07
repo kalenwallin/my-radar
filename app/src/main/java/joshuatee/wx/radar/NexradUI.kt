@@ -31,7 +31,6 @@ import android.os.*
 import android.view.WindowManager
 import androidx.core.content.ContextCompat
 import joshuatee.wx.R
-import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.FavoriteType
 import joshuatee.wx.objects.ObjectDateTime
@@ -109,12 +108,12 @@ class NexradUI(
     }
 
     fun showTdwrDialog() {
-        val objectDialogue = ObjectDialogue(activity, GlobalArrays.tdwrRadars)
+        val objectDialogue = ObjectDialogue(activity, RadarSites.tdwrRadars())
         objectDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
         }
         objectDialogue.connect { dialog, itemIndex ->
-            val s = GlobalArrays.tdwrRadars[itemIndex]
+            val s = RadarSites.tdwrRadars()[itemIndex]
             nexradState.radarSite = s.split(":")[0]
             mapSwitch(nexradState.radarSite)
             dialog.dismiss()

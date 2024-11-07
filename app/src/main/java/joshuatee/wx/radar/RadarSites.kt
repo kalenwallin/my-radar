@@ -41,7 +41,7 @@ object RadarSites {
     fun nexradRadars(): List<String> {
         val radars = mutableListOf<String>()
         for (radar in sites.nameList) {
-            if (!radar.startsWith("T")) {
+            if (!radar.startsWith("T") && radar[4] != ':') {
                 radars.add(radar)
             }
         }
@@ -51,7 +51,7 @@ object RadarSites {
     fun tdwrRadars(): List<String> {
         val radars = mutableListOf<String>()
         for (radar in sites.nameList) {
-            if (radar.startsWith("T")) {
+            if (radar.startsWith("T") && radar[4] == ':') {
                 radars.add(radar)
             }
         }
@@ -78,7 +78,7 @@ object RadarSites {
             )
         }
         if (includeTdwr) {
-            GlobalArrays.tdwrRadars.forEach {
+            tdwrRadars().forEach {
                 val labels = it.split(":")
                 radarSites.add(
                     Site.fromLatLon(
