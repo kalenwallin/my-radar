@@ -34,6 +34,7 @@ import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.Site
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
+import joshuatee.wx.spc.UtilitySpcMeso
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.util.SoundingSites
 import joshuatee.wx.util.To
@@ -183,6 +184,9 @@ class NexradLongPressMenu(
             val bearingToWfo = LatLon.calculateDirection(latLon, nearestWfoLatLon)
             longPressList.add("AFD: $nearestWfo ${WfoSites.sites.getNearestInMiles(latLon)} mi $bearingToWfo")
 
+            val nearestSpcMeso = UtilitySpcMeso.getNearest(latLon)
+            longPressList.add("Spc Meso: ${UtilitySpcMeso.sectorMap[nearestSpcMeso]}")
+
             longPressDialogue.show()
         }
 
@@ -205,6 +209,7 @@ class NexradLongPressMenu(
             val nearestSoundingCode = SoundingSites.sites.getNearest(latLon)
             val nearestWfo = WfoSites.sites.getNearest(latLon)
             val nearestVisCode = UtilityGoes.getNearest(latLon)
+            val nearestSpcMeso = UtilitySpcMeso.getNearest(latLon)
 
             when {
                 s.contains("miles from") -> {}
@@ -238,6 +243,7 @@ class NexradLongPressMenu(
                 s.startsWith("Sounding") -> Route.sounding(activity, nearestSoundingCode)
                 s.startsWith("Vis Sat:") -> Route.visBySector(activity, nearestVisCode)
                 s.startsWith("AFD:") -> Route.wfoTextBySector(activity, nearestWfo)
+                s.startsWith("Spc Meso:") -> Route.spcMesoBySector(activity, nearestSpcMeso)
                 s.startsWith("Beam") -> {}
                 else -> function(s)
             }

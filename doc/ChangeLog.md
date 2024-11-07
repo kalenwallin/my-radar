@@ -13,6 +13,7 @@
 * [REF] remove RID, migrate to Site
 * [ADD] Nexrad "Long press" - add show nearest vis satellite image at bottom
 * [ADD] Nexrad "Long press" - add show nearest AFD (area forecast discussion text product)
+* [ADD] Nexrad "Long press" - add show nearest SPC Meso sector
 
 ## 55918 2024_11_02
 
