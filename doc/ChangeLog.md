@@ -5,6 +5,13 @@
 ## 55920 2024_11_06
 
 * [FIX] Nexrad "Long press" - meteogram URL had changed
+* [ADD] Nexrad "Long press" - add show nearest SPC Meso sector
+* [ADD] tool/lib update
+
+```
+-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.2'
++    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.3'
+```
 
 ## 55919 2024_11_06
 
@@ -13,7 +20,6 @@
 * [REF] remove RID, migrate to Site
 * [ADD] Nexrad "Long press" - add show nearest vis satellite image at bottom
 * [ADD] Nexrad "Long press" - add show nearest AFD (area forecast discussion text product)
-* [ADD] Nexrad "Long press" - add show nearest SPC Meso sector
 
 ## 55918 2024_11_02
 
