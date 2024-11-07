@@ -2,7 +2,11 @@
 
 # Developer ChangeLog
 
-## 55920 2024_11_06
+## 55921 2024_11_07
+
+* [ADD]
+
+## 55920 2024_11_07
 
 * [FIX] Nexrad "Long press" - meteogram URL had changed
 * [ADD] Nexrad "Long press" - add show nearest SPC Meso sector
