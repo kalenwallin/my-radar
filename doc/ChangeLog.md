@@ -4,7 +4,7 @@
 
 ## 55921 2024_11_07
 
-* [ADD]
+* [REF] evacuate radar lists from GlobalArrays and use functions in RadarSites
 
 ## 55920 2024_11_07
 
