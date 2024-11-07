@@ -531,7 +531,7 @@ object UtilitySpcMeso {
         "PW * 3kmRH"
     )
 
-    val sectorToLatLon = mapOf(
+    private val sectorToLatLon = mapOf(
         "11" to LatLon(44.56, -112.65),
         "12" to LatLon(35.75, -112.48),
         "13" to LatLon(44.65, -96.48),
