@@ -29,8 +29,6 @@ import joshuatee.wx.settings.UtilityLocation
 @Suppress("SpellCheckingInspection")
 object RadarSites {
 
-    // grep NWS_LOC UtilityPref.dart |sed "s/Utility.writePref(.NWS_LOCATION_/\"/" | sed 's/",/" to/' | sed "s/);/,/"
-
     fun getName(radarSite: String): String = names[radarSite] ?: ""
 
     fun getLatLon(radarSite: String): LatLon {
@@ -38,10 +36,6 @@ object RadarSites {
         val lon = "-" + (RadarSites.lon[radarSite] ?: "")
         return LatLon(lat, lon)
     }
-
-//    private fun getX(radarSite: String): String = lat[radarSite] ?: ""
-//
-//    private fun getY(radarSite: String): String = lon[radarSite] ?: ""
 
     fun nexradRadars(): List<String> {
         val radars = mutableListOf<String>()
