@@ -119,7 +119,7 @@ object RadarSites {
 //            }
 //        }
         radarSites.sortBy { it.distance }
-        return radarSites.subList(0, count)
+        return radarSites.slice(0 until count)
     }
 
     fun getNearestRadarSiteCode(
