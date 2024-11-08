@@ -21,6 +21,7 @@
 
 package joshuatee.wx.util
 
+import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.radar.RadarSites
@@ -30,12 +31,14 @@ class ProjectionNumbers {
     var scale = 0.0
     var scaleFloat = 0.0f
     var oneDegreeScaleFactor = 0.0
-    var x = "0.0"
-    var y = "0.0"
+
+    //    var x = "0.0"
+//    var y = "0.0"
     var xCenter = 0.0
     var yCenter = 0.0
     var polygonWidth = 2.0
     var radarSite = ""
+    private var latLon = LatLon()
 
     constructor()
 
@@ -79,9 +82,9 @@ class ProjectionNumbers {
                 polygonWidth = 1.0
             }
         }
-        val latLon = RadarSites.getLatLon(radarSite).reverse()
-        x = latLon.latString
-        y = latLon.lonString
+        latLon = RadarSites.getLatLon(radarSite).reverse()
+//        x = latLon.latString
+//        y = latLon.lonString
         oneDegreeScaleFactor = UtilityMath.pixPerDegreeLon(xDbl, scale)
         scaleFloat = scale.toFloat()
     }
@@ -90,14 +93,14 @@ class ProjectionNumbers {
         get() = oneDegreeScaleFactor.toFloat()
 
     val xDbl
-        get() = To.double(x)
+        get() = latLon.lat
 
     val xFloat
-        get() = To.float(x)
+        get() = xDbl.toFloat()
 
     val yDbl
-        get() = To.double(y)
+        get() = latLon.lon
 
     val yFloat
-        get() = To.float(y)
+        get() = yDbl.toFloat()
 }
