@@ -292,7 +292,6 @@ internal object Metar {
             }
         }
         return obsListSb.toString().replace(",$".toRegex(), "")
-        //return "KARB,KYIP,KBLF,KBKW,KCKB,KCMH,KCRW,KDCA,KEKN,KHLG,KHTS,KI16,KILN,KLEX,KLNP,KLOZ,KMGW,KMRB,KPIT,KPKB,KROA,KTRI,KW22,KW99,KZZV";
     }
 
     // used to condense a list of metar that contains multiple entries for one site, newest is first so simply grab first/append
