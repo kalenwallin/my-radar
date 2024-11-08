@@ -32,7 +32,7 @@ object RadarSites {
 
     fun getLatLon(radarSite: String): LatLon {
         val lat = lat[radarSite] ?: ""
-        val lon = "-" + (RadarSites.lon[radarSite] ?: "")
+        val lon = "-" + (lon[radarSite] ?: "")
         return LatLon(lat, lon)
     }
 
