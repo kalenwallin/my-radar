@@ -96,28 +96,6 @@ object RadarSites {
                 )
             )
         }
-//        nexradRadars().forEach {
-//            val labels = it.split(":")
-//            radarSites.add(
-//                Site.fromLatLon(
-//                    labels[0],
-//                    getLatLon(labels[0]),
-//                    LatLon.distance(location, getLatLon(labels[0]))
-//                )
-//            )
-//        }
-//        if (includeTdwr) {
-//            tdwrRadars().forEach {
-//                val labels = it.split(":")
-//                radarSites.add(
-//                    Site.fromLatLon(
-//                        labels[0],
-//                        getLatLon(labels[0]),
-//                        LatLon.distance(location, getLatLon(labels[0]))
-//                    )
-//                )
-//            }
-//        }
         radarSites.sortBy { it.distance }
         return radarSites.slice(0 until count)
     }
