@@ -24,7 +24,6 @@ package joshuatee.wx.radar
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.Site
 import joshuatee.wx.objects.Sites
-import joshuatee.wx.settings.UtilityLocation
 
 @Suppress("SpellCheckingInspection")
 object RadarSites {
@@ -69,10 +68,7 @@ object RadarSites {
                 Site.fromLatLon(
                     labels[0],
                     getLatLon(labels[0]),
-                    LatLon.distance(
-                        location,
-                        getLatLon(labels[0]),
-                    )
+                    LatLon.distance(location, getLatLon(labels[0]))
                 )
             )
         }
@@ -83,10 +79,7 @@ object RadarSites {
                     Site.fromLatLon(
                         labels[0],
                         getLatLon(labels[0]),
-                        LatLon.distance(
-                            location,
-                            getLatLon(labels[0]),
-                        )
+                        LatLon.distance(location, getLatLon(labels[0]))
                     )
                 )
             }
