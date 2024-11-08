@@ -28,10 +28,8 @@ import android.location.LocationManager
 import androidx.core.content.ContextCompat
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.Site
-import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityLog
-import java.util.Locale
 
 object UtilityLocation {
 
