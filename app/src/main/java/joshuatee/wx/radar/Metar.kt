@@ -47,7 +47,7 @@ internal object Metar {
     // A data structure (map) consisting of a Lat/Lon string array for each Obs site
     private val obsLatLon = mutableMapOf<String, LatLon>()
     val timer = DownloadTimer("METAR")
-    private val metarSites = mutableListOf<Site>()
+    private val sites = mutableListOf<Site>()
     private val pattern1: Pattern = Pattern.compile(".*? (M?../M?..) .*?")
     private val pattern2: Pattern = Pattern.compile(".*? A([0-9]{4})")
     private val pattern3: Pattern = Pattern.compile("AUTO ([0-9].*?KT) .*?")
@@ -241,12 +241,12 @@ internal object Metar {
     //
     @Synchronized
     private fun loadMetarData(context: Context) {
-        if (metarSites.isEmpty()) {
+        if (sites.isEmpty()) {
             val metarDataAsList =
                 UtilityIO.rawFileToStringArrayFromResource(context.resources, R.raw.us_metar3)
             metarDataAsList.forEach {
                 val tokens = it.split(" ")
-                metarSites.add(Site.fromLatLon(tokens[0], LatLon(tokens[1], tokens[2])))
+                sites.add(Site.fromLatLon(tokens[0], LatLon(tokens[1], tokens[2])))
             }
         }
     }
@@ -256,7 +256,7 @@ internal object Metar {
     // possibly reverting to older code below
     fun findClosestObservation(context: Context, location: LatLon, index: Int = 0): Site {
         loadMetarData(context)
-        val obsSites = metarSites.toMutableList()
+        val obsSites = sites.toMutableList()
 //        obsSites.forEach {
 //            it.distance = LatLon.distance(location, it.location, DistanceUnit.MILE).toInt()
 //        }
@@ -282,7 +282,7 @@ internal object Metar {
         val radarLocation = RadarSites.getLatLon(radarSite)
         val obsListSb = StringBuilder(1000)
         loadMetarData(context)
-        metarSites.forEach {
+        sites.forEach {
             if (LatLon.distance(radarLocation, it.latLon) < 200.0) {
                 obsListSb.append(it.codeName)
                 obsListSb.append(",")
