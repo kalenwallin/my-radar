@@ -136,7 +136,7 @@ class NexradLongPressMenu(
                 longPressList.add("WPC Fronts: ${getWpcFrontTimeStamp(context)}")
             }
             longPressList += closestRadarSites.map {
-                "${it.codeName} ${RadarSites.getRadarSiteName(it.codeName)} ${it.distance} mi ${
+                "${it.codeName} ${RadarSites.getName(it.codeName)} ${it.distance} mi ${
                     LatLon.calculateDirection(
                         latLon,
                         it.latLon
