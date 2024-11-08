@@ -63,10 +63,7 @@ class ProjectionNumbers {
             }
         }
         latLon = RadarSites.getLatLon(radarSite).reverse()
-//        x = latLon.latString
-//        y = latLon.lonString
         oneDegreeScaleFactor = UtilityMath.pixPerDegreeLon(xDbl, scaleFloat.toDouble())
-//        scaleFloat = scale.toFloat()
     }
 
     val oneDegreeScaleFactorFloat
