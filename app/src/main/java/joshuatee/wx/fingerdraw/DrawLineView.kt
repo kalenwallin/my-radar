@@ -77,7 +77,7 @@ class DrawLineView : View {
         this.mPositionY = mPositionY
         this.ortInt = ortInt
         this.oneDegreeScaleFactor = oneDegreeScaleFactor
-        val xStr = RadarSites.getRadarSiteX(radarSite)
+        val xStr = RadarSites.getX(radarSite)
         val yStr = RadarSites.getRadarSiteY(radarSite)
         centerX = To.float(xStr)
         centerY = To.float(yStr)

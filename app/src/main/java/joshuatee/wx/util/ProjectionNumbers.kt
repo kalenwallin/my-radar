@@ -79,7 +79,7 @@ class ProjectionNumbers {
                 polygonWidth = 1.0
             }
         }
-        x = RadarSites.getRadarSiteX(radarSite)
+        x = RadarSites.getX(radarSite)
         y = RadarSites.getRadarSiteY(radarSite)
         oneDegreeScaleFactor = UtilityMath.pixPerDegreeLon(xDbl, scale)
         scaleFloat = scale.toFloat()
