@@ -103,9 +103,7 @@ object RadarSites {
     fun getNearestRadarSiteCode(
         location: LatLon,
         includeTdwr: Boolean = false
-    ): String {
-        return getNearestRadarSites(location, 5, includeTdwr)[0].codeName
-    }
+    ): String = getNearestRadarSites(location, 5, includeTdwr)[0].codeName
 
     private val names = mapOf(
         "JUA" to "PR, San Juan",
