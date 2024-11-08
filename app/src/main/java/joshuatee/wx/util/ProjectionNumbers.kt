@@ -28,12 +28,9 @@ import joshuatee.wx.radar.RadarSites
 
 class ProjectionNumbers {
 
-    var scale = 0.0
+    private var scale = 0.0
     var scaleFloat = 0.0f
     var oneDegreeScaleFactor = 0.0
-
-    //    var x = "0.0"
-//    var y = "0.0"
     var xCenter = 0.0
     var yCenter = 0.0
     var polygonWidth = 2.0
