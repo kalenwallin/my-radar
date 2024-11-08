@@ -35,8 +35,6 @@ import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.RadarPreferences
-import joshuatee.wx.util.To
-import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
 class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener,
