@@ -36,6 +36,26 @@ object RadarSites {
         return LatLon(lat, lon)
     }
 
+    private fun nexradRadarCodes(): List<String> {
+        val radars = mutableListOf<String>()
+        for (radar in sites.codeList) {
+            if (!radar.startsWith("T")) {
+                radars.add(radar)
+            }
+        }
+        return radars
+    }
+
+    private fun tdwrRadarCodes(): List<String> {
+        val radars = mutableListOf<String>()
+        for (radar in sites.codeList) {
+            if (radar.startsWith("T")) {
+                radars.add(radar)
+            }
+        }
+        return radars
+    }
+
     fun nexradRadars(): List<String> {
         val radars = mutableListOf<String>()
         for (radar in sites.nameList) {
@@ -62,28 +82,42 @@ object RadarSites {
         includeTdwr: Boolean = true
     ): List<Site> {
         val radarSites = mutableListOf<Site>()
-        nexradRadars().forEach {
-            val labels = it.split(":")
+        val allRadars = nexradRadarCodes().toMutableList()
+        if (includeTdwr) {
+            allRadars += tdwrRadarCodes()
+        }
+        allRadars.forEach {
+            val latLon = getLatLon(it)
             radarSites.add(
                 Site.fromLatLon(
-                    labels[0],
-                    getLatLon(labels[0]),
-                    LatLon.distance(location, getLatLon(labels[0]))
+                    it,
+                    latLon,
+                    LatLon.distance(location, latLon)
                 )
             )
         }
-        if (includeTdwr) {
-            tdwrRadars().forEach {
-                val labels = it.split(":")
-                radarSites.add(
-                    Site.fromLatLon(
-                        labels[0],
-                        getLatLon(labels[0]),
-                        LatLon.distance(location, getLatLon(labels[0]))
-                    )
-                )
-            }
-        }
+//        nexradRadars().forEach {
+//            val labels = it.split(":")
+//            radarSites.add(
+//                Site.fromLatLon(
+//                    labels[0],
+//                    getLatLon(labels[0]),
+//                    LatLon.distance(location, getLatLon(labels[0]))
+//                )
+//            )
+//        }
+//        if (includeTdwr) {
+//            tdwrRadars().forEach {
+//                val labels = it.split(":")
+//                radarSites.add(
+//                    Site.fromLatLon(
+//                        labels[0],
+//                        getLatLon(labels[0]),
+//                        LatLon.distance(location, getLatLon(labels[0]))
+//                    )
+//                )
+//            }
+//        }
         radarSites.sortBy { it.distance }
         return radarSites.subList(0, count)
     }
