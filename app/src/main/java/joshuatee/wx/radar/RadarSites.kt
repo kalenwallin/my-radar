@@ -41,7 +41,7 @@ object RadarSites {
 
     fun getX(radarSite: String): String = lat[radarSite] ?: ""
 
-    fun getRadarSiteY(radarSite: String): String = lon[radarSite] ?: ""
+    fun getY(radarSite: String): String = lon[radarSite] ?: ""
 
     fun nexradRadars(): List<String> {
         val radars = mutableListOf<String>()

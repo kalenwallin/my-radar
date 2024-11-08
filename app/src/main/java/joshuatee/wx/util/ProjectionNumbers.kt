@@ -80,7 +80,7 @@ class ProjectionNumbers {
             }
         }
         x = RadarSites.getX(radarSite)
-        y = RadarSites.getRadarSiteY(radarSite)
+        y = RadarSites.getY(radarSite)
         oneDegreeScaleFactor = UtilityMath.pixPerDegreeLon(xDbl, scale)
         scaleFloat = scale.toFloat()
     }
