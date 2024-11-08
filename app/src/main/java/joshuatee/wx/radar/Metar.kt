@@ -26,11 +26,9 @@ import android.graphics.Color
 import joshuatee.wx.R
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityMath
-import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.common.RegExp
 import joshuatee.wx.getHtmlWithNewLine
-import joshuatee.wx.objects.DistanceUnit
 import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.Site
@@ -280,7 +278,6 @@ internal object Metar {
     // Used only within this class in one spot
     // Used for nexrad radar when obs site is turn on
     //
-    @Suppress("SpellCheckingInspection")
     private fun getNearbyObsSites(context: Context, radarSite: String): String {
         val radarLocation = RadarSites.getLatLon(radarSite)
         val obsListSb = StringBuilder(1000)
