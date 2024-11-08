@@ -28,7 +28,6 @@ import joshuatee.wx.radar.RadarSites
 
 class ProjectionNumbers {
 
-    private var scale = 0.0
     var scaleFloat = 0.0f
     var oneDegreeScaleFactor = 0.0
     var xCenter = 0.0
@@ -43,21 +42,21 @@ class ProjectionNumbers {
         this.radarSite = radarSite
         when (projectionType) {
             ProjectionType.WX_RENDER -> {
-                scale = 38.00 * UIPreferences.widgetNexradSize
+                scaleFloat = 38.00f * UIPreferences.widgetNexradSize
                 xCenter = 500.0
                 yCenter = 500.0
                 polygonWidth = 2.0
             }
 
             ProjectionType.WX_RENDER_48 -> {
-                scale = 450.00
+                scaleFloat = 450.00f
                 xCenter = 500.0
                 yCenter = 500.0
                 polygonWidth = 1.0
             }
 
             ProjectionType.WX_OGL -> {
-                scale = 190.00
+                scaleFloat = 190.00f
                 xCenter = 0.0
                 yCenter = 0.0
                 polygonWidth = 1.0
@@ -66,8 +65,8 @@ class ProjectionNumbers {
         latLon = RadarSites.getLatLon(radarSite).reverse()
 //        x = latLon.latString
 //        y = latLon.lonString
-        oneDegreeScaleFactor = UtilityMath.pixPerDegreeLon(xDbl, scale)
-        scaleFloat = scale.toFloat()
+        oneDegreeScaleFactor = UtilityMath.pixPerDegreeLon(xDbl, scaleFloat.toDouble())
+//        scaleFloat = scale.toFloat()
     }
 
     val oneDegreeScaleFactorFloat
