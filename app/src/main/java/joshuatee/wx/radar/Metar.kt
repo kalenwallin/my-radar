@@ -285,10 +285,7 @@ internal object Metar {
         val radarLocation = RadarSites.getLatLon(radarSite)
         val obsListSb = StringBuilder(100)
         loadMetarData(context)
-//        val obsSiteRange = 200.0
-//        var currentDistance: Double
         metarSites.forEach {
-            //currentDistance = LatLon.distance(radarLocation, it.latLon)
             if (LatLon.distance(radarLocation, it.latLon) < 200.0) {
                 obsListSb.append(it.codeName)
                 obsListSb.append(",")
