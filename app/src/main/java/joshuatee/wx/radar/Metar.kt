@@ -283,7 +283,7 @@ internal object Metar {
     @Suppress("SpellCheckingInspection")
     private fun getNearbyObsSites(context: Context, radarSite: String): String {
         val radarLocation = RadarSites.getLatLon(radarSite)
-        val obsListSb = StringBuilder(100)
+        val obsListSb = StringBuilder(1000)
         loadMetarData(context)
         metarSites.forEach {
             if (LatLon.distance(radarLocation, it.latLon) < 200.0) {
