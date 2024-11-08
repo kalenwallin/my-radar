@@ -39,21 +39,21 @@ class ProjectionNumbers {
 
     constructor()
 
-    constructor(
-        scale: Double,
-        lat: String,
-        lon: String,
-        xImageCenterPixels: Double,
-        yImageCenterPixels: Double
-    ) {
-        this.scale = scale
-        scaleFloat = scale.toFloat()
-        x = lat
-        y = lon
-        xCenter = xImageCenterPixels
-        yCenter = yImageCenterPixels
-        oneDegreeScaleFactor = UtilityMath.pixPerDegreeLon(xDbl, scale)
-    }
+//    constructor(
+//        scale: Double,
+//        lat: String,
+//        lon: String,
+//        xImageCenterPixels: Double,
+//        yImageCenterPixels: Double
+//    ) {
+//        this.scale = scale
+//        scaleFloat = scale.toFloat()
+//        x = lat
+//        y = lon
+//        xCenter = xImageCenterPixels
+//        yCenter = yImageCenterPixels
+//        oneDegreeScaleFactor = UtilityMath.pixPerDegreeLon(xDbl, scale)
+//    }
 
     constructor(radarSite: String, projectionType: ProjectionType) {
         this.radarSite = radarSite
