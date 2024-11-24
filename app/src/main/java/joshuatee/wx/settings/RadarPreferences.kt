@@ -54,7 +54,7 @@ object RadarPreferences {
     var watMcd = false
     var mpd = false
     var sti = false
-    var hi = false
+    var hailIndex = false
     var tvs = false
     var showLegend = false
     var drawToolSize = 0
@@ -133,7 +133,7 @@ object RadarPreferences {
         watMcd = getInitialPreference("RADAR_SHOW_WATCH", "false")
         mpd = getInitialPreference("RADAR_SHOW_MPD", "false")
         sti = getInitialPreference("RADAR_SHOW_STI", "false")
-        hi = getInitialPreference("RADAR_SHOW_HI", "false")
+        hailIndex = getInitialPreference("RADAR_SHOW_HI", "false")
         tvs = getInitialPreference("RADAR_SHOW_TVS", "false")
         countyLabels = getInitialPreference("RADAR_COUNTY_LABELS", "false")
         countyHires = getInitialPreference("RADAR_COUNTY_HIRES", "false")
@@ -154,8 +154,10 @@ object RadarPreferences {
         locdotSize = getInitialPreference("RADAR_LOCDOT_SIZE", locationDotSizeDefault)
         hiSize = getInitialPreference("RADAR_HI_SIZE", 8)
         tvsSize = getInitialPreference("RADAR_TVS_SIZE", 8)
-        warnLineSize = getInitialPreference("RADAR_WARN_LINESIZE", WARNING_LINE_SIZE_DEFAULT).toFloat()
-        watchMcdLineSize = getInitialPreference("RADAR_WATMCD_LINESIZE", watchMcdLineSizeDefault).toFloat()
+        warnLineSize =
+            getInitialPreference("RADAR_WARN_LINESIZE", WARNING_LINE_SIZE_DEFAULT).toFloat()
+        watchMcdLineSize =
+            getInitialPreference("RADAR_WATMCD_LINESIZE", watchMcdLineSizeDefault).toFloat()
         gpsCircleLineSize = getInitialPreference("RADAR_GPSCIRCLE_LINESIZE", 5)
         stiLineSize = getInitialPreference("RADAR_STI_LINESIZE", 3)
         swoLineSize = getInitialPreference("RADAR_SWO_LINESIZE", 3)
@@ -196,9 +198,12 @@ object RadarPreferences {
         colorSti = getInitialPreference("RADAR_COLOR_STI", Color.rgb(255, 255, 255))
         colorHi = getInitialPreference("RADAR_COLOR_HI", Color.rgb(0, 255, 0))
         colorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
-        colorObsWindbarbs = getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
-        colorCountyLabels = getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
-        nexradBackgroundColor = getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
+        colorObsWindbarbs =
+            getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
+        colorCountyLabels =
+            getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
+        nexradBackgroundColor =
+            getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
     }
 
     fun initGenericRadarWarnings(context: Context) {
@@ -218,14 +223,14 @@ object RadarPreferences {
     }
 
     private fun getInitialPreference(pref: String, initValue: Int): Int =
-            MyApplication.preferences.getInt(pref, initValue)
+        MyApplication.preferences.getInt(pref, initValue)
 
     private fun getInitialPreference(pref: String, initValue: Float): Float =
-            MyApplication.preferences.getFloat(pref, initValue)
+        MyApplication.preferences.getFloat(pref, initValue)
 
     private fun getInitialPreference(pref: String, initValue: String): Boolean =
-            (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
+        (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
 
     private fun getInitialPreferenceString(pref: String, initValue: String): String =
-            MyApplication.preferences.getString(pref, initValue) ?: initValue
+        MyApplication.preferences.getString(pref, initValue) ?: initValue
 }
