@@ -45,6 +45,8 @@ class SettingsAboutActivity : BaseActivity() {
         "https://gitlab.com/joshua.tee/wx/-/tree/master/doc/ChangeLog_User.md"
     private val urlPrivacyPolicy =
         "https://gitlab.com/joshua.tee/wx/-/raw/master/doc/PRIVACY_POLICY_FOR_WX.txt"
+    private val dataProviderUrl =
+        "https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/data_sources.md"
     private lateinit var box: VBox
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -69,6 +71,8 @@ class SettingsAboutActivity : BaseActivity() {
         val faqButton = CardText(this, "View FAQ") { Route.web(this, faqUrl) }
         val releaseNotesButton =
             CardText(this, "View Release Notes") { Route.web(this, releaseNotesUrl) }
+        val dataProviderButton =
+            CardText(this, "View Data Provider: NWS") { Route.web(this, dataProviderUrl) }
         val privacyPolicyButton =
             CardText(this, "Privacy Policy") { Route.web(this, urlPrivacyPolicy) }
         val developerSettingsCard =
@@ -83,6 +87,7 @@ class SettingsAboutActivity : BaseActivity() {
         }
         box.addWidget(faqButton)
         box.addWidget(releaseNotesButton)
+        box.addWidget(dataProviderButton)
         box.addWidget(privacyPolicyButton)
         box.addWidget(CardText(
             this, "Celsius to fahrenheit table"
