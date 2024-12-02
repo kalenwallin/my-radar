@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55923 2024_12_02
+
+* [ADD]
+
 ## 55922 2024_12_02
 
 * [ADD] In the main submenu under **Observations** add access to new images
