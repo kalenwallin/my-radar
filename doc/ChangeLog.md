@@ -2,7 +2,11 @@
 
 # Developer ChangeLog
 
-## 55923 2024_12_02
+## 55924 2024_12_03
+
+* [ADD]
+
+## 55923 2024_12_03
 
 * [ADD] In the adhoc forecast page accessible via "long press" in Nexrad radar, include nearest city
   in subtitle and if location is saved, a better name will be used.
