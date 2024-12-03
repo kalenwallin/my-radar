@@ -4,7 +4,8 @@
 
 ## 55923 2024_12_02
 
-* [ADD]
+* [ADD] In the adhoc forecast page accessible via "long press" in Nexrad radar, include nearest city
+  in subtitle and if location is saved, a better name will be used.
 
 ## 55922 2024_12_02
 
