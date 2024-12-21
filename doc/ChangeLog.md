@@ -2,8 +2,14 @@
 
 # Developer ChangeLog
 
-## 55925 2024_12_18
-* [ADD]
+## 55925 2024_12_20
+
+* [ADD] updated lib
+
+```
+-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.3'
++    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+```
 
 ## 55924 2024_12_18
 
