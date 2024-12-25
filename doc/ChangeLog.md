@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55925 2024_12_20
+## 55925 2024_12_25
 
+* [ADD] In hourly, abbreviate "Drizzle" to "Dz"
 * [ADD] updated lib
 
 ```
