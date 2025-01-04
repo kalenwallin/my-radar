@@ -4,6 +4,7 @@
 
 ## 55926 2025_01_03
 
+* [ADD] add Metars for Puerto Rico and US Virgin Islands
 * [ADD] Tool/lib update
 
 ```
