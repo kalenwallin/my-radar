@@ -2,9 +2,19 @@
 
 # Developer ChangeLog
 
-## 55926 2024_12_26
+## 55926 2025_01_03
 
-* [ADD]
+* [ADD] Tool/lib update
+
+```
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.1'
+
+-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.23"
++        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21"
+```
 
 ## 55925 2024_12_26
 
