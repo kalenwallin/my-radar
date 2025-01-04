@@ -56,7 +56,7 @@ object UtilityImgAnim {
         val animationDrawable = AnimationDrawable()
         var delay = UtilityImg.animInterval(context) * 2
         bitmaps.forEachIndexed { index, bitmap ->
-            if (bitmap != null && bitmap.width > 10) {
+            if (bitmap.width > 10) {
                 if (index == bitmaps.lastIndex) {
                     delay *= 3
                 }

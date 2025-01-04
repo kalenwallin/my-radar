@@ -83,7 +83,7 @@ object UtilityNetworkIO {
                 BufferedInputStream(response.body.byteStream()),
                 null,
                 options
-            )!!
+            ) ?: UtilityImg.getBlankBitmap()
         } else {
             BitmapFactory.decodeStream(BufferedInputStream(response.body.byteStream()))
         }

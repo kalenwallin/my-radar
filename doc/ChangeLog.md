@@ -4,26 +4,17 @@
 
 ## 55928 2025_01_04
 
-* [FIX] another null being sent to UtilityImgAnim.getAnimationDrawableFromBitmapList
+* [FIX] true root cause was fixed in UtilityNetworkIO.getBitmapFromUrl, should not have `!!` in such
+  critical functions
 
 ```
-      java.lang.NullPointerException: Attempt to invoke virtual method 'int android.graphics.Bitmap.getWidth()' on a null object reference
-          at joshuatee.wx.util.UtilityImgAnim.getAnimationDrawableFromBitmapList(UtilityImgAnim.kt:52)
-          at joshuatee.wx.models.UtilityModels.getAnimation(UtilityModels.kt:284)
-          at joshuatee.wx.models.ObjectModelGet.animate(ObjectModelGet.kt:48)
-          at joshuatee.wx.models.UtilityModels.getAnimate$lambda$6(UtilityModels.kt:103)
-          at joshuatee.wx.models.UtilityModels.$r8$lambda$NPa2FVvwUzdLetlOeE7L7j2mYN4(Unknown Source:0)
-          at joshuatee.wx.models.UtilityModels$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-          at joshuatee.wx.objects.FutureVoid$getContent$1$1.invokeSuspend(FutureVoid.kt:33)
-          at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
-          at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
-          at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
-          at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
-          at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
-          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
-          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
-          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
-          Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@fb2e6da, Dispatchers.Main]
++++ b/app/src/main/java/joshuatee/wx/util/UtilityNetworkIO.kt
+@@ -83,7 +83,7 @@ object UtilityNetworkIO {
+                 BufferedInputStream(response.body.byteStream()),
+                 null,
+                 options
+-            )!!
++            ) ?: UtilityImg.getBlankBitmap()
 ```
 
 ## 55927 2025_01_04
