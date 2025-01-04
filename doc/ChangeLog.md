@@ -4,7 +4,19 @@
 
 ## 55929 2025_01_04
 
-* [ADD]
+* [FIX] true root cause was fixed in UtilityNetworkIO.getBitmapFromUrl, should not have `!!` in such
+  critical functions
+
+missed one
+
+```
++++ b/app/src/main/java/joshuatee/wx/util/UtilityNetworkIO.kt
+@@ -86,6 +86,7 @@ object UtilityNetworkIO {
+             ) ?: UtilityImg.getBlankBitmap()
+         } else {
+             BitmapFactory.decodeStream(BufferedInputStream(response.body.byteStream()))
++                ?: UtilityImg.getBlankBitmap()
+```
 
 ## 55928 2025_01_04
 

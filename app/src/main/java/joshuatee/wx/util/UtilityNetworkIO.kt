@@ -86,6 +86,7 @@ object UtilityNetworkIO {
             ) ?: UtilityImg.getBlankBitmap()
         } else {
             BitmapFactory.decodeStream(BufferedInputStream(response.body.byteStream()))
+                ?: UtilityImg.getBlankBitmap()
         }
     } catch (e: Exception) {
         UtilityImg.getBlankBitmap()
