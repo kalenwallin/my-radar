@@ -7,8 +7,13 @@
 * [FIX] Pre-launch report for wX version 55926 captured multiple issues likely due to the newer
   kotlin version in use, replicated on physical as well. Crashes are in two areas but caused by the
   same thing. Not able to identify true root cause yet
-  but the implication seems to be that UtilityNetworkIO.getBitmapFromUrl which should return only
-  Bitmap is in some cases returning null
+  but the implication seems to be that UtilityNetworkIO.getBitmapFromUrl (called in extension
+  function String.getImage()) which should return only
+  Bitmap is in some cases returning null.
+  Workaround for now is that in two functions which accepted Bitmap are not taking Bitmap? and then
+  doing null check.
+  Both crashes were seen in model activities in which the image was not present on the server (
+  common with incomplete runs, etc or improper start times)
 
 ```
 Process: joshuatee.wx, PID: 20099
@@ -49,6 +54,13 @@ Process: joshuatee.wx, PID: 20099
 +                Utility.writePrefInt(context, prefTokenIdx, drw!!.index)
 +            }
 +            this.bitmap = bitmap
+```
+
+```
++++ b/app/src/main/java/joshuatee/wx/util/UtilityImg.kt
+-    fun eraseBackground(src: Bitmap, color: Int): Bitmap {
++    fun eraseBackground(src: Bitmap?, color: Int): Bitmap {
+
 ```
 
 ## 55926 2025_01_04
