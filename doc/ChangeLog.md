@@ -4,7 +4,52 @@
 
 ## 55927 2025_01_04
 
-* [ADD]
+* [FIX] Pre-launch report for wX version 55926 captured multiple issues likely due to the newer
+  kotlin version in use, replicated on physical as well. Crashes are in two areas but caused by the
+  same thing. Not able to identify true root cause yet
+  but the implication seems to be that UtilityNetworkIO.getBitmapFromUrl which should return only
+  Bitmap is in some cases returning null
+
+```
+Process: joshuatee.wx, PID: 20099
+      java.lang.NullPointerException: Parameter specified as non-null is null: method joshuatee.wx.util.UtilityImg.eraseBackground, parameter src
+          at joshuatee.wx.util.UtilityImg.eraseBackground(Unknown Source:4)
+          at joshuatee.wx.models.UtilityModelSpcHrrrInputOutput.getImage(UtilityModelSpcHrrrInputOutput.kt:69)
+          at joshuatee.wx.models.ObjectModelGet.image(ObjectModelGet.kt:38)
+          at joshuatee.wx.models.UtilityModels.getContent$lambda$1(UtilityModels.kt:56)
+          at joshuatee.wx.models.UtilityModels.$r8$lambda$Jwn-Ydz84lI7xqKUTj5nF61jriw(Unknown Source:0)
+          at joshuatee.wx.models.UtilityModels$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+          at joshuatee.wx.objects.FutureVoid$getContent$1$1.invokeSuspend(FutureVoid.kt:33)
+          at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+          at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+          at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+          at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+          at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+          Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@dab4ae4, Dispatchers.Main]
+```
+
+```
+@@ -88,13 +103,15 @@ class TouchImage {
+     val scrollPosition: PointF?
+         get() = img.scrollPosition
+ 
+-    fun set(bitmap: Bitmap) {
+-        img.setImageBitmap(bitmap)
+-        imageLoaded = true
+-        if (prefTokenIdx != "" && drw != null) {
+-            Utility.writePrefInt(context, prefTokenIdx, drw!!.index)
++    fun set(bitmap: Bitmap?) {
++        if (bitmap != null) {
++            img.setImageBitmap(bitmap)
++            imageLoaded = true
++            if (prefTokenIdx != "" && drw != null) {
++                Utility.writePrefInt(context, prefTokenIdx, drw!!.index)
++            }
++            this.bitmap = bitmap
+```
 
 ## 55926 2025_01_04
 
