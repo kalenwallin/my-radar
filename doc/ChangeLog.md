@@ -4,7 +4,7 @@
 
 ## 55928 2025_01_04
 
-* [ADD]
+* [FIX] another null being sent to UtilityImgAnim.getAnimationDrawableFromBitmapList
 
 ```
       java.lang.NullPointerException: Attempt to invoke virtual method 'int android.graphics.Bitmap.getWidth()' on a null object reference
