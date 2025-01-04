@@ -8,7 +8,7 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55925 2024_01_04
+## 55925 2025_01_04
 
 * [ADD] In hourly, abbreviate "Drizzle" to "Dz"
 * [ADD] for getting current conditions for main screen do manual retry if needed (like
