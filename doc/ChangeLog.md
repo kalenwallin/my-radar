@@ -6,6 +6,26 @@
 
 * [ADD]
 
+```
+      java.lang.NullPointerException: Attempt to invoke virtual method 'int android.graphics.Bitmap.getWidth()' on a null object reference
+          at joshuatee.wx.util.UtilityImgAnim.getAnimationDrawableFromBitmapList(UtilityImgAnim.kt:52)
+          at joshuatee.wx.models.UtilityModels.getAnimation(UtilityModels.kt:284)
+          at joshuatee.wx.models.ObjectModelGet.animate(ObjectModelGet.kt:48)
+          at joshuatee.wx.models.UtilityModels.getAnimate$lambda$6(UtilityModels.kt:103)
+          at joshuatee.wx.models.UtilityModels.$r8$lambda$NPa2FVvwUzdLetlOeE7L7j2mYN4(Unknown Source:0)
+          at joshuatee.wx.models.UtilityModels$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+          at joshuatee.wx.objects.FutureVoid$getContent$1$1.invokeSuspend(FutureVoid.kt:33)
+          at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+          at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+          at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+          at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+          at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+          at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+          Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@fb2e6da, Dispatchers.Main]
+```
+
 ## 55927 2025_01_04
 
 * [FIX] Pre-launch report for wX version 55926 captured multiple issues likely due to the newer
