@@ -2,9 +2,11 @@
 
 # Developer ChangeLog
 
-## 55930 2025_01_04
+## 55930 2025_01_05
 
-* [ADD]
+* [ADD] geographic boundaries for US Virgin Islands and American Samoa
+* [ADD] long press in nexrad will now show best vis sat image for Hawaii and areas around Puerto
+  Rico
 
 ## 55929 2025_01_04
 
