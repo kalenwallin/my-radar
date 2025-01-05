@@ -4,7 +4,11 @@
 
 ## 55931 2025_01_05
 
-* [ADD]
+* [ADD] geographic boundaries for Guam and the Commonwealth of the Northern Mariana Islands (CNMI) (
+  required float size change in CanvasMain.kt and RadarGeomInfo.kt). NOTE: most functions do not
+  work for Guam/CNMI due to insufficient LAT/LON adjustment, it's a WIP
+* [ADD] 2 observations points in Guam/CNMI but they are not yet usable within the program, it's a
+  WIP
 
 ## 55930 2025_01_05
 

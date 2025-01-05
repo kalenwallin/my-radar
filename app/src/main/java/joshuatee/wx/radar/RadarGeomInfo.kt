@@ -92,8 +92,8 @@ class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnu
         val typeToCount = mapOf(
             RadarGeometryTypeEnum.CaLines to 161792,
             RadarGeometryTypeEnum.MxLines to 151552,
-            RadarGeometryTypeEnum.StateLines to 222980,  // 2025_01_05 was 822992 bytes / 205748 floats
-            //   now 891920 bytes / 222980 floats
+            RadarGeometryTypeEnum.StateLines to 234828,  // 2025_01_05 was 822992 bytes / 205748 floats
+            //   now 939312 bytes / 234828 floats
             RadarGeometryTypeEnum.CountyLines to 212992,
             RadarGeometryTypeEnum.HwLines to 862208,
             RadarGeometryTypeEnum.HwExtLines to 770048,

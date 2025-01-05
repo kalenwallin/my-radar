@@ -186,7 +186,7 @@ object CanvasMain {
         var stateRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
 //        val countState = 200000 // v3 205748
         val countState =
-            222980 // 2025_01_05 in support of USVI/AS, not sure why old value was 200000 and not 205748
+            234828 // 2025_01_05 in support of USVI/AS, not sure why old value was 200000 and not 205748
         var hwRelativeBuffer: ByteBuffer = ByteBuffer.allocateDirect(0)
         val countHw = 862208 // on disk size 3448832 yields  862208
         val countHwExt = 770048 // on disk 3080192 yields 770048
