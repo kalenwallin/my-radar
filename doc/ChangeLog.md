@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55932 2025_01_10
+
+* [ADD]
+
 ## 55931 2025_01_10
 
 * [ADD] Better "Weather Story" handling for image in homescreen (if configured and if your WFO
