@@ -11,6 +11,15 @@
   work for Guam/CNMI due to insufficient LAT/LON adjustment, it's a WIP
 * [ADD] 2 observations points in Guam/CNMI but they are not yet usable within the program, it's a
   WIP
+* [ADD] tooling update
+
+```
+-        classpath 'com.android.tools.build:gradle:8.7.3'
++        classpath 'com.android.tools.build:gradle:8.8.0'
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.9-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.10.2-all.zip
+```
 
 ## 55930 2025_01_05
 
