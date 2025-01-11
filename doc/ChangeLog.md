@@ -8,7 +8,7 @@
   dedicated image viewer allowing you to share the image or zoom in with the full screen.
 * [ADD] Similar to SPC Convective Outlook outlines as a preference in Nexrad Radar, make SPC Fire
   Weather Outlook outlines available as well (BETA - no dry thunderstorm support yet)
-*
+* [ADD] update from android-ndk-r27b to android-ndk-r27c
 
 ## 55931 2025_01_10
 
