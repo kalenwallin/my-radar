@@ -114,6 +114,12 @@ enum class PolygonType(
         RadarPreferences.swo,
         RadarPreferences.swoLineSize.toFloat()
     ),
+    FIRE(
+        RadarPreferences.colorHi,
+        "FIRE",
+        RadarPreferences.fire,
+        RadarPreferences.swoLineSize.toFloat()
+    ),
     WPC_FRONTS(
         RadarPreferences.colorHi,
         "WPC_FRONTS",
@@ -147,6 +153,7 @@ enum class PolygonType(
             HI.pref = RadarPreferences.hailIndex
             OBS.pref = RadarPreferences.obs
             SWO.pref = RadarPreferences.swo
+            FIRE.pref = RadarPreferences.fire
             MCD.color = RadarPreferences.colorMcd
             MPD.color = RadarPreferences.colorMpd
             WATCH.color = RadarPreferences.colorTstormWatch

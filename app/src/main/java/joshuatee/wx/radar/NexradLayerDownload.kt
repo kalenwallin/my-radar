@@ -30,12 +30,12 @@ import joshuatee.wx.objects.PolygonType
 object NexradLayerDownload {
 
     fun download(
-            context: Context,
-            wxglRender: NexradRender,
-            wxglSurfaceView: NexradRenderSurfaceView,
-            wxglTextObjects: List<NexradRenderTextObject>,
-            radarUpdateFn: () -> Unit,
-            showWpcFronts: Boolean = true
+        context: Context,
+        wxglRender: NexradRender,
+        wxglSurfaceView: NexradRenderSurfaceView,
+        wxglTextObjects: List<NexradRenderTextObject>,
+        radarUpdateFn: () -> Unit,
+        showWpcFronts: Boolean = true
     ) {
         //
         // Warnings
@@ -75,6 +75,15 @@ object NexradLayerDownload {
         if (PolygonType.SWO.pref) {
             FutureVoid({ SwoDayOne.get() }) {
                 wxglRender.construct.swoLines()
+                wxglSurfaceView.requestRender()
+            }
+        }
+        //
+        // SPC Fire Weather Outlook
+        //
+        if (PolygonType.FIRE.pref) {
+            FutureVoid({ FireDayOne.get() }) {
+                wxglRender.construct.fireLines()
                 wxglSurfaceView.requestRender()
             }
         }

@@ -2,9 +2,13 @@
 
 # Developer ChangeLog
 
-## 55932 2025_01_10
+## 55932 2025_01_11
 
-* [ADD] On homescreen if "Weather Story" is configured and you tap on it image is opened up in dedicated image viewer allowing you to share the image or zoom in with the full screen.
+* [ADD] On homescreen if "Weather Story" is configured and you tap on it image is opened up in
+  dedicated image viewer allowing you to share the image or zoom in with the full screen.
+* [ADD] Similar to SPC Convective Outlook outlines as a preference in Nexrad Radar, make SPC Fire
+  Weather Outlook outlines available as well (BETA - no dry thunderstorm support yet)
+*
 
 ## 55931 2025_01_10
 

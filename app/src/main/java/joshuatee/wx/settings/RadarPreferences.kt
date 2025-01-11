@@ -46,6 +46,7 @@ object RadarPreferences {
     var obs = false
     var obsWindbarbs = false
     var swo = false
+    var fire = false
     var cities = false
     var locDot = false
     var countyLabels = false
@@ -128,6 +129,7 @@ object RadarPreferences {
         obs = getInitialPreference("WXOGL_OBS", "false")
         obsWindbarbs = getInitialPreference("WXOGL_OBS_WINDBARBS", "false")
         swo = getInitialPreference("RADAR_SHOW_SWO", "false")
+        fire = getInitialPreference("RADAR_SHOW_FIRE", "false")
         cities = getInitialPreference("COD_CITIES_DEFAULT", "")
         locDot = getInitialPreference("COD_LOCDOT_DEFAULT", "true")
         watMcd = getInitialPreference("RADAR_SHOW_WATCH", "false")
