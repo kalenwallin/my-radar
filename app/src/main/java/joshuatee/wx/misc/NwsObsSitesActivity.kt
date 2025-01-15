@@ -60,7 +60,7 @@ class NwsObsSitesActivity : BaseActivity() {
         menu.findItem(R.id.action_lastused).title = "Last Used: " + Utility.readPref(
             this,
             prefToken,
-            Metar.findClosestObservation(this, Location.latLon).codeName
+            Metar.findClosestObservation(Location.latLon).codeName
         )
         return super.onPrepareOptionsMenu(menu)
     }
@@ -137,7 +137,7 @@ class NwsObsSitesActivity : BaseActivity() {
                 Utility.readPref(
                     this,
                     prefToken,
-                    Metar.findClosestObservation(this, Location.latLon).codeName
+                    Metar.findClosestObservation(Location.latLon).codeName
                 )
             )
 

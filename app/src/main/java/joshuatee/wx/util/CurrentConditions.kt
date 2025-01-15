@@ -57,7 +57,7 @@ class CurrentConditions {
     }
 
     private fun process(context: Context, latLon: LatLon, index: Int = 0) {
-        val objectMetar = ObjectMetar(context, latLon, index)
+        val objectMetar = ObjectMetar(latLon, index)
         data = objectMetar.temperature + GlobalVariables.DEGREE_SYMBOL
         if (objectMetar.windChill != "NA") {
             data += "(${objectMetar.windChill}${GlobalVariables.DEGREE_SYMBOL})"

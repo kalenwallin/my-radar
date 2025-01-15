@@ -2,9 +2,20 @@
 
 # Developer ChangeLog
 
-## 55933 2025_01_11
+## 55933 2025_01_15
 
-* [ADD]
+* [ADD] In Nexrad "long press" (press and hold), add Observation(Metar) site name next to the
+  station code
+* [REF] Add Metar.sites using the "Site/Sites" framework and modify most functions in this file,
+  impacts
+    - NwsObsSitesActivity
+    - CanvasWindbarbs
+    - NexradLayerDownload
+    - NexradLongPressMenu
+    - NexradRenderUI
+    - ObjectMetar
+    - CurrentConditions
+    - UtilityWidgetDownload
 
 ## 55932 2025_01_11
 
@@ -17,7 +28,7 @@
 ## 55931 2025_01_10
 
 * [ADD] Better "Weather Story" handling for image in homescreen (if configured and if your WFO
-  offers it)
+  offers it or something similar)
 * [ADD] geographic boundaries for Guam and the Commonwealth of the Northern Mariana Islands (CNMI) (
   required float size change in CanvasMain.kt and RadarGeomInfo.kt). NOTE: most functions do not
   work for Guam/CNMI due to insufficient LAT/LON adjustment, it's a WIP
