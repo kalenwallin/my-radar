@@ -28,7 +28,6 @@ import android.view.MenuItem
 import java.util.Locale
 import joshuatee.wx.R
 import joshuatee.wx.ui.BaseActivity
-import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.common.GlobalArrays
 import joshuatee.wx.objects.Route
 import joshuatee.wx.radar.Metar
@@ -111,8 +110,6 @@ class NwsObsSitesActivity : BaseActivity() {
     }
 
     private fun getContent() {
-//        val text = UtilityIO.readTextFileFromRaw(resources, R.raw.stations_us4)
-//        val lines = text.split("\n")
         val listCity = mutableListOf<String>()
         listOf(listIds).forEach {
             it.clear()
@@ -124,7 +121,6 @@ class NwsObsSitesActivity : BaseActivity() {
                 .toMutableList()
         listSort.sortBy { it.fullName }
         listSort.forEach {
-//            val items = it.split(",")
             listCity.add(it.codeAndName)
             listIds.add(it.codeName)
         }

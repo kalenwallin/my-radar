@@ -66,7 +66,7 @@ internal object UtilityWidgetDownload {
                     0.toLong()
                 )
                 if (currentUpdateTime > lastUpdateTime + 1000 * 60 * ccUpdateInterval) {
-                    val currentConditions = CurrentConditions(context, locNumInt)
+                    val currentConditions = CurrentConditions(locNumInt)
                     currentConditions.timeCheck(context)
                     val hazards = Hazards(locNumInt)
                     val sevenDay = SevenDay(locNumInt)

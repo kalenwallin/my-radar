@@ -21,9 +21,7 @@
 
 package joshuatee.wx.util
 
-import android.content.Context
 import joshuatee.wx.getHtmlWithNewLine
-import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.parse
@@ -50,18 +48,6 @@ object UtilityUS {
         return "$conditionsTimeStr " + UtilityString.capitalizeString(locationName)
             .trim { it <= ' ' } + " (" + obsSite + ") "
     }
-
-//    private fun findObsName(context: Context, obsShortCode: String): String {
-//        val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.stations_us4)
-//        val lines = text.split("\n").dropLastWhile { it.isEmpty() }
-//        val list = lines.lastOrNull { it.contains(",$obsShortCode") } ?: ""
-//        val items = list.split(",")
-//        return if (items.size > 2) {
-//            items[0] + ", " + items[1]
-//        } else {
-//            ""
-//        }
-//    }
 
     //
     // Legacy forecast support

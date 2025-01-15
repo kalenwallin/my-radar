@@ -86,7 +86,6 @@ internal object Metar {
                 "https://www.aviationweather.gov/cgi-bin/data/metar.php?ids=$obsList".getHtmlWithNewLine()
             val metarsTmp = html.split(GlobalVariables.newline)
             val metars = condense(metarsTmp)
-//            initObsMap(context)
             metars.forEach { z ->
                 var validWind = false
                 var validWindGust = false
@@ -224,18 +223,6 @@ internal object Metar {
         }
     }
 
-//    @Synchronized
-//    private fun initObsMap(context: Context) {
-//        if (obsLatLon.isEmpty()) {
-//            val lines =
-//                UtilityIO.rawFileToStringArrayFromResource(context.resources, R.raw.us_metar3)
-//            lines.forEach { line ->
-//                val tokens = line.split(" ")
-//                obsLatLon[tokens[0]] = LatLon(tokens[1], tokens[2])
-//            }
-//        }
-//    }
-
     //
     // Long press in nexrad radar uses this to find closest observation and return obs data
     //
@@ -243,29 +230,6 @@ internal object Metar {
         val localMetarSite = findClosestObservation(location)
         return (GlobalVariables.TGFTP_WEBSITE_PREFIX + "/data/observations/metar/decoded/" + localMetarSite.codeName + ".TXT").getHtmlWithNewLine()
     }
-
-    //
-    // long press in nexrad radar uses this for nearest meteogram and to show obs name in long press itself
-    // it returns a RID object for the closest observation
-    //
-    // This is also used on the main screen of the app to find the closest observation site
-    //
-    // Input file is like this
-    // name Lat Lon
-    // K1BM 47.2833333333 -110.366666667
-    // K1BW 41.5166666667 -104.0
-    //
-//    @Synchronized
-//    private fun loadMetarData(context: Context) {
-//        if (sites1.isEmpty()) {
-//            val metarDataAsList =
-//                UtilityIO.rawFileToStringArrayFromResource(context.resources, R.raw.us_metar3)
-//            metarDataAsList.forEach {
-//                val tokens = it.split(" ")
-//                sites1.add(Site.fromLatLon(tokens[0], LatLon(tokens[1], tokens[2])))
-//            }
-//        }
-//    }
 
     // causing crash reports in the current condition notification for
     // Exception java.lang.IllegalArgumentException: Comparison method violates its general contract!
@@ -295,7 +259,6 @@ internal object Metar {
     private fun getNearbyObsSites(radarSite: String): String {
         val radarLocation = RadarSites.getLatLon(radarSite)
         val obsListSb = StringBuilder(1000)
-//        loadMetarData(context)
         sites.sites.forEach {
             if (LatLon.distance(radarLocation, it.latLon) < 200.0) {
                 obsListSb.append(it.codeName)
