@@ -15,6 +15,7 @@
     - NexradRenderUI
     - ObjectMetar
     - CurrentConditions
+    - UtilityUS
     - UtilityWidgetDownload
 
 ## 55932 2025_01_11

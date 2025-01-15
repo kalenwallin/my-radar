@@ -72,7 +72,6 @@ class CurrentConditions {
         data += "${objectMetar.windGust} mph - ${objectMetar.visibility} mi - ${objectMetar.condition}"
         iconUrl = objectMetar.icon
         status = UtilityUS.getStatusViaMetar(
-            context,
             objectMetar.conditionsTimeStr,
             objectMetar.obsClosest.codeName
         )
