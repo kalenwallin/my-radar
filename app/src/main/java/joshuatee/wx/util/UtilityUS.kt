@@ -51,17 +51,17 @@ object UtilityUS {
             .trim { it <= ' ' } + " (" + obsSite + ") "
     }
 
-    private fun findObsName(context: Context, obsShortCode: String): String {
-        val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.stations_us4)
-        val lines = text.split("\n").dropLastWhile { it.isEmpty() }
-        val list = lines.lastOrNull { it.contains(",$obsShortCode") } ?: ""
-        val items = list.split(",")
-        return if (items.size > 2) {
-            items[0] + ", " + items[1]
-        } else {
-            ""
-        }
-    }
+//    private fun findObsName(context: Context, obsShortCode: String): String {
+//        val text = UtilityIO.readTextFileFromRaw(context.resources, R.raw.stations_us4)
+//        val lines = text.split("\n").dropLastWhile { it.isEmpty() }
+//        val list = lines.lastOrNull { it.contains(",$obsShortCode") } ?: ""
+//        val items = list.split(",")
+//        return if (items.size > 2) {
+//            items[0] + ", " + items[1]
+//        } else {
+//            ""
+//        }
+//    }
 
     //
     // Legacy forecast support

@@ -111,8 +111,8 @@ class NwsObsSitesActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        val text = UtilityIO.readTextFileFromRaw(resources, R.raw.stations_us4)
-        val lines = text.split("\n")
+//        val text = UtilityIO.readTextFileFromRaw(resources, R.raw.stations_us4)
+//        val lines = text.split("\n")
         val listCity = mutableListOf<String>()
         listOf(listIds).forEach {
             it.clear()
@@ -120,12 +120,13 @@ class NwsObsSitesActivity : BaseActivity() {
         listCity.add("..Back to state list")
         listIds.add("..Back to state list")
         val listSort =
-            lines.filter { it.startsWith(stateSelected.uppercase(Locale.US)) }.toMutableList()
-        listSort.sort()
+            Metar.sites.sites.filter { it.fullName.startsWith(stateSelected.uppercase(Locale.US)) }
+                .toMutableList()
+        listSort.sortBy { it.fullName }
         listSort.forEach {
-            val items = it.split(",")
-            listCity.add(items[2] + ": " + items[1])
-            listIds.add(items[2])
+//            val items = it.split(",")
+            listCity.add(it.codeAndName)
+            listIds.add(it.codeName)
         }
         objectRecyclerView.refreshList(listCity)
         siteDisplay = true
