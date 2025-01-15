@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55934 2025_01_15
+
+* [ADD]
+
 ## 55933 2025_01_15
 
 * [ADD] In Nexrad "long press" (press and hold), add Observation(Metar) site name next to the
