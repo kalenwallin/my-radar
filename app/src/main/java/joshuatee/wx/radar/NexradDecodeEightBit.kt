@@ -44,7 +44,7 @@ internal object NexradDecodeEightBit {
             radarBuffers.floatBuffer.position(0)
             radarBuffers.colorBuffer.position(0)
 //            var angle: Float
-            var angleV: Float
+//            var angleV: Float
 //            var level: Byte
 //            var levelCount: Int
 //            var binStart: Float
@@ -74,7 +74,7 @@ internal object NexradDecodeEightBit {
                 if (radialNumber == 0) {
                     angle0 = angle
                 }
-                angleV = if (radialNumber < numberOfRadials - 1) {
+                val angleV = if (radialNumber < numberOfRadials - 1) {
                     angleNext
                 } else {
                     angle0
