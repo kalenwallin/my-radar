@@ -37,17 +37,17 @@ internal object NexradDecodeEightBit {
         try {
             val dataInputStream = UtilityIO.uncompress(context, radarBuffers.fileName)
             dataInputStream.skipBytes(30)
-            var numberOfRleHalfWords: Int
+//            var numberOfRleHalfWords: Int
             radarBuffers.colormap.redValues.put(0, Color.red(radarBuffers.bgColor).toByte())
             radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
             radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())
             radarBuffers.floatBuffer.position(0)
             radarBuffers.colorBuffer.position(0)
-            var angle: Float
+//            var angle: Float
             var angleV: Float
-            var level: Byte
-            var levelCount: Int
-            var binStart: Float
+//            var level: Byte
+//            var levelCount: Int
+//            var binStart: Float
             var colorIndex = 0
             var radialIndex = 0
 //            var curLevel: Byte
@@ -59,8 +59,8 @@ internal object NexradDecodeEightBit {
             var angle0 = 0.0f
             val numberOfRadials = radarBuffers.numberOfRadials
             for (radialNumber in 0 until numberOfRadials) {
-                numberOfRleHalfWords = dataInputStream.readUnsignedShort()
-                angle = 450.0f - dataInputStream.readUnsignedShort() / 10.0f
+                val numberOfRleHalfWords = dataInputStream.readUnsignedShort()
+                val angle = 450.0f - dataInputStream.readUnsignedShort() / 10.0f
                 dataInputStream.skipBytes(2)
                 if (radialNumber < numberOfRadials - 1) {
                     dataInputStream.mark(100000)
@@ -68,9 +68,9 @@ internal object NexradDecodeEightBit {
                     angleNext = 450.0f - dataInputStream.readUnsignedShort() / 10.0f
                     dataInputStream.reset()
                 }
-                level = 0.toByte()
-                levelCount = 0
-                binStart = radarBuffers.binSize
+                var level = 0.toByte()
+                var levelCount = 0
+                var binStart = radarBuffers.binSize
                 if (radialNumber == 0) {
                     angle0 = angle
                 }
