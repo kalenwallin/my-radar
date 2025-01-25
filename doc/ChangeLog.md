@@ -13,6 +13,8 @@
   Graphic and the Non-Technical 72-Hour Low Tracks Graphic to be Replaced by Automated Low Clusters
   Forecast Tool: Effective January 20, 2025 , remove from National Images
 * [FIX] In National Graphics the URL for **GLSEA Ice Analysis** had changed
+* [REF] NexradDecodeEightBit change scope for key vars to be more local to enhance readability (
+  originally created like this for performance reasons)
 
 ```
 "Significant Surface Low Tracks",
