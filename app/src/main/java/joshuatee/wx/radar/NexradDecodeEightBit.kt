@@ -153,19 +153,19 @@ internal object NexradDecodeEightBit {
         radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
         radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())
         var totalBins = 0
-        var angle: Float
-        var angleV: Float
-        var level: Int
-        var levelCount: Int
-        var binStart: Float
+//        var angle: Float
+//        var angleV: Float
+//        var level: Int
+//        var levelCount: Int
+//        var binStart: Float
         var binIndex = 0
         var colorIndex = 0
         var radialIndex = 0
-        var curLevel: Int
-        var angleSin: Float
-        var angleCos: Float
-        var angleVSin: Float
-        var angleVCos: Float
+//        var curLevel: Int
+//        var angleSin: Float
+//        var angleCos: Float
+//        var angleVSin: Float
+//        var angleVCos: Float
         val radarBlackHole: Float
         val radarBlackHoleAdd: Float
         when (radarBuffers.productCode.toInt()) {
@@ -180,21 +180,21 @@ internal object NexradDecodeEightBit {
             }
         }
         for (radialNumber in 0 until radarBuffers.numberOfRadials) {
-            angle = radialStart.getFloat(radialNumber * 4)
-            level = binBuff.get(binIndex).toInt()
-            levelCount = 0
-            binStart = radarBlackHole
-            angleV = if (radialNumber < radarBuffers.numberOfRadials - 1) {
+            val angle = radialStart.getFloat(radialNumber * 4)
+            var level = binBuff.get(binIndex).toInt()
+            var levelCount = 0
+            var binStart = radarBlackHole
+            val angleV = if (radialNumber < radarBuffers.numberOfRadials - 1) {
                 radialStart.getFloat(radialNumber * 4 + 4)
             } else {
                 radialStart.getFloat(0)
             }
-            angleVCos = cos(angleV / M_180_DIV_PI)
-            angleVSin = sin(angleV / M_180_DIV_PI)
-            angleCos = cos(angle / M_180_DIV_PI)
-            angleSin = sin(angle / M_180_DIV_PI)
+            val angleVCos = cos(angleV / M_180_DIV_PI)
+            val angleVSin = sin(angleV / M_180_DIV_PI)
+            val angleCos = cos(angle / M_180_DIV_PI)
+            val angleSin = sin(angle / M_180_DIV_PI)
             for (bin in 0 until radarBuffers.numRangeBins) {
-                curLevel = binBuff.get(binIndex).toInt()
+                val curLevel = binBuff.get(binIndex).toInt()
                 binIndex += 1
                 if (curLevel == level) {
                     levelCount += 1
