@@ -37,24 +37,13 @@ internal object NexradDecodeEightBit {
         try {
             val dataInputStream = UtilityIO.uncompress(context, radarBuffers.fileName)
             dataInputStream.skipBytes(30)
-//            var numberOfRleHalfWords: Int
             radarBuffers.colormap.redValues.put(0, Color.red(radarBuffers.bgColor).toByte())
             radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
             radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())
             radarBuffers.floatBuffer.position(0)
             radarBuffers.colorBuffer.position(0)
-//            var angle: Float
-//            var angleV: Float
-//            var level: Byte
-//            var levelCount: Int
-//            var binStart: Float
             var colorIndex = 0
             var radialIndex = 0
-//            var curLevel: Byte
-//            var angleSin: Float
-//            var angleCos: Float
-//            var angleVSin: Float
-//            var angleVCos: Float
             var angleNext = 0.0f
             var angle0 = 0.0f
             val numberOfRadials = radarBuffers.numberOfRadials
@@ -153,19 +142,9 @@ internal object NexradDecodeEightBit {
         radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
         radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())
         var totalBins = 0
-//        var angle: Float
-//        var angleV: Float
-//        var level: Int
-//        var levelCount: Int
-//        var binStart: Float
         var binIndex = 0
         var colorIndex = 0
         var radialIndex = 0
-//        var curLevel: Int
-//        var angleSin: Float
-//        var angleCos: Float
-//        var angleVSin: Float
-//        var angleVCos: Float
         val radarBlackHole: Float
         val radarBlackHoleAdd: Float
         when (radarBuffers.productCode.toInt()) {
