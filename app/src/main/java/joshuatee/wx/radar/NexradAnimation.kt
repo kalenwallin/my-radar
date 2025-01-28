@@ -160,4 +160,3 @@ class NexradAnimation(
         UtilityFileManagement.deleteCacheFiles(activity)
     }
 }
-
