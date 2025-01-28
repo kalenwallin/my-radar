@@ -22,7 +22,5 @@
 package joshuatee.wx.objects
 
 enum class OfficeTypeEnum {
-    RADAR,
-    SOUNDING,
     WFO
 }
