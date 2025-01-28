@@ -185,19 +185,19 @@ open class OglBuffers() {
                 NexradRenderUtilities.genTriangle(buffers, projectionNumbers)
             } else {
                 Jni.genTriangle(
-                        buffers.floatBuffer,
-                        buffers.indexBuffer,
-                        projectionNumbers.xFloat,
-                        projectionNumbers.yFloat,
-                        projectionNumbers.xCenter.toFloat(),
-                        projectionNumbers.yCenter.toFloat(),
-                        projectionNumbers.oneDegreeScaleFactorFloat,
-                        buffers.xList,
-                        buffers.yList,
-                        buffers.count,
-                        buffers.lenInit,
-                        buffers.colorBuffer,
-                        buffers.colorArray
+                    buffers.floatBuffer,
+                    buffers.indexBuffer,
+                    projectionNumbers.xFloat,
+                    projectionNumbers.yFloat,
+                    projectionNumbers.xCenter.toFloat(),
+                    projectionNumbers.yCenter.toFloat(),
+                    projectionNumbers.oneDegreeScaleFactorFloat,
+                    buffers.xList,
+                    buffers.yList,
+                    buffers.count,
+                    buffers.lenInit,
+                    buffers.colorBuffer,
+                    buffers.colorArray
                 )
             }
         }
@@ -208,19 +208,19 @@ open class OglBuffers() {
                 NexradRenderUtilities.genTriangleUp(buffers, projectionNumbers)
             } else {
                 Jni.genTriangleUp(
-                        buffers.floatBuffer,
-                        buffers.indexBuffer,
-                        projectionNumbers.xFloat,
-                        projectionNumbers.yFloat,
-                        projectionNumbers.xCenter.toFloat(),
-                        projectionNumbers.yCenter.toFloat(),
-                        projectionNumbers.oneDegreeScaleFactorFloat,
-                        buffers.xList,
-                        buffers.yList,
-                        buffers.count,
-                        buffers.lenInit,
-                        buffers.colorBuffer,
-                        buffers.colorArray
+                    buffers.floatBuffer,
+                    buffers.indexBuffer,
+                    projectionNumbers.xFloat,
+                    projectionNumbers.yFloat,
+                    projectionNumbers.xCenter.toFloat(),
+                    projectionNumbers.yCenter.toFloat(),
+                    projectionNumbers.oneDegreeScaleFactorFloat,
+                    buffers.xList,
+                    buffers.yList,
+                    buffers.count,
+                    buffers.lenInit,
+                    buffers.colorBuffer,
+                    buffers.colorArray
                 )
             }
         }
@@ -231,44 +231,47 @@ open class OglBuffers() {
                 NexradRenderUtilities.genCircle(buffers, projectionNumbers)
             } else {
                 Jni.genCircle(
-                        buffers.floatBuffer,
-                        buffers.indexBuffer,
-                        projectionNumbers.xFloat,
-                        projectionNumbers.yFloat,
-                        projectionNumbers.xCenter.toFloat(),
-                        projectionNumbers.yCenter.toFloat(),
-                        projectionNumbers.oneDegreeScaleFactorFloat,
-                        buffers.xList,
-                        buffers.yList,
-                        buffers.count,
-                        buffers.lenInit,
-                        buffers.triangleCount,
-                        buffers.colorBuffer,
-                        buffers.colorArray
+                    buffers.floatBuffer,
+                    buffers.indexBuffer,
+                    projectionNumbers.xFloat,
+                    projectionNumbers.yFloat,
+                    projectionNumbers.xCenter.toFloat(),
+                    projectionNumbers.yCenter.toFloat(),
+                    projectionNumbers.oneDegreeScaleFactorFloat,
+                    buffers.xList,
+                    buffers.yList,
+                    buffers.count,
+                    buffers.lenInit,
+                    buffers.triangleCount,
+                    buffers.colorBuffer,
+                    buffers.colorArray
                 )
             }
         }
 
         // WIND BARB CIRCLE
-        private fun redrawCircleWithColor(buffers: OglBuffers, projectionNumbers: ProjectionNumbers) {
+        private fun redrawCircleWithColor(
+            buffers: OglBuffers,
+            projectionNumbers: ProjectionNumbers
+        ) {
             if (!RadarPreferences.useJni) {
                 NexradRenderUtilities.genCircleWithColor(buffers, projectionNumbers)
             } else {
                 Jni.genCircleWithColor(
-                        buffers.floatBuffer,
-                        buffers.indexBuffer,
-                        projectionNumbers.xFloat,
-                        projectionNumbers.yFloat,
-                        projectionNumbers.xCenter.toFloat(),
-                        projectionNumbers.yCenter.toFloat(),
-                        projectionNumbers.oneDegreeScaleFactorFloat,
-                        buffers.xList,
-                        buffers.yList,
-                        buffers.count,
-                        buffers.lenInit,
-                        buffers.triangleCount,
-                        buffers.colorBuffer,
-                        buffers.colorIntArray.toIntArray()
+                    buffers.floatBuffer,
+                    buffers.indexBuffer,
+                    projectionNumbers.xFloat,
+                    projectionNumbers.yFloat,
+                    projectionNumbers.xCenter.toFloat(),
+                    projectionNumbers.yCenter.toFloat(),
+                    projectionNumbers.oneDegreeScaleFactorFloat,
+                    buffers.xList,
+                    buffers.yList,
+                    buffers.count,
+                    buffers.lenInit,
+                    buffers.triangleCount,
+                    buffers.colorBuffer,
+                    buffers.colorIntArray.toIntArray()
                 )
             }
         }
