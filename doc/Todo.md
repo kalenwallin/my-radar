@@ -2,6 +2,7 @@
 
 ## Bugs
 
+* [FIX] back button handling in WebView for API 36
 * [FIX] during recent AS updates
 
 ```
