@@ -32,22 +32,22 @@ object UtilityUS {
 
 //    private val obsCodeToLocation = mutableMapOf<String, String>()
 
-    internal fun getStatusViaMetar(
-        conditionsTimeStr: String,
-        obsSite: String
-    ): String {
-//        var locationName: String? = obsCodeToLocation[obsSite]
-//        if (locationName == null) {
-//            locationName = findObsName(context, obsSite)
-//            if (locationName != "" && obsSite != "") {
-//                obsCodeToLocation[obsSite] = locationName
-//            }
-//        }
-
-        val locationName = Metar.sites.byCode[obsSite]!!.fullName
-        return "$conditionsTimeStr " + UtilityString.capitalizeString(locationName)
-            .trim { it <= ' ' } + " (" + obsSite + ") "
-    }
+//    internal fun getStatusViaMetar(
+//        conditionsTimeStr: String,
+//        obsSite: String
+//    ): String {
+////        var locationName: String? = obsCodeToLocation[obsSite]
+////        if (locationName == null) {
+////            locationName = findObsName(context, obsSite)
+////            if (locationName != "" && obsSite != "") {
+////                obsCodeToLocation[obsSite] = locationName
+////            }
+////        }
+//
+//        val locationName = Metar.sites.byCode[obsSite]!!.fullName
+//        return "$conditionsTimeStr " + UtilityString.capitalizeString(locationName)
+//            .trim { it <= ' ' } + " (" + obsSite + ") "
+//    }
 
     //
     // Legacy forecast support
