@@ -25,29 +25,38 @@ import joshuatee.wx.misc.UtilityOpcImages
 import joshuatee.wx.misc.UtilityObservations
 import joshuatee.wx.vis.UtilityGoesFullDisk
 
-class ImagesCollection(val title: String, val urls: List<String>, val labels: List<String>, val prefTokenIdx: String, val prefImagePosition: String) {
+class ImagesCollection(
+    val title: String,
+    val urls: List<String>,
+    val labels: List<String>,
+    val prefTokenIdx: String,
+    val prefImagePosition: String
+) {
 
     companion object {
 
         val map = mapOf(
-                "OPC" to ImagesCollection(
-                        "OPC",
-                        UtilityOpcImages.urls,
-                        UtilityOpcImages.labels,
-                        "OPC_IMG_FAV_IDX",
-                        "OPCIMG"),
-                "OBSERVATIONS" to ImagesCollection(
-                        "Observations",
-                        UtilityObservations.urls,
-                        UtilityObservations.labels,
-                        "SFC_OBS_IMG_IDX",
-                        "OBS"),
-                "GOESFD" to ImagesCollection(
-                        "GOESFD",
-                        UtilityGoesFullDisk.urls,
-                        UtilityGoesFullDisk.labels,
-                        "GOESFULLDISK_IMG_FAV_IDX",
-                        "GOESFULLDISKIMG"),
+            "OPC" to ImagesCollection(
+                "OPC",
+                UtilityOpcImages.urls,
+                UtilityOpcImages.labels,
+                "OPC_IMG_FAV_IDX",
+                "OPCIMG"
+            ),
+            "OBSERVATIONS" to ImagesCollection(
+                "Observations",
+                UtilityObservations.urls,
+                UtilityObservations.labels,
+                "SFC_OBS_IMG_IDX",
+                "OBS"
+            ),
+            "GOESFD" to ImagesCollection(
+                "GOESFD",
+                UtilityGoesFullDisk.urls,
+                UtilityGoesFullDisk.labels,
+                "GOESFULLDISK_IMG_FAV_IDX",
+                "GOESFULLDISKIMG"
+            ),
         )
     }
 }
