@@ -24,14 +24,14 @@ package joshuatee.wx.radar
 import joshuatee.wx.objects.LatLon
 
 class Spotter internal constructor(
-        firstName: String,
-        lastName: String,
-        lat: String,
-        lon: String,
-        reportAt: String,
-        email: String,
-        phone: String,
-        unique: String
+    firstName: String,
+    lastName: String,
+    lat: String,
+    lon: String,
+    reportAt: String,
+    email: String,
+    phone: String,
+    unique: String
 ) {
 
     var firstName = ""
