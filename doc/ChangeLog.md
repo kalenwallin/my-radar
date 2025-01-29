@@ -4,6 +4,7 @@
 
 ## 55936 2025_01_29
 
+* [REF] move download functions out of UtilityDownloadNws.kt and into UtilityNetworkIO.kt
 * [FIX] back button handling in WebView for API
   36 [https://developer.android.com/guide/navigation/navigation-custom-back](https://developer.android.com/guide/navigation/navigation-custom-back)
 * [REF] update gradle in gradle/wrapper/gradle-wrapper.properties
