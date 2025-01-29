@@ -2,7 +2,10 @@
 
 # Developer ChangeLog
 
-## 55936 2025_01_28
+## 55936 2025_01_29
+
+* [FIX] back button handling in WebView for API
+  36 [https://developer.android.com/guide/navigation/navigation-custom-back](https://developer.android.com/guide/navigation/navigation-custom-back)
 
 * [ADD]
 

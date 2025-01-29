@@ -188,7 +188,7 @@ class SettingsRadarActivity : BaseActivity() {
                 this,
                 "SPC Fire Weather Outlook Day One",
                 "RADAR_SHOW_FIRE",
-                R.string.show_swo_label
+                R.string.show_fire_label
             ),
             Switch(this, "Spotters", "WXOGL_SPOTTERS", R.string.spotters_label),
             Switch(this, "Spotter labels", "WXOGL_SPOTTERS_LABEL", R.string.spotters_label_label),
