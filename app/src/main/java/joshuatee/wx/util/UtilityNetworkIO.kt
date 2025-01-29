@@ -115,27 +115,13 @@ object UtilityNetworkIO {
 
     // used for CapAlert (XML)
     fun getStringFromUrlXml(url: String): String {
-        UtilityLog.download("getStringFromURLBase: $url")
-        val out = StringBuilder(5000)
-        try {
-            val request = Request.Builder()
-                .url(url)
-                .header("User-Agent", USER_AGENT)
-                .addHeader("Accept", "application/atom+xml")
-                .build()
-            val response = MyApplication.httpClient.newCall(request).execute()
-            val inputStream = BufferedInputStream(response.body.byteStream())
-            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-            var line: String? = bufferedReader.readLine()
-            while (line != null) {
-                out.append(line)
-                line = bufferedReader.readLine()
-            }
-            bufferedReader.close()
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return out.toString()
+        UtilityLog.download("getStringFromUrlXml: $url")
+        val request = Request.Builder()
+            .url(url)
+            .header("User-Agent", USER_AGENT)
+            .addHeader("Accept", "application/atom+xml")
+            .build()
+        return requestToString(request)
     }
 
     // target for String.getNwsHtml()
