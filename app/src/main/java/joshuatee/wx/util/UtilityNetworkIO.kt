@@ -141,61 +141,28 @@ object UtilityNetworkIO {
     // target for String.getNwsHtml()
     fun getStringFromUrlBaseNoAcceptHeader1(url: String): String {
         UtilityLog.download("getStringFromUrlBaseNoAcceptHeader1 getNwsHtml: $url")
-//        val out = StringBuilder(5000)
-//        try {
         val request = Request.Builder()
             .url(url)
             .header("User-Agent", USER_AGENT)
             .build()
         return requestToString(request)
-//            val response = MyApplication.httpClient.newCall(request).execute()
-//            val inputStream = BufferedInputStream(response.body.byteStream())
-//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-//            var line: String? = bufferedReader.readLine()
-//            while (line != null) {
-//                out.append(line)
-//                line = bufferedReader.readLine()
-//            }
-//            bufferedReader.close()
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
-//        return out.toString()
     }
 
     // PolygonWarning.kt
     // FYI - this is probably not needed and could use getStringFromUrlBaseNoAcceptHeader1 instead
     fun getStringFromUrlBaseNoHeader1(url: String): String {
         UtilityLog.download("getStringFromUrlBaseNoHeader1: $url")
-//        val out = StringBuilder(5000)
-//        try {
         val request = Request.Builder()
             .url(url)
             .header("User-Agent", USER_AGENT)
             .addHeader("Accept", ACCEPT_HEADER)
             .build()
         return requestToString(request)
-
-//            val response = MyApplication.httpClient.newCall(request).execute()
-//            val inputStream = BufferedInputStream(response.body.byteStream())
-//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-//            var line: String? = bufferedReader.readLine()
-//            while (line != null) {
-//                out.append(line)
-//                line = bufferedReader.readLine()
-//            }
-//            bufferedReader.close()
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
-//        return out.toString()
     }
 
     // used by CapAlert.kt
     fun getStringFromUrlSep(url: String): String {
         UtilityLog.download("getStringFromUrlSep: $url")
-//        val breakStr = "ABC123_456ZZ"
-//        val out = StringBuilder(5000)
         val request = Request.Builder()
             .url(url)
             .header("User-Agent", USER_AGENT)
@@ -204,37 +171,7 @@ object UtilityNetworkIO {
                 "application/vnd.noaa.dwml+xml;version=1"
             ).build()
         return requestToString(request)
-//        return out.toString().replace(breakStr, "<br>")
     }
-
-//    fun getStringFromUrlSep(url: String): String {
-//        UtilityLog.download("getStringFromUrlSep: $url")
-//        val breakStr = "ABC123_456ZZ"
-//        val out = StringBuilder(5000)
-//        try {
-//            val request = Request.Builder()
-//                .url(url)
-//                .header("User-Agent", USER_AGENT)
-//                .addHeader(
-//                    "Accept",
-//                    "application/vnd.noaa.dwml+xml;version=1"
-//                ) // TODO FIXME, not valid defaulting to application/geo+json
-//                .build()
-//            val response = MyApplication.httpClient.newCall(request).execute()
-//            val inputStream = BufferedInputStream(response.body.byteStream())
-//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-//            var line: String? = bufferedReader.readLine()
-//            while (line != null) {
-//                out.append(line)
-//                line = bufferedReader.readLine()
-//            }
-//            out.append(breakStr)
-//            bufferedReader.close()
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        }
-//        return out.toString().replace(breakStr, "<br>")
-//    }
 
     private fun requestToString(request: Request): String {
         val output = StringBuilder(5000)
