@@ -41,30 +41,8 @@ object UtilityNetworkIO {
 
     private fun getStringFromUrlNew(url: String, withNewLine: Boolean): String {
         UtilityLog.download("getStringFromUrlNew $withNewLine: $url")
-//        val out = StringBuilder(5000)
-//        try {
         val request = Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
         return requestToString(request, withNewLine)
-//            val response = MyApplication.httpClient.newCall(request).execute()
-////            val response = MyApplication.httpClientUnsafe.newCall(request).execute()
-//            val inputStream = BufferedInputStream(response.body.byteStream())
-//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-//            var line: String? = bufferedReader.readLine()
-//            while (line != null) {
-//                if (withNewLine) {
-//                    out.append(line + GlobalVariables.newline)
-//                } else {
-//                    out.append(line)
-//                }
-//                line = bufferedReader.readLine()
-//            }
-//            bufferedReader.close()
-//        } catch (e: Exception) {
-//            UtilityLog.handleException(e)
-//        } catch (e: OutOfMemoryError) {
-//            UtilityLog.handleException(e)
-//        }
-//        return out.toString()
     }
 
     // String.getHtml()
