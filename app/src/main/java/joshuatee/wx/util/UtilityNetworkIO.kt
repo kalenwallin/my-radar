@@ -79,10 +79,8 @@ object UtilityNetworkIO {
     // raw downloads - nexrad radar files, etc
     fun getInputStreamFromUrl(url: String): InputStream? = try {
         UtilityLog.download("getInputStreamFromUrl: $url")
-        val request =
-            Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
+        val request = Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
         val response = MyApplication.httpClient.newCall(request).execute()
-//        val response = MyApplication.httpClientUnsafe.newCall(request).execute()
         response.body.byteStream()
     } catch (e: IOException) {
         UtilityLog.handleException(e)
@@ -92,21 +90,15 @@ object UtilityNetworkIO {
     // used for CapAlert (XML)
     fun getStringFromUrlXml(url: String): String {
         UtilityLog.download("getStringFromUrlXml: $url")
-        val request = Request.Builder()
-            .url(url)
-            .header("User-Agent", USER_AGENT)
-            .addHeader("Accept", "application/atom+xml")
-            .build()
+        val request = Request.Builder().url(url).header("User-Agent", USER_AGENT)
+            .addHeader("Accept", "application/atom+xml").build()
         return requestToString(request)
     }
 
     // target for String.getNwsHtml()
     fun getStringFromUrlBaseNoAcceptHeader1(url: String): String {
         UtilityLog.download("getStringFromUrlBaseNoAcceptHeader1 getNwsHtml: $url")
-        val request = Request.Builder()
-            .url(url)
-            .header("User-Agent", USER_AGENT)
-            .build()
+        val request = Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
         return requestToString(request)
     }
 
@@ -114,24 +106,16 @@ object UtilityNetworkIO {
     // FYI - this is probably not needed and could use getStringFromUrlBaseNoAcceptHeader1 instead
     fun getStringFromUrlBaseNoHeader1(url: String): String {
         UtilityLog.download("getStringFromUrlBaseNoHeader1: $url")
-        val request = Request.Builder()
-            .url(url)
-            .header("User-Agent", USER_AGENT)
-            .addHeader("Accept", ACCEPT_HEADER)
-            .build()
+        val request = Request.Builder().url(url).header("User-Agent", USER_AGENT)
+            .addHeader("Accept", ACCEPT_HEADER).build()
         return requestToString(request)
     }
 
     // used by CapAlert.kt
     fun getStringFromUrlSep(url: String): String {
         UtilityLog.download("getStringFromUrlSep: $url")
-        val request = Request.Builder()
-            .url(url)
-            .header("User-Agent", USER_AGENT)
-            .addHeader(
-                "Accept",
-                "application/vnd.noaa.dwml+xml;version=1"
-            ).build()
+        val request = Request.Builder().url(url).header("User-Agent", USER_AGENT)
+            .addHeader("Accept", "application/vnd.noaa.dwml+xml;version=1").build()
         return requestToString(request)
     }
 
