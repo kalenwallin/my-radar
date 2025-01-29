@@ -26,7 +26,6 @@ import android.graphics.Color
 import joshuatee.wx.radar.Warnings
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityDownloadNws
 import joshuatee.wx.util.UtilityNetworkIO
 
 class PolygonWarning(val context: Context, val type: PolygonWarningType) {
