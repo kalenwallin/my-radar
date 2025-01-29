@@ -44,7 +44,7 @@ object UtilityNetworkIO {
         val out = StringBuilder(5000)
         try {
             val request =
-                Request.Builder().url(url).header("User-Agent", GlobalVariables.HTTP_USER_AGENT)
+                Request.Builder().url(url).header("User-Agent", USER_AGENT)
                     .build()
             val response = MyApplication.httpClient.newCall(request).execute()
 //            val response = MyApplication.httpClientUnsafe.newCall(request).execute()
@@ -79,7 +79,7 @@ object UtilityNetworkIO {
     fun getBitmapFromUrl(url: String): Bitmap = try {
         UtilityLog.download("getBitmapFromUrl: $url")
         val request =
-            Request.Builder().url(url).header("User-Agent", GlobalVariables.HTTP_USER_AGENT).build()
+            Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
         val response = MyApplication.httpClient.newCall(request).execute()
         if (url.contains("hazards_d8_14_contours.png")) {
             val options = BitmapFactory.Options()
@@ -104,7 +104,7 @@ object UtilityNetworkIO {
     fun getInputStreamFromUrl(url: String): InputStream? = try {
         UtilityLog.download("getInputStreamFromUrl: $url")
         val request =
-            Request.Builder().url(url).header("User-Agent", GlobalVariables.HTTP_USER_AGENT).build()
+            Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
         val response = MyApplication.httpClient.newCall(request).execute()
 //        val response = MyApplication.httpClientUnsafe.newCall(request).execute()
         response.body.byteStream()

@@ -32,7 +32,7 @@ object GlobalVariables {
 
     //    const val PACKAGE_NAME_FILE = "joshuatee_wx"
     const val EMAIL = "joshua.tee@gmail.com"
-    const val HTTP_USER_AGENT = "Android $PACKAGE_NAME $EMAIL"
+//    const val HTTP_USER_AGENT = "Android $PACKAGE_NAME $EMAIL"
 
     const val NWS_SPC_WEBSITE_PREFIX = "https://www.spc.noaa.gov"
     const val NWS_WPC_WEBSITE_PREFIX = "https://www.wpc.ncep.noaa.gov"
