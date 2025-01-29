@@ -29,6 +29,7 @@ import joshuatee.wx.parse
 import joshuatee.wx.parseFirst
 import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.removeLineBreaksCap
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityNetworkIO
 import joshuatee.wx.util.UtilityString
 
@@ -116,6 +117,7 @@ class CapAlert {
             val capAlert = CapAlert()
             capAlert.url = url
             val html = UtilityNetworkIO.getStringFromUrlSep(url)
+            UtilityLog.d("wxCAP", html)
             capAlert.points = getWarningsFromJson(html)
             capAlert.title = html.parse("\"headline\": \"(.*?)\"")
             capAlert.summary = html.parse("\"description\": \"(.*?)\"")

@@ -191,7 +191,7 @@ object UtilityNetworkIO {
     // used by CapAlert.kt
     fun getStringFromUrlSep(url: String): String {
         UtilityLog.download("getStringFromUrlSep: $url")
-        val breakStr = "ABC123_456ZZ"
+//        val breakStr = "ABC123_456ZZ"
         val out = StringBuilder(5000)
         val request = Request.Builder()
             .url(url)
@@ -200,8 +200,8 @@ object UtilityNetworkIO {
                 "Accept",
                 "application/vnd.noaa.dwml+xml;version=1"
             ).build()
-        requestToString(request, breakStr, out)
-        return out.toString().replace(breakStr, "<br>")
+        requestToString(request, out)
+        return out.toString() //.replace(breakStr, "<br>")
     }
 
 //    fun getStringFromUrlSep(url: String): String {
@@ -233,7 +233,7 @@ object UtilityNetworkIO {
 //        return out.toString().replace(breakStr, "<br>")
 //    }
 
-    private fun requestToString(request: Request, breakString: String, output: StringBuilder) {
+    private fun requestToString(request: Request, output: StringBuilder) {
         try {
             val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body.byteStream())
@@ -243,7 +243,7 @@ object UtilityNetworkIO {
                 output.append(line)
                 line = bufferedReader.readLine()
             }
-            output.append(breakString)
+//            output.append(breakString)
             bufferedReader.close()
         } catch (e: Exception) {
             UtilityLog.handleException(e)
