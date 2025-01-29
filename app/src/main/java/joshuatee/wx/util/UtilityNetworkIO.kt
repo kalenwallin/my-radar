@@ -193,32 +193,47 @@ object UtilityNetworkIO {
         UtilityLog.download("getStringFromUrlSep: $url")
         val breakStr = "ABC123_456ZZ"
         val out = StringBuilder(5000)
-        try {
-            val request = Request.Builder()
-                .url(url)
-                .header("User-Agent", USER_AGENT)
-                .addHeader(
-                    "Accept",
-                    "application/vnd.noaa.dwml+xml;version=1"
-                ) // TODO FIXME, not valid defaulting to application/geo+json
-                .build()
-            val response = MyApplication.httpClient.newCall(request).execute()
-            val inputStream = BufferedInputStream(response.body.byteStream())
-            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-            var line: String? = bufferedReader.readLine()
-            while (line != null) {
-                out.append(line)
-                line = bufferedReader.readLine()
-            }
-            out.append(breakStr)
-            bufferedReader.close()
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
+        val request = Request.Builder()
+            .url(url)
+            .header("User-Agent", USER_AGENT)
+            .addHeader(
+                "Accept",
+                "application/vnd.noaa.dwml+xml;version=1"
+            ).build()
+        requestToString(request, breakStr, out)
         return out.toString().replace(breakStr, "<br>")
     }
 
-    private fun requestToString(request: Request, breakStr: String, output: StringBuilder) {
+//    fun getStringFromUrlSep(url: String): String {
+//        UtilityLog.download("getStringFromUrlSep: $url")
+//        val breakStr = "ABC123_456ZZ"
+//        val out = StringBuilder(5000)
+//        try {
+//            val request = Request.Builder()
+//                .url(url)
+//                .header("User-Agent", USER_AGENT)
+//                .addHeader(
+//                    "Accept",
+//                    "application/vnd.noaa.dwml+xml;version=1"
+//                ) // TODO FIXME, not valid defaulting to application/geo+json
+//                .build()
+//            val response = MyApplication.httpClient.newCall(request).execute()
+//            val inputStream = BufferedInputStream(response.body.byteStream())
+//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
+//            var line: String? = bufferedReader.readLine()
+//            while (line != null) {
+//                out.append(line)
+//                line = bufferedReader.readLine()
+//            }
+//            out.append(breakStr)
+//            bufferedReader.close()
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return out.toString().replace(breakStr, "<br>")
+//    }
+
+    private fun requestToString(request: Request, breakString: String, output: StringBuilder) {
         try {
             val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body.byteStream())
@@ -228,7 +243,7 @@ object UtilityNetworkIO {
                 output.append(line)
                 line = bufferedReader.readLine()
             }
-            output.append(breakStr)
+            output.append(breakString)
             bufferedReader.close()
         } catch (e: Exception) {
             UtilityLog.handleException(e)
