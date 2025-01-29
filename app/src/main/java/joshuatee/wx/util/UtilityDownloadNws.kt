@@ -21,13 +21,8 @@
 
 package joshuatee.wx.util
 
-import java.io.BufferedInputStream
-import java.io.BufferedReader
-import java.io.InputStreamReader
 import java.util.Locale
-import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.LatLon
-import okhttp3.Request
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.getNwsHtml
@@ -38,11 +33,6 @@ import joshuatee.wx.parse
 // default format via accept header is GeoJSON: application/geo+json
 
 object UtilityDownloadNws {
-
-    private const val USER_AGENT =
-        "Android ${GlobalVariables.PACKAGE_NAME} ${GlobalVariables.EMAIL}"
-
-    fun getHazardData(url: String): String = url.getNwsHtml()
 
     // used for USWarningsWithRadarActivity / AlertSummary / CapAlert.initializeFromCap (XML) - CONUS wide alerts activity
     fun getCap(sector: String): String = if (sector == "us") {

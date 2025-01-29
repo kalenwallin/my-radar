@@ -24,6 +24,7 @@ package joshuatee.wx.util
 import joshuatee.wx.parseColumn
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.common.GlobalVariables
+import joshuatee.wx.getNwsHtml
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.settings.Location
 
@@ -56,12 +57,9 @@ class Hazards {
     fun getHazardsShort(): String = hazardsShort.replace("^<BR>".toRegex(), "")
 
     companion object {
-        fun getHazardsHtml(latLon: LatLon): String {
-            val url =
-                "https://api.weather.gov/alerts?point=" + UtilityMath.latLonFix(latLon.latString) + "," + UtilityMath.latLonFix(
-                    latLon.lonString
-                ) + "&active=1"
-            return UtilityDownloadNws.getHazardData(url)
-        }
+        fun getHazardsHtml(latLon: LatLon): String =
+            ("https://api.weather.gov/alerts?point=" + UtilityMath.latLonFix(latLon.latString) + "," + UtilityMath.latLonFix(
+                latLon.lonString
+            ) + "&active=1").getNwsHtml()
     }
 }
