@@ -6,6 +6,12 @@
 
 * [FIX] back button handling in WebView for API
   36 [https://developer.android.com/guide/navigation/navigation-custom-back](https://developer.android.com/guide/navigation/navigation-custom-back)
+* [REF] update gradle in gradle/wrapper/gradle-wrapper.properties
+
+```
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.10.2-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.11.1-all.zip
+```
 
 * [ADD]
 
