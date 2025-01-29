@@ -217,4 +217,21 @@ object UtilityNetworkIO {
         }
         return out.toString().replace(breakStr, "<br>")
     }
+
+    private fun requestToString(request: Request, breakStr: String, output: StringBuilder) {
+        try {
+            val response = MyApplication.httpClient.newCall(request).execute()
+            val inputStream = BufferedInputStream(response.body.byteStream())
+            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
+            var line: String? = bufferedReader.readLine()
+            while (line != null) {
+                output.append(line)
+                line = bufferedReader.readLine()
+            }
+            output.append(breakStr)
+            bufferedReader.close()
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        }
+    }
 }
