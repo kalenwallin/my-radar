@@ -5,6 +5,7 @@
 ## 55937 2025_01_29
 
 * [ADD] Start consolidation in UtilityNetworkIO.kt with requestToString
+* [ADD] Correct Hazards to use proper lat/lon format for NWS API
 
 ## 55936 2025_01_29
 

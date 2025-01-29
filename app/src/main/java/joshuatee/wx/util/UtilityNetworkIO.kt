@@ -41,31 +41,30 @@ object UtilityNetworkIO {
 
     private fun getStringFromUrlNew(url: String, withNewLine: Boolean): String {
         UtilityLog.download("getStringFromUrlNew $withNewLine: $url")
-        val out = StringBuilder(5000)
-        try {
-            val request =
-                Request.Builder().url(url).header("User-Agent", USER_AGENT)
-                    .build()
-            val response = MyApplication.httpClient.newCall(request).execute()
-//            val response = MyApplication.httpClientUnsafe.newCall(request).execute()
-            val inputStream = BufferedInputStream(response.body.byteStream())
-            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-            var line: String? = bufferedReader.readLine()
-            while (line != null) {
-                if (withNewLine) {
-                    out.append(line + GlobalVariables.newline)
-                } else {
-                    out.append(line)
-                }
-                line = bufferedReader.readLine()
-            }
-            bufferedReader.close()
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        } catch (e: OutOfMemoryError) {
-            UtilityLog.handleException(e)
-        }
-        return out.toString()
+//        val out = StringBuilder(5000)
+//        try {
+        val request = Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
+        return requestToString(request, withNewLine)
+//            val response = MyApplication.httpClient.newCall(request).execute()
+////            val response = MyApplication.httpClientUnsafe.newCall(request).execute()
+//            val inputStream = BufferedInputStream(response.body.byteStream())
+//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
+//            var line: String? = bufferedReader.readLine()
+//            while (line != null) {
+//                if (withNewLine) {
+//                    out.append(line + GlobalVariables.newline)
+//                } else {
+//                    out.append(line)
+//                }
+//                line = bufferedReader.readLine()
+//            }
+//            bufferedReader.close()
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        } catch (e: OutOfMemoryError) {
+//            UtilityLog.handleException(e)
+//        }
+//        return out.toString()
     }
 
     // String.getHtml()
@@ -159,7 +158,7 @@ object UtilityNetworkIO {
         return requestToString(request)
     }
 
-    private fun requestToString(request: Request): String {
+    private fun requestToString(request: Request, withNewLine: Boolean = false): String {
         val output = StringBuilder(5000)
         try {
             val response = MyApplication.httpClient.newCall(request).execute()
@@ -167,12 +166,18 @@ object UtilityNetworkIO {
             val bufferedReader = BufferedReader(InputStreamReader(inputStream))
             var line: String? = bufferedReader.readLine()
             while (line != null) {
-                output.append(line)
+                if (withNewLine) {
+                    output.append(line + GlobalVariables.newline)
+                } else {
+                    output.append(line)
+                }
                 line = bufferedReader.readLine()
             }
 //            output.append(breakString)
             bufferedReader.close()
         } catch (e: Exception) {
+            UtilityLog.handleException(e)
+        } catch (e: OutOfMemoryError) {
             UtilityLog.handleException(e)
         }
         return output.toString()
