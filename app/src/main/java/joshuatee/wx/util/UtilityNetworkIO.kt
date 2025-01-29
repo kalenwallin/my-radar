@@ -192,7 +192,7 @@ object UtilityNetworkIO {
     fun getStringFromUrlSep(url: String): String {
         UtilityLog.download("getStringFromUrlSep: $url")
 //        val breakStr = "ABC123_456ZZ"
-        val out = StringBuilder(5000)
+//        val out = StringBuilder(5000)
         val request = Request.Builder()
             .url(url)
             .header("User-Agent", USER_AGENT)
@@ -200,8 +200,8 @@ object UtilityNetworkIO {
                 "Accept",
                 "application/vnd.noaa.dwml+xml;version=1"
             ).build()
-        requestToString(request, out)
-        return out.toString() //.replace(breakStr, "<br>")
+        return requestToString(request)
+//        return out.toString().replace(breakStr, "<br>")
     }
 
 //    fun getStringFromUrlSep(url: String): String {
@@ -233,7 +233,8 @@ object UtilityNetworkIO {
 //        return out.toString().replace(breakStr, "<br>")
 //    }
 
-    private fun requestToString(request: Request, output: StringBuilder) {
+    private fun requestToString(request: Request): String {
+        val output = StringBuilder(5000)
         try {
             val response = MyApplication.httpClient.newCall(request).execute()
             val inputStream = BufferedInputStream(response.body.byteStream())
@@ -248,5 +249,6 @@ object UtilityNetworkIO {
         } catch (e: Exception) {
             UtilityLog.handleException(e)
         }
+        return output.toString()
     }
 }
