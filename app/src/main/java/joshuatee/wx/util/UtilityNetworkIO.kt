@@ -141,51 +141,54 @@ object UtilityNetworkIO {
     // target for String.getNwsHtml()
     fun getStringFromUrlBaseNoAcceptHeader1(url: String): String {
         UtilityLog.download("getStringFromUrlBaseNoAcceptHeader1 getNwsHtml: $url")
-        val out = StringBuilder(5000)
-        try {
-            val request = Request.Builder()
-                .url(url)
-                .header("User-Agent", USER_AGENT)
-                .build()
-            val response = MyApplication.httpClient.newCall(request).execute()
-            val inputStream = BufferedInputStream(response.body.byteStream())
-            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-            var line: String? = bufferedReader.readLine()
-            while (line != null) {
-                out.append(line)
-                line = bufferedReader.readLine()
-            }
-            bufferedReader.close()
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return out.toString()
+//        val out = StringBuilder(5000)
+//        try {
+        val request = Request.Builder()
+            .url(url)
+            .header("User-Agent", USER_AGENT)
+            .build()
+        return requestToString(request)
+//            val response = MyApplication.httpClient.newCall(request).execute()
+//            val inputStream = BufferedInputStream(response.body.byteStream())
+//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
+//            var line: String? = bufferedReader.readLine()
+//            while (line != null) {
+//                out.append(line)
+//                line = bufferedReader.readLine()
+//            }
+//            bufferedReader.close()
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return out.toString()
     }
 
     // PolygonWarning.kt
     // FYI - this is probably not needed and could use getStringFromUrlBaseNoAcceptHeader1 instead
     fun getStringFromUrlBaseNoHeader1(url: String): String {
         UtilityLog.download("getStringFromUrlBaseNoHeader1: $url")
-        val out = StringBuilder(5000)
-        try {
-            val request = Request.Builder()
-                .url(url)
-                .header("User-Agent", USER_AGENT)
-                .addHeader("Accept", ACCEPT_HEADER)
-                .build()
-            val response = MyApplication.httpClient.newCall(request).execute()
-            val inputStream = BufferedInputStream(response.body.byteStream())
-            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-            var line: String? = bufferedReader.readLine()
-            while (line != null) {
-                out.append(line)
-                line = bufferedReader.readLine()
-            }
-            bufferedReader.close()
-        } catch (e: Exception) {
-            UtilityLog.handleException(e)
-        }
-        return out.toString()
+//        val out = StringBuilder(5000)
+//        try {
+        val request = Request.Builder()
+            .url(url)
+            .header("User-Agent", USER_AGENT)
+            .addHeader("Accept", ACCEPT_HEADER)
+            .build()
+        return requestToString(request)
+
+//            val response = MyApplication.httpClient.newCall(request).execute()
+//            val inputStream = BufferedInputStream(response.body.byteStream())
+//            val bufferedReader = BufferedReader(InputStreamReader(inputStream))
+//            var line: String? = bufferedReader.readLine()
+//            while (line != null) {
+//                out.append(line)
+//                line = bufferedReader.readLine()
+//            }
+//            bufferedReader.close()
+//        } catch (e: Exception) {
+//            UtilityLog.handleException(e)
+//        }
+//        return out.toString()
     }
 
     // used by CapAlert.kt
