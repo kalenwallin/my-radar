@@ -82,7 +82,6 @@ internal object UtilityHomeScreen {
                     args.indices.forEach { z ->
                         if (args[z] == "WFO_FOR_SND") // Check that this is not needed TODO FIXME
                             args[z] = SoundingSites.sites.getNearest(Location.latLon)
-//                            args[z] = UtilityLocation.getNearestSoundingSite(LatLon(Location.x, Location.y))
                         if (args[z] == "WFO_FOR_GOES")
                             args[z] = Location.wfo.lowercase(Locale.US)
                         if (args[z] == "RID_FOR_CA")

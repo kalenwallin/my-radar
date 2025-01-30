@@ -34,9 +34,6 @@ import joshuatee.wx.ui.UtilityUI
 
 object RadarPreferences {
 
-    //
-    // Radar Preferences
-    //
     var showRadarWhenPan = true
     var warnings = false
     var locationDotFollowsGps = false
