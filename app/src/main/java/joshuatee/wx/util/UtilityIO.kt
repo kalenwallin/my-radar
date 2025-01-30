@@ -26,7 +26,6 @@ import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import joshuatee.wx.externalBzip2.Compression
-import joshuatee.wx.objects.URL
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.io.BufferedInputStream
@@ -142,8 +141,8 @@ object UtilityIO {
         }
     }
 
-    @Suppress("unused")
-    fun downloadAsByteArray(url: String): ByteArray = URL(url).getBytes()
+//    @Suppress("unused")
+//    fun downloadAsByteArray(url: String): ByteArray = URL(url).getBytes()
 
     fun getHtml(url: String): String = UtilityNetworkIO.getStringFromUrlWithNewLine(url)
 }
