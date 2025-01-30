@@ -78,7 +78,8 @@ object UtilityNetworkIO {
     // used for CapAlert (XML)
     fun getStringFromUrlXml(url: String): String {
         UtilityLog.download("getStringFromUrlXml: $url")
-        val request = Request.Builder().url(url).header("User-Agent", USER_AGENT)
+        val httpUrl = url.toHttpUrlOrNull() ?: return ""
+        val request = Request.Builder().url(httpUrl).header("User-Agent", USER_AGENT)
             .addHeader("Accept", "application/atom+xml").build()
         return requestToString(request)
     }
