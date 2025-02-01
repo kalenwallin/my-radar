@@ -58,7 +58,6 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
     color_r[0] = bgColorRed;
     color_g[0] = bgColorGreen;
     color_b[0] = bgColorBlue;
-    int total_bins = 0;
     double W_180_DIV_PI = 180.0 / M_PI;
     jfloat * rBuff = (*env)->GetDirectBufferAddress(env, radarBuffer);
     jbyte * cBuff = (*env)->GetDirectBufferAddress(env, colorBuffer);
@@ -82,14 +81,16 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
     if (fread_return != length) {
         return -1;
     }
+
     BZ2_bzBuffToBuffDecompress((char *) oBuff, (unsigned int *) &ret_size, (char *) iBuff, length, 1, 0);  // 1 for small, 0 verbosity
     int o_idx = 30;
     int number_of_radials  = 360;
     if (productCode == 2153 || productCode == 2154) {
         number_of_radials = 720;
     }
-    float angle_0 = 0.0f;
     float angle_next;
+    float angle_0 = 0.0f;
+    int total_bins = 0;
     for (int r = 0; r < number_of_radials; r++) {
         char array[2];
         array[0] = oBuff[o_idx++];
@@ -105,12 +106,12 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
         array[1] = oBuff[o_idx + number_of_rle_halfwords + 3];
         angle_next = (float) (450 - toShort(array) / 10.0);
 
-        if (r == 0) {
-            angle_0 = angle;
-        }
         int level = 0;
         int level_count = 0;
         float bin_start = binSize;
+        if (r == 0) {
+            angle_0 = angle;
+        }
         float angle_v;
         if (r < 359) {
             angle_v = angle_next;
