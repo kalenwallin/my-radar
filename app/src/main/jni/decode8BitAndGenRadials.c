@@ -84,13 +84,10 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
     }
     BZ2_bzBuffToBuffDecompress((char *) oBuff, (unsigned int *) &ret_size, (char *) iBuff, length, 1, 0);  // 1 for small, 0 verbosity
     int o_idx = 30;
-//    array[0] = oBuff[o_idx++];
-//    array[1] = oBuff[o_idx++];
     int number_of_radials  = 360;
     if (productCode == 2153 || productCode == 2154) {
         number_of_radials = 720;
     }
-//    o_idx += 8;  // skip 4 short or unsigned short
     float angle_0 = 0.0f;
     float angle_next;
     for (int r = 0; r < number_of_radials; r++) {
