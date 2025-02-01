@@ -102,10 +102,12 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
         array[1] = oBuff[o_idx++];
         unsigned short tn = toShort(array);
         o_idx += 2;
+
         array[0] = oBuff[o_idx + number_of_rle_halfwords + 2];
         array[1] = oBuff[o_idx + number_of_rle_halfwords + 3];
-        unsigned short tn_next = toShort(array);
-        angle_next = (float) (450 - (tn_next / 10.0));
+//        unsigned short tn_next = toShort(array);
+        angle_next = (float) (450 - toShort(array) / 10.0);
+
         float angle = (float) (450 - (tn / 10.0));
         if (r == 0) {
             angle_0 = angle;
