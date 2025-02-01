@@ -66,7 +66,6 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
     jbyte * cBuff = (*env)->GetDirectBufferAddress(env, colorBuffer);
     int r_i = 0;
     int c_i = 0;
-    int cur_level;
     const char * src_path = (*env)->GetStringUTFChars(env, src, NULL);
     jbyte * oBuff = (*env)->GetDirectBufferAddress(env, outputBuffer);
     jbyte * iBuff = (*env)->GetDirectBufferAddress(env, inputBuffer);
@@ -95,22 +94,19 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
         number_of_radials = 720;
     }
     o_idx += 8;  // skip 4 short or unsigned short
-    unsigned short number_of_rle_halfwords = 0;
-    unsigned short tn = 0;
-    unsigned short tn_next = 0;
     float angle_0 = 0.0f;
     float angle_next;
     for (int r = 0; r < number_of_radials; r++) {
         array[0] = oBuff[o_idx++];
         array[1] = oBuff[o_idx++];
-        number_of_rle_halfwords = toShort(array);
+        unsigned short number_of_rle_halfwords = toShort(array);
         array[0] = oBuff[o_idx++];
         array[1] = oBuff[o_idx++];
-        tn = toShort(array);
+        unsigned short tn = toShort(array);
         o_idx += 2;
         array[0] = oBuff[o_idx + number_of_rle_halfwords + 2];
         array[1] = oBuff[o_idx + number_of_rle_halfwords + 3];
-        tn_next = toShort(array);
+        unsigned short tn_next = toShort(array);
         angle_next = (float) (450 - (tn_next / 10.0));
         angle = (float) (450 - (tn / 10.0));
         if (r == 0) {
@@ -129,7 +125,7 @@ JNIEXPORT jint JNICALL Java_joshuatee_wx_Jni_decode8BitAndGenRadials(
         double angleCos = cos(angle / W_180_DIV_PI);
         double angleSin = sin(angle / W_180_DIV_PI);
         for (int bin = 0; bin < number_of_rle_halfwords; bin++) {
-            cur_level = (unsigned char) oBuff[o_idx++];
+            int cur_level = (unsigned char) oBuff[o_idx++];
             if (cur_level == level) {
                 level_count += 1;
             } else {
