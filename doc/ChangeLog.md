@@ -2,9 +2,9 @@
 
 # Developer ChangeLog
 
-## 55941 2025_02_03
+## 55941 2025_02_04
 
-* [ADD]
+* [FIX]  activity_main.xml (tabs) needed one more mod for fab issue
 
 ## 55940 2025_02_03
 
