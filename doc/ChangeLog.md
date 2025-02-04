@@ -7,6 +7,8 @@
 * [REF] misc cleanup
 * [FIX] more error handling in network io
 * [FIX] scope issues in decode8BitAndGenRadials.c similar to NexradDecodeEightBit.kt
+* [FIX] activity_main.xml FAB was overlapping when gesture capable device had 3 button mode
+  enabled (needs more testing)
 
 ## 55939 2025_01_30
 
