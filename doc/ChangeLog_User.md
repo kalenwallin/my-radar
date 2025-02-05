@@ -11,7 +11,8 @@ impacting all or some users.
 ## 55942 2025_02_05 (BETA)
 
 * [FIX] statusbar background was inconsistent across many activities
-* [FIX]
+* [FIX] Main button (lower right) on main screen and location add screen was not properly aligned in
+  certain situations
 * [ADD] In National Images remove "experimental" from the label for "Week 3-4 Outlooks -
   Temperature" and "Week 3-4 Outlooks - Precipitation" per *SCN24-104: The Experimental Weeks 3-4
   Precipitation Outlooks Will Become Operational on or about January 17, 2025*
