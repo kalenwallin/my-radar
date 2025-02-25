@@ -55,6 +55,7 @@ android {
         }
     }
 
+    // https://developer.android.com/ndk/downloads
     def ndkVersion = "android-ndk-r27c"
     tasks.register('buildNative', Exec) {
         def ndkDir = "../../../" + ndkVersion
@@ -151,7 +152,7 @@ dependencies {
     // https://developer.android.com/studio/write/java8-support
     // https://developer.android.com/studio/write/java8-support-table
     // https://developer.android.com/reference/java/time/package-summary
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
 
 //    def composeBom = platform('androidx.compose:compose-bom:2024.03.00')
