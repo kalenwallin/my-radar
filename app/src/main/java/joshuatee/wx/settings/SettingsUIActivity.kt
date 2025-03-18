@@ -119,6 +119,12 @@ class SettingsUIActivity : BaseActivity() {
                 "HIDE_TOP_TOOLBAR",
                 R.string.hide_top_toolbar_label
             ),
+            Switch(
+                this,
+                "Hourly screen: show with AM/PM",
+                "HOURLY_SHOW_AM_PM",
+                R.string.hourly_show_am_pm
+            ),
             Switch(this, "Millibars in current conditions", "UNITS_M", R.string.units_m_label),
             Switch(
                 this,
