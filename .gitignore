@@ -4,6 +4,7 @@ build
 .gradle
 app/src/main/obj
 .idea
+.kotlin/
 .DS_Store
 wX.apk
 doc/ChangeLog.txt
