@@ -4,7 +4,8 @@
 
 ## 55946 2025_03_19
 
-* [ADD]
+* [FIX] more work on issue "quad pane nexrad is not properly taking all screen space when textual
+  labels are enabled"
 
 ## 55946 2025_03_19
 
