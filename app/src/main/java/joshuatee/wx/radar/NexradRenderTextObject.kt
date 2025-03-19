@@ -226,7 +226,7 @@ class NexradRenderTextObject(
         coordinates[0] = coordinates[0] + renderX
         coordinates[1] = coordinates[1] - renderY
         if (abs(coordinates[0] * scale) < glviewWidth && abs(coordinates[1] * scale) < glviewHeight) {
-            val textView = TextViewMetal(context, text, color, textSize)
+            val textView = TextViewMetal(context, text, color, textSize, numberOfPanes)
             textViews.add(textView.getView())
             relativeLayout.addView(textView.getView())
             if ((coordinates[1] * scale).toInt() < 0) {
@@ -283,7 +283,15 @@ class NexradRenderTextObject(
         if (abs(coordinates[0] * scale) < glviewWidth && abs(coordinates[1] * scale) < glviewHeight) {
             drawText = true
             val textView =
-                TextViewMetal(context, "", color, textSizeTv, singleLine, drawText = false)
+                TextViewMetal(
+                    context,
+                    "",
+                    color,
+                    textSizeTv,
+                    numberOfPanes,
+                    singleLine,
+                    drawText = false
+                )
             textViews.add(textView.getView())
 //            textView.setTextColor(color)
 //            textView.setShadowLayer(1.5f, 2.0f, 2.0f, R.color.black)
