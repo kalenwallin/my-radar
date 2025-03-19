@@ -36,6 +36,7 @@ import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.ui.TextViewMetal
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.To
+import joshuatee.wx.util.UtilityLog
 import kotlin.math.*
 
 class NexradRenderTextObject(
@@ -75,6 +76,10 @@ class NexradRenderTextObject(
             MyApplication.dm.heightPixels
         }
         projectionNumbers = ProjectionNumbers(state.rid, ProjectionType.WX_OGL)
+
+        if (numberOfPanes == 4) {
+            relativeLayout.layoutParams.width = glviewWidth
+        }
     }
 
     private fun addCities() {
@@ -213,6 +218,8 @@ class NexradRenderTextObject(
         text: String,
         color: Int
     ) {
+        UtilityLog.d("WX TEXT width", glviewWidth.toString())
+        UtilityLog.d("WX TEXT height", glviewHeight.toString())
         val renderX: Float
         val renderY: Float
         if (RadarPreferences.wxoglCenterOnLocation) {
@@ -225,6 +232,8 @@ class NexradRenderTextObject(
         val coordinates = Projection.computeMercatorNumbers(lat, lon, projectionNumbers)
         coordinates[0] = coordinates[0] + renderX
         coordinates[1] = coordinates[1] - renderY
+        // hack fix for quad pane: glviewWidth - 200
+        //
         if (abs(coordinates[0] * scale) < glviewWidth && abs(coordinates[1] * scale) < glviewHeight) {
             val textView = TextViewMetal(context, text, color, textSize, numberOfPanes)
             textViews.add(textView.getView())

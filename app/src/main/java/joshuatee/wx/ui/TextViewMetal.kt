@@ -41,7 +41,6 @@ class TextViewMetal(
     private val textView = TextView(context)
 
     init {
-        UtilityLog.d("WX TEXT", numberOfPanes.toString())
         if (numberOfPanes > 2) {
             singleLine = false
         }
