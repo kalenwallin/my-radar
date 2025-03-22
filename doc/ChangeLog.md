@@ -4,7 +4,7 @@
 
 ## 55949 2025_03_22
 
-* [ADD]
+* [FIX] in dual pane set RL height in render text object,
 
 ## 55948 2025_03_22
 
