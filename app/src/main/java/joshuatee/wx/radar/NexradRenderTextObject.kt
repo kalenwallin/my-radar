@@ -79,6 +79,8 @@ class NexradRenderTextObject(
 
         if (numberOfPanes == 4) {
             relativeLayout.layoutParams.width = glviewWidth
+            // map needs to be fixed before below is done
+//            relativeLayout.layoutParams.height = glviewHeight
         }
     }
 
