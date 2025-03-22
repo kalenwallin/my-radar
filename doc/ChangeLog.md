@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55950 2025_03_22
+
+* [ADD]
+
 ## 55949 2025_03_22
 
 * [FIX] in dual pane set RL height in render text object,
