@@ -2,9 +2,9 @@
 
 # Developer ChangeLog
 
-## 55948 2025_03_19
+## 55948 2025_03_22
 
-* [ADD]
+* [ADD] in National Images -> CPC add Hawaiian Extended Range Outlooks per SCN25-16
 
 ## 55947 2025_03_19
 
