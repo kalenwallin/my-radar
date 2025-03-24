@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
-## 55950 2025_03_22
+## 55950 2025_03_24
 
-* [ADD]
+* [ADD] tooling update
+
+```
+-        classpath 'com.android.tools.build:gradle:8.9.0'
++        classpath 'com.android.tools.build:gradle:8.9.1'
+```
 
 ## 55949 2025_03_22
 
