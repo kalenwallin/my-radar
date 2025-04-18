@@ -2,9 +2,16 @@
 
 # Developer ChangeLog
 
-## 55952 2025_04_14
+## 55952 2025_04_18
 
-*
+* [FIX] NCEP Models were not working after NWS code change
+* [ADD] lib update
+```
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.1'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+```
 
 ## 55951 2025_04_14
 
