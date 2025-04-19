@@ -2,9 +2,9 @@
 
 # Developer ChangeLog
 
-## 55953 2025_04_18
+## 55953 2025_04_19
 
-* [ADD]
+* [FIX] RadarSites was not properly handling Nexrad starting with "T" in adding them to Add Radar in Nexrad
 
 ## 55952 2025_04_18
 
