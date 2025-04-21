@@ -4,7 +4,12 @@
 
 ## 55955 2025_04_21
 
-* [ADD]
+* [ADD] tooling update
+
+```
+-        classpath 'com.android.tools.build:gradle:8.9.1'
++        classpath 'com.android.tools.build:gradle:8.9.2'
+```
 
 ## 55954 2025_04_21
 
@@ -12,7 +17,8 @@
 
 ## 55953 2025_04_19
 
-* [FIX] RadarSites was not properly handling Nexrad starting with "T" in adding them to Add Radar in Nexrad
+* [FIX] RadarSites was not properly handling Nexrad starting with "T" in adding them to Add Radar in
+  Nexrad
 
 ## 55952 2025_04_18
 
