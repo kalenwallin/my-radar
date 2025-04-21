@@ -2,9 +2,9 @@
 
 # Developer ChangeLog
 
-## 55954 2025_04_19
+## 55954 2025_04_21
 
-* [ADD]
+* [FIX] dual pane nexrad radar map selector was not taking up entire screen
 
 ## 55953 2025_04_19
 
