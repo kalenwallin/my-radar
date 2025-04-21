@@ -8,6 +8,11 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+## 55954 2025_04_21 (BETA)
+
+* [FIX] dual pane nexrad radar map selector was not taking up entire screen
+* [FIX] Nexrad sites starting with "T" were not being shown in **Add Radar** in Nexrad screen
+
 ## 55952 2025_04_19 (BETA)
 
 * [FIX] NCEP Models were not working after NWS code change
