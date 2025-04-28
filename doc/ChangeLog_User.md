@@ -8,6 +8,11 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
+
+## 55955 2025_04_28 (BETA)
+
+* [FIX] bad characters in certain city names by converting `cityall.txt` to **UTF-8**
+
 ## 55954 2025_04_22
 
 * [FIX] NCEP Models were not working after NWS code change
