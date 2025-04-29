@@ -4,6 +4,7 @@
 
 * [FIX] fab spacing in location add and colorpal when gesture nav turned off
 * [FIX] during recent AS updates
+* [FIX] models don't show correct time when older run is selected
 
 ```
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
