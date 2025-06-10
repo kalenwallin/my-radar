@@ -4,7 +4,7 @@
 
 ## 55959 2025_06_10
 
-* [ADD]
+* [FIX] Current Conditions widget was not working on Android 16
 
 ## 55958 2025_06_10
 
