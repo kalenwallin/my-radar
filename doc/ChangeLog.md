@@ -4,6 +4,16 @@
 
 ## 55958 2025_06_05
 
+* [ADD] Target update
+
+```
+-        compileSdk = 35
++        compileSdk = 36
+
+-        targetSdkVersion 35
++        targetSdkVersion 36
+```
+
 * [ADD] lib update
 
 ```
