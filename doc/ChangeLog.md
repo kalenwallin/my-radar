@@ -2,9 +2,9 @@
 
 # Developer ChangeLog
 
-## 55960 2025_06_10
+## 55960 2025_06_11
 
-* [ADD]
+* [FIX] 7 day widget was not working on Android 16
 
 ## 55959 2025_06_10
 
