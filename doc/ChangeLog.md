@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55962 2025_07_07
+
+* [ADD]
+
 ## 55961 2025_07_07
 
 * [FIX] NHC Activity would crash if an NHC Storm is clicked on which is no longer issuing
