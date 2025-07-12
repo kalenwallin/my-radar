@@ -2,9 +2,21 @@
 
 # Developer ChangeLog
 
-## 55962 2025_07_07
+## 55962 2025_07_12
 
-* [ADD]
+* [FIX] lints
+* [ADD] tool/lib updates
+
+```
+-    implementation "com.squareup.okhttp3:okhttp:5.0.0"
++    implementation "com.squareup.okhttp3:okhttp:5.1.0"
+
+-        classpath 'com.android.tools.build:gradle:8.11.0'
++        classpath 'com.android.tools.build:gradle:8.11.1'
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.2-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-all.zip
+```
 
 ## 55961 2025_07_07
 
