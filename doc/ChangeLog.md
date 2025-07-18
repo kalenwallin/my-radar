@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55962 2025_07_12
+## 55962 2025_07_17
 
 * [FIX] lints
 * [ADD] tool/lib updates
@@ -16,6 +16,9 @@
 
 -distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.2-all.zip
 +distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-all.zip
+
+-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.1'
++    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.2'
 ```
 
 ## 55961 2025_07_07
