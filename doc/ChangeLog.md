@@ -4,7 +4,12 @@
 
 ## 55964 2025_08_22
 
-* [ADD]
+* [ADD] tool/lib updates
+
+```
+-    def ndkVersion = "android-ndk-r27c"
++    def ndkVersion = "android-ndk-r27d"
+```
 
 ## 55963 2025_08_22
 
