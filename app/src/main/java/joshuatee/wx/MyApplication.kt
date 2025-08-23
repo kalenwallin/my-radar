@@ -22,7 +22,6 @@
 package joshuatee.wx
 
 import android.app.Application
-import android.content.ContentResolver
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
@@ -56,7 +55,7 @@ class MyApplication : Application() {
         preferences = PreferenceManager.getDefaultSharedPreferences(this)
         editor = preferences.edit()
         preferencesTelecine = getSharedPreferences("telecine", MODE_PRIVATE)
-        contentResolverLocal = contentResolver
+//        contentResolverLocal = contentResolver
         val res = resources
         dm = res.displayMetrics
         UIPreferences.deviceScale = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 1f, dm)
@@ -114,7 +113,7 @@ class MyApplication : Application() {
         lateinit var editor: SharedPreferences.Editor
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context
-        var contentResolverLocal: ContentResolver? = null
+//        var contentResolverLocal: ContentResolver? = null
 
         fun initPreferences(context: Context) {
             RadarPreferences.initRadarPreferences()
