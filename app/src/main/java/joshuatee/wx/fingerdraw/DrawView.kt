@@ -132,7 +132,7 @@ internal class Point {
         this.y = y2
     }
 
-    constructor()
+//    constructor()
 
     // overwrote toString to represent the points coordinates
     override fun toString() = "$x,$y"

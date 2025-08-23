@@ -21,15 +21,15 @@
 
 package joshuatee.wx.nhc
 
-import android.graphics.Bitmap
 import joshuatee.wx.common.GlobalVariables
 
 class NhcRegionSummary(region: NhcOceanEnum) {
 
     var urls: List<String>
     var titles: List<String>
-    var bitmaps = listOf<Bitmap>()
-    private var replaceString: String
+
+    //    var bitmaps = listOf<Bitmap>()
+//    private var replaceString: String
 //    private var baseUrl: String
 
     init {
@@ -45,7 +45,7 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                     "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/xgtwo/two_atl_2d0.png",
                     "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/xgtwo/two_atl_7d0.png"
                 )
-                replaceString = "NHC Atlantic Wallet"
+//                replaceString = "NHC Atlantic Wallet"
 //                baseUrl = "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/nhc_at"
             }
 
@@ -60,7 +60,7 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                     "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/xgtwo/two_pac_2d0.png",
                     "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/xgtwo/two_pac_7d0.png"
                 )
-                replaceString = "NHC Eastern Pacific Wallet"
+//                replaceString = "NHC Eastern Pacific Wallet"
 //                baseUrl = "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/nhc_ep"
             }
 
@@ -75,7 +75,7 @@ class NhcRegionSummary(region: NhcOceanEnum) {
                     "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/xgtwo/two_cpac_2d0.png",
                     "${GlobalVariables.NWS_NHC_WEBSITE_PREFIX}/xgtwo/two_cpac_7d0.png"
                 )
-                replaceString = ""
+//                replaceString = ""
 //                baseUrl = ""
             }
         }

@@ -101,11 +101,11 @@ object UtilityCanvasProjection {
         }
     }
 
-    fun computeMercatorNumbers(latLon: LatLon, projectionNumbers: ProjectionNumbers) =
-        computeMercatorNumbers(latLon.lat, latLon.lon, projectionNumbers)
+//    fun computeMercatorNumbers(latLon: LatLon, projectionNumbers: ProjectionNumbers) =
+//        computeMercatorNumbers(latLon.lat, latLon.lon, projectionNumbers)
 
-    fun computeMercatorNumbers(ec: ExternalGlobalCoordinates, pn: ProjectionNumbers) =
-        computeMercatorNumbers(ec.latitude, ec.longitude * -1.0, pn)
+//    fun computeMercatorNumbers(ec: ExternalGlobalCoordinates, pn: ProjectionNumbers) =
+//        computeMercatorNumbers(ec.latitude, ec.longitude * -1.0, pn)
 
     fun computeMercatorNumbers(x: Double, y: Double, pn: ProjectionNumbers) =
         doubleArrayOf(
