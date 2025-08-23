@@ -55,7 +55,7 @@ class MyApplication : Application() {
         appContext = applicationContext
         preferences = PreferenceManager.getDefaultSharedPreferences(this)
         editor = preferences.edit()
-        preferencesTelecine = getSharedPreferences("telecine", Context.MODE_PRIVATE)
+        preferencesTelecine = getSharedPreferences("telecine", MODE_PRIVATE)
         contentResolverLocal = contentResolver
         val res = resources
         dm = res.displayMetrics

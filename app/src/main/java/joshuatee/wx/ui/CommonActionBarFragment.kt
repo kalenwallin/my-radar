@@ -94,7 +94,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
 
     private val startForResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
-            if (result.resultCode == Activity.RESULT_OK) {
+            if (result.resultCode == RESULT_OK) {
                 val data = result.data
                 val thingsYouSaid = data!!.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
                 val spokenCommand = thingsYouSaid!![0]
