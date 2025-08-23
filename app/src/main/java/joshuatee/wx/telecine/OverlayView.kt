@@ -135,7 +135,7 @@ internal class OverlayView private constructor(
 
         private fun gravityEndLocaleHack(): Int {
             val direction = getLayoutDirectionFromLocale(Locale.getDefault())
-            return if (direction == View.LAYOUT_DIRECTION_RTL) Gravity.START else Gravity.END
+            return if (direction == LAYOUT_DIRECTION_RTL) Gravity.START else Gravity.END
         }
     }
 }

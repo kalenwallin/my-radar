@@ -23,7 +23,6 @@ package joshuatee.wx.settings
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.pm.PackageManager
 import android.media.RingtoneManager
 import android.net.Uri

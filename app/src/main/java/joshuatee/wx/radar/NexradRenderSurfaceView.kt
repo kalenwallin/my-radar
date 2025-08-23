@@ -55,7 +55,8 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     var toolbar: Toolbar? = null
     var toolbarBottom: Toolbar? = null
     var archiveMode = false
-    private var toolbarsHidden = false
+
+    //    private var toolbarsHidden = false
     private var mScaleFactor = 1.0f
     private var newX = 0.0
     private var newY = 0.0
@@ -295,7 +296,7 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
             if (!UIPreferences.lockToolbars) {
                 toolbar!!.visibility = GONE
                 toolbarBottom!!.visibility = GONE
-                toolbarsHidden = true
+//                toolbarsHidden = true
             }
         }
     }
@@ -462,7 +463,7 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     private fun adjustToolbars() {
         if (!locationFragment && (fullScreen || wxglRenders.size > 1)) {
             toolbar!!.visibility = VISIBLE
-            toolbarsHidden = false
+//            toolbarsHidden = false
             if (!archiveMode) {
                 toolbarBottom!!.visibility = VISIBLE
             }

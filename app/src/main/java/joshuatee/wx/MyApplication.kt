@@ -54,7 +54,7 @@ class MyApplication : Application() {
         appContext = applicationContext
         preferences = PreferenceManager.getDefaultSharedPreferences(this)
         editor = preferences.edit()
-        preferencesTelecine = getSharedPreferences("telecine", MODE_PRIVATE)
+//        preferencesTelecine = getSharedPreferences("telecine", MODE_PRIVATE)
 //        contentResolverLocal = contentResolver
         val res = resources
         dm = res.displayMetrics
@@ -109,7 +109,8 @@ class MyApplication : Application() {
 //        val httpClientUnsafe = HttpUnsafe.getUnsafeOkHttpClient()
 
         lateinit var preferences: SharedPreferences
-        private lateinit var preferencesTelecine: SharedPreferences
+
+        //        private lateinit var preferencesTelecine: SharedPreferences
         lateinit var editor: SharedPreferences.Editor
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context

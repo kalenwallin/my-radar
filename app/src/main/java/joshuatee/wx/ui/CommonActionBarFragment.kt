@@ -21,7 +21,6 @@
 
 package joshuatee.wx.ui
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.speech.RecognizerIntent
@@ -78,7 +77,7 @@ open class CommonActionBarFragment : AppCompatActivity(), OnMenuItemClickListene
                 intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, "en-US")
                 try {
                     startForResult.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(
                         this,
                         "Error initializing speech to text engine.",
