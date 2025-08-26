@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55966 2025_08_24
+## 55966 2025_08_26
 
 * [ADD] WIP - updates for NCEP Models for **MAG 6.0 - August 2025** in particular new products for
   National Blend of Models (NBM)

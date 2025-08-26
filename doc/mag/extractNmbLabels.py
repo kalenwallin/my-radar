@@ -11,4 +11,6 @@ for line in lines:
    if "params_link bluehover" in line:
       matchObj: Optional[re.Match[str]] = re.match(r".*?id='(.*?)'.*?title='(.*?)'.*", line, re.M|re.I) 
       if matchObj:
-         print(f"{matchObj[1]} \"{matchObj[2]}\",")
+         # print(f"{matchObj[1]} \"{matchObj[2]}\",")
+         # print(f"\"{matchObj[2]}\",")
+         print(f"\"{matchObj[1]}\",")
