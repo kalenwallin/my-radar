@@ -5,7 +5,7 @@
 import re
 from typing import Optional
 
-lines = list(open("nmb-labels-codes.txt"))
+lines: list[str] = list(open("nmb-labels-codes.txt"))
 
 for line in lines:
    if "params_link bluehover" in line:
