@@ -2,9 +2,15 @@
 
 # Developer ChangeLog
 
-## 55967 2025_08_26
+## 55967 2025_08_31
 
-* [ADD]
+* [ADD] If Settings->UI is visited, force refresh on main screen in case any setting is changed
+* [REF] lib update
+
+```
+-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.2'
++    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.3'
+```
 
 ## 55966 2025_08_26
 

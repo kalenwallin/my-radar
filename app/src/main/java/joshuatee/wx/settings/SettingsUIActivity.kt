@@ -290,6 +290,7 @@ class SettingsUIActivity : BaseActivity() {
         ) {
             Utility.restart()
         }
+        UIPreferences.settingsUIVisitedNeedRefresh = true
         super.onStop()
     }
 
