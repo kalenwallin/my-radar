@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55968 2025_08_31
+
+* [ADD]
+
 ## 55967 2025_08_31
 
 * [ADD] In **Settings->UI** change "Hourly screen: show with AM/PM" to "Hourly/Nexrad: show with
