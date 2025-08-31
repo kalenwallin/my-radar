@@ -10,6 +10,9 @@
 ```
 -    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.2'
 +    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.3'
+
+-        classpath 'com.android.tools.build:gradle:8.12.1'
++        classpath 'com.android.tools.build:gradle:8.12.2'
 ```
 
 ## 55966 2025_08_26
