@@ -121,7 +121,7 @@ class SettingsUIActivity : BaseActivity() {
             ),
             Switch(
                 this,
-                "Hourly screen: show with AM/PM",
+                "Hourly/Nexrad: show with AM/PM",
                 "HOURLY_SHOW_AM_PM",
                 R.string.hourly_show_am_pm
             ),

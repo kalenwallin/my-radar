@@ -4,7 +4,18 @@
 
 ## 55967 2025_08_31
 
-* [ADD] If Settings->UI is visited, force refresh on main screen in case any setting is changed
+* [ADD] In **Settings->UI** change "Hourly screen: show with AM/PM" to "Hourly/Nexrad: show with
+  AM/PM" as nexrad is now impacted by this setting. Note that in Nexrad due to space reasons AM/PM
+  is not shown.
+* [ADD] If **Settings->UI** is visited, force refresh on main screen in case any setting is changed
+* [FIX] formatting issues if hourly is shown on main screen via **Settings->Home Screen**
+* [ADD] In **Settings->Radar** add this in parenthesis to clarify about this option which is not
+  normally needed:
+
+```
+Center radar on location (disables pan to move in a direction)
+```
+
 * [REF] lib update
 
 ```
