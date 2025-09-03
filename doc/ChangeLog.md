@@ -2,9 +2,12 @@
 
 # Developer ChangeLog
 
-## 55968 2025_08_31
+## 55968 2025_09_03
 
-* [ADD]
+* [FIX] WeatherWidgetService.getViewAt - few crash reports
+  `Exception android.database.CursorIndexOutOfBoundsException: Before first row.`
+* [FIX] joshuatee.wx.settings.SettingsHomeScreenActivity.prodClicked - few crash reports
+  `Exception java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState`
 
 ## 55967 2025_08_31
 
