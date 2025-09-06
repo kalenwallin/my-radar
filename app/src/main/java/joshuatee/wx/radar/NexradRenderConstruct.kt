@@ -252,7 +252,7 @@ class NexradRenderConstruct(
     fun swoLines() {
         data.swoBuffers.isInitialized = false
         val hashSwo = SwoDayOne.polygonBy.toMap()
-        var coordinates: DoubleArray
+        var coordinates: FloatArray
         val fSize =
             hashSwo.keys.filter { hashSwo[it] != null }
                 .sumOf { hashSwo.getOrElse(it) { listOf() }.size }
@@ -271,21 +271,19 @@ class NexradRenderConstruct(
                 for (j in hashSwo[riskLevel]!!.indices step 4) {
                     data.swoBuffers.putColor6(SwoDayOne.colors[riskLevel]!!)
                     coordinates =
-                        Projection.computeMercatorNumbers(
+                        Projection.computeMercatorNumbersF(
                             hashSwo[riskLevel]!![j],
                             hashSwo[riskLevel]!![j + 1] * -1.0f,
                             state.projectionNumbers
                         )
-                    data.swoBuffers.putFloat(coordinates[0].toFloat())
-                    data.swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
+                    data.swoBuffers.putFloatsInvertY(coordinates[0], coordinates[1])
                     coordinates =
-                        Projection.computeMercatorNumbers(
+                        Projection.computeMercatorNumbersF(
                             hashSwo[riskLevel]!![j + 2],
                             hashSwo[riskLevel]!![j + 3] * -1.0f,
                             state.projectionNumbers
                         )
-                    data.swoBuffers.putFloat(coordinates[0].toFloat())
-                    data.swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
+                    data.swoBuffers.putFloatsInvertY(coordinates[0], coordinates[1])
                 }
             }
         }
@@ -320,16 +318,20 @@ class NexradRenderConstruct(
                             hashSwo[riskLevel]!![j + 1] * -1.0f,
                             state.projectionNumbers
                         )
-                    data.fireBuffers.putFloat(coordinates[0].toFloat())
-                    data.fireBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
+                    data.fireBuffers.putFloatsInvertY(
+                        coordinates[0].toFloat(),
+                        coordinates[1].toFloat()
+                    )
                     coordinates =
                         Projection.computeMercatorNumbers(
                             hashSwo[riskLevel]!![j + 2],
                             hashSwo[riskLevel]!![j + 3] * -1.0f,
                             state.projectionNumbers
                         )
-                    data.fireBuffers.putFloat(coordinates[0].toFloat())
-                    data.fireBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
+                    data.fireBuffers.putFloatsInvertY(
+                        coordinates[0].toFloat(),
+                        coordinates[1].toFloat()
+                    )
                 }
             }
         }
