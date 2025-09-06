@@ -144,6 +144,10 @@ open class OglBuffers() {
         }
     }
 
+    fun putFloatsDInvertY(newValue1: Double, newValue2: Double) {
+        putFloatsInvertY(newValue1.toFloat(), newValue2.toFloat())
+    }
+
     fun putFloat(index: Int, newValue: Float) {
         floatBuffer.putFloat(index, newValue)
     }
