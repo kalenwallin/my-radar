@@ -22,7 +22,6 @@
 package joshuatee.wx.radar
 
 import android.content.Context
-import android.graphics.Color
 import java.nio.ByteBuffer
 import joshuatee.wx.util.UtilityIO
 import joshuatee.wx.util.UtilityLog
@@ -100,7 +99,7 @@ internal object NexradDecodeEightBit {
                         radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
                         radialIndex += 32
                         for (unused in 0..3) {
-                            radarBuffers.putColors(colorIndex, level.toInt())
+                            radarBuffers.putColorsByIndex(colorIndex, level.toInt())
                             colorIndex += 3
                         }
                         totalBins += 1
@@ -185,7 +184,7 @@ internal object NexradDecodeEightBit {
                     radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
                     radialIndex += 32
                     for (unused in 0..3) {
-                        radarBuffers.putColors(colorIndex, level)
+                        radarBuffers.putColorsByIndex(colorIndex, level)
                         colorIndex += 3
                     }
                     totalBins += 1

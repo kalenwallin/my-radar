@@ -92,7 +92,7 @@ class OglRadarBuffers(var bgColor: Int) : OglBuffers() {
         }
     }
 
-    fun putColors(colorIndex: Int, level: Int) {
+    fun putColorsByIndex(colorIndex: Int, level: Int) {
         colorBuffer.put(
             colorIndex,
             colormap.redValues.get(level and 0xFF)
