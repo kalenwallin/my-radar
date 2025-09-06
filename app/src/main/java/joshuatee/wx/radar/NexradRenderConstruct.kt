@@ -294,7 +294,7 @@ class NexradRenderConstruct(
     fun fireLines() {
         data.fireBuffers.isInitialized = false
         val hashSwo = FireDayOne.polygonBy.toMap()
-        var coordinates: DoubleArray
+        var coordinates: FloatArray
         val fSize =
             hashSwo.keys.filter { hashSwo[it] != null }
                 .sumOf { hashSwo.getOrElse(it) { listOf() }.size }
@@ -313,25 +313,19 @@ class NexradRenderConstruct(
                 for (j in hashSwo[riskLevel]!!.indices step 4) {
                     data.fireBuffers.putColor6(FireDayOne.colors[riskLevel]!!)
                     coordinates =
-                        Projection.computeMercatorNumbers(
+                        Projection.computeMercatorNumbersF(
                             hashSwo[riskLevel]!![j],
                             hashSwo[riskLevel]!![j + 1] * -1.0f,
                             state.projectionNumbers
                         )
-                    data.fireBuffers.putFloatsInvertY(
-                        coordinates[0].toFloat(),
-                        coordinates[1].toFloat()
-                    )
+                    data.fireBuffers.putFloatsInvertY(coordinates[0], coordinates[1])
                     coordinates =
-                        Projection.computeMercatorNumbers(
+                        Projection.computeMercatorNumbersF(
                             hashSwo[riskLevel]!![j + 2],
                             hashSwo[riskLevel]!![j + 3] * -1.0f,
                             state.projectionNumbers
                         )
-                    data.fireBuffers.putFloatsInvertY(
-                        coordinates[0].toFloat(),
-                        coordinates[1].toFloat()
-                    )
+                    data.fireBuffers.putFloatsInvertY(coordinates[0], coordinates[1])
                 }
             }
         }
