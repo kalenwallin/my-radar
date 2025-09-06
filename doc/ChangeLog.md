@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
+## 55971 2025_09_06
+
+* [REF]
+
 ## 55970 2025_09_06
 
 * [REF] misc lint
+* [REF] refactor in parts of Nexrad code
 
 ## 55969 2025_09_06
 
