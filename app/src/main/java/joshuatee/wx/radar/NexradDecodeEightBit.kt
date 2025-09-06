@@ -85,6 +85,7 @@ internal object NexradDecodeEightBit {
                         radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleSin)
                         radarBuffers.floatBuffer.putFloat(binStart * angleCos)
                         radarBuffers.floatBuffer.putFloat(binStart * angleSin)
+
 //                        radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
 //                        radarBuffers.floatBuffer.putFloat(radialIndex + 4, binStart * angleVSin)
 //                        radarBuffers.floatBuffer.putFloat(
@@ -106,6 +107,7 @@ internal object NexradDecodeEightBit {
 //                        radarBuffers.floatBuffer.putFloat(radialIndex + 24, binStart * angleCos)
 //                        radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
 //                        radialIndex += 32
+
                         repeat(4) {
                             radarBuffers.putColorsByIndex(colorIndex, level.toInt())
                             colorIndex += 3
@@ -136,7 +138,7 @@ internal object NexradDecodeEightBit {
         var totalBins = 0
         var binIndex = 0
         var colorIndex = 0
-        var radialIndex = 0
+//        var radialIndex = 0
         val radarBlackHole: Float
         val radarBlackHoleAdd: Float
         when (radarBuffers.productCode.toInt()) {
@@ -170,28 +172,38 @@ internal object NexradDecodeEightBit {
                 if (curLevel == level) {
                     levelCount += 1
                 } else {
-                    radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
-                    radarBuffers.floatBuffer.putFloat(radialIndex + 4, binStart * angleVSin)
-                    radarBuffers.floatBuffer.putFloat(
-                        radialIndex + 8,
-                        (binStart + radarBuffers.binSize * levelCount) * angleVCos
-                    )
-                    radarBuffers.floatBuffer.putFloat(
-                        radialIndex + 12,
-                        (binStart + radarBuffers.binSize * levelCount) * angleVSin
-                    )
-                    radarBuffers.floatBuffer.putFloat(
-                        radialIndex + 16,
-                        (binStart + radarBuffers.binSize * levelCount) * angleCos
-                    )
-                    radarBuffers.floatBuffer.putFloat(
-                        radialIndex + 20,
-                        (binStart + radarBuffers.binSize * levelCount) * angleSin
-                    )
-                    radarBuffers.floatBuffer.putFloat(radialIndex + 24, binStart * angleCos)
-                    radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
-                    radialIndex += 32
-                    for (unused in 0..3) {
+
+//                    radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
+//                    radarBuffers.floatBuffer.putFloat(radialIndex + 4, binStart * angleVSin)
+//                    radarBuffers.floatBuffer.putFloat(
+//                        radialIndex + 8,
+//                        (binStart + radarBuffers.binSize * levelCount) * angleVCos
+//                    )
+//                    radarBuffers.floatBuffer.putFloat(
+//                        radialIndex + 12,
+//                        (binStart + radarBuffers.binSize * levelCount) * angleVSin
+//                    )
+//                    radarBuffers.floatBuffer.putFloat(
+//                        radialIndex + 16,
+//                        (binStart + radarBuffers.binSize * levelCount) * angleCos
+//                    )
+//                    radarBuffers.floatBuffer.putFloat(
+//                        radialIndex + 20,
+//                        (binStart + radarBuffers.binSize * levelCount) * angleSin
+//                    )
+//                    radarBuffers.floatBuffer.putFloat(radialIndex + 24, binStart * angleCos)
+//                    radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
+//                    radialIndex += 32
+
+                    radarBuffers.floatBuffer.putFloat(binStart * angleVCos)
+                    radarBuffers.floatBuffer.putFloat(binStart * angleVSin)
+                    radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleVCos)
+                    radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleVSin)
+                    radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleCos)
+                    radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleSin)
+                    radarBuffers.floatBuffer.putFloat(binStart * angleCos)
+                    radarBuffers.floatBuffer.putFloat(binStart * angleSin)
+                    repeat(4) {
                         radarBuffers.putColorsByIndex(colorIndex, level)
                         colorIndex += 3
                     }
