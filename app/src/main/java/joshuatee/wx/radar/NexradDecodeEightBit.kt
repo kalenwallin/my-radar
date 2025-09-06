@@ -79,18 +79,10 @@ internal object NexradDecodeEightBit {
                     } else {
                         radarBuffers.floatBuffer.putFloat(binStart * angleVCos)
                         radarBuffers.floatBuffer.putFloat(binStart * angleVSin)
-                        radarBuffers.floatBuffer.putFloat(
-                            (binStart + radarBuffers.binSize * levelCount) * angleVCos
-                        )
-                        radarBuffers.floatBuffer.putFloat(
-                            (binStart + radarBuffers.binSize * levelCount) * angleVSin
-                        )
-                        radarBuffers.floatBuffer.putFloat(
-                            (binStart + radarBuffers.binSize * levelCount) * angleCos
-                        )
-                        radarBuffers.floatBuffer.putFloat(
-                            (binStart + radarBuffers.binSize * levelCount) * angleSin
-                        )
+                        radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleVCos)
+                        radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleVSin)
+                        radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleCos)
+                        radarBuffers.floatBuffer.putFloat((binStart + radarBuffers.binSize * levelCount) * angleSin)
                         radarBuffers.floatBuffer.putFloat(binStart * angleCos)
                         radarBuffers.floatBuffer.putFloat(binStart * angleSin)
 //                        radarBuffers.floatBuffer.putFloat(radialIndex, binStart * angleVCos)
