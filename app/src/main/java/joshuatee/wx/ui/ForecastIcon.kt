@@ -63,7 +63,7 @@ class ForecastIcon {
         } else {
             4
         }
-        bitmap = Bitmap.createBitmap(DIMENSIONS_INT, DIMENSIONS_INT, Bitmap.Config.ARGB_8888)
+        bitmap = createBitmap(DIMENSIONS_INT, DIMENSIONS_INT)
         canvas = Canvas(bitmap)
         canvas.drawColor(UtilityTheme.primaryColorFromSelectedTheme)
         val fileNameLeft = UtilityNwsIcon.iconMap["$leftWeatherCondition.png"] ?: nullImage
