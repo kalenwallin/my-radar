@@ -24,7 +24,6 @@ package joshuatee.wx.util
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
-import android.graphics.drawable.BitmapDrawable
 import joshuatee.wx.getImage
 import joshuatee.wx.ui.TouchImage
 import androidx.core.graphics.drawable.toDrawable

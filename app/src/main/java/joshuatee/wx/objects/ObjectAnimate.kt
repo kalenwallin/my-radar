@@ -23,7 +23,6 @@ package joshuatee.wx.objects
 
 import android.content.Context
 import android.graphics.drawable.AnimationDrawable
-import android.graphics.drawable.BitmapDrawable
 import android.view.Menu
 import android.view.MenuItem
 import joshuatee.wx.getImage

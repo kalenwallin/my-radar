@@ -23,7 +23,6 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import joshuatee.wx.R
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
