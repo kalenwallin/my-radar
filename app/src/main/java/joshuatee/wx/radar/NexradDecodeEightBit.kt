@@ -102,18 +102,6 @@ internal object NexradDecodeEightBit {
                         radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
                         radialIndex += 32
                         for (unused in 0..3) {
-//                            radarBuffers.colorBuffer.put(
-//                                colorIndex,
-//                                radarBuffers.colormap.redValues.get(level.toInt() and 0xFF)
-//                            )
-//                            radarBuffers.colorBuffer.put(
-//                                colorIndex + 1,
-//                                radarBuffers.colormap.greenValues.get(level.toInt() and 0xFF)
-//                            )
-//                            radarBuffers.colorBuffer.put(
-//                                colorIndex + 2,
-//                                radarBuffers.colormap.blueValues.get(level.toInt() and 0xFF)
-//                            )
                             radarBuffers.putColors(colorIndex, level.toInt())
                             colorIndex += 3
                         }
@@ -201,19 +189,6 @@ internal object NexradDecodeEightBit {
                     radarBuffers.floatBuffer.putFloat(radialIndex + 28, binStart * angleSin)
                     radialIndex += 32
                     for (unused in 0..3) {
-//                        radarBuffers.colorBuffer.put(
-//                            colorIndex,
-//                            radarBuffers.colormap.redValues.get(level and 0xFF)
-//                        )
-//                        radarBuffers.colorBuffer.put(
-//                            colorIndex + 1,
-//                            radarBuffers.colormap.greenValues.get(level and 0xFF)
-//                        )
-//                        radarBuffers.colorBuffer.put(
-//                            colorIndex + 2,
-//                            radarBuffers.colormap.blueValues.get(level and 0xFF)
-//                        )
-
                         radarBuffers.putColors(colorIndex, level.toInt())
                         colorIndex += 3
                     }
