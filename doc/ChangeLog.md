@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55970 2025_09_06
+
+* [REF] misc lint
+
 ## 55969 2025_09_06
 
 * [ADD] In **Settings->Locations** if a Location has a notification of any kind enabled "+Alert" is
