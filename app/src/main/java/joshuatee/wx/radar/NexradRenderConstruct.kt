@@ -272,16 +272,16 @@ class NexradRenderConstruct(
                     data.swoBuffers.putColor6(SwoDayOne.colors[riskLevel]!!)
                     coordinates =
                         Projection.computeMercatorNumbers(
-                            hashSwo.getOrElse(riskLevel) { listOf() }[j],
-                            (hashSwo.getOrElse(riskLevel) { listOf() }[j + 1] * -1.0f),
+                            hashSwo[riskLevel]!![j],
+                            hashSwo[riskLevel]!![j + 1] * -1.0f,
                             state.projectionNumbers
                         )
                     data.swoBuffers.putFloat(coordinates[0].toFloat())
                     data.swoBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
                     coordinates =
                         Projection.computeMercatorNumbers(
-                            hashSwo.getOrElse(riskLevel) { listOf() }[j + 2],
-                            (hashSwo.getOrElse(riskLevel) { listOf() }[j + 3] * -1.0f),
+                            hashSwo[riskLevel]!![j + 2],
+                            hashSwo[riskLevel]!![j + 3] * -1.0f,
                             state.projectionNumbers
                         )
                     data.swoBuffers.putFloat(coordinates[0].toFloat())
@@ -316,16 +316,16 @@ class NexradRenderConstruct(
                     data.fireBuffers.putColor6(FireDayOne.colors[riskLevel]!!)
                     coordinates =
                         Projection.computeMercatorNumbers(
-                            hashSwo.getOrElse(riskLevel) { listOf() }[j],
-                            (hashSwo.getOrElse(riskLevel) { listOf() }[j + 1] * -1.0f),
+                            hashSwo[riskLevel]!![j],
+                            hashSwo[riskLevel]!![j + 1] * -1.0f,
                             state.projectionNumbers
                         )
                     data.fireBuffers.putFloat(coordinates[0].toFloat())
                     data.fireBuffers.putFloat(coordinates[1].toFloat() * -1.0f)
                     coordinates =
                         Projection.computeMercatorNumbers(
-                            hashSwo.getOrElse(riskLevel) { listOf() }[j + 2],
-                            (hashSwo.getOrElse(riskLevel) { listOf() }[j + 3] * -1.0f),
+                            hashSwo[riskLevel]!![j + 2],
+                            hashSwo[riskLevel]!![j + 3] * -1.0f,
                             state.projectionNumbers
                         )
                     data.fireBuffers.putFloat(coordinates[0].toFloat())
