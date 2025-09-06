@@ -32,6 +32,7 @@ import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.ui.TouchImage
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityImgAnim
+import androidx.core.graphics.drawable.toDrawable
 
 class ObjectAnimate(val context: Context, val image: TouchImage) {
 
@@ -110,7 +111,7 @@ class ObjectAnimate(val context: Context, val image: TouchImage) {
                     if (index == bitmaps.lastIndex) {
                         delay *= 3
                     }
-                    animationDrawable.addFrame(BitmapDrawable(context.resources, bitmap), delay)
+                    animationDrawable.addFrame(bitmap.toDrawable(context.resources), delay)
                 }
             }
             return animationDrawable
