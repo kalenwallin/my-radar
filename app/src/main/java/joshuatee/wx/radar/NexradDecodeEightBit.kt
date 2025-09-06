@@ -37,9 +37,7 @@ internal object NexradDecodeEightBit {
         try {
             val dataInputStream = UtilityIO.uncompress(context, radarBuffers.fileName)
             dataInputStream.skipBytes(30)
-            radarBuffers.colormap.redValues.put(0, Color.red(radarBuffers.bgColor).toByte())
-            radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
-            radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())
+            radarBuffers.putBackgroundColor()
             radarBuffers.floatBuffer.position(0)
             radarBuffers.colorBuffer.position(0)
             var colorIndex = 0
@@ -127,9 +125,7 @@ internal object NexradDecodeEightBit {
         binBuff: ByteBuffer,
         radialStart: ByteBuffer
     ): Int {
-        radarBuffers.colormap.redValues.put(0, Color.red(radarBuffers.bgColor).toByte())
-        radarBuffers.colormap.greenValues.put(0, Color.green(radarBuffers.bgColor).toByte())
-        radarBuffers.colormap.blueValues.put(0, Color.blue(radarBuffers.bgColor).toByte())
+        radarBuffers.putBackgroundColor()
         var totalBins = 0
         var binIndex = 0
         var colorIndex = 0
