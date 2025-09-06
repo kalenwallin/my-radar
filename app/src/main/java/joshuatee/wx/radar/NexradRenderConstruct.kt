@@ -171,10 +171,13 @@ class NexradRenderConstruct(
             }
             for (notUsed in 0 until buffers.breakSize) {
                 if (points.size > (vList + 3)) {
-                    buffers.putFloat(points[vList].toFloat())
-                    buffers.putFloat(points[vList + 1].toFloat() * -1.0f)
-                    buffers.putFloat(points[vList + 2].toFloat())
-                    buffers.putFloat(points[vList + 3].toFloat() * -1.0f)
+                    buffers.putFloatsInvertY(points[vList].toFloat(), points[vList + 1].toFloat())
+//                    buffers.putFloat(points[vList + 1].toFloat() * -1.0f)
+                    buffers.putFloatsInvertY(
+                        points[vList + 2].toFloat(),
+                        points[vList + 3].toFloat()
+                    )
+//                    buffers.putFloat(points[vList + 3].toFloat() * -1.0f)
                     vList += 4
                 }
             }
