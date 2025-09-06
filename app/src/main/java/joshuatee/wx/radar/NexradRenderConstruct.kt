@@ -215,10 +215,10 @@ class NexradRenderConstruct(
                 buffers.breakSize = remainder
             }
             for (notUsed in 0 until buffers.breakSize) {
-                buffers.putFloat(list[vList].toFloat())
-                buffers.putFloat(list[vList + 1].toFloat() * -1.0f)
-                buffers.putFloat(list[vList + 2].toFloat())
-                buffers.putFloat(list[vList + 3].toFloat() * -1.0f)
+                buffers.putFloatsInvertY(list[vList].toFloat(), list[vList + 1].toFloat())
+//                buffers.putFloat(list[vList + 1].toFloat() * -1.0f)
+                buffers.putFloatsInvertY(list[vList + 2].toFloat(), list[vList + 3].toFloat())
+//                buffers.putFloat(list[vList + 3].toFloat() * -1.0f)
                 vList += 4
             }
         }
