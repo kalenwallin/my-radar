@@ -90,4 +90,19 @@ class OglRadarBuffers(var bgColor: Int) : OglBuffers() {
             UtilityLog.handleException(e)
         }
     }
+
+    fun putColors(colorIndex: Int, level: Int) {
+        colorBuffer.put(
+            colorIndex,
+            colormap.redValues.get(level and 0xFF)
+        )
+        colorBuffer.put(
+            colorIndex + 1,
+            colormap.greenValues.get(level and 0xFF)
+        )
+        colorBuffer.put(
+            colorIndex + 2,
+            colormap.blueValues.get(level and 0xFF)
+        )
+    }
 }
