@@ -336,7 +336,7 @@ class NexradRenderConstruct(
     fun wpcFronts() {
         data.wpcFrontBuffersList.clear()
         data.wpcFrontPaints.clear()
-        var coordinates: DoubleArray
+        var coordinates: FloatArray
         val fronts = WpcFronts.fronts.toList()
         repeat(fronts.size) {
             val buff = OglBuffers()
@@ -364,20 +364,18 @@ class NexradRenderConstruct(
             for (j in 0 until front.coordinates.size step 2) {
                 if (j < front.coordinates.size - 1) {
                     data.wpcFrontBuffersList[z].putColor6(data.wpcFrontPaints[z])
-                    coordinates = Projection.computeMercatorNumbers(
+                    coordinates = Projection.computeMercatorNumbersF(
                         front.coordinates[j].lat,
                         front.coordinates[j].lon,
                         state.projectionNumbers
                     )
-                    data.wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
-                    data.wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
-                    coordinates = Projection.computeMercatorNumbers(
+                    data.wpcFrontBuffersList[z].putFloatsInvertY(coordinates[0], coordinates[1])
+                    coordinates = Projection.computeMercatorNumbersF(
                         front.coordinates[j + 1].lat,
                         front.coordinates[j + 1].lon,
                         state.projectionNumbers
                     )
-                    data.wpcFrontBuffersList[z].putFloat(coordinates[0].toFloat())
-                    data.wpcFrontBuffersList[z].putFloat((coordinates[1] * -1.0f).toFloat())
+                    data.wpcFrontBuffersList[z].putFloatsInvertY(coordinates[0], coordinates[1])
                 }
             }
         }
