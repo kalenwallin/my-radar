@@ -312,7 +312,7 @@ class NexradRenderConstruct(
         }
         for (riskLevel in SwoDayOne.threatList) {
             if (hashSwo.containsKey(riskLevel) && hashSwo[riskLevel]!!.isNotEmpty()) {
-                for (j in hashSwo.getOrElse(riskLevel) { listOf() }.indices step 4) {
+                for (j in hashSwo[riskLevel]!!.indices step 4) {
                     data.fireBuffers.putColor6(FireDayOne.colors[riskLevel]!!)
                     coordinates =
                         Projection.computeMercatorNumbers(
