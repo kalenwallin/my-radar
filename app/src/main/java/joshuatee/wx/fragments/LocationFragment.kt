@@ -43,7 +43,6 @@ import joshuatee.wx.objects.DownloadTimer
 import joshuatee.wx.objects.FutureBytes2
 import joshuatee.wx.objects.FutureText
 import joshuatee.wx.objects.FutureVoid
-import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.Route
 import joshuatee.wx.objects.TextSize
 import joshuatee.wx.radar.NexradArguments
