@@ -88,10 +88,11 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
     }
 
     private fun drawText(canvas: Canvas, label: String, y: Float) {
+        val heightFudge = 30.0f
         canvas.drawText(
             label,
             width + textFromLegend,
-            y + startHeight,
+            y + startHeight + heightFudge,
             paintText
         )
     }
@@ -107,7 +108,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 Color.rgb(255, 255, 255)
             }
         }
-        val heightFudge = 30.0f
         val screenHeight = MyApplication.dm.heightPixels.toFloat()
         var scaledHeight = (screenHeight - 2.0f * startHeight) / 256.0f
         val scaledHeightText = (screenHeight - 2.0f * startHeight) / (95.0f + 32.0f)
@@ -124,7 +124,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(
                             canvas,
                             it.toString() + units,
-                            scaledHeightText * (95 - it) + heightFudge
+                            scaledHeightText * (95 - it)
                         )
                         units = ""
                     }
@@ -142,7 +142,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(
                             canvas,
                             it.toString() + units,
-                            scaledHeightVel * (122 - it) + heightFudge
+                            scaledHeightVel * (122 - it)
                         )
                         units = ""
                     }
@@ -160,7 +160,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(
                             canvas,
                             it.toString() + units,
-                            3.64f * scaledHeightVel * (70 - it) + heightFudge
+                            3.64f * scaledHeightVel * (70 - it)
                         )
                         units = ""
                     }
@@ -179,7 +179,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(
                             canvas,
                             it.toString() + units,
-                            3.64f * scaledHeightVel * (70 - it) + heightFudge
+                            3.64f * scaledHeightVel * (70 - it)
                         )
                         units = ""
                     }
@@ -196,7 +196,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     drawText(
                         canvas,
                         it.toString() + units,
-                        16.0f * scaledHeightVel * (8 - it) + heightFudge
+                        16.0f * scaledHeightVel * (8 - it)
                     )
                     units = ""
                 }
@@ -213,7 +213,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                         drawText(
                             canvas,
                             (it / 100.0).toString().take(4) + units,
-                            3.0f * scaledHeightVel * (100 - it) + heightFudge
+                            3.0f * scaledHeightVel * (100 - it)
                         )
                         units = ""
                     }
@@ -230,7 +230,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                     drawText(
                         canvas,
                         it.toString() + units,
-                        20.0f * scaledHeightVel * (10 - it) + heightFudge
+                        20.0f * scaledHeightVel * (10 - it)
                     )
                     units = ""
                 }
@@ -244,7 +244,11 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
                 (159 downTo -1 + 1).forEach {
                     if (it % 10 == 0) {
-                        drawText(canvas, h0CLabels[it / 10], scaledHeight * (159 - it))
+                        drawText(
+                            canvas,
+                            h0CLabels[it / 10],
+                            scaledHeight * (159 - it) - 50
+                        )
                     }
                 }
             }
@@ -259,7 +263,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 while (j > 0) {
                     drawText(
                         canvas, j.toString().take(4) + units,
-                        255.0f / WXGLRadarActivity.dspLegendMax * scaledHeightVel * (WXGLRadarActivity.dspLegendMax - j) + heightFudge
+                        255.0f / WXGLRadarActivity.dspLegendMax * scaledHeightVel * (WXGLRadarActivity.dspLegendMax - j)
                     )
                     units = ""
                     j -= WXGLRadarActivity.dspLegendMax / 16.0f
