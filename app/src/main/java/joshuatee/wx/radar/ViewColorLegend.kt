@@ -113,7 +113,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         val scaledHeightText = (screenHeight - 2.0f * startHeight) / (95.0f + 32.0f)
         val scaledHeightVel = (screenHeight - 2.0f * startHeight) / (127.0f * 2.0f)
         when (product) {
-            "N0Q", "L2REF", "TZL", "TZ0" -> {
+            "N0Q", "L2REF", "TZL", "TZ0", "N1Q", "N2Q", "N3Q" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(94, 255 - it)
                     drawRect(canvas, it, scaledHeight)
@@ -131,7 +131,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
             }
 
-            "N0U", "L2VEL", "TV0" -> {
+            "N0U", "L2VEL", "TV0", "N1U", "N2U", "N3U" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(99, 255 - it)
                     drawRect(canvas, it, scaledHeight)
