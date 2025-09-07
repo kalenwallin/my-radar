@@ -419,13 +419,13 @@ class NexradRenderConstruct(
         }
         if (RadarPreferences.locationDotFollowsGps) {
             data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
-            val gpsCoordinates = Projection.computeMercatorNumbers(
+            val gpsCoordinates = Projection.computeMercatorNumbersF(
                 state.gpsLatLon.lat,
                 state.gpsLatLon.lon,
                 state.projectionNumbers
             )
-            state.gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0].toFloat()
-            state.gpsLatLonTransformed[1] = gpsCoordinates[1].toFloat()
+            state.gpsLatLonTransformed[0] = -1.0f * gpsCoordinates[0]
+            state.gpsLatLonTransformed[1] = gpsCoordinates[1]
             NexradRenderUtilities.genCircleLocdot(
                 data.locCircleBuffers,
                 state.projectionNumbers,
