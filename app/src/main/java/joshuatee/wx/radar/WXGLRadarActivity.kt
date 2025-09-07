@@ -319,7 +319,7 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
                             2 -> Route.favoriteRemove(this, FavoriteType.RID)
                             else -> {
                                 if (nexradState.radarSitesForFavorites[it] == " ") {
-                                    nexradState.radarSite = joshuatee.wx.settings.Location.rid
+                                    nexradState.radarSite = joshuatee.wx.settings.Location.radarSite
                                 } else {
                                     nexradState.radarSite =
                                         nexradState.radarSitesForFavorites[it].split(" ")
@@ -353,7 +353,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
             nexradState.writePreferences(this, nexradArguments)
             Route.radarMultiPane(
                 this,
-                arrayOf(joshuatee.wx.settings.Location.rid, "", numberOfPanes.toString(), "true")
+                arrayOf(
+                    joshuatee.wx.settings.Location.radarSite,
+                    "",
+                    numberOfPanes.toString(),
+                    "true"
+                )
             )
         } else {
             Route.radarMultiPane(

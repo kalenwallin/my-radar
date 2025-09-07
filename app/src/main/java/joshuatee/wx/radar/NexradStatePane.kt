@@ -99,7 +99,7 @@ class NexradStatePane(
     fun readPreferences(nexradArguments: NexradArgumentsSinglePane) {
         product = "N0Q"
         radarSite = if (nexradArguments.arguments == null) {
-            joshuatee.wx.settings.Location.rid
+            joshuatee.wx.settings.Location.radarSite
         } else {
             nexradArguments.arguments!![0]
         }
@@ -137,7 +137,7 @@ class NexradStatePane(
         wxglRenders.forEachIndexed { index, wxglRender ->
             var initialRadarSite = nexradArguments.arguments!![0]
             if (nexradArguments.arguments!![0] == "") {
-                initialRadarSite = joshuatee.wx.settings.Location.rid
+                initialRadarSite = joshuatee.wx.settings.Location.radarSite
             }
             if (!nexradArguments.useSinglePanePref) {
                 wxglRender.state.rid = Utility.readPref(

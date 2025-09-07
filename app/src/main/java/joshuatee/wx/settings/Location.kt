@@ -81,7 +81,7 @@ object Location {
 
     val wfo get() = locations.getOrNull(currentLocation)?.wfo ?: "DTX"
 
-    val rid get() = locations.getOrNull(currentLocation)?.rid ?: "DTX"
+    val radarSite get() = locations.getOrNull(currentLocation)?.rid ?: "DTX"
 
     val x get() = locations.getOrNull(currentLocation)?.x ?: "0.0"
 
