@@ -130,8 +130,6 @@ object Location {
     }
 
     private fun getWfoRadarSiteFromPoint(location: LatLon): List<String> {
-//        val pointData =
-//            ("https://api.weather.gov/points/" + location.latForNws + "," + location.lonForNws).getHtml()
         val pointData = UtilityDownloadNws.getLocationPointData(location)
         // "cwa": "IWX",
         // "radarStation": "KGRR"
