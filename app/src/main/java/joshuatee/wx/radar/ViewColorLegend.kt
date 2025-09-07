@@ -186,7 +186,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
             }
 
-            "N0X" -> {
+            "N0X", "N1X", "N2X", "N3X" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(159, 255 - it)
                     drawRect(canvas, it, scaledHeight)
@@ -202,7 +202,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
             }
 
-            "N0C" -> {
+            "N0C", "N1C", "N2C", "N3C" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(161, 255 - it)
                     drawRect(canvas, it, scaledHeight)
@@ -220,7 +220,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
                 }
             }
 
-            "N0K" -> {
+            "N0K", "N1K", "N2K", "N3K" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(163, 255 - it)
                     drawRect(canvas, it, scaledHeight)
