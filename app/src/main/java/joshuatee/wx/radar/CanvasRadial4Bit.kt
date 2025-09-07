@@ -45,12 +45,13 @@ internal object CanvasRadial4Bit {
 
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {
         val canvas = Canvas(bitmap)
-        val nwsRadarBgBlack = Utility.readPref(context, "NWS_RADAR_BG_BLACK", "")
-        val zeroColor = if (nwsRadarBgBlack != "true") {
-            ContextCompat.getColor(context, R.color.white)
-        } else {
-            ContextCompat.getColor(context, R.color.black)
-        }
+//        val nwsRadarBgBlack = Utility.readPref(context, "NWS_RADAR_BG_BLACK", "")
+        val zeroColor = ContextCompat.getColor(context, R.color.black)
+//        val zeroColor = if (nwsRadarBgBlack != "true") {
+//            ContextCompat.getColor(context, R.color.white)
+//        } else {
+//            ContextCompat.getColor(context, R.color.black)
+//        }
         val isVelocity = product.contains("S") || product.contains("V") || product.contains("U")
         val dis = try {
             val fis = context.openFileInput(fileName)
