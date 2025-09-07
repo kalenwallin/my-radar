@@ -77,7 +77,7 @@ class RadarGeomInfo(val context: Context, private val type: RadarGeometryTypeEnu
             try {
                 val inputStream = context.resources.openRawResource(fileId)
                 val dataInputStream = DataInputStream(BufferedInputStream(inputStream))
-                for (unused in 0 until count) {
+                repeat(count) {
                     lineData.putFloat(dataInputStream.readFloat())
                 }
                 dataInputStream.close()
