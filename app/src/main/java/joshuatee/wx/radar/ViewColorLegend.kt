@@ -39,7 +39,6 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
     private val myPaint = Paint()
     private val paintText = Paint(Paint.ANTI_ALIAS_FLAG)
     private val width = 50.0f
-    private val textFromLegend = 10.0f
     private val startHeight = UIPreferences.actionBarHeight.toFloat()
     private val h0CLabels = listOf(
         "ND",
@@ -89,6 +88,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
 
     private fun drawText(canvas: Canvas, label: String, y: Float) {
         val heightFudge = 30.0f
+        val textFromLegend = 10.0f
         canvas.drawText(
             label,
             width + textFromLegend,
