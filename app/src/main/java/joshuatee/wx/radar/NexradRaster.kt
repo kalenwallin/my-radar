@@ -49,15 +49,15 @@ internal object NexradRaster {
         val halfPoint = numberOfRows / 2
         for (rowNumber in 0 until numberOfRows) {
             for (bin in 0 until binsPerRow) {
+                radarBuffers.floatBuffer.putFloat((bin - halfPoint) * scaleFactor)
+                radarBuffers.floatBuffer.putFloat((rowNumber - halfPoint) * scaleFactor * yShift)
+                radarBuffers.floatBuffer.putFloat((bin - halfPoint) * scaleFactor)
+                radarBuffers.floatBuffer.putFloat((rowNumber + 1.0f - halfPoint) * scaleFactor * yShift)
+                radarBuffers.floatBuffer.putFloat((bin + 1.0f - halfPoint) * scaleFactor)
+                radarBuffers.floatBuffer.putFloat((rowNumber + 1.0f - halfPoint) * scaleFactor * yShift)
+                radarBuffers.floatBuffer.putFloat((bin + 1.0f - halfPoint) * scaleFactor)
+                radarBuffers.floatBuffer.putFloat((rowNumber - halfPoint) * scaleFactor * yShift)
                 val curLevel = binBuff.get(rowNumber * numberOfRows + bin).toInt()
-                radarBuffers.floatBuffer.putFloat((bin - halfPoint) * scaleFactor)
-                radarBuffers.floatBuffer.putFloat((rowNumber - halfPoint) * scaleFactor * yShift)
-                radarBuffers.floatBuffer.putFloat((bin - halfPoint) * scaleFactor)
-                radarBuffers.floatBuffer.putFloat((rowNumber + 1.0f - halfPoint) * scaleFactor * yShift)
-                radarBuffers.floatBuffer.putFloat((bin + 1.0f - halfPoint) * scaleFactor)
-                radarBuffers.floatBuffer.putFloat((rowNumber + 1.0f - halfPoint) * scaleFactor * yShift)
-                radarBuffers.floatBuffer.putFloat((bin + 1.0f - halfPoint) * scaleFactor)
-                radarBuffers.floatBuffer.putFloat((rowNumber - halfPoint) * scaleFactor * yShift)
                 repeat(4) {
                     radarBuffers.putColors(curLevel)
                 }
