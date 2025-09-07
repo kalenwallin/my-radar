@@ -35,7 +35,6 @@ import androidx.core.content.ContextCompat
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
-import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMath
 import androidx.core.graphics.toColorInt
