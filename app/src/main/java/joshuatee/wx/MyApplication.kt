@@ -54,8 +54,6 @@ class MyApplication : Application() {
         appContext = applicationContext
         preferences = PreferenceManager.getDefaultSharedPreferences(this)
         editor = preferences.edit()
-//        preferencesTelecine = getSharedPreferences("telecine", MODE_PRIVATE)
-//        contentResolverLocal = contentResolver
         val res = resources
         dm = res.displayMetrics
         UIPreferences.deviceScale = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 1f, dm)
