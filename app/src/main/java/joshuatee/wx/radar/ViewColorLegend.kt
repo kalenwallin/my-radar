@@ -113,7 +113,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
         val scaledHeightText = (screenHeight - 2.0f * startHeight) / (95.0f + 32.0f)
         val scaledHeightVel = (screenHeight - 2.0f * startHeight) / (127.0f * 2.0f)
         when (product) {
-            "N0Q", "L2REF", "TZL" -> {
+            "N0Q", "L2REF", "TZL", "TZ0" -> {
                 (0 until 256).forEach {
                     setColorWithBuffers(94, 255 - it)
                     drawRect(canvas, it, scaledHeight)
