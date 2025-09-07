@@ -338,26 +338,12 @@ class WXGLRadarActivity : VideoRecordActivity(), OnMenuItemClickListener {
 
             android.R.id.home -> {
                 NavUtils.navigateUpFromSameTask(this)
-//                if (Utility.readPref(this, "LAUNCH_TO_RADAR", "false") == "false") {
-//                    NavUtils.navigateUpFromSameTask(this)
-//                } else {
-//                    navigateUp()
-//                }
             }
 
             else -> super.onOptionsItemSelected(item)
         }
         return super.onOptionsItemSelected(item)
     }
-
-//    private fun navigateUp() {
-//        val upIntent = NavUtils.getParentActivityIntent(this)
-//        if (NavUtils.shouldUpRecreateTask(this, upIntent!!) || isTaskRoot) {
-//            TaskStackBuilder.create(this).addNextIntentWithParentStack(upIntent).startActivities()
-//        } else {
-//            NavUtils.navigateUpTo(this, upIntent)
-//        }
-//    }
 
     private fun getContentVwp() {
         FutureText2(
