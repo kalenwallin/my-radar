@@ -29,29 +29,19 @@ class Spotter internal constructor(
     lat: String,
     lon: String,
     reportAt: String,
-    email: String,
-    phone: String,
     unique: String
 ) {
 
     var firstName = ""
     var lastName = ""
-
-    //    private var lastNameSort = ""
     var reportAt = ""
-
-    //    private var email = ""
-//    private var phone = ""
     var unique = ""
     val latLon = LatLon(lat, lon)
 
     init {
         this.firstName = firstName
         this.lastName = lastName.replace("^ ".toRegex(), "")
-//        this.lastNameSort = this.lastName
         this.reportAt = reportAt
-//        this.email = email
-//        this.phone = phone
         this.unique = unique
     }
 

@@ -69,8 +69,6 @@ object UtilitySpotter {
                             items[4],
                             items[5],
                             items[3],
-                            items[11],
-                            items[10],
                             items[0]
                         )
                     )
