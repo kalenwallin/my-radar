@@ -424,7 +424,7 @@ class LocationFragment : Fragment() {
 
     // main screen will not show GPS so if configured just show it off the screen
     // NOTE - this was backed out as it's not a good solution when user enables "center radar on location", removed private fun getLatLon() = LatLon(0.0, 0.0)
-    private fun getLatLon() = LatLon(Location.x, Location.y)
+    private fun getLatLon() = Location.latLon
 
     override fun onPause() {
         if (glviewInitialized) {
