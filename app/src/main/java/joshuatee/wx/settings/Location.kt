@@ -97,7 +97,10 @@ object Location {
 
     fun getY(locNum: Int): String = locations.getOrNull(locNum)?.y ?: "-0.0"
 
-    fun getRid(locNum: Int): String = locations.getOrNull(locNum)?.rid ?: "DTX"
+    fun getRadarSite(locNum: Int): String = locations.getOrNull(locNum)?.rid ?: "DTX"
+
+    fun getRadarSite(context: Context, locNum: String): String =
+        Utility.readPref(context, "RID$locNum", "")
 
     fun getWfo(locNum: Int): String = locations.getOrNull(locNum)?.wfo ?: "DTX"
 
@@ -117,9 +120,6 @@ object Location {
         locations[locationNumberString.toInt() - 1].isUS
 
     val isUS get() = locations.getOrNull(currentLocation)?.isUS ?: true
-
-    fun getRid(context: Context, locNum: String): String =
-        Utility.readPref(context, "RID$locNum", "")
 
     fun refreshLocationData(context: Context) {
         initNumLocations(context)
