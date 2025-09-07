@@ -107,11 +107,11 @@ internal object CanvasRadial4Bit {
                     radialAngleDelta[r] = dis.readUnsignedShort().toFloat()
                     radialAngleDelta[r] = 1.0f
                     var binCount = 0
-                    for (s in 0 until numberOfRleHalfwords[r] * 2) {
+                    repeat(numberOfRleHalfwords[r] * 2) {
                         // old 4 bit
                         val bin = dis.readUnsignedByte()
                         val numOfBins = bin shr 4
-                        for (u in 0 until numOfBins) {
+                        repeat(numOfBins) {
                             binWord[r][binCount] = bin % 16
                             binCount += 1
                         }
