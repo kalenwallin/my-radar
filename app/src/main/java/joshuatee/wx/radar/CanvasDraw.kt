@@ -99,17 +99,17 @@ internal object CanvasDraw {
         }
         paint.textSize = textSize.toFloat()
         UtilityCities.list.forEach {
-            val coordinates = Projection.computeMercatorNumbers(it.x, it.y, projectionNumbers)
+            val coordinates = Projection.computeMercatorNumbersF(it.x, it.y, projectionNumbers)
             if (textSize > 0) {
                 canvas.drawText(
                     RegExp.comma.split(it.city)[0],
-                    coordinates[0].toFloat() + 4.0f,
-                    coordinates[1].toFloat() - 4.0f,
+                    coordinates[0] + 4.0f,
+                    coordinates[1] - 4.0f,
                     paint
                 )
-                canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
+                canvas.drawCircle(coordinates[0], coordinates[1], 2.0f, paint)
             } else {
-                canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 1.0f, paint)
+                canvas.drawCircle(coordinates[0], coordinates[1], 1.0f, paint)
             }
         }
     }
@@ -131,9 +131,9 @@ internal object CanvasDraw {
         }
         val x = To.double(Location.x)
         val y = To.double(Location.y.replace("-", ""))
-        val coordinates = Projection.computeMercatorNumbers(x, y, projectionNumbers)
+        val coordinates = Projection.computeMercatorNumbersF(x, y, projectionNumbers)
         paint.color = RadarPreferences.colorLocdot
-        canvas.drawCircle(coordinates[0].toFloat(), coordinates[1].toFloat(), 2.0f, paint)
+        canvas.drawCircle(coordinates[0], coordinates[1], 2.0f, paint)
     }
 
     fun mcd(
