@@ -31,21 +31,21 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Paint.Style
-import androidx.core.content.ContextCompat
-import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityMath
 import androidx.core.graphics.toColorInt
+import joshuatee.wx.settings.RadarPreferences
 
 @Suppress("SpellCheckingInspection")
 internal object CanvasRadial4Bit {
 
     fun decodeAndPlot(context: Context, bitmap: Bitmap, fileName: String, product: String) {
         val canvas = Canvas(bitmap)
+        val zeroColor = RadarPreferences.nexradBackgroundColor
 //        val nwsRadarBgBlack = Utility.readPref(context, "NWS_RADAR_BG_BLACK", "")
-        val zeroColor = ContextCompat.getColor(context, R.color.black)
+//        val zeroColor = ContextCompat.getColor(context, R.color.black)
 //        val zeroColor = if (nwsRadarBgBlack != "true") {
 //            ContextCompat.getColor(context, R.color.white)
 //        } else {
