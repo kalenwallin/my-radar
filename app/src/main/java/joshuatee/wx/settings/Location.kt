@@ -83,9 +83,9 @@ object Location {
 
     val radarSite get() = locations.getOrNull(currentLocation)?.rid ?: "DTX"
 
-    val x get() = locations.getOrNull(currentLocation)?.x ?: "0.0"
+    private val x get() = locations.getOrNull(currentLocation)?.x ?: "0.0"
 
-    val y get() = locations.getOrNull(currentLocation)?.y ?: "-0.0"
+    private val y get() = locations.getOrNull(currentLocation)?.y ?: "-0.0"
 
     val latLon get() = LatLon(x, y)
 

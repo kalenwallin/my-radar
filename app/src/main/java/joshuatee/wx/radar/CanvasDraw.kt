@@ -38,11 +38,11 @@ import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
-import joshuatee.wx.util.To
 import joshuatee.wx.util.UtilityCanvasProjection
 import joshuatee.wx.util.UtilityCities
 import joshuatee.wx.util.UtilityLog
 import java.nio.ByteBuffer
+import kotlin.math.abs
 
 internal object CanvasDraw {
 
@@ -129,8 +129,8 @@ internal object CanvasDraw {
         if (projectionType.needsCanvasShift) {
             canvas.translate(CanvasMain.xOffset, CanvasMain.yOffset)
         }
-        val x = To.double(Location.x)
-        val y = To.double(Location.y.replace("-", ""))
+        val x = Location.latLon.lat
+        val y = abs(Location.latLon.lon)
         val coordinates = Projection.computeMercatorNumbersF(x, y, projectionNumbers)
         paint.color = RadarPreferences.colorLocdot
         canvas.drawCircle(coordinates[0], coordinates[1], 2.0f, paint)
