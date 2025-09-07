@@ -42,7 +42,6 @@ import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectDateTime
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.objects.Route
-import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.ui.CardStormReportItem
 import joshuatee.wx.ui.CardText
