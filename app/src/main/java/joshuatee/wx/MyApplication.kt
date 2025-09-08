@@ -91,6 +91,7 @@ class MyApplication : Application() {
         lateinit var editor: SharedPreferences.Editor
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context
+        private var loadedBuffers = false
 
         fun initPreferences(context: Context) {
             RadarPreferences.initialize(context)
@@ -103,17 +104,12 @@ class MyApplication : Application() {
 
         fun loadGeomAndColorBuffers(context: Context) {
             if (!loadedBuffers) {
-                initBuffers(context)
+                loadedBuffers = true
+                ColorPalettes.initialize(context)
+                RadarPreferences.initGenericRadarWarnings(context)
+                RadarGeometry.initialize(context)
             }
             PolygonType.refresh()
-        }
-
-        private var loadedBuffers = false
-        private fun initBuffers(context: Context) {
-            loadedBuffers = true
-            ColorPalettes.initialize(context)
-            RadarPreferences.initGenericRadarWarnings(context)
-            RadarGeometry.initialize(context)
         }
     }
 }
