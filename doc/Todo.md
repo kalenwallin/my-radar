@@ -1,5 +1,8 @@
 # TODOs
 
+Sep 2025
+MyApp - radar pref init should handle color init, not 2 calls from myapp
+
 ## Bugs
 
 * [FIX] fab spacing in location add and colorpal when gesture nav turned off

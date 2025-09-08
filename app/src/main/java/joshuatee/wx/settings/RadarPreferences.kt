@@ -149,26 +149,25 @@ object RadarPreferences {
             aviationSizeDefault = 3
             locationDotSizeDefault = 4
         }
-        obsExtZoom = getInitialPreference("RADAR_OBS_EXT_ZOOM", 7)
-        spotterSize = getInitialPreference("RADAR_SPOTTER_SIZE", spotterSizeDefault)
-        aviationSize = getInitialPreference("RADAR_AVIATION_SIZE", aviationSizeDefault)
-        textSize = getInitialPreference("RADAR_TEXT_SIZE", textSizeDefault)
-        locdotSize = getInitialPreference("RADAR_LOCDOT_SIZE", locationDotSizeDefault)
-        hiSize = getInitialPreference("RADAR_HI_SIZE", 8)
-        tvsSize = getInitialPreference("RADAR_TVS_SIZE", 8)
+        obsExtZoom = Utility.readPrefInt(context, "RADAR_OBS_EXT_ZOOM", 7)
+        spotterSize = Utility.readPrefInt(context, "RADAR_SPOTTER_SIZE", spotterSizeDefault)
+        aviationSize = Utility.readPrefInt(context, "RADAR_AVIATION_SIZE", aviationSizeDefault)
+        textSize = Utility.readPrefFloat(context, "RADAR_TEXT_SIZE", textSizeDefault)
+        locdotSize = Utility.readPrefInt(context, "RADAR_LOCDOT_SIZE", locationDotSizeDefault)
+        hiSize = Utility.readPrefInt(context, "RADAR_HI_SIZE", 8)
+        tvsSize = Utility.readPrefInt(context, "RADAR_TVS_SIZE", 8)
         warnLineSize =
-            getInitialPreference("RADAR_WARN_LINESIZE", WARNING_LINE_SIZE_DEFAULT).toFloat()
+            Utility.readPrefInt(context, "RADAR_WARN_LINESIZE", WARNING_LINE_SIZE_DEFAULT).toFloat()
         watchMcdLineSize =
-            getInitialPreference("RADAR_WATMCD_LINESIZE", watchMcdLineSizeDefault).toFloat()
-        gpsCircleLineSize = getInitialPreference("RADAR_GPSCIRCLE_LINESIZE", 5)
-        stiLineSize = getInitialPreference("RADAR_STI_LINESIZE", 3)
-        swoLineSize = getInitialPreference("RADAR_SWO_LINESIZE", 3)
-        wbLineSize = getInitialPreference("RADAR_WB_LINESIZE", 3)
-        wpcFrontLineSize = getInitialPreference("RADAR_WPC_FRONT_LINESIZE", 4)
-
-        uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
+            Utility.readPrefInt(context, "RADAR_WATMCD_LINESIZE", watchMcdLineSizeDefault).toFloat()
+        gpsCircleLineSize = Utility.readPrefInt(context, "RADAR_GPSCIRCLE_LINESIZE", 5)
+        stiLineSize = Utility.readPrefInt(context, "RADAR_STI_LINESIZE", 3)
+        swoLineSize = Utility.readPrefInt(context, "RADAR_SWO_LINESIZE", 3)
+        wbLineSize = Utility.readPrefInt(context, "RADAR_WB_LINESIZE", 3)
+        wpcFrontLineSize = Utility.readPrefInt(context, "RADAR_WPC_FRONT_LINESIZE", 4)
+        uiAnimIconFrames = Utility.readPref(context, "UI_ANIM_ICON_FRAMES", "10")
         useJni = Utility.readPref(context, "RADAR_USE_JNI", "false").startsWith("t")
-        drawToolColor = getInitialPreference("DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
+        drawToolColor = Utility.readPrefInt(context, "DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
         blackBg = Utility.readPref(context, "NWS_RADAR_BG_BLACK", "true").startsWith("t")
 
         if (UtilityUI.isTablet()) {
@@ -182,32 +181,33 @@ object RadarPreferences {
         wxoglZoom = MyApplication.preferences.getFloat("WXOGL_ZOOM", wxoglSize.toFloat() / 10.0f)
         wxoglRid = Utility.readPref(context, "WXOGL_RID", "")
         wxoglProd = Utility.readPref(context, "WXOGL_PROD", "N0Q")
-        wxoglX = getInitialPreference("WXOGL_X", 0.0f)
-        wxoglY = getInitialPreference("WXOGL_Y", 0.0f)
+        wxoglX = Utility.readPrefFloat(context, "WXOGL_X", 0.0f)
+        wxoglY = Utility.readPrefFloat(context, "WXOGL_Y", 0.0f)
 
         resetTimerOnRadarPolygons()
     }
 
-    fun radarGeometrySetColors() {
-        colorTstorm = getInitialPreference("RADAR_COLOR_TSTORM", Color.rgb(255, 255, 0))
-        colorTstormWatch = getInitialPreference("RADAR_COLOR_TSTORM_WATCH", Color.rgb(255, 187, 0))
-        colorTor = getInitialPreference("RADAR_COLOR_TOR", Color.rgb(243, 85, 243))
-        colorTorWatch = getInitialPreference("RADAR_COLOR_TOR_WATCH", Color.rgb(255, 0, 0))
-        colorFfw = getInitialPreference("RADAR_COLOR_FFW", Color.rgb(0, 255, 0))
-        colorMcd = getInitialPreference("RADAR_COLOR_MCD", Color.rgb(153, 51, 255))
-        colorMpd = getInitialPreference("RADAR_COLOR_MPD", Color.rgb(0, 255, 0))
-        colorLocdot = getInitialPreference("RADAR_COLOR_LOCDOT", Color.rgb(255, 255, 255))
-        colorSpotter = getInitialPreference("RADAR_COLOR_SPOTTER", Color.rgb(255, 0, 245))
-        colorCity = getInitialPreference("RADAR_COLOR_CITY", Color.rgb(255, 255, 255))
-        colorSti = getInitialPreference("RADAR_COLOR_STI", Color.rgb(255, 255, 255))
-        colorHi = getInitialPreference("RADAR_COLOR_HI", Color.rgb(0, 255, 0))
-        colorObs = getInitialPreference("RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
+    fun radarGeometrySetColors(context: Context) {
+        colorTstorm = Utility.readPrefInt(context, "RADAR_COLOR_TSTORM", Color.rgb(255, 255, 0))
+        colorTstormWatch =
+            Utility.readPrefInt(context, "RADAR_COLOR_TSTORM_WATCH", Color.rgb(255, 187, 0))
+        colorTor = Utility.readPrefInt(context, "RADAR_COLOR_TOR", Color.rgb(243, 85, 243))
+        colorTorWatch = Utility.readPrefInt(context, "RADAR_COLOR_TOR_WATCH", Color.rgb(255, 0, 0))
+        colorFfw = Utility.readPrefInt(context, "RADAR_COLOR_FFW", Color.rgb(0, 255, 0))
+        colorMcd = Utility.readPrefInt(context, "RADAR_COLOR_MCD", Color.rgb(153, 51, 255))
+        colorMpd = Utility.readPrefInt(context, "RADAR_COLOR_MPD", Color.rgb(0, 255, 0))
+        colorLocdot = Utility.readPrefInt(context, "RADAR_COLOR_LOCDOT", Color.rgb(255, 255, 255))
+        colorSpotter = Utility.readPrefInt(context, "RADAR_COLOR_SPOTTER", Color.rgb(255, 0, 245))
+        colorCity = Utility.readPrefInt(context, "RADAR_COLOR_CITY", Color.rgb(255, 255, 255))
+        colorSti = Utility.readPrefInt(context, "RADAR_COLOR_STI", Color.rgb(255, 255, 255))
+        colorHi = Utility.readPrefInt(context, "RADAR_COLOR_HI", Color.rgb(0, 255, 0))
+        colorObs = Utility.readPrefInt(context, "RADAR_COLOR_OBS", Color.rgb(255, 255, 255))
         colorObsWindbarbs =
-            getInitialPreference("RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
+            Utility.readPrefInt(context, "RADAR_COLOR_OBS_WINDBARBS", Color.rgb(255, 255, 255))
         colorCountyLabels =
-            getInitialPreference("RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
+            Utility.readPrefInt(context, "RADAR_COLOR_COUNTY_LABELS", Color.rgb(234, 214, 123))
         nexradBackgroundColor =
-            getInitialPreference("NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
+            Utility.readPrefInt(context, "NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
     }
 
     fun initGenericRadarWarnings(context: Context) {
@@ -226,15 +226,15 @@ object RadarPreferences {
         SwoDayOne.timer.resetTimer()
     }
 
-    private fun getInitialPreference(pref: String, initValue: Int): Int =
-        MyApplication.preferences.getInt(pref, initValue)
+//    private fun getInitialPreference(pref: String, initValue: Int): Int =
+//        MyApplication.preferences.getInt(pref, initValue)
 
-    private fun getInitialPreference(pref: String, initValue: Float): Float =
-        MyApplication.preferences.getFloat(pref, initValue)
+//    private fun getInitialPreference(pref: String, initValue: Float): Float =
+//        MyApplication.preferences.getFloat(pref, initValue)
 
 //    private fun getInitialPreference(pref: String, initValue: String): Boolean =
 //        (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
 
-    private fun getInitialPreferenceString(pref: String, initValue: String): String =
-        MyApplication.preferences.getString(pref, initValue) ?: initValue
+//    private fun getInitialPreferenceString(pref: String, initValue: String): String =
+//        MyApplication.preferences.getString(pref, initValue) ?: initValue
 }
