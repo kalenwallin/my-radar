@@ -123,7 +123,7 @@ object UIPreferences {
     const val HOMESCREEN_FAVORITE_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
     var settingsUIVisitedNeedRefresh = false
 
-    fun initPreferences(context: Context) {
+    fun initialize(context: Context) {
         useNwsApi = Utility.readPref(context, "USE_NWS_API_SEVEN_DAY", "true").startsWith("t")
         useNwsApiForHourly = Utility.readPref(context, "USE_NWS_API_HOURLY", "true").startsWith("t")
         navDrawerMainScreen =

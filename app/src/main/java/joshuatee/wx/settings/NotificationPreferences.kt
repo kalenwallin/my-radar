@@ -21,6 +21,7 @@
 
 package joshuatee.wx.settings
 
+import android.content.Context
 import android.provider.Settings
 import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.NotificationTextProduct
@@ -55,7 +56,7 @@ object NotificationPreferences {
     const val NOTIFICATION_STRING_SEPARATOR = ","
     var notifTextProdStr = ""
 
-    fun initPreferences() {
+    fun initialize(context: Context) {
         alertNotificationSoundTornadoCurrent =
             getInitialPreference("ALERT_NOTIFICATION_SOUND_TORNADO", "false")
         alertNotificationSoundSpcmcd =

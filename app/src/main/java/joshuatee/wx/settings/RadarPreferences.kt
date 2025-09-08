@@ -31,6 +31,7 @@ import joshuatee.wx.radar.Metar
 import joshuatee.wx.radar.UtilitySpotter
 import joshuatee.wx.radar.SwoDayOne
 import joshuatee.wx.ui.UtilityUI
+import joshuatee.wx.util.Utility
 
 object RadarPreferences {
 
@@ -114,19 +115,20 @@ object RadarPreferences {
     var wxoglX = 0.0f
     var wxoglY = 0.0f
 
-    fun initRadarPreferences() {
-        showRadarWhenPan = getInitialPreference("SHOW_RADAR_WHEN_PAN", "true")
-        wpcFronts = getInitialPreference("RADAR_SHOW_WPC_FRONTS", "false")
+    fun initialize(context: Context) {
+        showRadarWhenPan = Utility.readPref(context, "SHOW_RADAR_WHEN_PAN", "true").startsWith("t")
+        wpcFronts = Utility.readPref(context, "RADAR_SHOW_WPC_FRONTS", "false").startsWith("t")
         locationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
         warnings = getInitialPreference("COD_WARNINGS_DEFAULT", "false")
-        locationDotFollowsGps = getInitialPreference("LOCDOT_FOLLOWS_GPS", "false")
+        locationDotFollowsGps =
+            Utility.readPref(context, "LOCDOT_FOLLOWS_GPS", "false").startsWith("t")
         dualpaneshareposn = getInitialPreference("DUALPANE_SHARE_POSN", "true")
         spotters = getInitialPreference("WXOGL_SPOTTERS", "false")
         spottersLabel = getInitialPreference("WXOGL_SPOTTERS_LABEL", "false")
-        obs = getInitialPreference("WXOGL_OBS", "false")
-        obsWindbarbs = getInitialPreference("WXOGL_OBS_WINDBARBS", "false")
-        swo = getInitialPreference("RADAR_SHOW_SWO", "false")
-        fire = getInitialPreference("RADAR_SHOW_FIRE", "false")
+        obs = Utility.readPref(context, "WXOGL_OBS", "false").startsWith("t")
+        obsWindbarbs = Utility.readPref(context, "WXOGL_OBS_WINDBARBS", "false").startsWith("t")
+        swo = Utility.readPref(context, "RADAR_SHOW_SWO", "false").startsWith("t")
+        fire = Utility.readPref(context, "RADAR_SHOW_FIRE", "false").startsWith("t")
         cities = getInitialPreference("COD_CITIES_DEFAULT", "")
         locDot = getInitialPreference("COD_LOCDOT_DEFAULT", "true")
         watMcd = getInitialPreference("RADAR_SHOW_WATCH", "false")

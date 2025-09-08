@@ -113,11 +113,11 @@ class MyApplication : Application() {
         lateinit var appContext: Context
 
         fun initPreferences(context: Context) {
-            RadarPreferences.initRadarPreferences()
-            UIPreferences.initPreferences(context)
+            RadarPreferences.initialize(context)
+            UIPreferences.initialize(context)
             UtilityHomeScreen.setupMap()
             RadarPreferences.radarGeometrySetColors()
-            NotificationPreferences.initPreferences()
+            NotificationPreferences.initialize(context)
             NexradUtil.colorPaletteProducts.forEach {
                 ColorPalette.radarColorPalette[it] =
                     getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
