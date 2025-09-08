@@ -101,7 +101,6 @@ object RadarPreferences {
     var uiAnimIconFrames = "rid"
     var useJni = false
     var drawToolColor = 0
-    var blackBg = false
 
     var wxoglSize = 0
     var wxoglSizeDefault = 13
@@ -168,7 +167,6 @@ object RadarPreferences {
         uiAnimIconFrames = Utility.readPref(context, "UI_ANIM_ICON_FRAMES", "10")
         useJni = Utility.readPref(context, "RADAR_USE_JNI", "false").startsWith("t")
         drawToolColor = Utility.readPrefInt(context, "DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
-        blackBg = Utility.readPref(context, "NWS_RADAR_BG_BLACK", "true").startsWith("t")
 
         if (UtilityUI.isTablet()) {
             wxoglSizeDefault = 8

@@ -5,6 +5,9 @@
 ## 55972 2025_09_08
 
 * [ADD] start to move off getInitialPreference in RadarPreferences (and UI/Notif)
+* [ADD] remove obsolete option "Black background" (this was moved to Settings->About->Developer
+  Settings awhile ago), it conflicts with the ability to set any arbitrary color for **Nexrad Radar
+  Background color** in Settings -> Colors
 
 ## 55971 2025_09_08
 

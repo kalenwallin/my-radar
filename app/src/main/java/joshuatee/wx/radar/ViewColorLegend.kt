@@ -29,7 +29,6 @@ import android.graphics.Paint
 import android.view.View
 import joshuatee.wx.MyApplication
 import joshuatee.wx.radarcolorpalettes.ColorPalette
-import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.UtilityLog
 
@@ -102,11 +101,7 @@ class ViewColorLegend(context: Context, private val product: String) : View(cont
             style = Paint.Style.FILL
             strokeWidth = 1.0f
             textSize = 30.0f
-            color = if (!RadarPreferences.blackBg) {
-                Color.BLACK
-            } else {
-                Color.rgb(255, 255, 255)
-            }
+            color = Color.WHITE
         }
         val screenHeight = MyApplication.dm.heightPixels.toFloat()
         var scaledHeight = (screenHeight - 2.0f * startHeight) / 256.0f
