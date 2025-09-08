@@ -39,6 +39,7 @@ import androidx.appcompat.widget.AppCompatImageView;
 
 import joshuatee.wx.MyApplication;
 import joshuatee.wx.objects.ObjectDateTime;
+import joshuatee.wx.util.Utility;
 import joshuatee.wx.util.UtilityLog;
 import kotlin.Suppress;
 
@@ -499,10 +500,10 @@ public class TouchImageView2 extends AppCompatImageView {
     }
 
     // Josh added
-    public void setZoom(String prefix) {
-        float scaleLocal = MyApplication.preferences.getFloat(prefix + "_ZOOM", 1.0f);
-        float focusXLocal = MyApplication.preferences.getFloat(prefix + "_X", 0.5f);
-        float focusYLocal = MyApplication.preferences.getFloat(prefix + "_Y", 0.5f);
+    public void setZoom(Context context, String prefix) {
+        float scaleLocal = Utility.INSTANCE.readPrefFloat(context, prefix + "_ZOOM", 1.0f);
+        float focusXLocal = Utility.INSTANCE.readPrefFloat(context, prefix + "_X", 0.5f);
+        float focusYLocal = Utility.INSTANCE.readPrefFloat(context, prefix + "_Y", 0.5f);
         onDrawReady = false; // NEEDED FOR API28 issue
         setZoom(scaleLocal, focusXLocal, focusYLocal);
     }

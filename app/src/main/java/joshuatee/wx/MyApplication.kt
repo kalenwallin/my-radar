@@ -105,10 +105,8 @@ class MyApplication : Application() {
             .addInterceptor(okHttp3Interceptor)
             .build()
 
-//        val httpClientUnsafe = HttpUnsafe.getUnsafeOkHttpClient()
-
+        //        val httpClientUnsafe = HttpUnsafe.getUnsafeOkHttpClient()
         lateinit var preferences: SharedPreferences
-
         lateinit var editor: SharedPreferences.Editor
         lateinit var dm: DisplayMetrics
         lateinit var appContext: Context
@@ -148,8 +146,5 @@ class MyApplication : Application() {
             RadarPreferences.initGenericRadarWarnings(context)
             RadarGeometry.initialize(context)
         }
-
-//        private fun getInitialPreferenceString(pref: String, initValue: String): String =
-//            preferences.getString(pref, initValue) ?: initValue
     }
 }
