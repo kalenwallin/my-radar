@@ -23,7 +23,6 @@ package joshuatee.wx.settings
 
 import android.content.Context
 import android.graphics.Color
-import joshuatee.wx.MyApplication
 import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
