@@ -2,6 +2,7 @@
 
 Sep 2025
 MyApp - radar pref init should handle color init, not 2 calls from myapp
+remove RadarPreferences.blackBg
 better way to handle text color in ViewColorLegend
 
 ## Bugs
