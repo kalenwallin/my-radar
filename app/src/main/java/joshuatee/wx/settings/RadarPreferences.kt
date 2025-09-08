@@ -208,9 +208,9 @@ object RadarPreferences {
             Utility.readPrefInt(context, "NEXRAD_RADAR_BACKGROUND_COLOR", Color.rgb(0, 0, 0))
     }
 
-    fun initGenericRadarWarnings(context: Context) {
-        PolygonWarning.load(context)
-    }
+//    fun initGenericRadarWarnings(context: Context) {
+//        PolygonWarning.load(context)
+//    }
 
     private fun resetTimerOnRadarPolygons() {
         PolygonWatch.byType[PolygonType.MCD]?.timer?.resetTimer()

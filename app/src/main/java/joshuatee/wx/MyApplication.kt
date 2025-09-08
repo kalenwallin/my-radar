@@ -30,6 +30,7 @@ import java.util.concurrent.TimeUnit
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
+import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.radar.Metar
 import joshuatee.wx.radar.RadarGeometry
 import joshuatee.wx.radarcolorpalettes.ColorPalettes
@@ -105,7 +106,7 @@ class MyApplication : Application() {
             if (!loadedBuffers) {
                 loadedBuffers = true
                 ColorPalettes.initialize(context)
-                RadarPreferences.initGenericRadarWarnings(context)
+                PolygonWarning.load(context)
                 RadarGeometry.initialize(context)
             }
             PolygonType.refresh()
