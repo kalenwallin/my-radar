@@ -41,7 +41,6 @@ import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.settings.UtilityStorePreferences
 import joshuatee.wx.util.Utility
-import joshuatee.wx.util.UtilityLog
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 
