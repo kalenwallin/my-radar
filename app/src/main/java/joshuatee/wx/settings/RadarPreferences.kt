@@ -178,7 +178,7 @@ object RadarPreferences {
             Utility.readPref(context, "WXOGL_REMEMBER_LOCATION", "false").startsWith("t")
         wxoglRadarAutoRefresh =
             Utility.readPref(context, "RADAR_AUTOREFRESH", "false").startsWith("t")
-        wxoglZoom = MyApplication.preferences.getFloat("WXOGL_ZOOM", wxoglSize.toFloat() / 10.0f)
+        wxoglZoom = Utility.readPrefFloat(context, "WXOGL_ZOOM", wxoglSize.toFloat() / 10.0f)
         wxoglRid = Utility.readPref(context, "WXOGL_RID", "")
         wxoglProd = Utility.readPref(context, "WXOGL_PROD", "N0Q")
         wxoglX = Utility.readPrefFloat(context, "WXOGL_X", 0.0f)

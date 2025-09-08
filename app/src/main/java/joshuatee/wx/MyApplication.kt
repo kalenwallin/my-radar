@@ -125,7 +125,7 @@ class MyApplication : Application() {
             }
             UIPreferences.cardCorners = TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_DIP,
-                preferences.getInt("CARD_CORNER_RADIUS", 0).toFloat(),
+                Utility.readPrefInt(context, "CARD_CORNER_RADIUS", 0).toFloat(),
                 dm
             )
             Location.currentLocationStr = Utility.readPref(context, "CURRENT_LOC_FRAGMENT", "1")
