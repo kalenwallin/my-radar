@@ -24,17 +24,14 @@ package joshuatee.wx
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
-import android.content.res.Resources
 import androidx.preference.PreferenceManager
 import android.util.DisplayMetrics
-import android.util.TypedValue
 import java.util.concurrent.TimeUnit
 import joshuatee.wx.audio.UtilityTts
 import joshuatee.wx.objects.PolygonWatch
 import joshuatee.wx.objects.PolygonType
 import joshuatee.wx.radar.Metar
 import joshuatee.wx.radar.RadarGeometry
-import joshuatee.wx.radar.NexradUtil
 import joshuatee.wx.radarcolorpalettes.ColorPalettes
 import joshuatee.wx.radarcolorpalettes.ColorPalette
 import joshuatee.wx.settings.Location
@@ -55,7 +52,6 @@ class MyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        UtilityLog.d("wx", "WX oncreate")
         appContext = applicationContext
         preferences = PreferenceManager.getDefaultSharedPreferences(this)
         editor = preferences.edit()
@@ -97,7 +93,6 @@ class MyApplication : Application() {
         lateinit var appContext: Context
 
         fun initPreferences(context: Context) {
-            UtilityLog.d("wx", "oncreate initPref")
             RadarPreferences.initialize(context)
             UIPreferences.initialize(context, dm)
             UtilityHomeScreen.setupMap()
