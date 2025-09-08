@@ -172,36 +172,40 @@ object UIPreferences {
         tabHeaders[0] = Utility.readPref(context, "TAB1_HEADER", "LOCAL")
         tabHeaders[1] = Utility.readPref(context, "TAB2_HEADER", "SPC")
         tabHeaders[2] = Utility.readPref(context, "TAB3_HEADER", "MISC")
-        widgetPreventTap = getInitialPreference("UI_WIDGET_PREVENT_TAP", "")
-        fullscreenMode = getInitialPreference("FULLSCREEN_MODE", "false")
+        widgetPreventTap = Utility.readPref(context, "UI_WIDGET_PREVENT_TAP", "").startsWith("t")
+        fullscreenMode = Utility.readPref(context, "FULLSCREEN_MODE", "false").startsWith("t")
         lockToolbars = Utility.readPref(context, "LOCK_TOOLBARS", "true").startsWith("t")
         unitsM = Utility.readPref(context, "UNITS_M", "true").startsWith("t")
         unitsF = Utility.readPref(context, "UNITS_F", "true").startsWith("t")
         hourlyShowAMPM = Utility.readPref(context, "HOURLY_SHOW_AM_PM", "false").startsWith("t")
-        widgetTextColor = getInitialPreference("WIDGET_TEXT_COLOR", Color.WHITE)
-        widgetHighlightTextColor = getInitialPreference("WIDGET_HIGHLIGHT_TEXT_COLOR", Color.YELLOW)
-        widgetNexradSize = getInitialPreference("WIDGET_NEXRAD_SIZE", 10)
-        nwsIconTextColor = getInitialPreference("NWS_ICON_TEXT_COLOR", Color.rgb(38, 97, 139))
-        nwsIconBottomColor = getInitialPreference("NWS_ICON_BOTTOM_COLOR", Color.rgb(255, 255, 255))
+        widgetTextColor = Utility.readPrefInt(context, "WIDGET_TEXT_COLOR", Color.WHITE)
+        widgetHighlightTextColor =
+            Utility.readPrefInt(context, "WIDGET_HIGHLIGHT_TEXT_COLOR", Color.YELLOW)
+        widgetNexradSize = Utility.readPrefInt(context, "WIDGET_NEXRAD_SIZE", 10)
+        nwsIconTextColor =
+            Utility.readPrefInt(context, "NWS_ICON_TEXT_COLOR", Color.rgb(38, 97, 139))
+        nwsIconBottomColor =
+            Utility.readPrefInt(context, "NWS_ICON_BOTTOM_COLOR", Color.rgb(255, 255, 255))
         elevationPref = getInitialPreference("ELEVATION_PREF", elevationPrefDefault).toFloat()
         elevationPref =
             TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, elevationPref, MyApplication.dm)
         cardElevation = elevationPref
         fabElevation = elevationPref
         fabElevationDepressed = elevationPref * 2
-        simpleMode = getInitialPreference("SIMPLE_MODE", "false")
-        checkspc = getInitialPreference("CHECKSPC", "false")
-        checkwpc = getInitialPreference("CHECKWPC", "false")
-        checktor = getInitialPreference("CHECKTOR", "false")
-        vrButton = getInitialPreference("VR_BUTTON", "false")
+        simpleMode = Utility.readPref(context, "SIMPLE_MODE", "false").startsWith("t")
+        checkspc = Utility.readPref(context, "CHECKSPC", "false").startsWith("t")
+        checkwpc = Utility.readPref(context, "CHECKWPC", "false").startsWith("t")
+        checktor = Utility.readPref(context, "CHECKTOR", "false").startsWith("t")
+        vrButton = Utility.readPref(context, "VR_BUTTON", "false").startsWith("t")
         if (UtilityUI.isTablet()) {
             nwsIconSizeDefault = 6
         }
-        nwsIconSize = MyApplication.preferences.getInt("NWS_ICON_SIZE_PREF", nwsIconSizeDefault)
-        homescreenFav = getInitialPreferenceString("HOMESCREEN_FAV", HOMESCREEN_FAVORITE_DEFAULT)
+        nwsIconSize = Utility.readPrefInt(context, "NWS_ICON_SIZE_PREF", nwsIconSizeDefault)
+        homescreenFav = Utility.readPref(context, "HOMESCREEN_FAV", HOMESCREEN_FAVORITE_DEFAULT)
         isNexradOnMainScreen = homescreenFav.contains("OGL-RADAR") || homescreenFav.contains("NXRD")
         FavoriteType.entries.forEach {
-            favorites[it] = getInitialPreferenceString(
+            favorites[it] = Utility.readPref(
+                context,
                 UtilityFavorites.getPrefToken(it),
                 GlobalVariables.PREFERENCE_SEPARATOR
             )
