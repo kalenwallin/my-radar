@@ -114,6 +114,7 @@ object RadarPreferences {
     var wxoglY = 0.0f
 
     fun initialize(context: Context) {
+        initializeColors(context)
         showRadarWhenPan = Utility.readPref(context, "SHOW_RADAR_WHEN_PAN", "true").startsWith("t")
         wpcFronts = Utility.readPref(context, "RADAR_SHOW_WPC_FRONTS", "false").startsWith("t")
         locationUpdateInterval = Utility.readPrefInt(context, "RADAR_LOCATION_UPDATE_INTERVAL", 10)
@@ -184,7 +185,7 @@ object RadarPreferences {
         resetTimerOnRadarPolygons()
     }
 
-    fun radarGeometrySetColors(context: Context) {
+    private fun initializeColors(context: Context) {
         colorTstorm = Utility.readPrefInt(context, "RADAR_COLOR_TSTORM", Color.rgb(255, 255, 0))
         colorTstormWatch =
             Utility.readPrefInt(context, "RADAR_COLOR_TSTORM_WATCH", Color.rgb(255, 187, 0))
@@ -222,16 +223,4 @@ object RadarPreferences {
         UtilitySpotter.timer.resetTimer()
         SwoDayOne.timer.resetTimer()
     }
-
-//    private fun getInitialPreference(pref: String, initValue: Int): Int =
-//        MyApplication.preferences.getInt(pref, initValue)
-
-//    private fun getInitialPreference(pref: String, initValue: Float): Float =
-//        MyApplication.preferences.getFloat(pref, initValue)
-
-//    private fun getInitialPreference(pref: String, initValue: String): Boolean =
-//        (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
-
-//    private fun getInitialPreferenceString(pref: String, initValue: String): String =
-//        MyApplication.preferences.getString(pref, initValue) ?: initValue
 }

@@ -102,7 +102,7 @@ class SettingsLocationRecyclerViewActivity : BaseActivity() {
         settingsLocationAdapterList = SettingsLocationAdapterList(locations)
         recyclerView.adapter = settingsLocationAdapterList
         updateTitle()
-        Location.refreshLocationData(this)
+        Location.refresh(this)
         getContent()
         super.onRestart()
     }

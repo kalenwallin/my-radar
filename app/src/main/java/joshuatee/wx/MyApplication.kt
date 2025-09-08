@@ -41,7 +41,9 @@ import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityHomeScreen
+import joshuatee.wx.settings.UtilityStorePreferences
 import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityLog
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 
@@ -52,6 +54,7 @@ class MyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        UtilityLog.d("wx", "WX oncreate")
         appContext = applicationContext
         preferences = PreferenceManager.getDefaultSharedPreferences(this)
         editor = preferences.edit()
@@ -79,9 +82,12 @@ class MyApplication : Application() {
             UIPreferences.actionBarHeight =
                 TypedValue.complexToDimensionPixelSize(tv.data, res.displayMetrics)
         }
+        if (Utility.readPrefWithNull(this, "LOC1_LABEL", null) == null) {
+            UtilityStorePreferences.setDefaults(this)
+        }
         initPreferences(this)
         Metar.initialize(this)
-        Location.refreshLocationData(this)
+        Location.refresh(this)
         UtilityTts.loadTts(applicationContext)
         loadGeomAndColorBuffers(this)
     }
@@ -112,10 +118,10 @@ class MyApplication : Application() {
         lateinit var appContext: Context
 
         fun initPreferences(context: Context) {
+            UtilityLog.d("wx", "oncreate initPref")
             RadarPreferences.initialize(context)
             UIPreferences.initialize(context)
             UtilityHomeScreen.setupMap()
-            RadarPreferences.radarGeometrySetColors(context)
             NotificationPreferences.initialize(context)
             NexradUtil.colorPaletteProducts.forEach {
                 ColorPalette.radarColorPalette[it] =

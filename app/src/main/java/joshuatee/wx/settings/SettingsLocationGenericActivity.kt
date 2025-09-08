@@ -192,7 +192,7 @@ class SettingsLocationGenericActivity : BaseActivity(), OnMenuItemClickListener 
             UtilityWXJobService.startService(this)
             Utility.writePref(this, "RESTART_NOTIF", "false")
         }
-        Location.refreshLocationData(this)
+        Location.refresh(this)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
