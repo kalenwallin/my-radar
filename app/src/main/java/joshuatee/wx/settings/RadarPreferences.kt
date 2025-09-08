@@ -118,31 +118,32 @@ object RadarPreferences {
     fun initialize(context: Context) {
         showRadarWhenPan = Utility.readPref(context, "SHOW_RADAR_WHEN_PAN", "true").startsWith("t")
         wpcFronts = Utility.readPref(context, "RADAR_SHOW_WPC_FRONTS", "false").startsWith("t")
-        locationUpdateInterval = getInitialPreference("RADAR_LOCATION_UPDATE_INTERVAL", 10)
-        warnings = getInitialPreference("COD_WARNINGS_DEFAULT", "false")
+        locationUpdateInterval = Utility.readPrefInt(context, "RADAR_LOCATION_UPDATE_INTERVAL", 10)
+        warnings = Utility.readPref(context, "COD_WARNINGS_DEFAULT", "false").startsWith("t")
         locationDotFollowsGps =
             Utility.readPref(context, "LOCDOT_FOLLOWS_GPS", "false").startsWith("t")
-        dualpaneshareposn = getInitialPreference("DUALPANE_SHARE_POSN", "true")
-        spotters = getInitialPreference("WXOGL_SPOTTERS", "false")
-        spottersLabel = getInitialPreference("WXOGL_SPOTTERS_LABEL", "false")
+        dualpaneshareposn = Utility.readPref(context, "DUALPANE_SHARE_POSN", "true").startsWith("t")
+        spotters = Utility.readPref(context, "WXOGL_SPOTTERS", "false").startsWith("t")
+        spottersLabel = Utility.readPref(context, "WXOGL_SPOTTERS_LABEL", "false").startsWith("t")
         obs = Utility.readPref(context, "WXOGL_OBS", "false").startsWith("t")
         obsWindbarbs = Utility.readPref(context, "WXOGL_OBS_WINDBARBS", "false").startsWith("t")
         swo = Utility.readPref(context, "RADAR_SHOW_SWO", "false").startsWith("t")
         fire = Utility.readPref(context, "RADAR_SHOW_FIRE", "false").startsWith("t")
-        cities = getInitialPreference("COD_CITIES_DEFAULT", "")
-        locDot = getInitialPreference("COD_LOCDOT_DEFAULT", "true")
-        watMcd = getInitialPreference("RADAR_SHOW_WATCH", "false")
-        mpd = getInitialPreference("RADAR_SHOW_MPD", "false")
-        sti = getInitialPreference("RADAR_SHOW_STI", "false")
-        hailIndex = getInitialPreference("RADAR_SHOW_HI", "false")
-        tvs = getInitialPreference("RADAR_SHOW_TVS", "false")
-        countyLabels = getInitialPreference("RADAR_COUNTY_LABELS", "false")
-        countyHires = getInitialPreference("RADAR_COUNTY_HIRES", "false")
-        stateHires = getInitialPreference("RADAR_STATE_HIRES", "false")
-        iconsLevel2 = getInitialPreference("WXOGL_ICONS_LEVEL2", "false")
-        showLegend = getInitialPreference("RADAR_SHOW_LEGEND", "false")
-        wxoglCenterOnLocation = getInitialPreference("RADAR_CENTER_ON_LOCATION", "false")
-        drawToolSize = getInitialPreference("DRAWTOOL_SIZE", 4)
+        cities = Utility.readPref(context, "COD_CITIES_DEFAULT", "").startsWith("t")
+        locDot = Utility.readPref(context, "COD_LOCDOT_DEFAULT", "true").startsWith("t")
+        watMcd = Utility.readPref(context, "RADAR_SHOW_WATCH", "false").startsWith("t")
+        mpd = Utility.readPref(context, "RADAR_SHOW_MPD", "false").startsWith("t")
+        sti = Utility.readPref(context, "RADAR_SHOW_STI", "false").startsWith("t")
+        hailIndex = Utility.readPref(context, "RADAR_SHOW_HI", "false").startsWith("t")
+        tvs = Utility.readPref(context, "RADAR_SHOW_TVS", "false").startsWith("t")
+        countyLabels = Utility.readPref(context, "RADAR_COUNTY_LABELS", "false").startsWith("t")
+        countyHires = Utility.readPref(context, "RADAR_COUNTY_HIRES", "false").startsWith("t")
+        stateHires = Utility.readPref(context, "RADAR_STATE_HIRES", "false").startsWith("t")
+        iconsLevel2 = Utility.readPref(context, "WXOGL_ICONS_LEVEL2", "false").startsWith("t")
+        showLegend = Utility.readPref(context, "RADAR_SHOW_LEGEND", "false").startsWith("t")
+        wxoglCenterOnLocation =
+            Utility.readPref(context, "RADAR_CENTER_ON_LOCATION", "false").startsWith("t")
+        drawToolSize = Utility.readPrefInt(context, "DRAWTOOL_SIZE", 4)
         if (UtilityUI.isTablet()) {
             spotterSizeDefault = 2
             aviationSizeDefault = 3
@@ -166,19 +167,21 @@ object RadarPreferences {
         wpcFrontLineSize = getInitialPreference("RADAR_WPC_FRONT_LINESIZE", 4)
 
         uiAnimIconFrames = getInitialPreferenceString("UI_ANIM_ICON_FRAMES", "10")
-        useJni = getInitialPreference("RADAR_USE_JNI", "false")
+        useJni = Utility.readPref(context, "RADAR_USE_JNI", "false").startsWith("t")
         drawToolColor = getInitialPreference("DRAW_TOOL_COLOR", Color.rgb(255, 0, 0))
-        blackBg = getInitialPreference("NWS_RADAR_BG_BLACK", "true")
+        blackBg = Utility.readPref(context, "NWS_RADAR_BG_BLACK", "true").startsWith("t")
 
         if (UtilityUI.isTablet()) {
             wxoglSizeDefault = 8
         }
-        wxoglSize = getInitialPreference("WXOGL_SIZE", wxoglSizeDefault)
-        wxoglRememberLocation = getInitialPreference("WXOGL_REMEMBER_LOCATION", "false")
-        wxoglRadarAutoRefresh = getInitialPreference("RADAR_AUTOREFRESH", "false")
+        wxoglSize = Utility.readPrefInt(context, "WXOGL_SIZE", wxoglSizeDefault)
+        wxoglRememberLocation =
+            Utility.readPref(context, "WXOGL_REMEMBER_LOCATION", "false").startsWith("t")
+        wxoglRadarAutoRefresh =
+            Utility.readPref(context, "RADAR_AUTOREFRESH", "false").startsWith("t")
         wxoglZoom = MyApplication.preferences.getFloat("WXOGL_ZOOM", wxoglSize.toFloat() / 10.0f)
-        wxoglRid = getInitialPreferenceString("WXOGL_RID", "")
-        wxoglProd = getInitialPreferenceString("WXOGL_PROD", "N0Q")
+        wxoglRid = Utility.readPref(context, "WXOGL_RID", "")
+        wxoglProd = Utility.readPref(context, "WXOGL_PROD", "N0Q")
         wxoglX = getInitialPreference("WXOGL_X", 0.0f)
         wxoglY = getInitialPreference("WXOGL_Y", 0.0f)
 
@@ -229,8 +232,8 @@ object RadarPreferences {
     private fun getInitialPreference(pref: String, initValue: Float): Float =
         MyApplication.preferences.getFloat(pref, initValue)
 
-    private fun getInitialPreference(pref: String, initValue: String): Boolean =
-        (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
+//    private fun getInitialPreference(pref: String, initValue: String): Boolean =
+//        (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
 
     private fun getInitialPreferenceString(pref: String, initValue: String): String =
         MyApplication.preferences.getString(pref, initValue) ?: initValue
