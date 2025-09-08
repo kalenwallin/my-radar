@@ -41,6 +41,7 @@ import joshuatee.wx.settings.NotificationPreferences
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityHomeScreen
+import joshuatee.wx.util.Utility
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 
@@ -116,20 +117,20 @@ class MyApplication : Application() {
             RadarPreferences.initialize(context)
             UIPreferences.initialize(context)
             UtilityHomeScreen.setupMap()
-            RadarPreferences.radarGeometrySetColors()
+            RadarPreferences.radarGeometrySetColors(context)
             NotificationPreferences.initialize(context)
             NexradUtil.colorPaletteProducts.forEach {
                 ColorPalette.radarColorPalette[it] =
-                    getInitialPreferenceString("RADAR_COLOR_PALETTE_$it", "CODENH")
+                    Utility.readPref(context, "RADAR_COLOR_PALETTE_$it", "CODENH")
                 ColorPalette.radarColorPaletteList[it] =
-                    getInitialPreferenceString("RADAR_COLOR_PALETTE_" + it + "_LIST", "")
+                    Utility.readPref(context, "RADAR_COLOR_PALETTE_" + it + "_LIST", "")
             }
             UIPreferences.cardCorners = TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_DIP,
                 preferences.getInt("CARD_CORNER_RADIUS", 0).toFloat(),
                 dm
             )
-            Location.currentLocationStr = getInitialPreferenceString("CURRENT_LOC_FRAGMENT", "1")
+            Location.currentLocationStr = Utility.readPref(context, "CURRENT_LOC_FRAGMENT", "1")
             PolygonWatch.load(context)
         }
 
@@ -148,7 +149,7 @@ class MyApplication : Application() {
             RadarGeometry.initialize(context)
         }
 
-        private fun getInitialPreferenceString(pref: String, initValue: String): String =
-            preferences.getString(pref, initValue) ?: initValue
+//        private fun getInitialPreferenceString(pref: String, initValue: String): String =
+//            preferences.getString(pref, initValue) ?: initValue
     }
 }
