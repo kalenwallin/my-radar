@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55972 2025_09_08
+
+* [ADD] start to move off getInitialPreference in RadarPreferences (and UI/Notif)
+
 ## 55971 2025_09_08
 
 * [REF] various files esp nexrad
