@@ -227,13 +227,4 @@ object UIPreferences {
             R.layout.spinner_row_blue
         }
     }
-
-//    private fun getInitialPreference(pref: String, initValue: Int): Int =
-//        MyApplication.preferences.getInt(pref, initValue)
-//
-//    private fun getInitialPreference(pref: String, initValue: String): Boolean =
-//        (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
-//
-//    private fun getInitialPreferenceString(pref: String, initValue: String): String =
-//        MyApplication.preferences.getString(pref, initValue) ?: initValue
 }
