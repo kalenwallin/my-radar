@@ -186,7 +186,8 @@ object UIPreferences {
             Utility.readPrefInt(context, "NWS_ICON_TEXT_COLOR", Color.rgb(38, 97, 139))
         nwsIconBottomColor =
             Utility.readPrefInt(context, "NWS_ICON_BOTTOM_COLOR", Color.rgb(255, 255, 255))
-        elevationPref = getInitialPreference("ELEVATION_PREF", elevationPrefDefault).toFloat()
+        elevationPref =
+            Utility.readPrefInt(context, "ELEVATION_PREF", elevationPrefDefault).toFloat()
         elevationPref =
             TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, elevationPref, MyApplication.dm)
         cardElevation = elevationPref
@@ -210,14 +211,16 @@ object UIPreferences {
                 GlobalVariables.PREFERENCE_SEPARATOR
             )
         }
-        spotterFav = getInitialPreferenceString("SPOTTER_FAV", "")
-        wfoTextFav = getInitialPreferenceString("WFO_TEXT_FAV", "AFD")
-        wpcTextFav = getInitialPreferenceString("WPC_TEXT_FAV", "pmdspd")
-        playlistStr = getInitialPreferenceString("PLAYLIST", "")
-        widgetCCShow7Day = getInitialPreference("WIDGET_CC_DONOTSHOW_7_DAY", "true")
-        hourlyShowGraph = getInitialPreference("HOURLY_SHOW_GRAPH", "true")
-        mainScreenRefreshToTop = getInitialPreference("MAIN_SCREEN_SCROLL_TOP_RESTART", "false")
-        primaryColor = MyApplication.preferences.getInt("MYAPP_PRIMARY_COLOR", 0)
+        spotterFav = Utility.readPref(context, "SPOTTER_FAV", "")
+        wfoTextFav = Utility.readPref(context, "WFO_TEXT_FAV", "AFD")
+        wpcTextFav = Utility.readPref(context, "WPC_TEXT_FAV", "pmdspd")
+        playlistStr = Utility.readPref(context, "PLAYLIST", "")
+        widgetCCShow7Day =
+            Utility.readPref(context, "WIDGET_CC_DONOTSHOW_7_DAY", "true").startsWith("t")
+        hourlyShowGraph = Utility.readPref(context, "HOURLY_SHOW_GRAPH", "true").startsWith("t")
+        mainScreenRefreshToTop =
+            Utility.readPref(context, "MAIN_SCREEN_SCROLL_TOP_RESTART", "false").startsWith("t")
+        primaryColor = Utility.readPrefInt(context, "MYAPP_PRIMARY_COLOR", 0)
         spinnerLayout = if (themeIsWhite) {
             R.layout.spinner_row_white
         } else {
@@ -225,12 +228,12 @@ object UIPreferences {
         }
     }
 
-    private fun getInitialPreference(pref: String, initValue: Int): Int =
-        MyApplication.preferences.getInt(pref, initValue)
-
-    private fun getInitialPreference(pref: String, initValue: String): Boolean =
-        (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
-
-    private fun getInitialPreferenceString(pref: String, initValue: String): String =
-        MyApplication.preferences.getString(pref, initValue) ?: initValue
+//    private fun getInitialPreference(pref: String, initValue: Int): Int =
+//        MyApplication.preferences.getInt(pref, initValue)
+//
+//    private fun getInitialPreference(pref: String, initValue: String): Boolean =
+//        (MyApplication.preferences.getString(pref, initValue) ?: initValue).startsWith("t")
+//
+//    private fun getInitialPreferenceString(pref: String, initValue: String): String =
+//        MyApplication.preferences.getString(pref, initValue) ?: initValue
 }
