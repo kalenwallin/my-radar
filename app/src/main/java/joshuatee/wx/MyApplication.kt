@@ -61,11 +61,6 @@ class MyApplication : Application() {
         editor = preferences.edit()
         val res = resources
         dm = res.displayMetrics
-        val tv = TypedValue()
-        if (theme.resolveAttribute(android.R.attr.actionBarSize, tv, true)) {
-            UIPreferences.actionBarHeight =
-                TypedValue.complexToDimensionPixelSize(tv.data, res.displayMetrics)
-        }
         if (Utility.readPrefWithNull(this, "LOC1_LABEL", null) == null) {
             UtilityStorePreferences.setDefaults(this)
         }

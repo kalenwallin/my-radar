@@ -255,5 +255,11 @@ object UIPreferences {
             Utility.readPrefInt(context, "CARD_CORNER_RADIUS", 0).toFloat(),
             dm
         )
+
+        val tv = TypedValue()
+        if (context.theme.resolveAttribute(android.R.attr.actionBarSize, tv, true)) {
+            actionBarHeight =
+                TypedValue.complexToDimensionPixelSize(tv.data, res.displayMetrics)
+        }
     }
 }
