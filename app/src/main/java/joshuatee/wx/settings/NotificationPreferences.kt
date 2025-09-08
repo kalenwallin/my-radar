@@ -23,7 +23,6 @@ package joshuatee.wx.settings
 
 import android.content.Context
 import android.provider.Settings
-import joshuatee.wx.MyApplication
 import joshuatee.wx.notifications.NotificationTextProduct
 import joshuatee.wx.util.Utility
 
@@ -97,14 +96,10 @@ object NotificationPreferences {
         alertAutocancel = Utility.readPref(context, "ALERT_AUTOCANCEL", "true").startsWith("t")
         alertBlackout = Utility.readPref(context, "ALERT_BLACKOUT", "false").startsWith("t")
         alertOnlyOnce = Utility.readPref(context, "ALERT_ONLYONCE", "true").startsWith("t")
-        notifSoundUri = getInitialPreferenceString("NOTIF_SOUND_URI", "")
+        notifSoundUri = Utility.readPref(context, "NOTIF_SOUND_URI", "")
         if (notifSoundUri == "") {
             notifSoundUri = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
         }
-        notifTextProdStr = getInitialPreferenceString(NotificationTextProduct.PREF_TOKEN, "")
+        notifTextProdStr = Utility.readPref(context, NotificationTextProduct.PREF_TOKEN, "")
     }
-
-    @Suppress("SameParameterValue")
-    private fun getInitialPreferenceString(pref: String, initValue: String): String =
-        MyApplication.preferences.getString(pref, initValue) ?: initValue
 }
