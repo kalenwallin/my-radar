@@ -23,6 +23,7 @@ package joshuatee.wx.settings
 
 import android.content.Context
 import android.graphics.Color
+import android.util.DisplayMetrics
 import android.util.TypedValue
 import androidx.core.content.ContextCompat
 import joshuatee.wx.MyApplication
@@ -123,7 +124,7 @@ object UIPreferences {
     const val HOMESCREEN_FAVORITE_DEFAULT = "TXT-CC2:TXT-HAZ:OGL-RADAR:TXT-7DAY2"
     var settingsUIVisitedNeedRefresh = false
 
-    fun initialize(context: Context) {
+    fun initialize(context: Context, dm: DisplayMetrics) {
         useNwsApi = Utility.readPref(context, "USE_NWS_API_SEVEN_DAY", "true").startsWith("t")
         useNwsApiForHourly = Utility.readPref(context, "USE_NWS_API_HOURLY", "true").startsWith("t")
         navDrawerMainScreen =
@@ -226,5 +227,33 @@ object UIPreferences {
         } else {
             R.layout.spinner_row_blue
         }
+
+        val res = context.resources
+        deviceScale = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP, 1f,
+            MyApplication.Companion.dm
+        )
+        padding = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            res.getDimension(R.dimen.padding_dynamic_tv),
+            MyApplication.Companion.dm
+        ).toInt()
+        paddingSettings = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            res.getDimension(R.dimen.padding_dynamic_tv_settings),
+            MyApplication.Companion.dm
+        ).toInt()
+        paddingSmall = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            res.getDimension(R.dimen.padding_dynamic_tv_small),
+            MyApplication.Companion.dm
+        ).toInt()
+        lLpadding = res.getDimension(R.dimen.padding_ll)
+
+        cardCorners = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            Utility.readPrefInt(context, "CARD_CORNER_RADIUS", 0).toFloat(),
+            dm
+        )
     }
 }

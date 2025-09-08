@@ -36,13 +36,13 @@ import joshuatee.wx.util.WfoSites
 object Location {
 
     var locations = listOf<ObjectLocation>()
-    var numLocations = 1
+    private var numLocations = 1
     var currentLocation = 0
         private set
 
     val listOf = mutableListOf<String>()
 
-    fun getNumberOfLocations() = numLocations
+    fun getNumberOfLocations(): Int = numLocations
 
     fun us(xStr: String): Boolean = if (xStr.isNotEmpty()) {
         Character.isDigit(xStr[0])
@@ -128,6 +128,7 @@ object Location {
         clearListOfNames()
         locations = (0 until getNumberOfLocations()).map { ObjectLocation(context, it) }
         addToListOfNames(ADD_LOC_STR)
+        setCurrentLocationStr(context, Utility.readPref(context, "CURRENT_LOC_FRAGMENT", "1"))
         checkCurrentLocationValidity()
     }
 

@@ -4,7 +4,7 @@
 
 ## 55973 2025_09_08
 
-* [REF]
+* [REF] enhance in MyApp and Location similar to desktop ports
 
 ## 55972 2025_09_08
 
