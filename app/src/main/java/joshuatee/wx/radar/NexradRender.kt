@@ -383,6 +383,55 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         }
     }
 
+    private fun gLSetAttribPosition(buffers: OglBuffers) {
+        GLES20.glVertexAttribPointer(
+            positionHandle,
+            2,
+            GLES20.GL_FLOAT,
+            false,
+            0,
+            buffers.floatBuffer.slice().asFloatBuffer()
+        )
+    }
+
+    private fun gLSetAttribColor(buffers: OglBuffers) {
+        GLES20.glVertexAttribPointer(
+            colorHandle,
+            3,
+            GLES20.GL_UNSIGNED_BYTE,
+            true,
+            0,
+            buffers.colorBuffer
+        )
+    }
+
+    private fun glDrawElements(count: Int) {
+        GLES20.glDrawElements(
+            GLES20.GL_LINES,
+            count,
+            GLES20.GL_UNSIGNED_SHORT,
+            lineIndexBuffer.slice().asShortBuffer()
+        )
+    }
+
+    private fun glDrawLines(count: Int) {
+        GLES20.glDrawElements(
+            GLES20.GL_LINES,
+            count,
+            GLES20.GL_UNSIGNED_SHORT,
+            lineIndexBuffer.slice().asShortBuffer()
+        )
+    }
+
+    private fun glDrawTriangles(buffers: OglBuffers) {
+        GLES20.glDrawElements(
+            GLES20.GL_TRIANGLES,
+            buffers.floatBuffer.capacity() / 8,
+            GLES20.GL_UNSIGNED_SHORT,
+            buffers.indexBuffer.slice().asShortBuffer()
+        )
+    }
+
     private fun drawPolygons(buffers: OglBuffers, countDivisor: Int) {
         if (buffers.isInitialized) {
             // FIXME is chunk count ever above one? "it" is never reference in the loop

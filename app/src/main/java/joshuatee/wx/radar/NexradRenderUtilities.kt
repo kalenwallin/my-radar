@@ -125,7 +125,7 @@ internal object NexradRenderUtilities {
             buffers.putIndex((indexCount + 1).toShort())
             buffers.putIndex((indexCount + 2).toShort())
             indexCount += 3
-            (0..2).forEach { _ ->
+            repeat(3) {
                 buffers.putColor(buffers.solidColorRed)
                 buffers.putColor(buffers.solidColorGreen)
                 buffers.putColor(buffers.solidColorBlue)
@@ -164,7 +164,7 @@ internal object NexradRenderUtilities {
             buffers.putIndex((indexCount + 1).toShort())
             buffers.putIndex((indexCount + 2).toShort())
             indexCount += 3
-            (0..2).forEach { _ ->
+            repeat(3) {
                 buffers.putColor(buffers.solidColorRed)
                 buffers.putColor(buffers.solidColorGreen)
                 buffers.putColor(buffers.solidColorBlue)
@@ -306,7 +306,7 @@ internal object NexradRenderUtilities {
             (-1.0 * ((latLon.lon - projectionNumbers.yDbl) * projectionNumbers.oneDegreeScaleFactor) + projectionNumbers.xCenter).toFloat()
         val pixYD =
             -1.0f * ((test1 - test2) * projectionNumbers.oneDegreeScaleFactorFloat) + projectionNumbers.yCenter.toFloat()
-        (0 until triangleAmount).forEach {
+        repeat(triangleAmount) {
             buffers.putFloat(pixXD + length * cos(it * TWICE_PI / triangleAmount))
             buffers.putFloat(-1.0f * pixYD + length * sin(it * TWICE_PI / triangleAmount))
             buffers.putFloat(pixXD + length * cos((it + 1) * TWICE_PI / triangleAmount))
