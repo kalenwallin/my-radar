@@ -276,10 +276,6 @@ Show significant lakes.
 Toggle location ( as in current selected location on first tab ) dot on/off.
 </string>
 
-    <string name="nws_black_bg_label">
-Use a white or black background in as many radar products as possible.
-    </string>
-
     <string name="animation_interval_np_label">
 Animation speed. Lower is faster. Default is 8.
       </string>
