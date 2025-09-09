@@ -43,9 +43,5 @@ class DataStorage(private val preference: String) {
     fun valueSet(context: Context, newValue: String) {
         storedVal = newValue
         Utility.writePref(context, preference, newValue)
-//        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-//        val editor = preferences.edit()
-//        editor.putString(preference, newValue)
-//        editor.apply()
     }
 }
