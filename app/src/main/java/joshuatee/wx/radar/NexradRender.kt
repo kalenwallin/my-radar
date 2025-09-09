@@ -363,7 +363,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             buffers.setToPositionZero()
             gLSetAttribPosition(buffers)
             gLSetAttribColor(buffers)
-            glDrawElements2(buffers)
+            glTriangles(buffers)
 //            GLES20.glVertexAttribPointer(
 //                positionHandle,
 //                2,
@@ -420,15 +420,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         )
     }
 
-    private fun glDrawElements2(buffers: OglBuffers) {
-        GLES20.glDrawElements(
-            GLES20.GL_TRIANGLES,
-            buffers.floatBuffer.capacity() / 8,
-            GLES20.GL_UNSIGNED_SHORT,
-            buffers.indexBuffer.slice().asShortBuffer()
-        )
-    }
-
     private fun glDrawLines(count: Int) {
         GLES20.glDrawElements(
             GLES20.GL_LINES,
@@ -438,7 +429,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         )
     }
 
-    private fun glDrawTriangles(buffers: OglBuffers) {
+    private fun glTriangles(buffers: OglBuffers) {
         GLES20.glDrawElements(
             GLES20.GL_TRIANGLES,
             buffers.floatBuffer.capacity() / 8,
