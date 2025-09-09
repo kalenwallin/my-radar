@@ -228,9 +228,8 @@ internal object Metar {
         return (GlobalVariables.TGFTP_WEBSITE_PREFIX + "/data/observations/metar/decoded/" + localMetarSite.codeName + ".TXT").getHtmlWithNewLine()
     }
 
-    fun findClosestObservation(latLon: LatLon, order: Int = 0): Site {
-        return sites.getNearestSite(latLon, order)
-    }
+    fun findClosestObservation(latLon: LatLon, order: Int = 0): Site =
+        sites.getNearestSite(latLon, order)
 
     //
     // Returns a comma separated list of the closest obs to a particular radar site
