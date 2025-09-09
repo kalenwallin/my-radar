@@ -225,32 +225,10 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                 try {
                     data.radarBuffers.floatBuffer.position(it * breakSizeRadar * 32)
                     gLSetAttribPosition(data.radarBuffers)
-//                    GLES20.glVertexAttribPointer(
-//                        positionHandle,
-//                        2,
-//                        GLES20.GL_FLOAT,
-//                        false,
-//                        0,
-//                        data.radarBuffers.floatBuffer.slice().asFloatBuffer()
-//                    )
                     data.radarBuffers.colorBuffer.position(it * breakSizeRadar * 12)
                     gLSetAttribColor(data.radarBuffers)
-//                    GLES20.glVertexAttribPointer(
-//                        colorHandle,
-//                        3,
-//                        GLES20.GL_UNSIGNED_BYTE,
-//                        true,
-//                        0,
-//                        data.radarBuffers.colorBuffer.slice()
-//                    )
                     triangleIndexBuffer.position(0)
                     glDrawTrianglesNexrad()
-//                    GLES20.glDrawElements(
-//                        GLES20.GL_TRIANGLES,
-//                        radarChunkCnt,
-//                        GLES20.GL_UNSIGNED_SHORT,
-//                        triangleIndexBuffer.slice().asShortBuffer()
-//                    )
                 } catch (e: Exception) {
                     UtilityLog.handleException(e)
                 }
@@ -364,28 +342,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             gLSetAttribPosition(buffers)
             gLSetAttribColor(buffers)
             glTriangles(buffers)
-//            GLES20.glVertexAttribPointer(
-//                positionHandle,
-//                2,
-//                GLES20.GL_FLOAT,
-//                false,
-//                0,
-//                buffers.floatBuffer.slice().asFloatBuffer()
-//            )
-//            GLES20.glVertexAttribPointer(
-//                colorHandle,
-//                3,
-//                GLES20.GL_UNSIGNED_BYTE,
-//                true,
-//                0,
-//                buffers.colorBuffer.slice().asFloatBuffer()
-//            )
-//            GLES20.glDrawElements(
-//                GLES20.GL_TRIANGLES,
-//                buffers.floatBuffer.capacity() / 8,
-//                GLES20.GL_UNSIGNED_SHORT,
-//                buffers.indexBuffer.slice().asShortBuffer()
-//            )
         }
     }
 
@@ -456,28 +412,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                 gLSetAttribPosition(buffers)
                 gLSetAttribColor(buffers)
                 glDrawElements(buffers.floatBuffer.capacity() / countDivisor)
-//                GLES20.glVertexAttribPointer(
-//                    positionHandle,
-//                    2,
-//                    GLES20.GL_FLOAT,
-//                    false,
-//                    0,
-//                    buffers.floatBuffer.slice().asFloatBuffer()
-//                )
-//                GLES20.glVertexAttribPointer(
-//                    colorHandle,
-//                    3,
-//                    GLES20.GL_UNSIGNED_BYTE,
-//                    true,
-//                    0,
-//                    buffers.colorBuffer
-//                )
-//                GLES20.glDrawElements(
-//                    GLES20.GL_LINES,
-//                    buffers.floatBuffer.capacity() / countDivisor,
-//                    GLES20.GL_UNSIGNED_SHORT,
-//                    lineIndexBuffer.slice().asShortBuffer()
-//                )
             }
         }
     }
@@ -498,28 +432,6 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                     gLSetAttribPosition(buffers)
                     gLSetAttribColor(buffers)
                     glDrawLines(lineCnt)
-//                    GLES20.glVertexAttribPointer(
-//                        positionHandle,
-//                        2,
-//                        GLES20.GL_FLOAT,
-//                        false,
-//                        0,
-//                        buffers.floatBuffer.slice().asFloatBuffer()
-//                    )
-//                    GLES20.glVertexAttribPointer(
-//                        colorHandle,
-//                        3,
-//                        GLES20.GL_UNSIGNED_BYTE,
-//                        true,
-//                        0,
-//                        buffers.colorBuffer.slice()
-//                    )
-//                    GLES20.glDrawElements(
-//                        GLES20.GL_LINES,
-//                        lineCnt,
-//                        GLES20.GL_UNSIGNED_SHORT,
-//                        lineIndexBuffer.slice().asShortBuffer()
-//                    )
                 } catch (e: Exception) {
                 }
             }
