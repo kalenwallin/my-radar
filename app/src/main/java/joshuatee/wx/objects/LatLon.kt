@@ -174,9 +174,8 @@ class LatLon() {
             return bearing
         }
 
-        fun calculateDirection(start: LatLon, end: LatLon): String {
-            return UtilityMath.bearingToDirection(calculateBearing(start, end))
-        }
+        fun calculateDirection(start: LatLon, end: LatLon): String =
+            UtilityMath.bearingToDirection(calculateBearing(start, end))
 
         // take a space separated list of numbers and return a list of LatLon, list is of the format
         // lon0 lat0 lon1 lat1 for watch
