@@ -29,8 +29,6 @@ import joshuatee.wx.util.UtilityString
 class ObjectWarning() {
 
     var url = ""
-
-    //    var title = ""
     var area = ""
     var effective = ""
     var expires = ""
@@ -38,8 +36,6 @@ class ObjectWarning() {
     var sender = ""
     private var polygon = ""
     private var vtec = ""
-
-    //    private var geometry = ""
     var isCurrent = true
 
     constructor(
@@ -52,11 +48,8 @@ class ObjectWarning() {
         sender: String,
         polygon: String,
         vtec: String,
-//        geometry: String
     ) : this() {
         this.url = url
-        // detailed desc
-//        this.title = title
         this.area = area
 
         this.effective = effective
@@ -71,7 +64,6 @@ class ObjectWarning() {
         this.sender = sender
         this.polygon = polygon
         this.vtec = vtec
-//        this.geometry = geometry
         this.isCurrent = ObjectDateTime.isVtecCurrent(this.vtec)
         if (vtec.startsWith("O.EXP") || vtec.startsWith("O.CAN")) {
             this.isCurrent = false
@@ -139,7 +131,6 @@ class ObjectWarning() {
                         Utility.safeGet(senderNameList, index),
                         Utility.safeGet(listOfPolygonRaw, index),
                         Utility.safeGet(vtecs, index),
-//                        Utility.safeGet(geometryList, index)
                     )
                 )
             }
