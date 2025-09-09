@@ -40,7 +40,6 @@ class ObjectWarning() {
 
     constructor(
         url: String,
-        title: String,
         area: String,
         effective: String,
         expires: String,
@@ -107,7 +106,7 @@ class ObjectWarning() {
                 html,
                 "\"id\": \"(https://api.weather.gov/alerts/urn.*?)\""
             )
-            val titleList = UtilityString.parseColumn(html, "\"description\": \"(.*?)\"")
+//            val titleList = UtilityString.parseColumn(html, "\"description\": \"(.*?)\"")
             val areaDescList = UtilityString.parseColumn(html, "\"areaDesc\": \"(.*?)\"")
             val effectiveList = UtilityString.parseColumn(html, "\"effective\": \"(.*?)\"")
             val expiresList = UtilityString.parseColumn(html, "\"expires\": \"(.*?)\"")
@@ -123,7 +122,6 @@ class ObjectWarning() {
                 warnings.add(
                     ObjectWarning(
                         Utility.safeGet(urlList, index),
-                        Utility.safeGet(titleList, index),
                         Utility.safeGet(areaDescList, index),
                         Utility.safeGet(effectiveList, index),
                         Utility.safeGet(expiresList, index),
