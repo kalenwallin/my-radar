@@ -170,22 +170,18 @@ object Location {
         Utility.writePref(context, "LOC" + locNum + "_X", xStr)
         Utility.writePref(context, "LOC" + locNum + "_Y", yStr)
         Utility.writePref(context, "LOC" + locNum + "_LABEL", labelStr)
-        var wfo = ""
-        var radarSite = ""
-        if (us(xStr)) {
-            setNumLocations(context, locNumToSave)
-            val wfoAndRadar = getWfoRadarSiteFromPoint(LatLon(xStr, yStr))
-            wfo = wfoAndRadar[0]
-            radarSite = wfoAndRadar[1]
-            if (wfo == "") {
-                wfo = WfoSites.sites.getNearest(LatLon(xStr, yStr))
-            }
-            if (radarSite == "" || radarSite == "LIX") {
-                radarSite = RadarSites.getNearestCode(LatLon(xStr, yStr))
-            }
-            Utility.writePref(context, "RID$locNum", radarSite.uppercase(Locale.US))
-            Utility.writePref(context, "NWS$locNum", wfo.uppercase(Locale.US))
+        setNumLocations(context, locNumToSave)
+        val wfoAndRadar = getWfoRadarSiteFromPoint(LatLon(xStr, yStr))
+        var wfo = wfoAndRadar[0]
+        var radarSite = wfoAndRadar[1]
+        if (wfo == "") {
+            wfo = WfoSites.sites.getNearest(LatLon(xStr, yStr))
         }
+        if (radarSite == "" || radarSite == "LIX") {
+            radarSite = RadarSites.getNearestCode(LatLon(xStr, yStr))
+        }
+        Utility.writePref(context, "RID$locNum", radarSite.uppercase(Locale.US))
+        Utility.writePref(context, "NWS$locNum", wfo.uppercase(Locale.US))
         refresh(context)
         setCurrentLocationStr(context, locNum)
         return "Saving location $locNum as $labelStr ($xStr,$yStr) " + wfo.uppercase(Locale.US) + "(" + radarSite.uppercase(
