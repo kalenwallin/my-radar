@@ -112,10 +112,6 @@ object Location {
 
     fun isUS(locationNumber: Int): Boolean = locations.getOrNull(locationNumber)?.isUS ?: true
 
-    // FIXME get rid of
-//    fun isUS(locationNumberString: String): Boolean =
-//        locations[locationNumberString.toInt() - 1].isUS
-
     // FIXME call usUS(int)
     val isUS get() = locations.getOrNull(currentLocation)?.isUS ?: true
 
