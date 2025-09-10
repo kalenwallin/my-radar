@@ -51,10 +51,11 @@ object Location {
         true
     }
 
-    fun checkCurrentLocationValidity() {
+    fun checkCurrentLocationValidity(context: Context) {
         if (currentLocation >= locations.size) {
-            currentLocation = locations.lastIndex
-            currentLocationStr = (currentLocation + 1).toString()
+            setCurrentLocationStr(context, (locations.lastIndex + 1).toString())
+//            currentLocation = locations.lastIndex
+//            currentLocationStr = (currentLocation + 1).toString()
         }
     }
 
@@ -68,11 +69,11 @@ object Location {
         Utility.writePrefInt(context, "LOC_NUM_INT", numLocations)
     }
 
-    var currentLocationStr: String
+    val currentLocationStr: String
         get() = (currentLocation + 1).toString()
-        set(currentLocationStr) {
-            currentLocation = To.int(currentLocationStr) - 1
-        }
+//        set(currentLocationStr) {
+//            currentLocation = To.int(currentLocationStr) - 1
+//        }
 
     val wfo get() = locations.getOrNull(currentLocation)?.wfo ?: "DTX"
 
@@ -124,7 +125,7 @@ object Location {
         listOf.clear()
         listOf.addAll(locations.map { it.name } + ADD_LOC_STR)
         setCurrentLocationStr(context, Utility.readPref(context, "CURRENT_LOC_FRAGMENT", "1"))
-        checkCurrentLocationValidity()
+        checkCurrentLocationValidity(context)
     }
 
     private fun getWfoRadarSiteFromPoint(location: LatLon): List<String> {
@@ -188,7 +189,8 @@ object Location {
     // FIXME change property at top to match this (incorporate currentLocation)
     fun setCurrentLocationStr(context: Context, locNum: String) {
         Utility.writePref(context, "CURRENT_LOC_FRAGMENT", locNum)
-        currentLocationStr = locNum
+//        currentLocationStr = locNum
+        currentLocation = To.int(locNum) - 1
     }
 
     fun delete(context: Context, locToDeleteStr: String) {
@@ -297,11 +299,13 @@ object Location {
         val locFragCurrentInt = currentLocation
         if (locToDeleteInt == (locFragCurrentInt + 1)) {
             Utility.writePref(context, "CURRENT_LOC_FRAGMENT", "1")
-            currentLocationStr = "1"
+//            currentLocationStr = "1"
+            setCurrentLocationStr(context, "1")
         } else if (locFragCurrentInt > locToDeleteInt) {
             val shiftNum = (locFragCurrentInt - 1).toString()
             Utility.writePref(context, "CURRENT_LOC_FRAGMENT", shiftNum)
-            currentLocationStr = shiftNum
+//            currentLocationStr = shiftNum
+            setCurrentLocationStr(context, shiftNum)
         }
         val widgetLocNum = Utility.readPref(context, "WIDGET_LOCATION", "1")
         val widgetLocNumInt = To.int(widgetLocNum)
