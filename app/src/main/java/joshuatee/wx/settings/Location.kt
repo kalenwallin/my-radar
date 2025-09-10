@@ -112,8 +112,7 @@ object Location {
 
     fun isUS(locationNumber: Int): Boolean = locations.getOrNull(locationNumber)?.isUS ?: true
 
-    // FIXME call usUS(int)
-    val isUS get() = locations.getOrNull(currentLocation)?.isUS ?: true
+    val isUS get() = isUS(currentLocation)
 
     fun refresh(context: Context) {
         initNumLocations(context)
