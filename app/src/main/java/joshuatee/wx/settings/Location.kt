@@ -25,7 +25,6 @@ import android.content.Context
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.util.Utility
 import java.util.Locale
-import joshuatee.wx.common.GlobalDictionaries
 import joshuatee.wx.parse
 import joshuatee.wx.radar.RadarSites
 import joshuatee.wx.util.To
@@ -183,10 +182,6 @@ object Location {
             }
             if (radarSite == "" || radarSite == "LIX") {
                 radarSite = RadarSites.getNearestCode(LatLon(xStr, yStr))
-            }
-            // CT shows mosaic not nexrad so the old way is needed
-            if (radarSite == "") {
-                radarSite = GlobalDictionaries.wfoToRadarSite[wfo.uppercase(Locale.US)] ?: ""
             }
             Utility.writePref(context, "RID$locNum", radarSite.uppercase(Locale.US))
             Utility.writePref(context, "NWS$locNum", wfo.uppercase(Locale.US))

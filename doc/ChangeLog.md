@@ -2,9 +2,12 @@
 
 # Developer ChangeLog
 
-## 55975 2025_09_09
+## 55975 2025_09_10
 
-* [REF] misc
+* [REF] Location.save remove older code that is no longer needed that was there for poor radar site
+  detection
+* [ADD] In **Settings -> Location** change **RID** to **Nexrad Radar** (for clarity) and show Latlon
+  with 4 digit precision.
 
 ## 55974 2025_09_09
 
