@@ -39,6 +39,8 @@ object Location {
     var currentLocation = 0
         private set
 
+    // used only on the main screen in the dialogue to choose the location
+    // needs to remain a mutable list
     val listOf = mutableListOf<String>()
 
     fun getNumberOfLocations(): Int = numLocations
@@ -49,19 +51,11 @@ object Location {
         true
     }
 
-    fun addToListOfNames(name: String) {
-        listOf.add(name)
-    }
-
     fun checkCurrentLocationValidity() {
         if (currentLocation >= locations.size) {
             currentLocation = locations.lastIndex
             currentLocationStr = (currentLocation + 1).toString()
         }
-    }
-
-    private fun clearListOfNames() {
-        listOf.clear()
     }
 
     private fun initNumLocations(context: Context) {
@@ -124,9 +118,9 @@ object Location {
 
     fun refresh(context: Context) {
         initNumLocations(context)
-        clearListOfNames()
         locations = (0 until getNumberOfLocations()).map { ObjectLocation(context, it) }
-        addToListOfNames(ADD_LOC_STR)
+        listOf.clear()
+        listOf.addAll(locations.map { it.name } + ADD_LOC_STR)
         setCurrentLocationStr(context, Utility.readPref(context, "CURRENT_LOC_FRAGMENT", "1"))
         checkCurrentLocationValidity()
     }
