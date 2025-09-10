@@ -113,8 +113,8 @@ object Location {
     fun isUS(locationNumber: Int): Boolean = locations.getOrNull(locationNumber)?.isUS ?: true
 
     // FIXME get rid of
-    fun isUS(locationNumberString: String): Boolean =
-        locations[locationNumberString.toInt() - 1].isUS
+//    fun isUS(locationNumberString: String): Boolean =
+//        locations[locationNumberString.toInt() - 1].isUS
 
     // FIXME call usUS(int)
     val isUS get() = locations.getOrNull(currentLocation)?.isUS ?: true
@@ -186,7 +186,6 @@ object Location {
         ) + ")"
     }
 
-    // FIXME change property at top to match this (incorporate currentLocation)
     fun setCurrentLocationStr(context: Context, locNum: String) {
         Utility.writePref(context, "CURRENT_LOC_FRAGMENT", locNum)
 //        currentLocationStr = locNum
