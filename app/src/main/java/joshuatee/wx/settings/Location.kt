@@ -64,9 +64,9 @@ object Location {
         setNumLocations(context, numberOfLocations)
     }
 
-    private fun setNumLocations(context: Context, numLocations: Int) {
-        Location.numLocations = numLocations
-        Utility.writePrefInt(context, "LOC_NUM_INT", numLocations)
+    private fun setNumLocations(context: Context, numberOfLocations: Int) {
+        numLocations = numberOfLocations
+        Utility.writePrefInt(context, "LOC_NUM_INT", numberOfLocations)
     }
 
     val currentLocationStr: String
@@ -141,7 +141,7 @@ object Location {
     fun save(context: Context, latLon: LatLon, name: String = latLon.toString()): String =
         save(
             context,
-            (numLocations + 1).toString(),
+            (getNumberOfLocations() + 1).toString(),
             latLon.latString,
             latLon.lonString,
             name
@@ -158,7 +158,7 @@ object Location {
             return "Location label, latitude, and longitude all must have valid values, please try again."
         }
         val locNumInt = To.int(locNum)
-        val locNumIntCurrent = numLocations
+        val locNumIntCurrent = getNumberOfLocations()
         val locNumToSave = if (locNumInt == locNumIntCurrent + 1) {
             locNumInt
         } else {
@@ -195,7 +195,7 @@ object Location {
 
     fun delete(context: Context, locToDeleteStr: String) {
         val locToDeleteInt = To.int(locToDeleteStr)
-        val locNumIntCurrent = numLocations
+        val locNumIntCurrent = getNumberOfLocations()
         val locNumIntCurrentStr = locNumIntCurrent.toString()
         if (locToDeleteInt == locNumIntCurrent) {
             setNumLocations(context, locNumIntCurrent - 1)
