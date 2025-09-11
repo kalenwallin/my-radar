@@ -6,7 +6,7 @@
 
 * [REF] remove CanadaLegal since Canada support was dropped awhile ago
 * [ADD] add keyboard shortcuts in GOES/RadarMosaic for testing (ctrl-A for animate, refresh button
-  chromeOS to refresh, ctrl-M to open drawer)
+* [ADD] add keyboard shortcuts in SevereDashboard (ctrl-1 ctrl-2 for US Alerts and SPC Storm reports)
 
 ## 55975 2025_09_10
 
