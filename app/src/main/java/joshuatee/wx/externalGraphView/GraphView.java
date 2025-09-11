@@ -433,7 +433,7 @@ public class GraphView extends View {
         int graphWidth = getWidth() - (2 * border) - getGridLabelRenderer().getLabelVerticalWidth();
         if (mSecondScale != null) {
             graphWidth -= getGridLabelRenderer().getLabelVerticalSecondScaleWidth();
-            graphWidth -= mSecondScale.getVerticalAxisTitleTextSize();
+            graphWidth -= (int) mSecondScale.getVerticalAxisTitleTextSize();
         }
         return graphWidth;
     }
