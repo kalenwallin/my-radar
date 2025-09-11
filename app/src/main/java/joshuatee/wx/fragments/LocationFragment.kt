@@ -56,7 +56,6 @@ import joshuatee.wx.settings.Location
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.settings.UtilityHomeScreen
-import joshuatee.wx.ui.CanadaLegal
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.CardCurrentConditions
 import joshuatee.wx.ui.CardHazards
@@ -526,9 +525,6 @@ class LocationFragment : Fragment() {
         if (isAdded) {
             if (UIPreferences.homescreenFav.contains("TXT-7DAY")) {
                 sevenDayCollection?.update(sevenDay, Location.latLon, Location.isUS)
-                if (!Location.isUS) {
-                    CanadaLegal(activityReference, boxForecast!!, "")
-                }
             }
         }
     }
