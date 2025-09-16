@@ -6,6 +6,8 @@
 
 * [ADD] per upcoming changes: Android prior to Android 9.0 (API 28) will no longer be supported
   after 2025-10-01 (set minSdkVersion 29)
+* [ADD] minor optimization to title/subtitle in adhoc location (long press in nexrad view forecast,
+  etc)
 
 ## 55976 2025_09_11
 

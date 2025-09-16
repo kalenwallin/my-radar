@@ -76,8 +76,8 @@ class ForecastActivity : BaseActivity() {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
         val arguments = intent.getStringArrayExtra(URL)!!
         latLon = LatLon(arguments[0], arguments[1])
-        locationName = latLon.prettyPrint() + " - " + UtilityLocation.getNearestCity(this, latLon)
-        setTitle("Forecast for", locationName)
+        locationName = UtilityLocation.getNearestCity(this, latLon)
+        setTitle("Forecast: ${latLon.prettyPrint()}", locationName)
         setupUI()
         getContent()
     }
@@ -151,7 +151,7 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun saveLocation() {
-        val message = Location.save(this, latLon, locationName)
+        val message = Location.save(this, latLon, latLon.prettyPrint() + " - " + locationName)
         PopupMessage(box.get(), message)
     }
 }
