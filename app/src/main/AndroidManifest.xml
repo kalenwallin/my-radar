@@ -496,7 +496,7 @@
             <!-- This specifies the widget provider info -->
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_7day_scoll" />
+                android:resource="@xml/widget_7day_scroll" />
         </receiver>
 
         <!-- The service serving the RemoteViews to the collection widget -->
