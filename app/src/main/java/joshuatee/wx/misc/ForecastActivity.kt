@@ -71,7 +71,6 @@ class ForecastActivity : BaseActivity() {
         return true
     }
 
-    //    @SuppressLint("MissingSuperCall")
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState, R.layout.activity_linear_layout, null, false)
@@ -103,9 +102,13 @@ class ForecastActivity : BaseActivity() {
     }
 
     private fun getContent() {
-        FutureVoid(::downloadCc, ::updateCc)
-        FutureVoid(::downloadHazards, ::updateHazards)
-        FutureVoid(::download7Day, ::update7Day)
+        FutureVoid(::downloadCc) {
+            cardCurrentConditions.update(currentConditions, true)
+        }
+        FutureVoid({ hazards = Hazards(latLon) }, ::updateHazards)
+        FutureVoid({ sevenDay = SevenDay(latLon) }) {
+            sevenDayCollection.update(sevenDay, latLon, true)
+        }
     }
 
     private fun downloadCc() {
@@ -113,13 +116,13 @@ class ForecastActivity : BaseActivity() {
         currentConditions.timeCheck()
     }
 
-    private fun updateCc() {
-        cardCurrentConditions.update(currentConditions, true)
-    }
+//    private fun updateCc() {
+//        cardCurrentConditions.update(currentConditions, true)
+//    }
 
-    private fun downloadHazards() {
-        hazards = Hazards(latLon)
-    }
+//    private fun downloadHazards() {
+//        hazards = Hazards(latLon)
+//    }
 
     private fun updateHazards() {
         if (hazards.titles.isEmpty()) {
@@ -131,13 +134,13 @@ class ForecastActivity : BaseActivity() {
         }
     }
 
-    private fun download7Day() {
-        sevenDay = SevenDay(latLon)
-    }
+//    private fun download7Day() {
+//        sevenDay = SevenDay(latLon)
+//    }
 
-    private fun update7Day() {
-        sevenDayCollection.update(sevenDay, latLon, true)
-    }
+//    private fun update7Day() {
+//        sevenDayCollection.update(sevenDay, latLon, true)
+//    }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
