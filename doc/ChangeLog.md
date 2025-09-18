@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
-## 55978 2025_09_16
+## 55978 2025_09_18
 
-* [ADD]
+* [ADD] lib update
+
+```
+-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.3'
++    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4'
+```
 
 ## 55977 2025_09_16
 
