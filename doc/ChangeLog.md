@@ -5,6 +5,7 @@
 ## 55978 2025_09_21
 
 * [FIX] TDWR radar **TADW** (Andrews Air Force Base (ADW)) was not working correctly (wrong LAT/LON)
+* [ADD] In adhoc location forecast change "Save Location" to "Save" to save room in top toolbar
 * [ADD] lib update
 
 ```
