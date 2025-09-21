@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55978 2025_09_18
+## 55978 2025_09_21
 
+* [FIX] TDWR radar **TADW** (Andrews Air Force Base (ADW)) was not working correctly (wrong LAT/LON)
 * [ADD] lib update
 
 ```
