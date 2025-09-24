@@ -4,7 +4,8 @@
 
 ## 55980 2025_09_24
 
-* [ADD]
+* [REF] Have SettingsPlaylistActivity handle dialogue more like SettingsHomeScreenActivity
+* [REF]
 
 ## 55979 2025_09_24
 
