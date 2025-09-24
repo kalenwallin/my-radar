@@ -67,7 +67,7 @@ class Fab {
         fab.setImageDrawable(drawable)
     }
 
-    private fun setupFab(icon: Int) {
+    private fun setupFab(icon: Int = 0) {
         if (UIPreferences.themeIsWhite) {
             fab.backgroundTintList =
                 ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
@@ -75,18 +75,8 @@ class Fab {
             fab.backgroundTintList =
                 ColorStateList.valueOf(UtilityTheme.getPrimaryColorFromSelectedTheme(context, 2))
         }
-        set(icon)
-        fab.elevation = UIPreferences.fabElevation
-        fab.translationZ = UIPreferences.fabElevationDepressed
-    }
-
-    private fun setupFab() {
-        if (UIPreferences.themeIsWhite) {
-            fab.backgroundTintList =
-                ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
-        } else {
-            fab.backgroundTintList =
-                ColorStateList.valueOf(UtilityTheme.getPrimaryColorFromSelectedTheme(context, 2))
+        if (icon != 0) {
+            set(icon)
         }
         fab.elevation = UIPreferences.fabElevation
         fab.translationZ = UIPreferences.fabElevationDepressed
