@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55982 2025_09_24
+
+* [ADD]
+
 ## 55981 2025_09_24
 
 * [FIX] https://aviationweather.gov/ changed their API w/o following the Service Change Notice
