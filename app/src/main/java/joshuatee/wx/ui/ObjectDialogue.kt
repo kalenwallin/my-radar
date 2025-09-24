@@ -62,7 +62,12 @@ class ObjectDialogue {
     private val alertDialog: AlertDialog.Builder
     private val arrayAdapter: ArrayAdapter<String>
 
-    constructor(context: Context, title: String, list: List<String>) {
+    constructor(
+        context: Context,
+        title: String,
+        list: List<String>,
+        listener: DialogInterface.OnClickListener
+    ) {
         alertDialog = if (UtilityUI.isThemeMaterial3()) {
             MaterialAlertDialogBuilder(context)
         } else {
@@ -80,6 +85,27 @@ class ObjectDialogue {
             }
         arrayAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
         alertDialog.setNegativeButton("Done") { dialog, _ -> dialog.dismiss() }
+        connect(listener)
+    }
+
+    constructor(context: Context, list: List<String>, listener: DialogInterface.OnClickListener) {
+        alertDialog = if (UtilityUI.isThemeMaterial3()) {
+            MaterialAlertDialogBuilder(context)
+        } else {
+            AlertDialog.Builder(context)
+        }
+        arrayAdapter =
+            object : ArrayAdapter<String>(context, android.R.layout.simple_spinner_item, list) {
+                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                    val view = super.getView(position, convertView, parent)
+                    val textView: TextView = view.findViewById(android.R.id.text1)
+                    setupTextView(textView)
+                    return view
+                }
+            }
+        arrayAdapter.setDropDownViewResource(UIPreferences.spinnerLayout)
+        alertDialog.setNegativeButton("Done") { dialog, _ -> dialog.dismiss() }
+        connect(listener)
     }
 
     constructor(context: Context, list: List<String>) {
@@ -132,7 +158,7 @@ class ObjectDialogue {
         alertDialog.show()
     }
 
-    fun connect(listener: DialogInterface.OnClickListener) {
+    private fun connect(listener: DialogInterface.OnClickListener) {
         alertDialog.setSingleChoiceItems(arrayAdapter, CHECKED_ITEM, listener)
     }
 

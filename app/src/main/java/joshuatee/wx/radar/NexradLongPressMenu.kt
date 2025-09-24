@@ -52,13 +52,8 @@ class NexradLongPressMenu(
 ) {
 
     private val radarLongPressItems = mutableListOf<String>()
-    private var longPressDialogue = ObjectDialogue(activity, radarLongPressItems)
-
-    init {
-        longPressDialogue.connectCancel { dialog, _ ->
-            dialog.dismiss()
-        }
-        longPressDialogue.connect { dialog, itemIndex ->
+    private var longPressDialogue =
+        ObjectDialogue(activity, radarLongPressItems) { dialog, itemIndex ->
             doLongPressAction(
                 activity,
                 radarLongPressItems[itemIndex],
@@ -66,6 +61,11 @@ class NexradLongPressMenu(
                 nexradState.render.state.closestRadarSites.first().codeName,
                 longPressFunction
             )
+            dialog.dismiss()
+        }
+
+    init {
+        longPressDialogue.connectCancel { dialog, _ ->
             dialog.dismiss()
         }
     }

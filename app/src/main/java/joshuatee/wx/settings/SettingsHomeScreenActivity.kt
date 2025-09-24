@@ -86,33 +86,33 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
             this,
             "Select text products:",
             UtilityHomeScreen.localChoicesText + UtilityWpcText.labelsWithCodes
-        )
-        dialogueMain.connect { dialog, index -> dialogClicked(dialogueMain, "TXT-", index, dialog) }
+        ) { dialog, index -> dialogClicked(dialogueMain, "TXT-", index, dialog) }
 
         dialogueImages = ObjectDialogue(
             this,
             "Select image products:",
             UtilityHomeScreen.localChoicesImg + GlobalArrays.nwsImageProducts
-        )
-        dialogueImages.connect { dialog, index -> dialogClicked(dialogueImages, "", index, dialog) }
+        ) { dialog, index -> dialogClicked(dialogueImages, "", index, dialog) }
 
         dialogueAfd =
-            ObjectDialogue(this, "Select fixed location AFD products:", WfoSites.sites.nameList)
-        dialogueAfd.connect { dialog, index ->
-            dialogClicked(
-                dialogueAfd,
-                "TXT-" + "AFD",
-                index,
-                dialog
-            )
-        }
+            ObjectDialogue(
+                this,
+                "Select fixed location AFD products:",
+                WfoSites.sites.nameList
+            ) { dialog, index ->
+                dialogClicked(
+                    dialogueAfd,
+                    "TXT-" + "AFD",
+                    index,
+                    dialog
+                )
+            }
 
         dialogueRadar = ObjectDialogue(
             this,
             "Select fixed location Nexrad products:",
             RadarSites.nexradRadars() + RadarSites.tdwrRadars()
-        )
-        dialogueRadar.connect { dialog, index ->
+        ) { dialog, index ->
             dialogClicked(
                 dialogueRadar,
                 "NXRD-",

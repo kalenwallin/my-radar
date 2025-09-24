@@ -99,11 +99,17 @@ class SettingsPlaylistActivity : BaseActivity(), OnMenuItemClickListener {
 
     private fun setupDialogue() {
         diaAfd =
-            ObjectDialogue(this, "Select fixed location AFD products:", WfoSites.sites.nameList)
-        diaAfd.connect { dialog, item -> addProductToPlayList(diaAfd, item, "AFD", dialog) }
+            ObjectDialogue(
+                this,
+                "Select fixed location AFD products:",
+                WfoSites.sites.nameList
+            ) { dialog, item -> addProductToPlayList(diaAfd, item, "AFD", dialog) }
 
-        diaMain = ObjectDialogue(this, "Select text products:", UtilityWpcText.labelsWithCodes)
-        diaMain.connect { dialog, item -> addProductToPlayList(diaMain, item, "", dialog) }
+        diaMain = ObjectDialogue(
+            this,
+            "Select text products:",
+            UtilityWpcText.labelsWithCodes
+        ) { dialog, item -> addProductToPlayList(diaMain, item, "", dialog) }
     }
 
     private fun addProductToPlayList(

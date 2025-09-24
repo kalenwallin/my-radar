@@ -213,8 +213,11 @@ class LocationFragment : Fragment() {
 
     private fun setupLocationLabel() {
         // The dialogue that opens when the user wants to change location
-        locationDialogue = ObjectDialogue(activityReference, "Select location:", Location.listOf)
-        locationDialogue.connect { dialog, index ->
+        locationDialogue = ObjectDialogue(
+            activityReference,
+            "Select location:",
+            Location.listOf
+        ) { dialog, index ->
             changeLocation(index)
             dialog.dismiss()
         }
@@ -449,24 +452,24 @@ class LocationFragment : Fragment() {
         }
 
     private fun setupLocationStatusDialogue() {
-        locationStatusDialogue = ObjectDialogue(activityReference, locationStatusDialogueList)
-        locationStatusDialogue!!.connect { dialog, index ->
-            val item = locationStatusDialogueList[index]
-            val renderOrNull = if (nexradState.wxglRenders.isNotEmpty()) {
-                nexradState.wxglRenders[0]
-            } else {
-                null
+        locationStatusDialogue =
+            ObjectDialogue(activityReference, locationStatusDialogueList) { dialog, index ->
+                val item = locationStatusDialogueList[index]
+                val renderOrNull = if (nexradState.wxglRenders.isNotEmpty()) {
+                    nexradState.wxglRenders[0]
+                } else {
+                    null
+                }
+                UtilityLocationFragment.handleIconTap(
+                    item,
+                    renderOrNull,
+                    activityReference,
+                    ::getContent,
+                    nexradState::resetAllGlview,
+                    ::getAllRadars
+                )
+                dialog.dismiss()
             }
-            UtilityLocationFragment.handleIconTap(
-                item,
-                renderOrNull,
-                activityReference,
-                ::getContent,
-                nexradState::resetAllGlview,
-                ::getAllRadars
-            )
-            dialog.dismiss()
-        }
     }
 
     private fun longPressRadarSiteSwitch(s: String) {
