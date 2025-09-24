@@ -155,7 +155,6 @@ class LocationFragment : Fragment() {
                     val card = CardHSText(activityReference, token.replace("TXT-", ""))
                     box.addWidget(card)
                     textCards.add(card)
-                    card.connect { card.toggleText() }
                 }
 
                 token.contains("IMG-") -> {
