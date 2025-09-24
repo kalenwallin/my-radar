@@ -51,11 +51,9 @@ object Location {
         true
     }
 
-    fun checkCurrentLocationValidity(context: Context) {
+    private fun checkCurrentLocationValidity(context: Context) {
         if (currentLocation >= locations.size) {
             setCurrentLocationStr(context, (locations.lastIndex + 1).toString())
-//            currentLocation = locations.lastIndex
-//            currentLocationStr = (currentLocation + 1).toString()
         }
     }
 
