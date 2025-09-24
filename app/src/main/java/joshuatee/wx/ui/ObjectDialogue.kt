@@ -51,9 +51,6 @@ class ObjectDialogue {
                 getContent()
                 dialog.dismiss()
             }
-            //            objectDialogue.connectCancel { dialog, _ ->
-//                dialog.dismiss()
-//            }
             objectDialogue.show()
         }
     }
@@ -159,17 +156,6 @@ class ObjectDialogue {
 
     private fun connect(listener: DialogInterface.OnClickListener) {
         alertDialog.setSingleChoiceItems(arrayAdapter, CHECKED_ITEM, listener)
-    }
-
-//    fun connect2(fn: (DialogInterface, String) -> Unit) {
-//        alertDialog.setSingleChoiceItems(arrayAdapter, CHECKED_ITEM) { dialog, index ->
-//            val s = arrayAdapter.getItem(index) ?: ""
-//            fn(dialog, s)
-//        }
-//    }
-
-    private fun connectCancel(listener: DialogInterface.OnClickListener) {
-        alertDialog.setNegativeButton("Cancel", listener)
     }
 
     fun setTitle(title: String) {
