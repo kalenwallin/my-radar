@@ -215,8 +215,8 @@ class LocationFragment : Fragment() {
         // The dialogue that opens when the user wants to change location
         locationDialogue = ObjectDialogue(
             activityReference,
-            "Select location:",
-            Location.listOf
+            Location.listOf,
+            "Select location:"
         ) { dialog, index ->
             changeLocation(index)
             dialog.dismiss()

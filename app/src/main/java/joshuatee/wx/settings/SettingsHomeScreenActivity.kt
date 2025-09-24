@@ -84,21 +84,21 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
     private fun setupUI() {
         dialogueMain = ObjectDialogue(
             this,
-            "Select text products:",
-            UtilityHomeScreen.localChoicesText + UtilityWpcText.labelsWithCodes
+            UtilityHomeScreen.localChoicesText + UtilityWpcText.labelsWithCodes,
+            "Select text products:"
         ) { dialog, index -> dialogClicked(dialogueMain, "TXT-", index, dialog) }
 
         dialogueImages = ObjectDialogue(
             this,
-            "Select image products:",
-            UtilityHomeScreen.localChoicesImg + GlobalArrays.nwsImageProducts
+            UtilityHomeScreen.localChoicesImg + GlobalArrays.nwsImageProducts,
+            "Select image products:"
         ) { dialog, index -> dialogClicked(dialogueImages, "", index, dialog) }
 
         dialogueAfd =
             ObjectDialogue(
                 this,
-                "Select fixed location AFD products:",
-                WfoSites.sites.nameList
+                WfoSites.sites.nameList,
+                "Select fixed location AFD products:"
             ) { dialog, index ->
                 dialogClicked(
                     dialogueAfd,
@@ -110,8 +110,8 @@ class SettingsHomeScreenActivity : BaseActivity(), Toolbar.OnMenuItemClickListen
 
         dialogueRadar = ObjectDialogue(
             this,
-            "Select fixed location Nexrad products:",
-            RadarSites.nexradRadars() + RadarSites.tdwrRadars()
+            RadarSites.nexradRadars() + RadarSites.tdwrRadars(),
+            "Select fixed location Nexrad products:"
         ) { dialog, index ->
             dialogClicked(
                 dialogueRadar,
