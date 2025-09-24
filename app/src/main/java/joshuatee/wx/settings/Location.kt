@@ -69,9 +69,6 @@ object Location {
 
     val currentLocationStr: String
         get() = (currentLocation + 1).toString()
-//        set(currentLocationStr) {
-//            currentLocation = To.int(currentLocationStr) - 1
-//        }
 
     val wfo get() = locations.getOrNull(currentLocation)?.wfo ?: "DTX"
 
