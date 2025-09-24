@@ -113,7 +113,7 @@ object Location {
         initNumLocations(context)
         locations = (0 until getNumberOfLocations()).map { ObjectLocation(context, it) }
         listOf.clear()
-        listOf.addAll(locations.map { it.name } + ADD_LOC_STR)
+        listOf.addAll(locations.map { it.name } + "Add Location...")
         setCurrentLocationStr(context, Utility.readPref(context, "CURRENT_LOC_FRAGMENT", "1"))
         checkCurrentLocationValidity(context)
     }
@@ -172,7 +172,6 @@ object Location {
 
     fun setCurrentLocationStr(context: Context, locNum: String) {
         Utility.writePref(context, "CURRENT_LOC_FRAGMENT", locNum)
-//        currentLocationStr = locNum
         currentLocation = To.int(locNum) - 1
     }
 
@@ -282,12 +281,10 @@ object Location {
         val locFragCurrentInt = currentLocation
         if (locToDeleteInt == (locFragCurrentInt + 1)) {
             Utility.writePref(context, "CURRENT_LOC_FRAGMENT", "1")
-//            currentLocationStr = "1"
             setCurrentLocationStr(context, "1")
         } else if (locFragCurrentInt > locToDeleteInt) {
             val shiftNum = (locFragCurrentInt - 1).toString()
             Utility.writePref(context, "CURRENT_LOC_FRAGMENT", shiftNum)
-//            currentLocationStr = shiftNum
             setCurrentLocationStr(context, shiftNum)
         }
         val widgetLocNum = Utility.readPref(context, "WIDGET_LOCATION", "1")
@@ -300,6 +297,4 @@ object Location {
         }
         refresh(context)
     }
-
-    private const val ADD_LOC_STR = "Add Location..."
 }
