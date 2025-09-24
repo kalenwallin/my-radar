@@ -62,11 +62,6 @@ class Fab {
             }
         }
 
-    private fun set(resourceDrawable: Int) {
-        val drawable = ContextCompat.getDrawable(context, resourceDrawable)
-        fab.setImageDrawable(drawable)
-    }
-
     private fun setupFab(icon: Int = 0) {
         if (UIPreferences.themeIsWhite) {
             fab.backgroundTintList =
@@ -80,5 +75,10 @@ class Fab {
         }
         fab.elevation = UIPreferences.fabElevation
         fab.translationZ = UIPreferences.fabElevationDepressed
+    }
+
+    private fun set(resourceDrawable: Int) {
+        val drawable = ContextCompat.getDrawable(context, resourceDrawable)
+        fab.setImageDrawable(drawable)
     }
 }
