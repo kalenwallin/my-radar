@@ -108,14 +108,12 @@ class NexradUI(
     }
 
     fun showTdwrDialog() {
-        val objectDialogue =
-            ObjectDialogue(activity, RadarSites.tdwrRadars()) { dialog, itemIndex ->
-                val s = RadarSites.tdwrRadars()[itemIndex]
-                nexradState.radarSite = s.split(":")[0]
-                mapSwitch(nexradState.radarSite)
-                dialog.dismiss()
-            }
-        objectDialogue.show()
+        ObjectDialogue(activity, RadarSites.tdwrRadars()) { dialog, itemIndex ->
+            val s = RadarSites.tdwrRadars()[itemIndex]
+            nexradState.radarSite = s.split(":")[0]
+            mapSwitch(nexradState.radarSite)
+            dialog.dismiss()
+        }.show()
     }
 
     fun showRadarScanInfo() {
