@@ -38,7 +38,7 @@ class Fab {
     constructor(activity: Activity, resId: Int, fn: View.OnClickListener) {
         fab = activity.findViewById(resId)
         context = activity
-        setupFab(activity)
+        setupFab()
         connect(fn)
     }
 
@@ -80,7 +80,7 @@ class Fab {
         fab.translationZ = UIPreferences.fabElevationDepressed
     }
 
-    private fun setupFab(context: Context) {
+    private fun setupFab() {
         if (UIPreferences.themeIsWhite) {
             fab.backgroundTintList =
                 ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue_accent))
