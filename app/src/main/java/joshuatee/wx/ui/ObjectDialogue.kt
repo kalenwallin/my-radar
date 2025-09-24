@@ -102,7 +102,7 @@ class ObjectDialogue {
         textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
     }
 
-    fun setupTextView(textView: TextView) {
+    private fun setupTextView(textView: TextView) {
         textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         if (UtilityUI.isThemeAllWhite()) {
             textView.setTextColor(Color.BLACK)
