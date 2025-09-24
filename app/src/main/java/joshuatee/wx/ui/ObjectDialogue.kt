@@ -169,7 +169,7 @@ class ObjectDialogue {
 //        }
 //    }
 
-    fun connectCancel(listener: DialogInterface.OnClickListener) {
+    private fun connectCancel(listener: DialogInterface.OnClickListener) {
         alertDialog.setNegativeButton("Cancel", listener)
     }
 

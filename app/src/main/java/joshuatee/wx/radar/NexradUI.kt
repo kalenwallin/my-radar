@@ -115,9 +115,9 @@ class NexradUI(
                 mapSwitch(nexradState.radarSite)
                 dialog.dismiss()
             }
-        objectDialogue.connectCancel { dialog, _ ->
-            dialog.dismiss()
-        }
+//        objectDialogue.connectCancel { dialog, _ ->
+//            dialog.dismiss()
+//        }
         objectDialogue.show()
     }
 
