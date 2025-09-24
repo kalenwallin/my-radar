@@ -62,7 +62,7 @@ class Fab {
             }
         }
 
-    fun set(resourceDrawable: Int) {
+    private fun set(resourceDrawable: Int) {
         val drawable = ContextCompat.getDrawable(context, resourceDrawable)
         fab.setImageDrawable(drawable)
     }
