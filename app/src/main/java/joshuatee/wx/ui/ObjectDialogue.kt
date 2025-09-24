@@ -46,12 +46,11 @@ class ObjectDialogue {
             getContent: () -> Unit,
             fn: (Int) -> Unit
         ) {
-            val objectDialogue = ObjectDialogue(context, list) { dialog, which ->
+            ObjectDialogue(context, list) { dialog, which ->
                 fn(which)
                 getContent()
                 dialog.dismiss()
-            }
-            objectDialogue.show()
+            }.show()
         }
     }
 
