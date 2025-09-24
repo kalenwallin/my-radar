@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 55980 2025_09_24
+
+* [ADD]
+
 ## 55979 2025_09_24
 
 * [FIX] transient display glitch in **Settings->Locations** if a location is removed
