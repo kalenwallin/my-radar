@@ -159,7 +159,7 @@ class NhcStormActivity : BaseActivity() {
         bitmapsAttr = bitmapsAttr.filter { it.width > 100 }.toMutableList()
         bitmapsAttr.forEachIndexed { index, bitmapAttr ->
             if (index % imagesPerRow == 0) {
-                boxRows.add(HBox(this, boxImage.get()))
+                boxRows.add(HBox(this, boxImage.getView()))
             }
             val image = Image(this, bitmapAttr, imagesPerRow)
             boxRows.last().addWidget(image)

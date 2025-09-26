@@ -126,7 +126,7 @@ class LocationFragment : Fragment() {
 
                 token == "TXT-HAZ" -> {
                     boxHazards = VBox(activityReference)
-                    box.addWidget(boxHazards!!.get())
+                    box.addLayout(boxHazards!!)
                 }
 
                 token == "TXT-7DAY" || token == "TXT-7DAY2" -> {

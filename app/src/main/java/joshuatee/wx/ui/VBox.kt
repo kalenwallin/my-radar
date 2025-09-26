@@ -29,7 +29,7 @@ import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 
-class VBox(val context: Context) : Widget {
+class VBox(val context: Context) : Box {
 
     private var linearLayout = LinearLayout(context)
 
@@ -70,12 +70,8 @@ class VBox(val context: Context) : Widget {
         linearLayout.addView(child.getView())
     }
 
-    fun addLayout(child: HBox) {
-        linearLayout.addView(child.get())
-    }
-
-    fun addLayout(child: VBox) {
-        linearLayout.addView(child.get())
+    override fun addLayout(box: Box) {
+        linearLayout.addView(box.getView())
     }
 
     fun addWidgets(children: List<Widget>) {
@@ -113,8 +109,6 @@ class VBox(val context: Context) : Widget {
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
     }
-
-    fun get() = linearLayout
 
     override fun getView() = linearLayout
 

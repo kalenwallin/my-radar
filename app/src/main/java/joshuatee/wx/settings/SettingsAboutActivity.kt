@@ -81,7 +81,7 @@ class SettingsAboutActivity : BaseActivity() {
         val cardDeleteFiles = CardText(this, "Delete old radar files (should not be needed)")
         cardDeleteFiles.connect {
             PopupMessage(
-                box.get(),
+                box.getView(),
                 "Deleted old radar files: " + UtilityFileManagement.deleteCacheFiles(this)
             )
         }
@@ -89,15 +89,16 @@ class SettingsAboutActivity : BaseActivity() {
         box.addWidget(releaseNotesButton)
         box.addWidget(dataProviderButton)
         box.addWidget(privacyPolicyButton)
-        box.addWidget(CardText(
-            this, "Celsius to fahrenheit table"
-        ) {
-            Route.text(
-                this,
-                UtilityMath.celsiusToFahrenheitTable(),
-                "Celsius to Fahrenheit table"
-            )
-        })
+        box.addWidget(
+            CardText(
+                this, "Celsius to fahrenheit table"
+            ) {
+                Route.text(
+                    this,
+                    UtilityMath.celsiusToFahrenheitTable(),
+                    "Celsius to Fahrenheit table"
+                )
+            })
         box.addWidget(developerSettingsCard)
         box.addWidget(cardText)
         box.addWidget(cardDeleteFiles)

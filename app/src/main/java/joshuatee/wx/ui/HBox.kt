@@ -26,7 +26,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 
-class HBox(val context: Context) {
+class HBox(val context: Context) : Box {
 
     private val linearLayout = LinearLayout(context)
 
@@ -34,6 +34,7 @@ class HBox(val context: Context) {
         linearLayout.orientation = LinearLayout.HORIZONTAL
     }
 
+    // FIXME
     constructor(context: Context, parentView: LinearLayout) : this(context) {
         parentView.addView(linearLayout)
     }
@@ -50,12 +51,8 @@ class HBox(val context: Context) {
         linearLayout.addView(child.getView())
     }
 
-    fun addLayout(objectLinearLayout: VBox) {
-        linearLayout.addView(objectLinearLayout.get())
-    }
-
-    fun addLayout(child: HBox) {
-        linearLayout.addView(child.get())
+    override fun addLayout(box: Box) {
+        linearLayout.addView(box.getView())
     }
 
     fun addWidgets(children: List<Widget>) {
@@ -82,7 +79,7 @@ class HBox(val context: Context) {
         linearLayout.orientation = LinearLayout.VERTICAL
     }
 
-    fun get() = linearLayout
+    override fun getView() = linearLayout
 
     private var gravityBacking = Gravity.START
 

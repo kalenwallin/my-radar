@@ -24,7 +24,5 @@ package joshuatee.wx.ui
 import android.view.View
 
 interface Widget {
-
     fun getView(): View
-
 }
