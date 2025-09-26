@@ -26,7 +26,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 
-class HBox(val context: Context) : Box {
+class HBox(context: Context) : Box {
 
     private val linearLayout = LinearLayout(context)
 

@@ -29,7 +29,7 @@ import android.widget.LinearLayout
 import joshuatee.wx.MyApplication
 import joshuatee.wx.R
 
-class VBox(val context: Context) : Box {
+class VBox(context: Context) : Box {
 
     private var linearLayout = LinearLayout(context)
 
