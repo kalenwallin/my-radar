@@ -76,7 +76,7 @@ class VBox(context: Context) : Box {
 
     fun addWidgets(children: List<Widget>) {
         children.forEach {
-            linearLayout.addView(it.getView())
+            addWidget(it)
         }
     }
 
