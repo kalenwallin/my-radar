@@ -72,8 +72,6 @@ class HBox(context: Context) : Box {
         linearLayout.orientation = LinearLayout.VERTICAL
     }
 
-    override fun getView() = linearLayout
-
     private var gravityBacking = Gravity.START
 
     var gravity
@@ -82,4 +80,6 @@ class HBox(context: Context) : Box {
             linearLayout.gravity = value
             gravityBacking = value
         }
+
+    override fun getView() = linearLayout
 }
