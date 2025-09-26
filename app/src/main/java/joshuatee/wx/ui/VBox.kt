@@ -110,8 +110,6 @@ class VBox(context: Context) : Box {
         )
     }
 
-    override fun getView() = linearLayout
-
     var visibility
         get() = linearLayout.visibility
         set(value) {
@@ -126,4 +124,6 @@ class VBox(context: Context) : Box {
             linearLayout.gravity = value
             gravityBacking = value
         }
+
+    override fun getView() = linearLayout
 }
