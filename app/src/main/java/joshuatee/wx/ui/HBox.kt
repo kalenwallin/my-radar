@@ -34,9 +34,8 @@ class HBox(val context: Context) : Box {
         linearLayout.orientation = LinearLayout.HORIZONTAL
     }
 
-    // FIXME
-    constructor(context: Context, parentView: LinearLayout) : this(context) {
-        parentView.addView(linearLayout)
+    constructor(context: Context, box: Box) : this(context) {
+        box.getView().addView(linearLayout)
     }
 
     constructor(context: Context, gravity: Int) : this(context) {
@@ -53,12 +52,6 @@ class HBox(val context: Context) : Box {
 
     override fun addLayout(box: Box) {
         linearLayout.addView(box.getView())
-    }
-
-    fun addWidgets(children: List<Widget>) {
-        children.forEach {
-            linearLayout.addView(it.getView())
-        }
     }
 
     fun matchParent() {

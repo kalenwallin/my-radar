@@ -21,9 +21,9 @@
 
 package joshuatee.wx.ui
 
-import android.view.View
+import android.widget.LinearLayout
 
 interface Box {
-    fun getView(): View
+    fun getView(): LinearLayout
     fun addLayout(box: Box)
 }
