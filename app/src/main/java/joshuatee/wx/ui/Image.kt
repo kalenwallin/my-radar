@@ -74,8 +74,6 @@ open class Image : Widget {
         img.resetZoom()
     }
 
-    override fun getView() = card.getView()
-
     var visibility
         get() = card.visibility
         set(newValue) {
@@ -85,4 +83,6 @@ open class Image : Widget {
     fun connect(fn: View.OnClickListener) {
         img.setOnClickListener(fn)
     }
+
+    override fun getView() = card.getView()
 }
