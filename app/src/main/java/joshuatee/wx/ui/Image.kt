@@ -25,7 +25,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
 import android.widget.TableLayout
-import joshuatee.wx.objects.BitmapAttr
 import joshuatee.wx.util.UtilityImg
 
 open class Image : Widget {
