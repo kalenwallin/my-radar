@@ -48,9 +48,9 @@ class CardVerticalText(val context: Context, toolbar: Toolbar) : Widget {
         }
     }
 
-    override fun getView() = card.getView()
-
     fun connect(fn: View.OnClickListener) {
         card.connect(fn)
     }
+
+    override fun getView() = card.getView()
 }

@@ -67,7 +67,7 @@ internal class NumberPicker(
             gravity = Gravity.TOP
             connect { ObjectDialogue(context, context.resources.getString(strId)) }
         }
-        val vbox = VBox(context, Gravity.CENTER_VERTICAL)
+        val vbox = VBox.centered(context)
         vbox.matchParent()
         vbox.addWidget(text)
         seekBar.max = highValue - lowValue
