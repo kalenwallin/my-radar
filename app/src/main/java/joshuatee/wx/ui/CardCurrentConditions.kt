@@ -49,7 +49,7 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
                 UIPreferences.paddingSmall,
                 UIPreferences.paddingSmall
             )
-            vbox.addWidgets(listOf(text1, text2, text3))
+            vbox.addWidgets(text1, text2, text3)
             hbox.addWidget(photo)
             hbox.addLayout(vbox)
         } else {
