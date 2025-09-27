@@ -89,8 +89,6 @@ class ObjectSpinner(
         card.addLayout(hbox)
     }
 
-    override fun getView() = card.getView()
-
     companion object {
 
         fun setupSpinner(spinner: Spinner, light: Boolean) {
@@ -102,4 +100,6 @@ class ObjectSpinner(
             spinner.backgroundTintList = tint
         }
     }
+
+    override fun getView() = card.getView()
 }
