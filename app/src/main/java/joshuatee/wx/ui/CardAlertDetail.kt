@@ -22,7 +22,6 @@
 package joshuatee.wx.ui
 
 import android.content.Context
-import android.view.Gravity
 import android.view.View
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.misc.CapAlert
@@ -48,7 +47,7 @@ class CardAlertDetail(val context: Context, val capAlert: CapAlert) : Widget {
     }
 
     init {
-        val vbox = VBox(context, Gravity.CENTER_VERTICAL)
+        val vbox = VBox.centered(context)
         vbox.addWidgets(
             listOf(
                 textTop,

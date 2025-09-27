@@ -38,6 +38,8 @@ class VBox(context: Context) : Box {
     }
 
     companion object {
+        fun centered(context: Context): VBox = VBox(context, Gravity.CENTER_VERTICAL)
+
         fun fromResource(activity: Activity): VBox {
             val box = VBox(activity)
             box.linearLayout = activity.findViewById(R.id.linearLayout)
