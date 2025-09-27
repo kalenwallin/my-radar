@@ -65,7 +65,6 @@ class CardAlertDetail(val context: Context, val capAlert: CapAlert) : Widget {
             vbox.addLayout(this)
         }
         card.addLayout(vbox)
-
         val office: String
         val location: String
         if (capAlert.vtec.length > 15 && capAlert.event != "Special Weather Statement") {
@@ -75,7 +74,6 @@ class CardAlertDetail(val context: Context, val capAlert: CapAlert) : Widget {
             office = ""
             location = ""
         }
-
         setTextFields(office, location)
     }
 
