@@ -170,8 +170,6 @@ class CardText(context: Context) : Widget {
         tv.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
 
-    override fun getView() = card.getView()
-
     var visibility
         get() = card.visibility
         set(newValue) {
@@ -193,4 +191,6 @@ class CardText(context: Context) : Widget {
         setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
         setTextColor(UIPreferences.textHighlightColor)
     }
+
+    override fun getView() = card.getView()
 }
