@@ -34,6 +34,10 @@ class HBox(context: Context) : Box {
         linearLayout.orientation = LinearLayout.HORIZONTAL
     }
 
+    companion object {
+        fun centered(context: Context): HBox = HBox(context, Gravity.CENTER_VERTICAL)
+    }
+
     constructor(context: Context, box: Box) : this(context) {
         box.getView().addView(linearLayout)
     }
