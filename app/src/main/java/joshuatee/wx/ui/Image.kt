@@ -25,6 +25,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.View
 import android.widget.TableLayout
+import joshuatee.wx.MyApplication
+import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.util.UtilityImg
 
 open class Image : Widget {
@@ -46,28 +48,29 @@ open class Image : Widget {
 
     constructor(context: Context, bitmap: Bitmap, numberAcross: Int = 1) {
         this.context = context
+        this.bitmap = bitmap
         card = Card(context)
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
-        UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
+        resizeViewSetImgInCard(numberAcross)
         card.addWidget(img)
     }
 
     open fun set(bitmap: Bitmap, numberAcross: Int = 1) {
+        this.bitmap = bitmap
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
-        UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
+        resizeViewSetImgInCard(numberAcross)
         card.addWidget(img)
-        this.bitmap = bitmap
     }
 
     open fun set2(bitmap: Bitmap, numberAcross: Int = 1) {
+        this.bitmap = bitmap
         card.removeAllViews()
         img = TouchImageView2(context)
         img.layoutParams = layoutParams
-        UtilityImg.resizeViewSetImgInCard(bitmap, img, numberAcross)
+        resizeViewSetImgInCard(numberAcross)
         card.addWidget(img)
-        this.bitmap = bitmap
     }
 
     fun resetZoom() {
@@ -82,6 +85,16 @@ open class Image : Widget {
 
     fun connect(fn: View.OnClickListener) {
         img.setOnClickListener(fn)
+    }
+
+    protected fun resizeViewSetImgInCard(numberAcross: Int = 1) {
+        val layoutParams = img.layoutParams
+        layoutParams.width =
+            (MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt()) / numberAcross
+        layoutParams.height =
+            ((MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt()) * bitmap.height / bitmap.width) / numberAcross
+        img.layoutParams = layoutParams
+        img.setImageBitmap(bitmap)
     }
 
     override fun getView() = card.getView()

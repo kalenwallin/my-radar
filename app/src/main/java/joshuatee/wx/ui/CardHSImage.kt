@@ -23,7 +23,6 @@ package joshuatee.wx.ui
 
 import android.content.Context
 import android.graphics.Bitmap
-import joshuatee.wx.util.UtilityImg
 
 class CardHSImage(context: Context, val product: String) : Image(context) {
 
@@ -34,6 +33,7 @@ class CardHSImage(context: Context, val product: String) : Image(context) {
     }
 
     fun set(bitmap: Bitmap) {
-        UtilityImg.resizeViewSetImgInCard(bitmap, img)
+        this.bitmap = bitmap
+        resizeViewSetImgInCard()
     }
 }
