@@ -53,7 +53,7 @@ class VBox(context: Context) : Box {
         }
     }
 
-    constructor(context: Context, gravity: Int) : this(context) {
+    private constructor(context: Context, gravity: Int) : this(context) {
         linearLayout.orientation = LinearLayout.VERTICAL
         this.gravity = gravity
     }
