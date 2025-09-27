@@ -112,7 +112,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
             )
             if (!ColorPalette.radarColorPaletteList[typeAsInt]!!.contains(palTitle.text)) {
                 ColorPalette.radarColorPaletteList[typeAsInt] =
-                    ColorPalette.radarColorPaletteList[typeAsInt]!! + ":" + palTitle.text
+                    ColorPalette.radarColorPaletteList[typeAsInt]!! + ":" + palTitle.text + ":"
                 Utility.writePref(
                     context,
                     "RADAR_COLOR_PALETTE_" + type + "_LIST",
