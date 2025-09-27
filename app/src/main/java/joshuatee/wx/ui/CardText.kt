@@ -78,8 +78,7 @@ class CardText(context: Context) : Widget {
         text,
         textSize
     ) {
-        this.padding = padding
-        tv.setPadding(padding)
+        setPaddingAmount(padding)
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
@@ -91,8 +90,7 @@ class CardText(context: Context) : Widget {
     ) {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        this.padding = padding
-        tv.setPadding(padding)
+        setPaddingAmount(padding)
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
@@ -104,8 +102,7 @@ class CardText(context: Context) : Widget {
         text
     ) {
         val padding = UIPreferences.paddingSettings
-        this.padding = padding
-        tv.setPadding(padding)
+        setPaddingAmount(padding)
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
@@ -119,8 +116,7 @@ class CardText(context: Context) : Widget {
     ) {
         val textSize = UIPreferences.textSizeLarge
         val padding = UIPreferences.paddingSettings
-        this.padding = padding
-        tv.setPadding(padding)
+        setPaddingAmount(padding)
         tv.text = text
         tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
