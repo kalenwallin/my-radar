@@ -75,7 +75,6 @@ class ObjectDialogue {
             object : ArrayAdapter<String>(context, android.R.layout.simple_spinner_item, list) {
                 override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                     val view = super.getView(position, convertView, parent)
-//                    val textView: TextView = view.findViewById(android.R.id.text1)
                     val text = Text(view, android.R.id.text1)
                     setupTextView(text)
                     return view
