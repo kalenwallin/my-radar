@@ -22,7 +22,6 @@
 package joshuatee.wx.ui
 
 import android.content.Context
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -85,10 +84,7 @@ internal class NumberPicker(
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
                 if (pref == "TEXTVIEW_FONT_SIZE") {
-                    text.setTextSize(
-                        TypedValue.COMPLEX_UNIT_PX,
-                        UtilityUI.spToPx(convertForSave(seekBar.progress), context)
-                    )
+                    text.setTextSize(UtilityUI.spToPx(convertForSave(seekBar.progress), context))
                 }
                 updateLabel()
             }

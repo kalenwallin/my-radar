@@ -55,11 +55,9 @@ class Text(val context: Context) : Widget {
         }
 
     init {
-        with(tv) {
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-            setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
-            gravity = Gravity.START
-        }
+        setTextSize(UIPreferences.textSizeNormal)
+        tv.setPadding(UIPreferences.padding, 0, UIPreferences.padding, 0)
+        gravity = Gravity.START
     }
 
     constructor(context: Context, text: String) : this(context) {
@@ -106,20 +104,9 @@ class Text(val context: Context) : Widget {
 
     fun refreshTextSize(size: TextSize) {
         when (size) {
-            TextSize.SMALL -> tv.setTextSize(
-                TypedValue.COMPLEX_UNIT_PX,
-                UIPreferences.textSizeSmall
-            )
-
-            TextSize.MEDIUM -> tv.setTextSize(
-                TypedValue.COMPLEX_UNIT_PX,
-                UIPreferences.textSizeNormal
-            )
-
-            TextSize.LARGE -> tv.setTextSize(
-                TypedValue.COMPLEX_UNIT_PX,
-                UIPreferences.textSizeLarge
-            )
+            TextSize.SMALL -> setTextSize(UIPreferences.textSizeSmall)
+            TextSize.MEDIUM -> setTextSize(UIPreferences.textSizeNormal)
+            TextSize.LARGE -> setTextSize(UIPreferences.textSizeLarge)
         }
     }
 
@@ -127,8 +114,8 @@ class Text(val context: Context) : Widget {
         refreshTextSize(size)
     }
 
-    fun setTextSize(unit: Int, size: Float) {
-        tv.setTextSize(unit, size)
+    fun setTextSize(size: Float) {
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
     }
 
     fun setMonoSpaced() {

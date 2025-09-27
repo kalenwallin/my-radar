@@ -41,10 +41,10 @@ class CardText(context: Context) : Widget {
     private var padding = UIPreferences.padding
 
     init {
+        setTextSize(UIPreferences.textSizeSmall)
         with(tv) {
             setPadding(padding)
             gravity = Gravity.START
-            this.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
             setTextColor(UIPreferences.backgroundColor)
             setTextIsSelectable(true)
             isFocusable = false
