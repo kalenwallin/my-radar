@@ -44,7 +44,7 @@ class CardText(context: Context) : Widget {
         with(tv) {
             setPadding(padding)
             gravity = Gravity.START
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+            this.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
             setTextColor(UIPreferences.backgroundColor)
             setTextIsSelectable(true)
             isFocusable = false
@@ -63,7 +63,7 @@ class CardText(context: Context) : Widget {
 
     constructor(context: Context, text: String, textSize: Float) : this(context, text) {
         tv.text = text
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
     }
 
@@ -80,7 +80,7 @@ class CardText(context: Context) : Widget {
     ) {
         setPaddingAmount(padding)
         tv.text = text
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
     }
 
@@ -92,7 +92,7 @@ class CardText(context: Context) : Widget {
         val padding = UIPreferences.paddingSettings
         setPaddingAmount(padding)
         tv.text = text
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
         connect { fn() }
     }
@@ -104,7 +104,7 @@ class CardText(context: Context) : Widget {
         val padding = UIPreferences.paddingSettings
         setPaddingAmount(padding)
         tv.text = text
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
         connect { fn() }
     }
@@ -118,7 +118,7 @@ class CardText(context: Context) : Widget {
         val padding = UIPreferences.paddingSettings
         setPaddingAmount(padding)
         tv.text = text
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
         tv.isFocusable = false
         connect { Route(context, clazz) }
     }
@@ -181,9 +181,9 @@ class CardText(context: Context) : Widget {
     }
 
     fun refreshTextSize(size: TextSize) = when (size) {
-        TextSize.SMALL -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
-        TextSize.MEDIUM -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-        TextSize.LARGE -> tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeLarge)
+        TextSize.SMALL -> setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+        TextSize.MEDIUM -> setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+        TextSize.LARGE -> setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeLarge)
     }
 
     fun setupHazard() {
