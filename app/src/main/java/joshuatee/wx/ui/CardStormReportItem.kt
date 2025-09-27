@@ -42,7 +42,6 @@ class CardStormReportItem(context: Context, stormReport: StormReport, k: Int) : 
         val vbox = VBox(context, Gravity.CENTER_VERTICAL)
         vbox.addWidgets(textTop, textTitle, textBottom)
         card.addLayout(vbox)
-
         setId(k)
         setTextFields(stormReport)
     }
@@ -50,8 +49,6 @@ class CardStormReportItem(context: Context, stormReport: StormReport, k: Int) : 
     fun registerForContextMenu(activity: Activity) {
         activity.registerForContextMenu(card.getView())
     }
-
-    override fun getView() = card.getView()
 
     // This is needed for long press on the card for archived L2 radar (unreliable feature which should be removed)
     private fun setId(id: Int) {
@@ -77,4 +74,6 @@ class CardStormReportItem(context: Context, stormReport: StormReport, k: Int) : 
         textTop.setBackgroundColor(Color.BLACK)
         textTop.setTextColor(Color.WHITE)
     }
+
+    override fun getView() = card.getView()
 }
