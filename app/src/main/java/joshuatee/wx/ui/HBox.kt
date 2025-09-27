@@ -42,12 +42,12 @@ class HBox(context: Context) : Box {
         this.gravity = gravity
     }
 
-    fun addWidget(child: View) {
-        linearLayout.addView(child)
+    override fun addWidget(view: View) {
+        linearLayout.addView(view)
     }
 
-    fun addWidget(child: Widget) {
-        linearLayout.addView(child.getView())
+    override fun addWidget(widget: Widget) {
+        linearLayout.addView(widget.getView())
     }
 
     override fun addLayout(box: Box) {
