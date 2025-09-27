@@ -42,7 +42,7 @@ class HBox(context: Context) : Box {
         box.getView().addView(linearLayout)
     }
 
-    constructor(context: Context, gravity: Int) : this(context) {
+    private constructor(context: Context, gravity: Int) : this(context) {
         this.gravity = gravity
     }
 
