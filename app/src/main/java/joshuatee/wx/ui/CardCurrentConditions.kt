@@ -39,7 +39,7 @@ class CardCurrentConditions(val context: Context, version: Int) : Widget {
 
     init {
         val hbox = HBox(context)
-        val vbox = VBox(context, Gravity.CENTER_VERTICAL)
+        val vbox = VBox.centered(context)
         if (version == 2) {
             text1.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
             text2.setPadding(UIPreferences.padding, 0, UIPreferences.paddingSmall, 0)
