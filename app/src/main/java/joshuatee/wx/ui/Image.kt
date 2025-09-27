@@ -33,7 +33,7 @@ open class Image : Widget {
 
     protected val card: Card
     private val context: Context
-    protected var img: TouchImageView2
+    protected var imageView: TouchImageView2
     internal val layoutParams = TableLayout.LayoutParams(
         TableLayout.LayoutParams.WRAP_CONTENT,
         TableLayout.LayoutParams.WRAP_CONTENT
@@ -43,38 +43,38 @@ open class Image : Widget {
     constructor(context: Context) {
         this.context = context
         card = Card(context)
-        img = TouchImageView2(context)
+        imageView = TouchImageView2(context)
     }
 
     constructor(context: Context, bitmap: Bitmap, numberAcross: Int = 1) {
         this.context = context
         this.bitmap = bitmap
         card = Card(context)
-        img = TouchImageView2(context)
-        img.layoutParams = layoutParams
+        imageView = TouchImageView2(context)
+        imageView.layoutParams = layoutParams
         resizeViewSetImgInCard(numberAcross)
-        card.addWidget(img)
+        card.addWidget(imageView)
     }
 
     open fun set(bitmap: Bitmap, numberAcross: Int = 1) {
         this.bitmap = bitmap
-        img = TouchImageView2(context)
-        img.layoutParams = layoutParams
+        imageView = TouchImageView2(context)
+        imageView.layoutParams = layoutParams
         resizeViewSetImgInCard(numberAcross)
-        card.addWidget(img)
+        card.addWidget(imageView)
     }
 
     open fun set2(bitmap: Bitmap, numberAcross: Int = 1) {
         this.bitmap = bitmap
         card.removeAllViews()
-        img = TouchImageView2(context)
-        img.layoutParams = layoutParams
+        imageView = TouchImageView2(context)
+        imageView.layoutParams = layoutParams
         resizeViewSetImgInCard(numberAcross)
-        card.addWidget(img)
+        card.addWidget(imageView)
     }
 
     fun resetZoom() {
-        img.resetZoom()
+        imageView.resetZoom()
     }
 
     var visibility
@@ -84,17 +84,17 @@ open class Image : Widget {
         }
 
     fun connect(fn: View.OnClickListener) {
-        img.setOnClickListener(fn)
+        imageView.setOnClickListener(fn)
     }
 
     protected fun resizeViewSetImgInCard(numberAcross: Int = 1) {
-        val layoutParams = img.layoutParams
+        val layoutParams = imageView.layoutParams
         layoutParams.width =
             (MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt()) / numberAcross
         layoutParams.height =
             ((MyApplication.dm.widthPixels - (UIPreferences.lLpadding * 2).toInt()) * bitmap.height / bitmap.width) / numberAcross
-        img.layoutParams = layoutParams
-        img.setImageBitmap(bitmap)
+        imageView.layoutParams = layoutParams
+        imageView.setImageBitmap(bitmap)
     }
 
     override fun getView() = card.getView()

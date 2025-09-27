@@ -27,9 +27,9 @@ import android.graphics.Bitmap
 class CardHSImage(context: Context, val product: String) : Image(context) {
 
     init {
-        img = TouchImageView2(context)
-        img.layoutParams = layoutParams
-        card.addWidget(img)
+        imageView = TouchImageView2(context)
+        imageView.layoutParams = layoutParams
+        card.addWidget(imageView)
     }
 
     fun set(bitmap: Bitmap) {
