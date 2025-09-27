@@ -22,7 +22,6 @@
 package joshuatee.wx.fragments
 
 import android.content.Context
-import java.util.Locale
 import android.os.Bundle
 import androidx.fragment.app.FragmentActivity
 import android.util.TypedValue
@@ -59,7 +58,6 @@ import joshuatee.wx.settings.UtilityHomeScreen
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.CardCurrentConditions
 import joshuatee.wx.ui.CardHazards
-import joshuatee.wx.ui.CardHazardsCA
 import joshuatee.wx.ui.CardHSImage
 import joshuatee.wx.ui.CardHSText
 import joshuatee.wx.ui.CardSevenDay
@@ -554,13 +552,13 @@ class LocationFragment : Fragment() {
                     }
                 }
             } else {
-                if (hazards.getHazardsShort() != "") {
-                    val hazardsSum = hazards.getHazardsShort().uppercase(Locale.US)
-                    if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
-                        boxHazards?.visibility = View.VISIBLE
-                        CardHazardsCA(activityReference, boxHazards, hazards, hazardsSum)
-                    }
-                }
+//                if (hazards.getHazardsShort() != "") {
+//                    val hazardsSum = hazards.getHazardsShort().uppercase(Locale.US)
+//                    if (UIPreferences.homescreenFav.contains("TXT-HAZ")) {
+//                        boxHazards?.visibility = View.VISIBLE
+//                        CardHazardsCA(activityReference, boxHazards, hazards, hazardsSum)
+//                    }
+//                }
             }
         }
     }

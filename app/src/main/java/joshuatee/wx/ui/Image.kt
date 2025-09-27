@@ -45,15 +45,6 @@ open class Image : Widget {
         card = Card(context)
     }
 
-    constructor(context: Context, bitmap: Bitmap) {
-        this.context = context
-        card = Card(context)
-        img = TouchImageView2(context)
-        img.layoutParams = layoutParams
-        UtilityImg.resizeViewSetImgInCard(bitmap, img)
-        card.addWidget(img)
-    }
-
     constructor(context: Context, bitmap: Bitmap, numberAcross: Int = 1) {
         this.context = context
         card = Card(context)
