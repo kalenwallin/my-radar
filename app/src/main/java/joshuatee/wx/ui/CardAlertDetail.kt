@@ -48,15 +48,9 @@ class CardAlertDetail(val context: Context, val capAlert: CapAlert) : Widget {
 
     init {
         val vbox = VBox.centered(context)
-        vbox.addWidgets(
-            listOf(
-                textTop,
-                textTitle,
-                textStart,
-                textEnd,
-                textBottom
-            )
-        )
+        listOf(textTop, textTitle, textStart, textEnd, textBottom).forEach {
+            vbox.addWidget(it)
+        }
         val hbox = HBox(context)
         with(hbox) {
             //wrap() remove for ChromeOS optimization
