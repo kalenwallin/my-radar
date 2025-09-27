@@ -28,6 +28,7 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
+import androidx.appcompat.app.AlertDialog
 import joshuatee.wx.setPadding
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
@@ -76,6 +77,10 @@ class Text(val context: Context) : Widget {
 
     constructor(view: View, resourceId: Int) : this(view.context) {
         tv = view.findViewById(resourceId)
+    }
+
+    constructor(view: AlertDialog, resourceId: Int) : this(view.context) {
+        tv = view.findViewById(resourceId)!!
     }
 
     constructor(view: View, resourceId: Int, backgroundText: Boolean) : this(view, resourceId) {
