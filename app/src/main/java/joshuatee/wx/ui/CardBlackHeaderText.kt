@@ -32,9 +32,7 @@ class CardBlackHeaderText(context: Context, val title: String) : Widget {
     private val text = Text(context, UIPreferences.textHighlightColor)
 
     init {
-        val vbox = VBox.centered(context)
-        vbox.addWidget(text)
-        card.addLayout(vbox)
+        card.addWidget(text)
         setTextHeader()
     }
 
