@@ -24,7 +24,6 @@ package joshuatee.wx.ui
 import android.app.Activity
 import android.content.Context
 import android.graphics.Color
-import android.view.Gravity
 import android.view.View
 import joshuatee.wx.settings.UIPreferences
 import joshuatee.wx.objects.TextSize
@@ -39,7 +38,7 @@ class CardStormReportItem(context: Context, stormReport: StormReport, k: Int) : 
     private val textBottom = Text(context, backgroundText = true)
 
     init {
-        val vbox = VBox(context, Gravity.CENTER_VERTICAL)
+        val vbox = VBox.centered(context)
         vbox.addWidgets(textTop, textTitle, textBottom)
         card.addLayout(vbox)
         setId(k)
