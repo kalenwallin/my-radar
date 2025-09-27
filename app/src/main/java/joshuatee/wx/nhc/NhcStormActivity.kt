@@ -161,7 +161,7 @@ class NhcStormActivity : BaseActivity() {
             if (index % imagesPerRow == 0) {
                 boxRows.add(HBox(this, boxImage))
             }
-            val image = Image(this, bitmapAttr, imagesPerRow)
+            val image = Image(this, bitmapAttr.bitmap, imagesPerRow)
             boxRows.last().addWidget(image)
             image.connect {
                 Route.image(this, bitmapAttr.url, bitmapAttr.title)
