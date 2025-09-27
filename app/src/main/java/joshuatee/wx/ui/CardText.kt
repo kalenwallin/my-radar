@@ -63,7 +63,7 @@ class CardText(context: Context) : Widget {
 
     constructor(context: Context, text: String, textSize: Float) : this(context, text) {
         tv.text = text
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(textSize)
         tv.isFocusable = false
     }
 
@@ -80,7 +80,7 @@ class CardText(context: Context) : Widget {
     ) {
         setPaddingAmount(padding)
         tv.text = text
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(textSize)
         tv.isFocusable = false
     }
 
@@ -92,7 +92,7 @@ class CardText(context: Context) : Widget {
         val padding = UIPreferences.paddingSettings
         setPaddingAmount(padding)
         tv.text = text
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(textSize)
         tv.isFocusable = false
         connect { fn() }
     }
@@ -104,7 +104,7 @@ class CardText(context: Context) : Widget {
         val padding = UIPreferences.paddingSettings
         setPaddingAmount(padding)
         tv.text = text
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(textSize)
         tv.isFocusable = false
         connect { fn() }
     }
@@ -118,7 +118,7 @@ class CardText(context: Context) : Widget {
         val padding = UIPreferences.paddingSettings
         setPaddingAmount(padding)
         tv.text = text
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
+        setTextSize(textSize)
         tv.isFocusable = false
         connect { Route(context, clazz) }
     }
@@ -154,8 +154,8 @@ class CardText(context: Context) : Widget {
         tv.setTextColor(color)
     }
 
-    fun setTextSize(type: Int, size: Float) {
-        tv.setTextSize(type, size)
+    fun setTextSize(size: Float) {
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
     }
 
     fun typefaceMono() {
@@ -181,14 +181,14 @@ class CardText(context: Context) : Widget {
     }
 
     fun refreshTextSize(size: TextSize) = when (size) {
-        TextSize.SMALL -> setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
-        TextSize.MEDIUM -> setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
-        TextSize.LARGE -> setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeLarge)
+        TextSize.SMALL -> setTextSize(UIPreferences.textSizeSmall)
+        TextSize.MEDIUM -> setTextSize(UIPreferences.textSizeNormal)
+        TextSize.LARGE -> setTextSize(UIPreferences.textSizeLarge)
     }
 
     fun setupHazard() {
         setPaddingAmount(UIPreferences.paddingSettings)
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+        setTextSize(UIPreferences.textSizeNormal)
         setTextColor(UIPreferences.textHighlightColor)
     }
 
