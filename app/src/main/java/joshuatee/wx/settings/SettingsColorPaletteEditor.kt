@@ -25,9 +25,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.MenuItem
-import android.widget.EditText
 import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
 import joshuatee.wx.R
 import joshuatee.wx.common.GlobalVariables
@@ -39,6 +37,7 @@ import joshuatee.wx.ui.BaseActivity
 import joshuatee.wx.ui.Card
 import joshuatee.wx.ui.FabExtended
 import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.ui.TextEdit
 import joshuatee.wx.util.To
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityFileManagement
@@ -56,8 +55,8 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
     private var name = ""
     private var type = ""
     private var typeAsInt = 0
-    private lateinit var palTitle: EditText
-    private lateinit var palContent: EditText
+    private lateinit var palTitle: TextEdit
+    private lateinit var palContent: TextEdit
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,19 +77,14 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         } else {
             arguments[1] + "_" + formattedDate
         }
-        palTitle.setText(name)
-        palContent.setText(
-            UtilityColorPalette.getColorMapStringFromDisk(
-                this,
-                typeAsInt,
-                arguments[1]
-            )
-        )
+        palTitle.text = name
+        palContent.text =
+            UtilityColorPalette.getColorMapStringFromDisk(this, typeAsInt, arguments[1])
     }
 
     private fun setupUI() {
-        palTitle = findViewById(R.id.palTitle)
-        palContent = findViewById(R.id.palContent)
+        palTitle = TextEdit(this, R.id.palTitle)
+        palContent = TextEdit(this, R.id.palContent)
         toolbarBottom.setOnMenuItemClickListener(this)
         FabExtended(this, R.id.fab, GlobalVariables.ICON_DONE, "Save") { savePalette(this) }
         Card(this, R.id.cv1)
@@ -100,25 +94,25 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
                 it.setHintTextColor(Color.GRAY)
             }
         }
-        palTitle.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeLarge)
-        palContent.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+        palTitle.setTextSize(UIPreferences.textSizeLarge)
+        palContent.setTextSize(UIPreferences.textSizeNormal)
     }
 
     private fun savePalette(context: Context) {
         val date = ObjectDateTime.getDateAsString("HH:mm")
         val errorCheck = checkMapForErrors()
         if (errorCheck == "") {
-            var textToSave = palContent.text.toString()
+            var textToSave = palContent.text
             textToSave = textToSave.replace(",,".toRegex(), ",")
-            palContent.setText(textToSave)
+            palContent.text = textToSave
             Utility.writePref(
                 context,
-                "RADAR_COLOR_PAL_" + type + "_" + palTitle.text.toString(),
+                "RADAR_COLOR_PAL_" + type + "_" + palTitle.text,
                 textToSave
             )
-            if (!ColorPalette.radarColorPaletteList[typeAsInt]!!.contains(palTitle.text.toString())) {
+            if (!ColorPalette.radarColorPaletteList[typeAsInt]!!.contains(palTitle.text)) {
                 ColorPalette.radarColorPaletteList[typeAsInt] =
-                    ColorPalette.radarColorPaletteList[typeAsInt]!! + ":" + palTitle.text.toString()
+                    ColorPalette.radarColorPaletteList[typeAsInt]!! + ":" + palTitle.text
                 Utility.writePref(
                     context,
                     "RADAR_COLOR_PALETTE_" + type + "_LIST",
@@ -129,15 +123,15 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
         } else {
             ObjectDialogue(this, errorCheck)
         }
-        val fileName = "colormap" + type + palTitle.text.toString()
+        val fileName = "colormap" + type + palTitle.text
         if (UtilityFileManagement.internalFileExist(context, fileName)) {
             UtilityFileManagement.deleteFile(context, fileName)
         }
     }
 
     private fun checkMapForErrors(): String {
-        val text = convertPalette(palContent.text.toString())
-        palContent.setText(text)
+        val text = convertPalette(palContent.text)
+        palContent.text = text
         val lines = text.split("\n".toRegex()).dropLastWhile { it.isEmpty() }
         var errors = ""
         var priorValue = -200.0
@@ -184,20 +178,19 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
     @SuppressLint("SetTextI18n")
     override fun onMenuItemClick(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_reset -> palContent.setText(
+            R.id.action_reset -> palContent.text =
                 UtilityColorPalette.getColorMapStringFromDisk(
                     this,
                     typeAsInt,
                     arguments[1]
                 )
-            )
 
-            R.id.action_clear -> palContent.setText("")
+            R.id.action_clear -> palContent.text = ""
             R.id.action_share -> UtilityShare.textAsAttachment(
                 this,
-                palTitle.text.toString(),
-                palContent.text.toString(),
-                "wX_colormap_" + palTitle.text.toString() + ".txt"
+                palTitle.text,
+                palContent.text,
+                "wX_colormap_" + palTitle.text + ".txt"
             )
 
             else -> return super.onOptionsItemSelected(item)
@@ -206,7 +199,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
     }
 
     override fun onStop() {
-        UtilityFileManagement.deleteFile(this, "colormap" + type + palTitle.text.toString())
+        UtilityFileManagement.deleteFile(this, "colormap" + type + palTitle.text)
         super.onStop()
     }
 
