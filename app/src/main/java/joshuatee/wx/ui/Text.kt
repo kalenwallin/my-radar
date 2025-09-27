@@ -141,7 +141,7 @@ class Text(val context: Context) : Widget {
 
     private fun setSmall() {
         tv.setTextColor(UIPreferences.backgroundColor)
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeSmall)
+        setTextSize(UIPreferences.textSizeSmall)
     }
 
     fun wrap() {
