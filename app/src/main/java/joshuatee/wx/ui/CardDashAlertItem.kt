@@ -45,9 +45,7 @@ class CardDashAlertItem(val context: Context, private val warning: ObjectWarning
 
     init {
         val vbox = VBox.centered(context)
-        listOf(textTop, textTitle, textStart, textEnd, textBottom).forEach {
-            vbox.addWidget(it)
-        }
+        vbox.addWidgets(textTop, textTitle, textStart, textEnd, textBottom)
         val hbox = HBox(context)
         with(hbox) {
             wrap()
