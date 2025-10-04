@@ -2,10 +2,15 @@
 
 # Developer ChangeLog
 
+## 55986 2025_10_04
+
+* [REF]
+
 ## 55985 2025_10_04
 
-* [REF] The buttons in **Settings->Locations** and the subsequent **Edit** screen were not the
+* [FIX] The buttons in **Settings->Locations** and the subsequent **Edit** screen were not the
   correct color for the text and icon
+* [REF] LatLon constructor simplify
 
 ## 55984 2025_09_27
 
