@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
-## 55987 2025_10_16
+## 55987 2025_10_25
 
-* [REF]
+* [REF] tool update
+
+```
+-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.0"
++        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.21"
+```
 
 ## 55986 2025_10_16
 
