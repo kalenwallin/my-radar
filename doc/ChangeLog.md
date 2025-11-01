@@ -4,6 +4,7 @@
 
 ## 55987 2025_10_25
 
+* fix: suppress some warnings in external code
 * refactor: replace substring with take in multiple files
 * refactor: WpcFronts use index operator/take instead of substring
 * refactor: SettingsColorPaletteEditor convert comparisons to range checks
