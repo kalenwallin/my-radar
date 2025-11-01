@@ -4,6 +4,7 @@
 
 ## 55987 2025_10_25
 
+* refactor: redundant Companion reference in UIPreferences
 * feat: tooling update
 
 ```
