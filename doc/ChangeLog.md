@@ -5,7 +5,7 @@
 ## 55987 2025_10_25
 
 * refactor: redundant Companion reference in UIPreferences
-* feat: tooling update
+* feat: tooling/lib update
 
 ```
 -        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.0"
@@ -13,6 +13,9 @@
 
 -distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-all.zip
 +distributionUrl=https\://services.gradle.org/distributions/gradle-9.2.0-all.zip
+
+-    implementation "com.squareup.okhttp3:okhttp:5.2.1"
++    implementation "com.squareup.okhttp3:okhttp:5.3.0"
 ```
 
 ## 55986 2025_10_16
