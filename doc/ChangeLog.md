@@ -4,6 +4,7 @@
 
 ## 55987 2025_10_25
 
+* refactor: WXGLRadarActivityMultiPane replace if with when for widthDivider
 * refactor: inline var in CanvasCreate
 * refactor: redundant Companion reference in UIPreferences
 * feat: tooling/lib update
