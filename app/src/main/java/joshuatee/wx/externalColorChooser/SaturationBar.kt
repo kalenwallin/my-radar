@@ -34,7 +34,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import androidx.core.content.withStyledAttributes
 
-@Suppress("SimplifyBooleanWithConstants")
+@Suppress("SimplifyBooleanWithConstants", "KotlinConstantConditions")
 class SaturationBar : View {
 
     // FIXME reformat whole file
