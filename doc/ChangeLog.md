@@ -4,11 +4,14 @@
 
 ## 55987 2025_10_25
 
-* [REF] tool update
+* feat: tooling update
 
 ```
 -        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.0"
 +        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.21"
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.2.0-all.zip
 ```
 
 ## 55986 2025_10_16
