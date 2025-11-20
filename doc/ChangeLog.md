@@ -2,9 +2,23 @@
 
 # Developer ChangeLog
 
-## 55988 2025_11_01
+## 55988 2025_11_20
 
-* fix:
+* feat: tool/lib updates
+
+```
+-    implementation "com.squareup.okhttp3:okhttp:5.3.0"
++    implementation "com.squareup.okhttp3:okhttp:5.3.1"
+
+-        classpath 'com.android.tools.build:gradle:8.13.0'
++        classpath 'com.android.tools.build:gradle:8.13.1'
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.2.0-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.2.1-all.zip
+
+-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4'
++    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0'
+```
 
 ## 55987 2025_11_01
 
