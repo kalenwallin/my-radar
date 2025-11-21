@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
-## 55989 2025_11_20
+## 55989 2025_11_21
 
-* fix:
+* fix: lib update
+
+```
+-    implementation "com.squareup.okhttp3:okhttp:5.3.1"
++    implementation "com.squareup.okhttp3:okhttp:5.3.2"
+```
 
 ## 55988 2025_11_20
 
