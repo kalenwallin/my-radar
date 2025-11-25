@@ -2,9 +2,13 @@
 
 # Developer ChangeLog
 
-## 55990 2025_11_21
+## 55990 2025_11_25
 
-* fix:
+* fix: crash at (need size check)
+
+```
+  at joshuatee.wx.settings.SettingsLocationRecyclerViewActivity.update (SettingsLocationRecyclerViewActivity.kt:87)
+```
 
 ## 55989 2025_11_21
 
