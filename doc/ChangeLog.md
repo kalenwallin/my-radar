@@ -2,8 +2,10 @@
 
 # Developer ChangeLog
 
-## 55990 2026_02_14
+## 55990 2026_03_05
 
+* fix: SPC CONUS Convective outlook images for Day1-3 broke after NWS SPC made changes to image
+  format
 * fix: crash at (need size check)
 
 ```
