@@ -9,6 +9,9 @@
 ```
 -        classpath 'com.android.tools.build:gradle:9.0.1'
 +        classpath 'com.android.tools.build:gradle:9.1.0'
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.3.1-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.4.0-all.zip
 ```
 
 ## 55990 2026_03_05
