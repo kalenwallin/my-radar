@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
-## 55991 2026_03_05
+## 55991 2026_03_06
 
-*
+* feat: tool update
+
+```
+-        classpath 'com.android.tools.build:gradle:9.0.1'
++        classpath 'com.android.tools.build:gradle:9.1.0'
+```
 
 ## 55990 2026_03_05
 
