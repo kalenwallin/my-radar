@@ -2,7 +2,7 @@
 
 # Developer ChangeLog
 
-## 55991 2026_03_06
+## 55991 2026_03_14
 
 * feat: tool update
 
@@ -12,6 +12,9 @@
 
 -distributionUrl=https\://services.gradle.org/distributions/gradle-9.3.1-all.zip
 +distributionUrl=https\://services.gradle.org/distributions/gradle-9.4.0-all.zip
+
+-    implementation 'androidx.core:core-ktx:1.17.0'
++    implementation 'androidx.core:core-ktx:1.18.0'
 ```
 
 ## 55990 2026_03_05
