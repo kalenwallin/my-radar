@@ -4,7 +4,24 @@
 
 ## 55993 2026_06_06
 
-*
+* fix: NWS has officially decommissioned the following text products issued by local offices (by Jul
+  7, 2026), remove
+  them from text viewer
+    - complete nationwide discontinuation of the Max/Min Temperature and Precipitation Table
+      Product (RTP) (Service Change Notice 26-34)
+* feat: target API 37 and update libs
+
+```
+-        compileSdk = 36
++        compileSdk = 37
+
+
+-        targetSdkVersion 36
++        targetSdkVersion 37
+
+-    implementation 'androidx.core:core-ktx:1.18.0'
++    implementation 'androidx.core:core-ktx:1.19.0'
+```
 
 ## 55992 2026_06_06
 
