@@ -2,9 +2,20 @@
 
 # Developer ChangeLog
 
-## 55994 2026_06_08
+## 55994 2026_06_24
 
-*
+* tool/lib updates
+
+```
+-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0'
++    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0'
+
+-    implementation "com.squareup.okhttp3:okhttp:5.3.2"
++    implementation "com.squareup.okhttp3:okhttp:5.4.0"
+
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.1-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.6.0-all.zip
+```
 
 ## 55993 2026_06_08
 
