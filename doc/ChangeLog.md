@@ -2,9 +2,22 @@
 
 # Developer ChangeLog
 
-## 55995 2026_06_24
+## 55995 2026_07_19
 
-*
+* per NWS Service Change Notice 26-67 Subject: Migration of NEXRAD Level 2 Radar Data Dissemination
+  from
+  nomads.ncep.noaa.gov to tgftp.nws.noaa.gov Effective: September 15, 2026 - change URL
+  from https://nomads.ncep.noaa.gov/pub/data/nccf/radar/nexrad_level2/
+  to https://tgftp.nws.noaa.gov/data/radar/nexrad_level2/
+* tool/lib updates
+
+```
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.6.0-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.6.1-all.zip
+
+-        classpath 'com.android.tools.build:gradle:9.2.1'
++        classpath 'com.android.tools.build:gradle:9.3.0'
+```
 
 ## 55994 2026_06_24
 
