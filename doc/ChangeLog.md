@@ -4,6 +4,7 @@
 
 ## 55996 2026_08_27
 
+* per NWS Service Change Notice 26-61, update TDWR TPBI to TDJT
 * tool and lib updates
 
 ```
