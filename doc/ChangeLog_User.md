@@ -21,7 +21,7 @@ impacting all or some users.
   from different servers. Now they are served from one: TGTFP. I have noticed download of Level 2 is
   now slower in some situations. Via the FAQ item *Why is Level 2 radar not the default?* I have for
   quite some time advised users to use a different program if you desire Level 2 data as your
-  default, the recommendation even more so now.
+  default, the recommendation is even more relavent now.
 * fix: NWS has officially decommissioned the following text products issued by local offices (by Jul
   7, 2026), remove
   them from text viewer
