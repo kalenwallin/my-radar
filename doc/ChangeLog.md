@@ -2,9 +2,14 @@
 
 # Developer ChangeLog
 
-## 55997 2026_08_27
+## 55997 2026_09_04
 
-*
+* tool/lib updates:
+
+```
+-        classpath 'com.android.tools.build:gradle:9.3.2'
++        classpath 'com.android.tools.build:gradle:9.4.0'
+```
 
 ## 55996 2026_08_27
 
