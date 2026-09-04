@@ -10,9 +10,10 @@ impacting all or some users.
 
 ## 55996 2026_09_04
 
-* per NWS Service Change Notice 26-67 Subject: Migration of NEXRAD Level 2 Radar Data Dissemination
+* per **NWS Service Change Notice 26-67 Subject: Migration of NEXRAD Level 2 Radar Data
+  Dissemination
   from
-  nomads.ncep.noaa.gov to tgftp.nws.noaa.gov Effective: September 15, 2026 - change URL
+  nomads.ncep.noaa.gov to tgftp.nws.noaa.gov Effective: September 15, 2026** - change URL
   from https://nomads.ncep.noaa.gov/pub/data/nccf/radar/nexrad_level2/
   to https://tgftp.nws.noaa.gov/data/radar/nexrad_level2/
   **NOTE:** What this means is that previously the Nexrad Level 2 and Nexrad Level 3 data were
