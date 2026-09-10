@@ -2,8 +2,9 @@
 
 # Developer ChangeLog
 
-## 55997 2026_09_04
+## 55997 2026_09_10
 
+* tag for fdroid, no other changes save tool update below
 * tool/lib updates:
 
 ```
