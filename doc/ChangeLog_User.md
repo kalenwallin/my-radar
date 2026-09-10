@@ -8,7 +8,7 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 55996 2026_09_04 - BETA
+## 55996 2026_09_10
 
 * per **NWS Service Change Notice 26-67 Subject: Migration of NEXRAD Level 2 Radar Data
   Dissemination
