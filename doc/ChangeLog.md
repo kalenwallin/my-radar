@@ -2,9 +2,17 @@
 
 # Developer ChangeLog
 
-## 55998 2026_09_10
+## 55998 2026_09_19
 
-*
+* tool updates
+
+```
+-        classpath 'com.android.tools.build:gradle:9.4.0'
++        classpath 'com.android.tools.build:gradle:9.4.1'
+
+-    def ndkVersion = "android-ndk-r27d"
++    def ndkVersion = "android-ndk-r30"
+```
 
 ## 55997 2026_09_10
 

@@ -42,7 +42,7 @@ android {
     }
 
     // https://developer.android.com/ndk/downloads
-    def ndkVersion = "android-ndk-r27d"
+    def ndkVersion = "android-ndk-r30"
     tasks.register('buildNative', Exec) {
         def ndkDir = "../../../" + ndkVersion
         commandLine "$ndkDir/ndk-build",
