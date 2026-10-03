@@ -4,7 +4,7 @@
 
 ## 55998 202610_03
 
-* tool updates
+* tool updates (and gradle changes)
 
 ```
 -        classpath 'com.android.tools.build:gradle:9.4.0'
