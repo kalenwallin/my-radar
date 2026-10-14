@@ -269,7 +269,7 @@ object WpcFronts {
                     tokens.removeAt(0)
                     when (type) {
                         "HIGHS" -> {
-                            for (typeIndex in 0 until tokens.size step 2) {
+                            for (typeIndex in tokens.indices step 2) {
                                 if (typeIndex + 1 < tokens.size) {
                                     val coordinates = parseLatLon(tokens[typeIndex + 1])
                                     pressureCenters.add(
@@ -283,7 +283,7 @@ object WpcFronts {
                         }
 
                         "LOWS" -> {
-                            for (typeIndex in 0 until tokens.size step 2) {
+                            for (typeIndex in tokens.indices step 2) {
                                 if (typeIndex + 1 < tokens.size) {
                                     val coordinates = parseLatLon(tokens[typeIndex + 1])
                                     pressureCenters.add(
