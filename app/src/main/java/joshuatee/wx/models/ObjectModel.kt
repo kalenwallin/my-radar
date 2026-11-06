@@ -220,14 +220,25 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                         numberRuns = 4
                     }
 
+//                    11 -> {
+//                        model = "NAM"
+//                        params = UtilityModelNcepInterface.paramsNam
+//                        labels = UtilityModelNcepInterface.labelsNam
+//                        sectors = UtilityModelNcepInterface.sectorsNam
+//                        startStep = 0
+//                        endStep = 85
+//                        stepAmount = 3
+//                        numberRuns = 4
+//                    }
+
                     11 -> {
-                        model = "NAM"
-                        params = UtilityModelNcepInterface.paramsNam
-                        labels = UtilityModelNcepInterface.labelsNam
-                        sectors = UtilityModelNcepInterface.sectorsNam
+                        model = "AIGFS"
+                        params = UtilityModelNcepInterface.modelAiGfsParams
+                        labels = UtilityModelNcepInterface.modelAiGfsLabels
+                        sectors = UtilityModelNcepInterface.sectorsAiGfs
                         startStep = 0
-                        endStep = 85
-                        stepAmount = 3
+                        endStep = 384
+                        stepAmount = 6
                         numberRuns = 4
                     }
 
