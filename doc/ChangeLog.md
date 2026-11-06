@@ -8,6 +8,7 @@
 
 ```
 Replace NAM-HIRES model with the Rapid Refresh Forecast System (RRFS) model.
+Replace HREF model with the Rapid Ensemble Forecast System (REFS).
 ```
 
 ## 56000 2026_11_02

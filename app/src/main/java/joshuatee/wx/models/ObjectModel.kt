@@ -407,13 +407,24 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                         numberRuns = 2
                     }
 
+//                    5 -> {
+//                        model = "HREF"
+//                        params = UtilityModelNcepInterface.paramsHref
+//                        labels = UtilityModelNcepInterface.labelsHref
+//                        sectors = UtilityModelNcepInterface.sectorsHref
+//                        startStep = 1
+//                        endStep = 48
+//                        stepAmount = 1
+//                        numberRuns = 4
+//                    }
+
                     5 -> {
-                        model = "HREF"
-                        params = UtilityModelNcepInterface.paramsHref
-                        labels = UtilityModelNcepInterface.labelsHref
-                        sectors = UtilityModelNcepInterface.sectorsHref
+                        model = "REFS"
+                        params = UtilityModelNcepInterface.paramsRefs
+                        labels = UtilityModelNcepInterface.labelsRefs
+                        sectors = UtilityModelNcepInterface.sectorsRefs
                         startStep = 1
-                        endStep = 48
+                        endStep = 60
                         stepAmount = 1
                         numberRuns = 4
                     }
