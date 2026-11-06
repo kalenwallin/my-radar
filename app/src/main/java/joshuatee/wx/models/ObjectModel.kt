@@ -253,13 +253,24 @@ class ObjectModel(val activity: Activity, var prefModel: String, numPanesStr: St
                         numberRuns = 24
                     }
 
+//                    12 -> {
+//                        model = "NAM-HIRES"
+//                        params = UtilityModelNcepInterface.paramsNamHires
+//                        labels = UtilityModelNcepInterface.labelsNamHires
+//                        sectors = UtilityModelNcepInterface.sectorsNamHires
+//                        startStep = 1
+//                        endStep = 60
+//                        stepAmount = 1
+//                        numberRuns = 4
+//                    }
+
                     12 -> {
-                        model = "NAM-HIRES"
-                        params = UtilityModelNcepInterface.paramsNamHires
-                        labels = UtilityModelNcepInterface.labelsNamHires
-                        sectors = UtilityModelNcepInterface.sectorsNamHires
+                        model = "RRFS"
+                        params = UtilityModelNcepInterface.paramsRrfs
+                        labels = UtilityModelNcepInterface.labelsRrfs
+                        sectors = UtilityModelNcepInterface.sectorsRrfs
                         startStep = 1
-                        endStep = 60
+                        endStep = 84
                         stepAmount = 1
                         numberRuns = 4
                     }

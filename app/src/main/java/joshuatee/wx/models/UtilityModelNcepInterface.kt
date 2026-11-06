@@ -37,7 +37,8 @@ internal object UtilityModelNcepInterface {
         "HRW-FV3",
         "NAEFS",
         "NAM",
-        "NAM-HIRES",
+//        "NAM-HIRES",
+        "RRFS",
         "NBM",
         "POLAR",
         "RAP",
@@ -74,7 +75,19 @@ internal object UtilityModelNcepInterface {
         "WN-ATL"
     )
 
-    val sectorsNamHires = listOf(
+//    val sectorsNamHires = listOf(
+//        "CONUS",
+//        "ALASKA",
+//        "Hawaii",
+//        "US-NW",
+//        "US-SW",
+//        "US-NC",
+//        "US-SC",
+//        "US-NE",
+//        "US-SE"
+//    )
+
+    val sectorsRrfs = listOf(
         "CONUS",
         "ALASKA",
         "Hawaii",
@@ -83,7 +96,8 @@ internal object UtilityModelNcepInterface {
         "US-NC",
         "US-SC",
         "US-NE",
-        "US-SE"
+        "US-SE",
+        "PR"
     )
 
     val sectorsRap = listOf(
@@ -542,7 +556,97 @@ internal object UtilityModelNcepInterface {
         "925mb Temperature and Wind"
     )
 
-    val paramsNamHires = listOf(
+//    val paramsNamHires = listOf(
+//        "precip_p01",
+//        "precip_p03",
+//        "precip_p06",
+//        "precip_p12",
+//        "precip_p24",
+//        "precip_p36",
+//        "precip_p48",
+//        "precip_p60",
+//        "precip_ptot",
+//        "precip_rate_type",
+//        "sim_radar_1km",
+//        "sim_radar_comp",
+//        "snodpth_chng",
+//        "1000_500_thick",
+//        "1000_850_thick",
+//        "850_700_thick",
+//        "850_temp_mslp_precip",
+//        "10m_wnd",
+//        "10m_maxwnd",
+//        "10m_wnd_precip",
+//        "10m_wnd_sfc_gust",
+//        "2m_dewp_10m_wnd",
+//        "2m_temp_10m_wnd",
+//        "best_cape_cin",
+//        "sfc_cape_cin",
+//        "helicity_1km",
+//        "helicity_3km",
+//        "max_updraft_hlcy",
+//        "echo_top",
+//        "ceiling",
+//        "vis",
+//        "200_wnd_ht",
+//        "250_wnd_ht",
+//        "300_wnd_ht",
+//        "500_vort_ht",
+//        "500_temp_ht",
+//        "700_rh_ht",
+//        "850_temp_ht",
+//        "850_vort_ht",
+//        "850_pw_ht",
+//        "850vor_500ht_200wd",
+//        "925_temp_ht"
+//    )
+//
+//    val labelsNamHires = listOf(
+//        "Total Precipitation every hour",
+//        "Total Precipitation every 3 hours",
+//        "Total Precipitation every 6 hours",
+//        "Total Precipitation every 12 hours",
+//        "Total Precipitation every 24 hours",
+//        "Total Precipitation every 36 hours",
+//        "Total Precipitation every 48 hours",
+//        "Total Precipitation every 60 hours",
+//        "Total Accumulated Precipitation of Period",
+//        "Precip Rate(IN/HR), 1000-500MB Thickness",
+//        "Simulated Radar Reflectivity 1km",
+//        "Composite Radar Reflectivity",
+//        "Snow Depth Change from F00",
+//        "MSLP, 1000-500mb thickness, 3-hourly total precipitation",
+//        "MSLP, 1000-850mb thickness, 3-hourly total precipitation",
+//        "MSLP, 850-700mb thickness, 3 hourly total precipitation",
+//        "MSLP, 850mb temperature, 3 hourly total precipitation",
+//        "10 meter Wind",
+//        "Max 10m Wind Speed",
+//        "MSLP, 10m wind, 3 hourly total precip, 2m temperature",
+//        "10 meter wind gust",
+//        "2 meter Dew Point and 10 meter wind",
+//        "2 meter Temperature and 10 meter Wind",
+//        "Most Unstable Convective Available Potential Energy and Convective Inhibition",
+//        "Surface-Based Convective Available Potential Energy and Convective Inhibition",
+//        "0-1km Helicity and Storm Motion",
+//        "0-3km Helicity and Storm Motion",
+//        "Max 2-5km Updraft Helicity ",
+//        "Echo Tops",
+//        "Cloud Ceiling ",
+//        "Visibility",
+//        "200mb Wind and Height",
+//        "250mb Wind and Height",
+//        "300mb Wind and Height",
+//        "500mb Vorticity, Wind, and Height",
+//        "500mb Temperature, Wind and Height",
+//        "700mb Relative Humidity, Height and Omega",
+//        "850mb Temperature, Wind and Height",
+//        "850mb Vorticity, Wind and Height",
+//        "850mb Height, Precipitable Water and Wind",
+//        "850mb Vorticity, 500mb Height, 200mb Wind",
+//        "925mb Temperature, Wind and Height"
+//    )
+
+    val paramsRrfs = listOf(
         "precip_p01",
         "precip_p03",
         "precip_p06",
@@ -551,6 +655,8 @@ internal object UtilityModelNcepInterface {
         "precip_p36",
         "precip_p48",
         "precip_p60",
+        "precip_p72",
+        "precip_p84",
         "precip_ptot",
         "precip_rate_type",
         "sim_radar_1km",
@@ -571,6 +677,7 @@ internal object UtilityModelNcepInterface {
         "helicity_1km",
         "helicity_3km",
         "max_updraft_hlcy",
+        "accu_max_updraft_hlcy",
         "echo_top",
         "ceiling",
         "vis",
@@ -587,7 +694,7 @@ internal object UtilityModelNcepInterface {
         "925_temp_ht"
     )
 
-    val labelsNamHires = listOf(
+    val labelsRrfs = listOf(
         "Total Precipitation every hour",
         "Total Precipitation every 3 hours",
         "Total Precipitation every 6 hours",
@@ -596,10 +703,12 @@ internal object UtilityModelNcepInterface {
         "Total Precipitation every 36 hours",
         "Total Precipitation every 48 hours",
         "Total Precipitation every 60 hours",
+        "Total Precipitation every 72 hours",
+        "Total Precipitation every 84 hours",
         "Total Accumulated Precipitation of Period",
-        "Precip Rate(IN/HR), 1000-500MB Thickness",
+        "Precipitation Rate",
         "Simulated Radar Reflectivity 1km",
-        "Composite Radar Reflectivity",
+        "Simulated Composite Radar Reflectivity",
         "Snow Depth Change from F00",
         "MSLP, 1000-500mb thickness, 3-hourly total precipitation",
         "MSLP, 1000-850mb thickness, 3-hourly total precipitation",
@@ -615,7 +724,8 @@ internal object UtilityModelNcepInterface {
         "Surface-Based Convective Available Potential Energy and Convective Inhibition",
         "0-1km Helicity and Storm Motion",
         "0-3km Helicity and Storm Motion",
-        "Max 2-5km Updraft Helicity ",
+        "max 2-5km Updraft Helicity ",
+        "Acccumulated Max 2-5km Updraft Helicity ",
         "Echo Tops",
         "Cloud Ceiling ",
         "Visibility",
@@ -625,11 +735,7 @@ internal object UtilityModelNcepInterface {
         "500mb Vorticity, Wind, and Height",
         "500mb Temperature, Wind and Height",
         "700mb Relative Humidity, Height and Omega",
-        "850mb Temperature, Wind and Height",
-        "850mb Vorticity, Wind and Height",
-        "850mb Height, Precipitable Water and Wind",
-        "850mb Vorticity, 500mb Height, 200mb Wind",
-        "925mb Temperature, Wind and Height"
+        "850mb Temperature, Wind and Height"
     )
 
     val paramsSref = listOf(
