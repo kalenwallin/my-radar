@@ -2,6 +2,10 @@
 
 # Developer ChangeLog
 
+## 56003 2026_11_07
+
+*
+
 ## 56002 2026_11_07
 
 * fix: handle bad input in nexrad wpc fronts (try #2)
