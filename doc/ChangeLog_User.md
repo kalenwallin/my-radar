@@ -8,7 +8,7 @@ Please also
 review [Upcoming changes](https://gitlab.com/joshua.tee/wxl23/-/blob/master/doc/UPCOMING_CHANGES.md)
 impacting all or some users.
 
-## 56002 2026_11_07 (BETA)
+## 56002 2026_11_09
 
 * fix: handle bad input in nexrad wpc fronts (try #2)
 * fix: [NCEP Models major changes](https://mag.ncep.noaa.gov/version_updates.php)
