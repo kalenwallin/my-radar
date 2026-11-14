@@ -43,6 +43,7 @@ class SimpleRadarLegendView @JvmOverloads constructor(
         // Labels under the bar are weighted to these ranges (see activity_simple_radar.xml):
         // light 5-30, moderate 30-45, heavy 45-55, severe 55-70
         const val MIN_DBZ = 5.0f
+        const val MODERATE_DBZ = 30.0f
         const val MAX_DBZ = 70.0f
         private const val REFLECTIVITY_PALETTE = 94
     }

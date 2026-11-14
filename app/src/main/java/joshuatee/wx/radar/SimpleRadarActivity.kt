@@ -119,6 +119,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         // "" means "use the radar nearest to the device"
         private const val PREF_SITE = "SIMPLE_RADAR_SITE"
         private const val PREF_HIDDEN_SITES = "SIMPLE_RADAR_HIDDEN_SITES"
+        private const val PREF_SHOW_LIGHT = "SIMPLE_RADAR_SHOW_LIGHT"
         private const val PREF_INITIALIZED = "SIMPLE_RADAR_INITIALIZED"
         private const val PRODUCT = "N0Q"
 
@@ -255,6 +256,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradState.render.hiddenRadarSites = Utility.readPref(this, PREF_HIDDEN_SITES, "")
             .split(",").filter { it.isNotEmpty() }.toSet()
+        nexradState.render.data.radarBuffers.captureReflectivity = true
+        updateLightPrecipitation()
         NexradDraw.initGlView(0, nexradState, this, changeListener)
         with(nexradState.surface) {
             // the surface view hides "its" toolbars while panning; give it a spare one
@@ -288,11 +291,23 @@ class SimpleRadarActivity : VideoRecordActivity() {
         return true
     }
 
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.action_simple_radar_show_light)?.isChecked = showLightPrecipitation
+        return super.onPrepareOptionsMenu(menu)
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_simple_radar_refresh -> closeLoop()
 
             R.id.action_simple_radar_choose -> showRadarPicker()
+            R.id.action_simple_radar_show_light -> {
+                val show = !showLightPrecipitation
+                Utility.writePrefInt(this, PREF_SHOW_LIGHT, if (show) 1 else 0)
+                item.isChecked = show
+                updateLightPrecipitation()
+                nexradState.draw()
+            }
             R.id.action_simple_radar_full_app -> Route(this, WX::class.java)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -332,6 +347,13 @@ class SimpleRadarActivity : VideoRecordActivity() {
     //
     // Radar
     //
+
+    private val showLightPrecipitation get() = Utility.readPrefInt(this, PREF_SHOW_LIGHT, 0) == 1
+
+    private fun updateLightPrecipitation() {
+        nexradState.render.minimumReflectivityDbz =
+            if (showLightPrecipitation) null else SimpleRadarLegendView.MODERATE_DBZ
+    }
 
     private fun getContent(centerAfter: Boolean = false) {
         if (isLoopOpen) {
@@ -433,6 +455,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         while (neighborRenders.size <= slot) {
             val name = "simple" + neighborRenders.size
             neighborRenders.add(NexradRender(this, 0).also {
+                it.data.radarBuffers.captureReflectivity = true
                 it.state.indexString = name
                 it.state.timeStampId = name
             })

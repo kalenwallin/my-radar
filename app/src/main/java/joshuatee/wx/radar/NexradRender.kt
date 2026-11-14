@@ -91,6 +91,10 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     @Volatile
     var hiddenRadarSites: Set<String> = emptySet()
 
+    // Null keeps the full reflectivity range. Only the simple radar sets a display cutoff.
+    @Volatile
+    var minimumReflectivityDbz: Float? = null
+
     val visibleMosaicLayers get() = mosaicLayers.filter { it.render.state.rid !in hiddenRadarSites }
     val isRadarVisible get() = !state.hideRadar && state.rid !in hiddenRadarSites
 
@@ -260,7 +264,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         mosaicProgram = GLES20.glCreateProgram()
         GLES20.glAttachShader(
             mosaicProgram,
-            OpenGLShader.loadShader(GLES20.GL_VERTEX_SHADER, OpenGLShader.VS_SOLID_COLOR)
+            OpenGLShader.loadShader(GLES20.GL_VERTEX_SHADER, OpenGLShader.VS_RADAR_MOSAIC)
         )
         GLES20.glAttachShader(
             mosaicProgram,
@@ -307,7 +311,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             drawAreaOverlay(it.fillPositions, it.fillColors, it.fillVertexCount, GLES20.GL_TRIANGLES)
         }
         val layers = visibleMosaicLayers
-        if ((layers.isNotEmpty() || overlay != null) && !(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
+        if ((layers.isNotEmpty() || overlay != null || minimumReflectivityDbz != null) && !(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
             drawRadarMosaic(layers)
         } else if (!(state.displayHold && !RadarPreferences.showRadarWhenPan) && isRadarVisible) {
             for (it in 0 until chunkCount) {
@@ -448,9 +452,15 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         GLES20.glUseProgram(mosaicProgram)
         val mosaicPosition = GLES20.glGetAttribLocation(mosaicProgram, "vPosition")
         val mosaicColor = GLES20.glGetAttribLocation(mosaicProgram, "a_Color")
+        val mosaicReflectivity = GLES20.glGetAttribLocation(mosaicProgram, "a_Reflectivity")
         val mosaicMvp = GLES20.glGetUniformLocation(mosaicProgram, "uMVPMatrix")
         GLES20.glEnableVertexAttribArray(mosaicPosition)
         GLES20.glEnableVertexAttribArray(mosaicColor)
+        // Product 94 stores half-dBZ steps starting at -32 dBZ (30 dBZ is level 124).
+        GLES20.glUniform1f(
+            GLES20.glGetUniformLocation(mosaicProgram, "u_MinReflectivity"),
+            minimumReflectivityDbz?.let { (it + 32.0f) * 2.0f } ?: 0.0f
+        )
         GLES20.glUniform3f(
             GLES20.glGetUniformLocation(mosaicProgram, "u_Bg"),
             state.bgColorFRed,
@@ -473,13 +483,15 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                 layer.render.data.radarBuffers,
                 layer.render.radarBinCount,
                 mosaicPosition,
-                mosaicColor
+                mosaicColor,
+                mosaicReflectivity
             )
         }
         if (isRadarVisible) {
             GLES20.glUniformMatrix4fv(mosaicMvp, 1, false, matrixProjectionAndView, 0)
-            drawRadarBuffers(data.radarBuffers, totalBinsOgl, mosaicPosition, mosaicColor)
+            drawRadarBuffers(data.radarBuffers, totalBinsOgl, mosaicPosition, mosaicColor, mosaicReflectivity)
         }
+        GLES20.glDisableVertexAttribArray(mosaicReflectivity)
         GLES20.glUseProgram(OpenGLShader.sp_SolidColor)
         GLES20.glEnableVertexAttribArray(positionHandle)
         GLES20.glEnableVertexAttribArray(colorHandle)
@@ -502,10 +514,17 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         buffers: OglRadarBuffers,
         binCount: Int,
         positionAttribute: Int,
-        colorAttribute: Int
+        colorAttribute: Int,
+        reflectivityAttribute: Int
     ) {
         if (binCount <= 0) {
             return
+        }
+        if (buffers.captureReflectivity) {
+            GLES20.glEnableVertexAttribArray(reflectivityAttribute)
+        } else {
+            GLES20.glDisableVertexAttribArray(reflectivityAttribute)
+            GLES20.glVertexAttrib1f(reflectivityAttribute, 255.0f)
         }
         val chunks = binCount / breakSizeRadar + 1
         for (it in 0 until chunks) {
@@ -528,6 +547,13 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                     buffers.floatBuffer.slice().asFloatBuffer()
                 )
                 buffers.colorBuffer.position(it * breakSizeRadar * 12)
+                if (buffers.captureReflectivity) {
+                    buffers.reflectivityBuffer.position(it * breakSizeRadar * 4)
+                    GLES20.glVertexAttribPointer(
+                        reflectivityAttribute, 1, GLES20.GL_UNSIGNED_BYTE, false, 0,
+                        buffers.reflectivityBuffer
+                    )
+                }
                 GLES20.glVertexAttribPointer(
                     colorAttribute,
                     3,

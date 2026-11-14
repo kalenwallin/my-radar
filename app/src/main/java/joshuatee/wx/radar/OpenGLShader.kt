@@ -32,13 +32,29 @@ internal object OpenGLShader {
                 "  gl_FragColor = vec4(v_Color,1.0);" +
                 "}"
 
-    // simple radar mosaic: radar bins with no echo are filled with the background color,
-    // skip those so radars drawn underneath show through
+    const val VS_RADAR_MOSAIC =
+        "uniform mat4 uMVPMatrix;" +
+                "attribute vec4 vPosition;" +
+                "attribute vec3 a_Color;" +
+                "attribute float a_Reflectivity;" +
+                "varying vec3 v_Color;" +
+                "varying float v_Reflectivity;" +
+                "void main() {" +
+                "  gl_Position = uMVPMatrix * vPosition;" +
+                "  v_Color = a_Color;" +
+                "  v_Reflectivity = a_Reflectivity;" +
+                "}"
+
+    // Skip no-echo bins and intensities below the simple radar's display cutoff, so
+    // other radars and alert areas can show through. Colors alone cannot identify dBZ.
     const val FS_RADAR_MOSAIC =
         "precision mediump float;" +
                 "varying vec3 v_Color;" +
+                "varying float v_Reflectivity;" +
                 "uniform vec3 u_Bg;" +
+                "uniform float u_MinReflectivity;" +
                 "void main() {" +
+                "  if (v_Reflectivity < u_MinReflectivity) discard;" +
                 "  if (all(lessThan(abs(v_Color - u_Bg), vec3(0.0019)))) discard;" +
                 "  gl_FragColor = vec4(v_Color,1.0);" +
                 "}"

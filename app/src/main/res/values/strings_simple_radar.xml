@@ -49,6 +49,7 @@
     <string name="simple_radar_legend_severe">Severe</string>
     <string name="simple_radar_refresh">Refresh</string>
     <string name="simple_radar_choose">Choose radars</string>
+    <string name="simple_radar_show_light">Show light precipitation</string>
     <string name="simple_radar_choose_title">Choose radars</string>
     <string name="simple_radar_choose_subtitle">Select the radars you want to see on the map. Changes appear immediately.</string>
     <string name="simple_radar_choose_done">Done</string>

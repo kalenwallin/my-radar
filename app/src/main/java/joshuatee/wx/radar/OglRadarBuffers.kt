@@ -35,6 +35,12 @@ class OglRadarBuffers(var bgColor: Int) : OglBuffers() {
     var numRangeBins = 0
     var productCode = 94.toShort()
 
+    // Simple radar keeps the original 8-bit intensity alongside each vertex so filtering
+    // works independently of the chosen color palette, without decoding a scan again.
+    var captureReflectivity = false
+    var reflectivityBuffer: ByteBuffer = ByteBuffer.allocate(0)
+        private set
+
     val colormap: ColorPalette
         get() = ColorPalette.colorMap[productCode.toInt()]!!
 
@@ -66,10 +72,14 @@ class OglRadarBuffers(var bgColor: Int) : OglBuffers() {
         colorBuffer.order(ByteOrder.nativeOrder())
         floatBuffer.position(0)
         colorBuffer.position(0)
+        reflectivityBuffer.position(0)
     }
 
     fun initialize() {
         try {
+            if (captureReflectivity && reflectivityBuffer.capacity() < 4 * numberOfRadials * numRangeBins) {
+                reflectivityBuffer = ByteBuffer.allocateDirect(4 * numberOfRadials * numRangeBins)
+            }
             if (productCode == 37.toShort() || productCode == 38.toShort() || productCode == 41.toShort() || productCode == 57.toShort()) {
                 if (floatBuffer.capacity() < 32 * 464 * 464) {
                     floatBuffer = ByteBuffer.allocateDirect(32 * 464 * 464)
@@ -93,6 +103,9 @@ class OglRadarBuffers(var bgColor: Int) : OglBuffers() {
     }
 
     fun putColorsByIndex(colorIndex: Int, level: Int) {
+        if (captureReflectivity) {
+            reflectivityBuffer.put(colorIndex / 3, level.toByte())
+        }
         colorBuffer.put(
             colorIndex,
             colormap.redValues.get(level and 0xFF)
