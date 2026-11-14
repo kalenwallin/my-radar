@@ -86,6 +86,14 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     @Volatile
     var mosaicLayers: List<MosaicLayer> = listOf()
 
+    // Simple radar visibility is independent of downloaded scans, including loop/forecast frames.
+    // Empty by default so other radar screens keep drawing every layer.
+    @Volatile
+    var hiddenRadarSites: Set<String> = emptySet()
+
+    val visibleMosaicLayers get() = mosaicLayers.filter { it.render.state.rid !in hiddenRadarSites }
+    val isRadarVisible get() = !state.hideRadar && state.rid !in hiddenRadarSites
+
     //
     // Simple radar: shaded alert areas (watches, zone-based warnings) in this radar's projection.
     // Fills are drawn before the radar, which then skips its no-echo bins so they stay visible;
@@ -298,10 +306,10 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         overlay?.let {
             drawAreaOverlay(it.fillPositions, it.fillColors, it.fillVertexCount, GLES20.GL_TRIANGLES)
         }
-        val layers = mosaicLayers
+        val layers = visibleMosaicLayers
         if ((layers.isNotEmpty() || overlay != null) && !(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
             drawRadarMosaic(layers)
-        } else if (!(state.displayHold && !RadarPreferences.showRadarWhenPan) && !state.hideRadar) {
+        } else if (!(state.displayHold && !RadarPreferences.showRadarWhenPan) && isRadarVisible) {
             for (it in 0 until chunkCount) {
                 radarChunkCnt = if (it < chunkCount - 1) {
                     breakSizeRadar * 6
@@ -468,7 +476,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                 mosaicColor
             )
         }
-        if (!state.hideRadar) {
+        if (isRadarVisible) {
             GLES20.glUniformMatrix4fv(mosaicMvp, 1, false, matrixProjectionAndView, 0)
             drawRadarBuffers(data.radarBuffers, totalBinsOgl, mosaicPosition, mosaicColor)
         }

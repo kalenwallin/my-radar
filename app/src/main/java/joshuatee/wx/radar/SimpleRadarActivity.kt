@@ -40,7 +40,7 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.RadioButton
+import android.widget.CheckBox
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.Toolbar
@@ -118,6 +118,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
     companion object {
         // "" means "use the radar nearest to the device"
         private const val PREF_SITE = "SIMPLE_RADAR_SITE"
+        private const val PREF_HIDDEN_SITES = "SIMPLE_RADAR_HIDDEN_SITES"
         private const val PREF_INITIALIZED = "SIMPLE_RADAR_INITIALIZED"
         private const val PRODUCT = "N0Q"
 
@@ -147,7 +148,6 @@ class SimpleRadarActivity : VideoRecordActivity() {
         private const val CLOCK_INTERVAL_MS = 30 * 1000L
         private const val OLD_SCAN_MINUTES = 15
         private const val LOCATION_REQUEST_CODE = 2
-        private const val PICKER_SITE_COUNT = 8
         private val PICKER_ACCENT = Color.rgb(61, 220, 132)
 
         // most dangerous first; the banner shows the first one that covers the user
@@ -253,6 +253,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
         }
         turnOnWarningsOnce()
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
+        nexradState.render.hiddenRadarSites = Utility.readPref(this, PREF_HIDDEN_SITES, "")
+            .split(",").filter { it.isNotEmpty() }.toSet()
         NexradDraw.initGlView(0, nexradState, this, changeListener)
         with(nexradState.surface) {
             // the surface view hides "its" toolbars while panning; give it a spare one
@@ -388,12 +390,16 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // Nearby radars
     //
 
+    // Both the map and the picker use this same default set, even when some sites are hidden.
+    private fun defaultNeighborSites(): List<Site> =
+        RadarSites.getNearest(userLatLon, MAX_NEIGHBORS + 1, includeTdwr = false)
+            .filter { it.codeName != nexradState.radarSite && it.distance <= NEIGHBOR_RANGE_MILES }
+            .take(MAX_NEIGHBORS)
+
     // Pick the radars around the user (other than the main one). Returns true if the set changed.
     private fun updateNeighbors(): Boolean {
         val main = nexradState.radarSite
-        val sites = RadarSites.getNearest(userLatLon, MAX_NEIGHBORS + 1, includeTdwr = false)
-            .filter { it.codeName != main && it.distance <= NEIGHBOR_RANGE_MILES }
-            .take(MAX_NEIGHBORS)
+        val sites = defaultNeighborSites()
             .sortedByDescending { it.distance }
             .map { it.codeName }
         if (main == neighborsMainSite && sites == neighbors.map { it.site }) {
@@ -496,50 +502,45 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     private val isAutomaticSite get() = Utility.readPref(this, PREF_SITE, "") == ""
 
-    // "Choose a radar": a bottom sheet with "Nearest to me" and the radars around the user, each
-    // a tappable card. The current choice is outlined in green with a check.
+    private fun isSiteVisible(site: String): Boolean = site !in nexradState.render.hiddenRadarSites
+
+    private fun hasVisibleSites(): Boolean =
+        isSiteVisible(nexradState.radarSite) || neighbors.any { isSiteVisible(it.site) }
+
+    // Checkboxes control the existing mosaic; the projection, map position and timeline stay put.
     private fun showRadarPicker() {
-        val automatic = isAutomaticSite
         val current = nexradState.radarSite
-        val nearest = RadarSites.getNearestCode(userLatLon)
-        var sites = RadarSites.getNearest(userLatLon, PICKER_SITE_COUNT, includeTdwr = false)
-        // a radar picked somewhere else stays on the list so it can show as selected
-        if (!automatic && sites.none { it.codeName == current }) {
-            val latLon = RadarSites.getLatLon(current)
-            sites = listOf(Site.fromLatLon(current, latLon, LatLon.distance(userLatLon, latLon))) + sites
-        }
+        val latLon = RadarSites.getLatLon(current)
+        val sites = (listOf(Site.fromLatLon(current, latLon, LatLon.distance(userLatLon, latLon))) +
+                defaultNeighborSites()).sortedBy { it.distance }
         val dialog = BottomSheetDialog(this, R.style.SimpleRadarSheet)
         val sheet = layoutInflater.inflate(R.layout.simple_radar_picker, null)
         val list = sheet.findViewById<LinearLayout>(R.id.simple_radar_picker_list)
-        addPickerOption(
-            list,
-            R.drawable.ic_my_location_24dp,
-            getString(R.string.simple_radar_choose_auto),
-            getString(R.string.simple_radar_choose_auto_detail, friendlyName(nearest)),
-            selected = automatic
-        ) {
-            dialog.dismiss()
-            if (!automatic) {
-                Utility.writePref(this, PREF_SITE, "")
-                changeRadarSite(nearest)
-            }
-        }
         sites.forEach { site ->
-            val selected = !automatic && site.codeName == current
             addPickerOption(
                 list,
                 R.drawable.ic_simple_radar_site_24dp,
                 friendlyName(site.codeName),
                 getString(R.string.simple_radar_choose_distance, site.distance),
-                selected
-            ) {
-                dialog.dismiss()
-                if (!selected) {
-                    Utility.writePref(this, PREF_SITE, site.codeName)
-                    changeRadarSite(site.codeName)
+                isSiteVisible(site.codeName)
+            ) { card ->
+                val hidden = nexradState.render.hiddenRadarSites.toMutableSet()
+                if (!hidden.add(site.codeName)) {
+                    hidden.remove(site.codeName)
+                }
+                nexradState.render.hiddenRadarSites = hidden.toSet()
+                Utility.writePref(this, PREF_HIDDEN_SITES, hidden.sorted().joinToString(","))
+                updatePickerOption(card, isSiteVisible(site.codeName))
+                nexradState.draw()
+                val state = loop
+                if (isLoopOpen && state != null) {
+                    showFrameStatus(state, state.index)
+                } else {
+                    updateStatus()
                 }
             }
         }
+        sheet.findViewById<View>(R.id.simple_radar_picker_done).setOnClickListener { dialog.dismiss() }
         dialog.setContentView(sheet)
         dialog.behavior.skipCollapsed = true
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -552,13 +553,32 @@ class SimpleRadarActivity : VideoRecordActivity() {
         title: String,
         detail: String,
         selected: Boolean,
-        onPick: () -> Unit
+        onPick: (MaterialCardView) -> Unit
     ) {
         val card = layoutInflater.inflate(R.layout.simple_radar_picker_option, list, false) as MaterialCardView
         card.findViewById<TextView>(R.id.simple_radar_option_title).text = title
         card.findViewById<TextView>(R.id.simple_radar_option_detail).text = detail
         val iconView = card.findViewById<ImageView>(R.id.simple_radar_option_icon)
         iconView.setImageResource(icon)
+        card.isCheckable = true
+        card.checkedIcon = null
+        updatePickerOption(card, selected)
+        card.contentDescription = "$title, $detail"
+        ViewCompat.setAccessibilityDelegate(card, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = CheckBox::class.java.name
+                info.isCheckable = true
+                info.isChecked = card.isChecked
+            }
+        })
+        card.setOnClickListener { onPick(card) }
+        list.addView(card)
+    }
+
+    private fun updatePickerOption(card: MaterialCardView, selected: Boolean) {
+        card.isChecked = selected
+        val iconView = card.findViewById<ImageView>(R.id.simple_radar_option_icon)
         if (selected) {
             card.setCardBackgroundColor(Color.rgb(30, 58, 51))
             card.strokeColor = PICKER_ACCENT
@@ -567,22 +587,17 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 ColorStateList.valueOf(PICKER_ACCENT)
             iconView.imageTintList = ColorStateList.valueOf(Color.rgb(10, 22, 34))
             card.findViewById<ImageView>(R.id.simple_radar_option_check)
-                .setImageResource(R.drawable.simple_radar_radio_on)
+                .setImageResource(R.drawable.simple_radar_checkbox_on)
         } else {
+            card.setCardBackgroundColor(Color.rgb(31, 41, 52))
+            card.strokeColor = Color.argb(31, 255, 255, 255)
+            card.strokeWidth = resources.displayMetrics.density.roundToInt()
+            card.findViewById<View>(R.id.simple_radar_option_icon_bg).backgroundTintList =
+                ColorStateList.valueOf(Color.rgb(42, 54, 68))
             iconView.imageTintList = ColorStateList.valueOf(Color.WHITE)
+            card.findViewById<ImageView>(R.id.simple_radar_option_check)
+                .setImageResource(R.drawable.simple_radar_checkbox_off)
         }
-        card.contentDescription = "$title, $detail"
-        // read out as a radio button, checked or not
-        ViewCompat.setAccessibilityDelegate(card, object : AccessibilityDelegateCompat() {
-            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
-                super.onInitializeAccessibilityNodeInfo(host, info)
-                info.className = RadioButton::class.java.name
-                info.isCheckable = true
-                info.isChecked = selected
-            }
-        })
-        card.setOnClickListener { onPick() }
-        list.addView(card)
     }
 
     // "NE, Omaha" -> "Omaha, NE"
@@ -868,7 +883,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
     }
 
     private fun showLoopStatus(text: String, isForecast: Boolean) {
-        statusView.text = text
+        statusView.text = if (hasVisibleSites()) text else getString(R.string.simple_radar_none_selected)
         statusView.setTextColor(
             if (isForecast) SimpleRadarTimelineView.FORECAST_COLOR else Color.argb(242, 255, 255, 255)
         )
@@ -979,15 +994,16 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     private fun updateTitle() {
         title = friendlyName(nexradState.radarSite)
-        toolbar.subtitle = if (isAutomaticSite) {
-            getString(R.string.simple_radar_subtitle_nearest)
-        } else {
-            getString(R.string.simple_radar_subtitle_picked)
-        }
+        toolbar.subtitle = getString(R.string.simple_radar_subtitle)
     }
 
     private fun updateStatus() {
         if (isLoopOpen) {
+            return
+        }
+        if (!hasVisibleSites()) {
+            statusView.text = getString(R.string.simple_radar_none_selected)
+            statusView.setTextColor(Color.argb(242, 255, 255, 255))
             return
         }
         if (loadFailed || latestScanMillis == 0L) {
@@ -1008,10 +1024,9 @@ class SimpleRadarActivity : VideoRecordActivity() {
             formatTime(latestScanMillis),
             ago
         )
-        val radarCount = 1 + nexradState.render.mosaicLayers.size
-        if (radarCount > 1) {
-            text += " · " + resources.getQuantityString(R.plurals.simple_radar_count, radarCount, radarCount)
-        }
+        val render = nexradState.render
+        val radarCount = (if (render.isRadarVisible) 1 else 0) + render.visibleMosaicLayers.size
+        text += " · " + resources.getQuantityString(R.plurals.simple_radar_count, radarCount, radarCount)
         statusView.text = text
         statusView.setTextColor(if (isOld) Color.rgb(255, 183, 77) else Color.argb(242, 255, 255, 255))
     }

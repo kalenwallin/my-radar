@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Simple radar: "Choose a radar" bottom sheet. Options are added in code
+<!-- Simple radar: "Choose radars" bottom sheet. Options are added in code
      (simple_radar_picker_option.xml, see SimpleRadarActivity.showRadarPicker). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -36,6 +36,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:layout_weight="1"
         android:paddingStart="16dp"
         android:paddingEnd="16dp">
 
@@ -45,4 +46,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
     </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/simple_radar_picker_done"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:text="@string/simple_radar_choose_done"
+        android:textColor="#3DDC84" />
 </LinearLayout>
