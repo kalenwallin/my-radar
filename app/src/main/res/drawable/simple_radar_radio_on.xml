@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple radar picker: the selected option (green circle with a check). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#3DDC84"
+        android:pathData="M12,2a10,10 0 1,1 0,20a10,10 0 1,1 0,-20z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M7.5,12.4l3,3l6,-6.4"
+        android:strokeWidth="2.4"
+        android:strokeColor="#0A1622"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

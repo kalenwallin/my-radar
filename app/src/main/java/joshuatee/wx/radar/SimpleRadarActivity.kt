@@ -38,13 +38,21 @@ import android.text.style.ForegroundColorSpan
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.Toolbar
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import joshuatee.wx.R
 import joshuatee.wx.WX
 import joshuatee.wx.external.ExternalPolygon
@@ -54,9 +62,9 @@ import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.objects.PolygonWarningType
 import joshuatee.wx.objects.Route
+import joshuatee.wx.objects.Site
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.settings.UtilityLocation
-import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
 import joshuatee.wx.util.UtilityLog
@@ -140,6 +148,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         private const val OLD_SCAN_MINUTES = 15
         private const val LOCATION_REQUEST_CODE = 2
         private const val PICKER_SITE_COUNT = 8
+        private val PICKER_ACCENT = Color.rgb(61, 220, 132)
 
         // most dangerous first; the banner shows the first one that covers the user
         private val bannerWarnings = listOf(
@@ -487,26 +496,93 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     private val isAutomaticSite get() = Utility.readPref(this, PREF_SITE, "") == ""
 
+    // "Choose a radar": a bottom sheet with "Nearest to me" and the radars around the user, each
+    // a tappable card. The current choice is outlined in green with a check.
     private fun showRadarPicker() {
-        val sites = RadarSites.getNearest(userLatLon, PICKER_SITE_COUNT, includeTdwr = false)
-        val labels = listOf(getString(R.string.simple_radar_choose_auto)) + sites.map {
-            getString(
-                R.string.simple_radar_choose_site,
-                friendlyName(it.codeName),
-                it.distance
-            )
+        val automatic = isAutomaticSite
+        val current = nexradState.radarSite
+        val nearest = RadarSites.getNearestCode(userLatLon)
+        var sites = RadarSites.getNearest(userLatLon, PICKER_SITE_COUNT, includeTdwr = false)
+        // a radar picked somewhere else stays on the list so it can show as selected
+        if (!automatic && sites.none { it.codeName == current }) {
+            val latLon = RadarSites.getLatLon(current)
+            sites = listOf(Site.fromLatLon(current, latLon, LatLon.distance(userLatLon, latLon))) + sites
         }
-        ObjectDialogue(this, labels, getString(R.string.simple_radar_choose_title)) { dialog, index ->
-            if (index == 0) {
-                Utility.writePref(this, PREF_SITE, "")
-                changeRadarSite(RadarSites.getNearestCode(userLatLon))
-            } else {
-                val site = sites[index - 1].codeName
-                Utility.writePref(this, PREF_SITE, site)
-                changeRadarSite(site)
-            }
+        val dialog = BottomSheetDialog(this, R.style.SimpleRadarSheet)
+        val sheet = layoutInflater.inflate(R.layout.simple_radar_picker, null)
+        val list = sheet.findViewById<LinearLayout>(R.id.simple_radar_picker_list)
+        addPickerOption(
+            list,
+            R.drawable.ic_my_location_24dp,
+            getString(R.string.simple_radar_choose_auto),
+            getString(R.string.simple_radar_choose_auto_detail, friendlyName(nearest)),
+            selected = automatic
+        ) {
             dialog.dismiss()
-        }.show()
+            if (!automatic) {
+                Utility.writePref(this, PREF_SITE, "")
+                changeRadarSite(nearest)
+            }
+        }
+        sites.forEach { site ->
+            val selected = !automatic && site.codeName == current
+            addPickerOption(
+                list,
+                R.drawable.ic_simple_radar_site_24dp,
+                friendlyName(site.codeName),
+                getString(R.string.simple_radar_choose_distance, site.distance),
+                selected
+            ) {
+                dialog.dismiss()
+                if (!selected) {
+                    Utility.writePref(this, PREF_SITE, site.codeName)
+                    changeRadarSite(site.codeName)
+                }
+            }
+        }
+        dialog.setContentView(sheet)
+        dialog.behavior.skipCollapsed = true
+        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        dialog.show()
+    }
+
+    private fun addPickerOption(
+        list: LinearLayout,
+        icon: Int,
+        title: String,
+        detail: String,
+        selected: Boolean,
+        onPick: () -> Unit
+    ) {
+        val card = layoutInflater.inflate(R.layout.simple_radar_picker_option, list, false) as MaterialCardView
+        card.findViewById<TextView>(R.id.simple_radar_option_title).text = title
+        card.findViewById<TextView>(R.id.simple_radar_option_detail).text = detail
+        val iconView = card.findViewById<ImageView>(R.id.simple_radar_option_icon)
+        iconView.setImageResource(icon)
+        if (selected) {
+            card.setCardBackgroundColor(Color.rgb(30, 58, 51))
+            card.strokeColor = PICKER_ACCENT
+            card.strokeWidth = (2 * resources.displayMetrics.density).roundToInt()
+            card.findViewById<View>(R.id.simple_radar_option_icon_bg).backgroundTintList =
+                ColorStateList.valueOf(PICKER_ACCENT)
+            iconView.imageTintList = ColorStateList.valueOf(Color.rgb(10, 22, 34))
+            card.findViewById<ImageView>(R.id.simple_radar_option_check)
+                .setImageResource(R.drawable.simple_radar_radio_on)
+        } else {
+            iconView.imageTintList = ColorStateList.valueOf(Color.WHITE)
+        }
+        card.contentDescription = "$title, $detail"
+        // read out as a radio button, checked or not
+        ViewCompat.setAccessibilityDelegate(card, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = RadioButton::class.java.name
+                info.isCheckable = true
+                info.isChecked = selected
+            }
+        })
+        card.setOnClickListener { onPick() }
+        list.addView(card)
     }
 
     // "NE, Omaha" -> "Omaha, NE"

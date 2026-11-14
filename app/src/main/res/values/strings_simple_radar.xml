@@ -51,8 +51,10 @@
     <string name="simple_radar_refresh">Refresh</string>
     <string name="simple_radar_choose">Change radar</string>
     <string name="simple_radar_choose_title">Choose a radar</string>
-    <string name="simple_radar_choose_auto">Nearest to me (automatic)</string>
-    <string name="simple_radar_choose_site">%1$s · %2$d mi away</string>
+    <string name="simple_radar_choose_subtitle">The map centers on this radar. Radars nearby still fill in around it.</string>
+    <string name="simple_radar_choose_auto">Nearest to me</string>
+    <string name="simple_radar_choose_auto_detail">Changes as you move · now %1$s</string>
+    <string name="simple_radar_choose_distance">%1$d mi away</string>
     <string name="simple_radar_full_app">Open full app</string>
     <string name="simple_radar_warning_here">%1$s for your location</string>
     <string name="simple_radar_warning_until">Until %1$s · tap to read</string>

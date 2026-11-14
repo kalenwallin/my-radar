@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/simple_radar_top_scrim"
             android:minHeight="?attr/actionBarSize"
-            app:popupTheme="@style/ThemeOverlay.MaterialComponents.Dark"
+            app:popupTheme="@style/SimpleRadarMenu"
             app:subtitleTextColor="#CCFFFFFF"
             app:titleTextColor="#FFFFFFFF" />
 
