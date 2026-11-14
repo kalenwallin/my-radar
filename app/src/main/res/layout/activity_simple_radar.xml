@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Simple radar: a single full-screen radar with a title, an optional warning
+    Simple radar: a full-screen radar mosaic with a title, an optional warning
     banner and a small control card. See radar/SimpleRadarActivity.kt.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -102,6 +102,42 @@
             android:textSize="13sp"
             android:visibility="gone" />
 
+        <!-- While the loop is open: past hour / forecast slider and the way back to live radar -->
+        <LinearLayout
+            android:id="@+id/simple_radar_timeline_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <joshuatee.wx.radar.SimpleRadarTimelineView
+                android:id="@+id/simple_radar_timeline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <!-- Leaves the loop and goes back to the newest radar picture -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/simple_radar_live"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="12dp"
+                android:backgroundTint="#2A3644"
+                android:contentDescription="@string/simple_radar_live_description"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/simple_radar_live"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="15sp"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/simple_radar_status"
             android:layout_width="match_parent"
@@ -175,11 +211,33 @@
                 android:text="@string/simple_radar_play"
                 android:textAllCaps="false"
                 android:textColor="#0A1622"
-                android:textSize="16sp"
+                app:autoSizeMaxTextSize="16sp"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeStepGranularity="1sp"
+                app:autoSizeTextType="uniform"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/ic_play_arrow_24dp_white"
                 app:iconGravity="textStart"
                 app:iconTint="#0A1622" />
+
+            <!-- Playback speed while the loop is open; tap to cycle -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/simple_radar_speed"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="12dp"
+                android:backgroundTint="#2A3644"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="16sp"
+                android:visibility="gone"
+                app:cornerRadius="14dp" />
 
             <!-- Icon-only, like the "my location" button in map apps -->
             <com.google.android.material.button.MaterialButton

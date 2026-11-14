@@ -59,20 +59,26 @@ import joshuatee.wx.settings.UtilityLocation
 import joshuatee.wx.ui.ObjectDialogue
 import joshuatee.wx.util.Utility
 import joshuatee.wx.util.UtilityImg
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.objects.ProjectionType
 import joshuatee.wx.util.ProjectionNumbers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDate
@@ -85,6 +91,7 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 class SimpleRadarActivity : VideoRecordActivity() {
 
@@ -92,8 +99,9 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // A streamlined radar screen and the app's start screen. It shows base reflectivity
     // from the radar nearest to the device (unless the user picks one) with the other
     // radars around the user drawn underneath it, the device location, warning outlines,
-    // a plain color key, a "play last hour" loop and a banner when a warning covers the
-    // user's location. Everything else lives in the full app (WX).
+    // a plain color key, a loop of the past hour that runs on into a forecast for the next
+    // hour (SimpleRadarNowcast) and a banner when a warning covers the user's location.
+    // Everything else lives in the full app (WX).
     //
     // The drawing reuses the regular radar stack (NexradStatePane / NexradRender);
     // its prefs are kept separate so it never changes the full radar's site or view.
@@ -118,6 +126,15 @@ class SimpleRadarActivity : VideoRecordActivity() {
         private const val MAX_FRAMES = 12
         private const val FRAME_MATCH_MS = 8 * 60 * 1000L
 
+        // playback speed (index into SPEEDS), remembered between visits
+        private const val PREF_SPEED = "SIMPLE_RADAR_SPEED"
+        private val SPEEDS = floatArrayOf(0.5f, 1.0f, 2.0f)
+        private val SPEED_LABELS = intArrayOf(
+            R.string.simple_radar_speed_half,
+            R.string.simple_radar_speed_normal,
+            R.string.simple_radar_speed_double
+        )
+
         private const val REFRESH_INTERVAL_MS = 2 * 60 * 1000L
         private const val CLOCK_INTERVAL_MS = 30 * 1000L
         private const val OLD_SCAN_MINUTES = 15
@@ -141,6 +158,11 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     private lateinit var nexradState: NexradStatePane
     private lateinit var statusView: TextView
+    private lateinit var timeline: SimpleRadarTimelineView
+    private lateinit var timelineRow: View
+    private lateinit var speedButton: MaterialButton
+    private lateinit var liveButton: MaterialButton
+    private var speedIndex = 1
     private lateinit var playButton: MaterialButton
     private lateinit var warningBanner: LinearLayout
     private lateinit var warningTitle: TextView
@@ -153,7 +175,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val handler = Handler(Looper.getMainLooper())
-    private var animationJob: Job? = null
+    private var loopJob: Job? = null
     private var warningJob: Job? = null
     private var neighborJob: Job? = null
     private var frameFiles = listOf<String>()
@@ -172,7 +194,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // data holders reused by slot; each has its own file name so downloads don't collide
     private val neighborRenders = mutableListOf<NexradRender>()
 
-    private class LoopFrame(val mainFile: String, val neighborFiles: List<String?>)
+    // timeMillis is the main radar's scan time
+    private class LoopFrame(val timeMillis: Long, val mainFile: String, val neighborFiles: List<String?>)
 
     // where the user is: GPS when allowed, otherwise the location saved in the full app's settings (west longitudes negative)
     private lateinit var userLatLon: LatLon
@@ -181,7 +204,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private var loadFailed = false
     private var warningUrl = ""
 
-    private val isAnimating get() = animationJob?.isActive == true
+    // the loop is open (loading, playing or paused)
+    private val isLoopOpen get() = loopJob?.isActive == true
 
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -191,13 +215,23 @@ class SimpleRadarActivity : VideoRecordActivity() {
         toolbar.overflowIcon?.setTint(Color.WHITE)
         toolbar.setOnClickListener { showRadarPicker() }
         statusView = findViewById(R.id.simple_radar_status)
+        timeline = findViewById(R.id.simple_radar_timeline)
+        timelineRow = findViewById(R.id.simple_radar_timeline_row)
+        speedButton = findViewById(R.id.simple_radar_speed)
+        liveButton = findViewById(R.id.simple_radar_live)
         playButton = findViewById(R.id.simple_radar_play)
         warningBanner = findViewById(R.id.simple_radar_warning)
         warningTitle = findViewById(R.id.simple_radar_warning_title)
         warningDetail = findViewById(R.id.simple_radar_warning_detail)
         alertKey = findViewById(R.id.simple_radar_alert_key)
         areaAlerts = SimpleRadarAlerts(applicationContext)
-        playButton.setOnClickListener { toggleAnimation() }
+        playButton.setOnClickListener { onPlayButton() }
+        liveButton.setOnClickListener { closeLoop() }
+        timeline.onScrubStart = { if (isPlaying) pauseLoop() }
+        timeline.onScrub = { scrubLoop(it) }
+        speedIndex = Utility.readPrefInt(this, PREF_SPEED, 1).coerceIn(0, SPEEDS.size - 1)
+        speedButton.setOnClickListener { changeSpeed() }
+        updateSpeedButton()
         findViewById<View>(R.id.simple_radar_my_location).setOnClickListener {
             requestFreshLocation()
             resetZoom()
@@ -245,7 +279,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_simple_radar_refresh -> stopAnimation()
+            R.id.action_simple_radar_refresh -> closeLoop()
 
             R.id.action_simple_radar_choose -> showRadarPicker()
             R.id.action_simple_radar_full_app -> Route(this, WX::class.java)
@@ -273,7 +307,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
     override fun onPause() {
         handler.removeCallbacks(refreshRunnable)
         handler.removeCallbacks(clockRunnable)
-        stopAnimation(after = null)
+        closeLoop(after = null)
         nexradState.onPause()
         super.onPause()
     }
@@ -289,7 +323,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
     //
 
     private fun getContent(centerAfter: Boolean = false) {
-        if (isAnimating) {
+        if (isLoopOpen) {
             return
         }
         updateTitle()
@@ -315,7 +349,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
             render.constructPolygons("", true)
             render.construct.locationDot(latLon.lat, latLon.lon, false)
         }) {
-            if (!isDestroyed && !isAnimating) {
+            if (!isDestroyed && !isLoopOpen) {
                 // A failed download leaves the previous file in place, which may be from another
                 // radar. Only show data whose header matches the selected site.
                 loadFailed = !isFromSite(render.wxglNexradLevel3, site)
@@ -402,7 +436,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
                     neighbor.takeIf { isFromSite(it.render.wxglNexradLevel3, it.site) }
                 }
             }.awaitAll().filterNotNull()
-            if (!isAnimating && neighbors === current) {
+            if (!isLoopOpen && neighbors === current) {
                 nexradState.render.mosaicLayers = loaded.map { it.layer }
                 nexradState.draw()
                 updateStatus()
@@ -443,7 +477,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private fun changeRadarSite(site: String) {
         nexradState.radarSite = site
         resetZoom()
-        stopAnimation { getContent(centerAfter = true) }
+        closeLoop { getContent(centerAfter = true) }
     }
 
     private fun pickRadarSite(): String {
@@ -485,78 +519,138 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // Loop
     //
 
-    private fun toggleAnimation() {
-        if (isAnimating) {
-            stopAnimation()
-        } else {
-            startAnimation()
+    // The loop is "open" from pressing Play until Live (or a refresh, a radar change or leaving
+    // the screen). While open it is playing or paused on a frame: the timeline slider picks a
+    // frame (and pauses), the speed button changes how fast it plays.
+
+    private enum class LoopMode { LIVE, LOADING, PLAYING, PAUSED }
+
+    // An open loop: the past hour's frames, then the forecast's once it's ready.
+    private class LoopState(val frames: List<LoopFrame>, val neighbors: List<Neighbor>) {
+        var forecast: SimpleRadarNowcast.Forecast? = null
+        var forecastDone = false
+
+        // which file each neighbor holder has decoded, so repeated frames aren't decoded again
+        val decoded = arrayOfNulls<String>(neighbors.size)
+
+        // the frame on screen (-1 before the first)
+        var index = -1
+
+        // frames picked on the timeline; only the newest pick matters
+        val scrubRequests = Channel<Int>(Channel.CONFLATED)
+        val latestIndex get() = frames.lastIndex
+        val count get() = frames.size + (forecast?.validTimes?.size ?: 0)
+
+        fun timeOf(index: Int): Long =
+            if (index < frames.size) frames[index].timeMillis else forecast!!.validTimes[index - frames.size]
+    }
+
+    private var loop: LoopState? = null
+    private var loopScope: CoroutineScope? = null
+    private var playJob: Job? = null
+
+    // one frame is drawn at a time (playing and the slider share the radar data holders)
+    private val frameLock = Mutex()
+
+    private val isPlaying get() = playJob?.isActive == true
+
+    private fun onPlayButton() {
+        val state = loop
+        when {
+            !isLoopOpen -> startLoop()
+            state == null -> closeLoop() // still loading: cancel
+            isPlaying -> pauseLoop()
+            else -> playLoop(state)
         }
     }
 
-    private fun startAnimation() {
-        setPlayButton(playing = true)
+    private fun startLoop() {
+        setLoopMode(LoopMode.LOADING)
         statusView.text = getString(R.string.simple_radar_loading_loop)
         val render = nexradState.render
         val site = nexradState.radarSite
         val loopNeighbors = neighbors
-        val frameDelay = UtilityImg.animInterval(this).toLong()
-        animationJob = scope.launch {
+        loopJob = scope.launch {
             // the loop decodes into the same holders, so let any refresh finish first
             neighborJob?.cancelAndJoin()
             val frames = withContext(Dispatchers.IO) { downloadLoop(site, loopNeighbors) }
             if (frames.size < 2) {
-                setPlayButton(playing = false)
+                deleteFrameFiles()
+                setLoopMode(LoopMode.LIVE)
                 statusView.text = getString(R.string.simple_radar_loop_unavailable)
                 return@launch
             }
             render.state.hideRadar = false
-            // which file each neighbor holder has decoded, so repeated frames aren't decoded again
-            val decoded = arrayOfNulls<String>(loopNeighbors.size)
-            while (isActive) {
-                for ((index, frame) in frames.withIndex()) {
-                    val start = SystemClock.uptimeMillis()
-                    withContext(Dispatchers.IO) {
-                        coroutineScope {
-                            launch { render.constructPolygons(frame.mainFile, true) }
-                            loopNeighbors.forEachIndexed { slot, neighbor ->
-                                val file = frame.neighborFiles[slot]
-                                if (file != null && file != decoded[slot]) {
-                                    launch {
-                                        neighbor.render.constructPolygons(file, true)
-                                        decoded[slot] = file
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    // a nearby radar with no scan close to this frame's time is left out of it
-                    render.mosaicLayers = loopNeighbors.filterIndexed { slot, neighbor ->
-                        frame.neighborFiles[slot] != null && isFromSite(neighbor.render.wxglNexradLevel3, neighbor.site)
-                    }.map { it.layer }
-                    nexradState.draw()
-                    statusView.text = getString(
-                        R.string.simple_radar_loop_frame,
-                        formatTime(render.wxglNexradLevel3.scanTimeMillis),
-                        index + 1,
-                        frames.size
-                    )
-                    val elapsed = SystemClock.uptimeMillis() - start
-                    // linger on the newest frame so it's clear where the loop ends
-                    val hold = if (index == frames.lastIndex) frameDelay * 2 else 0L
-                    delay(max(0L, frameDelay - elapsed) + hold)
+            val state = LoopState(frames, loopNeighbors)
+            loop = state
+            loopScope = this
+            updateTimeline(state)
+            // the forecast is worked out while the past hour plays and joins the loop when ready
+            launch {
+                state.forecast = makeForecast(site, loopNeighbors, frames)
+                state.forecastDone = true
+                updateTimeline(state)
+                if (state.index == state.latestIndex) {
+                    showFrameStatus(state, state.index)
                 }
+            }
+            playLoop(state)
+            // keeps the loop open until it's closed
+            for (index in state.scrubRequests) {
+                showFrame(state, index)
             }
         }
     }
 
-    // Stop the loop (if one is playing), wait for it to finish, clean up, then run `after`
-    // (by default reload the latest scans). Pass null to just update the status line.
-    private fun stopAnimation(after: (() -> Unit)? = { getContent() }) {
-        val job = animationJob
-        animationJob = null
+    // Play from the frame after the one on screen (from the start after the last one).
+    private fun playLoop(state: LoopState) {
+        val loopScope = loopScope ?: return
+        playJob?.cancel()
+        setLoopMode(LoopMode.PLAYING)
+        playJob = loopScope.launch {
+            var index = (state.index + 1) % state.count
+            while (isActive) {
+                val start = SystemClock.uptimeMillis()
+                showFrame(state, index)
+                val elapsed = SystemClock.uptimeMillis() - start
+                val frameDelay = frameDelayMillis()
+                // linger on the newest scan and the last forecast so it's clear where each part ends
+                val hold = if (index == state.latestIndex || index == state.count - 1) frameDelay * 2 else 0L
+                delay(max(0L, frameDelay - elapsed) + hold)
+                index = (index + 1) % state.count
+            }
+        }
+    }
+
+    private fun pauseLoop() {
+        if (loop == null) {
+            return
+        }
+        playJob?.cancel()
+        playJob = null
+        setLoopMode(LoopMode.PAUSED)
+    }
+
+    // A frame picked on the timeline: pause there.
+    private fun scrubLoop(index: Int) {
+        val state = loop ?: return
+        if (isPlaying) {
+            pauseLoop()
+        }
+        state.scrubRequests.trySend(index)
+    }
+
+    // Close the loop (if open), wait for it to finish, clean up, then run `after` (by default
+    // reload the latest scans). Pass null to just update the status line.
+    private fun closeLoop(after: (() -> Unit)? = { getContent() }) {
+        val job = loopJob
+        loopJob = null
+        loop = null
+        loopScope = null
+        playJob = null
         // cancel right away so a reload started after this call can't be overwritten by a loop frame
         job?.cancel()
-        setPlayButton(playing = false)
+        setLoopMode(LoopMode.LIVE)
         scope.launch {
             job?.join()
             deleteFrameFiles()
@@ -566,6 +660,170 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 updateStatus()
             }
         }
+    }
+
+    // Draw one frame of the loop: a past scan from each radar, or a forecast.
+    private suspend fun showFrame(state: LoopState, index: Int) = frameLock.withLock {
+        if (index !in 0 until state.count) {
+            return@withLock
+        }
+        // once started a frame is finished, so the map, status line and timeline always agree
+        withContext(NonCancellable) {
+            val render = nexradState.render
+            if (index < state.frames.size) {
+                val frame = state.frames[index]
+                withContext(Dispatchers.IO) {
+                    coroutineScope {
+                        launch { render.constructPolygons(frame.mainFile, true) }
+                        state.neighbors.forEachIndexed { slot, neighbor ->
+                            val file = frame.neighborFiles[slot]
+                            if (file != null && file != state.decoded[slot]) {
+                                launch {
+                                    neighbor.render.constructPolygons(file, true)
+                                    state.decoded[slot] = file
+                                }
+                            }
+                        }
+                    }
+                }
+                // a nearby radar with no scan close to this frame's time is left out of it
+                render.mosaicLayers = state.neighbors.filterIndexed { slot, neighbor ->
+                    frame.neighborFiles[slot] != null && isFromSite(neighbor.render.wxglNexradLevel3, neighbor.site)
+                }.map { it.layer }
+            } else {
+                val forecast = state.forecast!!
+                val step = index - state.frames.size
+                // the holders get forecast data, so past frames have to be decoded again
+                state.decoded.fill(null)
+                withContext(Dispatchers.Default) {
+                    coroutineScope {
+                        forecast.scans.forEachIndexed { radar, scan ->
+                            val values = forecast.frames[step][radar]
+                            if (scan != null && values != null) {
+                                val target = if (radar == 0) render else state.neighbors[radar - 1].render
+                                launch { target.constructFromBins(scan, values) }
+                            }
+                        }
+                    }
+                }
+                render.mosaicLayers = state.neighbors.filterIndexed { slot, _ ->
+                    forecast.frames[step][slot + 1] != null
+                }.map { it.layer }
+            }
+            nexradState.draw()
+            state.index = index
+            // while a finger is on the timeline its dot follows the finger
+            if (!timeline.isPressed) {
+                timeline.setCurrent(index)
+            }
+            showFrameStatus(state, index)
+        }
+    }
+
+    private fun updateTimeline(state: LoopState) {
+        timeline.setFrames(List(state.count) { state.timeOf(it) }, state.latestIndex)
+    }
+
+    private fun showFrameStatus(state: LoopState, index: Int) {
+        if (index < 0 || index >= state.count) {
+            return
+        }
+        val time = state.timeOf(index)
+        when {
+            index < state.latestIndex -> showLoopStatus(
+                getString(R.string.simple_radar_loop_past, formatTime(time), minutesAgo(time)),
+                isForecast = false
+            )
+
+            index == state.latestIndex -> showLoopStatus(
+                getString(
+                    if (state.forecastDone && state.forecast == null) {
+                        R.string.simple_radar_loop_no_forecast
+                    } else {
+                        R.string.simple_radar_loop_latest
+                    },
+                    formatTime(time)
+                ),
+                isForecast = false
+            )
+
+            else -> {
+                val minutes = ((time - System.currentTimeMillis()) / 60_000.0).roundToInt()
+                showLoopStatus(
+                    if (minutes <= 0) {
+                        getString(R.string.simple_radar_loop_forecast_now, formatTime(time))
+                    } else {
+                        getString(
+                            R.string.simple_radar_loop_forecast,
+                            formatTime(time),
+                            resources.getQuantityString(R.plurals.simple_radar_minutes, minutes, minutes)
+                        )
+                    },
+                    isForecast = true
+                )
+            }
+        }
+    }
+
+    // Forecast frames for the main radar and the nearby ones, from the loop's files.
+    // Null if there's nothing to forecast or it failed.
+    private suspend fun makeForecast(
+        site: String,
+        loopNeighbors: List<Neighbor>,
+        frames: List<LoopFrame>
+    ): SimpleRadarNowcast.Forecast? = try {
+        val radars = listOf(
+            SimpleRadarNowcast.RadarFiles(RadarSites.getLatLon(site), frames.map { it.mainFile })
+        ) + loopNeighbors.mapIndexed { slot, neighbor ->
+            SimpleRadarNowcast.RadarFiles(
+                RadarSites.getLatLon(neighbor.site),
+                frames.mapNotNull { it.neighborFiles[slot] }
+            )
+        }
+        SimpleRadarNowcast.forecast(applicationContext, radars, System.currentTimeMillis())
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        UtilityLog.handleException(e)
+        null
+    } catch (e: OutOfMemoryError) {
+        UtilityLog.handleException(e)
+        null
+    }
+
+    private fun showLoopStatus(text: String, isForecast: Boolean) {
+        statusView.text = text
+        statusView.setTextColor(
+            if (isForecast) SimpleRadarTimelineView.FORECAST_COLOR else Color.argb(242, 255, 255, 255)
+        )
+    }
+
+    private fun minutesAgo(millis: Long): String {
+        val minutes = ((System.currentTimeMillis() - millis) / 60_000).toInt()
+        return when {
+            minutes < 1 -> getString(R.string.simple_radar_just_now)
+            minutes >= 60 -> getString(R.string.simple_radar_over_an_hour)
+            else -> resources.getQuantityString(R.plurals.simple_radar_minutes_ago, minutes, minutes)
+        }
+    }
+
+    //
+    // Speed
+    //
+
+    // the app's animation speed setting, sped up or slowed down by the speed button
+    private fun frameDelayMillis(): Long = (UtilityImg.animInterval(this) / SPEEDS[speedIndex]).toLong()
+
+    private fun changeSpeed() {
+        speedIndex = (speedIndex + 1) % SPEEDS.size
+        Utility.writePrefInt(this, PREF_SPEED, speedIndex)
+        updateSpeedButton()
+    }
+
+    private fun updateSpeedButton() {
+        val label = getString(SPEED_LABELS[speedIndex])
+        speedButton.text = label
+        speedButton.contentDescription = getString(R.string.simple_radar_speed_description, label)
     }
 
     // List the main radar's frames from the last hour, match each nearby radar's frames to them
@@ -612,7 +870,10 @@ class SimpleRadarActivity : VideoRecordActivity() {
             val allFiles = (main + nearby.flatten()).filterNotNull().distinct()
             withContext(Dispatchers.Main) { frameFiles = allFiles }
             mainFrames.indices.mapNotNull { index ->
-                main[index]?.let { mainFile -> LoopFrame(mainFile, nearby.map { it[index] }) }
+                main[index]?.let { mainFile ->
+                    val scanTime = SimpleRadarNowcast.readHeader(this@SimpleRadarActivity, mainFile)?.timeMillis
+                    LoopFrame(scanTime ?: mainFrames[index].timeMillis, mainFile, nearby.map { it[index] })
+                }
             }
         }
 
@@ -621,14 +882,19 @@ class SimpleRadarActivity : VideoRecordActivity() {
         frameFiles = listOf()
     }
 
-    private fun setPlayButton(playing: Boolean) {
-        if (playing) {
-            playButton.text = getString(R.string.simple_radar_stop)
-            playButton.setIconResource(R.drawable.ic_stop_24dp_white)
-        } else {
-            playButton.text = getString(R.string.simple_radar_play)
-            playButton.setIconResource(R.drawable.ic_play_arrow_24dp_white)
+    private fun setLoopMode(mode: LoopMode) {
+        val (text, icon) = when (mode) {
+            LoopMode.LIVE -> R.string.simple_radar_play to R.drawable.ic_play_arrow_24dp_white
+            LoopMode.LOADING -> R.string.simple_radar_stop to R.drawable.ic_stop_24dp_white
+            LoopMode.PLAYING -> R.string.simple_radar_pause to R.drawable.ic_pause_24dp_white
+            LoopMode.PAUSED -> R.string.simple_radar_resume to R.drawable.ic_play_arrow_24dp_white
         }
+        playButton.text = getString(text)
+        playButton.setIconResource(icon)
+        val open = mode == LoopMode.PLAYING || mode == LoopMode.PAUSED
+        // the timeline row holds the Live button
+        timelineRow.visibility = if (open) View.VISIBLE else View.GONE
+        speedButton.visibility = if (open) View.VISIBLE else View.GONE
     }
 
     //
@@ -645,7 +911,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
     }
 
     private fun updateStatus() {
-        if (isAnimating) {
+        if (isLoopOpen) {
             return
         }
         if (loadFailed || latestScanMillis == 0L) {
@@ -680,7 +946,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     private val refreshRunnable = object : Runnable {
         override fun run() {
-            if (!isAnimating) {
+            if (!isLoopOpen) {
                 getContent()
             }
             handler.postDelayed(this, REFRESH_INTERVAL_MS)
@@ -934,7 +1200,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 centerOnUser()
             }
             nexradState.draw()
-            if (!isAnimating && updateNeighbors()) {
+            if (!isLoopOpen && updateNeighbors()) {
                 loadNeighbors()
             }
             // also refreshes the banner

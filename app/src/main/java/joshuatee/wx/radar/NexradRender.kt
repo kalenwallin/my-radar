@@ -192,6 +192,34 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         totalBinsOgl = totalBins
     }
 
+    // Simple radar forecast: draw 8-bit base reflectivity values made by SimpleRadarNowcast
+    // (laid out like the scan they came from) instead of a downloaded file.
+    @Synchronized
+    internal fun constructFromBins(scan: SimpleRadarNowcast.Scan, values: ByteArray) {
+        val buffers = data.radarBuffers
+        buffers.productCode = 94
+        buffers.binSize = NexradUtil.getBinSize(94)
+        if (buffers.floatBuffer.capacity() < 32 * scan.radials * scan.bins ||
+            buffers.colorBuffer.capacity() < 12 * scan.radials * scan.bins
+        ) {
+            buffers.numberOfRadials = scan.radials
+            buffers.numRangeBins = scan.bins
+            buffers.initialize()
+        }
+        buffers.setToPositionZero()
+        totalBins = SimpleRadarNowcast.createRadials(buffers, scan, values)
+        breakSize15 = 15000
+        chunkCount = 1
+        if (totalBins < breakSize15) {
+            breakSize15 = totalBins
+        } else {
+            chunkCount = totalBins / breakSize15
+            chunkCount += 1
+        }
+        buffers.setToPositionZero()
+        totalBinsOgl = totalBins
+    }
+
     override fun onSurfaceCreated(gl: GL10, config: EGLConfig) {
         state.bgColorFRed = Color.red(RadarPreferences.nexradBackgroundColor) / 255.0f
         state.bgColorFGreen = Color.green(RadarPreferences.nexradBackgroundColor) / 255.0f
