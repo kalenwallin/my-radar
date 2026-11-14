@@ -119,6 +119,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         // "" means "use the radar nearest to the device"
         private const val PREF_SITE = "SIMPLE_RADAR_SITE"
         private const val PREF_HIDDEN_SITES = "SIMPLE_RADAR_HIDDEN_SITES"
+        private const val PREF_ADDED_SITES = "SIMPLE_RADAR_ADDED_SITES"
         private const val PREF_SHOW_LIGHT = "SIMPLE_RADAR_SHOW_LIGHT"
         private const val PREF_INITIALIZED = "SIMPLE_RADAR_INITIALIZED"
         private const val PRODUCT = "N0Q"
@@ -126,6 +127,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         // nearby radars drawn under the main one
         private const val MAX_NEIGHBORS = 5
         private const val NEIGHBOR_RANGE_MILES = 250
+        private const val PICKER_SITE_COUNT = 20
 
         // watches / zone warnings are loaded for states with a radar this close to the user
         private const val ALERT_RANGE_MILES = 400
@@ -201,8 +203,10 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private var neighbors = listOf<Neighbor>()
     private var neighborsMainSite = ""
 
-    // data holders reused by slot; each has its own file name so downloads don't collide
-    private val neighborRenders = mutableListOf<NexradRender>()
+    // Keep a holder per site so adding/removing a radar cannot reuse a holder while an
+    // earlier download is still finishing. Each site also has its own download file.
+    private val neighborRenders = mutableMapOf<String, NexradRender>()
+    private var addedRadarSites = emptySet<String>()
 
     // timeMillis is the main radar's scan time
     private class LoopFrame(val timeMillis: Long, val mainFile: String, val neighborFiles: List<String?>)
@@ -256,6 +260,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
         nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
         nexradState.render.hiddenRadarSites = Utility.readPref(this, PREF_HIDDEN_SITES, "")
             .split(",").filter { it.isNotEmpty() }.toSet()
+        addedRadarSites = Utility.readPref(this, PREF_ADDED_SITES, "")
+            .split(",").filter { RadarSites.getName(it).isNotEmpty() }.toSet()
         nexradState.render.data.radarBuffers.captureReflectivity = true
         updateLightPrecipitation()
         NexradDraw.initGlView(0, nexradState, this, changeListener)
@@ -412,16 +418,25 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // Nearby radars
     //
 
-    // Both the map and the picker use this same default set, even when some sites are hidden.
+    // These six sites (the main radar plus five neighbors) remain selected by default.
     private fun defaultNeighborSites(): List<Site> =
         RadarSites.getNearest(userLatLon, MAX_NEIGHBORS + 1, includeTdwr = false)
             .filter { it.codeName != nexradState.radarSite && it.distance <= NEIGHBOR_RANGE_MILES }
             .take(MAX_NEIGHBORS)
 
+    private fun siteAtUserDistance(code: String): Site {
+        val latLon = RadarSites.getLatLon(code)
+        return Site.fromLatLon(code, latLon, LatLon.distance(userLatLon, latLon))
+    }
+
+    private fun selectedNeighborSites(): List<Site> =
+        (defaultNeighborSites() + addedRadarSites.filter { it != nexradState.radarSite }
+            .map { siteAtUserDistance(it) }).distinctBy { it.codeName }
+
     // Pick the radars around the user (other than the main one). Returns true if the set changed.
     private fun updateNeighbors(): Boolean {
         val main = nexradState.radarSite
-        val sites = defaultNeighborSites()
+        val sites = selectedNeighborSites()
             .sortedByDescending { it.distance }
             .map { it.codeName }
         if (main == neighborsMainSite && sites == neighbors.map { it.site }) {
@@ -429,6 +444,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         }
         // stop drawing the old layers before their holders get new data
         nexradState.render.mosaicLayers = listOf()
+        neighborRenders.keys.retainAll(sites.toSet())
         if (main != neighborsMainSite) {
             // alert shapes are projected for the main radar; rebuilt by loadAreaAlerts
             nexradState.render.areaOverlay = null
@@ -436,8 +452,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
         }
         val projection = ProjectionNumbers(main, ProjectionType.WX_OGL)
         val mainLatitude = RadarSites.getLatLon(main).lat
-        neighbors = sites.mapIndexed { slot, site ->
-            val render = neighborRender(slot)
+        neighbors = sites.map { site ->
+            val render = neighborRender(site)
             render.state.rid = site
             render.state.product = PRODUCT
             val siteLatLon = RadarSites.getLatLon(site)
@@ -451,17 +467,15 @@ class SimpleRadarActivity : VideoRecordActivity() {
         return true
     }
 
-    private fun neighborRender(slot: Int): NexradRender {
-        while (neighborRenders.size <= slot) {
-            val name = "simple" + neighborRenders.size
-            neighborRenders.add(NexradRender(this, 0).also {
+    private fun neighborRender(site: String): NexradRender =
+        neighborRenders.getOrPut(site) {
+            val name = "simple$site"
+            NexradRender(this, 0).also {
                 it.data.radarBuffers.captureReflectivity = true
                 it.state.indexString = name
                 it.state.timeStampId = name
-            })
+            }
         }
-        return neighborRenders[slot]
-    }
 
     // Download and decode the latest scan from each nearby radar, then draw the ones that worked.
     private fun loadNeighbors() {
@@ -530,12 +544,14 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private fun hasVisibleSites(): Boolean =
         isSiteVisible(nexradState.radarSite) || neighbors.any { isSiteVisible(it.site) }
 
-    // Checkboxes control the existing mosaic; the projection, map position and timeline stay put.
+    // The existing six sites start checked; additional nearby sites are opt-in. Saved additions
+    // stay in the menu even after moving farther away from them.
     private fun showRadarPicker() {
         val current = nexradState.radarSite
-        val latLon = RadarSites.getLatLon(current)
-        val sites = (listOf(Site.fromLatLon(current, latLon, LatLon.distance(userLatLon, latLon))) +
-                defaultNeighborSites()).sortedBy { it.distance }
+        val defaults = listOf(current) + defaultNeighborSites().map { it.codeName }
+        val sites = (RadarSites.getNearest(userLatLon, PICKER_SITE_COUNT, includeTdwr = false) +
+                (defaults + addedRadarSites).map { siteAtUserDistance(it) })
+            .distinctBy { it.codeName }.sortedBy { it.distance }
         val dialog = BottomSheetDialog(this, R.style.SimpleRadarSheet)
         val sheet = layoutInflater.inflate(R.layout.simple_radar_picker, null)
         val list = sheet.findViewById<LinearLayout>(R.id.simple_radar_picker_list)
@@ -545,15 +561,35 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 R.drawable.ic_simple_radar_site_24dp,
                 friendlyName(site.codeName),
                 getString(R.string.simple_radar_choose_distance, site.distance),
-                isSiteVisible(site.codeName)
+                isSiteVisible(site.codeName) && (site.codeName in defaults || site.codeName in addedRadarSites)
             ) { card ->
+                val selected = !card.isChecked
                 val hidden = nexradState.render.hiddenRadarSites.toMutableSet()
-                if (!hidden.add(site.codeName)) {
+                if (selected) {
                     hidden.remove(site.codeName)
+                    if (site.codeName !in defaults) {
+                        addedRadarSites = addedRadarSites + site.codeName
+                    }
+                } else {
+                    hidden.add(site.codeName)
+                    addedRadarSites = addedRadarSites - site.codeName
                 }
                 nexradState.render.hiddenRadarSites = hidden.toSet()
                 Utility.writePref(this, PREF_HIDDEN_SITES, hidden.sorted().joinToString(","))
-                updatePickerOption(card, isSiteVisible(site.codeName))
+                Utility.writePref(this, PREF_ADDED_SITES, addedRadarSites.sorted().joinToString(","))
+                updatePickerOption(card, selected)
+                // Existing layers can toggle during playback. A newly added/removed site needs
+                // fresh scans and a new loop, so return to live before changing its data holders.
+                val sitesChanged = selectedNeighborSites().map { it.codeName }.toSet() !=
+                        neighbors.map { it.site }.toSet()
+                if (sitesChanged) {
+                    if (isLoopOpen) {
+                        closeLoop()
+                    } else {
+                        updateNeighbors()
+                        loadNeighbors()
+                    }
+                }
                 nexradState.draw()
                 val state = loop
                 if (isLoopOpen && state != null) {
