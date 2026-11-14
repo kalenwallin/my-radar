@@ -32,6 +32,17 @@ internal object OpenGLShader {
                 "  gl_FragColor = vec4(v_Color,1.0);" +
                 "}"
 
+    // simple radar mosaic: radar bins with no echo are filled with the background color,
+    // skip those so radars drawn underneath show through
+    const val FS_RADAR_MOSAIC =
+        "precision mediump float;" +
+                "varying vec3 v_Color;" +
+                "uniform vec3 u_Bg;" +
+                "void main() {" +
+                "  if (all(lessThan(abs(v_Color - u_Bg), vec3(0.0019)))) discard;" +
+                "  gl_FragColor = vec4(v_Color,1.0);" +
+                "}"
+
     fun loadShader(type: Int, shaderCode: String): Int {
 
         // create a vertex shader type (GLES20.GL_VERTEX_SHADER)

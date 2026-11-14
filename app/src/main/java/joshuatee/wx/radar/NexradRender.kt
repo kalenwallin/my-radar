@@ -68,6 +68,27 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     val wxglNexradLevel3 = NexradLevel3()
     val construct = NexradRenderConstruct(context, state, data, ::scaleLength)
 
+    //
+    // Simple radar mosaic: other radars drawn underneath this one in the same view.
+    // Each layer is another NexradRender used only as a data holder (never attached to a
+    // surface); its radials are drawn shifted to that radar's position in this radar's
+    // projection and scaled for the projection's stretch at that latitude.
+    // Layers are drawn in list order, then this radar on top.
+    //
+    class MosaicLayer(
+        val render: NexradRender,
+        val offsetX: Float,
+        val offsetY: Float,
+        val scale: Float
+    )
+
+    @Volatile
+    var mosaicLayers: List<MosaicLayer> = listOf()
+
+    val radarBinCount get() = totalBinsOgl
+    private var mosaicProgram = 0
+    private val mosaicMatrix = FloatArray(16)
+
     init {
         initializeIndexBuffers()
         PolygonWarning.polygonList.forEach {
@@ -181,6 +202,17 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         GLES20.glAttachShader(OpenGLShaderUniform.sp_SolidColorUniform, vertexShaderUniform)
         GLES20.glAttachShader(OpenGLShaderUniform.sp_SolidColorUniform, fragmentShaderUniform)
         GLES20.glLinkProgram(OpenGLShaderUniform.sp_SolidColorUniform)
+        mosaicProgram = GLES20.glCreateProgram()
+        GLES20.glAttachShader(
+            mosaicProgram,
+            OpenGLShader.loadShader(GLES20.GL_VERTEX_SHADER, OpenGLShader.VS_SOLID_COLOR)
+        )
+        GLES20.glAttachShader(
+            mosaicProgram,
+            OpenGLShader.loadShader(GLES20.GL_FRAGMENT_SHADER, OpenGLShader.FS_RADAR_MOSAIC)
+        )
+        GLES20.glLinkProgram(mosaicProgram)
+        GLES20.glUseProgram(OpenGLShader.sp_SolidColor)
     }
 
     override fun onDrawFrame(gl: GL10) {
@@ -215,7 +247,10 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // Draw Nexrad radar
         //
-        if (!(state.displayHold && !RadarPreferences.showRadarWhenPan) && !state.hideRadar) {
+        val layers = mosaicLayers
+        if (layers.isNotEmpty() && !(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
+            drawRadarMosaic(layers)
+        } else if (!(state.displayHold && !RadarPreferences.showRadarWhenPan) && !state.hideRadar) {
             for (it in 0 until chunkCount) {
                 radarChunkCnt = if (it < chunkCount - 1) {
                     breakSizeRadar * 6
@@ -342,6 +377,100 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             gLSetAttribPosition(buffers)
             gLSetAttribColor(buffers)
             glTriangles(buffers)
+        }
+    }
+
+    // Simple radar mosaic: neighbouring radars first, then this one, skipping no-echo bins.
+    private fun drawRadarMosaic(layers: List<MosaicLayer>) {
+        GLES20.glUseProgram(mosaicProgram)
+        val mosaicPosition = GLES20.glGetAttribLocation(mosaicProgram, "vPosition")
+        val mosaicColor = GLES20.glGetAttribLocation(mosaicProgram, "a_Color")
+        val mosaicMvp = GLES20.glGetUniformLocation(mosaicProgram, "uMVPMatrix")
+        GLES20.glEnableVertexAttribArray(mosaicPosition)
+        GLES20.glEnableVertexAttribArray(mosaicColor)
+        GLES20.glUniform3f(
+            GLES20.glGetUniformLocation(mosaicProgram, "u_Bg"),
+            state.bgColorFRed,
+            state.bgColorFGreen,
+            state.bgColorFBlue
+        )
+        layers.forEach { layer ->
+            Matrix.translateM(
+                mosaicMatrix,
+                0,
+                matrixProjectionAndView,
+                0,
+                layer.offsetX,
+                layer.offsetY,
+                0.0f
+            )
+            Matrix.scaleM(mosaicMatrix, 0, layer.scale, layer.scale, 1.0f)
+            GLES20.glUniformMatrix4fv(mosaicMvp, 1, false, mosaicMatrix, 0)
+            drawRadarBuffers(
+                layer.render.data.radarBuffers,
+                layer.render.radarBinCount,
+                mosaicPosition,
+                mosaicColor
+            )
+        }
+        if (!state.hideRadar) {
+            GLES20.glUniformMatrix4fv(mosaicMvp, 1, false, matrixProjectionAndView, 0)
+            drawRadarBuffers(data.radarBuffers, totalBinsOgl, mosaicPosition, mosaicColor)
+        }
+        GLES20.glUseProgram(OpenGLShader.sp_SolidColor)
+        GLES20.glEnableVertexAttribArray(positionHandle)
+        GLES20.glEnableVertexAttribArray(colorHandle)
+    }
+
+    // same chunking as the single radar loop in onDrawFrame
+    private fun drawRadarBuffers(
+        buffers: OglRadarBuffers,
+        binCount: Int,
+        positionAttribute: Int,
+        colorAttribute: Int
+    ) {
+        if (binCount <= 0) {
+            return
+        }
+        val chunks = binCount / breakSizeRadar + 1
+        for (it in 0 until chunks) {
+            val count = if (it < chunks - 1) {
+                breakSizeRadar * 6
+            } else {
+                6 * (binCount - it * breakSizeRadar)
+            }
+            if (count <= 0) {
+                continue
+            }
+            try {
+                buffers.floatBuffer.position(it * breakSizeRadar * 32)
+                GLES20.glVertexAttribPointer(
+                    positionAttribute,
+                    2,
+                    GLES20.GL_FLOAT,
+                    false,
+                    0,
+                    buffers.floatBuffer.slice().asFloatBuffer()
+                )
+                buffers.colorBuffer.position(it * breakSizeRadar * 12)
+                GLES20.glVertexAttribPointer(
+                    colorAttribute,
+                    3,
+                    GLES20.GL_UNSIGNED_BYTE,
+                    true,
+                    0,
+                    buffers.colorBuffer
+                )
+                triangleIndexBuffer.position(0)
+                GLES20.glDrawElements(
+                    GLES20.GL_TRIANGLES,
+                    count,
+                    GLES20.GL_UNSIGNED_SHORT,
+                    triangleIndexBuffer.slice().asShortBuffer()
+                )
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+            }
         }
     }
 

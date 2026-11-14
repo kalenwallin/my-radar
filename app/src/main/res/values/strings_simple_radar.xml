@@ -5,13 +5,17 @@
     <string name="simple_radar_subtitle_nearest">Nearest radar · tap to change</string>
     <string name="simple_radar_subtitle_picked">Your chosen radar · tap to change</string>
     <string name="simple_radar_loading">Loading radar…</string>
-    <string name="simple_radar_unavailable">Couldn\'t load the radar. Check your connection.</string>
+    <string name="simple_radar_unavailable">Couldn\'t load the %1$s radar. Check your connection.</string>
     <string name="simple_radar_updated">Updated %1$s · %2$s</string>
     <string name="simple_radar_updated_old">Radar image is old: %1$s · %2$s</string>
     <string name="simple_radar_just_now">just now</string>
     <plurals name="simple_radar_minutes_ago">
         <item quantity="one">%d min ago</item>
         <item quantity="other">%d min ago</item>
+    </plurals>
+    <plurals name="simple_radar_count">
+        <item quantity="one">%d radar</item>
+        <item quantity="other">%d radars</item>
     </plurals>
     <string name="simple_radar_over_an_hour">over an hour ago</string>
     <string name="simple_radar_loading_loop">Loading the last hour…</string>
