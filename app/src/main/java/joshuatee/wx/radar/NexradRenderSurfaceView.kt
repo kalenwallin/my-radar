@@ -56,6 +56,9 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     var toolbarBottom: Toolbar? = null
     var archiveMode = false
 
+    // simple radar: a single tap does nothing instead of zooming out
+    var simpleGestures = false
+
     //    private var toolbarsHidden = false
     private var mScaleFactor = 1.0f
     private var newX = 0.0
@@ -416,6 +419,9 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     override fun onDoubleTapEvent(event: MotionEvent): Boolean = true
 
     override fun onSingleTapConfirmed(event: MotionEvent): Boolean {
+        if (simpleGestures) {
+            return true
+        }
         mScaleFactor /= 2.0f
         if (RadarPreferences.dualpaneshareposn && !locationFragment) {
             wxglRenders.forEachIndexed { index, wxgl ->

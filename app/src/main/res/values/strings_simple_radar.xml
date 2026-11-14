@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the simple radar screen (radar/SimpleRadarActivity.kt). -->
+<resources>
+    <string name="simple_radar_title">Radar</string>
+    <string name="simple_radar_subtitle_nearest">Nearest radar · tap to change</string>
+    <string name="simple_radar_subtitle_picked">Your chosen radar · tap to change</string>
+    <string name="simple_radar_loading">Loading radar…</string>
+    <string name="simple_radar_unavailable">Couldn\'t load the radar. Check your connection.</string>
+    <string name="simple_radar_updated">Updated %1$s · %2$s</string>
+    <string name="simple_radar_updated_old">Radar image is old: %1$s · %2$s</string>
+    <string name="simple_radar_just_now">just now</string>
+    <plurals name="simple_radar_minutes_ago">
+        <item quantity="one">%d min ago</item>
+        <item quantity="other">%d min ago</item>
+    </plurals>
+    <string name="simple_radar_over_an_hour">over an hour ago</string>
+    <string name="simple_radar_loading_loop">Loading the last hour…</string>
+    <string name="simple_radar_loop_unavailable">Couldn\'t load the loop. Try again in a minute.</string>
+    <string name="simple_radar_loop_frame">Playing · %1$s (%2$d of %3$d)</string>
+    <string name="simple_radar_play">Play last hour</string>
+    <string name="simple_radar_stop">Stop</string>
+    <string name="simple_radar_my_location">My location</string>
+    <string name="simple_radar_legend_description">Color key: light, moderate, heavy and severe rain or snow</string>
+    <string name="simple_radar_legend_light">Light</string>
+    <string name="simple_radar_legend_moderate">Moderate</string>
+    <string name="simple_radar_legend_heavy">Heavy</string>
+    <string name="simple_radar_legend_severe">Severe</string>
+    <string name="simple_radar_refresh">Refresh</string>
+    <string name="simple_radar_choose">Change radar</string>
+    <string name="simple_radar_choose_title">Choose a radar</string>
+    <string name="simple_radar_choose_auto">Nearest to me (automatic)</string>
+    <string name="simple_radar_choose_site">%1$s · %2$d mi away</string>
+    <string name="simple_radar_full_app">Open full wX app</string>
+    <string name="simple_radar_warning_here">%1$s for your location</string>
+    <string name="simple_radar_warning_until">Until %1$s · tap to read</string>
+    <string name="simple_radar_warning_tap">Tap to read</string>
+    <string name="simple_radar_location_needed">Allow location so the radar can find you. Showing your saved wX location for now.</string>
+</resources>

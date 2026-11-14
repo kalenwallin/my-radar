@@ -380,10 +380,10 @@ class NexradRenderConstruct(
     fun locationDot(locXCurrent: Double, locYCurrent: Double, archiveMode: Boolean) {
         var locationMarkers = mutableListOf<Double>()
         data.locationDotBuffers.lenInit = PolygonType.LOCDOT.size
-        if (PolygonType.LOCDOT.pref) {
+        if (PolygonType.LOCDOT.pref && !state.showGpsDot) {
             locationMarkers = UtilityLocation.latLonAsDouble().toMutableList()
         }
-        if (RadarPreferences.locationDotFollowsGps || archiveMode) {
+        if (RadarPreferences.locationDotFollowsGps || archiveMode || state.showGpsDot) {
             locationMarkers.add(locXCurrent)
             locationMarkers.add(locYCurrent * -1.0)
             state.gpsLatLon.lat = locXCurrent
@@ -417,7 +417,7 @@ class NexradRenderConstruct(
                 data.locCircleBuffers.colorArray
             )
         }
-        if (RadarPreferences.locationDotFollowsGps) {
+        if (RadarPreferences.locationDotFollowsGps || state.showGpsDot) {
             data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
             val gpsCoordinates = Projection.computeMercatorNumbersF(
                 state.gpsLatLon.lat,

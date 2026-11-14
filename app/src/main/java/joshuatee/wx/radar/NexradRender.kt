@@ -215,7 +215,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // Draw Nexrad radar
         //
-        if (!(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
+        if (!(state.displayHold && !RadarPreferences.showRadarWhenPan) && !state.hideRadar) {
             for (it in 0 until chunkCount) {
                 radarChunkCnt = if (it < chunkCount - 1) {
                     breakSizeRadar * 6
@@ -278,11 +278,11 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // location dots
         //
-        if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps) {
+        if (PolygonType.LOCDOT.pref || RadarPreferences.locationDotFollowsGps || state.showGpsDot) {
             GLES20.glLineWidth(RadarPreferences.gpsCircleLineSize.toFloat())
             drawTriangles(data.locationDotBuffers)
         }
-        if (RadarPreferences.locationDotFollowsGps && data.locCircleBuffers.floatBuffer.capacity() != 0 && data.locCircleBuffers.indexBuffer.capacity() != 0 && data.locCircleBuffers.colorBuffer.capacity() != 0) {
+        if ((RadarPreferences.locationDotFollowsGps || state.showGpsDot) && data.locCircleBuffers.floatBuffer.capacity() != 0 && data.locCircleBuffers.indexBuffer.capacity() != 0 && data.locCircleBuffers.colorBuffer.capacity() != 0) {
             data.locCircleBuffers.chunkCount = 1
             drawPolygons(data.locCircleBuffers, 16)
         }

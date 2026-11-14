@@ -83,6 +83,9 @@
             android:launchMode="singleTop"
             android:theme="@style/MyCustomTheme_whiter_NOAB" />
         <activity
+            android:name=".radar.SimpleRadarActivity"
+            android:launchMode="singleTop" />
+        <activity
             android:name=".settings.SettingsMainActivity"
             android:label="@string/title_activity_settings_main"
             android:parentActivityName="WX" />

@@ -53,6 +53,10 @@ class NexradLevel3 internal constructor() {
         private set
     var timestamp: String = ""
         private set
+
+    // scan time of the most recently decoded file, as epoch milliseconds (0 if unknown)
+    var scanTimeMillis: Long = 0
+        private set
     var productCode: Short = 94
         private set
     var binSize = 0.0f
@@ -69,8 +73,11 @@ class NexradLevel3 internal constructor() {
     var degree = 0.0f
     private var operationalMode: Short = 0
     private var volumeCoveragePattern: Short = 0
-    private var latitudeOfRadar = 0.0
-    private var longitudeOfRadar = 0.0
+    // location of the radar that produced the most recently decoded file (west longitudes negative)
+    var latitudeOfRadar = 0.0
+        private set
+    var longitudeOfRadar = 0.0
+        private set
 
     init {
         try {
@@ -194,6 +201,7 @@ class NexradLevel3 internal constructor() {
         site: String
     ) {
         val date = ObjectDateTime.radarTime(volumeScanDate, volumeScanTime)
+        scanTimeMillis = ((volumeScanDate - 1).toLong() * 60 * 60 * 24 + volumeScanTime) * 1000
         val radarInfo = formatRadarString(date)
         NexradUtil.writeRadarInfo(context, radarStatus, radarInfo)
         // decodeAndPlotFourBit did not 2nd this 2nd write

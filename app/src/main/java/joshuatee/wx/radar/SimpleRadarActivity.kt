@@ -1,0 +1,685 @@
+/*
+
+    This file is part of wX.
+
+    wX is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    wX is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with wX.  If not, see <http://www.gnu.org/licenses/>.
+
+ */
+
+package joshuatee.wx.radar
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.pm.PackageManager
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.location.LocationListener
+import android.location.LocationManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.text.format.DateFormat
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.widget.Toolbar
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import com.google.android.material.button.MaterialButton
+import joshuatee.wx.R
+import joshuatee.wx.WX
+import joshuatee.wx.external.ExternalPolygon
+import joshuatee.wx.objects.FutureVoid
+import joshuatee.wx.objects.LatLon
+import joshuatee.wx.objects.ObjectWarning
+import joshuatee.wx.objects.PolygonWarning
+import joshuatee.wx.objects.PolygonWarningType
+import joshuatee.wx.objects.Route
+import joshuatee.wx.settings.RadarPreferences
+import joshuatee.wx.settings.UtilityLocation
+import joshuatee.wx.ui.ObjectDialogue
+import joshuatee.wx.util.Utility
+import joshuatee.wx.util.UtilityImg
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Date
+import kotlin.math.abs
+import kotlin.math.max
+
+class SimpleRadarActivity : VideoRecordActivity() {
+
+    //
+    // A streamlined radar screen and the app's start screen. It shows one radar
+    // (the NEXRAD site nearest to the device unless the user picks one) with
+    // base reflectivity only, the device location, warning outlines, a plain
+    // color key, a "play last hour" loop and a banner when a warning covers the
+    // user's location. Everything else lives in the full app (WX).
+    //
+    // The drawing reuses the regular radar stack (NexradStatePane / NexradRender);
+    // its prefs are kept separate so it never changes the full radar's site or view.
+    //
+
+    companion object {
+        // "" means "use the radar nearest to the device"
+        private const val PREF_SITE = "SIMPLE_RADAR_SITE"
+        private const val PREF_INITIALIZED = "SIMPLE_RADAR_INITIALIZED"
+        private const val PRODUCT = "N0Q"
+        private const val FRAME_COUNT = 10
+        private const val REFRESH_INTERVAL_MS = 2 * 60 * 1000L
+        private const val CLOCK_INTERVAL_MS = 30 * 1000L
+        private const val OLD_SCAN_MINUTES = 15
+        private const val LOCATION_REQUEST_CODE = 2
+        private const val PICKER_SITE_COUNT = 8
+
+        // most dangerous first; the banner shows the first one that covers the user
+        private val bannerWarnings = listOf(
+            PolygonWarningType.TornadoWarning,
+            PolygonWarningType.ThunderstormWarning,
+            PolygonWarningType.SnowSquallWarning,
+            PolygonWarningType.FlashFloodWarning,
+        )
+        private val bannerColors = mapOf(
+            PolygonWarningType.TornadoWarning to Color.rgb(198, 40, 40),
+            PolygonWarningType.ThunderstormWarning to Color.rgb(230, 81, 0),
+            PolygonWarningType.SnowSquallWarning to Color.rgb(106, 27, 154),
+            PolygonWarningType.FlashFloodWarning to Color.rgb(27, 94, 32),
+        )
+    }
+
+    private lateinit var nexradState: NexradStatePane
+    private lateinit var statusView: TextView
+    private lateinit var playButton: MaterialButton
+    private lateinit var warningBanner: LinearLayout
+    private lateinit var warningTitle: TextView
+    private lateinit var warningDetail: TextView
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val handler = Handler(Looper.getMainLooper())
+    private var animationJob: Job? = null
+    private var warningJob: Job? = null
+    private var frameFiles = listOf<String>()
+
+    // where the user is: GPS when allowed, otherwise the saved wX location (west longitudes negative)
+    private lateinit var userLatLon: LatLon
+    private var userMovedMap = false
+    private var latestScanMillis = 0L
+    private var loadFailed = false
+    private var warningUrl = ""
+
+    private val isAnimating get() = animationJob?.isActive == true
+
+    @SuppressLint("MissingSuperCall")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState, R.layout.activity_simple_radar, null, bottomToolbar = false)
+        supportActionBar?.setDisplayHomeAsUpEnabled(false)
+        toolbar.elevation = 0.0f
+        toolbar.overflowIcon?.setTint(Color.WHITE)
+        toolbar.setOnClickListener { showRadarPicker() }
+        statusView = findViewById(R.id.simple_radar_status)
+        playButton = findViewById(R.id.simple_radar_play)
+        warningBanner = findViewById(R.id.simple_radar_warning)
+        warningTitle = findViewById(R.id.simple_radar_warning_title)
+        warningDetail = findViewById(R.id.simple_radar_warning_detail)
+        playButton.setOnClickListener { toggleAnimation() }
+        findViewById<View>(R.id.simple_radar_my_location).setOnClickListener {
+            requestFreshLocation()
+            resetZoom()
+            centerOnUser()
+        }
+        warningBanner.setOnClickListener {
+            if (warningUrl != "") {
+                Route.hazard(this, warningUrl)
+            }
+        }
+        turnOnWarningsOnce()
+        nexradState = NexradStatePane(this, 1, listOf(R.id.rl), 1, 1)
+        NexradDraw.initGlView(0, nexradState, this, changeListener)
+        with(nexradState.surface) {
+            // the surface view hides "its" toolbars while panning; give it a spare one
+            // so the title and menu stay put
+            toolbar = Toolbar(this@SimpleRadarActivity)
+            toolbarBottom = Toolbar(this@SimpleRadarActivity)
+            simpleGestures = true
+        }
+        nexradState.render.state.showGpsDot = true
+        nexradState.product = PRODUCT
+        resetZoom()
+        userLatLon = lastKnownLatLon()
+        nexradState.radarSite = pickRadarSite()
+        if (hasLocationPermission()) {
+            requestFreshLocation()
+        } else {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ),
+                LOCATION_REQUEST_CODE
+            )
+        }
+        getContent(centerAfter = true)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.simple_radar, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.action_simple_radar_refresh -> {
+                stopAnimation(refresh = false)
+                getContent()
+            }
+
+            R.id.action_simple_radar_choose -> showRadarPicker()
+            R.id.action_simple_radar_full_app -> Route(this, WX::class.java)
+            else -> return super.onOptionsItemSelected(item)
+        }
+        return true
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        nexradState.wxglTextObjects.forEach {
+            it.initializeLabels(this)
+            it.addLabels()
+        }
+        getContent()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        nexradState.onResume()
+        handler.postDelayed(refreshRunnable, REFRESH_INTERVAL_MS)
+        handler.postDelayed(clockRunnable, CLOCK_INTERVAL_MS)
+    }
+
+    override fun onPause() {
+        handler.removeCallbacks(refreshRunnable)
+        handler.removeCallbacks(clockRunnable)
+        stopAnimation(refresh = false)
+        nexradState.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        scope.cancel()
+        deleteFrameFiles()
+        super.onDestroy()
+    }
+
+    //
+    // Radar
+    //
+
+    private fun getContent(centerAfter: Boolean = false) {
+        if (isAnimating) {
+            return
+        }
+        updateTitle()
+        if (latestScanMillis == 0L) {
+            statusView.text = getString(R.string.simple_radar_loading)
+        }
+        NexradDraw.initGeom(
+            0,
+            nexradState.oldRadarSites,
+            nexradState.wxglRenders,
+            nexradState.wxglTextObjects,
+            null,
+            nexradState.wxglSurfaceViews,
+            {},
+            { userLatLon },
+            archived = false,
+            forceReset = false
+        )
+        val render = nexradState.render
+        val latLon = userLatLon
+        val site = nexradState.radarSite
+        FutureVoid({
+            render.constructPolygons("", true)
+            render.construct.locationDot(latLon.lat, latLon.lon, false)
+        }) {
+            if (!isDestroyed && !isAnimating) {
+                // A failed download leaves the previous file in place, which may be from another
+                // radar. Only show data whose header matches the selected site.
+                loadFailed = !isFromSite(render.wxglNexradLevel3, site)
+                render.state.hideRadar = loadFailed
+                latestScanMillis = if (loadFailed) 0L else render.wxglNexradLevel3.scanTimeMillis
+                if (centerAfter) {
+                    centerOnUser()
+                }
+                nexradState.draw()
+                updateStatus()
+            }
+        }
+        NexradLayerDownload.download(
+            this,
+            render,
+            nexradState.surface,
+            nexradState.wxglTextObjects,
+            ::updateWarningBanner,
+            showWpcFronts = false
+        )
+    }
+
+    private fun isFromSite(level3: NexradLevel3, site: String): Boolean {
+        val siteLatLon = RadarSites.getLatLon(site)
+        return level3.scanTimeMillis != 0L &&
+                abs(level3.latitudeOfRadar - siteLatLon.lat) < 0.1 &&
+                abs(level3.longitudeOfRadar - siteLatLon.lon) < 0.1
+    }
+
+    private fun resetZoom() {
+        val zoom = RadarPreferences.wxoglSize / 10.0f
+        nexradState.surface.scaleFactor = zoom
+        nexradState.render.setViewInitial(zoom, 0.0f, 0.0f)
+    }
+
+    // Move the view so the user's location is in the middle of the screen.
+    // Same math the full radar uses for "center on location" (NexradRender.onDrawFrame).
+    private fun centerOnUser() {
+        val state = nexradState.render.state
+        val zoom = nexradState.surface.scaleFactor
+        val point = Projection.computeMercatorNumbersF(
+            userLatLon.lat,
+            userLatLon.lon * -1.0,
+            state.projectionNumbers
+        )
+        nexradState.render.setViewInitial(zoom, -point[0] * zoom, point[1] * zoom)
+        NexradRenderTextObject.hideLabels(nexradState.wxglTextObjects)
+        NexradRenderTextObject.showLabels(nexradState.wxglTextObjects)
+        nexradState.draw()
+        userMovedMap = false
+    }
+
+    private fun changeRadarSite(site: String) {
+        stopAnimation(refresh = false)
+        nexradState.radarSite = site
+        resetZoom()
+        getContent(centerAfter = true)
+    }
+
+    private fun pickRadarSite(): String {
+        val saved = Utility.readPref(this, PREF_SITE, "")
+        return saved.ifEmpty { RadarSites.getNearestCode(userLatLon) }
+    }
+
+    private val isAutomaticSite get() = Utility.readPref(this, PREF_SITE, "") == ""
+
+    private fun showRadarPicker() {
+        val sites = RadarSites.getNearest(userLatLon, PICKER_SITE_COUNT, includeTdwr = false)
+        val labels = listOf(getString(R.string.simple_radar_choose_auto)) + sites.map {
+            getString(
+                R.string.simple_radar_choose_site,
+                friendlyName(it.codeName),
+                it.distance
+            )
+        }
+        ObjectDialogue(this, labels, getString(R.string.simple_radar_choose_title)) { dialog, index ->
+            if (index == 0) {
+                Utility.writePref(this, PREF_SITE, "")
+                changeRadarSite(RadarSites.getNearestCode(userLatLon))
+            } else {
+                val site = sites[index - 1].codeName
+                Utility.writePref(this, PREF_SITE, site)
+                changeRadarSite(site)
+            }
+            dialog.dismiss()
+        }.show()
+    }
+
+    // "NE, Omaha" -> "Omaha, NE"
+    private fun friendlyName(site: String): String {
+        val parts = RadarSites.getName(site).split(", ", limit = 2)
+        return if (parts.size == 2) "${parts[1]}, ${parts[0]}" else site
+    }
+
+    //
+    // Loop
+    //
+
+    private fun toggleAnimation() {
+        if (isAnimating) {
+            stopAnimation()
+        } else {
+            startAnimation()
+        }
+    }
+
+    private fun startAnimation() {
+        setPlayButton(playing = true)
+        statusView.text = getString(R.string.simple_radar_loading_loop)
+        val render = nexradState.render
+        val site = nexradState.radarSite
+        val frameDelay = UtilityImg.animInterval(this).toLong()
+        animationJob = scope.launch {
+            frameFiles = withContext(Dispatchers.IO) { downloadFrames(site) }
+            if (frameFiles.size < 2) {
+                setPlayButton(playing = false)
+                statusView.text = getString(R.string.simple_radar_loop_unavailable)
+                return@launch
+            }
+            render.state.hideRadar = false
+            var firstPass = true
+            while (isActive) {
+                for ((index, file) in frameFiles.withIndex()) {
+                    val start = SystemClock.uptimeMillis()
+                    // decompress each file on the first pass only, like NexradAnimation
+                    val decompress = firstPass
+                    withContext(Dispatchers.IO) { render.constructPolygons(file, decompress) }
+                    nexradState.draw()
+                    statusView.text = getString(
+                        R.string.simple_radar_loop_frame,
+                        formatTime(render.wxglNexradLevel3.scanTimeMillis),
+                        index + 1,
+                        frameFiles.size
+                    )
+                    val elapsed = SystemClock.uptimeMillis() - start
+                    // linger on the newest frame so it's clear where the loop ends
+                    val hold = if (index == frameFiles.lastIndex) frameDelay * 2 else 0L
+                    delay(max(0L, frameDelay - elapsed) + hold)
+                }
+                firstPass = false
+            }
+        }
+    }
+
+    private fun stopAnimation(refresh: Boolean = true) {
+        val job = animationJob ?: return
+        animationJob = null
+        // cancel right away so a reload started after this call can't be overwritten by a loop frame
+        job.cancel()
+        setPlayButton(playing = false)
+        scope.launch {
+            job.join()
+            deleteFrameFiles()
+            if (refresh) {
+                getContent()
+            } else {
+                updateStatus()
+            }
+        }
+    }
+
+    // Download the newest FRAME_COUNT scans and give them names the decoder won't overwrite.
+    private fun downloadFrames(site: String): List<String> {
+        val files = NexradDownload.getRadarFilesForAnimation(this, FRAME_COUNT, site, PRODUCT)
+        return files.mapIndexedNotNull { index, name ->
+            if (name == "") {
+                return@mapIndexedNotNull null
+            }
+            val target = "simple_radar_frame$index"
+            deleteFile(target)
+            if (File(filesDir, name).renameTo(File(filesDir, target))) target else null
+        }
+    }
+
+    private fun deleteFrameFiles() {
+        frameFiles.forEach { deleteFile(it) }
+        frameFiles = listOf()
+    }
+
+    private fun setPlayButton(playing: Boolean) {
+        if (playing) {
+            playButton.text = getString(R.string.simple_radar_stop)
+            playButton.setIconResource(R.drawable.ic_stop_24dp_white)
+        } else {
+            playButton.text = getString(R.string.simple_radar_play)
+            playButton.setIconResource(R.drawable.ic_play_arrow_24dp_white)
+        }
+    }
+
+    //
+    // Labels
+    //
+
+    private fun updateTitle() {
+        title = friendlyName(nexradState.radarSite)
+        toolbar.subtitle = if (isAutomaticSite) {
+            getString(R.string.simple_radar_subtitle_nearest)
+        } else {
+            getString(R.string.simple_radar_subtitle_picked)
+        }
+    }
+
+    private fun updateStatus() {
+        if (isAnimating) {
+            return
+        }
+        if (loadFailed || latestScanMillis == 0L) {
+            statusView.text = getString(R.string.simple_radar_unavailable)
+            statusView.setTextColor(Color.rgb(255, 183, 77))
+            return
+        }
+        val minutes = ((System.currentTimeMillis() - latestScanMillis) / 60000).toInt()
+        val ago = when {
+            minutes < 1 -> getString(R.string.simple_radar_just_now)
+            minutes >= 60 -> getString(R.string.simple_radar_over_an_hour)
+            else -> resources.getQuantityString(R.plurals.simple_radar_minutes_ago, minutes, minutes)
+        }
+        val isOld = minutes >= OLD_SCAN_MINUTES
+        statusView.text = getString(
+            if (isOld) R.string.simple_radar_updated_old else R.string.simple_radar_updated,
+            formatTime(latestScanMillis),
+            ago
+        )
+        statusView.setTextColor(if (isOld) Color.rgb(255, 183, 77) else Color.argb(242, 255, 255, 255))
+    }
+
+    // uses the phone's 12/24 hour setting
+    private fun formatTime(millis: Long): String =
+        if (millis == 0L) "" else DateFormat.getTimeFormat(this).format(Date(millis))
+
+    private val refreshRunnable = object : Runnable {
+        override fun run() {
+            if (!isAnimating) {
+                getContent()
+            }
+            handler.postDelayed(this, REFRESH_INTERVAL_MS)
+        }
+    }
+
+    private val clockRunnable = object : Runnable {
+        override fun run() {
+            updateStatus()
+            handler.postDelayed(this, CLOCK_INTERVAL_MS)
+        }
+    }
+
+    //
+    // Warnings
+    //
+
+    // Warning outlines are off by default in wX. Turn on the ones that matter here once,
+    // the first time this screen opens (the full app's radar settings can still change them).
+    private fun turnOnWarningsOnce() {
+        if (Utility.readPref(this, PREF_INITIALIZED, "false").startsWith("t")) {
+            return
+        }
+        Utility.writePref(this, "COD_WARNINGS_DEFAULT", "true")
+        PolygonWarning.byType[PolygonWarningType.SnowSquallWarning]?.let {
+            Utility.writePref(this, it.prefTokenEnabled, "true")
+        }
+        RadarPreferences.warnings = true
+        PolygonWarning.load(this)
+        Utility.writePref(this, PREF_INITIALIZED, "true")
+    }
+
+    // Called each time a warning type finishes downloading.
+    private fun updateWarningBanner() {
+        val latLon = userLatLon
+        warningJob?.cancel()
+        warningJob = scope.launch {
+            val found = withContext(Dispatchers.Default) { findWarningAt(latLon) }
+            if (found == null) {
+                warningBanner.visibility = View.GONE
+                warningUrl = ""
+            } else {
+                val (type, warning) = found
+                warningUrl = warning.url
+                warningTitle.text = getString(R.string.simple_radar_warning_here, warning.event)
+                val until = formatExpires(warning.expires)
+                warningDetail.text = if (until != "") {
+                    getString(R.string.simple_radar_warning_until, until)
+                } else {
+                    getString(R.string.simple_radar_warning_tap)
+                }
+                warningBanner.backgroundTintList =
+                    ColorStateList.valueOf(bannerColors[type] ?: Color.rgb(198, 40, 40))
+                warningBanner.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    private fun findWarningAt(latLon: LatLon): Pair<PolygonWarningType, ObjectWarning>? {
+        for (type in bannerWarnings) {
+            val polygonWarning = PolygonWarning.byType[type] ?: continue
+            if (!polygonWarning.isEnabled) {
+                continue
+            }
+            val match = ObjectWarning.parseJson(polygonWarning.getData()).firstOrNull {
+                val polygon = it.getPolygonAsLatLons(1)
+                it.isCurrent && polygon.isNotEmpty() && ExternalPolygon.polygonContainsPoint(latLon, polygon)
+            }
+            if (match != null) {
+                return Pair(type, match)
+            }
+        }
+        return null
+    }
+
+    // ObjectWarning trims "2026-11-14T17:59:00-06:00" to "2026-11-14 17:59", the local time where
+    // the warning is (which is where the user is). Offsets it doesn't trim (e.g. -10:00) stay intact.
+    private fun formatExpires(expires: String): String {
+        val millis = try {
+            OffsetDateTime.parse(expires.replace(" ", "T")).toInstant().toEpochMilli()
+        } catch (e: Exception) {
+            try {
+                LocalDateTime.parse(expires.take(16), DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+                    .atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            } catch (e: Exception) {
+                return ""
+            }
+        }
+        return formatTime(millis)
+    }
+
+    // Long press on a warning outline opens that warning, like the full radar's long-press menu.
+    // Every other touch counts as the user moving the map.
+    private val changeListener = object : NexradRenderSurfaceView.OnProgressChangeListener {
+        override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
+            if (progress == 50000) {
+                userMovedMap = true
+            } else {
+                val url = Warnings.show(nexradState.surface.latLon)
+                if (url != "") {
+                    Route.hazard(this@SimpleRadarActivity, url)
+                }
+            }
+        }
+    }
+
+    //
+    // Location
+    //
+
+    private fun hasLocationPermission(): Boolean =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    private fun lastKnownLatLon(): LatLon {
+        val gps = UtilityLocation.getGps(this)
+        return if (gps[0] != 0.0 || gps[1] != 0.0) {
+            LatLon(gps[0], gps[1])
+        } else {
+            joshuatee.wx.settings.Location.latLon
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun requestFreshLocation() {
+        if (!hasLocationPermission()) {
+            return
+        }
+        val locationManager = getSystemService(LOCATION_SERVICE) as LocationManager
+        val enabled = locationManager.getProviders(true)
+        val provider = listOf("fused", LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
+            .firstOrNull { it in enabled } ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            locationManager.getCurrentLocation(provider, null, mainExecutor) { location ->
+                location?.let { onNewLocation(it.latitude, it.longitude) }
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            locationManager.requestSingleUpdate(
+                provider,
+                LocationListener { onNewLocation(it.latitude, it.longitude) },
+                Looper.getMainLooper()
+            )
+        }
+    }
+
+    private fun onNewLocation(lat: Double, lon: Double) {
+        if (isDestroyed) {
+            return
+        }
+        userLatLon = LatLon(lat, lon)
+        val site = if (isAutomaticSite) RadarSites.getNearestCode(userLatLon) else nexradState.radarSite
+        if (site != nexradState.radarSite) {
+            changeRadarSite(site)
+        } else {
+            nexradState.render.construct.locationDot(lat, lon, false)
+            if (!userMovedMap) {
+                centerOnUser()
+            }
+            nexradState.draw()
+            updateWarningBanner()
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        if (requestCode != LOCATION_REQUEST_CODE) {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+            return
+        }
+        if (grantResults.any { it == PackageManager.PERMISSION_GRANTED }) {
+            requestFreshLocation()
+        } else {
+            Toast.makeText(this, R.string.simple_radar_location_needed, Toast.LENGTH_LONG).show()
+        }
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple radar: overflow menu. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_simple_radar_refresh"
+        android:title="@string/simple_radar_refresh"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_simple_radar_choose"
+        android:title="@string/simple_radar_choose"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_simple_radar_full_app"
+        android:title="@string/simple_radar_full_app"
+        app:showAsAction="never" />
+</menu>

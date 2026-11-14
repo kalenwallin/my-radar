@@ -69,7 +69,7 @@ class NexradRenderState(
                     it.draw(projectionNumbers)
                 }
             }
-            if (data.locationDotBuffers.isInitialized && RadarPreferences.locationDotFollowsGps) {
+            if (data.locationDotBuffers.isInitialized && (RadarPreferences.locationDotFollowsGps || showGpsDot)) {
                 data.locCircleBuffers.lenInit = data.locationDotBuffers.lenInit
                 NexradRenderUtilities.genCircleLocdot(
                     data.locCircleBuffers,
@@ -109,4 +109,10 @@ class NexradRenderState(
 
     // is the user pressing and holding on the screen
     var displayHold = false
+
+    // simple radar: draw the device location (dot and ring) regardless of the location prefs
+    var showGpsDot = false
+
+    // simple radar: skip drawing radar data (used when the download failed and only a stale file is left)
+    var hideRadar = false
 }
