@@ -63,7 +63,7 @@ class SettingsAboutActivity : BaseActivity() {
             false
         )
         box = VBox.fromResource(this)
-        setTitle("About wX", "version " + Utility.getVersion(this))
+        setTitle("About Radar", "version " + Utility.getVersion(this))
         addCards()
     }
 
@@ -111,7 +111,7 @@ class SettingsAboutActivity : BaseActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_share -> UtilityShare.text(this, "About wX", Utility.showVersion(this))
+            R.id.action_share -> UtilityShare.text(this, "About Radar", Utility.showVersion(this))
             else -> return super.onOptionsItemSelected(item)
         }
         return true

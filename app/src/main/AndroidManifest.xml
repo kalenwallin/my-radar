@@ -443,7 +443,7 @@
             android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsAboutActivity"
-            android:label="About wX"
+            android:label="About Radar"
             android:parentActivityName="WX" />
         <activity
             android:name=".settings.SettingsColorPaletteListingActivity"

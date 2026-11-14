@@ -34,9 +34,10 @@
     <string name="simple_radar_choose_title">Choose a radar</string>
     <string name="simple_radar_choose_auto">Nearest to me (automatic)</string>
     <string name="simple_radar_choose_site">%1$s · %2$d mi away</string>
-    <string name="simple_radar_full_app">Open full wX app</string>
+    <string name="simple_radar_full_app">Open full app</string>
     <string name="simple_radar_warning_here">%1$s for your location</string>
     <string name="simple_radar_warning_until">Until %1$s · tap to read</string>
+    <string name="simple_radar_tomorrow">tomorrow %1$s</string>
     <string name="simple_radar_warning_tap">Tap to read</string>
-    <string name="simple_radar_location_needed">Allow location so the radar can find you. Showing your saved wX location for now.</string>
+    <string name="simple_radar_location_needed">Allow location so the radar can find you. Showing your saved location for now.</string>
 </resources>

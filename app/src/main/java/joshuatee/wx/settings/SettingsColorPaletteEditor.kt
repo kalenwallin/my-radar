@@ -190,7 +190,7 @@ class SettingsColorPaletteEditor : BaseActivity(), OnMenuItemClickListener {
                 this,
                 palTitle.text,
                 palContent.text,
-                "wX_colormap_" + palTitle.text + ".txt"
+                "Radar_colormap_" + palTitle.text + ".txt"
             )
 
             else -> return super.onOptionsItemSelected(item)

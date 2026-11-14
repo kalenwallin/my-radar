@@ -55,7 +55,7 @@ class SettingsMainActivity : BaseActivity() {
     }
 
     private fun addCards() {
-        box.addWidget(CardText(this, "About wX", SettingsAboutActivity::class.java))
+        box.addWidget(CardText(this, "About Radar", SettingsAboutActivity::class.java))
         box.addWidget(CardText(this, "Colors", SettingsColorsActivity::class.java))
         box.addWidget(CardText(this, "Home Screen", SettingsHomeScreenActivity::class.java))
         box.addWidget(CardText(this, "Locations", SettingsLocationRecyclerViewActivity::class.java))

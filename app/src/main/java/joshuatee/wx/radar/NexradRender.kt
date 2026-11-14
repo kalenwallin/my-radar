@@ -23,6 +23,7 @@ package joshuatee.wx.radar
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.FloatBuffer
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 import android.content.Context
@@ -84,6 +85,24 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
 
     @Volatile
     var mosaicLayers: List<MosaicLayer> = listOf()
+
+    //
+    // Simple radar: shaded alert areas (watches, zone-based warnings) in this radar's projection.
+    // Fills are drawn before the radar, which then skips its no-echo bins so they stay visible;
+    // outlines are drawn after the map lines.
+    //
+    class AreaOverlay(
+        val fillPositions: FloatBuffer,
+        val fillColors: ByteBuffer,
+        val fillVertexCount: Int,
+        val linePositions: FloatBuffer,
+        val lineColors: ByteBuffer,
+        val lineVertexCount: Int,
+        val lineWidth: Float
+    )
+
+    @Volatile
+    var areaOverlay: AreaOverlay? = null
 
     val radarBinCount get() = totalBinsOgl
     private var mosaicProgram = 0
@@ -247,8 +266,12 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // Draw Nexrad radar
         //
+        val overlay = areaOverlay
+        overlay?.let {
+            drawAreaOverlay(it.fillPositions, it.fillColors, it.fillVertexCount, GLES20.GL_TRIANGLES)
+        }
         val layers = mosaicLayers
-        if (layers.isNotEmpty() && !(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
+        if ((layers.isNotEmpty() || overlay != null) && !(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
             drawRadarMosaic(layers)
         } else if (!(state.displayHold && !RadarPreferences.showRadarWhenPan) && !state.hideRadar) {
             for (it in 0 until chunkCount) {
@@ -277,6 +300,10 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
                 GLES20.glLineWidth(RadarGeometry.dataByType[it]!!.lineSize)
                 drawElement(data.geographicBuffers[it]!!)
             }
+        }
+        overlay?.let {
+            GLES20.glLineWidth(it.lineWidth)
+            drawAreaOverlay(it.linePositions, it.lineColors, it.lineVertexCount, GLES20.GL_LINES)
         }
         // whether or not to respect the display being touched needs to be stored in object gl buffers
         if (!state.displayHold) {
@@ -420,6 +447,18 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         GLES20.glUseProgram(OpenGLShader.sp_SolidColor)
         GLES20.glEnableVertexAttribArray(positionHandle)
         GLES20.glEnableVertexAttribArray(colorHandle)
+    }
+
+    // Simple radar alert areas: plain (non-indexed) triangles or line segments
+    private fun drawAreaOverlay(positions: FloatBuffer, colors: ByteBuffer, vertexCount: Int, mode: Int) {
+        if (vertexCount == 0) {
+            return
+        }
+        positions.position(0)
+        colors.position(0)
+        GLES20.glVertexAttribPointer(positionHandle, 2, GLES20.GL_FLOAT, false, 0, positions)
+        GLES20.glVertexAttribPointer(colorHandle, 3, GLES20.GL_UNSIGNED_BYTE, true, 0, colors)
+        GLES20.glDrawArrays(mode, 0, vertexCount)
     }
 
     // same chunking as the single radar loop in onDrawFrame

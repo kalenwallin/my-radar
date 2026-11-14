@@ -31,7 +31,10 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.text.SpannableStringBuilder
+import android.text.Spanned
 import android.text.format.DateFormat
+import android.text.style.ForegroundColorSpan
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -71,11 +74,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
@@ -102,6 +108,9 @@ class SimpleRadarActivity : VideoRecordActivity() {
         // nearby radars drawn under the main one
         private const val MAX_NEIGHBORS = 5
         private const val NEIGHBOR_RANGE_MILES = 250
+
+        // watches / zone warnings are loaded for states with a radar this close to the user
+        private const val ALERT_RANGE_MILES = 400
 
         // loop: frames from the main radar over the last hour, each paired with the
         // closest-in-time frame from every nearby radar
@@ -136,6 +145,11 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private lateinit var warningBanner: LinearLayout
     private lateinit var warningTitle: TextView
     private lateinit var warningDetail: TextView
+    private lateinit var alertKey: TextView
+    private lateinit var areaAlerts: SimpleRadarAlerts
+    private var alertJob: Job? = null
+    private var overlaySite = ""
+    private var overlayVersion = -1
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val handler = Handler(Looper.getMainLooper())
@@ -160,7 +174,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     private class LoopFrame(val mainFile: String, val neighborFiles: List<String?>)
 
-    // where the user is: GPS when allowed, otherwise the saved wX location (west longitudes negative)
+    // where the user is: GPS when allowed, otherwise the location saved in the full app's settings (west longitudes negative)
     private lateinit var userLatLon: LatLon
     private var userMovedMap = false
     private var latestScanMillis = 0L
@@ -181,6 +195,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
         warningBanner = findViewById(R.id.simple_radar_warning)
         warningTitle = findViewById(R.id.simple_radar_warning_title)
         warningDetail = findViewById(R.id.simple_radar_warning_detail)
+        alertKey = findViewById(R.id.simple_radar_alert_key)
+        areaAlerts = SimpleRadarAlerts(applicationContext)
         playButton.setOnClickListener { toggleAnimation() }
         findViewById<View>(R.id.simple_radar_my_location).setOnClickListener {
             requestFreshLocation()
@@ -314,6 +330,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         }
         updateNeighbors()
         loadNeighbors()
+        loadAreaAlerts()
         NexradLayerDownload.download(
             this,
             render,
@@ -341,6 +358,11 @@ class SimpleRadarActivity : VideoRecordActivity() {
         }
         // stop drawing the old layers before their holders get new data
         nexradState.render.mosaicLayers = listOf()
+        if (main != neighborsMainSite) {
+            // alert shapes are projected for the main radar; rebuilt by loadAreaAlerts
+            nexradState.render.areaOverlay = null
+            overlaySite = ""
+        }
         val projection = ProjectionNumbers(main, ProjectionType.WX_OGL)
         val mainLatitude = RadarSites.getLatLon(main).lat
         neighbors = sites.mapIndexed { slot, site ->
@@ -676,7 +698,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // Warnings
     //
 
-    // Warning outlines are off by default in wX. Turn on the ones that matter here once,
+    // Warning outlines are off by default in the full app. Turn on the ones that matter here once,
     // the first time this screen opens (the full app's radar settings can still change them).
     private fun turnOnWarningsOnce() {
         if (Utility.readPref(this, PREF_INITIALIZED, "false").startsWith("t")) {
@@ -691,30 +713,122 @@ class SimpleRadarActivity : VideoRecordActivity() {
         Utility.writePref(this, PREF_INITIALIZED, "true")
     }
 
-    // Called each time a warning type finishes downloading.
+    private class BannerInfo(val event: String, val url: String, val until: String, val color: Int)
+
+    // Called each time a warning type or the area alerts finish downloading.
     private fun updateWarningBanner() {
         val latLon = userLatLon
         warningJob?.cancel()
         warningJob = scope.launch {
-            val found = withContext(Dispatchers.Default) { findWarningAt(latLon) }
+            val found = withContext(Dispatchers.Default) { bannerFor(latLon) }
             if (found == null) {
                 warningBanner.visibility = View.GONE
                 warningUrl = ""
             } else {
-                val (type, warning) = found
-                warningUrl = warning.url
-                warningTitle.text = getString(R.string.simple_radar_warning_here, warning.event)
-                val until = formatExpires(warning.expires)
-                warningDetail.text = if (until != "") {
-                    getString(R.string.simple_radar_warning_until, until)
+                warningUrl = found.url
+                warningTitle.text = getString(R.string.simple_radar_warning_here, found.event)
+                warningDetail.text = if (found.until != "") {
+                    getString(R.string.simple_radar_warning_until, found.until)
                 } else {
                     getString(R.string.simple_radar_warning_tap)
                 }
-                warningBanner.backgroundTintList =
-                    ColorStateList.valueOf(bannerColors[type] ?: Color.rgb(198, 40, 40))
+                warningBanner.backgroundTintList = ColorStateList.valueOf(found.color)
                 warningBanner.visibility = View.VISIBLE
             }
         }
+    }
+
+    // Storm-based warnings first (they are the most urgent), then watches / zone-based warnings.
+    private fun bannerFor(latLon: LatLon): BannerInfo? {
+        findWarningAt(latLon)?.let { (type, warning) ->
+            return BannerInfo(
+                warning.event,
+                warning.url,
+                formatExpires(warning.expires),
+                bannerColors[type] ?: Color.rgb(198, 40, 40)
+            )
+        }
+        areaAlerts.alertAt(latLon)?.let {
+            return BannerInfo(it.kind.event, it.url, formatUntil(it.endsMillis), it.kind.bannerColor)
+        }
+        return null
+    }
+
+    // "6:00 AM" today, "tomorrow 6:00 AM", otherwise "Tue 6:00 AM"
+    private fun formatUntil(millis: Long): String {
+        if (millis == 0L) {
+            return ""
+        }
+        val time = formatTime(millis)
+        val zone = ZoneId.systemDefault()
+        val day = Instant.ofEpochMilli(millis).atZone(zone).toLocalDate()
+        val today = LocalDate.now(zone)
+        return when (day) {
+            today -> time
+            today.plusDays(1) -> getString(R.string.simple_radar_tomorrow, time)
+            else -> DateTimeFormatter.ofPattern("EEE", Locale.getDefault()).format(day) + " " + time
+        }
+    }
+
+    //
+    // Watches and zone-based warnings, shaded by county / zone
+    //
+
+    private fun loadAreaAlerts() {
+        val site = nexradState.radarSite
+        val states = nearbyStates()
+        val lineWidth = 1.5f * resources.displayMetrics.density
+        alertJob?.cancel()
+        alertJob = scope.launch {
+            withContext(Dispatchers.IO) { areaAlerts.refresh(states) }
+            if (areaAlerts.version != overlayVersion || overlaySite != site) {
+                val version = areaAlerts.version
+                val overlay = withContext(Dispatchers.Default) {
+                    areaAlerts.buildOverlay(
+                        ProjectionNumbers(site, ProjectionType.WX_OGL),
+                        RadarPreferences.nexradBackgroundColor,
+                        lineWidth
+                    )
+                }
+                if (site == nexradState.radarSite) {
+                    nexradState.render.areaOverlay = overlay
+                    overlaySite = site
+                    overlayVersion = version
+                    nexradState.draw()
+                }
+            }
+            updateAlertKey()
+            updateWarningBanner()
+        }
+    }
+
+    // states (2-letter codes) with a radar within reach of the map around the user
+    private fun nearbyStates(): Set<String> =
+        RadarSites.getNearest(userLatLon, 30, includeTdwr = false)
+            .filter { it.distance <= ALERT_RANGE_MILES }
+            .map { RadarSites.getName(it.codeName).substringBefore(",").trim() }
+            .filter { it.length == 2 }
+            .toSet()
+
+    // "■ Winter Storm Warning   ■ Tornado Watch", each square in the map color
+    private fun updateAlertKey() {
+        val kinds = areaAlerts.activeKinds
+        if (kinds.isEmpty()) {
+            alertKey.visibility = View.GONE
+            return
+        }
+        val text = SpannableStringBuilder()
+        kinds.forEachIndexed { index, kind ->
+            if (index > 0) {
+                text.append("    ")
+            }
+            val start = text.length
+            text.append("■")
+            text.setSpan(ForegroundColorSpan(kind.color), start, start + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            text.append(" ").append(kind.event.replace(" ", " "))
+        }
+        alertKey.text = text
+        alertKey.visibility = View.VISIBLE
     }
 
     private fun findWarningAt(latLon: LatLon): Pair<PolygonWarningType, ObjectWarning>? {
@@ -747,17 +861,18 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 return ""
             }
         }
-        return formatTime(millis)
+        return formatUntil(millis)
     }
 
-    // Long press on a warning outline opens that warning, like the full radar's long-press menu.
-    // Every other touch counts as the user moving the map.
+    // Long press on a warning outline or a shaded county opens that alert, like the full radar's
+    // long-press menu. Every other touch counts as the user moving the map.
     private val changeListener = object : NexradRenderSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             if (progress == 50000) {
                 userMovedMap = true
             } else {
-                val url = Warnings.show(nexradState.surface.latLon)
+                val latLon = nexradState.surface.latLon
+                val url = Warnings.show(latLon).ifEmpty { areaAlerts.alertAt(latLon)?.url ?: "" }
                 if (url != "") {
                     Route.hazard(this@SimpleRadarActivity, url)
                 }
@@ -819,10 +934,11 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 centerOnUser()
             }
             nexradState.draw()
-            updateWarningBanner()
             if (!isAnimating && updateNeighbors()) {
                 loadNeighbors()
             }
+            // also refreshes the banner
+            loadAreaAlerts()
         }
     }
 
