@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!-- 
     Copyright 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020  joshua.tee@gmail.com
 
@@ -17,69 +18,224 @@
     along with wX.  If not, see <http://www.gnu.org/licenses/>.
 
  -->
-
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#161F29"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <include layout="@layout/widget_toolbar_bottom" />
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/alert_detail_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        app:navigationContentDescription="@string/alert_detail_back"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:navigationIconTint="#FFFFFFFF"
+        app:title="@string/alert_detail_title"
+        app:titleTextColor="#FFFFFFFF" />
 
-    <LinearLayout
-        android:background="?attr/popupMenuBackground"
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:layout_above="@id/toolbar_bottom"
-        android:orientation="vertical">
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
 
-        <include layout="@layout/widget_toolbar_top" />
-
-        <androidx.coordinatorlayout.widget.CoordinatorLayout
-            android:id="@+id/main_content"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content">
 
-            <ScrollView
-                android:id="@+id/scrollView"
-                android:layout_width="fill_parent"
-                android:layout_height="fill_parent"
-                android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/alert_detail_loading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32dp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/alert_detail_progress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    app:indicatorColor="#3DDC84" />
+
+                <TextView
+                    android:id="@+id/alert_detail_status"
+                    style="@style/AlertDetailsBody"
+                    android:layout_marginTop="16dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="center"
+                    android:text="@string/alert_detail_loading" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/alert_detail_retry"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/alert_detail_retry"
+                    android:textColor="#3DDC84"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/alert_detail_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <LinearLayout
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="@dimen/padding_ll">
+                    android:paddingStart="8dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="20dp">
 
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/cardView"
+                    <TextView
+                        android:id="@+id/alert_detail_source"
+                        style="@style/AlertDetailsMeta"
+                        android:textColor="#3DDC84" />
+
+                    <TextView
+                        android:id="@+id/alert_detail_title"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center">
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:accessibilityHeading="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="28sp" />
 
-                        <LinearLayout
-                            android:id="@+id/linearLayout"
-                            android:layout_width="fill_parent"
-                            android:layout_height="fill_parent"
-                            android:layout_above="@id/toolbar_bottom"
-                            android:orientation="vertical" />
-                    </androidx.cardview.widget.CardView>
+                    <TextView
+                        android:id="@+id/alert_detail_start"
+                        style="@style/AlertDetailsMeta"
+                        android:layout_marginTop="12dp" />
+
+                    <TextView
+                        android:id="@+id/alert_detail_end"
+                        style="@style/AlertDetailsMeta"
+                        android:layout_marginTop="4dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/alert_detail_radar"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:minHeight="48dp"
+                        android:text="@string/alert_detail_radar"
+                        android:textAllCaps="false"
+                        android:textColor="#3DDC84"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_simple_radar_site_24dp"
+                        app:iconGravity="textStart"
+                        app:iconTint="#3DDC84"
+                        app:strokeColor="#663DDC84" />
                 </LinearLayout>
-            </ScrollView>
 
-            <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/fab"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|end"
-                android:layout_margin="@dimen/fab_margin"
-                app:elevation="@dimen/fab_elevation"
-                app:layout_anchor="@id/scrollView"
-                app:layout_anchorGravity="bottom|right"
-                app:pressedTranslationZ="@dimen/fab_elevation_pressed"
-                app:srcCompat="@drawable/ic_play_arrow_24dp"
-                android:contentDescription="@string/play" />
-        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/alert_detail_area_card"
+                    style="@style/AlertDetailsCard">
+                    <LinearLayout style="@style/AlertDetailsSection">
+                        <TextView
+                            style="@style/AlertDetailsHeading"
+                            android:text="@string/alert_detail_area" />
+                        <TextView
+                            android:id="@+id/alert_detail_area"
+                            style="@style/AlertDetailsBody" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/alert_detail_summary_card"
+                    style="@style/AlertDetailsCard">
+                    <LinearLayout style="@style/AlertDetailsSection">
+                        <TextView
+                            style="@style/AlertDetailsHeading"
+                            android:text="@string/alert_detail_message" />
+                        <TextView
+                            android:id="@+id/alert_detail_summary"
+                            style="@style/AlertDetailsBody" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/alert_detail_instructions_card"
+                    style="@style/AlertDetailsCard"
+                    app:strokeColor="#663DDC84">
+                    <LinearLayout style="@style/AlertDetailsSection">
+                        <TextView
+                            style="@style/AlertDetailsHeading"
+                            android:text="@string/simple_radar_alert_what_to_do"
+                            android:textColor="#3DDC84" />
+                        <TextView
+                            android:id="@+id/alert_detail_instructions"
+                            style="@style/AlertDetailsBody" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/alert_detail_extended_card"
+                    style="@style/AlertDetailsCard">
+                    <LinearLayout style="@style/AlertDetailsSection">
+                        <TextView
+                            style="@style/AlertDetailsHeading"
+                            android:text="@string/alert_detail_additional" />
+                        <TextView
+                            android:id="@+id/alert_detail_extended"
+                            style="@style/AlertDetailsBody" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1F2934"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/alert_detail_read"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:enabled="false"
+            android:minHeight="52dp"
+            android:text="@string/read_aloud"
+            android:textAllCaps="false"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_play_arrow_24dp"
+            app:iconGravity="textStart" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/alert_detail_pause"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/pause"
+            android:enabled="false"
+            android:minHeight="52dp"
+            android:padding="0dp"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_pause_24dp"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp" />
     </LinearLayout>
-</RelativeLayout>
+</LinearLayout>

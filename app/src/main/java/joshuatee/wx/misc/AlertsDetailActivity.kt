@@ -21,24 +21,31 @@
 
 package joshuatee.wx.misc
 
-import android.annotation.SuppressLint
 import android.os.Bundle
-import android.view.MenuItem
+import android.os.Handler
+import android.os.Looper
+import android.util.TypedValue
 import android.view.View
-import androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.button.MaterialButton
 import joshuatee.wx.R
-import joshuatee.wx.audio.AudioPlayActivity
 import joshuatee.wx.audio.UtilityTts
-import joshuatee.wx.common.GlobalVariables
-import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.Route
-import joshuatee.wx.ui.AlertDetail
-import joshuatee.wx.ui.Card
-import joshuatee.wx.ui.Fab
-import joshuatee.wx.ui.VBox
+import joshuatee.wx.settings.UIPreferences
+import joshuatee.wx.util.UtilityLog
 import joshuatee.wx.util.UtilityShare
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-class AlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
+class AlertsDetailActivity : AppCompatActivity() {
 
     //
     // Displayed detailed information on severe weather alert
@@ -52,67 +59,164 @@ class AlertsDetailActivity : AudioPlayActivity(), OnMenuItemClickListener {
         const val URL = ""
     }
 
-    private var alertUrl = ""
+    private val scope = MainScope()
+    private val handler = Handler(Looper.getMainLooper())
+    private var loadJob: Job? = null
+    private var arguments = emptyArray<String>()
     private var capAlert = CapAlert()
-    private lateinit var alertDetail: AlertDetail
-    private lateinit var box: VBox
-    private lateinit var arguments: Array<String>
-    private lateinit var fab: Fab
+    private var radarSite = ""
+    private lateinit var toolbar: MaterialToolbar
+    private lateinit var readButton: MaterialButton
+    private lateinit var pauseButton: MaterialButton
 
-    @SuppressLint("MissingSuperCall")
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState, R.layout.activity_usalertsdetail, R.menu.usalerts_detail)
-        arguments = intent.getStringArrayExtra(URL)!!
-        alertUrl = arguments[0]
-        setupUI()
-        getContent()
-    }
-
-    private fun setupUI() {
-        box = VBox.fromResource(this)
-        Card(this, R.id.cardView)
-        fab = Fab(this, R.id.fab, GlobalVariables.ICON_RADAR) {
-            Route.radarBySite(
-                this,
-                capAlert.getClosestRadar()
-            )
+    private val updateAudio = object : Runnable {
+        override fun run() {
+            val playing = runCatching { UtilityTts.mediaPlayer?.isPlaying == true }.getOrDefault(false)
+            pauseButton.isEnabled = playing || UtilityTts.ttsIsPaused
+            val paused = UtilityTts.ttsIsPaused
+            pauseButton.setIconResource(if (paused) R.drawable.ic_play_arrow_24dp else R.drawable.ic_pause_24dp)
+            pauseButton.contentDescription = getString(if (paused) R.string.simple_radar_resume else R.string.pause)
+            handler.postDelayed(this, 300)
         }
-        objectToolbarBottom.hide(R.id.action_playlist)
-        objectToolbarBottom.connect(this)
-        alertDetail = AlertDetail(this, box)
     }
 
-    override fun onRestart() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.AlertDetailsTheme)
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_usalertsdetail)
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+        arguments = intent.getStringArrayExtra(URL) ?: emptyArray()
+        toolbar = findViewById(R.id.alert_detail_toolbar)
+        toolbar.setNavigationOnClickListener { finish() }
+        toolbar.inflateMenu(R.menu.alert_details)
+        toolbar.setOnMenuItemClickListener {
+            if (it.itemId == R.id.action_share) {
+                UtilityShare.text(this, capAlert.title + " " + capAlert.area, capAlert.text)
+                true
+            } else {
+                false
+            }
+        }
+        readButton = findViewById(R.id.alert_detail_read)
+        pauseButton = findViewById(R.id.alert_detail_pause)
+        readButton.setOnClickListener {
+            UtilityTts.synthesizeTextAndPlay(this, capAlert.text, "alert")
+        }
+        pauseButton.setOnClickListener {
+            try {
+                UtilityTts.playMediaPlayer()
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+            }
+        }
+        findViewById<View>(R.id.alert_detail_radar).setOnClickListener {
+            if (radarSite.isNotEmpty()) Route.radarBySite(this, radarSite)
+        }
+        findViewById<View>(R.id.alert_detail_retry).setOnClickListener { getContent() }
+        listOf(R.id.alert_detail_area, R.id.alert_detail_summary, R.id.alert_detail_instructions,
+            R.id.alert_detail_extended).forEach { id ->
+            if (UIPreferences.textSizeNormal > 0) {
+                findViewById<TextView>(id).setTextSize(TypedValue.COMPLEX_UNIT_PX, UIPreferences.textSizeNormal)
+            }
+        }
+        UtilityTts.initTts(this)
         getContent()
-        super.onRestart()
     }
 
     private fun getContent() {
-        FutureVoid({ capAlert = CapAlert.createFromUrl(alertUrl) }, ::update)
+        loadJob?.cancel()
+        findViewById<View>(R.id.alert_detail_loading).visibility = View.VISIBLE
+        findViewById<View>(R.id.alert_detail_retry).visibility = View.GONE
+        findViewById<View>(R.id.alert_detail_content).visibility = View.GONE
+        findViewById<View>(R.id.alert_detail_progress).visibility = View.VISIBLE
+        findViewById<TextView>(R.id.alert_detail_status).setText(R.string.alert_detail_loading)
+        readButton.isEnabled = false
+        toolbar.menu.findItem(R.id.action_share).isEnabled = false
+        loadJob = scope.launch {
+            try {
+                val url = arguments.firstOrNull().orEmpty()
+                val loaded = if (url.isNotBlank()) {
+                    withContext(Dispatchers.IO) { CapAlert.createFromUrl(url) }
+                } else null
+                if (loaded == null || (loaded.title.isBlank() && loaded.summary.isBlank())) {
+                    showUnavailable()
+                    return@launch
+                }
+                capAlert = loaded
+                updateContent()
+                UtilityTts.conditionalPlay(arguments, 1, applicationContext, capAlert.text, "alert")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+                showUnavailable()
+            }
+        }
     }
 
-    private fun update() {
-        if (capAlert.getClosestRadar() == "") {
-            fab.visibility = View.GONE
-        }
-        alertDetail.updateContent(capAlert)
-        setTitle(alertDetail.title, alertDetail.wfoTitle)
-        UtilityTts.conditionalPlay(arguments, 1, applicationContext, capAlert.text, "alert")
+    private fun showUnavailable() {
+        findViewById<View>(R.id.alert_detail_progress).visibility = View.GONE
+        findViewById<TextView>(R.id.alert_detail_status).setText(R.string.alert_detail_unavailable)
+        findViewById<View>(R.id.alert_detail_retry).visibility = View.VISIBLE
     }
 
-    override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (audioPlayMenu(item.itemId, capAlert.text, "alert", "alert")) {
-            return true
+    private fun updateContent() {
+        val times = UtilityCapAlert.times(capAlert)
+        findViewById<TextView>(R.id.alert_detail_title).text = times[2].ifBlank { capAlert.title }
+        findViewById<TextView>(R.id.alert_detail_source).text = times[3].ifBlank {
+            getString(R.string.alert_detail_source)
         }
-        when (item.itemId) {
-            R.id.action_share -> UtilityShare.text(
-                this,
-                capAlert.title + " " + capAlert.area,
-                capAlert.text
-            )
+        showText(R.id.alert_detail_start, times[0].takeIf { it.isNotBlank() }?.let {
+            getString(R.string.alert_detail_issued, it)
+        }.orEmpty())
+        showText(R.id.alert_detail_end, times[1].takeIf { it.isNotBlank() }?.let {
+            getString(R.string.simple_radar_alert_until, it)
+        }.orEmpty())
+        showSection(R.id.alert_detail_area_card, R.id.alert_detail_area, capAlert.area)
+        showSection(R.id.alert_detail_summary_card, R.id.alert_detail_summary, capAlert.summary)
+        showSection(R.id.alert_detail_instructions_card, R.id.alert_detail_instructions, capAlert.instructions)
+        showSection(R.id.alert_detail_extended_card, R.id.alert_detail_extended, capAlert.extended.trim())
+        radarSite = capAlert.getClosestRadar()
+        findViewById<View>(R.id.alert_detail_radar).visibility = if (radarSite.isBlank()) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.alert_detail_loading).visibility = View.GONE
+        findViewById<View>(R.id.alert_detail_content).visibility = View.VISIBLE
+        readButton.isEnabled = true
+        toolbar.menu.findItem(R.id.action_share).isEnabled = true
+    }
 
-            else -> return super.onOptionsItemSelected(item)
+    private fun showText(id: Int, text: String) {
+        findViewById<TextView>(id).apply {
+            this.text = text
+            visibility = if (text.isBlank()) View.GONE else View.VISIBLE
         }
-        return true
+    }
+
+    private fun showSection(cardId: Int, textId: Int, text: String) {
+        findViewById<TextView>(textId).text = text
+        findViewById<View>(cardId).visibility = if (text.isBlank()) View.GONE else View.VISIBLE
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        getContent()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handler.post(updateAudio)
+    }
+
+    override fun onPause() {
+        handler.removeCallbacks(updateAudio)
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        scope.cancel()
+        UtilityTts.shutdownTts()
+        super.onDestroy()
     }
 }
