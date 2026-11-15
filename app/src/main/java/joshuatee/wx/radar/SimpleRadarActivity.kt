@@ -22,6 +22,7 @@ package joshuatee.wx.radar
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.location.LocationListener
@@ -35,9 +36,11 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.format.DateFormat
 import android.text.style.ForegroundColorSpan
+import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.CheckBox
@@ -269,6 +272,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         speedIndex = Utility.readPrefInt(this, PREF_SPEED, 1).coerceIn(0, SPEEDS.size - 1)
         speedButton.setOnClickListener { changeSpeed() }
         updateSpeedButton()
+        compactPanelInLandscape()
         findViewById<View>(R.id.simple_radar_my_location).setOnClickListener {
             requestFreshLocation()
             resetZoom()
@@ -318,6 +322,26 @@ class SimpleRadarActivity : VideoRecordActivity() {
             )
         }
         getContent(centerAfter = true)
+    }
+
+    // Sideways there is little height, so the control card becomes a small one in the corner
+    // (about as wide as it is on an upright phone) instead of a tall bar across the map.
+    private fun compactPanelInLandscape() {
+        if (resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) {
+            return
+        }
+        fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
+        val panel = findViewById<View>(R.id.simple_radar_panel)
+        (panel.layoutParams as FrameLayout.LayoutParams).apply {
+            width = dp(340)
+            gravity = Gravity.BOTTOM or Gravity.START
+            setMargins(dp(8), dp(8), dp(8), dp(8))
+        }
+        panel.setPadding(dp(12), dp(10), dp(12), dp(10))
+        val myLocation = findViewById<View>(R.id.simple_radar_my_location)
+        listOf(playButton, speedButton, myLocation).forEach { it.layoutParams.height = dp(40) }
+        listOf(speedButton, myLocation).forEach { it.layoutParams.width = dp(40) }
+        ((playButton.parent as View).layoutParams as LinearLayout.LayoutParams).topMargin = dp(8)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
