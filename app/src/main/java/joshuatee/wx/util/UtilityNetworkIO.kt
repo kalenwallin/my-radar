@@ -75,6 +75,17 @@ object UtilityNetworkIO {
         null
     }
 
+    // raw bytes (simple radar imagery tiles); null unless the server answered with success
+    fun getBytesFromUrl(url: String): ByteArray? = try {
+        val request = Request.Builder().url(url).header("User-Agent", USER_AGENT).build()
+        MyApplication.httpClient.newCall(request).execute().use {
+            if (it.isSuccessful) it.body.bytes() else null
+        }
+    } catch (e: IOException) {
+        UtilityLog.handleException(e)
+        null
+    }
+
     // used for CapAlert (XML)
     fun getStringFromUrlXml(url: String): String {
         UtilityLog.download("getStringFromUrlXml: $url")

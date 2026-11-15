@@ -121,6 +121,17 @@ class SimpleRadarActivity : VideoRecordActivity() {
         private const val PREF_ADDED_SITES = "SIMPLE_RADAR_ADDED_SITES"
         private const val PREF_SHOW_LIGHT = "SIMPLE_RADAR_SHOW_LIGHT"
         private const val PREF_HIDE_CLUTTER = "SIMPLE_RADAR_HIDE_CLUTTER"
+        // index into IMAGERY_CHOICES; 0 is none (the default)
+        private const val PREF_IMAGERY = "SIMPLE_RADAR_IMAGERY"
+
+        // menu item and what it draws, bottom first
+        private val IMAGERY_CHOICES = listOf(
+            R.id.action_simple_radar_imagery_none to listOf(),
+            R.id.action_simple_radar_imagery_clouds to listOf(SimpleRadarImagery.Kind.CLOUDS),
+            R.id.action_simple_radar_imagery_aerial to listOf(SimpleRadarImagery.Kind.AERIAL),
+            R.id.action_simple_radar_imagery_both to
+                    listOf(SimpleRadarImagery.Kind.AERIAL, SimpleRadarImagery.Kind.CLOUDS),
+        )
         private const val PREF_INITIALIZED = "SIMPLE_RADAR_INITIALIZED"
         private const val PRODUCT = "N0Q"
 
@@ -184,6 +195,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private lateinit var warningDetail: TextView
     private lateinit var alertKey: TextView
     private lateinit var areaAlerts: SimpleRadarAlerts
+    private lateinit var imagery: SimpleRadarImagery
+    private var cloudTimesJob: Job? = null
     private var alertJob: Job? = null
     private var overlaySite = ""
     private var overlayVersion = -1
@@ -273,6 +286,10 @@ class SimpleRadarActivity : VideoRecordActivity() {
         addedRadarSites = Utility.readPref(this, PREF_ADDED_SITES, "")
             .split(",").filter { RadarSites.getName(it).isNotEmpty() }.toSet()
         nexradState.render.data.radarBuffers.captureReflectivity = true
+        val surface = nexradState.surface
+        imagery = SimpleRadarImagery(applicationContext) { surface.requestRender() }
+        imagery.kinds = IMAGERY_CHOICES[imageryChoice].second
+        nexradState.render.imagery = imagery
         updateLightPrecipitation()
         NexradDraw.initGlView(0, nexradState, this, changeListener)
         with(nexradState.surface) {
@@ -311,6 +328,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         menu.findItem(R.id.action_simple_radar_show_light)?.isChecked = showLightPrecipitation
         menu.findItem(R.id.action_simple_radar_show_clutter)?.isChecked = !hideClutter
+        menu.findItem(IMAGERY_CHOICES[imageryChoice].first)?.isChecked = true
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -334,6 +352,12 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 // reload the latest ones; an open loop closes like it does on refresh
                 closeLoop()
             }
+            R.id.action_simple_radar_imagery -> {} // opens the choices below
+            R.id.action_simple_radar_imagery_none,
+            R.id.action_simple_radar_imagery_clouds,
+            R.id.action_simple_radar_imagery_aerial,
+            R.id.action_simple_radar_imagery_both ->
+                setImagery(IMAGERY_CHOICES.indexOfFirst { it.first == item.itemId })
             R.id.action_simple_radar_full_app -> Route(this, WX::class.java)
             else -> return super.onOptionsItemSelected(item)
         }
@@ -366,6 +390,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     override fun onDestroy() {
         scope.cancel()
+        nexradState.render.imagery = null
+        imagery.close()
         deleteFrameFiles()
         super.onDestroy()
     }
@@ -384,6 +410,41 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private fun updateLightPrecipitation() {
         nexradState.render.minimumReflectivityDbz =
             if (showLightPrecipitation) null else SimpleRadarLegendView.MODERATE_DBZ
+    }
+
+    //
+    // Satellite imagery under the radar (SimpleRadarImagery); none unless picked in the menu
+    //
+
+    private val imageryChoice: Int
+        get() = Utility.readPrefInt(this, PREF_IMAGERY, 0).coerceIn(0, IMAGERY_CHOICES.lastIndex)
+
+    private fun setImagery(choice: Int) {
+        Utility.writePrefInt(this, PREF_IMAGERY, choice)
+        imagery.kinds = IMAGERY_CHOICES[choice].second
+        invalidateOptionsMenu()
+        loadCloudTimes(showFailure = true)
+        nexradState.draw()
+    }
+
+    // Cloud images are requested by time, so find out which times there are (a new one every few minutes).
+    private fun loadCloudTimes(showFailure: Boolean = false) {
+        if (SimpleRadarImagery.Kind.CLOUDS !in imagery.kinds || cloudTimesJob?.isActive == true) {
+            return
+        }
+        cloudTimesJob = scope.launch {
+            val times = withContext(Dispatchers.IO) { SimpleRadarImagery.downloadCloudTimes() }
+            if (times.isNotEmpty()) {
+                imagery.cloudTimes = times
+                nexradState.draw()
+            } else if (showFailure && imagery.cloudTimes.isEmpty()) {
+                Toast.makeText(
+                    this@SimpleRadarActivity,
+                    R.string.simple_radar_imagery_unavailable,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
     }
 
     private fun getContent(centerAfter: Boolean = false) {
@@ -430,6 +491,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         updateNeighbors()
         loadNeighbors()
         loadAreaAlerts()
+        loadCloudTimes()
         NexradLayerDownload.download(
             this,
             render,
@@ -882,6 +944,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         playJob = null
         // cancel right away so a reload started after this call can't be overwritten by a loop frame
         job?.cancel()
+        imagery.targetTime = 0L
         setLoopMode(LoopMode.LIVE)
         scope.launch {
             job?.join()
@@ -942,6 +1005,8 @@ class SimpleRadarActivity : VideoRecordActivity() {
                     forecast.frames[step][slot + 1] != null
                 }.map { it.layer }
             }
+            // clouds as they were at this frame's time (the newest image for forecast frames)
+            imagery.targetTime = state.timeOf(index)
             nexradState.draw()
             state.index = index
             // while a finger is on the timeline its dot follows the finger

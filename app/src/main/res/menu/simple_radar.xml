@@ -21,6 +21,27 @@
         android:title="@string/simple_radar_show_clutter"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_simple_radar_imagery"
+        android:title="@string/simple_radar_imagery"
+        app:showAsAction="never">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/action_simple_radar_imagery_none"
+                    android:title="@string/simple_radar_imagery_none" />
+                <item
+                    android:id="@+id/action_simple_radar_imagery_clouds"
+                    android:title="@string/simple_radar_imagery_clouds" />
+                <item
+                    android:id="@+id/action_simple_radar_imagery_aerial"
+                    android:title="@string/simple_radar_imagery_aerial" />
+                <item
+                    android:id="@+id/action_simple_radar_imagery_both"
+                    android:title="@string/simple_radar_imagery_both" />
+            </group>
+        </menu>
+    </item>
+    <item
         android:id="@+id/action_simple_radar_full_app"
         android:title="@string/simple_radar_full_app"
         app:showAsAction="never" />

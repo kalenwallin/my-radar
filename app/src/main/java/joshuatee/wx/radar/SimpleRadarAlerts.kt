@@ -126,7 +126,7 @@ internal class SimpleRadarAlerts(private val context: Context) {
 
         // ~300 m; plenty for county-sized shapes and keeps them small
         private const val SIMPLIFY_DEGREES = 0.003
-        private const val FILL_STRENGTH = 0.3f
+        const val FILL_STRENGTH = 0.3f
     }
 
     @Volatile

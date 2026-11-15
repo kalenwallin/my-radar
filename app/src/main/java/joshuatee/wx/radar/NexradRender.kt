@@ -116,6 +116,12 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     @Volatile
     var areaOverlay: AreaOverlay? = null
 
+    // Simple radar: satellite imagery drawn under everything else (see SimpleRadarImagery).
+    @Volatile
+    internal var imagery: SimpleRadarImagery? = null
+    private var surfaceWidth = 0
+    private var surfaceRatio = 1.0f
+
     val radarBinCount get() = totalBinsOgl
     private var mosaicProgram = 0
     private val mosaicMatrix = FloatArray(16)
@@ -271,6 +277,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             OpenGLShader.loadShader(GLES20.GL_FRAGMENT_SHADER, OpenGLShader.FS_RADAR_MOSAIC)
         )
         GLES20.glLinkProgram(mosaicProgram)
+        imagery?.onSurfaceCreated()
         GLES20.glUseProgram(OpenGLShader.sp_SolidColor)
     }
 
@@ -306,12 +313,21 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         //
         // Draw Nexrad radar
         //
+        val hasImagery = drawImagery()
         val overlay = areaOverlay
         overlay?.let {
+            if (hasImagery) {
+                // the fills are already dimmed for the plain background; let the imagery show through the rest
+                GLES20.glEnable(GLES20.GL_BLEND)
+                GLES20.glBlendColor(0.0f, 0.0f, 0.0f, SimpleRadarAlerts.FILL_STRENGTH)
+                GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ONE_MINUS_CONSTANT_ALPHA)
+            }
             drawAreaOverlay(it.fillPositions, it.fillColors, it.fillVertexCount, GLES20.GL_TRIANGLES)
+            GLES20.glDisable(GLES20.GL_BLEND)
         }
         val layers = visibleMosaicLayers
-        if ((layers.isNotEmpty() || overlay != null || minimumReflectivityDbz != null) && !(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
+        // imagery also needs the no-echo bins skipped, or each radar would cover it with a blank disc
+        if ((layers.isNotEmpty() || overlay != null || minimumReflectivityDbz != null || hasImagery) && !(state.displayHold && !RadarPreferences.showRadarWhenPan)) {
             drawRadarMosaic(layers)
         } else if (!(state.displayHold && !RadarPreferences.showRadarWhenPan) && isRadarVisible) {
             for (it in 0 until chunkCount) {
@@ -445,6 +461,39 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
             gLSetAttribColor(buffers)
             glTriangles(buffers)
         }
+    }
+
+    // Simple radar satellite imagery, covering the part of the map on screen. False if it's off.
+    private fun drawImagery(): Boolean {
+        val imagery = imagery ?: return false
+        val zoom = state.zoom
+        if (zoom <= 0.0f || surfaceWidth == 0) {
+            return false
+        }
+        // the view is the map scaled by zoom then moved by this much (see onDrawFrame)
+        val centered = RadarPreferences.wxoglCenterOnLocation
+        val moveX = if (centered) state.gpsLatLonTransformed[0] * zoom else state.x
+        val moveY = if (centered) state.gpsLatLonTransformed[1] * zoom else state.y
+        val halfWidth = state.ortInt.toFloat()
+        val halfHeight = state.ortInt / surfaceRatio
+        val shown = try {
+            imagery.draw(
+                matrixProjectionAndView,
+                (-halfWidth - moveX) / zoom,
+                (halfWidth - moveX) / zoom,
+                (-halfHeight - moveY) / zoom,
+                (halfHeight - moveY) / zoom,
+                surfaceWidth,
+                state.projectionNumbers
+            )
+        } catch (e: Exception) {
+            UtilityLog.handleException(e)
+            false
+        }
+        GLES20.glUseProgram(OpenGLShader.sp_SolidColor)
+        GLES20.glEnableVertexAttribArray(positionHandle)
+        GLES20.glEnableVertexAttribArray(colorHandle)
+        return shown
     }
 
     // Simple radar mosaic: neighbouring radars first, then this one, skipping no-echo bins.
@@ -669,7 +718,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     }
 
     override fun onSurfaceChanged(gl: GL10, width: Int, height: Int) {
-        val surfaceRatio = width.toFloat() / height
+        surfaceWidth = width
+        surfaceRatio = width.toFloat() / height
         for (it in 0..15) {
             matrixProjection[it] = 0.0f
             matrixView[it] = 0.0f
