@@ -29,6 +29,7 @@ In Cloudflare, `radar-web` → **Settings** → **Builds** connects `kalenwallin
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 - Preview builds: disabled
+- Package manager: pnpm 11.10.0, pinned in `web/package.json`
 - Build watch paths: `web/*` and `app/src/main/res/raw/*`
 
 The shared raw map data is included because `npm run geo` reads it during web
