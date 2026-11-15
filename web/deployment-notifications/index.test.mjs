@@ -22,6 +22,7 @@ test('formats build start, successful deployment, and failure messages', () => {
   ]) {
     const body = buildNotification(event(status), env);
     assert.equal(body.username, 'Radar Deployments');
+    assert.equal(body.avatar_url, 'https://radar.kalenwallin.com/icon.png');
     assert.deepEqual(body.allowed_mentions, { parse: [] });
     assert.equal(body.embeds[0].title, title);
     assert.equal(body.embeds[0].fields[1].value, 'abcdef1');
